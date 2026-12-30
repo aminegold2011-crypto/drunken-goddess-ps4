@@ -4,12 +4,9 @@
   "role": "helper",
   "branch": "agent-4/help-tam02",
   "baseline": {
-    "export_run": 52768422933,
-    "taming_scripts_artifact": 18248389564,
-    "taming_unity_export_artifact": 18249570915,
-    "assembly_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
     "recovered_cs_files": 388,
     "integrated_tree": "raw 388 + owner 26f548c overrides/wip_partial; 16422 errors / 270 files",
+    "assembly_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
     "assembly_csharp_dll_bytes": 3724800
   },
   "compile": {
@@ -20,13 +17,13 @@
       "errors": 16422,
       "files_with_errors": 270
     },
-    "after_this_slice": {
+    "after_these_10_files": {
       "sources": 388,
-      "errors": 16384,
-      "files_with_errors": 265
+      "errors": 16281,
+      "files_with_errors": 260
     },
     "exit": 1,
-    "note": "exit=1 is expected while the legacy raw tree still has 265 unresolved files; all files delivered here compile with 0 errors."
+    "note": "exit=1 is expected while the raw tree still has 260 unresolved files; all files delivered here compile with 0 errors and contain 0 decompiler markers."
   },
   "files": [
     {
@@ -83,15 +80,74 @@
       "markers_after": 0,
       "sha256_raw": "2db698b5b0bb1566b56e36ed6d228361a8cdbabf177da2aafce6a33a7eb02902",
       "sha256_repaired": "3d79029cbbf1734fdec0ea4cde21b139f25fdd53f20dc6823c1896664ed1c0f4"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaWorkVibrate.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaWorkVibrate.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 18,
+      "markers_after": 0,
+      "sha256_raw": "4127394e0f5950af33321e049aa9869a401286736f884576f7b708f1e4a702d2",
+      "sha256_repaired": "8cee2e11c5af975d522bb8c93237a0999aa5c90ec3b37c89d01b2655defac283"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BreathingMesh.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BreathingMesh.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 18,
+      "errors_after": 0,
+      "markers_before": 25,
+      "markers_after": 0,
+      "sha256_raw": "5b31bd88233b7003a67fb4cb686c0a04f5189a74b6dd42124237735631e2582a",
+      "sha256_repaired": "52974500787c6a9dbccbb5825ceea4eab569d7b45be228192e7180ca51696cc5"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStage.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStage.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 18,
+      "errors_after": 0,
+      "markers_before": 9,
+      "markers_after": 0,
+      "sha256_raw": "ca9adb56ee28913d23bfd142137d66bc21b3b75a4be71aeec4bee3108161a8a6",
+      "sha256_repaired": "3e314286fa034c3a297b6212e4be8138d0b5c55c015c8c55d5099a175e3ee59b"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Achievements.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Achievements.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 29,
+      "errors_after": 0,
+      "markers_before": 42,
+      "markers_after": 0,
+      "sha256_raw": "a51fa0b1e785adb0cfda8f32f7b628674a11c45e7bfba6e1c82cccc647a29bf8",
+      "sha256_repaired": "c44a27ba2283a5c6273a88e4c3c3d3b760389a0e48af7aa5ae16a5f0bc65eeb2"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterIconBadge.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterIconBadge.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 29,
+      "errors_after": 0,
+      "markers_before": 58,
+      "markers_after": 0,
+      "sha256_raw": "bd7bec79c79f983d5da6281ff42d2cf9c0626235921ec6a0a22fffd5405cf427",
+      "sha256_repaired": "8bfe091a71b1df6ebfd0e4d160da29b683c510b13fd94d35b71bfb58da424eca"
     }
   ],
   "in_progress_not_yet_delivered": [
-    "Reception/Controllers/DanaWorkVibrate.cs",
-    "Reception/Controllers/SuspicionCalc.cs",
-    "WRMY/Lobby/BreathingMesh.cs",
-    "WRMY/Lobby/ChatStage.cs",
-    "WRMY/Achievements.cs",
-    "WRMY/Lobby/XwitterIconBadge.cs"
+    "Reception/Controllers/SuspicionCalc.cs"
+  ],
+  "inferences": [
+    "TransparencyToggle.Restore: badge alpha restored to 1f (constant lost by Cpp2IL; unconditional set_color loop preserved from IL).",
+    "OutfitCoverRules.DetermineCovering: parameter slot shift from hidden ValueTuple return buffer resolved (is*Exposed called on outfit; thresholds 5/2/4 compared on tier); final swap applied when pose == DanaPose.C (5).",
+    "DanaWorkVibrate: coroutine state machine, FindActiveArmGameObject and Update guard reconstructed from IL; DOShakePosition strength Vector3, randomness/snapping/fadeOut/randomnessMode arguments are lost by Cpp2IL (locals unassigned in ISIL) and use documented plausible DOTween values (0.15s, Vector3(0.02,0.02,0), vibrato 2, randomness 45f, snapping false, fadeOut true, ShakeRandomnessMode.Full).",
+    "BreathingMesh.Set: the two Cpp2IL 'Method not found @180433350' guards are reconstructed as Mathf.Approximately comparisons on _bottom/bottom and _factor/factor; ModifyMesh transforms vertices root-local and scales Y around _bottom by _factor using Matrix4x4 (ISIL struct math corrupted).",
+    "ChatStage: ResetStatics uses UnityAction<Scene,LoadSceneMode> (raw CS0123 artifact); OnSceneLoaded selects RectTransform named Dialogue whose GameObject.scene == loaded scene and has child DialogueText, adding ChatStageBox if absent (missing-method condition @181B8AB00 resolved as scene equality).",
+    "Achievements: Def keys are ach.<Id>.title / ach.<Id>.desc (literal concatenation lost by Cpp2IL); All array order/ids/SDK names/initial-unlocked flags recovered from raw initializer; Startup marked [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] (attribute lost; body inferred from invalid-instruction stub); CreateBackend returns null (IL ldnull;ret).",
+    "XwitterIconBadge: DotColor set to Color(0.93f,0.11f,0.14f,1f) (raw cctor showed default Color only; badge red inferred); 64x64 disc alpha formula reconstructed from raw Disc/Disc-like shared shape (alpha = Clamp01(31.5 - distance + 0.5)); MakeDot layout constants recovered from raw."
   ],
   "yielded_to_avoid_overlap": {
     "WRMY/Lobby/LockedHint.cs": "agent-16 claimed 15:27:55Z",
