@@ -572,59 +572,28 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
   if (impl_->renderer_initialized) {
     std::string render_error;
     bool frame_ok = true;
-    if (impl_->uses_presenter && impl_->presenter) {
-      dg::render::ps4::Ps4VideoPresentContext context;
-      if (impl_->presentation) {
-        const dg::runtime::Ps4VideoPresentationTick tick =
-            impl_->presentation->tick(deltaSeconds,
-                                      impl_->config.overlay_callback);
-        frame_ok = tick.ok;
-        context = tick.context;
-        render_error = tick.error;
-      } else {
-        // GNM active without a video service (enable_video=false): still
-        // present clear + overlay through the unified presenter.
-        dg::render::ps4::Ps4VideoPresenterRequest request;
-        request.deltaSeconds = deltaSeconds;
-        frame_ok = impl_->presenter->present(
-            request, impl_->config.overlay_callback, &render_error);
-        context = impl_->presenter->lastContext();
-      }
-      if (impl_->config.present_observer) {
-        impl_->config.present_observer(context);
-      }
+    dg::render::ps4::Ps4VideoPresentContext context{};
+    if (impl_->presentation) {
+      const dg::runtime::Ps4VideoPresentationTick tick =
+          impl_->presentation->tick(deltaSeconds,
+                                    impl_->config.overlay_callback);
+      frame_ok = tick.ok;
+      context = tick.context;
+      render_error = tick.error;
+    } else if (impl_->presenter) {
+      // GNM active without a video service (enable_video=false): still
+      // present clear + overlay through the unified presenter.
+      dg::render::ps4::Ps4VideoPresenterRequest request;
+      request.deltaSeconds = deltaSeconds;
+      frame_ok = impl_->presenter->present(
+          request, impl_->config.overlay_callback, &render_error);
+      context = impl_->presenter->lastContext();
     } else {
-      if (impl_->video) {
-        (void)impl_->video->update(deltaSeconds);
-      }
-      dg::render::ps4::Ps4VideoPresentContext context;
-      context.surfaceWidth = impl_->renderer.width();
-      context.surfaceHeight = impl_->renderer.height();
-      context.frameIndex = dg::render::ps4::kNoVideoFrame;
-      context.pacerFrameIndex = dg::render::ps4::kNoVideoFrame;
-      if (impl_->config.present_observer) {
-        impl_->config.present_observer(context);
-      }
-      bool ok = impl_->renderer.beginFrame(dg::render::Color::black(),
-                                           &render_error);
-      if (ok && impl_->config.overlay_callback) {
-        std::string overlay_error;
-        if (!impl_->config.overlay_callback(impl_->renderer, context,
-                                            &overlay_error)) {
-          ok = false;
-          render_error = overlay_error.empty()
-                             ? "overlay callback rejected frame"
-                             : overlay_error;
-        }
-      }
-      if (ok && !impl_->renderer.endFrame(&render_error)) {
-        ok = false;
-      } else if (!ok) {
-        // Overlay failed after beginFrame: leave the renderer outside a frame.
-        std::string ignored;
-        (void)impl_->renderer.endFrame(&ignored);
-      }
-      frame_ok = ok;
+      frame_ok = false;
+      render_error = "GNM presenter is not initialized";
+    }
+    if (impl_->config.present_observer) {
+      impl_->config.present_observer(context);
     }
     impl_->last_frame_ok = frame_ok;
     if (frame_ok) {
