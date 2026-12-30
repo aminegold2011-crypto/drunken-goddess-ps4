@@ -1,0 +1,881 @@
+{
+  "schema": "p45_agent34_policy_vectors_v1",
+  "scope": "Test-oracle vectors for the engine-level UGameUserSettings INI bootstrap and path rules recovered in docs/rev/p45_agent34_engine_settings.md. These are verification vectors, not port code.",
+  "constants": {
+    "engine_section": "/Script/Engine.Engine",
+    "class_name_key": "GameUserSettingsClassName",
+    "default_class_name": "/Script/Engine.GameUserSettings",
+    "version_key": "Version",
+    "version_value_required": 5,
+    "platform_dir": "Windows",
+    "config_filename": "GameUserSettings",
+    "ini_extension": ".ini",
+    "whitelist": "_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+    "default_reads_order": [
+      {"key": "bUseDesktopResolution", "getter": "Bool"},
+      {"key": "FullscreenMode", "getter": "Int"},
+      {"key": "ResolutionSizeX", "getter": "Int"},
+      {"key": "ResolutionSizeY", "getter": "Int"},
+      {"key": "DisplayID", "getter": "String"},
+      {"key": "DisplayIndex", "getter": "Int"},
+      {"key": "bUseHDRDisplayOutput", "getter": "Bool"}
+    ],
+    "defaults": {
+      "bUseDesktopResolution": false,
+      "FullscreenMode": 1,
+      "ResolutionSizeX": "<global 0x14891f288>",
+      "ResolutionSizeY": "<global 0x14891f28c>",
+      "DisplayID": "",
+      "DisplayIndex": -1,
+      "bUseHDRDisplayOutput": false
+    }
+  },
+  "bootstrap_vectors": [
+    {
+      "id": "default_section_pass_v5",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "False",
+          "FullscreenMode": "1",
+          "ResolutionSizeX": "1280",
+          "ResolutionSizeY": "720",
+          "DisplayID": "",
+          "DisplayIndex": "-1",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": false},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 1},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 1280},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 720},
+          {"key": "DisplayID", "getter": "String", "found": true, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": true, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": false,
+          "FullscreenMode_raw": 1,
+          "FullscreenMode_normalized": 1,
+          "ResolutionSizeX": 1280,
+          "ResolutionSizeY": 720,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": false,
+          "effective_resolution": [1280, 720]
+        }
+      }
+    },
+    {
+      "id": "class_override_selects_bcs_section",
+      "engine_config": {
+        "/Script/Engine.Engine": {
+          "GameUserSettingsClassName": "/Script/Bacchus.BCS_GameUserSettings"
+        }
+      },
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "False",
+          "FullscreenMode": "1",
+          "ResolutionSizeX": "999",
+          "ResolutionSizeY": "555",
+          "DisplayID": "DECOY",
+          "DisplayIndex": "7",
+          "bUseHDRDisplayOutput": "False"
+        },
+        "/Script/Bacchus.BCS_GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "False",
+          "FullscreenMode": "1",
+          "ResolutionSizeX": "640",
+          "ResolutionSizeY": "360",
+          "DisplayID": "BCS-DISPLAY",
+          "DisplayIndex": "0",
+          "bUseHDRDisplayOutput": "True"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Bacchus.BCS_GameUserSettings",
+        "section": "/Script/Bacchus.BCS_GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": true,
+          "value": "/Script/Bacchus.BCS_GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": false},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 1},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 640},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 360},
+          {"key": "DisplayID", "getter": "String", "found": true, "value": "BCS-DISPLAY"},
+          {"key": "DisplayIndex", "getter": "Int", "found": true, "value": 0},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": true}
+        ],
+        "values": {
+          "bUseDesktopResolution": false,
+          "FullscreenMode_raw": 1,
+          "FullscreenMode_normalized": 1,
+          "ResolutionSizeX": 640,
+          "ResolutionSizeY": 360,
+          "DisplayID": "BCS-DISPLAY",
+          "DisplayIndex": 0,
+          "bUseHDRDisplayOutput": true,
+          "desktop_fallback": false,
+          "effective_resolution": [640, 360]
+        }
+      }
+    },
+    {
+      "id": "version_missing_skips_remaining_reads",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "0",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "DisplayID": "IGNORED",
+          "DisplayIndex": "3",
+          "bUseHDRDisplayOutput": "True"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": false,
+          "value": 0
+        },
+        "gate_passed": false,
+        "reads": [],
+        "values": null
+      }
+    },
+    {
+      "id": "version_4_skips_remaining_reads",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "4",
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "0",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "DisplayIndex": "3",
+          "bUseHDRDisplayOutput": "True"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 4
+        },
+        "gate_passed": false,
+        "reads": [],
+        "values": null
+      }
+    },
+    {
+      "id": "version_6_skips_remaining_reads",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "6",
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "0",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "bUseHDRDisplayOutput": "True"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 6
+        },
+        "gate_passed": false,
+        "reads": [],
+        "values": null
+      }
+    },
+    {
+      "id": "desktop_fallback_true_zero_zero_fullscreen0",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "0",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "DisplayID": "",
+          "DisplayIndex": "-1",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": true},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 0},
+          {"key": "DisplayID", "getter": "String", "found": true, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": true, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": true,
+          "FullscreenMode_raw": 0,
+          "FullscreenMode_normalized": 0,
+          "ResolutionSizeX": 0,
+          "ResolutionSizeY": 0,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": true,
+          "effective_resolution": "display_enumeration"
+        }
+      }
+    },
+    {
+      "id": "desktop_fallback_true_zero_zero_fullscreen1",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "1",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": true},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 1},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 0},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": true,
+          "FullscreenMode_raw": 1,
+          "FullscreenMode_normalized": 1,
+          "ResolutionSizeX": 0,
+          "ResolutionSizeY": 0,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": true,
+          "effective_resolution": "display_enumeration"
+        }
+      }
+    },
+    {
+      "id": "windowed_mode_2_suppresses_desktop_fallback",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "2",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": true},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 2},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 0},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": true,
+          "FullscreenMode_raw": 2,
+          "FullscreenMode_normalized": 2,
+          "ResolutionSizeX": 0,
+          "ResolutionSizeY": 0,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": false,
+          "effective_resolution": [0, 0]
+        }
+      }
+    },
+    {
+      "id": "desktop_fallback_requires_zero_x",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "0",
+          "ResolutionSizeX": "800",
+          "ResolutionSizeY": "0",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": true},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 800},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 0},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": true,
+          "FullscreenMode_raw": 0,
+          "FullscreenMode_normalized": 0,
+          "ResolutionSizeX": 800,
+          "ResolutionSizeY": 0,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": false,
+          "effective_resolution": [800, 0]
+        }
+      }
+    },
+    {
+      "id": "desktop_fallback_requires_zero_y",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "0",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "600",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": true},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 600},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": true,
+          "FullscreenMode_raw": 0,
+          "FullscreenMode_normalized": 0,
+          "ResolutionSizeX": 0,
+          "ResolutionSizeY": 600,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": false,
+          "effective_resolution": [0, 600]
+        }
+      }
+    },
+    {
+      "id": "desktop_fallback_requires_buse_desktop_resolution",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "False",
+          "FullscreenMode": "0",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": false},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 0},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": false,
+          "FullscreenMode_raw": 0,
+          "FullscreenMode_normalized": 0,
+          "ResolutionSizeX": 0,
+          "ResolutionSizeY": 0,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": false,
+          "effective_resolution": [0, 0]
+        }
+      }
+    },
+    {
+      "id": "fullscreen_3_normalizes_to_2_and_suppresses_fallback",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "True",
+          "FullscreenMode": "3",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": true},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 3},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 0},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": true,
+          "FullscreenMode_raw": 3,
+          "FullscreenMode_normalized": 2,
+          "ResolutionSizeX": 0,
+          "ResolutionSizeY": 0,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": false,
+          "effective_resolution": [0, 0]
+        }
+      }
+    },
+    {
+      "id": "fullscreen_negative_normalizes_to_2",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "False",
+          "FullscreenMode": "-1",
+          "ResolutionSizeX": "800",
+          "ResolutionSizeY": "600",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": false},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": -1},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 800},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 600},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": false,
+          "FullscreenMode_raw": -1,
+          "FullscreenMode_normalized": 2,
+          "ResolutionSizeX": 800,
+          "ResolutionSizeY": 600,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": false,
+          "effective_resolution": [800, 600]
+        }
+      }
+    },
+    {
+      "id": "fullscreen_missing_defaults_to_1_and_triggers_fallback",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "True",
+          "ResolutionSizeX": "0",
+          "ResolutionSizeY": "0",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": true},
+          {"key": "FullscreenMode", "getter": "Int", "found": false, "value": 1},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": true, "value": 0},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": true, "value": 0},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": true,
+          "FullscreenMode_raw": 1,
+          "FullscreenMode_normalized": 1,
+          "ResolutionSizeX": 0,
+          "ResolutionSizeY": 0,
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": true,
+          "effective_resolution": "display_enumeration"
+        }
+      }
+    },
+    {
+      "id": "missing_resolution_uses_runtime_global_defaults",
+      "engine_config": {},
+      "game_config": {
+        "/Script/Engine.GameUserSettings": {
+          "Version": "5",
+          "bUseDesktopResolution": "False",
+          "FullscreenMode": "1",
+          "bUseHDRDisplayOutput": "False"
+        }
+      },
+      "expected": {
+        "resolved_class_name": "/Script/Engine.GameUserSettings",
+        "section": "/Script/Engine.GameUserSettings",
+        "class_name_lookup": {
+          "section": "/Script/Engine.Engine",
+          "key": "GameUserSettingsClassName",
+          "default": "/Script/Engine.GameUserSettings",
+          "found": false,
+          "value": "/Script/Engine.GameUserSettings"
+        },
+        "version_lookup": {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "Version",
+          "default": 0,
+          "found": true,
+          "value": 5
+        },
+        "gate_passed": true,
+        "reads": [
+          {"key": "bUseDesktopResolution", "getter": "Bool", "found": true, "value": false},
+          {"key": "FullscreenMode", "getter": "Int", "found": true, "value": 1},
+          {"key": "ResolutionSizeX", "getter": "Int", "found": false, "value": "<global 0x14891f288>"},
+          {"key": "ResolutionSizeY", "getter": "Int", "found": false, "value": "<global 0x14891f28c>"},
+          {"key": "DisplayID", "getter": "String", "found": false, "value": ""},
+          {"key": "DisplayIndex", "getter": "Int", "found": false, "value": -1},
+          {"key": "bUseHDRDisplayOutput", "getter": "Bool", "found": true, "value": false}
+        ],
+        "values": {
+          "bUseDesktopResolution": false,
+          "FullscreenMode_raw": 1,
+          "FullscreenMode_normalized": 1,
+          "ResolutionSizeX": "<global 0x14891f288>",
+          "ResolutionSizeY": "<global 0x14891f28c>",
+          "DisplayID": "",
+          "DisplayIndex": -1,
+          "bUseHDRDisplayOutput": false,
+          "desktop_fallback": false,
+          "effective_resolution": ["<global 0x14891f288>", "<global 0x14891f28c>"]
+        }
+      }
+    }
+  ],
+  "path_vectors": [
+    {
+      "id": "default_no_suffix",
+      "base": "<Base>/",
+      "raw_suffix": null,
+      "expected_sanitized_suffix": "",
+      "expected_saved_dir": "<Base>/Saved/",
+      "expected_config_dir": "<Base>/Saved/Config/",
+      "expected_ini_path": "<Base>/Saved/Config/Windows/GameUserSettings.ini"
+    },
+    {
+      "id": "empty_suffix",
+      "base": "<Base>/",
+      "raw_suffix": "",
+      "expected_sanitized_suffix": "",
+      "expected_saved_dir": "<Base>/Saved/",
+      "expected_config_dir": "<Base>/Saved/Config/",
+      "expected_ini_path": "<Base>/Saved/Config/Windows/GameUserSettings.ini"
+    },
+    {
+      "id": "valid_suffix_preserved",
+      "base": "<Base>/",
+      "raw_suffix": "foo_123",
+      "expected_sanitized_suffix": "foo_123",
+      "expected_saved_dir": "<Base>/Saved_foo_123/",
+      "expected_config_dir": "<Base>/Saved_foo_123/Config/",
+      "expected_ini_path": "<Base>/Saved_foo_123/Config/Windows/GameUserSettings.ini"
+    },
+    {
+      "id": "invalid_suffix_chars_removed",
+      "base": "<Base>/",
+      "raw_suffix": "foo/bar!?baz_9",
+      "expected_sanitized_suffix": "foobarbaz_9",
+      "expected_saved_dir": "<Base>/Saved_foobarbaz_9/",
+      "expected_config_dir": "<Base>/Saved_foobarbaz_9/Config/",
+      "expected_ini_path": "<Base>/Saved_foobarbaz_9/Config/Windows/GameUserSettings.ini"
+    },
+    {
+      "id": "hyphen_removed_whitelist_case_kept",
+      "base": "<Base>/",
+      "raw_suffix": "A0_9-z",
+      "expected_sanitized_suffix": "A0_9z",
+      "expected_saved_dir": "<Base>/Saved_A0_9z/",
+      "expected_config_dir": "<Base>/Saved_A0_9z/Config/",
+      "expected_ini_path": "<Base>/Saved_A0_9z/Config/Windows/GameUserSettings.ini"
+    },
+    {
+      "id": "all_invalid_suffix_becomes_empty_and_omitted",
+      "base": "<Base>/",
+      "raw_suffix": "/?!",
+      "expected_sanitized_suffix": "",
+      "expected_saved_dir": "<Base>/Saved/",
+      "expected_config_dir": "<Base>/Saved/Config/",
+      "expected_ini_path": "<Base>/Saved/Config/Windows/GameUserSettings.ini"
+    },
+    {
+      "id": "single_char_suffix_appended",
+      "base": "<Base>/",
+      "raw_suffix": "a",
+      "expected_sanitized_suffix": "a",
+      "expected_saved_dir": "<Base>/Saved_a/",
+      "expected_config_dir": "<Base>/Saved_a/Config/",
+      "expected_ini_path": "<Base>/Saved_a/Config/Windows/GameUserSettings.ini"
+    },
+    {
+      "id": "windows_like_base_no_suffix",
+      "base": "C:/Users/demo/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/",
+      "raw_suffix": null,
+      "expected_sanitized_suffix": "",
+      "expected_saved_dir": "C:/Users/demo/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/",
+      "expected_config_dir": "C:/Users/demo/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/",
+      "expected_ini_path": "C:/Users/demo/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini"
+    }
+  ]
+}

@@ -1,0 +1,2648 @@
+{
+  "schema": "p45_agent34_engine_settings_v1",
+  "agent": "agent-34",
+  "task": "p45",
+  "role": "helper",
+  "scope": "engine-level UGameUserSettings INI/config layer (shipping Windows exe)",
+  "tool": {
+    "script": "tools/rev/p45_agent34_probe.py",
+    "python": "3.12.10",
+    "pefile": "2024.8.26",
+    "capstone": "5.0.7"
+  },
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "sections": [
+      {
+        "name": ".text",
+        "va": "0x140001000",
+        "virtual_size": 110033836,
+        "raw_size": 110033920
+      },
+      {
+        "name": ".rdata",
+        "va": "0x1468f1000",
+        "virtual_size": 30649836,
+        "raw_size": 30649856
+      },
+      {
+        "name": ".data",
+        "va": "0x14862c000",
+        "virtual_size": 5535976,
+        "raw_size": 1881600
+      },
+      {
+        "name": ".pdata",
+        "va": "0x148b74000",
+        "virtual_size": 5503500,
+        "raw_size": 5504000
+      },
+      {
+        "name": ".msvcjmc",
+        "va": "0x1490b4000",
+        "virtual_size": 8,
+        "raw_size": 512
+      },
+      {
+        "name": "_RDATA",
+        "va": "0x1490b5000",
+        "virtual_size": 381968,
+        "raw_size": 382464
+      },
+      {
+        "name": ".rsrc",
+        "va": "0x149113000",
+        "virtual_size": 575212,
+        "raw_size": 575488
+      },
+      {
+        "name": ".reloc",
+        "va": "0x1491a0000",
+        "virtual_size": 2347544,
+        "raw_size": 2348032
+      }
+    ]
+  },
+  "anchors": {
+    "Engine_ini_name": {
+      "va": "0x146956128",
+      "encoding": "ansi",
+      "text": "Engine",
+      "bytes_checked": 7,
+      "prefix_hex": "456e67696e6500"
+    },
+    "GameUserSettings_ini_name": {
+      "va": "0x146956150",
+      "encoding": "ansi",
+      "text": "GameUserSettings",
+      "bytes_checked": 17,
+      "prefix_hex": "47616d655573657253657474696e677300"
+    },
+    "GameUserSettings_wide_section": {
+      "va": "0x146963618",
+      "encoding": "utf16le",
+      "text": "GameUserSettings",
+      "bytes_checked": 34,
+      "prefix_hex": "470061006d00650055007300650072005300650074007400"
+    },
+    "ini_ext": {
+      "va": "0x146955e74",
+      "encoding": "ansi",
+      "text": ".ini",
+      "bytes_checked": 5,
+      "prefix_hex": "2e696e6900"
+    },
+    "Windows_platform_dir": {
+      "va": "0x14693da20",
+      "encoding": "ansi",
+      "text": "Windows",
+      "bytes_checked": 8,
+      "prefix_hex": "57696e646f777300"
+    },
+    "slash_join": {
+      "va": "0x146939da4",
+      "encoding": "utf16le",
+      "text": "/",
+      "bytes_checked": 4,
+      "prefix_hex": "2f000000"
+    },
+    "slash_path": {
+      "va": "0x1469372b4",
+      "encoding": "utf16le",
+      "text": "/",
+      "bytes_checked": 4,
+      "prefix_hex": "2f000000"
+    },
+    "ConfigDir_suffix": {
+      "va": "0x146939df0",
+      "encoding": "utf16le",
+      "text": "Config/",
+      "bytes_checked": 16,
+      "prefix_hex": "43006f006e006600690067002f000000"
+    },
+    "Saved_dir": {
+      "va": "0x146957be8",
+      "encoding": "utf16le",
+      "text": "Saved",
+      "bytes_checked": 12,
+      "prefix_hex": "530061007600650064000000"
+    },
+    "saveddirsuffix_arg": {
+      "va": "0x14695b7c0",
+      "encoding": "utf16le",
+      "text": "-saveddirsuffix=",
+      "bytes_checked": 34,
+      "prefix_hex": "2d0073006100760065006400640069007200730075006600"
+    },
+    "saveddir_sep": {
+      "va": "0x1469285e4",
+      "encoding": "utf16le",
+      "text": "_",
+      "bytes_checked": 4,
+      "prefix_hex": "5f000000"
+    },
+    "saveddir_whitelist": {
+      "va": "0x14695b740",
+      "encoding": "utf16le",
+      "text": "_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+      "bytes_checked": 128,
+      "prefix_hex": "5f0030003100320033003400350036003700380039004100"
+    },
+    "empty_wide": {
+      "va": "0x146922a20",
+      "encoding": "empty_wide",
+      "text": "",
+      "bytes_checked": 2,
+      "prefix_hex": "0000"
+    },
+    "cvar_r_FullScreenMode": {
+      "va": "0x14692e7d8",
+      "encoding": "utf16le",
+      "text": "r.FullScreenMode",
+      "bytes_checked": 34,
+      "prefix_hex": "72002e00460075006c006c00530063007200650065006e00"
+    },
+    "cvar_r_VSync": {
+      "va": "0x146930f38",
+      "encoding": "utf16le",
+      "text": "r.VSync",
+      "bytes_checked": 16,
+      "prefix_hex": "72002e005600530079006e0063000000"
+    },
+    "cvar_r_HDR_EnableHDROutput": {
+      "va": "0x146f11800",
+      "encoding": "utf16le",
+      "text": "r.HDR.EnableHDROutput",
+      "bytes_checked": 44,
+      "prefix_hex": "72002e004800440052002e0045006e00610062006c006500"
+    },
+    "WindowPositions_key": {
+      "va": "0x146ef3018",
+      "encoding": "ansi",
+      "text": "WindowPositions",
+      "bytes_checked": 16,
+      "prefix_hex": "57696e646f77506f736974696f6e7300"
+    },
+    "nullrhi_token": {
+      "va": "0x14693ff58",
+      "encoding": "utf16le",
+      "text": "nullrhi",
+      "bytes_checked": 16,
+      "prefix_hex": "6e0075006c006c007200680069000000"
+    },
+    "engine_section": {
+      "va": "0x146eec058",
+      "encoding": "ansi",
+      "text": "/Script/Engine.Engine",
+      "bytes_checked": 22,
+      "prefix_hex": "2f5363726970742f456e67696e652e456e67696e6500"
+    },
+    "default_class": {
+      "va": "0x146eec070",
+      "encoding": "ansi",
+      "text": "/Script/Engine.GameUserSettings",
+      "bytes_checked": 32,
+      "prefix_hex": "2f5363726970742f456e67696e652e47616d655573657253"
+    },
+    "class_name_key": {
+      "va": "0x146eec090",
+      "encoding": "utf16le",
+      "text": "GameUserSettingsClassName",
+      "bytes_checked": 52,
+      "prefix_hex": "470061006d00650055007300650072005300650074007400"
+    },
+    "version_key": {
+      "va": "0x146957c18",
+      "encoding": "utf16le",
+      "text": "Version",
+      "bytes_checked": 16,
+      "prefix_hex": "560065007200730069006f006e000000"
+    },
+    "bUseDesktopResolution_key": {
+      "va": "0x146f11708",
+      "encoding": "utf16le",
+      "text": "bUseDesktopResolution",
+      "bytes_checked": 44,
+      "prefix_hex": "62005500730065004400650073006b0074006f0070005200"
+    },
+    "FullscreenMode_key": {
+      "va": "0x146f11738",
+      "encoding": "utf16le",
+      "text": "FullscreenMode",
+      "bytes_checked": 30,
+      "prefix_hex": "460075006c006c00730063007200650065006e004d006f00"
+    },
+    "ResolutionSizeX_key": {
+      "va": "0x146f11758",
+      "encoding": "utf16le",
+      "text": "ResolutionSizeX",
+      "bytes_checked": 32,
+      "prefix_hex": "5200650073006f006c007500740069006f006e0053006900"
+    },
+    "ResolutionSizeY_key": {
+      "va": "0x146f11778",
+      "encoding": "utf16le",
+      "text": "ResolutionSizeY",
+      "bytes_checked": 32,
+      "prefix_hex": "5200650073006f006c007500740069006f006e0053006900"
+    },
+    "DisplayID_key": {
+      "va": "0x146f11798",
+      "encoding": "utf16le",
+      "text": "DisplayID",
+      "bytes_checked": 20,
+      "prefix_hex": "44006900730070006c0061007900490044000000"
+    },
+    "DisplayIndex_key": {
+      "va": "0x146f117b0",
+      "encoding": "utf16le",
+      "text": "DisplayIndex",
+      "bytes_checked": 26,
+      "prefix_hex": "44006900730070006c006100790049006e00640065007800"
+    },
+    "bUseHDRDisplayOutput_key": {
+      "va": "0x146f117d0",
+      "encoding": "utf16le",
+      "text": "bUseHDRDisplayOutput",
+      "bytes_checked": 42,
+      "prefix_hex": "620055007300650048004400520044006900730070006c00"
+    },
+    "FindBranch_tag": {
+      "va": "0x146955e80",
+      "encoding": "utf16le",
+      "text": "FindBranch",
+      "bytes_checked": 22,
+      "prefix_hex": "460069006e0064004200720061006e00630068000000"
+    },
+    "GetString_tag": {
+      "va": "0x146955ec8",
+      "encoding": "utf16le",
+      "text": "GetString",
+      "bytes_checked": 20,
+      "prefix_hex": "47006500740053007400720069006e0067000000"
+    },
+    "ini_cmdline_fmt": {
+      "va": "0x1469560f8",
+      "encoding": "utf16le",
+      "text": "%sINI=",
+      "bytes_checked": 14,
+      "prefix_hex": "2500730049004e0049003d000000"
+    },
+    "SystemSettings_ascii": {
+      "va": "0x146f116a0",
+      "encoding": "ansi",
+      "text": "SystemSettings",
+      "bytes_checked": 15,
+      "prefix_hex": "53797374656d53657474696e677300"
+    },
+    "r_Vsync_wide": {
+      "va": "0x146f116b0",
+      "encoding": "utf16le",
+      "text": "r.Vsync",
+      "bytes_checked": 16,
+      "prefix_hex": "72002e005600730079006e0063000000"
+    }
+  },
+  "globals": {
+    "GConfig": {
+      "va": "0x148838da8",
+      "on_disk_head_hex": "0065130140651301387e170840651301"
+    },
+    "GameEngine": {
+      "va": "0x148808418",
+      "on_disk_head_hex": "90b0fd00d0b0fd00387e1708d0b0fd00"
+    },
+    "EngineConfigName_FString": {
+      "va": "0x148842f10",
+      "on_disk_head_hex": "320e1c0114f21708320e1c01570e1c01"
+    },
+    "GameUserSettingsConfigName_FString": {
+      "va": "0x148842fd0",
+      "on_disk_head_hex": "67291c015459170870291c018a291c01"
+    },
+    "DefaultResolutionPair": {
+      "va": "0x14891f288",
+      "on_disk_head_hex": "a0872808d09b2f02109c2f02c47f1c08"
+    },
+    "ValidateFallbackResolutionX": {
+      "va": "0x1486d0138",
+      "on_disk_head_hex": "000000000000000002000000ffffffff"
+    },
+    "ValidateFallbackResolutionY": {
+      "va": "0x1486d013c",
+      "on_disk_head_hex": "0000000002000000ffffffff00000000"
+    },
+    "ConfigDirCache_FString": {
+      "va": "0x14880bc68",
+      "on_disk_head_hex": "6048ff00d06a17086048ff00cb48ff00"
+    },
+    "HDRCvarCachePtr": {
+      "va": "0x148970840",
+      "on_disk_head_hex": "9c372d08e0237c020f247c02305a1708"
+    }
+  },
+  "vtable": {
+    "parent": {
+      "va": "0x146f10d60",
+      "slots": {
+        "0x2a0": {
+          "name": "ApplySettings",
+          "va": "0x142875ca0",
+          "expected": "0x142875ca0",
+          "first_bytes_hex": "48895c2410574881"
+        },
+        "0x2a8": {
+          "name": "ApplyNonResolutionSettings",
+          "va": "0x1428751a0",
+          "expected": "0x1428751a0",
+          "first_bytes_hex": "488bc441564881ec"
+        },
+        "0x2b0": {
+          "name": "IsDynamicResolutionEnabled",
+          "va": "0x14288dbe0",
+          "expected": "0x14288dbe0",
+          "first_bytes_hex": "0fb64129c3cccccc"
+        },
+        "0x2b8": {
+          "name": "ConfirmVideoMode",
+          "va": "0x1428791f0",
+          "expected": "0x1428791f0",
+          "first_bytes_hex": "40534883ec208b81"
+        },
+        "0x2c0": {
+          "name": "SetOverallScalabilityLevel",
+          "va": "0x14289ba50",
+          "expected": "0x14289ba50",
+          "first_bytes_hex": "4883c130e9874a4f"
+        },
+        "0x2c8": {
+          "name": "GetOverallScalabilityLevel",
+          "va": "0x142884220",
+          "expected": "0x142884220",
+          "first_bytes_hex": "4883c130e967cc4f"
+        },
+        "0x2d0": {
+          "name": "IsDirty",
+          "va": "0x14288daf0",
+          "expected": "0x14288daf0",
+          "first_bytes_hex": "40534883ec20488b"
+        },
+        "0x2d8": {
+          "name": "ValidateSettings",
+          "va": "0x1428a1f90",
+          "expected": "0x1428a1f90",
+          "first_bytes_hex": "40534883ec30488b"
+        },
+        "0x2e0": {
+          "name": "LoadSettings",
+          "va": "0x142890ae0",
+          "expected": "0x142890ae0",
+          "first_bytes_hex": "48895c2410488974"
+        },
+        "0x2e8": {
+          "name": "SaveSettings",
+          "va": "0x14289afd0",
+          "expected": "0x14289afd0",
+          "first_bytes_hex": "48895c2410488974"
+        },
+        "0x2f0": {
+          "name": "ResetToCurrentSettings",
+          "va": "0x14289a1d0",
+          "expected": "0x14289a1d0",
+          "first_bytes_hex": "48895c2408488974"
+        },
+        "0x318": {
+          "name": "SetToDefaults",
+          "va": "0x14289c640",
+          "expected": "0x14289c640",
+          "first_bytes_hex": "48895c240848896c"
+        },
+        "0x320": {
+          "name": "slot_0x320",
+          "va": "0x142883190",
+          "expected": "0x142883190",
+          "first_bytes_hex": "48895c2410574883"
+        },
+        "0x330": {
+          "name": "RunHardwareBenchmark",
+          "va": "0x14289acc0",
+          "expected": "0x14289acc0",
+          "first_bytes_hex": "40534881ec900000"
+        },
+        "0x338": {
+          "name": "ApplyHardwareBenchmarkResults",
+          "va": "0x142875160",
+          "expected": "0x142875160",
+          "first_bytes_hex": "40534883ec20488b"
+        },
+        "0x340": {
+          "name": "SupportsHDRDisplayOutput",
+          "va": "0x14113cb30",
+          "expected": "0x14113cb30",
+          "first_bytes_hex": "b001c3cccccccccc"
+        },
+        "0x348": {
+          "name": "slot_0x348_version_is_5",
+          "va": "0x14288e8a0",
+          "expected": "0x14288e8a0",
+          "first_bytes_hex": "83b9ec000000050f"
+        },
+        "0x350": {
+          "name": "slot_0x350_set_version_5",
+          "va": "0x1428a1d50",
+          "expected": "0x1428a1d50",
+          "first_bytes_hex": "c781ec0000000500"
+        }
+      }
+    },
+    "bcs": {
+      "va": "0x147906290",
+      "derived_from_slot_pointers": [
+        "0x147906290"
+      ],
+      "slot_pointer_scan": {
+        "0x144db8e50": [
+          "0x147906568"
+        ],
+        "0x144d19b70": [
+          "0x147906578"
+        ]
+      },
+      "slots": {
+        "0x2d8": {
+          "va": "0x144db8e50",
+          "expected": "0x144db8e50"
+        },
+        "0x2e0": {
+          "va": "0x142890ae0",
+          "expected": "0x142890ae0"
+        },
+        "0x2e8": {
+          "va": "0x144d19b70",
+          "expected": "0x144d19b70"
+        },
+        "0x318": {
+          "va": "0x14289c640",
+          "expected": "0x14289c640"
+        },
+        "0x348": {
+          "va": "0x14288e8a0",
+          "expected": "0x14288e8a0"
+        },
+        "0x350": {
+          "va": "0x1428a1d50",
+          "expected": "0x1428a1d50"
+        }
+      },
+      "wrappers": {
+        "validate_wrapper_0x144db8e50": {
+          "va": "0x144db8e50",
+          "end_va": "0x144db9250",
+          "instruction_count": 240,
+          "direct_calls": [
+            "0x141161b40",
+            "0x1411c4430",
+            "0x14136ccc0",
+            "0x1413ee610",
+            "0x142883420",
+            "0x14289b540",
+            "0x14289b550",
+            "0x14289c970",
+            "0x1428a1f90",
+            "0x142d800f0",
+            "0x142d90c00",
+            "0x144cec630",
+            "0x144db3ce0",
+            "0x144db7b40",
+            "0x144db8c90"
+          ],
+          "direct_call_sequence": [
+            "0x1428a1f90",
+            "0x141161b40",
+            "0x1411c4430",
+            "0x144cec630",
+            "0x1413ee610",
+            "0x144db3ce0",
+            "0x1411c4430",
+            "0x144cec630",
+            "0x1413ee610",
+            "0x14289b550",
+            "0x14289c970",
+            "0x14289b540",
+            "0x144db8c90",
+            "0x142d90c00",
+            "0x142883420",
+            "0x14136ccc0",
+            "0x14289c970",
+            "0x144cec630",
+            "0x1413ee610",
+            "0x144db7b40",
+            "0x142d800f0",
+            "0x1411c4430",
+            "0x1411c4430"
+          ],
+          "tail_jmps": [
+            "0x144db8f70",
+            "0x144db8ff6",
+            "0x144db90d3",
+            "0x144db90d3",
+            "0x144db929a"
+          ],
+          "indirect_slots": [
+            "0x10"
+          ],
+          "indirect_sequence": [
+            {
+              "at": "0x144db8f07",
+              "mnemonic": "call",
+              "slot": "0x10"
+            }
+          ],
+          "anchor_refs": [],
+          "global_refs": [],
+          "import_refs": [
+            {
+              "at": "0x144db8f35",
+              "mnemonic": "call",
+              "iat": "0x1468f21c8",
+              "name": "GetKeyboardLayout"
+            },
+            {
+              "at": "0x144db8f76",
+              "mnemonic": "call",
+              "iat": "0x1468f22a0",
+              "name": "MapVirtualKeyExW"
+            },
+            {
+              "at": "0x144db8f88",
+              "mnemonic": "call",
+              "iat": "0x1468f22a0",
+              "name": "MapVirtualKeyExW"
+            }
+          ],
+          "rip_refs": [
+            "0x144db6900",
+            "0x144db7220",
+            "0x1468f21c8",
+            "0x1468f22a0",
+            "0x1469262c8",
+            "0x146926520",
+            "0x14693de04",
+            "0x14694ed94",
+            "0x146952f20",
+            "0x14793a988",
+            "0x1487eee00",
+            "0x148af9cc0",
+            "0x148af9cd0",
+            "0x148af9ce0"
+          ]
+        },
+        "save_wrapper_0x144d19b70": {
+          "va": "0x144d19b70",
+          "end_va": "0x144d19b8f",
+          "instruction_count": 8,
+          "direct_calls": [
+            "0x14289afd0"
+          ],
+          "direct_call_sequence": [
+            "0x14289afd0"
+          ],
+          "tail_jmps": [
+            "0x14118e5b0"
+          ],
+          "indirect_slots": [],
+          "indirect_sequence": [],
+          "anchor_refs": [],
+          "global_refs": [],
+          "import_refs": [],
+          "rip_refs": []
+        }
+      }
+    }
+  },
+  "reflection_thunks": {
+    "table_va": "0x146f110c0",
+    "entry_size": 16,
+    "entry_count": 92,
+    "core": {
+      "ApplySettings": {
+        "table_index": 3,
+        "thunk": "0x1428a38a0",
+        "vtable_slot": "0x2a0",
+        "thunk_slot_ref": {
+          "at": "0x1428a3915",
+          "mnemonic": "call",
+          "slot": "0x2a0"
+        },
+        "thunk_instruction_count": 36
+      },
+      "ApplyNonResolutionSettings": {
+        "table_index": 1,
+        "thunk": "0x14241c3d0",
+        "vtable_slot": "0x2a8",
+        "thunk_slot_ref": {
+          "at": "0x14241c3e8",
+          "mnemonic": "jmp",
+          "slot": "0x2a8"
+        },
+        "thunk_instruction_count": 8
+      },
+      "IsDynamicResolutionEnabled": {
+        "table_index": 47,
+        "thunk": "0x1428ac6f0",
+        "vtable_slot": "0x2b0",
+        "thunk_slot_ref": {
+          "at": "0x1428ac711",
+          "mnemonic": "call",
+          "slot": "0x2b0"
+        },
+        "thunk_instruction_count": 15
+      },
+      "ConfirmVideoMode": {
+        "table_index": 4,
+        "thunk": "0x142640390",
+        "vtable_slot": "0x2b8",
+        "thunk_slot_ref": {
+          "at": "0x1426403a8",
+          "mnemonic": "jmp",
+          "slot": "0x2b8"
+        },
+        "thunk_instruction_count": 8
+      },
+      "SetOverallScalabilityLevel": {
+        "table_index": 77,
+        "thunk": "0x1428b20e0",
+        "vtable_slot": "0x2c0",
+        "thunk_slot_ref": {
+          "at": "0x1428b2151",
+          "mnemonic": "call",
+          "slot": "0x2c0"
+        },
+        "thunk_instruction_count": 35
+      },
+      "GetOverallScalabilityLevel": {
+        "table_index": 31,
+        "thunk": "0x1428aa460",
+        "vtable_slot": "0x2c8",
+        "thunk_slot_ref": {
+          "at": "0x1428aa481",
+          "mnemonic": "call",
+          "slot": "0x2c8"
+        },
+        "thunk_instruction_count": 15
+      },
+      "IsDirty": {
+        "table_index": 45,
+        "thunk": "0x1425d7ab0",
+        "vtable_slot": "0x2d0",
+        "thunk_slot_ref": {
+          "at": "0x1425d7ad1",
+          "mnemonic": "call",
+          "slot": "0x2d0"
+        },
+        "thunk_instruction_count": 15
+      },
+      "ValidateSettings": {
+        "table_index": 91,
+        "thunk": "0x14263d370",
+        "vtable_slot": "0x2d8",
+        "thunk_slot_ref": {
+          "at": "0x14263d388",
+          "mnemonic": "jmp",
+          "slot": "0x2d8"
+        },
+        "thunk_instruction_count": 8
+      },
+      "LoadSettings": {
+        "table_index": 56,
+        "thunk": "0x1425d71c0",
+        "vtable_slot": "0x2e0",
+        "thunk_slot_ref": {
+          "at": "0x1425d7235",
+          "mnemonic": "call",
+          "slot": "0x2e0"
+        },
+        "thunk_instruction_count": 36
+      },
+      "SaveSettings": {
+        "table_index": 60,
+        "thunk": "0x1425d7250",
+        "vtable_slot": "0x2e8",
+        "thunk_slot_ref": {
+          "at": "0x1425d7268",
+          "mnemonic": "jmp",
+          "slot": "0x2e8"
+        },
+        "thunk_instruction_count": 8
+      },
+      "ResetToCurrentSettings": {
+        "table_index": 57,
+        "thunk": "0x1423a9500",
+        "vtable_slot": "0x2f0",
+        "thunk_slot_ref": {
+          "at": "0x1423a9518",
+          "mnemonic": "jmp",
+          "slot": "0x2f0"
+        },
+        "thunk_instruction_count": 8
+      },
+      "SetToDefaults": {
+        "table_index": 86,
+        "thunk": "0x1425de050",
+        "vtable_slot": "0x318",
+        "thunk_slot_ref": {
+          "at": "0x1425de068",
+          "mnemonic": "jmp",
+          "slot": "0x318"
+        },
+        "thunk_instruction_count": 8
+      },
+      "RunHardwareBenchmark": {
+        "table_index": 59,
+        "thunk": "0x1428b0490",
+        "vtable_slot": "0x330",
+        "thunk_slot_ref": {
+          "at": "0x1428b0582",
+          "mnemonic": "call",
+          "slot": "0x330"
+        },
+        "thunk_instruction_count": 183
+      },
+      "ApplyHardwareBenchmarkResults": {
+        "table_index": 0,
+        "thunk": "0x1428a2c80",
+        "vtable_slot": "0x338",
+        "thunk_slot_ref": {
+          "at": "0x1428a2c98",
+          "mnemonic": "jmp",
+          "slot": "0x338"
+        },
+        "thunk_instruction_count": 8
+      },
+      "SupportsHDRDisplayOutput": {
+        "table_index": 90,
+        "thunk": "0x1428b7070",
+        "vtable_slot": "0x340",
+        "thunk_slot_ref": {
+          "at": "0x1428b7091",
+          "mnemonic": "call",
+          "slot": "0x340"
+        },
+        "thunk_instruction_count": 15
+      }
+    },
+    "all_entries": [
+      {
+        "index": 0,
+        "name": "ApplyHardwareBenchmarkResults",
+        "name_ptr": "0x146ef4d38",
+        "thunk": "0x1428a2c80"
+      },
+      {
+        "index": 1,
+        "name": "ApplyNonResolutionSettings",
+        "name_ptr": "0x146ef4fb0",
+        "thunk": "0x14241c3d0"
+      },
+      {
+        "index": 2,
+        "name": "ApplyResolutionSettings",
+        "name_ptr": "0x146ef5148",
+        "thunk": "0x1428a3810"
+      },
+      {
+        "index": 3,
+        "name": "ApplySettings",
+        "name_ptr": "0x146ef56a0",
+        "thunk": "0x1428a38a0"
+      },
+      {
+        "index": 4,
+        "name": "ConfirmVideoMode",
+        "name_ptr": "0x146ef56d0",
+        "thunk": "0x142640390"
+      },
+      {
+        "index": 5,
+        "name": "EnableHDRDisplayOutput",
+        "name_ptr": "0x146ef5988",
+        "thunk": "0x1428a72f0"
+      },
+      {
+        "index": 6,
+        "name": "GetAntiAliasingQuality",
+        "name_ptr": "0x146ef5d80",
+        "thunk": "0x1428a8c40"
+      },
+      {
+        "index": 7,
+        "name": "GetAudioQualityLevel",
+        "name_ptr": "0x146ef5ea0",
+        "thunk": "0x142717ba0"
+      },
+      {
+        "index": 8,
+        "name": "GetClosestMonitorIndex",
+        "name_ptr": "0x146ef6290",
+        "thunk": "0x1428a9090"
+      },
+      {
+        "index": 9,
+        "name": "GetCurrentHDRDisplayNits",
+        "name_ptr": "0x146ef63d0",
+        "thunk": "0x1428a90d0"
+      },
+      {
+        "index": 10,
+        "name": "GetDefaultResolution",
+        "name_ptr": "0x146ef68c0",
+        "thunk": "0x1428a9440"
+      },
+      {
+        "index": 11,
+        "name": "GetDefaultResolutionScale",
+        "name_ptr": "0x146ef6a40",
+        "thunk": "0x1428a9460"
+      },
+      {
+        "index": 12,
+        "name": "GetDefaultWindowMode",
+        "name_ptr": "0x146ef6f28",
+        "thunk": "0x1428a94a0"
+      },
+      {
+        "index": 13,
+        "name": "GetDefaultWindowPosition",
+        "name_ptr": "0x146ef7018",
+        "thunk": "0x1428a94c0"
+      },
+      {
+        "index": 14,
+        "name": "GetDesktopResolution",
+        "name_ptr": "0x146ef74e8",
+        "thunk": "0x1428a94f0"
+      },
+      {
+        "index": 15,
+        "name": "GetDisplayID",
+        "name_ptr": "0x146ef75f8",
+        "thunk": "0x1428a9530"
+      },
+      {
+        "index": 16,
+        "name": "GetDisplayIndex",
+        "name_ptr": "0x146ef77d0",
+        "thunk": "0x1428a9610"
+      },
+      {
+        "index": 17,
+        "name": "GetFoliageQuality",
+        "name_ptr": "0x146ef7a50",
+        "thunk": "0x1428a96f0"
+      },
+      {
+        "index": 18,
+        "name": "GetFramePace",
+        "name_ptr": "0x146ef7c58",
+        "thunk": "0x1428a9710"
+      },
+      {
+        "index": 19,
+        "name": "GetFrameRateLimit",
+        "name_ptr": "0x146ef80a0",
+        "thunk": "0x1424a8e50"
+      },
+      {
+        "index": 20,
+        "name": "GetFullscreenMode",
+        "name_ptr": "0x146ef8218",
+        "thunk": "0x1428a9740"
+      },
+      {
+        "index": 21,
+        "name": "GetGameUserSettings",
+        "name_ptr": "0x146ef8530",
+        "thunk": "0x1428a9990"
+      },
+      {
+        "index": 22,
+        "name": "GetGlobalIlluminationQuality",
+        "name_ptr": "0x146ef8cc8",
+        "thunk": "0x1428a99d0"
+      },
+      {
+        "index": 23,
+        "name": "GetHDRPaperWhiteNits",
+        "name_ptr": "0x146ef8e58",
+        "thunk": "0x1428a9ab0"
+      },
+      {
+        "index": 24,
+        "name": "GetHDRUILuminanceNits",
+        "name_ptr": "0x146ef93c8",
+        "thunk": "0x1424aa3c0"
+      },
+      {
+        "index": 25,
+        "name": "GetLandscapeQuality",
+        "name_ptr": "0x146ef9838",
+        "thunk": "0x1428a9e10"
+      },
+      {
+        "index": 26,
+        "name": "GetLastConfirmedDisplayID",
+        "name_ptr": "0x146ef9fa0",
+        "thunk": "0x1428a9e30"
+      },
+      {
+        "index": 27,
+        "name": "GetLastConfirmedDisplayIndex",
+        "name_ptr": "0x146efa150",
+        "thunk": "0x1428a9f10"
+      },
+      {
+        "index": 28,
+        "name": "GetLastConfirmedFullscreenMode",
+        "name_ptr": "0x146efa500",
+        "thunk": "0x1428a9f30"
+      },
+      {
+        "index": 29,
+        "name": "GetLastConfirmedScreenResolution",
+        "name_ptr": "0x146efa880",
+        "thunk": "0x1428a9f70"
+      },
+      {
+        "index": 30,
+        "name": "GetMaximumHDRDisplayNits",
+        "name_ptr": "0x146efabd0",
+        "thunk": "0x1428aa0e0"
+      },
+      {
+        "index": 31,
+        "name": "GetOverallScalabilityLevel",
+        "name_ptr": "0x146efaf98",
+        "thunk": "0x1428aa460"
+      },
+      {
+        "index": 32,
+        "name": "GetPostProcessingQuality",
+        "name_ptr": "0x146efb8f0",
+        "thunk": "0x1423a3d50"
+      },
+      {
+        "index": 33,
+        "name": "GetPreferredFullscreenMode",
+        "name_ptr": "0x146efc550",
+        "thunk": "0x1428aaf20"
+      },
+      {
+        "index": 34,
+        "name": "GetRecommendedResolutionScale",
+        "name_ptr": "0x146efcc48",
+        "thunk": "0x1428ab000"
+      },
+      {
+        "index": 35,
+        "name": "GetReflectionQuality",
+        "name_ptr": "0x146efd028",
+        "thunk": "0x14263cdc0"
+      },
+      {
+        "index": 36,
+        "name": "GetResolutionScaleInformationEx",
+        "name_ptr": "0x146efdfb8",
+        "thunk": "0x1428ab040"
+      },
+      {
+        "index": 37,
+        "name": "GetResolutionScaleNormalized",
+        "name_ptr": "0x146efe4f8",
+        "thunk": "0x1428ab200"
+      },
+      {
+        "index": 38,
+        "name": "GetScreenResolution",
+        "name_ptr": "0x146efe818",
+        "thunk": "0x1428ab230"
+      },
+      {
+        "index": 39,
+        "name": "GetShadingQuality",
+        "name_ptr": "0x146efeba0",
+        "thunk": "0x1428ab2b0"
+      },
+      {
+        "index": 40,
+        "name": "GetShadowQuality",
+        "name_ptr": "0x146efeea0",
+        "thunk": "0x1428ab2d0"
+      },
+      {
+        "index": 41,
+        "name": "GetSyncInterval",
+        "name_ptr": "0x146eff5d8",
+        "thunk": "0x1428ab600"
+      },
+      {
+        "index": 42,
+        "name": "GetTextureQuality",
+        "name_ptr": "0x146effb38",
+        "thunk": "0x1428ab6c0"
+      },
+      {
+        "index": 43,
+        "name": "GetViewDistanceQuality",
+        "name_ptr": "0x146f004c0",
+        "thunk": "0x142414fd0"
+      },
+      {
+        "index": 44,
+        "name": "GetVisualEffectQuality",
+        "name_ptr": "0x146f006c8",
+        "thunk": "0x1428abcd0"
+      },
+      {
+        "index": 45,
+        "name": "IsDirty",
+        "name_ptr": "0x146f00c50",
+        "thunk": "0x1425d7ab0"
+      },
+      {
+        "index": 46,
+        "name": "IsDynamicResolutionDirty",
+        "name_ptr": "0x146f01430",
+        "thunk": "0x1428ac6a0"
+      },
+      {
+        "index": 47,
+        "name": "IsDynamicResolutionEnabled",
+        "name_ptr": "0x146f01fc0",
+        "thunk": "0x1428ac6f0"
+      },
+      {
+        "index": 48,
+        "name": "IsFullscreenModeDirty",
+        "name_ptr": "0x146f029c0",
+        "thunk": "0x1428ac720"
+      },
+      {
+        "index": 49,
+        "name": "IsGlobalIlluminationAllowed",
+        "name_ptr": "0x146f02bc8",
+        "thunk": "0x1428ac810"
+      },
+      {
+        "index": 50,
+        "name": "IsHDRCalibrationUsed",
+        "name_ptr": "0x146f03098",
+        "thunk": "0x1428ac980"
+      },
+      {
+        "index": 51,
+        "name": "IsHDREnabled",
+        "name_ptr": "0x146f03290",
+        "thunk": "0x1428ac9a0"
+      },
+      {
+        "index": 52,
+        "name": "IsHDRUILuminanceSeparate",
+        "name_ptr": "0x146f036d8",
+        "thunk": "0x1428ac9c0"
+      },
+      {
+        "index": 53,
+        "name": "IsScreenResolutionDirty",
+        "name_ptr": "0x146f03b10",
+        "thunk": "0x1428aca10"
+      },
+      {
+        "index": 54,
+        "name": "IsVSyncDirty",
+        "name_ptr": "0x146f03db8",
+        "thunk": "0x1428acb30"
+      },
+      {
+        "index": 55,
+        "name": "IsVSyncEnabled",
+        "name_ptr": "0x146f04e10",
+        "thunk": "0x1428acb60"
+      },
+      {
+        "index": 56,
+        "name": "LoadSettings",
+        "name_ptr": "0x146f05018",
+        "thunk": "0x1425d71c0"
+      },
+      {
+        "index": 57,
+        "name": "ResetToCurrentSettings",
+        "name_ptr": "0x146f05128",
+        "thunk": "0x1423a9500"
+      },
+      {
+        "index": 58,
+        "name": "RevertVideoMode",
+        "name_ptr": "0x146f051d8",
+        "thunk": "0x1428b0400"
+      },
+      {
+        "index": 59,
+        "name": "RunHardwareBenchmark",
+        "name_ptr": "0x146f05588",
+        "thunk": "0x1428b0490"
+      },
+      {
+        "index": 60,
+        "name": "SaveSettings",
+        "name_ptr": "0x146f05a70",
+        "thunk": "0x1425d7250"
+      },
+      {
+        "index": 61,
+        "name": "SetAntiAliasingQuality",
+        "name_ptr": "0x146f05b88",
+        "thunk": "0x1428b0a80"
+      },
+      {
+        "index": 62,
+        "name": "SetAudioQualityLevel",
+        "name_ptr": "0x146f05d48",
+        "thunk": "0x1428b0b10"
+      },
+      {
+        "index": 63,
+        "name": "SetBenchmarkFallbackValues",
+        "name_ptr": "0x146f05dc0",
+        "thunk": "0x1428b0cd0"
+      },
+      {
+        "index": 64,
+        "name": "SetDisplayProperties",
+        "name_ptr": "0x146f062e0",
+        "thunk": "0x1428b0d80"
+      },
+      {
+        "index": 65,
+        "name": "SetDynamicResolutionEnabled",
+        "name_ptr": "0x146f06810",
+        "thunk": "0x1428b0ef0"
+      },
+      {
+        "index": 66,
+        "name": "SetFoliageQuality",
+        "name_ptr": "0x146f06b70",
+        "thunk": "0x1428b1080"
+      },
+      {
+        "index": 67,
+        "name": "SetFrameRateLimit",
+        "name_ptr": "0x146f070c0",
+        "thunk": "0x1428b1210"
+      },
+      {
+        "index": 68,
+        "name": "SetFullscreenMode",
+        "name_ptr": "0x146f07228",
+        "thunk": "0x1428b1290"
+      },
+      {
+        "index": 69,
+        "name": "SetGlobalIlluminationQuality",
+        "name_ptr": "0x146f074a8",
+        "thunk": "0x1428b14c0"
+      },
+      {
+        "index": 70,
+        "name": "SetHDRCalibrationUsed",
+        "name_ptr": "0x146f07848",
+        "thunk": "0x1428b1bd0"
+      },
+      {
+        "index": 71,
+        "name": "SetHDREnabled",
+        "name_ptr": "0x146f078e0",
+        "thunk": "0x1428b1c60"
+      },
+      {
+        "index": 72,
+        "name": "SetHDRPaperWhiteNits",
+        "name_ptr": "0x146f07950",
+        "thunk": "0x1428b1d00"
+      },
+      {
+        "index": 73,
+        "name": "SetHDRUILuminanceNits",
+        "name_ptr": "0x146f07d68",
+        "thunk": "0x1428b1d80"
+      },
+      {
+        "index": 74,
+        "name": "SetHDRUILuminanceSeparate",
+        "name_ptr": "0x146f07f00",
+        "thunk": "0x1428b1e00"
+      },
+      {
+        "index": 75,
+        "name": "SetLandscapeQuality",
+        "name_ptr": "0x146f08110",
+        "thunk": "0x1428b1e90"
+      },
+      {
+        "index": 76,
+        "name": "SetMaximumHDRDisplayNits",
+        "name_ptr": "0x146f081e8",
+        "thunk": "0x1428b2050"
+      },
+      {
+        "index": 77,
+        "name": "SetOverallScalabilityLevel",
+        "name_ptr": "0x146f08470",
+        "thunk": "0x1428b20e0"
+      },
+      {
+        "index": 78,
+        "name": "SetPostProcessingQuality",
+        "name_ptr": "0x146f08648",
+        "thunk": "0x1428b2340"
+      },
+      {
+        "index": 79,
+        "name": "SetReflectionQuality",
+        "name_ptr": "0x146f08758",
+        "thunk": "0x1428b23d0"
+      },
+      {
+        "index": 80,
+        "name": "SetResolutionScaleNormalized",
+        "name_ptr": "0x146f08b60",
+        "thunk": "0x1428b2460"
+      },
+      {
+        "index": 81,
+        "name": "SetResolutionScaleValueEx",
+        "name_ptr": "0x146f08cd8",
+        "thunk": "0x1428b24f0"
+      },
+      {
+        "index": 82,
+        "name": "SetScreenResolution",
+        "name_ptr": "0x146ef0110",
+        "thunk": "0x1428b2570"
+      },
+      {
+        "index": 83,
+        "name": "SetShadingQuality",
+        "name_ptr": "0x146ef0268",
+        "thunk": "0x1428b25f0"
+      },
+      {
+        "index": 84,
+        "name": "SetShadowQuality",
+        "name_ptr": "0x146ef0580",
+        "thunk": "0x1428b2680"
+      },
+      {
+        "index": 85,
+        "name": "SetTextureQuality",
+        "name_ptr": "0x146ef06f8",
+        "thunk": "0x1428b2c50"
+      },
+      {
+        "index": 86,
+        "name": "SetToDefaults",
+        "name_ptr": "0x146ef0898",
+        "thunk": "0x1425de050"
+      },
+      {
+        "index": 87,
+        "name": "SetViewDistanceQuality",
+        "name_ptr": "0x146ef09c8",
+        "thunk": "0x1428b2d70"
+      },
+      {
+        "index": 88,
+        "name": "SetVisualEffectQuality",
+        "name_ptr": "0x146ef0c40",
+        "thunk": "0x1428b2ef0"
+      },
+      {
+        "index": 89,
+        "name": "SetVSyncEnabled",
+        "name_ptr": "0x146ef1030",
+        "thunk": "0x1428b2ce0"
+      },
+      {
+        "index": 90,
+        "name": "SupportsHDRDisplayOutput",
+        "name_ptr": "0x146ef1218",
+        "thunk": "0x1428b7070"
+      },
+      {
+        "index": 91,
+        "name": "ValidateSettings",
+        "name_ptr": "0x146ef1298",
+        "thunk": "0x14263d370"
+      }
+    ]
+  },
+  "functions": {
+    "LoadSettings": {
+      "va": "0x142890ae0",
+      "end_va": "0x142890eba",
+      "instruction_count": 237,
+      "direct_calls": [
+        "0x14113f800",
+        "0x14115eb50",
+        "0x14115ec10",
+        "0x141163f00",
+        "0x141163fa0",
+        "0x1411a80a0",
+        "0x1411c4430",
+        "0x1412c9030",
+        "0x141457c90",
+        "0x14145e770",
+        "0x141f7d680",
+        "0x1428695e0",
+        "0x142872c90",
+        "0x14288fbd0",
+        "0x142962a00",
+        "0x1429f1da0",
+        "0x142d800f0",
+        "0x142faeda0",
+        "0x14304a500",
+        "0x144d37810"
+      ],
+      "direct_call_sequence": [
+        "0x14115eb50",
+        "0x14115eb50",
+        "0x14115eb50",
+        "0x1412c9030",
+        "0x141163f00",
+        "0x141163f00",
+        "0x141163fa0",
+        "0x141163f00",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x14115ec10",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x14288fbd0",
+        "0x141457c90",
+        "0x142d800f0",
+        "0x142872c90",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411a80a0",
+        "0x141f7d680",
+        "0x14113f800",
+        "0x14145e770",
+        "0x14304a500",
+        "0x142faeda0",
+        "0x1428695e0",
+        "0x144d37810",
+        "0x1429f1da0",
+        "0x142962a00"
+      ],
+      "tail_jmps": [
+        "0x142890c5a"
+      ],
+      "indirect_slots": [
+        "0x30",
+        "0x48",
+        "0xe0",
+        "0x2b8"
+      ],
+      "indirect_sequence": [
+        {
+          "at": "0x142890b32",
+          "mnemonic": "call",
+          "slot": "0x30"
+        },
+        {
+          "at": "0x142890c5d",
+          "mnemonic": "call",
+          "slot": "0x48"
+        },
+        {
+          "at": "0x142890cfb",
+          "mnemonic": "call",
+          "slot": "0x2b8"
+        },
+        {
+          "at": "0x142890d2c",
+          "mnemonic": "call",
+          "slot": "0xe0"
+        }
+      ],
+      "anchor_refs": [
+        "Windows_platform_dir",
+        "cvar_r_FullScreenMode",
+        "empty_wide",
+        "ini_ext",
+        "slash_join"
+      ],
+      "global_refs": [
+        "GConfig",
+        "GameEngine",
+        "GameUserSettingsConfigName_FString"
+      ],
+      "import_refs": [],
+      "rip_refs": [
+        "0x146922a20",
+        "0x14692e7d8",
+        "0x146939da4",
+        "0x14693da20",
+        "0x146955e74",
+        "0x148808418",
+        "0x148838da8",
+        "0x148842fd0",
+        "0x148842fd8",
+        "0x1489a1348"
+      ]
+    },
+    "SaveSettings": {
+      "va": "0x14289afd0",
+      "end_va": "0x14289b208",
+      "instruction_count": 134,
+      "direct_calls": [
+        "0x14115eb50",
+        "0x14115ec10",
+        "0x141163f00",
+        "0x141163fa0",
+        "0x1411c4430",
+        "0x1412c9030",
+        "0x141303e40",
+        "0x14145a6c0",
+        "0x14145e770",
+        "0x141474750",
+        "0x14288fbd0",
+        "0x142d8e980"
+      ],
+      "direct_call_sequence": [
+        "0x142d8e980",
+        "0x141303e40",
+        "0x141474750",
+        "0x14288fbd0",
+        "0x14145a6c0",
+        "0x14145e770",
+        "0x14115eb50",
+        "0x14115eb50",
+        "0x14115eb50",
+        "0x1412c9030",
+        "0x141163f00",
+        "0x141163f00",
+        "0x141163fa0",
+        "0x141163f00",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x14115ec10",
+        "0x1411c4430",
+        "0x1411c4430"
+      ],
+      "tail_jmps": [
+        "0x14289b1cd"
+      ],
+      "indirect_slots": [
+        "0x30",
+        "0x48"
+      ],
+      "indirect_sequence": [
+        {
+          "at": "0x14289b0b5",
+          "mnemonic": "call",
+          "slot": "0x30"
+        },
+        {
+          "at": "0x14289b1d0",
+          "mnemonic": "call",
+          "slot": "0x48"
+        }
+      ],
+      "anchor_refs": [
+        "WindowPositions_key",
+        "Windows_platform_dir",
+        "empty_wide",
+        "ini_ext",
+        "slash_join"
+      ],
+      "global_refs": [
+        "GConfig",
+        "GameUserSettingsConfigName_FString"
+      ],
+      "import_refs": [],
+      "rip_refs": [
+        "0x146922a20",
+        "0x146939da4",
+        "0x14693da20",
+        "0x146955e74",
+        "0x146ef3018",
+        "0x148838da8",
+        "0x148842fd0",
+        "0x148842fd8"
+      ]
+    },
+    "ValidateSettings": {
+      "va": "0x1428a1f90",
+      "end_va": "0x1428a220a",
+      "instruction_count": 141,
+      "direct_calls": [
+        "0x1411624c0",
+        "0x1411a80a0",
+        "0x1411c4430",
+        "0x14127d890",
+        "0x141280120",
+        "0x141304350",
+        "0x1428832a0",
+        "0x14289bd50",
+        "0x1467ca9fc",
+        "0x1467caa68"
+      ],
+      "direct_call_sequence": [
+        "0x141304350",
+        "0x141280120",
+        "0x1411c4430",
+        "0x14127d890",
+        "0x14289bd50",
+        "0x1411624c0",
+        "0x1428832a0",
+        "0x1428832a0",
+        "0x1467ca9fc",
+        "0x1467caa68",
+        "0x1411a80a0"
+      ],
+      "tail_jmps": [
+        "0x1428a200b",
+        "0x1428a2196",
+        "0x1428a2196"
+      ],
+      "indirect_slots": [
+        "0xe0",
+        "0x2e0",
+        "0x318",
+        "0x340",
+        "0x348",
+        "0x350"
+      ],
+      "indirect_sequence": [
+        {
+          "at": "0x1428a1fa1",
+          "mnemonic": "call",
+          "slot": "0x348"
+        },
+        {
+          "at": "0x1428a1fb9",
+          "mnemonic": "call",
+          "slot": "0x2e0"
+        },
+        {
+          "at": "0x1428a1fc5",
+          "mnemonic": "call",
+          "slot": "0x348"
+        },
+        {
+          "at": "0x1428a1fde",
+          "mnemonic": "call",
+          "slot": "0x318"
+        },
+        {
+          "at": "0x1428a2081",
+          "mnemonic": "call",
+          "slot": "0x2e0"
+        },
+        {
+          "at": "0x1428a2168",
+          "mnemonic": "call",
+          "slot": "0x340"
+        },
+        {
+          "at": "0x1428a218f",
+          "mnemonic": "jmp",
+          "slot": "0x350"
+        },
+        {
+          "at": "0x1428a21ec",
+          "mnemonic": "call",
+          "slot": "0xe0"
+        }
+      ],
+      "anchor_refs": [
+        "GameUserSettings_ini_name",
+        "cvar_r_VSync"
+      ],
+      "global_refs": [
+        "GConfig",
+        "GameEngine",
+        "ValidateFallbackResolutionX",
+        "ValidateFallbackResolutionY"
+      ],
+      "import_refs": [],
+      "rip_refs": [
+        "0x146930f38",
+        "0x146956150",
+        "0x1486d0138",
+        "0x1486d013c",
+        "0x148808418",
+        "0x148838da8",
+        "0x148970818",
+        "0x148970820",
+        "0x1489a1348",
+        "0x148b732f0"
+      ]
+    },
+    "SetToDefaults": {
+      "va": "0x14289c640",
+      "end_va": "0x14289c96f",
+      "instruction_count": 157,
+      "direct_calls": [
+        "0x1411400d0",
+        "0x1411624c0",
+        "0x141166a00",
+        "0x1411a80a0",
+        "0x1412842c0",
+        "0x1412d38c0",
+        "0x142d901a0",
+        "0x1467ca9fc",
+        "0x1467caa68"
+      ],
+      "direct_call_sequence": [
+        "0x1411400d0",
+        "0x1411400d0",
+        "0x1411400d0",
+        "0x141166a00",
+        "0x1411624c0",
+        "0x142d901a0",
+        "0x1467caa68",
+        "0x1411a80a0",
+        "0x1467ca9fc",
+        "0x1467caa68",
+        "0x1412842c0",
+        "0x1412d38c0",
+        "0x1467ca9fc"
+      ],
+      "tail_jmps": [
+        "0x14289c86e",
+        "0x14289c913",
+        "0x14289c7b3",
+        "0x14289c820"
+      ],
+      "indirect_slots": [
+        "0xe0",
+        "0x320"
+      ],
+      "indirect_sequence": [
+        {
+          "at": "0x14289c850",
+          "mnemonic": "call",
+          "slot": "0x320"
+        },
+        {
+          "at": "0x14289c8f7",
+          "mnemonic": "call",
+          "slot": "0xe0"
+        }
+      ],
+      "anchor_refs": [
+        "cvar_r_FullScreenMode",
+        "nullrhi_token"
+      ],
+      "global_refs": [
+        "DefaultResolutionPair",
+        "GameEngine"
+      ],
+      "import_refs": [],
+      "rip_refs": [
+        "0x14692e7d8",
+        "0x14693ff58",
+        "0x148808418",
+        "0x1488100e3",
+        "0x1488100e4",
+        "0x148842df1",
+        "0x148842e00",
+        "0x14891f288",
+        "0x148970808",
+        "0x148970810",
+        "0x148b732f0"
+      ]
+    },
+    "static_bootstrap": {
+      "va": "0x142895750",
+      "end_va": "0x142895c0c",
+      "instruction_count": 278,
+      "direct_calls": [
+        "0x14115eb50",
+        "0x1411a80a0",
+        "0x1411c4430",
+        "0x141284ab0",
+        "0x141285720",
+        "0x141287620",
+        "0x14159e000",
+        "0x1415aa060",
+        "0x1415b5ff0",
+        "0x141f7d680",
+        "0x14283dca0",
+        "0x14288fbd0",
+        "0x1430570b0",
+        "0x143058c60",
+        "0x1430c7c80",
+        "0x1467ca9fc",
+        "0x1467caa68"
+      ],
+      "direct_call_sequence": [
+        "0x14288fbd0",
+        "0x14115eb50",
+        "0x14115eb50",
+        "0x141287620",
+        "0x141285720",
+        "0x141284ab0",
+        "0x141285720",
+        "0x141285720",
+        "0x141285720",
+        "0x141287620",
+        "0x141285720",
+        "0x1415b5ff0",
+        "0x1415aa060",
+        "0x14159e000",
+        "0x1411c4430",
+        "0x141284ab0",
+        "0x1430c7c80",
+        "0x141f7d680",
+        "0x1415b5ff0",
+        "0x1415aa060",
+        "0x14159e000",
+        "0x1411c4430",
+        "0x14283dca0",
+        "0x143058c60",
+        "0x1430570b0",
+        "0x1411a80a0",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1467ca9fc",
+        "0x1467caa68",
+        "0x1411a80a0"
+      ],
+      "tail_jmps": [
+        "0x1428958bb",
+        "0x142895a01",
+        "0x142895a74",
+        "0x142895baf"
+      ],
+      "indirect_slots": [
+        "0x78",
+        "0xe0"
+      ],
+      "indirect_sequence": [
+        {
+          "at": "0x142895b6d",
+          "mnemonic": "call",
+          "slot": "0x78"
+        },
+        {
+          "at": "0x142895bbc",
+          "mnemonic": "call",
+          "slot": "0xe0"
+        }
+      ],
+      "anchor_refs": [
+        "DisplayID_key",
+        "DisplayIndex_key",
+        "FullscreenMode_key",
+        "ResolutionSizeX_key",
+        "ResolutionSizeY_key",
+        "bUseDesktopResolution_key",
+        "bUseHDRDisplayOutput_key",
+        "class_name_key",
+        "cvar_r_HDR_EnableHDROutput",
+        "default_class",
+        "empty_wide",
+        "engine_section",
+        "version_key"
+      ],
+      "global_refs": [
+        "DefaultResolutionPair",
+        "EngineConfigName_FString",
+        "GConfig",
+        "GameEngine",
+        "GameUserSettingsConfigName_FString",
+        "HDRCvarCachePtr"
+      ],
+      "import_refs": [],
+      "rip_refs": [
+        "0x146922a20",
+        "0x146957c18",
+        "0x146eec058",
+        "0x146eec070",
+        "0x146eec090",
+        "0x146f11708",
+        "0x146f11738",
+        "0x146f11758",
+        "0x146f11778",
+        "0x146f11798",
+        "0x146f117b0",
+        "0x146f117d0",
+        "0x146f11800",
+        "0x148808418",
+        "0x148838da8",
+        "0x148842f10",
+        "0x148842fd0",
+        "0x14891f288",
+        "0x14891f28c",
+        "0x148970840",
+        "0x148970848",
+        "0x148b732f0"
+      ]
+    },
+    "sync_resolution_pair_0x14289bd50": {
+      "va": "0x14289bd50",
+      "end_va": "0x14289bdbe",
+      "instruction_count": 28,
+      "direct_calls": [],
+      "direct_call_sequence": [],
+      "tail_jmps": [],
+      "indirect_slots": [
+        "0x320"
+      ],
+      "indirect_sequence": [
+        {
+          "at": "0x14289bd96",
+          "mnemonic": "call",
+          "slot": "0x320"
+        }
+      ],
+      "anchor_refs": [],
+      "global_refs": [],
+      "import_refs": [],
+      "rip_refs": []
+    },
+    "config_setup_0x14288fbd0": {
+      "va": "0x14288fbd0",
+      "end_va": "0x14288fec8",
+      "instruction_count": 167,
+      "direct_calls": [
+        "0x141177410",
+        "0x14117b870",
+        "0x1411b0700",
+        "0x1411c4430",
+        "0x14126f790",
+        "0x1412715f0",
+        "0x1412842c0",
+        "0x141285090",
+        "0x14128b0d0",
+        "0x1412c9030",
+        "0x1412c9ea0",
+        "0x1412d38c0",
+        "0x1412d8070",
+        "0x14132a020",
+        "0x14132b100",
+        "0x14132b280",
+        "0x1467ca450",
+        "0x1467ca9fc",
+        "0x1467caa68",
+        "0x1467d65fb"
+      ],
+      "direct_call_sequence": [
+        "0x1412c9030",
+        "0x141285090",
+        "0x1411c4430",
+        "0x14132b100",
+        "0x1467d65fb",
+        "0x14117b870",
+        "0x14132b280",
+        "0x14132b100",
+        "0x141177410",
+        "0x1412c9ea0",
+        "0x1411b0700",
+        "0x1411b0700",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x14126f790",
+        "0x1411c4430",
+        "0x14128b0d0",
+        "0x1412715f0",
+        "0x1467ca450",
+        "0x1467ca9fc",
+        "0x1467caa68",
+        "0x1412d8070",
+        "0x14132a020",
+        "0x1412842c0",
+        "0x1412d38c0"
+      ],
+      "tail_jmps": [
+        "0x14288fc78",
+        "0x14288fcc0",
+        "0x14288fc25",
+        "0x14288fe66",
+        "0x14288fe66"
+      ],
+      "indirect_slots": [],
+      "indirect_sequence": [],
+      "anchor_refs": [
+        "GameUserSettings_wide_section",
+        "empty_wide"
+      ],
+      "global_refs": [
+        "GConfig",
+        "GameUserSettingsConfigName_FString"
+      ],
+      "import_refs": [],
+      "rip_refs": [
+        "0x146922a20",
+        "0x146963618",
+        "0x146f116c0",
+        "0x1487eee00",
+        "0x148838da8",
+        "0x148842fd0",
+        "0x148842fd8",
+        "0x148970834",
+        "0x148970838",
+        "0x14897083c",
+        "0x148b732f0"
+      ]
+    },
+    "ProjectSavedDir_0x1412d3fd0": {
+      "va": "0x1412d3fd0",
+      "end_va": "0x1412d41a6",
+      "instruction_count": 119,
+      "direct_calls": [
+        "0x141161ee0",
+        "0x141163bd0",
+        "0x141163df0",
+        "0x141176ec0",
+        "0x1411c4430",
+        "0x1412842c0",
+        "0x1412cc780",
+        "0x1412d41b0",
+        "0x1412dccd0",
+        "0x1467d6565"
+      ],
+      "direct_call_sequence": [
+        "0x1412cc780",
+        "0x1412d41b0",
+        "0x141163df0",
+        "0x1412842c0",
+        "0x1412dccd0",
+        "0x1467d6565",
+        "0x141176ec0",
+        "0x141163bd0",
+        "0x141161ee0",
+        "0x1411c4430",
+        "0x141161ee0",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430"
+      ],
+      "tail_jmps": [
+        "0x1412d4060",
+        "0x1412d415e"
+      ],
+      "indirect_slots": [],
+      "indirect_sequence": [],
+      "anchor_refs": [
+        "Saved_dir",
+        "saveddir_sep",
+        "saveddir_whitelist",
+        "saveddirsuffix_arg",
+        "slash_path"
+      ],
+      "global_refs": [],
+      "import_refs": [],
+      "rip_refs": [
+        "0x1469285e4",
+        "0x1469372b4",
+        "0x146957be8",
+        "0x14695b740",
+        "0x14695b7c0"
+      ]
+    },
+    "ConfigDir_getter_0x1411947c0": {
+      "va": "0x1411947c0",
+      "end_va": "0x14119484c",
+      "instruction_count": 27,
+      "direct_calls": [
+        "0x141189410",
+        "0x1412d3fd0",
+        "0x1467ca930",
+        "0x1467ca9fc",
+        "0x1467caa68"
+      ],
+      "direct_call_sequence": [
+        "0x1467caa68",
+        "0x1412d3fd0",
+        "0x141189410",
+        "0x1467ca930",
+        "0x1467ca9fc"
+      ],
+      "tail_jmps": [
+        "0x1411947e7"
+      ],
+      "indirect_slots": [],
+      "indirect_sequence": [],
+      "anchor_refs": [
+        "ConfigDir_suffix",
+        "empty_wide"
+      ],
+      "global_refs": [
+        "ConfigDirCache_FString"
+      ],
+      "import_refs": [],
+      "rip_refs": [
+        "0x1467efe90",
+        "0x146922a20",
+        "0x146939df0",
+        "0x14880bc68",
+        "0x14880bc70",
+        "0x14880bc78",
+        "0x148b732f0"
+      ]
+    },
+    "get_string_0x141287620": {
+      "va": "0x141287620",
+      "end_va": "0x14128785a",
+      "instruction_count": 145,
+      "direct_calls": [
+        "0x14114d1d0",
+        "0x141156ee0",
+        "0x14115e010",
+        "0x14115ec10",
+        "0x141181070",
+        "0x1411893c0",
+        "0x1411c4430",
+        "0x141202a60",
+        "0x1412645c0",
+        "0x14127fc50",
+        "0x141280f50",
+        "0x141292fd0",
+        "0x1412b9ba0",
+        "0x1412ca5a0",
+        "0x1412ccab0",
+        "0x141304720"
+      ],
+      "direct_call_sequence": [
+        "0x141280f50",
+        "0x14114d1d0",
+        "0x141292fd0",
+        "0x1412ccab0",
+        "0x1412ca5a0",
+        "0x14115ec10",
+        "0x14115e010",
+        "0x141181070",
+        "0x1411c4430",
+        "0x141304720",
+        "0x14127fc50",
+        "0x141202a60",
+        "0x1411893c0",
+        "0x1411c4430",
+        "0x1412b9ba0",
+        "0x1412645c0",
+        "0x141156ee0"
+      ],
+      "tail_jmps": [
+        "0x141287825",
+        "0x141287700",
+        "0x141287773",
+        "0x14128780d"
+      ],
+      "indirect_slots": [],
+      "indirect_sequence": [],
+      "anchor_refs": [
+        "GetString_tag",
+        "empty_wide"
+      ],
+      "global_refs": [],
+      "import_refs": [
+        {
+          "at": "0x14128771c",
+          "mnemonic": "call",
+          "iat": "0x1468f1a28",
+          "name": "AcquireSRWLockShared"
+        },
+        {
+          "at": "0x141287785",
+          "mnemonic": "call",
+          "iat": "0x1468f1a20",
+          "name": "ReleaseSRWLockShared"
+        }
+      ],
+      "rip_refs": [
+        "0x1468f1a20",
+        "0x1468f1a28",
+        "0x146922a20",
+        "0x146955ec8",
+        "0x148838528",
+        "0x148b732f0"
+      ]
+    },
+    "get_int_0x141285720": {
+      "va": "0x141285720",
+      "end_va": "0x141285788",
+      "instruction_count": 28,
+      "direct_calls": [
+        "0x1411c4430",
+        "0x141287620"
+      ],
+      "direct_call_sequence": [
+        "0x141287620",
+        "0x1411c4430"
+      ],
+      "tail_jmps": [
+        "0x14128576d"
+      ],
+      "indirect_slots": [],
+      "indirect_sequence": [],
+      "anchor_refs": [
+        "empty_wide"
+      ],
+      "global_refs": [],
+      "import_refs": [
+        {
+          "at": "0x14128575f",
+          "mnemonic": "call",
+          "iat": "0x1468f2768",
+          "name": "_wtoi"
+        }
+      ],
+      "rip_refs": [
+        "0x1468f2768",
+        "0x146922a20"
+      ]
+    },
+    "get_bool_0x141284ab0": {
+      "va": "0x141284ab0",
+      "end_va": "0x141284b17",
+      "instruction_count": 28,
+      "direct_calls": [
+        "0x1411c4430",
+        "0x141287620",
+        "0x1412a9d10"
+      ],
+      "direct_call_sequence": [
+        "0x141287620",
+        "0x1412a9d10",
+        "0x1411c4430"
+      ],
+      "tail_jmps": [
+        "0x141284afc"
+      ],
+      "indirect_slots": [],
+      "indirect_sequence": [],
+      "anchor_refs": [
+        "empty_wide"
+      ],
+      "global_refs": [],
+      "import_refs": [],
+      "rip_refs": [
+        "0x146922a20"
+      ]
+    },
+    "ini_cmdline_override_0x141285090": {
+      "va": "0x141285090",
+      "end_va": "0x141285338",
+      "instruction_count": 181,
+      "direct_calls": [
+        "0x14115ec10",
+        "0x14115f9e0",
+        "0x1411756b0",
+        "0x14117b870",
+        "0x141199c40",
+        "0x1411a8eb0",
+        "0x1411c4430",
+        "0x14125b430",
+        "0x1412cd890",
+        "0x1412d2dc0",
+        "0x1412dccd0",
+        "0x1467ca450",
+        "0x1467d65fb"
+      ],
+      "direct_call_sequence": [
+        "0x1411756b0",
+        "0x14125b430",
+        "0x1412dccd0",
+        "0x14115ec10",
+        "0x141199c40",
+        "0x14115ec10",
+        "0x1411c4430",
+        "0x14115ec10",
+        "0x1467d65fb",
+        "0x14117b870",
+        "0x14115ec10",
+        "0x1412cd890",
+        "0x1411a8eb0",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x14115f9e0",
+        "0x1411756b0",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1411c4430",
+        "0x1412d2dc0",
+        "0x1411c4430",
+        "0x1467ca450"
+      ],
+      "tail_jmps": [
+        "0x1412851ae",
+        "0x1412851d1",
+        "0x141285218",
+        "0x141285230",
+        "0x1412852ec",
+        "0x1412852df"
+      ],
+      "indirect_slots": [],
+      "indirect_sequence": [],
+      "anchor_refs": [
+        "Windows_platform_dir",
+        "empty_wide",
+        "ini_cmdline_fmt"
+      ],
+      "global_refs": [],
+      "import_refs": [],
+      "rip_refs": [
+        "0x146922a20",
+        "0x14693da20",
+        "0x146954f70",
+        "0x146954fc0",
+        "0x1469560f8",
+        "0x146956108",
+        "0x146956110",
+        "0x1487eee00",
+        "0x148818288",
+        "0x148818290"
+      ]
+    },
+    "find_section_0x141280120": {
+      "va": "0x141280120",
+      "end_va": "0x141280226",
+      "instruction_count": 58,
+      "direct_calls": [
+        "0x141280230",
+        "0x141292fd0"
+      ],
+      "direct_call_sequence": [
+        "0x141280230",
+        "0x141292fd0"
+      ],
+      "tail_jmps": [],
+      "indirect_slots": [],
+      "indirect_sequence": [],
+      "anchor_refs": [
+        "FindBranch_tag"
+      ],
+      "global_refs": [],
+      "import_refs": [
+        {
+          "at": "0x1412801cc",
+          "mnemonic": "call",
+          "iat": "0x1468f1b40",
+          "name": "QueryPerformanceCounter"
+        }
+      ],
+      "rip_refs": [
+        "0x1468f1b40",
+        "0x1469263e0",
+        "0x146955e80",
+        "0x14880ba50",
+        "0x1488384ec",
+        "0x148b732f0"
+      ]
+    }
+  },
+  "flow": {
+    "raw_snippets": [
+      {
+        "label": "slot_0x348 cmp [rcx+0xec],5; sete al; ret",
+        "va": "0x14288e8a0",
+        "bytes_hex": "83b9ec000000050f94c0c3",
+        "ok": true
+      },
+      {
+        "label": "slot_0x350 mov dword [rcx+0xec],5; ret",
+        "va": "0x1428a1d50",
+        "bytes_hex": "c781ec00000005000000c3",
+        "ok": true
+      },
+      {
+        "label": "static_bootstrap Version found && Version==5 gate",
+        "va": "0x142895839",
+        "bytes_hex": "84c00f8403020000837c2454050f85f8010000",
+        "ok": true
+      },
+      {
+        "label": "static_bootstrap FullscreenMode normalize 0/1/other->2",
+        "va": "0x1428958a5",
+        "bytes_hex": "8b4c243885c9740b3bcb740abb02000000eb03418bdf",
+        "ok": true
+      },
+      {
+        "label": "static_bootstrap desktop-resolution fallback condition",
+        "va": "0x142895966",
+        "bytes_hex": "44387d580f84aa00000044397c24300f859f00000044397d680f859500000083fb020f848c000000",
+        "ok": true
+      }
+    ],
+    "instruction_assertions": [
+      {
+        "label": "SetToDefaults FullscreenMode default 1",
+        "va": "0x14289c6ca",
+        "expected": "mov dword ptr [rdi + 0xb0], 1",
+        "actual": "mov dword ptr [rdi + 0xb0], 1",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults DesiredScreenWidth 1280",
+        "va": "0x14289c6e5",
+        "expected": "mov dword ptr [rdi + 0x104], 0x500",
+        "actual": "mov dword ptr [rdi + 0x104], 0x500",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults DesiredScreenHeight 720",
+        "va": "0x14289c6ef",
+        "expected": "mov dword ptr [rdi + 0x10c], 0x2d0",
+        "actual": "mov dword ptr [rdi + 0x10c], 0x2d0",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults LastUserConfirmedDesiredWidth 1280",
+        "va": "0x14289c6f9",
+        "expected": "mov dword ptr [rdi + 0x110], 0x500",
+        "actual": "mov dword ptr [rdi + 0x110], 0x500",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults LastUserConfirmedDesiredHeight 720",
+        "va": "0x14289c703",
+        "expected": "mov dword ptr [rdi + 0x114], 0x2d0",
+        "actual": "mov dword ptr [rdi + 0x114], 0x2d0",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults float -1.0 at +0x120",
+        "va": "0x14289c70d",
+        "expected": "mov dword ptr [rdi + 0x120], 0xbf800000",
+        "actual": "mov dword ptr [rdi + 0x120], 0xbf800000",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults float -1.0 at +0x124",
+        "va": "0x14289c717",
+        "expected": "mov dword ptr [rdi + 0x124], 0xbf800000",
+        "actual": "mov dword ptr [rdi + 0x124], 0xbf800000",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults float 1.0 at +0x148",
+        "va": "0x14289c77b",
+        "expected": "mov dword ptr [rdi + 0x148], 0x3f800000",
+        "actual": "mov dword ptr [rdi + 0x148], 0x3f800000",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults float -1.0 at +0x118",
+        "va": "0x14289c785",
+        "expected": "mov dword ptr [rdi + 0x118], 0xbf800000",
+        "actual": "mov dword ptr [rdi + 0x118], 0xbf800000",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults float -1.0 at +0x11c",
+        "va": "0x14289c78f",
+        "expected": "mov dword ptr [rdi + 0x11c], 0xbf800000",
+        "actual": "mov dword ptr [rdi + 0x11c], 0xbf800000",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults HDRDisplayOutputNits 1000",
+        "va": "0x14289c88f",
+        "expected": "mov dword ptr [rdi + 0x150], 0x3e8",
+        "actual": "mov dword ptr [rdi + 0x150], 0x3e8",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults HDRPaperWhiteNits 203.0f",
+        "va": "0x14289c899",
+        "expected": "mov dword ptr [rdi + 0x154], 0x434b0000",
+        "actual": "mov dword ptr [rdi + 0x154], 0x434b0000",
+        "ok": true
+      },
+      {
+        "label": "SetToDefaults HDRUILuminanceNits 203.0f",
+        "va": "0x14289c8a3",
+        "expected": "mov dword ptr [rdi + 0x158], 0x434b0000",
+        "actual": "mov dword ptr [rdi + 0x158], 0x434b0000",
+        "ok": true
+      }
+    ],
+    "startup_filename_init": [
+      {
+        "label": "Engine literal at 0x146956128",
+        "va": "0x141289797",
+        "insn": "lea rdx, [rip + 0x56cc98a]",
+        "rip_target": "0x146956128",
+        "expected_target": "0x146956128",
+        "ok": true
+      },
+      {
+        "label": "EngineConfigName_FString writes 0x148842f10",
+        "va": "0x1412897cb",
+        "insn": "mov qword ptr [rip + 0x75b973e], rcx",
+        "rip_target": "0x148842f10",
+        "expected_target": "0x148842f10",
+        "ok": true
+      },
+      {
+        "label": "GameUserSettings literal at 0x146956150",
+        "va": "0x141289923",
+        "insn": "lea rdx, [rip + 0x56cc826]",
+        "rip_target": "0x146956150",
+        "expected_target": "0x146956150",
+        "ok": true
+      },
+      {
+        "label": "GameUserSettingsConfigName_FString writes 0x148842fd0",
+        "va": "0x141289957",
+        "insn": "mov qword ptr [rip + 0x75b9672], rcx",
+        "rip_target": "0x148842fd0",
+        "expected_target": "0x148842fd0",
+        "ok": true
+      }
+    ],
+    "static_bootstrap_config_file_args": [
+      {
+        "label": "static_bootstrap engine section literal /Script/Engine.Engine",
+        "va": "0x142895772",
+        "insn": "lea rdx, [rip + 0x46568df]",
+        "rip_target": "0x146eec058",
+        "expected_target": "0x146eec058",
+        "ok": true
+      },
+      {
+        "label": "static_bootstrap default class literal /Script/Engine.GameUserSettings",
+        "va": "0x142895783",
+        "insn": "lea rdx, [rip + 0x46568e6]",
+        "rip_target": "0x146eec070",
+        "expected_target": "0x146eec070",
+        "ok": true
+      },
+      {
+        "label": "static_bootstrap class-name GetString uses Engine FString 0x148842f10",
+        "va": "0x142895798",
+        "insn": "lea rax, [rip + 0x5fad771]",
+        "rip_target": "0x148842f10",
+        "expected_target": "0x148842f10",
+        "ok": true
+      },
+      {
+        "label": "static_bootstrap subsequent reads use GameUserSettings FString 0x148842fd0",
+        "va": "0x1428957d2",
+        "insn": "lea r12, [rip + 0x5fad7f7]",
+        "rip_target": "0x148842fd0",
+        "expected_target": "0x148842fd0",
+        "ok": true
+      }
+    ],
+    "static_bootstrap_direct_e8_callers": [
+      "0x144469513"
+    ]
+  },
+  "capture": {
+    "path": "tests\\rev\\p45_agent34_vectors\\GameUserSettings.capture.ini",
+    "raw": {
+      "bytes": 1860,
+      "sha256": "cbb62c6ead01f116e5deb1d68853fff12c0e9b6c3f147e8ac7bae24274fb8eee",
+      "bom": false,
+      "line_endings": "lf",
+      "crlf": 0,
+      "lf_only": 72
+    },
+    "canonical_crlf": {
+      "bytes": 1932,
+      "sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7",
+      "newlines": 72,
+      "line_count_without_trailing_empty": 72
+    },
+    "section_order": [
+      "ScalabilityGroups",
+      "/Script/Bacchus.BCS_GameUserSettings",
+      "/Script/Engine.GameUserSettings",
+      "/Script/Bacchus.BCS_UserSettingsSubsystem"
+    ],
+    "section_key_counts": {
+      "ScalabilityGroups": 12,
+      "/Script/Bacchus.BCS_GameUserSettings": 49,
+      "/Script/Engine.GameUserSettings": 1,
+      "/Script/Bacchus.BCS_UserSettingsSubsystem": 1
+    },
+    "key_count_total": 63,
+    "version_hits": [
+      {
+        "line": 46,
+        "section": "/Script/Bacchus.BCS_GameUserSettings",
+        "raw_value": "5"
+      }
+    ],
+    "checks": [
+      {
+        "name": "no UTF-8 BOM",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "canonical CRLF bytes == 1932",
+        "ok": true,
+        "detail": "raw=1860 canonical=1932"
+      },
+      {
+        "name": "canonical CRLF sha256 matches runtime capture f438d2...",
+        "ok": true,
+        "detail": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7"
+      },
+      {
+        "name": "raw blob is LF-normalised copy",
+        "ok": true,
+        "detail": "raw_bytes=1860 raw_sha256=cbb62c6ead01f116e5deb1d68853fff12c0e9b6c3f147e8ac7bae24274fb8eee"
+      },
+      {
+        "name": "section order",
+        "ok": true,
+        "detail": "ScalabilityGroups,/Script/Bacchus.BCS_GameUserSettings,/Script/Engine.GameUserSettings,/Script/Bacchus.BCS_UserSettingsSubsystem"
+      },
+      {
+        "name": "BCS_GameUserSettings key count == 49",
+        "ok": true,
+        "detail": "49"
+      },
+      {
+        "name": "ScalabilityGroups key count == 12",
+        "ok": true,
+        "detail": "12"
+      },
+      {
+        "name": "Version=5 at logical line 46",
+        "ok": true,
+        "detail": "[{\"line\": 46, \"section\": \"/Script/Bacchus.BCS_GameUserSettings\", \"raw_value\": \"5\"}]"
+      },
+      {
+        "name": "capture has no /Script/Engine.Engine section",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "capture has no GameUserSettingsClassName key",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "checks": {
+    "total": 217,
+    "passed": 217,
+    "failed": 0,
+    "status": "pass",
+    "by_group": {
+      "exe": {
+        "total": 6,
+        "passed": 6
+      },
+      "anchors": {
+        "total": 34,
+        "passed": 34
+      },
+      "vtable": {
+        "total": 28,
+        "passed": 28
+      },
+      "thunks": {
+        "total": 31,
+        "passed": 31
+      },
+      "functions": {
+        "total": 73,
+        "passed": 73
+      },
+      "flow": {
+        "total": 35,
+        "passed": 35
+      },
+      "capture": {
+        "total": 10,
+        "passed": 10
+      }
+    },
+    "failures": []
+  }
+}
