@@ -1,0 +1,65 @@
+diff --git a/scripts/taming/prepare_project.py b/scripts/taming/prepare_project.py
+index 7b909df..8652fd0 100755
+--- a/scripts/taming/prepare_project.py
++++ b/scripts/taming/prepare_project.py
+@@ -29,6 +29,9 @@ DROP_FILES = {
+     # and iOS player provide them; unused by game scripts and conflicting with
+     # the built-in engine assemblies.
+     "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
++    # Compiler-generated Roslyn helper; AssetRipper writes it as a zero-byte
++    # stub with no .meta when there is no array initializer data.
++    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+ }
+ 
+ # Original ProjectSettings/EditorBuildSettings.asset scene list (9 scenes).
+diff --git a/scripts/taming/validate_taming_project.py b/scripts/taming/validate_taming_project.py
+index f5cb197..86c95af 100755
+--- a/scripts/taming/validate_taming_project.py
++++ b/scripts/taming/validate_taming_project.py
+@@ -37,6 +37,8 @@ DROPPED_FILES = (
+     "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
+     "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+     "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
++    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
++    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+ )
+ HARD_MARKER = re.compile(r"/\*Error\b|Error near IL_|Stack underflow|^\s*void\s+\w+\s*=", re.MULTILINE)
+ EDITOR_DISABLED = re.compile(r"\r?\n    Editor:\r?\n      enabled: 0\r?\n")
+diff --git a/scripts/taming/verify_recovered_scripts.py b/scripts/taming/verify_recovered_scripts.py
+index 105da38..524138a 100755
+--- a/scripts/taming/verify_recovered_scripts.py
++++ b/scripts/taming/verify_recovered_scripts.py
+@@ -30,6 +30,9 @@ import sys
+ from pathlib import Path
+ 
+ DUMMY_MARKER = "Dummy class"
++# Roslyn/ILSpy emit this compiler-generated helper as a zero-byte file when the
++# assembly has no array initializer data. It is not a failed script recovery.
++GENERATED_EMPTY_NAMES = {"_PrivateImplementationDetails_.cs"}
+ DECOMPILE_ERROR_RE = re.compile(
+     r"// ILSpy could not decompile this member: Error decompiling @([0-9A-Fa-f]+) ([^\r\n]+?): ([^\r\n]+)"
+ )
+@@ -86,7 +89,14 @@ def main() -> int:
+             return 2
+ 
+     dummy = [p for p, t in texts.items() if DUMMY_MARKER in t]
+-    empty = [p for p, t in texts.items() if not t.strip()]
++    empty = [
++        p for p, t in texts.items()
++        if not t.strip() and p.name not in GENERATED_EMPTY_NAMES
++    ]
++    generated_empty = [
++        p for p, t in texts.items()
++        if not t.strip() and p.name in GENERATED_EMPTY_NAMES
++    ]
+     throw_null = [p for p, t in texts.items() if "throw null;" in t]
+     il_warn = {p: len(re.findall(r"//\s*IL_[0-9A-Fa-f]+:", t)) for p, t in texts.items()}
+     il_warn = {p: n for p, n in il_warn.items() if n}
+@@ -115,6 +125,7 @@ def main() -> int:
+     print(
+         "IL recovery script check: "
+         f"total={total} real={real} dummy={len(dummy)} empty={len(empty)} "
++        f"generated_empty={len(generated_empty)} "
+         f"throw_null={len(throw_null)} "
+         f"il_warn_files={len(il_warn)} il_warn_lines={sum(il_warn.values())} "
+         f"method_missing_files={len(method_missing)} method_missing_lines={sum(method_missing.values())} "

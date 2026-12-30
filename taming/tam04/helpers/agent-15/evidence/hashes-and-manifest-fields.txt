@@ -1,0 +1,187 @@
+== artifacts ==
+outer_zipal: size=271248264 sha256=20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30
+inner_export_zip: size=268010617 sha256=b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02
+
+== owner_overlay_project ==
+all_files=98 all_bytes=995519 asset_files=96 asset_bytes=927819 cs=0 cs_meta=68 all_meta=92
+manifest.json: bytes=52102 sha256=2774b7864ce4f56da9d986b007fd672590b1d9bf7f57490b8b3e68140140809f
+README.md: bytes=15598 sha256=5d5151793120012f480774ad77f1a06412bf96586f95a2a3ee0e355d3cfd7305
+  baseline.prepared_with = 'scripts/taming/prepare_project.py @ CI repo main 8a37e22'
+  baseline.prepare_output = 'extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False'
+  baseline.scripts_total = 397
+  baseline.missing_cs_meta_before = 68
+  baseline.existing_script_metas_formula_verified = 329
+  baseline.project_settings_source_sha256 = '852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e'
+  baseline.massage_room_source_sha256 = 'e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9'
+  baseline.massage_room_source_bytes = 875343
+  baseline.massage_room_patched_sha256 = '21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c'
+  baseline.massage_room_patched_bytes = 873642
+  baseline.massage_room_patched_docs = 1501
+  file_count=96 total_bytes=927819
+  upstream_out_of_scope=['6 C# files with IL recovery hard markers (tam02)', '1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)', '59 DummyShaderTextExporter shaders (tam05)']
+  TAM04-19.before='68 missing .cs.meta (65 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)'
+  TAM04-27.before='6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders'
+  TAM04-27.after='Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land'
+
+== rebuilt_8a_original ==
+all_files=97 all_bytes=979921 asset_files=96 asset_bytes=927819 cs=0 cs_meta=68 all_meta=92
+manifest.json: bytes=52102 sha256=2774b7864ce4f56da9d986b007fd672590b1d9bf7f57490b8b3e68140140809f
+README.md: ABSENT
+  baseline.prepared_with = 'scripts/taming/prepare_project.py @ CI repo main 8a37e22'
+  baseline.prepare_output = 'extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False'
+  baseline.scripts_total = 397
+  baseline.missing_cs_meta_before = 68
+  baseline.existing_script_metas_formula_verified = 329
+  baseline.project_settings_source_sha256 = '852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e'
+  baseline.massage_room_source_sha256 = 'e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9'
+  baseline.massage_room_source_bytes = 875343
+  baseline.massage_room_patched_sha256 = '21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c'
+  baseline.massage_room_patched_bytes = 873642
+  baseline.massage_room_patched_docs = 1501
+  file_count=96 total_bytes=927819
+  upstream_out_of_scope=['6 C# files with IL recovery hard markers (tam02)', '1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)', '59 DummyShaderTextExporter shaders (tam05)']
+  TAM04-19.before='68 missing .cs.meta (65 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)'
+  TAM04-27.before='6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders'
+  TAM04-27.after='Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land'
+
+== rebuilt_8a_proposed_fix ==
+all_files=97 all_bytes=979921 asset_files=96 asset_bytes=927819 cs=0 cs_meta=68 all_meta=92
+manifest.json: bytes=52102 sha256=2774b7864ce4f56da9d986b007fd672590b1d9bf7f57490b8b3e68140140809f
+README.md: ABSENT
+  baseline.prepared_with = 'scripts/taming/prepare_project.py @ CI repo main 8a37e22'
+  baseline.prepare_output = 'extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False'
+  baseline.scripts_total = 397
+  baseline.missing_cs_meta_before = 68
+  baseline.existing_script_metas_formula_verified = 329
+  baseline.project_settings_source_sha256 = '852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e'
+  baseline.massage_room_source_sha256 = 'e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9'
+  baseline.massage_room_source_bytes = 875343
+  baseline.massage_room_patched_sha256 = '21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c'
+  baseline.massage_room_patched_bytes = 873642
+  baseline.massage_room_patched_docs = 1501
+  file_count=96 total_bytes=927819
+  upstream_out_of_scope=['6 C# files with IL recovery hard markers (tam02)', '1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)', '59 DummyShaderTextExporter shaders (tam05)']
+  TAM04-19.before='68 missing .cs.meta (65 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)'
+  TAM04-27.before='6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders'
+  TAM04-27.after='Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land'
+
+== rebuilt_main_original ==
+all_files=96 all_bytes=979268 asset_files=95 asset_bytes=927541 cs=0 cs_meta=67 all_meta=91
+manifest.json: bytes=51727 sha256=9d62abb236b0300bf561f9dc28768e20dc7566140f91253b0547ce3a146a7822
+README.md: ABSENT
+  baseline.prepared_with = 'scripts/taming/prepare_project.py @ CI repo main 8a37e22'
+  baseline.prepare_output = 'extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False'
+  baseline.scripts_total = 397
+  baseline.missing_cs_meta_before = 67
+  baseline.existing_script_metas_formula_verified = 329
+  baseline.project_settings_source_sha256 = '852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e'
+  baseline.massage_room_source_sha256 = 'e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9'
+  baseline.massage_room_source_bytes = 875343
+  baseline.massage_room_patched_sha256 = '21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c'
+  baseline.massage_room_patched_bytes = 873642
+  baseline.massage_room_patched_docs = 1501
+  file_count=95 total_bytes=927541
+  upstream_out_of_scope=['6 C# files with IL recovery hard markers (tam02)', '1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)', '59 DummyShaderTextExporter shaders (tam05)']
+  TAM04-19.before='67 missing .cs.meta (65 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)'
+  TAM04-27.before='6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders'
+  TAM04-27.after='Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land'
+
+== rebuilt_main_proposed_fix ==
+all_files=96 all_bytes=979101 asset_files=95 asset_bytes=927541 cs=0 cs_meta=67 all_meta=91
+manifest.json: bytes=51560 sha256=15f47ea775a526dfc6d599faa95f75949058a654d5dacf4f766f85cd73960b35
+README.md: ABSENT
+  baseline.prepared_with = 'scripts/taming/prepare_project.py @ CI repo main 4fcdb10 or later (drops _PrivateImplementationDetails_.cs)'
+  baseline.prepare_output = 'extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False'
+  baseline.scripts_total = 396
+  baseline.missing_cs_meta_before = 67
+  baseline.existing_script_metas_formula_verified = 329
+  baseline.project_settings_source_sha256 = '852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e'
+  baseline.massage_room_source_sha256 = 'e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9'
+  baseline.massage_room_source_bytes = 875343
+  baseline.massage_room_patched_sha256 = '21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c'
+  baseline.massage_room_patched_bytes = 873642
+  baseline.massage_room_patched_docs = 1501
+  file_count=95 total_bytes=927541
+  upstream_out_of_scope=['6 C# files with IL recovery hard markers (tam02)', '59 DummyShaderTextExporter shaders (tam05)']
+  TAM04-19.before='67 missing .cs.meta (64 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)'
+  TAM04-27.before='6 C# files with hard markers, 59/59 dummy shaders'
+  TAM04-27.after='Out of tam04 scope (tam02/tam05); will remain as preflight warnings/failures until upstream slices land'
+
+== owner overlay orphan meta ==
+Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta: bytes=278 sha256=14b79ed9eac7768a858f2d783b5ddb95cc27ac94bf1c841e24c24e653e7145d4
+proposed main rebuild contains it: NO
+
+== owner overlay vs proposed 4fcdb10 rebuild asset diff ==
+only_in_owner=['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']
+only_in_proposed=[]
+changed_common=[]
+identical_common_count=95
+
+== owner overlay vs original-build_patch 4fcdb10 rebuild asset diff ==
+only_in_owner=['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']
+only_in_rebuilt=[]
+changed_common=[]
+
+== verifier run summaries ==
+independent-verify-8a.json: ok=True checks=149 failures=0
+independent-verify-main-old.json: ok=False checks=151 failures=11
+  FAIL: scripts.no_orphan_cs_meta: ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs']
+  FAIL: ciBaseline.dropped_zero_byte_script_and_meta_absent: cs=False meta=True
+  FAIL: overlay.no_orphan_cs_meta_target: ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']
+  FAIL: overlay.manifest_baseline.scripts_total: manifest=397 actual=396
+  FAIL: overlay.manifest_baseline.missing_cs_meta_before: manifest=68 actual=67
+  FAIL: overlay.manifest_baseline.prepare_output_dropped_count: manifest='extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False' expected dropped=5
+  FAIL: overlay.manifest_baseline.prepared_with_current_ci_rev: manifest='scripts/taming/prepare_project.py @ CI repo main 8a37e22' expected CI rev ~ 4fcdb10
+  FAIL: overlay.manifest_TAM04_19_before_count_matches_baseline: manifest=(68, 65, 2, 1) actual=(67, 64, 2, 1)
+  FAIL: overlay.manifest_TAM04_19_after_count_matches: manifest='68 deterministic MonoImporter .cs.meta files added (GUID = .' actual additions=67
+  FAIL: overlay.manifest_no_stale_zero_byte_claim: manifest still claims a zero-byte script/meta was handled
+  FAIL: overlay.readme_no_stale_zero_byte_claim: README still describes 8a37e22 zero-byte script baseline
+independent-verify-main-fixed.json: ok=True checks=149 failures=0
+independent-verify-main-original-rebuild.json: ok=False checks=149 failures=5
+  FAIL: overlay.manifest_baseline.scripts_total: manifest=397 actual=396
+  FAIL: overlay.manifest_baseline.prepare_output_dropped_count: manifest='extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False' expected dropped=5
+  FAIL: overlay.manifest_baseline.prepared_with_current_ci_rev: manifest='scripts/taming/prepare_project.py @ CI repo main 8a37e22' expected CI rev ~ 4fcdb10
+  FAIL: overlay.manifest_TAM04_19_before_count_matches_baseline: manifest=(67, 65, 2, 1) actual=(67, 64, 2, 1)
+  FAIL: overlay.manifest_no_stale_zero_byte_claim: manifest still claims a zero-byte script/meta was handled
+owner-verify-8a.json: ok=True checks=95 failures=0
+owner-verify-main-old.json: ok=False checks=95 failures=1
+  FAIL: scripts.zero_byte_has_meta: None
+owner-verify-main-fixed-with-original-verifier.json: ok=False checks=95 failures=2
+  FAIL: scripts.zero_byte_has_meta: None
+  FAIL: scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta
+owner-verify-main-old-with-proposed-verifier.json: ok=False checks=96 failures=2
+  FAIL: scripts.no_orphan_cs_meta: ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']
+  FAIL: scripts.zero_byte_absent_dropped_by_prepare: cs=False meta=True (prepare_project.py >= 4fcdb10 drops both)
+owner-verify-main-fixed-with-proposed-verifier.json: ok=True checks=96 failures=0
+
+== mutation suite ==
+golden=C:\taming\proj-8a-ov overlay=C:\taming\own\taming\project cases=26 owner_all_expected=True indep_all_expected=True restored_tree_digest_equal=True
+owner_informational_misses=['gap.ghost_orphan_cs_meta', 'gap.extra_unlisted_scene']
+owner_misses_expected_for_standard_cases=[]
+indep_misses=[]
+settings.orientation_portrait_enabled          owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+settings.bundle_id_wrong                       owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+settings.min_ios_wrong                         owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+settings.ios_sdk_simulator                     owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+settings.scripting_backend_mono                owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+settings.api_compat_wrong                      owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+settings.color_space_linear                    owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+settings.orientation_upside_down               owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+manifest.missing_module                        owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+manifest.colliding_ugui_package                owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+plugin.any_disabled                            owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+plugin.editor_disabled                         owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+plugin.guid_corrupt                            owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+scripts.remove_generated_cs_meta               owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+scripts.guid_corrupt                           owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+metas.duplicate_guid                           owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+scene.scriptless_monobehaviour                 owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+scene.dangling_local_fileid                    owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+scene.unresolved_guid                          owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+buildlist.stale_scene_guid                     owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+buildlist.missing_scene                        owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+projectversion.missing_revision                owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+massageroom.restore_pristine_with_5_orphans    owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+overlay.project_file_bytes_differ              owner_detected=True  expectation_met=True  indep_detected=True  expectation_met=True 
+gap.ghost_orphan_cs_meta                       owner_detected=False expectation_met=True  indep_detected=True  expectation_met=True 
+gap.extra_unlisted_scene                       owner_detected=False expectation_met=True  indep_detected=True  expectation_met=True 

@@ -1,0 +1,12 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe C:\dgps4-a15\repo\taming\tam04\helpers\agent-15\verify_tam04_independent.py --project C:\taming\proj-main-rebuilt-ov --baseline C:\taming\proj-main --overlay C:\taming\rebuilt-main --json-out C:\taming\evtmp\i4.json
+FAIL: overlay.manifest_baseline.scripts_total: manifest=397 actual=396
+FAIL: overlay.manifest_baseline.prepare_output_dropped_count: manifest='extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False' expected dropped=5
+FAIL: overlay.manifest_baseline.prepared_with_current_ci_rev: manifest='scripts/taming/prepare_project.py @ CI repo main 8a37e22' expected CI rev ~ 4fcdb10
+FAIL: overlay.manifest_TAM04_19_before_count_matches_baseline: manifest=(67, 65, 2, 1) actual=(67, 64, 2, 1)
+FAIL: overlay.manifest_no_stale_zero_byte_claim: manifest still claims a zero-byte script/meta was handled
+NOTE: plugin .dll.meta byte-identical to prepared baseline: 24/24
+NOTE: non-scene YAML assets scanned=1681 unresolved=0 scriptless=0
+NOTE: overlay files byte-identical to baseline (replace no-op after prepare): 24/95
+independent tam04 audit: FAIL (149 checks, 5 failures, cs=396 plugin_dlls=24 scenes=9)
+stats: missing_cs_meta=0 orphan_cs_meta=0 meta_files=3619 overlay_files=95 overlay_bytes=927541 massage_sha256=21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c
+[exit 1]

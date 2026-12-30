@@ -1,0 +1,84 @@
+Mutation suite for owner verify_project.py vs agent-15 verify_tam04_independent.py
+golden=C:\taming\proj-8a-ov
+overlay=C:\taming\own\taming\project
+cases=26 owner_all_expected=True indep_all_expected=True restored_tree_digest_equal=True
+owner informational misses (expected gaps): ['gap.ghost_orphan_cs_meta', 'gap.extra_unlisted_scene']
+
+settings.orientation_portrait_enabled          owner=True (ok) indep=True (ok)
+    owner: FAIL: settings.allowedAutorotateToPortrait: got '1' want '0'
+    indep: FAIL: settings.allowedAutorotateToPortrait: got '1' want '0'
+settings.bundle_id_wrong                       owner=True (ok) indep=True (ok)
+    owner: FAIL: settings.iOS.applicationIdentifier_iPhone
+    indep: FAIL: settings.applicationIdentifier.iPhone: got 'com.evil.wrong' want 'com.warumiyo.tamingmassageparlor'
+settings.min_ios_wrong                         owner=True (ok) indep=True (ok)
+    owner: FAIL: settings.iOSTargetOSVersionString: got '12.0' want '15.0'
+    indep: FAIL: settings.iOSTargetOSVersionString: got '12.0' want '15.0'
+settings.ios_sdk_simulator                     owner=True (ok) indep=True (ok)
+    owner: FAIL: settings.iPhoneSdkVersion: got '989' want '988'
+    indep: FAIL: settings.iPhoneSdkVersion: got '989' want '988'
+settings.scripting_backend_mono                owner=True (ok) indep=True (ok)
+    owner: FAIL: settings.iOS.scriptingBackend_iPhone
+    indep: FAIL: settings.scriptingBackend.iPhone: got '0' want '1'
+settings.api_compat_wrong                      owner=True (ok) indep=True (ok)
+    owner: FAIL: settings.iOS.apiCompatibilityLevelPerPlatform_iPhone
+    indep: FAIL: settings.apiCompatibilityLevelPerPlatform.iPhone: got '2' want '3'
+settings.color_space_linear                    owner=True (ok) indep=True (ok)
+    owner: FAIL: settings.m_ActiveColorSpace: got '1' want '0'
+    indep: FAIL: settings.m_ActiveColorSpace: got '1' want '0'
+settings.orientation_upside_down               owner=True (ok) indep=True (ok)
+    owner: FAIL: settings.allowedAutorotateToPortraitUpsideDown: got '1' want '0'
+    indep: FAIL: settings.allowedAutorotateToPortraitUpsideDown: got '1' want '0'
+manifest.missing_module                        owner=True (ok) indep=True (ok)
+    owner: FAIL: manifest.module_count: 33
+    indep: FAIL: manifest.exact_module_set: missing=['com.unity.modules.video'] extra=[]
+manifest.colliding_ugui_package                owner=True (ok) indep=True (ok)
+    owner: FAIL: manifest.module_count: 35
+    indep: FAIL: manifest.exact_module_set: missing=[] extra=['com.unity.ugui']
+plugin.any_disabled                            owner=True (ok) indep=True (ok)
+    owner: FAIL: plugins.any_enabled: ['DOTween.dll']
+    indep: FAIL: plugins.any_enabled: ['Assets/Plugins/DOTween.dll']
+plugin.editor_disabled                         owner=True (ok) indep=True (ok)
+    owner: FAIL: plugins.editor_enabled: ['UnityEngine.UI.dll', 'UnityEngine.UI.dll']
+    indep: FAIL: plugins.editor_enabled: ['Assets/Plugins/UnityEngine.UI.dll', 'Assets/Plugins/UnityEngine.UI.dll']
+plugin.guid_corrupt                            owner=True (ok) indep=True (ok)
+    owner: FAIL: plugins.guid_formula: ['DOTween.dll']
+    indep: FAIL: plugins.guid_formula_md5_assembly: [('Assets/Plugins/DOTween.dll', '00000000000000000000000000000001', '9684ab7ac98f2cc8be57bb5146ddf8ea')]
+scripts.remove_generated_cs_meta               owner=True (ok) indep=True (ok)
+    owner: FAIL: scripts.all_have_meta: ['Assets/Scripts/Assembly-CSharp/ArinTolerance.cs']
+    indep: FAIL: scripts.all_cs_have_meta: ['Assets/Scripts/Assembly-CSharp/ArinTolerance.cs']
+scripts.guid_corrupt                           owner=True (ok) indep=True (ok)
+    owner: FAIL: scripts.meta_guid_formula: [('Assets/Scripts/Assembly-CSharp/ArinTolerance.cs', 'guid 00000000000000000000000000000002 != expected f963593fa427f8efdabdc6ea01a952fd')]
+    indep: FAIL: scripts.meta_guid_formula_assembly_namespace_type: [('Assets/Scripts/Assembly-CSharp/ArinTolerance.cs', 'guid 00000000000000000000000000000002 != expected f963593fa427f8efdabdc6ea01a952fd')]
+metas.duplicate_guid                           owner=True (ok) indep=True (ok)
+    owner: FAIL: metas.no_duplicate_guid: [('d787d8ca967a37c2444533f4ed2009f8', ['Assets/Scripts/Assembly-CSharp/ArinTolerance.cs.meta', 'Assets/Scripts/Assembly-CSharp/CustomerSlot.cs.meta'])]
+    indep: FAIL: metas.no_duplicate_guid: [('d787d8ca967a37c2444533f4ed2009f8', ['Assets/Scripts/Assembly-CSharp/ArinTolerance.cs.meta', 'Assets/Scripts/Assembly-CSharp/CustomerSlot.cs.meta'])]
+scene.scriptless_monobehaviour                 owner=True (ok) indep=True (ok)
+    owner: FAIL: scenes.no_scriptless_monobehaviours: {'Assets/Scenes/OpeningTitle.unity': 1}
+    indep: FAIL: scenes.no_scriptless_monobehaviours: {'Assets/Scenes/OpeningTitle.unity': 1}
+scene.dangling_local_fileid                    owner=True (ok) indep=True (ok)
+    owner: FAIL: scenes.no_dangling_local_fileids: {'Assets/Scenes/OpeningTitle.unity': [987654321]}
+    indep: FAIL: scenes.no_dangling_local_fileids: {'Assets/Scenes/OpeningTitle.unity': [987654321]}
+scene.unresolved_guid                          owner=True (ok) indep=True (ok)
+    owner: FAIL: scenes.no_unresolved_guids: {'Assets/Scenes/OpeningTitle.unity': ['0123456789abcdef0123456789abcdef']}
+    indep: FAIL: scenes.no_unresolved_guids: {'Assets/Scenes/OpeningTitle.unity': ['0123456789abcdef0123456789abcdef']}
+buildlist.stale_scene_guid                     owner=True (ok) indep=True (ok)
+    owner: FAIL: scenes.build_list_guid_matches_meta.Assets/Scenes/OpeningTitle.unity: '81866990987eef34983fafeec4bb09c9' vs 0123456789abcdef0123456789abcdef
+    indep: FAIL: buildList.guid_matches_meta.Assets/Scenes/OpeningTitle.unity: '81866990987eef34983fafeec4bb09c9' vs 0123456789abcdef0123456789abcdef
+buildlist.missing_scene                        owner=True (ok) indep=True (ok)
+    owner: FAIL: scenes.build_list_paths_order: ('Assets/Scenes/OpeningTitle.unity', 'Assets/Scenes/StartMenu.unity', 'Assets/Scenes/Opening.unity', 'Assets/Scenes/Lobby.unity', 'Assets/Scenes/MassageRoom.unity', 'Assets/Scenes/Reception.unity', 'Assets/LockerMiniGame/Scenes/LockerMiniGame.unity', 'Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity')
+    indep: FAIL: buildList.exact_paths_order: ('Assets/Scenes/OpeningTitle.unity', 'Assets/Scenes/StartMenu.unity', 'Assets/Scenes/Opening.unity', 'Assets/Scenes/Lobby.unity', 'Assets/Scenes/MassageRoom.unity', 'Assets/Scenes/Reception.unity', 'Assets/LockerMiniGame/Scenes/LockerMiniGame.unity', 'Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity')
+projectversion.missing_revision                owner=True (ok) indep=True (ok)
+    owner: FAIL: projectVersion.lines: ['m_EditorVersion: 6000.0.85f1']
+    indep: FAIL: projectVersion.exact_lines: ['m_EditorVersion: 6000.0.85f1']
+massageroom.restore_pristine_with_5_orphans    owner=True (ok) indep=True (ok)
+    owner: FAIL: scenes.no_unresolved_guids: {'Assets/Scenes/MassageRoom.unity': ['b59dea4edaf6998877c99268e575505e', 'dbbf95a7d8276e45c738f588a71798c2']}
+    indep: FAIL: scenes.no_unresolved_guids: {'Assets/Scenes/MassageRoom.unity': ['b59dea4edaf6998877c99268e575505e', 'dbbf95a7d8276e45c738f588a71798c2']}
+overlay.project_file_bytes_differ              owner=True (ok) indep=True (ok)
+    owner: FAIL: overlay.bytes_match_project: [('ProjectSettings/ProjectVersion.txt', 'bytes differ')]
+    indep: FAIL: overlay.all_files_copied_identical_to_project: [('ProjectSettings/ProjectVersion.txt', 'project bytes differ')]
+gap.ghost_orphan_cs_meta                       owner=False(ok) indep=True (ok)
+    owner: (no failure)
+    indep: FAIL: scripts.no_orphan_cs_meta: ['Assets/Scripts/Assembly-CSharp/GhostOrphan.cs']
+gap.extra_unlisted_scene                       owner=False(ok) indep=True (ok)
+    owner: (no failure)
+    indep: FAIL: buildList.all_unity_files_listed: unlisted=['Assets/Scenes/ExtraUnlisted.unity'] missing=[]

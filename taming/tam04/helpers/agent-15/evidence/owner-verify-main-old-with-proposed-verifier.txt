@@ -1,0 +1,6 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe C:\taming\own-fixed\verify_project.py C:\taming\proj-main-ov --overlay C:\taming\own\taming\project --json-out C:\taming\evtmp\f2.json
+FAIL: scripts.no_orphan_cs_meta: ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']
+FAIL: scripts.zero_byte_absent_dropped_by_prepare: cs=False meta=True (prepare_project.py >= 4fcdb10 drops both)
+tam04 verify: FAIL (96 checks, 2 failures, cs=396 plugin_dlls=24 scenes=9)
+tam04 verify stats: missing_cs_meta=0 manifest_deps=34 meta_files=3620 massage_sha256=21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c
+[exit 1]

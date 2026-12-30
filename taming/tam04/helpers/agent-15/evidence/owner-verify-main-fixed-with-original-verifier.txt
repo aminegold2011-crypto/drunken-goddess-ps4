@@ -1,0 +1,6 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe C:\taming\own\taming\tam04\verify_project.py C:\taming\proj-main-fixed-ov --overlay C:\taming\rebuilt-main-fixed --json-out C:\taming\evtmp\o3.json
+FAIL: scripts.zero_byte_has_meta: None
+FAIL: scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta
+tam04 verify: FAIL (95 checks, 2 failures, cs=396 plugin_dlls=24 scenes=9)
+tam04 verify stats: missing_cs_meta=0 manifest_deps=34 meta_files=3619 massage_sha256=21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c
+[exit 1]

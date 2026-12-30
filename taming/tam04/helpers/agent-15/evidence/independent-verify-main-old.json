@@ -1,0 +1,1077 @@
+{
+  "agent": "agent-15",
+  "baseline": "C:\\taming\\proj-main",
+  "checks": [
+    {
+      "check": "projectVersion.no_cr",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "projectVersion.exact_lines",
+      "detail": "['m_EditorVersion: 6000.0.85f1', 'm_EditorVersionWithRevision: 6000.0.85f1 (ee7790f1426a)']",
+      "ok": true
+    },
+    {
+      "check": "settings.no_cr",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "settings.activeInputHandler",
+      "detail": "got '2' want '2'",
+      "ok": true
+    },
+    {
+      "check": "settings.allowUnsafeCode",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.allowedAutorotateToLandscapeLeft",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.allowedAutorotateToLandscapeRight",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.allowedAutorotateToPortrait",
+      "detail": "got '0' want '0'",
+      "ok": true
+    },
+    {
+      "check": "settings.allowedAutorotateToPortraitUpsideDown",
+      "detail": "got '0' want '0'",
+      "ok": true
+    },
+    {
+      "check": "settings.apiCompatibilityLevel",
+      "detail": "got '3' want '3'",
+      "ok": true
+    },
+    {
+      "check": "settings.appleDeveloperTeamID",
+      "detail": "got '' want ''",
+      "ok": true
+    },
+    {
+      "check": "settings.appleEnableAutomaticSigning",
+      "detail": "got '2' want '2'",
+      "ok": true
+    },
+    {
+      "check": "settings.bundleVersion",
+      "detail": "got '1.0.0' want '1.0.0'",
+      "ok": true
+    },
+    {
+      "check": "settings.companyName",
+      "detail": "got 'Warumiyo' want 'Warumiyo'",
+      "ok": true
+    },
+    {
+      "check": "settings.defaultScreenOrientation",
+      "detail": "got '4' want '4'",
+      "ok": true
+    },
+    {
+      "check": "settings.iOSTargetOSVersionString",
+      "detail": "got '15.0' want '15.0'",
+      "ok": true
+    },
+    {
+      "check": "settings.iPhoneSdkVersion",
+      "detail": "got '988' want '988'",
+      "ok": true
+    },
+    {
+      "check": "settings.m_ActiveColorSpace",
+      "detail": "got '0' want '0'",
+      "ok": true
+    },
+    {
+      "check": "settings.m_ShowUnitySplashLogo",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.m_ShowUnitySplashScreen",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.m_SplashScreenBackgroundColor",
+      "detail": "got '{r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}' want '{r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}'",
+      "ok": true
+    },
+    {
+      "check": "settings.m_SplashScreenLogoStyle",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.overrideDefaultApplicationIdentifier",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.productName",
+      "detail": "got 'The Taming Massage Parlor - Arin Demo' want 'The Taming Massage Parlor - Arin Demo'",
+      "ok": true
+    },
+    {
+      "check": "settings.scriptingRuntimeVersion",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.stripEngineCode",
+      "detail": "got '0' want '0'",
+      "ok": true
+    },
+    {
+      "check": "settings.targetDevice",
+      "detail": "got '2' want '2'",
+      "ok": true
+    },
+    {
+      "check": "settings.uIRequiresFullScreen",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.uIStatusBarHidden",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.usePlayerLog",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.apiCompatibilityLevelPerPlatform.iPhone",
+      "detail": "got '3' want '3'",
+      "ok": true
+    },
+    {
+      "check": "settings.applicationIdentifier.iPhone",
+      "detail": "got 'com.warumiyo.tamingmassageparlor' want 'com.warumiyo.tamingmassageparlor'",
+      "ok": true
+    },
+    {
+      "check": "settings.buildNumber.iPhone",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.il2cppCompilerConfiguration.iPhone",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.managedStrippingLevel.iPhone",
+      "detail": "got '0' want '0'",
+      "ok": true
+    },
+    {
+      "check": "settings.platformArchitecture.iPhone",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.scriptingBackend.iPhone",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "settings.BuildTargetGraphicsAPIs.iOSSupport_Metal",
+      "detail": "  - m_BuildTarget: iOSSupport |     m_APIs: 10000000 |     m_Automatic: 0",
+      "ok": true
+    },
+    {
+      "check": "settings.BuildTargetDefaultTextureCompressionFormat.iOS_ASTC",
+      "detail": "  - serializedVersion: 3 |     m_BuildTarget: iOS |     m_Formats: 03000000",
+      "ok": true
+    },
+    {
+      "check": "settings.no_unpatched_placeholders",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "iosBuild.const.DefaultBuildNumber",
+      "detail": "got '1' want '1'",
+      "ok": true
+    },
+    {
+      "check": "iosBuild.const.DefaultBundleId",
+      "detail": "got 'com.warumiyo.tamingmassageparlor' want 'com.warumiyo.tamingmassageparlor'",
+      "ok": true
+    },
+    {
+      "check": "iosBuild.const.DefaultCompanyName",
+      "detail": "got 'Warumiyo' want 'Warumiyo'",
+      "ok": true
+    },
+    {
+      "check": "iosBuild.const.DefaultProductName",
+      "detail": "got 'The Taming Massage Parlor - Arin Demo' want 'The Taming Massage Parlor - Arin Demo'",
+      "ok": true
+    },
+    {
+      "check": "iosBuild.const.DefaultTargetOs",
+      "detail": "got '15.0' want '15.0'",
+      "ok": true
+    },
+    {
+      "check": "iosBuild.const.DefaultVersion",
+      "detail": "got '1.0.0' want '1.0.0'",
+      "ok": true
+    },
+    {
+      "check": "iosBuild.contract_literals",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "manifest.valid_json",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "manifest.top_level_keys",
+      "detail": "['dependencies']",
+      "ok": true
+    },
+    {
+      "check": "manifest.dependencies_dict",
+      "detail": "dict",
+      "ok": true
+    },
+    {
+      "check": "manifest.exact_module_set",
+      "detail": "missing=[] extra=[]",
+      "ok": true
+    },
+    {
+      "check": "manifest.no_non_module_packages",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "manifest.versions_1_0_0",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "manifest.canonical_json",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "packages_lock.absent_or_ok",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "manifest.baseline_diff_exact_added_modules",
+      "detail": "added=['com.unity.modules.accessibility', 'com.unity.modules.hierarchycore', 'com.unity.modules.subsystems']",
+      "ok": true
+    },
+    {
+      "check": "manifest.baseline_diff_no_removed",
+      "detail": "removed=[]",
+      "ok": true
+    },
+    {
+      "check": "manifest.baseline_diff_no_version_changes",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "plugins.dll_count_24",
+      "detail": "24",
+      "ok": true
+    },
+    {
+      "check": "plugins.meta_count_24",
+      "detail": "24",
+      "ok": true
+    },
+    {
+      "check": "plugins.all_dlls_have_meta",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "plugins.guid_formula_md5_assembly",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "plugins.editor_enabled",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "plugins.any_enabled",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "plugins.no_orphan_dll_meta",
+      "detail": "orphan=[] missing=[]",
+      "ok": true
+    },
+    {
+      "check": "metas.no_duplicate_guid",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "scripts.all_cs_have_meta",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "scripts.no_orphan_cs_meta",
+      "detail": "['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs']",
+      "ok": false
+    },
+    {
+      "check": "scripts.meta_guid_formula_assembly_namespace_type",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "scripts.meta_format_uniform",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "scripts.meta_timeCreated_uniform",
+      "detail": "[(1798640797, 396)]",
+      "ok": true
+    },
+    {
+      "check": "scripts.zero_byte_meta_consistent",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "scripts.baseline_existing_meta_formula_329",
+      "detail": "checked=329 bad=[]",
+      "ok": true
+    },
+    {
+      "check": "buildList.exact_paths_order",
+      "detail": "('Assets/Scenes/OpeningTitle.unity', 'Assets/Scenes/StartMenu.unity', 'Assets/Scenes/Opening.unity', 'Assets/Scenes/Lobby.unity', 'Assets/Scenes/MassageRoom.unity', 'Assets/Scenes/Reception.unity', 'Assets/Scenes/DateSkip.unity', 'Assets/LockerMiniGame/Scenes/LockerMiniGame.unity', 'Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity')",
+      "ok": true
+    },
+    {
+      "check": "buildList.all_enabled",
+      "detail": "['1', '1', '1', '1', '1', '1', '1', '1', '1']",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/Scenes/OpeningTitle.unity",
+      "detail": "'81866990987eef34983fafeec4bb09c9' vs 81866990987eef34983fafeec4bb09c9",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/Scenes/StartMenu.unity",
+      "detail": "'f270e98193abc294a9070f59b629fbed' vs f270e98193abc294a9070f59b629fbed",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/Scenes/Opening.unity",
+      "detail": "'dd5ad5bee51939345b48618922a3b788' vs dd5ad5bee51939345b48618922a3b788",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/Scenes/Lobby.unity",
+      "detail": "'374aafc5e550abd48ae18d30b6d411af' vs 374aafc5e550abd48ae18d30b6d411af",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/Scenes/MassageRoom.unity",
+      "detail": "'f0f92f7184beb594ca0c1fdd1acf5485' vs f0f92f7184beb594ca0c1fdd1acf5485",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/Scenes/Reception.unity",
+      "detail": "'86bfca19d40502542a0dc586172078f7' vs 86bfca19d40502542a0dc586172078f7",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/Scenes/DateSkip.unity",
+      "detail": "'53fa2c47ff45a4c43afb37dc1253a539' vs 53fa2c47ff45a4c43afb37dc1253a539",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "detail": "'d80d0544719e2fc4ea5b3142ff3d1825' vs d80d0544719e2fc4ea5b3142ff3d1825",
+      "ok": true
+    },
+    {
+      "check": "buildList.guid_matches_meta.Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+      "detail": "'76ade07adb19efa42b142922033899d0' vs 76ade07adb19efa42b142922033899d0",
+      "ok": true
+    },
+    {
+      "check": "buildList.all_unity_files_listed",
+      "detail": "unlisted=[] missing=[]",
+      "ok": true
+    },
+    {
+      "check": "scenes.no_duplicate_doc_ids",
+      "detail": "{}",
+      "ok": true
+    },
+    {
+      "check": "scenes.no_unresolved_guids",
+      "detail": "{}",
+      "ok": true
+    },
+    {
+      "check": "scenes.no_scriptless_monobehaviours",
+      "detail": "{}",
+      "ok": true
+    },
+    {
+      "check": "scenes.no_dangling_local_fileids",
+      "detail": "{}",
+      "ok": true
+    },
+    {
+      "check": "scenes.all_mscript_refs_resolve",
+      "detail": "{}",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.doc_count_1501",
+      "detail": "1501",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_doc_absent.1108",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_ref_absent.1108",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_doc_absent.1388",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_ref_absent.1388",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_doc_absent.1209",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_ref_absent.1209",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_doc_absent.1333",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_ref_absent.1333",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_doc_absent.1412",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_ref_absent.1412",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_guid_absent.dbbf95a7d8276e45c738f588a71798c2",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.orphan_guid_absent.b59dea4edaf6998877c99268e575505e",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.go_71_components",
+      "detail": "class=1 comps=('728', '435', '1106', '1107', '1109', '1110')",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.go_157_components",
+      "detail": "class=1 comps=('813', '504', '1028')",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.go_268_components",
+      "detail": "class=1 comps=('922', '580', '1031')",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.go_308_components",
+      "detail": "class=1 comps=('375',)",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.go_330_components",
+      "detail": "class=1 comps=('979', '626', '1033')",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_1106_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_1107_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_1109_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_1110_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_375_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_504_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_1028_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_580_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_1031_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_626_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "massageRoom.sibling_component_1033_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "nonsceneYaml.no_unresolved_guids",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "prepare.duplicate_files_absent",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "ciBaseline.dropped_zero_byte_script_and_meta_absent",
+      "detail": "cs=False meta=True",
+      "ok": false
+    },
+    {
+      "check": "delta.no_deletions_vs_baseline",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_valid_json",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_file_count_field",
+      "detail": "96 vs 96",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_total_bytes_field",
+      "detail": "927819 vs 927819",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_paths_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_paths_sorted",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_schema",
+      "detail": "'taming-tam04-project-overlay-v1'",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_issue_ids_TAM04_01_27",
+      "detail": "['TAM04-01', 'TAM04-02', 'TAM04-03', 'TAM04-04', 'TAM04-05', 'TAM04-06', 'TAM04-07', 'TAM04-08', 'TAM04-09', 'TAM04-10', 'TAM04-11', 'TAM04-12', 'TAM04-13', 'TAM04-14', 'TAM04-15', 'TAM04-16', 'TAM04-17', 'TAM04-18', 'TAM04-19', 'TAM04-20', 'TAM04-21', 'TAM04-22', 'TAM04-23', 'TAM04-24', 'TAM04-25', 'TAM04-26', 'TAM04-27']",
+      "ok": true
+    },
+    {
+      "check": "overlay.all_manifest_files_present_and_hashed",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_matches_actual_overlay_files",
+      "detail": "extra=[] missing=[]",
+      "ok": true
+    },
+    {
+      "check": "overlay.all_files_copied_identical_to_project",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "overlay.actions_match_baseline_presence",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "delta.project_delta_equals_overlay_set",
+      "detail": "unexpected=[]",
+      "ok": true
+    },
+    {
+      "check": "overlay.no_orphan_cs_meta_target",
+      "detail": "['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']",
+      "ok": false
+    },
+    {
+      "check": "overlay.manifest_baseline.project_settings_source_sha256",
+      "detail": "852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_baseline.massage_room_source_sha256",
+      "detail": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_baseline.massage_room_source_bytes",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_baseline.massage_room_patched_sha256",
+      "detail": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_baseline.massage_room_patched_bytes",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_baseline.scripts_total",
+      "detail": "manifest=397 actual=396",
+      "ok": false
+    },
+    {
+      "check": "overlay.manifest_baseline.missing_cs_meta_before",
+      "detail": "manifest=68 actual=67",
+      "ok": false
+    },
+    {
+      "check": "overlay.manifest_baseline.missing_cs_meta_after",
+      "detail": "manifest=0 actual=0",
+      "ok": true
+    },
+    {
+      "check": "overlay.manifest_baseline.prepare_output_dropped_count",
+      "detail": "manifest='extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False' expected dropped=5",
+      "ok": false
+    },
+    {
+      "check": "overlay.manifest_baseline.prepared_with_current_ci_rev",
+      "detail": "manifest='scripts/taming/prepare_project.py @ CI repo main 8a37e22' expected CI rev ~ 4fcdb10",
+      "ok": false
+    },
+    {
+      "check": "overlay.manifest_TAM04_19_before_count_matches_baseline",
+      "detail": "manifest=(68, 65, 2, 1) actual=(67, 64, 2, 1)",
+      "ok": false
+    },
+    {
+      "check": "overlay.manifest_TAM04_19_after_count_matches",
+      "detail": "manifest='68 deterministic MonoImporter .cs.meta files added (GUID = .' actual additions=67",
+      "ok": false
+    },
+    {
+      "check": "overlay.manifest_no_stale_zero_byte_claim",
+      "detail": "manifest still claims a zero-byte script/meta was handled",
+      "ok": false
+    },
+    {
+      "check": "overlay.readme_inventory_matches_manifest",
+      "detail": "readme=(96, 927819, 28, 68) manifest=(96, 927819, 28, 68)",
+      "ok": true
+    },
+    {
+      "check": "overlay.readme_no_stale_zero_byte_claim",
+      "detail": "README still describes 8a37e22 zero-byte script baseline",
+      "ok": false
+    }
+  ],
+  "failures": [
+    "scripts.no_orphan_cs_meta: ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs']",
+    "ciBaseline.dropped_zero_byte_script_and_meta_absent: cs=False meta=True",
+    "overlay.no_orphan_cs_meta_target: ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']",
+    "overlay.manifest_baseline.scripts_total: manifest=397 actual=396",
+    "overlay.manifest_baseline.missing_cs_meta_before: manifest=68 actual=67",
+    "overlay.manifest_baseline.prepare_output_dropped_count: manifest='extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False' expected dropped=5",
+    "overlay.manifest_baseline.prepared_with_current_ci_rev: manifest='scripts/taming/prepare_project.py @ CI repo main 8a37e22' expected CI rev ~ 4fcdb10",
+    "overlay.manifest_TAM04_19_before_count_matches_baseline: manifest=(68, 65, 2, 1) actual=(67, 64, 2, 1)",
+    "overlay.manifest_TAM04_19_after_count_matches: manifest='68 deterministic MonoImporter .cs.meta files added (GUID = .' actual additions=67",
+    "overlay.manifest_no_stale_zero_byte_claim: manifest still claims a zero-byte script/meta was handled",
+    "overlay.readme_no_stale_zero_byte_claim: README still describes 8a37e22 zero-byte script baseline"
+  ],
+  "notes": [
+    "plugin .dll.meta byte-identical to prepared baseline: 24/24",
+    "non-scene YAML assets scanned=1681 unresolved=0 scriptless=0",
+    "overlay files byte-identical to baseline (replace no-op after prepare): 24/96"
+  ],
+  "ok": false,
+  "overlay": "C:\\taming\\own\\taming\\project",
+  "project": "C:\\taming\\proj-main-ov",
+  "stats": {
+    "baseline_cs_count": 396,
+    "baseline_existing_cs_meta_formula_checked": 329,
+    "baseline_manifest_dependency_count": 31,
+    "baseline_missing_cs_meta": [
+      "Assets/Editor/iOSBuild.cs",
+      "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+      "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+      "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+      "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs",
+      "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+      "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+      "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+      "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+      "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+      "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs",
+      "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs",
+      "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+      "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+      "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs",
+      "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs",
+      "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs",
+      "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs",
+      "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+      "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs",
+      "Assets/Scripts/Assembly-CSharp/StatusRow.cs",
+      "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs",
+      "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs",
+      "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs",
+      "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+      "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+      "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+      "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+      "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs"
+    ],
+    "baseline_missing_cs_meta_split": {
+      "Assembly-CSharp": 64,
+      "Assembly-CSharp-Editor": 1,
+      "Assembly-CSharp-firstpass": 2
+    },
+    "baseline_tree_bytes": 406082140,
+    "baseline_tree_files": 7190,
+    "baseline_zero_byte_script_present": false,
+    "check_count": 151,
+    "ci_baseline_rev": "4fcdb10_or_later",
+    "cs_files": 396,
+    "cs_meta_count": 397,
+    "cs_meta_time_created": [
+      1798640797
+    ],
+    "cs_meta_wrong_count": 0,
+    "cs_split": {
+      "Assembly-CSharp": 386,
+      "Assembly-CSharp-Editor": 1,
+      "Assembly-CSharp-firstpass": 9
+    },
+    "delta_added": 68,
+    "delta_added_sample": [
+      "Assets/Editor/iOSBuild.cs.meta",
+      "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+      "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs.meta",
+      "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs.meta",
+      "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+      "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs.meta",
+      "Assets/Scripts/Assembly-CSharp/Dialogue.cs.meta",
+      "Assets/Scripts/Assembly-CSharp/Fetish.cs.meta"
+    ],
+    "delta_changed": 4,
+    "delta_changed_sample": [
+      "Assets/Scenes/MassageRoom.unity",
+      "Packages/manifest.json",
+      "ProjectSettings/ProjectSettings.asset",
+      "ProjectSettings/ProjectVersion.txt"
+    ],
+    "delta_removed": 0,
+    "delta_removed_sample": [],
+    "distinct_meta_guids": 3620,
+    "editor_build_settings_sha256": "8cd31ec1dd8269dc53befce479e9b60a48c8dd512dde9292f7c55da946c5e5fd",
+    "failure_count": 11,
+    "iosbuild_sha256": "34a370d0919953d7eb0805507fa5c4681e480e5fd99c488fbdb72713c5765225",
+    "manifest_dependency_count": 34,
+    "manifest_sha256": "64e079e1c60bba69b2fa253275818e18abdb1a55e9e494bfd31e08815f8dc822",
+    "massage_room_bytes": 873642,
+    "massage_room_docs": 1501,
+    "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+    "meta_files_with_guid": 3620,
+    "missing_cs_meta": [],
+    "nonscene_yaml_scanned": 1681,
+    "nonscene_yaml_scriptless": 0,
+    "nonscene_yaml_unresolved": 0,
+    "orphan_cs_meta": [
+      "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs"
+    ],
+    "overlay_actions": {
+      "add": 68,
+      "replace": 28
+    },
+    "overlay_actual_bytes": 927819,
+    "overlay_actual_file_count": 96,
+    "overlay_files_byte_identical_sample": [
+      "Assets/Plugins/DOTween.dll.meta",
+      "Assets/Plugins/System.Runtime.CompilerServices.Unsafe.dll.meta",
+      "Assets/Plugins/Unity.2D.Animation.Runtime.dll.meta",
+      "Assets/Plugins/Unity.2D.Common.Runtime.dll.meta",
+      "Assets/Plugins/Unity.2D.SpriteShape.Runtime.dll.meta",
+      "Assets/Plugins/Unity.Burst.Unsafe.dll.meta"
+    ],
+    "overlay_files_byte_identical_to_baseline": 24,
+    "overlay_manifest_file_count": 96,
+    "overlay_manifest_sha256": "2774b7864ce4f56da9d986b007fd672590b1d9bf7f57490b8b3e68140140809f",
+    "overlay_orphan_cs_meta": [
+      "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+    ],
+    "overlay_readme_sha256": "5d5151793120012f480774ad77f1a06412bf96586f95a2a3ee0e355d3cfd7305",
+    "plugin_dll_count": 24,
+    "plugin_dll_names": [
+      "DOTween.dll",
+      "System.Runtime.CompilerServices.Unsafe.dll",
+      "Unity.2D.Animation.Runtime.dll",
+      "Unity.2D.Common.Runtime.dll",
+      "Unity.2D.SpriteShape.Runtime.dll",
+      "Unity.Burst.Unsafe.dll",
+      "Unity.Burst.dll",
+      "Unity.Collections.LowLevel.ILSupport.dll",
+      "Unity.Collections.dll",
+      "Unity.InputSystem.ForUI.dll",
+      "Unity.InputSystem.dll",
+      "Unity.InternalAPIEngineBridge.001.dll",
+      "Unity.Mathematics.dll",
+      "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+      "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+      "Unity.RenderPipelines.Core.Runtime.dll",
+      "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+      "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+      "Unity.RenderPipelines.Universal.Runtime.dll",
+      "Unity.TextMeshPro.dll",
+      "UnityEngine.UI.dll",
+      "__Generated.dll",
+      "spine-csharp.dll",
+      "spine-unity.dll"
+    ],
+    "plugin_meta_count": 24,
+    "plugin_metas_byte_identical_to_baseline": 24,
+    "project_settings_bytes": 20117,
+    "project_settings_sha256": "6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca",
+    "project_tree_bytes": 406099791,
+    "project_tree_digest": "9f2d5a8c63fda34867eedd9b341482d2e20b762e4dbbb734c56f3f7453328c12",
+    "project_tree_files": 7258,
+    "project_version_lines": [
+      "m_EditorVersion: 6000.0.85f1",
+      "m_EditorVersionWithRevision: 6000.0.85f1 (ee7790f1426a)"
+    ],
+    "scenes": {
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 379814,
+        "dangling_local_fileids": [],
+        "docs": 700,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 194,
+        "scriptless_mb": 0,
+        "sha256": "c40eb27350c09c455bd4ff5b50c157d1293d23b63af848d61a3602949a1bb3bb",
+        "unresolved_guids": []
+      },
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 180681,
+        "dangling_local_fileids": [],
+        "docs": 331,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 98,
+        "scriptless_mb": 0,
+        "sha256": "80bde6b3d952b924069f03585e007e7b0b9aafa1522fc2418c1c20699971e781",
+        "unresolved_guids": []
+      },
+      "Assets/Scenes/DateSkip.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 280674,
+        "dangling_local_fileids": [],
+        "docs": 525,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 144,
+        "scriptless_mb": 0,
+        "sha256": "1f7967510f62da44b5a81f388263c348fe51fb804a08074400e8e70997271955",
+        "unresolved_guids": []
+      },
+      "Assets/Scenes/Lobby.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 2586918,
+        "dangling_local_fileids": [],
+        "docs": 4530,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 1298,
+        "scriptless_mb": 0,
+        "sha256": "4d6e6546e98cf043420cff49d96b0e82d132e0f0a763d408ffb01ba2d02840ff",
+        "unresolved_guids": []
+      },
+      "Assets/Scenes/MassageRoom.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 873642,
+        "dangling_local_fileids": [],
+        "docs": 1501,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 478,
+        "scriptless_mb": 0,
+        "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "unresolved_guids": []
+      },
+      "Assets/Scenes/Opening.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 59920,
+        "dangling_local_fileids": [],
+        "docs": 98,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 26,
+        "scriptless_mb": 0,
+        "sha256": "7aa7677cc60c3c53ccee50d06ac5fa1060d943970b53ee04b07de3e392a5792b",
+        "unresolved_guids": []
+      },
+      "Assets/Scenes/OpeningTitle.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 19740,
+        "dangling_local_fileids": [],
+        "docs": 31,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 11,
+        "scriptless_mb": 0,
+        "sha256": "6f762667a275e39f32fe6961d25db1fe56647eb3da05553ec2746edc7c5dcdc5",
+        "unresolved_guids": []
+      },
+      "Assets/Scenes/Reception.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 1984365,
+        "dangling_local_fileids": [],
+        "docs": 2795,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 187,
+        "scriptless_mb": 0,
+        "sha256": "49a9349d40d9d6c4e167b5fb4ee1b5fd0978cd7aa28d9d384fe18624f5bf0433",
+        "unresolved_guids": []
+      },
+      "Assets/Scenes/StartMenu.unity": {
+        "bad_mscript_refs": [],
+        "bytes": 456945,
+        "dangling_local_fileids": [],
+        "docs": 753,
+        "duplicate_doc_ids": [],
+        "m_Script_lines": 246,
+        "scriptless_mb": 0,
+        "sha256": "ec5cf97afc9590930c646f65019e47c25427817fc7e8793110423d81dd7bda5f",
+        "unresolved_guids": []
+      }
+    },
+    "unity_scene_files": 9,
+    "zero_byte_cs": []
+  },
+  "tool": "verify_tam04_independent.py"
+}

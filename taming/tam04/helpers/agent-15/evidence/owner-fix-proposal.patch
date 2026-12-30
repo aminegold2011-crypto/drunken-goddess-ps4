@@ -1,0 +1,193 @@
+diff --git a/taming/tam04/build_patch.py b/taming/tam04/build_patch.py
+index e9c6ec9..4d1d74c 100644
+--- a/taming/tam04/build_patch.py
++++ b/taming/tam04/build_patch.py
+@@ -480,6 +480,12 @@ def build(project, out_dir):
+     missing_metas, existing_guids = find_missing_script_metas(project)
+     if not missing_metas:
+         raise RuntimeError("no missing .cs.meta files found")
++    zero_byte_rel = "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs"
++    zero_byte_present = os.path.isfile(os.path.join(project, *zero_byte_rel.split("/")))
++    missing_split = collections.Counter(m["assembly"] for m in missing_metas)
++    scripts_total = 0
++    for _root, _dirs, _files in os.walk(os.path.join(project, "Assets")):
++        scripts_total += sum(1 for _name in _files if _name.endswith(".cs"))
+     computed = [m["guid"] for m in missing_metas]
+     if len(set(computed)) != len(computed):
+         raise RuntimeError("duplicate computed script GUIDs")
+@@ -541,7 +547,8 @@ def build(project, out_dir):
+         ["TAM04-20", "TAM04-21"])
+ 
+     files.sort(key=lambda f: f["path"])
+-    issues = make_issues(scene_guids, existing_meta_count, len(missing_metas), len(plugin_metas), scene_text)
++    issues = make_issues(scene_guids, existing_meta_count, len(missing_metas), len(plugin_metas), scene_text,
++                         missing_split=missing_split, zero_byte_present=zero_byte_present)
+     root_manifest = {
+         "schema": "taming-tam04-project-overlay-v1",
+         "task": "tam04",
+@@ -553,8 +560,10 @@ def build(project, out_dir):
+             "export_artifact_outer_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+             "inner_export_zip_bytes": 268010617,
+             "inner_export_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02",
+-            "prepared_with": "scripts/taming/prepare_project.py @ CI repo main 8a37e22",
+-            "prepare_output": "extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False",
++            "prepared_with": ("scripts/taming/prepare_project.py @ CI repo main 8a37e22" if zero_byte_present
++                              else "scripts/taming/prepare_project.py @ CI repo main 4fcdb10 or later (drops _PrivateImplementationDetails_.cs)"),
++            "prepare_output": ("extracted=7194 dropped=%d plugin_metas_patched=24 library_preserved=False"
++                               % (4 if zero_byte_present else 5)),
+             "unity_version": EXPECTED_UNITY_VERSION,
+             "unity_revision": EXPECTED_REVISION,
+             "project_settings_source_sha256": BASELINE_PROJECT_SETTINGS_SHA256,
+@@ -566,7 +575,7 @@ def build(project, out_dir):
+             "massage_room_patched_docs": 1501,
+             "scene_build_list": [{"path": p, "guid": g} for p, g in scene_guids],
+             "existing_script_metas_formula_verified": existing_meta_count,
+-            "scripts_total": 397,
++            "scripts_total": scripts_total,
+             "missing_cs_meta_before": len(missing_metas),
+             "missing_cs_meta_after": 0,
+         },
+@@ -599,11 +608,12 @@ def build(project, out_dir):
+             "not_added": list(FORBIDDEN_PACKAGES),
+             "reason": "Assets/Plugins ships 24 managed plugin DLLs supplying these runtime assemblies and 3339 scene m_Script references use their DLL GUIDs/fileIDs; adding matching UPM packages would duplicate assembly names and the copy-only overlay cannot delete DLLs (validate_taming_project.py also requires >=20 plugin DLLs). DOTween and Spine are asset/plugin assemblies, not UPM packages.",
+         },
+-        "upstream_out_of_scope": [
+-            "6 C# files with IL recovery hard markers (tam02)",
+-            "1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)",
+-            "59 DummyShaderTextExporter shaders (tam05)",
+-        ],
++        "upstream_out_of_scope": (
++            ["6 C# files with IL recovery hard markers (tam02)"]
++            + (["1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)"]
++               if zero_byte_present else [])
++            + ["59 DummyShaderTextExporter shaders (tam05)"]
++        ),
+     }
+     manifest_out = os.path.join(out_dir, "manifest.json")
+     write_text(manifest_out, json.dumps(root_manifest, indent=2, sort_keys=True) + "\n")
+@@ -615,7 +625,11 @@ def build(project, out_dir):
+     return root_manifest
+ 
+ 
+-def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_meta_count, scene_text):
++def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_meta_count, scene_text,
++                missing_split=None, zero_byte_present=True):
++    if missing_split is None:
++        missing_split = {"Assembly-CSharp": missing_meta_count - 3,
++                         "Assembly-CSharp-firstpass": 2, "Assembly-CSharp-Editor": 1}
+     pf = "ProjectSettings/ProjectSettings.asset"
+     return [
+         {"id": "TAM04-01", "file": pf, "issue": "Portrait and portrait-upside-down autorotation allowed in landscape-only game",
+@@ -671,7 +685,9 @@ def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_met
+          "after": "Not added: duplicate assembly names with the 24 plugin DLLs (e.g. UnityEngine.UI.dll vs com.unity.ugui, Unity.TextMeshPro.dll vs TMP, Unity.InputSystem.dll vs inputsystem, URP/Core DLLs vs SRP 17.0.4); copy-only overlay cannot delete DLLs and validator requires >=20 plugin DLLs; DOTween/Spine are asset/plugin assemblies",
+          "status": "documented"},
+         {"id": "TAM04-19", "file": "Assets/**/*.cs.meta", "issue": "Missing .cs.meta files for recovered scripts",
+-         "before": "%d missing .cs.meta (65 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)" % missing_meta_count,
++         "before": "%d missing .cs.meta (%d Assembly-CSharp + %d Assembly-CSharp-firstpass + %d Assembly-CSharp-Editor)" % (
++             missing_meta_count, missing_split.get("Assembly-CSharp", 0),
++             missing_split.get("Assembly-CSharp-firstpass", 0), missing_split.get("Assembly-CSharp-Editor", 0)),
+          "after": "%d deterministic MonoImporter .cs.meta files added (GUID = .NET Guid(md5(assembly+namespace+type))); %d existing .cs.meta verified with same formula and zero GUID collisions" % (missing_meta_count, existing_meta_count),
+          "status": "fixed"},
+         {"id": "TAM04-20", "file": "Assets/Scenes/MassageRoom.unity", "issue": "Two unresolved script GUIDs in MassageRoom.unity",
+@@ -702,9 +718,13 @@ def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_met
+          "before": "Original deployment included UPM packages; export provides 24 plugin DLLs and 3339 scene m_Script refs to 7 plugin DLL GUIDs",
+          "after": "Keep plugin DLLs (Editor=1); manifest lists only 34 built-in modules; colliding UPM packages intentionally excluded and documented",
+          "status": "documented"},
+-        {"id": "TAM04-27", "file": "Assets/**/*.cs + *.shader", "issue": "Upstream IL recovery markers, empty compiler-generated file and dummy shaders",
+-         "before": "6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders",
+-         "after": "Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land",
++        {"id": "TAM04-27", "file": "Assets/**/*.cs + *.shader",
++         "issue": ("Upstream IL recovery markers, empty compiler-generated file and dummy shaders" if zero_byte_present
++                   else "Upstream IL recovery markers and dummy shaders"),
++         "before": ("6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders" if zero_byte_present
++                    else "6 C# files with hard markers, 59/59 dummy shaders"),
++         "after": ("Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land" if zero_byte_present
++                   else "Out of tam04 scope (tam02/tam05); will remain as preflight warnings/failures until upstream slices land"),
+          "status": "upstream"},
+     ]
+ 
+diff --git a/taming/tam04/verify_project.py b/taming/tam04/verify_project.py
+index ba30716..38ea1f0 100644
+--- a/taming/tam04/verify_project.py
++++ b/taming/tam04/verify_project.py
+@@ -389,7 +389,17 @@ class Verifier:
+         missing = []
+         wrong = []
+         created = collections.Counter()
+-        zero_byte_meta = None
++        zero_byte_metas = []
++        cs_rel_set = set(os.path.relpath(p, self.project).replace(os.sep, "/") for p in cs_files)
++        orphan_metas = []
++        for root, dirs, files in os.walk(assets):
++            dirs.sort()
++            for name in sorted(files):
++                if not name.endswith(".cs.meta"):
++                    continue
++                rel_meta = os.path.relpath(os.path.join(root, name), self.project).replace(os.sep, "/")
++                if rel_meta[:-5] not in cs_rel_set:
++                    orphan_metas.append(rel_meta)
+         for path in cs_files:
+             rel = os.path.relpath(path, self.project).replace(os.sep, "/")
+             meta_path = path + ".meta"
+@@ -413,7 +423,7 @@ class Verifier:
+             if m.group(1) != expected:
+                 wrong.append((rel, "guid %s != expected %s" % (m.group(1), expected)))
+             if not text.strip():
+-                zero_byte_meta = rel
++                zero_byte_metas.append(rel)
+             # MonoImporter shape for every .cs.meta.
+             if "MonoImporter:\n  serializedVersion: 2\n" not in meta_text or \
+                     "  assetBundleVariant:\n" not in meta_text:
+@@ -421,9 +431,18 @@ class Verifier:
+             if "\r" in meta_text:
+                 wrong.append((rel, "CR in meta"))
+         self.check("scripts.all_have_meta", not missing, repr(missing[:10]))
++        self.check("scripts.no_orphan_cs_meta", not orphan_metas, repr(orphan_metas[:10]))
+         self.check("scripts.meta_guid_formula", not wrong, repr(wrong[:10]))
+         self.check("scripts.timeCreated_uniform", len(created) <= 1, repr(created.most_common(3)))
+-        self.check("scripts.zero_byte_has_meta", zero_byte_meta is not None, repr(zero_byte_meta))
++        if zero_byte_metas:
++            self.check("scripts.zero_byte_has_meta", True, repr(zero_byte_metas))
++        else:
++            zrel = "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs"
++            zmeta = zrel + ".meta"
++            self.check("scripts.zero_byte_absent_dropped_by_prepare",
++                       not os.path.isfile(self.path(zrel)) and not os.path.isfile(self.path(zmeta)),
++                       "cs=%s meta=%s (prepare_project.py >= 4fcdb10 drops both)" % (
++                           os.path.isfile(self.path(zrel)), os.path.isfile(self.path(zmeta))))
+         self.stats["missing_cs_meta"] = len(missing)
+         self.stats["bad_cs_meta"] = len(wrong)
+         self.stats["cs_meta_time_created"] = sorted(created)
+@@ -438,10 +457,14 @@ class Verifier:
+                                   "Assembly-CSharp-firstpass": len(fps),
+                                   "Assembly-CSharp-Editor": len(eds)}
+         # The MonoScript fileID for Apple/iOS refs is not relevant here; record key metas.
+-        for rel in ("Assets/Editor/iOSBuild.cs.meta",
+-                    "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+-                    "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+-                    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"):
++        key_metas = [
++            "Assets/Editor/iOSBuild.cs.meta",
++            "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
++            "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
++        ]
++        if os.path.isfile(self.path("Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs")):
++            key_metas.append("Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta")
++        for rel in key_metas:
+             self.check("scripts.key_meta_" + rel.replace("/", "_"),
+                        os.path.isfile(self.path(rel)))
+ 
+@@ -461,6 +484,13 @@ class Verifier:
+         paths = tuple(e[1] for e in entries)
+         self.check("scenes.build_list_paths_order", paths == EXPECTED_SCENES, repr(paths))
+         self.check("scenes.build_list_all_enabled", all(e[0] == "1" for e in entries))
++        all_unity = sorted(
++            os.path.relpath(os.path.join(root, name), self.project).replace(os.sep, "/")
++            for root, dirs, files in os.walk(os.path.join(self.project, "Assets"))
++            for name in files if name.endswith(".unity"))
++        self.check("scenes.all_unity_files_listed", set(all_unity) == set(EXPECTED_SCENES),
++                   "unlisted=%r missing=%r" % (sorted(set(all_unity) - set(EXPECTED_SCENES)),
++                                               sorted(set(EXPECTED_SCENES) - set(all_unity))))
+         for enabled, rel, guid in entries:
+             meta_path = self.path(rel) + ".meta"
+             if not os.path.isfile(self.path(rel)):
