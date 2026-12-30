@@ -234,7 +234,7 @@
   {
    "va": "0x144df0df0",
    "name": "GetCurrentFamAlcoholMax",
-   "semantics": "Resolves Ctx, level index [Ctx+0x274]+1 and current GameLevel; multiplier=DifficultyModifiers+0x48 (FamAlcoholMaxMultiplier); returns 12 if missing, else max(1, int(round(FamAlcoholMax * multiplier))) using float->double cvtss2sd and cvttsd2si.",
+   "semantics": "Resolves subsystem (0x144df17e0) and skill context (0x144e0a880); returns 12 if either is null. round index = [subsystem+0x274]+1; round = 0x144de6b00(skillctx, roundIndex) (no null check in native); base int32 = [round+0x8]. difficulty = 0x144e0ab30(subsystem); mult float = difficulty[+0x48] (no null check); if !_finite((double)mult) or mult<0 ->1.0f (0x146926338). xmm1=(double(mult)+double(mult))*(double)base via cvtps2pd/addsd/cvtdq2pd/mulsd; xmm1-=0.5; rax=cvtsd2si(xmm1) (int64 RNE, out-of-range -> INT64_MIN); sar rax,1; if rax<1 ->1 else eax=low32(rax).",
    "args": "this",
    "returns": "int32",
    "confidence": "confirmed_by_disassembly"
@@ -474,7 +474,7 @@
   {
    "va": "0x144decd20",
    "name": "CostScaler",
-   "semantics": "Inputs xmm0=value, xmm1=b=priceScale, xmm2=c=multiplier. Non-finite or negative b ->1.0; non-finite or negative c ->0.9. result=floor(double(b)*value*double(c)); clamp [0,600000000]; cvttsd2si int32.",
+   "semantics": "Inputs xmm0=double value, xmm1=float b=priceScale, xmm2=float c=multiplier (cvtss2sd widens b/c). Non-finite or negative b ->1.0f; non-finite or negative c ->1.0f (both fallbacks load 0x146926338 = 1.0f). result=floor((double(b)*value)*double(c)); roundpd floor; minsd 0x14695a190=2147483647.0; maxsd 0.0; cvttsd2si int32. No 600000000 cap.",
    "args": "xmm0 value, xmm1 b, xmm2 c",
    "returns": "int32",
    "confidence": "confirmed_by_disassembly"
@@ -1015,11 +1015,11 @@
    "round_cost": "0x144de6ab0",
    "free_count": "0x144df16c0/0x144e2da80",
    "trick_use": "0x144df1b70",
-   "rule": "scaler=floor(priceScale*value*mult) clamped [0,600000000] (invalid->1.0/0.9); change cost: selected combo uses cached/lookup combo cost, otherwise scaler((changeCount+1)*base, priceScale, FamRuleChangeCostMultiplier); reroll uses delta=max(count-cachedMax,0)-free and base from RerollCostBaseOverride/Base, scaler(..., DrinkRerollCostMultiplier)"
+   "rule": "scaler 0x144decd20: value=double, priceScale/changeMult/rerollMult are float32; invalid b/c fallback=1.0f (both load 0x146926338); result=floor((double(b)*value)*double(c)) clamped [0,2147483647] (0x14695a190, not 600000000); change cost: selected combo uses cached/lookup combo cost, otherwise scaler((changeCount+1)*base, priceScale, FamRuleChangeCostMultiplier); reroll uses delta=max(count-cachedMax,0)-free and base from RerollCostBaseOverride/Base, scaler(..., DrinkRerollCostMultiplier)"
   },
   "alcohol_max": {
    "va": "0x144df0df0",
-   "rule": "round FamAlcoholMax * DifficultyModifiers[+0x48], max(1,...), 12 fallback if missing; DA_GameLevel Rounds carry FamAlcoholMax values"
+   "rule": "0x144df0df0: missing subsystem/skill context -> 12; base=int32 round.FamAlcoholMax; mult=DifficultyModifiers[+0x48] (non-finite/negative ->1.0f); returns max(1, cvtsd2si_rne((2*double(mult))*double(base)-0.5)>>1) truncated to low int32 (floor for normal values, wraps on int32 overflow); DA_GameLevel Rounds carry FamAlcoholMax values"
   },
   "cutin_conditions": {
    "FamTrickCutIn": "0x144d91840",
@@ -4335,7 +4335,7 @@
     "value": 100,
     "b": 1.0,
     "c": 0.9,
-    "expected": 90
+    "expected": 89
    },
    {
     "value": 10,
@@ -4353,7 +4353,7 @@
     "value": 10,
     "b": null,
     "c": null,
-    "expected": 9
+    "expected": 10
    },
    {
     "value": 1000,
@@ -4371,7 +4371,7 @@
     "value": 1000000000,
     "b": 1.0,
     "c": 1.0,
-    "expected": 600000000
+    "expected": 1000000000
    }
   ],
   "change_cost": [

@@ -87,6 +87,21 @@ target_link_libraries(dg_p16_agent5_scoring_conformance PRIVATE
   dg_gameplay_data
   dg_warnings)
 
+# p16 agent-32 real-exe FAM conformance harness: checks all 867 Unicorn vectors
+# emitted from the original shipping executable against dg_fam_runtime.
+if(TARGET dg_fam_runtime)
+  add_executable(dg_p16_agent32_fam_conformance
+    p16_agent32_fam_conformance.cpp)
+  target_include_directories(dg_p16_agent32_fam_conformance PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/.."
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src")
+  target_compile_definitions(dg_p16_agent32_fam_conformance PRIVATE
+    "DG_P16_AGENT32_FAM_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p16_agent32_fam_exe_vectors.json\"")
+  target_link_libraries(dg_p16_agent32_fam_conformance PRIVATE
+    dg_fam_runtime
+    dg_warnings)
+endif()
+
 # r15 main-game session controller tests (b05 evidence tables, state flows,
 # bust/game-over/ending branches, deterministic full-round scenario).
 if(TARGET dg_gameplay_session)
@@ -176,6 +191,10 @@ if(NOT DG_TARGET_PS4)
           --extra-vectors "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p16_agent51_extra_vectors.json"
           --quiet)
     endif()
+  endif()
+  if(TARGET dg_p16_agent32_fam_conformance)
+    add_test(NAME gameplay.p16_agent32_fam_exe_conformance
+      COMMAND dg_p16_agent32_fam_conformance)
   endif()
   if(TARGET dg_gameplay_session_tests)
     add_test(NAME gameplay.session_controller COMMAND dg_gameplay_session_tests)

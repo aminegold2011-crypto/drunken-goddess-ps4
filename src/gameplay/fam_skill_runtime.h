@@ -47,7 +47,7 @@ namespace dg::gameplay::fam {
 inline constexpr int kFamRuleGaugeDefaultMax = 3;
 inline constexpr int kFamBlessingCountCap = 16;
 inline constexpr std::uint32_t kFamBlessingSkipFlags = 0x10200000u;
-inline constexpr int kFamCostCap = 600000000;
+inline constexpr int kFamCostCap = 2147483647;  // native CostScaler clamp
 inline constexpr int kFamAlcoholMaxFallback = 12;
 inline constexpr int kFamSkillRule0010Id = 10;
 inline constexpr int kFamSkillRule0018Id = 18;
@@ -198,6 +198,9 @@ FamBlessDrinkResult fam_bless_drink_by_id(
 // ---------------------------------------------------------------------------
 // Costs - 0x144decd20 / 0x144df1400 / 0x144df0c30
 // ---------------------------------------------------------------------------
+// 0x144decd20: native takes xmm0=double value, xmm1/xmm2=float32 b/c (the
+// doubles are rounded to float32 first), invalid/non-finite/negative b or c
+// fall back to 1.0, then floor((b*value)*c) clamped to [0, INT32_MAX].
 int fam_cost_scaler(std::int64_t value, double multiplier_b,
                     double multiplier_c);
 
@@ -233,8 +236,11 @@ struct FamRerollCostResult {
 
 FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input);
 
-// 0x144df0df0 GetCurrentFamAlcoholMax: missing round -> 12, otherwise
-// max(1, round(FamAlcoholMax * difficulty_multiplier)).
+// 0x144df0df0 GetCurrentFamAlcoholMax: missing round/subsystem -> 12.
+// Otherwise: non-finite or negative difficulty_multiplier -> 1.0f; then
+// cvtsd2si_rne((2.0 * (double)mult) * (double)int32_base - 0.5) >> 1
+// (arithmetic shift), clamped to >= 1 and truncated to the low 32 bits
+// (matches native for ties, non-integer products and int32 overflow).
 int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
                             float difficulty_multiplier);
 
