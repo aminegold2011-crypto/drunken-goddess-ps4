@@ -1,0 +1,81 @@
+{
+  "task": "tam02",
+  "agent": "agent-57",
+  "harness": "C:\\taming\\tools\\compile_acs.py (Roslyn 10.0.405, 388 sources, 168 refs, Unity 6000.0.85f1 managed refs + Assets/Plugins + aux assemblies)",
+  "baseline_tree": "C:\\taming\\newpass7",
+  "before_tree": "C:\\taming\\merged",
+  "after_tree": "C:\\taming\\slice57",
+  "before_compile": {
+    "json": "C:\\taming\\work\\merged.json",
+    "log": "C:\\taming\\work\\merged.log",
+    "log_sha256": "63e844b9ba1882731ad420141670bcb362cbf8bbcac48543c9d166935c75d42e",
+    "errors": 15924,
+    "files_with_errors": 180,
+    "override_files_applied": 214,
+    "override_refs_scanned": 168
+  },
+  "after_compile": {
+    "command": "python tools\\compile_acs.py --src slice57 --out work\\slice57.json --log work\\slice57.log",
+    "json": "C:\\taming\\work\\slice57.json",
+    "log": "C:\\taming\\work\\slice57.log",
+    "log_sha256": "b801519c80dcae6fc68a99fc619fbcb018d44faaca8421f71b8d5f954d4b8f58",
+    "json_sha256": "337fd967674c093f109bda824a7dab9f80d27986e04aceffafd3c58bac855508",
+    "exit_code": 1,
+    "seconds": 7.15,
+    "errors": 15754,
+    "files_with_errors": 177
+  },
+  "delta": {
+    "errors": -170,
+    "files_with_errors": -3,
+    "changed_per_file_entries": [
+      {"file": "MassageModeUI.cs", "errors_before": 53, "errors_after": 0},
+      {"file": "OrderSlotDrag.cs", "errors_before": 60, "errors_after": 0},
+      {"file": "WRMY\\Lobby\\ChatStageBox.cs", "errors_before": 57, "errors_after": 0}
+    ],
+    "other_file_changes": "none"
+  },
+  "files": [
+    {
+      "file": "MassageModeUI.cs",
+      "baseline_bytes": 16506,
+      "baseline_sha256": "5e0adbbc0de35f02546e3eb552ed00bbec5b5f29a8a1fa6e76a362e9635c22b4",
+      "override_bytes": 6086,
+      "override_sha256": "5301d25e5d2f46776f6c7da88b16ac763b7be7e6abd48de604b3f91d1fe67b9b",
+      "errors_before": 53,
+      "errors_after": 0,
+      "markers_before": 73,
+      "markers_after": 0,
+      "log_error_lines_after": 0
+    },
+    {
+      "file": "WRMY\\Lobby\\ChatStageBox.cs",
+      "baseline_bytes": 13706,
+      "baseline_sha256": "dc4df93dbec0b1dcfdb014adf740ef283043dfb2e7c5d1ce662649168f81615c",
+      "override_bytes": 2686,
+      "override_sha256": "5699e834b9ac8e7a886a4732a69ef353e1f422ba30eb59d24fce3e7e8e7a47c3",
+      "errors_before": 57,
+      "errors_after": 0,
+      "markers_before": 88,
+      "markers_after": 0,
+      "log_error_lines_after": 0
+    },
+    {
+      "file": "OrderSlotDrag.cs",
+      "baseline_bytes": 22804,
+      "baseline_sha256": "46e096f1c2f1e80a6c5156e5086aea97532d408c5a29c699173c3edd18eb2b5d",
+      "override_bytes": 3851,
+      "override_sha256": "c1b6c92f8def14816639de0e6bce49292e6d88e3b4db956afd77025c3fcc25a9",
+      "errors_before": 60,
+      "errors_after": 0,
+      "markers_before": 126,
+      "markers_after": 0,
+      "log_error_lines_after": 0
+    }
+  ],
+  "notes": [
+    "markers = occurrences matching /NoteDecompilerIssue|\\/\\/IL_|Console\\.WriteLine|Invalid instruction|Method not found/",
+    "Overrides were overlaid with C:\\taming\\work\\make_slice.py (copies merged -> slice57 then overlays work\\fixed) and diffed with C:\\taming\\work\\diff_slice.py.",
+    "slice57.log was scanned for 'error ' lines mentioning OrderSlotDrag.cs, ChatStageBox.cs or MassageModeUI.cs: zero matches."
+  ]
+}
