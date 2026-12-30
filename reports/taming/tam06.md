@@ -130,7 +130,7 @@ All under `taming/ci/` on branch `agent-9/tam06`; target paths and sha256 are in
   bump reminder so the directory can exist before tam fixes land.
 - `tests/test_ci_scripts.py` (31 unittest cases) and
   `tests/check_workflow_bash.py`; `tools/roslyn_compile_check.py` offline
-  compile harness; `baseline/` raw JSON/log evidence and `upstream.json`;
+  compile harness; `baseline/` raw JSON evidence and `upstream.json`;
   `README.md`, `MANIFEST.json`, `VALIDATION_CHECKLIST.md`.
 
 ## Verification
