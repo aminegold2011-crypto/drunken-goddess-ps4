@@ -255,6 +255,18 @@ if(TARGET dg_search_p16_agent39)
     dg_search_p16_agent39 dg_search_collection dg_warnings)
 endif()
 
+# p16 owner integration: recovered enum spot map + cooked level draw data
+# applied to the native placement bridge (owner files only).
+if(TARGET dg_search_native_placement AND TARGET dg_search_p16_agent39)
+  add_executable(dg_p16_owner_recovered_placement_integration
+    test_p16_owner_recovered_placement_integration.cpp)
+  target_include_directories(dg_p16_owner_recovered_placement_integration PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_p16_owner_recovered_placement_integration PRIVATE
+    dg_search_native_placement dg_search_collection dg_search_p16_agent39
+    dg_warnings)
+endif()
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
@@ -272,6 +284,10 @@ if(NOT DG_TARGET_PS4)
   if(TARGET dg_p16_agent39_level_data_tests)
     add_test(NAME gameplay.p16_agent39_level_data_tests
       COMMAND dg_p16_agent39_level_data_tests)
+  endif()
+  if(TARGET dg_p16_owner_recovered_placement_integration)
+    add_test(NAME gameplay.p16_owner_recovered_placement_integration
+      COMMAND dg_p16_owner_recovered_placement_integration)
   endif()
   if(TARGET dg_search_runtime_tests)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)

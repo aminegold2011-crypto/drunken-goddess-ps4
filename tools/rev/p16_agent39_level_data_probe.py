@@ -227,15 +227,18 @@ def parse_store_imm32(pe: PEImage, checker: Checker, name: str, va: int,
 
 
 def load_json_with_hash(path: Path, expected_sha: str, checker: Checker,
-                        name: str) -> Dict[str, Any]:
+                        name: str, display_path: str = "") -> Dict[str, Any]:
     if not path.is_file():
         raise ProbeError(f"missing repo input: {path}")
     raw = path.read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
+    # Use the committed repo-relative path so the evidence JSON is
+    # byte-reproducible across checkouts/agents (never embed an absolute root).
+    shown = display_path or path.name
     checker.check_true(
         name,
         sha == expected_sha,
-        f"{path.as_posix()} size={len(raw)} sha256={sha}",
+        f"{shown} size={len(raw)} sha256={sha}",
     )
     return json.loads(raw.decode("utf-8"))
 
@@ -584,7 +587,7 @@ def build_cooked_levels(repo_root: Path, checker: Checker,
                         cdo_defaults: Dict[str, Any]) -> Dict[str, Any]:
     path = repo_root / GAME_LEVELS_REL
     doc = load_json_with_hash(path, GAME_LEVELS_SHA256, checker,
-                              "cooked_game_levels_sha256")
+                              "cooked_game_levels_sha256", GAME_LEVELS_REL)
     assets = doc.get("assets", [])
     checker.check_true(
         "cooked_game_levels_count",
@@ -646,7 +649,7 @@ def build_spot_mapping(repo_root: Path, enum_entries: List[Dict[str, Any]],
                        checker: Checker) -> Dict[str, Any]:
     path = repo_root / SEARCH_MODE_REL
     doc = load_json_with_hash(path, SEARCH_MODE_SHA256, checker,
-                              "cooked_search_mode_sha256")
+                              "cooked_search_mode_sha256", SEARCH_MODE_REL)
 
     interact_points = doc.get("interact_points", [])
     actors = doc.get("maps", {}).get("interact_object_map", {}).get("actors", [])

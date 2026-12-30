@@ -50,7 +50,7 @@ add_library(dg_search_native_placement STATIC
 )
 add_library(dg::gameplay::search_native_placement ALIAS dg_search_native_placement)
 target_include_directories(dg_search_native_placement PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
-target_link_libraries(dg_search_native_placement PUBLIC dg_search_collection dg_warnings)
+target_link_libraries(dg_search_native_placement PUBLIC dg_search_collection dg_search_p16_agent39 dg_warnings)
 
 # p16 agent-39 recovered BCS_GameLevelDataAsset draw defaults and
 # EBCS_SearchModeInteractPointID -> cooked map actor spot_short mapping

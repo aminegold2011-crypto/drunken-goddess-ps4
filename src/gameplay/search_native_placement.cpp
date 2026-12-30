@@ -3,6 +3,8 @@
 
 #include "gameplay/search_native_placement.h"
 
+#include "gameplay/p16_agent39_level_data.h"
+
 #include <algorithm>
 
 namespace dg::gameplay::search_placement {
@@ -68,6 +70,32 @@ search::NativeEligibilityOutcome eligibility_for_spot(const NativeDrawSpot& spot
 }
 
 }  // namespace
+
+void apply_recovered_spot_map(CatalogDrawContext& ctx) {
+  ctx.spot_by_enum.clear();
+  for (const auto& info : search::p16_agent39::interact_point_ids()) {
+    if (info.value < 0 || info.value > 255) continue;
+    if (info.spot_short == nullptr) continue;
+    ctx.spot_by_enum[static_cast<std::uint8_t>(info.value)] = info.spot_short;
+  }
+}
+
+bool apply_recovered_level_draw_data(CatalogDrawContext& ctx,
+                                     int one_based_level) {
+  const auto* level =
+      search::p16_agent39::find_cooked_level_draw_data(one_based_level);
+  if (level == nullptr) return false;
+  ctx.level_data.soul_drop_count = level->soul_drop_count;
+  ctx.level_data.unique_soul_draw_rate = level->unique_soul_draw_rate;
+  ctx.level_data.soul_spot_candidates = level->soul_spot_candidates;
+  return true;
+}
+
+bool apply_recovered_catalog_defaults(CatalogDrawContext& ctx,
+                                      int one_based_level) {
+  apply_recovered_spot_map(ctx);
+  return apply_recovered_level_draw_data(ctx, one_based_level);
+}
 
 std::uint64_t native_soul_id(const search::Catalog& catalog, std::string_view soul_id) {
   const int index = find_soul_index(catalog, soul_id);

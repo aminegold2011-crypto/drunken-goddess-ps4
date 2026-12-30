@@ -88,6 +88,26 @@ struct CatalogDrawContext {
   std::map<std::uint8_t, std::string> spot_by_enum;
 };
 
+// Populates ctx.spot_by_enum from the recovered stripped-exe
+// EBCS_SearchModeInteractPointID table (p16_agent39, exe array 0x1478d6e30):
+// the 29 actor-backed enum bytes map to their exact cooked map actor
+// spot_short. Values without a placed map actor (0 None, 1 BarEntrance,
+// 27 FamRoomDocuments, 29 FamRoomMemo, 33 ToiletPaintingDoorSide) are omitted;
+// unknown bytes are never invented.
+void apply_recovered_spot_map(CatalogDrawContext& ctx);
+
+// Populates ctx.level_data from the recovered cooked BCS_GameLevelDataAsset
+// draw fields (p16_agent39; all 5 cooked levels omit the serialized fields and
+// inherit the CDO defaults 3 / 80 / {8,7,3,9}). Returns false for an invalid
+// 1-based level index (caller keeps existing level_data unchanged).
+bool apply_recovered_level_draw_data(CatalogDrawContext& ctx,
+                                     int one_based_level);
+
+// Convenience: apply the recovered spot enum map + cooked level draw data.
+// Returns false when one_based_level is outside 1..5 (spot map still applied).
+bool apply_recovered_catalog_defaults(CatalogDrawContext& ctx,
+                                      int one_based_level);
+
 // Stable host id for a catalog soul: 1 + catalog index, 0 when unknown.
 std::uint64_t native_soul_id(const search::Catalog& catalog, std::string_view soul_id);
 // Inverse lookup; empty when unknown or 0.
