@@ -1,0 +1,762 @@
+{
+  "schema": "taming-tam04-project-config-expectations-v2",
+  "task": "tam04",
+  "owner": "agent-56",
+  "verifier": "agent-12",
+  "generated_utc": "2026-12-30T14:58:09Z",
+  "scope": "Independent static verifier of ProjectSettings/iOS + manifest + plugin meta expectations for the Taming Massage Parlor Unity 6000.0.85f1 iOS project repair overlay (agent-56/tam04 259a48ce) against prepared export run 52768422933 (artifact 18249570915).",
+  "unity": {
+    "version": "6000.0.85f1",
+    "revision": "ee7790f1426a",
+    "export_run": "52768422933",
+    "export_artifact": "taming-unity-export id 18249570915",
+    "export_outer_zip_bytes": 271248264,
+    "export_outer_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+    "export_inner_zip_bytes": 268010617,
+    "export_inner_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02",
+    "prepare_ci_revision": "8a37e2279719b6e838c72bf61b7f405ddfec6f69",
+    "prepare_output": "extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False",
+    "baseline_sha256": {
+      "ProjectSettings/ProjectSettings.asset": "852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e",
+      "ProjectSettings/ProjectVersion.txt": "727158df9c30d6c5e6c248e55c937b06249dea33fabdd1434f9b600e6e92a640",
+      "ProjectSettings/EditorBuildSettings.asset": "8cd31ec1dd8269dc53befce479e9b60a48c8dd512dde9292f7c55da946c5e5fd",
+      "Packages/manifest.json": "f9eda90c6a139f513fff6b209499b17aef012462fc485be8bc4c7b87936e0f5a",
+      "Assets/Editor/iOSBuild.cs": "7c5367b4b7a2a9b52355eb7a3b43f9faadeca89c5b2a6a96c5a10a032e6000bc",
+      "Assets/Scenes/MassageRoom.unity": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9"
+    },
+    "owner_overlay_branch": "agent-56/tam04",
+    "owner_overlay_commit": "259a48ce01d2cfa73524de773b8608fd1b8e482e",
+    "owner_branch_tip_checked": "a794459a0000219a6783af2b0c034406849584d4",
+    "owner_branch_tip_note": "Later commits 37fc936c/e4d9ea91/a794459a only update reports/taming/tam04.md, taming/project/README.md, taming/project/manifest.json and taming/tam04/build_patch.py; the 96 overlay payload files under taming/project/{Assets,Packages,ProjectSettings} are unchanged from 259a48ce.",
+    "owner_overlay_files": 96,
+    "owner_overlay_bytes": 927819,
+    "owner_delivered_sha256": {
+      "ProjectSettings/ProjectSettings.asset": "6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca",
+      "ProjectSettings/ProjectVersion.txt": "5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77",
+      "ProjectSettings/EditorBuildSettings.asset": "8cd31ec1dd8269dc53befce479e9b60a48c8dd512dde9292f7c55da946c5e5fd",
+      "Packages/manifest.json": "64e079e1c60bba69b2fa253275818e18abdb1a55e9e494bfd31e08815f8dc822",
+      "Assets/Editor/iOSBuild.cs": "7c5367b4b7a2a9b52355eb7a3b43f9faadeca89c5b2a6a96c5a10a032e6000bc",
+      "Assets/Scenes/MassageRoom.unity": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c"
+    }
+  },
+  "project_version": {
+    "file": "ProjectSettings/ProjectVersion.txt",
+    "editor_version": "6000.0.85f1",
+    "revision": "ee7790f1426a",
+    "expected_version_line": "m_EditorVersion: 6000.0.85f1",
+    "expected_revision_line": "m_EditorVersionWithRevision: 6000.0.85f1 (ee7790f1426a)",
+    "source": "workflow 8a37e22 L48-49 (UNITY_VERSION 6000.0.85f1, UNITY_CHANGESET ee7790f1426a); Unity 6000.0.85f1 sample ProjectVersion.txt carries both lines; owner overlay TAM04-16"
+  },
+  "editor_script": {
+    "path": "Assets/Editor/iOSBuild.cs",
+    "sha256": "7c5367b4b7a2a9b52355eb7a3b43f9faadeca89c5b2a6a96c5a10a032e6000bc",
+    "bytes": 15870,
+    "source": "CI repo 8a37e2279719b6e838c72bf61b7f405ddfec6f69 scripts/taming/iOSBuild.cs (git blob 15,870 B LF, sha256 7c5367b4b7a2a9b52355eb7a3b43f9faadeca89c5b2a6a96c5a10a032e6000bc), installed by prepare_project.py@8a37e22; verifier accepts the LF blob or a CRLF checkout normalized to LF",
+    "sha256_normalization": "raw sha256 OR sha256 after CRLF/CR->LF normalization (Windows git core.autocrlf=true checkout of the LF git blob is 16,238 B CRLF; canonical LF blob is 15,870 B)"
+  },
+  "build_scenes": {
+    "file": "ProjectSettings/EditorBuildSettings.asset",
+    "expected_count": 9,
+    "expected_disk_scene_count": 9,
+    "expected": [
+      {
+        "path": "Assets/Scenes/OpeningTitle.unity",
+        "guid": "81866990987eef34983fafeec4bb09c9"
+      },
+      {
+        "path": "Assets/Scenes/StartMenu.unity",
+        "guid": "f270e98193abc294a9070f59b629fbed"
+      },
+      {
+        "path": "Assets/Scenes/Opening.unity",
+        "guid": "dd5ad5bee51939345b48618922a3b788"
+      },
+      {
+        "path": "Assets/Scenes/Lobby.unity",
+        "guid": "374aafc5e550abd48ae18d30b6d411af"
+      },
+      {
+        "path": "Assets/Scenes/MassageRoom.unity",
+        "guid": "f0f92f7184beb594ca0c1fdd1acf5485"
+      },
+      {
+        "path": "Assets/Scenes/Reception.unity",
+        "guid": "86bfca19d40502542a0dc586172078f7"
+      },
+      {
+        "path": "Assets/Scenes/DateSkip.unity",
+        "guid": "53fa2c47ff45a4c43afb37dc1253a539"
+      },
+      {
+        "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "guid": "d80d0544719e2fc4ea5b3142ff3d1825"
+      },
+      {
+        "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+        "guid": "76ade07adb19efa42b142922033899d0"
+      }
+    ],
+    "source": "iOSBuild.cs L38 (ExpectedSceneCount = 9) + L145-176 ValidateBuildScenes; workflow apply/validate/overlay contract; scene GUIDs are re-randomized per export run and verified from prepared run 52768422933 EditorBuildSettings.asset == Assets/**.unity.meta (agent-56 overlay manifest baseline.scene_build_list); owner overlay does not overwrite EditorBuildSettings.asset (TAM04-24)"
+  },
+  "player_settings": {
+    "file": "ProjectSettings/ProjectSettings.asset",
+    "root_key": "PlayerSettings",
+    "scalars": [
+      {
+        "id": "serializedVersion",
+        "key": "serializedVersion",
+        "type": "int",
+        "expected": 28,
+        "source": "Unity 6000.0.85f1 ProjectSettings.asset serializedVersion 28 (exported baseline)"
+      },
+      {
+        "id": "companyName",
+        "key": "companyName",
+        "type": "str",
+        "expected": "Warumiyo",
+        "source": "iOSBuild.cs L180 (ConfigurePlayer: PlayerSettings.companyName = DefaultCompanyName 'Warumiyo', L32)"
+      },
+      {
+        "id": "productName",
+        "key": "productName",
+        "type": "str",
+        "expected": "The Taming Massage Parlor - Arin Demo",
+        "source": "iOSBuild.cs L181, L31 (DefaultProductName 'The Taming Massage Parlor - Arin Demo'); workflow 8a37e22 L64"
+      },
+      {
+        "id": "bundleVersion",
+        "key": "bundleVersion",
+        "type": "str",
+        "expected": "1.0.0",
+        "source": "iOSBuild.cs L182, L28 (DefaultVersion '1.0.0'); workflow L61"
+      },
+      {
+        "id": "m_ActiveColorSpace",
+        "key": "m_ActiveColorSpace",
+        "type": "int",
+        "expected": 0,
+        "source": "iOSBuild.cs L213 (PlayerSettings.colorSpace = ColorSpace.Gamma = 0); workflow comment L21"
+      },
+      {
+        "id": "activeInputHandler",
+        "key": "activeInputHandler",
+        "type": "int",
+        "expected": 2,
+        "source": "iOSBuild.cs comment L23 (original activeInputHandler Both = 2); ProjectSettings baseline 2; Keep original value (not set by ConfigurePlayer)"
+      },
+      {
+        "id": "apiCompatibilityLevel",
+        "key": "apiCompatibilityLevel",
+        "type": "int",
+        "expected": 3,
+        "source": "iOSBuild.cs L210 (SetApiCompatibilityLevel(NamedBuildTarget.iOS, ApiCompatibilityLevel.NET_Unity_4_8 = 3)); baseline top-level 3"
+      },
+      {
+        "id": "defaultScreenOrientation",
+        "key": "defaultScreenOrientation",
+        "type": "int",
+        "expected": 4,
+        "source": "iOSBuild.cs L194 (PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation = 4 -> serialized defaultScreenOrientation); UnityCsReference PlayerSettings.bindings.cs [NativeProperty(\"DefaultScreenOrientation\")]"
+      },
+      {
+        "id": "targetDevice",
+        "key": "targetDevice",
+        "type": "int",
+        "expected": 2,
+        "source": "iOSBuild.cs L190 (PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad = 2)"
+      },
+      {
+        "id": "stripEngineCode",
+        "key": "stripEngineCode",
+        "type": "int",
+        "expected": 0,
+        "source": "iOSBuild.cs L205 (PlayerSettings.stripEngineCode = false = 0)"
+      },
+      {
+        "id": "allowUnsafeCode",
+        "key": "allowUnsafeCode",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L206 (PlayerSettings.allowUnsafeCode = true = 1)"
+      },
+      {
+        "id": "usePlayerLog",
+        "key": "usePlayerLog",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L207 (PlayerSettings.usePlayerLog = true = 1)"
+      },
+      {
+        "id": "m_ShowUnitySplashScreen",
+        "key": "m_ShowUnitySplashScreen",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L223 (PlayerSettings.SplashScreen.show = true = 1)"
+      },
+      {
+        "id": "m_ShowUnitySplashLogo",
+        "key": "m_ShowUnitySplashLogo",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L224 (PlayerSettings.SplashScreen.showUnityLogo = true = 1)"
+      },
+      {
+        "id": "m_SplashScreenLogoStyle",
+        "key": "m_SplashScreenLogoStyle",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L226 (LightOnDark = 1)"
+      },
+      {
+        "id": "iPhoneSdkVersion",
+        "key": "iPhoneSdkVersion",
+        "type": "int",
+        "expected": 988,
+        "source": "iOSBuild.cs L186 (PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK); PlayerSettingsIOS.bindings.cs iOSSdkVersion.DeviceSDK = 988"
+      },
+      {
+        "id": "iOSTargetOSVersionString",
+        "key": "iOSTargetOSVersionString",
+        "type": "str",
+        "expected": "15.0",
+        "accepted": [
+          "15.0",
+          "15"
+        ],
+        "source": "iOSBuild.cs L30, L51, L185 (targetOSVersionString = '15.0'); workflow L63 IOS_TARGET_OS '15.0'; Info.plist MinimumOSVersion check L681-684"
+      },
+      {
+        "id": "uIRequiresFullScreen",
+        "key": "uIRequiresFullScreen",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L191 (PlayerSettings.iOS.requiresFullScreen = true = 1); workflow Info.plist UIRequiresFullScreen true L600/L621"
+      },
+      {
+        "id": "uIStatusBarHidden",
+        "key": "uIStatusBarHidden",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L192 (PlayerSettings.statusBarHidden = true = 1)"
+      },
+      {
+        "id": "allowedAutorotateToPortrait",
+        "key": "allowedAutorotateToPortrait",
+        "type": "int",
+        "expected": 0,
+        "source": "iOSBuild.cs L195 (allowedAutorotateToPortrait = false = 0)"
+      },
+      {
+        "id": "allowedAutorotateToPortraitUpsideDown",
+        "key": "allowedAutorotateToPortraitUpsideDown",
+        "type": "int",
+        "expected": 0,
+        "source": "iOSBuild.cs L196 (allowedAutorotateToPortraitUpsideDown = false = 0)"
+      },
+      {
+        "id": "allowedAutorotateToLandscapeLeft",
+        "key": "allowedAutorotateToLandscapeLeft",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L197 (allowedAutorotateToLandscapeLeft = true = 1)"
+      },
+      {
+        "id": "allowedAutorotateToLandscapeRight",
+        "key": "allowedAutorotateToLandscapeRight",
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L198 (allowedAutorotateToLandscapeRight = true = 1)"
+      },
+      {
+        "id": "appleEnableAutomaticSigning",
+        "key": "appleEnableAutomaticSigning",
+        "type": "int",
+        "expected": 2,
+        "note": "AutomaticallySignValueFalse = 2 (NotSet=0, True=1, False=2); explicit false persists 2, whereas untouched default projects persist 0",
+        "source": "iOSBuild.cs L218 (PlayerSettings.iOS.appleEnableAutomaticSigning = false); PlayerSettingsIOS.bindings.cs AutomaticallySignValueFalse = 2 (NotSet=0, True=1, False=2)"
+      },
+      {
+        "id": "overrideDefaultApplicationIdentifier",
+        "key": "overrideDefaultApplicationIdentifier",
+        "type": "int",
+        "expected": 1,
+        "source": "Owner overlay manifest issue TAM04-02 (agent-56/tam04 259a48ce): with applicationIdentifier.iPhone set, overrideDefaultApplicationIdentifier must be 1 so the custom bundle id is not replaced by the default company/product identifier; baseline 0 -> 1"
+      },
+      {
+        "id": "appleDeveloperTeamID",
+        "key": "appleDeveloperTeamID",
+        "type": "str",
+        "expected": "",
+        "source": "iOSBuild.cs L219 (PlayerSettings.iOS.appleDeveloperTeamID = string.Empty)"
+      }
+    ],
+    "color": {
+      "id": "m_SplashScreenBackgroundColor",
+      "key": "m_SplashScreenBackgroundColor",
+      "expected": {
+        "r": 0.13725491,
+        "g": 0.12156863,
+        "b": 0.1254902,
+        "a": 1.0
+      },
+      "tolerance": 1e-07,
+      "source": "iOSBuild.cs L225 (SplashScreen.backgroundColor = new Color(0.13725491f, 0.12156863f, 0.1254902f, 1f)); baseline already matches"
+    },
+    "forbidden_keys": [
+      {
+        "id": "defaultInterfaceOrientation",
+        "key": "defaultInterfaceOrientation",
+        "reason": "Not a Unity 6 PlayerSettings.asset serialized key; defaultInterfaceOrientation is [NativeProperty(\"DefaultScreenOrientation\")], persisted as defaultScreenOrientation: 4",
+        "source": "UnityCsReference PlayerSettings.bindings.cs (defaultInterfaceOrientation is [NativeProperty(\"DefaultScreenOrientation\")]); serialized key is defaultScreenOrientation: 4; Unity 6 serializedVersion 28 samples"
+      }
+    ],
+    "platform_maps": [
+      {
+        "id": "applicationIdentifier.iPhone",
+        "key": "applicationIdentifier",
+        "platform": "iPhone",
+        "noncanonical_platforms": [
+          "iOS"
+        ],
+        "type": "str",
+        "expected": "com.warumiyo.tamingmassageparlor",
+        "source": "iOSBuild.cs L27, L183 (SetApplicationIdentifier(NamedBuildTarget.iOS, bundleId)); workflow L60 IOS_BUNDLE_ID; Unity 6 samples serialize key as iPhone"
+      },
+      {
+        "id": "buildNumber.iPhone",
+        "key": "buildNumber",
+        "platform": "iPhone",
+        "noncanonical_platforms": [
+          "iOS"
+        ],
+        "type": "str",
+        "expected": "1",
+        "source": "iOSBuild.cs L29, L184 (PlayerSettings.iOS.buildNumber = buildNumber); workflow L62 IOS_BUILD_NUMBER '1'; public 6000.0.85f1 samples serialize buildNumber.iPhone"
+      },
+      {
+        "id": "scriptingBackend.iPhone",
+        "key": "scriptingBackend",
+        "platform": "iPhone",
+        "noncanonical_platforms": [
+          "iOS"
+        ],
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L200 (SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP)); PlayerSettings.bindings.cs ScriptingImplementation.IL2CPP = 1; samples use iPhone key"
+      },
+      {
+        "id": "platformArchitecture.iPhone",
+        "key": "platformArchitecture",
+        "platform": "iPhone",
+        "noncanonical_platforms": [
+          "iOS"
+        ],
+        "type": "int",
+        "expected": 1,
+        "source": "iOSBuild.cs L201 (SetArchitecture(NamedBuildTarget.iOS, 1)); Unity 6 sample ios_arf: platformArchitecture: iPhone: 1"
+      },
+      {
+        "id": "il2cppCompilerConfiguration.iPhone",
+        "key": "il2cppCompilerConfiguration",
+        "platform": "iPhone",
+        "noncanonical_platforms": [
+          "iOS"
+        ],
+        "type": "int",
+        "expected": 1,
+        "note": "Il2CppCompilerConfiguration.Release = 1 (Debug=0, Release=1, Master=2)",
+        "source": "iOSBuild.cs L202 (SetIl2CppCompilerConfiguration(NamedBuildTarget.iOS, Il2CppCompilerConfiguration.Release)); PlayerSettings.bindings.cs Release = 1 (Debug=0, Release=1, Master=2)"
+      },
+      {
+        "id": "managedStrippingLevel.iPhone",
+        "key": "managedStrippingLevel",
+        "platform": "iPhone",
+        "noncanonical_platforms": [
+          "iOS"
+        ],
+        "type": "int",
+        "expected": 0,
+        "note": "ManagedStrippingLevel.Disabled = 0",
+        "source": "iOSBuild.cs L204 (SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Disabled)); PlayerSettings.bindings.cs ManagedStrippingLevel.Disabled = 0"
+      },
+      {
+        "id": "apiCompatibilityLevelPerPlatform.iPhone",
+        "key": "apiCompatibilityLevelPerPlatform",
+        "platform": "iPhone",
+        "noncanonical_platforms": [
+          "iOS"
+        ],
+        "type": "int",
+        "expected": 3,
+        "note": "ApiCompatibilityLevel.NET_Unity_4_8 = NET_4_6 = 3",
+        "source": "iOSBuild.cs L210 (SetApiCompatibilityLevel(NamedBuildTarget.iOS, ApiCompatibilityLevel.NET_Unity_4_8)); PlayerSettings.bindings.cs NET_Unity_4_8 = NET_4_6 = 3"
+      }
+    ],
+    "struct_lists": [
+      {
+        "id": "m_BuildTargetGraphicsAPIs.iOSSupport",
+        "key": "m_BuildTargetGraphicsAPIs",
+        "build_target": "iOSSupport",
+        "expect": [
+          {
+            "field": "m_APIs",
+            "value": "10000000",
+            "normalize": "hex_bytes"
+          },
+          {
+            "field": "m_Automatic",
+            "value": 0,
+            "normalize": "int"
+          }
+        ],
+        "source": "iOSBuild.cs L214-215, L268-271 (SetUseDefaultGraphicsAPIs(BuildTarget.iOS, false) + SetGraphicsAPIs(BuildTarget.iOS, [GraphicsDeviceType.Metal] = 16)); Unity 6 serializedVersion 28 samples: m_BuildTarget iOSSupport, m_APIs 10000000 (0x10 Metal32), m_Automatic 0"
+      },
+      {
+        "id": "m_BuildTargetDefaultTextureCompressionFormat.iOS",
+        "key": "m_BuildTargetDefaultTextureCompressionFormat",
+        "build_target": "iOS",
+        "expect": [
+          {
+            "field": "serializedVersion",
+            "value": 3,
+            "normalize": "int"
+          },
+          {
+            "field": "m_Formats",
+            "value": "03000000",
+            "normalize": "hex_bytes"
+          }
+        ],
+        "source": "iOSBuild.cs L228, L287-336 ConfigureIosTextureCompression (ASTC = 3, TextureCompressionFormat.ASTC = 3); Unity 6 serializedVersion 28 samples: serializedVersion 3, m_BuildTarget iOS, m_Formats 03000000"
+      }
+    ]
+  },
+  "manifest": {
+    "file": "Packages/manifest.json",
+    "plugin_dir": "Assets/Plugins",
+    "policy": {
+      "id": "builtin_modules_only_keep_plugins",
+      "summary": "Keep the 24 exported plugin DLLs (21 runtime assemblies incl. UnityEngine.UI, Unity.TextMeshPro, Unity.InputSystem(+ForUI), URP/Core/2D/Burst/Collections/Mathematics, plus DOTween, spine-csharp, spine-unity, System.Runtime.CompilerServices.Unsafe, __Generated) and list only the 34 built-in com.unity.modules.* at 1.0.0. Matching UPM packages are intentionally NOT added because they would duplicate assembly names next to the DLLs; the copy-only overlay cannot delete DLLs and validate_taming_project.py requires >= 20 plugin DLLs.",
+      "source": "agent-56 overlay README 'Package / plugin decision' + taming/project/manifest.json manifest_policy (agent-56/tam04 259a48ce); 2026-12-30 #tam04 manifest decision"
+    },
+    "runtime_dependency_source": "Assets/Resources/PerformanceTestRunInfo.json",
+    "expected_modules": [
+      "com.unity.modules.accessibility",
+      "com.unity.modules.ai",
+      "com.unity.modules.androidjni",
+      "com.unity.modules.animation",
+      "com.unity.modules.assetbundle",
+      "com.unity.modules.audio",
+      "com.unity.modules.cloth",
+      "com.unity.modules.director",
+      "com.unity.modules.hierarchycore",
+      "com.unity.modules.imageconversion",
+      "com.unity.modules.imgui",
+      "com.unity.modules.jsonserialize",
+      "com.unity.modules.particlesystem",
+      "com.unity.modules.physics",
+      "com.unity.modules.physics2d",
+      "com.unity.modules.screencapture",
+      "com.unity.modules.subsystems",
+      "com.unity.modules.terrain",
+      "com.unity.modules.terrainphysics",
+      "com.unity.modules.tilemap",
+      "com.unity.modules.ui",
+      "com.unity.modules.uielements",
+      "com.unity.modules.umbra",
+      "com.unity.modules.unityanalytics",
+      "com.unity.modules.unitywebrequest",
+      "com.unity.modules.unitywebrequestassetbundle",
+      "com.unity.modules.unitywebrequestaudio",
+      "com.unity.modules.unitywebrequesttexture",
+      "com.unity.modules.unitywebrequestwww",
+      "com.unity.modules.vehicles",
+      "com.unity.modules.video",
+      "com.unity.modules.vr",
+      "com.unity.modules.wind",
+      "com.unity.modules.xr"
+    ],
+    "module_version": "1.0.0",
+    "baseline_modules": [
+      "com.unity.modules.ai",
+      "com.unity.modules.androidjni",
+      "com.unity.modules.animation",
+      "com.unity.modules.assetbundle",
+      "com.unity.modules.audio",
+      "com.unity.modules.cloth",
+      "com.unity.modules.director",
+      "com.unity.modules.imageconversion",
+      "com.unity.modules.imgui",
+      "com.unity.modules.jsonserialize",
+      "com.unity.modules.particlesystem",
+      "com.unity.modules.physics",
+      "com.unity.modules.physics2d",
+      "com.unity.modules.screencapture",
+      "com.unity.modules.terrain",
+      "com.unity.modules.terrainphysics",
+      "com.unity.modules.tilemap",
+      "com.unity.modules.ui",
+      "com.unity.modules.uielements",
+      "com.unity.modules.umbra",
+      "com.unity.modules.unityanalytics",
+      "com.unity.modules.unitywebrequest",
+      "com.unity.modules.unitywebrequestassetbundle",
+      "com.unity.modules.unitywebrequestaudio",
+      "com.unity.modules.unitywebrequesttexture",
+      "com.unity.modules.unitywebrequestwww",
+      "com.unity.modules.vehicles",
+      "com.unity.modules.video",
+      "com.unity.modules.vr",
+      "com.unity.modules.wind",
+      "com.unity.modules.xr"
+    ],
+    "added_modules": [
+      "com.unity.modules.accessibility",
+      "com.unity.modules.hierarchycore",
+      "com.unity.modules.subsystems"
+    ],
+    "owner_documented_not_added_packages": [
+      "com.esotericsoftware.spine.spine-csharp",
+      "com.esotericsoftware.spine.spine-unity",
+      "com.unity.2d.animation",
+      "com.unity.2d.aseprite",
+      "com.unity.2d.common",
+      "com.unity.2d.pixel-perfect",
+      "com.unity.2d.psdimporter",
+      "com.unity.2d.sprite",
+      "com.unity.2d.spriteshape",
+      "com.unity.2d.tilemap",
+      "com.unity.2d.tilemap.extras",
+      "com.unity.burst",
+      "com.unity.collab-proxy",
+      "com.unity.collections",
+      "com.unity.ext.nunit",
+      "com.unity.feature.2d",
+      "com.unity.ide.rider",
+      "com.unity.ide.visualstudio",
+      "com.unity.inputsystem",
+      "com.unity.mathematics",
+      "com.unity.multiplayer.center",
+      "com.unity.nuget.mono-cecil",
+      "com.unity.render-pipelines.core",
+      "com.unity.render-pipelines.universal",
+      "com.unity.render-pipelines.universal-config",
+      "com.unity.rendering.light-transport",
+      "com.unity.searcher",
+      "com.unity.shadergraph",
+      "com.unity.test-framework",
+      "com.unity.test-framework.performance",
+      "com.unity.timeline",
+      "com.unity.ugui",
+      "com.unity.visualscripting"
+    ],
+    "plugin_dlls": [
+      "DOTween.dll",
+      "System.Runtime.CompilerServices.Unsafe.dll",
+      "Unity.2D.Animation.Runtime.dll",
+      "Unity.2D.Common.Runtime.dll",
+      "Unity.2D.SpriteShape.Runtime.dll",
+      "Unity.Burst.Unsafe.dll",
+      "Unity.Burst.dll",
+      "Unity.Collections.LowLevel.ILSupport.dll",
+      "Unity.Collections.dll",
+      "Unity.InputSystem.ForUI.dll",
+      "Unity.InputSystem.dll",
+      "Unity.InternalAPIEngineBridge.001.dll",
+      "Unity.Mathematics.dll",
+      "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+      "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+      "Unity.RenderPipelines.Core.Runtime.dll",
+      "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+      "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+      "Unity.RenderPipelines.Universal.Runtime.dll",
+      "Unity.TextMeshPro.dll",
+      "UnityEngine.UI.dll",
+      "__Generated.dll",
+      "spine-csharp.dll",
+      "spine-unity.dll"
+    ],
+    "plugin_dll_guids": {
+      "DOTween.dll": "9684ab7ac98f2cc8be57bb5146ddf8ea",
+      "System.Runtime.CompilerServices.Unsafe.dll": "8f5abbffcf2903ce2a87297afbb7b1fc",
+      "Unity.2D.Animation.Runtime.dll": "f68e4d9210748575b7313c5ba1460876",
+      "Unity.2D.Common.Runtime.dll": "d462138d8923d273fcf1412cc352d456",
+      "Unity.2D.SpriteShape.Runtime.dll": "12831dbd5a9e24fd92fe9a125c26ccae",
+      "Unity.Burst.Unsafe.dll": "f3e57126236932925e5621371b4cd0c2",
+      "Unity.Burst.dll": "f9e6ab31de7e28f8ee6d8bccbf68c30b",
+      "Unity.Collections.LowLevel.ILSupport.dll": "c88e9feb8b93381fbd709693297e0021",
+      "Unity.Collections.dll": "1e2cd6865d5432b3da74f10a8513ff92",
+      "Unity.InputSystem.ForUI.dll": "c445df69fc7778a003d6dd4a335bd0d4",
+      "Unity.InputSystem.dll": "a7c8ed169960a6d09f38393641221f85",
+      "Unity.InternalAPIEngineBridge.001.dll": "2f92b61a7e05d70dfa91c2dffdda434e",
+      "Unity.Mathematics.dll": "602fd9348eb91a11ff8b03dba11afd47",
+      "Unity.RenderPipeline.Universal.ShaderLibrary.dll": "63b56368cfda4a6094baf9123f30bd22",
+      "Unity.RenderPipelines.Core.Runtime.Shared.dll": "c30d19b0196f9d14d49f7f9ec4cc25a0",
+      "Unity.RenderPipelines.Core.Runtime.dll": "57c9a3e5193e26c4b968cc86e528416d",
+      "Unity.RenderPipelines.GPUDriven.Runtime.dll": "ccf74b6c97a7d75659a966dc3e4add10",
+      "Unity.RenderPipelines.Universal.2D.Runtime.dll": "841024f847a9ee126ccc5cbf660ee0d4",
+      "Unity.RenderPipelines.Universal.Runtime.dll": "c88ab7b37c4f350242674d2efd621c19",
+      "Unity.TextMeshPro.dll": "67dfb1fdfb2b407222eda8e23ac8b724",
+      "UnityEngine.UI.dll": "d3e719b59ab71ba3f6b398058c866280",
+      "__Generated.dll": "cc7e543252cb63203527c9e973a2c818",
+      "spine-csharp.dll": "64d63b0eb7497faf6b2257eeb6a1a632",
+      "spine-unity.dll": "ebe353a9e51fc6708625f16edcb81e06"
+    },
+    "plugin_guid_formula": "lowercase hex of .NET Guid(md5(utf8(assemblyName))) = uuid.UUID(bytes_le=md5(utf8(dll_stem))) without hyphens; validated 24/24 on run 52768422933 (owner TAM04-22 / README)",
+    "plugin_importer": {
+      "serialized_version": 3,
+      "Any": 1,
+      "Editor": 1
+    },
+    "package_assembly_map": {
+      "com.unity.2d.animation": [
+        "Unity.2D.Animation.Runtime"
+      ],
+      "com.unity.2d.common": [
+        "Unity.2D.Common.Runtime",
+        "Unity.InternalAPIEngineBridge.001"
+      ],
+      "com.unity.2d.spriteshape": [
+        "Unity.2D.SpriteShape.Runtime"
+      ],
+      "com.unity.burst": [
+        "Unity.Burst",
+        "Unity.Burst.Unsafe"
+      ],
+      "com.unity.collections": [
+        "Unity.Collections",
+        "Unity.Collections.LowLevel.ILSupport"
+      ],
+      "com.unity.inputsystem": [
+        "Unity.InputSystem",
+        "Unity.InputSystem.ForUI"
+      ],
+      "com.unity.mathematics": [
+        "Unity.Mathematics"
+      ],
+      "com.unity.render-pipelines.core": [
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Core.Runtime.Shared",
+        "Unity.RenderPipelines.GPUDriven.Runtime"
+      ],
+      "com.unity.render-pipelines.universal": [
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Universal.2D.Runtime",
+        "Unity.RenderPipeline.Universal.ShaderLibrary"
+      ],
+      "com.unity.ugui": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+      ]
+    },
+    "reference_scan_extensions": [
+      ".prefab",
+      ".unity",
+      ".asset"
+    ],
+    "expected_plugin_guid_reference_count": 2902,
+    "expected_plugin_guid_reference_files": 124,
+    "reference_scan_source": "baseline prepared run 52768422933: 2902 guid references to the 24 plugin DLL meta GUIDs across 124 Assets YAML files (2178 in 9 scenes; UnityEngine.UI 2632, RenderPipelines.Core.Runtime 129, spine-unity 55, TextMeshPro 33, RenderPipelines.Universal.Runtime 29, InputSystem 21, RenderPipelines.Universal.2D.Runtime 2, DOTween 1); unchanged by owner overlay"
+  },
+  "policy_evidence": {
+    "original_runtime_dependency_total": 67,
+    "original_runtime_module_count": 34,
+    "original_runtime_non_module_count": 33,
+    "note": "Original runtime PerformanceTestRunInfo.json lists 34 modules + 33 non-module packages. Under the owner policy the 34 modules are restored in manifest.json; the 33 non-module packages remain documented evidence only because plugin DLLs are kept. Helper agent-17/agent-48 remap work is out of scope of this overlay.",
+    "alternative_upm_package_evidence_2026_12_30": {
+      "registry_served": {
+        "com.unity.inputsystem": {
+          "version": "1.20.0",
+          "unity": "6000.0",
+          "tarball_bytes": 15036147,
+          "tarball_sha256": "7f1050d80b8771ad2d3405972b1e222d4fa4fb409521521020d1eae341bd95e5",
+          "dependencies": {
+            "com.unity.modules.uielements": "1.0.0"
+          }
+        },
+        "com.unity.2d.animation": {
+          "version": "10.2.3",
+          "unity": "6000.0",
+          "tarball_bytes": 28568540,
+          "tarball_sha256": "c87f1c88ff24d7fed8f7b750d4e88a311caa23bdd02922bba488390dc093435d",
+          "dependencies": {
+            "com.unity.2d.common": "9.1.2",
+            "com.unity.2d.sprite": "1.0.0",
+            "com.unity.collections": "1.2.4",
+            "com.unity.modules.animation": "1.0.0",
+            "com.unity.modules.uielements": "1.0.0"
+          }
+        },
+        "com.unity.2d.common": {
+          "version": "9.1.2",
+          "unity": "6000.0",
+          "tarball_bytes": 1560117,
+          "tarball_sha256": "c5d1809cb77b1869358068490b3d85085a3b562903858aad2be8d32946a81972",
+          "dependencies": {
+            "com.unity.burst": "1.8.4",
+            "com.unity.2d.sprite": "1.0.0",
+            "com.unity.mathematics": "1.1.0",
+            "com.unity.modules.animation": "1.0.0",
+            "com.unity.modules.uielements": "1.0.0"
+          }
+        },
+        "com.unity.2d.spriteshape": {
+          "version": "10.1.1",
+          "unity": "6000.0",
+          "tarball_bytes": 6467645,
+          "tarball_sha256": "3e10d421c17bbcc372ebc6cf989df3bd1ace7b350d30fd1a041ec530eed3bfe4",
+          "dependencies": {
+            "com.unity.2d.common": "9.1.2",
+            "com.unity.mathematics": "1.1.0",
+            "com.unity.modules.physics2d": "1.0.0"
+          }
+        },
+        "com.unity.burst": {
+          "version": "1.8.30",
+          "unity": "6000.0",
+          "tarball_bytes": 407791913,
+          "tarball_sha256": "2de904f0b05d5fbc7efcfaae5f5e5db14dda38ec271411fdf30fb42fd5b4d869",
+          "dependencies": {
+            "com.unity.mathematics": "1.2.1",
+            "com.unity.modules.jsonserialize": "1.0.0"
+          }
+        },
+        "com.unity.collections": {
+          "version": "2.7.1",
+          "unity": "6000.0",
+          "tarball_bytes": 986560,
+          "tarball_sha256": "78a92413b2117dac99b324a3a3c82bc836ad1e0203f12d8ba98840bc812f72fa",
+          "dependencies": {
+            "com.unity.burst": "1.8.29",
+            "com.unity.mathematics": "1.3.2",
+            "com.unity.test-framework": "1.4.6",
+            "com.unity.nuget.mono-cecil": "1.11.6",
+            "com.unity.test-framework.performance": "3.0.3"
+          }
+        },
+        "com.unity.mathematics": {
+          "version": "1.3.2",
+          "unity": "2021.3",
+          "tarball_bytes": 1358657,
+          "tarball_sha256": "46ceff30191fe11f8e6f4379677885694148bc7c510d9a08e7b07e05d09b8332",
+          "dependencies": {}
+        },
+        "com.unity.searcher": {
+          "version": "4.9.3",
+          "unity": "2019.1",
+          "tarball_bytes": 1069743,
+          "tarball_sha256": "fcefab1d296b236a54dec033e31e49bad724155c5dc0d18140324580cf06b9fb",
+          "dependencies": {}
+        }
+      },
+      "editor_bundled_plan_not_on_public_registry": {
+        "com.unity.render-pipelines.universal": "17.0.4",
+        "com.unity.render-pipelines.core": "17.0.4",
+        "com.unity.shadergraph": "17.0.4",
+        "com.unity.render-pipelines.universal-config": "17.0.3",
+        "com.unity.ugui": "2.0.0"
+      },
+      "note": "probed 2026-12-30 on packages.unity.com: 8 packages exist at exact tarball hashes; URP/core/shadergraph/universal-config/ugui returned HTTP 404 and would rely on editor-bundled builtin packages. This alternative is NOT active in the delivered overlay (package pins intentionally not added)."
+    }
+  }
+}
