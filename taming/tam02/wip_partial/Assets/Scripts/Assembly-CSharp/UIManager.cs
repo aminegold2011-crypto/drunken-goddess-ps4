@@ -1026,8 +1026,8 @@ public class UIManager : MonoBehaviour
 					if (!flag19)
 					{
 						Bounds textBounds = target.textBounds;
-						_003Ccenter_003E5__9 = textBounds.m_Center;
-						vector2 = textBounds.m_Center * _003CbaseScale_003E5__7;
+						_003Ccenter_003E5__9 = textBounds.center;
+						vector2 = textBounds.center * _003CbaseScale_003E5__7;
 						float num15 = (float)vector;
 						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [this @ rcx (UIManager+<GainPopRoutine>d__46)+74]");
 						num6 = num15 * 0f;
@@ -1138,7 +1138,7 @@ public class UIManager : MonoBehaviour
 
 	[Header("Face")]
 	[SerializeField]
-	private RectTransform faceTransform;
+	public RectTransform faceTransform;
 
 	[SerializeField]
 	private Vector2 faceOffset;
@@ -1146,7 +1146,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField]
 	private float faceSpeedMultiplier;
 
-	private int currentPose;
+	public int currentPose;
 
 	private bool isAnimating;
 

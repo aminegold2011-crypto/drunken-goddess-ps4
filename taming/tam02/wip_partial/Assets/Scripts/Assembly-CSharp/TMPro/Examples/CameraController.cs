@@ -369,17 +369,17 @@ namespace TMPro.Examples
 			if ((float)touchCount == 1f)
 			{
 				Touch touch = Input.GetTouch(0);
-				_ = touch.m_TapCount;
-				_ = touch.m_maximumPossiblePressure;
-				_ = touch.m_AzimuthAngle;
+				_ = touch.tapCount;
+				_ = touch.maximumPossiblePressure;
+				_ = touch.azimuthAngle;
 				Touch touch2 = default;
 				TouchPhase phase = touch2.phase;
 				if (phase == TouchPhase.Moved)
 				{
 					Touch touch3 = Input.GetTouch(0);
-					_ = touch3.m_TapCount;
-					_ = touch3.m_maximumPossiblePressure;
-					_ = touch3.m_AzimuthAngle;
+					_ = touch3.tapCount;
+					_ = touch3.maximumPossiblePressure;
+					_ = touch3.azimuthAngle;
 					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180DAB210");
 					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v6 @ rbp_v1+154]");
 					if (!(0f > 0.01f))
@@ -437,20 +437,20 @@ namespace TMPro.Examples
 				goto IL_0d4d;
 			}
 			Touch touch4 = Input.GetTouch(0);
-			_ = touch4.m_FingerId;
+			_ = touch4.fingerId;
 			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v300 @ rax_v11 (UnityEngine.Touch)+10]");
 			_ = 0;
-			_ = touch4.m_TapCount;
-			_ = touch4.m_maximumPossiblePressure;
-			_ = touch4.m_AzimuthAngle;
+			_ = touch4.tapCount;
+			_ = touch4.maximumPossiblePressure;
+			_ = touch4.azimuthAngle;
 			Touch touch5 = Input.GetTouch(1);
 			object obj3 = obj - 80;
-			obj = touch5.m_FingerId;
+			obj = touch5.fingerId;
 			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v385 @ rax_v13 (UnityEngine.Touch)+10]");
 			_ = 0;
-			_ = touch5.m_TapCount;
-			_ = touch5.m_maximumPossiblePressure;
-			_ = touch5.m_AzimuthAngle;
+			_ = touch5.tapCount;
+			_ = touch5.maximumPossiblePressure;
+			_ = touch5.azimuthAngle;
 			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @181C28340");
 			object obj4 = obj - 80;
 			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180DAB210");
@@ -507,7 +507,7 @@ namespace TMPro.Examples
 				Ray ray = main.ScreenPointToRay((Vector3)(&x));
 				bool flag = Physics.Raycast((Ray)(&origin), out *(RaycastHit*)(obj + 80), 300f, 23552);
 				bool flag2 = !flag;
-				origin = ray.m_Origin;
+				origin = ray.origin;
 				x = mousePosition.x;
 				num19 = 23552;
 				num6 = 300f;
@@ -523,7 +523,7 @@ namespace TMPro.Examples
 						MovementSmoothing = previousSmoothing;
 					}
 					OrbitalAngle = 0f;
-					origin = ray.m_Origin;
+					origin = ray.origin;
 					x = mousePosition.x;
 					num19 = 23552;
 					num6 = 300f;

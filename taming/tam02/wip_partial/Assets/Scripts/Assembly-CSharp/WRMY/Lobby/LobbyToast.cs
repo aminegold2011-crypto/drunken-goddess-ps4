@@ -448,7 +448,7 @@ namespace WRMY.Lobby
 										component2.m_UiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
 										float num5 = default;
 										component2.referenceResolution = (Vector2)num5;
-										component2.m_MatchWidthOrHeight = 0.5f;
+										component2.matchWidthOrHeight = 0.5f;
 										CanvasGroup component3 = gameObject.GetComponent<CanvasGroup>();
 										bool flag16 = (object)component3 == null;
 										float num6 = num5;

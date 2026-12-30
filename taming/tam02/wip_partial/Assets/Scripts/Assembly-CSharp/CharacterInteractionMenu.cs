@@ -155,7 +155,7 @@ public class CharacterInteractionMenu : MonoBehaviour
 
 	[Tooltip("Row picture of the big centre-screen choice (reception time). Set by Tools > WRMY > Set Up Dana Approach")]
 	[SerializeField]
-	private Sprite choiceRowSprite;
+	public Sprite choiceRowSprite;
 
 	[Header("Blocking")]
 	[SerializeField]

@@ -1164,7 +1164,7 @@ public class ActionOrderManager : MonoBehaviour
 
 	[Header("Time Cost")]
 	[SerializeField]
-	private float actionCostSeconds;
+	public float actionCostSeconds;
 
 	[Header("Rejection")]
 	[SerializeField]

@@ -1325,7 +1325,7 @@ public class SMMassage : MonoBehaviour
 		goto IL_04f0;
 	}
 
-	private void ApplyBody(SkeletonGraphic skeleton)
+	public void ApplyBody(SkeletonGraphic skeleton)
 	{
 		//IL_0140: Expected Obj, but got I4
 		//IL_0129: Expected Obj, but got I4

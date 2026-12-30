@@ -340,11 +340,11 @@ namespace Reception.Utils
 			}
 		}
 
-		private MonoBehaviour host;
+		public MonoBehaviour host;
 
 		private List<Func<IEnumerator>> steps;
 
-		private Coroutine running;
+		public Coroutine running;
 
 		public bool IsRunning
 		{

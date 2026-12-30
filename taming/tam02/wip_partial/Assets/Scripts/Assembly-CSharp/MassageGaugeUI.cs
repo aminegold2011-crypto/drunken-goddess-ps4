@@ -792,7 +792,7 @@ public class MassageGaugeUI : MonoBehaviour
 	private float relaxationSleepFillDuration;
 
 	[SerializeField]
-	private GaugeBar arousalGauge;
+	public GaugeBar arousalGauge;
 
 	[SerializeField]
 	private GaugeBar ejaculationGauge;
@@ -849,10 +849,10 @@ public class MassageGaugeUI : MonoBehaviour
 
 	[Header("Text")]
 	[SerializeField]
-	private TMP_Text rageText;
+	public TMP_Text rageText;
 
 	[SerializeField]
-	private TMP_Text affectionLevelText;
+	public TMP_Text affectionLevelText;
 
 	[Header("Relaxation Label")]
 	[Tooltip("The 'relaxation' label. Switches to 'sleep depth' with a fade while relaxation is 100 or higher")]

@@ -13,7 +13,7 @@ public class FaceController : MonoBehaviour
 {
 	[Header("Face Spine")]
 	[SerializeField]
-	private SkeletonGraphic faceSkeleton;
+	public SkeletonGraphic faceSkeleton;
 
 	[Header("Arousal Blush")]
 	[Tooltip("Arousal where the Blush overlay starts to show")]
@@ -48,7 +48,7 @@ public class FaceController : MonoBehaviour
 	[SerializeField]
 	private Color toggleTextColor;
 
-	private bool pussyToggle;
+	public bool pussyToggle;
 
 	private bool displayingPussy;
 
@@ -58,11 +58,11 @@ public class FaceController : MonoBehaviour
 
 	private Text toggleLabel;
 
-	private int currentPose;
+	public int currentPose;
 
-	private bool currentIsSub2_2;
+	public bool currentIsSub2_2;
 
-	private string currentIdleName;
+	public string currentIdleName;
 
 	private TrackEntry blushEntry;
 
@@ -114,7 +114,7 @@ public class FaceController : MonoBehaviour
 		}
 	}
 
-	private static bool NeedsFace
+	public static bool NeedsFace
 	{
 		get
 		{
@@ -689,7 +689,7 @@ public class FaceController : MonoBehaviour
 			else
 			{
 				AnimationState animationState3 = faceSkeleton.AnimationState;
-				AnimationStateData data = animationState3.data;
+				AnimationStateData data = animationState3.Data;
 				mixDuration = data.defaultMix;
 			}
 			if (!flag2)
@@ -1249,7 +1249,7 @@ public class FaceController : MonoBehaviour
 		}
 	}
 
-	private string ResolveIdleName()
+	public string ResolveIdleName()
 	{
 		MassageStateManager massageStateManager = MassageStateManager.Instance;
 		if ((object)MassageStateManager.Instance != null)
@@ -1624,7 +1624,7 @@ public class FaceController : MonoBehaviour
 		PlayForPose(currentPose, currentIsSub2_2);
 	}
 
-	private string ResolveAnimation(int pose, bool isSub2_2)
+	public string ResolveAnimation(int pose, bool isSub2_2)
 	{
 		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A7173]");
 		if ((nint)0 == 0)

@@ -624,7 +624,7 @@ public class DialogueTrigger : MonoBehaviour
 
 	[Header("Other Script References")]
 	[SerializeField]
-	private DialogueManager dialogueManager;
+	public DialogueManager dialogueManager;
 
 	[SerializeField]
 	private FadeInOut fadeInOut;
@@ -1719,7 +1719,7 @@ public class DialogueTrigger : MonoBehaviour
 		ArinMonologue((string)pick.kind, onEnd2);
 	}
 
-	private void ArinTalk(string file, Action onEnd)
+	public void ArinTalk(string file, Action onEnd)
 	{
 		//IL_011a: Expected Obj, but got I
 		UnityEngine.Object obj = ArinLobbyFlow.Instance;
@@ -1795,7 +1795,7 @@ public class DialogueTrigger : MonoBehaviour
 		this.dialogueManager.ShowDialogue(file);
 	}
 
-	private void ArinMonologue(string file, Action onEnd)
+	public void ArinMonologue(string file, Action onEnd)
 	{
 		DialogueManager dialogueManager = this.dialogueManager;
 		dialogueManager.OnDialogueLineStart = null;
@@ -1804,7 +1804,7 @@ public class DialogueTrigger : MonoBehaviour
 		this.dialogueManager.ShowDialogue(file);
 	}
 
-	private void ShowArinPesterChoice()
+	public void ShowArinPesterChoice()
 	{
 		List<string> list = new List<string>();
 		string text = UIText.Get("ui.arin_chat.choice_stop");

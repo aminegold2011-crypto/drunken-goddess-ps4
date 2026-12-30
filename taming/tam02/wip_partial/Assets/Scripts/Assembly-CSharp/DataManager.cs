@@ -11,7 +11,7 @@ public class DataManager : MonoBehaviour
 
 	[Header("Font by langs")]
 	[SerializeField]
-	private Font[] fonts;
+	public Font[] fonts;
 
 	[CompilerGenerated]
 	private static Action m_OnLanguageChanged;

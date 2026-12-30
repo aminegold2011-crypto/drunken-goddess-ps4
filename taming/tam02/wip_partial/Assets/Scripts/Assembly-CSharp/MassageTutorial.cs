@@ -4054,8 +4054,8 @@ public class MassageTutorial : MonoBehaviour
 									Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v452 @ rbx_v24 (UnityEngine.UI.CanvasScaler)+30]");
 									num6 = 0f;
 									component2.referenceResolution = vector;
-									component2.m_ScreenMatchMode = canvasScaler.m_ScreenMatchMode;
-									matchWidthOrHeight = canvasScaler.m_MatchWidthOrHeight;
+									component2.screenMatchMode = canvasScaler.screenMatchMode;
+									matchWidthOrHeight = canvasScaler.matchWidthOrHeight;
 									array = null;
 									goto IL_1cab;
 								}
@@ -4558,7 +4558,7 @@ public class MassageTutorial : MonoBehaviour
 		}
 		goto IL_1b81;
 		IL_1cab:
-		component2.m_MatchWidthOrHeight = matchWidthOrHeight;
+		component2.matchWidthOrHeight = matchWidthOrHeight;
 		Transform transform4 = gameObject.transform;
 		Transform transform7;
 		NullReferenceException ex;

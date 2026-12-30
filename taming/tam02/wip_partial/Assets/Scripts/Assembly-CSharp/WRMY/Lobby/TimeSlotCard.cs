@@ -969,7 +969,7 @@ namespace WRMY.Lobby
 						{
 							canvasScaler.m_UiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
 							canvasScaler.referenceResolution = (Vector2)num;
-							canvasScaler.m_ScreenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+							canvasScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 							GameObject gameObject3 = base.gameObject;
 							bool flag5 = (object)gameObject3 == null;
 							num2 = num;

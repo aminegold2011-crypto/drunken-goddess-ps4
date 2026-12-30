@@ -690,7 +690,7 @@ public class SelfActions : MonoBehaviour
 	[Header("Suspicion Badge")]
 	[Tooltip("Empty RectTransform where the suspicion circle is drawn (the circle fills it)")]
 	[SerializeField]
-	private RectTransform suspicionAnchor;
+	public RectTransform suspicionAnchor;
 
 	[Tooltip("Circle color per step 0 / 1 / 2 / 3")]
 	[SerializeField]

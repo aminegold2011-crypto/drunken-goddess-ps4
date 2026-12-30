@@ -38,13 +38,13 @@ namespace Reception.UI
 
 		private Vector2 baseAnchoredPos;
 
-		private bool isSelected;
+		public bool isSelected;
 
 		private Tween shiftTween;
 
 		private Tween colorTween;
 
-		private bool hasAppliedOnce;
+		public bool hasAppliedOnce;
 
 		public string LabelKey { get; private set; }
 
@@ -447,7 +447,7 @@ namespace Reception.UI
 			}
 		}
 
-		private unsafe void ApplyVisual(bool selected, bool instant)
+		public unsafe void ApplyVisual(bool selected, bool instant)
 		{
 			//IL_00d5: Expected F4, but got I4
 			//IL_0227: Expected VT, but got Ref

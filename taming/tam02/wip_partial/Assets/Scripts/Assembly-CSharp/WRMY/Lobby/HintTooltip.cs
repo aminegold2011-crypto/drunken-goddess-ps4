@@ -311,7 +311,7 @@ namespace WRMY.Lobby
 									component2.m_UiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
 									Vector2 vector = default;
 									component2.referenceResolution = vector;
-									component2.m_MatchWidthOrHeight = 0.5f;
+									component2.matchWidthOrHeight = 0.5f;
 									HintTooltip instance = gameObject.AddComponent<HintTooltip>();
 									_instance = instance;
 									HintTooltip instance2 = _instance;

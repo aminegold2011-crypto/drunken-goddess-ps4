@@ -550,7 +550,7 @@ namespace Reception.Controllers
 
 			public string bodyPart;
 
-			private _003C_003Ec__DisplayClass105_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass105_0 _003C_003E8__1;
 
 			private DanaController _003Cdana_003E5__2;
 
@@ -765,7 +765,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass75_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass75_0 _003C_003E8__1;
 
 			public int tier;
 
@@ -1168,7 +1168,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass44_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass44_0 _003C_003E8__1;
 
 			public CommandDefinition cmd;
 
@@ -1782,7 +1782,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass104_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass104_0 _003C_003E8__1;
 
 			object IEnumerator<object>.Current
 			{
@@ -1967,7 +1967,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass66_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass66_0 _003C_003E8__1;
 
 			public CommandExecutor _003C_003E4__this;
 
@@ -3199,7 +3199,7 @@ namespace Reception.Controllers
 
 			public CommandExecutor _003C_003E4__this;
 
-			private _003C_003Ec__DisplayClass149_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass149_0 _003C_003E8__1;
 
 			public CommandDefinition cmd;
 
@@ -3513,7 +3513,7 @@ namespace Reception.Controllers
 
 			public CommandExecutor _003C_003E4__this;
 
-			private _003C_003Ec__DisplayClass163_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass163_0 _003C_003E8__1;
 
 			public CommandDefinition cmd;
 
@@ -3975,7 +3975,7 @@ namespace Reception.Controllers
 
 			private object _003C_003E2__current;
 
-			private _003C_003Ec__DisplayClass146_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass146_0 _003C_003E8__1;
 
 			public CommandDefinition cmd;
 
@@ -4462,7 +4462,7 @@ namespace Reception.Controllers
 
 			private object _003C_003E2__current;
 
-			private _003C_003Ec__DisplayClass142_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass142_0 _003C_003E8__1;
 
 			public CommandDefinition cmd;
 
@@ -4630,7 +4630,7 @@ namespace Reception.Controllers
 
 			private object _003C_003E2__current;
 
-			private _003C_003Ec__DisplayClass144_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass144_0 _003C_003E8__1;
 
 			public CommandDefinition cmd;
 
@@ -4827,7 +4827,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass172_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass172_0 _003C_003E8__1;
 
 			private _003C_003Ec__DisplayClass172_1 _003C_003E8__2;
 
@@ -5148,7 +5148,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass174_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass174_0 _003C_003E8__1;
 
 			private PlayerActionSequencer _003Cseq_003E5__2;
 
@@ -5474,7 +5474,7 @@ namespace Reception.Controllers
 
 			public CommandExecutor _003C_003E4__this;
 
-			private _003C_003Ec__DisplayClass64_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass64_0 _003C_003E8__1;
 
 			public CommandDefinition cmd;
 
@@ -5657,7 +5657,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass37_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass37_0 _003C_003E8__1;
 
 			public CommandExecutor _003C_003E4__this;
 
@@ -6273,7 +6273,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass43_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass43_0 _003C_003E8__1;
 
 			public CommandExecutor _003C_003E4__this;
 
@@ -6444,7 +6444,7 @@ namespace Reception.Controllers
 
 			public CommandDefinition cmd;
 
-			private _003C_003Ec__DisplayClass128_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass128_0 _003C_003E8__1;
 
 			private GameState _003Cstate_003E5__2;
 
@@ -6621,7 +6621,7 @@ namespace Reception.Controllers
 
 			public CommandDefinition cmd;
 
-			private _003C_003Ec__DisplayClass112_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass112_0 _003C_003E8__1;
 
 			private GameState _003Cstate_003E5__2;
 
@@ -6834,7 +6834,7 @@ namespace Reception.Controllers
 
 			public CommandDefinition cmd;
 
-			private _003C_003Ec__DisplayClass48_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass48_0 _003C_003E8__1;
 
 			public string commandId;
 
@@ -7603,7 +7603,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass151_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass151_0 _003C_003E8__1;
 
 			object IEnumerator<object>.Current
 			{
@@ -7709,7 +7709,7 @@ namespace Reception.Controllers
 
 			private object _003C_003E2__current;
 
-			private _003C_003Ec__DisplayClass139_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass139_0 _003C_003E8__1;
 
 			public CommandExecutor _003C_003E4__this;
 
@@ -8054,7 +8054,7 @@ namespace Reception.Controllers
 
 			public string commandId;
 
-			private _003C_003Ec__DisplayClass81_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass81_0 _003C_003E8__1;
 
 			public bool allowed;
 
@@ -8889,7 +8889,7 @@ namespace Reception.Controllers
 
 			public CommandDefinition cmd;
 
-			private _003C_003Ec__DisplayClass130_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass130_0 _003C_003E8__1;
 
 			private int _003CarBefore0_003E5__2;
 
@@ -9077,7 +9077,7 @@ namespace Reception.Controllers
 
 			public CommandDefinition cmd;
 
-			private _003C_003Ec__DisplayClass34_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass34_0 _003C_003E8__1;
 
 			public string commandId;
 
@@ -9239,7 +9239,7 @@ namespace Reception.Controllers
 
 			public CommandDefinition cmd;
 
-			private _003C_003Ec__DisplayClass115_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass115_0 _003C_003E8__1;
 
 			public string commandId;
 
@@ -9512,7 +9512,7 @@ namespace Reception.Controllers
 
 			public bool isManko;
 
-			private _003C_003Ec__DisplayClass65_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass65_0 _003C_003E8__1;
 
 			public CommandExecutor _003C_003E4__this;
 
@@ -9688,7 +9688,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass93_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass93_0 _003C_003E8__1;
 
 			public CommandExecutor _003C_003E4__this;
 
@@ -9939,7 +9939,7 @@ namespace Reception.Controllers
 
 			public GameState state;
 
-			private _003C_003Ec__DisplayClass63_0 _003C_003E8__1;
+			public _003C_003Ec__DisplayClass63_0 _003C_003E8__1;
 
 			public CommandExecutor _003C_003E4__this;
 

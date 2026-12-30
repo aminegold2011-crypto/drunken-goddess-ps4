@@ -12,7 +12,7 @@ namespace LockerMiniGame
 {
 	public class LockerCutscene : MonoBehaviour
 	{
-		private enum State
+		public enum State
 		{
 			Hidden = 0,
 			Busy = 1,
@@ -21,7 +21,7 @@ namespace LockerMiniGame
 		}
 
 		[CompilerGenerated]
-		private sealed class _003CClearedRoutine_003Ed__45 : IEnumerator<object>, IEnumerator, IDisposable
+		public sealed class _003CClearedRoutine_003Ed__45 : IEnumerator<object>, IEnumerator, IDisposable
 		{
 			public int _003C_003E1__state;
 
@@ -219,7 +219,7 @@ namespace LockerMiniGame
 		}
 
 		[CompilerGenerated]
-		private sealed class _003CCut1To2Routine_003Ed__42 : IEnumerator<object>, IEnumerator, IDisposable
+		public sealed class _003CCut1To2Routine_003Ed__42 : IEnumerator<object>, IEnumerator, IDisposable
 		{
 			public int _003C_003E1__state;
 
@@ -663,7 +663,7 @@ namespace LockerMiniGame
 		}
 
 		[CompilerGenerated]
-		private sealed class _003CEnterMinigameRoutine_003Ed__43 : IEnumerator<object>, IEnumerator, IDisposable
+		public sealed class _003CEnterMinigameRoutine_003Ed__43 : IEnumerator<object>, IEnumerator, IDisposable
 		{
 			public int _003C_003E1__state;
 
@@ -915,7 +915,7 @@ namespace LockerMiniGame
 		}
 
 		[CompilerGenerated]
-		private sealed class _003COpenRoutine_003Ed__36 : IEnumerator<object>, IEnumerator, IDisposable
+		public sealed class _003COpenRoutine_003Ed__36 : IEnumerator<object>, IEnumerator, IDisposable
 		{
 			public int _003C_003E1__state;
 
@@ -1149,7 +1149,7 @@ namespace LockerMiniGame
 
 		public Image fade;
 
-		private State _state;
+		public State _state;
 
 		private AudioSource _audio;
 
@@ -1513,7 +1513,7 @@ namespace LockerMiniGame
 			}
 		}
 
-		private unsafe static void SetVisible(Image img, bool on)
+		public unsafe static void SetVisible(Image img, bool on)
 		{
 			//IL_0063: Expected VT, but got Ref
 			if ((bool)img)

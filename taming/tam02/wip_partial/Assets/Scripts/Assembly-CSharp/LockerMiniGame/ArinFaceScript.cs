@@ -11,7 +11,7 @@ namespace LockerMiniGame
 	public static class ArinFaceScript
 	{
 		[CompilerGenerated]
-		private sealed class _003C_003Ec__DisplayClass2_0
+		public sealed class _003C_003Ec__DisplayClass2_0
 		{
 			public List<string> faces;
 
@@ -205,7 +205,7 @@ namespace LockerMiniGame
 			return (int)ex;
 		}
 
-		private static List<string> Load(string file)
+		public static List<string> Load(string file)
 		{
 			//IL_00ee: Expected I4, but got I8
 			//IL_01b9: Expected Obj, but got I4

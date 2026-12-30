@@ -6,11 +6,11 @@ public class LocalizedText : MonoBehaviour
 {
 	[Header("Language setting")]
 	[SerializeField]
-	private string textKey;
+	public string textKey;
 
 	private Text textComponent;
 
-	private string suffix;
+	public string suffix;
 
 	private void Awake()
 	{

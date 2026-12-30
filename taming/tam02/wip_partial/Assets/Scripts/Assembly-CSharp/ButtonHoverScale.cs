@@ -135,10 +135,10 @@ public class ButtonHoverScale : MonoBehaviour, IPointerEnterHandler, IEventSyste
 	}
 
 	[SerializeField]
-	private Selectable selectable;
+	public Selectable selectable;
 
 	[SerializeField]
-	private float hoverScale = 1.1f;
+	public float hoverScale = 1.1f;
 
 	private RectTransform rectTransform;
 

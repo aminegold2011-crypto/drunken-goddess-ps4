@@ -550,7 +550,7 @@ namespace Lobby.DateSkip
 
 		private const float ButtonHeight = 92f;
 
-		private Style style;
+		public Style style;
 
 		private Text thoughtText;
 
@@ -558,11 +558,11 @@ namespace Lobby.DateSkip
 
 		private Text countdownValue;
 
-		private Button skipButton;
+		public Button skipButton;
 
-		private Button saveButton;
+		public Button saveButton;
 
-		private Button workButton;
+		public Button workButton;
 
 		private Text saveLabel;
 
@@ -659,7 +659,7 @@ namespace Lobby.DateSkip
 			text.text = text2;
 		}
 
-		private void HandleLanguageChanged()
+		public void HandleLanguageChanged()
 		{
 			//IL_0052: Expected Obj, but got I4
 			//IL_005b: Expected Obj, but got I4
@@ -708,7 +708,7 @@ namespace Lobby.DateSkip
 			throw new NullReferenceException();
 		}
 
-		private unsafe void BuildMemo(RectTransform column, float y)
+		public unsafe void BuildMemo(RectTransform column, float y)
 		{
 			//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0018: Expected Obj, but got Unknown
@@ -844,7 +844,7 @@ namespace Lobby.DateSkip
 			}
 		}
 
-		private unsafe void BuildStatus(RectTransform column, float y)
+		public unsafe void BuildStatus(RectTransform column, float y)
 		{
 			//IL_0049: Expected VT, but got Ref
 			//IL_00c5: Expected VT, but got Ref
@@ -935,7 +935,7 @@ namespace Lobby.DateSkip
 			return (Text)(object)new NullReferenceException();
 		}
 
-		private void BuildButtons(RectTransform column, float topY)
+		public void BuildButtons(RectTransform column, float topY)
 		{
 			Vector2 position = default;
 			Vector2 size = default;
@@ -1363,7 +1363,7 @@ namespace Lobby.DateSkip
 			return (Image)(object)new NullReferenceException();
 		}
 
-		private static RectTransform CreateRect(Transform parent, string name, Vector2 position, Vector2 size)
+		public static RectTransform CreateRect(Transform parent, string name, Vector2 position, Vector2 size)
 		{
 			//IL_0014: Expected VT, but got Obj
 			//IL_004a: Expected VT, but got Obj

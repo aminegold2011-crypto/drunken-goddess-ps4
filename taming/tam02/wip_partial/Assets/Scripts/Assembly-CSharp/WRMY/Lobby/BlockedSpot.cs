@@ -12,7 +12,7 @@ namespace WRMY.Lobby
 	public class BlockedSpot : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 	{
 		[CompilerGenerated]
-		private sealed class _003CClickRoutine_003Ed__10 : IEnumerator<object>, IEnumerator, IDisposable
+		public sealed class _003CClickRoutine_003Ed__10 : IEnumerator<object>, IEnumerator, IDisposable
 		{
 			public int _003C_003E1__state;
 

@@ -276,11 +276,11 @@ namespace TMPro.Examples
 					Bounds bounds = warpTextExample.m_TextComponent.bounds;
 					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v317 @ rax_v19 (UnityEngine.Bounds)+10]");
 					_ = 0;
-					object obj8 = bounds.m_Center - obj9;
+					object obj8 = bounds.center - obj9;
 					Bounds bounds2 = warpTextExample.m_TextComponent.bounds;
 					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1280 @ rax_v20 (UnityEngine.Bounds)+10]");
 					_ = 0;
-					object obj10 = obj9 + bounds2.m_Center;
+					object obj10 = obj9 + bounds2.center;
 					if (textInfo.characterCount <= 0)
 					{
 						goto IL_0e9e;

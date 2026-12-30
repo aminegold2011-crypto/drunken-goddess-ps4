@@ -678,7 +678,7 @@ public class FadeInOut : MonoBehaviour
 
 	public static LoadingType NextLoadingType = LoadingType.Massage;
 
-	private bool isLoading;
+	public bool isLoading;
 
 	public static FadeInOut Instance { get; private set; }
 
@@ -820,7 +820,7 @@ public class FadeInOut : MonoBehaviour
 	}
 
 	[IteratorStateMachine(typeof(_003CFadeOutAndLoad_003Ed__26))]
-	private IEnumerator FadeOutAndLoad(string sceneName)
+	public IEnumerator FadeOutAndLoad(string sceneName)
 	{
 		_003CFadeOutAndLoad_003Ed__26 obj = new _003CFadeOutAndLoad_003Ed__26(0);
 		obj._003C_003E1__state = 0;

@@ -12,7 +12,7 @@ using Debug = UnityEngine.Debug;
 public class PainFlash : MonoBehaviour
 {
 	[CompilerGenerated]
-	private sealed class _003CRun_003Ed__12 : IEnumerator<object>, IEnumerator, IDisposable
+	public sealed class _003CRun_003Ed__12 : IEnumerator<object>, IEnumerator, IDisposable
 	{
 		public int _003C_003E1__state;
 
@@ -160,7 +160,7 @@ public class PainFlash : MonoBehaviour
 
 	private const int EdgePx = 64;
 
-	private static PainFlash s_instance;
+	public static PainFlash s_instance;
 
 	private static Sprite s_edgeSprite;
 
@@ -251,7 +251,7 @@ public class PainFlash : MonoBehaviour
 		_image.color = (Color)(&obj);
 	}
 
-	private static PainFlash Create()
+	public static PainFlash Create()
 	{
 		//IL_0030: Expected VT, but got I4
 		//IL_0826: Expected I4, but got Obj

@@ -990,7 +990,7 @@ namespace Reception.Controllers
 
 		private Transform step3Root;
 
-		private int step3SlotIndex;
+		public int step3SlotIndex;
 
 		private Dictionary<GuestGender, Vector3> step2OriginalPositions;
 

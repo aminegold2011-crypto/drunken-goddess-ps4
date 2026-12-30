@@ -112,7 +112,7 @@ public class ActionListPanel : MonoBehaviour
 
 	private Image expFill;
 
-	private string currentPart;
+	public string currentPart;
 
 	private readonly List<GameObject> entrySpacers;
 

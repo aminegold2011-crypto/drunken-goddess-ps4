@@ -2614,7 +2614,7 @@ public class DemoShowcase : MonoBehaviour
 								}
 								canvasScaler.m_UiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
 								canvasScaler.referenceResolution = (Vector2)num8;
-								canvasScaler.m_ScreenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+								canvasScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 								num9 = 1080f;
 								vector2 = (Vector2)num8;
 								array3 = null;

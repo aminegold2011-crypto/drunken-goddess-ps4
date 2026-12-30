@@ -24,7 +24,7 @@ namespace WRMY.Legal
 
 			private List<string> _003C_003E2__current;
 
-			private int _003C_003El__initialThreadId;
+			public int _003C_003El__initialThreadId;
 
 			private string text;
 

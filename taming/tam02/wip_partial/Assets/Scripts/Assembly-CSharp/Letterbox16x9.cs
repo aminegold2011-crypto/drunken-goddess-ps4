@@ -706,7 +706,7 @@ public class Letterbox16x9 : MonoBehaviour
 			}
 			if (component.m_UiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
 			{
-				num2 = (float)component.m_ReferenceResolution;
+				num2 = (float)component.referenceResolution;
 				goto IL_01ce;
 			}
 		}

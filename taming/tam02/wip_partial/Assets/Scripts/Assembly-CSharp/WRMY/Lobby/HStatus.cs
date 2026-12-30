@@ -43,7 +43,7 @@ namespace WRMY.Lobby
 
 			private string[] _003C_003E2__current;
 
-			private int _003C_003El__initialThreadId;
+			public int _003C_003El__initialThreadId;
 
 			private string resource;
 
@@ -267,7 +267,7 @@ namespace WRMY.Lobby
 
 			private string _003C_003E2__current;
 
-			private int _003C_003El__initialThreadId;
+			public int _003C_003El__initialThreadId;
 
 			private string list;
 

@@ -19,7 +19,7 @@ public class BodyPoseController : MonoBehaviour
 
 	[Header("Body Spine Object")]
 	[SerializeField]
-	private SkeletonGraphic pose1Skeleton;
+	public SkeletonGraphic pose1Skeleton;
 
 	[SerializeField]
 	private SkeletonGraphic pose2_1Skeleton;
@@ -39,7 +39,7 @@ public class BodyPoseController : MonoBehaviour
 	private float actionDuration = 4f;
 
 	[SerializeField]
-	private SkeletonGraphic pose2_1HeadFace;
+	public SkeletonGraphic pose2_1HeadFace;
 
 	[Header("Arousal Body (nipple / pussy wet)")]
 	[SerializeField]

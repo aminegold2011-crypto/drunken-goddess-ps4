@@ -79,7 +79,7 @@ namespace Lobby.DateSkip
 
 		private RectTransform panelRoot;
 
-		private Vector2Int[] arinVisits;
+		public Vector2Int[] arinVisits;
 
 		private readonly List<Image> arinMarkers;
 

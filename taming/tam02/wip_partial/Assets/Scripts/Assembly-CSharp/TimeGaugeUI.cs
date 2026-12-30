@@ -564,7 +564,7 @@ public class TimeGaugeUI : MonoBehaviour
 		Cpp2ILHelpers.NoteDecompilerIssue("Invalid instruction: 2 Invalid \"Jump target not found in method: 0x1805D1300\"");
 	}
 
-	private void Consume(float minutes)
+	public void Consume(float minutes)
 	{
 		//IL_0059: Expected F4, but got I4
 		//IL_00d7: Expected F4, but got I4

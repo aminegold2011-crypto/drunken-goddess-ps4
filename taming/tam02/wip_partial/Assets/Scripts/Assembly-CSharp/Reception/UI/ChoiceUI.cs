@@ -29,7 +29,7 @@ namespace Reception.UI
 
 		private Action<int> onSelected;
 
-		private bool isActive;
+		public bool isActive;
 
 		public static ChoiceUI Instance { get; private set; }
 

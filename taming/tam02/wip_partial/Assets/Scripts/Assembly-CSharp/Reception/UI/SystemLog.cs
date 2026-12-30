@@ -10,7 +10,7 @@ namespace Reception.UI
 {
 	public class SystemLog : MonoBehaviour
 	{
-		private struct PendingLog
+		public struct PendingLog
 		{
 			public int priority;
 
@@ -39,7 +39,7 @@ namespace Reception.UI
 
 		private const float RushLogInterval = 1f;
 
-		private readonly List<PendingLog> pendingLogs;
+		public readonly List<PendingLog> pendingLogs;
 
 		private float timeSinceLastShow;
 

@@ -22,11 +22,11 @@ public class BubbleLine
 
 	private readonly List<Style> styles;
 
-	private readonly List<int> pauses;
+	public readonly List<int> pauses;
 
-	private readonly List<int> cues;
+	public readonly List<int> cues;
 
-	private readonly List<int> faces;
+	public readonly List<int> faces;
 
 	private static readonly Dictionary<string, Style> Tags = new Dictionary<string, Style>
 	{

@@ -578,7 +578,7 @@ public class MapManager : MonoBehaviour
 
 	[Header("Other Script References")]
 	[SerializeField]
-	private SoundManager soundManager;
+	public SoundManager soundManager;
 
 	[SerializeField]
 	private FadeInOut fadeInOut;
@@ -832,7 +832,7 @@ public class MapManager : MonoBehaviour
 		return obj;
 	}
 
-	private int GetBGMByPosition(Vector2 position)
+	public int GetBGMByPosition(Vector2 position)
 	{
 		//IL_02d3: Expected I4, but got Obj
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
@@ -927,7 +927,7 @@ public class MapManager : MonoBehaviour
 		return result;
 	}
 
-	private bool IsPlayingBGM(int index)
+	public bool IsPlayingBGM(int index)
 	{
 		//IL_0241: Expected I4, but got Obj
 		if (this.soundManager != null)
@@ -1115,7 +1115,7 @@ public class MapManager : MonoBehaviour
 		fadeInOut.FadeThrough(onBlack);
 	}
 
-	private void RefreshAfterMassageButtons()
+	public void RefreshAfterMassageButtons()
 	{
 		//IL_008f: Expected Obj, but got I4
 		//IL_0100: Expected Obj, but got I4
@@ -1144,7 +1144,7 @@ public class MapManager : MonoBehaviour
 		}
 	}
 
-	private void SetLobbyForClosed()
+	public void SetLobbyForClosed()
 	{
 		arrow_msgRoom.SetActive(value: false);
 		LobbyEasterEggs.SetLampLit(lampOn, lit: true);

@@ -596,7 +596,7 @@ public class SleepCutController : MonoBehaviour
 
 	private Text stirText;
 
-	private bool stirDangerShown;
+	public bool stirDangerShown;
 
 	private float stirCalmTime;
 

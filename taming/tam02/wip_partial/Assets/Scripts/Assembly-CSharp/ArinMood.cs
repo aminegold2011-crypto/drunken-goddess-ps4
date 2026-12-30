@@ -317,7 +317,7 @@ public class ArinMood : MonoBehaviour
 	[Header("Conditions")]
 	[Tooltip("How many recent massage actions are summed (3 turns x 6)")]
 	[SerializeField]
-	private int window = 18;
+	public int window = 18;
 
 	[Tooltip("Excited when the recent level sum is at least this")]
 	[SerializeField]
@@ -1546,7 +1546,7 @@ public class ArinMood : MonoBehaviour
 		goto IL_02a6;
 	}
 
-	private unsafe void Refresh()
+	public unsafe void Refresh()
 	{
 		//IL_01a8: Expected Obj, but got I4
 		//IL_0110: Expected VT, but got Ref

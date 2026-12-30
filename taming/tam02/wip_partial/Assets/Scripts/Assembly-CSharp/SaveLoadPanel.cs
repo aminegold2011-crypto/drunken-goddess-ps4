@@ -16,16 +16,16 @@ public class SaveLoadPanel : MonoBehaviour
 	[Header("Window")]
 	[Tooltip("Shown while the window is open")]
 	[SerializeField]
-	private GameObject contents;
+	public GameObject contents;
 
 	[SerializeField]
-	private Image background;
+	public Image background;
 
 	[SerializeField]
 	private Sprite saveBackground;
 
 	[SerializeField]
-	private Sprite loadBackground;
+	public Sprite loadBackground;
 
 	[SerializeField]
 	private Button closeButton;
@@ -36,11 +36,11 @@ public class SaveLoadPanel : MonoBehaviour
 
 	[Header("Confirm Button")]
 	[SerializeField]
-	private Button confirmButton;
+	public Button confirmButton;
 
 	[Tooltip("Confirm button sprite per language: 0 JP, 1 EN, 2 KR, 3 TW, 4 CN")]
 	[SerializeField]
-	private Sprite[] confirmSprites = new Sprite[5];
+	public Sprite[] confirmSprites = new Sprite[5];
 
 	[Header("Slots")]
 	[SerializeField]
@@ -56,7 +56,7 @@ public class SaveLoadPanel : MonoBehaviour
 
 	[Header("Confirm Dialog")]
 	[SerializeField]
-	private GameObject dialog;
+	public GameObject dialog;
 
 	[SerializeField]
 	private Text dialogText;
@@ -70,11 +70,11 @@ public class SaveLoadPanel : MonoBehaviour
 	[CompilerGenerated]
 	private Action m_Saved;
 
-	private Mode mode;
+	public Mode mode;
 
-	private SaveSlot[] slots;
+	public SaveSlot[] slots;
 
-	private int selected = -1;
+	public int selected = -1;
 
 	private Action pendingAction;
 
@@ -450,7 +450,7 @@ public class SaveLoadPanel : MonoBehaviour
 		confirmButton.interactable = (byte)interactable != 0;
 	}
 
-	private void OnConfirmClicked()
+	public void OnConfirmClicked()
 	{
 		if (selected < 0)
 		{

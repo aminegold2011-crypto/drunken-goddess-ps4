@@ -335,7 +335,7 @@ public class PartCondition : MonoBehaviour
 
 	private readonly Dictionary<string, int> stiffLeft = new Dictionary<string, int>();
 
-	private readonly Dictionary<string, float> painUntil = new Dictionary<string, float>();
+	public readonly Dictionary<string, float> painUntil = new Dictionary<string, float>();
 
 	private readonly Dictionary<string, int> actionScores = new Dictionary<string, int>();
 

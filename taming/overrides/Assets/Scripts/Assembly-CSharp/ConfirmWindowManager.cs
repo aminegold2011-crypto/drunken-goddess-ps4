@@ -93,20 +93,20 @@ public class ConfirmWindowManager : MonoBehaviour
 			nowPlayer2.nextVisitScheduledByMassage = false;
 			fadeInOut.FadeOutAndLoadScene("Scenes/DateSkip");
 		};
+		// Reconstructed from ConfirmWindowManager.ShowGoHomeConfirm IL:
+		// O = GoHome lambda (b__11_2); X = CloseShop lambda (b__11_0, sets
+		// shopState=1 and hides window) when shopState == 0, otherwise the
+		// plain hide-window lambda (b__11_1). Cpp2IL corrupted the delegate
+		// construction (new UnityAction(this, default) / .ctor on the wrong local);
+		// both lambda bodies are present in Assembly-CSharp.dll.
 		UnityAction onX;
-		if (nowPlayer._shopState != 0)
+		if (nowPlayer._shopState == 0)
 		{
-			nint method = default;
-			UnityAction unityAction2 = new UnityAction(this, method);
-			method = 0;
-			onX = unityAction2;
+			onX = _003CShowGoHomeConfirm_003Eb__11_0;
 		}
 		else
 		{
-			unityAction._002Ector(this, (nint)__ldftn(ConfirmWindowManager._003CShowGoHomeConfirm_003Eb__11_0));
-			UnityAction unityAction2 = null;
-			nint method = 0;
-			onX = unityAction2;
+			onX = _003CShowGoHomeConfirm_003Eb__11_1;
 		}
 		SetButtons(unityAction, onX);
 	}
@@ -139,8 +139,7 @@ public class ConfirmWindowManager : MonoBehaviour
 				}
 				TimeSlotCard.Show();
 			};
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v74 @ rbx_v3 (System.Object)+200]");
-			((FadeInOut)0).FadeThrough(onBlack);
+			fadeInOut.FadeThrough(onBlack);
 		};
 		UnityAction onX = () =>
 		{
@@ -205,6 +204,12 @@ public class ConfirmWindowManager : MonoBehaviour
 	{
 		DataManager instance = DataManager.instance;
 		instance.nowPlayer.shopState = 1;
+		confirmWindow.SetActive(value: false);
+	}
+
+	[CompilerGenerated]
+	private void _003CShowGoHomeConfirm_003Eb__11_1()
+	{
 		confirmWindow.SetActive(value: false);
 	}
 }

@@ -1010,13 +1010,13 @@ public class DialogueManager : MonoBehaviour
 	[SerializeField]
 	private GameObject dialogueBlocker;
 
-	private bool isDialogue;
+	public bool isDialogue;
 
 	private bool isTyping;
 
 	private int count;
 
-	private List<Dialogue> dialogues;
+	public List<Dialogue> dialogues;
 
 	[SerializeField]
 	private float charInterval;

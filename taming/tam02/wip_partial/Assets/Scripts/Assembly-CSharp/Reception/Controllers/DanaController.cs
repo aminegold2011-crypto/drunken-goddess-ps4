@@ -160,7 +160,7 @@ namespace Reception.Controllers
 		}
 
 		[CompilerGenerated]
-		private sealed class _003CTemporaryExpressionCoroutine_003Ed__44 : IEnumerator<object>, IEnumerator, IDisposable
+		public sealed class _003CTemporaryExpressionCoroutine_003Ed__44 : IEnumerator<object>, IEnumerator, IDisposable
 		{
 			public int _003C_003E1__state;
 
@@ -287,9 +287,9 @@ namespace Reception.Controllers
 
 		private List<string> poseNames;
 
-		private Coroutine temporaryExpressionCoroutine;
+		public Coroutine temporaryExpressionCoroutine;
 
-		private ExpressionTokens currentTemporaryTokens;
+		public ExpressionTokens currentTemporaryTokens;
 
 		private const float PoseBouncePx = 8f;
 

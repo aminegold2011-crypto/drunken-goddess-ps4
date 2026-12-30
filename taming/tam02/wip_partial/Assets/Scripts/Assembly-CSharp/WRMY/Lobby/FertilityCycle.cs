@@ -21,7 +21,7 @@ namespace WRMY.Lobby
 			Egg5 = 7
 		}
 
-		private static readonly string[] Phases = new string[4] { "menstrual", "follicular", "ovulation", "luteal" };
+		public static readonly string[] Phases = new string[4] { "menstrual", "follicular", "ovulation", "luteal" };
 
 		private static readonly float[,] SizeStart;
 

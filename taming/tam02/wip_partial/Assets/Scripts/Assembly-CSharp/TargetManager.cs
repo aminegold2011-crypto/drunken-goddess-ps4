@@ -307,7 +307,7 @@ public class TargetManager : MonoBehaviour, IPointerEnterHandler, IEventSystemHa
 
 	[Tooltip("e.g. shoulder, back, waist, butt. Matches the part column in MassageActions.csv and part_{key} in the text CSV")]
 	[SerializeField]
-	private string partKey;
+	public string partKey;
 
 	[Header("Part Label")]
 	[SerializeField]

@@ -201,11 +201,11 @@ namespace LockerMiniGame
 
 		private bool _ready;
 
-		private Coroutine _anim;
+		public Coroutine _anim;
 
 		public bool IsShown { get; private set; }
 
-		private void Init()
+		public void Init()
 		{
 			if (_ready)
 			{
@@ -323,7 +323,7 @@ namespace LockerMiniGame
 		}
 
 		[IteratorStateMachine(typeof(_003CAnimate_003Ed__17))]
-		private IEnumerator Animate(Vector2 from, Vector2 to, float a0, float a1, float time, bool easeOut)
+		public IEnumerator Animate(Vector2 from, Vector2 to, float a0, float a1, float time, bool easeOut)
 		{
 			_003CAnimate_003Ed__17 obj = new _003CAnimate_003Ed__17(0);
 			obj._003C_003E1__state = 0;

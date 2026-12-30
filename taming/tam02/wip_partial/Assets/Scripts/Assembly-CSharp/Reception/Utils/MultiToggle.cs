@@ -43,7 +43,7 @@ namespace Reception.Utils
 			return (byte)(int)ex != 0;
 		}
 
-		private GameObject FindChildByMatch(string name)
+		public GameObject FindChildByMatch(string name)
 		{
 			//IL_012b: Expected Obj, but got I4
 			if (parent != null)

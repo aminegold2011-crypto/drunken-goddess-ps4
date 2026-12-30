@@ -23,15 +23,15 @@ namespace Reception.UI
 
 		public Color disabledTextColor;
 
-		private bool isEnabled;
+		public bool isEnabled;
 
 		public Action OnClick;
 
-		private string labelKey;
+		public string labelKey;
 
-		private bool isSelected;
+		public bool isSelected;
 
-		private Tween colorTween;
+		public Tween colorTween;
 
 		public bool IsEnabled()
 		{
@@ -112,7 +112,7 @@ namespace Reception.UI
 			}
 		}
 
-		private void RefreshLabel()
+		public void RefreshLabel()
 		{
 			if (labelText != null && !string.IsNullOrEmpty(labelKey))
 			{
@@ -144,7 +144,7 @@ namespace Reception.UI
 			}
 		}
 
-		private void TrySubscribe()
+		public void TrySubscribe()
 		{
 			if (LangManager.Instance != null)
 			{

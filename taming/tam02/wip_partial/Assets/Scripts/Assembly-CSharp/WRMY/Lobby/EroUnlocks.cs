@@ -12,7 +12,7 @@ namespace WRMY.Lobby
 {
 	public static class EroUnlocks
 	{
-		private enum NoticeAt
+		public enum NoticeAt
 		{
 			Now = 0,
 			Lobby = 1
@@ -168,7 +168,7 @@ namespace WRMY.Lobby
 
 		private static int _stack;
 
-		private static PlayerData Player
+		public static PlayerData Player
 		{
 			get
 			{
@@ -410,7 +410,7 @@ namespace WRMY.Lobby
 			}
 		}
 
-		private static void CheckLobbyUnlocks(PlayerData p)
+		public static void CheckLobbyUnlocks(PlayerData p)
 		{
 			//IL_00a5: Expected Obj, but got I4
 			RaiseHStatus(p, NoticeAt.Lobby);
@@ -446,7 +446,7 @@ namespace WRMY.Lobby
 			}
 		}
 
-		private unsafe static void RaiseHStatus(PlayerData p, NoticeAt notice)
+		public unsafe static void RaiseHStatus(PlayerData p, NoticeAt notice)
 		{
 			//IL_0219: Expected Obj, but got I4
 			//IL_0222: Expected Obj, but got I4

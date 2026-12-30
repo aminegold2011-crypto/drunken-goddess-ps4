@@ -26,7 +26,7 @@ public class SMPointsBox : MonoBehaviour
 
 	private Text text;
 
-	private int points;
+	public int points;
 
 	private unsafe void Awake()
 	{
@@ -321,7 +321,7 @@ public class SMPointsBox : MonoBehaviour
 		Refresh();
 	}
 
-	private void Refresh()
+	public void Refresh()
 	{
 		//IL_0058: Expected Obj, but got I4
 		//IL_007e: Expected Obj, but got I4

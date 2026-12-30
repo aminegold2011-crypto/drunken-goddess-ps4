@@ -129,7 +129,7 @@ public class SRouteMassage : MonoBehaviour
 	}
 
 	[CompilerGenerated]
-	private sealed class _003CAfterSMRoutine_003Ed__61 : IEnumerator<object>, IEnumerator, IDisposable
+	public sealed class _003CAfterSMRoutine_003Ed__61 : IEnumerator<object>, IEnumerator, IDisposable
 	{
 		public int _003C_003E1__state;
 
@@ -1256,7 +1256,7 @@ public class SRouteMassage : MonoBehaviour
 
 	private BodyPoseController body;
 
-	private UIManager uiManager;
+	public UIManager uiManager;
 
 	private TimeGaugeUI timeGauge;
 
@@ -1278,7 +1278,7 @@ public class SRouteMassage : MonoBehaviour
 
 	private LocalizedText startLocalized;
 
-	private bool movedPoseInSM;
+	public bool movedPoseInSM;
 
 	public static SRouteMassage Instance { get; private set; }
 

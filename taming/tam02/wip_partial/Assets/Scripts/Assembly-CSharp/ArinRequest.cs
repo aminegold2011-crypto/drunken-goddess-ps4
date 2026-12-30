@@ -11,7 +11,7 @@ using UnityEngine.UI;
 
 public class ArinRequest : MonoBehaviour
 {
-	private class Entry
+	public class Entry
 	{
 		public string part;
 
@@ -1919,7 +1919,7 @@ public class ArinRequest : MonoBehaviour
 	}
 
 	[CompilerGenerated]
-	private sealed class _003CNagBeforeCombo_003Ed__103 : IEnumerator<object>, IEnumerator, IDisposable
+	public sealed class _003CNagBeforeCombo_003Ed__103 : IEnumerator<object>, IEnumerator, IDisposable
 	{
 		public int _003C_003E1__state;
 
@@ -3325,7 +3325,7 @@ public class ArinRequest : MonoBehaviour
 	[SerializeField]
 	private float playingAlpha;
 
-	private readonly List<Entry> entries;
+	public readonly List<Entry> entries;
 
 	private const string PoseEntry = "pose";
 
@@ -3343,7 +3343,7 @@ public class ArinRequest : MonoBehaviour
 
 	private bool active;
 
-	private bool inCombo;
+	public bool inCombo;
 
 	private Coroutine flowRoutine;
 
@@ -3351,7 +3351,7 @@ public class ArinRequest : MonoBehaviour
 
 	private int rageAtComboStart;
 
-	private bool comboRejected;
+	public bool comboRejected;
 
 	private bool hiddenForTip;
 
@@ -3397,7 +3397,7 @@ public class ArinRequest : MonoBehaviour
 
 	private UIManager uiManager;
 
-	private List<(string part, int count)> fixedOrder;
+	public List<(string part, int count)> fixedOrder;
 
 	private RectTransform memo;
 
@@ -4326,7 +4326,7 @@ public class ArinRequest : MonoBehaviour
 		return (IEnumerator)new NullReferenceException();
 	}
 
-	private bool WillJudge()
+	public bool WillJudge()
 	{
 		//IL_016e: Expected I4, but got Obj
 		if (active && inCombo && !poseOrder)
@@ -4440,7 +4440,7 @@ public class ArinRequest : MonoBehaviour
 		}
 	}
 
-	private unsafe void Judge()
+	public unsafe void Judge()
 	{
 		Predicate<Entry> match = _003C_003Ec._003C_003E9__109_0;
 		if (_003C_003Ec._003C_003E9__109_0 == null)

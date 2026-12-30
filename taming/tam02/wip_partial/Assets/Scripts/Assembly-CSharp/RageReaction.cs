@@ -1565,7 +1565,7 @@ public class RageReaction : MonoBehaviour
 	}
 
 	[CompilerGenerated]
-	private sealed class _003CWaitLine_003Ed__76 : IEnumerator<object>, IEnumerator, IDisposable
+	public sealed class _003CWaitLine_003Ed__76 : IEnumerator<object>, IEnumerator, IDisposable
 	{
 		public int _003C_003E1__state;
 
@@ -1654,10 +1654,10 @@ public class RageReaction : MonoBehaviour
 
 	[Header("Talk Bubbles")]
 	[SerializeField]
-	private Text playerText;
+	public Text playerText;
 
 	[SerializeField]
-	private Text arinText;
+	public Text arinText;
 
 	[Tooltip("Minimum seconds a line stays (typing included)")]
 	[SerializeField]
@@ -1706,7 +1706,7 @@ public class RageReaction : MonoBehaviour
 	[Header("Annoyed")]
 	[Tooltip("Body animation played on pose 1 while she is annoyed (skipped if missing)")]
 	[SerializeField]
-	private string pose1BodyAnnoyedAnimation = "Annoyed";
+	public string pose1BodyAnnoyedAnimation = "Annoyed";
 
 	[Header("Shake")]
 	[Tooltip("UI rects shaken when she gets angry (e.g. Face panel, main screen)")]
@@ -2066,7 +2066,7 @@ public class RageReaction : MonoBehaviour
 		Finish(unlockUI: true);
 	}
 
-	private void Finish(bool unlockUI)
+	public void Finish(bool unlockUI)
 	{
 		if (bodyPoseController != null)
 		{
@@ -2776,7 +2776,7 @@ public class RageReaction : MonoBehaviour
 		ShowLineText(text, text2);
 	}
 
-	private unsafe void ShowLineText(Text text, string line)
+	public unsafe void ShowLineText(Text text, string line)
 	{
 		//IL_0146: Expected VT, but got Ref
 		//IL_0252: Expected VT, but got Ref
@@ -3028,7 +3028,7 @@ public class RageReaction : MonoBehaviour
 		return (int)ex;
 	}
 
-	private unsafe void ClearLine(Text text, bool instant = false)
+	public unsafe void ClearLine(Text text, bool instant = false)
 	{
 		//IL_0171: Expected VT, but got Ref
 		if (!(text != null))

@@ -242,7 +242,7 @@ public class SaveSlot : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler
 
 	private CanvasGroup canvasGroup;
 
-	private bool selected;
+	public bool selected;
 
 	private bool hovered;
 
@@ -546,7 +546,7 @@ public class SaveSlot : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler
 		}
 	}
 
-	private unsafe void UpdateLook()
+	public unsafe void UpdateLook()
 	{
 		//IL_00fd: Expected I, but got Obj
 		//IL_0090: Expected VT, but got Ref

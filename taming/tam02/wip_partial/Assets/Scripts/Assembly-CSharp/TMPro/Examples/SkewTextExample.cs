@@ -289,11 +289,11 @@ namespace TMPro.Examples
 					Bounds bounds = skewTextExample.m_TextComponent.bounds;
 					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v569 @ rax_v20 (UnityEngine.Bounds)+10]");
 					_ = 0;
-					object obj6 = bounds.m_Center - obj7;
+					object obj6 = bounds.center - obj7;
 					Bounds bounds2 = skewTextExample.m_TextComponent.bounds;
 					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1396 @ rax_v21 (UnityEngine.Bounds)+10]");
 					_ = 0;
-					object obj8 = obj7 + bounds2.m_Center;
+					object obj8 = obj7 + bounds2.center;
 					if (textInfo.characterCount <= 0)
 					{
 						goto IL_111a;

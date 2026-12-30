@@ -1184,7 +1184,7 @@ public class S1Massage : MonoBehaviour
 	[Header("Demo")]
 	[Tooltip("Play S1 in the demo build too. Off = the SM list stays locked in the demo")]
 	[SerializeField]
-	private bool playableInDemo;
+	public bool playableInDemo;
 
 	[Header("Points")]
 	[SerializeField]
@@ -1221,11 +1221,11 @@ public class S1Massage : MonoBehaviour
 
 	private readonly List<string> arinNext;
 
-	private readonly List<string> picks;
+	public readonly List<string> picks;
 
 	private int points;
 
-	private bool playing;
+	public bool playing;
 
 	private string exitKey;
 
@@ -1233,7 +1233,7 @@ public class S1Massage : MonoBehaviour
 
 	private Action exit;
 
-	private Coroutine routine;
+	public Coroutine routine;
 
 	private ArinNextPanel nextPanel;
 
@@ -1256,7 +1256,7 @@ public class S1Massage : MonoBehaviour
 		}
 	}
 
-	private MonoBehaviour Runner
+	public MonoBehaviour Runner
 	{
 		get
 		{

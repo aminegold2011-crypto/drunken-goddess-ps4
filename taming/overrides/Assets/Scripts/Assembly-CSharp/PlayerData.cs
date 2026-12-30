@@ -39,7 +39,7 @@ public class PlayerData
 	public int visitDecayApplied;
 
 	[SerializeField]
-	private int _shopState;
+	public int _shopState;
 
 	[Header("Demo")]
 	public bool isDemo;
