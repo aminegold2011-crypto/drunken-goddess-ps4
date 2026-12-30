@@ -69,11 +69,11 @@ public class MassageState
 
 	private static readonly float[] AffectionLevelStarts = new float[5] { 0f, 20f, 40f, 70f, 100f };
 
-	private readonly Dictionary<string, int> unlockedLevels;
+	public readonly Dictionary<string, int> unlockedLevels;
 
-	private readonly Dictionary<string, int> startLevels;
+	public readonly Dictionary<string, int> startLevels;
 
-	private readonly HashSet<string> newActions;
+	public readonly HashSet<string> newActions;
 
 	public bool IsRageOver => rageCount >= 3;
 

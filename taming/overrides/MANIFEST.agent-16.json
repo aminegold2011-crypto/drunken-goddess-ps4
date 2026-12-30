@@ -2,11 +2,11 @@
   "task": "tam02",
   "agent": "agent-16",
   "role": "helper",
-  "status": "partial",
-  "slice": "Assembly-CSharp IL-recovery repair slice (10 claimed files after yielding WRMY/Lobby/LockedHint.cs to earlier claimant agent-4)",
+  "status": "final",
+  "slice": "Assembly-CSharp IL-recovery helper slice: 10 claimed files repaired as full-file overrides (3 delivered in commit b1b93640, 7 final here; 2 of the first 3 had cross-file visibility widened in this final commit). WRMY/Lobby/LockedHint.cs yielded to earlier claimant agent-4.",
   "branch": "agent-16/help-tam02",
   "baseline": {
-    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933; local independent Roslyn 10.0.405 C#9 harness against Unity 6000.0.85f1 refs with owner newpass7 + agent-33/36/25/34/37 helper overrides",
+    "description": "Recovered Assembly-CSharp.dll (Cpp2IL 1.0.11 + ILSpy 11.3, GitHub Actions run 52768422933); local reproducible Roslyn harness against Unity 6000.0.85f1 reference assemblies. Regression baseline measured on reconstructed owner checkpoint-3 integrated tree C:\\taming\\integ_cp3 (newpass7 + owner branch origin/agent-59/tam02 overrides + owner taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/**).",
     "run_id": 52768422933,
     "artifacts": {
       "taming-unity-export": 18249570915,
@@ -17,9 +17,48 @@
         "bytes": 3724800,
         "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
       }
+    },
+    "integrated_checkpoint3": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 239,
+      "errors": 16424,
+      "files_with_errors": 265,
+      "files_zero_error": 123,
+      "files_zero_error_zero_markers": 96
     }
   },
   "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/MassageState.cs",
+      "action": "replace",
+      "bytes": 5381,
+      "sha256": "e2f3f2f6049f90218aa05aa20d0b08e1da0c920c3e39cadbed4253cd30aa76e2",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x737ac get_IsRageOver, 0x7384c get_IsSessionOver, 0x73924 get_IsTimeUp, 0x7399c IsDozingOrAsleep, 0x739c8 GetIdleAnimationName, 0x73c4c GetAffectionLevel, 0x73d4c AffectionLevelStart, 0x73e08 GetUnlockedLevel, 0x73f34 ApplyLevelUps, 0x74240 IsNewAction, 0x742b8 MarkActionSeen, 0x74304 .ctor): comparisons emitted as sign-bit ops -> >= 3 / < 0.5; out parameter return fix; indexer locals as int; MassageProgress.Find(private) replaced with equivalent public MassageProgress.GetLevel; level-up loop materializes $\"{part}|{number}\" new-action keys; constructor initializes newActions. unlockedLevels/startLevels/newActions are public readonly because MassageStateManager and MassageEnding read them directly in the recovered source.",
+      "notes": "Public visibility of unlockedLevels/startLevels/newActions preserved for cross-file callers (MassageStateManager, MassageEnding).",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/MassageState.cs",
+        "bytes": 9376,
+        "sha256": "13c113863b977427b7b4c9bb07033f2ee3e19f9e63eec4b6a622c44a2e17b635",
+        "errors": 13,
+        "recovery_markers": {
+          "il_warn": 18,
+          "method_not_found": 2,
+          "note_decompiler_issue": 5
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
     {
       "path": "Assets/Scripts/Assembly-CSharp/MassageLevelEffects.cs",
       "action": "replace",
@@ -27,6 +66,7 @@
       "sha256": "d43547b0acd9f9cbf5002bfa6eaf2dd3c3d6bb8e98bd90848ad90bb18f56ce8a",
       "status": "delivered_zero_error",
       "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x7010c EnsureLoaded, 0x7033c ParseFloat, 0x703ac Get, 0x70460 GetReactionCategory, 0x705f4 GetReactionAnimationName, 0x706f0 Apply): List<T>.Count, LevelEffect struct initialization from CSV columns, effects.TryGetValue fallback struct, integer reaction category thresholds, animation category mapping (2=Unsure,3=Flinch,4=Aroused,5=Reject,default=Normal), Apply effect defaults from Get + PartCondition/ArinMood/DataManager/FertilityCycle logic.",
+      "notes": "",
       "raw_baseline": {
         "path": "Assets/Scripts/Assembly-CSharp/MassageLevelEffects.cs",
         "bytes": 6497,
@@ -43,40 +83,20 @@
         "method_not_found": 0,
         "note_decompiler_issue": 0
       },
-      "compile": "0 errors (local Roslyn harness, 388-file tree)"
-    },
-    {
-      "path": "Assets/Scripts/Assembly-CSharp/MassageState.cs",
-      "action": "replace",
-      "bytes": 5384,
-      "sha256": "1a21c668367f2b79affebfbac97270149d05b8334a9e06692858a37a6af9b1c1",
-      "status": "delivered_zero_error",
-      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x737ac get_IsRageOver, 0x7384c get_IsSessionOver, 0x73924 get_IsTimeUp, 0x7399c IsDozingOrAsleep, 0x739c8 GetIdleAnimationName, 0x73c4c GetAffectionLevel, 0x73d4c AffectionLevelStart, 0x73e08 GetUnlockedLevel, 0x73f34 ApplyLevelUps, 0x74240 IsNewAction, 0x742b8 MarkActionSeen, 0x74304 .ctor): comparisons emitted as sign-bit ops -> >= 3 / < 0.5; out parameter return fix; indexer locals as int; MassageProgress.Find(private) replaced with equivalent public MassageProgress.GetLevel; level-up loop materializes $"{part}|{number}" new-action keys; constructor initializes newActions.",
-      "raw_baseline": {
-        "path": "Assets/Scripts/Assembly-CSharp/MassageState.cs",
-        "bytes": 9376,
-        "sha256": "13c113863b977427b7b4c9bb07033f2ee3e19f9e63eec4b6a622c44a2e17b635",
-        "errors": 15,
-        "recovery_markers": {
-          "il_warn": 18,
-          "method_not_found": 2,
-          "note_decompiler_issue": 5
-        }
-      },
-      "override_recovery_markers": {
-        "il_warn": 0,
-        "method_not_found": 0,
-        "note_decompiler_issue": 0
-      },
-      "compile": "0 errors (local Roslyn harness, 388-file tree)"
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
     },
     {
       "path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_TextEventHandler.cs",
       "action": "replace",
-      "bytes": 6031,
-      "sha256": "e6d836d5c5d0a01f81bfd063ce584f7d81bcc6ff50e98b5b2522bbd4f1e3b5a0",
+      "bytes": 6026,
+      "sha256": "296c94d8cc935d6c4c27fef1a3221f18acb582bd3713d2f704c936fbbd7065e5",
       "status": "delivered_zero_error",
-      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (Awake, LateUpdate RVA 0xbbe24, SendOn* methods): standard TextMeshPro TMP_TextEventHandler semantics - Awake resolves TMP_Text and Canvas world camera (overlay -> null) else Camera.main; LateUpdate tests rect intersection and character/sprite (elementType), word (wordInfo[index], firstCharacterIndex, characterCount), line (lineInfo[index] char buffer), link (linkInfo[index] GetLinkID/GetLinkText) selections; UnityEvent helper invokes fixed for word/line/link.",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (Awake, LateUpdate RVA 0xbbe24, SendOn* methods): standard TextMeshPro TMP_TextEventHandler semantics - Awake resolves TMP_Text and Canvas world camera (overlay -> null) else Camera.main; LateUpdate tests rect intersection and character/sprite (elementType), word (wordInfo[index], firstCharacterIndex, characterCount), line (lineInfo[index] char buffer), link (linkInfo[index] GetLinkID/GetLinkText) selections; UnityEvent helper invokes fixed for word/line/link. m_On* fields are public because TMPro/Examples/TMP_TextEventCheck subscribes to them directly.",
+      "notes": "Public visibility of m_On* backing fields preserved for TMPro/Examples/TMP_TextEventCheck.",
       "raw_baseline": {
         "path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_TextEventHandler.cs",
         "bytes": 11348,
@@ -93,19 +113,255 @@
         "method_not_found": 0,
         "note_decompiler_issue": 0
       },
-      "compile": "0 errors (local Roslyn harness, 388-file tree)"
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs",
+      "action": "replace",
+      "bytes": 4676,
+      "sha256": "76bf0ebf2748415c5a92fcf44e89c526807079151b6fb303c96c4dcc060adb56",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0xb5b9c SetSelectable, 0xb5bb4 SetHoverScale, 0xb5bcc Awake, 0xb5c38 Update, 0xb5e60 OnDisable, 0xb5ee0 OnPointerEnter, 0xb5ef8 OnPointerExit, 0xb5f10 ScaleTo, 0xb5f70 IsInteractable; coroutine <ScaleTo>d__14 MoveNext RVA 0x1e12ac): hover tween between originalScale and originalScale*hoverScale gated by selectable==null || selectable.IsInteractable(), disabled when not interactable; scale coroutine SmoothStep/Lerp. selectable and hoverScale are public because ActionListPanel/ArinRequest/FaceController/LockerUiFx/SleepCutController access them directly.",
+      "notes": "Public visibility of selectable/hoverScale preserved for cross-file callers.",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs",
+        "bytes": 6964,
+        "sha256": "e7f188d47606994582e8647d3cb799cbc67573097c919534ec41bae438e81b2f",
+        "errors": 16,
+        "recovery_markers": {
+          "il_warn": 15,
+          "method_not_found": 2,
+          "note_decompiler_issue": 6
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/BubbleLine.cs",
+      "action": "replace",
+      "bytes": 4513,
+      "sha256": "220bcf4bd1798756da30bc9bbfd20f2eb56643ac75eee9a5ba4f096c84e5e120",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x526f4 get_Length, 0x5274c get_Cues, 0x52760 get_Faces, 0x52774 get_CueIndex, 0x52808 get_PauseCount, 0x52860 get_Pauses, 0x52874 IsSlow, 0x528f4 get_SlowCount, 0x52a84 .ctor, 0x53178 get_Plain, 0x531e0/0x5320c Build, 0x53a94 .cctor): style flags, <pause>/<escape>/tag parsing into pauses/cues/faces, slow markers, Plain text builder, Build(from,to,baseFontSize,color) with Mathf.Approximately size-tag skipping and RoundToInt(size*scale). pauses/cues/faces are public readonly because RageReaction reads them directly.",
+      "notes": "Public readonly visibility of pauses/cues/faces preserved for RageReaction.",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/BubbleLine.cs",
+        "bytes": 14206,
+        "sha256": "bc9fd92a0d45128d44defc58b0d27c4696ada0e34e1fc4aa986ea56ad85ab000",
+        "errors": 17,
+        "recovery_markers": {
+          "il_warn": 28,
+          "method_not_found": 3,
+          "note_decompiler_issue": 18
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/LineFormat.cs",
+      "action": "replace",
+      "bytes": 2731,
+      "sha256": "7755819b6cce82c4da3d5f764692eff8bf5b983838f39ddf747040065510eed8",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x61dbc Format, 0x62424 Starts, 0x624e8 IsHangul, 0x625c8 FinalConsonant, 0x62718 .cctor): Korean particle selection from Hangul final consonant (IsHangul/FinalConsonant) with 6-entry Pairs table and Starts helper.",
+      "notes": "",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/LineFormat.cs",
+        "bytes": 8995,
+        "sha256": "61132e08a951da810076e1730defabb1dac774221ffcd905652549f325c66c4e",
+        "errors": 21,
+        "recovery_markers": {
+          "il_warn": 28,
+          "method_not_found": 0,
+          "note_decompiler_issue": 9
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/FaceZoom.cs",
+      "action": "replace",
+      "bytes": 6175,
+      "sha256": "d8e8e409baf1f73df711aa7ca39c548c1a466ea5bf773e7ceea536f68e7ec62d",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x5fddc/0x5fdf4 Instance, 0x5fe10 Awake, 0x5fe28 OnDestroy, 0x5fe7c ZoomIn, 0x60164 ZoomOut, 0x601a8 Move, 0x60228 Find, 0x60348 .ctor; iterators <ZoomOut>d__15 MoveNext 0x1c2474 and <Move>d__16 MoveNext 0x1c28e8): PoseZoom storage, focus/rest zoom state, SmoothStep position/scale lerps, find-by-name traversal. Target scale expression in ZoomIn reconstructed as Vector3.one * poseZoom.zoomScale from dropped IL expression.",
+      "notes": "Target scale expression Vector3.one * poseZoom.zoomScale reconstructed from dropped IL; confidence medium, flagged for Unity runtime/visual verification.",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/FaceZoom.cs",
+        "bytes": 11489,
+        "sha256": "287de948404a0bd395539ed168197bbdf6b717099c1c02c172d8c43fbe6d8e92",
+        "errors": 20,
+        "recovery_markers": {
+          "il_warn": 29,
+          "method_not_found": 4,
+          "note_decompiler_issue": 13
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/MassageActionTable.cs",
+      "action": "replace",
+      "bytes": 4862,
+      "sha256": "042447170f27b219ed6c0426158044cdabc59d9794a457a18c1f226a2a27da61",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x6b0e0 EnsureLoaded, 0x6b430 LoadSelfActions, 0x6b694 ParseFloat, 0x6b704 GetActions, 0x6b8b8 Find, 0x6baac GetMaxLevel, 0x6bb38 GetPoses, 0x6bc84 GetParts, 0x6bdfc GetAllParts): CSV parsing for action table and self actions, lookups, pose/part enumeration with dedup, per-pose|part sequence numbering. Field assignment order for corrupted stfld/pop sequences inferred from IL field order + call-site usage (pose=col0, part=col1, key=col2, level=int col3, number=counter; self rows: key=col0, level=0, ejaculation=col1, m=col2, unlockM=col3).",
+      "notes": "CSV row-to-field mapping inferred from corrupted IL stfld/pop sequence plus call-site usage checks; no game CSV asset present in repo for runtime cross-check.",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/MassageActionTable.cs",
+        "bytes": 10209,
+        "sha256": "cbff32e0e5bdd24569c883d0256b4eade4a37bd206eab08191cd0059b16c8538",
+        "errors": 21,
+        "recovery_markers": {
+          "il_warn": 17,
+          "method_not_found": 4,
+          "note_decompiler_issue": 9
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/MassageRejection.cs",
+      "action": "replace",
+      "bytes": 4140,
+      "sha256": "c0cf00ecac533239a58a76955e17e82cdd8c760903bca6db3603c38114e6bf1e",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x72594 GetAwakeIndex, 0x727f4 GetAwakeActions, 0x72b64 FlowMultiplier, 0x72c08 IsJump, 0x72f9c PrevLevel, 0x73040 Refusal, 0x73298 GetPercent, 0x7347c GetRejectionIndex): relaxation simulation to find awake index/actions, FlowMultiplier jump table (<=0 1.0, 1 0.5, 2 1.25, <=4 1.75, else 2.5), IsJump = refusal>0 and FlowMultiplier(jump)>1, PrevLevel default 1, Refusal scaling, GetPercent affection/arousal formula with clamp, GetRejectionIndex scan for level>=7 then max refusal then max level. Unmanaged memory load artifacts mapped to actions[i].level/part.",
+      "notes": "",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/MassageRejection.cs",
+        "bytes": 13959,
+        "sha256": "40c56ebf01c3902059478516cd2fb0b0dd21b426d039da0613f2d34331272467",
+        "errors": 22,
+        "recovery_markers": {
+          "il_warn": 35,
+          "method_not_found": 19,
+          "note_decompiler_issue": 31
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/SaveLoadPanel.cs",
+      "action": "replace",
+      "bytes": 5011,
+      "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0xb7480 Awake, 0xb7984 Open, 0xb7b10 Close, 0xb7b44 Refresh, 0xb7d18 OnSlotClicked, 0xb7d8c OnSlotDoubleClicked, 0xb7dc4 Select, 0xb7ecc OnConfirmClicked, 0xb8164 ShowDialog, 0xb81a4 OnDialogYes, 0xb8200 SaveSelected, 0xb82c8 LoadSelected, 0xb83c4 .ctor, 0xb8420 <Awake>b__25_0; event accessors 0xb7230/0xb7330): auto event Saved, slot spawn/Init loop, button wiring, language-dependent confirm sprite, mode-specific Show/SetAvailable, selection look updates, confirm dialog flow. Restored dropped delegate creations/calls: onYes=LoadSelected/SaveSelected in OnConfirmClicked, pendingAction() in OnDialogYes, Saved() in SaveSelected; restored Refresh() at end of Open (confirmed by MenuButton duplicate Open logic lines 123-139). Public visibility of contents/background/loadBackground/confirmButton/confirmSprites/dialog/mode/slots/selected/OnConfirmClicked matches owner checkpoint-3 WIP for MenuButton/SaveSlot cross-file access.",
+      "notes": "Missing delegate targets in Cpp2IL output restored from the otherwise-unused LoadSelected/SaveSelected methods and ShowDialog/OnDialogYes flow; public visibility matches owner checkpoint-3 partial WIP.",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/SaveLoadPanel.cs",
+        "bytes": 14084,
+        "sha256": "d8e641b71c0ad75a4792cae06dcabb4ed67bfd6dd918756c2c73e7fe3da589a2",
+        "errors": 17,
+        "recovery_markers": {
+          "il_warn": 19,
+          "method_not_found": 4,
+          "note_decompiler_issue": 13
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors, 0 recovery markers (Roslyn csc 388-file tree)",
+      "compile_check": {
+        "errors": 0,
+        "markers": 0
+      }
     }
   ],
-  "in_progress": [
-    "ButtonHoverScale.cs",
-    "BubbleLine.cs",
-    "LineFormat.cs",
-    "MassageActionTable.cs",
-    "MassageRejection.cs",
-    "SaveLoadPanel.cs",
-    "FaceZoom.cs"
-  ],
+  "in_progress": [],
   "yielded": [
     "WRMY/Lobby/LockedHint.cs (claimed earlier by agent-4 at 15:27:03Z; not modified by agent-16)"
+  ],
+  "verification": {
+    "tool": "C:\\taming\\tools\\compile_real.py (Roslyn csc from .NET SDK 10.0.405, 239 Unity 6000.0.85f1 reference DLLs incl. real System.Runtime.CompilerServices.Unsafe.dll)",
+    "command": "python tools\\compile_real.py --src work16 --log C:\\taming\\work16.log --json C:\\taming\\work16.json --out-dll C:\\taming\\out16.dll",
+    "tree": "C:\\taming\\work16 = copy of C:\\taming\\integ_cp3 + all 10 agent-16 overrides",
+    "baseline_log": "C:\\taming\\cp3_real.log / C:\\taming\\cp3_real.json",
+    "final_log": "C:\\taming\\work16.log / C:\\taming\\work16.json",
+    "final": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 239,
+      "errors": 16244,
+      "files_with_errors": 255,
+      "files_zero_error": 133,
+      "files_zero_error_zero_markers": 106
+    },
+    "delta": {
+      "errors_baseline_minus_final": 180,
+      "target_baseline_error_sum": 180,
+      "new_non_target_errors": 0,
+      "files_with_errors_delta": 10
+    },
+    "evidence": "taming/tam02/agent-16/compile-evidence.json"
+  },
+  "limitations": [
+    "Unity 6000.0.85f1 editor import/compile and Unity runtime behavior are PENDING (no Unity editor on this host); evidence is Roslyn compile + IL reconstruction only.",
+    "Whole Assembly-CSharp tree still has 16,244 unrelated baseline errors in other files; out16.dll is not a complete build.",
+    "FaceZoom ZoomIn target scale expression reconstructed as Vector3.one * poseZoom.zoomScale from dropped IL; medium confidence.",
+    "MassageActionTable CSV field mapping inferred from corrupted IL assignment order + call-site usage; runtime verification against any game CSV asset is PENDING (none present in repo).",
+    "SaveLoadPanel missing Cpp2IL delegate targets restored to LoadSelected/SaveSelected and Saved()/pendingAction() invocations by control-flow analysis; runtime Unity verification PENDING."
   ]
 }

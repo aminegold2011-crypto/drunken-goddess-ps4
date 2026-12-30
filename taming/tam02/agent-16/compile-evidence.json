@@ -1,0 +1,186 @@
+{
+  "task": "tam02",
+  "agent": "agent-16",
+  "generated_from": {
+    "baseline_json": "C:\\taming\\cp3_real.json",
+    "final_json": "C:\\taming\\work16.json",
+    "harness": "C:\\taming\\tools\\compile_real.py",
+    "integrated_baseline_tree": "C:\\taming\\integ_cp3 (newpass7 + origin/agent-59/tam02 overrides + owner wip_partial)",
+    "final_tree": "C:\\taming\\work16 (integ_cp3 + 10 agent-16 overrides)"
+  },
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 239,
+    "errors": 16424,
+    "files_with_errors": 265,
+    "files_zero_error": 123,
+    "files_zero_error_zero_markers": 96
+  },
+  "final": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 239,
+    "errors": 16244,
+    "files_with_errors": 255,
+    "files_zero_error": 133,
+    "files_zero_error_zero_markers": 106
+  },
+  "per_code_final": {
+    "CS0030": 9127,
+    "CS0019": 2230,
+    "CS1061": 1836,
+    "CS0266": 1036,
+    "CS0037": 817,
+    "CS0029": 377,
+    "CS0023": 276,
+    "CS1510": 90,
+    "CS1503": 77,
+    "CS0234": 43,
+    "CS1950": 43,
+    "CS0165": 35,
+    "CS0191": 34,
+    "CS1678": 33,
+    "CS1661": 30,
+    "CS0122": 27,
+    "CS0177": 19,
+    "CS0123": 19,
+    "CS0079": 16,
+    "CS0272": 14,
+    "CS0103": 12,
+    "CS0269": 12,
+    "CS0716": 11,
+    "CS1929": 10,
+    "CS0426": 4,
+    "CS0161": 3,
+    "CS8172": 2,
+    "CS0246": 2,
+    "CS0020": 2,
+    "CS0117": 2,
+    "CS0128": 2,
+    "CS0149": 1,
+    "CS8174": 1,
+    "CS1686": 1
+  },
+  "target_files": {
+    "Assets/Scripts/Assembly-CSharp/MassageState.cs": {
+      "baseline_errors": 13,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "e2f3f2f6049f90218aa05aa20d0b08e1da0c920c3e39cadbed4253cd30aa76e2",
+      "raw_sha256": "13c113863b977427b7b4c9bb07033f2ee3e19f9e63eec4b6a622c44a2e17b635"
+    },
+    "Assets/Scripts/Assembly-CSharp/MassageLevelEffects.cs": {
+      "baseline_errors": 16,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "d43547b0acd9f9cbf5002bfa6eaf2dd3c3d6bb8e98bd90848ad90bb18f56ce8a",
+      "raw_sha256": "e10e81ab4e2f54fcd9ab6a253fefcedf47900be45be0593b13595893c8941c57"
+    },
+    "Assets/Scripts/Assembly-CSharp/TMPro/TMP_TextEventHandler.cs": {
+      "baseline_errors": 17,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "296c94d8cc935d6c4c27fef1a3221f18acb582bd3713d2f704c936fbbd7065e5",
+      "raw_sha256": "ac1f5efc4741d9a2e83455d0fc8afb598ee97867c4dfc4de693dd6c15e2eb5a8"
+    },
+    "Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs": {
+      "baseline_errors": 16,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "76bf0ebf2748415c5a92fcf44e89c526807079151b6fb303c96c4dcc060adb56",
+      "raw_sha256": "e7f188d47606994582e8647d3cb799cbc67573097c919534ec41bae438e81b2f"
+    },
+    "Assets/Scripts/Assembly-CSharp/BubbleLine.cs": {
+      "baseline_errors": 17,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "220bcf4bd1798756da30bc9bbfd20f2eb56643ac75eee9a5ba4f096c84e5e120",
+      "raw_sha256": "bc9fd92a0d45128d44defc58b0d27c4696ada0e34e1fc4aa986ea56ad85ab000"
+    },
+    "Assets/Scripts/Assembly-CSharp/LineFormat.cs": {
+      "baseline_errors": 21,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "7755819b6cce82c4da3d5f764692eff8bf5b983838f39ddf747040065510eed8",
+      "raw_sha256": "61132e08a951da810076e1730defabb1dac774221ffcd905652549f325c66c4e"
+    },
+    "Assets/Scripts/Assembly-CSharp/FaceZoom.cs": {
+      "baseline_errors": 20,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "d8e8e409baf1f73df711aa7ca39c548c1a466ea5bf773e7ceea536f68e7ec62d",
+      "raw_sha256": "287de948404a0bd395539ed168197bbdf6b717099c1c02c172d8c43fbe6d8e92"
+    },
+    "Assets/Scripts/Assembly-CSharp/MassageActionTable.cs": {
+      "baseline_errors": 21,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "042447170f27b219ed6c0426158044cdabc59d9794a457a18c1f226a2a27da61",
+      "raw_sha256": "cbff32e0e5bdd24569c883d0256b4eade4a37bd206eab08191cd0059b16c8538"
+    },
+    "Assets/Scripts/Assembly-CSharp/MassageRejection.cs": {
+      "baseline_errors": 22,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "c0cf00ecac533239a58a76955e17e82cdd8c760903bca6db3603c38114e6bf1e",
+      "raw_sha256": "40c56ebf01c3902059478516cd2fb0b0dd21b426d039da0613f2d34331272467"
+    },
+    "Assets/Scripts/Assembly-CSharp/SaveLoadPanel.cs": {
+      "baseline_errors": 17,
+      "final_errors": 0,
+      "override_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "override_sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+      "raw_sha256": "d8e641b71c0ad75a4792cae06dcabb4ed67bfd6dd918756c2c73e7fe3da589a2"
+    }
+  },
+  "delta_errors": 180,
+  "target_baseline_error_sum": 180,
+  "non_target_error_multiset_unchanged": true,
+  "notes": [
+    "Baseline regression reproduced owner checkpoint-3 counts exactly: 16424 errors / 265 files with errors / 123 zero-error / 96 zero-error-zero-marker.",
+    "Final tree: 16244 errors / 255 files with errors / 133 zero-error / 106 zero-error-zero-marker; all 10 agent-16 target files have 0 errors and 0 recovery markers; total reduction equals exactly the 180 baseline errors in those 10 files with no new non-target errors.",
+    "Public visibility of cross-file accessed fields was preserved/widened to match owner checkpoint-3 WIP (ButtonHoverScale.selectable/hoverScale, BubbleLine.pauses/cues/faces, MassageState.unlockedLevels/startLevels/newActions, TMP_TextEventHandler.m_On*, SaveLoadPanel public fields/OnConfirmClicked).",
+    "Unity 6000.0.85f1 editor compile/import and runtime verification remain PENDING; no Unity editor available on this host."
+  ]
+}

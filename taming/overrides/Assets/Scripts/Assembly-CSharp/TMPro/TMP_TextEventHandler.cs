@@ -33,19 +33,19 @@ namespace TMPro
 		}
 
 		[SerializeField]
-		private CharacterSelectionEvent m_OnCharacterSelection = new CharacterSelectionEvent();
+		public CharacterSelectionEvent m_OnCharacterSelection = new CharacterSelectionEvent();
 
 		[SerializeField]
-		private SpriteSelectionEvent m_OnSpriteSelection = new SpriteSelectionEvent();
+		public SpriteSelectionEvent m_OnSpriteSelection = new SpriteSelectionEvent();
 
 		[SerializeField]
-		private WordSelectionEvent m_OnWordSelection = new WordSelectionEvent();
+		public WordSelectionEvent m_OnWordSelection = new WordSelectionEvent();
 
 		[SerializeField]
-		private LineSelectionEvent m_OnLineSelection = new LineSelectionEvent();
+		public LineSelectionEvent m_OnLineSelection = new LineSelectionEvent();
 
 		[SerializeField]
-		private LinkSelectionEvent m_OnLinkSelection = new LinkSelectionEvent();
+		public LinkSelectionEvent m_OnLinkSelection = new LinkSelectionEvent();
 
 		private TMP_Text m_TextComponent;
 
