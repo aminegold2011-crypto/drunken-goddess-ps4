@@ -1,0 +1,341 @@
+{
+  "compile": {
+    "firstpass": {
+      "error_codes": {},
+      "errors": 0,
+      "exit_code": 0,
+      "sample_errors": [],
+      "sources": 10,
+      "warnings": 0
+    },
+    "interaction_option_button": {
+      "error_codes": {},
+      "errors": 0,
+      "exit_code": 0,
+      "sample_errors": [],
+      "sources": 1,
+      "warnings": 0
+    },
+    "refs": [
+      "mscorlib.dll",
+      "System.dll",
+      "System.Core.dll",
+      "DOTween.dll",
+      "Mono.Security.dll",
+      "spine-csharp.dll",
+      "spine-unity.dll",
+      "System.Configuration.dll",
+      "System.Runtime.CompilerServices.Unsafe.dll",
+      "System.Runtime.InteropServices.dll",
+      "System.Xml.dll",
+      "Unity.2D.Animation.Runtime.dll",
+      "Unity.2D.Common.Runtime.dll",
+      "Unity.2D.SpriteShape.Runtime.dll",
+      "Unity.Burst.dll",
+      "Unity.Burst.Unsafe.dll",
+      "Unity.Collections.dll",
+      "Unity.Collections.LowLevel.ILSupport.dll",
+      "Unity.InputSystem.dll",
+      "Unity.InputSystem.ForUI.dll",
+      "Unity.InternalAPIEngineBridge.001.dll",
+      "Unity.Mathematics.dll",
+      "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+      "Unity.RenderPipelines.Core.Runtime.dll",
+      "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+      "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+      "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+      "Unity.RenderPipelines.Universal.Runtime.dll",
+      "Unity.TextMeshPro.dll",
+      "UnityEngine.AccessibilityModule.dll",
+      "UnityEngine.AIModule.dll",
+      "UnityEngine.AndroidJNIModule.dll",
+      "UnityEngine.AnimationModule.dll",
+      "UnityEngine.AssetBundleModule.dll",
+      "UnityEngine.AudioModule.dll",
+      "UnityEngine.CoreModule.dll",
+      "UnityEngine.DirectorModule.dll",
+      "UnityEngine.dll",
+      "UnityEngine.GridModule.dll",
+      "UnityEngine.HierarchyCoreModule.dll",
+      "UnityEngine.IMGUIModule.dll",
+      "UnityEngine.InputForUIModule.dll",
+      "UnityEngine.InputLegacyModule.dll",
+      "UnityEngine.InputModule.dll",
+      "UnityEngine.JSONSerializeModule.dll",
+      "UnityEngine.ParticleSystemModule.dll",
+      "UnityEngine.Physics2DModule.dll",
+      "UnityEngine.PhysicsModule.dll",
+      "UnityEngine.PropertiesModule.dll",
+      "UnityEngine.SharedInternalsModule.dll",
+      "UnityEngine.SpriteMaskModule.dll",
+      "UnityEngine.SpriteShapeModule.dll",
+      "UnityEngine.SubsystemsModule.dll",
+      "UnityEngine.TerrainModule.dll",
+      "UnityEngine.TextCoreFontEngineModule.dll",
+      "UnityEngine.TextCoreTextEngineModule.dll",
+      "UnityEngine.TextRenderingModule.dll",
+      "UnityEngine.TilemapModule.dll",
+      "UnityEngine.UI.dll",
+      "UnityEngine.UIElementsModule.dll",
+      "UnityEngine.UIModule.dll",
+      "UnityEngine.UnityAnalyticsCommonModule.dll",
+      "UnityEngine.UnityAnalyticsModule.dll",
+      "UnityEngine.UnityConsentModule.dll",
+      "UnityEngine.UnityWebRequestModule.dll",
+      "UnityEngine.VFXModule.dll",
+      "UnityEngine.VideoModule.dll",
+      "UnityEngine.VRModule.dll",
+      "UnityEngine.XRModule.dll"
+    ]
+  },
+  "export_root": "C:\\taming\\new-export-extract\\taming",
+  "failures": [],
+  "files": [
+    {
+      "bytes": 2951,
+      "extension_forbidden": false,
+      "has_bom": true,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+      "sha256": "fcbc7e63cc4a9bc38db12effc50b2cd82da154764f2a77650db4d02efbf32cce",
+      "target": {
+        "bytes": 4272,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 10,
+          "method_not_found": 0,
+          "note_decompiler_issue": 0,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+        "sha256": "54fa35690a2ad5836bd36ab9a72149e35ea5d153fd9e4692bf053dca7bfc0dfa"
+      }
+    },
+    {
+      "bytes": 8745,
+      "extension_forbidden": false,
+      "has_bom": true,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleAudio.cs",
+      "sha256": "ebd2a496724336f0edcc0d72773da4e30f1ad253525cfba7438d3e629e22fea6",
+      "target": {
+        "bytes": 5650,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 1,
+          "method_not_found": 0,
+          "note_decompiler_issue": 0,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleAudio.cs",
+        "sha256": "2acb31781201f12bd65a01f77edbc3aeb5b0f2e3983a660134daccd709ac6eaf"
+      }
+    },
+    {
+      "bytes": 13773,
+      "extension_forbidden": false,
+      "has_bom": true,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics.cs",
+      "sha256": "8de933bc4bf954bea14f8afd6e864a941d433053fa333c00d49a8a1cdb58f132",
+      "target": {
+        "bytes": 34182,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 103,
+          "method_not_found": 0,
+          "note_decompiler_issue": 4,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics.cs",
+        "sha256": "ef31bd73d624c3e281776692c822138a87a573fcf7924f246790d49f056f9be8"
+      }
+    },
+    {
+      "bytes": 11932,
+      "extension_forbidden": false,
+      "has_bom": true,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics2D.cs",
+      "sha256": "3f17c4ca111065e2aa904a4482060ed378b013f96d1817bedb86030f3d0495e3",
+      "target": {
+        "bytes": 22880,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 46,
+          "method_not_found": 5,
+          "note_decompiler_issue": 7,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics2D.cs",
+        "sha256": "6bb965746a0c59685f77882cfd1ea8e9273bfa62cdaf1e0d57345d8115e2d3bb"
+      }
+    },
+    {
+      "bytes": 4073,
+      "extension_forbidden": false,
+      "has_bom": true,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleSprite.cs",
+      "sha256": "aa51cd146bfdcb501e87b735eafce68d5fe348ca1bc849d6ea1dcf2f9a693768",
+      "target": {
+        "bytes": 9494,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 37,
+          "method_not_found": 0,
+          "note_decompiler_issue": 4,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleSprite.cs",
+        "sha256": "33a08e0f44375000dc16df1aebb0e7872885c508582cf0e6e6a8c62659a0376e"
+      }
+    },
+    {
+      "bytes": 42583,
+      "extension_forbidden": false,
+      "has_bom": true,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs",
+      "sha256": "9bf5aabd96e5ffad07178fa9218108cff71353e8b1d7a9e390163fd41f63b787",
+      "target": {
+        "bytes": 99380,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 254,
+          "method_not_found": 17,
+          "note_decompiler_issue": 69,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs",
+        "sha256": "1f7254e6b6cc58a8448c0c78fc2fb656ae9a1e12e01c766c95bc8393c410a0b6"
+      }
+    },
+    {
+      "bytes": 14831,
+      "extension_forbidden": false,
+      "has_bom": false,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUnityVersion.cs",
+      "sha256": "bc1b97a89f7774c6dd3722f9a0e0f0d9c4b55c44420b075f3f8cd29ca4327b55",
+      "target": {
+        "bytes": 36693,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 93,
+          "method_not_found": 30,
+          "note_decompiler_issue": 38,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "sha256": "5a11e9f8eb33547e5ba8e866f95d5c9c783da95c26c89b9679f5e923436657f0"
+      }
+    },
+    {
+      "bytes": 6552,
+      "extension_forbidden": false,
+      "has_bom": true,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUtils.cs",
+      "sha256": "906053f5a7371f43326a99c39c122c66cd7c210b34e1c5ea65ced4904478dcc1",
+      "target": {
+        "bytes": 15041,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 38,
+          "method_not_found": 2,
+          "note_decompiler_issue": 12,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUtils.cs",
+        "sha256": "7cf3eba4c9e1f477ecc14d883ba3c08fcc1f973ca74f52759c5479b99a066af7"
+      }
+    },
+    {
+      "bytes": 3100,
+      "extension_forbidden": false,
+      "has_bom": false,
+      "markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "nul_byte": false,
+      "path": "Assets/Scripts/Assembly-CSharp/InteractionOptionButton.cs",
+      "sha256": "8562c04a0eeb7ab9bdb7ce6784bf409fb82d54c2fff7202333397f510afde124",
+      "target": {
+        "bytes": 5838,
+        "markers": {
+          "dummy_class": 0,
+          "il_warn": 20,
+          "method_not_found": 1,
+          "note_decompiler_issue": 4,
+          "throw_null": 0
+        },
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/InteractionOptionButton.cs",
+        "sha256": "6e260c7f9563028b8bc82fc939de81b3ebc15b0b58cc5f29966d061177b27b4b"
+      }
+    }
+  ],
+  "overrides": "C:\\dgps4-a33\\repo\\taming\\overrides",
+  "slice": "tam02-agent-33",
+  "verdict": "PASS"
+}

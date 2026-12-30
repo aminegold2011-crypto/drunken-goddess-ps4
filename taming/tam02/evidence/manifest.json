@@ -1,0 +1,3845 @@
+{
+ "slice": "tam02",
+ "baseline": {
+  "artifact": "taming-scripts id 18248389564 (run 52768422933); export id 18249570915",
+  "scripts_dir": "Assets/Scripts/Assembly-CSharp",
+  "total_cs": 388
+ },
+ "compile": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 239,
+  "errors": 17000,
+  "files_with_errors": 280,
+  "files_zero_error": 108,
+  "files_zero_error_zero_markers": 83,
+  "per_code": {
+   "CS0030": 9222,
+   "CS0019": 2268,
+   "CS1061": 1896,
+   "CS0266": 1049,
+   "CS0037": 824,
+   "CS0122": 554,
+   "CS0029": 378,
+   "CS0023": 280,
+   "CS1510": 92,
+   "CS1503": 77,
+   "CS0234": 48,
+   "CS1950": 43,
+   "CS0165": 36,
+   "CS1678": 33,
+   "CS0191": 31,
+   "CS1661": 30,
+   "CS0177": 19,
+   "CS0123": 19,
+   "CS0079": 16,
+   "CS0272": 14,
+   "CS0103": 13,
+   "CS0269": 13,
+   "CS0716": 11,
+   "CS1929": 10,
+   "CS0426": 4,
+   "CS0149": 3,
+   "CS0161": 3,
+   "CS8172": 2,
+   "CS0020": 2,
+   "CS0200": 2,
+   "CS0246": 2,
+   "CS0117": 2,
+   "CS0128": 2,
+   "CS8174": 1,
+   "CS1686": 1
+  }
+ },
+ "counts": {
+  "unresolved_repaired_partial": 177,
+  "repaired_zero_error_clean": 14,
+  "repaired_zero_error_with_markers": 5,
+  "unresolved_unmodified": 103,
+  "raw_clean_unmodified": 69,
+  "raw_zero_error_with_markers": 20
+ },
+ "override_files": [
+  "AlphaFade.cs",
+  "ArinBlinkController.cs",
+  "ArinBlinkControllerSC.cs",
+  "ArinTolerance.cs",
+  "Cpp2ILInjected/Cpp2ILHelpers.cs",
+  "CustomerSlot.cs",
+  "DateSkipDebug.cs",
+  "Dialogue.cs",
+  "DialogueMarkup.cs",
+  "DoorOpen.cs",
+  "DropdownSample.cs",
+  "Fetish.cs",
+  "HoverTooltip.cs",
+  "InteractionOptionButton.cs",
+  "LanguageDefault.cs",
+  "LanguageSetting.cs",
+  "LanguageSprite.cs",
+  "LinkManager.cs",
+  "LoadingType.cs",
+  "LocalizationFonts.cs",
+  "LocalizedFont.cs",
+  "LocalizedText.cs",
+  "LockerData.cs",
+  "LockerMiniGame/LockerHotspotKind.cs",
+  "LockerMiniGame/LockerResult.cs",
+  "LockerMiniGame/LockerReturn.cs",
+  "LockerMiniGame/LockerSkill.cs",
+  "LockerMiniGame/LockerText.cs",
+  "LockerMiniGame/RoomPhase.cs",
+  "LockerMiniGame/ScrewView.cs",
+  "LockerMiniGame/SkillPathSet.cs",
+  "LockerType.cs",
+  "MapPlayerData.cs",
+  "MassageActionInfo.cs",
+  "MassagePartProgress.cs",
+  "PCManager.cs",
+  "PartNeglect.cs",
+  "PlayerData.cs",
+  "Properties/AssemblyInfo.cs",
+  "Reception/Controllers/DanaBikuBlink.cs",
+  "Reception/Controllers/EndReason.cs",
+  "Reception/Controllers/ExpressionRotationMode.cs",
+  "Reception/Controllers/GuestSpawnInfo.cs",
+  "Reception/Controllers/PoseOutfitMapper.cs",
+  "Reception/Controllers/SfxManager.cs",
+  "Reception/Data/ArousalLevel.cs",
+  "Reception/Data/B2Context.cs",
+  "Reception/Data/BodyArmGroup.cs",
+  "Reception/Data/CommandCategory.cs",
+  "Reception/Data/CommandDefinition.cs",
+  "Reception/Data/DanaPose.cs",
+  "Reception/Data/DanaPoseState.cs",
+  "Reception/Data/ExpressionCategory.cs",
+  "Reception/Data/GuestActionState.cs",
+  "Reception/Data/GuestFace1State.cs",
+  "Reception/Data/GuestGameState.cs",
+  "Reception/Data/GuestGender.cs",
+  "Reception/Data/GuestRoute1Status.cs",
+  "Reception/Data/GuestServiceContext.cs",
+  "Reception/Data/GuestSlotState.cs",
+  "Reception/Data/GuestStep.cs",
+  "Reception/Data/LangCode.cs",
+  "Reception/Data/MasturbationType.cs",
+  "Reception/Data/MenuDefinition.cs",
+  "Reception/Data/MenuEntry.cs",
+  "Reception/Data/ObedienceCategory.cs",
+  "Reception/Data/ObedienceTier.cs",
+  "Reception/Data/OrgasmStage.cs",
+  "Reception/Data/OutfitState.cs",
+  "Reception/Data/PoseGroup.cs",
+  "Reception/Data/Reaction.cs",
+  "Reception/Data/ReactionThreshold.cs",
+  "Reception/Data/Route1Outcome.cs",
+  "Reception/Data/SexTempo.cs",
+  "Reception/Data/SubmissionLevel.cs",
+  "Reception/Data/TimeOption.cs",
+  "Reception/Data/TouchCategory.cs",
+  "Reception/Data/TouchEffect.cs",
+  "Reception/Data/TouchEffectTable.cs",
+  "Reception/Data/TouchPermission.cs",
+  "Reception/Data/TouchPermissionTable.cs",
+  "Reception/Data/TouchPoseInfo.cs",
+  "Reception/Data/TouchPoseTable.cs",
+  "Reception/UI/ChoiceItem.cs",
+  "Reception/UI/FirstVisitGuideUI.cs",
+  "SetActive.cs",
+  "SleepCutAction.cs",
+  "SleepCutActionMode.cs",
+  "StartManager.cs",
+  "StatusPageOptions.cs",
+  "StatusRow.cs",
+  "StatusRowStyle.cs",
+  "TMPro/Examples/SimpleScript.cs",
+  "TMPro/Examples/TMP_TextInfoDebugTool.cs",
+  "TMPro/TMP_PhoneNumberValidator.cs",
+  "WRMY/GameVersion.cs",
+  "WRMY/IAchievementBackend.cs",
+  "WRMY/Legal/LicenseButtonHover.cs",
+  "WRMY/Lobby/ChatEntry.cs",
+  "WRMY/Lobby/ChatStageCast.cs",
+  "WRMY/Lobby/ChatStageSettings.cs",
+  "WRMY/Lobby/ChatState.cs",
+  "WRMY/Lobby/PCDebugUnlock.cs",
+  "WRMY/Lobby/PropHover.cs",
+  "WRMY/Lobby/ShopStateVisibility.cs",
+  "WRMY/Lobby/UITextLabel.cs",
+  "WRMY/Lobby/XwitterPost.cs",
+  "_PrivateImplementationDetails_.cs"
+ ],
+ "wip_partial_files": [
+  "ActionEntryButton.cs",
+  "ActionListPanel.cs",
+  "ActionOrderManager.cs",
+  "ArinHonorific.cs",
+  "ArinIdleTalk.cs",
+  "ArinMood.cs",
+  "ArinNextPanel.cs",
+  "ArinRequest.cs",
+  "ArinSlapManager.cs",
+  "BodyPoseController.cs",
+  "BraPeekSlider.cs",
+  "BubbleLine.cs",
+  "ButtonHoverScale.cs",
+  "ButtonLabelDim.cs",
+  "CharacterInteractionMenu.cs",
+  "ConfirmWindowManager.cs",
+  "DataManager.cs",
+  "DemoShowcase.cs",
+  "DialogueManager.cs",
+  "DialogueTrigger.cs",
+  "EnvMapAnimator.cs",
+  "FaceController.cs",
+  "FacePartTransitions.cs",
+  "FaceZoom.cs",
+  "FadeInOut.cs",
+  "GambleRoulette.cs",
+  "GaugeBar.cs",
+  "LanguageManager.cs",
+  "Letterbox16x9.cs",
+  "LineFormat.cs",
+  "Lobby/DateSkip/CalendarGridUI.cs",
+  "Lobby/DateSkip/DateSkipController.cs",
+  "Lobby/DateSkip/DateSkipSidePanel.cs",
+  "LockerMiniGame/ArinFaceScript.cs",
+  "LockerMiniGame/ArinLobbyFlow.cs",
+  "LockerMiniGame/ChangingRoomManager.cs",
+  "LockerMiniGame/ComicCutPopup.cs",
+  "LockerMiniGame/FitOneLine.cs",
+  "LockerMiniGame/HintBubble.cs",
+  "LockerMiniGame/LobbyLockerDoors.cs",
+  "LockerMiniGame/LockerCutscene.cs",
+  "LockerMiniGame/LockerEntryDoor.cs",
+  "LockerMiniGame/LockerGameManager.cs",
+  "LockerMiniGame/LockerLobbyReturn.cs",
+  "LockerMiniGame/LockerOutOfOrderSign.cs",
+  "LockerMiniGame/LockerTexts.cs",
+  "LockerMiniGame/MazePath.cs",
+  "LockerMiniGame/TimerGauge.cs",
+  "LockerMiniGame/WomenRoomGate.cs",
+  "LogSystem.cs",
+  "LogoVoice.cs",
+  "M1Massage.cs",
+  "MRouteMassage.cs",
+  "MSGInfoController.cs",
+  "MTimingBar.cs",
+  "MapManager.cs",
+  "MassageActionTable.cs",
+  "MassageEnding.cs",
+  "MassageGaugeUI.cs",
+  "MassageModeUI.cs",
+  "MassageTutorial.cs",
+  "ModeRuleHint.cs",
+  "OpeningManager.cs",
+  "OptionButtons.cs",
+  "PCPowerToggle.cs",
+  "PainFlash.cs",
+  "PartCondition.cs",
+  "PlaybackSpeedButton.cs",
+  "PlayerManager.cs",
+  "PointerOver2.cs",
+  "PointerOver3.cs",
+  "PointerOver4.cs",
+  "PoseChangeTalk.cs",
+  "RageReaction.cs",
+  "Reception/Controllers/CommandExecutor.cs",
+  "Reception/Controllers/DanaAssShakeVisual.cs",
+  "Reception/Controllers/DanaController.cs",
+  "Reception/Controllers/DanaWorkVibrate.cs",
+  "Reception/Controllers/GuestController.cs",
+  "Reception/Controllers/GuestRoutineController.cs",
+  "Reception/Controllers/LangManager.cs",
+  "Reception/Controllers/OngoingCommandRunner.cs",
+  "Reception/Controllers/PlayerActionSequencer.cs",
+  "Reception/Controllers/PlayerController.cs",
+  "Reception/Data/LanguageData.cs",
+  "Reception/UI/ChoiceButton.cs",
+  "Reception/UI/ChoiceUI.cs",
+  "Reception/UI/CommandBox.cs",
+  "Reception/UI/CommandButton.cs",
+  "Reception/UI/HoverHintIcon.cs",
+  "Reception/UI/SystemLog.cs",
+  "Reception/UI/TopInfoUI.cs",
+  "Reception/Utils/BlinkLoop.cs",
+  "Reception/Utils/DanaVoiceManager.cs",
+  "Reception/Utils/GameObjectUtils.cs",
+  "Reception/Utils/MultiToggle.cs",
+  "Reception/Utils/PingPongLoop.cs",
+  "Reception/Utils/ReceptionBgmManager.cs",
+  "Reception/Utils/ReceptionSfxManager.cs",
+  "Reception/Utils/Sequence.cs",
+  "Reception/Utils/SingleSlot.cs",
+  "ResultPanel.cs",
+  "S1Massage.cs",
+  "SMChoiceIcon.cs",
+  "SMMassage.cs",
+  "SMPointsBox.cs",
+  "SRouteMassage.cs",
+  "SaveLoadPanel.cs",
+  "SaveSlot.cs",
+  "SelfActions.cs",
+  "SleepCutController.cs",
+  "SpineClipRaycastFilter.cs",
+  "SubPoseTogglePill.cs",
+  "TMPro/Examples/Benchmark01.cs",
+  "TMPro/Examples/Benchmark01_UGUI.cs",
+  "TMPro/Examples/CameraController.cs",
+  "TMPro/Examples/ObjectSpin.cs",
+  "TMPro/Examples/ShaderPropAnimator.cs",
+  "TMPro/Examples/SkewTextExample.cs",
+  "TMPro/Examples/TMP_TextSelector_A.cs",
+  "TMPro/Examples/TMP_TextSelector_B.cs",
+  "TMPro/Examples/TeleType.cs",
+  "TMPro/Examples/TextConsoleSimulator.cs",
+  "TMPro/Examples/TextMeshProFloatingText.cs",
+  "TMPro/Examples/VertexColorCycler.cs",
+  "TMPro/Examples/VertexJitter.cs",
+  "TMPro/Examples/VertexShakeA.cs",
+  "TMPro/Examples/VertexShakeB.cs",
+  "TMPro/Examples/VertexZoom.cs",
+  "TMPro/Examples/WarpTextExample.cs",
+  "TargetGroupFader.cs",
+  "TargetManager.cs",
+  "TimeGaugeUI.cs",
+  "TipToast.cs",
+  "UIManager.cs",
+  "UISlideController.cs",
+  "UIText.cs",
+  "VibrationAnimation.cs",
+  "VoiceReferenceReel.cs",
+  "WRMY/Legal/BuyFullVersionMenu.cs",
+  "WRMY/Legal/CreditsMenu.cs",
+  "WRMY/Legal/LicenseMenu.cs",
+  "WRMY/Legal/TitleLanguageSelector.cs",
+  "WRMY/Lobby/AnalPulse.cs",
+  "WRMY/Lobby/BlockedSpot.cs",
+  "WRMY/Lobby/ChatStageBox.cs",
+  "WRMY/Lobby/ChoiceOverlay.cs",
+  "WRMY/Lobby/DanaLaundryDay.cs",
+  "WRMY/Lobby/EEPRoomTooltip.cs",
+  "WRMY/Lobby/EroUnlocks.cs",
+  "WRMY/Lobby/FertilityCycle.cs",
+  "WRMY/Lobby/FertilityIcon.cs",
+  "WRMY/Lobby/FertilityPage.cs",
+  "WRMY/Lobby/HStatus.cs",
+  "WRMY/Lobby/HStatusPage.cs",
+  "WRMY/Lobby/HintTooltip.cs",
+  "WRMY/Lobby/LaundryBasketTalk.cs",
+  "WRMY/Lobby/LobbyCuts.cs",
+  "WRMY/Lobby/LobbyEasterEggs.cs",
+  "WRMY/Lobby/LobbyPhaseDisplay.cs",
+  "WRMY/Lobby/LobbyToast.cs",
+  "WRMY/Lobby/MapBreathing.cs",
+  "WRMY/Lobby/MeasureDatabasePage.cs",
+  "WRMY/Lobby/MeasureDetailPage.cs",
+  "WRMY/Lobby/OpeningStageScript.cs",
+  "WRMY/Lobby/ProfileArinLook.cs",
+  "WRMY/Lobby/SecretCodeWindow.cs",
+  "WRMY/Lobby/SensitivityPage.cs",
+  "WRMY/Lobby/SpeakerFocus.cs",
+  "WRMY/Lobby/StandingFace.cs",
+  "WRMY/Lobby/StartButtonGlow.cs",
+  "WRMY/Lobby/TimeSlotCard.cs",
+  "WRMY/Lobby/XwitterFeed.cs",
+  "WRMY/Lobby/XwitterPage.cs",
+  "WRMY/Opening/OpeningCuts.cs",
+  "WRMY/Opening/OpeningIntro.cs",
+  "WRMY/Opening/PlayerNameEntry.cs"
+ ],
+ "files": [
+  {
+   "path": "ActionEntryButton.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 121,
+   "markers": 188,
+   "sha256_raw": "454d260abf9dae989dca36d70e31bd2fcb2305b4bb6911d84d600240ea024cb9",
+   "sha256_repaired": "300f339b61b6a1c591324a753ffb71758a11b44912dd761e87b22f24995b4f81",
+   "changed": true
+  },
+  {
+   "path": "ActionListPanel.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 331,
+   "markers": 534,
+   "sha256_raw": "587202398d430f46c46427e733ae428cddb797a495318d4f4408803c5862786f",
+   "sha256_repaired": "627bf9a6599dde45185c2b9e40b277b26d28470a1199ffbdbd3c0e776cc85b7d",
+   "changed": true
+  },
+  {
+   "path": "ActionOrderManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 279,
+   "markers": 400,
+   "sha256_raw": "673c5fba44d2515545f0f899b226fa67dd478d533c14ea396c2629582b3ef162",
+   "sha256_repaired": "23def052ade2e4adb8f1700d36419763dc1c147c67b70a653e26b0dd53c2405d",
+   "changed": true
+  },
+  {
+   "path": "AlphaFade.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "0cd63efc1e4405bf104df60d584886f85b6d6462b672c6b6f00ef83b4e97dd1b",
+   "sha256_repaired": "06c1ae3501bd93ae3c532a96c609ef64f274fee63767d1a41912ab497904edee",
+   "changed": true
+  },
+  {
+   "path": "ArinBlinkController.cs",
+   "status": "repaired_zero_error_with_markers",
+   "errors": 0,
+   "markers": 16,
+   "sha256_raw": "168b8f137d1583283e404bd16628e1d2c0df795e94d4820791a3306bc9138381",
+   "sha256_repaired": "8f4f4613f3da3da95b625e89e2b0232442ef21280545567b22f654e1c0a5cf35",
+   "changed": true
+  },
+  {
+   "path": "ArinBlinkControllerSC.cs",
+   "status": "repaired_zero_error_with_markers",
+   "errors": 0,
+   "markers": 8,
+   "sha256_raw": "42ae505f35aab4c2d8c2ab216ee68869af0501eab630a601f0b44ba26db28bdd",
+   "sha256_repaired": "721bec87b2c6c6c6dfb11092736ae37f0c0cd6d462961bdeb2f39b8abc196cd3",
+   "changed": true
+  },
+  {
+   "path": "ArinController.cs",
+   "status": "unresolved_unmodified",
+   "errors": 11,
+   "markers": 27,
+   "sha256_raw": "5bb01726cfa76b9583439e96a7974fd9dc630045a6403325edad3b7db6e06d5a",
+   "sha256_repaired": "5bb01726cfa76b9583439e96a7974fd9dc630045a6403325edad3b7db6e06d5a",
+   "changed": false
+  },
+  {
+   "path": "ArinHonorific.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 14,
+   "markers": 28,
+   "sha256_raw": "ebf63da7af3e797880f9cf8724c888144761fc88453d04ec3dc0582d4b27e21d",
+   "sha256_repaired": "f3a3af0a3563f784314b738257963cbf8489fd3f93ee8279fb044718ffa1aa09",
+   "changed": true
+  },
+  {
+   "path": "ArinIdleTalk.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 34,
+   "sha256_raw": "c23c3e8396feb9e0a14d7a5586db4b997992bd371dd62d9fce372d79a80515a7",
+   "sha256_repaired": "5c6c632c0d0e50d51365e7d2f8cbf7ba2130f2713bdef5efabb115d503cf3efe",
+   "changed": true
+  },
+  {
+   "path": "ArinMood.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 178,
+   "markers": 361,
+   "sha256_raw": "58b1e59beaf2c85f46ca0fea9a3698940a65fefb0a493c643a728862e57a7624",
+   "sha256_repaired": "89bda929117025dc8d76917dac5fff5b853595dfdf3da18dd1883783c3ba849b",
+   "changed": true
+  },
+  {
+   "path": "ArinNextPanel.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 90,
+   "markers": 130,
+   "sha256_raw": "8f422a3da3b6c08e77680d086f35c798ffc836737f772776916536113dca0b62",
+   "sha256_repaired": "0272b34a075747a228e755f00ff75d2e151bc1f944a59444e2c805468c771d68",
+   "changed": true
+  },
+  {
+   "path": "ArinRequest.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 378,
+   "markers": 873,
+   "sha256_raw": "1f58c3e76ca3ac2f130774bb41a388539e4ee635d0050dc105ef7dce852b4bb4",
+   "sha256_repaired": "d8c567dd6b75edd341c9e8960d16adc2c88b7d6d0992476463163701d9432ca3",
+   "changed": true
+  },
+  {
+   "path": "ArinSlapManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 9,
+   "markers": 46,
+   "sha256_raw": "c29a49c0e8c1e16e8d970c10384baee7d31e46e10f004e9bcf377b7dcd6b7f5b",
+   "sha256_repaired": "6d6126150d18d9cfd7bd3c5218e2e72260e4304cba6d740ae19ed9b3e7f77511",
+   "changed": true
+  },
+  {
+   "path": "ArinTolerance.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "bfad6f27426717114d109d3a16bfb3b7582e48be2ac7096d312807667385e5e2",
+   "sha256_repaired": "bfad6f27426717114d109d3a16bfb3b7582e48be2ac7096d312807667385e5e2",
+   "changed": false
+  },
+  {
+   "path": "BodyPoseController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 150,
+   "markers": 177,
+   "sha256_raw": "a2f9e759474d4089d8baed8292acbf9f805c2bdb6929235261a8c5f0585f9ac1",
+   "sha256_repaired": "6fefc6105c866e67fe8efb6b3544a0dd0d44c0b7a21596e5cd96127c3aef5404",
+   "changed": true
+  },
+  {
+   "path": "BraPeekSlider.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 13,
+   "markers": 57,
+   "sha256_raw": "87dcc98da7ea1fd6e03b4d4d7a07dae7e34ad3cf16607539ac238a8fc54875fd",
+   "sha256_repaired": "362f40485f06fcdebf7f2b0ae3861b39c614abe5666e1a2fc700bdb0b345f938",
+   "changed": true
+  },
+  {
+   "path": "BubbleLine.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 17,
+   "markers": 49,
+   "sha256_raw": "a0b4a3d1c695ec10dec8986012d63a17612187a8a56287ef827b7264ffb60c30",
+   "sha256_repaired": "bc9fd92a0d45128d44defc58b0d27c4696ada0e34e1fc4aa986ea56ad85ab000",
+   "changed": true
+  },
+  {
+   "path": "ButtonHoverScale.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 16,
+   "markers": 23,
+   "sha256_raw": "e05f04cb0145de3fdcf825ba4f1a51ff9da5d154a5d65a14f5333ad2ef5d9d16",
+   "sha256_repaired": "e7f188d47606994582e8647d3cb799cbc67573097c919534ec41bae438e81b2f",
+   "changed": true
+  },
+  {
+   "path": "ButtonLabelDim.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 11,
+   "markers": 20,
+   "sha256_raw": "751de0571f2c8f1a52472a760ba895e2924d5703faf6227d368d9bc2c8ed9ef4",
+   "sha256_repaired": "e2e25aa5986fff2a3968825fa77f8ce0e15dee067ad64c16e6cf904c3217a880",
+   "changed": true
+  },
+  {
+   "path": "ChapterTitle.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 10,
+   "sha256_raw": "b94968a470b030b6a2f97c14a91c2b3b4dd1adff4e9b9fad2f08375af45d714f",
+   "sha256_repaired": "b94968a470b030b6a2f97c14a91c2b3b4dd1adff4e9b9fad2f08375af45d714f",
+   "changed": false
+  },
+  {
+   "path": "CharacterInteractionMenu.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 86,
+   "markers": 103,
+   "sha256_raw": "fc5f0765fd1bf971e2d5224bca7df813c15d385c8933a6355d360e7baa358055",
+   "sha256_repaired": "486223ac74c40de0c7ef2e00320468adf4a2184a6d84b027433f3586c59e4b7e",
+   "changed": true
+  },
+  {
+   "path": "ChatController.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 8,
+   "sha256_raw": "7b3daec8f72abf44620d6e93e28820bad9cd18e22499126b88abdc3fe343cb3d",
+   "sha256_repaired": "7b3daec8f72abf44620d6e93e28820bad9cd18e22499126b88abdc3fe343cb3d",
+   "changed": false
+  },
+  {
+   "path": "ConfirmWindowManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 11,
+   "markers": 6,
+   "sha256_raw": "4ea4f8acd6919ac0206ae20cad28b5cfa6f3c01218a9bb2eb9b43d9caab704b2",
+   "sha256_repaired": "f8b8a3ce99106c30254fa3f84c46389ada6bfb348de099592007f2ef98ccbc23",
+   "changed": true
+  },
+  {
+   "path": "Cpp2ILInjected/Cpp2ILHelpers.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 1,
+   "sha256_raw": "af08c3ceb589952fe88c1025133fb5ff1b53d9adb899049eea02a700c89955d5",
+   "sha256_repaired": "af08c3ceb589952fe88c1025133fb5ff1b53d9adb899049eea02a700c89955d5",
+   "changed": false
+  },
+  {
+   "path": "CustomerManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 30,
+   "markers": 69,
+   "sha256_raw": "f86ede914ff6e2f101a22d04460dc4e2baa38a52dd355761f017bf8caf964f5e",
+   "sha256_repaired": "f86ede914ff6e2f101a22d04460dc4e2baa38a52dd355761f017bf8caf964f5e",
+   "changed": false
+  },
+  {
+   "path": "CustomerSlot.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "8c1e4b32a5140ae88853290470eeadadae8724d104cc6073a340c51e7b8e0f29",
+   "sha256_repaired": "8c1e4b32a5140ae88853290470eeadadae8724d104cc6073a340c51e7b8e0f29",
+   "changed": false
+  },
+  {
+   "path": "DataManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 14,
+   "markers": 28,
+   "sha256_raw": "21ec08dbf074ced759e4c37419b196717bf7f00ae62601ca091bafd9ce75ce74",
+   "sha256_repaired": "1e796485729d20445be6f2b5fd1571ec29bcc4ad8bf33cd508a7a290b0494b75",
+   "changed": true
+  },
+  {
+   "path": "DateSkipDebug.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "936fcc280f3656eae9923e9133402684f60ecae9374e613c3956c45c1f43a282",
+   "sha256_repaired": "04261989894210c89b0e455b332bfee068160e2c79f7b91459cae93278d2bcc0",
+   "changed": true
+  },
+  {
+   "path": "DemoShowcase.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 576,
+   "markers": 679,
+   "sha256_raw": "b9141298f24ddd2d5600375809a34b1a0b1f55a5e1e5630e46f13ff1d981e2fe",
+   "sha256_repaired": "14d119555f474d94ca4d63b0f7505215e574f907998b72c070bef3543822a231",
+   "changed": true
+  },
+  {
+   "path": "Dialogue.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "8e3c794d503f1d0fd212fc9d1bdcdc41d78c11c06dc544e577346bf1e07468d2",
+   "sha256_repaired": "8e3c794d503f1d0fd212fc9d1bdcdc41d78c11c06dc544e577346bf1e07468d2",
+   "changed": false
+  },
+  {
+   "path": "DialogueManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 143,
+   "markers": 247,
+   "sha256_raw": "3367b98d56c62b87717db47b6543a3a8d0f99000d75fcca7974b2334e08a0135",
+   "sha256_repaired": "ff5743b0735871c02ccc3fb78d6182296b32a3c85fe121257ebebf027516b155",
+   "changed": true
+  },
+  {
+   "path": "DialogueMarkup.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "225f866adf033685b22b422e1eb6aeec153d5c95d22e6cd01f746af39e8ba900",
+   "sha256_repaired": "fd9369764037afa085d07c790fa59182b5b0cb84c7732f0a8c4980edf7007bff",
+   "changed": true
+  },
+  {
+   "path": "DialogueTrigger.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 114,
+   "markers": 173,
+   "sha256_raw": "448bf77b40007de594cf10900112292b235f79b5b5df6f0955ab9deb651c9918",
+   "sha256_repaired": "6c0c3ab5b6b52f063bd4f3e663c2a5729c8ddd025a9a4094f96611f8414cc9b7",
+   "changed": true
+  },
+  {
+   "path": "DoorOpen.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "c49449cb201a998860bc758a9488c7d170c20e6f0228603f56e28605ecea6c9f",
+   "sha256_repaired": "448bc337c7574049f3c553a7c86bb6351d9db8e3f837243c0acba5c9b68df7e5",
+   "changed": true
+  },
+  {
+   "path": "DropdownSample.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "21dc03ffa286d08c5b538c95a23bfcb32eda80834aec059a1008eb5766d78821",
+   "sha256_repaired": "f178f7db97ae6e1cc5b8a563512cbdefc68a84957009765c8dd7be70636d9d83",
+   "changed": true
+  },
+  {
+   "path": "EnvMapAnimator.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 9,
+   "markers": 17,
+   "sha256_raw": "72cce48641c882796dee31bdfb77b508485c25cde8bee54aacca6197edff0705",
+   "sha256_repaired": "cfb0730e4148372330854541e6c5d2164ee6237939373560f49fc4d82611e4e6",
+   "changed": true
+  },
+  {
+   "path": "FaceController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 111,
+   "markers": 185,
+   "sha256_raw": "781111b3b09fc596a7c190441dabd51c2f7cbbadacc29876a2d2d2a8adfb21e0",
+   "sha256_repaired": "5ab9ee9047be31bb17b5d247de0f46071e4d7f9a5fd4b962e8d5d1a9b71968a2",
+   "changed": true
+  },
+  {
+   "path": "FacePartTransitions.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 423,
+   "markers": 446,
+   "sha256_raw": "1b28ef042e2a2bb99b96e833eadd453244dfabc51db685313fb56d5b814f0683",
+   "sha256_repaired": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+   "changed": true
+  },
+  {
+   "path": "FaceZoom.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 20,
+   "markers": 46,
+   "sha256_raw": "62677995a1ba83068a19f9b60e9bb03d81f1f9cf9f04d78bbccfbc6f9ca4958c",
+   "sha256_repaired": "287de948404a0bd395539ed168197bbdf6b717099c1c02c172d8c43fbe6d8e92",
+   "changed": true
+  },
+  {
+   "path": "FadeInOut.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 13,
+   "markers": 55,
+   "sha256_raw": "f741816591be467c4bd5e4010af34583615aa1fd0daa17e4f12f3c29739daf6b",
+   "sha256_repaired": "c6745ec453b90b313499693811e8def3eea142680c2b2d2747818288f4841cfa",
+   "changed": true
+  },
+  {
+   "path": "Fetish.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "e68a54355c7ebc34b594407bb3abad62df78142741cfa1acb95de2bf6019d4b0",
+   "sha256_repaired": "e68a54355c7ebc34b594407bb3abad62df78142741cfa1acb95de2bf6019d4b0",
+   "changed": false
+  },
+  {
+   "path": "GambleRoulette.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 20,
+   "sha256_raw": "9715e0f2fc32625eb4979e363c052cc336c5474fe12573af07dc05328a9792d4",
+   "sha256_repaired": "6a5ff74a694771095e4ffe33248751e08d271c5df26c58c9b0701d6569201ef6",
+   "changed": true
+  },
+  {
+   "path": "GameCalendar.cs",
+   "status": "unresolved_unmodified",
+   "errors": 14,
+   "markers": 21,
+   "sha256_raw": "7de415103c060c6b629026dc328718728d80420cf6e533d06c23735cff481467",
+   "sha256_repaired": "7de415103c060c6b629026dc328718728d80420cf6e533d06c23735cff481467",
+   "changed": false
+  },
+  {
+   "path": "GaugeBar.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 26,
+   "markers": 81,
+   "sha256_raw": "5d892d794759612453b6bf31d74963dd161dc5fd5c1761b3f9580f6d7b5fe3af",
+   "sha256_repaired": "beca7a550666ab3a0573cb30b5bccba1a05d29e872adce905568a9543327a0a2",
+   "changed": true
+  },
+  {
+   "path": "HoverTooltip.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "24a7db4c54e47494f82fe77ffc739fa292bdaa72d46fa0b91233af73e92c181b",
+   "sha256_repaired": "24a7db4c54e47494f82fe77ffc739fa292bdaa72d46fa0b91233af73e92c181b",
+   "changed": false
+  },
+  {
+   "path": "Hstatus1Manager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 4,
+   "markers": 29,
+   "sha256_raw": "1f25128813621e4e1e395318b3703cc082fd60897c64158ca05babe00ed23bb9",
+   "sha256_repaired": "1f25128813621e4e1e395318b3703cc082fd60897c64158ca05babe00ed23bb9",
+   "changed": false
+  },
+  {
+   "path": "Hstatus2Manager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 4,
+   "sha256_raw": "93a6149b86c4c2a173b2df2904b51f7f692139cf728052f234a0b99b14ce053a",
+   "sha256_repaired": "93a6149b86c4c2a173b2df2904b51f7f692139cf728052f234a0b99b14ce053a",
+   "changed": false
+  },
+  {
+   "path": "IntensityBadge.cs",
+   "status": "unresolved_unmodified",
+   "errors": 59,
+   "markers": 97,
+   "sha256_raw": "b06614bd814577986ebeb6dd5b01602a4be554cd93a801d9200bf895dd97dee2",
+   "sha256_repaired": "b06614bd814577986ebeb6dd5b01602a4be554cd93a801d9200bf895dd97dee2",
+   "changed": false
+  },
+  {
+   "path": "InteractionOptionButton.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "6e260c7f9563028b8bc82fc939de81b3ebc15b0b58cc5f29966d061177b27b4b",
+   "sha256_repaired": "8562c04a0eeb7ab9bdb7ce6784bf409fb82d54c2fff7202333397f510afde124",
+   "changed": true
+  },
+  {
+   "path": "LanguageDefault.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 1,
+   "sha256_raw": "a764b739d2cebbf3f2675c445a2992ad61387d5ed20c1f10420e34fe661eefb7",
+   "sha256_repaired": "a764b739d2cebbf3f2675c445a2992ad61387d5ed20c1f10420e34fe661eefb7",
+   "changed": false
+  },
+  {
+   "path": "LanguageManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 36,
+   "markers": 54,
+   "sha256_raw": "b3e5fd5fe59a1fa1004666ccecf2ddc853b10afd00e8925315931ec7f7ddcfae",
+   "sha256_repaired": "22ca2a619cd340edf5f279d87ce3327a75c76818e6b66e11fa011c4189d494fb",
+   "changed": true
+  },
+  {
+   "path": "LanguageSetting.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 1,
+   "sha256_raw": "22e151e32bacc982782af989bf8db1793cb4840fee155536840b7f9c114c3830",
+   "sha256_repaired": "22e151e32bacc982782af989bf8db1793cb4840fee155536840b7f9c114c3830",
+   "changed": false
+  },
+  {
+   "path": "LanguageSettings.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 30,
+   "sha256_raw": "bf37905cbe3b68a005b5649ed8cbae86a16bb58a2f5a1b4b5315404ee9f8938f",
+   "sha256_repaired": "bf37905cbe3b68a005b5649ed8cbae86a16bb58a2f5a1b4b5315404ee9f8938f",
+   "changed": false
+  },
+  {
+   "path": "LanguageSprite.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "8197ec1a80fc91e02b3c80ca892b06b0cb341ec44368d989df043e716c355c4e",
+   "sha256_repaired": "8197ec1a80fc91e02b3c80ca892b06b0cb341ec44368d989df043e716c355c4e",
+   "changed": false
+  },
+  {
+   "path": "Letterbox16x9.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 106,
+   "markers": 165,
+   "sha256_raw": "7fdd410e10733367bf871e7087bf12d527eb18513d4e4d63849c00f5456195e4",
+   "sha256_repaired": "255c0cbf99843f8acc8d0e50a36be1411ef4e12b7ccc0ebdfb0162125e7e2dc7",
+   "changed": true
+  },
+  {
+   "path": "LineFormat.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 21,
+   "markers": 37,
+   "sha256_raw": "edd8f75860fd8f5786225b196f00080d1916d2a892da7988cc22ab70194dce3a",
+   "sha256_repaired": "61132e08a951da810076e1730defabb1dac774221ffcd905652549f325c66c4e",
+   "changed": true
+  },
+  {
+   "path": "LinkManager.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "ef3953aa167e67ddf1eb29c24c77448d2b3ea60639bd7f7a38d7a9bfac53b743",
+   "sha256_repaired": "ef3953aa167e67ddf1eb29c24c77448d2b3ea60639bd7f7a38d7a9bfac53b743",
+   "changed": false
+  },
+  {
+   "path": "LoadingType.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "1b90c8883db2722627359c9e04eb91e2a7b3334435459fa045dcc4cc360587ed",
+   "sha256_repaired": "1b90c8883db2722627359c9e04eb91e2a7b3334435459fa045dcc4cc360587ed",
+   "changed": false
+  },
+  {
+   "path": "Lobby/DateSkip/CalendarGridUI.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 287,
+   "markers": 476,
+   "sha256_raw": "1b836d6a19e499a7a36037b13473ed73d30e6c139c3381d765c8f3ce47e086fe",
+   "sha256_repaired": "05acb17898c1673c8f3ead0469d1a488b351d67fb565d79364db2b859c917a87",
+   "changed": true
+  },
+  {
+   "path": "Lobby/DateSkip/DateSkipController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 104,
+   "markers": 195,
+   "sha256_raw": "de6d2bb1f788f5c80c6813c2b8817b0015c5c0d738e8096665cc5a1525a14ab8",
+   "sha256_repaired": "7ccf66dc1939a25ce4471b67fa63c67458de6923a8b696af40126600e6541af4",
+   "changed": true
+  },
+  {
+   "path": "Lobby/DateSkip/DateSkipSidePanel.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 90,
+   "markers": 174,
+   "sha256_raw": "fb153a112e15cda52abd23482cd95b122818cd5e4028cb3c137dfad1b4d7cd8f",
+   "sha256_repaired": "2fbcc04dfddae7fc070f9698e81016185790d9738cddc8162b026b8abb8b1f79",
+   "changed": true
+  },
+  {
+   "path": "LobbyLanguageManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 4,
+   "markers": 21,
+   "sha256_raw": "b8442b40bb12afbdf5ed268b1556cb32c04a6d4b6017ee0e8fc6a8375d46b899",
+   "sha256_repaired": "b8442b40bb12afbdf5ed268b1556cb32c04a6d4b6017ee0e8fc6a8375d46b899",
+   "changed": false
+  },
+  {
+   "path": "LobbyMenuButton.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 4,
+   "sha256_raw": "386fa5988571dcd68ef49d77282b378e450f1e6a4ef857499e4b64025a292322",
+   "sha256_repaired": "386fa5988571dcd68ef49d77282b378e450f1e6a4ef857499e4b64025a292322",
+   "changed": false
+  },
+  {
+   "path": "LobbyUIManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 24,
+   "markers": 68,
+   "sha256_raw": "7ebef82bd260d474cfe9800e13acc917fbec0c0675109629aa50904ea9e7df71",
+   "sha256_repaired": "7ebef82bd260d474cfe9800e13acc917fbec0c0675109629aa50904ea9e7df71",
+   "changed": false
+  },
+  {
+   "path": "LocalizationFonts.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "ff89fd2ccaebcacd683a006d7b09f7b7770ca21c4eaa8a51d60ed730b6f7fee1",
+   "sha256_repaired": "ff89fd2ccaebcacd683a006d7b09f7b7770ca21c4eaa8a51d60ed730b6f7fee1",
+   "changed": false
+  },
+  {
+   "path": "LocalizedFont.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "6e9b28b335cf1f900f78eeaa26941229b9cd11076c8da825730d6ba317eb0e37",
+   "sha256_repaired": "6e9b28b335cf1f900f78eeaa26941229b9cd11076c8da825730d6ba317eb0e37",
+   "changed": false
+  },
+  {
+   "path": "LocalizedText.cs",
+   "status": "repaired_zero_error_with_markers",
+   "errors": 0,
+   "markers": 2,
+   "sha256_raw": "93780de62a4597a08025486ea9a3a6df5557e81d15c0084e65cb1bf6530ac41c",
+   "sha256_repaired": "89afcdaad4c39a25dac338f91d0119eb04e893172af47e09709598460345e229",
+   "changed": true
+  },
+  {
+   "path": "LockerData.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "57f2b48aebfd5e0aa865a9ddcbdbbed0318f4c3c382dc4429942614dbe87883b",
+   "sha256_repaired": "57f2b48aebfd5e0aa865a9ddcbdbbed0318f4c3c382dc4429942614dbe87883b",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/ArinFaceScript.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 30,
+   "markers": 30,
+   "sha256_raw": "b4b4e94a3fbe240ee1d3f977a00575a19a35aedb91b3623c20da9115fa2dea46",
+   "sha256_repaired": "c344f950a3213b17f10dee32f72f6c13789616d2ff269f95304f78a8126359cb",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/ArinLobbyFlow.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 94,
+   "markers": 146,
+   "sha256_raw": "a83f473fa1377129f2914c168871e3f651da0d0f12f78a6df2147e067e6af804",
+   "sha256_repaired": "dcd589deab036ce605a7e076b77ec8b00cd8781abccb9c638a953e34297246e1",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/ArinStandingLook.cs",
+   "status": "unresolved_unmodified",
+   "errors": 12,
+   "markers": 32,
+   "sha256_raw": "f3744be230bee88c659efc31d40174d584ab8801113fbf5669c73ee6f415345b",
+   "sha256_repaired": "f3744be230bee88c659efc31d40174d584ab8801113fbf5669c73ee6f415345b",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/ChangingRoomManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 422,
+   "markers": 825,
+   "sha256_raw": "5542d350791e0c703017aa06eaab6aaf670e95cc89222a913a6b5b423f9d6e45",
+   "sha256_repaired": "4c469033a5713f6dbcaa6c07fa4dc96c15e9e4c3fee72ed532236a5727739d04",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/ComicCutPopup.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 1,
+   "markers": 13,
+   "sha256_raw": "38025f5ec7a3700bc7edf75b7f8edd4f09037db7a6a8881406ed27acfe64c6a8",
+   "sha256_repaired": "ab722647e0a0210b97efec6ecd9c854be0ee7588df9642b1afab63bf84d01b2e",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/FitOneLine.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 5,
+   "markers": 13,
+   "sha256_raw": "1c8c6423834a556c58ef31be71568457fba0600c7afd2419b1ee674c4e81d51f",
+   "sha256_repaired": "25c5f006b48ddb62b352f425293a7b2934d58d702be869d74e4b443ecd9732a3",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/HintBubble.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 4,
+   "markers": 10,
+   "sha256_raw": "458c680d0f7af59e5c20be6d540de5563e2326e288e261854b3f99c8e04ebbca",
+   "sha256_repaired": "14e14a80576524b79583a903f683f2db62812a66ea86d42dcbe38769dc6dbe32",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LobbyLockerDoors.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 28,
+   "markers": 49,
+   "sha256_raw": "85c92d956bfb70c163b999f6b300d45182271ca89b9432c76459ccba9473ffc0",
+   "sha256_repaired": "1bedb571f11fd4b8f82d7e9820733a31be85025ca999a705500ef78f13f82389",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LockerCutscene.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 32,
+   "markers": 127,
+   "sha256_raw": "e40fafed85a765da8d9ddefd97c417eddb773409e2c61e879d173df7271d88e2",
+   "sha256_repaired": "588272663be432d8d5ebf961bde86b4eba495538b1a5d5cfd7422c83e127b248",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LockerEntryDoor.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 13,
+   "markers": 32,
+   "sha256_raw": "4ff1f1ae895de6353e17f487d7606b710081d4570cab8723b015ee5312fd606f",
+   "sha256_repaired": "f440464f169ee275d6b000f632b1b85d56ae969c3b8741d45140760390486769",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LockerFlow.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 7,
+   "sha256_raw": "1c36d11ba6aae93851572f8ce619f195633805262c8dcc61d66afea24188d672",
+   "sha256_repaired": "1c36d11ba6aae93851572f8ce619f195633805262c8dcc61d66afea24188d672",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/LockerGameManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 197,
+   "markers": 536,
+   "sha256_raw": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f",
+   "sha256_repaired": "c745e70d607df64cff278a9af8f93a37140e791299bc77a2e803f0f8ea75d9f9",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LockerHotspot.cs",
+   "status": "unresolved_unmodified",
+   "errors": 12,
+   "markers": 7,
+   "sha256_raw": "c476b97c762e95364f2c4cbcfa80389f390dc6d0b4f6bc66d1553b150f1216e2",
+   "sha256_repaired": "c476b97c762e95364f2c4cbcfa80389f390dc6d0b4f6bc66d1553b150f1216e2",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/LockerHotspotKind.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "84a1524bb4dd2fa9487286b807b45f1906c65d7b8616196ec93492ff448781fe",
+   "sha256_repaired": "84a1524bb4dd2fa9487286b807b45f1906c65d7b8616196ec93492ff448781fe",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/LockerLobbyReturn.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 6,
+   "markers": 37,
+   "sha256_raw": "ade2a0df1c54fa460e1501452d19a070cab68c7c179f551dc9a1f6d0a3871f98",
+   "sha256_repaired": "4ad8b15a58470943aa398c2c7070749fb9617cad8c9027ea13a9aac6cfebd38e",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LockerOutOfOrderSign.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 6,
+   "sha256_raw": "1b2f38b1d88c8af910eeb09b02cbbc86186fb70b96df0bbd88f7c2e7bcf87422",
+   "sha256_repaired": "bcf29a78991e225db59e4370a9569497c28bd3b606e38d64b6b981d9a70f6790",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LockerResult.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "438a8fc3afff330524013d37b09e84d9a2e055a093699b0d093fc0af9d4314d5",
+   "sha256_repaired": "438a8fc3afff330524013d37b09e84d9a2e055a093699b0d093fc0af9d4314d5",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/LockerReturn.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "f0cdb33a0722de5f21a95329906cd97b744fe7aa1dbb8159a4291f466bdcb447",
+   "sha256_repaired": "f0cdb33a0722de5f21a95329906cd97b744fe7aa1dbb8159a4291f466bdcb447",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/LockerSkill.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "a83652404f5804c7062c2646b9e0ee25c50ee31f45500220a6081263e7af632c",
+   "sha256_repaired": "818d3eee2415de5f1ad56417bf60bba47130c5423cc61661ea53c087738966a5",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LockerText.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "2553882e24b12679daa1a962036a9956bfc78e7e77ed9c5e11c79f2cc3b85f28",
+   "sha256_repaired": "2553882e24b12679daa1a962036a9956bfc78e7e77ed9c5e11c79f2cc3b85f28",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/LockerTexts.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 4,
+   "markers": 7,
+   "sha256_raw": "529ba5a8a99baf1c40666ba9bf946e2d153a8eae5bdbc7073043aef90b78df0a",
+   "sha256_repaired": "4419e2d2314a818898b5d40831a12844905a5eb03494bf3dde9c7c41672cf808",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/LockerUiFx.cs",
+   "status": "unresolved_unmodified",
+   "errors": 6,
+   "markers": 10,
+   "sha256_raw": "08b80599b7d9182558a5d3dfb5d794523748dbc04dc0fc4d1ad6945b0bd55ccf",
+   "sha256_repaired": "08b80599b7d9182558a5d3dfb5d794523748dbc04dc0fc4d1ad6945b0bd55ccf",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/MazePath.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 37,
+   "markers": 104,
+   "sha256_raw": "ae765f3d98287c6b6ac3270c1015692944a2b7118904743e6d8165e89172cd81",
+   "sha256_repaired": "3c786d186abe4f39a0c02931a74b4e6c86c623344b4b9bdc1fe6d123029628d2",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/PointerInput.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 2,
+   "sha256_raw": "b8296502e4ce803a4293897bfe1f43c0f3345e97c3233a19d5968a33115925de",
+   "sha256_repaired": "b8296502e4ce803a4293897bfe1f43c0f3345e97c3233a19d5968a33115925de",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/RoomPhase.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "a775f26d3fa236b68b8431db3010b5b68e2179f854a2a1c8adc3adb140b73074",
+   "sha256_repaired": "a775f26d3fa236b68b8431db3010b5b68e2179f854a2a1c8adc3adb140b73074",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/ScrewView.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "ad789ac8cc1c3785c6a41d35d8cbecc2ddf35438a42fe7bc1c32b16a7336f6c3",
+   "sha256_repaired": "e6e6488822301d13819e38c489790278ca5aa41774b86bb59dc976ac56175709",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/SkillPathSet.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 2,
+   "sha256_raw": "e42bda94becb5603641e3d10916461c2b2dffe8b760bfb5d34a46fbf3bc40ed9",
+   "sha256_repaired": "e42bda94becb5603641e3d10916461c2b2dffe8b760bfb5d34a46fbf3bc40ed9",
+   "changed": false
+  },
+  {
+   "path": "LockerMiniGame/TimerGauge.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 51,
+   "markers": 108,
+   "sha256_raw": "7669ae05f392222ad7a2786cf8837e6631ea47dfe21ef5614d28401e3276b4d5",
+   "sha256_repaired": "76104da4a189000e8b18073edcd05eea1bb2100a685b10f2994766c3ba03a7db",
+   "changed": true
+  },
+  {
+   "path": "LockerMiniGame/WomenRoomGate.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 44,
+   "markers": 77,
+   "sha256_raw": "f17e0331089a33e1a74980ff19715bb391a9cbb2c33bca5fdd5a372e95aaa1d1",
+   "sha256_repaired": "0b309d7c76bfcf3841313b09b11dfd2b387942dd3433c3893830d4bab677cc62",
+   "changed": true
+  },
+  {
+   "path": "LockerType.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "2a69187c5b096549c89fc4f1a4c928ada7b7722296c18a55561155baeb941ac3",
+   "sha256_repaired": "2a69187c5b096549c89fc4f1a4c928ada7b7722296c18a55561155baeb941ac3",
+   "changed": false
+  },
+  {
+   "path": "LogSystem.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 41,
+   "markers": 75,
+   "sha256_raw": "84ef650305aa449f43e7ca6d7cea33a3cf0983b55236e1f9a1a368ac465a515c",
+   "sha256_repaired": "3ffa68dc1f502ed114def767a16914013f2c6b4816ecd2eb2c7d05f9c71be892",
+   "changed": true
+  },
+  {
+   "path": "LogoVoice.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 11,
+   "sha256_raw": "68fa4f8f8112e037946702bff8db4166db0aa9cbb82eb82353331eefef324c8c",
+   "sha256_repaired": "8e84e04b65ee795a06da992bfbc5deff6a61c92e71de1baf924b5c8676a76614",
+   "changed": true
+  },
+  {
+   "path": "M1Massage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 79,
+   "markers": 241,
+   "sha256_raw": "7307280039a98ec9692d9d9d55d7c472d7d817dfad7e327e7e576294614b9dcf",
+   "sha256_repaired": "a473f0b91a48d4558cf85f30da0e7d424ece4cf3fe0c6b418bd728be8e61ff05",
+   "changed": true
+  },
+  {
+   "path": "MRouteMassage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 76,
+   "markers": 195,
+   "sha256_raw": "9127113162927a5428c883a14a603fb84f39c8da3d3fb9b12e2959810790c467",
+   "sha256_repaired": "ee5dced54f94d6787797e1edd98e89de432ff954d20b1ea3877641cce55a9d61",
+   "changed": true
+  },
+  {
+   "path": "MSGInfoController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 5,
+   "markers": 7,
+   "sha256_raw": "bb5c923cb04060fa695f46d10a20d2509b86b3a96cc171167a9b7cbbc5082370",
+   "sha256_repaired": "5ece3a21b0e5e04f2c9b7dd3a41447d8a83bec8ca6bffb1601f1bb59c46728e6",
+   "changed": true
+  },
+  {
+   "path": "MTimingBar.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 278,
+   "markers": 357,
+   "sha256_raw": "8f11d6fdd1ebde4f6bbbce1689c61a348f5bfedd768c0148b39f5dd327e1b12c",
+   "sha256_repaired": "3b6715bd876337cbecc52f4b3b99bccfb1adf34d5e85e3dc4740db2e5d692c17",
+   "changed": true
+  },
+  {
+   "path": "MapManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 95,
+   "markers": 147,
+   "sha256_raw": "a265df6952b52d1ade233c26bc542a608238493b330b44c6befa65aefb02e0f9",
+   "sha256_repaired": "f01296867985eabbc178e0e8b4a3010b5a14114786bf22bb3a19aa870c33bf4d",
+   "changed": true
+  },
+  {
+   "path": "MapPlayerData.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "7d3ab7c1242130065e63297b19e23272f7d2e7219530279c0a45fad65dd6b67d",
+   "sha256_repaired": "7d3ab7c1242130065e63297b19e23272f7d2e7219530279c0a45fad65dd6b67d",
+   "changed": false
+  },
+  {
+   "path": "MassageActionInfo.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "42e1d03b95f8504a087aff231cda5e8a89d5a9ca9ce69768c5b28c0b05b27539",
+   "sha256_repaired": "e4ff4a251e7103cdc6383a5b6c729f5e7ad0dbe49b860f2b6fde02714e11d6fa",
+   "changed": true
+  },
+  {
+   "path": "MassageActionTable.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 21,
+   "markers": 30,
+   "sha256_raw": "059473c648737f77579aba7db047d0491733053e2153d9a1d7b37db8d027ec76",
+   "sha256_repaired": "cbff32e0e5bdd24569c883d0256b4eade4a37bd206eab08191cd0059b16c8538",
+   "changed": true
+  },
+  {
+   "path": "MassageEnding.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 131,
+   "markers": 255,
+   "sha256_raw": "ed7564175862776b0262af8efaf733949c2bc443acdb8d72bb0185f2d1352579",
+   "sha256_repaired": "c8b99228ee0ef6d1f091bfe4d93880741aa1917b7108fad0883b4364bd26a12c",
+   "changed": true
+  },
+  {
+   "path": "MassageGaugeUI.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 23,
+   "markers": 102,
+   "sha256_raw": "277d45fba8966450718940f322c0c6a42bf19269945dfa418b97d47daa65b7ac",
+   "sha256_repaired": "ac0725bee1450e348935d5da6ffc60098b7eadc78cdff4c10d4992fe3d26b632",
+   "changed": true
+  },
+  {
+   "path": "MassageLevelEffects.cs",
+   "status": "unresolved_unmodified",
+   "errors": 16,
+   "markers": 29,
+   "sha256_raw": "e10e81ab4e2f54fcd9ab6a253fefcedf47900be45be0593b13595893c8941c57",
+   "sha256_repaired": "e10e81ab4e2f54fcd9ab6a253fefcedf47900be45be0593b13595893c8941c57",
+   "changed": false
+  },
+  {
+   "path": "MassageModeUI.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 53,
+   "markers": 73,
+   "sha256_raw": "8f6c13e1835d9172cd5bf73e75effbd39bcac914c321e511cb1443bdcd935bbb",
+   "sha256_repaired": "5e0adbbc0de35f02546e3eb552ed00bbec5b5f29a8a1fa6e76a362e9635c22b4",
+   "changed": true
+  },
+  {
+   "path": "MassagePartProgress.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "b5948139a0ffc130aab4d8dd4fd2ff5bc967aeebd62c65f7ee4ef7f5e4ff4e30",
+   "sha256_repaired": "b5948139a0ffc130aab4d8dd4fd2ff5bc967aeebd62c65f7ee4ef7f5e4ff4e30",
+   "changed": false
+  },
+  {
+   "path": "MassageProgress.cs",
+   "status": "unresolved_unmodified",
+   "errors": 16,
+   "markers": 13,
+   "sha256_raw": "4c24ac3f6839e2bd4a969f709c28d7c27fafff8ee7821bba359bdb609d82762f",
+   "sha256_repaired": "4c24ac3f6839e2bd4a969f709c28d7c27fafff8ee7821bba359bdb609d82762f",
+   "changed": false
+  },
+  {
+   "path": "MassageRejection.cs",
+   "status": "unresolved_unmodified",
+   "errors": 22,
+   "markers": 85,
+   "sha256_raw": "40c56ebf01c3902059478516cd2fb0b0dd21b426d039da0613f2d34331272467",
+   "sha256_repaired": "40c56ebf01c3902059478516cd2fb0b0dd21b426d039da0613f2d34331272467",
+   "changed": false
+  },
+  {
+   "path": "MassageState.cs",
+   "status": "unresolved_unmodified",
+   "errors": 15,
+   "markers": 25,
+   "sha256_raw": "13c113863b977427b7b4c9bb07033f2ee3e19f9e63eec4b6a622c44a2e17b635",
+   "sha256_repaired": "13c113863b977427b7b4c9bb07033f2ee3e19f9e63eec4b6a622c44a2e17b635",
+   "changed": false
+  },
+  {
+   "path": "MassageStateManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 5,
+   "markers": 2,
+   "sha256_raw": "deb92b0afbab4749b503cba4c68ef61a9b96fc617a0eb1ced3ace222a178a9c1",
+   "sha256_repaired": "deb92b0afbab4749b503cba4c68ef61a9b96fc617a0eb1ced3ace222a178a9c1",
+   "changed": false
+  },
+  {
+   "path": "MassageTutorial.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 360,
+   "markers": 639,
+   "sha256_raw": "5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c",
+   "sha256_repaired": "0c6c83b0d202f85d0c61eb7814eddf5ad4b278d20fcbac6b662b5db4364d8fa3",
+   "changed": true
+  },
+  {
+   "path": "MeasureManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 11,
+   "sha256_raw": "40c0a7103b1271756d985f8c187a6931eadfe5bb8ed79ea342c53685ee532efe",
+   "sha256_repaired": "40c0a7103b1271756d985f8c187a6931eadfe5bb8ed79ea342c53685ee532efe",
+   "changed": false
+  },
+  {
+   "path": "MenuButton.cs",
+   "status": "unresolved_unmodified",
+   "errors": 11,
+   "markers": 5,
+   "sha256_raw": "2cc75e7c5ef95709f69b225186cfca76f41e240a3667104bce9e0340d4b69be3",
+   "sha256_repaired": "2cc75e7c5ef95709f69b225186cfca76f41e240a3667104bce9e0340d4b69be3",
+   "changed": false
+  },
+  {
+   "path": "ModeRuleHint.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 103,
+   "markers": 180,
+   "sha256_raw": "411199628de53b8f74ed41ab30328bedbcb6e322a1a8b035037fa6223ca4f96f",
+   "sha256_repaired": "1f305e8119d78f4fcbd94cb90889825ea1839149f2a20f31921f9a6656a3c1db",
+   "changed": true
+  },
+  {
+   "path": "OpeningManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 5,
+   "markers": 20,
+   "sha256_raw": "353bc54c7a62c67a1d90b16d771b3913ce60b7673de0a049cb75a7ee151b3c97",
+   "sha256_repaired": "8a75e21c52857c2e4bf7b3665d246b53f20001f30f149bba7183bc82e2d9fc87",
+   "changed": true
+  },
+  {
+   "path": "OptionButtons.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 73,
+   "markers": 175,
+   "sha256_raw": "8ac56d966bbc9996057b953e389a119a8dd816a245c82d21f61ae704c1edc240",
+   "sha256_repaired": "2cf8f35bd5a052ed1f4ed8691e1cf79fa46d842a2aec9676b6480c5776171678",
+   "changed": true
+  },
+  {
+   "path": "OrderSlotDrag.cs",
+   "status": "unresolved_unmodified",
+   "errors": 60,
+   "markers": 125,
+   "sha256_raw": "46e096f1c2f1e80a6c5156e5086aea97532d408c5a29c699173c3edd18eb2b5d",
+   "sha256_repaired": "46e096f1c2f1e80a6c5156e5086aea97532d408c5a29c699173c3edd18eb2b5d",
+   "changed": false
+  },
+  {
+   "path": "PCManager.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 2,
+   "sha256_raw": "244b255462f1c10cfbe22c0c1acd86d541612abdb1aeb16d04fcfc16adb53905",
+   "sha256_repaired": "244b255462f1c10cfbe22c0c1acd86d541612abdb1aeb16d04fcfc16adb53905",
+   "changed": false
+  },
+  {
+   "path": "PCPowerToggle.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 4,
+   "markers": 14,
+   "sha256_raw": "f3038a31ff0accff98ff4c55d63b892a3239c7dec6e07071facb7144077d5a83",
+   "sha256_repaired": "3fe63e7cd43a8684148a4ce3194293455f71d6fdc03f29795b74f75a586c9cbe",
+   "changed": true
+  },
+  {
+   "path": "PainFlash.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 32,
+   "markers": 48,
+   "sha256_raw": "250b38592ae254aef60993ad768d208fc85b41f74f5c90d48740e83609d05e39",
+   "sha256_repaired": "a30240028a7a5e97283096449f0645460becdb96f39434744f6cc11a385a671b",
+   "changed": true
+  },
+  {
+   "path": "PartCondition.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 115,
+   "markers": 194,
+   "sha256_raw": "fa295b229150966391c19d0c5ed0678e9eb8cb64a9307ea5aaf572d88141fe3f",
+   "sha256_repaired": "e9ec351a1e185a590444f3d4d97427b80c3ea439308d62817c32a6bc327e2f6f",
+   "changed": true
+  },
+  {
+   "path": "PartNeglect.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "297aeaec144bb249f98b82f44839bb334752c6214b005e57258192afd8b31e18",
+   "sha256_repaired": "297aeaec144bb249f98b82f44839bb334752c6214b005e57258192afd8b31e18",
+   "changed": false
+  },
+  {
+   "path": "PlaybackSpeedButton.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 149,
+   "markers": 241,
+   "sha256_raw": "eca455c70be9ceddc5163974332448ba9cf107aeee7c014fa878b9c681aeab6f",
+   "sha256_repaired": "2beed99d3afe3f37ab48a28c313706e7bfb03ba5fe4def3774d29e225145f8f8",
+   "changed": true
+  },
+  {
+   "path": "PlayerData.cs",
+   "status": "repaired_zero_error_with_markers",
+   "errors": 0,
+   "markers": 13,
+   "sha256_raw": "e40ef5720983a23e56cc687a76a07f10a42dee364e1562478f0f782c619aba7c",
+   "sha256_repaired": "5d86789c8a663434b39729e627a846c84d0c13def624ab3e4f5005b531aa8f22",
+   "changed": true
+  },
+  {
+   "path": "PlayerManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 19,
+   "markers": 54,
+   "sha256_raw": "0b567dbea9749cf524583fb930aa84113ab68dc0cb94615a4a94051a3aa9ee9a",
+   "sha256_repaired": "b450c21c63c3f41b94eb52ad52e89532a34cd7fd5b917b55b1cf2ed209422c18",
+   "changed": true
+  },
+  {
+   "path": "PointerOver.cs",
+   "status": "unresolved_unmodified",
+   "errors": 6,
+   "markers": 5,
+   "sha256_raw": "1b5e030724f2a628b799d3999f393f7a54a624bc309288831dc9900df9f1c3a0",
+   "sha256_repaired": "1b5e030724f2a628b799d3999f393f7a54a624bc309288831dc9900df9f1c3a0",
+   "changed": false
+  },
+  {
+   "path": "PointerOver2.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 5,
+   "markers": 5,
+   "sha256_raw": "d2cf2eff82cebdf48934a9d034f67d439325ae0c53301bdb4fde784b80f12f73",
+   "sha256_repaired": "cbe727a1708361ec190fe6958a8dd537b1e32120211f33f5702b66c98ecedd7f",
+   "changed": true
+  },
+  {
+   "path": "PointerOver3.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 22,
+   "markers": 28,
+   "sha256_raw": "4714fec014d110a31febcf469ae424c752561e594bd3888fe88f20ea968ed847",
+   "sha256_repaired": "a3d1979993ac395a0252654a6d5b01765919ac86ff437dd44d9db261e2e49454",
+   "changed": true
+  },
+  {
+   "path": "PointerOver4.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 6,
+   "markers": 5,
+   "sha256_raw": "d1100ee7d012ded972f989cf1e12ae2e7c9f7937722efe37e9cde008f24373bb",
+   "sha256_repaired": "1c58904a1c4240deda71830615889729dfc4a824e61a52d201203e8fb630b4eb",
+   "changed": true
+  },
+  {
+   "path": "PoseChangeTalk.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 25,
+   "markers": 53,
+   "sha256_raw": "403f651229383b265da8f69123b5447ba6e3bad1b5ad610e996363c96814be99",
+   "sha256_repaired": "ba9592aa4b5746f0c90a6d5cb497fb37426e56ddb7cfdefcc68263ece4671b7a",
+   "changed": true
+  },
+  {
+   "path": "ProfileManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 18,
+   "sha256_raw": "e40b302b9ea93c2ff09f226a4cb22dac7d0d60735ab4b6729f9f76f77eec90a0",
+   "sha256_repaired": "e40b302b9ea93c2ff09f226a4cb22dac7d0d60735ab4b6729f9f76f77eec90a0",
+   "changed": false
+  },
+  {
+   "path": "Properties/AssemblyInfo.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "d22a60bf5ec1732d361798e77474f1fe3a190c6d75fbf587c6ca31b6c1bad488",
+   "sha256_repaired": "d22a60bf5ec1732d361798e77474f1fe3a190c6d75fbf587c6ca31b6c1bad488",
+   "changed": false
+  },
+  {
+   "path": "PussyCutNarration.cs",
+   "status": "unresolved_unmodified",
+   "errors": 18,
+   "markers": 37,
+   "sha256_raw": "6acb9a6658bd54f6df1c7ce17bace6499b0b1d624136a20dcccfab1dd4a7c8b4",
+   "sha256_repaired": "6acb9a6658bd54f6df1c7ce17bace6499b0b1d624136a20dcccfab1dd4a7c8b4",
+   "changed": false
+  },
+  {
+   "path": "RageReaction.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 149,
+   "markers": 278,
+   "sha256_raw": "752fd8e4753f2c432c88b6ee143a47e1ba49654a4c5c917859e8398b71522ee3",
+   "sha256_repaired": "29b3e77e8229aacb337f15bf38e157100070576fa14b12afdfe174df246f1904",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/CommandExecutor.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 424,
+   "markers": 1480,
+   "sha256_raw": "138680243cb1a96b60ce116cdc4eeb8d2abaf5c90cff8f5e97b32914af451a7e",
+   "sha256_repaired": "322f8403b20d4a202dcb797a9d326f2ecc6c103d88bad4681eac8f1632957304",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/CommandRegistry.cs",
+   "status": "unresolved_unmodified",
+   "errors": 46,
+   "markers": 186,
+   "sha256_raw": "b8747164afb28019160107d5ae285f7a0d44bc4e0612eeb2fdb80aa439247a7b",
+   "sha256_repaired": "b8747164afb28019160107d5ae285f7a0d44bc4e0612eeb2fdb80aa439247a7b",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/DanaArmSelector.cs",
+   "status": "unresolved_unmodified",
+   "errors": 4,
+   "markers": 59,
+   "sha256_raw": "e7b27ae55fe389ed450be5c52a5538458239e21b5d1e8c60a7445495280f9d8d",
+   "sha256_repaired": "e7b27ae55fe389ed450be5c52a5538458239e21b5d1e8c60a7445495280f9d8d",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/DanaAssShakeVisual.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 12,
+   "markers": 25,
+   "sha256_raw": "1e43f36071e197249304909e7b6ecdeb595014c2c3ee4f7653329a73618619d2",
+   "sha256_repaired": "c4f1fc678e333aff392221bb0c765d1995f05e8d7a4f058d8ba42e9e4024de68",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/DanaBikuBlink.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 2,
+   "sha256_raw": "265238896e049fd4efe5ca7e25ce4e3cca37a3e24bf84b794e96480a8ec5dfb8",
+   "sha256_repaired": "265238896e049fd4efe5ca7e25ce4e3cca37a3e24bf84b794e96480a8ec5dfb8",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/DanaController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 45,
+   "markers": 57,
+   "sha256_raw": "fc6a0a28991b8228f1063d49c42b46602044d21e3dab79560af90bff1f0bdc1b",
+   "sha256_repaired": "bba49465fd3a89e9c7417eb02cd9cd27eaa460d32e12ddbbe8c05b34a2a97baa",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/DanaExpressionRotator.cs",
+   "status": "unresolved_unmodified",
+   "errors": 28,
+   "markers": 55,
+   "sha256_raw": "4792c0e5e20326dfc90ac6558135163d4cd246b5e1af67bbd089c59298ec4ba3",
+   "sha256_repaired": "4792c0e5e20326dfc90ac6558135163d4cd246b5e1af67bbd089c59298ec4ba3",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/DanaWorkVibrate.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 9,
+   "markers": 19,
+   "sha256_raw": "4127394e0f5950af33321e049aa9869a401286736f884576f7b708f1e4a702d2",
+   "sha256_repaired": "b23f18ca97a68b10828af6a511ba157a3d1b392a5a9e1e4b062a55bfa7f9067c",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/EndReason.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "c6b4dc837c4b20eb923581f0cbd3b91d005463f01434ac2f85370bc639d3a628",
+   "sha256_repaired": "c6b4dc837c4b20eb923581f0cbd3b91d005463f01434ac2f85370bc639d3a628",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/ExpressionResolver.cs",
+   "status": "unresolved_unmodified",
+   "errors": 288,
+   "markers": 543,
+   "sha256_raw": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+   "sha256_repaired": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/ExpressionRotationMode.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "9620f018f8f6abe0ca75a90631406b62d50ea40745bae0b15d9e40608ed56d3e",
+   "sha256_repaired": "9620f018f8f6abe0ca75a90631406b62d50ea40745bae0b15d9e40608ed56d3e",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/GameStateManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 24,
+   "markers": 56,
+   "sha256_raw": "0dd24af70c86b9290fa7696efb94398da233624925878d1c8d5385ea2d3fb456",
+   "sha256_repaired": "0dd24af70c86b9290fa7696efb94398da233624925878d1c8d5385ea2d3fb456",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/GuestController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 144,
+   "markers": 271,
+   "sha256_raw": "6bdaf91f05d47fe195b858b8127cb41ed731609c3365fb40d1c273c85e7d4f70",
+   "sha256_repaired": "695cbe27e55f25fe86b095d2d6e3cf87218f1a3d92dbba4f7dbf4fa673dd6a86",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/GuestRoutineController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 15,
+   "markers": 87,
+   "sha256_raw": "86a0c91d99bb77823a5a0222468787e55c436dfbd6d674bdb1ed1fd161966718",
+   "sha256_repaired": "eaeeca6c30ee00a056d18d9443917108128ffc9b7bf1b68d16a96b6e16477490",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/GuestSpawnInfo.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "f5f61bb6fde44d32509a631635c7249f82bd951e3ae68a475b64720d41712615",
+   "sha256_repaired": "f5f61bb6fde44d32509a631635c7249f82bd951e3ae68a475b64720d41712615",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/GuestStep3FaceOverlay.cs",
+   "status": "unresolved_unmodified",
+   "errors": 10,
+   "markers": 16,
+   "sha256_raw": "84f95c8d2f7de351db409ce228ac149ad54d9fe977b5c579d8e762240fe0e245",
+   "sha256_repaired": "84f95c8d2f7de351db409ce228ac149ad54d9fe977b5c579d8e762240fe0e245",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/LangManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 31,
+   "sha256_raw": "b68fc78a890740ca8db9344a4ca5e77f18d908ce06dc91ca542ca96aed11cb48",
+   "sha256_repaired": "5452808b18ef68fbca6238bbe2fc330bc704bdd90a60d33db8b5d5062d58aeee",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/MenuRegistry.cs",
+   "status": "unresolved_unmodified",
+   "errors": 80,
+   "markers": 0,
+   "sha256_raw": "a7fa2e4273a5d05a0698ca5bf4b065cefa00419986334dcc1facf86cd50c2e4c",
+   "sha256_repaired": "a7fa2e4273a5d05a0698ca5bf4b065cefa00419986334dcc1facf86cd50c2e4c",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/OngoingCommandRunner.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 3,
+   "markers": 7,
+   "sha256_raw": "1c011aaf8489046c55cb779f1c1b3d709728c0e770f42010e5cfd3448bbf1793",
+   "sha256_repaired": "20db6235bfbb962fe19746f5fd2d1a55d16f2721eede458911042c69d20447b2",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/OrderMenuBuilder.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 29,
+   "sha256_raw": "1495d52137821291ee9bd46291bc059d406bee82c5bf8fca15a411e8f3947ab6",
+   "sha256_repaired": "1495d52137821291ee9bd46291bc059d406bee82c5bf8fca15a411e8f3947ab6",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/OutfitCoverRules.cs",
+   "status": "unresolved_unmodified",
+   "errors": 9,
+   "markers": 27,
+   "sha256_raw": "2db698b5b0bb1566b56e36ed6d228361a8cdbabf177da2aafce6a33a7eb02902",
+   "sha256_repaired": "2db698b5b0bb1566b56e36ed6d228361a8cdbabf177da2aafce6a33a7eb02902",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/OutfitTransitionRules.cs",
+   "status": "unresolved_unmodified",
+   "errors": 4,
+   "markers": 16,
+   "sha256_raw": "97084a3f7cdcac75a9376fcc0e11d2692ca4e5ca239b2279ac62fef418b0054d",
+   "sha256_repaired": "97084a3f7cdcac75a9376fcc0e11d2692ca4e5ca239b2279ac62fef418b0054d",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/OutfitTurnEffects.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 14,
+   "sha256_raw": "faf4680f62f0e6615838bfead074b1e9af5481a95af26da96ee31ad220d459d4",
+   "sha256_repaired": "faf4680f62f0e6615838bfead074b1e9af5481a95af26da96ee31ad220d459d4",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/PlayerActionSequencer.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 36,
+   "markers": 209,
+   "sha256_raw": "ee6e1fee4f1b016b413e35d91c74b1ea0beb288eead44d7d9fcfd3aac09d0800",
+   "sha256_repaired": "c6040748ee9b481f31e714e7edb33f09678254ca34e742de22974b26977bd9b3",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/PlayerController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 83,
+   "markers": 135,
+   "sha256_raw": "2823198a18d72e184a36033bbeffd9f9aeda9993e086b52f9b43e0d3a0b16afe",
+   "sha256_repaired": "e801744e902c63968ece44f5eac43ab2a74054d1d48e043ee2382b71e9b1a224",
+   "changed": true
+  },
+  {
+   "path": "Reception/Controllers/PoseOutfitMapper.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 1,
+   "sha256_raw": "2701d5803efcbdc6c2ffe9b1ae3c8a2495e37b492e6271e95a6e771efa514bd4",
+   "sha256_repaired": "2701d5803efcbdc6c2ffe9b1ae3c8a2495e37b492e6271e95a6e771efa514bd4",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/ReceptionDebugInitializer.cs",
+   "status": "unresolved_unmodified",
+   "errors": 14,
+   "markers": 31,
+   "sha256_raw": "27375c89c009b19ff04825a3ccb25aa1fb61f4bfed2163e278ed67b8eac15dfe",
+   "sha256_repaired": "27375c89c009b19ff04825a3ccb25aa1fb61f4bfed2163e278ed67b8eac15dfe",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/ReceptionInitializer.cs",
+   "status": "unresolved_unmodified",
+   "errors": 17,
+   "markers": 45,
+   "sha256_raw": "d12500aeeb09b3a81783419b9aae75a8907c3de4e11b7decef2d32da247129f5",
+   "sha256_repaired": "d12500aeeb09b3a81783419b9aae75a8907c3de4e11b7decef2d32da247129f5",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/SfxManager.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 1,
+   "sha256_raw": "0e16da236d5836246aebea1b1d3db92feefc7c3ef4c5c9e8474b22fb17c7bf06",
+   "sha256_repaired": "0e16da236d5836246aebea1b1d3db92feefc7c3ef4c5c9e8474b22fb17c7bf06",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/StrainResolver.cs",
+   "status": "unresolved_unmodified",
+   "errors": 11,
+   "markers": 38,
+   "sha256_raw": "487aea0c5670ad6c4f2a50343a9364e54643e3b9b81cd3ca6626b048b3af13a6",
+   "sha256_repaired": "487aea0c5670ad6c4f2a50343a9364e54643e3b9b81cd3ca6626b048b3af13a6",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/SuspicionCalc.cs",
+   "status": "unresolved_unmodified",
+   "errors": 8,
+   "markers": 34,
+   "sha256_raw": "c95b0e742735d524992977f0dd1f5ef0eca7ba562e8562acc08fc6ae6207e26f",
+   "sha256_repaired": "c95b0e742735d524992977f0dd1f5ef0eca7ba562e8562acc08fc6ae6207e26f",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/TouchMenuBuilder.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 8,
+   "sha256_raw": "ccaececb1d0656ccbd92bd00ed38971a028299fe608f04f53413e54fb71212d9",
+   "sha256_repaired": "ccaececb1d0656ccbd92bd00ed38971a028299fe608f04f53413e54fb71212d9",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/TouchRefuseCoverRules.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 48,
+   "sha256_raw": "c4a4f5d5ad48626bd72cab94c83e4d4ed252b398abc7b129fed8dabf1a5a2bee",
+   "sha256_repaired": "c4a4f5d5ad48626bd72cab94c83e4d4ed252b398abc7b129fed8dabf1a5a2bee",
+   "changed": false
+  },
+  {
+   "path": "Reception/Controllers/TurnManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 11,
+   "markers": 101,
+   "sha256_raw": "ba9e54e6f59ff136d4bf34715a7f85e3bd5598b5a68b100af9013cedb135bd6a",
+   "sha256_repaired": "ba9e54e6f59ff136d4bf34715a7f85e3bd5598b5a68b100af9013cedb135bd6a",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/ArousalLevel.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "e1ca61e3d26cdf4224c8404e6ba419d4e82b128c204eb6da91b6df720aea5e47",
+   "sha256_repaired": "e1ca61e3d26cdf4224c8404e6ba419d4e82b128c204eb6da91b6df720aea5e47",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/B2Context.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "e9c57e55cefb879f010ac8d329255928360981eb5fa0cb2f73cc81691bb47ca6",
+   "sha256_repaired": "e9c57e55cefb879f010ac8d329255928360981eb5fa0cb2f73cc81691bb47ca6",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/BodyArmGroup.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "494b1e467e67f656bac55f895d3f985a5f71243b08411fe8c9ce0a4b2757e8b0",
+   "sha256_repaired": "7afb25198af17a03dfdb914d6762befc6a00f47947fda61611afdc132f7598cb",
+   "changed": true
+  },
+  {
+   "path": "Reception/Data/CommandCategory.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "a5cb6dc53c871de674929568ec046c65d9f1f5ecfcd50823bc022708728f02e3",
+   "sha256_repaired": "a5cb6dc53c871de674929568ec046c65d9f1f5ecfcd50823bc022708728f02e3",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/CommandDefinition.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 2,
+   "sha256_raw": "3ef74cd02e13b3aa63f24b4569ace6d20db0896a5e0b216f765737a2af46d1aa",
+   "sha256_repaired": "3ef74cd02e13b3aa63f24b4569ace6d20db0896a5e0b216f765737a2af46d1aa",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/DanaPose.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "6e753ee81669cf5a177a7c338d2d0dacf52d20439f6ac426caf3a69b42f4497e",
+   "sha256_repaired": "6e753ee81669cf5a177a7c338d2d0dacf52d20439f6ac426caf3a69b42f4497e",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/DanaPoseState.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "c4c5e7c8360ba87809ea52876245c94d3de5da13d209820c5d6793defb1ca962",
+   "sha256_repaired": "c4c5e7c8360ba87809ea52876245c94d3de5da13d209820c5d6793defb1ca962",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/ExpressionCategory.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "8895fafd5527f370672e6f956de8914ebf3e63297ee9e80ebc0a338b1d61910e",
+   "sha256_repaired": "8895fafd5527f370672e6f956de8914ebf3e63297ee9e80ebc0a338b1d61910e",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/ExpressionTokens.cs",
+   "status": "unresolved_unmodified",
+   "errors": 11,
+   "markers": 11,
+   "sha256_raw": "6842fec98bf8077b435b39f905d864efe5e74249631be58408a31d641ba056df",
+   "sha256_repaired": "6842fec98bf8077b435b39f905d864efe5e74249631be58408a31d641ba056df",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GameState.cs",
+   "status": "unresolved_unmodified",
+   "errors": 17,
+   "markers": 55,
+   "sha256_raw": "a3e5064181d43f21e9b9ee1d15b402eb38b514ff9a745328bd31a4bf54bde463",
+   "sha256_repaired": "a3e5064181d43f21e9b9ee1d15b402eb38b514ff9a745328bd31a4bf54bde463",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GuestActionState.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "1775b377f4f2b4d8181b1210fd62a001da1dcfea076b79bc243ee4073d7a6448",
+   "sha256_repaired": "1775b377f4f2b4d8181b1210fd62a001da1dcfea076b79bc243ee4073d7a6448",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GuestFace1State.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "68efcf34d103d6fd6a41d8c037fc219ba0393114c679acb66da338e6bd08bdac",
+   "sha256_repaired": "68efcf34d103d6fd6a41d8c037fc219ba0393114c679acb66da338e6bd08bdac",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GuestGameState.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "5acf61e89fc3bb748a26dc4f78078d64ce8f9c9c8d4847b77f5762c497d2b0d0",
+   "sha256_repaired": "5acf61e89fc3bb748a26dc4f78078d64ce8f9c9c8d4847b77f5762c497d2b0d0",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GuestGender.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "ed093c6184638237004975e0a7ec6554188025616956a3d76cc478db71882344",
+   "sha256_repaired": "ed093c6184638237004975e0a7ec6554188025616956a3d76cc478db71882344",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GuestRoute1Status.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "af3171fa022e06194b0e09db56d4ff44a201cff0330f0d872c818ead2c541e63",
+   "sha256_repaired": "af3171fa022e06194b0e09db56d4ff44a201cff0330f0d872c818ead2c541e63",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GuestServiceContext.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "20beab5be5579cfbf0bed0706f848549182730ad39dd05275c39997694e22441",
+   "sha256_repaired": "20beab5be5579cfbf0bed0706f848549182730ad39dd05275c39997694e22441",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GuestSlotState.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "8147bab14260a3d4e0636006b578b811714edd8713c98ff1378eae2e0062ccfb",
+   "sha256_repaired": "8147bab14260a3d4e0636006b578b811714edd8713c98ff1378eae2e0062ccfb",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/GuestStep.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "f030a44ce4891282452325c16d9dbfddde78f64b7a03aca30421ce9e9a7fdbc0",
+   "sha256_repaired": "f030a44ce4891282452325c16d9dbfddde78f64b7a03aca30421ce9e9a7fdbc0",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/LangCode.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "65a7cb5393158522a0dab2a871b64fdbd11a6429ad5328d070d96653c0ee1d39",
+   "sha256_repaired": "65a7cb5393158522a0dab2a871b64fdbd11a6429ad5328d070d96653c0ee1d39",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/LanguageData.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 4,
+   "markers": 11,
+   "sha256_raw": "07a647fc3e11d707755a7241e8c8a9ea85fe2c471ec2866d0ee6c0718002be7b",
+   "sha256_repaired": "f8c6af2badaef9fcc20559b55c7d7f9d8a359f57a4ecbdb8f2b4ab9adcc71ed8",
+   "changed": true
+  },
+  {
+   "path": "Reception/Data/MasturbationType.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "c93acaf908540d65683bd3701ac724e9f32417d5c5628f34f3cdaa89827ff9de",
+   "sha256_repaired": "c93acaf908540d65683bd3701ac724e9f32417d5c5628f34f3cdaa89827ff9de",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/MenuDefinition.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 2,
+   "sha256_raw": "560fdbbdd118eaf1ce8a83668b54d8affe116db58091aaa6f9e1ba9df03f469a",
+   "sha256_repaired": "560fdbbdd118eaf1ce8a83668b54d8affe116db58091aaa6f9e1ba9df03f469a",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/MenuEntry.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "88a14704015494dbb18fff210ac47443c274a4a6cf476912a6f7b36482497d05",
+   "sha256_repaired": "88a14704015494dbb18fff210ac47443c274a4a6cf476912a6f7b36482497d05",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/ObedienceCategory.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "6f3569f68793467189ab7ef77130c4ae2269015ec04bef2e7df32cb95d23ddeb",
+   "sha256_repaired": "6f3569f68793467189ab7ef77130c4ae2269015ec04bef2e7df32cb95d23ddeb",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/ObedienceTier.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "aff70896c625be68f42bc19bd171a700d9b54e1457fe0099868f756b71b49766",
+   "sha256_repaired": "aff70896c625be68f42bc19bd171a700d9b54e1457fe0099868f756b71b49766",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/OrgasmStage.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "2924083c01b2e5c22eb2cb9585aa6cba1cc4a83703f3ecaf2227f5c519fb6c0a",
+   "sha256_repaired": "2924083c01b2e5c22eb2cb9585aa6cba1cc4a83703f3ecaf2227f5c519fb6c0a",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/OutfitHelper.cs",
+   "status": "unresolved_unmodified",
+   "errors": 11,
+   "markers": 22,
+   "sha256_raw": "cffed1368ff45812aacb93e39891c1a9c202eca03551b10eac5e030f0a6e1832",
+   "sha256_repaired": "cffed1368ff45812aacb93e39891c1a9c202eca03551b10eac5e030f0a6e1832",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/OutfitState.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "523d5985e6b5ee9059b3eb0215aa4e119eae4660e6bd1c43b655c3928091667d",
+   "sha256_repaired": "523d5985e6b5ee9059b3eb0215aa4e119eae4660e6bd1c43b655c3928091667d",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/PoseGroup.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "ca158d8a7965ceb220a0316e006daa975f38d731ffbf274502b282cfb8fd80ac",
+   "sha256_repaired": "3a01a3e958e0507981add6dd07a15e5da698fe67145f1927561e720ce962f59c",
+   "changed": true
+  },
+  {
+   "path": "Reception/Data/Reaction.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "bc2f681a4c1bda015df1d309aabd169e80fe2e3f921908b18e09245c06128fc8",
+   "sha256_repaired": "bc2f681a4c1bda015df1d309aabd169e80fe2e3f921908b18e09245c06128fc8",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/ReactionThreshold.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "37e124710d1e5722d788f1a008f506f4250c874d0bfd23296294874d28bed0dc",
+   "sha256_repaired": "d46f256e8b62cdaa3467bab4cc180d7bb6f4b7de1cdc6b7dd3d479abc8df87ff",
+   "changed": true
+  },
+  {
+   "path": "Reception/Data/Route1Outcome.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "44db7e12f1041b493606df7078ef54f4deb7cb9093d6e63b9bb142a2276c5d65",
+   "sha256_repaired": "44db7e12f1041b493606df7078ef54f4deb7cb9093d6e63b9bb142a2276c5d65",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/SexTempo.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "38283731809c4814083a317aa7bf20757a4f14ea5242296cac8cb55219a6f8bf",
+   "sha256_repaired": "38283731809c4814083a317aa7bf20757a4f14ea5242296cac8cb55219a6f8bf",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/SubmissionLevel.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "b47330dd8c759a91d4271e66ce3ca8f46da99f9722222c83f2f5f20ecf446454",
+   "sha256_repaired": "b47330dd8c759a91d4271e66ce3ca8f46da99f9722222c83f2f5f20ecf446454",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/TimeOption.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "82032d03ca636d85be6f5f22920f6711077a91efa5b54a4cc6a44f01536433a0",
+   "sha256_repaired": "82032d03ca636d85be6f5f22920f6711077a91efa5b54a4cc6a44f01536433a0",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/TouchCategory.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "0ee40dceb3a92dbf5b9172b279d1a33c5c25bae7c41b2fbb245e61e1b25faad3",
+   "sha256_repaired": "0ee40dceb3a92dbf5b9172b279d1a33c5c25bae7c41b2fbb245e61e1b25faad3",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/TouchEffect.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "67eaf7e4210f3ec0e2a3f2ac0b37edd825b40dc04242ebe86929b9cd1f585312",
+   "sha256_repaired": "67eaf7e4210f3ec0e2a3f2ac0b37edd825b40dc04242ebe86929b9cd1f585312",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/TouchEffectTable.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 8,
+   "sha256_raw": "6558f9e9c282b31ae84a2b1ec68425f02e7fb71cdae645849d9e36df1d4372fb",
+   "sha256_repaired": "6558f9e9c282b31ae84a2b1ec68425f02e7fb71cdae645849d9e36df1d4372fb",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/TouchPermission.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "55c783484936720790a5dd889b76c403708f4fc067f6f605b499adae5accc9f8",
+   "sha256_repaired": "55c783484936720790a5dd889b76c403708f4fc067f6f605b499adae5accc9f8",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/TouchPermissionTable.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 5,
+   "sha256_raw": "c898f4fb3ee3813b671171ebfa701fbd31c1f282772ed9644fdc0b5b77666ca8",
+   "sha256_repaired": "c898f4fb3ee3813b671171ebfa701fbd31c1f282772ed9644fdc0b5b77666ca8",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/TouchPoseInfo.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "f56d09ff47430d7383b18f0eeab974a3819c7d2d9383f4a3d84aa3ca35915d31",
+   "sha256_repaired": "f56d09ff47430d7383b18f0eeab974a3819c7d2d9383f4a3d84aa3ca35915d31",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/TouchPoseTable.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 17,
+   "sha256_raw": "e4131edd8ce375e0a7e05ce3751cb6684a64ec9ed4c50eacacf9d0cd88badd02",
+   "sha256_repaired": "e4131edd8ce375e0a7e05ce3751cb6684a64ec9ed4c50eacacf9d0cd88badd02",
+   "changed": false
+  },
+  {
+   "path": "Reception/Data/WeltsCalculator.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 12,
+   "sha256_raw": "a24eaa5ac2fc15da876241c07a0b8f0e701ca7b2a308eea7fec8f45c8fcc6897",
+   "sha256_repaired": "a24eaa5ac2fc15da876241c07a0b8f0e701ca7b2a308eea7fec8f45c8fcc6897",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/ChoiceButton.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 10,
+   "markers": 12,
+   "sha256_raw": "44638dd5b520c8350c29086881e3034158a824b385068db123963032caa682d7",
+   "sha256_repaired": "1bdaa86b8b3b12b365b4b1c460882292350db42ba173a3e085422c71983fff7e",
+   "changed": true
+  },
+  {
+   "path": "Reception/UI/ChoiceItem.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "de157fb248c662ba3c9d61bd48a2b613104f252cd425f8bda95ecea93f7c080a",
+   "sha256_repaired": "de157fb248c662ba3c9d61bd48a2b613104f252cd425f8bda95ecea93f7c080a",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/ChoiceUI.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 33,
+   "markers": 28,
+   "sha256_raw": "d8ac9e29733a5c64fe838027b7aaebf90cdb09ebadc55e2461d4ef4b118f9c86",
+   "sha256_repaired": "7cbe4d283a9c31445298990c80e103a71cfba6ee8e247aa48fe89637be2e48d3",
+   "changed": true
+  },
+  {
+   "path": "Reception/UI/CommandBox.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 82,
+   "markers": 144,
+   "sha256_raw": "b28838c54eddb703fb5dc22c40f5aec76d542bdc322fd190c464e5344a7274bf",
+   "sha256_repaired": "5f033491580dd91fc6f9699a641b015a24f360c8009b77469494275c7b8505d0",
+   "changed": true
+  },
+  {
+   "path": "Reception/UI/CommandButton.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 33,
+   "markers": 90,
+   "sha256_raw": "7a356d839e707b44fd4c8627b6a6670c9d7b2fa08caf190a6bd2b2db22ef0a60",
+   "sha256_repaired": "50f6adeb75cc0024aa530e8f3c57157b54254761cc6d8c84b3e9013bc71d49e5",
+   "changed": true
+  },
+  {
+   "path": "Reception/UI/ExpFullPulse.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 4,
+   "sha256_raw": "2e38c7bf652a1e6afe54702df2c8831fbf64b15c607cd773d7b246d911a55719",
+   "sha256_repaired": "2e38c7bf652a1e6afe54702df2c8831fbf64b15c607cd773d7b246d911a55719",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/FirstVisitGuideUI.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 6,
+   "sha256_raw": "20f01b12f6e11878376f8bddcd9ff703f1116a16d6a503bccad11bdd9efd0fa6",
+   "sha256_repaired": "20f01b12f6e11878376f8bddcd9ff703f1116a16d6a503bccad11bdd9efd0fa6",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/GuestInfoRow.cs",
+   "status": "unresolved_unmodified",
+   "errors": 14,
+   "markers": 53,
+   "sha256_raw": "24cfe618e2fde90b20a9ac474de3365792281f5ddbddc21881490d96def5d86e",
+   "sha256_repaired": "24cfe618e2fde90b20a9ac474de3365792281f5ddbddc21881490d96def5d86e",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/GuestInfoTable.cs",
+   "status": "unresolved_unmodified",
+   "errors": 5,
+   "markers": 5,
+   "sha256_raw": "48e5aee79014dc321886a8b7b4641743da3fb0f070bd02146666b4e7e2fc0fd8",
+   "sha256_repaired": "48e5aee79014dc321886a8b7b4641743da3fb0f070bd02146666b4e7e2fc0fd8",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/HeartGauge.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 12,
+   "sha256_raw": "ae40935bba78f21c6d46e332d9819db34064f9e41a70e5d5bf046107b05d5578",
+   "sha256_repaired": "ae40935bba78f21c6d46e332d9819db34064f9e41a70e5d5bf046107b05d5578",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/HoverHintIcon.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 5,
+   "markers": 8,
+   "sha256_raw": "efdb10d20028aac73a8dc769238b93b07cf84057831136e46d5e13d096d8a3ef",
+   "sha256_repaired": "8c1cfd3685e6fc44891306727b71571a95d418265d0ec2f11e81f90d9d117719",
+   "changed": true
+  },
+  {
+   "path": "Reception/UI/LocalizedImage.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 4,
+   "sha256_raw": "c8cbf878f1ad389c29756c8d7f2be07e33d85f36d99b294a82c2387e5b6a00cf",
+   "sha256_repaired": "c8cbf878f1ad389c29756c8d7f2be07e33d85f36d99b294a82c2387e5b6a00cf",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/LocalizedText.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 5,
+   "sha256_raw": "1862d043d278c0bfd4421a6d5a4aaa8ab41563d1cae974b55ee2a2713c3e2b42",
+   "sha256_repaired": "1862d043d278c0bfd4421a6d5a4aaa8ab41563d1cae974b55ee2a2713c3e2b42",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/ObedienceLevelHint.cs",
+   "status": "unresolved_unmodified",
+   "errors": 83,
+   "markers": 200,
+   "sha256_raw": "2c8a2cce7eda6c70a4760562219d3ee0cc20e8f72e667ce9834bd74b5c211d2c",
+   "sha256_repaired": "2c8a2cce7eda6c70a4760562219d3ee0cc20e8f72e667ce9834bd74b5c211d2c",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/StatusHeartsUI.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 40,
+   "sha256_raw": "4abc4ca90ea9ac4b4f4a70600bbc3d0d59bcae532941be741074a048454407b8",
+   "sha256_repaired": "4abc4ca90ea9ac4b4f4a70600bbc3d0d59bcae532941be741074a048454407b8",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/SystemLog.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 28,
+   "markers": 35,
+   "sha256_raw": "1b3fe35991eea31e283689477dc533ec5f9dd43883434be345a06c6b27717d3d",
+   "sha256_repaired": "8715161566c8152e77bf05144770edce4f38e61544f0c58fe9a1aa4c8b393a5d",
+   "changed": true
+  },
+  {
+   "path": "Reception/UI/SystemLogEntry.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 2,
+   "sha256_raw": "0379043a2e848e68125f7141500c8b145c40662287ed8d68c7cd965f4833585d",
+   "sha256_repaired": "0379043a2e848e68125f7141500c8b145c40662287ed8d68c7cd965f4833585d",
+   "changed": false
+  },
+  {
+   "path": "Reception/UI/TopInfoUI.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 13,
+   "markers": 40,
+   "sha256_raw": "ac1562254282d4150a9c56160a8c9a88a6d6000f3c34b477ba885863c5646744",
+   "sha256_repaired": "218bbc5c07646f17aee9f960ffb5dc3f721aea6a7ded117e3e85f06695cf2323",
+   "changed": true
+  },
+  {
+   "path": "Reception/UI/TransparencyToggle.cs",
+   "status": "unresolved_unmodified",
+   "errors": 9,
+   "markers": 11,
+   "sha256_raw": "f47e789beb5bf0b1a05ff8fcab5d41ab040f780b99b296fbc13637f17879c7f6",
+   "sha256_repaired": "f47e789beb5bf0b1a05ff8fcab5d41ab040f780b99b296fbc13637f17879c7f6",
+   "changed": false
+  },
+  {
+   "path": "Reception/Utils/BlinkLoop.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 4,
+   "markers": 13,
+   "sha256_raw": "360a41201a44e36ee3a622701b77f4868f82c4dedc498599fec3ad5bb9f10857",
+   "sha256_repaired": "92999ecccbc2ea36ed96e3e65132770cf599f41785c344fc9f09aa13df5a87e8",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/DanaDebugUI.cs",
+   "status": "unresolved_unmodified",
+   "errors": 26,
+   "markers": 47,
+   "sha256_raw": "0c3f21e502ce72a4afc0b2dfd33df23c01beb202a8d75a77b31dad9c7dfca609",
+   "sha256_repaired": "0c3f21e502ce72a4afc0b2dfd33df23c01beb202a8d75a77b31dad9c7dfca609",
+   "changed": false
+  },
+  {
+   "path": "Reception/Utils/DanaVoiceManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 8,
+   "markers": 23,
+   "sha256_raw": "8eecc24b0002107ae6170e6aa10b705968daddae10147eb4ff161ce756061517",
+   "sha256_repaired": "3e3157fcbe0fa085660eba53ae6d45791e7cde5831c093698f248db686764a3c",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/GameObjectUtils.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 14,
+   "markers": 6,
+   "sha256_raw": "617587acf6c4f08c81feae15b3c64050181d4de1a9268f952f7f46b9a7cb94ef",
+   "sha256_repaired": "acb8271437ec7ab13d8c19aae08c411db737fc5be2b81fae4f82dafea242bde9",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/GuestDebugUI.cs",
+   "status": "unresolved_unmodified",
+   "errors": 5,
+   "markers": 20,
+   "sha256_raw": "7d863cc4e0c982173080da48903bf041e469e2437fbef166051a405ef7cec4f5",
+   "sha256_repaired": "7d863cc4e0c982173080da48903bf041e469e2437fbef166051a405ef7cec4f5",
+   "changed": false
+  },
+  {
+   "path": "Reception/Utils/LangTester.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 2,
+   "sha256_raw": "dce7246f273d7c162777295f3a8ddafef2df98a41c103cc4d02bff69c4c16f89",
+   "sha256_repaired": "dce7246f273d7c162777295f3a8ddafef2df98a41c103cc4d02bff69c4c16f89",
+   "changed": false
+  },
+  {
+   "path": "Reception/Utils/MultiToggle.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 9,
+   "markers": 2,
+   "sha256_raw": "3e110c814affb84a067ee39f3bfc11535cdf992bac146b3629b7a4f9a8923dc5",
+   "sha256_repaired": "d6986a1b066e0954cc1510c44d9742a04d4f20b4e7b69fa51c5e8db8cbcb50d1",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/PingPongLoop.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 6,
+   "sha256_raw": "ca71f6a1c9f2246cc2170921061ada38e5e031cd35ba689327baf0be4cd76e06",
+   "sha256_repaired": "239a3ca1cbef4a8a599760a9e855580c5703390c84bcea98e46cb140e36cc47e",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/PlayerDebugUI.cs",
+   "status": "unresolved_unmodified",
+   "errors": 15,
+   "markers": 24,
+   "sha256_raw": "b04cf499833401030f3bfde7c73c0d928f42d09a422d409b3dbde9cf6737e434",
+   "sha256_repaired": "b04cf499833401030f3bfde7c73c0d928f42d09a422d409b3dbde9cf6737e434",
+   "changed": false
+  },
+  {
+   "path": "Reception/Utils/PoseGroupParser.cs",
+   "status": "unresolved_unmodified",
+   "errors": 9,
+   "markers": 6,
+   "sha256_raw": "89d32eaa9c86914c53beb00b45571a8a4ed4bb0d627391c903a7f3fbb060fb4b",
+   "sha256_repaired": "89d32eaa9c86914c53beb00b45571a8a4ed4bb0d627391c903a7f3fbb060fb4b",
+   "changed": false
+  },
+  {
+   "path": "Reception/Utils/ReceptionBgmManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 24,
+   "markers": 49,
+   "sha256_raw": "1f13c09373e77f175421f2301603ae26d6115ace6efb230fd9de11463fc2dafe",
+   "sha256_repaired": "ddf3d4c44208f4aea3c4962f3ab147d8ddd83c3602ef389ff8ed108edc9ec4e4",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/ReceptionSfxManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 11,
+   "markers": 21,
+   "sha256_raw": "8ce6a4b4ef13f2ddab166b73ace29e6dd2c535ad7eaa43c6856365a729dd0dc1",
+   "sha256_repaired": "32105f09da5381a1bde47faa0e2053a365019792e2a7ec49d66235db7f154209",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/Sequence.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 44,
+   "markers": 30,
+   "sha256_raw": "10b5762b814f5c3aee334a4234b860040a29a6be4330d57169aaecc6550c0f87",
+   "sha256_repaired": "7295f5df9337dc2e6f21950e886c6e5556c125d3220ff013ab934c112aae77e7",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/SequenceDemo.cs",
+   "status": "unresolved_unmodified",
+   "errors": 14,
+   "markers": 14,
+   "sha256_raw": "39aa4756476a8bc52eebe075d92c67534cdbcb41e91e7359cead38505820e294",
+   "sha256_repaired": "39aa4756476a8bc52eebe075d92c67534cdbcb41e91e7359cead38505820e294",
+   "changed": false
+  },
+  {
+   "path": "Reception/Utils/SingleSlot.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 13,
+   "markers": 11,
+   "sha256_raw": "8052c798b66c25f5d36ad85ffbd4ed40199d99af05a805b3a60747407bd5cc29",
+   "sha256_repaired": "9e41ba5c86dd3014962508a4f0efe8a962cb12e006f6288292f2d38a85abb421",
+   "changed": true
+  },
+  {
+   "path": "Reception/Utils/SystemLogTester.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 3,
+   "sha256_raw": "5c74962700b6e7f63621ac0fab332019a42283372a5e24883e39eca096f3fec6",
+   "sha256_repaired": "5c74962700b6e7f63621ac0fab332019a42283372a5e24883e39eca096f3fec6",
+   "changed": false
+  },
+  {
+   "path": "Reception/Utils/TurnManagerDebugUI.cs",
+   "status": "unresolved_unmodified",
+   "errors": 8,
+   "markers": 27,
+   "sha256_raw": "0061bbb8b7c1133f5796107b84b8976e0b4d6db755b2b1fb5d723c344b8ddfdd",
+   "sha256_repaired": "0061bbb8b7c1133f5796107b84b8976e0b4d6db755b2b1fb5d723c344b8ddfdd",
+   "changed": false
+  },
+  {
+   "path": "ResultPanel.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 211,
+   "markers": 338,
+   "sha256_raw": "a1f30aaba4acfdf53691e708ad640caa3065a146d183ac5c8f20ab558cc3fe71",
+   "sha256_repaired": "1a111a5df123b11c95a5ca991b5fbb127358ad7aefcf9a2f1736a24b73480989",
+   "changed": true
+  },
+  {
+   "path": "RoundedSprite.cs",
+   "status": "unresolved_unmodified",
+   "errors": 4,
+   "markers": 6,
+   "sha256_raw": "0878b666d867fdd11728b67dcbba4ec6550c6c9410ce1f0d4d2b4b84d5aad338",
+   "sha256_repaired": "0878b666d867fdd11728b67dcbba4ec6550c6c9410ce1f0d4d2b4b84d5aad338",
+   "changed": false
+  },
+  {
+   "path": "S1Massage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 162,
+   "markers": 202,
+   "sha256_raw": "0b1b1ad20dace26f205b65496e10e4177eb40189b21d2351333dcef5472f2f97",
+   "sha256_repaired": "7498550ef88f90793308044f42e514b7a8158b1d63cb2d4754351cd9f2a7b3ae",
+   "changed": true
+  },
+  {
+   "path": "SMBarController.cs",
+   "status": "unresolved_unmodified",
+   "errors": 8,
+   "markers": 23,
+   "sha256_raw": "0cba5badf262e619806c69810b988ef2d5baf43d0e0b47c61c600977530cd476",
+   "sha256_repaired": "0cba5badf262e619806c69810b988ef2d5baf43d0e0b47c61c600977530cd476",
+   "changed": false
+  },
+  {
+   "path": "SMChoiceIcon.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 11,
+   "markers": 20,
+   "sha256_raw": "07aaceb830616456c456cf4569665aa3a0d657926a524963151fd015e1bf7b71",
+   "sha256_repaired": "08d9bb0968e537d4668992ae9c2e7a7e632b004ff748b8eb2b937c7676f9d725",
+   "changed": true
+  },
+  {
+   "path": "SMMassage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 93,
+   "markers": 174,
+   "sha256_raw": "afc102878aaa3c02d3724334b9d84562549733b0524b333f50e158121ccb797a",
+   "sha256_repaired": "e0b19470d091844a645856717ab3940dc839772e03634c309ff9d9feda855c89",
+   "changed": true
+  },
+  {
+   "path": "SMPointsBox.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 27,
+   "markers": 63,
+   "sha256_raw": "6281159ddb1f3c8090b2c8b3bef8e8598ffd2bb68da4d8035709bd09bcdfa3ac",
+   "sha256_repaired": "49cef87d1b1284638bb5fb86d6ad52c89214378ee915d9b2fe84c49f85c36cf0",
+   "changed": true
+  },
+  {
+   "path": "SRouteMassage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 126,
+   "markers": 253,
+   "sha256_raw": "d60db9c47e8880d6ee1f17fefd15673983dfea7b68581085b3bd7d8c4b1a0403",
+   "sha256_repaired": "79843abd6d814ceca07918d8e025c249d3827204097244834a5829cf03c7540c",
+   "changed": true
+  },
+  {
+   "path": "SaveLoadPanel.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 19,
+   "markers": 36,
+   "sha256_raw": "cbd4792439e716f100ffa84bf5cd9d9686486a1c942b9c9068af536c757c7133",
+   "sha256_repaired": "d8e641b71c0ad75a4792cae06dcabb4ed67bfd6dd918756c2c73e7fe3da589a2",
+   "changed": true
+  },
+  {
+   "path": "SaveSlot.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 21,
+   "markers": 47,
+   "sha256_raw": "ae6ca03b487f13a71b343b551af0be4224901af80664aadb2c7722f8f7ca63b2",
+   "sha256_repaired": "36212f8742b1494a5bedd8f8d10892f4879a53d74f105d49caca4cc966c3622b",
+   "changed": true
+  },
+  {
+   "path": "SelfActions.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 149,
+   "markers": 363,
+   "sha256_raw": "46203b57295f22003106689b72c5f66daeabadc7d4ddb53bde270277549ad418",
+   "sha256_repaired": "f4b0b77e73f582f5f61c358378cc1b1cf5c559bdf7e9a1a5f37d76a89fe14a41",
+   "changed": true
+  },
+  {
+   "path": "SensitivesManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 7,
+   "markers": 19,
+   "sha256_raw": "13d17ba38183bab080fcba74ee230c49c6e6ce65615c77158795bf460917cd6e",
+   "sha256_repaired": "13d17ba38183bab080fcba74ee230c49c6e6ce65615c77158795bf460917cd6e",
+   "changed": false
+  },
+  {
+   "path": "SetActive.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "49490299ae3854e1d798205d64e3004b2b7bfd070fa750ae5c287e395c909c13",
+   "sha256_repaired": "49490299ae3854e1d798205d64e3004b2b7bfd070fa750ae5c287e395c909c13",
+   "changed": false
+  },
+  {
+   "path": "SleepCutAction.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "aff1ced7bc3270f2d633d51e1fdfe9477c8e0d8defc06656634be79fefe4c2e3",
+   "sha256_repaired": "aff1ced7bc3270f2d633d51e1fdfe9477c8e0d8defc06656634be79fefe4c2e3",
+   "changed": false
+  },
+  {
+   "path": "SleepCutActionMode.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "2babdcc17bd3dd99e589ab5dd3f521f550fb2d004fcc3714b656fc63a59b0c6d",
+   "sha256_repaired": "2babdcc17bd3dd99e589ab5dd3f521f550fb2d004fcc3714b656fc63a59b0c6d",
+   "changed": false
+  },
+  {
+   "path": "SleepCutActionTable.cs",
+   "status": "unresolved_unmodified",
+   "errors": 4,
+   "markers": 7,
+   "sha256_raw": "ea4608c998da213c470324609f414f6d0340fe94792d5a8edd73a3c6dae5fd07",
+   "sha256_repaired": "ea4608c998da213c470324609f414f6d0340fe94792d5a8edd73a3c6dae5fd07",
+   "changed": false
+  },
+  {
+   "path": "SleepCutController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 212,
+   "markers": 391,
+   "sha256_raw": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259",
+   "sha256_repaired": "ab6c561f6813e7047c28f87b15ca01973697c423bc56d1071da27433584e245e",
+   "changed": true
+  },
+  {
+   "path": "SoundManager.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 18,
+   "sha256_raw": "76cd9dcf0d63f12d6d0a45457eff076e75f9460802fae4ce22b333c9651d52f7",
+   "sha256_repaired": "76cd9dcf0d63f12d6d0a45457eff076e75f9460802fae4ce22b333c9651d52f7",
+   "changed": false
+  },
+  {
+   "path": "SpineClipRaycastFilter.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 42,
+   "markers": 46,
+   "sha256_raw": "61868c36c843a678f45f105226637caec28d48a3e72e84e73f42537552de601f",
+   "sha256_repaired": "1153ae309eb60cb9562d33b91cf2e3dd0e17e71a70ed65b0ae6779ab7877b348",
+   "changed": true
+  },
+  {
+   "path": "StartManager.cs",
+   "status": "repaired_zero_error_with_markers",
+   "errors": 0,
+   "markers": 13,
+   "sha256_raw": "70ee8d010dd58d75b3d01f4f0916f7e299bfea2f3e02e21836e4a05c2925656c",
+   "sha256_repaired": "01546ff5347a900dbaf3e1082922d2b081990010b7537c53c3f35416120a7625",
+   "changed": true
+  },
+  {
+   "path": "StatusPageBuilder.cs",
+   "status": "unresolved_unmodified",
+   "errors": 89,
+   "markers": 168,
+   "sha256_raw": "010598c3aea2447b2de0e5cd83865daa3a875a99600c3d3df36029f5ba12f14b",
+   "sha256_repaired": "010598c3aea2447b2de0e5cd83865daa3a875a99600c3d3df36029f5ba12f14b",
+   "changed": false
+  },
+  {
+   "path": "StatusPageOptions.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "efdc3764703071b4ff00a84643a39e9f75cf53cda6186ebae8b3e7df032415e5",
+   "sha256_repaired": "efdc3764703071b4ff00a84643a39e9f75cf53cda6186ebae8b3e7df032415e5",
+   "changed": false
+  },
+  {
+   "path": "StatusRow.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "7b302ed2b91f73bffca08de30fcfe56fbfdef0bf99d9192e6ec25eb219543843",
+   "sha256_repaired": "7b302ed2b91f73bffca08de30fcfe56fbfdef0bf99d9192e6ec25eb219543843",
+   "changed": false
+  },
+  {
+   "path": "StatusRowStyle.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "931ad8d3dbcddf93327871a7dfca143d0f815fcb12fa651c87c4bb4abf12c425",
+   "sha256_repaired": "931ad8d3dbcddf93327871a7dfca143d0f815fcb12fa651c87c4bb4abf12c425",
+   "changed": false
+  },
+  {
+   "path": "StatusText.cs",
+   "status": "unresolved_unmodified",
+   "errors": 2,
+   "markers": 7,
+   "sha256_raw": "cdd7239fe5d288807abf02cbff8fa6735e9a4517b56c9960fdbc058193ef446d",
+   "sha256_repaired": "cdd7239fe5d288807abf02cbff8fa6735e9a4517b56c9960fdbc058193ef446d",
+   "changed": false
+  },
+  {
+   "path": "SubPoseTogglePill.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 101,
+   "markers": 112,
+   "sha256_raw": "fb719415404d009279d8cc7e5d80e803673bb7c584113d1ec5319fe4a6aa58f0",
+   "sha256_repaired": "6a444d56571bb7f16c0d5ed7b574f54f3e01126f4bc161100fffb4e03513afcd",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/Benchmark01.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 28,
+   "markers": 98,
+   "sha256_raw": "adc885d45ef8c5141baf672ef0581311e879f4bb0d2d8976049500a82f297801",
+   "sha256_repaired": "eec3e7376bbd3ca685a71d2dea6a9dc80494fa6d2c305a31a0b4719f64deaf3c",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/Benchmark01_UGUI.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 18,
+   "markers": 79,
+   "sha256_raw": "72a7bbb7792876d48d364e684303e893437fd37fffe90635fa1f6600bad8edf4",
+   "sha256_repaired": "1d812763e771e36b6781a3f9a11b7b8edab8eed3ce33c10ea9c522378e47e325",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/Benchmark02.cs",
+   "status": "unresolved_unmodified",
+   "errors": 13,
+   "markers": 21,
+   "sha256_raw": "9b93e6f2d1256653b96a309bcd9c0dc6a55f645de99b7b6f6758f6bbf6675702",
+   "sha256_repaired": "9b93e6f2d1256653b96a309bcd9c0dc6a55f645de99b7b6f6758f6bbf6675702",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/Benchmark03.cs",
+   "status": "unresolved_unmodified",
+   "errors": 12,
+   "markers": 12,
+   "sha256_raw": "637f31914f573ac1b8c6b9da2a9b53892f9e99e80f1920102ff5bad30e825acf",
+   "sha256_repaired": "637f31914f573ac1b8c6b9da2a9b53892f9e99e80f1920102ff5bad30e825acf",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/Benchmark04.cs",
+   "status": "unresolved_unmodified",
+   "errors": 6,
+   "markers": 12,
+   "sha256_raw": "ca4cee9ccbc8e67065dba1a7b7f510e449cca29d1c66af7d954c580e4fb16802",
+   "sha256_repaired": "ca4cee9ccbc8e67065dba1a7b7f510e449cca29d1c66af7d954c580e4fb16802",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/CameraController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 59,
+   "markers": 107,
+   "sha256_raw": "9e2a85dd9e48c2f20e5e44813d240116344ced5538fd344cd4d5095fe3a7fb30",
+   "sha256_repaired": "e1a3662eab2634356e4027695599abc05c4b639b070192e943c3cc6774255ba3",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/ObjectSpin.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 11,
+   "markers": 20,
+   "sha256_raw": "7a32f84b85a1e8081f2739f8754b565fe202a77b7387995108c60bd962073521",
+   "sha256_repaired": "21b72cf4af08c2acb69abb8d494b31cb7273ef339b2b2bd6da54e86d86fd1b3a",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/ShaderPropAnimator.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 7,
+   "sha256_raw": "b730aaa6e3ef40de74e4a64b01ca3c99532f3e7e50e53d08341512e6de26cfcc",
+   "sha256_repaired": "4ba4303bf548d3a01c263c762ad975562cd6a0e45c60d3945b2a7221ebed4779",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/SimpleScript.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 3,
+   "sha256_raw": "88b9bd90b55d266d2950fe5ce08d5fc30a2209e66893921cb82205292847c583",
+   "sha256_repaired": "88b9bd90b55d266d2950fe5ce08d5fc30a2209e66893921cb82205292847c583",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/SkewTextExample.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 123,
+   "markers": 232,
+   "sha256_raw": "3c87acfadb32a47d97c820b987222bb0c58f32c6155ae840505afcc2414ebfca",
+   "sha256_repaired": "06208caaedef17561c9d9d0596473a66ac809e7e12d06e3d77907531aa8af285",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/TMP_ExampleScript_01.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 5,
+   "sha256_raw": "00a16cad96713a2f95261c0a531e61e01920713fefa9c799a853188e8feedbd1",
+   "sha256_repaired": "00a16cad96713a2f95261c0a531e61e01920713fefa9c799a853188e8feedbd1",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/TMP_FrameRateCounter.cs",
+   "status": "unresolved_unmodified",
+   "errors": 6,
+   "markers": 18,
+   "sha256_raw": "2593c1455689d6f2882341a1cef172078801da9f13cdf20b0687d2c7af9b8aff",
+   "sha256_repaired": "2593c1455689d6f2882341a1cef172078801da9f13cdf20b0687d2c7af9b8aff",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/TMP_TextEventCheck.cs",
+   "status": "unresolved_unmodified",
+   "errors": 10,
+   "markers": 4,
+   "sha256_raw": "9152e3c751b6c4b689a10d62dc832d1ede1930727cdd8c8967ef62f1e9feab3c",
+   "sha256_repaired": "9152e3c751b6c4b689a10d62dc832d1ede1930727cdd8c8967ef62f1e9feab3c",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/TMP_TextInfoDebugTool.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "e58e30b05be3355cabf311a545cc3e51f7b31bc4955e9804751aab2e6687082a",
+   "sha256_repaired": "e58e30b05be3355cabf311a545cc3e51f7b31bc4955e9804751aab2e6687082a",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/TMP_TextSelector_A.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 23,
+   "markers": 84,
+   "sha256_raw": "238f2b79d22092290e463ccc52bdf2fae056edd0e934921f93421e0bf65fb44e",
+   "sha256_repaired": "19d4ce4fba2c1f17510697d08a9d7c97ce16d65c3ad0fdcd4b190e64d0304581",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/TMP_TextSelector_B.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 252,
+   "markers": 634,
+   "sha256_raw": "fa8dc52d481c44eb7b591748f4dbeab3a00aaa3c1267e01a349aea8b9832dcf3",
+   "sha256_repaired": "6dabf04495042aebe7b392f82753fd3fdfd29dda147019f89a7d80260c8631c6",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/TMP_UiFrameRateCounter.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 10,
+   "sha256_raw": "af3891a8240e36946efe91a23d3c120a4d2c0f7391d2478acbb03fca3a97ce14",
+   "sha256_repaired": "af3891a8240e36946efe91a23d3c120a4d2c0f7391d2478acbb03fca3a97ce14",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/TMPro_InstructionOverlay.cs",
+   "status": "unresolved_unmodified",
+   "errors": 4,
+   "markers": 8,
+   "sha256_raw": "60ff42fee8ca293528846b8963ec46454eddd1034cd5121abe88a1105024555d",
+   "sha256_repaired": "60ff42fee8ca293528846b8963ec46454eddd1034cd5121abe88a1105024555d",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/TeleType.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 5,
+   "markers": 22,
+   "sha256_raw": "cb66e4c54cd9bf8be8fe84a23d726169be93c12297f44fe4864a470da7e80e01",
+   "sha256_repaired": "988188a311e233e69d09492c45f72131234813bf3155efe3c051688dcb4eb9ba",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/TextConsoleSimulator.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 5,
+   "markers": 25,
+   "sha256_raw": "3be9890c051c799250a8d9de9fc6b233a139ff28a8f52d42c2d1cf5edc84db89",
+   "sha256_repaired": "838c0276cee090afdac9ef4b60cc0374f27a835b438ac63a07c75705758a48f4",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/TextMeshProFloatingText.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 38,
+   "markers": 103,
+   "sha256_raw": "f4201ff3273927975813d0f0882b9008739b6c168daa18eb6ba97c6be777a720",
+   "sha256_repaired": "370ec3af29605ffdeeac94499161c3546865b843b34dff576bb0f3548c13d525",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/TextMeshSpawner.cs",
+   "status": "unresolved_unmodified",
+   "errors": 5,
+   "markers": 4,
+   "sha256_raw": "148a2c8d88a1327e025e5b3e968121e82b8358d73fdcd6a92f486b92813587d3",
+   "sha256_repaired": "148a2c8d88a1327e025e5b3e968121e82b8358d73fdcd6a92f486b92813587d3",
+   "changed": false
+  },
+  {
+   "path": "TMPro/Examples/VertexColorCycler.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 10,
+   "markers": 31,
+   "sha256_raw": "a068c2aa9203c935a545128ccec2ef0d386e4e7a37e8b7843c3024785803937f",
+   "sha256_repaired": "51b0c13e659f16d67f8546b3a8013aedcc3360dbe3ebc5f78b1f6063c863e9ec",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/VertexJitter.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 80,
+   "markers": 192,
+   "sha256_raw": "e234c31bb1192533c4dda72bb06a5b63eccaee9aeb5347ff8c1e8b0ef77d3eb4",
+   "sha256_repaired": "e917e5d750ad93fd28cbcdb3bb322770a6ce71e37c1fa11419a0c57cbedf7d95",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/VertexShakeA.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 88,
+   "markers": 227,
+   "sha256_raw": "21ed7b1429eae84e7ad59992afd70bc373631906eab1cd6539d69a6f73e0bf2c",
+   "sha256_repaired": "14edc85ac49824437a4e2fb0970bf4c1ceaa1c9577724573e44af0f2c7ea2e0b",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/VertexShakeB.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 109,
+   "markers": 362,
+   "sha256_raw": "a9a9c39348268a70af13439c1d06034a15c4f08cfd00e71653b823995d02b088",
+   "sha256_repaired": "af0fc3a3ab76314fa06967e3ea42718062ebee427a657b11b17196351d415768",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/VertexZoom.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 125,
+   "markers": 315,
+   "sha256_raw": "a96bc86ff5e8a3e6a4f5a13f4a6e41b91ff68ee79351471761aac63e90d5f9c9",
+   "sha256_repaired": "63a732e304137c66ebcd0e6882b8733fa4b94e50d18d4247a011d3e3f5a7cf0d",
+   "changed": true
+  },
+  {
+   "path": "TMPro/Examples/WarpTextExample.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 117,
+   "markers": 206,
+   "sha256_raw": "083a101b0edcbca9fd385e41b79e5595aa4207b7f6ed520e0ee6db68c849f23a",
+   "sha256_repaired": "1cf0745e743892ef6b5dbd4023c2dc7d1ccec0bcfcfc08079c49678610e2c4e5",
+   "changed": true
+  },
+  {
+   "path": "TMPro/TMP_DigitValidator.cs",
+   "status": "unresolved_unmodified",
+   "errors": 3,
+   "markers": 3,
+   "sha256_raw": "902c5220da3c988cfcb8236eeb3c646b0600497e29ffab8079874f82fe5b0709",
+   "sha256_repaired": "902c5220da3c988cfcb8236eeb3c646b0600497e29ffab8079874f82fe5b0709",
+   "changed": false
+  },
+  {
+   "path": "TMPro/TMP_PhoneNumberValidator.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 3,
+   "sha256_raw": "adfeb327189a66a6382f35b8b3603421e2882139249af4039c3e6bcb3ca98659",
+   "sha256_repaired": "adfeb327189a66a6382f35b8b3603421e2882139249af4039c3e6bcb3ca98659",
+   "changed": false
+  },
+  {
+   "path": "TMPro/TMP_TextEventHandler.cs",
+   "status": "unresolved_unmodified",
+   "errors": 17,
+   "markers": 50,
+   "sha256_raw": "ac1f5efc4741d9a2e83455d0fc8afb598ee97867c4dfc4de693dd6c15e2eb5a8",
+   "sha256_repaired": "ac1f5efc4741d9a2e83455d0fc8afb598ee97867c4dfc4de693dd6c15e2eb5a8",
+   "changed": false
+  },
+  {
+   "path": "TargetGroupFader.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 17,
+   "sha256_raw": "42b1acb338a16b1ab31d39d4d06176f22dc2db4c77ff34e4a33c2a95832b5416",
+   "sha256_repaired": "17693bf3110db34197bd029b5602a13f77747dbc75c54d0d22d76f0297b9df22",
+   "changed": true
+  },
+  {
+   "path": "TargetManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 386,
+   "markers": 672,
+   "sha256_raw": "f549e3353c0d3229421b03f12b859adeda522ff518fa5f8cf80e2169f684af54",
+   "sha256_repaired": "03ec782efb2bc2ae3665edc6a3089bd6635252a960b617bc018af0bfaf8c82c0",
+   "changed": true
+  },
+  {
+   "path": "TimeGaugeUI.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 8,
+   "markers": 50,
+   "sha256_raw": "cdbb1d68a2cacff10caa89d49b13727d780852b32a2459f8d6bef25369cbf79a",
+   "sha256_repaired": "447e2da4cc73920c0511c2b98c848137d6d721b8801c07e8be4e720a38adb13f",
+   "changed": true
+  },
+  {
+   "path": "TipToast.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 15,
+   "markers": 57,
+   "sha256_raw": "9c0d6a777acf229d794b029aad1260dcad03fcfddbd1ddd98f5886919c1f3105",
+   "sha256_repaired": "24ded54ea9fcec5e7867784e49182278799a3830c4a78b92f3bca1fac42d6020",
+   "changed": true
+  },
+  {
+   "path": "TooltipPanel.cs",
+   "status": "unresolved_unmodified",
+   "errors": 248,
+   "markers": 440,
+   "sha256_raw": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+   "sha256_repaired": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+   "changed": false
+  },
+  {
+   "path": "TutorialPopup.cs",
+   "status": "unresolved_unmodified",
+   "errors": 17,
+   "markers": 1,
+   "sha256_raw": "849da96925830f241e72bf5ce3a00e4319c8b90ea0473f03176ca824c0df1bbe",
+   "sha256_repaired": "849da96925830f241e72bf5ce3a00e4319c8b90ea0473f03176ca824c0df1bbe",
+   "changed": false
+  },
+  {
+   "path": "UIManager.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 101,
+   "markers": 169,
+   "sha256_raw": "4dfd2fb1419a977f621421994a93bb0be3e80e7318aadedf5e5f89e44c11fcf1",
+   "sha256_repaired": "d96f423ac962ec9eb6a0522502eb5f3ce97122b574f0f9d3c95d17a18b3c9a69",
+   "changed": true
+  },
+  {
+   "path": "UISlideController.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 4,
+   "markers": 18,
+   "sha256_raw": "39673c23bcacab9379af6276a35f0b722db27bd572ee02988d21bd28d27a1469",
+   "sha256_repaired": "2288ef6d8d903c66c9fc28c4598b78f7abca611285c4d842cd398f93dbbaabea",
+   "changed": true
+  },
+  {
+   "path": "UIText.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 15,
+   "markers": 31,
+   "sha256_raw": "f23f04aa6e7d8aa9e2f06b2b07a138d150652da1e0e2a4231954e8f4b86a2879",
+   "sha256_repaired": "05fc32c96ce1162cab71958362154b12f4bbddea996dfd9688518780d715e03b",
+   "changed": true
+  },
+  {
+   "path": "VibrationAnimation.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 2,
+   "markers": 9,
+   "sha256_raw": "5cc5b4d77ef72ee2a5e3975c8ab199ea14490ee32d92ce223cf688ddb37e3cce",
+   "sha256_repaired": "0bd6008e63231e52f7057841337efe0f56b5da05c5585befb0db9e02b3b974ab",
+   "changed": true
+  },
+  {
+   "path": "VoiceReferenceReel.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 202,
+   "markers": 310,
+   "sha256_raw": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+   "sha256_repaired": "a0e1a580e77b682e4a6e242a734f780887f858eaa3564b00be842e267519f34b",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Achievements.cs",
+   "status": "unresolved_unmodified",
+   "errors": 29,
+   "markers": 57,
+   "sha256_raw": "a51fa0b1e785adb0cfda8f32f7b628674a11c45e7bfba6e1c82cccc647a29bf8",
+   "sha256_repaired": "a51fa0b1e785adb0cfda8f32f7b628674a11c45e7bfba6e1c82cccc647a29bf8",
+   "changed": false
+  },
+  {
+   "path": "WRMY/GameVersion.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 1,
+   "sha256_raw": "a95c594be231a141b4940e01e744999693662e6ed009635dce09c59789336760",
+   "sha256_repaired": "a95c594be231a141b4940e01e744999693662e6ed009635dce09c59789336760",
+   "changed": false
+  },
+  {
+   "path": "WRMY/IAchievementBackend.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "be8fff1c9749b0467459f6cee37b548bcbe1af6b05a662afed13b3df61254d05",
+   "sha256_repaired": "be8fff1c9749b0467459f6cee37b548bcbe1af6b05a662afed13b3df61254d05",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 252,
+   "markers": 395,
+   "sha256_raw": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce",
+   "sha256_repaired": "1d710c1d63f6ce8a23ffef661dab6cc48cab0ece54ff75cb931c75fdf34b01f2",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Legal/CreditsMenu.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 145,
+   "markers": 270,
+   "sha256_raw": "c1e121a4a0827dbf56e5c345cb7bac0b9bc1b13577f302b272f55a39c34f29f1",
+   "sha256_repaired": "5f06fac2e4ff3d5b4a84574cb69578a961539ecfb2ee6575d98f1be860d80689",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Legal/LicenseButtonHover.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "bbdb27da7b8739227a5924fb9e35723cf6e3df0d51d31a284408981358e53576",
+   "sha256_repaired": "bbdb27da7b8739227a5924fb9e35723cf6e3df0d51d31a284408981358e53576",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Legal/LicenseMenu.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 15,
+   "markers": 33,
+   "sha256_raw": "3d3cc2bc2b643865935398a1cb4eb7de9856b3b0767e5a1d68c07a4ebb7d5e2c",
+   "sha256_repaired": "9d611fa890474afee34600ae345e1cccee26682fa942c04cd078513568c21e96",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Legal/TitleLanguageSelector.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 3,
+   "markers": 18,
+   "sha256_raw": "659973dc565fa1602eb91feef01c24139dce760fcc28e43e4e233f28fb340b2b",
+   "sha256_repaired": "012513c077c24202de995abdd4def9365222569c43796da023ec172cd75d1b96",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/AnalPulse.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 44,
+   "markers": 126,
+   "sha256_raw": "291dd3533258f03838624744d837f0a6378c016c44370c88edb8b21782c24bc8",
+   "sha256_repaired": "991dff7adf945856347f490b076a234a8eb1acd3b96974e41e57b6ec97cc09fc",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/ArinChat.cs",
+   "status": "unresolved_unmodified",
+   "errors": 22,
+   "markers": 25,
+   "sha256_raw": "743340b32b8635773a0e140ddfcc8bd958a8851ba8e74b62543e0ee36222c76b",
+   "sha256_repaired": "743340b32b8635773a0e140ddfcc8bd958a8851ba8e74b62543e0ee36222c76b",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/BlockedSpot.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 24,
+   "markers": 60,
+   "sha256_raw": "ba3f64517d1c7a0cdba8816576d2346bd9da4158546d8d4100f8b9465a809441",
+   "sha256_repaired": "31dbb33ae378f3f77717cfffb6e4842bc5a15aa5a6ccfaca3274dc5d4731cab5",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/BlockedSpotLink.cs",
+   "status": "unresolved_unmodified",
+   "errors": 5,
+   "markers": 6,
+   "sha256_raw": "814c2fc9f2b6de240dd21c12345126bb65393ca783967d98004ec12658d82419",
+   "sha256_repaired": "814c2fc9f2b6de240dd21c12345126bb65393ca783967d98004ec12658d82419",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/BreathingMesh.cs",
+   "status": "unresolved_unmodified",
+   "errors": 18,
+   "markers": 28,
+   "sha256_raw": "5b31bd88233b7003a67fb4cb686c0a04f5189a74b6dd42124237735631e2582a",
+   "sha256_repaired": "5b31bd88233b7003a67fb4cb686c0a04f5189a74b6dd42124237735631e2582a",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/ChatEntry.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "a0e1957b3c7387a4d9976255322a7dc3b8a0d0b3069f4faef10d67c07f522f9f",
+   "sha256_repaired": "a0e1957b3c7387a4d9976255322a7dc3b8a0d0b3069f4faef10d67c07f522f9f",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/ChatStage.cs",
+   "status": "unresolved_unmodified",
+   "errors": 18,
+   "markers": 11,
+   "sha256_raw": "ca9adb56ee28913d23bfd142137d66bc21b3b75a4be71aeec4bee3108161a8a6",
+   "sha256_repaired": "ca9adb56ee28913d23bfd142137d66bc21b3b75a4be71aeec4bee3108161a8a6",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageBox.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 57,
+   "markers": 88,
+   "sha256_raw": "13c0e857ea4aeff48872923596054a35835c886b6b2331f9999d10e4672f0654",
+   "sha256_repaired": "dc4df93dbec0b1dcfdb014adf740ef283043dfb2e7c5d1ce662649168f81615c",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageCast.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 3,
+   "sha256_raw": "1b2af1de9851107c74e219ca82a2a9188d7b0826942c1447aa191b04ff503692",
+   "sha256_repaired": "1b2af1de9851107c74e219ca82a2a9188d7b0826942c1447aa191b04ff503692",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageSettings.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 2,
+   "sha256_raw": "c762cfe73bc7d1d566a4c23b8cfd83de5c4aa025ec7c430971d6bd8e0925cdba",
+   "sha256_repaired": "c762cfe73bc7d1d566a4c23b8cfd83de5c4aa025ec7c430971d6bd8e0925cdba",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/ChatState.cs",
+   "status": "raw_zero_error_with_markers",
+   "errors": 0,
+   "markers": 4,
+   "sha256_raw": "3d872885239eaa5127ee989c88312268bfc792547e4863cb931bb5dd066ccbd1",
+   "sha256_repaired": "3d872885239eaa5127ee989c88312268bfc792547e4863cb931bb5dd066ccbd1",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/ChatTable.cs",
+   "status": "unresolved_unmodified",
+   "errors": 81,
+   "markers": 95,
+   "sha256_raw": "c62492e73cc0b639850993ff65540df7e209ab40f5ac20ce5fe9609d8f96afb7",
+   "sha256_repaired": "c62492e73cc0b639850993ff65540df7e209ab40f5ac20ce5fe9609d8f96afb7",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/ChoiceOverlay.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 174,
+   "markers": 345,
+   "sha256_raw": "b1b791b7eedcd96987d8921529ff5107e5a3d4818cb0465d36bea3653adff210",
+   "sha256_repaired": "128d99f4e8e055a3bed83728656449dc0290d2cfb0a1c013e8648acf314bc4c4",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/ChoiceRowHover.cs",
+   "status": "unresolved_unmodified",
+   "errors": 1,
+   "markers": 3,
+   "sha256_raw": "8ced5ec4775e3286fd36d0b5e5c0dc0026bef51493add69527abd8277984d82c",
+   "sha256_repaired": "8ced5ec4775e3286fd36d0b5e5c0dc0026bef51493add69527abd8277984d82c",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/DanaLaundryDay.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 42,
+   "markers": 71,
+   "sha256_raw": "e3a9a6fbd52e04f6429b16413e4897877017bbba1f3b5d1d8e0e7414e20f6a2c",
+   "sha256_repaired": "402f5c896ffe72e8e5a4eee660fa51940c1ea422c9876cb49c8ac55811c59415",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/DialogueSideLayout.cs",
+   "status": "unresolved_unmodified",
+   "errors": 13,
+   "markers": 12,
+   "sha256_raw": "b213b9f45c3669957fa78d84a599c17761697b8edc33f9f623c6f328ef07a337",
+   "sha256_repaired": "b213b9f45c3669957fa78d84a599c17761697b8edc33f9f623c6f328ef07a337",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/EEPRoomTooltip.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 123,
+   "markers": 255,
+   "sha256_raw": "05680cfbdca76f9430c64176eadefa720c2a33c0ab95c1fe8e60f22a5dc11a72",
+   "sha256_repaired": "f81a9bb49e2b65c29ddd423a5b957e8981e1ccdf09ac598c3029f79d2a5b71e2",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/EroUnlocks.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 42,
+   "markers": 62,
+   "sha256_raw": "5fb9061922d6c1020c922b26953b1cd61c0935c7a428b5d3887e8b30bde929f4",
+   "sha256_repaired": "8a412bf600d8f7803f211eefa7ce4d745826d8b23e89ff728eb65dae06fc4280",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/FertilityCycle.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 133,
+   "markers": 252,
+   "sha256_raw": "ef34341f6a7854393d414817a6540483c215bee884f611df6eb9ad4186176faa",
+   "sha256_repaired": "bdcf70169b41886729f64bcfa641e3a8f72f0f2951f46fca3a1b2bf9731b4a29",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/FertilityIcon.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 44,
+   "markers": 105,
+   "sha256_raw": "0ce84368af6d21b2282531ebc58a8b735aa9cc4c65705389e828244720875b1d",
+   "sha256_repaired": "a83d6b70e8a25c68c35aff1d869068e331cbe4beffdf4c62c199e2d7be5e91be",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/FertilityPage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 157,
+   "markers": 282,
+   "sha256_raw": "5e9aa1bb3b956c50ffb3ad30abdb240f9764b196ef10b1e4e91e08c4af886ac8",
+   "sha256_repaired": "fe64506fcfdab7fd5b8cff597acb32532cf65cf98a2819ee62588416109c5162",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/FertilityPulse.cs",
+   "status": "unresolved_unmodified",
+   "errors": 31,
+   "markers": 128,
+   "sha256_raw": "30132c0130e8da29b4352e01ee6fc1c7b4954d482bcd3ba07211dfdcb2bfca8f",
+   "sha256_repaired": "30132c0130e8da29b4352e01ee6fc1c7b4954d482bcd3ba07211dfdcb2bfca8f",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/HStatus.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 58,
+   "markers": 196,
+   "sha256_raw": "4f071f5a003cc7ecc8db79d346635ca6c2e3656334f54f8e15ae21ca7d282775",
+   "sha256_repaired": "078eaa4458d12b0897404d68470c8f8a914a6c3345a17b9a6edb6e2c8fec01ae",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/HStatusPage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 198,
+   "markers": 413,
+   "sha256_raw": "8a58836bee00616fb17534374b03de0d27ecd18e25636d5e3a4313159600f70e",
+   "sha256_repaired": "a6eac8998552fcc61da1fd7f22e61a48dd0a31247d10c118672e1ea2498a03bf",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/HintTooltip.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 76,
+   "markers": 167,
+   "sha256_raw": "b3bbaeae84716d1073494caef9cab602fd4789e906df866b55322054d1149c05",
+   "sha256_repaired": "52a35df46e93de0760930eb8b96fffe85a8758aae8d930dbc4089b14e70cc61f",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/LaundryBasketTalk.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 31,
+   "markers": 31,
+   "sha256_raw": "83808310220674efa796029ab4327a785977fc17fc760b2609273666706bb85d",
+   "sha256_repaired": "639abb4f68b0bb2904540f3a80d6ebb9ffdd53bb677c22c3f71d957e49d92c1c",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/LobbyCuts.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 100,
+   "markers": 227,
+   "sha256_raw": "c49e5a016844ffdfc2e4a2301ac12184efcaff5b9a931c6de7e83aab96c0e8bf",
+   "sha256_repaired": "7e6218020844c4ba1f74ee2f116a80e4a83db093c109dbfdcbe8d7206bb809d2",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 55,
+   "markers": 119,
+   "sha256_raw": "7e5e8a3afbc66ef44d6de3d447d2df82085e32cec1d743550c066c2282999b86",
+   "sha256_repaired": "7af9da18c5d966e664ea903d4e0350300f5984bced29cdeb7b67d0dca9392916",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/LobbyPhaseDisplay.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 10,
+   "markers": 12,
+   "sha256_raw": "9fbe6e69ca57dad895bbbbbd3ffc4525d2d357d5114e344a4f55ddf1dda933db",
+   "sha256_repaired": "24337ec105feb1d36551c0b229ff31a7fca1e441d48c4f0ef3f2eea52ed3c626",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/LobbyToast.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 135,
+   "markers": 267,
+   "sha256_raw": "da11a9867802bd9edfe23faf8eff4cc19454f1fdb99e616ec7dc165ca799f4fb",
+   "sha256_repaired": "5f569bdc8c01b0e163604792a2aaedbb3eeb7d201bd28c597dd2c98cb7681702",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/LockedHint.cs",
+   "status": "unresolved_unmodified",
+   "errors": 20,
+   "markers": 67,
+   "sha256_raw": "16943cee23010f903f2e7d1527fd89f68bd090063eecf67c2d5110cfcea6bcd9",
+   "sha256_repaired": "16943cee23010f903f2e7d1527fd89f68bd090063eecf67c2d5110cfcea6bcd9",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/MapBreathing.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 10,
+   "markers": 4,
+   "sha256_raw": "47943d214c2a470820e2c0f98510cc583025ee918d3574b42b6e97a64e89fd07",
+   "sha256_repaired": "e2e62a890a26f318cc7d9c9f7ddba6383a7e62c6e681b093581eee851d89f03f",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/MapClickGuard.cs",
+   "status": "unresolved_unmodified",
+   "errors": 13,
+   "markers": 35,
+   "sha256_raw": "c0667f7ec70a91f8313d5cb8e24e94658cfe94875a4dd2d1183a7daa6381f3ab",
+   "sha256_repaired": "c0667f7ec70a91f8313d5cb8e24e94658cfe94875a4dd2d1183a7daa6381f3ab",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/MapHitArea.cs",
+   "status": "unresolved_unmodified",
+   "errors": 10,
+   "markers": 31,
+   "sha256_raw": "c6d578bfb2b0cb571b13a22ed98225465b1ee0884bd959db4eaa3a7ac5e79828",
+   "sha256_repaired": "c6d578bfb2b0cb571b13a22ed98225465b1ee0884bd959db4eaa3a7ac5e79828",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/MeasureBody.cs",
+   "status": "unresolved_unmodified",
+   "errors": 4,
+   "markers": 72,
+   "sha256_raw": "28b33218a3d9499d702b056bd9276139c50c75af259cefa94420749d4ca520fa",
+   "sha256_repaired": "28b33218a3d9499d702b056bd9276139c50c75af259cefa94420749d4ca520fa",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDatabasePage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 126,
+   "markers": 243,
+   "sha256_raw": "3f09d58756e279ca41dedcb56ad400d64d691724747a26528df172c4e50c01fa",
+   "sha256_repaired": "6ba847ae2358ddffb2575543804c633a605d153ba2691c0f178e0d747425f63a",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDetailPage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 394,
+   "markers": 717,
+   "sha256_raw": "9c2e3fa7319f11a29054577859d06f12c1cd0c33815408bc2a26dddd44584475",
+   "sha256_repaired": "f4958bac02e454349a9b936bbafb3aa58195327b379cdceafe214894f40e0e5b",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/OpeningStageScript.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 263,
+   "markers": 627,
+   "sha256_raw": "a1f6890d8e8384e3927ce78c2d30869fb356d77f05aae1e9e69e960878e9a1dd",
+   "sha256_repaired": "a4d9e8feadefa0506ababec18e6ff14f310352e5fe1c1e9b47640530ab9dc89e",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/PCDebugUnlock.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "d6faa556f9a7cf7293d82f3799604183a27a7a980ae06fd26aa0b49f51c60945",
+   "sha256_repaired": "d6faa556f9a7cf7293d82f3799604183a27a7a980ae06fd26aa0b49f51c60945",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/ProfileArinLook.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 178,
+   "markers": 302,
+   "sha256_raw": "a86c2ae697e5240dc0683a3aa882bab0a56f284362a97ddfe5100c2b180f6b0f",
+   "sha256_repaired": "0b6ee97049c4fc33bc6a3d7700f5b2826360cf3ff7b4c14e0496fb7e9ef5a9b0",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/PropHover.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "2e20d0f55265657bb85c316f406b12e5ecdbc2e426df5ab8508cf97a61794598",
+   "sha256_repaired": "400a53399aaec74566ac8b734a1b890d89bdeae017dde70b89f30ff3db5af33d",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/SecretCodeWindow.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 143,
+   "markers": 220,
+   "sha256_raw": "19824975082e646346a8fba0e438c0bc8a64ad4e5889da1c06c3256d9721b467",
+   "sha256_repaired": "26c6adb1922f985cbe3a2761c3536a1dddab4e748c6754eee535fc1426d322ce",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/SensitivityPage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 126,
+   "markers": 250,
+   "sha256_raw": "3c3c8947768e7ba6a83006f89df2e02f722b3d2391f3be18c68c813101f9605f",
+   "sha256_repaired": "93b6c018d12d31bac042b61a469faf5c88505122c694225603b8e963980fdf2c",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/ShopStateVisibility.cs",
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "e1ec6a17ea1af279df9afc4458f795bdd36562f924041f6790fa90fdc6fd6b3b",
+   "sha256_repaired": "a8e0a0228063cf835fdb790604e8c3a7466422195c7439bf280619a570f40cdc",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/SpeakerFocus.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 100,
+   "markers": 221,
+   "sha256_raw": "4c6d7a96f3f7b8a44050266b445a80b7da26798af33bcafac3a19a921e6f6d6c",
+   "sha256_repaired": "8bbe767ed3f93f51b8ca55cc7ce8bfed38da0d10523bd35702ad74c8f8811d3c",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/StandingFace.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 90,
+   "markers": 163,
+   "sha256_raw": "a8bf37d275eb31268575d7b548daea5b558390b51365ffd239c54225fd2820d1",
+   "sha256_repaired": "55a1204c1e8e9c186be587b2733eb1053ac8eb8c4dc5d4fc204574dd5319f521",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/StartButtonGlow.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 61,
+   "markers": 145,
+   "sha256_raw": "a675a8eb0973237132ff865ad739004dd05b4767371870ae463a27f70110135a",
+   "sha256_repaired": "781a7a4583b9f9c6896bbbce8e3368e09265845506af44abe036a3e3646f4dc9",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/TimeSlotCard.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 197,
+   "markers": 311,
+   "sha256_raw": "a6d6564b4f32ec0593eb880914899f2e118c3a8ef632a7bf3db507a28ed50c4e",
+   "sha256_repaired": "023238d964c7a8ab5568a3c655e0f0b3b2f92fe29ef235bb862e1f47cd9a88c7",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/UITextLabel.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "ed961ff5fbe060b692d2cdf87f5fd7703a99b9ec3826f3c35e0e10d3f6d6ab96",
+   "sha256_repaired": "ed961ff5fbe060b692d2cdf87f5fd7703a99b9ec3826f3c35e0e10d3f6d6ab96",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/XwitterFeed.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 130,
+   "markers": 162,
+   "sha256_raw": "9e8a6c2bdb57edb830b1071663026bcc0a1ea5654f18f631eb5c580d16746508",
+   "sha256_repaired": "0ae8b047aea54586644820e99d120521c9dc905ed26e8ec6db5ea17118ef53b2",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/XwitterIconBadge.cs",
+   "status": "unresolved_unmodified",
+   "errors": 29,
+   "markers": 66,
+   "sha256_raw": "bd7bec79c79f983d5da6281ff42d2cf9c0626235921ec6a0a22fffd5405cf427",
+   "sha256_repaired": "bd7bec79c79f983d5da6281ff42d2cf9c0626235921ec6a0a22fffd5405cf427",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Lobby/XwitterPage.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 57,
+   "markers": 111,
+   "sha256_raw": "601ef7c9f561a73323b396af9746e1a601505fc8deadb959b43dde8531fe8015",
+   "sha256_repaired": "2a7ff501405e17f61bc2e9a33e059fa5a83497efea2b08bdc0bab2f68841e65b",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Lobby/XwitterPost.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "d93672b3b32755d56a8e4a202994f64f4aeea05edcb85b767c4d453df49e8769",
+   "sha256_repaired": "d93672b3b32755d56a8e4a202994f64f4aeea05edcb85b767c4d453df49e8769",
+   "changed": false
+  },
+  {
+   "path": "WRMY/Opening/OpeningCuts.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 151,
+   "markers": 379,
+   "sha256_raw": "51d1ffe6e058efcf01c2a12701e4c0317372afa0a7953f3c407e63b357e2c523",
+   "sha256_repaired": "bc756edb795fe43b126b3dbaa91480d2ad0937348925c1bbe82d81d54ef2aa0c",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Opening/OpeningIntro.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 94,
+   "markers": 237,
+   "sha256_raw": "7ec1c056b3b4ff4ef717da20167d712a7beac4e5c296f8c622f5b9342c9630e9",
+   "sha256_repaired": "135f1ddfbdd2716589efb68a67b7ea2c3fea80197374af05da2d5406e3ef605c",
+   "changed": true
+  },
+  {
+   "path": "WRMY/Opening/PlayerNameEntry.cs",
+   "status": "unresolved_repaired_partial",
+   "errors": 252,
+   "markers": 393,
+   "sha256_raw": "8e85bbb68412facc965207bc33a4d06449029c87cab5e4fa9d67894b973790f4",
+   "sha256_repaired": "d3e7deb9b5af3d97428925f82a3595fcf2a65e09c76b00437aa94713b1b1fcc6",
+   "changed": true
+  },
+  {
+   "path": "WRMY/VersionLabel.cs",
+   "status": "unresolved_unmodified",
+   "errors": 32,
+   "markers": 47,
+   "sha256_raw": "39a6ba973d5c62e47e8b2d286d321437820a855a6cef8759467f1c666fc57a58",
+   "sha256_repaired": "39a6ba973d5c62e47e8b2d286d321437820a855a6cef8759467f1c666fc57a58",
+   "changed": false
+  },
+  {
+   "path": "_PrivateImplementationDetails_.cs",
+   "status": "raw_clean_unmodified",
+   "errors": 0,
+   "markers": 0,
+   "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_repaired": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "changed": false
+  }
+ ]
+}

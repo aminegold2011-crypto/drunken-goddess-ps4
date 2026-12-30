@@ -1,0 +1,8 @@
+tam02 agent-33 API surface verification (metadump over metadata; non-compiler-generated members)
+
+[Assembly-CSharp-firstpass] original=149 lines, override=149 lines, diff=2
+=> TYPE|public|class|Cpp2ILInjected.Cpp2ILHelpers|base=System.Object|ifaces=
+<= TYPE|public|class|Cpp2ILInjected.Cpp2ILHelpers|base=|ifaces=
+Note: only the Cpp2ILInjected.Cpp2ILHelpers base-type token differs (Cpp2IL artifact in recovered original: nil base type vs System.Object in source-compiled override).
+
+[InteractionOptionButton] original=14 lines, override=14 lines, diff=0
