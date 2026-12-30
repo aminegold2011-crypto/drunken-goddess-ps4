@@ -18,6 +18,10 @@
 #include "ps4_app/runtime_state_telemetry.h"
 #include "render/ps4/ps4_video_presenter.h"
 
+namespace dg::input {
+struct FrameState;
+}
+
 namespace dg::ps4app {
 
 // Renderer backend preference for the PS4 ports.
@@ -111,6 +115,12 @@ class Ps4RuntimePorts final : public RuntimePorts {
 
   const Ps4RuntimeConfig& config() const noexcept;
   std::uint64_t framesStepped() const noexcept;
+  // Latest mapped logical-action state from the active RuntimeInput (physical
+  // DualShock 4 or ReplayRuntimeInput). Returns an idle frame state when input
+  // is disabled. Polled once per presented frame before the overlay callback.
+  const dg::input::FrameState& inputState() const noexcept;
+  // Non-empty when replay input detected a recorded-input consistency error.
+  const std::string& inputError() const noexcept;
 
   // Real-flow state telemetry observer (boot -> title -> menu -> bar ->
   // search -> result -> pause/settings -> save_load). The entry point / real
