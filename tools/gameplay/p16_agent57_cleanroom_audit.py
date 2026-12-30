@@ -1199,6 +1199,18 @@ GENERIC_ALLOWLIST = [
     ("confidence_stringifier", r"TransitionConfidence::Hypothesized:|\breturn \"hypothesized\";"),
     ("fallback_telemetry", r"fallback=\" <<"),
     ("no_invented_fallback", r"never invents a fallback"),
+    # Host-only test RNG retained for legacy callers; native search RNG is the
+    # recovered CRT LCG (p06 U02) and these comments state the replacement.
+    ("splitmix64_host_test_stream", r"SplitMix64.*host-only|host-only.*SplitMix64|SplitMix64.*host[- ]test|host[- ]only.*SplitMix64"),
+    # Explicit p06/p08/result-UI caveat notes added by recovered slices:
+    # signed idiv truncation, recent-list save fallback, B02 placement host
+    # policy until native enum mapping is wired, and host-policy session bridge.
+    ("search_runtime_signed_idiv_note", r"truncation toward zero matches the signed idiv input assumption"),
+    ("search_runtime_recent_fallback_note", r"recent-list fallback"),
+    ("search_runtime_b02_host_policy_note", r"placement mapping remains host policy"),
+    ("scoring_ui_cdo_placeholder_comment", r'"\+28"\s+placeholder'),
+    ("scoring_ui_u13_duration_comment", r"U13 fallback|B_BOARD_DURATION|recovered U13 fallback|recovered 1\.0 fallback"),
+    ("session_host_policy_bridge", r"continue/blocked flags are host policy|weighted pick\. This bridge is isolated here and documented as a host policy"),
 ]
 
 MIGRATION_GAPS = [
