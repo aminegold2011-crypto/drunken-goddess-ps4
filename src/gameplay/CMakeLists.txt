@@ -43,6 +43,15 @@ add_library(dg::gameplay::search ALIAS dg_search_collection)
 target_include_directories(dg_search_collection PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_search_collection PUBLIC dg_warnings)
 
+# p16 agent-2 recovered native search placement bridge (B02 catalog placement
+# over native_draw_search_assignments; dependency-free host/PS4).
+add_library(dg_search_native_placement STATIC
+  search_native_placement.cpp
+)
+add_library(dg::gameplay::search_native_placement ALIAS dg_search_native_placement)
+target_include_directories(dg_search_native_placement PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_search_native_placement PUBLIC dg_search_collection dg_warnings)
+
 # r18 search-mode/collection runtime adapter over dg_search_collection + dg_save.
 # Guarded by dg_save so the standalone tests/gameplay build still configures.
 if(TARGET dg_save)
