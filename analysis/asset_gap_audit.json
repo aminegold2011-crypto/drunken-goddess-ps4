@@ -1,0 +1,3086 @@
+{
+  "schema": "dgps4.asset-gap-audit.v1",
+  "task": "p59",
+  "grade": "owner",
+  "agent": "agent-40",
+  "audit_date": "2026-12-30",
+  "generated_by": "tools/gameplay/asset_gap_audit.py",
+  "source_policy": "Derived evidence only (JSON/scripts/docs); no original game binaries/media committed. Original executable read locally from C:/dgps4-cache/original.",
+  "classification_legend": {
+    "present_not_missing": "Asset exists in cooked shipping data and is extracted/packed; not a gap.",
+    "dead_reference_confirmed": "Reference exists in cooked data but target absent from shipping build and proven unreachable.",
+    "disabled_placeholder_no_content": "Disabled shipped data asset with no gameplay content or localization; do not invent content.",
+    "disabled_placeholder_replaced": "Legacy disabled asset superseded by a different shipped asset class; keep only as archived data.",
+    "native_consumer_resolved_scope_partial": "Native consumer found; scope of effect partially resolved with explicit remaining probe.",
+    "runtime_behavior_inferred": "Behavior inferred from serialized data/native ctors; BP bytecode not decoded.",
+    "engine_behavior_inferred": "Engine/plugin semantics inferred; PS4 execution not verified.",
+    "data_driven_external_pixels": "Pixels resolved externally via real texture inventory/bundle.",
+    "blocked_missing_runtime_data": "Cooked/runtime data absent; explicit blocker with next probe.",
+    "resolved_native_default": "Native constructor/evaluator resolves default semantics.",
+    "resolved_runtime_default_with_override": "Documented conservative runtime default with per-play override.",
+    "reimplemented_data_driven_self_tested": "Host evaluator implemented and self-tested; runtime integration parity pending.",
+    "runtime_parity_gap": "Evaluator exists but PS4 sequence runtime does not execute it yet.",
+    "payload_not_extracted": "Metadata/cue names known; real payload extraction pending.",
+    "data_decoded_not_evaluated": "Decoded data present; runtime evaluation not implemented.",
+    "partially_resolved_contract": "Input/interface contract identified; caller tracing pending.",
+    "documented_reconstruction": "Deterministic runtime reconstruction from manifest data with explicit evidence label.",
+    "request_metadata_only": "Command parameter flags carried as metadata; semantics undecoded.",
+    "runtime_interface_gap": "Data/request exists; runtime layer or device playback path still pending.",
+    "serialized_defaults_only": "Serialized defaults carried; BP construction/transition behavior undecoded."
+  },
+  "original_exe": {
+    "path_name": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "summary": {
+    "core_items_audited": 5,
+    "cs_event_060_00": "dead_reference_confirmed",
+    "t_srs_g_nogradient": "present_not_missing",
+    "rule_0010_fam_skill": "disabled_placeholder_no_content",
+    "legacy_disabled_skill_placeholders": "disabled_placeholder_replaced",
+    "bIsEnabled_native_filter": "native_consumer_resolved_scope_partial",
+    "manifest_gaps_audited": 20,
+    "manifest_classification_counts": {
+      "blocked_missing_runtime_data": 2,
+      "data_decoded_not_evaluated": 1,
+      "data_driven_external_pixels": 1,
+      "dead_reference_confirmed": 1,
+      "documented_reconstruction": 1,
+      "engine_behavior_inferred": 1,
+      "partially_resolved_contract": 1,
+      "payload_not_extracted": 2,
+      "reimplemented_data_driven_self_tested": 1,
+      "request_metadata_only": 1,
+      "resolved_native_default": 2,
+      "resolved_runtime_default_with_override": 1,
+      "runtime_behavior_inferred": 2,
+      "runtime_interface_gap": 1,
+      "runtime_parity_gap": 1,
+      "serialized_defaults_only": 1
+    },
+    "open_blockers": 10,
+    "evidence_checks_total": 266,
+    "evidence_checks_passed": 266,
+    "evidence_checks_failed": 0,
+    "stale_claims_corrected": 4
+  },
+  "gaps": {
+    "cs_event_060_00": {
+      "classification": "dead_reference_confirmed",
+      "confidence": "confirmed",
+      "summary": "CS_EVENT_060_00 is absent from the shipping Windows build; its only reference is an unreachable RunScript under the DemoBuild+HasKey case in CS_Serach_ConfirmFinishSearch because BCS_ChobiCondition_DemoBuild::Evaluate returns false unconditionally.",
+      "evidence": {
+        "iostore_packages_total": 4201,
+        "iostore_types": {
+          "uasset": 4179,
+          "umap": 22
+        },
+        "cs_event_060_00_package_matches": 0,
+        "event_060_packages": [
+          {
+            "package_id": "eec75e34986ff1cf",
+            "asset": "CS_EVENT_060_01"
+          }
+        ],
+        "cs_event_060_01_package_id": "eec75e34986ff1cf",
+        "pak_table_rows": 4633,
+        "pak_cs_event_060_00_hits": 0,
+        "references_report_unresolved": [
+          "/Engine/EngineResources/Black",
+          "/Game/Bacchus/Art/Comic/Test/T_Comic_Test_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00"
+        ],
+        "decoded_assets": 126,
+        "decoded_060_00_hits": [
+          {
+            "script": "Search/CS_Serach_ConfirmFinishSearch",
+            "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+            "occurrences": 2
+          }
+        ],
+        "dangling_site": {
+          "script": "Search/CS_Serach_ConfirmFinishSearch",
+          "asset": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+          "package_id": "e4317e05c96583c7",
+          "export_index": 44,
+          "path": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00",
+          "if_export": 43,
+          "switch_export": 49,
+          "case_export": 20,
+          "conditions": [
+            "DemoBuild (export 10)",
+            "HasKey KEY_GOLD (export 15)"
+          ],
+          "else_chain": [
+            "FamInRoom ShowBlackBelt -> Switch 49 -> cases 20..24"
+          ]
+        },
+        "switch_cases": {
+          "0_export20": "DemoBuild + HasKey(KEY_GOLD) -> CS_EVENT_060_00 (UNREACHABLE: DemoBuild always false)",
+          "1_export21": "HasKey(KEY_SILVER) + GameLevel default -> CS_EVENT_040_00",
+          "2_export22": "HasKey(KEY_GOLD) + GameLevel Value=2 -> CS_EVENT_070_00",
+          "3_export23": "GameLevel Value=3 + HasKey(KEY_SILVER) + HasKey(KEY_GOLD) -> CS_EVENT_120_00",
+          "4_export24": "default (no conditions) -> CS_Search_FamTalk_Normal"
+        },
+        "sibling_060_01_referenced_by": [
+          "Event/EVENT_070/CS_EVENT_070_00 RunScript (export 43)"
+        ],
+        "native_condition_proof": "BCS_ChobiCondition_DemoBuild vtable slot 84 = 0x144d90f80: jmp 0x144480680; 0x144480680 = 32 c0 c3 (xor al,al; ret); see native.demobuild"
+      },
+      "required_port_handling": [
+        "Do not author, recover, or substitute CS_EVENT_060_00 content; the package does not exist in the shipping build.",
+        "Implement BCS_ChobiCondition_DemoBuild Evaluate as unconditional false (native 0x144480680 xor al,al; ret), so the DemoBuild+HasKey RunScript branch of CS_Serach_ConfirmFinishSearch can never execute.",
+        "Keep CS_EVENT_060_01 as the real EVENT_060 script (called by CS_EVENT_070_00); do not alias 060_00 to 060_01.",
+        "Remove stale missing_asset/EventScriptMissing handling for the stool DemoBuild branch in search_collection.cpp U14 once p08 migrates the tree; no runtime error should surface for unreachable branch 0."
+      ],
+      "next_probe": "None for content recovery (confirmed absent). Optional runtime confirmation: breakpoint/log at CS_Serach_ConfirmFinishSearch switch case evaluation to observe condition false; not required to unblock port."
+    },
+    "t_srs_g_nogradient": {
+      "classification": "present_not_missing",
+      "confidence": "confirmed",
+      "summary": "T_SRS_G_NoGradient is a real shipped 512x1 PF_B8G8R8A8 Texture2D (all-white NoGradient gradient, 10 mips), extracted to a 99-byte PNG and packed in the PS4 bundle; it is bound to all 16 texture parameters of MI_PP_SRSOutline and MI_PP_SRSOutline_Search plus default/opacity slots of two shell materials.",
+      "evidence": {
+        "package": {
+          "package_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient",
+          "package_id": "ac42cb88106d1c54",
+          "package_type": "uasset",
+          "container_file": "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+          "chunks": [
+            {
+              "type": "ExportBundleData",
+              "offset": 246546432,
+              "length": 1490,
+              "compressed": true
+            },
+            {
+              "type": "BulkData",
+              "offset": 1365049344,
+              "length": 3584,
+              "compressed": true
+            }
+          ]
+        },
+        "texture_inventory": {
+          "asset_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient",
+          "export_class": "UTexture2D",
+          "asset_class": "Texture2D",
+          "status": "extracted",
+          "width": 512,
+          "height": 1,
+          "slices": 1,
+          "output_width": 512,
+          "output_height": 1,
+          "container_format": "PF_B8G8R8A8",
+          "decoded_pixel_format": "PF_B8G8R8A8",
+          "mip_count": 10,
+          "converted_filename": "_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.png",
+          "converted_bytes": 99,
+          "sha256": "11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e"
+        },
+        "texture_semantics": {
+          "srgb": true,
+          "srgb_explicit": false,
+          "compression": null,
+          "lod_group": null,
+          "never_stream": false,
+          "virtual_texture": false,
+          "pixel_format": "PF_B8G8R8A8",
+          "mip_count": 10,
+          "class": "Texture2D"
+        },
+        "bundle_manifest": {
+          "entry_index": 1371,
+          "path": "textures/fab/stylizedrenderingsystem/textures/gradients/t_srs_g_nogradient",
+          "type": "texture",
+          "format": "bgra8",
+          "storage": "pack",
+          "pack": "textures",
+          "offset": 1053437440,
+          "size": 4092,
+          "raw_size": 4092,
+          "codec": "none",
+          "align": 256,
+          "residency": "ondemand",
+          "priority": 128,
+          "gpu_direct": true,
+          "sha256": "aa42d1223310c839aafe27a1ef5709396349d0f6abbe4a4b3c5d991ee293dbb0",
+          "meta": {
+            "height": 1,
+            "mip_count": 10,
+            "pitch_bytes": 2048,
+            "pixel_format": "bgra8",
+            "srgb": true,
+            "width": 512
+          }
+        },
+        "material_references": {
+          "MI_PP_SRSOutline": {
+            "texture_params": 16,
+            "bound_to_nogradient": 16,
+            "gradient_params": 14,
+            "other_params": [
+              "PM_SpecularMasks",
+              "T_SRS_G_NoGradient"
+            ],
+            "conversion_status": "converted"
+          },
+          "MI_PP_SRSOutline_Search": {
+            "texture_params": 16,
+            "bound_to_nogradient": 16,
+            "gradient_params": 14,
+            "other_params": [
+              "PM_SpecularMasks",
+              "T_SRS_G_NoGradient"
+            ],
+            "conversion_status": "converted"
+          },
+          "MI_SRS_BASE_Translucent": {
+            "referenced_default_textures": 7,
+            "nogradient_index": 2,
+            "conversion_status": "converted"
+          },
+          "M_SRS_BASE": {
+            "texture_params": 18,
+            "nogradient_params": [
+              "Opacity Mask Texture"
+            ],
+            "conversion_status": "converted"
+          }
+        },
+        "gameplay_references": {
+          "main_game_rule.LevelLookSrsOutlineMaterial": {
+            "asset": "/Game/Bacchus/Art/PostProcess/MI_PP_SRSOutline"
+          },
+          "mi_pp_srsoutline_resolved_reference_index": 95,
+          "mi_pp_srsoutline_search_external_references": 0,
+          "nogradient_external_references": 0,
+          "note": "SRS materials are post-process outline materials; MI_PP_SRSOutline_Search has no external reference in extracted gameplay data."
+        },
+        "reextraction_check": {
+          "command": "python tools/textures/extract_textures.py --filter T_SRS_G_NoGradient --out <temp> --no-sync-inventory",
+          "result": "DONE partial=true textures=1 extracted=1 skipped=0 failed=0 output_files=1 output_bytes=99",
+          "png_sha256": "11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e",
+          "pillow_mode": "RGBA",
+          "size": [
+            512,
+            1
+          ],
+          "pixels": "512/512 (255,255,255,255)",
+          "committed": false
+        }
+      },
+      "required_port_handling": [
+        "Use the real extracted/ packed texture (bundle entry textures/fab/.../t_srs_g_nogradient, bgra8 512x1, CPU-decoded PNG sha256 11d671d5...) for all SRS post-process material bindings; do not substitute a procedural/placeholder white texture or report it missing.",
+        "Generate/bind the PS4 GNM texture from bundle entry index 1371 (gpu_direct bgra8, 4092-byte GPU payload) or equivalent converted bgra8; verify sRGB sampling (srgb=true, pitch_bytes=2048) and opaque white is intentional (NoGradient means white parameter map, not absence).",
+        "Keep MI_PP_SRSOutline (LevelLookSrsOutlineMaterial in DA_MainGameRule) and MI_PP_SRSOutline_Search bound to this texture for all 16 texture parameters (14 *Gradient params + PM_SpecularMasks + T_SRS_G_NoGradient); keep MI_SRS_BASE_Translucent ReferencedDefaultTextures[2] and M_SRS_BASE Textures['Opacity Mask Texture'] defaults.",
+        "Correct stale U14 claims (search_collection.cpp, reports/tasks/g03.md) that describe T_SRS_G_NoGradient as missing/not modeled; no fallback is needed."
+      ],
+      "next_probe": "None for asset recovery. Rendering verification remains: confirm PS4 GNM outline pass samples the real packed texture and renders the intended cel-outline look."
+    },
+    "rule_0010_fam_skill": {
+      "classification": "disabled_placeholder_no_content",
+      "confidence": "confirmed",
+      "summary": "Rule 0010 (DA_FamSkillItem_0010) is a disabled, content-less Fam skill placeholder: bIsEnabled=false, no SkillEffects/objects, empty rank effects, no script hooks, absent from the 18-entry main FamSkill list, all five level pools and the Suggest switch (no FamSkillID=10 case), and its SYS_01RUL_10_00/01 localization keys exist nowhere in the shipped tables or executable. RuleIcon_10 is present (704x436) and shares the same disabled state as enabled-but-pooled 0005/0016.",
+      "evidence": {
+        "fam_assets_total": 19,
+        "bIsEnabled_false": [
+          "DA_FamSkillItem_0005",
+          "DA_FamSkillItem_0010",
+          "DA_FamSkillItem_0016"
+        ],
+        "bIsEnabled_flag_present_on": [
+          "DA_FamSkillItem_0005",
+          "DA_FamSkillItem_0010",
+          "DA_FamSkillItem_0016"
+        ],
+        "main_rule_list_count": 18,
+        "main_rule_list_missing": [
+          "DA_FamSkillItem_0010"
+        ],
+        "level_pools_for_0005_0010_0016": {
+          "DA_GameLevel_01": {
+            "DA_FamSkillItem_0005": {
+              "SkillItem": {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005"
+              },
+              "Weight": 1.0,
+              "WeightScaling": "EBCS_FamSkillWeightScaling::None",
+              "ChangeCost": 50
+            }
+          },
+          "DA_GameLevel_02": {
+            "DA_FamSkillItem_0005": {
+              "SkillItem": {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005"
+              },
+              "Weight": 1.0,
+              "WeightScaling": "EBCS_FamSkillWeightScaling::None",
+              "ChangeCost": 50
+            }
+          },
+          "DA_GameLevel_03": {
+            "DA_FamSkillItem_0005": {
+              "SkillItem": {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005"
+              },
+              "Weight": 1.0,
+              "WeightScaling": "EBCS_FamSkillWeightScaling::None",
+              "ChangeCost": 50
+            }
+          },
+          "DA_GameLevel_04": {
+            "DA_FamSkillItem_0005": {
+              "SkillItem": {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005"
+              },
+              "Weight": 1.0,
+              "WeightScaling": "EBCS_FamSkillWeightScaling::None",
+              "ChangeCost": 50
+            },
+            "DA_FamSkillItem_0016": {
+              "SkillItem": {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016"
+              },
+              "Weight": 1.5,
+              "WeightScaling": "EBCS_FamSkillWeightScaling::None",
+              "ChangeCost": 200
+            }
+          },
+          "DA_GameLevel_05": {
+            "DA_FamSkillItem_0005": {
+              "SkillItem": {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005"
+              },
+              "Weight": 1.0,
+              "WeightScaling": "EBCS_FamSkillWeightScaling::None",
+              "ChangeCost": 50
+            },
+            "DA_FamSkillItem_0016": {
+              "SkillItem": {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016"
+              },
+              "Weight": 1.5,
+              "WeightScaling": "EBCS_FamSkillWeightScaling::None",
+              "ChangeCost": 200
+            }
+          }
+        },
+        "localization": {
+          "table": "DA_LocalizeTextData_FamRule",
+          "entries": 38,
+          "missing_keys": [
+            "SYS_01RUL_10_00",
+            "SYS_01RUL_10_01"
+          ],
+          "all_extracted_text_tables_hits": [],
+          "exe_string_occurrences": {
+            "SYS_01RUL_10_00": {
+              "ascii": 0,
+              "utf16le": 0
+            },
+            "SYS_01RUL_10_01": {
+              "ascii": 0,
+              "utf16le": 0
+            }
+          },
+          "present_reference_texts": {
+            "SYS_01RUL_05_00": "Inferno Seven",
+            "SYS_01RUL_05_01": "House Special drinks are twice as likely to show up.",
+            "SYS_01RUL_16_00": "Blind Shuffle",
+            "SYS_01RUL_16_01": "Your usable Drunken Deception cards are turned face down and shuffled."
+          }
+        },
+        "asset_0005": {
+          "bIsEnabled": false,
+          "RequiredUnlockedSpecialDrinkCount": 1,
+          "loc_keys": [
+            "SYS_01RUL_05_00",
+            "SYS_01RUL_05_01"
+          ],
+          "loc_present": true,
+          "effect_object_export_1": "BCS_SkillEffect_ActivateDirectorAbility_Fam -> GA_FamSkillEffect_InfernoSeven",
+          "in_main_rule_list": true,
+          "in_level_pools": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05"
+          ],
+          "pool_weight": 1.0,
+          "pool_change_cost": 50
+        },
+        "asset_0016": {
+          "bIsEnabled": false,
+          "CutInCategory": "EBCS_FamTrickCategory::Card",
+          "loc_keys": [
+            "SYS_01RUL_16_00",
+            "SYS_01RUL_16_01"
+          ],
+          "loc_present": true,
+          "effect_object_export_1": "BCS_SkillEffect_ActivateDirectorAbility_Fam -> native BCS_FamSkillAbility_BlindShuffleTricks",
+          "in_main_rule_list": true,
+          "in_level_pools": [
+            "04",
+            "05"
+          ],
+          "pool_weight": 1.5,
+          "pool_change_cost": 200
+        },
+        "asset_0010": {
+          "bIsEnabled": false,
+          "SkillItemID": 10,
+          "properties": {
+            "bIsEnabled": false,
+            "SkillItemID": 10,
+            "ItemName": {
+              "table": "DA_LocalizeTextData_FamRule",
+              "key": "SYS_01RUL_10_00"
+            },
+            "Icon": {
+              "asset": "/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10"
+            },
+            "SkillDataMap": [
+              {
+                "Key": "EBCS_SkillType::ActiveSkill",
+                "Value": {
+                  "Icons": [
+                    {
+                      "asset": "/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10"
+                    },
+                    {
+                      "asset": "/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10"
+                    },
+                    {
+                      "asset": "/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10"
+                    }
+                  ],
+                  "SkillName": {
+                    "table": "DA_LocalizeTextData_FamRule",
+                    "key": "SYS_01RUL_10_00"
+                  },
+                  "SkillType": "EBCS_SkillType::ActiveSkill",
+                  "bForceMoveToSelectGlass": false,
+                  "RankDataMap": [
+                    {
+                      "Key": "0",
+                      "Value": {
+                        "SkillEffects": [],
+                        "SkillDescriptionMain": {
+                          "table": "DA_LocalizeTextData_FamRule",
+                          "key": "SYS_01RUL_10_01"
+                        }
+                      }
+                    }
+                  ],
+                  "SkillVideo": null,
+                  "SkillScript": null,
+                  "ReactionScript": null,
+                  "AfterCheerScript": null
+                }
+              }
+            ]
+          },
+          "objects_key_present": false,
+          "ability_effects": [],
+          "in_main_rule_list": false,
+          "in_level_pools": []
+        },
+        "suggest_switch": {
+          "script": "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_Suggest",
+          "package_id": "1236ccfeedffbc43",
+          "switch_object": "93",
+          "case_count": 19,
+          "FamSkillID_cases": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "case_10_present": false,
+          "default_case": {
+            "object": "58",
+            "name": "CBS_Command_Case_18",
+            "properties": {}
+          },
+          "note": "Switch is inside If object 73 (PartnerFamSkillID >= 1); the 19 conditional cases are FamSkillID 1..9,11..19 and case 18 is the unconditional default."
+        },
+        "deck": {
+          "asset": "DA_FamSkillItem_Deck",
+          "slots": 20,
+          "all_empty": true
+        },
+        "packages": {
+          "DA_FamSkillItem_0010": {
+            "package_id": "a81e0c82777b1aa6",
+            "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0010"
+          },
+          "DA_FamSkillItem_0005": {
+            "package_id": "eb54b982fa6006ba",
+            "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005"
+          },
+          "DA_FamSkillItem_0016": {
+            "package_id": "4162236d844821ba",
+            "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016"
+          },
+          "RuleIcon_10": {
+            "package_id": "075548bbb274c3e0",
+            "package_path": "/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10"
+          },
+          "RuleIcon_05": {
+            "package_id": "569aa45441e6ff9a",
+            "package_path": "/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_05"
+          }
+        },
+        "ruleicon_10": {
+          "texture_inventory": {
+            "asset_path": "/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10",
+            "export_class": "UTexture2D",
+            "status": "extracted",
+            "width": 704,
+            "height": 436,
+            "container_format": "PF_DXT5",
+            "decoded_pixel_format": "PF_R8G8B8A8",
+            "converted_filename": "Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10.png",
+            "converted_bytes": 61405,
+            "sha256": "0efa39e6cac4654cce1c6602a33cc2d95a777cdaa0ddb216420601a35be0f0ef"
+          },
+          "bundle_entry_index": 1311,
+          "bundle_entry": {
+            "path": "textures/art/prop/skill/texture/rule/ruleicon_10",
+            "type": "texture",
+            "format": "bc3",
+            "storage": "pack",
+            "pack": "textures",
+            "offset": 938023424,
+            "size": 306944,
+            "raw_size": 306944,
+            "codec": "none",
+            "align": 256,
+            "residency": "ondemand",
+            "priority": 128,
+            "gpu_direct": true,
+            "sha256": "0edf23f1a2cf881e78b104adf71f6867a50bf1979d7977209e8a2837df46d09e",
+            "meta": {
+              "height": 436,
+              "mip_count": 1,
+              "pixel_format": "bc3",
+              "srgb": true,
+              "width": 704
+            }
+          }
+        },
+        "ruleicon_05": {
+          "package_id": "569aa45441e6ff9a",
+          "width": 704,
+          "height": 436,
+          "container_format": "PF_DXT5",
+          "status": "extracted"
+        },
+        "references": {
+          "external_references": 0,
+          "inventory_rows": 1
+        }
+      },
+      "required_port_handling": [
+        "Treat DA_FamSkillItem_0010 as disabled/blocked: exclude it from enabled Fam skill lists, selection, level pools and UI (current bar_rules blocks it; keep that behavior). Never synthesize effects, ranks, videos, scripts or SYS_01RUL_10_00/01 text.",
+        "Do not add a FamSkillID=10 case to CS_Battle_FamRule_Suggest; preserve case order 1..9,11..19 and unconditional default case 18 (export 58).",
+        "Keep 0005 and 0016 data intact (real effects/abilities, localization, main list entries, level pool weights 1.0/50 and 1.5/200). Their bIsEnabled=false must be handled according to the native PlayerProgressSubsystem filter finding: they are excluded from the subsystem enabled-item container but remain present in raw pools; whether runtime selection consults filtered list vs raw pools is still an open probe (see bIsEnabled_native_filter).",
+        "Correct the stale rules.h comment that places 0005 only in levels 01-04 and calls bIsEnabled meaning wholly unresolved; cite the native filter and the remaining SelectRandomFamSkillItem probe instead."
+      ],
+      "next_probe": "Trace BCS_PlayerProgressSubsystem::SelectRandomFamSkillItem (0x144d279a0 -> 0x144df6c00) and the Fam rule pool caller to decide whether disabled 0005/0016 can ever be selected at runtime; until then keep both excluded from selection (conservative) or gate behind the explicit filter probe."
+    },
+    "legacy_disabled_skill_placeholders": {
+      "classification": "disabled_placeholder_replaced",
+      "confidence": "confirmed",
+      "summary": "DA_SkillItem_0006/0007/0008 are disabled legacy 'KARI' skill placeholders (Japanese literal names, empty RankDataMap, old GUI_Item_KEY_*_KARI icons, SkillItemIDs 6/7/8 colliding with enabled V2 skills). They carry bIsEnabled=false, have no gameplay/EventScript references, and were replaced by three BCS_KeyItemDataAsset assets (Gold/Silver/GoddessFragment). Current selectable skills are 18 V2 assets; main rule CheckSkillItem is DA_SkillItemV2_0001.",
+      "evidence": {
+        "skill_assets_total": 21,
+        "v2_assets": 18,
+        "v2_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          101,
+          102,
+          103,
+          104,
+          201,
+          202,
+          203,
+          204
+        ],
+        "v2_bIsEnabled_absent": true,
+        "legacy_assets": {
+          "DA_SkillItem_0006": {
+            "bIsEnabled": false,
+            "bIsSpecial": true,
+            "SkillItemID": 6,
+            "ItemName_literal": "銀の鍵",
+            "SkillName_literal": "魔法の扉を開く",
+            "Icon": "GUI_Item_KEY_SILVER_KARI",
+            "RankDataMap": [],
+            "SkillDataMap_keys": [
+              "EBCS_SkillType::ActiveSkill",
+              "EBCS_SkillType::Immediately"
+            ],
+            "objects_present": false,
+            "package_id": "57c601368ae69803"
+          },
+          "DA_SkillItem_0007": {
+            "bIsEnabled": false,
+            "bIsSpecial": true,
+            "SkillItemID": 7,
+            "ItemName_literal": "金の鍵",
+            "SkillName_literal": "幸運の扉を開く",
+            "Icon": "GUI_Item_KEY_GOLD_KARI",
+            "RankDataMap": [],
+            "SkillDataMap_keys": [
+              "EBCS_SkillType::ActiveSkill",
+              "EBCS_SkillType::Immediately"
+            ],
+            "objects_present": false,
+            "package_id": "de990be5a87818f5"
+          },
+          "DA_SkillItem_0008": {
+            "bIsEnabled": false,
+            "bIsSpecial": true,
+            "SkillItemID": 8,
+            "ItemName_literal": "ファムの鍵",
+            "SkillName_literal": "何かの扉を開く",
+            "Icon": "GUI_Item_KEY_FAMROOM_KARI",
+            "RankDataMap": [],
+            "SkillDataMap_keys": [
+              "EBCS_SkillType::ActiveSkill",
+              "EBCS_SkillType::Immediately"
+            ],
+            "objects_present": false,
+            "package_id": "785b7e08d609fcec"
+          }
+        },
+        "id_collisions": {
+          "DA_SkillItem_0006": {
+            "legacy_id": 6,
+            "v2_holder": "DA_SkillItemV2_0006"
+          },
+          "DA_SkillItem_0007": {
+            "legacy_id": 7,
+            "v2_holder": "DA_SkillItemV2_0007"
+          },
+          "DA_SkillItem_0008": {
+            "legacy_id": 8,
+            "v2_holder": "DA_SkillItemV2_0008"
+          }
+        },
+        "packages": {
+          "DA_SkillItem_0006": {
+            "package_id": "57c601368ae69803",
+            "icon": "GUI_Item_KEY_SILVER_KARI",
+            "icon_package_id": "859c96597e5ec947"
+          },
+          "DA_SkillItem_0007": {
+            "package_id": "de990be5a87818f5",
+            "icon": "GUI_Item_KEY_GOLD_KARI",
+            "icon_package_id": "293019647d590840"
+          },
+          "DA_SkillItem_0008": {
+            "package_id": "785b7e08d609fcec",
+            "icon": "GUI_Item_KEY_FAMROOM_KARI",
+            "icon_package_id": "b3057b8a802110f3"
+          }
+        },
+        "legacy_icon_textures": {
+          "GUI_Item_KEY_FAMROOM_KARI": {
+            "width": 300,
+            "height": 300,
+            "container_format": "PF_DXT5",
+            "decoded_pixel_format": "PF_R8G8B8A8",
+            "converted_filename": "Bacchus/Art/Prop/Skill/Texture/GUI_Item_KEY_FAMROOM_KARI.png",
+            "converted_bytes": 20860,
+            "sha256": "1790aa7ae83eb949712b4f8899a53c3b914818403ae9b518bdfadc5239742c16"
+          },
+          "GUI_Item_KEY_GOLD_KARI": {
+            "width": 300,
+            "height": 300,
+            "container_format": "PF_DXT5",
+            "decoded_pixel_format": "PF_R8G8B8A8",
+            "converted_filename": "Bacchus/Art/Prop/Skill/Texture/GUI_Item_KEY_GOLD_KARI.png",
+            "converted_bytes": 31568,
+            "sha256": "ed3b350b7510a2f30f0e0175e17216633b43cc547cf686b670d08e360e72c15c"
+          },
+          "GUI_Item_KEY_SILVER_KARI": {
+            "width": 300,
+            "height": 300,
+            "container_format": "PF_DXT5",
+            "decoded_pixel_format": "PF_R8G8B8A8",
+            "converted_filename": "Bacchus/Art/Prop/Skill/Texture/GUI_Item_KEY_SILVER_KARI.png",
+            "converted_bytes": 22290,
+            "sha256": "2703bf7fcd96106c6a36fb057720a923c0fb6e98e5d0f114d9ae68c82851fa2b"
+          }
+        },
+        "current_key_items": {
+          "DA_KeyItem_Gold": {
+            "KeyItemID": "KEY_GOLD",
+            "loc": [
+              "SYS_00KEY_02_00",
+              "SYS_00KEY_02_01"
+            ],
+            "Icon": "Skillcard_GoldKey_KARI",
+            "spot": "KeyItemSpot01",
+            "package_id": "551972f607652045"
+          },
+          "DA_KeyItem_Silver": {
+            "KeyItemID": "KEY_SILVER",
+            "loc": [
+              "SYS_00KEY_01_00",
+              "SYS_00KEY_01_01"
+            ],
+            "Icon": "Skillcard_SilverKey_KARI",
+            "spot": "KeyItemSpot00",
+            "package_id": "e65960620a0e0c35"
+          },
+          "DA_KeyItem_GoddessFragment": {
+            "KeyItemID": "KEY_GODDESS_FRAGMENT",
+            "loc": [
+              "SYS_00KEY_03_00",
+              "SYS_00KEY_03_01"
+            ],
+            "spot": "SpecialPoint00",
+            "UnlockDrinksOnFirstGrant": [
+              "DA_Drink_0120"
+            ],
+            "GrantOnFamDefeatedBy": "DA_SkillItemV2_0009",
+            "package_id": "3996abcfa95057c3"
+          },
+          "key_card_textures": {
+            "Skillcard_GoldKey_KARI": {
+              "status": "extracted",
+              "width": 636,
+              "height": 832,
+              "container_format": "PF_DXT5",
+              "decoded_pixel_format": "PF_R8G8B8A8",
+              "converted_filename": "Bacchus/Art/Prop/Skill/Texture/Card/Skillcard_GoldKey_KARI.png",
+              "converted_bytes": 88700,
+              "sha256": "b3fb7a667a6df710a861fa8bd2d776422b048ce6385a62f349fad309ef90fbd9"
+            },
+            "Skillcard_SilverKey_KARI": {
+              "status": "extracted",
+              "width": 636,
+              "height": 832,
+              "container_format": "PF_DXT5",
+              "decoded_pixel_format": "PF_R8G8B8A8",
+              "converted_filename": "Bacchus/Art/Prop/Skill/Texture/Card/Skillcard_SilverKey_KARI.png",
+              "converted_bytes": 84629,
+              "sha256": "e333d6b6d52058e301bb7827c2ca915b0b9af77cc1905c6a19411f530d481501"
+            }
+          }
+        },
+        "main_rule_CheckSkillItem": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+        "references": {
+          "DA_SkillItem_0006": {
+            "inventory_rows": 1,
+            "references_report": 0,
+            "main_rule": 0,
+            "skill_items_json": 2
+          },
+          "DA_SkillItem_0007": {
+            "inventory_rows": 1,
+            "references_report": 0,
+            "main_rule": 0,
+            "skill_items_json": 2
+          },
+          "DA_SkillItem_0008": {
+            "inventory_rows": 1,
+            "references_report": 0,
+            "main_rule": 0,
+            "skill_items_json": 2
+          }
+        }
+      },
+      "required_port_handling": [
+        "Never load DA_SkillItem_0006/0007/0008 into selectable skill cards or enabled skill lists; keep them parsed only as legacy/disabled data for audit. Resolve key-item gameplay through the three BCS_KeyItemDataAsset assets (KEY_GOLD, KEY_SILVER, KEY_GODDESS_FRAGMENT) and their localize keys, not the legacy skill placeholders.",
+        "Resolve skill identity collisions by (kind/class, asset name, SkillItemID): legacy DA_SkillItem_0006/0007/0008 share IDs 6/7/8 with enabled DA_SkillItemV2_0006/0007/0008. Current find_enabled_skill_by_id / skill_card_is_selectable behavior (legacy excluded) matches the native bIsEnabled filter finding.",
+        "Do not model the KARI skill placeholders as real abilities or UI cards; their 300x300 GUI_Item_KEY_*_KARI textures remain valid extracted assets if needed for archival/debug, while real key items use the 636x832 Skillcard_GoldKey_KARI / Skillcard_SilverKey_KARI cards.",
+        "Treat legacy bIsEnabled=false exclusion as native-confirmed for the PlayerProgressSubsystem enabled list; any code path that bypasses that list remains subject to the open SelectRandomFamSkillItem probe."
+      ],
+      "next_probe": "Same open probe as rule 0010 (SelectRandomFamSkillItem 0x144d279a0 -> 0x144df6c00) for bypass paths; content replacement itself is confirmed and needs no further recovery."
+    },
+    "bIsEnabled_native_filter": {
+      "classification": "native_consumer_resolved_scope_partial",
+      "confidence": "confirmed_for_subsystem_enabled_container / unresolved_for_selection_path",
+      "summary": "The native bIsEnabled consumer is identified: BCS_PlayerProgressSubsystem (a UGameInstanceSubsystem) has a vtable method at 0x144e0c060 that calls 0x144e06b10. That function enumerates AssetRegistry entries, resolves BCS_SkillItemDataAsset::StaticClass (0x144cff420; base class of BCS_FamSkillItemDataAsset), looks up the property FName 'bIsEnabled' (ASCII at 0x147392bc0, length 10, lea xrefs 0x144e06c1b and 0x144e06fac) and adds filtered assets to a subsystem container. Therefore bIsEnabled=false assets (Fam 0005/0010/0016 and legacy skill 0006/0007/0008) are excluded from this enabled-item container. Whether every gameplay selection path (notably SelectRandomFamSkillItem 0x144d279a0 -> 0x144df6c00) goes through that filtered container is not yet traced and remains open.",
+      "evidence": {
+        "native_chain": {
+          "class": "BCS_PlayerProgressSubsystem",
+          "registration_func_va": "0x144cfba40",
+          "class_name_va": "0x147919bd0",
+          "ctor_thunk_va": "0x144d0f5c0",
+          "ctor_va": "0x144d11460",
+          "vtable_va": "0x14790b3c0",
+          "vtable_slot_va": "0x14790b668",
+          "vtable_slot_index": 85,
+          "vtable_method_va": "0x144e0c060",
+          "filter_function_va": "0x144e06b10",
+          "filter_function_span_bytes": 2018,
+          "filter_called_from": [
+            "0x144e0c141"
+          ],
+          "text_call_sites": [
+            "0x144e0c141"
+          ],
+          "property_name_va": "0x147392bc0",
+          "property_name": "bIsEnabled",
+          "property_name_length": 10,
+          "property_name_lea_xrefs": [
+            "0x144e06c1b",
+            "0x144e06fac"
+          ],
+          "property_lookup_call": "0x141303e40",
+          "base_class_staticclass_call": "0x144cff420 (BCS_SkillItemDataAsset::StaticClass)",
+          "base_class_staticclass_call_sites": [
+            "0x144e06f33",
+            "0x144e07194"
+          ],
+          "asset_add_call": "0x144e03ff0",
+          "asset_add_call_sites": [
+            "0x144e06ecb",
+            "0x144e0726a"
+          ],
+          "editor_guard_call": "0x144480680",
+          "editor_guard_call_sites": [
+            "0x144e06c08",
+            "0x144e06f99"
+          ],
+          "interpretation": "BCS_PlayerProgressSubsystem vtable method enumerates AssetRegistry entries of BCS_SkillItemDataAsset (base class of BCS_FamSkillItemDataAsset), looks up the bIsEnabled property FName and adds filtered assets to a subsystem container; disabled assets (Fam 0005/0010/0016, legacy skill 0006/0007/0008) are excluded from that enabled-item container."
+        },
+        "native_function_summary": {
+          "registration": "0x144cfba40 (BCS_PlayerProgressSubsystem, /Script/Bacchus, class_slot 0x148afe418)",
+          "ctor_thunk": "0x144d0f5c0 -> jmp 0x144d11460",
+          "ctor_vtable_lea": "0x144d1147e -> 0x14790b3c0",
+          "vtable_slot": "0x14790b668 (= vtable + 85*8) -> 0x144e0c060",
+          "filter_call": "0x144e0c141 -> 0x144e06b10 (only .text call site)",
+          "property": "ASCII 'bIsEnabled' @ 0x147392bc0 (UTF-16 also @ 0x147396be0); FName lookup 0x141303e40 with length 10 (mov edx,0xa at 0x144e06c22)",
+          "base_class_filter": "0x144cff420 BCS_SkillItemDataAsset::StaticClass called at 0x144e06f33 and 0x144e07194",
+          "asset_add_helper": "0x144e03ff0 called at 0x144e06ecb and 0x144e0726a",
+          "editor_guard": "0x144480680 (xor al,al; ret) called at 0x144e06c08 and 0x144e06f99; these guarded paths are never taken in shipping and likely represent editor-only handling (hypothesis)"
+        },
+        "affected_assets": {
+          "fam_skills_bIsEnabled_false": [
+            "DA_FamSkillItem_0005",
+            "DA_FamSkillItem_0010",
+            "DA_FamSkillItem_0016"
+          ],
+          "legacy_skill_bIsEnabled_false": [
+            "DA_SkillItem_0006",
+            "DA_SkillItem_0007",
+            "DA_SkillItem_0008"
+          ],
+          "fam_0005_0016_still_in_cooked_pools": {
+            "DA_FamSkillItem_0005": [
+              "DA_GameLevel_01",
+              "DA_GameLevel_02",
+              "DA_GameLevel_03",
+              "DA_GameLevel_04",
+              "DA_GameLevel_05"
+            ],
+            "DA_FamSkillItem_0016": [
+              "DA_GameLevel_04",
+              "DA_GameLevel_05"
+            ]
+          },
+          "fam_0010_excluded_everywhere": true
+        },
+        "peer_cross_checks": [
+          {
+            "agent": "agent-1 (p06)",
+            "finding": "Confirmed BCS_ChobiCondition_DemoBuild Evaluate 0x144d90f80 -> 0x144480680 xor al,al; ret (always false) and T_SRS_G_NoGradient is a real Texture2D (not missing), in #p06/#p59."
+          },
+          {
+            "agent": "agent-23 (p08)",
+            "finding": "Independently confirmed CS_Battle_FamRule_Suggest has no FamSkillID 10 case, in #p08/#p59."
+          }
+        ]
+      },
+      "unresolved": {
+        "question": "Does Fam skill selection / level pool rolling consult the BCS_PlayerProgressSubsystem enabled-item container (offset fields 0x698/0x6b0 read in helper 0x144df6c00) or the raw DA_GameLevel FamSkillItems pool?",
+        "why_it_matters": "0005 (Inferno Seven) and 0016 (Blind Shuffle) are bIsEnabled=false yet serialized in the main FamSkill list and GameLevel pools with real weights/costs; current bar_rules excludes them via fam_rule_eligible (!rule.enabled). If selection bypasses the filtered container, those two may be selectable in the original game.",
+        "next_probe": "Disassemble/trace BCS_PlayerProgressSubsystem::SelectRandomFamSkillItem 0x144d279a0 -> 0x144df6c00 (reads [rbx+0x6b0]/[rbx+0x698]) and its callers; identify whether it reads the filtered array or raw pool; confirm with an original-build runtime trace when a pool contains 0005/0016."
+      },
+      "required_port_handling": [
+        "Exclude bIsEnabled=false assets from the native-equivalent enabled item container and from selectable skill cards/UI; the current find_enabled_skill_by_id / skill_card_is_selectable / fam_rule_eligible(!enabled) behavior is consistent with the subsystem filter.",
+        "Keep 0005/0016 in the cooked main list and level pools as data (do not delete or rewrite weights/costs); separate raw pool parsing from enabled-list filtering.",
+        "Keep 0010 blocked/content-less and legacy 0006-0008 archived as disabled; never synthesize localization or effects.",
+        "Do not claim bIsEnabled has no gameplay effect (stale comment in rules.h); until SelectRandomFamSkillItem is traced, keep disabled Fam rules excluded from selection (conservative) and track the probe as an explicit blocker."
+      ],
+      "owners": [
+        "p10",
+        "p43",
+        "p38"
+      ]
+    }
+  },
+  "fam_runtime_manifest_gaps": {
+    "classification": "mixed_resolved_and_explicit_blockers",
+    "confidence": "per_entry",
+    "headline": {
+      "selected_packages_union": 786,
+      "main_assets": 537,
+      "all_event_scripts": 189,
+      "trick_assets": 29,
+      "audio_assets": 52,
+      "animation_das": 72,
+      "media_backed_das": 62,
+      "flipbook_backed_das": 10,
+      "movies": 54,
+      "flipbooks": 30,
+      "sprites": 158,
+      "textures": 186,
+      "mouth_clips": 11,
+      "chooser_tables": 2,
+      "event_scripts_with_script": 126,
+      "relevant_scripts": 45,
+      "script_command_exports": 6054,
+      "trick_skill_items": 19,
+      "trick_cutin_entries": 9,
+      "audio_waves": 52
+    },
+    "gap_count": 20,
+    "classification_counts": {
+      "blocked_missing_runtime_data": 2,
+      "data_decoded_not_evaluated": 1,
+      "data_driven_external_pixels": 1,
+      "dead_reference_confirmed": 1,
+      "documented_reconstruction": 1,
+      "engine_behavior_inferred": 1,
+      "partially_resolved_contract": 1,
+      "payload_not_extracted": 2,
+      "reimplemented_data_driven_self_tested": 1,
+      "request_metadata_only": 1,
+      "resolved_native_default": 2,
+      "resolved_runtime_default_with_override": 1,
+      "runtime_behavior_inferred": 2,
+      "runtime_interface_gap": 1,
+      "runtime_parity_gap": 1,
+      "serialized_defaults_only": 1
+    },
+    "status_counts": {
+      "blocked_cooked_asset_empty": 2,
+      "cue_selection_known_payload_extraction_pending": 1,
+      "data_contract_known_engine_execution_pending": 1,
+      "data_decoded_runtime_evaluation_pending": 1,
+      "defaults_carried_construction_and_transitions_undecoded": 1,
+      "deterministic_reconstruction_documented": 1,
+      "flags_carried_semantics_undecoded": 1,
+      "flow_data_known_bytecode_undecoded": 1,
+      "frame_mapping_data_driven_ps4_render_pending": 1,
+      "host_evaluator_parity_ps4_sequence_execution_pending": 1,
+      "host_evaluator_self_tested_runtime_integration_pending": 1,
+      "inputs_identified_caller_trace_pending": 1,
+      "metadata_confirmed_payload_and_voice_selection_pending": 1,
+      "request_emitted_runtime_layer_pending": 1,
+      "resolved_native_default": 2,
+      "resolved_unreachable_dead_reference": 1,
+      "runtime_default_documented_with_override": 1,
+      "serialized_defaults_confirmed_bytecode_undecoded": 1
+    },
+    "evidence_summary": {
+      "animations_total": 72,
+      "media_backed": 62,
+      "flipbook_backed": 10,
+      "loop_media_use_media_player_setting": 23,
+      "loop_media_enabled": 36,
+      "loop_media_disabled": 3,
+      "flipbooks": 30,
+      "flipbook_frames_by_area": {
+        "character": 328,
+        "event_010": 58,
+        "trick": 42
+      },
+      "movies": 54,
+      "t_fam_rule_cutin": {
+        "name": "T_FAM_RULE_CUTIN",
+        "file_path": "./Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4",
+        "mp4_filename": "T_FAM_RULE_CUTIN.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 24.0,
+        "fps_fraction": "24/1",
+        "frame_count": 42,
+        "duration_seconds": 1.749958,
+        "profile_level": "Main@L4.2",
+        "pixel_format": "yuv420p",
+        "bytes": 653707,
+        "sha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+        "has_audio": false,
+        "audio_streams": 0,
+        "faststart": false,
+        "ps4_action": "remux_faststart",
+        "filename_mismatch": false
+      },
+      "audio_waves": 52,
+      "audio_se": 15,
+      "audio_voice": 37,
+      "curve_assets": 6,
+      "curve_keys": 13,
+      "trick_cutins": 9,
+      "trick_skill_items": 19,
+      "deck_slots": 20,
+      "deck_empty": true
+    },
+    "gaps": [
+      {
+        "index": 0,
+        "manifest_gap": "Blueprint function bodies/bytecode (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are not decompiled; condition defaults and predicates are confirmed from native C++ constructors/evaluators, but gameplay callers and Blueprint graph logic are inferred from serialized defaults, component graphs and SCS nodes.",
+        "classification": "runtime_behavior_inferred",
+        "status": "serialized_defaults_confirmed_bytecode_undecoded",
+        "confidence": "confirmed_serialized_data / inferred_callers",
+        "evidence": "fam_runtime_manifest.json gaps[0]; blueprint_probe.json scans Blueprint classes (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) without bytecode; condition defaults come from native ctors/evaluators (DemoBuild stub, HasKey, FamTrickCutIn/FamTableLevel); callers inferred from serialized defaults, component graphs and SCS nodes.",
+        "required_port_handling": "Do not invent Blueprint predicates. Use recovered native/serialized condition semantics and serialized request data; keep BP-driven call ordering/effect hooks explicit and blocked until bytecode/probe evidence exists.",
+        "next_probe": "Decompile Blueprint bytecode for BP_BT0000, GA_MainGame_*, animation BPs and widgets with a UE 5.8-aware bytecode extractor, or capture original-runtime execution traces and compare command order.",
+        "owners": [
+          "p43",
+          "p09",
+          "p41",
+          "p38"
+        ]
+      },
+      {
+        "index": 1,
+        "manifest_gap": "MediaPlayer/PaperZD/PaperFlipbook C++ runtime behavior lives in engine/plugin code and is inferred from serialized properties and observed references, not executed on a PS4.",
+        "classification": "engine_behavior_inferred",
+        "status": "data_contract_known_engine_execution_pending",
+        "confidence": "inferred",
+        "evidence": "fam_runtime_manifest.json gaps[1]; 54 FileMediaSource movies bound to 54 mp4s (b17.binding.movies), 30 PaperFlipbooks (15 character/328 frames, 6 event_010/58 frames, 9 trick/42 frames @24fps/1.75s), 2 MediaPlayers MP_MainGame_Fam_00/01 with PlayOnOpen=false.",
+        "required_port_handling": "Drive playback from serialized media/flipbook data and explicit request hooks; keep MediaPlayer/PaperZD/PaperFlipbook semantics (loop, seek, frame timing) as an engine-parity contract, not invented behaviour; PS4 playback remains unverified until runtime evidence.",
+        "next_probe": "Verify UE 5.8 MediaPlayer / PaperZD / PaperFlipbook runtime semantics against original runtime traces or matching engine source, then validate PS4 media/flipbook playback.",
+        "owners": [
+          "p43"
+        ]
+      },
+      {
+        "index": 2,
+        "manifest_gap": "Chooser evaluation is implemented from serialized rows/column settings and GameplayTag containment semantics in tools/gameplay/fam_chooser_eval.py; it passes its 143 self-test vectors but is not executed by the Unreal runtime on PS4.",
+        "classification": "reimplemented_data_driven_self_tested",
+        "status": "host_evaluator_self_tested_runtime_integration_pending",
+        "confidence": "inferred_resolved",
+        "evidence": "fam_runtime_manifest.json gaps[2]; tools/gameplay/fam_chooser_eval.py (31,207 B) implements serialized row/column evaluation with GameplayTag containment; b17 resolution b11.chooser_semantics resolved_inferred with 143/143 self-test vectors (V3 124, Demo 19); fallback DA_FamAnim_Idle_A_00; CT_MovieSource_Fam_V3.",
+        "required_port_handling": "Keep the evaluator/table output parity-tested with all 143 vectors; ensure runtime selects animations through the same row-order/tag/range/fallback semantics instead of ad-hoc tables.",
+        "next_probe": "Port or invoke the evaluator inside the PS4 sequence runtime and compare its outputs against the 143 vectors on device/host harness.",
+        "owners": [
+          "p43",
+          "p10"
+        ]
+      },
+      {
+        "index": 3,
+        "manifest_gap": "Raw audio payloads are not included; only SoundWave metadata durations and EventScript PlaySE name references are reported, and Voice clip selection inside the dialogue/voice system is not decoded.",
+        "classification": "payload_not_extracted",
+        "status": "metadata_confirmed_payload_and_voice_selection_pending",
+        "confidence": "confirmed_metadata / unresolved_voice_selection",
+        "evidence": "fam_runtime_manifest.json gaps[3]; fam_animations.json audio summary: 52 SoundWaves @48 kHz (15 stereo SE SC_SE, 37 mono Voice SC_Voice), 13/15 SE names referenced by PlaySE, 0/37 Voice directly referenced, 74 distinct PlaySE names (61 non-Fam); b17.binding.audio resolved.",
+        "required_port_handling": "Extract/import real audio payloads for the 52 SoundWaves and map PlaySE/SoundCue names to real assets; do not synthesize or placeholder audio; keep voice selection flagged unresolved until decoded.",
+        "next_probe": "Extract original SoundWave payloads and decode Voice clip selection (and SoundCue -> SoundWave mapping) from gameplay scripts/BP or original runtime trace.",
+        "owners": [
+          "p43"
+        ]
+      },
+      {
+        "index": 4,
+        "manifest_gap": "Cooked template DA_FamSkillItem_Deck has 20 empty slots; runtime deck composition is not present in the asset and remains unresolved.",
+        "classification": "blocked_missing_runtime_data",
+        "status": "blocked_cooked_asset_empty",
+        "confidence": "confirmed_blocker",
+        "evidence": "fam_runtime_manifest.json gaps[4]; fam_skill_deck.json DA_FamSkillItem_Deck has 20 DeckItems all {SkillItemDataAsset:null, NeedRoundCount:0}; b17.open.4_deck_runtime_composition blocked; no cooked/save fixture fills slots.",
+        "required_port_handling": "Keep the deck empty/blocked; do not invent starting Fam skill decks or round unlock schedules. Expose a loadout/deck contract that consumes real runtime/save data when recovered.",
+        "next_probe": "Locate gameplay deck-building/save-data code or a live save fixture (b17.open.4); trace DA_FamSkillItem_Deck population on original runtime.",
+        "owners": [
+          "p10",
+          "p43"
+        ]
+      },
+      {
+        "index": 5,
+        "manifest_gap": "Runtime inputs to the cut-in conditions (the computed EBCS_FamTrickCutIn value from up to two item categories and the current FamTableLevel) are identified from native evaluator helpers but not traced through every gameplay caller/save-data path.",
+        "classification": "partially_resolved_contract",
+        "status": "inputs_identified_caller_trace_pending",
+        "confidence": "high_for_condition_shape / inferred_for_callers",
+        "evidence": "fam_runtime_manifest.json gaps[5]; computed EBCS_FamTrickCutIn from up to two item categories and current FamTableLevel identified from native evaluator helpers; runtime request hooks FamTrickCutInRequest::cutin_movie_branch / trailing_level_predicate in src/gameplay/fam_runtime.h.",
+        "required_port_handling": "Require the caller to pass computed_trick value and current table level through FamTrickCutInRequest; evaluate cut-in branches via the resolved native helpers/defaults, never hardcoded animation names.",
+        "next_probe": "Trace all gameplay callers and save paths that compute EBCS_FamTrickCutIn / FamTableLevel (gap 5, 8, 9) and add integration fixtures from original traces.",
+        "owners": [
+          "p43",
+          "p38"
+        ]
+      },
+      {
+        "index": 6,
+        "manifest_gap": "The CS_EVENT_060_00 RunScript target is absent from the full cooked Windows package set and is recorded as a dead reference; any editor-only or removed script content cannot be recovered from the shipping build.",
+        "classification": "dead_reference_confirmed",
+        "status": "resolved_unreachable_dead_reference",
+        "confidence": "confirmed",
+        "evidence": "fam_runtime_manifest.json gaps[6]; CS_EVENT_060_00 absent from 4,201 IoStore packages / 4,633 pak rows / 126 decoded scripts; sole dangling RunScript export 44 in CS_Serach_ConfirmFinishSearch case 0 (export 20) gated by BCS_ChobiCondition_DemoBuild (native Evaluate = 0x144d90f80 -> 0x144480680 xor al,al; ret = always false) + HasKey KEY_GOLD; EVENT_060 contains only CS_EVENT_060_01 called by CS_EVENT_070_00; b17.open.1 resolved.",
+        "required_port_handling": "Do not recover/alias content. Implement DemoBuild Evaluate as unconditional false so the branch is unreachable; retain CS_EVENT_060_01 as the real EVENT_060 script; drop missing_asset error handling for the unreachable DemoBuild branch.",
+        "next_probe": "None for recovery (confirmed absent). Optional runtime observation of the condition evaluating false in original build.",
+        "owners": [
+          "p08",
+          "p09"
+        ]
+      },
+      {
+        "index": 7,
+        "manifest_gap": "Blueprint function bodies/bytecode are not decompiled; animation playback and cut-in flow are inferred from serialized properties and the CS_Battle_FamRule_CutIn command tree, not executed from cooked Blueprints.",
+        "classification": "runtime_behavior_inferred",
+        "status": "flow_data_known_bytecode_undecoded",
+        "confidence": "inferred",
+        "evidence": "fam_runtime_manifest.json gaps[7]; animation playback/cut-in flow inferred from serialized props and CS_Battle_FamRule_CutIn tree; trick manifest has 9 cut-ins, 19 skill items, flow_script CS_Battle_FamRule_CutIn, entry wait 0.33s, combo threshold 4, sounds and fullscreen movie.",
+        "required_port_handling": "Keep the deterministic sequence reconstructed from the serialized CS_Battle_FamRule_CutIn tree and documented hooks; do not claim BP call-order parity until bytecode/trace confirms it.",
+        "next_probe": "Decompile BP bytecode/trace call order for animation playback and cut-in flow; compare against the recovered sequence.",
+        "owners": [
+          "p43",
+          "p09"
+        ]
+      },
+      {
+        "index": 8,
+        "manifest_gap": "BCS_ChobiCondition_FamTrickCutIn on the CS_Battle_FamRule_CutIn entry If serializes no properties; b17 native ctor/evaluator analysis confirmed defaults Op=Equal, Value=None -> predicate computed_trick == None, so ThenCommands (fullscreen movie) is the no-trick branch and ElseCommands (in-scene DA_FamTrickCutIn flipbook) is the non-None-trick branch. The runtime still requires FamTrickCutInRequest::cutin_movie_branch (true = movie/no-trick branch, false = in-scene cut-in branch) because gameplay callers computing the trick enum are not decompiled.",
+        "classification": "resolved_native_default",
+        "status": "resolved_native_default",
+        "confidence": "confirmed_native",
+        "evidence": "fam_runtime_manifest.json gaps[8]; b17.open.2_cutin_condition_defaults resolved: ctor 0x144d91800 writes word [rbx+0x38]=0 (Op=Equal, Value=None; base negate false at 0x14447e970), so serialized empty props evaluate computed_trick == None; Then = fullscreen movie (no-trick), Else = in-scene DA_FamTrickCutIn flipbook.",
+        "required_port_handling": "Use FamTrickCutInRequest::cutin_movie_branch with the native default (computed_trick == None -> fullscreen movie branch); override only from explicit caller input.",
+        "next_probe": "No native probe needed; optional caller trace for computed_trick values belongs to gap 5.",
+        "owners": [
+          "p43"
+        ]
+      },
+      {
+        "index": 9,
+        "manifest_gap": "The trailing CS_Battle_FamRule_CutIn root If stores BCS_ChobiCondition_FamTableLevel Value=4 with no Op; b17 native ctor analysis confirmed the default Op=Equal, so the predicate is current table level == 4. The runtime default matches and remains replaceable through FamTrickCutInRequest::trailing_level_predicate.",
+        "classification": "resolved_native_default",
+        "status": "resolved_native_default",
+        "confidence": "confirmed_native",
+        "evidence": "fam_runtime_manifest.json gaps[9]; b17.open.2 resolved: FamTableLevel ctor 0x144d916e0 defaults Op=Equal, Value=1; trailing cooked condition stores Value=4 with no Op -> current table level == 4; combo If uses Op=GreaterOrEqual Value=4; comparator tables 0x14448d34c / 0x144d6167c map ops 0..5 to sete/setne/setl/setle/setg/setge.",
+        "required_port_handling": "Evaluate trailing condition as current FamTableLevel == 4 via FamTrickCutInRequest::trailing_level_predicate; do not invent an Op serialized value.",
+        "next_probe": "No native probe needed; caller trace for current table level belongs to gap 5.",
+        "owners": [
+          "p43"
+        ]
+      },
+      {
+        "index": 10,
+        "manifest_gap": "23 of 62 media-backed animation DAs use Loop=UseMediaPlayerSetting and MP_MainGame_Fam_00/01 serialize no Loop property; the runtime default for those assets is loop=false with loop_source=media_player_setting_unresolved, overridable per play.",
+        "classification": "resolved_runtime_default_with_override",
+        "status": "runtime_default_documented_with_override",
+        "confidence": "high (loop flag unresolved natively)",
+        "evidence": "fam_runtime_manifest.json gaps[10]; animation loop counters: 36 media loop Enabled (media_da_enabled), 23 media loop_raw UseMediaPlayerSetting (media_player_setting_unresolved), 3 media Disabled (media_da_disabled), 6 flipbook B looping false, 4 flipbook B looping true; MP_MainGame_Fam_00/01 serialize PlayOnOpen=false and no Loop property.",
+        "required_port_handling": "Default the 23 UseMediaPlayerSetting animations to loop=false with loop_source=media_player_setting_unresolved; allow per-play override and never silently default loop=true; keep loop_source visible in diagnostics.",
+        "next_probe": "Resolve the actual MediaPlayer default Loop value on the original runtime (media trace/property inspection) and update the default if observed.",
+        "owners": [
+          "p43"
+        ]
+      },
+      {
+        "index": 11,
+        "manifest_gap": "Curve keyframes are decoded in fam_animations.json playback.curve_vectors (6 curve assets, 13 FRichCurveKey records) but are not yet evaluated by the runtime; BP_FamAnim_Timeline_C and DisplayTransform values are carried as data modifiers only.",
+        "classification": "data_decoded_not_evaluated",
+        "status": "data_decoded_runtime_evaluation_pending",
+        "confidence": "confirmed_data / unresolved_evaluation",
+        "evidence": "fam_runtime_manifest.json gaps[11]; playback.curve_vectors holds 6 curve assets (3 CurveVector + 3 CurveFloat) and 13 FRichCurveKey records decoded from curves.json (4081 B sha256 cd4ecc39...); b17.open.3_curve_key_data resolved; BP_FamAnim_Timeline_C / DisplayTransform modifiers carried as data only.",
+        "required_port_handling": "Carry decoded curve keys/modifiers as data; do not invent interpolation or timeline evaluation until BP timeline callers are decoded; expose curve accessors for the runtime.",
+        "next_probe": "Decompile BP timeline callers (BP_FamAnim_Timeline_C etc.) or trace curve evaluation to determine interpolation, time scale and binding to transforms.",
+        "owners": [
+          "p43"
+        ]
+      },
+      {
+        "index": 12,
+        "manifest_gap": "PaperFlipbook sprite/texture pixel payloads are not embedded here; flipbook frame timing/run mapping is data-driven and pixels are resolved by texture name through FamFlipbookTimeline::texture_at() (decoded game textures are assembled later).",
+        "classification": "data_driven_external_pixels",
+        "status": "frame_mapping_data_driven_ps4_render_pending",
+        "confidence": "confirmed_data / ps4_render_pending",
+        "evidence": "fam_runtime_manifest.json gaps[12]; 30 PaperFlipbooks (15 character/328 frames, 6 event_010/58 frames, 9 trick/42 frames at 24 fps = 1.75 s); 10 flipbook-backed DAs reference 20 unique FRONT/BACK sprites all resolving; DA_FamAnim_Idle_C_02 flipbook 6+6 frames 0.4 s loop/keep_loaded; b17.binding.flipbooks resolved.",
+        "required_port_handling": "Resolve frame textures by name through texture_inventory/bundle (real extracted sprites) and FamFlipbookTimeline::texture_at(); keep frame timing/run mapping data-driven; do not embed placeholder pixels.",
+        "next_probe": "Validate PS4 texture upload and flipbook rendering using real sprite textures; verify frame timing against original runtime.",
+        "owners": [
+          "p43",
+          "p06"
+        ]
+      },
+      {
+        "index": 13,
+        "manifest_gap": "Fullscreen cut-in movie T_FAM_RULE_CUTIN is emitted as a FullscreenMovie request (chroma_key=true, wait=false); the sequence runtime does not own a separate fullscreen movie layer, though the movie is playable through d11 via FamCharacterRuntime::open_media_player().",
+        "classification": "runtime_interface_gap",
+        "status": "request_emitted_runtime_layer_pending",
+        "confidence": "confirmed_data / pending_runtime_layer",
+        "evidence": "fam_runtime_manifest.json gaps[13]; T_FAM_RULE_CUTIN: 1920x1080, 24 fps, 42 frames, 1.749958 s, 653,707 B, sha256 0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604, Main@L4.2 yuv420p, no audio, faststart false; emitted as FullscreenMovie request (chroma_key=true, wait=false); sequence runtime has no separate fullscreen movie layer but it is playable via d11 FamCharacterRuntime::open_media_player(); b17.binding.movies resolved.",
+        "required_port_handling": "Keep emitting the fullscreen cut-in request with chroma_key=true, wait=false; route PS4 playback through the existing d11 media-player path or add an explicit fullscreen layer; remux faststart for PS4 if required.",
+        "next_probe": "Implement/verify the fullscreen movie layer in the sequence runtime and PS4 playback path for T_FAM_RULE_CUTIN (42 frames, 1.75 s).",
+        "owners": [
+          "p43",
+          "p41"
+        ]
+      },
+      {
+        "index": 14,
+        "manifest_gap": "Audio payloads are not extracted; trick cut-in sound selection emits SoundCue names only (FemmeTrick_Bottle/Rule/Card/Combo1/Combo2).",
+        "classification": "payload_not_extracted",
+        "status": "cue_selection_known_payload_extraction_pending",
+        "confidence": "confirmed_names / payload_pending",
+        "evidence": "fam_runtime_manifest.json gaps[14]; trick manifest single_sounds and combo sounds emit SoundCue names FemmeTrick_Bottle/Rule/Card/Combo1/Combo2 (combo threshold 4, GreaterOrEqual; then Combo1 else Combo2); audio summary 52 SoundWaves @48 kHz, 13/15 SE names referenced.",
+        "required_port_handling": "Map emitted SoundCue names to real extracted SE/SoundWave payloads on PS4; do not synthesize or stub audio; keep name->asset mapping data-driven and fail loudly if a cue has no real payload.",
+        "next_probe": "Extract SoundCue/SoundWave payloads and verify the cue mapping for FemmeTrick_* and all 52 Fam audio waves.",
+        "owners": [
+          "p43"
+        ]
+      },
+      {
+        "index": 15,
+        "manifest_gap": "Chooser row evaluation is implemented and self-tested in tools/gameplay/fam_chooser_eval.py (143 vectors), but the PS4 sequence runtime carries ordered phase DA lists from CT_MovieSource_Fam_V3 and does not execute the evaluator itself.",
+        "classification": "runtime_parity_gap",
+        "status": "host_evaluator_parity_ps4_sequence_execution_pending",
+        "confidence": "inferred_resolved",
+        "evidence": "fam_runtime_manifest.json gaps[15]; fam_chooser_eval.py 143/143 self-test vectors; PS4 sequence runtime carries ordered phase DA lists from CT_MovieSource_Fam_V3 and does not execute the evaluator.",
+        "required_port_handling": "Either execute the parity evaluator inside the PS4 sequence runtime or prove precomputed phase lists equal evaluator output for all 143 vectors + serialized tables; keep fallback DA_FamAnim_Idle_A_00.",
+        "next_probe": "Integrate evaluator execution/parity validation in runtime; record outputs on host/device tests.",
+        "owners": [
+          "p43",
+          "p10"
+        ]
+      },
+      {
+        "index": 16,
+        "manifest_gap": "DA_FamSkillItem_Deck has 20 empty slots in the cooked asset; runtime deck composition is absent.",
+        "classification": "blocked_missing_runtime_data",
+        "status": "blocked_cooked_asset_empty",
+        "confidence": "confirmed_blocker",
+        "evidence": "fam_runtime_manifest.json gaps[16]; duplicate of gaps[4]/b17.open.4: DA_FamSkillItem_Deck DeckItems has 20 slots all SkillItemDataAsset=null, NeedRoundCount=0; runtime deck composition absent.",
+        "required_port_handling": "Do not fabricate deck slots or starting Fam skills; treat as blocked input and consume real runtime/save data when recovered.",
+        "next_probe": "Same as gap 4: obtain deck-building code or live save fixture (b17.open.4).",
+        "owners": [
+          "p10",
+          "p43"
+        ]
+      },
+      {
+        "index": 17,
+        "manifest_gap": "Character rig BP_BT0000 component transforms, mouth-table clip names and DrinkerStatus thresholds (AlcoholMax=15, LevelUpThreshold=5, offset max=2) are carried as serialized defaults; Blueprint construction scripts, lip-sync sampling and DrinkerStatus transitions are not decoded.",
+        "classification": "serialized_defaults_only",
+        "status": "defaults_carried_construction_and_transitions_undecoded",
+        "confidence": "confirmed_defaults / unresolved_behavior",
+        "evidence": "fam_runtime_manifest.json gaps[17]; characters: rig /Game/Bacchus/Gameplay/Character/Fam/BP_BT0000, types A/B/C, root relative loc (0,0,170), scale 0.075, flipbook yaw -90, movie plane loc (0,0,170) rot (0,-90,90) scale (2.816,1.584,5.28), lip-sync DA_FamMouthTable with 11 clip names; DrinkerStatus thresholds AlcoholMax=15, LevelUpThreshold=5, offset max=2 carried as serialized defaults.",
+        "required_port_handling": "Use the serialized transforms, clip names and thresholds as data; do not invent BP construction scripts, lip-sync sampling or DrinkerStatus transition rules beyond observed serialized values; mark those behaviours blocked.",
+        "next_probe": "Decode BP_BT0000 construction scripts, lip-sync sampling (MediaPlayer/voice frames -> mouth clips) and DrinkerStatus transitions via bytecode or original runtime trace.",
+        "owners": [
+          "p43",
+          "p41"
+        ]
+      },
+      {
+        "index": 18,
+        "manifest_gap": "PlayFamAnimNoVoice, PlayFamAnimKeepCamera and PreloadFamAnim command parameter semantics are not decoded; requests carry them as metadata flags (`no_voice`, `keep_camera`, `tag`) without inventing behaviour.",
+        "classification": "request_metadata_only",
+        "status": "flags_carried_semantics_undecoded",
+        "confidence": "confirmed_flags / unresolved_semantics",
+        "evidence": "fam_runtime_manifest.json gaps[18]; request metadata flags no_voice / keep_camera / tag are carried in src/gameplay/fam_runtime.h without inventing behaviour.",
+        "required_port_handling": "Pass no_voice / keep_camera / tag as metadata flags only; do not suppress voice, freeze camera or preload based on guessed semantics until command handlers/BP callers are decoded.",
+        "next_probe": "Locate PlayFamAnimNoVoice / PlayFamAnimKeepCamera / PreloadFamAnim native command handlers and BP call sites, then trace their effects in original runtime.",
+        "owners": [
+          "p43",
+          "p09",
+          "p38"
+        ]
+      },
+      {
+        "index": 19,
+        "manifest_gap": "Blocking in-scene cut-in playback (42 frames at 24 fps = 1.75 s) before the trailing FamTableLevel check and idle loop is a deterministic reconstruction: the command tree does not serialize a wait flag on PlayFamTrickCutIn and Blueprint execution order is not decoded.",
+        "classification": "documented_reconstruction",
+        "status": "deterministic_reconstruction_documented",
+        "confidence": "inferred_reconstruction",
+        "evidence": "fam_runtime_manifest.json gaps[19]; in-scene cut-in DA_FamTrickCutIn flipbook 42 frames @24 fps = 1.75 s played before trailing FamTableLevel check and idle loop; no serialized wait flag on PlayFamTrickCutIn; entry wait 0.33 s; BP order not decoded.",
+        "required_port_handling": "Keep the deterministic 1.75 s blocking in-scene cut-in playback before the trailing FamTableLevel == 4 check and idle loop as a documented reconstruction; isolate the duration as a parameter for later correction.",
+        "next_probe": "Decode PlayFamTrickCutIn call order/any wait semantics via BP bytecode or original runtime trace; adjust duration/order only with evidence.",
+        "owners": [
+          "p43"
+        ]
+      }
+    ]
+  },
+  "b17_resolutions": [
+    {
+      "id": "b11.open.1_cs_event_060_00",
+      "status": "resolved",
+      "question": "Does CS_EVENT_060_00 exist somewhere in the full package set, or is the RunScript target dead?",
+      "answer": "Dead reference in the shipping Windows build: the script package is absent from the complete IoStore catalogue (0/4,201 packages: 4,179 uasset + 22 umap), the pak data entries (0/4,633 rows) and the decoded script set (0/126 assets). The only reference is a dangling Path in CS_Serach_ConfirmFinishSearch export 44 (CBS_Command_RunScript, parent Case export 20, case 0, DemoBuild+HasKey path): /Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00. The sibling CS_EVENT_060_01 exists and is referenced by CS_EVENT_070_00 export 43.",
+      "evidence_level": null,
+      "remaining_unknowns": [
+        "The referenced script content itself cannot be recovered from the shipping build; editor-only/removed content is not present."
+      ]
+    },
+    {
+      "id": "b11.open.2_cutin_condition_defaults",
+      "status": "resolved",
+      "question": "What are the Blueprint/native defaults for BCS_ChobiCondition_FamTrickCutIn and BCS_ChobiCondition_FamTableLevel, and which branch/operator applies?",
+      "answer": "Confirmed against the original Windows Shipping executable. BCS_ChobiCondition_FamTrickCutIn ctor 0x144d91800 writes Op byte +0x38=0 (ECBS_CompareOp::Equal) and Value byte +0x39=0 (EBCS_FamTrickCutIn::None); base ctor CBS_Condition 0x14447e970 sets bNegate +0x28=0. The entry If serializes no properties and therefore evaluates computed_trick == None: ThenCommands plays the fullscreen movie T_FAM_RULE_CUTIN when no trick is active; ElseCommands runs for a non-None trick (Bottle=1..CardCard=9), switching single SE and then playing DA_FamTrickCutIn. BCS_ChobiCondition_FamTableLevel ctor 0x144d916e0 writes Op byte +0x38=0 (Equal) and native Value dword +0x3c=1; the cooked trailing If serializes Value=4, so it evaluates current_table_level == 4 and then plays DA_FamAnim_Idle_C_06_Loop. The combo If serializes Op=GreaterOrEqual and Value=4, which evaluates current_table_level >= 4 (FemmeTrick_Combo2 vs FemmeTrick_Combo1). Comparator 0x14448d300 (32-bit, table 0x14448d34c) and 0x144d61630 (64-bit, table 0x144d6167c) map op 0..5 to sete/setne/setl/setle/setg/setge and return false out of range.",
+      "evidence_level": null,
+      "remaining_unknowns": [
+        "Blueprint/gameplay callers that compute the EBCS_FamTrickCutIn and current FamTableLevel inputs are not decompiled; the condition evaluation itself is confirmed."
+      ]
+    },
+    {
+      "id": "b11.open.3_curve_key_data",
+      "status": "resolved",
+      "question": "Dump FRichCurveKey values for the CurveVector assets if exact camera/timeline curves are needed.",
+      "answer": "All 6 extracted curve assets (3 CurveVector + 3 CurveFloat) are captured with all 13 FRichCurveKey records (InterpMode, TangentMode, TangentWeightMode, Time, Value, Arrive/Leave tangent and weights) in playback.curve_vectors, sourced from analysis/gameplay/extracted/data/curves.json.",
+      "evidence_level": null,
+      "remaining_unknowns": []
+    },
+    {
+      "id": "b11.chooser_semantics",
+      "status": "resolved_inferred",
+      "question": "What are the chooser table row/filter/fallback semantics for CT_MovieSource_Fam_V3 and _Demo?",
+      "answer": "Documented evaluator tools/gameplay/fam_chooser_eval.py implements serialized row-order first-match evaluation, root hierarchical tag containment (All / InputInRowValue / exact=false), Idle tag equality (Any / RowValueInInput / exact=true), inclusive numeric ranges for AlcoholCurrent and CurrentGameLevel, bIsMultipleOfTenRound MatchAny/MatchFalse/MatchTrue, CurrentPhase output float, and fallback DA_FamAnim_Idle_A_00 (phase 0.0). Self-test passes 143/143 vectors (V3 124, Demo 19) with zero exact-only invariance mismatches.",
+      "evidence_level": "inferred from serialized rows/column settings and validated by self-test; not native disassembly",
+      "remaining_unknowns": [
+        "Evaluator is clean-room Python; not executed inside Unreal Engine/PS4 runtime, and Blueprint wrapper behavior around the chooser is not decompiled."
+      ]
+    },
+    {
+      "id": "b11.binding.movies",
+      "status": "resolved",
+      "question": "Are all movie/media source bindings unambiguous, and what about the media source not referenced by a DA?",
+      "answer": "54 FileMediaSource assets join 54 extracted mp4s (all cross/decode checks pass). 62 media-backed DAs share 53 unique sources; 9 sources are shared by two DAs (Drink Weak A_00 + NoVoice, Drink Final C_00 + Strong C_00, Idle A_00..04 + STANDBY A_TYPEA_01..05, Idle C_06 + C_06_Loop, Idle C_07 + Result Final C_00). T_FAM_RULE_CUTIN is the only source unreferenced by a DA; it is referenced by CS_Battle_FamRule_CutIn export 2 PlayFullscreenMovie (chroma_key=true, wait=false) and is the 1920x1080 Main@L4.2 no-audio, non-faststart movie.",
+      "evidence_level": null,
+      "remaining_unknowns": []
+    },
+    {
+      "id": "b11.binding.typeb_mapping",
+      "status": "resolved",
+      "question": "How does media source T_FAM_STANDBY_A_TYPEB_01 map to T_FAM_STANDBY_A_TYPEB.mp4?",
+      "answer": "The FileMediaSource asset is named T_FAM_STANDBY_A_TYPEB_01 (package /Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB_01) while its FilePath is ./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4. That FilePath equals the pak-relative path (virtual_path_matches_pak=true), the extracted video manifest entry and the UCAS media_source_ref; bytes/sha256 match the pak mp4 (969,718 bytes, sha256 44ea0ca393b451ae0cc982f2d0420a8c4f545d6396858628ebbce03df7acbf39, 24 frames, 1.0 s, 2560x1440 Main@L5.0, AAC stereo). The source is referenced by DA_FamAnim_Idle_B_00. Resolution: map by FilePath virtual path, not by asset-name stem; the _01 suffix is not part of the mp4 name.",
+      "evidence_level": null,
+      "remaining_unknowns": []
+    },
+    {
+      "id": "b11.binding.flipbooks",
+      "status": "resolved",
+      "question": "Are flipbook bindings unambiguous, and what is the correct Idle_C_06/Idle_C_02 backend assignment?",
+      "answer": "30 PaperFlipbooks exist (15 character / 328 frames, 6 event_010 / 58 frames, 9 trick / 42 frames at 24 fps / 1.75 s). The 10 flipbook-backed Fam DAs reference 20 unique FRONT/BACK flipbooks and all 20 resolve. The 9 PF_FAM_TRICK_TYPE-* flipbooks are referenced by DA_FamTrickCutIn, and PF_FAM_CHEERS_A_TYPEA is the only flipbook not referenced by any dumped Fam DA. b11 report line 39 correction: DA_FamAnim_Idle_C_06_Loop is media-backed by T_FAM_STANDBY_A_TYPEC_06 (19 frames, 0.791667 s, MediaPlayerOptions.loop=Enabled); DA_FamAnim_Idle_C_02 is the flipbook DA, with front/back PF_FAM_STANDBY_A_TYPEC_02_FRONT/BACK (6+6 frames, 0.4 s, loop=true, keep_loaded=true).",
+      "evidence_level": null,
+      "remaining_unknowns": [
+        "PF_FAM_CHEERS_A_TYPEA has no serialized reference from the dumped Fam DAs; its runtime use (if any) is outside the dumped set."
+      ]
+    },
+    {
+      "id": "b11.binding.audio",
+      "status": "resolved",
+      "question": "Which Fam SE/Voice waves bind to EventScript PlaySE, and which have no direct reference?",
+      "answer": "52 SoundWave metadata assets: 15 stereo SE + 37 mono Voice, all 48 kHz. 13/15 SE waves are directly referenced by EventScript PlaySE (CloseFamDoor, Drinking, FamPunch, FemmeTrick_Bottle/Card/Combo1/Combo2/Rule, KeyPuke, LEVEL4_OVERKILL_PUKE_SE, OpenFamDoor, PaperPuke, SealFemme). 2 SE waves (CheersReaction, DrinkingReaction) have no direct PlaySE. 0/37 Voice waves have a direct PlaySE; Voice clips use the dialogue/voice path instead. EventScripts carry 74 distinct PlaySE names, so the other 61 names refer to non-Fam sound assets outside this 52-wave set.",
+      "evidence_level": null,
+      "remaining_unknowns": [
+        "Dialogue/voice-system selection of the 37 Voice waves is not decoded; raw audio payloads remain out of scope."
+      ]
+    },
+    {
+      "id": "b11.open.4_deck_runtime_composition",
+      "status": "blocked",
+      "question": "Populate DA_FamSkillItem_Deck runtime composition from gameplay code (asset slots are empty).",
+      "answer": "Blocked on cooked data: DA_FamSkillItem_Deck contains 20 slots, all with SkillItemDataAsset=None (need_round_count=0). The deck is a runtime-populated data object; its composition is not serialized in the asset and no gameplay code/save fixture in the dumped set fills it.",
+      "evidence_level": null,
+      "remaining_unknowns": [
+        "Runtime deck initialization and save-data contents remain unknown; unblock by observing/decoding the gameplay deck-building code or a live save file."
+      ]
+    }
+  ],
+  "stale_claim_corrections": [
+    {
+      "id": "stale.g03_u14",
+      "location": "reports/tasks/g03.md:65 (U14) and :31",
+      "claim": "Flags CS_EVENT_060_00 as a missing stool branch asset and says T_SRS_G_NoGradient is not modeled/missing.",
+      "corrected_fact": "CS_EVENT_060_00 is absent by design in shipping (unreachable DemoBuild+HasKey branch; DemoBuild Evaluate always false); T_SRS_G_NoGradient is a real shipped 512x1 Texture2D extracted to PNG and packed in the bundle (index 1371).",
+      "evidence": [
+        "gaps.cs_event_060_00",
+        "gaps.t_srs_g_nogradient",
+        "native_evidence.demobuild"
+      ],
+      "owners": [
+        "p06",
+        "p08"
+      ]
+    },
+    {
+      "id": "stale.search_collection_u14",
+      "location": "src/gameplay/search_collection.cpp:518-522 (U14)",
+      "claim": "Claims T_SRS_G_NoGradient is absent from the export and gives a flat gradient fallback; treats DemoBuild+Gold missing_asset/EventScriptMissing as a live stool-flow outcome.",
+      "corrected_fact": "NoGradient exists and is white; the DemoBuild condition is unconditionally false so CS_EVENT_060_00 can never be selected at runtime; no missing_asset error path should be reachable for case 0.",
+      "evidence": [
+        "gaps.cs_event_060_00",
+        "gaps.t_srs_g_nogradient"
+      ],
+      "owners": [
+        "p08"
+      ]
+    },
+    {
+      "id": "stale.rules_h_bisenabled",
+      "location": "src/gameplay/rules/rules.h:202-212 (comments)",
+      "claim": "States bIsEnabled actual meaning is unresolved / NOT used to filter pools, and says 0005 is in GameLevel levels 01-04.",
+      "corrected_fact": "Native filter found in BCS_PlayerProgressSubsystem (vtable method 0x144e0c060 -> 0x144e06b10 filters AssetRegistry BCS_SkillItemDataAsset entries on bIsEnabled). 0005 is actually present in all five GameLevel pools 01-05 (weight 1.0, cost 50); 0016 in 04-05 (weight 1.5, cost 200). Whether pool selection uses the filtered list vs raw pools is the remaining SelectRandomFamSkillItem probe.",
+      "evidence": [
+        "gaps.bIsEnabled_native_filter",
+        "gaps.rule_0010_fam_skill"
+      ],
+      "owners": [
+        "p10",
+        "p43"
+      ]
+    },
+    {
+      "id": "stale.r03_bisenabled",
+      "location": "reports/tasks/r03.md:49 (and open-probe line 91)",
+      "claim": "Lists meaning/consumer behavior of Fam bIsEnabled:false as unresolved.",
+      "corrected_fact": "Consumer identified in BCS_PlayerProgressSubsystem (filter function 0x144e06b10, property xrefs 0x144e06c1b/0x144e06fac); scope limited to enabled-item container until SelectRandomFamSkillItem is traced.",
+      "evidence": [
+        "gaps.bIsEnabled_native_filter"
+      ],
+      "owners": [
+        "p10"
+      ]
+    }
+  ],
+  "owner_routing": {
+    "p06": {
+      "agent": "agent-1",
+      "items": [
+        "T_SRS_G_NoGradient present (use real texture in SRS materials)",
+        "flipbook sprite/texture pixels (gap 12)"
+      ],
+      "notify": "Correct stale g03 U14 / material binding claims; NoGradient is a real 512x1 white texture bound to 16 params of MI_PP_SRSOutline and _Search."
+    },
+    "p08": {
+      "agent": "agent-23",
+      "items": [
+        "CS_EVENT_060_00 dead reference in CS_Serach_ConfirmFinishSearch (gap 6)",
+        "search_collection.cpp U14 stale claim and DemoBuild dead branch handling"
+      ],
+      "notify": "DemoBuild Evaluate is always false; remove missing_asset error path for the unreachable branch and correct U14."
+    },
+    "p09": {
+      "agent": "agent-4",
+      "items": [
+        "EventScript VM handling of CS_EVENT_060_00 / real sibling CS_EVENT_060_01",
+        "PlayFamAnim command semantics (gap 18)",
+        "BP bytecode gaps 0/7"
+      ],
+      "notify": "Do not alias 060_00 to 060_01; implement DemoBuild false short-circuit; 060_01 is called by CS_EVENT_070_00."
+    },
+    "p10": {
+      "agent": "agent-12",
+      "items": [
+        "rule 0010 disabled placeholder + missing SYS_01RUL_10_00/01",
+        "legacy DA_SkillItem_0006/7/8 placeholders + KeyItem replacements",
+        "bIsEnabled native filter and SelectRandomFamSkillItem probe",
+        "deck composition (gaps 4/16)",
+        "chooser parity (gaps 2/15)"
+      ],
+      "notify": "Native filter found in BCS_PlayerProgressSubsystem (0x144e06b10); updates rules.h stale comment; keep 0010 blocked/legacy excluded; open probe SelectRandomFamSkillItem 0x144d279a0."
+    },
+    "p38": {
+      "agent": "agent-7",
+      "items": [
+        "native condition chains DemoBuild/HasKey/PlayerProgressSubsystem filter",
+        "ChobiScript VM/caller trace gaps 0/5/6/8/9/18"
+      ],
+      "notify": "Native chain evidence for DemoBuild stub and PPS bIsEnabled filter; next probe caller trace for SelectRandomFamSkillItem and cut-in computed inputs."
+    },
+    "p41": {
+      "agent": "agent-28",
+      "items": [
+        "localization absence SYS_01RUL_10_00/01 (gap with rule 0010)",
+        "widget/BP bytecode gap 0",
+        "fullscreen movie layer gap 13",
+        "rig/mouth clip UI gap 17",
+        "SRS outline material presence"
+      ],
+      "notify": "Do not invent rule 0010 text; 38 FamRule entries omit only SYS_01RUL_10_00/01 (0 exe occurrences); no Text/UI fallback should fabricate it."
+    },
+    "p43": {
+      "agent": "agent-20",
+      "items": [
+        "Fam skill runtime rule 0010/legacy/bIsEnabled selection",
+        "deck, cut-in sequence, animation playback, media/flipbook, audio cues, chooser, curves, rig/lip-sync, command flags (all manifest gaps)"
+      ],
+      "notify": "Full classification of 20 Fam manifest gaps with required port handling and next probes; bIsEnabled filter scope and open selection probe."
+    }
+  },
+  "open_blockers": [
+    {
+      "id": "bIsEnabled_selection_path",
+      "scope": "rule 0010 / 0005 / 0016 / legacy selection",
+      "blocker": "SelectRandomFamSkillItem (0x144d279a0 -> 0x144df6c00) not traced to filtered subsystem container vs raw level pool.",
+      "next_probe": "Disassemble/trace BCS_PlayerProgressSubsystem::SelectRandomFamSkillItem 0x144d279a0 -> 0x144df6c00 (reads [rbx+0x6b0]/[rbx+0x698]) and its callers; identify whether it reads the filtered array or raw pool; confirm with an original-build runtime trace when a pool contains 0005/0016.",
+      "owners": [
+        "p10",
+        "p43",
+        "p38"
+      ]
+    },
+    {
+      "id": "deck_runtime_composition",
+      "scope": "manifest gaps 4, 16; b17.open.4",
+      "blocker": "DA_FamSkillItem_Deck has 20 empty slots; no cooked asset or save fixture defines runtime composition.",
+      "next_probe": "Find gameplay deck-building code or live/save fixture populating DA_FamSkillItem_Deck; trace on original runtime.",
+      "owners": [
+        "p10",
+        "p43"
+      ]
+    },
+    {
+      "id": "blueprint_bytecode",
+      "scope": "manifest gaps 0, 7",
+      "blocker": "BP_BT0000, GA_MainGame_*, animation BPs and widget function bodies/bytecode are not decompiled; callers/predicates inferred from serialized data/native ctors.",
+      "next_probe": "Decompile UE 5.8 BP bytecode or capture original-runtime traces for command ordering and effects.",
+      "owners": [
+        "p43",
+        "p09",
+        "p41",
+        "p38"
+      ]
+    },
+    {
+      "id": "engine_runtime_parity",
+      "scope": "manifest gaps 1, 2, 15, 19",
+      "blocker": "MediaPlayer/PaperZD/PaperFlipbook runtime semantics, chooser evaluator execution in PS4 runtime, and 1.75 s cut-in wait are inferred/reconstructed or host-only.",
+      "next_probe": "Validate on PS4/host harness against original runtime traces; execute chooser parity evaluator inside sequence runtime.",
+      "owners": [
+        "p43",
+        "p10"
+      ]
+    },
+    {
+      "id": "audio_payloads_and_voice_selection",
+      "scope": "manifest gaps 3, 14",
+      "blocker": "Raw audio payloads not extracted; Voice clip selection (0/37 Voice references direct) and SoundCue->SoundWave mapping not decoded.",
+      "next_probe": "Extract real SoundWave payloads and decode PlaySE/SoundCue/Voice selection.",
+      "owners": [
+        "p43"
+      ]
+    },
+    {
+      "id": "cutin_runtime_inputs_callers",
+      "scope": "manifest gaps 5, 8, 9",
+      "blocker": "Native condition defaults resolved, but callers/save paths computing EBCS_FamTrickCutIn and FamTableLevel are not fully traced.",
+      "next_probe": "Trace gameplay callers of FamTrickCutInRequest inputs (computed_trick, current table level).",
+      "owners": [
+        "p43",
+        "p38"
+      ]
+    },
+    {
+      "id": "curve_timeline_evaluation",
+      "scope": "manifest gap 11",
+      "blocker": "6 curve assets / 13 FRichCurveKey records decoded but not evaluated; BP timeline callers not decoded.",
+      "next_probe": "Decode BP_FamAnim_Timeline_C callers or trace curve sampling/interpolation.",
+      "owners": [
+        "p43"
+      ]
+    },
+    {
+      "id": "fullscreen_movie_layer",
+      "scope": "manifest gap 13",
+      "blocker": "Sequence runtime has no separate fullscreen movie layer; T_FAM_RULE_CUTIN is emitted as FullscreenMovie request only (playable via d11 open_media_player).",
+      "next_probe": "Route fullscreen request to d11 media player or add fullscreen layer; verify PS4 playback.",
+      "owners": [
+        "p43",
+        "p41"
+      ]
+    },
+    {
+      "id": "rig_lipsync_drinker_status",
+      "scope": "manifest gap 17",
+      "blocker": "BP_BT0000 construction scripts, lip-sync sampling and DrinkerStatus transitions not decoded; serialized transforms/clips/thresholds carried.",
+      "next_probe": "Decode BP construction/lip-sync sampling/DrinkerStatus transitions or capture runtime trace.",
+      "owners": [
+        "p43",
+        "p41"
+      ]
+    },
+    {
+      "id": "command_flag_semantics",
+      "scope": "manifest gap 18",
+      "blocker": "PlayFamAnimNoVoice / PlayFamAnimKeepCamera / PreloadFamAnim parameter semantics not decoded; carried as metadata flags only.",
+      "next_probe": "Locate native command handlers and BP call sites, trace flag effects.",
+      "owners": [
+        "p43",
+        "p09",
+        "p38"
+      ]
+    }
+  ],
+  "port_handling_snapshot": {
+    "note": "Informational snapshot of port source state at audit time; not used as original-game evidence and not asserted by --check.",
+    "rules_h": {
+      "has_unresolved_bIsEnabled_comment": true,
+      "comment_says_0005_levels_01_04": true,
+      "has_fam_skill_enabled_flag": true,
+      "has_fam_skill_in_level_pool": true
+    },
+    "bar_rules_cpp": {
+      "fam_rule_eligible_rejects_disabled": true,
+      "blocks_rule_0010_without_effects_or_loc": true,
+      "has_find_legacy_skill": true
+    },
+    "gameplay_data_model": {
+      "has_find_enabled_skill_by_id": true
+    },
+    "fam_runtime_h": {
+      "has_cutin_movie_branch": true,
+      "has_trailing_level_predicate": true,
+      "has_media_player_setting_unresolved": true,
+      "has_no_voice_flag": true,
+      "has_keep_camera_flag": true,
+      "has_fullscreen_movie_request": true
+    },
+    "search_collection_cpp": {
+      "has_stale_U14_claim": true,
+      "mentions_missing_asset_for_stool": true
+    },
+    "tests_gameplay_test_rules_cpp": {
+      "legacy_not_selectable_assertion": true,
+      "bIsEnabled_unresolved_comment": true
+    }
+  },
+  "native_evidence": {
+    "path_name": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "demobuild": {
+      "registration_func_va": "0x144cde7f0",
+      "class_name_va": "0x1478966a0",
+      "ctor_thunk_va": "0x144ce1cc0",
+      "ctor_va": "0x144d90f50",
+      "vtable_va": "0x1478963f0",
+      "slot_index": 84,
+      "slot_va": "0x147896690",
+      "evaluate_va": "0x144d90f80",
+      "evaluate_bytes": "e9fbf66eff",
+      "jmp_target_va": "0x144480680",
+      "stub_bytes": "32c0c3",
+      "stub_semantics": "xor al, al; ret (unconditionally false)",
+      "stub_call_sites_in_text": 98
+    },
+    "haskey": {
+      "registration_func_va": "0x144ce0390",
+      "class_name_va": "0x147899960",
+      "ctor_thunk_va": "0x144ce1dd0",
+      "ctor_va": "0x144d91c70",
+      "vtable_va": "0x1478996b0",
+      "slot_index": 84,
+      "slot_va": "0x147899950",
+      "evaluate_va": "0x144d91cb0",
+      "evaluate_bytes": "4889742410574883ec204883"
+    },
+    "player_progress_subsystem_bIsEnabled_filter": {
+      "class": "BCS_PlayerProgressSubsystem",
+      "registration_func_va": "0x144cfba40",
+      "class_name_va": "0x147919bd0",
+      "ctor_thunk_va": "0x144d0f5c0",
+      "ctor_va": "0x144d11460",
+      "vtable_va": "0x14790b3c0",
+      "vtable_slot_va": "0x14790b668",
+      "vtable_slot_index": 85,
+      "vtable_method_va": "0x144e0c060",
+      "filter_function_va": "0x144e06b10",
+      "filter_function_span_bytes": 2018,
+      "filter_called_from": [
+        "0x144e0c141"
+      ],
+      "text_call_sites": [
+        "0x144e0c141"
+      ],
+      "property_name_va": "0x147392bc0",
+      "property_name": "bIsEnabled",
+      "property_name_length": 10,
+      "property_name_lea_xrefs": [
+        "0x144e06c1b",
+        "0x144e06fac"
+      ],
+      "property_lookup_call": "0x141303e40",
+      "base_class_staticclass_call": "0x144cff420 (BCS_SkillItemDataAsset::StaticClass)",
+      "base_class_staticclass_call_sites": [
+        "0x144e06f33",
+        "0x144e07194"
+      ],
+      "asset_add_call": "0x144e03ff0",
+      "asset_add_call_sites": [
+        "0x144e06ecb",
+        "0x144e0726a"
+      ],
+      "editor_guard_call": "0x144480680",
+      "editor_guard_call_sites": [
+        "0x144e06c08",
+        "0x144e06f99"
+      ],
+      "interpretation": "BCS_PlayerProgressSubsystem vtable method enumerates AssetRegistry entries of BCS_SkillItemDataAsset (base class of BCS_FamSkillItemDataAsset), looks up the bIsEnabled property FName and adds filtered assets to a subsystem container; disabled assets (Fam 0005/0010/0016, legacy skill 0006/0007/0008) are excluded from that enabled-item container."
+    }
+  },
+  "verification": {
+    "checks_total": 266,
+    "checks_passed": 266,
+    "checks_failed": 0,
+    "checks": [
+      {
+        "id": "exe.exists",
+        "ok": true,
+        "detail": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+      },
+      {
+        "id": "exe.bytes",
+        "ok": true,
+        "detail": "bytes=151393064"
+      },
+      {
+        "id": "exe.sha256",
+        "ok": true,
+        "detail": "sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      {
+        "id": "exe.pe64",
+        "ok": true,
+        "detail": "machine=0x8664 base=0x140000000"
+      },
+      {
+        "id": "exe.sha256_committed",
+        "ok": true,
+        "detail": "151393064 bytes sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      {
+        "id": "classes.count",
+        "ok": true,
+        "detail": "native_classes=533"
+      },
+      {
+        "id": "classes.BCS_ChobiCondition_DemoBuild",
+        "ok": true,
+        "detail": "BCS_ChobiCondition_DemoBuild"
+      },
+      {
+        "id": "classes.BCS_ChobiCondition_DemoBuild.reg",
+        "ok": true,
+        "detail": "registration_func_va=0x144cde7f0 expected=0x144cde7f0"
+      },
+      {
+        "id": "native.demo.record",
+        "ok": true,
+        "detail": "{\"class_slot_va\": \"0x148afbd90\", \"function_size_bytes\": 221, \"record_file_offset\": \"0x78848b0\", \"registration_func_va\": \"0x144cde7f0\", \"static_class_thunk_records\": [\"UObject\", \"UBCS_ChobiCondition\"]}"
+      },
+      {
+        "id": "native.demo.reg_name_lea",
+        "ok": true,
+        "detail": "targets=['0x141148e30', '0x148afbd90', '0x1413a0860', '0x1478966a0', '0x144ce35e0', '0x1478458c0', '0x14447e850', '0x144ce1cc0', '0x1469550c8', '0x1478855c0', '0x148afbd98']"
+      },
+      {
+        "id": "native.demo.reg_name_text",
+        "ok": true,
+        "detail": "BCS_ChobiCondition_DemoBuild"
+      },
+      {
+        "id": "native.demo.reg_thunk_lea",
+        "ok": true,
+        "detail": "thunk=0x144ce1cc0"
+      },
+      {
+        "id": "native.demo.thunk",
+        "ok": true,
+        "detail": "jne at 0x144ce1cc6 -> 0x144d90f50"
+      },
+      {
+        "id": "native.demo.ctor_vtable",
+        "ok": true,
+        "detail": "targets=['0x1478963f0']"
+      },
+      {
+        "id": "native.demo.slot84",
+        "ok": true,
+        "detail": "vtable=0x1478963f0 slot84@0x147896690=0x144d90f80"
+      },
+      {
+        "id": "native.demo.slot_jmp",
+        "ok": true,
+        "detail": "bytes=e9fbf66eff target=0x144480680"
+      },
+      {
+        "id": "native.demo.eval_stub",
+        "ok": true,
+        "detail": "bytes@0x144480680=32c0c3 (xor al,al; ret)"
+      },
+      {
+        "id": "native.demo.eval_stub_callsites",
+        "ok": true,
+        "detail": "call_sites=98"
+      },
+      {
+        "id": "classes.BCS_ChobiCondition_HasKey",
+        "ok": true,
+        "detail": "BCS_ChobiCondition_HasKey"
+      },
+      {
+        "id": "classes.BCS_ChobiCondition_HasKey.reg",
+        "ok": true,
+        "detail": "registration_func_va=0x144ce0390 expected=0x144ce0390"
+      },
+      {
+        "id": "native.haskey.record",
+        "ok": true,
+        "detail": "{\"class_slot_va\": \"0x148afc078\", \"function_size_bytes\": 221, \"record_file_offset\": \"0x78879a8\", \"registration_func_va\": \"0x144ce0390\", \"static_class_thunk_records\": [\"UObject\", \"UBCS_ChobiCondition\"]}"
+      },
+      {
+        "id": "native.haskey.reg_name_lea",
+        "ok": true,
+        "detail": "targets=['0x141148e30', '0x148afc078', '0x1413a0860', '0x147899960', '0x144ce35e0', '0x1478458c0', '0x14447e850', '0x144ce1dd0', '0x1469550c8', '0x147888730', '0x148afc080']"
+      },
+      {
+        "id": "native.haskey.reg_name_text",
+        "ok": true,
+        "detail": "BCS_ChobiCondition_HasKey"
+      },
+      {
+        "id": "native.haskey.reg_thunk_lea",
+        "ok": true,
+        "detail": "thunk=0x144ce1dd0"
+      },
+      {
+        "id": "native.haskey.thunk",
+        "ok": true,
+        "detail": "jne at 0x144ce1dd6 -> 0x144d91c70"
+      },
+      {
+        "id": "native.haskey.ctor_vtable",
+        "ok": true,
+        "detail": "targets=['0x1478996b0']"
+      },
+      {
+        "id": "native.haskey.slot84",
+        "ok": true,
+        "detail": "vtable=0x1478996b0 slot84@0x147899950=0x144d91cb0"
+      },
+      {
+        "id": "native.haskey.not_stub",
+        "ok": true,
+        "detail": "slot_bytes=4889742410574883ec204883"
+      },
+      {
+        "id": "classes.BCS_PlayerProgressSubsystem",
+        "ok": true,
+        "detail": "BCS_PlayerProgressSubsystem"
+      },
+      {
+        "id": "classes.BCS_PlayerProgressSubsystem.reg",
+        "ok": true,
+        "detail": "registration_func_va=0x144cfba40 expected=0x144cfba40"
+      },
+      {
+        "id": "native.pps.record",
+        "ok": true,
+        "detail": "{\"class_slot_va\": \"0x148afe418\", \"function_size_bytes\": 225, \"record_file_offset\": \"0x78fb0b0\", \"registration_func_va\": \"0x144cfba40\", \"static_class_thunk_records\": [\"UGameInstance\", \"UGameInstanceSubsystem\"]}"
+      },
+      {
+        "id": "classes.BCS_SkillItemDataAsset",
+        "ok": true,
+        "detail": "BCS_SkillItemDataAsset"
+      },
+      {
+        "id": "classes.BCS_SkillItemDataAsset.reg",
+        "ok": true,
+        "detail": "registration_func_va=0x144cff420 expected=0x144cff420"
+      },
+      {
+        "id": "native.skillitem.record",
+        "ok": true,
+        "detail": "{\"class_slot_va\": \"0x148afe1d8\", \"function_size_bytes\": 225, \"record_file_offset\": \"0x78ef720\", \"registration_func_va\": \"0x144cff420\", \"static_class_thunk_records\": [\"UObject\", \"UDataAsset\"]}"
+      },
+      {
+        "id": "classes.BCS_FamSkillAbility_BlindShuffleTricks",
+        "ok": true,
+        "detail": "BCS_FamSkillAbility_BlindShuffleTricks"
+      },
+      {
+        "id": "classes.BCS_FamSkillAbility_BlindShuffleTricks.reg",
+        "ok": true,
+        "detail": "registration_func_va=0x144cea9a0 expected=0x144cea9a0"
+      },
+      {
+        "id": "native.blindshuffle.record",
+        "ok": true,
+        "detail": "{\"class_slot_va\": \"0x148afcc68\", \"function_size_bytes\": 221, \"record_file_offset\": \"0x78aed10\", \"registration_func_va\": \"0x144cea9a0\", \"static_class_thunk_records\": [\"UObject\", \"UBCS_FamSkillGameplayAbility\"]}"
+      },
+      {
+        "id": "native.pps.reg_name_lea",
+        "ok": true,
+        "detail": "targets=['0x141148e30', '0x144d1a730', '0x14297d260', '0x148afe418', '0x142d953c0', '0x147919bd0', '0x1478458c0', '0x14447e850', '0x144d0f5c0', '0x1469550c8', '0x1478f6f40', '0x148afe420']"
+      },
+      {
+        "id": "native.pps.reg_name_text",
+        "ok": true,
+        "detail": "BCS_PlayerProgressSubsystem"
+      },
+      {
+        "id": "native.pps.reg_thunk_lea",
+        "ok": true,
+        "detail": "thunk=0x144d0f5c0"
+      },
+      {
+        "id": "native.pps.thunk",
+        "ok": true,
+        "detail": "jmp at 0x144d0f5ce -> 0x144d11460"
+      },
+      {
+        "id": "native.pps.ctor_vtable",
+        "ok": true,
+        "detail": "targets=['0x14790b3c0']"
+      },
+      {
+        "id": "native.pps.vtable_slot",
+        "ok": true,
+        "detail": "vtable=0x14790b3c0 slot@0x14790b668=0x144e0c060"
+      },
+      {
+        "id": "native.pps.method_calls_filter",
+        "ok": true,
+        "detail": "calls=['0x144e0c141']"
+      },
+      {
+        "id": "native.filter.unique_callsite",
+        "ok": true,
+        "detail": "text_calls=['0x144e0c141']"
+      },
+      {
+        "id": "native.filter.bisenabled_lea_xrefs",
+        "ok": true,
+        "detail": "xrefs=['0x144e06c1b', '0x144e06fac']"
+      },
+      {
+        "id": "native.filter.bisenabled_string",
+        "ok": true,
+        "detail": "bIsEnabled"
+      },
+      {
+        "id": "native.filter.bisenabled_len10",
+        "ok": true,
+        "detail": "bytes=ba0a000000"
+      },
+      {
+        "id": "native.filter.class_staticcalls",
+        "ok": true,
+        "detail": "calls=['0x144e06f33', '0x144e07194']"
+      },
+      {
+        "id": "native.filter.add_calls",
+        "ok": true,
+        "detail": "calls=['0x144e06ecb', '0x144e0726a']"
+      },
+      {
+        "id": "native.filter.guard_calls",
+        "ok": true,
+        "detail": "calls=['0x144e06c08', '0x144e06f99']"
+      },
+      {
+        "id": "iostore.packages_total",
+        "ok": true,
+        "detail": "rows=4201"
+      },
+      {
+        "id": "iostore.package_types",
+        "ok": true,
+        "detail": "types={'uasset': 4179, 'umap': 22}"
+      },
+      {
+        "id": "iostore.cs_event_060_00_absent",
+        "ok": true,
+        "detail": "0 package paths"
+      },
+      {
+        "id": "iostore.event_060_only_060_01",
+        "ok": true,
+        "detail": "event_060=[('eec75e34986ff1cf', 'CS_EVENT_060_01')]"
+      },
+      {
+        "id": "pak.header",
+        "ok": true,
+        "detail": "path\tarea\tkind\tcompressed_size\tuncompressed_size\tcompression"
+      },
+      {
+        "id": "pak.rows",
+        "ok": true,
+        "detail": "rows=4633"
+      },
+      {
+        "id": "pak.cs_event_060_00_absent",
+        "ok": true,
+        "detail": "hits=0"
+      },
+      {
+        "id": "pak.cs_event_060_01_absent_from_pak_table",
+        "ok": true,
+        "detail": "hits=0"
+      },
+      {
+        "id": "refs.unresolved",
+        "ok": true,
+        "detail": "[\"/Engine/EngineResources/Black\", \"/Game/Bacchus/Art/Comic/Test/T_Comic_Test_00\", \"/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00\"]"
+      },
+      {
+        "id": "refs.summary",
+        "ok": true,
+        "detail": "{\"resolvedToOtherContentOrEnginePaths\": 0, \"resolvedToUassetPackages\": 705, \"resolvedToUmapMaps\": 9, \"uniqueExternalReferences\": 717, \"unresolved\": 3}"
+      },
+      {
+        "id": "decoded.counts",
+        "ok": true,
+        "detail": "{\"assets\": 126, \"errors\": 0, \"exports_decoded\": 6547, \"exports_failed\": 0, \"exports_total\": 6547, \"properties_decoded\": 6541, \"trailing_4_zero_bytes_ok\": 6547, \"trailing_bytes_stripped\": 26188}"
+      },
+      {
+        "id": "decoded.060_00_only_dangling_ref",
+        "ok": true,
+        "detail": "[[\"Search/CS_Serach_ConfirmFinishSearch\", \"/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch\", 2]]"
+      },
+      {
+        "id": "decoded.no_060_00_asset",
+        "ok": true,
+        "detail": "0 asset paths"
+      },
+      {
+        "id": "decoded.060_01_refs",
+        "ok": true,
+        "detail": "{\"Event/EVENT_060/CS_EVENT_060_01\": 3, \"Event/EVENT_070/CS_EVENT_070_00\": 2}"
+      },
+      {
+        "id": "search.asset_count",
+        "ok": true,
+        "detail": "assets=27 objects=50"
+      },
+      {
+        "id": "search.if43",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Command_If_0\", \"className\": \"CBS_Command_If\", \"outer\": {\"$ref\": \"#\"}, \"properties\": {\"Conditions\": [{\"$ref\": \"#/objects/11\"}], \"ThenCommands\": [{\"$ref\": \"#/objects/8\"}], \"ElseCommands\": [{\"$ref\": \"#/objects/29\"}, {\"$ref\": \"#/objects/1\"}, {\"$ref\": \"#/objects/0\"}, {\"$ref\": \"#/objects/30\"}, {\"$ref\": \"#/objects/3\"}, {\"$ref\": \"#/objects/5\"}, {\"$ref\": \"#/objects/2\"}, {\"$ref\": \"#/objects/9\"}, {\"$ref\": \"#/objects/6\"}, {\"$ref\": \"#/objects/7\"}, {\"$ref\": \"#/objects/4\"}, {\"$ref\": \"#/objects/31\"}, {\"$ref\": \"#/objects/32\"}, {\"$ref\": \"#/objects/33\"}, {\"$ref\": \"#/objects/34\"}, {\"$ref\": \"#/objects/35\"}, {\"$ref\": \"#/objects/49\"}, {\"$ref\": \"#/objects/36\"}]}}"
+      },
+      {
+        "id": "search.faminroom11",
+        "ok": true,
+        "detail": "BCS_ChobiCondition_FamInRoom_0"
+      },
+      {
+        "id": "search.blackbelt8",
+        "ok": true,
+        "detail": "{\"Text\": {\"table\": \"DA_LocalizeTextData_UI\", \"key\": \"SYS_BAR_FAMROOM_STOOL\"}}"
+      },
+      {
+        "id": "search.switch49",
+        "ok": true,
+        "detail": "{\"Cases\": [{\"$ref\": \"#/objects/20\"}, {\"$ref\": \"#/objects/21\"}, {\"$ref\": \"#/objects/22\"}, {\"$ref\": \"#/objects/23\"}, {\"$ref\": \"#/objects/24\"}]}"
+      },
+      {
+        "id": "search.case0_demobuild_gold",
+        "ok": true,
+        "detail": "{\"Conditions\": [{\"$ref\": \"#/objects/10\"}, {\"$ref\": \"#/objects/15\"}], \"Commands\": [{\"$ref\": \"#/objects/37\"}, {\"$ref\": \"#/objects/44\"}]}"
+      },
+      {
+        "id": "search.demo_cond10",
+        "ok": true,
+        "detail": "{\"name\": \"BCS_ChobiCondition_DemoBuild_0\", \"className\": \"BCS_ChobiCondition_DemoBuild\", \"outer\": {\"$ref\": \"#/objects/20\"}, \"properties\": {}}"
+      },
+      {
+        "id": "search.gold_cond15",
+        "ok": true,
+        "detail": "{\"KeyItemID\": \"KEY_GOLD\"}"
+      },
+      {
+        "id": "search.dangling_runscript44",
+        "ok": true,
+        "detail": "{\"Script\": {\"Path\": {\"asset\": \"/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00\"}}}"
+      },
+      {
+        "id": "search.case_21_target",
+        "ok": true,
+        "detail": "obj=21 target=CS_EVENT_040_00 expected=CS_EVENT_040_00"
+      },
+      {
+        "id": "search.case_22_target",
+        "ok": true,
+        "detail": "obj=22 target=CS_EVENT_070_00 expected=CS_EVENT_070_00"
+      },
+      {
+        "id": "search.case_23_target",
+        "ok": true,
+        "detail": "obj=23 target=CS_EVENT_120_00 expected=CS_EVENT_120_00"
+      },
+      {
+        "id": "search.case_24_target",
+        "ok": true,
+        "detail": "obj=24 target=CS_Search_FamTalk_Normal expected=CS_Search_FamTalk_Normal"
+      },
+      {
+        "id": "search.case24_default",
+        "ok": true,
+        "detail": "{\"Commands\": [{\"$ref\": \"#/objects/42\"}, {\"$ref\": \"#/objects/48\"}]}"
+      },
+      {
+        "id": "event.070_calls_060_01",
+        "ok": true,
+        "detail": "['CS_EVENT_060_01', 'CS_Search_BarDrink']"
+      },
+      {
+        "id": "event.060_01_present",
+        "ok": true,
+        "detail": "CBS_ScriptAsset"
+      },
+      {
+        "id": "nogradient.iostore",
+        "ok": true,
+        "detail": "matches=1"
+      },
+      {
+        "id": "nogradient.package_fields",
+        "ok": true,
+        "detail": "package_id=ac42cb88106d1c54 type=uasset"
+      },
+      {
+        "id": "nogradient.chunks",
+        "ok": true,
+        "detail": "[('ExportBundleData', 246546432, 1490, True), ('BulkData', 1365049344, 3584, True)]"
+      },
+      {
+        "id": "nogradient.texture_inventory",
+        "ok": true,
+        "detail": "matches=1"
+      },
+      {
+        "id": "nogradient.inventory.asset_path",
+        "ok": true,
+        "detail": "got='/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient' expected='/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient'"
+      },
+      {
+        "id": "nogradient.inventory.export_class",
+        "ok": true,
+        "detail": "got='UTexture2D' expected='UTexture2D'"
+      },
+      {
+        "id": "nogradient.inventory.asset_class",
+        "ok": true,
+        "detail": "got='Texture2D' expected='Texture2D'"
+      },
+      {
+        "id": "nogradient.inventory.status",
+        "ok": true,
+        "detail": "got='extracted' expected='extracted'"
+      },
+      {
+        "id": "nogradient.inventory.width",
+        "ok": true,
+        "detail": "got=512 expected=512"
+      },
+      {
+        "id": "nogradient.inventory.height",
+        "ok": true,
+        "detail": "got=1 expected=1"
+      },
+      {
+        "id": "nogradient.inventory.slices",
+        "ok": true,
+        "detail": "got=1 expected=1"
+      },
+      {
+        "id": "nogradient.inventory.output_width",
+        "ok": true,
+        "detail": "got=512 expected=512"
+      },
+      {
+        "id": "nogradient.inventory.output_height",
+        "ok": true,
+        "detail": "got=1 expected=1"
+      },
+      {
+        "id": "nogradient.inventory.container_format",
+        "ok": true,
+        "detail": "got='PF_B8G8R8A8' expected='PF_B8G8R8A8'"
+      },
+      {
+        "id": "nogradient.inventory.decoded_pixel_format",
+        "ok": true,
+        "detail": "got='PF_B8G8R8A8' expected='PF_B8G8R8A8'"
+      },
+      {
+        "id": "nogradient.inventory.mip_count",
+        "ok": true,
+        "detail": "got=10 expected=10"
+      },
+      {
+        "id": "nogradient.inventory.converted_filename",
+        "ok": true,
+        "detail": "got='_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.png' expected='_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.png'"
+      },
+      {
+        "id": "nogradient.inventory.converted_bytes",
+        "ok": true,
+        "detail": "got=99 expected=99"
+      },
+      {
+        "id": "nogradient.inventory.sha256",
+        "ok": true,
+        "detail": "got='11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e' expected='11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e'"
+      },
+      {
+        "id": "nogradient.semantics",
+        "ok": true,
+        "detail": "{\"class\": \"Texture2D\", \"compression\": null, \"lod_group\": null, \"mip_count\": 10, \"never_stream\": false, \"pixel_format\": \"PF_B8G8R8A8\", \"srgb\": true, \"srgb_explicit\": false, \"virtual_texture\": false}"
+      },
+      {
+        "id": "nogradient.bundle_count",
+        "ok": true,
+        "detail": "entries=2633"
+      },
+      {
+        "id": "nogradient.bundle_entry",
+        "ok": true,
+        "detail": "{\"align\": 256, \"codec\": \"none\", \"format\": \"bgra8\", \"gpu_direct\": true, \"meta\": {\"height\": 1, \"mip_count\": 10, \"pitch_bytes\": 2048, \"pixel_format\": \"bgra8\", \"srgb\": true, \"width\": 512}, \"offset\": 1053437440, \"pack\": \"textures\", \"path\": \"textures/fab/stylizedrenderingsystem/textures/gradients/t_srs_g_nogradient\", \"priority\": 128, \"raw_size\": 4092, \"residency\": \"ondemand\", \"sha256\": \"aa42d1223310c839aafe27a1ef5709396349d0f6abbe4a4b3c5d991ee293dbb0\", \"size\": 4092, \"storage\": \"pack\", \"type\": \"texture\"}"
+      },
+      {
+        "id": "nogradient.materials_count",
+        "ok": true,
+        "detail": "materials=305"
+      },
+      {
+        "id": "nogradient.MI_PP_SRSOutline.converted",
+        "ok": true,
+        "detail": "converted"
+      },
+      {
+        "id": "nogradient.MI_PP_SRSOutline.16_params",
+        "ok": true,
+        "detail": "count=16"
+      },
+      {
+        "id": "nogradient.MI_PP_SRSOutline.all_bound_to_nogradient",
+        "ok": true,
+        "detail": "paths=['/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.0']"
+      },
+      {
+        "id": "nogradient.MI_PP_SRSOutline.gradient_param_split",
+        "ok": true,
+        "detail": "gradient=14 other=['PM_SpecularMasks', 'T_SRS_G_NoGradient']"
+      },
+      {
+        "id": "nogradient.MI_PP_SRSOutline_Search.converted",
+        "ok": true,
+        "detail": "converted"
+      },
+      {
+        "id": "nogradient.MI_PP_SRSOutline_Search.16_params",
+        "ok": true,
+        "detail": "count=16"
+      },
+      {
+        "id": "nogradient.MI_PP_SRSOutline_Search.all_bound_to_nogradient",
+        "ok": true,
+        "detail": "paths=['/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.0']"
+      },
+      {
+        "id": "nogradient.MI_PP_SRSOutline_Search.gradient_param_split",
+        "ok": true,
+        "detail": "gradient=14 other=['PM_SpecularMasks', 'T_SRS_G_NoGradient']"
+      },
+      {
+        "id": "nogradient.MI_SRS_BASE_Translucent",
+        "ok": true,
+        "detail": "rdt_count=7 rdt2={\"ObjectName\": \"Texture2D'T_SRS_G_NoGradient'\", \"ObjectPath\": \"/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.0\"}"
+      },
+      {
+        "id": "nogradient.M_SRS_BASE",
+        "ok": true,
+        "detail": "textures=18 ng_keys=['Opacity Mask Texture']"
+      },
+      {
+        "id": "nogradient.main_rule_look",
+        "ok": true,
+        "detail": "{\"asset\": \"/Game/Bacchus/Art/PostProcess/MI_PP_SRSOutline\"}"
+      },
+      {
+        "id": "nogradient.refs_outline",
+        "ok": true,
+        "detail": "MI_PP_SRSOutline resolved at index 95; _Search and texture are material-internal only"
+      },
+      {
+        "id": "rule0010.fam_assets",
+        "ok": true,
+        "detail": "count=19"
+      },
+      {
+        "id": "rule0010.disabled_exact",
+        "ok": true,
+        "detail": "['DA_FamSkillItem_0005', 'DA_FamSkillItem_0010', 'DA_FamSkillItem_0016']"
+      },
+      {
+        "id": "rule0010.bisenabled_flag_only_on_three",
+        "ok": true,
+        "detail": "['DA_FamSkillItem_0005', 'DA_FamSkillItem_0010', 'DA_FamSkillItem_0016']"
+      },
+      {
+        "id": "rule0010.main_list_18",
+        "ok": true,
+        "detail": "count=18"
+      },
+      {
+        "id": "rule0010.main_list_excludes_only_0010",
+        "ok": true,
+        "detail": "missing=['DA_FamSkillItem_0010']"
+      },
+      {
+        "id": "rule0010.level_DA_GameLevel_01_no_0010",
+        "ok": true,
+        "detail": "DA_GameLevel_01 pool size=5"
+      },
+      {
+        "id": "rule0010.level_DA_GameLevel_02_no_0010",
+        "ok": true,
+        "detail": "DA_GameLevel_02 pool size=7"
+      },
+      {
+        "id": "rule0010.level_DA_GameLevel_03_no_0010",
+        "ok": true,
+        "detail": "DA_GameLevel_03 pool size=11"
+      },
+      {
+        "id": "rule0010.level_DA_GameLevel_04_no_0010",
+        "ok": true,
+        "detail": "DA_GameLevel_04 pool size=14"
+      },
+      {
+        "id": "rule0010.level_DA_GameLevel_05_no_0010",
+        "ok": true,
+        "detail": "DA_GameLevel_05 pool size=14"
+      },
+      {
+        "id": "rule0010.levels_0005",
+        "ok": true,
+        "detail": "{\"DA_GameLevel_01\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}}, \"DA_GameLevel_02\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}}, \"DA_GameLevel_03\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}}, \"DA_GameLevel_04\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}, \"DA_FamSkillItem_0016\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016\"}, \"Weight\": 1.5, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 200}}, \"DA_GameLevel_05\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}, \"DA_FamSkillItem_0016\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016\"}, \"Weight\": 1.5, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 200}}}"
+      },
+      {
+        "id": "rule0010.levels_0016",
+        "ok": true,
+        "detail": "{\"DA_GameLevel_01\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}}, \"DA_GameLevel_02\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}}, \"DA_GameLevel_03\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}}, \"DA_GameLevel_04\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}, \"DA_FamSkillItem_0016\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016\"}, \"Weight\": 1.5, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 200}}, \"DA_GameLevel_05\": {\"DA_FamSkillItem_0005\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005\"}, \"Weight\": 1.0, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 50}, \"DA_FamSkillItem_0016\": {\"SkillItem\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016\"}, \"Weight\": 1.5, \"WeightScaling\": \"EBCS_FamSkillWeightScaling::None\", \"ChangeCost\": 200}}}"
+      },
+      {
+        "id": "rule0010.loc_keys",
+        "ok": true,
+        "detail": "count=38"
+      },
+      {
+        "id": "rule0010.loc_05_16_present",
+        "ok": true,
+        "detail": "05_00/01 and 16_00/01 present"
+      },
+      {
+        "id": "rule0010.loc_10_absent_all_tables",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "id": "rule0010.exe_string_absent",
+        "ok": true,
+        "detail": "{\"SYS_01RUL_10_00\": {\"ascii\": 0, \"utf16le\": 0}, \"SYS_01RUL_10_01\": {\"ascii\": 0, \"utf16le\": 0}}"
+      },
+      {
+        "id": "rule0010.0005_fields",
+        "ok": true,
+        "detail": "{\"RequiredUnlockedSpecialDrinkCount\": 1, \"bIsEnabled\": false, \"SkillItemID\": 5, \"ItemName\": {\"table\": \"DA_LocalizeTextData_FamRule\", \"key\": \"SYS_01RUL_05_00\"}, \"Icon\": {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_05\"}, \"SkillDataMap\": [{\"Key\": \"EBCS_SkillType::ActiveSkill\", \"Value\": {\"Icons\": [{\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_05\"}, {\"asset\": \"/Game/Bac"
+      },
+      {
+        "id": "rule0010.0005_ability",
+        "ok": true,
+        "detail": "{\"name\": \"BCS_SkillEffect_ActivateDirectorAbility_Fam_0\", \"className\": \"BCS_SkillEffect_ActivateDirectorAbility_Fam\", \"outer\": {\"$ref\": \"#\"}, \"properties\": {\"FamAbilityClass\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/FamSkilllAbility/GA_FamSkillEffect_InfernoSeven\", \"class\""
+      },
+      {
+        "id": "rule0010.0016_fields",
+        "ok": true,
+        "detail": "{\"CutInCategory\": \"EBCS_FamTrickCategory::Card\", \"bIsEnabled\": false, \"SkillItemID\": 16, \"ItemName\": {\"table\": \"DA_LocalizeTextData_FamRule\", \"key\": \"SYS_01RUL_16_00\"}, \"Icon\": {\"asset\": \"/Game/Bacchus/Art/Enviroment/Prop/Texture/T_Bowl01_C\"}, \"SkillDataMap\": [{\"Key\": \"EBCS_SkillType::ActiveSkill\", \"Value\": {\"Icons\": [], \"SkillName\": {\"table\": \"DA_LocalizeTextData_FamRule\", \"key\": \"SYS_01RUL_16_00"
+      },
+      {
+        "id": "rule0010.0016_ability",
+        "ok": true,
+        "detail": "{\"name\": \"BCS_SkillEffect_ActivateDirectorAbility_Fam_1\", \"className\": \"BCS_SkillEffect_ActivateDirectorAbility_Fam\", \"outer\": {\"$ref\": \"#\"}, \"properties\": {\"FamAbilityClass\": {\"class\": \"Class\", \"nativeModule\": \"/Script/Bacchus\", \"name\": \"BCS_FamSkillAbility_BlindShuffleTricks\"}}}"
+      },
+      {
+        "id": "rule0010.0010_shape",
+        "ok": true,
+        "detail": "keys=['Icon', 'ItemName', 'SkillDataMap', 'SkillItemID', 'bIsEnabled'] objects=False"
+      },
+      {
+        "id": "rule0010.0010_flags",
+        "ok": true,
+        "detail": "{\"bIsEnabled\": false, \"SkillItemID\": 10, \"ItemName\": {\"table\": \"DA_LocalizeTextData_FamRule\", \"key\": \"SYS_01RUL_10_00\"}, \"Icon\": {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10\"}, \"SkillDataMap\": [{\"Key\": \"EBCS_SkillType::ActiveSkill\", \"Value\": {\"Icons\": [{\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10\"}, {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIc"
+      },
+      {
+        "id": "rule0010.0010_skilldata",
+        "ok": true,
+        "detail": "[{\"Key\": \"EBCS_SkillType::ActiveSkill\", \"Value\": {\"Icons\": [{\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10\"}, {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10\"}, {\"as"
+      },
+      {
+        "id": "rule0010.0010_active_empty",
+        "ok": true,
+        "detail": "{\"Icons\": [{\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10\"}, {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10\"}, {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Rule/RuleIcon_10\"}], \"SkillName\": {\"table\": \"DA_LocalizeTextData_FamRule\", \"key\": \"SYS_01RUL_10_00\"}, \"SkillType\": \"EBCS_SkillType::ActiveSkill\", \"bForceMoveToSelectGlass\": false, \"RankDataMap\": [{\"Key\": \"0\", \"Value\": {\"SkillEffects\": [], \"SkillDescriptionMain\": {\"table\": \"DA_LocalizeTextData_FamRule\", \"key\": \"SYS_01RUL_10_01\"}}}], \"SkillVideo\": null, \"SkillScript\": null, \"ReactionScript\": null, \"AfterCheerScript\": null}"
+      },
+      {
+        "id": "rule0010.suggest_assets",
+        "ok": true,
+        "detail": "20"
+      },
+      {
+        "id": "rule0010.suggest_objects",
+        "ok": true,
+        "detail": "160"
+      },
+      {
+        "id": "rule0010.suggest_switch",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Command_Switch_0\", \"className\": \"CBS_Command_Switch\", \"outer\": {\"$ref\": \"#/objects/73\"}, \"properties\": {\"Cases\": [{\"$ref\": \"#/objects/48\"}, {\"$ref\": \"#/objects/49\"}, {\"$ref\": \"#/objects/59\"}, {\"$ref\": \"#/objects/60\"}, {\"$ref\": \"#/objects/61\"}, {\"$ref\": \"#/objects/62\"}, {\"$ref\": \"#/objects/63\"}, {\"$ref\": \"#/objects/64\"}, {\"$ref\": \"#/objects/65\"}, {\"$ref\": \"#/objects/66\"}, {\"$ref\": \"#/objects/50\"}, {\"$ref\": \"#/objects/51\"}, {\"$ref\": \"#/objects/52\"}, {\"$ref\": \"#/objects/53\"}, {\"$ref\": \"#/objects/54\"}, {\"$ref\": \"#/objects/55\"}, {\"$ref\": \"#/objects/56\"}, {\"$ref\": \"#/objects/57\"}, {\"$ref\": \"#/objects/58\"}]}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_48",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/48\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 1}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_49",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/49\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 2}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_59",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/59\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 3}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_60",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/60\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 4}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_61",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/61\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 5}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_62",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/62\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 6}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_63",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/63\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 7}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_64",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/64\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 8}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_65",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/65\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 9}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_66",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/66\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 11}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_50",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/50\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 12}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_51",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/51\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 13}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_52",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/52\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 14}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_53",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/53\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 15}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_54",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/54\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 16}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_55",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/55\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 17}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_56",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/56\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 18}}"
+      },
+      {
+        "id": "rule0010.suggest_cond_57",
+        "ok": true,
+        "detail": "{\"name\": \"CBS_Condition_ArgInt_0\", \"className\": \"CBS_Condition_ArgInt\", \"outer\": {\"$ref\": \"#/objects/57\"}, \"properties\": {\"Key\": \"FamSkillID\", \"Value\": 19}}"
+      },
+      {
+        "id": "rule0010.suggest_ids",
+        "ok": true,
+        "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+      },
+      {
+        "id": "rule0010.suggest_no_10",
+        "ok": true,
+        "detail": "no FamSkillID=10 case"
+      },
+      {
+        "id": "rule0010.suggest_default_case",
+        "ok": true,
+        "detail": "{\"object\": \"58\", \"name\": \"CBS_Command_Case_18\", \"properties\": {}}"
+      },
+      {
+        "id": "rule0010.deck_asset",
+        "ok": true,
+        "detail": "1"
+      },
+      {
+        "id": "rule0010.deck_empty_20",
+        "ok": true,
+        "detail": "slots=20"
+      },
+      {
+        "id": "pkg.DA_FamSkillItem_0010",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "rule0010.pkg_id.DA_FamSkillItem_0010",
+        "ok": true,
+        "detail": "a81e0c82777b1aa6 expected=a81e0c82777b1aa6"
+      },
+      {
+        "id": "pkg.DA_FamSkillItem_0005",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "rule0010.pkg_id.DA_FamSkillItem_0005",
+        "ok": true,
+        "detail": "eb54b982fa6006ba expected=eb54b982fa6006ba"
+      },
+      {
+        "id": "pkg.DA_FamSkillItem_0016",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "rule0010.pkg_id.DA_FamSkillItem_0016",
+        "ok": true,
+        "detail": "4162236d844821ba expected=4162236d844821ba"
+      },
+      {
+        "id": "pkg.RuleIcon_10",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "rule0010.pkg_id.RuleIcon_10",
+        "ok": true,
+        "detail": "075548bbb274c3e0 expected=075548bbb274c3e0"
+      },
+      {
+        "id": "pkg.RuleIcon_05",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "rule0010.pkg_id.RuleIcon_05",
+        "ok": true,
+        "detail": "569aa45441e6ff9a expected=569aa45441e6ff9a"
+      },
+      {
+        "id": "rule0010.ruleicon10_inventory",
+        "ok": true,
+        "detail": "{\"status\": \"extracted\", \"width\": 704, \"height\": 436, \"container_format\": \"PF_DXT5\", \"converted_bytes\": 61405, \"sha256\": \"0efa39e6cac4654cce1c6602a33cc2d95a777cdaa0ddb216420601a35be0f0ef\"}"
+      },
+      {
+        "id": "rule0010.ruleicon05_inventory",
+        "ok": true,
+        "detail": "status=extracted"
+      },
+      {
+        "id": "rule0010.ruleicon10_bundle",
+        "ok": true,
+        "detail": "{\"align\": 256, \"codec\": \"none\", \"format\": \"bc3\", \"gpu_direct\": true, \"meta\": {\"height\": 436, \"mip_count\": 1, \"pixel_format\": \"bc3\", \"srgb\": true, \"width\": 704}, \"offset\": 938023424, \"pack\": \"textures\", \"path\": \"textures/art/prop/skill/texture/rule/ruleicon_10\", \"priority\": 128, \"raw_size\": 306944, \"residency\": \"ondemand\", \"sha256\": \"0edf23f1a2cf881e78b104adf71f6867a50bf1979d7977209e8a2837df46d09e\", \"size\": 306944, \"storage\": \"pack\", \"type\": \"texture\"}"
+      },
+      {
+        "id": "rule0010.refs_zero",
+        "ok": true,
+        "detail": "0 extracted external refs"
+      },
+      {
+        "id": "rule0010.inventory_row",
+        "ok": true,
+        "detail": "inventory rows=1"
+      },
+      {
+        "id": "rule0010.main_rule_no_0010_ref",
+        "ok": true,
+        "detail": "absent"
+      },
+      {
+        "id": "legacy.skill_assets_21",
+        "ok": true,
+        "detail": "count=21"
+      },
+      {
+        "id": "legacy.split_18_3",
+        "ok": true,
+        "detail": "v2=18 legacy=['DA_SkillItem_0006', 'DA_SkillItem_0007', 'DA_SkillItem_0008']"
+      },
+      {
+        "id": "legacy.v2_ids",
+        "ok": true,
+        "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 101, 102, 103, 104, 201, 202, 203, 204]"
+      },
+      {
+        "id": "legacy.v2_flag_absent",
+        "ok": true,
+        "detail": "no bIsEnabled on V2"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0006.fields",
+        "ok": true,
+        "detail": "{\"bIsEnabled\": false, \"bIsSpecial\": true, \"SkillItemID\": 6, \"ItemName\": {\"literal\": \"銀の鍵\"}, \"Icon\": {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/GUI_Item_KEY_SILVER_KARI\"}}"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0006.skilldata_keys",
+        "ok": true,
+        "detail": "['EBCS_SkillType::ActiveSkill', 'EBCS_SkillType::Immediately']"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0006.active_placeholder",
+        "ok": true,
+        "detail": "{\"Icons\": [], \"SkillName\": {\"literal\": \"魔法の扉を開く\"}, \"SkillType\": \"EBCS_SkillType::ActiveSkill\", \"bForceMoveToSelectGlass\": false, \"RankDataMap\": [], \"SkillVideo\": null, \"SkillScript\": null, \"ReactionScript\": null, \"AfterCheerScript\": null}"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0006.fields_exact",
+        "ok": true,
+        "detail": "props=['Icon', 'ItemName', 'SkillDataMap', 'SkillItemID', 'bIsEnabled', 'bIsSpecial'] objects=False"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0007.fields",
+        "ok": true,
+        "detail": "{\"bIsEnabled\": false, \"bIsSpecial\": true, \"SkillItemID\": 7, \"ItemName\": {\"literal\": \"金の鍵\"}, \"Icon\": {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/GUI_Item_KEY_GOLD_KARI\"}}"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0007.skilldata_keys",
+        "ok": true,
+        "detail": "['EBCS_SkillType::ActiveSkill', 'EBCS_SkillType::Immediately']"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0007.active_placeholder",
+        "ok": true,
+        "detail": "{\"Icons\": [], \"SkillName\": {\"literal\": \"幸運の扉を開く\"}, \"SkillType\": \"EBCS_SkillType::ActiveSkill\", \"bForceMoveToSelectGlass\": false, \"RankDataMap\": [], \"SkillVideo\": null, \"SkillScript\": null, \"ReactionScript\": null, \"AfterCheerScript\": null}"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0007.fields_exact",
+        "ok": true,
+        "detail": "props=['Icon', 'ItemName', 'SkillDataMap', 'SkillItemID', 'bIsEnabled', 'bIsSpecial'] objects=False"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0008.fields",
+        "ok": true,
+        "detail": "{\"bIsEnabled\": false, \"bIsSpecial\": true, \"SkillItemID\": 8, \"ItemName\": {\"literal\": \"ファムの鍵\"}, \"Icon\": {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/GUI_Item_KEY_FAMROOM_KARI\"}}"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0008.skilldata_keys",
+        "ok": true,
+        "detail": "['EBCS_SkillType::ActiveSkill', 'EBCS_SkillType::Immediately']"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0008.active_placeholder",
+        "ok": true,
+        "detail": "{\"Icons\": [], \"SkillName\": {\"literal\": \"何かの扉を開く\"}, \"SkillType\": \"EBCS_SkillType::ActiveSkill\", \"bForceMoveToSelectGlass\": false, \"RankDataMap\": [], \"SkillVideo\": null, \"SkillScript\": null, \"ReactionScript\": null, \"AfterCheerScript\": null}"
+      },
+      {
+        "id": "legacy.DA_SkillItem_0008.fields_exact",
+        "ok": true,
+        "detail": "props=['Icon', 'ItemName', 'SkillDataMap', 'SkillItemID', 'bIsEnabled', 'bIsSpecial'] objects=False"
+      },
+      {
+        "id": "legacy.pkg_DA_SkillItem_0006",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.pkg_id.DA_SkillItem_0006",
+        "ok": true,
+        "detail": "57c601368ae69803 expected=57c601368ae69803"
+      },
+      {
+        "id": "legacy.pkg_GUI_Item_KEY_SILVER_KARI",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.icon_pkg_id.DA_SkillItem_0006",
+        "ok": true,
+        "detail": "859c96597e5ec947 expected=859c96597e5ec947"
+      },
+      {
+        "id": "legacy.pkg_DA_SkillItem_0007",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.pkg_id.DA_SkillItem_0007",
+        "ok": true,
+        "detail": "de990be5a87818f5 expected=de990be5a87818f5"
+      },
+      {
+        "id": "legacy.pkg_GUI_Item_KEY_GOLD_KARI",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.icon_pkg_id.DA_SkillItem_0007",
+        "ok": true,
+        "detail": "293019647d590840 expected=293019647d590840"
+      },
+      {
+        "id": "legacy.pkg_DA_SkillItem_0008",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.pkg_id.DA_SkillItem_0008",
+        "ok": true,
+        "detail": "785b7e08d609fcec expected=785b7e08d609fcec"
+      },
+      {
+        "id": "legacy.pkg_GUI_Item_KEY_FAMROOM_KARI",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.icon_pkg_id.DA_SkillItem_0008",
+        "ok": true,
+        "detail": "b3057b8a802110f3 expected=b3057b8a802110f3"
+      },
+      {
+        "id": "legacy.icon_tex.GUI_Item_KEY_FAMROOM_KARI",
+        "ok": true,
+        "detail": "{\"status\": \"extracted\", \"width\": 300, \"height\": 300, \"container_format\": \"PF_DXT5\", \"converted_bytes\": 20860, \"sha256\": \"1790aa7ae83eb949712b4f8899a53c3b914818403ae9b518bdfadc5239742c16\"}"
+      },
+      {
+        "id": "legacy.icon_tex.GUI_Item_KEY_GOLD_KARI",
+        "ok": true,
+        "detail": "{\"status\": \"extracted\", \"width\": 300, \"height\": 300, \"container_format\": \"PF_DXT5\", \"converted_bytes\": 31568, \"sha256\": \"ed3b350b7510a2f30f0e0175e17216633b43cc547cf686b670d08e360e72c15c\"}"
+      },
+      {
+        "id": "legacy.icon_tex.GUI_Item_KEY_SILVER_KARI",
+        "ok": true,
+        "detail": "{\"status\": \"extracted\", \"width\": 300, \"height\": 300, \"container_format\": \"PF_DXT5\", \"converted_bytes\": 22290, \"sha256\": \"2703bf7fcd96106c6a36fb057720a923c0fb6e98e5d0f114d9ae68c82851fa2b\"}"
+      },
+      {
+        "id": "legacy.key_items_3",
+        "ok": true,
+        "detail": "3"
+      },
+      {
+        "id": "legacy.key_items_names",
+        "ok": true,
+        "detail": "['DA_KeyItem_GoddessFragment', 'DA_KeyItem_Gold', 'DA_KeyItem_Silver']"
+      },
+      {
+        "id": "legacy.key_gold",
+        "ok": true,
+        "detail": "{\"KeyItemID\": \"KEY_GOLD\", \"KeyItemName\": {\"table\": \"DA_LocalizeTextData_Item\", \"key\": \"SYS_00KEY_02_00\"}, \"Description\": {\"table\": \"DA_LocalizeTextData_Item\", \"key\": \"SYS_00KEY_02_01\"}, \"Icon\": {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Card/Skillcard_GoldKey_KARI\"}, \"DisplaySpotID\": \"EBCS_SearchModeInteractPointID::KeyItemSpot01\"}"
+      },
+      {
+        "id": "legacy.key_silver",
+        "ok": true,
+        "detail": "{\"KeyItemID\": \"KEY_SILVER\", \"KeyItemName\": {\"table\": \"DA_LocalizeTextData_Item\", \"key\": \"SYS_00KEY_01_00\"}, \"Description\": {\"table\": \"DA_LocalizeTextData_Item\", \"key\": \"SYS_00KEY_01_01\"}, \"Icon\": {\"asset\": \"/Game/Bacchus/Art/Prop/Skill/Texture/Card/Skillcard_SilverKey_KARI\"}, \"DisplaySpotID\": \"EBCS_SearchModeInteractPointID::KeyItemSpot00\"}"
+      },
+      {
+        "id": "legacy.key_fragment",
+        "ok": true,
+        "detail": "{\"KeyItemID\": \"KEY_GODDESS_FRAGMENT\", \"KeyItemName\": {\"table\": \"DA_LocalizeTextData_Item\", \"key\": \"SYS_00KEY_03_00\"}, \"Description\": {\"table\": \"DA_LocalizeTextData_Item\", \"key\": \"SYS_00KEY_03_01\"}, \"DisplaySpotID\": \"EBCS_SearchModeInteractPointID::SpecialPoint00\", \"UnlockDrinksOnFirstGrant\": [{\"asset\": \"/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0120\"}], \"GrantOnFamDefeatedBy\": {\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0009\"}}"
+      },
+      {
+        "id": "legacy.pkg_DA_KeyItem_Gold",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.pkg_id.DA_KeyItem_Gold",
+        "ok": true,
+        "detail": "551972f607652045 expected=551972f607652045"
+      },
+      {
+        "id": "legacy.pkg_DA_KeyItem_Silver",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.pkg_id.DA_KeyItem_Silver",
+        "ok": true,
+        "detail": "e65960620a0e0c35 expected=e65960620a0e0c35"
+      },
+      {
+        "id": "legacy.pkg_DA_KeyItem_GoddessFragment",
+        "ok": true,
+        "detail": "hits=1"
+      },
+      {
+        "id": "legacy.pkg_id.DA_KeyItem_GoddessFragment",
+        "ok": true,
+        "detail": "3996abcfa95057c3 expected=3996abcfa95057c3"
+      },
+      {
+        "id": "legacy.card_tex.Skillcard_GoldKey_KARI",
+        "ok": true,
+        "detail": "{\"status\": \"extracted\", \"width\": 636, \"height\": 832, \"container_format\": \"PF_DXT5\", \"converted_bytes\": 88700, \"sha256\": \"b3fb7a667a6df710a861fa8bd2d776422b048ce6385a62f349fad309ef90fbd9\"}"
+      },
+      {
+        "id": "legacy.card_tex.Skillcard_SilverKey_KARI",
+        "ok": true,
+        "detail": "{\"status\": \"extracted\", \"width\": 636, \"height\": 832, \"container_format\": \"PF_DXT5\", \"converted_bytes\": 84629, \"sha256\": \"e333d6b6d52058e301bb7827c2ca915b0b9af77cc1905c6a19411f530d481501\"}"
+      },
+      {
+        "id": "legacy.main_rule_check_skill",
+        "ok": true,
+        "detail": "{\"asset\": \"/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001\"}"
+      },
+      {
+        "id": "legacy.refs.DA_SkillItem_0006",
+        "ok": true,
+        "detail": "inventory=1 refs_report=0 main_rule=0 skill_items=2"
+      },
+      {
+        "id": "legacy.refs.DA_SkillItem_0007",
+        "ok": true,
+        "detail": "inventory=1 refs_report=0 main_rule=0 skill_items=2"
+      },
+      {
+        "id": "legacy.refs.DA_SkillItem_0008",
+        "ok": true,
+        "detail": "inventory=1 refs_report=0 main_rule=0 skill_items=2"
+      },
+      {
+        "id": "manifest.headline",
+        "ok": true,
+        "detail": "{\"all_event_scripts\": 189, \"animation_das\": 72, \"audio_assets\": 52, \"audio_waves\": 52, \"chooser_tables\": 2, \"event_scripts_with_script\": 126, \"flipbook_backed_das\": 10, \"flipbooks\": 30, \"main_assets\": 537, \"media_backed_das\": 62, \"mouth_clips\": 11, \"movies\": 54, \"relevant_scripts\": 45, \"script_command_exports\": 6054, \"selected_packages_union\": 786, \"sprites\": 158, \"textures\": 186, \"trick_assets\": 29, \"trick_cutin_entries\": 9, \"trick_skill_items\": 19}"
+      },
+      {
+        "id": "manifest.gaps_20",
+        "ok": true,
+        "detail": "gaps=20 meta=20"
+      },
+      {
+        "id": "manifest.gap_0_keyword",
+        "ok": true,
+        "detail": "keyword='Blueprint function bodies/bytecode' text='Blueprint function bodies/bytecode (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are not decompiled; conditi'"
+      },
+      {
+        "id": "manifest.gap_1_keyword",
+        "ok": true,
+        "detail": "keyword='MediaPlayer/PaperZD/PaperFlipbook C++ runtime behavior' text='MediaPlayer/PaperZD/PaperFlipbook C++ runtime behavior lives in engine/plugin code and is inferred from serialized prope'"
+      },
+      {
+        "id": "manifest.gap_2_keyword",
+        "ok": true,
+        "detail": "keyword='Chooser evaluation is implemented' text='Chooser evaluation is implemented from serialized rows/column settings and GameplayTag containment semantics in tools/ga'"
+      },
+      {
+        "id": "manifest.gap_3_keyword",
+        "ok": true,
+        "detail": "keyword='Raw audio payloads are not included' text='Raw audio payloads are not included; only SoundWave metadata durations and EventScript PlaySE name references are report'"
+      },
+      {
+        "id": "manifest.gap_4_keyword",
+        "ok": true,
+        "detail": "keyword='template DA_FamSkillItem_Deck has 20 empty slots' text='Cooked template DA_FamSkillItem_Deck has 20 empty slots; runtime deck composition is not present in the asset and remain'"
+      },
+      {
+        "id": "manifest.gap_5_keyword",
+        "ok": true,
+        "detail": "keyword='Runtime inputs to the cut-in conditions' text='Runtime inputs to the cut-in conditions (the computed EBCS_FamTrickCutIn value from up to two item categories and the cu'"
+      },
+      {
+        "id": "manifest.gap_6_keyword",
+        "ok": true,
+        "detail": "keyword='The CS_EVENT_060_00 RunScript target is absent' text='The CS_EVENT_060_00 RunScript target is absent from the full cooked Windows package set and is recorded as a dead refere'"
+      },
+      {
+        "id": "manifest.gap_7_keyword",
+        "ok": true,
+        "detail": "keyword='Blueprint function bodies/bytecode are not decompiled; animation playback and cut-in flow' text='Blueprint function bodies/bytecode are not decompiled; animation playback and cut-in flow are inferred from serialized p'"
+      },
+      {
+        "id": "manifest.gap_8_keyword",
+        "ok": true,
+        "detail": "keyword='BCS_ChobiCondition_FamTrickCutIn on the CS_Battle_FamRule_CutIn entry If' text='BCS_ChobiCondition_FamTrickCutIn on the CS_Battle_FamRule_CutIn entry If serializes no properties; b17 native ctor/evalu'"
+      },
+      {
+        "id": "manifest.gap_9_keyword",
+        "ok": true,
+        "detail": "keyword='The trailing CS_Battle_FamRule_CutIn root If stores BCS_ChobiCondition_FamTableLevel' text='The trailing CS_Battle_FamRule_CutIn root If stores BCS_ChobiCondition_FamTableLevel Value=4 with no Op; b17 native ctor'"
+      },
+      {
+        "id": "manifest.gap_10_keyword",
+        "ok": true,
+        "detail": "keyword='23 of 62 media-backed animation DAs use Loop=UseMediaPlayerSetting' text='23 of 62 media-backed animation DAs use Loop=UseMediaPlayerSetting and MP_MainGame_Fam_00/01 serialize no Loop property;'"
+      },
+      {
+        "id": "manifest.gap_11_keyword",
+        "ok": true,
+        "detail": "keyword='Curve keyframes are decoded in fam_animations.json playback.curve_vectors' text='Curve keyframes are decoded in fam_animations.json playback.curve_vectors (6 curve assets, 13 FRichCurveKey records) but'"
+      },
+      {
+        "id": "manifest.gap_12_keyword",
+        "ok": true,
+        "detail": "keyword='PaperFlipbook sprite/texture pixel payloads are not embedded here' text='PaperFlipbook sprite/texture pixel payloads are not embedded here; flipbook frame timing/run mapping is data-driven and '"
+      },
+      {
+        "id": "manifest.gap_13_keyword",
+        "ok": true,
+        "detail": "keyword='Fullscreen cut-in movie T_FAM_RULE_CUTIN' text='Fullscreen cut-in movie T_FAM_RULE_CUTIN is emitted as a FullscreenMovie request (chroma_key=true, wait=false); the sequ'"
+      },
+      {
+        "id": "manifest.gap_14_keyword",
+        "ok": true,
+        "detail": "keyword='Audio payloads are not extracted; trick cut-in sound selection emits SoundCue names only' text='Audio payloads are not extracted; trick cut-in sound selection emits SoundCue names only (FemmeTrick_Bottle/Rule/Card/Co'"
+      },
+      {
+        "id": "manifest.gap_15_keyword",
+        "ok": true,
+        "detail": "keyword='Chooser row evaluation is implemented and self-tested' text='Chooser row evaluation is implemented and self-tested in tools/gameplay/fam_chooser_eval.py (143 vectors), but the PS4 s'"
+      },
+      {
+        "id": "manifest.gap_16_keyword",
+        "ok": true,
+        "detail": "keyword='DA_FamSkillItem_Deck has 20 empty slots in the cooked asset' text='DA_FamSkillItem_Deck has 20 empty slots in the cooked asset; runtime deck composition is absent.'"
+      },
+      {
+        "id": "manifest.gap_17_keyword",
+        "ok": true,
+        "detail": "keyword='Character rig BP_BT0000 component transforms' text='Character rig BP_BT0000 component transforms, mouth-table clip names and DrinkerStatus thresholds (AlcoholMax=15, LevelU'"
+      },
+      {
+        "id": "manifest.gap_18_keyword",
+        "ok": true,
+        "detail": "keyword='PlayFamAnimNoVoice, PlayFamAnimKeepCamera and PreloadFamAnim command parameter semantics are not decoded' text='PlayFamAnimNoVoice, PlayFamAnimKeepCamera and PreloadFamAnim command parameter semantics are not decoded; requests carry'"
+      },
+      {
+        "id": "manifest.gap_19_keyword",
+        "ok": true,
+        "detail": "keyword='Blocking in-scene cut-in playback' text='Blocking in-scene cut-in playback (42 frames at 24 fps = 1.75 s) before the trailing FamTableLevel check and idle loop i'"
+      },
+      {
+        "id": "manifest.animations",
+        "ok": true,
+        "detail": "count=72 backend={'media': 62, 'flipbook': 10}"
+      },
+      {
+        "id": "manifest.loop_counts",
+        "ok": true,
+        "detail": "[(\"('flipbook', False, 'flipbook_b_looping', False)\", 6), (\"('flipbook', True, 'flipbook_b_looping', True)\", 4), (\"('media', False, 'media_da_disabled', 'Disabled')\", 3), (\"('media', False, 'media_player_setting_unresolved', 'UseMediaPlayerSetting')\", 23), (\"('media', True, 'media_da_enabled', 'Enabled')\", 36)]"
+      },
+      {
+        "id": "manifest.flipbooks",
+        "ok": true,
+        "detail": "flipbooks=30 frames=764"
+      },
+      {
+        "id": "manifest.flipbook_backed_das",
+        "ok": true,
+        "detail": "10 flipbook DAs"
+      },
+      {
+        "id": "manifest.movies",
+        "ok": true,
+        "detail": "media_sources=54"
+      },
+      {
+        "id": "manifest.t_fam_rule_cutin",
+        "ok": true,
+        "detail": "{\"audio_streams\": 0, \"bytes\": 653707, \"duration_seconds\": 1.749958, \"faststart\": false, \"file_path\": \"./Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4\", \"filename_mismatch\": false, \"fps\": 24.0, \"fps_fraction\": \"24/1\", \"frame_count\": 42, \"has_audio\": false, \"height\": 1080, \"mp4_filename\": \"T_FAM_RULE_CUTIN.mp4\", \"name\": \"T_FAM_RULE_CUTIN\", \"pixel_format\": \"yuv420p\", \"profile_level\": \"Main@L4.2\", \"ps4_action\": \"remux_faststart\", \"sha256\": \"0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604\", \"width\": 1920}"
+      },
+      {
+        "id": "manifest.trick",
+        "ok": true,
+        "detail": "{\"combo_threshold\": 4, \"entry_wait_seconds\": 0.33, \"fullscreen_chroma_key\": true, \"fullscreen_movie\": \"T_FAM_RULE_CUTIN\", \"fullscreen_wait\": false, \"single_sounds\": {\"Bottle\": \"FemmeTrick_Bottle\", \"Card\": \"FemmeTrick_Card\", \"Rule\": \"FemmeTrick_Rule\"}, \"trailing_level_value\": 4, \"trailing_op_present\": false}"
+      },
+      {
+        "id": "manifest.characters",
+        "ok": true,
+        "detail": "{\"mouth_clip_count\": 11, \"rig_asset\": \"/Game/Bacchus/Gameplay/Character/Fam/BP_BT0000\", \"root_relative_location\": {\"x\": 0.0, \"y\": 0.0, \"z\": 170.0}, \"root_relative_scale\": {\"x\": 0.075, \"y\": 0.075, \"z\": 0.075}}"
+      },
+      {
+        "id": "manifest.chooser",
+        "ok": true,
+        "detail": "{\"fallback_animation\": \"DA_FamAnim_Idle_A_00\", \"table\": \"CT_MovieSource_Fam_V3\"}"
+      },
+      {
+        "id": "manifest.b17_resolutions",
+        "ok": true,
+        "detail": "[[\"b11.open.1_cs_event_060_00\", \"resolved\"], [\"b11.open.2_cutin_condition_defaults\", \"resolved\"], [\"b11.open.3_curve_key_data\", \"resolved\"], [\"b11.chooser_semantics\", \"resolved_inferred\"], [\"b11.binding.movies\", \"resolved\"], [\"b11.binding.typeb_mapping\", \"resolved\"], [\"b11.binding.flipbooks\", \"resolved\"], [\"b11.binding.audio\", \"resolved\"], [\"b11.open.4_deck_runtime_composition\", \"blocked\"]]"
+      },
+      {
+        "id": "manifest.curves",
+        "ok": true,
+        "detail": "assets=6 keys=13"
+      },
+      {
+        "id": "manifest.audio",
+        "ok": true,
+        "detail": "{\"channels\": {\"1\": 37, \"2\": 15}, \"folders\": {\"SE\": 15, \"Voice\": 37}, \"sound_classes\": {\"SC_SE\": 15, \"SC_Voice\": 37}, \"total\": 52}"
+      },
+      {
+        "id": "manifest.audio_waves",
+        "ok": true,
+        "detail": "52"
+      },
+      {
+        "id": "audit.all_checks",
+        "ok": true,
+        "detail": "failed=0"
+      }
+    ]
+  }
+}
