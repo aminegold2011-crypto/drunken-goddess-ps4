@@ -1,5 +1,12 @@
 # PS4 video playback design (task c09)
 
+> **Historical wave 1-4 clean-room design.** Wave-5 real video work
+> (OpenH264/FFmpeg decode, VideoOut/A-V sync, smoke ELFs) exists only on task
+> branches (`p25`, `p63`, etc.) and has not run on PS4 hardware. Current
+> status: [project_status.md](../project_status.md); wave-5 plan:
+> [real_port_plan.md](real_port_plan.md); release notes:
+> [RELEASE_NOTES.md](../RELEASE_NOTES.md).
+
 Status: research + recommended design, 2026-12-29, agent-33 (task c09).
 Scope: how the clean-room PS4 port of Drunken Goddess Reflux should play the
 original game's movies. Evidence comes only from the original Windows UE5 build

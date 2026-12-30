@@ -1,5 +1,12 @@
 # Boot and startup sequence (original UE5 Windows Shipping build)
 
+> **Original-build research (wave 1-4, retained as evidence).** Recommendations
+> below describe the earlier clean-room design; wave-5 recovered boot/title flow
+> is on branches `p03`/`p48`, host integration on `p18`, and PS4 entry wiring
+> `p28` is claimed/unmerged. Current status:
+> [project_status.md](../project_status.md); wave-5 plan:
+> [real_port_plan.md](../ps4/real_port_plan.md).
+
 Task: `b15` (agent-44). Companion structured evidence: `analysis/gameplay/boot_sequence.json`.
 This document traces the startup/boot behaviour observable in the original Drunken Goddess Reflux
 (`PUKEY GODDESS SHOT TRICK`) Windows Shipping build and lists what a clean-room PS4 runtime must

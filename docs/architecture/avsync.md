@@ -1,5 +1,10 @@
 # A/V sync master clock and presentation scheduler
 
+> **Historical wave 1-4 host module retained on `main`.** Not evidence of the
+> final wave-5 real A/V path; wave-5 work is branch-only and console PENDING.
+> Current status: [project_status.md](../project_status.md); release notes:
+> [RELEASE_NOTES.md](../RELEASE_NOTES.md).
+
 Status: implemented for the clean-room PS4 port (`src/avsync/`, `tests/avsync/`).
 Owner task: `r09` (agent-17). No original game media is stored in git; all test
 video/PCM fixtures are synthetic and generated at runtime in temporary

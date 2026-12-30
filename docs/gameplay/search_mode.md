@@ -1,5 +1,12 @@
 # Search Mode and Collection Mechanics
 
+> **Historical original-build research (task b10).** Statements below about
+> clean-room fallbacks/implementation describe the wave 1-4 prototype, which
+> wave 5 supersedes. Wave-5 recovered search rules/dossiers are on branches
+> `p06`/`p41`/`p59`; replacement runtime integration (`p16`) is still claimed
+> and unmerged. Current status: [project_status.md](../project_status.md);
+> wave-5 plan: [real_port_plan.md](../ps4/real_port_plan.md).
+
 Research deliverable for task **b10**. This document inventories the Search mode of the original UE5 Windows build and reconstructs its user flow and rules from the cooked package JSON export.
 
 - Machine-readable companion: [`analysis/gameplay/search_mode.json`](../../analysis/gameplay/search_mode.json) (1,358,834 bytes, SHA256 `C01D12EA01316188477FBEA66C5810819DA440B4541FCD19596EE76FF21AF7A6`)

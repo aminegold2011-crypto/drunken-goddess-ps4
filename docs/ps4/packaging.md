@@ -1,5 +1,12 @@
 # PS4 packaging and launch path (unsigned homebrew)
 
+> **Scope note (wave 5).** `main` still carries the historical wave-4 packaging
+> pipeline described here. Wave-5 packaging tooling (`bundle_reference.py`,
+> `release_split.py`, versioned references) and bundle-v2 plan live only on
+> unmerged branches `agent-31/p66` and `agent-46/p84`; no v2 bundle/PKG exists
+> or is published. See [RELEASE_NOTES.md](../RELEASE_NOTES.md) for current
+> release status/commands and [project_status.md](../project_status.md).
+
 Status: research complete and host-verified (2026-12-29, agent-47, task `c04`).
 This document describes the current **unsigned / fake-PKG** PS4 path for our clean-room port:
 compiled OpenOrbis ELF -> fSELF/OELF -> `eboot.bin` -> GP4 project -> fake `.pkg` -> install and

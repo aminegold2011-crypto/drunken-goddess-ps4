@@ -1,0 +1,634 @@
+{
+  "schema": "dgps4.release-snapshot/1",
+  "generated_utc": "2026-12-30T13:51:50Z",
+  "repository": "aminegold2011-crypto/drunken-goddess-ps4",
+  "source": "GitHub Releases API (authenticated token not persisted in repo or file)",
+  "observed_release_tags": [
+    "agent-state",
+    "bundle-uniform720-v1",
+    "originals",
+    "ps4-fake-pkg-v1.0"
+  ],
+  "game_releases": [
+    {
+      "tag_name": "ps4-fake-pkg-v1.0",
+      "name": "ps4-fake-pkg-v1.0 (full-asset unsigned fake PKG)",
+      "published_at": "2026-12-29T22:36:33Z",
+      "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/ps4-fake-pkg-v1.0",
+      "draft": false,
+      "prerelease": true,
+      "asset_count": 5,
+      "total_asset_bytes": 2554215341,
+      "assets": [
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+          "size": 1992294400,
+          "sha256": "5e4c492b8fc1825a054a94c7119ccb220260c1bbef39c79fdbbafca32ac2b58a"
+        },
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+          "size": 561840128,
+          "sha256": "1402f61f7eb8dcfdd8910d27bbd87dbea814f2a767b9197cb41149ce4c093ef1"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 509,
+          "sha256": "9460805fbc5ef81cceff4c6ddae18112498e0911e8407339430979c8669f369a"
+        },
+        {
+          "name": "build-info.txt",
+          "size": 2105,
+          "sha256": "d855422e76711f2fc5f4b6faddb8d1c33ff239e3434d8f36e343fe85c08f59e4"
+        },
+        {
+          "name": "package-report.json",
+          "size": 78199,
+          "sha256": "7fc720a6e945f2bd2d09f494d073f4e7946b938187b7b34ae20004449749f2aa"
+        }
+      ]
+    },
+    {
+      "tag_name": "originals",
+      "name": "Original UE5 core archive (canonical input)",
+      "published_at": "2026-12-29T09:35:22Z",
+      "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/originals",
+      "draft": false,
+      "prerelease": true,
+      "asset_count": 1,
+      "total_asset_bytes": 1195412703,
+      "assets": [
+        {
+          "name": "original-ue5-core.zip",
+          "size": 1195412703,
+          "sha256": "221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7"
+        }
+      ]
+    },
+    {
+      "tag_name": "bundle-uniform720-v1",
+      "name": "bundle-uniform720-v1 (uniform720 x12 asset bundle)",
+      "published_at": "2026-12-29T22:31:25Z",
+      "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/bundle-uniform720-v1",
+      "draft": false,
+      "prerelease": true,
+      "asset_count": 102,
+      "total_asset_bytes": 2544510426,
+      "assets": [
+        {
+          "name": "SHA256SUMS",
+          "size": 8165,
+          "sha256": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e"
+        },
+        {
+          "name": "audio.dgpack",
+          "size": 5059540,
+          "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6"
+        },
+        {
+          "name": "audio_bgm.dgpack",
+          "size": 566989288,
+          "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378"
+        },
+        {
+          "name": "audio_se.dgpack",
+          "size": 59436256,
+          "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48"
+        },
+        {
+          "name": "audio_voice.dgpack",
+          "size": 358782048,
+          "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db"
+        },
+        {
+          "name": "budget_report.json",
+          "size": 22405,
+          "sha256": "e229e323ef39deda68d12e86ded0f22a62fd41dd00ab76b5147434e5b56858db"
+        },
+        {
+          "name": "budget_report.md",
+          "size": 12939,
+          "sha256": "1d54afa8cd36f13a70783ec2f3b2e612288c587d2279a54f110a5d321525e2f0"
+        },
+        {
+          "name": "bundle_lock.json",
+          "size": 21241,
+          "sha256": "21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5"
+        },
+        {
+          "name": "bundle_report.json",
+          "size": 43167,
+          "sha256": "fcc753ec3bdbd3a6f73a711d13dd5c985423c5aa02761725b748311752e9a35a"
+        },
+        {
+          "name": "core.dgpack",
+          "size": 915955,
+          "sha256": "135f795c2a424ddd481f0112b17ff8bbb12eba48b8952f9dde9684c41a872f69"
+        },
+        {
+          "name": "data.dgpack",
+          "size": 2321633,
+          "sha256": "781c47e4fd890ecb09d5dae7c3986fc3d180277cdf7dbffe47d50d16f1a25cde"
+        },
+        {
+          "name": "fonts.dgpack",
+          "size": 41789450,
+          "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1111625,
+          "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8"
+        },
+        {
+          "name": "misc.dgpack",
+          "size": 251166996,
+          "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a"
+        },
+        {
+          "name": "movie_00.mp4",
+          "size": 129552,
+          "sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275"
+        },
+        {
+          "name": "movie_01.mp4",
+          "size": 331536,
+          "sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42"
+        },
+        {
+          "name": "movie_02.mp4",
+          "size": 452830,
+          "sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3"
+        },
+        {
+          "name": "movie_03.mp4",
+          "size": 424254,
+          "sha256": "ea25d428128f55f78d4d4a8c59b1cb5a6ef0c0e52cb25700c2fecf85f3eb31b6"
+        },
+        {
+          "name": "movie_04.mp4",
+          "size": 12888287,
+          "sha256": "1dd796b1bcd66983b9a33a9e6c935a0830f105efb7999a3bdde8a74cc5885117"
+        },
+        {
+          "name": "movie_05.mp4",
+          "size": 702678,
+          "sha256": "cecd59f28f7b3da589d58d7ae25d3db874bf812a6c543bba4d43468a68fe0ddd"
+        },
+        {
+          "name": "movie_06.mp4",
+          "size": 550855,
+          "sha256": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0"
+        },
+        {
+          "name": "movie_07.mp4",
+          "size": 491570,
+          "sha256": "7a542f91eccf851758c3b8ab56c374a5adf64cff1065fa1fdec6ecc8b665380a"
+        },
+        {
+          "name": "movie_08.mp4",
+          "size": 1041513,
+          "sha256": "62257e1967357393f8fcf05d54d03b262e6dc2bab58365e0e02d1e32250b43d9"
+        },
+        {
+          "name": "movie_09.mp4",
+          "size": 1951820,
+          "sha256": "61da4e667b93d7765722bd84ef00c85048ceacf20083bc25800ce67620636b3b"
+        },
+        {
+          "name": "movie_10.mp4",
+          "size": 2892366,
+          "sha256": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c"
+        },
+        {
+          "name": "movie_11.mp4",
+          "size": 3106015,
+          "sha256": "f467b5d12e614c3b80f961fbba8756dd6615c55ca5a7204f755b1180dedb2a39"
+        },
+        {
+          "name": "movie_12.mp4",
+          "size": 2658101,
+          "sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc"
+        },
+        {
+          "name": "movie_13.mp4",
+          "size": 4968808,
+          "sha256": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94"
+        },
+        {
+          "name": "movie_14.mp4",
+          "size": 168719,
+          "sha256": "d172aad21e2e95d933778b5d7ec89ff356dd112f5871a1d722a7dbfb4d770e2c"
+        },
+        {
+          "name": "movie_15.mp4",
+          "size": 165454,
+          "sha256": "e26b38f19fd71ac080c9549aec680c446368f2f7cd2b8d34e14a8f4fa2486811"
+        },
+        {
+          "name": "movie_16.mp4",
+          "size": 167021,
+          "sha256": "ce62415e4ff56a4ff07b34a00ecbff814f101c2bc7ecf89b0210b3bcf6d61ef4"
+        },
+        {
+          "name": "movie_17.mp4",
+          "size": 166924,
+          "sha256": "e8f7eefb511417bacd4381e65c3796767f9e7c4b90883df4f4c707bb70908cc4"
+        },
+        {
+          "name": "movie_18.mp4",
+          "size": 164554,
+          "sha256": "d46c2f7b105364345c001b0fc2ea5de8163d67d215c8ccbb1f8816c4b65ab0e2"
+        },
+        {
+          "name": "movie_19.mp4",
+          "size": 163619,
+          "sha256": "ea211f00be386a0a3a0407c2740c534114daad79bd334f8924aec795c80e3c4f"
+        },
+        {
+          "name": "movie_20.mp4",
+          "size": 166189,
+          "sha256": "71536685b95dbd9eeb7fb52844104f0630ae3bfb77ffb94792331a4cd3e7ce34"
+        },
+        {
+          "name": "movie_21.mp4",
+          "size": 166215,
+          "sha256": "4327be0d5a40a3511523b20c7d0fad55130e30cde3e3119bfe309bba58ee5139"
+        },
+        {
+          "name": "movie_22.mp4",
+          "size": 166089,
+          "sha256": "7ef2b6a22cce79ac6cd55f2552b73e7ecb8c91363855991599d57df87d17f76c"
+        },
+        {
+          "name": "movie_23.mp4",
+          "size": 163660,
+          "sha256": "aac25597fcced735a9b5bb8913c784c6b0381b1cc546d52ae97440c27fc66c40"
+        },
+        {
+          "name": "movie_24.mp4",
+          "size": 165573,
+          "sha256": "62a2159bf5511d63528138397737fdca97abac35076be8b7a592dd2efefa12a5"
+        },
+        {
+          "name": "movie_25.mp4",
+          "size": 166591,
+          "sha256": "529a14992ecedfb68a33bb425883b51501f67530f9b34440429cb2bee7c97fb9"
+        },
+        {
+          "name": "movie_26.mp4",
+          "size": 166308,
+          "sha256": "86851201e81e640b629f689f825b03fc10591e7285f8806330a8186dde14f76e"
+        },
+        {
+          "name": "movie_27.mp4",
+          "size": 165310,
+          "sha256": "1b19bf2f7a98c3d7247c4808cd4251a3e91c3a1f801be8c0addd20e4a2a8fb1f"
+        },
+        {
+          "name": "movie_28.mp4",
+          "size": 165164,
+          "sha256": "9f52e1ff700ba93a4e53136e70789ccb39292f9ce5021011cc8b7d9578c5871c"
+        },
+        {
+          "name": "movie_29.mp4",
+          "size": 31156,
+          "sha256": "c457688b7381607b5be4df792b395610a73803ebc7f0d0c9b80e479e4b0c8a9b"
+        },
+        {
+          "name": "movie_30.mp4",
+          "size": 172403,
+          "sha256": "6716424a28d94830cbd1b8c3c13692d807f08f6bbc6474de1d2405c4f245e0df"
+        },
+        {
+          "name": "movie_31.mp4",
+          "size": 221152,
+          "sha256": "067da2fdd3b973de5c87998625b981bf500ad36e863fbde3fea0444836cf8c2c"
+        },
+        {
+          "name": "movie_32.mp4",
+          "size": 175924,
+          "sha256": "d671b7c429359e10e2dd24f5f5fd1c3fde22f9f8532ef800f0a5e4f7b035a79b"
+        },
+        {
+          "name": "movie_33.mp4",
+          "size": 41637,
+          "sha256": "e6f4b8d6b64f029d15d4e5f7dac3419aec089014470121393446342ec1b0199a"
+        },
+        {
+          "name": "movie_34.mp4",
+          "size": 382991,
+          "sha256": "3c8b2010583a149bcde652a377355dc1e9d92e3bcb2b8bae8f891473313e217d"
+        },
+        {
+          "name": "movie_35.mp4",
+          "size": 96237,
+          "sha256": "481840cab8f4a1ffaccc5fb4cfdcfd0dda4f5da26f8c656966c76ef7b044c7e1"
+        },
+        {
+          "name": "movie_36.mp4",
+          "size": 384391,
+          "sha256": "501ec19e49302a132b526202fb43ab6a0e1eec76d635841cee14af73b2423bd7"
+        },
+        {
+          "name": "movie_37.mp4",
+          "size": 346923,
+          "sha256": "b75d4d7f67f0db46575167cfe52acb30ce6a799096c29e507c18c2d2215dfe5a"
+        },
+        {
+          "name": "movie_38.mp4",
+          "size": 301002,
+          "sha256": "60c07ef28efd45de833c59231f437bb062db79b3d0acc1224338b8ad26244163"
+        },
+        {
+          "name": "movie_39.mp4",
+          "size": 530148,
+          "sha256": "41519597750d438c376f9e79a7a3c4cd3513091dab1bb0755e5a9314e2a23b55"
+        },
+        {
+          "name": "movie_40.mp4",
+          "size": 395780,
+          "sha256": "92329e39fd9be57cf0fdaf292767bb2bfe95aa0f2df5915f239daa0dc74888b6"
+        },
+        {
+          "name": "movie_41.mp4",
+          "size": 700430,
+          "sha256": "f7340c851f2e024126cbed564debc23bf0bd175b418fc229e6f16597ee50c5ac"
+        },
+        {
+          "name": "movie_42.mp4",
+          "size": 254936,
+          "sha256": "58bcbdda9e0ae5c3dfa125dd44eaf1c2c3d67472c826b25fbc5ab77992b6559d"
+        },
+        {
+          "name": "movie_43.mp4",
+          "size": 567185,
+          "sha256": "681f70bc685c1d44807e8d5b464f9243d84536210429751a517545ace43f8c9c"
+        },
+        {
+          "name": "movie_44.mp4",
+          "size": 168111,
+          "sha256": "c1c738fdc5d9b91696123379218da2f927fb405d5b0d0d7987b6b3b7b6cd52cb"
+        },
+        {
+          "name": "movie_45.mp4",
+          "size": 966039,
+          "sha256": "2cca754b169ad7a4d46d62157da01910f1901f44af40bf1ef9d4a7ea6e6919d0"
+        },
+        {
+          "name": "movie_46.mp4",
+          "size": 229294,
+          "sha256": "15d0ef70b5d6a8fd59f293ef4470ffb5a3aa75642037736c6b804598b8513b9f"
+        },
+        {
+          "name": "movie_47.mp4",
+          "size": 1421326,
+          "sha256": "9ef77ddd3e430c59520dae94393456d2e1bda062513da5bf27e8d706ead3cc2c"
+        },
+        {
+          "name": "movie_48.mp4",
+          "size": 143454,
+          "sha256": "54c44547aa0c1c954ad70807868694b2a43fe071bf639189e1c47617cbcad0f5"
+        },
+        {
+          "name": "movie_49.mp4",
+          "size": 144026,
+          "sha256": "493e4adfffb6aa5a2aa4fb6a02fa06d73fdd6cd2e2972d457c2e2561d812f4a7"
+        },
+        {
+          "name": "movie_50.mp4",
+          "size": 287209,
+          "sha256": "84513ebca92aebadf8d17089a659f118b59f559496bd2b75cdb4f6243c10f073"
+        },
+        {
+          "name": "movie_51.mp4",
+          "size": 100550,
+          "sha256": "727efba09d16524dfac9f49d299e2d5b47a8e45a3c87c3fc7f6aa1cd72d992ac"
+        },
+        {
+          "name": "movie_52.mp4",
+          "size": 79449,
+          "sha256": "b2d5e942b753af7cfa9e1803c250e789bf67db07b73b3f04238f5c6c03203b1f"
+        },
+        {
+          "name": "movie_53.mp4",
+          "size": 190310,
+          "sha256": "538ea08c1a5ab43c9124877e8c2fccedf0a942c0f3278428767f4a9542a1af4c"
+        },
+        {
+          "name": "movie_54.mp4",
+          "size": 144376,
+          "sha256": "827ddee1c2edc6aad4df921a44aa40ff24bd7ffb49d6862df0067176ffd516c2"
+        },
+        {
+          "name": "movie_55.mp4",
+          "size": 37581,
+          "sha256": "f40f0d24892e465e4df2ac63fb17f6ba1ddb29da082b6cbb3a8016e5c43a9d56"
+        },
+        {
+          "name": "movie_56.mp4",
+          "size": 53397,
+          "sha256": "89181f8b26cadb7ebf47d1a08fde8e65232335bddcc29dd706dc3b1957a37088"
+        },
+        {
+          "name": "movie_57.mp4",
+          "size": 420962,
+          "sha256": "5732c686df4d30e12a1d95550aa394a476ed558e90c92a53a560a5f5acdb9d96"
+        },
+        {
+          "name": "movie_58.mp4",
+          "size": 44767,
+          "sha256": "9e578285b3206a24010d2b272d1750e51ef0b48e4fd48ed52dd138a0e1ccb039"
+        },
+        {
+          "name": "movie_59.mp4",
+          "size": 39157,
+          "sha256": "8e7da68934fad752b65c85904d7678376a6ad5c1afa54d298d54e1294bf803db"
+        },
+        {
+          "name": "movie_60.mp4",
+          "size": 84073,
+          "sha256": "559eeef4c83c522a056c20b9fdbb8903ec073406e3c38515ba5e2598cf030100"
+        },
+        {
+          "name": "movie_61.mp4",
+          "size": 175404,
+          "sha256": "4eac481405951e15eae2dab7ca361cc845a8c7e9840d205ac56b6e03f7153d06"
+        },
+        {
+          "name": "movie_62.mp4",
+          "size": 161487,
+          "sha256": "44e38abfd545ea0cdb0aed1b6601056989f61cd855711a790a30149d97753104"
+        },
+        {
+          "name": "movie_63.mp4",
+          "size": 165990,
+          "sha256": "b5cde7a02a1b9b5b1fb00df9235fd276076aa8d622a7c2007b514846b8c4f881"
+        },
+        {
+          "name": "movie_64.mp4",
+          "size": 144017,
+          "sha256": "6c8961dd1ea523c2cb404e822dc439c1f0acee5d8e6d6880f8f17b93f3456e12"
+        },
+        {
+          "name": "movie_65.mp4",
+          "size": 123214,
+          "sha256": "5ec1c4d91da843d779b5e98832f393c287a1bb7d2fd41fc3dd3710c99b7417d6"
+        },
+        {
+          "name": "movie_66.mp4",
+          "size": 122436,
+          "sha256": "9e376a403a01da5437a19df5695fb45af29941b64b127063b754bbd2f704d84f"
+        },
+        {
+          "name": "movie_67.mp4",
+          "size": 123532,
+          "sha256": "32192162e2c22b117a724389fb80b0ab17cc2498cda4bfad99b7809bc152d4b8"
+        },
+        {
+          "name": "movie_68.mp4",
+          "size": 20567661,
+          "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05"
+        },
+        {
+          "name": "movie_69.mp4",
+          "size": 20693764,
+          "sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974"
+        },
+        {
+          "name": "movie_70.mp4",
+          "size": 20171956,
+          "sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a"
+        },
+        {
+          "name": "movie_71.mp4",
+          "size": 435267,
+          "sha256": "c0621adb3dd6d2033dcebba5b5d31e3b976a4867dcf83fff672a205ee6ffb2aa"
+        },
+        {
+          "name": "movie_72.mp4",
+          "size": 248837,
+          "sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c"
+        },
+        {
+          "name": "movie_73.mp4",
+          "size": 158670,
+          "sha256": "7227c4b651f5671dd63c4ffd9a8baa319ba2d21464d988b6e9a0aa0b268d8506"
+        },
+        {
+          "name": "movie_74.mp4",
+          "size": 415696,
+          "sha256": "091aec507716e66be8d37b1d063b74a1de75c103426dea1771a80d22af60d578"
+        },
+        {
+          "name": "movie_75.mp4",
+          "size": 286235,
+          "sha256": "cb2d8ee38e7f195ddd768d32a944fb81fbceba5c0c9ceeabe84b0a1905ef666c"
+        },
+        {
+          "name": "movie_76.mp4",
+          "size": 407304,
+          "sha256": "5ab8939603f1ffa23b1b2cab562f8ed631bb7a41e11f62909d34952bfa44d55f"
+        },
+        {
+          "name": "movie_77.mp4",
+          "size": 375049,
+          "sha256": "ed0210cfad9565101aa40982c5c8cbb92d6e54a0e38e668297400e2904e2ab4e"
+        },
+        {
+          "name": "movie_78.mp4",
+          "size": 755533,
+          "sha256": "0328ea1577687687dabd007c70b5821a95e5d9a8178e5088708885b2eb0106b9"
+        },
+        {
+          "name": "movie_79.mp4",
+          "size": 460731,
+          "sha256": "023c31befc673d42d9f5f1a43274287e06fe7be73d6fa29ad75c709a2ff06135"
+        },
+        {
+          "name": "movie_80.mp4",
+          "size": 1386209,
+          "sha256": "0f14e83da445e415a26ebd26dd1949109f79292b8c6c7e898806dc2119f26a01"
+        },
+        {
+          "name": "movie_81.mp4",
+          "size": 435854,
+          "sha256": "1745d521146e0a848180bce2d15172285ba277c1cebf4d7ca78afb86f88a2443"
+        },
+        {
+          "name": "movie_82.mp4",
+          "size": 561483,
+          "sha256": "405ad6de31a85e003affd0c9397226b37669c5ab866fb0269549070a42c522d6"
+        },
+        {
+          "name": "movie_83.mp4",
+          "size": 2360270,
+          "sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd"
+        },
+        {
+          "name": "movie_84.mp4",
+          "size": 3415819,
+          "sha256": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74"
+        },
+        {
+          "name": "sha256_index.json",
+          "size": 15061,
+          "sha256": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a"
+        },
+        {
+          "name": "textures.dgpack",
+          "size": 1064824576,
+          "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94"
+        },
+        {
+          "name": "ui.dgpack",
+          "size": 73603712,
+          "sha256": "cd13831cfc9902cf9383c89086c4ef50b50a8d3c1a2666efcef4783916fc9aab"
+        }
+      ]
+    }
+  ],
+  "internal_releases": [
+    {
+      "tag_name": "agent-state",
+      "published_at": "2026-12-29T10:18:58Z",
+      "asset_count": 617,
+      "total_asset_bytes": 9715397804,
+      "note": "Internal fleet checkpoints; not a game release."
+    }
+  ],
+  "wave5_final_release": {
+    "status": "NOT_PUBLISHED",
+    "checked_utc": "2026-12-30T13:51:50Z",
+    "expected_tag_examples": [
+      "bundle-uniform720-v2",
+      "ps4-fake-pkg-v2.0"
+    ],
+    "note": "No bundle-uniform720-v2 or ps4-fake-pkg-v2.0 tag or asset exists in the Releases API at snapshot; expected names are planning labels from p30, not published artifacts."
+  },
+  "historical_v1_pkg": {
+    "tag": "ps4-fake-pkg-v1.0",
+    "full_pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "full_pkg_bytes": 2554134528,
+    "full_pkg_sha256": "976f30c696a20faef6b45b78d9b17e6c00834aa4af8c2b644b5bab8095bd0467",
+    "source": "SHA256SUMS.txt asset in ps4-fake-pkg-v1.0; full PKG reconstructed from part-aa + part-ab",
+    "note": "Historical wave-4 clean-room service-shell PKG; not the wave-5 final deliverable and not hardware-validated."
+  },
+  "wave5_bundle_v2_plan_projection": {
+    "source_task": "p84",
+    "source_branch": "agent-46/p84",
+    "source_head_sha": "9d7bd1046979198cdb2e4686ef6be3710148953b",
+    "schema": "dg.bundle-v2-plan/1",
+    "entries": 2681,
+    "packed_entries": 2596,
+    "loose_entries": 85,
+    "packs": 10,
+    "anchored_total_bytes": 2563189791,
+    "anchored_pack_bytes": 2444803422,
+    "loose_bytes": 118386369,
+    "rule_only_total_min_bytes": 2544399391,
+    "rule_only_total_max_bytes": 2588753951,
+    "budget_bytes": 2684354560,
+    "anchored_headroom_bytes": 121164769,
+    "note": "Projection only from committed metadata; no v2 payloads, pack hashes, PKG bytes, or release part count are asserted."
+  }
+}
