@@ -1,0 +1,508 @@
+// EventScript runtime event router (task r14, clean-room).
+#include "dg/event_runtime/event_router.hpp"
+
+#include <algorithm>
+#include <cstdint>
+#include <string>
+#include <string_view>
+#include <utility>
+
+namespace dg::event_runtime {
+namespace {
+
+struct EventKindCategory {
+  const char* kind;
+  const char* category;
+};
+
+#include "event_category_table.inc"
+
+constexpr std::size_t kEventKindCategoryCount =
+    sizeof(kEventKindCategories) / sizeof(kEventKindCategories[0]);
+
+bool payload_bool(const Json& payload, std::string_view key,
+                  bool fallback = false) {
+  if (!payload.is_object()) {
+    return fallback;
+  }
+  const Json* value = payload.find(key);
+  if (value != nullptr && value->is_bool()) {
+    return value->as_bool();
+  }
+  return fallback;
+}
+
+int64_t payload_int(const Json& payload, std::string_view key,
+                    int64_t fallback = 0) {
+  if (!payload.is_object()) {
+    return fallback;
+  }
+  const Json* value = payload.find(key);
+  if (value == nullptr) {
+    return fallback;
+  }
+  if (value->is_integer()) {
+    return value->as_int();
+  }
+  if (value->is_real()) {
+    return static_cast<int64_t>(value->as_double());
+  }
+  return fallback;
+}
+
+std::string payload_string(const Json& payload, std::string_view key) {
+  if (!payload.is_object()) {
+    return std::string();
+  }
+  const Json* value = payload.find(key);
+  if (value != nullptr && value->is_string()) {
+    return value->as_string();
+  }
+  return std::string();
+}
+
+void add_unique(std::vector<std::string>& values, const std::string& value) {
+  if (std::find(values.begin(), values.end(), value) == values.end()) {
+    values.push_back(value);
+  }
+}
+
+int count_kind_in(const std::vector<story::OutputEvent>& events,
+                  std::string_view kind) {
+  return static_cast<int>(std::count_if(
+      events.begin(), events.end(), [kind](const story::OutputEvent& event) {
+        return event.kind == kind;
+      }));
+}
+
+}  // namespace
+
+const char* route_category_name(RouteCategory category) {
+  switch (category) {
+    case RouteCategory::Lifecycle: return "lifecycle";
+    case RouteCategory::Control: return "control";
+    case RouteCategory::Dialogue: return "dialogue";
+    case RouteCategory::Wait: return "wait";
+    case RouteCategory::Audio: return "audio";
+    case RouteCategory::Animation: return "animation";
+    case RouteCategory::Actor: return "actor";
+    case RouteCategory::Camera: return "camera";
+    case RouteCategory::Board: return "board";
+    case RouteCategory::Comic: return "comic";
+    case RouteCategory::Effect: return "effect";
+    case RouteCategory::Fade: return "fade";
+    case RouteCategory::Flow: return "flow";
+    case RouteCategory::Gameplay: return "gameplay";
+    case RouteCategory::Glass: return "glass";
+    case RouteCategory::Input: return "input";
+    case RouteCategory::Level: return "level";
+    case RouteCategory::Movie: return "movie";
+    case RouteCategory::Save: return "save";
+    case RouteCategory::System: return "system";
+    case RouteCategory::Ui: return "ui";
+    case RouteCategory::Unknown: return "unknown";
+  }
+  return "unknown";
+}
+
+RouteCategory route_category_from_name(std::string_view name) {
+  if (name == "lifecycle") return RouteCategory::Lifecycle;
+  if (name == "control") return RouteCategory::Control;
+  if (name == "dialogue") return RouteCategory::Dialogue;
+  if (name == "wait") return RouteCategory::Wait;
+  if (name == "audio") return RouteCategory::Audio;
+  if (name == "animation") return RouteCategory::Animation;
+  if (name == "actor") return RouteCategory::Actor;
+  if (name == "camera") return RouteCategory::Camera;
+  if (name == "board") return RouteCategory::Board;
+  if (name == "comic") return RouteCategory::Comic;
+  if (name == "effect") return RouteCategory::Effect;
+  if (name == "fade") return RouteCategory::Fade;
+  if (name == "flow") return RouteCategory::Flow;
+  if (name == "gameplay") return RouteCategory::Gameplay;
+  if (name == "glass") return RouteCategory::Glass;
+  if (name == "input") return RouteCategory::Input;
+  if (name == "level") return RouteCategory::Level;
+  if (name == "movie") return RouteCategory::Movie;
+  if (name == "save") return RouteCategory::Save;
+  if (name == "system") return RouteCategory::System;
+  if (name == "ui") return RouteCategory::Ui;
+  return RouteCategory::Unknown;
+}
+
+bool is_lifecycle_kind(std::string_view kind) {
+  return kind == "script_started" || kind == "script_finished" ||
+         kind == "choice_selected" || kind == "external_event" ||
+         kind == "external_resume";
+}
+
+const char* event_kind_category(std::string_view kind) {
+  for (std::size_t i = 0; i < kEventKindCategoryCount; ++i) {
+    if (kind == kEventKindCategories[i].kind) {
+      return kEventKindCategories[i].category;
+    }
+  }
+  return nullptr;
+}
+
+std::size_t event_kind_category_count() {
+  return kEventKindCategoryCount;
+}
+
+RouteCategory classify_event_kind(std::string_view kind) {
+  if (is_lifecycle_kind(kind)) {
+    return RouteCategory::Lifecycle;
+  }
+  if (kind == "command") {
+    return RouteCategory::Unknown;
+  }
+  const char* category = event_kind_category(kind);
+  if (category == nullptr) {
+    return RouteCategory::Unknown;
+  }
+  return route_category_from_name(category);
+}
+
+// ---------------------------------------------------------------------------
+// Recording mocks
+// ---------------------------------------------------------------------------
+
+void RecordingDialogueService::on_dialogue_event(
+    const story::OutputEvent& event) {
+  events.push_back(event);
+}
+
+int RecordingDialogueService::count_kind(std::string_view kind) const {
+  return count_kind_in(events, kind);
+}
+
+void RecordingAudioService::on_audio_event(const story::OutputEvent& event) {
+  events.push_back(event);
+}
+
+int RecordingAudioService::count_kind(std::string_view kind) const {
+  return count_kind_in(events, kind);
+}
+
+void RecordingPresentationService::on_presentation_event(
+    RouteCategory category, const story::OutputEvent& event) {
+  events.push_back(event);
+  categories.push_back(category);
+}
+
+int RecordingPresentationService::count_kind(std::string_view kind) const {
+  return count_kind_in(events, kind);
+}
+
+int RecordingPresentationService::count_category(RouteCategory category) const {
+  return static_cast<int>(
+      std::count(categories.begin(), categories.end(), category));
+}
+
+void RecordingGameplayService::on_gameplay_event(
+    const story::OutputEvent& event) {
+  events.push_back(event);
+}
+
+int RecordingGameplayService::count_kind(std::string_view kind) const {
+  return count_kind_in(events, kind);
+}
+
+void RecordingSaveService::on_save_event(const story::OutputEvent& event) {
+  events.push_back(event);
+}
+
+int RecordingSaveService::count_kind(std::string_view kind) const {
+  return count_kind_in(events, kind);
+}
+
+// ---------------------------------------------------------------------------
+// Concrete runtime services
+// ---------------------------------------------------------------------------
+
+void RuntimeAudioService::on_audio_event(const story::OutputEvent& event) {
+  events_.push_back(event);
+  if (event.kind == "set_challenge_bgm_level") {
+    const int level = static_cast<int>(payload_int(event.payload, "level", 0));
+    state_.search.challenge_bgm_level = level;
+    state_.challenge.bgm_game_level = level;
+  }
+}
+
+int RuntimeAudioService::count_kind(std::string_view kind) const {
+  return count_kind_in(events_, kind);
+}
+
+void RuntimeGameplayService::on_gameplay_event(
+    const story::OutputEvent& event) {
+  events_.push_back(event);
+  applied_.push_back(event.kind);
+  const Json& payload = event.payload;
+  if (event.kind == "set_fam_in_room") {
+    const bool in_room = payload_bool(payload, "in_room", false);
+    state_.search.fam_in_room = in_room;
+    state_.profile.fam_in_room = in_room;
+  } else if (event.kind == "set_player_in_fam_room") {
+    state_.search.player_in_fam_room = payload_bool(payload, "in_room", false);
+  } else if (event.kind == "clear_fam_room_morning_talk") {
+    state_.search.fam_room_morning_talk = false;
+    state_.profile.fam_room_morning_talk_pending = false;
+  } else if (event.kind == "use_bar_drink") {
+    if (catalog_ != nullptr) {
+      const gameplay::search::BarDrinkResult result =
+          gameplay::search::perform_bar_drink(*catalog_, state_.search);
+      (void)result;
+    } else {
+      state_.search.bar_drink_used = true;
+      state_.search.bar_drink_count += 1;
+    }
+    state_.profile.search.bar_drink_used = state_.search.bar_drink_used;
+  } else if (event.kind == "advance_challenge_rounds") {
+    int count = static_cast<int>(payload_int(payload, "count", 0));
+    if (count <= 0) {
+      count = 1;
+    }
+    state_.search.challenge_rounds_advanced += count;
+    state_.challenge.battle_round += count;
+    state_.challenge_rounds_advanced += count;
+  } else if (event.kind == "approve_level_advance") {
+    const int level = state_.search.game_level;
+    if (std::find(state_.search.script_approved_levels.begin(),
+                  state_.search.script_approved_levels.end(),
+                  level) == state_.search.script_approved_levels.end()) {
+      state_.search.script_approved_levels.push_back(level);
+    }
+    bool advanced = false;
+    if (catalog_ != nullptr) {
+      const gameplay::search::LevelAdvanceResult result =
+          gameplay::search::advance_level(*catalog_, state_.search,
+                                          gameplay::search::RuleHooks{});
+      advanced = result.ok;
+      if (result.ok) {
+        state_.profile.game_level = state_.search.game_level;
+        state_.profile.level_win_count = state_.search.level_win_count;
+      }
+    } else {
+      advanced = true;
+    }
+    state_.battle.level_advanced = advanced;
+  } else if (event.kind == "add_coin") {
+    const int amount =
+        static_cast<int>(payload_int(payload, "amount", 0));
+    state_.search.coins += amount;
+    state_.profile.coins += amount;
+  } else if (event.kind == "start_search_mode" ||
+             event.kind == "resume_search_mode") {
+    state_.search.search_active = true;
+    state_.profile.search.in_progress = true;
+    if (event.kind == "resume_search_mode") {
+      state_.search.suspended_search = false;
+      state_.search.search_resumed = true;
+    }
+  } else if (event.kind == "apply_battle_start_bonus") {
+    state_.battle.after_retry = false;
+    state_.battle.fam_overkill = false;
+    state_.battle.fam_retreat_on_win = false;
+  }
+  // Remaining typed gameplay/level/glass/flow events are presentation,
+  // location, camera/board preview or sub-level requests without a persistent
+  // RuntimeState field; they are recorded in events_/applied_.
+}
+
+int RuntimeGameplayService::count_kind(std::string_view kind) const {
+  return count_kind_in(events_, kind);
+}
+
+void RuntimeSaveService::on_save_event(const story::OutputEvent& event) {
+  events_.push_back(event);
+  applied_.push_back(event.kind);
+  const Json& payload = event.payload;
+  if (event.kind == "achieve_ending") {
+    const int ending_id =
+        static_cast<int>(payload_int(payload, "ending_id", 0));
+    if (ending_id > 0) {
+      const std::string token = std::to_string(ending_id);
+      add_unique(state_.profile.achieved_ending_ids, token);
+      add_unique(state_.profile.ending_ids_reached_this_run, token);
+      if (std::find(state_.search.endings_achieved.begin(),
+                    state_.search.endings_achieved.end(),
+                    ending_id) == state_.search.endings_achieved.end()) {
+        state_.search.endings_achieved.push_back(ending_id);
+      }
+    }
+  } else if (event.kind == "mark_tip_acquired") {
+    const std::string tip_id = payload_string(payload, "id");
+    if (!tip_id.empty()) {
+      add_unique(state_.profile.acquired_tip_ids, tip_id);
+    }
+  } else if (event.kind == "mark_painting_seen") {
+    const std::string painting_id = payload_string(payload, "painting_id");
+    if (!painting_id.empty()) {
+      add_unique(state_.profile.seen_painting_ids, painting_id);
+    }
+  } else if (event.kind == "set_fam_room_documents_read") {
+    state_.profile.search.fam_room_documents_read =
+        payload_bool(payload, "read", false);
+  } else if (event.kind == "record_one_night") {
+    state_.profile.one_night_count += 1;
+  } else if (event.kind == "retry_from_last_battle_on_retry" ||
+             event.kind == "retry_from_previous_search_on_retry" ||
+             event.kind == "retry_from_search_on_retry") {
+    state_.battle.after_retry = true;
+  }
+  // "achievement" is recorded as a routed event; the local achievement
+  // records store (r28 AchievementsSave) is not part of RuntimeState.
+}
+
+int RuntimeSaveService::count_kind(std::string_view kind) const {
+  return count_kind_in(events_, kind);
+}
+
+// ---------------------------------------------------------------------------
+// EventRouter
+// ---------------------------------------------------------------------------
+
+void EventRouter::adopt_dialogue_service(
+    std::unique_ptr<DialogueService> service) {
+  dialogue_ = service.get();
+  owned_dialogue_.push_back(std::move(service));
+}
+
+void EventRouter::adopt_audio_service(
+    std::unique_ptr<AudioService> service) {
+  audio_ = service.get();
+  owned_audio_.push_back(std::move(service));
+}
+
+void EventRouter::adopt_presentation_service(
+    std::unique_ptr<PresentationService> service) {
+  presentation_ = service.get();
+  owned_presentation_.push_back(std::move(service));
+}
+
+void EventRouter::adopt_gameplay_service(
+    std::unique_ptr<GameplayService> service) {
+  gameplay_ = service.get();
+  owned_gameplay_.push_back(std::move(service));
+}
+
+void EventRouter::adopt_save_service(std::unique_ptr<SaveService> service) {
+  save_ = service.get();
+  owned_save_.push_back(std::move(service));
+}
+
+RuntimeGameplayService& EventRouter::bind_runtime_services(
+    RuntimeState& state, const gameplay::search::Catalog* catalog) {
+  adopt_audio_service(std::make_unique<RuntimeAudioService>(state));
+  auto gameplay_service =
+      std::make_unique<RuntimeGameplayService>(state, catalog);
+  RuntimeGameplayService& reference = *gameplay_service;
+  adopt_gameplay_service(std::move(gameplay_service));
+  adopt_save_service(std::make_unique<RuntimeSaveService>(state));
+  return reference;
+}
+
+RouteCategory EventRouter::dispatch(const story::OutputEvent& event) {
+  ++stats_.total_events;
+  ++stats_.by_kind[event.kind];
+  const RouteCategory category = classify_event_kind(event.kind);
+  const std::string category_name = route_category_name(category);
+  ++stats_.by_category[category_name];
+
+  if (category == RouteCategory::Lifecycle) {
+    ++stats_.lifecycle_events;
+    return category;
+  }
+  if (category == RouteCategory::Control) {
+    ++stats_.control_events;
+    return category;
+  }
+  if (category == RouteCategory::Unknown) {
+    if (event.kind == "command") {
+      ++stats_.generic_command_events;
+      const std::string class_key = event.command_class.empty()
+                                        ? payload_string(event.payload,
+                                                         "class_name")
+                                        : event.command_class;
+      ++stats_.generic_classes[class_key];
+      ++stats_.unhandled_kinds[class_key.empty() ? event.kind : class_key];
+    } else {
+      ++stats_.unclassified_events;
+      ++stats_.unhandled_kinds[event.kind];
+    }
+    ++stats_.unrouted_events;
+    ++stats_.unrouted_by_category["unknown"];
+    return category;
+  }
+
+  ++stats_.typed_command_events;
+  auto mark_unrouted = [&]() {
+    ++stats_.unrouted_events;
+    ++stats_.unrouted_by_category[category_name];
+    ++stats_.unhandled_kinds[event.kind];
+  };
+
+  switch (category) {
+    case RouteCategory::Dialogue:
+    case RouteCategory::Wait:
+      if (dialogue_ == nullptr) {
+        mark_unrouted();
+      } else {
+        dialogue_->on_dialogue_event(event);
+        ++stats_.routed_events;
+      }
+      break;
+    case RouteCategory::Audio:
+      if (audio_ == nullptr) {
+        mark_unrouted();
+      } else {
+        audio_->on_audio_event(event);
+        ++stats_.routed_events;
+      }
+      break;
+    case RouteCategory::Gameplay:
+    case RouteCategory::Level:
+    case RouteCategory::Glass:
+    case RouteCategory::Flow:
+      if (gameplay_ == nullptr) {
+        mark_unrouted();
+      } else {
+        gameplay_->on_gameplay_event(event);
+        ++stats_.routed_events;
+      }
+      break;
+    case RouteCategory::Save:
+      if (save_ == nullptr) {
+        mark_unrouted();
+      } else {
+        save_->on_save_event(event);
+        ++stats_.routed_events;
+      }
+      break;
+    case RouteCategory::Animation:
+    case RouteCategory::Actor:
+    case RouteCategory::Camera:
+    case RouteCategory::Board:
+    case RouteCategory::Comic:
+    case RouteCategory::Effect:
+    case RouteCategory::Fade:
+    case RouteCategory::Input:
+    case RouteCategory::Movie:
+    case RouteCategory::System:
+    case RouteCategory::Ui:
+      if (presentation_ == nullptr) {
+        mark_unrouted();
+      } else {
+        presentation_->on_presentation_event(category, event);
+        ++stats_.routed_events;
+      }
+      break;
+    case RouteCategory::Lifecycle:
+    case RouteCategory::Control:
+    case RouteCategory::Unknown:
+      break;
+  }
+  return category;
+}
+
+}  // namespace dg::event_runtime
