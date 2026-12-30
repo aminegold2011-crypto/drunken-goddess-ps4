@@ -72,6 +72,20 @@ say what is missing, no silent skips, original data stays out of git).
   realistic; align p25 video and p26 audio smoke tests with their PS4 limits (memory, 7 procs).
 - p28/p30/p66/p84: adopt manifest/hash binding and source-only release checks in PKG v2 tooling.
 
+## Decision (2026-12-30, user directive)
+
+- **WinePS4 is reference only, not a route.** The user rejected it as non-native.
+- **Primary route: wave-5 native C++/GNM rebuild** — decompile the original exe, recover exact
+  logic/data/UI/audio/video, compile native PS4 code with OpenOrbis, call PS4 APIs directly,
+  render real GNM shaders via PSBC `.sb`, real assets, normal `eboot.bin` + PKG. No Wine, no
+  Windows binary on console, no runtime CPU translation.
+- **"Same engine" question is open as a feasibility question only:** PS4 and Windows are both
+  x86-64 and the exe is monolithic, so running original UE5.8 engine machine code natively
+  would require our own native PE loader + Windows API shim + D3D11/12-to-GNM shader/command
+  translation (not Wine). SMO-PS4 could use existing lifters/runtime/shader translator;
+  no public equivalent exists for Windows x64 UE5.8. Do not change course unless a spike on
+  the exe's imports/D3D version/SM6 usage/UE5 features shows it is small and viable.
+
 ## Caveats
 
 - These are third-party docs and claims; nothing here has been reproduced on our hardware.
