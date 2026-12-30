@@ -1,3 +1,99 @@
+# p16 — Agent-15 helper (wave-5 search slice): independent verification + C12/U20 & C09 static provenance
+
+## Summary
+
+Second agent-15 helper slice on `p16` (wave-5 split: recovered search logic). Built owner head `d51e6b85` (`c59f5fa8` parent) from scratch with MinGW g++ 14.2.0 / Ninja Release (505 targets), ran the full test suite (ctest **162/162 passed**, 16.41 s), and independently reproduced every step of the owner verification matrix (all exit 0). All counts in `reports/tasks/p16.md` were confirmed.
+
+Added one deterministic, stdlib-only raw-PE static provenance probe plus its pinned JSON: `tools/rev/p16_agent15_search_provenance_probe.py` and `analysis/rev/p16_agent15_search_provenance.json` (**144/144 checks passed**). It pins the original exe size/SHA-256 and verifies byte anchors, IAT imports, rel32 callers, indirect `rand`/`srand` call-site scans, native-function table entries, and startup flag strings for two open search questions:
+
+- **C12/U20 — `DrawSearchAssignments` param3 owner provenance:** fully traced statically from both registered native entry wrappers down to `DrawSearchAssignments`, through every internal forwarder; `BuildSearchAssignments` forwards its `r8b` param3 unchanged, and the two internal callers pass literal `dl=0` (Lose path) and `dl=1` (Win path).
+- **C09/B03 — startup seed / CRT `rand()` facts:** fixed-seed branch proven at instruction level to seed both CRT `srand` and float seed stream with `r15d=0`; the process has exactly two static `srand` call sites; the second site (`GuardedRun` `0x14132d52e`) is gated on byte `0x1488140b8 == 0` — the same fixed-seed state byte that seed init writes `0`/`1`. The exact process-wide `rand()` call order remains **runtime-unproven** (explicit blocker, not claimed).
+
+No `src/`, `docs/`, build, or owner files were modified. The previous agent-15 report (p08 Fam runtime, commit `2a0b3a4e`) is preserved verbatim below the horizontal rule so existing references remain valid.
+
+## Findings
+
+### Confirmed static — C12/U20 `DrawSearchAssignments` param3 provenance
+
+All edges below are asserted by the probe (byte anchors + rel32 targets + exact direct-caller sets in `.text`):
+
+1. **`DrawSearchAssignments` `0x144e2c080`** (`outer 0x144e2c080..0x144e2cd2d`) has exactly one direct caller: `0x144e2a43e` (`call 0x144e2c080`) inside **`BuildSearchAssignments` `0x144e2a3f0`** (`outer 0x144e2a3f0..0x144e2a6a1`). Draw captures param3 with `movzx edi,r8b` (`0x144e2c0b2`), spills it to `[rsp+0x30]` (`0x144e2c0c0`), and reads it in two mode decisions (`0x144e2c2b8`, `0x144e2c548`).
+2. **`BuildSearchAssignments` `0x144e2a3f0`** captures param3 with `movzx ebx,r8b` (`0x144e2a405`) and forwards it unchanged as `movzx r8d,bl` (`0x144e2a426`) to Draw. It has exactly two direct callers:
+   - `0x144d1c861` inside **registered wrapper `BuildSearchAssignments` `0x144d1c7e0`** (native-function table entry `0x147921250` → name `"BuildSearchAssignments"`, fn `0x144d1c7e0`). The wrapper reads the reflection dword arg via `0x1414d5580` into `[rsp+0x48]` (`0x144d1c838`), compares `cmp dword [rsp+0x48], ebp` with `ebp=0` (`0x144d1c852`), computes `setne r8b` (`0x144d1c85d`) → param3 = `(arg != 0)`.
+   - `0x144e2e762` inside internal helper **`0x144e2e4e0`** (outer `0x144e2e420..0x144e2e796`).
+3. **Helper `0x144e2e4e0`** saves `dl` at entry (`mov [rax+0x10],dl` at `0x144e2e4e3`, reloaded as `[rsp+0xa8]` after `sub rsp,0x98`), uses `movzx edi,dl` (`0x144e2e50d`) as a gate (`test dil,dil` at `0x144e2e567`; `je 0x144e2e6ea` at `0x144e2e56a`, skipping the internal scan loop when param3 == 0), reloads the saved byte at `0x144e2e6d8`, and forwards `movzx r8d,dil` (`0x144e2e756`) to Build. Its only two direct callers are:
+   - `0x144d228d2` inside **registered wrapper `HandleSearchStarted` `0x144d22860`** (native-function table entry `0x147921400` → name `"HandleSearchStarted"`, fn `0x144d22860`). It compares the reflection arg `[rsp+0x38]` against `0` (`0x144d228c6`), `setne dl` (`0x144d228cf`) → param3 = `(arg != 0)`.
+   - `0x144e176cf` inside **state fn `0x144e175b0`** (`outer 0x144e175b0..0x144e17734`), which captures `movzx esi,dl` (`0x144e175ca`) and forwards via `movzx edx,sil` (`0x144e176c8`).
+4. **State fn `0x144e175b0`** has exactly two direct callers, both inside the interact-point handlers:
+   - `0x144e15fd0` inside **`0x144e15ce0`** (`outer 0x144e15ce0..0x144e16187`), target of native-function-table entry `0x14791b310` `"ActivateInteractPointsByLose"` → thunk `0x144d1af70` (`jmp 0x144e15ce0` at `0x144d1af85`). Before the call the code does `xor edx,edx` (`0x144e15fcb`) after `lea r8,[rbp+0x20]` → **`dl=0`**. The same path also calls `0x144e16ae0` with `xor edx,edx` (`0x144e15fbd`, `0x144e15fc2`).
+   - `0x144e164b1` inside **`0x144e16190`** (`outer 0x144e16190..0x144e16656`), target of native-function-table entry `0x14791b320` `"ActivateInteractPointsByWin"` → thunk `0x144d1af90` (`jmp 0x144e16190` at `0x144d1afa5`). At `0x144e164a8..0x144e164b1`: `lea r8,[rbp+0x20]; mov dl,1; mov rcx,r14; call 0x144e175b0` → **`dl=1`**. The preceding call to `0x144e16ae0` also passes `mov dl,1` (`0x144e1649e`, call at `0x144e164a3`).
+
+**Result:** param3 is not invented by the search code; statically it is either (a) the reflection bool arg of the `HandleSearchStarted`/`BuildSearchAssignments` native wrappers (`arg != 0`), or (b) the literal handler-path constant from the interact-point events: `0` from `ActivateInteractPointsByLose`, `1` from `ActivateInteractPointsByWin`. This closes the static provenance question left open in `reports/tasks/p16.md`. Runtime invocation frequency/order per search-start event was not traced and is not claimed.
+
+### Confirmed static — C09/B03 startup seed init and `srand`/`rand` sites
+
+- **Seed init `0x1444679b0`** (`outer 0x1444679b0..0x14446ab0a`, called from `0x1444637e2` inside `0x1444636c0..0x1444639da`; ASCII context string `0x147553900` `"FEngineLoop::PreInitPreStartupScreen"`). Flag strings verified: UTF-16 `0x147553c50` `"Deterministic"`, `0x147553c70` `"UseFixedTimeStep"`, `0x147553c98` `"FixedSeed"`.
+- **Fixed path** (`0x144468869`, entered when `Deterministic` is true at `0x144468821`, or byte `0x1488140b9 != 0` at `0x144468826`, or `FixedSeed` is true at `0x144468843`): `mov byte [0x1488140b8],1` (`0x144468869`), then `mov ebx,r15d` (`0x144468870`) and `mov edi,r15d` (`0x144468873`). `r15d` is explicitly zeroed at `0x14446813f` and `0x14446869a` (`xor r15d,r15d`); exploratory capstone register-write scan over `0x1444679b0..0x144468876` found no other `r15`/`r15d` write before `0x144468870` (static instruction evidence in the probe anchors; not a runtime assertion). Then `srand(ecx=ebx)` at `0x144468878` and float seed stream `0x1411a40c0(ecx=edi)` at `0x144468880` → **both seeded with 0** in fixed mode.
+- **Non-fixed path** (`0x144468847..0x144468867`): `mov byte [0x1488140b8],0` (`0x14446884b`, `al=0`), two `QueryPerformanceCounter` calls (`0x144468851`, `0x14446885e`; IAT `0x1468f1b40`), `ebx = QPC1 low dword` (`0x144468857`), `edi = QPC2 low dword` (`0x144468864`), then `srand(ebx)` and float stream `0x1411a40c0(edi)` at the same `0x144468878`/`0x144468880` sites.
+- **Exactly two static `srand` call sites** in `.text` (`ff 15` → srand IAT `0x1468f2e40`): **`0x144468878`** (seed init) and **`0x14132d52e`** (`GuardedRun` `0x14132d4e0`). GuardedRun checks `cmp byte [0x1488140b8],0` at `0x14132d516` and `jne 0x14132d534` at `0x14132d51d`: only when that byte is 0 does it call QPC (`0x14132d524`, IAT `0x1468f1b40`) and `srand([rsp+0x48] low dword)` (`0x14132d52e`). **This is the same `0x1488140b8` fixed-seed state byte written by seed init** (`0x14446884b` = 0, `0x144468869` = 1). Correction to an exploratory note: an earlier draft read the GuardedRun target as `0x1488190b8`; the probe computes the actual RIP target and asserts `0x1488140b8`, which matches the seed-init writes. GuardedRun's only direct reference is the jmp thunk at `0x14132bc24`; its callers and execution order relative to `0x1444679b0` were **not** traced. Byte `0x1488140b9` is initialized 0 at `0x14446874a` and compared against 0 (`dil=0`) at `0x144468826`; no static writer to `0x1488140b9` was located by the probe.
+- **`rand()` IAT `0x1468f2e28`:** 251 unique direct `ff 15` call sites in `.text`, 171 with VA ≥ `0x144000000`. `BuildSearchAssignments` calls `rand()` once at `0x144e2a418` and stores the same `eax` into both seed dwords `[rsp+0x90]` (`0x144e2a42d`) and `[rsp+0x94]` (`0x144e2a437`) before calling Draw; Draw keeps the CRT LCG `imul 0x0bb38435; add 0x3619636b` (`0x144e2c9a8`, plus float conversion anchor `0x144e2c9bd` in p06).
+- **`0x144e16ae0` contains two `rand()` calls** at `0x144e1702e` and `0x144e172eb` (both indirect through `0x1468f2e28`), and is called on both handler paths before `0x144e175b0`: Lose `0x144e15fc2` with `dl=0`, Win `0x144e164a3` with `dl=1`.
+
+### Unresolved (explicit blockers)
+
+- **Process-wide `rand()` call order before the first search build is not statically provable** (251 `rand` sites across engine/game startup; `0x144e16ae0` adds two more on a path adjacent to search start). The probe sets `runtime_rand_order_proven: false` and records this in notes; a runtime trace is required.
+- Whether `GuardedRun` runs before or after seed init, and which paths invoke `ActivateInteractPointsByLose`/`ByWin` or `HandleSearchStarted` at runtime, is not proven here; only static edges are asserted.
+
+## Changes
+
+- Added `tools/rev/p16_agent15_search_provenance_probe.py` (sha256 `268ce07a33eac9a908418e035c65eda361102e825eb14c1948cdc9dceae66cd2`): stdlib-only PE32+ parser + import resolver + raw-PE checks; `--emit`, `--check`, `--expect-json`, `--json`; 144 checks across bytes (83), rel32 (17), RIP-indirect IAT (9), RIP-memory (8), caller sets (9), table entries (7), imports (4), strings (4), and `rand`/`srand` IAT scan (3).
+- Added `analysis/rev/p16_agent15_search_provenance.json` (38,849 bytes, sha256 `4cbc8c2aa8cbeb88c195bad448bb9bfcf84356ab8dd8fa7009aea2d2634aaef5`): pinned deterministic probe output (`schema dgps4.p16.agent15.search_provenance.v1`, exe size `151393064`, sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, image base `0x140000000`).
+- Updated this report at `reports/helpers/p16-agent-15.md`: new slice report prepended; previous agent-15 Fam runtime report (commit `2a0b3a4e`) preserved verbatim below the horizontal rule.
+- No game binaries, media, secrets, or raw dumps committed. No changes to `src/`, `docs/`, `tests/`, `bin/`, `TASK.md`, or other agents' reports.
+
+## Verification
+
+Environment: Python 3.12.10; CMake 3.31.6; Ninja 1.13.2; MinGW g++ 14.2.0 (`C:/mingw64/bin/g++.exe`); pefile 2024.8.26, unicorn 2.1.4, capstone 5.0.7, numpy 2.6.0 (exploratory probing only; committed probe is stdlib-only). Original exe in `C:\dgps4-cache\original` (never committed).
+
+Fresh build/test on `d51e6b85`:
+
+- `cmake -S repo -B build-p16-a15 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe` — Configure OK (5.9 s); cache: `CMAKE_BUILD_TYPE=Release`, `CMAKE_GENERATOR=Ninja`, `CMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe`.
+- `cmake --build build-p16-a15 -j 8` — exit 0, 505 targets (`C:\dgps4-a15\build-p16-a15-build.log`).
+- `ctest --test-dir build-p16-a15 --output-on-failure -j 8` — **100% tests passed, 0 failed out of 162**; total 16.41 s (`C:\dgps4-a15\build-p16-a15-ctest.log`).
+
+Owner matrix reproduced via `C:\dgps4-a15\verify_p16_matrix.ps1` (`C:\dgps4-a15\verify_p16_matrix.log`), every step `EXIT=0`:
+
+- `p06_search_rules_oracle.py --check`: PASS; evidence pins=12 facts_groups=13; **281 vectors** (U01 7, U02 32, U03 2, U04 21, U05 5, U06 4, U08 24, U09 21, U10 26, U11 5, U12 5, U13 23, U14 7, U15 10, U16 10, U17 35, U18 16, U19 6, U20 9, U21 13); vectors sha256 `f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868`.
+- `p06_search_rules_probe.py --check --expect-json analysis\rev\p06_search_rules_probe.json`: PASS **128/128** checks.
+- `p06_agent50_conformance.py`: PASS; native-vectors 40/40, host conformance 10, source anchors 12, divergence_cases 12; native_lcg seed 0x12345678 → `[58, 86, 47, 67, 30]` state `0x4e837367`.
+- `p16_agent29_search_conformance.py` (harness `build-p16-a15\bin\dg_p16_agent29_search_exe_conformance.exe`): PASS STRICT; 88/88 vectors, anchors 40/40, p06_oracle 65 match / 8 divergence, compared=88 matched=88 known_open=0 unexpected=0.
+- `p16_agent51_search_conformance.py` (harness `build-p16-a15\bin\dg_p16_agent51_search_conformance.exe --extra-vectors analysis\gameplay\p16_agent51_extra_vectors.json`): PASS **200/200** (acquire 45, build 10, can_resume_from_save 10, clear_search_count 8, draw 37, eligibility 43, on_update_alcohol 18, reduce_search_count 10, required_coin 19; extra_agent51 160, native_agent50 40).
+- `p16_agent53_count_drinks_conformance.py` (harness `build-p16-a15\bin\dg_p16_agent53_count_drinks_conformance.exe`): PASS **15/15** count vectors.
+- `p16_agent20_p89_search_trace.py --check`: PASS; captures=2 windows=2 source_goldens=2 derived_traces=2 localization_pins=3 localization_observations=4 observations=4 fixture_sha256 `bd776dbeab1d4fe978495a2ff87744200ea091db5c6175d47f7b816b339f674f`.
+- Python unittests (10 modules incl. p06 search rules, agent20/29/51/53/57/45/10/4/52): **Ran 157 tests in 28.163s, OK (skipped=2)**.
+- `gen_search_collection_data.py --check`: OK, `src\gameplay\search_collection_data.inc` up to date (134,499 bytes).
+- `p16_agent57_cleanroom_audit.py --diff`: exit 0; 19 changed files, findings baseline=231 current=231, anchors removed/resolved=63, moved=88, new=0, drift items=170.
+- `p16_agent52_literal_audit.py --check`: PASS files=6 raw_literals=14 max_raw_literal=12017 max_line=12021 violations=0.
+- `p16_agent46_c02_c09_vectors.py --check`: up to date sha256 `62c2e74ea5474f6be4a87613a4a1017c90b338ed8c503228b0a71873354d8391`.
+
+New probe verification:
+
+- `python repo\tools\rev\p16_agent15_search_provenance_probe.py --check --emit repo\analysis\rev\p16_agent15_search_provenance.json` → `exe size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 image_base=0x140000000`; **checks 144/144 passed; failed=0**; `rand sites=251 (game=171); srand sites=['0x14132d52e', '0x144468878']`; exit 0 (1.5 s).
+- `python repo\tools\rev\p16_agent15_search_provenance_probe.py --check --expect-json repo\analysis\rev\p16_agent15_search_provenance.json` → `[PASS] generated probe JSON matches repo\analysis\rev\p16_agent15_search_provenance.json`; 144/144; exit 0.
+- JSON pins: `result.runtime_rand_order_proven=false`, `result.static_only=true`; 6 explicit notes recording static results and unresolved runtime blockers.
+
+## Handoff / Next steps
+
+- Owner/integrator: C12/U20 param3 provenance can be marked **statically closed** (both wrapper entry forms + Lose/Win literal constants, Draw consumption anchored); update `reports/tasks/p16.md` blocker text accordingly if accepted.
+- C09: fixed-seed instruction path and the shared `0x1488140b8` gate between seed init and GuardedRun are now documented; the remaining blocker is a **runtime trace** of process-wide `rand()`/`srand()` ordering (and whether GuardedRun executes before seed init, plus `0x1488140b9` writer/callers of thunk `0x14132bc24`). Suggested next probe: hook `rand`/`srand` IAT slots + `0x144e2a418`/`0x144e2c080` in a scripted new-game → first search-start run.
+- Optional: wire the new probe into ctest (`--check --expect-json`) — not done here because `tests/gameplay/CMakeLists.txt` is an owner file.
+- No PS4 console run performed; all evidence is host build/tests plus static raw-PE verification (console-PENDING, unchanged).
+
+
+---
+
+# Historical report: previous agent-15 slice (p08 Fam runtime, commit 2a0b3a4e, preserved verbatim)
+
 # p16 — Replace clean-room Fam runtime with recovered p08 logic (helper agent-15)
 
 ## Summary
