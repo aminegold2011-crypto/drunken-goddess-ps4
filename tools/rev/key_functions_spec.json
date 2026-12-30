@@ -1353,6 +1353,41 @@
     "b14",
     "g02"
    ]
+  },
+  {
+   "id": "p01_bp_process_event",
+   "name": "p01_bp_process_event",
+   "category": "blueprint_dispatch",
+   "address": "0x1414cf160",
+   "confidence": "high",
+   "role": "UObject::ProcessEvent - Blueprint/UFunction execution dispatcher (UObject vtable slot 74)",
+   "evidence": [
+    "UObject vtable at 0x146978150 slot 74 (address 0x1469783a0) holds 0x1414cf160 (PE qword read)",
+    "llvm-objdump: tests [UFunction+0xb0] & 0x400 (FUNC_Native), makes object vtable +0x258/+0x260 calls, reads UFunction+0xc8/+0xd8, and calls UFunction::Invoke 0x1413ee620 at 0x1414cf496 with rcx=UFunction, rdx=object, r8=param frame, r9=return buffer",
+    "independent p37 cross-check (agent-8, 2026-12-30T01:27Z): UObject vtable 0x146978150 slot 74 / +0x250 -> 0x1414cf160; native path uses +0x258/+0x260, script path calls UFunction::Invoke 0x1413ee620",
+    "literal ProcessEvent string is absent from the stripped exe; attribution rests on the fixed UObject vtable slot and the distinctive dispatch body"
+   ],
+   "cross_refs": [
+    "p37",
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_bp_u_function_invoke",
+   "name": "p01_bp_u_function_invoke",
+   "category": "blueprint_dispatch",
+   "address": "0x1413ee620",
+   "confidence": "high",
+   "role": "UFunction::Invoke - dispatches through the UFunction exec-thunk pointer at UFunction+0xd8",
+   "evidence": [
+    "direct call target of ProcessEvent 0x1414cf160 at 0x1414cf496",
+    "llvm-objdump: resolves the script function, stores the UFunction at FFrame+0x90, loads [UFunction+0xd8] and executes callq *%rax (rcx=func ptr/code, rdx=FFrame, r8=result buffer), then restores FFrame+0x90",
+    "independent p37 cross-check (agent-8): UFunction::Invoke = 0x1413ee620, calls [UFunction+0xd8]"
+   ],
+   "cross_refs": [
+    "p37",
+    "b15"
+   ]
   }
  ]
 }

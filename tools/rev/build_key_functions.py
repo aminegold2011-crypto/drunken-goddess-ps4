@@ -467,7 +467,7 @@ def main(argv=None) -> int:
         },
         "limitations": [
             "Shipping exe is stripped: no PDB/public symbols; names come from UE reflection metadata and curated evidence.",
-            "ProcessEvent/ProcessInternal/ProcessLocalScriptFunction have no literal strings in the exe; blueprint_dispatch entries are candidate ExecuteUbergraph-referencing routines and are labelled medium/hypothesis, not confirmed ProcessEvent.",
+            "ProcessEvent is anchored structurally (UObject vtable 0x146978150 slot 74 -> 0x1414cf160 -> UFunction::Invoke 0x1413ee620 -> call [UFunction+0xd8]), not by a literal string, because ProcessEvent/ProcessInternal/ProcessLocalScriptFunction strings do not occur in the stripped exe. The ExecuteUbergraph-referencing entries remain supporting FName-registration/string-helper evidence only (p37 corrected 0x141304920 as UnrealNames.cpp hardcoded FName registration, not BP dispatch).",
             "Some exec-thunk addresses are shared by multiple UFunction metadata rows (e.g. 0x144c55110, 0x144481480); such entries carry reflection_duplicate_mapping and lower confidence.",
             "Ghidra auto-analysis names are mostly FUN_*; decompiled C is pseudo-C for analysis, not buildable source.",
             "Evidence notes in the spec are curated from disassembly/inspection; the builder appends observed index lookup evidence so claims can be re-verified.",
