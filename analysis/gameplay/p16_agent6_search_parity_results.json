@@ -1,0 +1,109 @@
+{
+  "extra_sections": [],
+  "inputs_sha256": "7db13c19cf635c7f587ea08d0ad64a7b5a64d84d75bd56acfd4fdb93d9000ba9",
+  "mismatch_count": 5,
+  "mismatches": [
+    {
+      "actual": true,
+      "expected": false,
+      "path": "u10_can_advance[12].result",
+      "reason": "value_mismatch"
+    },
+    {
+      "actual": true,
+      "expected": false,
+      "path": "u10_can_advance[13].result",
+      "reason": "value_mismatch"
+    },
+    {
+      "actual": true,
+      "expected": false,
+      "path": "u10_can_advance[14].result",
+      "reason": "value_mismatch"
+    },
+    {
+      "actual": true,
+      "expected": false,
+      "path": "u10_can_advance[15].result",
+      "reason": "value_mismatch"
+    },
+    {
+      "actual": true,
+      "expected": false,
+      "path": "u10_can_advance[16].result",
+      "reason": "value_mismatch"
+    }
+  ],
+  "probe_binary_sha256": "a40f249433136aefb40b2062e2b91a29de21e1d357409e6cb8267d98dd4c4285",
+  "probe_output_sha256": "ba3c4cead74942cc483bd4f5083e1320cfb9414ddb65d3432dbf158e317c9135",
+  "result": "FAIL",
+  "schema": "p16_agent6_search_parity_evidence_v1",
+  "sections": {
+    "catalog_challenge": {
+      "item_count": 6,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "flows": {
+      "item_count": 185,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "placement": {
+      "item_count": 28,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u02_draw": {
+      "item_count": 20,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u06_bool_writes": {
+      "item_count": 4,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u06_player_writes": {
+      "item_count": 2,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u06_propertyless": {
+      "item_count": 1,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u10_advances": {
+      "item_count": 33,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u10_can_advance": {
+      "item_count": 35,
+      "match": false,
+      "mismatch_count": 5
+    },
+    "u10_lookup_costs": {
+      "item_count": 13,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u10_skip_costs": {
+      "item_count": 17,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u17_compare": {
+      "item_count": 100,
+      "match": true,
+      "mismatch_count": 0
+    },
+    "u17_conds": {
+      "item_count": 840,
+      "match": true,
+      "mismatch_count": 0
+    }
+  },
+  "total_compared_items": 1284
+}
