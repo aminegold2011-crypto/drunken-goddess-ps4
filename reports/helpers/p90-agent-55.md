@@ -153,8 +153,9 @@ All commands run from `C:\dgps4-a55\repo` on `agent-55/help-p90`.
   17 `W5-UI-PLACEHOLDER-BLOCKS` (a37), 1 `W5-UI-5X7-FALLBACK`
   (`ui_screen_runtime.h`, fixed on a29 `d72ba772`), 2
   `W5-PS4-BLACKFRAME-SHELL` + 1 `W5-PS4-GNM-WIRED` (a12 PS4 slice).
-- Local integration check on `a55-verify-tmp` (= `15c9459a` + `ea9be225` +
-  cherry-picked a29 `d72ba772`/`02629175` + a32 `a5e37991`):
+- Local integration check on `a55-verify-tmp` (= `15c9459a` + runtime_app
+  replay-pin fix delivered in `979a930` + cherry-picked a29
+  `d72ba772`/`02629175` + a32 `a5e37991`):
   - MSVC 14.44 Release Ninja build in `C:\dgps4-a55\work-a55\build-p90`:
     605 targets, exit 0.
   - `ctest` 181/185 PASS. `dg_runtime_app_tests` 26/26 PASS (including
@@ -167,21 +168,19 @@ All commands run from `C:\dgps4-a55\repo` on `agent-55/help-p90`.
     !play_rate_resolved, and semantic hash comparisons).
   - Strict scan on `a55-verify-tmp`: 20 blockers / 0 warnings (17 UI + 3 PS4).
 - p77 scanner (`python -X utf8 tools\qa\placeholder_scan.py --json`, exit 0):
-  current tree has 606 genuine findings; 0 findings reference any file changed
-  in this slice; `--gate` /
-  `--gate --strict-stale` exits 1 only because
-  `analysis/placeholder_scan.json` is stale (owned by a7; refresh after owner
-  final sha). Zero `findings` entries reference any file changed in this slice
-  (`tools/rev/verify_input_dossier.py`, `analysis/rev/*`,
-  `docs/rev/input_dossier.md`).
+  current tree has 606 genuine findings and 136 suppressed benign; 0 findings
+  reference any file changed in this slice (`tools/rev/verify_input_dossier.py`,
+  `analysis/rev/*`, `docs/rev/input_dossier.md`). `--gate` and
+  `--gate --strict-stale` exit 1 only because `analysis/placeholder_scan.json`
+  is stale (owned by a7; refresh after owner final sha).
 - Git hygiene: working tree clean after commits; committed files restricted to
   the paths listed above.
 
 ## Handoff / Next steps
 
-- Owner a12: cherry-pick `ea9be225` and `36836e3e` (or merge
-  `agent-55/help-p90`) into p90 tip; `ea9be225` is required for
-  `dg_runtime_app_tests` to pass, and `36836e3e` restores
+- Owner a12: cherry-pick `979a930` (or merge `agent-55/help-p90`) into p90
+  tip; it combines both slices: the `tests/runtime_app` replay-pin fix required
+  for `dg_runtime_app_tests` to pass and the p46 dossier/verifier sync restoring
   `verify_input_dossier.py` exit 0 (including `--cli`).
 - Owner a12 also needs to land `d72ba772` + `02629175` (a29) and `a5e37991`/p90
   commits (a32) to remove the 5x7 comment finding and fix runtime_app line 980 in
