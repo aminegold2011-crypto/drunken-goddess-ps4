@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "target": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (UE 5.8 shipping build)",
+  "note": "All RVAs are relative to the PE image base (preferred base 0x140000000) and were derived statically from the shipping exe and validated live against the running process under WARP. No debug symbols are present.",
+  "image": {
+    "preferred_base": "0x140000000",
+    "text_rva": "0x1000",
+    "rdata_rva": "0x68f1000",
+    "data_rva": "0x862c000",
+    "pdata_rva": "0x8b74000"
+  },
+  "globals": {
+    "guobject_array_objects": {
+      "rva": "0x891bb00",
+      "kind": "qword",
+      "meaning": "FUObjectArray.ObjObjects.Objects (FChunkedFixedUObjectArray.Objects pointer to chunk-pointer array)",
+      "evidence": "Derived from UObjectBase::IsValidLowLevelFast at RVA 0x14cd6c0; string \"Illegal call to StaticFindObjectFast\" RVA 0x69c6130 xref at 0x14cd6d0. Live: qword[base+0x891bb00] -> 0x7febf82a76c0, qword[that] = chunk0. Validated: each item +8 is a UObject whose InternalIndex at +0x0c equals its slot index (41009 items at language-select screen)."
+    },
+    "guobject_array_num_elements": {
+      "rva": "0x891bb08",
+      "kind": "uint32",
+      "meaning": "FChunkedFixedUObjectArray.NumElements",
+      "evidence": "Live value 41009 = number of populated + null slots in chunk0; adjacent dwords at +0x0c/+0x10 read 1 (MaxChunks/NumChunks-like fields)."
+    },
+    "fname_pool_blocks": {
+      "rva": "0x884db10",
+      "kind": "qword[]",
+      "meaning": "FNamePool block pointer table; entry i points to a 0x20000-byte FNameEntry block",
+      "evidence": "Derived statically from GetName/IndexToName string-table usage and validated live: 23 non-null blocks, resolving 0x605 -> /Script/CoreUObject, 0x241 -> Object, 0xa21 -> /Script/Engine, 0x3 -> ByteProperty. Adjacent bytes before table: 0x16 (22), 0x1b56. All 91,144 FNameEntry records parsed sequentially across the 23 blocks."
+    }
+  },
+  "fname_entry": {
+    "block_index_shift": 16,
+    "byte_offset_shift": 1,
+    "header": {
+      "length_shift": 6,
+      "wide_flag": 1,
+      "description": "uint16 header at block + ((index & 0xffff) << 1). Length = header >> 6. If header & 1 the characters are UTF-16LE (length * 2 bytes), otherwise 1-byte ANSI/Latin-1. Entry is 2-byte aligned; next entry follows after 2 + byte_length rounded up to 2."
+    },
+    "number_suffix": "FName Number field is appended as _<Number-1> when non-zero (standard UE FName semantics)."
+  },
+  "uobject": {
+    "object_array_item_size": 24,
+    "object_array_item_object_ptr_offset": 8,
+    "chunk_size_items": 65536,
+    "flags": "0x08",
+    "internal_index": "0x0c",
+    "class_private": "0x10",
+    "name_fname": "0x18",
+    "outer_private": "0x20",
+    "outers_base_24_bytes": "0x28"
+  },
+  "ustruct_uclass": {
+    "super_struct": "0x40",
+    "child_properties_or_property_link": "0x50",
+    "note": "Reading a linked list of FField objects starting at cls+0x50 yields the full property list (including inherited fields) for every class tested (UUserWidget = 47 properties, UWidgetTree = 2, UTextBlock = 48)."
+  },
+  "ffield_property": {
+    "vtable": "0x00",
+    "field_class": "0x08",
+    "owner": "0x10",
+    "next": "0x18",
+    "name_fname": "0x20",
+    "element_size": "0x34",
+    "offset": "0x44",
+    "type_specific_object_or_struct": "0x70",
+    "field_class_name_fname_at_plus_8": true,
+    "description": "FFieldClass at ffc: +0x08 is an FName (ComparisonIndex uint32, Number uint32) naming the property type (BoolProperty, IntProperty, FloatProperty, ObjectProperty, StructProperty, ...). For StructProperty/ObjectProperty/ClassProperty/WeakObjectProperty the UObject* at +0x70 names the struct or class (read UObject name at +0x18). Offsets verified against live property chains."
+  },
+  "widget_layout": {
+    "user_widgettree": "0x2c0",
+    "widgettree_root_widget": "0x30",
+    "widget_visibility_byte": "0xdd",
+    "widget_enabled_byte": "0xd9",
+    "widget_render_opacity_f32": "0xe0",
+    "panel_slot_content": "0x30",
+    "canvas_panel_slot_layout_data": "0x38",
+    "canvas_panel_slot_autosize": "0x78",
+    "canvas_panel_slot_zorder": "0x7c",
+    "note": "Visibility enum: 0=Visible, 1=Collapsed, 2=Hidden, 3=HitTestInvisible, 4=SelfHitTestInvisible. Slots array is located via reflection (UPanelWidget.Slots at 0x178) rather than hardcoded."
+  },
+  "ftext": {
+    "size_bytes": 16,
+    "description": "UE5 FText is 16 bytes. For string-table-backed text, qword[0] points to an FTextData record with vtable 0x42593218 at qword[0]. Follow qword[q0+0x18] -> A; A+0x38 -> table entry; entry+0x08 is an FString holding the current-locale display string. Fallback: A+0x18 -> object; +0x10 is the same FString. Validated on all 15 language buttons of WB_LanguageSelect (English, 日本語, 简体中文, 繁體中文, 한국어, Русский, Français, Deutsch, Español (España), Español (Latinoamérica), Italiano, Português (Brasil), Polski, Türkçe, ไทย)."
+  }
+}
