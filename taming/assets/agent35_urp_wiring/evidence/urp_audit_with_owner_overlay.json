@@ -1,0 +1,529 @@
+{
+  "project": "C:\\taming\\UnityProject",
+  "upstream_reference": {
+    "repo": "Unity-Technologies/Graphics",
+    "ref": "6000.0/staging",
+    "note": "Reference source for URP 17.0.x (Unity 6000.0). Branch head may be slightly newer than the URP package bundled with 6000.0.85f1.",
+    "files": [
+      "Packages/com.unity.render-pipelines.universal/Runtime/UniversalRenderPipelineGlobalSettings.cs",
+      "Packages/com.unity.render-pipelines.core/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+      "Packages/com.unity.render-pipelines.universal/Runtime/UniversalRenderPipeline.cs",
+      "Packages/com.unity.render-pipelines.universal/Runtime/Data/UniversalRenderPipelineAsset.cs",
+      "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.cs",
+      "Packages/com.unity.render-pipelines.universal/Runtime/2D/Renderer2DData.cs",
+      "Packages/com.unity.render-pipelines.universal/Runtime/Settings/URPDefaultVolumeProfileSetting.cs"
+    ]
+  },
+  "overlay_shaders_dir": "C:\\taming-tools\\owner-overlay-extract\\taming\\assets\\overlay\\Assets\\Shader",
+  "summary": {
+    "PASS": 8,
+    "WARN": 2,
+    "FAIL": 2,
+    "INFO": 2
+  },
+  "failed_checks": [
+    "global_settings_registered",
+    "global_settings_asset_complete"
+  ],
+  "warned_checks": [
+    "urp_renderer_type_metadata",
+    "default_volume_profile_referenced"
+  ],
+  "checks": [
+    {
+      "id": "files_present",
+      "status": "PASS",
+      "detail": {
+        "missing": [],
+        "files": {
+          "graphics_settings": "ProjectSettings/GraphicsSettings.asset",
+          "quality_settings": "ProjectSettings/QualitySettings.asset",
+          "project_settings": "ProjectSettings/ProjectSettings.asset",
+          "urp_asset": "Assets/MonoBehaviour/UniversalRP.asset",
+          "renderer2d": "Assets/MonoBehaviour/Renderer2D.asset",
+          "postprocess": "Assets/MonoBehaviour/PostProcessData.asset",
+          "default_volume": "Assets/MonoBehaviour/DefaultVolumeProfile.asset",
+          "global_settings": "Assets/MonoBehaviour/UniversalRenderPipelineGlobalSettings.asset"
+        }
+      }
+    },
+    {
+      "id": "color_space",
+      "status": "INFO",
+      "detail": {
+        "value": 0,
+        "name": "Gamma"
+      }
+    },
+    {
+      "id": "graphics_custom_render_pipeline",
+      "status": "PASS",
+      "detail": {
+        "resolved": {
+          "ref": "{fileID: 11400000, guid: c99836e9fce3ef5428273e27abd4efb4, type: 2}",
+          "guid": "c99836e9fce3ef5428273e27abd4efb4",
+          "path": "Assets/MonoBehaviour/UniversalRP.asset",
+          "exists": true,
+          "resolved": true
+        },
+        "expected_path": "Assets/MonoBehaviour/UniversalRP.asset",
+        "fileID_is_11400000": true,
+        "graphics_serializedVersion": "16"
+      }
+    },
+    {
+      "id": "quality_levels",
+      "status": "PASS",
+      "detail": {
+        "current_quality_index": 5,
+        "current_quality_name": "Ultra",
+        "level_count": 6,
+        "all_inherit_graphics_default": true,
+        "levels": [
+          {
+            "name": "Very Low",
+            "customRenderPipeline": "{fileID: 0}",
+            "inherits_graphics_default": true
+          },
+          {
+            "name": "Low",
+            "customRenderPipeline": "{fileID: 0}",
+            "inherits_graphics_default": true
+          },
+          {
+            "name": "Medium",
+            "customRenderPipeline": "{fileID: 0}",
+            "inherits_graphics_default": true
+          },
+          {
+            "name": "High",
+            "customRenderPipeline": "{fileID: 0}",
+            "inherits_graphics_default": true
+          },
+          {
+            "name": "Very High",
+            "customRenderPipeline": "{fileID: 0}",
+            "inherits_graphics_default": true
+          },
+          {
+            "name": "Ultra",
+            "customRenderPipeline": "{fileID: 0}",
+            "inherits_graphics_default": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "global_settings_registered",
+      "status": "FAIL",
+      "detail": {
+        "map": {
+          "present": true,
+          "empty": true,
+          "entries": {},
+          "raw": "{}"
+        },
+        "expected_key": "UnityEngine.Rendering.Universal.UniversalRenderPipeline",
+        "resolved_entry": null,
+        "expected_path": "Assets/MonoBehaviour/UniversalRenderPipelineGlobalSettings.asset",
+        "explanation": "URP global settings asset is not registered in GraphicsSettings.m_RenderPipelineGlobalSettingsMap; GraphicsSettings.GetRenderPipelineSettings<T>() can only return settings from a registered asset."
+      }
+    },
+    {
+      "id": "urp_asset_wiring",
+      "status": "PASS",
+      "detail": {
+        "script": {
+          "ref": "{fileID: -549186028, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}",
+          "guid": "c88ab7b37c4f350242674d2efd621c19",
+          "path": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+          "exists": true,
+          "resolved": true
+        },
+        "k_AssetVersion": 12,
+        "k_AssetVersion_expected": 12,
+        "m_RendererType": 1,
+        "m_RendererDataList": [
+          {
+            "ref": "{fileID: 11400000, guid: cbecf1481503ca749a8fcaa803a1deb4, type: 2}",
+            "guid": "cbecf1481503ca749a8fcaa803a1deb4",
+            "path": "Assets/MonoBehaviour/Renderer2D.asset",
+            "exists": true,
+            "resolved": true,
+            "script": {
+              "ref": "{fileID: 1561790554, guid: 841024f847a9ee126ccc5cbf660ee0d4, type: 3}",
+              "guid": "841024f847a9ee126ccc5cbf660ee0d4",
+              "path": "Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll",
+              "exists": true,
+              "resolved": true
+            }
+          }
+        ],
+        "m_DefaultRendererIndex": 0,
+        "default_renderer_is_Renderer2D_with_2D_runtime_script": true,
+        "m_VolumeProfile": {
+          "fileID": "0",
+          "guid": null,
+          "type": null,
+          "raw": "{fileID: 0}"
+        },
+        "textures": {
+          "blueNoise64LTex": {
+            "ref": "{fileID: 2800000, guid: 20340c99248881649b9e6d4206a3cf19, type: 3}",
+            "guid": "20340c99248881649b9e6d4206a3cf19",
+            "path": "Assets/Texture2D/LDR_LLL1_0_0.png",
+            "exists": true,
+            "resolved": true,
+            "present": true,
+            "png_size": [
+              64,
+              64
+            ]
+          },
+          "bayerMatrixTex": {
+            "ref": "{fileID: 2800000, guid: ce6b781f5b025a8488d143d6a4566866, type: 3}",
+            "guid": "ce6b781f5b025a8488d143d6a4566866",
+            "path": "Assets/Texture2D/BayerMatrix.png",
+            "exists": true,
+            "resolved": true,
+            "present": true,
+            "png_size": [
+              4,
+              4
+            ]
+          }
+        },
+        "top_level_field_count": 82
+      }
+    },
+    {
+      "id": "urp_renderer_type_metadata",
+      "status": "WARN",
+      "detail": {
+        "m_RendererType": 1,
+        "enum": "UniversalRenderPipelineAsset.RendererType.UniversalRenderer (=1); Custom=0, UniversalRenderer=1, _2DRenderer=2 in 6000.0/staging",
+        "actual_renderer_data": "Assets/MonoBehaviour/Renderer2D.asset",
+        "note": "Stale/mismatched metadata: runtime renderer selection reads m_RendererDataList[m_DefaultRendererIndex], which is the 2D Renderer2DData asset. In 6000.0/staging m_RendererType is only read by legacy upgrade paths: OnAfterDeserialize when k_AssetVersion < 5 (UniversalRenderPipelineAsset.cs L1750) and editor-only UpgradeAsset when k_AssetPreviousVersion < 5 (L1843); this asset is k_AssetVersion 12, so neither applies."
+      }
+    },
+    {
+      "id": "renderer2d_wiring",
+      "status": "PASS",
+      "detail": {
+        "script": {
+          "ref": "{fileID: 1561790554, guid: 841024f847a9ee126ccc5cbf660ee0d4, type: 3}",
+          "guid": "841024f847a9ee126ccc5cbf660ee0d4",
+          "path": "Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll",
+          "exists": true,
+          "resolved": true
+        },
+        "debugShaders": {
+          "debugReplacementPS": {
+            "ref": "{fileID: 4800000, guid: c75fe1f4b31f3324bb3d2829c5208947, type: 3}",
+            "guid": "c75fe1f4b31f3324bb3d2829c5208947",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+            "exists": true,
+            "resolved": true,
+            "state": "stub"
+          },
+          "hdrDebugViewPS": {
+            "ref": "{fileID: 4800000, guid: 520da9d64fe605b4dbd6221e20d2a2c2, type: 3}",
+            "guid": "520da9d64fe605b4dbd6221e20d2a2c2",
+            "path": "Assets/Shader/Hidden_Universal_HDRDebugView.shader",
+            "exists": true,
+            "resolved": true,
+            "state": "stub"
+          }
+        },
+        "m_PostProcessData": {
+          "ref": "{fileID: 11400000, guid: db5016d0a973ac34186dc379003ebb59, type: 2}",
+          "guid": "db5016d0a973ac34186dc379003ebb59",
+          "path": "Assets/MonoBehaviour/PostProcessData.asset",
+          "exists": true,
+          "resolved": true
+        },
+        "probeVolumeResources_all_null": true,
+        "m_RendererFeatures_empty": true
+      }
+    },
+    {
+      "id": "postprocess_shader_refs",
+      "status": "PASS",
+      "detail": {
+        "fields_expected": 16,
+        "resolved": 16,
+        "stub_in_baseline": 16,
+        "uncovered_by_overlay": [],
+        "refs": [
+          {
+            "field": "stopNanPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "subpixelMorphologicalAntialiasingPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "gaussianDepthOfFieldPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "bokehDepthOfFieldPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "cameraMotionBlurPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "paniniProjectionPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "lutBuilderLdrPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "lutBuilderHdrPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "bloomPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "temporalAntialiasingPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "LensFlareDataDrivenPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "LensFlareScreenSpacePS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "scalingSetupPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "easuPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "uberPostPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+            "exists": true,
+            "state": "stub"
+          },
+          {
+            "field": "finalPostPassPS",
+            "path": "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+            "exists": true,
+            "state": "stub"
+          }
+        ],
+        "renderer2d_debug_uncovered": []
+      }
+    },
+    {
+      "id": "postprocess_texture_and_version_wiring",
+      "status": "PASS",
+      "detail": {
+        "script": {
+          "ref": "{fileID: 304953222, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}",
+          "guid": "c88ab7b37c4f350242674d2efd621c19",
+          "path": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+          "exists": true,
+          "resolved": true
+        },
+        "texture_ref_count": 44,
+        "texture_refs_all_exist": true,
+        "unique_texture_guids": 44,
+        "m_ShaderResourcesVersion": 0,
+        "m_TexturesResourcesVersion": 0,
+        "key_textures": {
+          "blueNoise16LTex[0]": {
+            "guid": "4ac44dc2f3b0920489dd0df39df1dc25",
+            "path": "Assets/Texture2D/LDR_LLL1_0.png",
+            "png_size": [
+              16,
+              16
+            ]
+          },
+          "filmGrainTex[0]": {
+            "guid": "9e03311235a4c2a4bbe25d5b1ef2cee8",
+            "path": "Assets/Texture2D/Thin01.png",
+            "png_size": [
+              512,
+              512
+            ]
+          },
+          "smaaAreaTex": {
+            "guid": "ae4646151e997404598498bfaa576ff1",
+            "path": "Assets/Texture2D/AreaTex.png",
+            "png_size": [
+              160,
+              560
+            ]
+          },
+          "smaaSearchTex": {
+            "guid": "982b01a25d50dee48bb4d81b78e31171",
+            "path": "Assets/Texture2D/SearchTex.png",
+            "png_size": [
+              64,
+              16
+            ]
+          }
+        },
+        "texture_dirs": [
+          "Assets/Texture2D"
+        ]
+      }
+    },
+    {
+      "id": "default_volume_profile_components",
+      "status": "PASS",
+      "detail": {
+        "script": {
+          "ref": "{fileID: 250344640, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}",
+          "guid": "57c9a3e5193e26c4b968cc86e528416d",
+          "path": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.dll",
+          "exists": true,
+          "resolved": true
+        },
+        "guid": "fbc6bb9cedc4e66449aed81a2974dbf7",
+        "component_count": 19,
+        "component_paths": [
+          "Assets/MonoBehaviour/Tonemapping.asset",
+          "Assets/MonoBehaviour/MotionBlur.asset",
+          "Assets/MonoBehaviour/WhiteBalance.asset",
+          "Assets/MonoBehaviour/LensDistortion.asset",
+          "Assets/MonoBehaviour/ChromaticAberration.asset",
+          "Assets/MonoBehaviour/ColorAdjustments.asset",
+          "Assets/MonoBehaviour/ScreenSpaceLensFlare.asset",
+          "Assets/MonoBehaviour/DepthOfField.asset",
+          "Assets/MonoBehaviour/LiftGammaGain.asset",
+          "Assets/MonoBehaviour/PaniniProjection.asset",
+          "Assets/MonoBehaviour/SplitToning.asset",
+          "Assets/MonoBehaviour/ColorLookup.asset",
+          "Assets/MonoBehaviour/ChannelMixer.asset",
+          "Assets/MonoBehaviour/ShadowsMidtonesHighlights.asset",
+          "Assets/MonoBehaviour/Vignette.asset",
+          "Assets/MonoBehaviour/FilmGrain.asset",
+          "Assets/MonoBehaviour/ColorCurves.asset",
+          "Assets/MonoBehaviour/Bloom.asset",
+          "Assets/MonoBehaviour/ProbeVolumesOptions.asset"
+        ],
+        "all_components_resolve_to_exported_plugin_dll_scripts": true
+      }
+    },
+    {
+      "id": "default_volume_profile_referenced",
+      "status": "WARN",
+      "detail": {
+        "guid": "fbc6bb9cedc4e66449aed81a2974dbf7",
+        "referencing_assets": [],
+        "urp_asset_m_VolumeProfile": {
+          "fileID": "0",
+          "guid": null,
+          "type": null,
+          "raw": "{fileID: 0}"
+        },
+        "note": "DefaultVolumeProfile.asset is not referenced by any asset, scene, prefab or material in the project. URP expects the default profile to be stored in URPDefaultVolumeProfileSettings inside the URP global settings asset (URPDefaultVolumeProfileSetting.cs); the per-asset UniversalRP.asset m_VolumeProfile is {fileID: 0}."
+      }
+    },
+    {
+      "id": "global_settings_asset_complete",
+      "status": "FAIL",
+      "detail": {
+        "script": {
+          "ref": "{fileID: 474283971, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}",
+          "guid": "c88ab7b37c4f350242674d2efd621c19",
+          "path": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+          "exists": true,
+          "resolved": true
+        },
+        "top_level_fields_present": [],
+        "expected_fields_missing": [
+          "m_Settings",
+          "m_AssetVersion",
+          "m_RenderingLayerNames",
+          "m_ValidRenderingLayers",
+          "m_ObsoleteDefaultVolumeProfile",
+          "apvScenesData"
+        ],
+        "has_serialize_reference_settings_list": false,
+        "bytes": 426,
+        "lines": 14,
+        "impact_hypothesis": "If Unity loads this asset as-is, it has no URPDefaultVolumeProfileSettings or any other IRenderPipelineGraphicsSettings entries. GraphicsSettings.GetRenderPipelineSettings<URPDefaultVolumeProfileSettings>() then returns null (GraphicsSettings.RenderPipelineGlobalSettings.bindings.cs), while UniversalRenderPipeline's constructor dereferences settings obtained from GetRenderPipelineSettings<T>() (runtime shaders/textures at UniversalRenderPipeline.cs ~L211-217 and defaultVolumeProfileSettings.volumeProfile at ~L247-248). Whether Unity's editor-side URP Ensure()/migration repopulates the settings list on import is not verified without the Unity 6000.0.85f1 editor -> PENDING editor import."
+      }
+    },
+    {
+      "id": "plugin_dll_script_refs_in_scenes",
+      "status": "INFO",
+      "detail": {
+        "dll_guids": {
+          "c88ab7b37c4f350242674d2efd621c19": "RenderPipelines.Universal.Runtime",
+          "841024f847a9ee126ccc5cbf660ee0d4": "RenderPipelines.Universal.2D.Runtime",
+          "57c9a3e5193e26c4b968cc86e528416d": "RenderPipelines.Core.Runtime"
+        },
+        "scene_refs": {
+          "DateSkip.unity": {
+            "RenderPipelines.Universal.Runtime:938447500": 1
+          },
+          "Lobby.unity": {
+            "RenderPipelines.Universal.Runtime:938447500": 1
+          },
+          "MassageRoom.unity": {
+            "RenderPipelines.Universal.Runtime:938447500": 1
+          },
+          "Opening.unity": {
+            "RenderPipelines.Universal.Runtime:938447500": 1
+          },
+          "OpeningTitle.unity": {
+            "RenderPipelines.Universal.Runtime:938447500": 1,
+            "RenderPipelines.Universal.2D.Runtime:796348501": 1
+          },
+          "Reception.unity": {
+            "RenderPipelines.Universal.Runtime:938447500": 1
+          },
+          "StartMenu.unity": {
+            "RenderPipelines.Universal.Runtime:938447500": 1
+          }
+        },
+        "note": "Scenes reference MonoScripts inside exported plugin DLL .meta GUIDs (e.g. fileID 938447500 and 796348501). Whether Unity 6000.0.85f1 resolves these DLL MonoScript fileIDs on import is PENDING and must be checked in the editor. If the official URP package is added to Packages/manifest.json instead, package .cs.meta GUIDs differ from these DLL refs and duplicate URP assemblies (Assets/Plugins DLL + package) must be resolved."
+      }
+    }
+  ],
+  "unity_import_status": "PENDING (no Unity 6000.0.85f1 editor/license on agent VMs)"
+}

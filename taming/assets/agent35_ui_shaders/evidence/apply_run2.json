@@ -1,0 +1,38 @@
+{
+  "mode": "apply",
+  "project": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a35_ui_test",
+  "source_dir": "C:\\dgps4-a35\\repo\\taming\\assets\\agent35_ui_shaders",
+  "ok": true,
+  "targets": [
+    {
+      "shader": "UI/HeartSaturation",
+      "asset": "Assets/Shader/UI_HeartSaturation.shader",
+      "material": "Assets/Material/HeartObedience_Mat.mat",
+      "status": "already_applied",
+      "action": "none",
+      "reasons": [],
+      "source_sha256": "7fb7bb0b04dab621b0f19931e0cb8af259fe29af3fa81bf7fb36a8c91fbcfc7b",
+      "source_bytes": 5268,
+      "preimage_sha256": "7fb7bb0b04dab621b0f19931e0cb8af259fe29af3fa81bf7fb36a8c91fbcfc7b",
+      "preimage_bytes": 5268,
+      "meta_guid": "cb43dff02dfb3bd459995912d4e0cb52",
+      "material_shader_ref": "m_Shader: {fileID: 4800000, guid: cb43dff02dfb3bd459995912d4e0cb52, type: 3}"
+    },
+    {
+      "shader": "UI/Multiply",
+      "asset": "Assets/Shader/UI_Multiply.shader",
+      "material": "Assets/Material/MultiplyMaterial.mat",
+      "status": "already_applied",
+      "action": "none",
+      "reasons": [],
+      "source_sha256": "49ce7f7b0e7eacd16e28e20a296fc4ed17cedebe2024927feaf42aff8a41850d",
+      "source_bytes": 4932,
+      "preimage_sha256": "49ce7f7b0e7eacd16e28e20a296fc4ed17cedebe2024927feaf42aff8a41850d",
+      "preimage_bytes": 4932,
+      "meta_guid": "4f09a98a02ed9fa4798104e9cb0ee32e",
+      "material_shader_ref": "m_Shader: {fileID: 4800000, guid: 4f09a98a02ed9fa4798104e9cb0ee32e, type: 3}"
+    }
+  ],
+  "written": 0,
+  "unchanged": 2
+}

@@ -1,0 +1,85 @@
+{
+  "folder": "agent35_ui_shaders",
+  "task": "tam05",
+  "agent": 35,
+  "generated": "2026-12-30",
+  "file_count": 15,
+  "total_bytes": 120847,
+  "files": [
+    {
+      "path": "apply_ui_shaders.py",
+      "bytes": 14016,
+      "sha256": "31ecf3b1092788e52bf0f6fbb52e37ca7b99df84683c7f1a260b78d50aca15f5"
+    },
+    {
+      "path": "compare_with_owner.py",
+      "bytes": 11468,
+      "sha256": "abeed5377cafd9480fb2ceae2ee516bd415fba2c248576930c42639af853e69c"
+    },
+    {
+      "path": "evidence/apply_run1.json",
+      "bytes": 1570,
+      "sha256": "9cbfb81c13bace922d1bd109142f7dc4096cb25abf0f1f54fb07d88ed4da79a6"
+    },
+    {
+      "path": "evidence/apply_run2.json",
+      "bytes": 1570,
+      "sha256": "a174090a52f3ad9784c8b4a60d91ccd5c922d4878b0bdca62281481b3d9a29b4"
+    },
+    {
+      "path": "evidence/check_baseline.json",
+      "bytes": 1529,
+      "sha256": "65edf5ee4e2da39dbb163a4fbea7f496fc8bbef98a92ae714f044cc5422ad9fc"
+    },
+    {
+      "path": "evidence/owner_compare.json",
+      "bytes": 10921,
+      "sha256": "4370fcc90515162f6165a4e30641d3eb0cc79b31015706cec5c91e6b19878536"
+    },
+    {
+      "path": "evidence/tree_diff.json",
+      "bytes": 764,
+      "sha256": "ac0cfa83d33e6256624509db60db3e128a98a195d0e01a726875a204a1b6a0cb"
+    },
+    {
+      "path": "evidence/verify_applied.json",
+      "bytes": 8299,
+      "sha256": "b9d5ad0eaedaa5dffa70aee7b9d87289eea2fa75aae6c50024c4c5bf1080107d"
+    },
+    {
+      "path": "evidence/verify_applied_real_scripts.json",
+      "bytes": 8221,
+      "sha256": "e35f14b420eecbcfe6511b8eac4742c16b3e02c021f778c37ef89fed14991c8e"
+    },
+    {
+      "path": "evidence/verify_baseline_stub.json",
+      "bytes": 8103,
+      "sha256": "2637b6921868e9727839d60ed2e8d47cafd1fdd7ab13caee2cb9e41c8014c934"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13067,
+      "sha256": "6304ff8200fdb618b8b71cdd9cf6160c5d9d0fc364afb7b166b9985ea3518e11"
+    },
+    {
+      "path": "test_agent35_ui_shaders.py",
+      "bytes": 13110,
+      "sha256": "a58fad85d6c8ab9d30712f2b7d3f0696918b81aa60f8c237ad300bd35b3a1623"
+    },
+    {
+      "path": "UI_HeartSaturation.shader",
+      "bytes": 5268,
+      "sha256": "7fb7bb0b04dab621b0f19931e0cb8af259fe29af3fa81bf7fb36a8c91fbcfc7b"
+    },
+    {
+      "path": "UI_Multiply.shader",
+      "bytes": 4932,
+      "sha256": "49ce7f7b0e7eacd16e28e20a296fc4ed17cedebe2024927feaf42aff8a41850d"
+    },
+    {
+      "path": "verify_ui_shaders.py",
+      "bytes": 18009,
+      "sha256": "8b22096d8b02bcf963f47cb109765bdd01ce47f9cd622a33b48559f024b457bc"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "owner_reference": "origin/agent-52/tam05",
+  "shaders": [
+    {
+      "shader": "UI/HeartSaturation",
+      "mine": {
+        "shader_decl": "Shader \"UI/HeartSaturation\"",
+        "queue_tag": "Transparent",
+        "rendertype_tag": "Transparent",
+        "stencil_vars": {
+          "Ref": "_Stencil",
+          "Comp": "_StencilComp",
+          "Pass": "_StencilOp",
+          "ReadMask": "_StencilReadMask",
+          "WriteMask": "_StencilWriteMask"
+        },
+        "cull": "Cull Off",
+        "lighting": "Lighting Off",
+        "zwrite": "ZWrite Off",
+        "ztest": "ZTest [unity_GUIZTestMode]",
+        "blend": "Blend One OneMinusSrcAlpha",
+        "colormask": "ColorMask [_ColorMask]",
+        "pass_name": "Default",
+        "pragmas": [
+          "#pragma vertex vert",
+          "#pragma fragment frag",
+          "#pragma target 2.0",
+          "#pragma multi_compile_local _ UNITY_UI_CLIP_RECT",
+          "#pragma multi_compile_local _ UNITY_UI_ALPHACLIP"
+        ],
+        "includes": [
+          "UnityCG.cginc",
+          "UnityUI.cginc"
+        ],
+        "target": "2.0",
+        "fallback": "Fallback \"UI/Default\"",
+        "vertex_color": "OUT.color = v.color * _Color",
+        "texture_sample_add": true,
+        "premultiplied_output": true,
+        "luma_weights": [
+          0.299,
+          0.587,
+          0.114
+        ],
+        "luma_var": "luma",
+        "lerp_line": "color.rgb = lerp(luma.xxx, color.rgb, saturate(_Saturation));",
+        "clip_rect_mode": "alpha_only (color.a *= UnityGet2DClipping)",
+        "has_alpha_clip": true,
+        "has_saturation_use": true,
+        "lines": 142,
+        "bytes": 5268,
+        "sha256": "7fb7bb0b04dab621b0f19931e0cb8af259fe29af3fa81bf7fb36a8c91fbcfc7b",
+        "luma_delta_vs_owner": {
+          "reference_rgb": [
+            141.0,
+            60.0,
+            195.0
+          ],
+          "luma_first": 86.968,
+          "luma_second": 99.609,
+          "abs_delta_255": 12.641,
+          "abs_delta_percent_of_255": 4.96
+        }
+      },
+      "owner": {
+        "shader_decl": "Shader \"UI/HeartSaturation\"",
+        "queue_tag": "Transparent",
+        "rendertype_tag": "Transparent",
+        "stencil_vars": {
+          "Ref": "_Stencil",
+          "Comp": "_StencilComp",
+          "Pass": "_StencilOp",
+          "ReadMask": "_StencilReadMask",
+          "WriteMask": "_StencilWriteMask"
+        },
+        "cull": "Cull Off",
+        "lighting": "Lighting Off",
+        "zwrite": "ZWrite Off",
+        "ztest": "ZTest [unity_GUIZTestMode]",
+        "blend": "Blend SrcAlpha OneMinusSrcAlpha",
+        "colormask": "ColorMask [_ColorMask]",
+        "pass_name": "Default",
+        "pragmas": [
+          "#pragma vertex vert",
+          "#pragma fragment frag",
+          "#pragma target 2.0",
+          "#pragma multi_compile_local _ UNITY_UI_CLIP_RECT",
+          "#pragma multi_compile_local _ UNITY_UI_ALPHACLIP"
+        ],
+        "includes": [
+          "UnityCG.cginc",
+          "UnityUI.cginc"
+        ],
+        "target": "2.0",
+        "fallback": "Fallback \"UI/Default\"",
+        "vertex_color": "OUT.color = v.color * _Color",
+        "texture_sample_add": true,
+        "premultiplied_output": false,
+        "luma_weights": [
+          0.2126,
+          0.7152,
+          0.0722
+        ],
+        "luma_var": "luma",
+        "lerp_line": "color.rgb = lerp(luma.xxx, color.rgb, saturate(_Saturation));",
+        "clip_rect_mode": "alpha_only (color.a *= UnityGet2DClipping)",
+        "has_alpha_clip": true,
+        "has_saturation_use": true,
+        "lines": 120,
+        "bytes": 3977,
+        "sha256": "a04806c059eedf73038589c5a9f70dd6093cf3d9c9afd330d1411ede196fda27"
+      },
+      "properties_match": true,
+      "equivalences": [
+        "Properties block identical on both sides and equal to the exported stub contract (9 properties)",
+        "shader_decl: Shader \"UI/HeartSaturation\"",
+        "queue_tag: Transparent",
+        "rendertype_tag: Transparent",
+        "stencil_vars: {'Ref': '_Stencil', 'Comp': '_StencilComp', 'Pass': '_StencilOp', 'ReadMask': '_StencilReadMask', 'WriteMask': '_StencilWriteMask'}",
+        "cull: Cull Off",
+        "lighting: Lighting Off",
+        "zwrite: ZWrite Off",
+        "ztest: ZTest [unity_GUIZTestMode]",
+        "colormask: ColorMask [_ColorMask]",
+        "pass_name: Default",
+        "includes: ['UnityCG.cginc', 'UnityUI.cginc']",
+        "target: 2.0",
+        "fallback: Fallback \"UI/Default\"",
+        "vertex_color: OUT.color = v.color * _Color",
+        "texture_sample_add: True",
+        "has_alpha_clip: True",
+        "multi_compile pragmas identical: #pragma multi_compile_local _ UNITY_UI_ALPHACLIP, #pragma multi_compile_local _ UNITY_UI_CLIP_RECT",
+        "_Saturation usage present on both sides: True",
+        "saturation interpolation formula identical: color.rgb = lerp(luma.xxx, color.rgb, saturate(_Saturation));",
+        "clip-rect handling identical: alpha_only (color.a *= UnityGet2DClipping)"
+      ],
+      "differences": [
+        "blend differs: mine='Blend One OneMinusSrcAlpha' owner='Blend SrcAlpha OneMinusSrcAlpha'; premultiplied_output differs: mine=True owner=False; Both produce identical RGB over an opaque destination for straight-alpha textures (mine: premultiplied rgb*a with One OneMinusSrcAlpha; owner: straight rgb with SrcAlpha OneMinusSrcAlpha). Destination alpha differs: over-blend A_out=srcA+dstA*(1-srcA) vs SrcAlpha formula A_out=srcA^2+dstA*(1-srcA).",
+        "luma weights differ: mine(Rec.601)=[0.299, 0.587, 0.114] owner(Rec.709)=[0.2126, 0.7152, 0.0722]; on reference colour (141.0, 60.0, 195.0): {'reference_rgb': [141.0, 60.0, 195.0], 'luma_first': 86.968, 'luma_second': 99.609, 'abs_delta_255': 12.641, 'abs_delta_percent_of_255': 4.96}"
+      ]
+    },
+    {
+      "shader": "UI/Multiply",
+      "mine": {
+        "shader_decl": "Shader \"UI/Multiply\"",
+        "queue_tag": "Transparent",
+        "rendertype_tag": "Transparent",
+        "stencil_vars": {
+          "Ref": "_Stencil",
+          "Comp": "_StencilComp",
+          "Pass": "_StencilOp",
+          "ReadMask": "_StencilReadMask",
+          "WriteMask": "_StencilWriteMask"
+        },
+        "cull": "Cull Off",
+        "lighting": "Lighting Off",
+        "zwrite": "ZWrite Off",
+        "ztest": "ZTest [unity_GUIZTestMode]",
+        "blend": "Blend DstColor Zero",
+        "colormask": "ColorMask [_ColorMask]",
+        "pass_name": "Default",
+        "pragmas": [
+          "#pragma vertex vert",
+          "#pragma fragment frag",
+          "#pragma target 2.0",
+          "#pragma multi_compile_local _ UNITY_UI_CLIP_RECT",
+          "#pragma multi_compile_local _ UNITY_UI_ALPHACLIP"
+        ],
+        "includes": [
+          "UnityCG.cginc",
+          "UnityUI.cginc"
+        ],
+        "target": "2.0",
+        "fallback": "Fallback \"UI/Default\"",
+        "vertex_color": "OUT.color = v.color * _Color",
+        "texture_sample_add": true,
+        "premultiplied_output": false,
+        "luma_weights": null,
+        "luma_var": null,
+        "lerp_line": null,
+        "clip_rect_mode": "full_colour_lerp_to_identity (color = lerp(half4(1,1,1,1), color, clipMask))",
+        "has_alpha_clip": true,
+        "has_saturation_use": false,
+        "lines": 136,
+        "bytes": 4932,
+        "sha256": "49ce7f7b0e7eacd16e28e20a296fc4ed17cedebe2024927feaf42aff8a41850d"
+      },
+      "owner": {
+        "shader_decl": "Shader \"UI/Multiply\"",
+        "queue_tag": "Transparent",
+        "rendertype_tag": "Transparent",
+        "stencil_vars": {
+          "Ref": "_Stencil",
+          "Comp": "_StencilComp",
+          "Pass": "_StencilOp",
+          "ReadMask": "_StencilReadMask",
+          "WriteMask": "_StencilWriteMask"
+        },
+        "cull": "Cull Off",
+        "lighting": "Lighting Off",
+        "zwrite": "ZWrite Off",
+        "ztest": "ZTest [unity_GUIZTestMode]",
+        "blend": "Blend DstColor Zero",
+        "colormask": "ColorMask [_ColorMask]",
+        "pass_name": "Default",
+        "pragmas": [
+          "#pragma vertex vert",
+          "#pragma fragment frag",
+          "#pragma target 2.0",
+          "#pragma multi_compile_local _ UNITY_UI_CLIP_RECT",
+          "#pragma multi_compile_local _ UNITY_UI_ALPHACLIP"
+        ],
+        "includes": [
+          "UnityCG.cginc",
+          "UnityUI.cginc"
+        ],
+        "target": "2.0",
+        "fallback": "Fallback \"UI/Default\"",
+        "vertex_color": "OUT.color = v.color * _Color",
+        "texture_sample_add": true,
+        "premultiplied_output": false,
+        "luma_weights": null,
+        "luma_var": null,
+        "lerp_line": null,
+        "clip_rect_mode": "alpha_only (color.a *= UnityGet2DClipping)",
+        "has_alpha_clip": true,
+        "has_saturation_use": false,
+        "lines": 116,
+        "bytes": 3737,
+        "sha256": "3904a13e802755c62371d66d7cb6a8373ff2a70f3301735a63b0f1444396903e"
+      },
+      "properties_match": true,
+      "equivalences": [
+        "Properties block identical on both sides and equal to the exported stub contract (8 properties)",
+        "shader_decl: Shader \"UI/Multiply\"",
+        "queue_tag: Transparent",
+        "rendertype_tag: Transparent",
+        "stencil_vars: {'Ref': '_Stencil', 'Comp': '_StencilComp', 'Pass': '_StencilOp', 'ReadMask': '_StencilReadMask', 'WriteMask': '_StencilWriteMask'}",
+        "cull: Cull Off",
+        "lighting: Lighting Off",
+        "zwrite: ZWrite Off",
+        "ztest: ZTest [unity_GUIZTestMode]",
+        "colormask: ColorMask [_ColorMask]",
+        "pass_name: Default",
+        "includes: ['UnityCG.cginc', 'UnityUI.cginc']",
+        "target: 2.0",
+        "fallback: Fallback \"UI/Default\"",
+        "vertex_color: OUT.color = v.color * _Color",
+        "texture_sample_add: True",
+        "has_alpha_clip: True",
+        "multi_compile pragmas identical: #pragma multi_compile_local _ UNITY_UI_ALPHACLIP, #pragma multi_compile_local _ UNITY_UI_CLIP_RECT",
+        "blend convention identical: Blend DstColor Zero, premultiplied_output=False",
+        "_Saturation usage present on both sides: False"
+      ],
+      "differences": [
+        "clip-rect handling differs: mine='full_colour_lerp_to_identity (color = lerp(half4(1,1,1,1), color, clipMask))' owner='alpha_only (color.a *= UnityGet2DClipping)'",
+        "Under Blend DstColor Zero: owner scales only color.a by the clip mask, which does NOT clip RGB darkening and attenuates destination alpha outside the mask (A_out=dstA*clip); mine blends the whole output toward multiplicative identity (1,1,1,1) so RGB and alpha are both untouched outside the mask."
+      ]
+    }
+  ]
+}

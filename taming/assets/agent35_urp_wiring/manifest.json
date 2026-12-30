@@ -1,0 +1,40 @@
+{
+  "folder": "agent35_urp_wiring",
+  "task": "tam05",
+  "agent": 35,
+  "generated": "2026-12-30",
+  "file_count": 6,
+  "total_bytes": 107920,
+  "files": [
+    {
+      "path": "audit_urp_wiring.py",
+      "bytes": 32083,
+      "sha256": "bfa9155b94db908226c7a6797982dca42442e5097cff49ee8530a9572b019b06"
+    },
+    {
+      "path": "evidence/upstream_source_notes.md",
+      "bytes": 5502,
+      "sha256": "516e682521b3761b132d3aafe74c077940b5307c5f4c5afeb39f720b1568b1f5"
+    },
+    {
+      "path": "evidence/urp_audit_baseline.json",
+      "bytes": 21366,
+      "sha256": "930f5bdc1f3e60808dbe001612e4d151582035c2f67d3d682d2ae3f803573b65"
+    },
+    {
+      "path": "evidence/urp_audit_with_owner_overlay.json",
+      "bytes": 20824,
+      "sha256": "404e3981318cc9789c52e9e8911d446adc6e94fc86287172ba5c6a5c2aeecde0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13412,
+      "sha256": "5b28dfa9f7d375bd87cc5af18358adb5f56df7780c071266d1b1e911cc6fe1ae"
+    },
+    {
+      "path": "test_urp_audit.py",
+      "bytes": 14733,
+      "sha256": "afce87399e976183911be760112fcc1ca0384955785348adf470c94f00db1f55"
+    }
+  ]
+}

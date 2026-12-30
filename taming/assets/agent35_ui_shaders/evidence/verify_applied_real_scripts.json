@@ -1,0 +1,289 @@
+{
+  "project": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a35_ui_test",
+  "mode": "applied",
+  "shader_states": {
+    "UI/HeartSaturation": "agent35",
+    "UI/Multiply": "agent35"
+  },
+  "checks": [
+    {
+      "id": "shader_state[UI/HeartSaturation]",
+      "status": "PASS",
+      "detail": {
+        "asset": "Assets/Shader/UI_HeartSaturation.shader",
+        "sha256": "7fb7bb0b04dab621b0f19931e0cb8af259fe29af3fa81bf7fb36a8c91fbcfc7b",
+        "bytes": 5268,
+        "source_sha256": "7fb7bb0b04dab621b0f19931e0cb8af259fe29af3fa81bf7fb36a8c91fbcfc7b",
+        "state": "agent35",
+        "meta_guid": "cb43dff02dfb3bd459995912d4e0cb52",
+        "material_m_shader": "m_Shader: {fileID: 4800000, guid: cb43dff02dfb3bd459995912d4e0cb52, type: 3}",
+        "material_asset_guid": "2bab6401821be51428bec2f3e489e02b"
+      }
+    },
+    {
+      "id": "shader_state[UI/Multiply]",
+      "status": "PASS",
+      "detail": {
+        "asset": "Assets/Shader/UI_Multiply.shader",
+        "sha256": "49ce7f7b0e7eacd16e28e20a296fc4ed17cedebe2024927feaf42aff8a41850d",
+        "bytes": 4932,
+        "source_sha256": "49ce7f7b0e7eacd16e28e20a296fc4ed17cedebe2024927feaf42aff8a41850d",
+        "state": "agent35",
+        "meta_guid": "4f09a98a02ed9fa4798104e9cb0ee32e",
+        "material_m_shader": "m_Shader: {fileID: 4800000, guid: 4f09a98a02ed9fa4798104e9cb0ee32e, type: 3}",
+        "material_asset_guid": "17e2b3d1eca49e14c9304967eb4d6603"
+      }
+    },
+    {
+      "id": "properties_contract",
+      "status": "PASS",
+      "detail": {
+        "UI/HeartSaturation": {
+          "match": true,
+          "names": [
+            "_MainTex",
+            "_Color",
+            "_StencilComp",
+            "_Stencil",
+            "_StencilOp",
+            "_StencilWriteMask",
+            "_StencilReadMask",
+            "_ColorMask"
+          ],
+          "count": 8,
+          "forbidden_legacy_declared": [],
+          "props": [
+            {
+              "attrs": [
+                "[PerRendererData]"
+              ],
+              "name": "_MainTex",
+              "display": "Sprite Texture",
+              "type": "2D",
+              "default": "\"white\" {}"
+            },
+            {
+              "attrs": [],
+              "name": "_Color",
+              "display": "Tint",
+              "type": "Vector",
+              "default": "(1,1,1,1)"
+            },
+            {
+              "unparsed": "_Saturation (\"Saturation\", Range(0, 1)) = 1"
+            },
+            {
+              "attrs": [],
+              "name": "_StencilComp",
+              "display": "Stencil Comparison",
+              "type": "Float",
+              "default": "8"
+            },
+            {
+              "attrs": [],
+              "name": "_Stencil",
+              "display": "Stencil ID",
+              "type": "Float",
+              "default": "0"
+            },
+            {
+              "attrs": [],
+              "name": "_StencilOp",
+              "display": "Stencil Operation",
+              "type": "Float",
+              "default": "0"
+            },
+            {
+              "attrs": [],
+              "name": "_StencilWriteMask",
+              "display": "Stencil Write Mask",
+              "type": "Float",
+              "default": "255"
+            },
+            {
+              "attrs": [],
+              "name": "_StencilReadMask",
+              "display": "Stencil Read Mask",
+              "type": "Float",
+              "default": "255"
+            },
+            {
+              "attrs": [],
+              "name": "_ColorMask",
+              "display": "Color Mask",
+              "type": "Float",
+              "default": "15"
+            }
+          ]
+        },
+        "UI/Multiply": {
+          "match": true,
+          "names": [
+            "_MainTex",
+            "_Color",
+            "_StencilComp",
+            "_Stencil",
+            "_StencilOp",
+            "_StencilWriteMask",
+            "_StencilReadMask",
+            "_ColorMask"
+          ],
+          "count": 8,
+          "forbidden_legacy_declared": [],
+          "props": [
+            {
+              "attrs": [
+                "[PerRendererData]"
+              ],
+              "name": "_MainTex",
+              "display": "Sprite Texture",
+              "type": "2D",
+              "default": "\"white\" {}"
+            },
+            {
+              "attrs": [],
+              "name": "_Color",
+              "display": "Tint",
+              "type": "Vector",
+              "default": "(1,1,1,1)"
+            },
+            {
+              "attrs": [],
+              "name": "_StencilComp",
+              "display": "Stencil Comparison",
+              "type": "Float",
+              "default": "8"
+            },
+            {
+              "attrs": [],
+              "name": "_Stencil",
+              "display": "Stencil ID",
+              "type": "Float",
+              "default": "0"
+            },
+            {
+              "attrs": [],
+              "name": "_StencilOp",
+              "display": "Stencil Operation",
+              "type": "Float",
+              "default": "0"
+            },
+            {
+              "attrs": [],
+              "name": "_StencilWriteMask",
+              "display": "Stencil Write Mask",
+              "type": "Float",
+              "default": "255"
+            },
+            {
+              "attrs": [],
+              "name": "_StencilReadMask",
+              "display": "Stencil Read Mask",
+              "type": "Float",
+              "default": "255"
+            },
+            {
+              "attrs": [],
+              "name": "_ColorMask",
+              "display": "Color Mask",
+              "type": "Float",
+              "default": "15"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "heart_semantics",
+      "status": "PASS",
+      "detail": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "multiply_semantics",
+      "status": "PASS",
+      "detail": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "material_values",
+      "status": "PASS",
+      "detail": {
+        "heart": {
+          "has_Saturation_0": true,
+          "color_white": true,
+          "ColorMask_15": true,
+          "StencilComp_8": true
+        },
+        "multiply": {
+          "color_white": true,
+          "ColorMask_15": true,
+          "StencilComp_8": true
+        }
+      }
+    },
+    {
+      "id": "scene_usage",
+      "status": "PASS",
+      "detail": {
+        "reception_heart": {
+          "image_blocks_with_heart_material": 1,
+          "image_type": "3",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_white": true,
+          "sprite_guid": "36b8ec5337cac7d428a21fc2f6bed415",
+          "sprite_path": "Assets/Sprite/heart inside_Obd_0.asset",
+          "sprite_exists": true,
+          "filled_type": true,
+          "fill_method": "1"
+        },
+        "lobby_night": {
+          "image_blocks_with_multiply_material": 1,
+          "gameobject_fid": "574",
+          "gameobject_name": "night",
+          "gameobject_active_at_export": "0",
+          "color": [
+            0.58431375,
+            0.627451,
+            0.7490196,
+            1.0
+          ],
+          "sprite_ref": "{fileID: 0}",
+          "rect_size": "{x: 1920, y: 1080}",
+          "color_is_night_tint": true,
+          "no_sprite": true,
+          "is_night_go": true,
+          "fullscreen_size": true
+        }
+      }
+    },
+    {
+      "id": "script_usage",
+      "status": "PASS",
+      "detail": {
+        "saturation_setter": [
+          "Assets/Scripts/Assembly-CSharp/Reception/UI/StatusHeartsUI.cs"
+        ],
+        "night_setter": [
+          "Assets/Scripts/Assembly-CSharp/MapManager.cs"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "ok": true
+}
