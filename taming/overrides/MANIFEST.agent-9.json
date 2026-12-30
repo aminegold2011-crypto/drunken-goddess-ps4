@@ -1,0 +1,94 @@
+{
+  "agent": 9,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-9/help-tam02",
+  "baseline": {
+    "tree": "newpass7 (taming-scripts artifact 18248389564, 388 sources, 168 Roslyn refs)",
+    "errors": 17031,
+    "files_with_errors": 282,
+    "files_zero_error_zero_markers": 81,
+    "total_markers": 33287
+  },
+  "with_overrides": {
+    "errors": 17020,
+    "files_with_errors": 280,
+    "files_zero_error_zero_markers": 83,
+    "total_markers": 33269
+  },
+  "delta": {
+    "errors": -11,
+    "files_with_errors": -2,
+    "files_zero_error_zero_markers": 2,
+    "markers": -18,
+    "other_files_changed": 0
+  },
+  "recovered_reference": {
+    "dll": "Assembly-CSharp.dll",
+    "dll_bytes": 3724800,
+    "dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "decompiler": "ilspycmd 11.3.0.10298 (IL + C# on recovered DLL)"
+  },
+  "files": [
+    {
+      "target": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark04.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark04.cs",
+      "baseline_sha256": "ca4cee9ccbc8e67065dba1a7b7f510e449cca29d1c66af7d954c580e4fb16802",
+      "baseline_bytes": 2950,
+      "override_sha256": "ffc9ac6e5976c181e9b19d7ddff31208df2664691edbb23ef80496175f61256b",
+      "override_bytes": 3068,
+      "errors_before": 6,
+      "errors_after": 0,
+      "markers_before": 12,
+      "markers_after": 0,
+      "status": "repaired_zero_error_marker_clean",
+      "source": "Stock Unity TextMesh Pro 3.2.0-pre.15 Examples & Extras script (com.unity.textmeshpro 3.2.0-pre.15, Package Resources/TMP Examples & Extras.unitypackage -> Assets/TextMesh Pro/Examples & Extras/Scripts/Benchmark04.cs), cross-checked against recovered DLL IL.",
+      "il_evidence": [
+        "Class TMPro.Examples.Benchmark04: fields SpawnType, MinPointSize, MaxPointSize, Steps, m_Transform; methods Start (RVA 0xbd324, code size 750/0x2ee) and .ctor (RVA 0xbd620, size 40).",
+        "IL confirms m_Transform = transform; Camera.main.orthographicSize = Screen.height / 2 (Cpp2IL emitted signed-divide helper obj>>1); loop 'for i = MinPointSize; i <= MaxPointSize; i += Steps' with early return when MinPointSize > MaxPointSize.",
+        "IL confirms SpawnType==0 branch: new GameObject(\"Text - \" + i + \" Pts\"), lineHeight guard, TextMeshPro AddComponent, rectTransform.pivot, textWrappingMode = NoWrap, extraPadding, isOrthographic, fontSize = i, text \" pts - Lorem ipsum dolor sit...\", Color32(255,255,255,255) (Cpp2IL emitted 65535f/255f, 255f/255f, 16777215f/255f from Color32->Color conversion), lineHeight += i.",
+        "Cpp2IL lost Vector2/Vector3/Color32 struct constants (single collapsed local; Indirect call notes for set_Color/set_text). Exact constants pivot (0,0.5f), position m_Transform.position + new Vector3(ratio * -orthoSize * 0.975f, orthoSize * 0.975f - lineHeight, 0), ratio = (float)Screen.width / Screen.height, and Color32(255,255,255,255) come from the matching stock TMP 3.2.0-pre.15 source."
+      ],
+      "inferences": [
+        "Vector3 offset constants 0.975f and Color32(255,255,255,255) are taken from stock TMP 3.2.0-pre.15 because Cpp2IL collapsed struct literals; every method, field, string literal and control-flow block matches the stock source."
+      ]
+    },
+    {
+      "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpotLink.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpotLink.cs",
+      "baseline_sha256": "814c2fc9f2b6de240dd21c12345126bb65393ca783967d98004ec12658d82419",
+      "baseline_bytes": 1376,
+      "override_sha256": "98e0ec4ebd4e78a571efa8d4371105f509007c8da810684cdc7964ed80e5eec7",
+      "override_bytes": 367,
+      "errors_before": 5,
+      "errors_after": 0,
+      "markers_before": 6,
+      "markers_after": 0,
+      "status": "repaired_zero_error_marker_clean",
+      "source": "IL reconstruction from recovered Assembly-CSharp.dll (WRMY.Lobby.BlockedSpotLink OnPointerClick RVA 0x160dc4, code size 386/0x182; WRMY.Lobby.BlockedSpot OnPointerClick RVA 0x16090c, code size 243/0xf3).",
+      "il_evidence": [
+        "BlockedSpotLink.OnPointerClick checks target != null (Object.op_Inequality) && target.isActiveAndEnabled (Behaviour.get_isActiveAndEnabled), returns otherwise.",
+        "Then checks eventData.button == PointerEventData.InputButton.Left (ldfld <button>k__BackingField, ldc.i4 0).",
+        "Cpp2IL emitted 'Unmanaged memory load' guards at (BlockedSpot)+50, (BlockedSpot)+30 and (dialogueManager)+50 followed by a new BlockedSpot/<ClickRoutine>d__10 state machine with <>4__this = target and MonoBehaviour.StartCoroutine on target. This is the body of BlockedSpot.OnPointerClick inlined by IL2CPP: busy (bool), dialogueManager != null, dialogueManager.isDialogue, then StartCoroutine(new <ClickRoutine>d__10). The comparison sequence matches BlockedSpot.OnPointerClick IL instruction-for-instruction (button -> busy -> dialogueManager != null -> isDialogue -> StartCoroutine).",
+        "Because <ClickRoutine>d__10 is private nested in BlockedSpot, original C# cannot name it from BlockedSpotLink; the wrapper therefore calls the public target.OnPointerClick(eventData) after the target/isActiveAndEnabled guard, which produces the identical behavior."
+      ],
+      "inferences": [
+        "Original source reconstructed as 'if (target != null && target.isActiveAndEnabled) target.OnPointerClick(eventData);' rather than duplicating the inlined body (which would require accessing BlockedSpot's private nested iterator class)."
+      ]
+    }
+  ],
+  "unresolved_in_my_scope": [
+    "TMPro/Examples/TMP_UiFrameRateCounter.cs (1 error, 10 markers) was claimed by agent-25 in #tam02 at 16:13:35Z; not delivered here to avoid duplicate work.",
+    "SoundManager.cs was already delivered marker-clean on origin/agent-8/help-tam02; not duplicated.",
+    "GambleRoulette.cs, Reception/Controllers/TouchMenuBuilder.cs, Reception/Controllers/TouchRefuseCoverRules.cs were checked and are left untouched: previous helper analyses report IL-loss (missing Roll MoveNext body / truncated Build jump targets / unresolved IL) and they were not claimed by this slice."
+  ],
+  "verification": {
+    "evidence_file": "taming/tam02/agent-9/compile_evidence.json",
+    "harness": "C:/taming/tools/compile_real.py on agent-58 RDP (Roslyn csc 10.0.405, 388 sources, 168 refs, -langversion:latest, 31 warnings suppressed as in baseline)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work9_agent9 --log C:\\taming\\work9_agent9.log --json C:\\taming\\work9_agent9.json",
+    "baseline_json_sha256": "6134d73974a9b8d146c7313c9bd8545865192ce11750a9de0d11d68e7aef6a8e",
+    "after_json_sha256": "34d09747d2f63c2ef8904815fdc2209e80af009713d39e600db7d8fe985e8225",
+    "only_target_files_changed": true,
+    "marker_scan_targets": 0
+  }
+}

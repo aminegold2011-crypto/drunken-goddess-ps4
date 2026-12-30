@@ -1,0 +1,75 @@
+{
+  "agent": 9,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-9/help-tam02",
+  "harness": {
+    "script": "C:/taming/tools/compile_real.py (agent-58 RDP)",
+    "compiler": "Roslyn csc 10.0.405 via dotnet SDK",
+    "sources": 388,
+    "refs": 168,
+    "baseline_tree": "C:/taming/newpass7 (copied to C:/taming/work9_agent9, 2 overrides copied in)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work9_agent9 --log C:\\taming\\work9_agent9.log --json C:\\taming\\work9_agent9.json",
+    "baseline_json": "C:/taming/work/base58.json",
+    "baseline_json_sha256": "6134d73974a9b8d146c7313c9bd8545865192ce11750a9de0d11d68e7aef6a8e",
+    "after_json": "C:/taming/work9_agent9.json",
+    "after_json_sha256": "34d09747d2f63c2ef8904815fdc2209e80af009713d39e600db7d8fe985e8225",
+    "after_log": "C:/taming/work9_agent9.log",
+    "rc": 1,
+    "rc_note": "rc=1 expected: 17020 pre-existing legacy errors remain in other files"
+  },
+  "baseline": {
+    "errors": 17031,
+    "files_with_errors": 282,
+    "files_zero_error": 108,
+    "files_zero_error_zero_markers": 81,
+    "total_markers": 33287,
+    "per_code_top": [["CS0030", 9234], ["CS0019", 2274], ["CS1061", 1904], ["CS0266", 1049]]
+  },
+  "after": {
+    "errors": 17020,
+    "files_with_errors": 280,
+    "files_zero_error": 108,
+    "files_zero_error_zero_markers": 83,
+    "total_markers": 33269,
+    "per_code_top": [["CS0030", 9234], ["CS0019", 2274], ["CS1061", 1904], ["CS0266", 1049]]
+  },
+  "delta": {
+    "errors": -11,
+    "files_with_errors": -2,
+    "files_zero_error_zero_markers": 2,
+    "total_markers": -18
+  },
+  "per_file_deltas": [
+    {"file": "TMPro/Examples/Benchmark04.cs", "errors_before": 6, "errors_after": 0, "markers_before": 12, "markers_after": 0},
+    {"file": "WRMY/Lobby/BlockedSpotLink.cs", "errors_before": 5, "errors_after": 0, "markers_before": 6, "markers_after": 0}
+  ],
+  "other_file_error_or_marker_deltas": 0,
+  "hash_verification": {
+    "Benchmark04.cs": {
+      "baseline_sha256": "ca4cee9ccbc8e67065dba1a7b7f510e449cca29d1c66af7d954c580e4fb16802",
+      "baseline_bytes": 2950,
+      "override_sha256": "ffc9ac6e5976c181e9b19d7ddff31208df2664691edbb23ef80496175f61256b",
+      "override_bytes": 3068
+    },
+    "WRMY/Lobby/BlockedSpotLink.cs": {
+      "baseline_sha256": "814c2fc9f2b6de240dd21c12345126bb65393ca783967d98004ec12658d82419",
+      "baseline_bytes": 1376,
+      "override_sha256": "98e0ec4ebd4e78a571efa8d4371105f509007c8da810684cdc7964ed80e5eec7",
+      "override_bytes": 367
+    }
+  },
+  "marker_scan": {
+    "pattern": "NoteDecompilerIssue|Cpp2IL|//IL_|Method not found|Unmanaged memory",
+    "matches_in_overrides": 0
+  },
+  "il_reference": {
+    "dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "tool": "ilspycmd 11.3.0.10298",
+    "types_inspected": [
+      "TMPro.Examples.Benchmark04 (Start RVA 0xbd324 size 750; .ctor RVA 0xbd620 size 40)",
+      "WRMY.Lobby.BlockedSpotLink (OnPointerClick RVA 0x160dc4 size 386; .ctor RVA 0x160f54 size 7)",
+      "WRMY.Lobby.BlockedSpot (OnPointerClick RVA 0x16090c size 243; nested <ClickRoutine>d__10)"
+    ]
+  }
+}
