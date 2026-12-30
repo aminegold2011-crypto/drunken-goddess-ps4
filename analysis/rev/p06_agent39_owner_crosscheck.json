@@ -1,0 +1,953 @@
+{
+ "c06_address_audit": {
+  "cited_caveat_bytes": "4c8bdc4883ec7884c90f85a300000048",
+  "cited_caveat_bytes_ok": true,
+  "cited_caveat_va": "0x144479600",
+  "cited_mentions_by_file": {
+   "analysis/gameplay/search_rules_recovered.json": 3,
+   "docs/gameplay/search_rules_recovered.md": 2,
+   "reports/tasks/p06.md": 3,
+   "tools/gameplay/p06_search_rules_oracle.py": 1,
+   "tools/rev/p06_search_rules_probe.py": 0
+  },
+  "correct_ctor_bytes": "40534883ec20488bd9e8022c06fd488b",
+  "correct_ctor_bytes_ok": true,
+  "correct_ctor_va": "0x14448f6f0",
+  "correct_mentions_by_file": {
+   "analysis/gameplay/search_rules_recovered.json": 0,
+   "docs/gameplay/search_rules_recovered.md": 0,
+   "reports/tasks/p06.md": 0,
+   "tools/gameplay/p06_search_rules_oracle.py": 0,
+   "tools/rev/p06_search_rules_probe.py": 1
+  },
+  "docs_still_cite_wrong_address": true,
+  "probe_uses_cited_address": false,
+  "probe_uses_correct_ctor_address": true
+ },
+ "errors": [],
+ "exe": {
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "sha256_ok": true,
+  "size": 151393064,
+  "size_ok": true
+ },
+ "generator": "tools/rev/p06_agent39_owner_crosscheck.py",
+ "native_anchors": [
+  {
+   "bytes": "48895c240848896c2418565741544156",
+   "id": "elig_entry",
+   "note": "eligibility predicate 0x144e2f600 entry (this, soul, level, phase) -> al",
+   "ok": true,
+   "va": "0x144e2f600"
+  },
+  {
+   "bytes": "39b7240100000f8ead000000",
+   "id": "elig_c02_branch",
+   "note": "cmp dword [rdi+0x124], esi; jle 0x144e2f79d (C02 branch skipped when requirement <= 0)",
+   "ok": true,
+   "va": "0x144e2f6e4"
+  },
+  {
+   "bytes": "39b79801000041b701e9090100004532ff",
+   "id": "elig_final_level_gate",
+   "note": "cmp dword [rdi+0x198], esi; mov r15b,1; jmp 0x144e2f797; xor r15b,r15b",
+   "ok": true,
+   "va": "0x144e2f680"
+  },
+  {
+   "bytes": "41387830742041387848741a4138784975144983c034488d",
+   "id": "helper_filter",
+   "note": "filter: byte[+0x30]!=0; byte[+0x48]!=0; byte[+0x49]==0; add r8,0x34 (DrinkID)",
+   "ok": true,
+   "va": "0x144dcdb3c"
+  },
+  {
+   "bytes": "40534883ec20488bd9e8022c06fd488b",
+   "id": "resultindex_ctor",
+   "note": "CBS_Condition_ResultIndex ctor 0x14448f6f0 entry",
+   "ok": true,
+   "va": "0x14448f6f0"
+  },
+  {
+   "bytes": "488d05786a0d03c6433800488903488bc3c7433c010000004883c4205bc3",
+   "id": "resultindex_ctor_tail",
+   "note": "lea rax,[rip+0x30d6a78]; [rbx+0x38]=0; [rbx]=rax; [rbx+0x3c]=1; ret",
+   "ok": true,
+   "va": "0x14448f709"
+  },
+  {
+   "bytes": "40574883ec20488d54243848c7442438",
+   "id": "resultindex_eval",
+   "note": "CBS_Condition_ResultIndex execute 0x14448f730 entry",
+   "ok": true,
+   "va": "0x14448f730"
+  },
+  {
+   "bytes": "80f90577414c8d0df42cb7fb0fb6c1418b84814cd348",
+   "id": "compare_dispatch",
+   "note": "compare helper 0x14448d300: cmp cl,5; ja false; jump table ops 0..5",
+   "ok": true,
+   "va": "0x14448d300"
+  },
+  {
+   "bytes": "4c8bdc4883ec7884c90f85a300000048",
+   "id": "bogus_c06_address",
+   "note": "owner caveat C06/C03 address 0x144479600: unrelated function, no ResultIndex vtable write",
+   "ok": true,
+   "va": "0x144479600"
+  }
+ ],
+ "ok": true,
+ "oracle_vs_native_cases": [
+  {
+   "disagree": true,
+   "id": "c02_required_drinks_no_progress",
+   "native_value": false,
+   "note": "owner oracle ignores required_special_drinks; native rejects when progress is null",
+   "owner_ctx": {
+    "acquired": {},
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": true,
+   "owner_soul": {
+    "id": "x",
+    "required_special_drinks": 4,
+    "unique": true
+   },
+   "progress_present": false,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": true,
+   "id": "c02_required_drinks_progress_empty",
+   "native_value": false,
+   "note": "native counts unique enabled special non-draw-only drinks; zero < 4",
+   "owner_ctx": {
+    "acquired": {},
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": true,
+   "owner_soul": {
+    "id": "x",
+    "required_special_drinks": 4,
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": false,
+   "id": "c02_required_drinks_met_control",
+   "native_value": true,
+   "note": "both true, but owner ignores the requirement",
+   "owner_ctx": {
+    "acquired": {},
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": true,
+   "owner_soul": {
+    "id": "x",
+    "required_special_drinks": 2,
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": [
+    {
+     "draw_only": 0,
+     "drink_id": 10,
+     "enabled": 1,
+     "special": 1
+    },
+    {
+     "draw_only": 0,
+     "drink_id": 11,
+     "enabled": 1,
+     "special": 1
+    }
+   ]
+  },
+  {
+   "disagree": false,
+   "id": "c02_required_zero_control",
+   "native_value": true,
+   "note": "requirement <= 0 skips C02 entirely; no progress required",
+   "owner_ctx": {
+    "acquired": {},
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": true,
+   "owner_soul": {
+    "id": "x",
+    "required_special_drinks": 0,
+    "unique": true
+   },
+   "progress_present": false,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": true,
+   "id": "final_level_skips_min_level",
+   "native_value": true,
+   "note": "native enters final-level mode before min-level gate and skips it",
+   "owner_ctx": {
+    "acquired": {},
+    "has_final_level_flag": true,
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": false,
+   "owner_soul": {
+    "final_level_flag": 0,
+    "id": "x",
+    "min_level": 5,
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": true,
+   "id": "final_level_skips_phase",
+   "native_value": true,
+   "note": "native final-level mode skips phase gate",
+   "owner_ctx": {
+    "acquired": {},
+    "has_final_level_flag": true,
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": false,
+   "owner_soul": {
+    "final_level_flag": 0,
+    "id": "x",
+    "min_phase": 5,
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": true,
+   "id": "final_level_skips_allowed_levels",
+   "native_value": true,
+   "note": "native final-level mode skips allowed-levels gate",
+   "owner_ctx": {
+    "acquired": {},
+    "has_final_level_flag": true,
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": false,
+   "owner_soul": {
+    "allowed_levels": [
+     9
+    ],
+    "final_level_flag": 0,
+    "id": "x",
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": true,
+   "id": "final_level_skips_required_flag",
+   "native_value": true,
+   "note": "native final-level mode skips +0x138 flag check (r15b=1)",
+   "owner_ctx": {
+    "acquired": {},
+    "final_flag": false,
+    "has_final_level_flag": true,
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": false,
+   "owner_soul": {
+    "final_level_flag": 0,
+    "id": "x",
+    "required_flag": true,
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": false,
+   "id": "final_level_required_souls_still_checked",
+   "native_value": false,
+   "note": "RequiredSoulIDs loop runs in final-level mode",
+   "owner_ctx": {
+    "acquired": {},
+    "has_final_level_flag": true,
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": false,
+   "owner_soul": {
+    "final_level_flag": 0,
+    "id": "x",
+    "required_souls": [
+     "r1"
+    ],
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": false,
+   "id": "final_level_grant_items_reject_control",
+   "native_value": false,
+   "note": "+0x198 count nonzero rejects in final-level mode",
+   "owner_ctx": {
+    "acquired": {},
+    "has_final_level_flag": true,
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": false,
+   "owner_soul": {
+    "final_level_flag": 1,
+    "id": "x",
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": false,
+   "id": "ordinary_flag_satisfied_control",
+   "native_value": true,
+   "note": "normal (non-final) keyed flag check satisfied",
+   "owner_ctx": {
+    "acquired": {},
+    "final_flag": true,
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": true,
+   "owner_soul": {
+    "id": "x",
+    "required_flag": true,
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  },
+  {
+   "disagree": false,
+   "id": "ordinary_flag_unsatisfied_control",
+   "native_value": false,
+   "note": "normal (non-final) keyed flag check unsatisfied",
+   "owner_ctx": {
+    "acquired": {},
+    "final_flag": false,
+    "level": 1,
+    "phase": 0
+   },
+   "owner_oracle_value": false,
+   "owner_soul": {
+    "id": "x",
+    "required_flag": true,
+    "unique": true
+   },
+   "progress_present": true,
+   "unlocked_drinks": []
+  }
+ ],
+ "oracle_vs_native_disagreement_ids": [
+  "c02_required_drinks_no_progress",
+  "c02_required_drinks_progress_empty",
+  "final_level_skips_min_level",
+  "final_level_skips_phase",
+  "final_level_skips_allowed_levels",
+  "final_level_skips_required_flag"
+ ],
+ "owner_eligibility_replay": {
+  "agree": 11,
+  "mismatches": [],
+  "vector_count": 11,
+  "vectors": [
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "get_progress": 1,
+      "has_final": 1,
+      "map_lookup": 1
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {},
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 0,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_enabled_ok",
+    "native_actual": true,
+    "owner_expected": true,
+    "owner_oracle_value": true
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {},
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {},
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 0,
+      "enabled": false,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_disabled",
+    "native_actual": false,
+    "owner_expected": false,
+    "owner_oracle_value": false
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "map_lookup": 1
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {
+      "1000": 1
+     },
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 0,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_nonunique_owned",
+    "native_actual": false,
+    "owner_expected": false,
+    "owner_oracle_value": false
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "get_progress": 1,
+      "has_final": 1
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {
+      "1000": 3
+     },
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 1,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_unique_owned_ok",
+    "native_actual": true,
+    "owner_expected": true,
+    "owner_oracle_value": true
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "get_progress": 1,
+      "has_final": 1,
+      "map_lookup": 1
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {
+      "1000": -3
+     },
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 0,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_negative_owned_ok",
+    "native_actual": true,
+    "owner_expected": true,
+    "owner_oracle_value": true
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "get_progress": 1,
+      "has_final": 1,
+      "map_lookup": 2
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {
+      "1001": 1,
+      "1002": 1
+     },
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 1,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [
+       1001,
+       1002
+      ],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_req_souls",
+    "native_actual": true,
+    "owner_expected": true,
+    "owner_oracle_value": true
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "get_progress": 1,
+      "has_final": 1,
+      "map_lookup": 2
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {
+      "1001": 1
+     },
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 1,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [
+       1001,
+       1002
+      ],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_req_souls_missing",
+    "native_actual": false,
+    "owner_expected": false,
+    "owner_oracle_value": false
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "get_progress": 1,
+      "has_final": 1
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {},
+     "level": 2,
+     "phase": 4,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [
+       2,
+       3
+      ],
+      "category": 1,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 2,
+      "min_phase": 4,
+      "required_flag_key": 0,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_stage_list_ok",
+    "native_actual": true,
+    "owner_expected": true,
+    "owner_oracle_value": true
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "get_progress": 1,
+      "has_final": 1
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {},
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [
+       2,
+       3
+      ],
+      "category": 1,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_stage_list_bad",
+    "native_actual": false,
+    "owner_expected": false,
+    "owner_oracle_value": false
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "get_progress": 1,
+      "has_final": 1
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {},
+     "level": 3,
+     "phase": 0,
+     "progress": {
+      "final_level": true,
+      "flags": {
+       "777": false
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 1,
+      "enabled": true,
+      "grant_key_items": 1,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 0,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_final_flag_block",
+    "native_actual": false,
+    "owner_expected": false,
+    "owner_oracle_value": false
+   },
+   {
+    "agree": true,
+    "aux": {
+     "all_freed": true,
+     "alloc_count": 0,
+     "alloc_sizes": [],
+     "counts": {
+      "flag_lookup": 1,
+      "get_progress": 2,
+      "has_final": 1
+     },
+     "free_count": 0,
+     "live_allocs": 0,
+     "tset_unique": 0
+    },
+    "emu_input": {
+     "acquired": {},
+     "level": 1,
+     "phase": 0,
+     "progress": {
+      "final_level": false,
+      "flags": {
+       "777": true
+      },
+      "present": true
+     },
+     "soul": {
+      "allowed_levels": [],
+      "category": 1,
+      "enabled": true,
+      "grant_key_items": 0,
+      "min_level": 0,
+      "min_phase": 0,
+      "required_flag_key": 777,
+      "required_souls": [],
+      "required_special_drinks": 0,
+      "soul_id": 1000
+     },
+     "unlocked_drinks": []
+    },
+    "id": "U04_elig_flag_satisfied",
+    "native_actual": true,
+    "owner_expected": true,
+    "owner_oracle_value": true
+   }
+  ]
+ },
+ "owner_oracle_check": {
+  "ok": true,
+  "returncode": 0,
+  "stderr": [],
+  "stdout": [
+   "CHECK OK: analysis/gameplay/p06_search_rules_vectors.json sha256=e5abadb98f273a4c76db14ff39f97098d4cb7145640f2ec7d02a3bdec40d3ea4",
+   "evidence: PASS pins=12 facts_groups=13",
+   "vectors: 267 total by_u={\"U01\": 7, \"U02\": 32, \"U03\": 2, \"U04\": 21, \"U05\": 5, \"U06\": 4, \"U08\": 24, \"U09\": 21, \"U10\": 12, \"U11\": 5, \"U12\": 5, \"U13\": 23, \"U14\": 7, \"U15\": 10, \"U16\": 10, \"U17\": 35, \"U18\": 16, \"U19\": 6, \"U20\": 9, \"U21\": 13}",
+   "RESULT: PASS"
+  ]
+ },
+ "owner_probe_check": {
+  "checks_failed": 0,
+  "checks_passed": 128,
+  "checks_total": 128,
+  "ok": true,
+  "returncode": 0,
+  "stderr": [],
+  "stdout": [
+   "exe size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 image_base=0x140000000",
+   "checks 128/128 passed; failed=0"
+  ]
+ },
+ "owner_vectors": {
+  "by_u": {
+   "U01": 7,
+   "U02": 32,
+   "U03": 2,
+   "U04": 21,
+   "U05": 5,
+   "U06": 4,
+   "U08": 24,
+   "U09": 21,
+   "U10": 12,
+   "U11": 5,
+   "U12": 5,
+   "U13": 23,
+   "U14": 7,
+   "U15": 10,
+   "U16": 10,
+   "U17": 35,
+   "U18": 16,
+   "U19": 6,
+   "U20": 9,
+   "U21": 13
+  },
+  "compare_op_vector_count": 28,
+  "cond_result_index_vector_count": 4,
+  "expected_sha256": "e5abadb98f273a4c76db14ff39f97098d4cb7145640f2ec7d02a3bdec40d3ea4",
+  "expected_size": 91870,
+  "path": "analysis/gameplay/p06_search_rules_vectors.json",
+  "sha256": "e5abadb98f273a4c76db14ff39f97098d4cb7145640f2ec7d02a3bdec40d3ea4",
+  "sha256_ok": true,
+  "size": 91870,
+  "size_ok": true,
+  "soul_eligibility_vector_count": 11,
+  "vector_count": 267
+ },
+ "schema": "p06-agent39-owner-crosscheck-v1",
+ "source_audit": {
+  "owner_committed_soul_eligibility_vectors": 11,
+  "owner_doc_claims_14_emulated_vectors": true,
+  "owner_oracle_mentions_0x124": true,
+  "owner_oracle_mentions_required_special_drinks": false,
+  "owner_oracle_soul_eligibility_has_final_level_check": true,
+  "owner_probe_mentions_c02_helper_144dcdac0": false,
+  "owner_probe_mentions_correct_14448f6f0": true
+ }
+}
