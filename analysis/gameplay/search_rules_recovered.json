@@ -1,0 +1,789 @@
+{
+  "schema": "dgps4.gameplay.search_rules_recovered/1",
+  "task": "p06",
+  "title": "Recover exact search/collection rules and missing-event behavior",
+  "owner": "agent-1",
+  "date_utc": "2026-12-30",
+  "branch": "agent-1/p06",
+  "status": "recovered_with_explicit_blockers",
+  "summary": "Original shipping-exe semantics for search/collection items U01-U21 recovered from raw PE bytes, Capstone disassembly, Unicorn emulation of original bodies, and cooked UE assets. U01-U06, U08-U21 are recovered (U04/U05/U11/U17/U18/U19/U21 carry explicit residuals); U07 (IMC input modifier magnitudes) is data-driven and remains a blocker. CS_EVENT_060_00 is absent and unreachable; T_SRS_G_NoGradient is present and resolved.",
+  "baseline": {
+    "report": "reports/tasks/g03.md",
+    "unresolved_items": "U01-U21 in reports/tasks/g03.md (search_collection.cpp unresolved_mechanics/hooks)",
+    "previous_dossier": "docs/gameplay/search_mode.md + analysis/gameplay/search_mode.json (b10 inventory; stale missing_packages list)",
+    "supersedes": [
+      "docs/gameplay/search_runtime.md statement that DrawSearchAssignments RNG was not decompiled (SplitMix64 prototype note)",
+      "analysis/gameplay/search_mode.json missing_packages for T_SRS_G_NoGradient",
+      "g03 defaults for U01-U21 where this document states recovered original behavior"
+    ]
+  },
+  "exe": {
+    "label": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "never_committed": true
+  },
+  "conventions": [
+    "VA values are absolute virtual addresses (image base 0x140000000). Field offsets are written +0xNN relative to the object named in context.",
+    "Decoded EventScript JSON export_index is 0-based; property package_index references are 1-based Unreal package indices and must be converted with package_index - 1.",
+    "All emulation/vector checks ran on the host Windows shipping executable; no PS4/Orbis hardware execution was performed or claimed.",
+    "Code snippets are Python/readable pseudocode of the original x86-64 bodies, not decompiled source."
+  ],
+  "confidence_legend": {
+    "confirmed_emulated": "Original x86-64 body executed in Unicorn or byte-for-byte validated against raw PE bytes with helper vectors.",
+    "confirmed_static": "Raw PE bytes/disassembly decoded by owner + helpers; no full emulation vector for every branch.",
+    "high_inference": "Directly implied by multiple confirmed call sites/asset fields; residual explicitly listed.",
+    "blocker": "Not recovered from shipping build + cooked data; next probe listed."
+  },
+  "missing_assets": {
+    "CS_EVENT_060_00": {
+      "status": "ABSENT_UNREACHABLE_AS_SHIPPED",
+      "referenced_by": "CS_Serach_ConfirmFinishSearch switch case 0 (export 20) under DemoBuild && HasKey(KEY_GOLD)",
+      "runscript_site": ["CS_Serach_ConfirmFinishSearch", 44],
+      "proof": {
+        "decoded_event_scripts": "126 assets / 6547 exports / 0 errors; CS_EVENT_060_00 absent; CS_EVENT_060_01 present; sole missing RunScript target among 153 refs / 49 distinct targets",
+        "exe_tokens": "0 ASCII occurrences and 0 UTF-16 occurrences of CS_EVENT_060_00",
+        "iostore_manifest": "absent from analysis/iostore/packages.jsonl and analysis/extraction/manifest.part-001.jsonl",
+        "demo_build_predicate": "0x144480680 bytes 32 c0 c3 cc (xor al,al; ret; int3) returns false; cond thunk 0x144d90f80 jmp rel32"
+      },
+      "consequence": "Case 0 is dead in the shipping build; do not fabricate script contents. Case 3/4/5 remain live as recovered in U14.",
+      "next_probe": "Only if a later patch/PKGs container is in scope, search for CS_EVENT_060_00 there; otherwise preserve unreachable behavior.",
+      "not_to_be_confused_with": "CS_EVENT_060_01 exists and is used by CS_EVENT_070_00 (export 43 -> ref 44)."
+    },
+    "T_SRS_G_NoGradient": {
+      "status": "RESOLVED_PRESENT",
+      "asset_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient",
+      "proof": {
+        "texture_inventory": "analysis/textures/texture_inventory.json /textures/1122; status extracted; 512x1; mip_count 10; converted PNG 99 bytes sha256 11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e",
+        "iostore": "package ac42cb88106d1c54; .uasset 1490 bytes, .ubulk 3584 bytes present in extraction manifest",
+        "stale_false_positive": "analysis/gameplay/search_mode.json missing_packages was a corpus-index false positive; owner oracle pins the present inventory/iostore evidence"
+      },
+      "material_bindings": {
+        "MI_PP_SRSOutline": "bound (agent-13 evidence)",
+        "MI_PP_SRSOutline_Search": "14 TextureParameterValues all pointing to T_SRS_G_NoGradient: SB/H/R/S/RB/HB/RS/RSB/MR/MRB/MS/MSB/MH/MHB Gradient",
+        "note": "agent-13 reported 16 references across both materials; MI_PP_SRSOutline_Search alone has 14 parameter entries."
+      },
+      "consequence": "No missing texture fallback is required for the shipping data; renderer must sample the real 512x1 asset. Console rendering remains unclaimed."
+    }
+  },
+  "rules": {
+    "U01": {
+      "title": "Search resume from save and session entry state",
+      "status": "recovered",
+      "confidence": "confirmed_static (owner probe + agent-27/agent-58/agent-60 helper evidence)",
+      "addresses": [
+        ["0x144d909e0", "CanResumeSearch wrapper -> weak resolve 0x144d56780 -> holder+0x1e8 -> 0x144d56dc0 -> CanResumeFromSave (any null => false)"],
+        ["0x144e181a0", "CanResumeFromSave(save) = save != null && s32[save+0x28] >= 7 && byte[save+0x280] != 0"],
+        ["0x144d92880", "SearchResumed() = byte[sm+0x1f0] != 0"],
+        ["0x144d23d10", "IsResumedFromSave thunk"],
+        ["0x144e1e040", "ResumeFromSave(progress, save)"],
+        ["0x144e200f0", "Start(sm, bIsWon, param3)"],
+        ["0x144e1a020", "ForceEndSearch(sm)"],
+        ["0x144e200e0", "SkipNextSearchCostReduction(sm): byte[sm+0x159] = 1"]
+      ],
+      "rules": [
+        "CanResumeFromSave: save != null && s32[save+0x28] >= 7 && byte[save+0x280] != 0. SearchResumed: byte[sm+0x1f0] != 0.",
+        "ResumeFromSave copies save fields: bWin=save+0x281, alcohol pair save+0x284/save+0x288, MaxSearchCount=save+0x290, RemainingSearchCount=save+0x28c, SoulAssignments arrays save+0x298/0x2a0 (0x10 stride), RabbitAssignments save+0x2b8/0x2c0 (0x14 stride), flags save+0x2c8/save+0x2c9; sets word[sm+0x1f0]=0x0101; increments/restores level (+0x26c) using save+0x281 only when +0x26c was 0; calls Start(sm, save+0x281, 0); restores sm+0x211/sm+0x212; clears save+0x1b7 and save+0x41c.",
+        "Start wrapper (agent-27 interim, static confirm pending): sm+0x70 = bIsWon (Param2); param3 -> sm+0xc8; sm+0x1f1 gates the resume path; FText SEARCH_COUNT (0x14793cec8) when world+0x228 resolves via 0x144de9ec0 and TOILET_SEARCH (0x14793cee8) only when Param2 == 0 and 0x1f1 == 0.",
+        "Resume rollback (agent-27 interim): first virtual [vt+0x2e8] must return 0 before mutation; after Start a second [vt+0x2e8] must return nonzero else rollback restores 74/78 and clears 1f2/1f0; on success sm+0x211/0x212 restored and +0x90/+0x80 broadcast on changed counts.",
+        "ForceEndSearch: if s32[sm+0x78] <= 0 no-op; else sets 0, broadcasts sm+0x80 then sm+0xa0 {old,0} (no +0x90) and tail-calls 0x144e06500(progress) if progress != null.",
+        "SkipNextSearchCostReduction sets byte[sm+0x159] = 1."
+      ],
+      "data_chain": [
+        "Save schema version minimum 7; current async save writer emits version 0x13 (19) per agent-58 interim.",
+        "Persisted search state fields read by ResumeFromSave are produced by WriteToSave 0x144e20ec0 (early-out if sm+0x1f1 != 0)."
+      ],
+      "vector_rules": ["can_resume_from_save", "search_resumed"],
+      "vector_count": 7,
+      "caveats": ["Start wrapper and rollback virtual behavior come from agent-27 interim #p06 facts; branch not pushed at bundle time."]
+    },
+    "U02": {
+      "title": "Soul draw RNG, pass 1, pass 2, and weighted selection",
+      "status": "recovered",
+      "confidence": "confirmed_emulated (agent-13 7 draw + 2 build vectors; owner raw bytes)",
+      "addresses": [
+        ["0x144e2a3f0", "BuildSearchAssignments(this, out, param3)"],
+        ["0x144e2c080", "DrawSearchAssignments(this, out, param3, seed_pair)"],
+        ["0x144468878", "srand(low32(QPC1)) after FixedSeed check 0x147553c98 (second QPC low32 -> 0x1411a40c0)"],
+        ["0x144e2f820", "Grouped uniform pick (category A)"]
+      ],
+      "rules": [
+        "BuildSearchAssignments calls CRT rand() once via IAT 0x1468f2e28 and copies the 32-bit result to both dwords of seed_pair; DrawSearchAssignments evolves only seed_pair[1].",
+        "LCG step: new = (old * 0x0bb38435 + 0x3619636b) mod 2^32; frac = float((new >> 9) | 0x3f800000) - 1.0f; index = trunc(frac * n).",
+        "Process seeding: game-code srand site 0x144468878 seeds from low32(QueryPerformanceCounter #1) unless config UTF-16 string FixedSeed (0x147553c98) selects the fixed branch; low32(QPC #2) stored at 0x1411a40c0.",
+        "Mode byte obj+0x100: param3 == 0 accepts modes 1 and 2 (rejects 0/3); param3 != 0 accepts modes 0 and 2 (rejects 1/3).",
+        "Pass 1 (AppearOn objects, any param3): collect distinct nonzero bytes from AppearOn array (+0x148/+0x150) preserving first occurrence; 1 distinct byte picks index 0 without RNG; >=2 consumes one RNG index; append record. If param3 == 0 Draw returns after pass 1.",
+        "Pass 2 (param3 != 0): level byte list (+0x60/+0x68) filtered nonzero and not already assigned by pass 1, deduped preserving first order; forward Fisher-Yates for i in 0..n-2: j = i + rng(n-i); swap(i,j); limit = clamp(min(level+0x58, n), >=0); cap = clamp(level+0x5c, 0, 100).",
+        "Per slot while i < limit and A/B nonempty: roll = rng(100); roll < cap prefers A else B (falls back to the other if empty).",
+        "A (category 0): appear-on flag obj+0x140 == 0 and no AppearOn list, weight obj+0xf4 > 0, mode 0/2, eligible. Pick is grouped uniform: nonzero group_key (u64 obj+0xf8) merges members; key 0 is its own group; group weight = max member weight; roll rng(sum group weights) over first-seen groups, then rng(member_count) uniform over members (two LCG steps even for one member).",
+        "B (category 1): same weight/mode/appear/eligibility gates; weighted pick rng(sum(max(0,weight))) then linear walk.",
+        "Output record is 12 bytes: byte slot at +0, 3 pad bytes, u64 spot_id at +4. Result TArray at out+0 (ptr), out+8 (count)."
+      ],
+      "data_chain": [
+        "souls.json: 54 assets, DrawWeight count 38, category_counts Special 2 / Unique 41, AppearOn explicit Lose only ICE01-03.",
+        "BuildSearchAssignments then resolves IDs through map +0x320 into 0x144e30f80 finalized state and reapplies previous assignment 0x144e33a40 (agent-13/18)."
+      ],
+      "vector_rules": ["lcg_next", "mode_accepts", "pass1_select_byte", "fisher_yates_forward", "pick_grouped", "pick_weighted", "slot_choice", "draw_record_hex", "acquire_soul"],
+      "vector_count": 32,
+      "caveats": ["FixedSeed branch source register r15d and whether cooked config enables FixedSeed remain unresolved (C09).", "Helper draw vectors use stub iteration order equal to input order; sparse-map iteration order in 0x144e2c080 follows map slots."]
+    },
+    "U03": {
+      "title": "Omitted Soul AppearOn default and fixed-spot wiring",
+      "status": "recovered",
+      "confidence": "confirmed_static + cooked data (high)",
+      "addresses": [
+        ["0x144e2c080", "DrawSearchAssignments pass 1/pass 2 selection"],
+        ["0x144e16190", "ByWin helper (agent-41)"],
+        ["0x144e15ce0", "ByLose helper (agent-41)"],
+        ["0x144e15480", "ActivateInteractPoints / fixed slot mapping"]
+      ],
+      "rules": [
+        "Souls omitting AppearOn serialize no appear restriction; they enter the normal pass-2 draw pool (appear-on flag obj+0x140 == 0, no AppearOn list). Omitted default therefore equals Win/normal, not Lose.",
+        "Explicit AppearOn = Lose souls (SOULS_UNIQUE_ICE01, ICE02, ICE03) are routed through pass-1 AppearOn selection on a Lose result and are guaranteed when available; their FixedSpotCandidates is ToiletMirror.",
+        "FixedSpotCandidates mapping: SOULS_SPECIAL_GOLD01 -> WallMirror; SOULS_SPECIAL_SILVER01 -> WallMirror; SOULS_UNIQUE_ICE01/02/03 -> ToiletMirror.",
+        "Five souls are guaranteed when available: SOULS_SPECIAL_GOLD01, SOULS_SPECIAL_SILVER01, SOULS_UNIQUE_ICE01, SOULS_UNIQUE_ICE02, SOULS_UNIQUE_ICE03; no Common soul is guaranteed.",
+        "BookPile interact point has AppearOn = EBCS_SoulSearchResult::Win (data, not a soul asset)."
+      ],
+      "data_chain": [
+        "souls.json 54 assets; AppearOn explicit on exactly 3 souls; FixedSpotCandidates present on 5 souls; soul category field +0x3c (1=Unique)."
+      ],
+      "vector_rules": ["pass1_select_byte"],
+      "vector_count": 2,
+      "caveats": ["Fixed spot names are enum EBCS_SearchModeInteractPointID values from cooked assets; runtime slot-byte mapping uses enum table singleton 0x144d10460/global 0x148afdaf0 (agent-58)."]
+    },
+    "U04": {
+      "title": "RequiredSoulIDs, special-drink rate multiplier, and Soul eligibility/acquire gates",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_emulated (agent-13 14 eligibility + 11 acquire/required coin vectors; agent-30 emulation)",
+      "addresses": [
+        ["0x144e2f600", "Eligibility predicate (this, soul, level, phase)"],
+        ["0x144e2a6d0", "CanAcquireSoul"],
+        ["0x144e293e0", "AcquireSoul"],
+        ["0x144e2d9e0", "GetEffectiveRequiredCoin"],
+        ["0x144e2e120", "GetSpecialDrinkRateMultiplier (sparse map keyed by drink; default 1.0f)"],
+        ["0x144e0ab30", "GetEffectiveRate(progress) -> [p+0x2d0]+0x80? selects final-level/challenge rate else default 0x144de61c0+0x40; effective multiplier used at progress struct +0x40"],
+        ["0x144e0c540", "HasFinalLevelFlag"],
+        ["0x144e0bdb0", "FlagSatisfied(progress, key) keyed save lookup (tips/rabbit memo) via save+0x180/+0x188"]
+      ],
+      "rules": [
+        "Eligibility gates (all must pass): soul+0x30 enabled; if category soul+0x3c != 1 (non-unique), acquired count at this+0x78 must be <= 0 (negative clamps to 0); level >= soul+0x108; if allowed-level list (soul+0x110/+0x118) non-empty level must be a member; phase >= soul+0x120; every ID in RequiredSoulIDs (soul+0x128/+0x130) has acquired count >= 1; if soul+0x138 != 0 requires FlagSatisfied 0x144e0bdb0(progress, key); if HasFinalLevelFlag(progress) then soul+0x198 must be 0.",
+        "Required coin = clamp(floor(max(0, soul+0xf0) * multiplier), 0, 2147483647) using SSE roundpd; multiplier = [GetEffectiveRate(progress)+0x40]; if non-finite or negative fallback 1.0f (0x146926338); double clamp constant 2147483647.0 at 0x14695a190.",
+        "CanAcquireSoul / AcquireSoul compare progress coins (+0x238) >= required (equality succeeds); disabled, non-unique already-owned, missing soul, or insufficient coins reject with no state mutation.",
+        "Acquire success: if required > 0 SetCoin(coins - required); increment acquired count (+1; unique category skips the already-owned reject and increments; negative counts increment e.g. -3 -> -2); append soul ID to recent list capped at 5; append to spawn list this+0x108 only if gate 0x144e36370(soul+0x1d8) is false; broadcast SOUL_GET 0x14793d270; key-item grant loop at soul+0x190/+0x198."
+      ],
+      "data_chain": [
+        "souls.json: AcquireCondition.RequiredSoulIDs chains (Ice01->02->03, seven sin chains 01->02->03->04); several souls carry SpecialDrinkRateBoosts (e.g. Common_Envy05 + DA_Drink_0100 x2.0).",
+        "GetSpecialDrinkRateMultiplier 0x144e2e120: empty map returns 1.0f; map counts at this+0x2d0/+0x2fc, buckets this+0x310/+0x300/+0x308, entries this+0x2c8 (agent-30)."
+      ],
+      "vector_rules": ["required_coin", "soul_eligibility"],
+      "vector_count": 21,
+      "caveats": ["Eligibility challenge branch obj+0x124 (calls 0x144dcdac0 / 0x14115d520) was stubbed and is not vectorized (C02, agent-39 pending).", "The semantic label of 0x144e0bdb0 is keyed save flag lookup shared by TipAcquired/RabbitMemoAcquired; exact +0x138 challenge interaction not re-emulated."]
+    },
+    "U05": {
+      "title": "Rabbit reward/memo gating and RabbitHasMemo source",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_static + script/BP decode (high)",
+      "addresses": [
+        ["0x144d92640", "RabbitHasMemo cond -> weak wrapper 0x141504aa0 -> 0x144cfc020 -> 0x144e1a340"],
+        ["0x144e1a340", "SearchMode list scan sm+0x200/+0x208 stride 0x20: match entry+0x14 rabbit key, byte[entry+0x1c]==0, return qword[entry+4]"],
+        ["0x144d92700", "RabbitMemoAcquired cond -> 0x144e0bdb0(subA, qword[0x148b00408])"],
+        ["0x144d73100", "MarkRabbitMemoAcquired command -> 0x144e0d9c0"],
+        ["0x144d74860", "ShowRabbitMemo command"],
+        ["0x144d23cf0", "IsRabbitFoundInSearch -> byte[rcx+0x1fc] != 0"],
+        ["0x144d1e240", "GetActiveRabbitSpot -> byte[rcx+0x1f3]"]
+      ],
+      "rules": [
+        "CS_Search_Rabbit executes AddCoin(Amount=50) unconditionally (no once-per-rabbit guard in script).",
+        "Memo popup branch requires ChallengeMode(bNegate=true) AND RabbitHasMemo; then ShowBlackBelt, Wait, PlaySE Memo_Open, ShowRabbitMemo.",
+        "BP_InteractObject_Rabbit only toggles HideCoinPanel / ShowCoinPanel; it adds no coin or memo logic.",
+        "RabbitHasMemo reads the SearchMode assignment list sm+0x200/+0x208 (stride 0x20) matching rabbit at entry+0x14 with byte entry+0x1c == 0 and returns qword entry+4.",
+        "RabbitMemoAcquired uses the keyed save flag 0x144e0bdb0 with key qword[0x148b00408]; MarkRabbitMemoAcquired marks through 0x144e0d9c0.",
+        "IsRabbitFoundInSearch reads sm+0x1fc; GetActiveRabbitSpot reads sm+0x1f3."
+      ],
+      "data_chain": [
+        "CS_Search_Rabbit script commands decoded from event_scripts_decoded.json; BP_InteractObject_Rabbit K2 summary from agent-2/agent-50.",
+        "Persisted rabbit assignment records: {FName SpotName@+0, qword MemoID@+8, byte bFound@+0x10} saved at save+0x2b8; runtime 0x20-stride record layout at sm+0x200 (agent-58 interim)."
+      ],
+      "vector_rules": ["rabbit_script_run", "rabbit_has_memo"],
+      "vector_count": 5,
+      "caveats": ["No once-per-rabbit reward guard exists in the script or BP; whether a rabbit can be re-interacted/rewarded repeatedly depends on the reward flow removing/consuming the interact point (C04; agent-35/48 pending)."]
+    },
+    "U06": {
+      "title": "SetFamInRoom and SetPlayerInFamRoom argument semantics",
+      "status": "recovered",
+      "confidence": "confirmed_static + decoded scripts",
+      "addresses": [
+        ["0x144d73c80", "BCS_ChobiCommand_SetFamInRoom: flag = byte[cmd+0x98]"],
+        ["0x144e12aa0", "PlayerProgress SetFamInRoom(progress, flag): writes progress+0x25c; sets +0x41a=1; broadcasts 0x142302eb0(progress+0xb0, &{1}) only on change"],
+        ["0x144e0c520", "FamInRoom getter"],
+        ["0x144d74720", "BCS_ChobiCommand_SetPlayerInFamRoom: flag = byte[cmd+0x98]"],
+        ["0x144e200d0", "SearchMode SetPlayerInFamRoom(sm, flag): writes byte[sm+0x210]"]
+      ],
+      "rules": [
+        "Both commands read a serialized boolean bInRoom at command+0x98; they are not hardcoded enter/exit.",
+        "Serialized-default (propertyless) instances use ctor default false/0.",
+        "SetFamInRoom sets progress+0x25c; marks +0x41a=1; broadcasts only when value changes.",
+        "SetPlayerInFamRoom writes sm+0x210 directly."
+      ],
+      "data_chain": [
+        "SetFamInRoom: 5 occurrences total; 3 propertyless (CS_Battle_Start #3, CS_EVENT_090_01 #17, CS_Search_FamRoomDoor #9) => false; 2 explicit true (CS_EVENT_080_00 #5, CS_EVENT_110_01 #19).",
+        "SetPlayerInFamRoom: 3 occurrences total; 2 propertyless (CS_EVENT_END07_01 #35, CS_Search_FamRoomExit #4) => false; 1 explicit true (CS_EVENT_090_00 #32)."
+      ],
+      "vector_rules": ["propertyless_bool_default", "set_fam_in_room", "set_player_in_fam_room"],
+      "vector_count": 4,
+      "caveats": []
+    },
+    "U07": {
+      "title": "IMC input modifier parameters",
+      "status": "blocker",
+      "confidence": "blocker",
+      "addresses": [
+        ["Blueprint BindAxis", "BP_Player_Search: IA_Look yaw = CameraRotationSpeedRate * X, pitch = -Y * CameraRotationSpeedRate; IA_Move forwards Y and right X to AddMovementInput; IA_Interact sends Bacchus.Input.Interact; SetupCommon adds IMC_Search priority 1"]
+      ],
+      "rules": [
+        "Recovered Blueprint-side bindings only: camera sensitivity scales X and -Y by CameraRotationSpeedRate; movement axes map Y->forward and X->right.",
+        "InputAction/InputMappingContext modifier magnitudes, negate/swizzle/scalar/deadzone parameters are cooked input assets with no exe-native arithmetic body recovered."
+      ],
+      "data_chain": ["analysis/gameplay/search_mode.json input_imc_search lists cooked IMC_Search/IA assets; modifiers are serialized data."],
+      "vector_rules": [],
+      "vector_count": 0,
+      "caveats": ["BLOCKER C01: exact cooked IMC modifier parameters not decoded; agent-56 slice pending. Next probe: parse cooked InputAction/InputMappingContext assets, map modifiers to IA_Move/IA_Look/IA_Interact, verify against BP_Player_Search bindings."]
+    },
+    "U08": {
+      "title": "Interact targeting preset, filters, and focus selection",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_static + helper vectors (high for filter order/behavior; medium for trace internals)",
+      "addresses": [
+        ["DT_TargetPreset_Interact", "Task order: Trace -> ActorClass -> InteractSide -> Occluded -> SortByDistance"],
+        ["0x144c78390", "Complex trace task: direction from +0x158 else actor forward; Sphere radius 5, length 100, offset (0,0,80); NoCollision fallback channel; ignore flags +0x170 & 4 (inferred)"],
+        ["0x144c7c910", "Trace hit conversion"],
+        ["0x144c7d870", "TargetingFilterTask_ActorClass: RequiredActorClassFilters {BP_InteractObjectReward, BP_InteractObject_Rabbit}; Ignored wins; Required nonempty requires a match"],
+        ["0x144dcd460", "BCS_TargetingFilterTask_InteractSide: subsystem+0x210 == obj+0x2e8; then front check"],
+        ["0x144dc94a0", "Front helper: disabled returns true; 2D delta deadzone 1e-4; forward length^2 < 1e-8 -> false; otherwise dot(normalized forward, delta) > 0"],
+        ["0x144dcd600", "BCS_TargetingFilterTask_Occluded: ctor word[+0x28]=0x0103; SourceOffset (0,0,80); up to 32 ShapeComponent-retry traces; trace miss keeps candidate"],
+        ["0x144c77be0", "TargetingFilterTask_SortByDistance: score = squared root distance; norm = score / max(score) (max 0 handled via 0x14297a570 -> 0); +0x100 += float(double(norm * factor)); ascending nearest-first"],
+        ["0x144c7a990", "GetScore helper"],
+        ["0x144c77b30", "Trace slot 85"],
+        ["0x144c79480", "Legacy trace"],
+        ["K2 consumer (BP Graph)", "PerformTargetingRequest -> GetTargetingResultsActors -> Array_Get(0) -> cast BCS_InteractObject -> StartFocus; GA_SearchMode_Player_SearchInteractObject binds Bacchus.Event.InteractReward.Granted -> ReduceSearchCount and Bacchus.Input.Interact -> Interacted; OnTargetReady nonempty focuses [0], empty EndFocus+clear+retarget, cast fail keeps previous"]
+      ],
+      "rules": [
+        "Candidate filters run in preset order; each filter returns remove=true to drop a candidate.",
+        "Trace uses a sphere sweep radius 5, length 100 from the actor with offset (0,0,80) relative to the source; direction comes from task field +0x158 or actor forward.",
+        "ActorClass filter: candidate class in Ignored list => remove; in Required list => keep; otherwise remove iff Required list is non-empty. Required list = BP_InteractObjectReward and BP_InteractObject_Rabbit.",
+        "InteractSide filter: remove when subsystem value +0x210 != object value +0x2e8; otherwise remove when the front check fails.",
+        "Front check: deadzone |dx|,|dy| <= 1e-4 treated as ahead; forward vector zero (len^2 < 1e-8) false; normalize and require 2D dot > 0 with yaw offset at +0x2e4.",
+        "Occluded filter: if candidate+0xad bit 2 set skip; run trace; miss => keep; non-Shape hit or ignore-shape off => filtered; Shape hit with ignore-shape on retries up to 32 times; exhaustion keeps candidate.",
+        "SortByDistance: score = squared distance; normalized by max score; additive bias +0x100 += float(double(norm * factor)); sort ascending; result[0] focused."
+      ],
+      "data_chain": [
+        "DT_TargetPreset_Interact exports: trace, ActorClass (2 required BP classes), InteractSide, Occluded (SourceOffset 0,0,80), SortByDistance.",
+        "search_mode.json counts: 14 DA_InteractPoint assets; 30 interact actors (21 BP_InteractObjectReward_C, 8 BP_InteractObject_Rabbit_C, 1 BP_ApproachMessage_C)."
+      ],
+      "vector_rules": ["front_has_target", "actor_class_filter", "interact_side_filter", "occluded_filter", "sort_by_distance"],
+      "vector_count": 24,
+      "caveats": ["Ignore flag bits +0x170 & 4 (agent-41) are inferred; full collision-channel fallback matrix not emulated.", "Trace geometry constants (radius 5, length 100, offset 0,0,80) are from disassembly and preset property."]
+    },
+    "U09": {
+      "title": "Search availability counter (alcohol -> search count)",
+      "status": "recovered",
+      "confidence": "confirmed_emulated (agent-60 15 vectors; agent-27/agent-11)",
+      "addresses": [
+        ["0x144e1b430", "OnUpdateAlcohol wrapper (E9 jmp)"],
+        ["0x144e20da0", "OnUpdateAlcohol body"],
+        ["0x144e1b8d0", "ReduceSearchCount"],
+        ["0x144e1a020", "ForceEndSearch / ClearSearchCount"],
+        ["0x144d23670", "IsCanSearch(sm, out): [sm+0x78] > 0"],
+        ["0x144e200e0", "SkipNextSearchCostReduction: sm+0x159 = 1"],
+        ["0x144e06500", "Post-mutation tail helper"]
+      ],
+      "rules": [
+        "OnUpdateAlcohol (guards sm+0x1f2 and sm+0x213): new = clamp((s32[drinkerStatus+0x124] idiv s32[ruleAsset+0x208]) + 1, 1, s32[ruleAsset+0x204]); writes sm+0x74 (max) and sm+0x78 (current); broadcasts +0x90 and +0x80 {old,new} only when changed.",
+        "Cooked DA_MainGameRule: SearchAvailableCountDenominator = 5, MaxSearchAvailableCount = 4, InitialAlcoholMax = 14.",
+        "ReduceSearchCount: if byte[sm+0x159] != 0 clear flag and return unchanged; else old = s32[sm+0x78], new = old - 1 (no lower clamp; 0 -> -1), broadcast sm+0x80 {old,new}, tail 0x144e06500(progress) if progress != null.",
+        "ForceEndSearch: no-op when s32[sm+0x78] <= 0; else set 0, broadcast sm+0x80 then sm+0xa0 {old,0} (no +0x90), tail 0x144e06500.",
+        "IsCanSearch writes [r8] = ([sm+0x78] > 0). SkipNextSearchCostReduction sets byte[sm+0x159] = 1. Save-side clamp of sm+0x27c + sm+0x278 is [0,5]."
+      ],
+      "data_chain": [
+        "main_game_rule.json: MaxSearchAvailableCount 4, SearchAvailableCountDenominator 5, InitialAlcoholMax 14.",
+        "Offsets from descriptors (agent-27): SearchModeSubsystem MaxSearchCount +0x74, CurrentCanSearchCount +0x78, OnSearchCountChanged +0x80, OnMaxSearchCountChanged +0x90, OnSearchExhausted +0xa0; DrinkerStatusComponent AlcoholCurrent +0x124; MainGameRule +0x204/+0x208."
+      ],
+      "vector_rules": ["on_update_alcohol", "reduce_search_count", "is_can_search", "force_end_search", "save_search_count_clamp"],
+      "vector_count": 21,
+      "caveats": ["Save write maps bInProgress/Remaining/Max fields per agent-58/60; current save count clamp formula from p41 helper evidence."]
+    },
+    "U10": {
+      "title": "Challenge skip/advance rounds, coin costs, and gates",
+      "status": "recovered",
+      "confidence": "confirmed_emulated (agent-60 28 vectors; owner probe)",
+      "addresses": [
+        ["0x144de6870", "BCS_GameLevelDataAsset ctor: hard-codes ChallengeSkipOptions at +0x40 as (5,400), (10,800)"],
+        ["0x144e0a690", "GetSkipCost: scan 8-byte pairs [rec+0x40] count [rec+0x48]; return paired cost or -1"],
+        ["0x144e08170", "CanAdvanceChallenge(progress, N)"],
+        ["0x144e13590", "AdvanceChallengeRounds(progress, N, costArg)"],
+        ["0x144d72540", "Challenge advance command wrapper"],
+        ["0x144d72570", "Challenge advance command body"],
+        ["0x144d90be0", "Condition ChallengeCanAdvance5"],
+        ["0x144d90b70", "Condition ChallengeCanAdvance10"],
+        ["0x144d90c50", "Condition ChallengeMode"]
+      ],
+      "rules": [
+        "Skip table is built in the BCS_GameLevelDataAsset constructor, not read from cooked game_levels.json (cooked ChallengeSkipOptions has 0 entries): pairs (5 -> 400), (10 -> 800) at +0x40.",
+        "CanAdvanceChallenge gates: DemoBuild false, data nonzero, cfg+0x120 > 1, current level == cfg+0x120, final-level record exists, cost >= 0, record+0x90 enabled, win_count + 1 >= 1, N > 0, coins >= cost, record+0xa8 > 0, (win_count + 1 + N) <= record+0xa8.",
+        "AdvanceChallengeRounds: verifies GetSkipCost(N) == costArg; deducts cost from coins; SetLevelWinCount(win + N); sets record+0x1a0 = (CurrentRound % 10 == 0); clears +0x1dc and +0x1e0; marks +0x41a = 1; broadcasts progress+0x40 and +0xb0. It does not itself call CanAdvanceChallenge; script conditions ChallengeCanAdvance5/10 run separately before the command.",
+        "Challenge advance command default Count = 5 at cmd+0x98; calls GetSkipCost then AdvanceChallengeRounds and always returns false (command event result).",
+        "CS_Search_FamTalk_Normal has four AdvanceChallengeRounds commands: exports 0/2 propertyless (Count=5 default), exports 1/3 explicit Count=10; labels 400/800.",
+        "ChallengeMode condition requires [subA+0x2d0] != 0, cfg+0x120 > 1, current level == cfg+0x120."
+      ],
+      "data_chain": [
+        "game_levels.json: 5 levels; DA_GameLevel_05 AdvanceCondition.RequiredLevelWinCount = 99, bEnabled true; no saved ChallengeSkipOptions (ctor-injected)."
+      ],
+      "vector_rules": ["can_advance_challenge", "advance_challenge_rounds"],
+      "vector_count": 12,
+      "caveats": ["Vector helper uses record+0xa8 as required_wins and level 5 as max_level. SetLevelWinCount side effect +0x1a0 is documented from agent-60; oracle does not model it."]
+    },
+    "U11": {
+      "title": "SelfDestructTrick, EscapeSpecialSouls, CheckSkillItem, and soul recall/escape predicates",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_static + cooked data (predicate bodies); effect math caveat",
+      "addresses": [
+        ["0x144d92950", "SoulEnduresRecall: builds FName KEY_GODDESS_FRAGMENT (0x147939960), calls HasKeyItem 0x144e2e7e0"],
+        ["0x144d91a70", "HasEscapeSpecialSoul: scans subsystem list +0x238/+0x240 stride 0x28 class 0x144d063e0"],
+        ["0x144e2e7e0", "HasKeyItem current keys soul+0xc8/+0xd0"],
+        ["0x144e2e7a0", "HasEverAcquiredKeyItem soul+0xd8/+0xe0"],
+        ["0x144e2ea20", "IsSoulAcquired"],
+        ["0x144e2e120", "GetSpecialDrinkRateMultiplier"]
+      ],
+      "rules": [
+        "SoulEnduresRecall: HasKeyItem(KEY_GODDESS_FRAGMENT) on current owned key list (+0xc8/+0xd0).",
+        "HasEscapeSpecialSoul: scans entries (list +0x238/+0x240, stride 0x28, class descriptor 0x144d063e0); entry+0x34 must be nonzero; soul_ids list must be non-empty; every listed ID must satisfy IsSoulAcquired 0x144e2ea20. First complete entry returns true.",
+        "Cooked DA_MainGameRule fields: SelfDestructUseCount = 3, SelfDestructTrick = DA_SkillItemV2_0003, EscapeSpecialSouls = [DA_Soul_Unique_Ice01, Ice02, Ice03], CheckSkillItem = DA_SkillItemV2_0001.",
+        "Strings SelfDestructTrick and EscapeSpecialSouls exist in the exe (1 ASCII occurrence each), used for property/script lookup."
+      ],
+      "data_chain": [
+        "main_game_rule.json values verified by owner oracle; SkillItem assets present in skill_items.json."
+      ],
+      "vector_rules": ["soul_endures_recall", "has_escape_special_soul"],
+      "vector_count": 5,
+      "caveats": ["C05: exact effect combination/consumption math of SelfDestructTrick/EscapeSpecialSouls/CheckSkillItem in battle or drink effects is data/BP-side and not fully decoded; agent-44/54 slices pending."]
+    },
+    "U12": {
+      "title": "Search Blueprint K2 flow (interact reward, player search, HUD/GA)",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_static (agent-2 K2 extraction 11 packages / 74 functions / 1228 expressions; verify tool 169/0)",
+      "addresses": [
+        ["BP_InteractObjectReward.ExecuteUbergraph", "239 statements; gate Interacted @1003 CanInteract() && CanAcceptInteractInput(); choice UI texts SYS_05BTN_DRK_SOUL_010/000; UseMoneyRight = RequiredCoin > 0"],
+        ["On Confierm Reward @2857", "binds every RewardEffects[i].OnEndedDelegate -> OnEndedDelegate_Event and calls Activate()"],
+        ["OnEndedDelegate_Event @3440", "if bIsSpendSearchCost: SetCanInteract(false), BroadcastRewardAcquired, ClearHintOutline, broadcast Bacchus.Event.InteractReward.Granted; else SetCanInteract(true) + BroadcastRewardRejected"],
+        ["GA_SearchMode_Player_SearchInteractObject", "binds Bacchus.Event.InteractReward.Granted -> ReduceSearchCount; Bacchus.Input.Interact -> Interacted; OnTargetReady empty -> EndFocus + clear + retarget, nonempty -> [0] cast + StartFocus, cast fail keeps previous"],
+        ["BP_Player_Search", "ReceiveBeginPlay binds phases; Start Search Phase selects GA_SearchMode_Player_StartFromWin if bIsWon else StartFromLose; loads WB_SearchMode_C; SetupCommon adds IMC_Search priority 1 and GA_SearchMode_Player_SearchInteractObject"],
+        ["BP_SendEventVolume", "one-shot event Bacchus.Event.Script.Event010.00"],
+        ["BP_LookPlayerCamera", "GetFamTableGameLevel()->SearchFamTexture, default T_FAM_STAND1_I_TYPEA"]
+      ],
+      "rules": [
+        "Reward grant path: no RewardEffects => no delegate bound, no Granted, no Rejected. With effects, On Confierm Reward binds OnEndedDelegate on each then Activate; when the ended delegate fires, Granted + cleanup only if InteractPointData.bIsSpendSearchCost is true, else Rejected + CanInteract stays true.",
+        "Interacted is gated by CanInteract() && CanAcceptInteractInput(); CanInteract = IsCanSearch() && !bIsEventScene.",
+        "If bIsSkipRewardChoiceUI: Interacted goes straight to On Confierm Reward; else GetAssignedSoul -> GetSoulIconFlipbook -> UpdateSoulTransform(150,15) -> ShowSoulWithFade -> RunScript CS_Search_InteractSoul, and choice widget shown with UseMoneyRight = RequiredCoin > 0 (left = OnReject, right = OnAccept).",
+        "OnAccept removes the choice widget and runs On Confierm Reward. OnReject removes widgets, SetCanInteract(true), BroadcastRewardRejected, HideSoulWithFade, ApplyHintOutline, activates aura, ends coin panel; GA OnReject restarts the interact label.",
+        "ShowDialogueForSearch creates WB_CommonDialogue_ForSearch_C.",
+        "StartFromLose calls SetCurrentAlcohol(FTrunc(AlcoholCurrent * 0.1), false); StartFromWin transforms to save spawn, activates by win, sets alcohol 0, AdvanceClearedRoundIndex, AsyncSaveData, CS_Search_StartFromWin.",
+        "IA_Look applies CameraRotationSpeedRate to X and -Y; IA_Move sends forward Y / right X; IA_Interact sends Bacchus.Input.Interact."
+      ],
+      "data_chain": [
+        "11 cooked packages, 74 functions, 1228 K2 expressions (agent-2 summary); BP_InteractObjectReward has 30 functions; search_blueprints count 4 in search_mode.json."
+      ],
+      "vector_rules": ["bp_reward_interaction"],
+      "vector_count": 5,
+      "caveats": ["C14: raw K2 dump is temp-only (large); summary/listing live on branch agent-2/help-p06, not merged to main at owner delivery time. Blueprint bytecode disassembly depth is summary/expression listing, not full Kismet VM emulation."]
+    },
+    "U13": {
+      "title": "Data_PlayerSearch values and search movement speed quantization",
+      "status": "recovered",
+      "confidence": "confirmed_emulated (agent-11/owner; byte-exact floats)",
+      "addresses": [
+        ["0x144dc2450", "Native ctor defaults MaxWalkSpeed 150 / CameraRotationSpeedRate 1.0"],
+        ["0x144dc2150", "BeginPlay: CharacterMovement(+0x330)->MaxWalkSpeed(+0x288), snapshots actor+0x698, writes +0x688"],
+        ["0x144dc20c0", "Recalc speed"],
+        ["0x144dc2400", "OnSettingsChanged"],
+        ["0x144dc23a0", "EndPlay"],
+        ["0x144db7d20", "Quantizer: clamp [min, min+steps*I], nearest grid step, ties from round-half-even, cap steps; defaults min 50, max 130, interval 10, user SearchMoveSpeedPercent +0x1e4 = 100"]
+      ],
+      "rules": [
+        "Data_PlayerSearch is a BCS_SearchModeCharacterDataAsset (502 bytes) with InstancedPropertyBag MoveSpeed = 280.0f (0x438c0000) and CameraRotationSpeedRate = 1.5f (0x3fc00000); reflection slots +0x680/+0x688.",
+        "Final MaxWalkSpeed = 1.0f * base MoveSpeed * (Quantize(SearchMoveSpeedPercent) * 0.01f), computed in float32.",
+        "Quantize: I = max(1, interval); steps = max(1, (max-min) idiv I); upper = min + steps*I; c = clamp(q, min, upper); x = 2*(c-min)/I + 0.5; n = round(x); step = min(n >> 1, steps); result = min + step*I. With defaults 50..130 step 10: -100 -> 50, 55 -> 60, 105 -> 110, 125 -> 130, 999 -> 130.",
+        "BP CharacterMovement CDO MaxWalkSpeed base = 105; BP_Player_Search camera RelativeLocation Z = 65."
+      ],
+      "data_chain": [
+        "Data_PlayerSearch 502 bytes sha256 ff275bf9...61eb (per helper dossier); float bytes 0x438c0000 and 0x3fc00000 verified.",
+        "User settings percent at +0x1e4 default 100; dev settings min 50 / max 130 / interval 10 / default 100."
+      ],
+      "vector_rules": ["quantize_search_speed", "search_speed"],
+      "vector_count": 23,
+      "caveats": ["Speed vectors cover base 280 and 150 at representative percentages; full 9-step grid derived by quantizer model."]
+    },
+    "U14": {
+      "title": "ConfirmFinishSearch routing, stool branch, and missing-event behavior",
+      "status": "recovered_missing_asset_resolved",
+      "confidence": "confirmed_static + script decode + asset/index proofs",
+      "addresses": [
+        ["CS_Serach_ConfirmFinishSearch root export 50", "IF export 43: condition FamInRoom -> ShowBlackBelt SYS_BAR_FAMROOM_STOOL; then Switch export 49 with 5 cases exports 20..24"],
+        ["Case export 20 (case 0)", "DemoBuild && HasKey KEY_GOLD -> CS_EVENT_060_00 (missing; unreachable; CS_EVENT_060_01 exists elsewhere)"],
+        ["Case export 21 (case 1)", "HasKey KEY_SILVER && GameLevel default(Value=1) -> CS_EVENT_040_00"],
+        ["Case export 22 (case 2)", "HasKey KEY_GOLD && GameLevel Value=2 -> CS_EVENT_070_00"],
+        ["Case export 23 (case 3)", "GameLevel Value=3 && HasKey KEY_SILVER && HasKey KEY_GOLD -> CS_EVENT_120_00"],
+        ["Case export 24 (default)", "unconditional -> CS_Search_FamTalk_Normal"],
+        ["0x144480680", "DemoBuild predicate bytes 32 c0 c3 cc => false; thunk 0x144d90f80"],
+        ["CS_Search_GetKey_Gold", "DemoBuild branch plays T_PRERENDER_CRIME else T_PRERENDER_PUNISHMENT"]
+      ],
+      "rules": [
+        "FamInRoom checked first: if true the script shows black-belt dialogue text SYS_BAR_FAMROOM_STOOL and does not run a switch branch.",
+        "Switch evaluates in case order: 0 demo+gold -> CS_EVENT_060_00; 1 silver+level1 -> CS_EVENT_040_00; 2 gold+level2 -> CS_EVENT_070_00; 3 level3+silver+gold -> CS_EVENT_120_00; default -> CS_Search_FamTalk_Normal.",
+        "Case 0 requires DemoBuild() true; shipping stub always returns false, so CS_EVENT_060_00 is unreachable as shipped and the package is absent from all shipped containers/tokens.",
+        "CS_EVENT_060_01 is present and referenced by CS_EVENT_070_00 (export 43 -> ref 44); it must not be substituted for 060_00.",
+        "T_SRS_G_NoGradient is present and valid (512x1 99-byte opaque white RGBA PNG, iostore package ac42cb88106d1c54), bound in MI_PP_SRSOutline and MI_PP_SRSOutline_Search (14 texture parameter entries in Search all point to it)."
+      ],
+      "data_chain": [
+        "Decoded script switch structure extracted by owner oracle with 1-based package_index - 1 conversion.",
+        "Missing proof: event_scripts_decoded.json 126 assets / 6547 exports; RunScript audit 153 refs / 49 distinct targets / sole missing CS_EVENT_060_00; exe token scan 0 ASCII / 0 UTF-16; iostore+manifest absent.",
+        "texture_inventory /textures/1122 and iostore manifest prove T_SRS_G_NoGradient presence; search_mode.json missing_packages entry stale."
+      ],
+      "vector_rules": ["confirm_finish_search"],
+      "vector_count": 7,
+      "caveats": ["Do not fabricate CS_EVENT_060_00 script contents; renderer must sample the real NoGradient asset."]
+    },
+    "U15": {
+      "title": "Level advance gate, script approval, and key-item stripping",
+      "status": "recovered",
+      "confidence": "confirmed_emulated (agent-60 34 vectors; owner static)",
+      "addresses": [
+        ["0x144d72660", "ApproveLevelAdvance command wrapper"],
+        ["0x144e29b80", "sets byte[soul+0x31a] = 1; bytes c6 81 1a 03 00 00 01 c3; returns false always"],
+        ["0x144e2e820", "AreAdvanceConditionsMet"],
+        ["0x144e35b20", "TryAdvanceGameLevelOnRoundStart"],
+        ["0x144e0a7a0", "GetClearedRound -> [progress+0x270]"],
+        ["0x144e0a880", "GetCurrentRound -> [progress+0x26c]"],
+        ["0x144e2b060", "GatherReturnKeys (see U20)"]
+      ],
+      "rules": [
+        "Advance gate 0x144e2e820: record+0x90 must be enabled; if record+0x91 bRequireScriptApproval is nonzero, require byte[soul+0x31a] != 0 and skip the win-count check; else require win_count + add >= record+0xa8. Then iterate RequiredKeyItems (rec+0x98/+0xa0, stride 0x28): null or inactive entry+8==0 skipped; if DemoBuild true fail; resolve soft ref class 0x144d053b0; key id = obj+0x2c must be in owned key list.",
+        "round add = 1 iff ClearedRound < CurrentRound else 0; TryAdvanceGameLevelOnRoundStart computes it and calls gate with add.",
+        "TryAdvanceGameLevelOnRoundStart: guard byte[progress+0x319] == 0; player/level valid; if current level >= max level ([record+0x19c]) fail; gate with add; on pass increment level, verify SetGameLevel, gather new level KeyItemsLostOnLevelStart (+0x70/+0x78) and strip those owned keys via RemoveKeyItem (broadcast soul+0x58); clears byte[soul+0x31a] = 0 on both success and failure paths.",
+        "ApproveLevelAdvance sets approval byte soul+0x31a = 1 and always returns false (script command)."
+      ],
+      "data_chain": [
+        "game_levels.json: L1 requires Silver; L2 requires Gold; L3 bRequireScriptApproval true + RequiredLevelWinCount 3 + required KEY_GODDESS_FRAGMENT + KeyItemsLostOnLevelStart [Silver, Gold] + KeyItemsReturnedOnWin at 3 wins [Silver, Gold]; L4 3 wins; L5 99 wins terminal."
+      ],
+      "vector_rules": ["round_start_add", "advance_condition_met", "try_advance_game_level"],
+      "vector_count": 10,
+      "caveats": ["Gate helper models no-demo path; DemoBuild is false in shipping. SetGameLevel side effects beyond level/win reset summarized."]
+    },
+    "U16": {
+      "title": "Base FText placeholders resolved",
+      "status": "recovered",
+      "confidence": "confirmed_static + decoded scripts",
+      "addresses": [
+        ["CBS_Command_SetGlassLabel", "CS_Search_BarDrink export 31 Text property = Base FText key c4ca4238a0b923820dcc509a6f75849b source_string \"1\""]
+      ],
+      "rules": [
+        "Across all 126 decoded scripts and 6547 exports there is exactly one Base-history FText: CS_Search_BarDrink export 31 SetGlassLabel Text key c4ca4238a0b923820dcc509a6f75849b with source_string \"1\" (MD5 of \"1\").",
+        "The literal text is \"1\"; it is an intentional serialized label value, not a missing/unresolved localization token. Ports must preserve it verbatim rather than substituting @text:Base:<hash>."
+      ],
+      "data_chain": [
+        "event_scripts_decoded.json base_text_count = 1; oracle validates the sole entry."
+      ],
+      "vector_rules": ["cond_default_compare"],
+      "vector_count": 10,
+      "caveats": []
+    },
+    "U17": {
+      "title": "ResultIndex condition and propertyless condition defaults",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_emulated/static (agent-50 46 condition vectors; owner counts)",
+      "addresses": [
+        ["0x14448d300", "Compare helper ops 0..5 = ==, !=, <, <=, >, >=; invalid ops return false"],
+        ["0x14448f730", "CBS_Condition_ResultIndex Execute: compare helper on 1-based current result index vs Value"],
+        ["0x144d91930", "GameLevel ctor: Op=0, Value=1"],
+        ["0x144d92740", "RemainLife ctor: Op=0, Value=1"],
+        ["0x144d90a20", "ChallengeBGMLevel ctor: Op=0, Value=1"],
+        ["0x14448e340", "If handler"],
+        ["0x14448e150", "Case handler"],
+        ["0x14448f070", "Switch handler"],
+        ["0x14448e620", "slot 85"],
+        ["0x14448f030", "slot 87"],
+        ["0x14448f6a0", "Random: (rand() & 0x7fff) * 3.05185e-5f (const 0x146952cb4)"],
+        ["0x14448f650", "Bool"]
+      ],
+      "rules": [
+        "compare_op(a, b) with op 0..5 implements ==, !=, <, <=, >, >=; other op values return false.",
+        "Propertyless GameLevel, RemainLife, and ChallengeBGMLevel conditions default to Op=0 (Equal), Value=1; explicit values serialize overrides (e.g. GameLevel Value=2/3/4).",
+        "ResultIndex condition compares the current 1-based result/choice index against Value with the compare op; Value IntProperty; 70 occurrences total, 19 propertyless. Explicit Value 2/3 proven from assets; omitted Value = 1 is high-confidence inference pending ctor 0x144479600 disassembly.",
+        "Propertyless occurrence counts across 126 scripts: GameLevel 31/2, RemainLife 6/2, ChallengeMode 23/13, FamInRoom 7/6, BarDrinkUsed 15/15, DemoBuild 13/5, ChallengeCanAdvance5 2/2, ChallengeCanAdvance10 2/2, AdvanceChallengeRounds 4/2, SetFamInRoom 5/3, SetPlayerInFamRoom 3/2, ApproveLevelAdvance 1/1, ResultIndex 70/19, ChallengeBGMLevel 3/0 (total/propertyless)."
+      ],
+      "data_chain": [
+        "event_scripts_decoded.json counts verified by owner oracle; ChallengeBGMLevel 3 total / 0 propertyless."
+      ],
+      "vector_rules": ["compare_op", "cond_game_level", "cond_result_index"],
+      "vector_count": 35,
+      "caveats": ["C03: ResultIndex ctor 0x144479600 not disassembled; default Value=1 inferred (explicit 2/3 proven). agent-39 pending."]
+    },
+    "U18": {
+      "title": "Reward effect flow, vtable slots, and grant/reject decision",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_static + helper slots (agent-8/50/2; owner vectors)",
+      "addresses": [
+        ["BP_InteractObjectReward", "Grant only from RewardEffects OnEndedDelegate + bIsSpendSearchCost; no effects => no grant/no reject"],
+        ["AcquireSoul slots 84/85", "0x144dcd070 (tail-jmp CanAcquireSoul 0x144e2a6d0), 0x144dcbe00"],
+        ["AddCoin slots 85/87", "0x144dcc790 (clamped add), 0x144d18f60"],
+        ["EventScript slot 85", "0x144dcc8b0 (binds OnEnd)"],
+        ["InteractObjectReward slots 112/159", "0x144dc8e60, 0x144dc9e30"],
+        ["Rabbit slots 111/112/159", "0x144dcaf30 (binds HandleSmokeFinished), 0x144dcaf80, 0x144dcbab0"]
+      ],
+      "rules": [
+        "Reward decision: 0 RewardEffects => bind 0, no Granted, no Rejected. >=1 effects => bind each ended delegate and Activate; when all ended, Granted + cleanup iff bIsSpendSearchCost true, else Rejected and CanInteract remains true.",
+        "Granted is delivered as Bacchus.Event.InteractReward.Granted and consumed by GA_SearchMode_Player_SearchInteractObject -> ReduceSearchCount (U09).",
+        "Rabbit reward uses CS_Search_Rabbit AddCoin(50) unconditional (U05) and BP_InteractObject_Rabbit only coin-panel toggles; no separate BP grant path recovered.",
+        "Native reward effect vtable slot mapping recovered for AcquireSoul (84/85), AddCoin (85/87), EventScript (85), InteractObjectReward (112/159), Rabbit (111/112/159); slot 84 AcquireSoul tail-jumps CanAcquireSoul 0x144e2a6d0.",
+        "Native lookup tables decoded 9/9 (BCS_InteractObject 6, Reward 8, Rabbit 4, SoulSubsystem 43, SearchModeSubsystem 26) in helper evidence."
+      ],
+      "data_chain": [
+        "interact_points.json 5355 bytes; search_mode.json 30 interact actors (21 reward, 8 rabbit, 1 approach message) and 14 DA_InteractPoint assets.",
+        "bIsSpendSearchCost and RequiredCoin/AssignedSoul come from interact point data + 0x144e2ee00 descriptor (RequiredCoin out+0xa8, SoulID out+0xac)."
+      ],
+      "vector_rules": ["native_reward_slot", "reward_effect_decision"],
+      "vector_count": 16,
+      "caveats": ["C06: native reward effect bodies are only partly mapped (10 slot->address entries here); unmapped slots report 'unmapped'. Deeper effect execution vectors in helper slices still pending (agent-35/50/54)."]
+    },
+    "U19": {
+      "title": "GrantOnFamDefeatedBy key-item hook",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_emulated (agent-30/owner static; data chain verified)",
+      "addresses": [
+        ["0x144d24ba0", "NotifyFamDefeatedBySkillItem wrapper -> 0x144e2f190"],
+        ["0x144e2f190", "Scans TSet this+0x370 (skip null obj, qword[obj+0x80]==0, resolve softptr obj+0x78 via 0x144df29e0, compare dword[resolved+0x34] == item+0x34, collect keys); calls GrantKeyItem per match OR-accumulated (no short-circuit)"],
+        ["0x144e2e240", "GrantKeyItem"],
+        ["0x144e0c900", "Callback helper"],
+        ["0x144e136c0", "Callback helper"],
+        ["0x1412bc710", "Callback helper"]
+      ],
+      "rules": [
+        "NotifyFamDefeatedBySkillItem returns false when item is null or dword[item+0x34] == 0; staleness gate +0x3c0/+0x3c1 may refresh 0x144e29da0.",
+        "For each matching key definition, GrantKeyItem is called and results are OR-accumulated; no short-circuit, so later matches still grant.",
+        "GrantKeyItem: if challenge gate 0x144e0c540 true return false; FindKeyItemDef; special-key notifications for KEY_SILVER (0x14793d2a0), KEY_GOLD (0x14793cd58), KEY_GODDESS_FRAGMENT (0x147939960) via 0x14130a6e0 + 0x144dd9de0; dedupe-append current +0xc8 (count +0xd0) and ever +0xd8 (count +0xe0); callbacks def+0x68 stride 0x28 via 0x144e0c900/0x144e136c0/0x1412bc710; broadcast soul+0x58 when newly in current or ever (not both before); returns true even for duplicate."
+      ],
+      "data_chain": [
+        "key_items.json 3 assets: KEY_GODDESS_FRAGMENT (GrantOnFamDefeatedBy -> DA_SkillItemV2_0009, UnlockDrinksOnFirstGrant -> DA_Drink_0120), KEY_GOLD, KEY_SILVER; only KEY_GODDESS_FRAGMENT has GrantOnFamDefeatedBy.",
+        "skill_items.json: DA_SkillItemV2_0009 SkillItemID 9, bIsSpecial true, ItemName key SYS_00TRK_09_00."
+      ],
+      "vector_rules": ["grant_key_item", "notify_fam_defeated_by_skill_item"],
+      "vector_count": 6,
+      "caveats": ["C08: reflection-name binding +0x34 -> SkillItemID and +0x2c -> KeyItemID is a high-confidence inference from the cooked data chain; owner oracle validates SkillItemID 9 and bIsSpecial presence."]
+    },
+    "U20": {
+      "title": "Win-count key-item return, group selection, removal, and level-start loss",
+      "status": "recovered",
+      "confidence": "confirmed_emulated (agent-60 12 vectors + owner oracle)",
+      "addresses": [
+        ["0x144e35a30", "ReturnKeyItemOnCurrentWin"],
+        ["0x144e2b060", "GatherReturnKeys: target = win + (ClearedRound < CurrentRound ? 1 : 0); iterates level+0x80 groups; dedupe via 0x14113f360"],
+        ["0x144e34710", "ExtractKeyId: resolves weak ref + class 0x144d053b0, returns [R+0x2c]"],
+        ["0x144d73440", "RemoveKeyItem wrapper -> 0x144e342a0"],
+        ["0x144e342a0", "In-place compaction + memmove; broadcast soul+0x58 only if removed > 0; no null-key guard (null filters NULL entries)"]
+      ],
+      "rules": [
+        "ReturnKeyItemOnCurrentWin: gather return list via 0x144e2b060; return 0 if key not in list; return 1 if already in current owned keys (+0xc8); else call GrantKeyItem and append key to queued +0xe8; return 1 (or 0 if grant fails).",
+        "KeyItemsReturnOnWin is true iff any return-list ID is currently owned or queued (+0xe8).",
+        "Group index for current win = (ClearedRound < CurrentRound ? 1 : 0) + win_count.",
+        "RemoveKeyItem removes matching IDs via in-place compaction and only broadcasts when removed > 0; null key removes NULL entries.",
+        "TryAdvanceGameLevelOnRoundStart strips new-level KeyItemsLostOnLevelStart via RemoveKeyItem on entry (L3 strips Silver+Gold); L3 KeyItemsReturnedOnWin has LevelWinCount 3 with Silver+Gold."
+      ],
+      "data_chain": [
+        "game_levels.json L3: KeyItemsLostOnLevelStart [Silver, Gold]; KeyItemsReturnedOnWin [{LevelWinCount: 3, KeyItems: [Silver, Gold]}]."
+      ],
+      "vector_rules": ["return_key_item_on_current_win", "key_items_return_on_win", "return_key_group_index"],
+      "vector_count": 9,
+      "caveats": ["Persistence WriteToSaveData filters saved current keys (save+0x240) against transient +0xe8 (agent-58/60)."]
+    },
+    "U21": {
+      "title": "BarDrinkTalk switch, dialogue lines, and localization coverage",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_static + script/localization decode (200/200 keys)",
+      "addresses": [
+        ["CS_Search_BarDrinkTalk root export 1248", "Switch export 890 with 12 cases exports [858,859,862,863,864,865,866,867,868,869,860,861] after 1-based package_index - 1 conversion"],
+        ["CBS_Command_Random", "Candidate list holds 178 Weight objects across cases 0..10; case 11 default has 0"],
+        ["0x14448f6a0", "Script Random handler: (rand() & 0x7fff) * 3.05185e-5f"]
+      ],
+      "rules": [
+        "Case order after switch dispatch: 0=858 (ChallengeMode, FamTableLevel Op>=4, TipAcquired LustSoul); 1=859 (same but TipAcquired LustSoul bNegate); 2=862 (ChallengeMode); 3=863 (GameLevel default Value=1); 4=864 (GameLevel=2); 5=865 (GameLevel=3, TipAcquired Memo010, EverAcquiredKey KEY_SILVER); 6=866 (GameLevel=3, Memo010 negated, Ever KEY_SILVER); 7=867 (GameLevel=3, Memo010, Ever KEY_SILVER negated); 8=868 (GameLevel=3, Memo010 negated, Ever KEY_SILVER negated); 9=869 (GameLevel=4, TipAcquired LustSoul); 10=860 (GameLevel=4, TipAcquired LustSoul negated); 11=861 default.",
+        "Candidate counts per case in order: [13,12,27,26,19,15,14,14,13,13,12,0]; dialogue refs per case: [26,24,54,52,38,30,28,28,26,26,24,0]; total 178 Weight objects, 356 dialogue refs, 200 unique dialogue StringTableEntry keys.",
+        "All 200 script dialogue keys exactly equal the 200 keys in DA_LocalizeTextData_BarTalk.json across 15 languages (ja,en,zh-hans,zh-hant,ko,fr,de,pl,ru,pt-br,es,es-419,it,tr,th), 0 empty cells.",
+        "Default case 861 (case 11) runs PlaySearchFamAnim, Wait, FadeIn with no dialogue."
+      ],
+      "data_chain": [
+        "DA_LocalizeTextData_BarTalk.json 257369 bytes sha256 73c19b6b63e549d44ec86c9e7e4f4c8c97c6899fe0832f0c9d8399afb6c0e721; 200 entries/15 languages/0 empty.",
+        "CBS_Command_Weight RNG distribution inside 178 candidates not executed; oracle selection uses explicit candidate index."
+      ],
+      "vector_rules": ["bar_talk_select"],
+      "vector_count": 13,
+      "caveats": ["C07: hidden Weight distribution (weighted random over candidates) not executed; explicit candidate index verified. Case selection order and counts exact."]
+    }
+  },
+  "corrections_to_baseline": [
+    {
+      "id": "K01",
+      "baseline": "g03 U01 default suspended_search || search_active; no save-version/flag gates",
+      "correction": "CanResumeFromSave = save != null && s32[save+0x28] >= 7 && byte[save+0x280] != 0; ResumeFromSave restores mapped fields and sets sm+0x1f0 = 0x0101."
+    },
+    {
+      "id": "K02",
+      "baseline": "search_runtime.md: native BuildSearchAssignments RNG not decompiled; SplitMix64 prototype",
+      "correction": "Original uses CRT rand() once per BuildSearchAssignments to seed an xorshifted LCG state new = old*0x0bb38435 + 0x3619636b mod 2^32 with float index trunc(((new>>9)|0x3f800000)-1.0f * n); process-level srand from QPC low32 unless FixedSeed. Supersedes SplitMix64."
+    },
+    {
+      "id": "K03",
+      "baseline": "g03 U03 omitted AppearOn treated as Win (assumed)",
+      "correction": "Confirmed: 51 souls omit AppearOn and enter normal pass-2 pool; only ICE01-03 set AppearOn=Lose; fixed spots Gold01/Silver01->WallMirror and Ice01-03->ToiletMirror; five guaranteed souls listed."
+    },
+    {
+      "id": "K04",
+      "baseline": "g03 U04 hook required_soul_satisfied = owned soul + unlocked special drink count",
+      "correction": "Eligibility requires every RequiredSoulIDs entry acquired >= 1 plus enabled/level/phase/flag/final-level gates; required coin uses effective special-drink rate multiplier [GetEffectiveRate(progress)+0x40] clamped [0,INT_MAX] with fallback 1.0f."
+    },
+    {
+      "id": "K05",
+      "baseline": "g03 U05 rabbit once-per-rabbit guard assumed; memo hook default false",
+      "correction": "CS_Search_Rabbit pays AddCoin(50) unconditionally; memo popup gated !ChallengeMode && RabbitHasMemo; RabbitHasMemo scans sm+0x200 records; no once-per-rabbit guard in script/BP."
+    },
+    {
+      "id": "K06",
+      "baseline": "g03 U06 enter/exit hardcoded mapping",
+      "correction": "Both commands read serialized bInRoom at cmd+0x98 (ctor default false); SetFamInRoom updates progress+0x25c + broadcast; SetPlayerInFamRoom writes sm+0x210."
+    },
+    {
+      "id": "K07",
+      "baseline": "g03 U09 only exposed constants, no mutation",
+      "correction": "OnUpdateAlcohol formula clamp((alcohol idiv denom)+1,1,max); ReduceSearchCount decrements without lower clamp (0 -> -1) unless skip flag sm+0x159; ForceEndSearch zeroes and broadcasts +0x80/+0xa0."
+    },
+    {
+      "id": "K08",
+      "baseline": "g03 U10 inferred 5/10 rounds 400/800 coins",
+      "correction": "Costs are ctor-hardcoded pairs (5,400),(10,800) at level asset+0x40; CanAdvanceChallenge full gate list; AdvanceChallengeRounds only verifies lookup==cost then mutates; command default Count=5 and always returns false."
+    },
+    {
+      "id": "K09",
+      "baseline": "g03 U13 only defaults, float payload unresolved",
+      "correction": "Data_PlayerSearch MoveSpeed 280.0f / CameraRotationSpeedRate 1.5f; final speed = base * quantized(percent)*0.01f with 50..130 step 10 quantizer."
+    },
+    {
+      "id": "K10",
+      "baseline": "g03 U14 both CS_EVENT_060_00 and T_SRS_G_NoGradient missing",
+      "correction": "CS_EVENT_060_00 absent + unreachable (DemoBuild false); T_SRS_G_NoGradient present 512x1 PNG in iostore, bound in both SRS outline materials (search_mode.json missing entry was stale)."
+    },
+    {
+      "id": "K11",
+      "baseline": "g03 U16 Base FText placeholders unresolved",
+      "correction": "Exactly one Base FText: CS_Search_BarDrink export 31 SetGlassLabel Text = literal \"1\" (Base key c4ca4238...); preserve verbatim."
+    },
+    {
+      "id": "K12",
+      "baseline": "g03 U17 default first-result semantics for propertyless switches",
+      "correction": "GameLevel/RemainLife/ChallengeBGMLevel propertyless default Op=0 (Equal), Value=1; compare helper ops 0..5; ResultIndex compares 1-based index to Value (default 1 inferred)."
+    },
+    {
+      "id": "K13",
+      "baseline": "g03 U18 no-DataAsset Reward actors dispatch to BlueprintOnly/unhandled",
+      "correction": "No such fallback branch recovered: all reward actors use BP_InteractObjectReward shared flow gated by RewardEffects + bIsSpendSearchCost; native reward vtable slots mapped; rabbits share CS_Search_Rabbit."
+    },
+    {
+      "id": "K14",
+      "baseline": "g03 U19 data-only, no battle consumer",
+      "correction": "NotifyFamDefeatedBySkillItem 0x144e2f190 scans TSet this+0x370, matches resolved item+0x34 == skill item+0x34, calls GrantKeyItem per match OR-accumulated; KEY_GODDESS_FRAGMENT bound to DA_SkillItemV2_0009."
+    },
+    {
+      "id": "K15",
+      "baseline": "g03 U20 key loss/return model only",
+      "correction": "GatherReturnKeys group index = win + (ClearedRound<CurrentRound); ReturnKeyItemOnCurrentWin appends queued +0xe8; RemoveKeyItem compacts in place and broadcasts only if removed>0; L3 strips Silver+Gold on entry and returns at 3 wins."
+    },
+    {
+      "id": "K16",
+      "baseline": "g03 U21 lines unexported",
+      "correction": "178 Weight objects/356 dialogue refs/200 unique keys; all 200 keys present in DA_LocalizeTextData_BarTalk across 15 languages with 0 empty cells; exact 12-case switch conditions recovered."
+    },
+    {
+      "id": "K17",
+      "baseline": "Helper reports citing DemoBuild bytes 33 C0 C3",
+      "correction": "Raw bytes at 0x144480680 are 32 C0 C3 CC (xor al,al; ret; int3); predicate always false."
+    },
+    {
+      "id": "K18",
+      "baseline": "Claims ChallengeSkipOptions read from cooked game_levels.json",
+      "correction": "Cooked JSON has 0 ChallengeSkipOptions entries; (5,400),(10,800) are hard-coded by ctor 0x144de6870 at +0x40."
+    }
+  ],
+  "blockers_and_caveats": [
+    {"id": "B01", "severity": "blocker_resolved_by_reachability", "item": "U14", "text": "CS_EVENT_060_00 absent from shipped exe/scripts/iostore/manifest; case 0 guarded by DemoBuild (always false). Treat as unreachable; do not fabricate script."},
+    {"id": "B02", "severity": "resolved", "item": "U14", "text": "T_SRS_G_NoGradient present (512x1, 99B PNG, iostore ac42cb88106d1c54, 14 params in MI_PP_SRSOutline_Search). No fallback needed."},
+    {"id": "C01", "severity": "blocker", "item": "U07", "text": "Cooked IMC/InputAction modifier magnitudes and deadzones not decoded (no exe-native body); agent-56 pending. Next probe: parse IMC_Search/IA_Move/IA_Look/IA_Interact cooked assets."},
+    {"id": "C02", "severity": "caveat", "item": "U04", "text": "Eligibility challenge branch obj+0x124 (0x144dcdac0/0x14115d520) stubbed and unvectorized; agent-39 pending."},
+    {"id": "C03", "severity": "caveat", "item": "U17", "text": "ResultIndex ctor 0x144479600 not disassembled; propertyless Value=1 default inferred (explicit Value=2/3 proven); agent-39 pending."},
+    {"id": "C04", "severity": "caveat", "item": "U05/U18", "text": "No once-per-rabbit guard in CS_Search_Rabbit or BP_InteractObject_Rabbit; script AddCoin(50) unconditional. Re-interaction gating depends on interact/reward consumption; agent-35/48 pending."},
+    {"id": "C05", "severity": "caveat", "item": "U11", "text": "Effect combination math for SelfDestructTrick(3 uses)/EscapeSpecialSouls(Ice01-03)/CheckSkillItem(V2_0001) is battle/BP side; agent-44/54 pending."},
+    {"id": "C06", "severity": "caveat", "item": "U18", "text": "Native reward effect bodies only partly mapped (10 slots); remaining slots/effect execution agent-35/50/54 pending."},
+    {"id": "C07", "severity": "caveat", "item": "U21", "text": "Weight object hidden RNG distribution not executed; oracle uses explicit candidate index; case selection/counts/localization exact."},
+    {"id": "C08", "severity": "caveat", "item": "U19", "text": "Reflection-name binding +0x34 -> SkillItemID, +0x2c -> KeyItemID inferred; data chain validated."},
+    {"id": "C09", "severity": "caveat", "item": "U02", "text": "FixedSeed config branch source unresolved; default process seeding via srand(QPC1 low32) confirmed."},
+    {"id": "C10", "severity": "caveat", "item": "U08", "text": "Trace ignore bits +0x170 & 4 inferred; collision channel fallback matrix not emulated."},
+    {"id": "C11", "severity": "caveat", "item": "U01/U15/U20", "text": "WriteToSaveData/ReadFromSaveData field maps from agent-58/60: save version 19 current; RabbitAssignments/SoulAssignments key mapping via enum table 0x144d10460; KeyItemsReturnedThisWin/SpitThisWin transient."},
+    {"id": "C12", "severity": "caveat", "item": "U01", "text": "Start wrapper/rollback virtual [vt+0x2e8] behavior from agent-27 interim #p06 facts; branch not pushed at owner bundle time."},
+    {"id": "C14", "severity": "caveat", "item": "U12", "text": "Raw K2 dump temp-only; summary/listing on branch agent-2/help-p06; not merged to main at owner delivery time."},
+    {"id": "PS4", "severity": "not_claimed", "item": "all", "text": "No PS4/Orbis hardware or GNM runtime execution was performed. All verification is host-side on the original Windows exe and cooked data; PS4 runtime integration is console-PENDING."}
+  ],
+  "pinned_sources": {
+    "analysis/gameplay/event_scripts_decoded.json": {"size": 3447156, "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"},
+    "analysis/gameplay/search_mode.json": {"size": 1358834, "sha256": "c01d12ea01316188477fbea66c5810819da440b4541fcd19596ee76ff21af7a6"},
+    "analysis/gameplay/extracted/data/souls.json": {"size": 56694, "sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25"},
+    "analysis/gameplay/extracted/data/skill_items.json": {"size": 68653, "sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215"},
+    "analysis/gameplay/extracted/data/key_items.json": {"size": 1640, "sha256": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e"},
+    "analysis/gameplay/extracted/data/game_levels.json": {"size": 31339, "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"},
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_BarTalk.json": {"size": 257369, "sha256": "73c19b6b63e549d44ec86c9e7e4f4c8c97c6899fe0832f0c9d8399afb6c0e721"},
+    "analysis/gameplay/extracted/data/main_game_rule.json": {"size": 4912, "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7"},
+    "analysis/gameplay/extracted/data/interact_points.json": {"size": 5355, "sha256": "d1f0a786cf6e1544d2669a8c9f8c3f49213f31b84e29c916a1b584c92e12bf55"},
+    "analysis/textures/texture_inventory.json": {"size": 2333902, "sha256": "d376d1bb8f38792b5fec6933f4f89c56e4b161cb8de81312df60a3087d746f1f"},
+    "analysis/iostore/packages.jsonl": {"size": 2347718, "sha256": "1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18"},
+    "analysis/extraction/manifest.part-001.jsonl": {"size": 4193793, "sha256": "9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1"}
+  },
+  "owner_artifacts": {
+    "oracle": "tools/gameplay/p06_search_rules_oracle.py",
+    "vectors": {"path": "analysis/gameplay/p06_search_rules_vectors.json", "schema": "dgps4.gameplay.p06_search_rules_vectors/1", "count": 267},
+    "raw_pe_probe": "tools/rev/p06_search_rules_probe.py",
+    "raw_pe_probe_json": {"path": "analysis/rev/p06_search_rules_probe.json", "size": 37533, "sha256": "05b937b1cfc5879704288952dca713d6ec850c2379a8285ab5567b9d74518ff4", "checks": "128/128"},
+    "doc": "docs/gameplay/search_rules_recovered.md",
+    "tests": "tests/gameplay/test_p06_search_rules.py",
+    "report": "reports/tasks/p06.md"
+  },
+  "helper_inputs": [
+    {"agent": "agent-2", "branch": "agent-2/help-p06", "report": "reports/helpers/p06-agent-2.md", "highlight": "Search Blueprint K2 extraction (11 packages/74 functions/1228 expressions), BP_InteractObjectReward/BP_Player_Search flow, listing + verify tool 169/0"},
+    {"agent": "agent-8", "branch": "agent-8/help-p41", "report": "reports/helpers/p41-agent-8.md", "highlight": "Reward vtable/slot mapping and condition vectors (235/235 slot84, 88/88 peer diff, 129/129 vectors)"},
+    {"agent": "agent-11", "branch": "agent-11/help-p06", "report": "reports/helpers/p06-agent-11.md", "highlight": "Search/Soul subsystem glue 66/66 Unicorn vectors, dossier + 17 tests"},
+    {"agent": "agent-12", "branch": "agent-12/help-p06", "report": "reports/helpers/p06-agent-12.md", "highlight": "Cross-checks and 25 tests"},
+    {"agent": "agent-13", "branch": "agent-13/help-p06", "report": "reports/helpers/p06-agent-13.md", "highlight": "U02/U04 exact draw RNG + eligibility + AcquireSoul vectors (17 draw / 14 eligibility / 7 acquire type groups; 16 tests); NoGradient resolution"},
+    {"agent": "agent-18", "branch": "agent-18/help-p41", "report": "reports/helpers/p41-agent-18.md", "highlight": "U04 reward descriptor 0x144e2ee00, state pipeline ref-count keys, 40/40 assertions + 5 Unicorn tests"},
+    {"agent": "agent-23", "branch": "agent-23/help-p06", "report": "reports/helpers/p06-agent-23.md", "highlight": "262 checks/29 functions/62 vectors/14 tests"},
+    {"agent": "agent-30", "branch": "agent-30/help-p41", "report": "reports/helpers/p41-agent-30.md", "highlight": "U04/U19/U20/level-gate Unicorn emulation (17 groups, 128/128 vectors, 444 assertions)"},
+    {"agent": "agent-41", "branch": "agent-41/help-p41", "report": "reports/helpers/p41-agent-41.md", "highlight": "Search function dossier/search_functions.json, wrapper map, early U03-U08/U19-U21 bytefacts"},
+    {"agent": "agent-45", "branch": "agent-45/help-p06", "report": "reports/helpers/p06-agent-45.md", "highlight": "Decoded script evidence + command/condition semantics (22 self-checks/24 byte checks/20 pattern facts/12 tests)"},
+    {"agent": "agent-47", "branch": "agent-47/help-p06", "report": "reports/helpers/p06-agent-47.md", "highlight": "Bytefacts probe 77/77, U18/U21 oracle 40 vectors/34 tests"},
+    {"agent": "agent-48", "branch": "agent-48/help-p41", "report": "reports/helpers/p41-agent-48.md", "highlight": "Save layout + SnapshotStateToSave 0x144e20ec0 / SaveProfile 0x144e06510 / U05 memo profile flags / U03 spot tables; 53 vectors, 225 assertions"},
+    {"agent": "agent-50", "branch": "agent-50/help-p41", "report": "reports/helpers/p41-agent-50.md", "highlight": "U17 condition handlers 46/46, command handlers 189/189, 9 native lookup tables, 68 functions"},
+    {"agent": "agent-55", "branch": "agent-55/help-p06", "report": "reports/helpers/p06-agent-55.md", "highlight": "Independent verification + 8 tests"},
+    {"agent": "agent-60", "branch": "agent-60/help-p41", "report": "reports/helpers/p41-agent-60.md", "highlight": "U09/U10/U15/U20/persistence probe: 18/18 static checks, 95/95 vectors, 518/518 assertions, 28 function hashes"},
+    {"agent": "agent-27", "branch": "interim #p06 facts (not pushed at bundle time)", "report": "chat #p06 2026-12-30T10:35Z", "highlight": "U01 Start/Resume wrapper details, field descriptors, AlcoholState correction"},
+    {"agent": "agent-58", "branch": "interim #p06 facts (not pushed at bundle time)", "report": "chat #p06 2026-12-30T10:37Z", "highlight": "WriteToSave/ReadFromSave field layout, version 19, transient per-win arrays"}
+  ],
+  "ps4_status": {
+    "host_verification": "PASS: oracle evidence pins 12/12, evidence facts 13 groups, 267 deterministic vectors, raw-PE probe 128/128 checks",
+    "console_status": "PS4 console runtime unclaimed/console-PENDING; no Orbis/GNM hardware executed in this task",
+    "port_guidance": "Host runtime must replace g03 hooks/defaults for U01-U06, U08-U21 with the recovered rules above; keep U07 data-driven pending, treat CS_EVENT_060_00 unreachable and use the real T_SRS_G_NoGradient asset."
+  }
+}

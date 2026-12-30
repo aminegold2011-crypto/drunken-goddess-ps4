@@ -680,6 +680,58 @@ def check_device_selftest(ctx: Context) -> CheckResult:
     )
 
 
+def detail_parity_gate(output: str) -> str:
+    status = "FAIL"
+    entries = None
+    coverage = None
+    for line in output.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("PARITY GATE "):
+            status = stripped[len("PARITY GATE ") :].strip() or "FAIL"
+        elif stripped.startswith("entries: "):
+            entries = stripped[len("entries: ") :]
+        elif stripped.startswith("coverage_ok="):
+            coverage = stripped
+    if status == "PASS" and entries:
+        detail = f"PASS {_clip(entries)}"
+        if coverage and "coverage_ok=True" in coverage:
+            detail += ", coverage_ok=True"
+        return detail
+    return _clip(_last_line(output)) or f"parity gate {status}"
+
+
+def check_parity_harness_tests(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        [
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/parity",
+            "-p",
+            "test_*.py",
+            "-v",
+        ],
+        detail_fn=detail_unittest,
+        timeout=600,
+    )
+
+
+def check_parity_gate(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        [
+            "tools/parity/run_parity.py",
+            "gate",
+            "--manifest",
+            "tools/parity/goldens/manifest.json",
+        ],
+        detail_fn=detail_parity_gate,
+        timeout=300,
+    )
+
+
 def detail_manifest_builder_fixtures(output: str) -> str:
     last = _last_line(output)
     if last.startswith("MANIFEST BUILDER FIXTURES OK "):
@@ -1252,6 +1304,8 @@ def build_checks() -> List[Check]:
         Check("decompress-probe-selftest", "python", "tools/ue5/decompress_probe.py self-test", check_decompress_probe_selftest),
         Check("input-manifest-unittest", "python", "tools/input/test_extract_manifest.py unittest", check_input_manifest_unittest),
         Check("device-helper-selftest", "python", "scripts/ps4/device/selftest.py loopback integration", check_device_selftest),
+        Check("parity-harness-tests", "python", "tests/parity p14 schema/diff/golden/runner unit tests", check_parity_harness_tests),
+        Check("parity-gate", "python", "tools/parity/run_parity.py gate synthetic seed corpus + manifest", check_parity_gate),
         # Original-cache-dependent verifiers
         Check("steaminput-manifest-check", "original", "extract_steaminput_manifest.py --check (needs originals)", check_steaminput_manifest),
         Check("iostore-package-index-verify", "original", "verify_package_index.py against source TOCs (needs originals)", check_iostore_verify_package_index),
