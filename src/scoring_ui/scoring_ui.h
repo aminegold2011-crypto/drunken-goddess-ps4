@@ -3,9 +3,13 @@
 // Binds the deterministic outputs of dg::gameplay::scoring (g02) onto the
 // executable extracted screen models driven by dg::ui::ScreenRuntime (r06).
 //
-// Design constraints (see reports/tasks/r17.md):
-//   * No scoring formulas are duplicated here; every numeric value, label key,
-//     layout flag, ending lookup and event trace comes from
+// Design constraints (see reports/tasks/r17.md and reports/helpers/p16-agent-48.md):
+//   * Result-screen composition recovered in p16 (deck U09, overkill H9/U10,
+//     retry text/flags U16, WB_Coin U12, board play-rate U13, signed number
+//     format U18 and result event-script plans) lives in
+//     scoring_ui/recovered_result_composition.h and is wired in here, taking
+//     precedence with the existing ScoringHooks kept as overrides. Non-result
+//     scoring data (XP, levels, rank, endings, difficulty) still comes from
 //     dg::gameplay::scoring. GrowthGauge/CoinAnimator/BoardScoreCountPlan are
 //     reused directly so animation stepping stays owned by g02.
 //   * No parallel screen manager: the caller owns the ScreenRuntime instances
@@ -22,11 +26,13 @@
 // reports/tasks/g02.md. Unknowns are listed in reports/tasks/r17.md.
 #pragma once
 
+#include <array>
 #include <string>
 #include <string_view>
 #include <vector>
 
 #include "gameplay/scoring.h"
+#include "scoring_ui/recovered_result_composition.h"
 #include "ui/runtime/ui_catalog.h"
 #include "ui/runtime/ui_screen_runtime.h"
 
@@ -142,7 +148,11 @@ int bind_status_rows(ui::ScreenRuntime& rt, ui::WidgetCatalog& ui_catalog,
 // (0 = plain text, 1 = "use money" text + coin count), the plain/coin text
 // variants and the "View Hand" button label. `use_money_count` mirrors the
 // WB_Choise UseMoneyCount default (10); g02 ChoiceDialogModel does not carry a
-// cost field (unknown U-choice-cost).
+// cost field (unknown U-choice-cost). Recovered p07 U16: the WB_GameOver-created
+// WB_Choise has UseMoney=false; ResolveRetryButtonText hides the right label
+// when the hide byte (+0x340) is set, otherwise uses the override/default text.
+// Coin gating only disables the right button when GetCoin() < UseMoneyCount;
+// coins are never deducted here.
 bool bind_choice_dialog(ui::ScreenRuntime& choice_rt, const ScoringUiBinder& texts,
                         const scoring::ChoiceDialogModel& choice, int use_money_count = 10,
                         BindingReport* report = nullptr);
@@ -174,9 +184,11 @@ struct DeckBonusUiResult {
 };
 
 // Binds heading, base score, house special, type bonus and challenge coin
-// bonus. The extracted "+28" placeholder for TextBlock_CoinBonus is cleared;
-// the coin bonus row (HorizontalBox_59) stays Collapsed until the U09 hook
-// `hooks.deck_bonus_result` resolves it.
+// bonus. U09 is resolved natively with the recovered CalcDrinkDeckBonus
+// formula: HorizontalBox_59 is Visible and TextBlock_CoinBonus carries
+// MakeSignedNumberText(OutBonusResult) ("+N"), overwriting the extracted CDO
+// "+28" placeholder. `hooks.deck_bonus_result` / `hooks.format_signed_number`
+// keep override precedence.
 DeckBonusUiResult bind_deck_bonus(ui::ScreenRuntime& rt, const ScoringUiBinder& texts,
                                   const scoring::DeckBonusInputs& inputs,
                                   const scoring::ScoringHooks& hooks = {});
@@ -212,26 +224,45 @@ struct BoardScoreUiResult {
 };
 
 // Binds TextBlock_Name / TextBlock_Score (final `current`) / TextBlock_MAX and
-// returns g02 plan_board_score_count for per-step animation.
+// returns g02 plan_board_score_count for per-step animation. Without
+// hooks.board_play_rate the recovered U13 fallback (1.0) applies; the Duration
+// source is unresolved (B_BOARD_DURATION), so callers with known animation
+// timing should use bind_board_score_timed.
 BoardScoreUiResult bind_board_score(ui::ScreenRuntime& rt, int previous, int current,
                                     int current_max, std::string_view name = "FAM",
                                     const scoring::ScoringHooks& hooks = {});
 
+// U13 CountUpPlayRate overload: CountUpLength * EndTime / Duration with the
+// recovered 1.0 fallback when Duration <= 0. `hooks.board_play_rate` keeps
+// override precedence.
+BoardScoreUiResult bind_board_score_timed(ui::ScreenRuntime& rt, int previous, int current,
+                                          int current_max, double end_time_seconds,
+                                          double duration_seconds,
+                                          std::string_view name = "FAM",
+                                          const scoring::ScoringHooks& hooks = {});
+
 // Sets only TextBlock_Score (for count-up stepping).
 bool set_board_score_value(ui::ScreenRuntime& rt, int value, BindingReport* report = nullptr);
 
-// ---- Overkill bonus (WB_OverkillBonus, data-only) ------------------------
+// ---- Overkill bonus (WB_OverkillBonus, native composition) ---------------
 
 struct OverkillUiResult {
     scoring::OverkillEvaluation evaluation;
     std::string widget_text_key;
     std::string widget_text;
     bool runtime_bindable = false;  // false: extracted widget tree has 0 widgets
+    // Native OnPaint composition metadata (recovered H9/U10). The extracted
+    // WB_OverkillBonus tree is empty by design; OnPaint builds 4 children.
+    recovered::OverkillLayout widget_layout;
+    std::array<std::string, recovered::kOverkillChildCount> child_names{};
+    bool native_composition = true;
 };
 
-// Evaluates overkill and resolves SYS_05BTN_ING_070. WB_OverkillBonus has no
-// extracted widget tree (0 widgets in analysis/ui/layouts), so no ScreenRuntime
-// binding is attempted.
+// Evaluates the recovered IsFamOverkill predicate (max(0, alcohol-alcohol_max)
+// >= 10, player_status.byte_0x120 == 0) and resolves SYS_05BTN_ING_070.
+// WB_OverkillBonus has no extracted widget tree (0 widgets in
+// analysis/ui/layouts), so no ScreenRuntime binding is attempted; the recovered
+// ctor/CDO layout, brush and 4 native children are exposed in the result.
 OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, int alcohol_max,
                                const scoring::ScoringHooks& hooks = {});
 

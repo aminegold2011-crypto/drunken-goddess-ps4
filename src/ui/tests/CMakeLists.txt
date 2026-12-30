@@ -13,7 +13,15 @@ set(DG_UI_TEST_SOURCES
     test_unicode_coverage.cpp
     test_ui_runtime.cpp
     test_ui_extracted_screen.cpp
+    test_ui_native_overkill_bonus.cpp
     test_ui_screens.cpp
+    test_ui_real_renderer.cpp
+    test_ui_real_sprite.cpp
+    test_ui_navigation.cpp
+    test_ui_animation.cpp
+    test_ui_flow_runtime.cpp
+    test_ui_runtime_content.cpp
+    test_ui_p18_agent43_preconstruct.cpp
 )
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)
@@ -40,6 +48,22 @@ target_link_libraries(dg_ui_screen_demo PRIVATE dg_ui)
 target_compile_definitions(dg_ui_screen_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
 if(MSVC)
     target_compile_options(dg_ui_screen_demo PRIVATE /utf-8)
+endif()
+
+if(DG_UI_REAL_ASSETS_AVAILABLE)
+    add_executable(dg_ui_real_demo ${CMAKE_CURRENT_SOURCE_DIR}/../demo/real_screen_demo.cpp)
+    target_link_libraries(dg_ui_real_demo PRIVATE dg_ui)
+    target_compile_definitions(dg_ui_real_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
+    if(MSVC)
+        target_compile_options(dg_ui_real_demo PRIVATE /utf-8)
+    endif()
+
+    add_executable(dg_ui_real_flow_demo ${CMAKE_CURRENT_SOURCE_DIR}/../demo/real_flow_demo.cpp)
+    target_link_libraries(dg_ui_real_flow_demo PRIVATE dg_ui)
+    target_compile_definitions(dg_ui_real_flow_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
+    if(MSVC)
+        target_compile_options(dg_ui_real_flow_demo PRIVATE /utf-8)
+    endif()
 endif()
 
 add_test(NAME dg_ui_tests

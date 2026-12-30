@@ -9,6 +9,7 @@
 
 #include "gameplay/bar_rules.h"
 #include "gameplay/main_game_session.h"
+#include "gameplay/p16_agent12_fam_session.h"
 #include "gameplay_test_runner.h"
 #include "session_test_helpers.h"
 #include "test_harness.h"
@@ -81,7 +82,7 @@ DG_TEST(r15_map_entry_new_game_sync_and_trace) {
     DG_CHECK(trace_has(ctx, "clear_start_new_game", "MapEntry",
                        "OnCompleted CS_EVENT_000_00 bStartNewGame=false"));
     DG_CHECK(trace_has(ctx, "start_game_phase", "MapEntry",
-                       "G09 -> Start (hypothesized native body)"));
+                       "BCS_MainGameSubsystem::StartGamePhase 0x144dd6b90 -> OnStartGamePhase"));
     DG_CHECK(trace_has(ctx, "enter", "Start"));
     DG_CHECK(trace_has(ctx, "init", "Start", "round_index=1 max_alcohol=14 event_scene=true"));
     DG_CHECK(trace_has(ctx, "activate_effect", "Start", "GA_MainGame_UpdateDrunkEffect"));
@@ -266,12 +267,7 @@ DG_TEST(r15_install_and_enter_state_entrypoints) {
 }
 
 DG_TEST(r15_play_drink_to_board_cancel_reroll_accept) {
-    SessionDependencies deps;
-    deps.rule_hooks.classify_drink = [](int drink_id) {
-        return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak
-                                                  : bar::DrinkStrength::Strong;
-    };
-    Rig rig(std::move(deps));
+    Rig rig;
     rig.session.install(rig.machine);
     rig.step();
     DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
@@ -419,9 +415,8 @@ DG_TEST(r15_trick_card_and_glass_selection) {
                            "slot=0 drink=10"));
     }
     {
-        SessionDependencies deps;
-        deps.policies.player_glass_reselect = [](const SessionContext&) { return true; };
-        Rig rig(std::move(deps));
+        Rig rig;
+        rig.ctx().glass_twice_player_tag = true;
         rig.enter(StateIndex::SelectGlassPlayer);
         rig.push_payload(session_events::kGlassSelected, GlassSelection{1, 30});
         rig.step();
@@ -431,19 +426,19 @@ DG_TEST(r15_trick_card_and_glass_selection) {
         DG_CHECK(ctx.b_is_reverse_glass_select);
         DG_CHECK_EQ(ctx.player_glass_slot, 1);
         DG_CHECK_EQ(ctx.player_drink_id, 30);
+        DG_CHECK(trace_has(ctx, "tag_check", "SelectGlassPlayer",
+                           "HasGameplayTag(Twice.Player)@1753=true"));
         DG_CHECK(trace_has(ctx, "reactivate_self", "SelectGlassPlayer",
-                           "reverse_glass_select=true"));
+                           "GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectGlassPlayer_C, Level=1)"));
         DG_CHECK(trace_has(ctx, "transition", "SelectGlassPlayer",
-                           "to=SelectGlassPlayer T06 bIsReverseGlassSelect=true"));
+                           "to=SelectGlassPlayer T06 Twice.Player@1753 Level=1"));
         DG_CHECK(!has_transition(ctx, "T05"));
     }
 }
 
 DG_TEST(r15_select_glass_bartender_branches) {
     {
-        SessionDependencies deps;
-        deps.policies.should_launch_cheer = [](const SessionContext&) { return false; };
-        Rig rig(std::move(deps));
+        Rig rig;
         rig.enter(StateIndex::SelectGlassBartender);
         DG_CHECK(rig.ctx().fam_glass_slot == -1);
         rig.push_payload(session_events::kGlassSelectedFam, GlassSelection{2, 40});
@@ -455,7 +450,9 @@ DG_TEST(r15_select_glass_bartender_branches) {
         DG_CHECK_EQ(ctx.fam_drink_id, 40);
         DG_CHECK(ctx.fam_glass_selected);
         DG_CHECK_EQ(ctx.both_glass_slot, 2);
-        DG_CHECK(!ctx.cheer_launched);
+        DG_CHECK(ctx.cheer_launched);
+        DG_CHECK(ctx.cheer_safe);
+        DG_CHECK_EQ(ctx.cheer_count, 1);
         DG_CHECK(ctx.waiting_for_turn_end);
         DG_CHECK(trace_has(ctx, "glass_selected_fam", "SelectGlassBartender",
                            "slot=2 drink=40"));
@@ -464,14 +461,15 @@ DG_TEST(r15_select_glass_bartender_branches) {
         DG_CHECK(trace_has(ctx, "transition", "SelectGlassBartender",
                            "to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true"));
         DG_CHECK(trace_has(ctx, "enter", "SelectedGlassBoth"));
-        DG_CHECK(trace_has(ctx, "branch", "SelectedGlassBoth", "skip_cheer T10 policy=false"));
+        DG_CHECK(trace_has(ctx, "wait_delay", "SelectedGlassBoth", "0.2"));
+        DG_CHECK(trace_has(ctx, "transition", "SelectedGlassBoth",
+                           "to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)"));
+        DG_CHECK(trace_has(ctx, "cheer_safe", "Cheer", "Busted=None"));
         DG_CHECK(rig.presentation->has("sequence", "GlassToCenter"));
     }
     {
-        SessionDependencies deps;
-        deps.policies.should_launch_cheer = [](const SessionContext&) { return false; };
-        deps.policies.both_glass_selected = [](const SessionContext&) { return false; };
-        Rig rig(std::move(deps));
+        Rig rig;
+        rig.ctx().glass_is_selected_by_player_and_bartender = false;
         rig.enter(StateIndex::SelectGlassBartender);
         rig.push(session_events::kGlassSelectedFam);
         rig.step();
@@ -485,8 +483,7 @@ DG_TEST(r15_select_glass_bartender_branches) {
         DG_CHECK(trace_has(ctx, "glass_selected_fam", "SelectGlassBartender",
                            "slot=1 drink=10"));
         DG_CHECK(trace_has(ctx, "transition", "SelectGlassBartender",
-                           "to=SelectGlassPlayer T08 "
-                           "dynamic_class=SelectGlassPlayer_C (hypothesized)"));
+                           "to=SelectGlassPlayer T08 switch@1722 SelectGlassPlayer_C K[53]"));
         DG_CHECK(!has_transition(ctx, "T07"));
         DG_CHECK(trace_has(ctx, "enter", "SelectGlassPlayer"));
     }
@@ -495,7 +492,6 @@ DG_TEST(r15_select_glass_bartender_branches) {
 DG_TEST(r15_selected_glass_both_turn_end_and_cheer_pop) {
     {
         SessionDependencies deps;
-        deps.policies.should_launch_cheer = [](const SessionContext&) { return false; };
         deps.policies.suggest_rules_fast_path = [](const SessionContext&) { return true; };
         Rig rig(std::move(deps));
         rig.ctx().current_fam_skill = 9;
@@ -503,13 +499,14 @@ DG_TEST(r15_selected_glass_both_turn_end_and_cheer_pop) {
         rig.enter(StateIndex::SelectedGlassBoth);
         DG_CHECK_EQ(top_name(rig), std::string("SelectedGlassBoth"));
         DG_CHECK(rig.ctx().waiting_for_turn_end);
-        DG_CHECK(!rig.ctx().cheer_launched);
+        DG_CHECK(rig.ctx().cheer_launched);
+        DG_CHECK(rig.ctx().cheer_safe);
+        DG_CHECK_EQ(rig.ctx().cheer_count, 1);
         DG_CHECK(!rig.ctx().menu_blocked);
         DG_CHECK(trace_has(rig.ctx(), "choreography", "SelectedGlassBoth",
                            "glass_to_center_timeline"));
+        DG_CHECK(trace_has(rig.ctx(), "wait_delay", "SelectedGlassBoth", "0.2"));
         DG_CHECK(trace_has(rig.ctx(), "wait", "SelectedGlassBoth", "Turn.End"));
-        DG_CHECK(trace_has(rig.ctx(), "branch", "SelectedGlassBoth",
-                           "skip_cheer T10 policy=false"));
         DG_CHECK(rig.presentation->has("sequence", "GlassToCenter"));
 
         rig.push(session_events::kTurnEnd);
@@ -626,8 +623,10 @@ DG_TEST(r15_suggest_change_rules_paths) {
         DG_CHECK_EQ(ctx.fam_rule_gauge, 0);
         DG_CHECK(!ctx.fam_rule_gauge_trigger_due);
         DG_CHECK(!ctx.forced_next_turn);
+        // Merged p15/p16: default session path activates via the recovered
+        // bar::apply_fam_rule_activation (rule 0006 halving).
         const bar::FamActivationResult activation = bar::apply_fam_rule_activation(
-            bar::default_catalog(), rule, 10, ctx.rule_hooks);
+            ctx.rules_catalog(), rule, 10, ctx.rule_hooks);
         DG_CHECK_EQ(ctx.fam_intoxication, activation.fam_intoxication_after);
         DG_CHECK(trace_has(ctx, "play_sequence", "SuggestChangeRules",
                            "Fam_Idle (PlayFamAnimaiton)"));

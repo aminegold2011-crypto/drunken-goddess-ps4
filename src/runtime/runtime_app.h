@@ -67,11 +67,25 @@ struct RuntimeRunResult {
   std::uint64_t video_manifest_videos = 0;
   std::string video_manifest_sha256;
 
-  // r28 PersistenceService seam.
+  // Recovered BCS save/profile/settings seam (p12/p73).
   bool persistence_disk = false;
   std::uint64_t save_store_loads = 0;
   std::uint64_t save_store_saves = 0;
   std::string last_save_detail;
+  bool bcs_system_present = false;
+  int bcs_system_version = 0;
+  bool bcs_refused_overwrite_newer = false;
+  bool bcs_settings_file_found = false;
+  bool bcs_settings_parse_ok = false;
+  bool bcs_settings_recovered = false;
+  bool bcs_settings_written = false;
+  std::uint64_t bcs_settings_unknown_keys = 0;
+  std::string bcs_settings_detail;
+  int settings_sound_volume_master = 100;
+  int settings_sound_volume_bgm = 100;
+  int settings_sound_volume_se = 100;
+  int settings_sound_volume_voice = 100;
+  std::string settings_move_key_preset = "WASD";
 
   // App states / shared counters.
   std::uint64_t score = 0;
@@ -87,14 +101,26 @@ struct RuntimeRunResult {
   bool opened_settings = false;
   std::string last_ui_event = "-";
 
-  // d06 offline audio seam.
+  // g05 recovered audio cue runtime (CueManifest + CueController).
   std::uint64_t audio_blocks = 0;
   std::uint64_t audio_nonzero_blocks = 0;
   std::uint64_t audio_frames = 0;
-  std::uint64_t audio_one_shots = 0;
+  std::uint64_t audio_one_shots = 0;       // SE voices actually started
   double audio_peak = 0.0;
   std::uint64_t audio_voices_started = 0;
   std::uint64_t audio_voices_finished = 0;
+  bool audio_manifest_loaded = false;
+  std::uint64_t audio_cue_requests = 0;
+  std::uint64_t audio_missing_assets = 0;
+  std::uint64_t audio_bgm_started = 0;
+  std::uint64_t audio_voice_started = 0;
+  std::string audio_last_cue = "-";
+  std::string audio_last_status = "-";
+  double audio_bus_master = 1.0;
+  double audio_bus_bgm = 1.0;
+  double audio_bus_sfx = 1.0;
+  double audio_bus_voice = 1.0;
+  double audio_bus_ui = 1.0;
 
   // d04 renderer / window presenter seam.
   std::string backend = "software";
@@ -113,11 +139,28 @@ struct RuntimeRunResult {
   std::uint64_t window_events = 0;
   std::uint64_t window_resizes = 0;
 
+  // DGRP v1 runtime replay wiring.
+  bool replay_recorded = false;
+  bool replay_written = false;
+  bool replay_loaded = false;
+  bool replay_hash_matches = false;
+  std::uint64_t replay_frames = 0;
+  std::uint64_t replay_events = 0;
+  std::string replay_format = "-";
+  std::string replay_path;
+  std::string replay_scenario = "-";
+  std::string replay_expected_hash;
+  std::string replay_actual_hash;
+
   // Artifacts.
   std::string trace_text;
   std::string trace_sha256;
+  std::string jsonl_trace_text;
+  std::string jsonl_trace_sha256;
+  std::uint64_t jsonl_records = 0;
   std::string golden_text;
   bool trace_written = false;
+  bool jsonl_trace_written = false;
   bool golden_written = false;
   bool golden_verified = false;
   bool golden_mismatch = false;

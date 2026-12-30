@@ -1,0 +1,425 @@
+{
+ "schema": "dgps4.p16-agent59-fam-data-audit.v1",
+ "exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "checked": true,
+  "bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "matches_pin": true
+ },
+ "dossier_sha256": "5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a",
+ "raw_counts": {
+  "skills": 19,
+  "drinks": 12,
+  "cutins": 9,
+  "levels": 5,
+  "rounds": 111,
+  "deck_slots": 20,
+  "deck_null_slots": 20
+ },
+ "runtime_pins": {
+  "src/gameplay/fam_skill_runtime.cpp": "36609e3b79a4d8b225935245ffeb76f34998b4aa627b2ba4a3751537550c62fb",
+  "src/gameplay/fam_skill_runtime.h": "31e327ae3521c74d1210b928b8562a839bc8d3e46e082bc2720ebce7219d2cca",
+  "src/gameplay/fam_skill_runtime_data.inc": "b781076b3722e5c7ef20ba518d1282423e907b55ccec9cd65c8fdc1bcfc00634"
+ },
+ "runtime_pins_expected": {
+  "src/gameplay/fam_skill_runtime.cpp": "36609e3b79a4d8b225935245ffeb76f34998b4aa627b2ba4a3751537550c62fb",
+  "src/gameplay/fam_skill_runtime.h": "31e327ae3521c74d1210b928b8562a839bc8d3e46e082bc2720ebce7219d2cca",
+  "src/gameplay/fam_skill_runtime_data.inc": "b781076b3722e5c7ef20ba518d1282423e907b55ccec9cd65c8fdc1bcfc00634"
+ },
+ "alcohol_max_stats": {
+  "distinct_fam_alcohol_max": 105,
+  "min_fam_alcohol_max": 6,
+  "max_fam_alcohol_max": 258,
+  "hard_multiplier": 1.5,
+  "tie_diff_rounds_at_1_5x": 49,
+  "tie_diff_distinct_values": 49,
+  "tie_diff_values_first5": [
+   {
+    "fam_alcohol_max": 7,
+    "native_0x144df0df0": 10,
+    "llround_runtime": 11
+   },
+   {
+    "fam_alcohol_max": 9,
+    "native_0x144df0df0": 13,
+    "llround_runtime": 14
+   },
+   {
+    "fam_alcohol_max": 11,
+    "native_0x144df0df0": 16,
+    "llround_runtime": 17
+   },
+   {
+    "fam_alcohol_max": 13,
+    "native_0x144df0df0": 19,
+    "llround_runtime": 20
+   },
+   {
+    "fam_alcohol_max": 23,
+    "native_0x144df0df0": 34,
+    "llround_runtime": 35
+   }
+  ],
+  "tie_diff_values": [
+   {
+    "fam_alcohol_max": 7,
+    "native_0x144df0df0": 10,
+    "llround_runtime": 11
+   },
+   {
+    "fam_alcohol_max": 9,
+    "native_0x144df0df0": 13,
+    "llround_runtime": 14
+   },
+   {
+    "fam_alcohol_max": 11,
+    "native_0x144df0df0": 16,
+    "llround_runtime": 17
+   },
+   {
+    "fam_alcohol_max": 13,
+    "native_0x144df0df0": 19,
+    "llround_runtime": 20
+   },
+   {
+    "fam_alcohol_max": 23,
+    "native_0x144df0df0": 34,
+    "llround_runtime": 35
+   },
+   {
+    "fam_alcohol_max": 25,
+    "native_0x144df0df0": 37,
+    "llround_runtime": 38
+   },
+   {
+    "fam_alcohol_max": 27,
+    "native_0x144df0df0": 40,
+    "llround_runtime": 41
+   },
+   {
+    "fam_alcohol_max": 29,
+    "native_0x144df0df0": 43,
+    "llround_runtime": 44
+   },
+   {
+    "fam_alcohol_max": 31,
+    "native_0x144df0df0": 46,
+    "llround_runtime": 47
+   },
+   {
+    "fam_alcohol_max": 43,
+    "native_0x144df0df0": 64,
+    "llround_runtime": 65
+   },
+   {
+    "fam_alcohol_max": 45,
+    "native_0x144df0df0": 67,
+    "llround_runtime": 68
+   },
+   {
+    "fam_alcohol_max": 47,
+    "native_0x144df0df0": 70,
+    "llround_runtime": 71
+   },
+   {
+    "fam_alcohol_max": 49,
+    "native_0x144df0df0": 73,
+    "llround_runtime": 74
+   },
+   {
+    "fam_alcohol_max": 63,
+    "native_0x144df0df0": 94,
+    "llround_runtime": 95
+   },
+   {
+    "fam_alcohol_max": 65,
+    "native_0x144df0df0": 97,
+    "llround_runtime": 98
+   },
+   {
+    "fam_alcohol_max": 67,
+    "native_0x144df0df0": 100,
+    "llround_runtime": 101
+   },
+   {
+    "fam_alcohol_max": 69,
+    "native_0x144df0df0": 103,
+    "llround_runtime": 104
+   },
+   {
+    "fam_alcohol_max": 83,
+    "native_0x144df0df0": 124,
+    "llround_runtime": 125
+   },
+   {
+    "fam_alcohol_max": 85,
+    "native_0x144df0df0": 127,
+    "llround_runtime": 128
+   },
+   {
+    "fam_alcohol_max": 87,
+    "native_0x144df0df0": 130,
+    "llround_runtime": 131
+   },
+   {
+    "fam_alcohol_max": 89,
+    "native_0x144df0df0": 133,
+    "llround_runtime": 134
+   },
+   {
+    "fam_alcohol_max": 91,
+    "native_0x144df0df0": 136,
+    "llround_runtime": 137
+   },
+   {
+    "fam_alcohol_max": 105,
+    "native_0x144df0df0": 157,
+    "llround_runtime": 158
+   },
+   {
+    "fam_alcohol_max": 107,
+    "native_0x144df0df0": 160,
+    "llround_runtime": 161
+   },
+   {
+    "fam_alcohol_max": 109,
+    "native_0x144df0df0": 163,
+    "llround_runtime": 164
+   },
+   {
+    "fam_alcohol_max": 111,
+    "native_0x144df0df0": 166,
+    "llround_runtime": 167
+   },
+   {
+    "fam_alcohol_max": 113,
+    "native_0x144df0df0": 169,
+    "llround_runtime": 170
+   },
+   {
+    "fam_alcohol_max": 129,
+    "native_0x144df0df0": 193,
+    "llround_runtime": 194
+   },
+   {
+    "fam_alcohol_max": 131,
+    "native_0x144df0df0": 196,
+    "llround_runtime": 197
+   },
+   {
+    "fam_alcohol_max": 133,
+    "native_0x144df0df0": 199,
+    "llround_runtime": 200
+   },
+   {
+    "fam_alcohol_max": 135,
+    "native_0x144df0df0": 202,
+    "llround_runtime": 203
+   },
+   {
+    "fam_alcohol_max": 153,
+    "native_0x144df0df0": 229,
+    "llround_runtime": 230
+   },
+   {
+    "fam_alcohol_max": 155,
+    "native_0x144df0df0": 232,
+    "llround_runtime": 233
+   },
+   {
+    "fam_alcohol_max": 157,
+    "native_0x144df0df0": 235,
+    "llround_runtime": 236
+   },
+   {
+    "fam_alcohol_max": 159,
+    "native_0x144df0df0": 238,
+    "llround_runtime": 239
+   },
+   {
+    "fam_alcohol_max": 177,
+    "native_0x144df0df0": 265,
+    "llround_runtime": 266
+   },
+   {
+    "fam_alcohol_max": 179,
+    "native_0x144df0df0": 268,
+    "llround_runtime": 269
+   },
+   {
+    "fam_alcohol_max": 181,
+    "native_0x144df0df0": 271,
+    "llround_runtime": 272
+   },
+   {
+    "fam_alcohol_max": 183,
+    "native_0x144df0df0": 274,
+    "llround_runtime": 275
+   },
+   {
+    "fam_alcohol_max": 185,
+    "native_0x144df0df0": 277,
+    "llround_runtime": 278
+   },
+   {
+    "fam_alcohol_max": 203,
+    "native_0x144df0df0": 304,
+    "llround_runtime": 305
+   },
+   {
+    "fam_alcohol_max": 205,
+    "native_0x144df0df0": 307,
+    "llround_runtime": 308
+   },
+   {
+    "fam_alcohol_max": 207,
+    "native_0x144df0df0": 310,
+    "llround_runtime": 311
+   },
+   {
+    "fam_alcohol_max": 209,
+    "native_0x144df0df0": 313,
+    "llround_runtime": 314
+   },
+   {
+    "fam_alcohol_max": 211,
+    "native_0x144df0df0": 316,
+    "llround_runtime": 317
+   },
+   {
+    "fam_alcohol_max": 231,
+    "native_0x144df0df0": 346,
+    "llround_runtime": 347
+   },
+   {
+    "fam_alcohol_max": 233,
+    "native_0x144df0df0": 349,
+    "llround_runtime": 350
+   },
+   {
+    "fam_alcohol_max": 235,
+    "native_0x144df0df0": 352,
+    "llround_runtime": 353
+   },
+   {
+    "fam_alcohol_max": 237,
+    "native_0x144df0df0": 355,
+    "llround_runtime": 356
+   }
+  ]
+ },
+ "checks": [
+  {
+   "name": "exe_pin",
+   "ok": true,
+   "detail": "bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  {
+   "name": "dossier_pin",
+   "ok": true,
+   "detail": "bytes=135823 sha256=5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a"
+  },
+  {
+   "name": "dossier_schema",
+   "ok": true,
+   "detail": "schema=dgps4.fam-runtime-recovered.v1"
+  },
+  {
+   "name": "dossier_source_files",
+   "ok": true,
+   "detail": "files=11 missing=[] hash_or_size_mismatch=[]"
+  },
+  {
+   "name": "dossier_source_exe_meta",
+   "ok": true,
+   "detail": "meta_sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  {
+   "name": "raw_counts",
+   "ok": true,
+   "detail": "{\"cutins\": 9, \"deck_null_slots\": 20, \"deck_slots\": 20, \"drinks\": 12, \"levels\": 5, \"rounds\": 111, \"skills\": 19}"
+  },
+  {
+   "name": "raw_vs_dossier_skills",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_dossier_drinks",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_dossier_cutins",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_dossier_deck",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_dossier_main_rule",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_dossier_levels",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_include_skills",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_include_drinks",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_include_cutins",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_include_deck",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_include_main_rule",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "raw_vs_include_levels",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "main_rule_ids_vs_rule_evidence",
+   "ok": true,
+   "detail": "main_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+  },
+  {
+   "name": "rule_0010_excluded",
+   "ok": true,
+   "detail": "suggest_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+  },
+  {
+   "name": "include_main_rule_flags",
+   "ok": true,
+   "detail": "true_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+  },
+  {
+   "name": "include_suggest_flags",
+   "ok": true,
+   "detail": "true_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+  }
+ ],
+ "failures": []
+}

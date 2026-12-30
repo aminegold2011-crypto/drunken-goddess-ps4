@@ -13,6 +13,10 @@
 #include <string_view>
 #include <vector>
 
+#ifndef DG_RUNTIME_REPO_ROOT
+#define DG_RUNTIME_REPO_ROOT "."
+#endif
+
 namespace dg::app {
 namespace {
 
@@ -126,19 +130,31 @@ dg::core::SelfTestResult run_runtime_app_self_tests(
     check("input_script_parser", ok, detail);
   }
 
-  // 4. Deterministic offline audio one-shot rendering.
+  // 4. Recovered cue runtime offline tick (CueManifest + CueController).
+  // Without converted PCM assets a requested cue resolves to AssetUnavailable
+  // and the rendered block stays silent; no synthetic tone is generated.
   {
     AppAudio audio;
+    const std::string manifest =
+        std::string(DG_RUNTIME_REPO_ROOT) +
+        "/data/audio/audio_cue_manifest.json";
+    const bool manifest_ok = audio.loadManifestFile(manifest);
     const AudioTickResult silent = audio.renderTick(1.0 / 60.0);
-    audio.playUiConfirm();
-    const AudioTickResult beep = audio.renderTick(1.0 / 60.0);
-    bool ok = silent.frames > 0 && !silent.nonzero && beep.frames == silent.frames &&
-              beep.nonzero && audio.blocksRendered() == 2 &&
-              audio.nonzeroBlocks() == 1 && audio.peakAmplitude() > 0.0f &&
-              audio.oneShotsTriggered() == 1;
+    const dg::audio::PlayResult cue = audio.playUiConfirm();
+    const AudioTickResult after = audio.renderTick(1.0 / 60.0);
+    bool ok = manifest_ok && audio.ready() && silent.frames > 0 &&
+              !silent.nonzero && after.frames == silent.frames &&
+              !after.nonzero && audio.blocksRendered() == 2 &&
+              audio.nonzeroBlocks() == 0 && audio.peakAmplitude() == 0.0f &&
+              audio.oneShotsTriggered() == 0 && audio.cueRequests() == 1 &&
+              audio.missingAssets() == 1 &&
+              cue.status == dg::audio::CueStatus::AssetUnavailable;
     check("audio_offline_tick", ok,
-          "frames=" + std::to_string(beep.frames) +
-              " nz=" + (beep.nonzero ? "1" : "0"));
+          manifest_ok
+              ? ("frames=" + std::to_string(after.frames) +
+                 " status=" + dg::audio::cueStatusName(cue.status) +
+                 " missing=" + std::to_string(audio.missingAssets()))
+              : audio.error());
   }
 
   // 5. Golden manifest comparison is newline-normalized and keyed.
