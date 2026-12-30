@@ -1,0 +1,481 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_CommonButton",
+  "file": "Bacchus/Art/UI/Common/WB_CommonButton.uasset",
+  "asset_name": "WB_CommonButton",
+  "counts": {
+    "exports": 19,
+    "widgets": 4,
+    "widgets_reachable": 4,
+    "slot_exports": 3,
+    "widget_slots": 3,
+    "texts": 2,
+    "animations": 0,
+    "asset_refs": 4,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_CommonButton_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_CommonButton_C",
+    "class_export_index": 17,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_CommonButton_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 18,
+    "root_widget_export": "Overlay_0",
+    "animation_names": [],
+    "dynamic_binding_objects": [
+      {
+        "export": "ComponentDelegateBinding_0",
+        "export_index": 2,
+        "class": "ComponentDelegateBinding",
+        "properties": {
+          "ComponentDelegateBindings": [
+            {
+              "ComponentPropertyName": "Base",
+              "DelegatePropertyName": "OnReleased",
+              "FunctionNameToBind": "BndEvt__WB_CommonButton_Base_K2Node_ComponentBoundEvent_4_OnButtonReleasedEvent__DelegateSignature"
+            },
+            {
+              "ComponentPropertyName": "Base",
+              "DelegatePropertyName": "OnPressed",
+              "FunctionNameToBind": "BndEvt__WB_CommonButton_Base_K2Node_ComponentBoundEvent_3_OnButtonPressedEvent__DelegateSignature"
+            },
+            {
+              "ComponentPropertyName": "Base",
+              "DelegatePropertyName": "OnUnhovered",
+              "FunctionNameToBind": "BndEvt__WB_CommonButton_Base_K2Node_ComponentBoundEvent_2_OnButtonHoverEvent__DelegateSignature"
+            },
+            {
+              "ComponentPropertyName": "Base",
+              "DelegatePropertyName": "OnHovered",
+              "FunctionNameToBind": "BndEvt__WB_CommonButton_Base_K2Node_ComponentBoundEvent_1_OnButtonHoverEvent__DelegateSignature"
+            }
+          ]
+        }
+      }
+    ],
+    "cooked_property_guids": {
+      "Base": "FBC83A7F478154E93C20DC9C25DD881D",
+      "In Text": "9D35BE534F5F18F5DD5467AD8F98DDA9",
+      "OnPressed": "7A769BD54E378B765792D287013FE996",
+      "TextBlock": "04EE65D44A75A1ACEA369082C09D1B54",
+      "Translation": "A45BFB9C4B1D4E7D98B62A8085FB6F86"
+    },
+    "default_class_object_export": "Default__WB_CommonButton_C",
+    "default_class_object_export_index": 16,
+    "defaults": {
+      "UberGraphFrame": {},
+      "Translation": {
+        "x": 0.0,
+        "y": 10.0
+      },
+      "OnPressed": [],
+      "In Text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "Accept",
+        "key": "A1EB91BC4B30455282CC96918C27D3F0",
+        "namespace": "",
+        "source_string": "Accept",
+        "localized_string": "Accept"
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_CommonButton",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/Common/WB_CommonButton.WB_CommonButton_C:ExecuteUbergraph_WB_CommonButton",
+      "kind": "export",
+      "export_index": 8
+    }
+  },
+  "root_widget": "Overlay_0",
+  "widgets": [
+    {
+      "path": "Overlay_0",
+      "name": "Overlay_0",
+      "export_index": 11,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_0/SizeBox_0"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_0/SizeBox_0",
+      "name": "SizeBox_0",
+      "export_index": 13,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 12,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 469.5,
+        "HeightOverride": 81.5,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "Overlay_0/SizeBox_0/Base"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_0/SizeBox_0/Base",
+      "name": "Base",
+      "export_index": 0,
+      "class": "Button",
+      "class_hierarchy": [
+        "Button",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/SizeBox_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 14,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidgetStyle": {
+          "Normal": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0,
+                "hex": "FFFFFF"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::Image",
+            "ImageSize": {
+              "x": 1451.0,
+              "y": 1916.0
+            },
+            "ResourceObject": {
+              "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal",
+              "kind": "import"
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0,
+                  "a": 0.0,
+                  "hex": "000000"
+                }
+              },
+              "Width": 0.0,
+              "RoundingType": "ESlateBrushRoundingType::HalfHeightRadius",
+              "bUseBrushTransparency": false
+            }
+          },
+          "Hovered": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0,
+                "hex": "FFFFFF"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::Image",
+            "ImageSize": {
+              "x": 1451.0,
+              "y": 1916.0
+            },
+            "ResourceObject": {
+              "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered",
+              "kind": "import"
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0,
+                  "a": 0.0,
+                  "hex": "000000"
+                }
+              },
+              "Width": 0.0,
+              "RoundingType": "ESlateBrushRoundingType::HalfHeightRadius",
+              "bUseBrushTransparency": false
+            }
+          },
+          "Pressed": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0,
+                "hex": "FFFFFF"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::Image",
+            "ImageSize": {
+              "x": 1451.0,
+              "y": 1916.0
+            },
+            "ResourceObject": {
+              "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed",
+              "kind": "import"
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0,
+                  "a": 0.0,
+                  "hex": "000000"
+                }
+              },
+              "Width": 0.0,
+              "RoundingType": "ESlateBrushRoundingType::HalfHeightRadius",
+              "bUseBrushTransparency": false
+            }
+          }
+        }
+      },
+      "children": [
+        "Overlay_0/SizeBox_0/Base/TextBlock"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_0/SizeBox_0/Base/TextBlock",
+      "name": "TextBlock",
+      "export_index": 15,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/SizeBox_0/Base",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ButtonSlot_0",
+        "export_index": 1,
+        "class": "ButtonSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "Accept",
+        "key": "9F2CCD1F4E5E6A252C43FFAE9C6DA0F0",
+        "namespace": "",
+        "source_string": "Accept",
+        "localized_string": "Accept"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main"
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.0704,
+            "g": 0.0802,
+            "b": 0.1022,
+            "a": 1.0,
+            "hex": "4B505A"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Overlay_0/SizeBox_0/Base/TextBlock.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "Accept",
+      "key": "9F2CCD1F4E5E6A252C43FFAE9C6DA0F0",
+      "namespace": "",
+      "source_string": "Accept",
+      "localized_string": "Accept"
+    },
+    {
+      "location": "default:Default__WB_CommonButton_C.In Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "Accept",
+      "key": "A1EB91BC4B30455282CC96918C27D3F0",
+      "namespace": "",
+      "source_string": "Accept",
+      "localized_string": "Accept"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/SizeBox_0/Base.WidgetStyle.Hovered.ResourceObject"
+      ]
+    },
+    {
+      "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/SizeBox_0/Base.WidgetStyle.Normal.ResourceObject"
+      ]
+    },
+    {
+      "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/SizeBox_0/Base.WidgetStyle.Pressed.ResourceObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/SizeBox_0/Base/TextBlock.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
