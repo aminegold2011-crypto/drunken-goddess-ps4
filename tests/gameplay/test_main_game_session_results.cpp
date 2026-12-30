@@ -19,12 +19,7 @@ using namespace dg::test::session_helpers;
 namespace {
 
 SessionDependencies deck_deps() {
-    SessionDependencies deps;
-    deps.rule_hooks.classify_drink = [](int drink_id) {
-        return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak
-                                                  : bar::DrinkStrength::Strong;
-    };
-    return deps;
+    return SessionDependencies{};
 }
 
 MemoryScriptRunner::Call last_script_call(const MemoryScriptRunner& runner) {
@@ -159,14 +154,22 @@ DG_TEST(r15_custom_deck_and_first_cheers) {
                            "to=SelectGlassBartender T17"));
     }
     {
-        // Without classify_drink the deck build reports U01 instead of guessing.
+        // U01 resolved: default hooks build a 3-glass board using Alcohol >= 4.
         Rig rig;
         rig.enter(StateIndex::CustomDeck);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("1stCheers"));
-        DG_CHECK_EQ(ctx.board_glass_count, 0);
-        DG_CHECK(trace_has(ctx, "setup_drink_deck", "CustomDeck",
-                           "ok=false unresolved=U01 glasses=0"));
+        DG_CHECK_EQ(ctx.board_glass_count, 3);
+        DG_CHECK(ctx.board_glasses.size() == 3u);
+        for (const bar::BuiltGlass& glass : ctx.board_glasses) {
+            const bar::DrinkDef* drink =
+                ctx.rules_catalog().find_drink(glass.final_drink_id);
+            DG_CHECK(drink != nullptr);
+            if (drink != nullptr) {
+                DG_CHECK(glass.strength == bar::drink_strength(drink->alcohol));
+            }
+        }
+        DG_CHECK(trace_has(ctx, "setup_drink_deck", "CustomDeck", "ok=true"));
     }
 }
 

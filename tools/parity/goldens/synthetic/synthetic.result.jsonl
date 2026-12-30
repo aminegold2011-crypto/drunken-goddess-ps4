@@ -1,0 +1,14 @@
+{"capture_tool":"synthetic-vector-producer","description":"SYNTHETIC fixture (not game evidence): result screen score summary and confirm fixture.","evidence":"harness self-test vector; values are chosen fixtures, not captured from the original game or the port","provenance":"synthetic-unit-vector","scenario":"result","schema":"dg-parity-trace-v1","screens":["bar_round","result"],"session":"synthetic.result","source":"synthetic","tick_rate":60,"type":"header"}
+{"phase":"enter","raw":"bar_round","screen":"bar_round","stack_depth":2,"tick":0,"type":"state"}
+{"data":{"round":1,"score":3200},"name":"bar_round.round_ended","tick":5,"type":"event"}
+{"delta":1950,"reason":"fixture_round_result","target":"score","tick":6,"type":"score","value":3200}
+{"action":"one_shot","channel":"sfx","cue":"synthetic.result_stinger","tick":10,"type":"audio","volume":1.0}
+{"phase":"exit","raw":"bar_round","screen":"bar_round","tick":20,"type":"state"}
+{"from":"bar_round","phase":"enter","raw":"result","screen":"result","stack_depth":2,"tick":20,"type":"state"}
+{"screen":"result","tick":22,"type":"ui","visible":true,"widget":"ResultPanel"}
+{"screen":"result","text":"fixture score 3200","tick":24,"type":"ui","visible":true,"widget":"ScoreSummary"}
+{"screen":"result","tick":26,"type":"ui","value":"fixture_rank","visible":true,"widget":"RankBadge"}
+{"height":1080,"id":"result","screen":"result","sha256":"bf990a1d9156225f1db695bce58c149116d951cf18a592085744b312bf2ce799","tick":30,"type":"screenshot","width":1920}
+{"action":"Confirm","action_set":"GameControls","device":"action","state":"press","tick":40,"type":"input"}
+{"data":{"next":"fixture_next"},"name":"result.confirmed","tick":45,"type":"event"}
+{"counters":{"score":3200,"ticks":80},"final_screen":"result","result":"ok","tick":79,"type":"summary"}
