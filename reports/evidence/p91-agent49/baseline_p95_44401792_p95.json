@@ -1,0 +1,67 @@
+{
+  "command": "p95",
+  "passed": false,
+  "checks_passed": 6,
+  "checks_total": 8,
+  "checks": [
+    {
+      "name": "device_markers_module",
+      "ok": true,
+      "detail": "header=True source=True in_cmake=True"
+    },
+    {
+      "name": "device_markers_in_entry_and_ports",
+      "ok": true,
+      "detail": "entry_includes=True ports_includes=True formatters=5/5"
+    },
+    {
+      "name": "device_markers_tests_registered",
+      "ok": true,
+      "detail": "source=True registered=True"
+    },
+    {
+      "name": "p29_console_commands_hook",
+      "ok": true,
+      "detail": "flag=True checker=True"
+    },
+    {
+      "name": "p29_simulate_fatal_hook",
+      "ok": true,
+      "detail": "flag=True fatalError=True message=True"
+    },
+    {
+      "name": "p29_memory_telemetry_hooks",
+      "ok": true,
+      "detail": "measure_file_bytes=True executablePath=True set_memory_usage=True log_memory_snapshot=True"
+    },
+    {
+      "name": "p28_telemetry_replay_modules",
+      "ok": false,
+      "detail": "runtime_state_telemetry=False replay_runtime_input=False"
+    },
+    {
+      "name": "p28_platform_tests_registered",
+      "ok": false,
+      "detail": "present=0/4 registered=0/4 missing=test_runtime_state_telemetry.cpp,test_replay_runtime_input.cpp,test_runtime_engine.cpp,test_runtime_real_flow.cpp"
+    }
+  ],
+  "details": {
+    "repo_root": "C:\\dgps4-a49-work\\p95-base",
+    "device_markers_module": {
+      "header": true,
+      "source": true,
+      "in_cmake": true
+    },
+    "device_markers_wiring": {
+      "entry_includes": true,
+      "ports_includes": true,
+      "formatters_used": [
+        "format_audio_marker",
+        "format_pad_marker",
+        "format_video_marker",
+        "format_saves_marker",
+        "format_cleanup_marker"
+      ]
+    }
+  }
+}

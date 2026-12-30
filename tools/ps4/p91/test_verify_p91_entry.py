@@ -568,6 +568,201 @@ class WiringAuditTests(unittest.TestCase):
             )
 
 
+GOOD_P95_CMAKE = r'''
+add_library(dg_ps4_app STATIC
+  runtime_facade.cpp
+  device_markers.cpp
+  replay_runtime_input.cpp
+  runtime_state_telemetry.cpp
+  runtime_engine.cpp
+)
+'''
+
+GOOD_DEVICE_MARKERS_H = r'''
+#pragma once
+namespace dg::ps4app {
+inline constexpr const char* kSimulatedFatalMessage = "simulated fatal: --simulate-fatal";
+std::string sanitize_marker_reason(std::string_view reason);
+std::string format_audio_marker(const AudioMarkerObservation& o);
+std::string format_pad_marker(const PadMarkerObservation& o);
+std::string format_video_marker(const VideoMarkerObservation& o);
+std::string format_saves_marker(const SavesMarkerObservation& o);
+std::string format_cleanup_marker(const CleanupMarkerObservation& o);
+}
+'''
+
+GOOD_DEVICE_MARKERS_CPP = r'''
+#include "ps4_app/device_markers.h"
+namespace dg::ps4app {
+std::string sanitize_marker_reason(std::string_view reason) { return std::string(reason); }
+}
+'''
+
+GOOD_P29_ENTRY = GOOD_ENTRY.replace(
+    '#include "ps4_app/runtime_engine.h"',
+    '#include "ps4_app/runtime_engine.h"\n#include "ps4_app/device_markers.h"\n'
+    '#include "platform/fatal.h"\n#include "platform/paths.h"',
+) + r'''
+int entry_p29_hooks(const dg::core::CliOptions& options,
+                    dg::core::AppTelemetry& telemetry) {
+  if (options.console_commands_check) {
+    return dg::ps4app::run_console_commands_check_cli(options.log_file);
+  }
+  if (options.simulate_fatal) {
+    dg::platform::fatalError(dg::ps4app::kSimulatedFatalMessage);
+  }
+  const std::uint64_t bytes =
+      dg::ps4app::measure_file_bytes(dg::platform::executablePath());
+  telemetry.set_memory_usage(dg::core::MemoryCategory::Executable, bytes);
+  telemetry.log_memory_snapshot();
+  return 0;
+}
+'''
+
+GOOD_P95_PORTS = GOOD_PORTS.replace(
+    '#include "ps4_app/ps4_runtime_ports.h"',
+    '#include "ps4_app/ps4_runtime_ports.h"\n#include "ps4_app/device_markers.h"',
+) + r'''
+namespace dg::ps4app {
+void emit_markers() {
+  dg::core::log_info(kAudioMarkerCategory, format_audio_marker({}));
+  dg::core::log_info(kPadMarkerCategory, format_pad_marker({}));
+  dg::core::log_info(kVideoMarkerCategory, format_video_marker({}));
+  dg::core::log_info(kSavesMarkerCategory, format_saves_marker({}));
+  dg::core::log_info(kCleanupMarkerCategory, format_cleanup_marker({}));
+}
+}
+'''
+
+P95_TEST_FILES = (
+    "test_device_markers.cpp",
+    "test_runtime_state_telemetry.cpp",
+    "test_replay_runtime_input.cpp",
+    "test_runtime_engine.cpp",
+    "test_runtime_real_flow.cpp",
+)
+
+
+def good_p95_tree_files() -> dict[str, str]:
+    files = good_tree_files()
+    files["src/ps4_app/CMakeLists.txt"] = GOOD_P95_CMAKE
+    files["src/ps4_app/device_markers.h"] = GOOD_DEVICE_MARKERS_H
+    files["src/ps4_app/device_markers.cpp"] = GOOD_DEVICE_MARKERS_CPP
+    files["src/ps4_app/ps4_entry.cpp"] = GOOD_P29_ENTRY
+    files["src/ps4_app/ps4_runtime_ports.cpp"] = GOOD_P95_PORTS
+    files["src/ps4_app/replay_runtime_input.hpp"] = "// replay input header\n"
+    files["src/ps4_app/replay_runtime_input.cpp"] = "// replay input impl\n"
+    files["src/ps4_app/runtime_state_telemetry.cpp"] = "// telemetry observer impl\n"
+    cmake_lines = [
+        "add_executable(dg_device_markers_tests test_device_markers.cpp)",
+        "add_executable(dg_p91_entry_flow_tests test_p91_entry_flow.cpp)",
+    ]
+    for name in P95_TEST_FILES:
+        files[f"tests/ps4_app/{name}"] = "int main() { return 0; }\n"
+        cmake_lines.append(f"add_executable(x_{name} {name})")
+    files["tests/ps4_app/CMakeLists.txt"] = "\n".join(cmake_lines) + "\n"
+    return files
+
+
+class P95PreservationAuditTests(unittest.TestCase):
+    def test_good_p95_tree_passes_all_checks(self):
+        with make_tree(good_p95_tree_files()) as tmp:
+            result = v.audit_p95_preservation(Path(tmp))
+            self.assertTrue(result["passed"], result["checks"])
+            self.assertEqual(result["checks_total"], 8)
+            self.assertEqual(result["checks_passed"], 8)
+
+    def test_p28_only_tree_fails_p95_preservation(self):
+        with make_tree(good_tree_files()) as tmp:
+            result = v.audit_p95_preservation(Path(tmp))
+            self.assertFalse(result["passed"])
+            cm = check_map(result)
+            self.assertFalse(cm["device_markers_module"])
+            self.assertFalse(cm["device_markers_in_entry_and_ports"])
+            self.assertFalse(cm["device_markers_tests_registered"])
+            self.assertFalse(cm["p29_console_commands_hook"])
+            self.assertFalse(cm["p29_simulate_fatal_hook"])
+            self.assertFalse(cm["p29_memory_telemetry_hooks"])
+
+    def test_dropping_device_markers_cpp_from_cmake_fails(self):
+        files = good_p95_tree_files()
+        files["src/ps4_app/CMakeLists.txt"] = GOOD_P95_CMAKE.replace(
+            "  device_markers.cpp\n", ""
+        )
+        with make_tree(files) as tmp:
+            result = v.audit_p95_preservation(Path(tmp))
+            self.assertFalse(check_map(result)["device_markers_module"])
+
+    def test_dropping_one_marker_formatter_fails(self):
+        files = good_p95_tree_files()
+        files["src/ps4_app/ps4_runtime_ports.cpp"] = files[
+            "src/ps4_app/ps4_runtime_ports.cpp"
+        ].replace("format_video_marker({})", "std::string()")
+        with make_tree(files) as tmp:
+            result = v.audit_p95_preservation(Path(tmp))
+            self.assertFalse(check_map(result)["device_markers_in_entry_and_ports"])
+            detail = next(
+                c["detail"]
+                for c in result["checks"]
+                if c["name"] == "device_markers_in_entry_and_ports"
+            )
+            self.assertIn("formatters=4/5", detail)
+
+    def test_dropping_p29_entry_hooks_fails(self):
+        files = good_p95_tree_files()
+        files["src/ps4_app/ps4_entry.cpp"] = GOOD_ENTRY
+        with make_tree(files) as tmp:
+            cm = check_map(v.audit_p95_preservation(Path(tmp)))
+            self.assertFalse(cm["p29_console_commands_hook"])
+            self.assertFalse(cm["p29_simulate_fatal_hook"])
+            self.assertFalse(cm["p29_memory_telemetry_hooks"])
+
+    def test_missing_device_marker_test_fails(self):
+        files = good_p95_tree_files()
+        files.pop("tests/ps4_app/test_device_markers.cpp")
+        with make_tree(files) as tmp:
+            self.assertFalse(
+                check_map(v.audit_p95_preservation(Path(tmp)))[
+                    "device_markers_tests_registered"
+                ]
+            )
+
+    def test_missing_engine_real_flow_test_fails(self):
+        files = good_p95_tree_files()
+        files.pop("tests/ps4_app/test_runtime_engine.cpp")
+        with make_tree(files) as tmp:
+            result = v.audit_p95_preservation(Path(tmp))
+            self.assertFalse(check_map(result)["p28_platform_tests_registered"])
+            detail = next(
+                c["detail"]
+                for c in result["checks"]
+                if c["name"] == "p28_platform_tests_registered"
+            )
+            self.assertIn("missing=test_runtime_engine.cpp", detail)
+
+    def test_cli_p95_and_verify_p95_flag(self):
+        with make_tree(good_p95_tree_files()) as tmp:
+            out = Path(tmp) / "p95.json"
+            with redirect_stdout(io.StringIO()):
+                rc = v.main(["p95", "--repo-root", tmp, "--out", str(out)])
+            self.assertEqual(rc, 0)
+            data = json.loads(out.read_text(encoding="utf-8"))
+            self.assertTrue(data["passed"])
+            log = Path(tmp) / "telemetry.log"
+            log.write_text(valid_telemetry_log(), encoding="utf-8")
+            out2 = Path(tmp) / "verify.json"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = v.main([
+                    "verify", "--repo-root", tmp, "--log", str(log),
+                    "--p95", "--out", str(out2),
+                ])
+            self.assertEqual(rc, 0, buf.getvalue())
+            vdata = json.loads(out2.read_text(encoding="utf-8"))
+            self.assertEqual(vdata["checks_total"], 12 + 5 + 8)
+            self.assertTrue(vdata["passed"])
+
+
 class TelemetryAuditTests(unittest.TestCase):
     def _audit(self, text: str) -> dict:
         with tempfile.TemporaryDirectory() as tmp:

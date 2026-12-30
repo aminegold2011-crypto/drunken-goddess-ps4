@@ -1,0 +1,149 @@
+{
+  "command": "source",
+  "passed": false,
+  "checks_passed": 1,
+  "checks_total": 10,
+  "checks": [
+    {
+      "name": "entry_real_engine_hook",
+      "ok": false,
+      "detail": "hooks=none (legacy RuntimeFacade shell)"
+    },
+    {
+      "name": "engine_driver_present",
+      "ok": false,
+      "detail": "tokens=none flow_critical=none"
+    },
+    {
+      "name": "flow_states_entered_in_flow_code",
+      "ok": false,
+      "detail": "states=0/9 missing=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad enter_calls=0"
+    },
+    {
+      "name": "all_subsystems_wired",
+      "ok": false,
+      "detail": "6/10 groups: assets,audio,input,persistence,render,video missing=gameplay,runtime_boot,story_event,ui"
+    },
+    {
+      "name": "telemetry_bound_in_entry",
+      "ok": false,
+      "detail": "app_telemetry=True bind=False finish=False state_symbol=False"
+    },
+    {
+      "name": "overlay_ui_rendered",
+      "ok": false,
+      "detail": "overlay_assigned=False ui_renderer=none"
+    },
+    {
+      "name": "engine_frame_advance",
+      "ok": false,
+      "detail": "calls=0"
+    },
+    {
+      "name": "runtime_entry_v2_doc",
+      "ok": false,
+      "detail": "exists=False bytes=0 missing_states=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad keywords={'ps4_entry': False, 'gnm': False, 'build': False, 'tests': False, 'hardware_pending': False}"
+    },
+    {
+      "name": "host_flow_tests",
+      "ok": false,
+      "detail": "real_test_sources=none registered=none"
+    },
+    {
+      "name": "no_placeholder_markers",
+      "ok": true,
+      "detail": "hits=0"
+    }
+  ],
+  "details": {
+    "repo_root": "C:\\dgps4-a49-work\\a15-p91",
+    "ps4_app_files": [
+      "device_markers.cpp",
+      "device_markers.h",
+      "ps4_entry.cpp",
+      "ps4_runtime_ports.cpp",
+      "ps4_runtime_ports.h",
+      "replay_runtime_input.cpp",
+      "replay_runtime_input.hpp",
+      "runtime_facade.cpp",
+      "runtime_facade.h",
+      "runtime_state_telemetry.cpp",
+      "runtime_state_telemetry.h"
+    ],
+    "flow_files": [
+      "device_markers.cpp",
+      "device_markers.h",
+      "ps4_entry.cpp",
+      "ps4_runtime_ports.cpp",
+      "ps4_runtime_ports.h",
+      "replay_runtime_input.cpp",
+      "replay_runtime_input.hpp",
+      "runtime_facade.cpp",
+      "runtime_facade.h"
+    ],
+    "entry_hooks": [],
+    "driver_tokens": [],
+    "flow_critical_tokens": [],
+    "entered_states": {},
+    "missing_states": [
+      "Boot",
+      "Title",
+      "Menu",
+      "Bar",
+      "Search",
+      "Result",
+      "Pause",
+      "Settings",
+      "SaveLoad"
+    ],
+    "enter_calls": 0,
+    "subsystem_hits": {
+      "render": [
+        "render/renderer.h",
+        "Ps4VideoPresenter",
+        "Renderer",
+        "overlay_callback"
+      ],
+      "audio": [
+        "audio/",
+        "Ps4AudioRuntime",
+        "Mixer",
+        "audio::"
+      ],
+      "input": [
+        "input/",
+        "RuntimeInput",
+        "InputManager",
+        "Input"
+      ],
+      "video": [
+        "video/",
+        "VideoService",
+        "Ps4VideoPresentation",
+        "video_service"
+      ],
+      "persistence": [
+        "persistence/",
+        "PersistenceService",
+        "SaveSlot",
+        "save::"
+      ],
+      "assets": [
+        "assets/",
+        "AssetRegistry"
+      ]
+    },
+    "missing_subsystems": [
+      "gameplay",
+      "runtime_boot",
+      "story_event",
+      "ui"
+    ],
+    "ui_renderer_tokens": [],
+    "overlay_assigned": false,
+    "frame_advance_calls": 0,
+    "doc_bytes": 0,
+    "real_test_files": [],
+    "placeholder_hits": []
+  }
+}

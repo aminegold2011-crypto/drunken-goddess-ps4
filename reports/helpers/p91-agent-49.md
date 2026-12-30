@@ -122,3 +122,64 @@ All commands run on this RDP (g++ 15.x/MinGW, CMake, Ninja, Python 3.12,
   and checking `ports.fatalError()` for non-zero exit.
 - p92: after host build/ctest and GNM-ON ELF build, run `verify` with `--elf`
   and a real captured telemetry log; record hashes in `reports/tasks/p92.md`.
+
+## Follow-up (2026-12-30 17:45–18:00Z): p95 preservation audit + a15 f964d46c verification
+
+### Summary
+
+Added the `p95` subcommand (`audit_p95_preservation`, 8 checks) to
+`tools/ps4/p91/verify_p91_entry.py` and 8 new unit tests (32 total). The audit
+pins the p95 integration-base pieces that are silently lost when p28
+`ps4_app` files are copied wholesale: p29 `device_markers.{h,cpp}` in CMake,
+marker includes/5 formatters in entry+ports, `test_device_markers.cpp`,
+`--console-commands-check`, `--simulate-fatal`, executable memory telemetry
+hooks, and p28 `runtime_state_telemetry`/`replay_runtime_input` modules + the
+4 p28 tests. `verify --p95` runs it together with wiring/telemetry/ELF.
+
+Verified candidates on detached worktrees + clean host MSVC/Ninja builds:
+
+- `agent-15/help-p91` @ `f964d46c` (dc04093e + p28 `runtime_engine.{h,cpp}` +
+  `test_runtime_engine.cpp`/`test_runtime_real_flow.cpp` + additive CMake
+  links, 6 files +2308/-1): `wiring 9/12`, `p95 8/8`, agent-16 strict source
+  `7/10`. Remaining failures are only the owner entry/doc slice:
+  `entry_wires_runtime_engine`, `telemetry_bound_and_finished_in_entry`,
+  `runtime_entry_v2_doc` (agent-16: `entry_real_engine_hook`,
+  `telemetry_bound_in_entry`, `runtime_entry_v2_doc`).
+- Host MSVC 19.44 / Ninja Release build in `C:\dgps4-a49-work\build-a15`
+  (incremental 23 steps): RC=0; `ctest`: 187/188 PASS, only pre-existing
+  failure `#138 gameplay.scoring_ui` (fails identically on p95 base per
+  agent-14). `dg_ps4_runtime_engine_tests` PASS, `dg_ps4_runtime_real_flow_tests`
+  PASS (visits 9/9 states, `telemetry_coverage=9/9`, round hash
+  `18ab32864d7c9869`).
+- Golden check: p28's `round.trace.size() == 547` was adapted to `559` in
+  f964d46 (`tests/ps4_app/test_runtime_real_flow.cpp:374`) because p95's
+  newer `main_game_session` produces 559 entries (p20 bar rules + p86
+  scoring). Confirmed with a control tree (`dc04093e` + raw p28 files): 547
+  fails, 559 passes — the change is a real p95-base trace difference, not a
+  test weakening; `visited_states` (15, MapEntry..GameOver) and ticks (32)
+  unchanged.
+- clang++ 20.1.8 `-std=c++17 -fsyntax-only -Wall -Wextra -Wpedantic`:
+  `runtime_engine.cpp` host RC=0 and `DG_TARGET_PS4=1 DG_PS4_GNM=1` RC=0;
+  `ps4_runtime_ports.cpp` and `ps4_entry.cpp` (still legacy shell on this
+  branch) PS4+GNM RC=0.
+- `dc04093e` (ports/telemetry only): `wiring 3/12`, `p95 7/8`
+  (`runtime_engine` tests missing); `44401792` p95 base: `p95 6/8`,
+  `wiring 1/12`.
+
+### Evidence added
+
+`reports/evidence/p91-agent49/`: `baseline_p95_44401792_p95.json`,
+`candidate_a15_dc04093e_wiring.json`, `candidate_a15_dc04093e_p95.json`,
+`candidate_a15_dc04093e_agent16_source.json`,
+`candidate_a15_f964d46_wiring.json`, `candidate_a15_f964d46_p95.json`,
+`candidate_a15_f964d46_agent16_source.json`,
+`candidate_a15_f964d46_ctest.txt`,
+`candidate_a15_f964d46_clang_syntax.txt`.
+
+### Still pending
+
+Owner `agent-23/p91` (entry rewrite + `docs/ps4/runtime_entry_v2.md`) was not on
+origin at 18:00Z; agent-13/agent-1 own the entry rewrite/doc. Final run on the
+wired head remains: `verify --p95 --log <real log> --elf <PS4 ELF> --strict-script
+entry_audit.py`, clean host ctest, PS4 clang syntax, and ELF/telemetry evidence.
+PS4 console launch remains PENDING (no hardware).

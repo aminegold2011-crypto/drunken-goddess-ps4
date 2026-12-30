@@ -32,6 +32,10 @@ negative checks:
   telemetry  STATE / STATE_SUMMARY log grammar, sequence, prev-chain, visits,
              coverage 9/9, order (boot first, title before gameplay), summary.
   elf        optional PS4 ELF real-flow symbol groups (pure Python ELF64).
+  p95        preservation contract for the p95 integration base (44401792):
+             p29 device_markers module/wiring/tests, console-commands-check,
+             simulate-fatal, executable memory telemetry hooks, p28
+             runtime_state_telemetry/replay_runtime_input modules + tests.
 
 Exit codes: 0 all checks passed, 2 at least one check failed, 1 usage/IO
 error. No PS4 hardware/toolchain is required.
@@ -781,6 +785,187 @@ def audit_wiring(repo_root: Path) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# p95 base preservation audit (p28+p91 integrated onto p95 44401792)
+# ---------------------------------------------------------------------------
+
+P95_MARKER_FORMATTERS = (
+    "format_audio_marker",
+    "format_pad_marker",
+    "format_video_marker",
+    "format_saves_marker",
+    "format_cleanup_marker",
+)
+
+
+def audit_p95_preservation(repo_root: Path) -> dict:
+    """Checks that p91 wiring on the p95 base does not drop p29/p28 pieces.
+
+    The p95 candidate (agent-4/help-p95 @ 44401792) adds the p29 device_marker
+    module, its entry/ports hooks and host tests; p28 adds the state telemetry
+    and replay-input modules. Integrating p28 ps4_app files wholesale (p28 was
+    forked before p29) silently drops them, so this audit pins each piece.
+    """
+    repo = repo_root.resolve()
+    if not repo.is_dir():
+        raise AuditError(f"repo root is not a directory: {repo}")
+    app_dir = repo / "src" / "ps4_app"
+    tests_dir = repo / "tests" / "ps4_app"
+    if not app_dir.is_dir():
+        raise AuditError(f"missing src/ps4_app under {repo}")
+
+    def code_of(path: Path) -> str:
+        return strip_cpp_comments(read_text(path)) if path.is_file() else ""
+
+    ps4_cmake = code_of(app_dir / "CMakeLists.txt")
+    tests_cmake = code_of(tests_dir / "CMakeLists.txt")
+    entry_code = code_of(app_dir / "ps4_entry.cpp")
+    ports_code = code_of(app_dir / "ps4_runtime_ports.cpp")
+    markers_h = code_of(app_dir / "device_markers.h")
+    markers_cpp = code_of(app_dir / "device_markers.cpp")
+
+    checks: list[dict] = []
+    details: dict = {"repo_root": str(repo)}
+
+    # 1. p29 device_markers module present and compiled into dg_ps4_app.
+    markers_module_ok = (
+        (app_dir / "device_markers.h").is_file()
+        and (app_dir / "device_markers.cpp").is_file()
+        and "device_markers.cpp" in ps4_cmake
+        and "format_audio_marker" in markers_h
+        and "format_cleanup_marker" in markers_h
+        and "sanitize_marker_reason" in markers_cpp
+    )
+    details["device_markers_module"] = {
+        "header": (app_dir / "device_markers.h").is_file(),
+        "source": (app_dir / "device_markers.cpp").is_file(),
+        "in_cmake": "device_markers.cpp" in ps4_cmake,
+    }
+    append_check(
+        checks,
+        "device_markers_module",
+        markers_module_ok,
+        f"header={(app_dir / 'device_markers.h').is_file()} "
+        f"source={(app_dir / 'device_markers.cpp').is_file()} "
+        f"in_cmake={'device_markers.cpp' in ps4_cmake}",
+    )
+
+    # 2. Entry + ports still include device_markers.h; ports emits every
+    #    canonical marker through its formatter.
+    entry_includes = "ps4_app/device_markers.h" in entry_code
+    ports_includes = "ps4_app/device_markers.h" in ports_code
+    formatters_used = [f for f in P95_MARKER_FORMATTERS if f in ports_code]
+    markers_wired_ok = (
+        entry_includes and ports_includes and len(formatters_used) == len(P95_MARKER_FORMATTERS)
+    )
+    details["device_markers_wiring"] = {
+        "entry_includes": entry_includes,
+        "ports_includes": ports_includes,
+        "formatters_used": formatters_used,
+    }
+    append_check(
+        checks,
+        "device_markers_in_entry_and_ports",
+        markers_wired_ok,
+        f"entry_includes={entry_includes} ports_includes={ports_includes} "
+        f"formatters={len(formatters_used)}/{len(P95_MARKER_FORMATTERS)}",
+    )
+
+    # 3. p29 device marker host tests kept and registered.
+    dm_test = tests_dir / "test_device_markers.cpp"
+    dm_registered = "test_device_markers.cpp" in tests_cmake
+    append_check(
+        checks,
+        "device_markers_tests_registered",
+        dm_test.is_file() and dm_registered,
+        f"source={dm_test.is_file()} registered={dm_registered}",
+    )
+
+    # 4. p29 gate 9 console-commands-check hook kept in ps4_entry.cpp.
+    console_ok = (
+        "console_commands_check" in entry_code
+        and "run_console_commands_check_cli" in entry_code
+    )
+    append_check(
+        checks,
+        "p29_console_commands_hook",
+        console_ok,
+        f"flag={'console_commands_check' in entry_code} "
+        f"checker={'run_console_commands_check_cli' in entry_code}",
+    )
+
+    # 5. p29 gate 8 simulate-fatal hook kept in ps4_entry.cpp.
+    fatal_ok = (
+        "simulate_fatal" in entry_code
+        and "fatalError" in entry_code
+        and "kSimulatedFatalMessage" in entry_code
+    )
+    append_check(
+        checks,
+        "p29_simulate_fatal_hook",
+        fatal_ok,
+        f"flag={'simulate_fatal' in entry_code} fatalError={'fatalError' in entry_code} "
+        f"message={'kSimulatedFatalMessage' in entry_code}",
+    )
+
+    # 6. p29 executable memory telemetry hooks kept in ps4_entry.cpp.
+    memory_tokens = {
+        "measure_file_bytes": "measure_file_bytes" in entry_code,
+        "executablePath": "executablePath" in entry_code,
+        "set_memory_usage": "set_memory_usage" in entry_code,
+        "log_memory_snapshot": "log_memory_snapshot" in entry_code,
+    }
+    append_check(
+        checks,
+        "p29_memory_telemetry_hooks",
+        all(memory_tokens.values()),
+        " ".join(f"{k}={v}" for k, v in memory_tokens.items()),
+    )
+
+    # 7. p28 state-telemetry + replay-input modules present and compiled.
+    telemetry_mod = (
+        (app_dir / "runtime_state_telemetry.h").is_file()
+        and (app_dir / "runtime_state_telemetry.cpp").is_file()
+        and "runtime_state_telemetry.cpp" in ps4_cmake
+    )
+    replay_mod = (
+        (app_dir / "replay_runtime_input.hpp").is_file()
+        and (app_dir / "replay_runtime_input.cpp").is_file()
+        and "replay_runtime_input.cpp" in ps4_cmake
+    )
+    append_check(
+        checks,
+        "p28_telemetry_replay_modules",
+        telemetry_mod and replay_mod,
+        f"runtime_state_telemetry={telemetry_mod} replay_runtime_input={replay_mod}",
+    )
+
+    # 8. p28 telemetry/replay/engine/real-flow host tests kept and registered.
+    p28_tests = (
+        "test_runtime_state_telemetry.cpp",
+        "test_replay_runtime_input.cpp",
+        "test_runtime_engine.cpp",
+        "test_runtime_real_flow.cpp",
+    )
+    present = [n for n in p28_tests if (tests_dir / n).is_file()]
+    registered = [n for n in p28_tests if n in tests_cmake]
+    missing = [
+        n
+        for n in p28_tests
+        if not (tests_dir / n).is_file() or n not in tests_cmake
+    ]
+    append_check(
+        checks,
+        "p28_platform_tests_registered",
+        not missing,
+        f"present={len(present)}/{len(p28_tests)} "
+        f"registered={len(registered)}/{len(p28_tests)} "
+        f"missing={','.join(missing) or 'none'}",
+    )
+
+    return make_result("p95", checks, details)
+
+
+# ---------------------------------------------------------------------------
 # Telemetry STATE / STATE_SUMMARY audit
 # ---------------------------------------------------------------------------
 
@@ -1282,11 +1467,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_e.add_argument("--elf", required=True)
     p_e.add_argument("--out")
 
-    p_v = sub.add_parser("verify", help="wiring + optional telemetry + elf")
+    p_p = sub.add_parser(
+        "p95", help="p95 integration-base preservation audit (p29 markers + p28 modules)"
+    )
+    p_p.add_argument("--repo-root", required=True)
+    p_p.add_argument("--out")
+
+    p_v = sub.add_parser("verify", help="wiring + optional telemetry + elf + p95")
     p_v.add_argument("--repo-root", required=True)
     p_v.add_argument("--log")
     p_v.add_argument("--elf")
     p_v.add_argument("--out")
+    p_v.add_argument(
+        "--p95",
+        action="store_true",
+        help="also run the p95 base preservation audit (device_markers/p29 hooks/p28 modules)",
+    )
     p_v.add_argument(
         "--strict-script",
         help="optional path to agent-16 tools/ps4/p28/agent16/entry_audit.py",
@@ -1311,12 +1507,16 @@ def main(argv: list[str] | None = None) -> int:
             result = audit_telemetry_log(Path(args.log))
         elif args.command == "elf":
             result = audit_elf(Path(args.elf))
+        elif args.command == "p95":
+            result = audit_p95_preservation(Path(args.repo_root))
         else:
             parts = {"wiring": audit_wiring(Path(args.repo_root))}
             if args.log:
                 parts["telemetry"] = audit_telemetry_log(Path(args.log))
             if args.elf:
                 parts["elf"] = audit_elf(Path(args.elf))
+            if args.p95:
+                parts["p95"] = audit_p95_preservation(Path(args.repo_root))
             if args.strict_script:
                 parts["agent16"] = run_strict_agent16(
                     Path(args.strict_script),

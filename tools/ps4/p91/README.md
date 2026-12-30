@@ -20,9 +20,12 @@ python tools/ps4/p91/verify_p91_entry.py telemetry --log telemetry.log
 # PS4 ELF real-flow symbol groups (pure Python ELF64 parser)
 python tools/ps4/p91/verify_p91_entry.py elf --elf build/bin/drunken_goddess.elf
 
+# p95 integration-base preservation audit (8 checks)
+python tools/ps4/p91/verify_p91_entry.py p95 --repo-root .
+
 # full run, optionally delegating to agent-16 strict audit (writes its JSON)
 python tools/ps4/p91/verify_p91_entry.py verify --repo-root . \
-  --log telemetry.log --elf build/bin/drunken_goddess.elf \
+  --log telemetry.log --elf build/bin/drunken_goddess.elf --p95 \
   --out reports/evidence/p91-agent49/verify.json \
   --strict-script tools/ps4/p28/agent16/entry_audit.py \
   --strict-out reports/evidence/p91-agent49/agent16.json
@@ -60,6 +63,35 @@ coverage, missing=none, current).
 
 ELF64 header (ET_DYN, EM_X86_64, entry != 0) and defined-symbol groups:
 boot, gameplay, ui and story_event are critical; at least 9/10 groups required.
+
+## p95 base preservation checks (8)
+
+For the integrated head built on the p95 base (`44401792`), guards against
+regressing p29 device markers or dropping p28 modules when copying p28
+`ps4_app` files wholesale:
+
+| check | contract |
+| --- | --- |
+| `device_markers_module` | `src/ps4_app/device_markers.{h,cpp}` exist, `device_markers.cpp` compiled in `src/ps4_app/CMakeLists.txt`, formatters + `sanitize_marker_reason` present |
+| `device_markers_in_entry_and_ports` | `ps4_entry.cpp` and `ps4_runtime_ports.cpp` include `ps4_app/device_markers.h`; ports uses all 5 marker formatters (`audio/pad/video/saves/cleanup`) |
+| `device_markers_tests_registered` | `tests/ps4_app/test_device_markers.cpp` exists and is in `tests/ps4_app/CMakeLists.txt` |
+| `p29_console_commands_hook` | `ps4_entry.cpp` keeps `run_console_commands_check_cli` + `console_commands_check` (p29 gate 9) |
+| `p29_simulate_fatal_hook` | `ps4_entry.cpp` keeps `simulate_fatal`, `fatalError`, `kSimulatedFatalMessage` (p29 gate 8) |
+| `p29_memory_telemetry_hooks` | `ps4_entry.cpp` keeps `measure_file_bytes`, `executablePath`, `set_memory_usage`, `log_memory_snapshot` |
+| `p28_telemetry_replay_modules` | `runtime_state_telemetry.{h,cpp}` and `replay_runtime_input.{hpp,cpp}` exist and are compiled |
+| `p28_platform_tests_registered` | `test_runtime_state_telemetry.cpp`, `test_replay_runtime_input.cpp`, `test_runtime_engine.cpp`, `test_runtime_real_flow.cpp` exist and are registered |
+
+## Candidate results (2026-12-30)
+
+- `agent-15/help-p91` @ `f964d46c` (p95 base + additive p28 RuntimeEngine,
+  tests, telemetry/replay, merged fail-fast ports preserving device markers):
+  `wiring 9/12`, `p95 8/8`, agent-16 strict source `7/10`; only remaining
+  failures are the owner slice (`entry_wires_runtime_engine`,
+  `telemetry_bound_and_finished_in_entry`, `runtime_entry_v2_doc` /
+  `entry_real_engine_hook`, `telemetry_bound_in_entry`).
+- `agent-15/help-p91` @ `dc04093e` (ports/telemetry only, no engine):
+  `wiring 3/12`, `p95 7/8` (engine tests missing).
+- p95 base `44401792`: `p95 6/8` (p28 modules/tests absent), `wiring 1/12`.
 
 ## Host telemetry capture probe
 
