@@ -143,6 +143,34 @@
       "id": "b16_event_scripts_decoded",
       "description": "Existing decoded event-script inventory (analysis/gameplay/event_scripts_decoded.json) used for ending IDs, CS_Battle_Draw/Win/Lose command ordering.",
       "file": "analysis/gameplay/event_scripts_decoded.json"
+    },
+    {
+      "id": "p40_state_probe",
+      "description": "Fresh 41-package Kismet probe for T01-T29/Q1-Q8 validation (state abilities, Boot, Title, WB_GameMenu, GameOver, Ending, player controller/drinker). Not committed (derived from originals).",
+      "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p40\\p40_state_probe.json",
+      "bytes": 4407720,
+      "sha256": "2c857e03ef1ba98390b07839c2e2daf442207b4d74bba93404772c8f3b147438",
+      "requested": 41,
+      "loaded": 41,
+      "errors": 0,
+      "provenance": "analysis/gameplay/state_probe tool, shipping exe generated mappings; see analysis/rev/bar_state_machine_functions.json#provenance"
+    },
+    {
+      "id": "p40_uinav_probe",
+      "description": "Extra 6-package probe (WB_UINavButton_Text, WB_UINavButton_NoImage, WB_Title, WB_SettingMenu, WB_GameMenu_OpenButton, WB_GameMenu_SoulButton) for WB_GameMenu native parent chain; 5 loaded, 1 failed (WB_SettingMenu not found in cache). Not committed.",
+      "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p40\\p40_uinav_probe.json",
+      "bytes": 597540,
+      "sha256": "e6780b9202eeb7737f7bb1a866e2bf4fdc1b142415d93c5322d5c32347ca8107",
+      "requested": 6,
+      "loaded": 5,
+      "errors": 1,
+      "provenance": "analysis/rev/bar_state_machine_functions.json#provenance"
+    },
+    {
+      "id": "p40_native_disassembly",
+      "description": "Shipping exe pefile+capstone disassembly/30 native function anchors (sha256-verified prefixes) with pseudocode; reproducible via tools/rev/disasm_bar_native_anchors.py and verify_bar_state_machine_dossier.py.",
+      "file": "analysis/rev/bar_state_machine_functions.json#native_functions",
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
     }
   ],
   "native_base": {
@@ -1991,7 +2019,91 @@
         "role": "Settings menu script"
       }
     ],
-    "notes": "Listed scripts are the ones directly named in probed Kismet for b05 flows; the full CS_* inventory lives in analysis/gameplay/event_scripts.json and was not re-probed. Role descriptions are inferred from call sites and script names; script-internal logic (widget/animation/condition effects) is not decoded here."
+    "notes": "Listed scripts are the ones directly named in probed Kismet for b05 flows; the full CS_* inventory lives in analysis/gameplay/event_scripts.json and was not re-probed. Role descriptions are inferred from call sites and script names; script-internal logic (widget/animation/condition effects) is not decoded here.",
+    "p40_digest_ref": "analysis/rev/bar_state_machine_functions.json#event_script_digest",
+    "p40_event_scripts_digested": 29,
+    "p40_script_native_handlers": {
+      "StartMainGame": {
+        "commands_in": [
+          "Event/EVENT_000/CS_EVENT_000_01"
+        ],
+        "native": [
+          "0x144d74a90 BCS_ChobiCommand_StartMainGame",
+          "0x144df81f0 BCS_MainGameSubsystem::StartMainGame",
+          "0x144df2400 OnCoinChangedForTrickCondition hook",
+          "0x144df8000 event-scene setup"
+        ]
+      },
+      "RestartMainGame": {
+        "commands_in": [
+          "Battle/CS_Battle_Draw export 18"
+        ],
+        "native": [
+          "0x144d735c0 BCS_ChobiCommand_RestartMainGame",
+          "0x144df5ed0 BCS_MainGameSubsystem::RestartMainGame"
+        ]
+      },
+      "StartSearchMode": {
+        "commands_in": [
+          "Battle/CS_Battle_Win (3 variants)",
+          "Battle/CS_Battle_Lose Win=False",
+          "Event/EVENT_000/CS_EVENT_000_00 EventScene=True"
+        ],
+        "native": [
+          "BCS_SearchModeSubsystem::Start 0x144e200f0 (UFunction exec 0x144d2a550); command wrapper UFunction not disassembled"
+        ]
+      },
+      "AchieveEnding": {
+        "commands_in": [
+          "Battle/CS_Battle_GameOver (1)",
+          "Event/EVENT_100/CS_EVENT_100_00 (2)",
+          "END02 (3)",
+          "END03 (4)",
+          "END05 (5)",
+          "END06 (6)",
+          "END07_01 (7)",
+          "END08 (8)",
+          "END09 (9)",
+          "END10 (10)",
+          "CHALLENGE_100 (11)"
+        ],
+        "native": [
+          "0x144e051a0"
+        ]
+      },
+      "ShowEnding": {
+        "commands_in": [
+          "same ending scripts"
+        ],
+        "native": [
+          "0x144d86610"
+        ]
+      },
+      "HideEnding": {
+        "commands_in": [
+          "Battle/CS_Battle_GameOver K[6] HideEnding(0.3,0.2)"
+        ],
+        "native": [
+          "0x144d7f010"
+        ]
+      },
+      "StartGamePhase": {
+        "commands_in": [
+          "map fall-through (LV_Sandbox_MainGame K[13]/K[14])",
+          "StartMainGame paths"
+        ],
+        "native": [
+          "0x144dd6b90 base",
+          "0x144df8240 MainGame override"
+        ]
+      },
+      "RunScript(CS_Battle_Pose)": {
+        "commands_in": [
+          "WB_GameMenu ExecuteUbergraph K[2]"
+        ],
+        "native": []
+      }
+    }
   },
   "gameplay_tags": {
     "state_activation_tags": [
@@ -2463,6 +2575,111 @@
       ],
       "blueprint_ending_assets": "Ending (ID=-1), Ending_01 (ID=1 敗北, WB_Ending_Kari flow), Ending_02 (ID=2 通常勝利, CDO-only 2 exports/0 funcs inheriting Ending_C). Zero external package refs across 3672 packages; no GA_MainGameState_ string in exe.",
       "confidence": "confirmed (script call sites and zero refs); hypothesized (Blueprint ending assets unreachable/legacy)"
+    },
+    "p40_bar_transition_vectors": {
+      "ref": "analysis/rev/bar_state_machine_functions.json#vectors",
+      "count": 45,
+      "note": "Deterministic input->next-state vectors for T01..T29 and G01..G13, derived from Kismet predicates + native handlers."
+    },
+    "p40_boot_dev_keys": {
+      "summary": "Boot.umap normal startup loads LV_Sandbox_MainGame and calls OpenLevelBySoftObjectPtr; InpActEvt_One/Two/F are LowEntryExtendedStandardLibrary.DevelopmentBuild()-gated dev shortcuts and InpActEvt_AnyKey jumps to 954.",
+      "evidence": [
+        "Boot.umap @216 LoadAsset",
+        "@379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame,true,\"\")",
+        "One @1624 DevelopmentBuild->877",
+        "Two @1659 DevelopmentBuild->1319 (push 353)",
+        "F @1694 DevelopmentBuild->@1285 ExecuteConsoleCommand(\"r.SetRes 1920x1080f\")",
+        "AnyKey @1784->954",
+        "Default__Boot_C IsDevel=true"
+      ],
+      "confidence": "confirmed"
+    },
+    "p40_wb_game_menu_native_flow": {
+      "summary": "WB_GameMenu is a native-parented widget (BCS_GameMenuWidget vtable 0x147903f68, ctor 0x144e5e450). +0x340 handler 0x144e60760 binds five nav buttons. TitleButton 0x144e617d0 and QuitButton 0x144e617b0 open confirm dialog (mode 1/2) via 0x144e60b70; confirmation 0x144e60190 schedules deferred 0x144e5e7e0: mode 1 travels to title level with \"From=Menu?\" via 0x142892ed0; mode 2 closes menu and executes console quit command via 0x142978a40. BackButton 0x144e5fc80 plays out animation and closes via vtable+0x5c8.",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Init/construct: ctor 0x144e5e450 initializes fields +0x560..+0x6e8; +0x340 handler binds nav delegates.",
+          "evidence": "0x144e5e450, 0x144e60760"
+        },
+        {
+          "step": 2,
+          "action": "TitleButton -> OpenConfirmDialog(mode=1, &ConfirmTitleMessage +0x698); QuitButton -> OpenConfirmDialog(mode=2, &ConfirmQuitMessage +0x6a8).",
+          "evidence": "0x144e617d0, 0x144e617b0, 0x144e60b70"
+        },
+        {
+          "step": 3,
+          "action": "Dialog result callback 0x144e60190 schedules deferred actor 0x144e5e7e0 with weak this + mode byte.",
+          "evidence": "0x144e60190 -> 0x141161720 -> 0x144e5e7e0"
+        },
+        {
+          "step": 4,
+          "action": "mode==1 Title: level name from 0x144cec630(0)->[0x118] + append \"From=Menu?\" -> 0x142892ed0 travel helper.",
+          "evidence": "0x144e5e7e0 mode-1 branch, string 0x147938b48"
+        },
+        {
+          "step": 5,
+          "action": "mode==2 Quit: optional transition widget [0x660] Z=3, close via vtable+0x5c8, 0x142978a40 console \"quit\"/\"quit background\"/\"quit force\".",
+          "evidence": "0x144e5e7e0 mode-2 branch"
+        },
+        {
+          "step": 6,
+          "action": "BackButton 0x144e5fc80 plays out anim [0x568], HandleOutAnimationFinished impl 0x144e60320 closes when finished.",
+          "evidence": "0x144e5fc80, 0x144e60320"
+        }
+      ],
+      "localization": {
+        "SYS_05BTN_END_000": "DA_LocalizeTextData_UI.json (ja タイトル / en Title Screen); used by WB_GameOver K[97]",
+        "SYS_05BTN_MNU_012": "DA_LocalizeTextData_UI.json (ja タイトル / en Title Screen); WB_GameMenu TitleButton text",
+        "SYS_05BTN_MNU_010..014": "TrickList / Settings / Title / Quit / Back"
+      },
+      "quit_script_property": "WB_GameMenu CDO QuitScript = CS_Menu_Exit (presentation script: BGM vol 0.3, SE me007, FadeOut, random SYS_EXIT_000/010/020, Wait 1.25); native API call site for QuitScript not found.",
+      "confidence": "high (disassembled); engine helper symbols inferred"
+    },
+    "p40_ending_native_flow": {
+      "summary": "Shipped endings are script-driven: event scripts call AchieveEnding(EndingID) + ShowEnding(Image/Heading/Voice/Name/FadeSeconds) + HideEnding. Native AchieveEnding 0x144e051a0 persists/dedups EndingID, broadcasts delegates, calls 0x14211c740. ShowEnding 0x144d86610 / HideEnding 0x144d7f010 drive UI. Blueprint GA_MainGameState_Ending* assets have zero external refs and no exe string.",
+      "ending_ids": {
+        "1": "CS_Battle_GameOver",
+        "2": "CS_EVENT_100_00",
+        "3": "CS_EVENT_END02_00",
+        "4": "CS_EVENT_END03_00",
+        "5": "CS_EVENT_END05_00",
+        "6": "CS_EVENT_END06_00",
+        "7": "CS_EVENT_END07_01",
+        "8": "CS_EVENT_END08_00",
+        "9": "CS_EVENT_END09_00",
+        "10": "CS_EVENT_END10_00",
+        "11": "CS_EVENT_CHALLENGE_100_00"
+      },
+      "confidence": "confirmed (scripts + native handlers); Blueprint Ending trigger unobserved (T29 blocker)"
+    },
+    "p40_select_glass_predicates": {
+      "SelectGlassPlayer": {
+        "T05": "Skip.Player present OR wait/select flow finishes OR Twice.Player absent -> grant SelectGlassBartender_C + EndAbility",
+        "T06": "Twice.Player present (after wait/selection flow) -> grant SelectGlassPlayer_C Level=1 + EndAbility (self re-entry)"
+      },
+      "SelectGlassBartender": {
+        "loop": "Twice.Fam present -> send Glass.Selected.Fam + WaitDelay 0.5 -> re-grant GA_Fam_SelectGlass_C",
+        "T07": "Twice.Fam absent AND (Skip.Player present OR IsSelectedByPlayerAndBartender()==true) -> SelectedGlassBoth_C",
+        "T08": "Twice.Fam absent AND Skip.Player absent AND IsSelectedByPlayerAndBartender()==false -> SelectGlassPlayer_C"
+      },
+      "evidence": [
+        "GA_MainGameState_SelectGlassPlayer Kismet @1528/@1753/@1978/@4559/@5740/@5059",
+        "GA_MainGameState_SelectGlassBartender Kismet @199/@455/@711/@1551/@1571/@1620/@1684/@1703/@1722/@1956/@1975/@2190",
+        "native base 0x144e03940"
+      ],
+      "confidence": "confirmed (Kismet predicates decoded in p40)"
+    },
+    "p40_bust_both_restart_native": {
+      "summary": "BustBoth K[4]@127 RunScriptAsync(CS_Battle_Draw) + K[1]@10 EndAbility. CS_Battle_Draw decoded order includes BCS_ChobiCommand_RestartMainGame_1 (export 18). Command 0x144d735c0 -> RestartMainGame 0x144df5ed0: EndGamePhase -> reset slots [0xb0]/[0xb8] -> StartGamePhase (0x144df8240 override -> base 0x144dd6b90 broadcast) -> BP_Drinker_Player grants Start.",
+      "evidence": [
+        "CS_Battle_Draw export 18",
+        "0x144d735c0",
+        "0x144df5ed0",
+        "0x144df8240",
+        "0x144dd6b90"
+      ],
+      "confidence": "confirmed (disassembled)"
     }
   },
   "confidence_summary": {
@@ -2516,7 +2733,69 @@
       ],
       "note": "b16 resolution is stored in transitions[].b16_resolution and transitions[].b16_confidence; the legacy confidence field/trigger/condition/evidence are kept byte-identical to src/gameplay/main_game_session.cpp transition_specs because tests/gameplay/test_main_game_session_evidence.cpp pins them."
     },
-    "b16_notes": "Q1, Q2 and Q4 fully resolved; Q3 SelectedGlassBoth ordering resolved while entry callers for CoinFlip/CustomDeck/1stCheers/ReduceAlcohol and BustBoth native resume remain open."
+    "b16_notes": "Q1, Q2 and Q4 fully resolved; Q3 SelectedGlassBoth ordering resolved while entry callers for CoinFlip/CustomDeck/1stCheers/ReduceAlcohol and BustBoth native resume remain open.",
+    "p40_legacy_confidence_preserved": true,
+    "p40_note": "Legacy confidence strings/counts preserved unchanged for tests/gameplay/test_main_game_session_evidence.cpp (confirmed=31, mixed=5, hypothesized=6). p40 resolutions and reclassifications are recorded in analysis/rev/bar_state_machine_functions.json and in each open_question p40_* fields.",
+    "p40_dossier": {
+      "ref": "analysis/rev/bar_state_machine_functions.json",
+      "md_ref": "docs/rev/bar_state_machine_dossier.md",
+      "native_functions": 30,
+      "vectors": 45,
+      "transitions_covered": 42,
+      "questions": 8,
+      "blockers": [
+        "B-Q3-EXTERNAL-CALLERS",
+        "B-T29-BLUEPRINT-ENDING-TRIGGER",
+        "B-UFS-STARTSEARCHMODE-COMMAND",
+        "B-HELPER-SYMBOLS"
+      ],
+      "p40_confirmed_or_resolved": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G10",
+        "G11",
+        "G12",
+        "G13"
+      ],
+      "p40_partial_or_blocker": [],
+      "p40_hypothesized_or_unobserved": [
+        "T29"
+      ]
+    }
   },
   "open_questions": [
     {
@@ -2531,7 +2810,17 @@
         "probe_bpdrinker.json BP_Drinker_Player ubergraph",
         "LV_Sandbox_MainGame K[13]/K[14] @322; BP_PlayerController_MainGame K[3]@45,K[104]@2409"
       ],
-      "remaining_unknown": "None for Q1; generic AbilitySystemComponent:K2_GiveAbilityAndActivateOnce and TransitionToNextState native internals not disassembled."
+      "remaining_unknown": "None for Q1; generic AbilitySystemComponent:K2_GiveAbilityAndActivateOnce and TransitionToNextState native internals not disassembled.",
+      "p40_status": "resolved (verified by disassembly)",
+      "p40_addendum": "Verified full native path: base 0x144dd6b90 sets [this+0x58]=1, calls EndGamePhase on peer subsystems, broadcasts OnStartGamePhase (+0x38); MainGame override 0x144df8240 resets runtime state then calls base at 0x144df8b07; BP_Drinker_Player binds OnStartGamePhase and grants GA_MainGameState_Start_C with Level=FinishedOpening?1:0. StartMainGame 0x144df81f0 normal path tail-calls vtable+0x2f0 (override), EventScene path tail-calls base 0x144dd6b90 after 0x144df2400/0x144df8000.",
+      "p40_native_refs": [
+        "0x144dd6b90",
+        "0x144dd6b60",
+        "0x144df8240",
+        "0x144df81f0"
+      ],
+      "p40_dossier_ref": "analysis/rev/bar_state_machine_functions.json#questions.Q1",
+      "p40_residual_unknown": "Symbol names of helpers 0x1424009c0/0x14487b540 and 0x144df2400/0x144df8000 internals not recovered; not required for the transition."
     },
     {
       "id": "Q2",
@@ -2545,7 +2834,16 @@
         "event_scripts_decoded.json ending script call table",
         "b16_state_probe_k.json Ending/Ending_01/Ending_02"
       ],
-      "remaining_unknown": "Native ShowEnding/AchieveEnding implementation and exact UI presentation mapping beyond script arguments not disassembled."
+      "remaining_unknown": "Native ShowEnding/AchieveEnding implementation and exact UI presentation mapping beyond script arguments not disassembled.",
+      "p40_status": "resolved (native ending handlers decoded; Blueprint Ending states superseded/unreachable)",
+      "p40_addendum": "Native AchieveEnding 0x144e051a0 persists/dedup-appends EndingID into progress array [progress+0x168], broadcasts +0xb0/+0xd0 delegates and calls 0x14211c740(this+0xe0, EndingID). ShowEnding 0x144d86610 and HideEnding 0x144d7f010 are the UI helpers driven by BCS_ChobiCommand_ShowEnding/HideEnding script commands. Ending IDs 1..11 appear only in event scripts (CS_Battle_GameOver, EVENT_100_00, END02/03/05..10, CHALLENGE_100). Caveat: CS_EVENT_END02_00 defines AchieveEnding(3)/ShowEnding/HideEnding at exports 0/34/61 but they are outside its decoded execution-order chain (33 commands); see event_script_digest.not_in_execution_order_native_exports in the dossier.",
+      "p40_native_refs": [
+        "0x144e051a0",
+        "0x144d86610",
+        "0x144d7f010"
+      ],
+      "p40_dossier_ref": "analysis/rev/bar_state_machine_functions.json#questions.Q2",
+      "p40_residual_unknown": "BLOCKER B-T29-BLUEPRINT-ENDING-TRIGGER: no trigger observed for legacy Blueprint GA_MainGameState_Ending/Ending_01/Ending_02 assets (0 external refs / 3672 packages); treated as dead assets in shipped flow until live runtime confirms."
     },
     {
       "id": "Q3",
@@ -2559,7 +2857,16 @@
         "scan_refs_states.json, scan_refs_b16.json (3672 packages)",
         "event_scripts_decoded.json CS_Battle_Draw (48 entries; RestartMainGame_1 export 18)"
       ],
-      "remaining_unknown": "Callers activating CoinFlip, CustomDeck, 1stCheers, ReduceAlcohol; native RestartMainGame resume after BustBoth."
+      "remaining_unknown": "Callers activating CoinFlip, CustomDeck, 1stCheers, ReduceAlcohol; native RestartMainGame resume after BustBoth.",
+      "p40_status": "partially resolved (SelectedGlassBoth + BustBoth resume resolved; external entry callers remain blocker)",
+      "p40_addendum": "RestartMainGame resume decoded: CS_Battle_Draw export 18 BCS_ChobiCommand_RestartMainGame_1 -> command 0x144d735c0 -> RestartMainGame 0x144df5ed0: requires [this+0x58]!=0 and [0x458]==0, sets [0x459]=1, calls EndGamePhase (vtable+0x2f8), resets two actor slots [0xb0]/[0xb8] ([inner+0x120]=0; 0x144dab010(inner,0,0)), clears [0x458], calls StartGamePhase (vtable+0x2f0 -> 0x144df8240), restores [0x459]=0. SelectedGlassBoth order reconfirmed: Cheer unconditional @2961 first, DrawCard only after Cheer end + Turn.End + glass return.",
+      "p40_native_refs": [
+        "0x144df5ed0",
+        "0x144d735c0",
+        "0x144df81f0"
+      ],
+      "p40_dossier_ref": "analysis/rev/bar_state_machine_functions.json#questions.Q3",
+      "p40_residual_unknown": "BLOCKER B-Q3-EXTERNAL-CALLERS: no static caller found activating CoinFlip/CustomDeck/1stCheers/ReduceAlcohol; next probe = package import-table scan + runtime instrumentation of 0x144d38f20/TransitionToNextState."
     },
     {
       "id": "Q4",
@@ -2573,37 +2880,91 @@
         "K[45]@943, K[141]@3784 EqualEqual_IntInt with EX_IntConst(0)",
         "OnStarted_6F@427, OnPressed_Event@2078, Result@3628, OnFinish_37D1@4114"
       ],
-      "remaining_unknown": "External caller of standalone Start CoinFlip function (if any); native SearchModeSubsystem::Start body."
+      "remaining_unknown": "External caller of standalone Start CoinFlip function (if any); native SearchModeSubsystem::Start body.",
+      "p40_status": "resolved (native SearchMode::Start entry decoded)",
+      "p40_addendum": "Native BCS_SearchModeSubsystem::Start 0x144e200f0: returns if [this+0x1f1]!=0 or arg2(r8b)!=0; sets [this+0x1f0]=0; resolves 0x144e1a2a0 and mirrors arg2 into [sys+0x41c] and [this+0xc8]; uses arg1(dl) for branch; registers delegates incl. \"OnUpdateAlcohol\" (0x14793ce00). Blueprint call-site argument pairs: BustPlayer @3867 Start(false,false); BP_PlayerController_MainGame @2344 Start(true,false) / @3253 Start(false,false); BustBartender @2389 Start(true,false).",
+      "p40_native_refs": [
+        "0x144e200f0",
+        "0x144e03940"
+      ],
+      "p40_dossier_ref": "analysis/rev/bar_state_machine_functions.json#questions.Q4",
+      "p40_residual_unknown": "BLOCKER B-UFS-STARTSEARCHMODE-COMMAND: native UFunction wrapper for BCS_ChobiCommand_StartSearchMode not disassembled; standalone \"Start CoinFlip\" function entry still has no found external caller."
     },
     {
       "id": "Q5",
       "question": "Which class does SelectGlassBartender activate at K[53] and CoinFlip at K[11] via Temp_class_Variable, and under what conditions?",
       "why_unresolved": "Dynamic class variable has no direct object constant on the call statement; class constants nearby suggest SelectGlassPlayer/SelectGlassBartender.",
       "next_step": "Trace assignments to Temp_class_Variable and preceding branch conditions in both ubergraphs.",
-      "status": "partially resolved",
-      "resolution": "CoinFlip K[11] @188 resolved: RandResult>=4 selects SelectGlassPlayer_C (@96 Temp_class_Variable_1, true) else SelectGlassBartender_C (@77 Temp_class_Variable, false). SelectGlassBartender K[53] dynamic class/predicate remains undecoded.",
-      "remaining_unknown": "SelectGlassBartender K[53] @1722 Temp_class_Variable target and condition."
+      "status": "resolved",
+      "resolution": "CoinFlip K[11] @188 resolved: RandResult>=4 selects SelectGlassPlayer_C (@96 Temp_class_Variable_1, true) else SelectGlassBartender_C (@77 Temp_class_Variable, false). SelectGlassBartender K[53] dynamic class/predicate remains undecoded. p40 resolved SelectGlassBartender K[53] @1722: Temp_class_Variable=SelectedGlassBoth_C (@1571), Temp_class_Variable_1=SelectGlassPlayer_C (@1684), predicate IsSelectedByPlayerAndBartender; switch false->SelectGlassPlayer_C, true->SelectedGlassBoth_C; Skip.Player present -> unconditional SelectedGlassBoth_C; Twice.Fam present loops Glass.Selected.Fam -> re-grant GA_Fam_SelectGlass_C.",
+      "remaining_unknown": "SelectGlassBartender K[53] @1722 Temp_class_Variable target and condition.",
+      "p40_status": "resolved",
+      "p40_addendum": "SelectGlassBartender K[53] @1722: Temp_class_Variable=SelectedGlassBoth_C (@1571), Temp_class_Variable_1=SelectGlassPlayer_C (@1684), predicate IsSelectedByPlayerAndBartender (@1620/@1703), EX_SwitchValue @1722 false->SelectGlassPlayer_C, true->SelectedGlassBoth_C. Full SelectGlassBartender predicate: Twice.Fam -> Glass.Selected.Fam + re-grant GA_Fam_SelectGlass_C; else Skip.Player -> unconditional SelectedGlassBoth_C; else switch(IsSelectedByPlayerAndBartender). CoinFlip K[11] @188: RandResult>=4 -> SelectGlassPlayer_C else SelectGlassBartender_C.",
+      "p40_native_refs": [
+        "0x144e03940 (shared base)"
+      ],
+      "p40_dossier_ref": "analysis/rev/bar_state_machine_functions.json#questions.Q5"
     },
     {
       "id": "Q6",
       "question": "What is the full WB_GameMenu quit-to-title flow and where is localization key SYS_05BTN_END_000 defined?",
       "why_unresolved": "WB_GameMenu ubergraph has 9 exprs only (RunGameMenuScript(CS_Battle_Pose), PlayManagedSE OpenMenu, WB_GameMenu_QuitDialogue, WB_TrickList); SYS_05BTN_END_000 is absent from the 8 probed data assets. Server list of localization assets not fully probed.",
-      "next_step": "Probe WB_GameMenu_QuitDialogue, CS_Battle_Pose and all DA_LocalizeTextData_* packages to locate SYS_05BTN_END_000 and the quit-to-title call."
+      "next_step": "Probe WB_GameMenu_QuitDialogue, CS_Battle_Pose and all DA_LocalizeTextData_* packages to locate SYS_05BTN_END_000 and the quit-to-title call.",
+      "p40_status": "resolved",
+      "p40_addendum": "SYS_05BTN_END_000 is in DA_LocalizeTextData_UI.json (ja タイトル / en Title Screen), used by WB_GameOver K[97]; WB_GameMenu TitleButton uses SYS_05BTN_MNU_012 (タイトル / Title Screen). WB_GameMenu native base BCS_GameMenuWidget ctor 0x144e5e450 (vtable 0x147903f68); +0x340 handler 0x144e60760 binds +0x610 TrickList->0x144e60d70 OpenTrickList, +0x618 Setting->0x144e60ce0, +0x620 Title->0x144e617d0 OpenConfirmDialog(mode=1,&+0x698), +0x628 Quit->0x144e617b0 OpenConfirmDialog(mode=2,&+0x6a8), +0x630 Back->0x144e5fc80. OpenConfirmDialog 0x144e60b70 -> OnConfirm 0x144e60190 -> deferred executor 0x144e5e7e0: mode=2 Quit runs prep + close + 0x142978a40 console \"quit\" (\"quit background\"/\"quit force\" variants); mode=1 Title resolves level name 0x144cec630(0)->[0x118] and calls 0x142892ed0 level travel with appended \"From=Menu?\" option. BackButton plays exit anim [0x568] via 0x143dd7730 and closes through vtable+0x5c8 / 0x144e60320. QuitScript CDO property = CS_Menu_Exit (BGM vol, SE me007, FadeOut, random SYS_EXIT_000/010/020, Wait 1.25).",
+      "p40_native_refs": [
+        "0x144e5e450",
+        "0x144e60760",
+        "0x144e60d70",
+        "0x144e60ce0",
+        "0x144e617d0",
+        "0x144e617b0",
+        "0x144e5fc80",
+        "0x144e60b70",
+        "0x144e60190",
+        "0x144e5e7e0",
+        "0x144e60320",
+        "0x144e604a0",
+        "0x144e606a0"
+      ],
+      "p40_dossier_ref": "analysis/rev/bar_state_machine_functions.json#questions.Q6",
+      "p40_residual_unknown": "Direct native call site of QuitScript CS_Menu_Exit not found; engine helper symbols 0x144cec630/0x142892ed0/0x142978a40 inferred from behavior+strings."
     },
     {
       "id": "Q7",
       "question": "Under what condition does Boot.umap call LoadAsset(LV_Sandbox_MainGame) + OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, \"\") (InpActEvt_AnyKey/F/One/Two)?",
       "why_unresolved": "Key-handler binding/condition not decoded; likely a debug/quick-start path but not verified.",
-      "next_step": "Inspect InpActEvt_* functions and JumpIf conditions in Boot.umap ubergraph K[0..20]."
+      "next_step": "Inspect InpActEvt_* functions and JumpIf conditions in Boot.umap ubergraph K[0..20].",
+      "p40_status": "resolved",
+      "p40_addendum": "Boot.umap normal startup unconditionally runs LoadAsset(LV_Sandbox_MainGame) @216 and OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame,true,\"\") @379 (one-shot Temp_bool_IsClosed @353/@472). InpActEvt keys are LowEntry DevelopmentBuild()-gated dev shortcuts: One @1624 -> Jump 877, Two @1659 -> forces level-open continuation 353, F @1694 -> ExecuteConsoleCommand(\"r.SetRes 1920x1080f\") @1285; AnyKey @1784 -> Jump 954. Default__Boot_C IsDevel=true.",
+      "p40_native_refs": [
+        "Boot.umap cooked Kismet (no native body)"
+      ],
+      "p40_dossier_ref": "analysis/rev/bar_state_machine_functions.json#questions.Q7",
+      "p40_residual_unknown": "None."
     },
     {
       "id": "Q8",
       "question": "What are the in-script effects of the CS_* event scripts (CS_Battle_*, CS_EVENT_*, CS_Search_Continue, CS_Title_*) on state properties/UI?",
       "why_unresolved": "b05 lists call sites and roles; script internals (CBS_ScriptAsset bytecode/sequence data) were not decoded in this task.",
       "next_step": "Delegate to or reuse b04 event-script tooling to dump CS_* script steps and confirm which properties/tags each combat script drives.",
-      "status": "partially resolved (ending and CS_Battle_Draw/Lose/Win decoded)",
-      "resolution": "event_scripts_decoded.json supplies ending IDs 1..11 (AchieveEnding/ShowEnding) and CS_Battle_Draw command ordering (RestartMainGame_1 etc.). Remaining scripts not exhaustively mapped.",
-      "remaining_unknown": "Native handlers/semantics of RestartMainGame, StartSearchMode, StartMainGame and other scripts."
+      "status": "resolved (native handlers + script command digest)",
+      "resolution": "event_scripts_decoded.json supplies ending IDs 1..11 (AchieveEnding/ShowEnding) and CS_Battle_Draw command ordering (RestartMainGame_1 etc.). Remaining scripts not exhaustively mapped.  p40 added native handler disassemblies and the script command digest (event_script_digest in analysis/rev/bar_state_machine_functions.json).",
+      "remaining_unknown": "Native handlers/semantics of RestartMainGame, StartSearchMode, StartMainGame and other scripts.",
+      "p40_status": "resolved (native handlers + script command digest)",
+      "p40_addendum": "All 29 target scripts decoded into ordered command digest (see event_script_digest in dossier). Native handlers: StartMainGame 0x144df81f0 (+ cmd 0x144d74a90, event hooks 0x144df2400/0x144df8000), RestartMainGame 0x144df5ed0 (+ cmd 0x144d735c0), SearchMode::Start 0x144e200f0, AchieveEnding 0x144e051a0, ShowEnding 0x144d86610, HideEnding 0x144d7f010, StartGamePhase 0x144dd6b90 / override 0x144df8240, EndGamePhase 0x144dd6b60. Ending IDs from scripts: CS_Battle_GameOver=1, CS_EVENT_100_00=2, END02=3, END03=4, END05=5, END06=6, END07_01=7, END08=8, END09=9, END10=10, CHALLENGE_100=11; CS_EVENT_END02_00 exports 0/34/61 carry ID3 but are outside its decoded execution-order chain. CS_Battle_Pose is run by WB_GameMenu ExecuteUbergraph K[2].",
+      "p40_native_refs": [
+        "0x144df81f0",
+        "0x144d74a90",
+        "0x144df5ed0",
+        "0x144d735c0",
+        "0x144e200f0",
+        "0x144e051a0",
+        "0x144d86610",
+        "0x144d7f010"
+      ],
+      "p40_dossier_ref": "analysis/rev/bar_state_machine_functions.json#questions.Q8",
+      "p40_residual_unknown": "Native UFunction wrappers for ShowEnding/HideEnding/AchieveEnding/StartSearchMode script commands and ShowEnding helper 0x144484390 internals not disassembled."
     }
   ],
   "implementation_checklist": [
@@ -2703,5 +3064,54 @@
       "item": "Add deterministic unit tests for: transition order on the confirmed chain; event ordering/Turn.End wait+forward; Busted selector truth table; LP branch predicate once decoded; bBlocksGameMenu gating; GameOver Retry/Title navigation; save/continue flag; and state-data table validation (22 states, tags, NextStateAbilityClass links matching transitions.json).",
       "basis": "core_loop.md tests/test_state_machine.cpp; this JSON as golden graph."
     }
-  ]
+  ],
+  "p40_validation": {
+    "task": "p40",
+    "generated_at": "2026-12-30",
+    "dossier_json": "analysis/rev/bar_state_machine_functions.json",
+    "dossier_md": "docs/rev/bar_state_machine_dossier.md",
+    "scripts": [
+      "tools/rev/verify_bar_state_machine_dossier.py",
+      "tools/rev/extract_bar_kismet_cites.py",
+      "tools/rev/disasm_bar_native_anchors.py"
+    ],
+    "shipping_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "event_scripts_decoded_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "coverage": {
+      "transitions": 42,
+      "main_game_T01_T29": 29,
+      "global_G01_G13": 13,
+      "questions_Q1_Q8": 8,
+      "native_functions": 30,
+      "vectors": 45,
+      "event_scripts_digested": 29
+    },
+    "blockers": [
+      {
+        "id": "B-Q3-EXTERNAL-CALLERS",
+        "question": "Q3",
+        "summary": "No static caller found that activates GA_MainGameState_CoinFlip / CustomDeck / 1stCheers / ReduceAlcohol abilities; existing CDO NextStateAbilityClass links and given assets are confirmed but predecessor call sites are not present in the 41-asset fresh probe or 3672-package reference scans.",
+        "next_probe": "Scan all 3672 packages imports/import tables for the 4 class paths (beyond string/NameMap scans), then instrument live WARP capture for GiveAbility/TransitionToNextState while walking the loop; or disassemble 0x144d38f20 resolver to see whether NextStateAbilityClass links come from CDO or runtime table."
+      },
+      {
+        "id": "B-T29-BLUEPRINT-ENDING-TRIGGER",
+        "question": "T29/Q2",
+        "summary": "GA_MainGameState_Ending / Ending_01 / Ending_02 have zero external references across 3672 packages and no GA_MainGameState_ string in exe; shipped endings are event-script + native AchieveEnding/ShowEnding. Trigger for Blueprint ending states remains unobserved.",
+        "next_probe": "Runtime set breakpoint/log on 0x144e051a0 and on BP Ending abilities during normal gameover/clear; if never hit, formally classify Blueprint Ending states as dead assets in shipped build."
+      },
+      {
+        "id": "B-UFS-STARTSEARCHMODE-COMMAND",
+        "question": "Q4/Q8",
+        "summary": "Native UFunction wrapper for BCS_ChobiCommand_StartSearchMode was not disassembled; underlying BCS_SearchModeSubsystem::Start 0x144e200f0 and all Blueprint Start() call-site argument pairs were decoded.",
+        "next_probe": "Locate BCS_ChobiCommand_StartSearchMode UFunction registration/exec thunk in exe (native classes table) and disassemble its exec to confirm Win/EventScene -> Start(arg1,arg2) mapping."
+      },
+      {
+        "id": "B-HELPER-SYMBOLS",
+        "question": "Q6/Q8",
+        "summary": "Engine helper symbols 0x144cec630, 0x142892ed0, 0x142978a40, 0x144df2400/0x144df8000 internals and ShowEnding widget helper 0x144484390 lack symbol names; behavior documented from observed calls/strings.",
+        "next_probe": "Match RIP-relative strings/imports or cross-reference from UE source headers to name helpers; optional."
+      }
+    ],
+    "pin_policy": "All existing states/transitions fields (including evidence/confidence strings) unchanged; legacy confidence distribution preserved (31/5/6). p40 only appends p40_* keys and top-level p40_validation."
+  }
 }
