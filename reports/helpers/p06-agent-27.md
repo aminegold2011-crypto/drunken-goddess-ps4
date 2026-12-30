@@ -13,15 +13,16 @@ Delivered four new files on branch `agent-27/help-p06` (base `origin/main`
 
 - `tools/rev/p06_agent27_probe.py` — raw-PE static verifier plus Unicorn
   x86-64 execution harness for the shipping function bodies.
-- `analysis/rev/p06_agent27_u01_u09.json` — derived evidence bundle
-  (264,660 bytes, SHA-256 `85750afda0fc297958154847a851fa89874ed8db64c77c5bd80f3a7caa4caf6d`).
-- `tests/rev/test_p06_agent27_u01_u09.py` — 17 JSON-only and model tests,
+- `analysis/rev/p06_agent27_u01_u09.json` - derived evidence bundle
+  (268,423 bytes, SHA-256 `9c1a01e586fa09f58621de461dd37874f569574b6e80178344178f936d7becc0`).
+- `tests/rev/test_p06_agent27_u01_u09.py` - 19 JSON-only and model tests,
   plus an optional live probe static check.
-- `docs/rev/p06_agent27_u01_u09_notes.md` — function map, pseudocode-level
+- `docs/rev/p06_agent27_u01_u09_notes.md` - function map, pseudocode-level
   rules, vector matrix, corrections, and explicit limits.
 
-Result: **60/60 static checks, 85/85 Unicorn vectors, 555/555 assertions,
-32 logged stub boundaries, 17/17 unittest tests OK.** No external blocker.
+Result: **99/99 static checks (including 39 raw instruction-byte anchors),
+85/85 Unicorn vectors, 555/555 assertions, 32 logged stub boundaries, 19/19
+unittest tests OK.** No external blocker.
 All dynamic evidence is host-side emulation of the shipping Windows bytes;
 PS4/console runtime execution was not in scope and is not claimed.
 
@@ -149,8 +150,9 @@ These are the points our exe decode and vectors require to be stated exactly:
 
 ### Reflection offsets confirmed
 
-Class registration records parsed from the exe: `BCS_SearchModeSubsystem`
-(`0x1478faf90` / `0x144d061c0`, 15/20 parsed) gives `MainGamePlayer 0x68`,
+Class registration records parsed from the exe (counts are offset-bearing
+property records / raw descriptor slots scanned): `BCS_SearchModeSubsystem`
+(`0x1478faf90` / `0x144d061c0`, 15/20) gives `MainGamePlayer 0x68`,
 `MaxSearchCount 0x74`, `CurrentCanSearchCount 0x78`,
 `OnSearchCountChanged 0x80`, `OnMaxSearchCountChanged 0x90`,
 `OnSearchExhausted 0xa0`; `BCS_MainGameSubsystem` (`0x1478e77d0` /
@@ -175,15 +177,17 @@ New files only:
 - `tools/rev/p06_agent27_probe.py` — standalone deterministic probe with
   `--check` and `--emit --out <json>` modes; `PEImage` static/byte checks and
   `Emulator` Unicorn execution with logged stub calls.
-- `analysis/rev/p06_agent27_u01_u09.json` — 264,660-byte derived artifact:
-  source identity, tool versions, 60 static checks/facts, function entry
-  bytes/hashes, reflection descriptors, constants, 85 vectors with per-check
+- `analysis/rev/p06_agent27_u01_u09.json` - 268,423-byte derived artifact:
+  source identity, tool versions, 99 static checks/facts, function entry
+  bytes/hashes, 39 key instruction-byte anchors with first-instruction
+  disassembly, reflection descriptors, constants, 85 vectors with per-check
   results and logged call records, and stub-boundary summary.
-- `tests/rev/test_p06_agent27_u01_u09.py` — 17 tests validating schema/source
-  hash, function addresses/hashes, reflection offsets, static checks, vector
-  totals, independent Python models for OnUpdateAlcohol/UpdateAlcoholStatus/
-  CanResumeFromSave, U01 state contracts, and live `--check` when the exe and
-  Python dependencies are available.
+- `tests/rev/test_p06_agent27_u01_u09.py` - 19 tests validating schema/source
+  hash, function addresses/hashes, key instruction-byte anchors, descriptor
+  slot counts and offsets, static checks, vector totals, independent Python
+  models for OnUpdateAlcohol/UpdateAlcoholStatus/CanResumeFromSave, U01 state
+  contracts, and live `--check` when the exe and Python dependencies are
+  available.
 - `docs/rev/p06_agent27_u01_u09_notes.md` — full evidence notes and limits.
 - `reports/helpers/p06-agent-27.md` — this report.
 
@@ -203,8 +207,8 @@ python -m unittest tests.rev.test_p06_agent27_u01_u09 -v
 Observed results:
 
 ```text
-STATIC: 60/60
-STATIC: 60/60
+STATIC: 99/99
+STATIC: 99/99
 VECTORS: 85/85  ASSERTIONS: 555/555  STUB_BOUNDARIES: 32
   U01_canresume: vectors=7 checks=15/15
   U01_chobi_queries: vectors=12 checks=40/40
@@ -215,13 +219,16 @@ VECTORS: 85/85  ASSERTIONS: 555/555  STUB_BOUNDARIES: 32
   U01_start: vectors=12 checks=108/108
   U09_onupdate: vectors=14 checks=69/69
   U09_status: vectors=11 checks=88/88
-OUT: analysis\rev\p06_agent27_u01_u09.json bytes=264660 sha256=85750afda0fc297958154847a851fa89874ed8db64c77c5bd80f3a7caa4caf6d
+OUT: analysis\rev\p06_agent27_u01_u09.json bytes=268423 sha256=9c1a01e586fa09f58621de461dd37874f569574b6e80178344178f936d7becc0
 ```
+
+Two independent `--emit` runs to temp files produced byte-identical JSON with
+the same SHA-256 (`9c1a01e5...7becc0`).
 
 `python -m unittest tests.rev.test_p06_agent27_u01_u09 -v`:
 
 ```text
-Ran 17 tests in 0.287s
+Ran 19 tests in 0.305s
 OK
 ```
 

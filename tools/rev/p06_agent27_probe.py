@@ -340,6 +340,49 @@ PROP_F18 = {0x3: "IntProperty", 0x1E: "EnumProperty", 0xA: "FloatProperty/byte-a
             0x4C: "BoolProperty"}
 
 
+KEY_BYTES = [
+    ("Start f1f1 guard", 0x144E200FA, "80b9f101000000"),
+    ("Start f1f0 clear", 0x144E20111, "c681f001000000"),
+    ("Start param3 test", 0x144E20118, "84db"),
+    ("Start bIsWon store", 0x144E20147, "40887770"),
+    ("Start SEARCH_COUNT lea", 0x144E2017B, "488d1546cdb102"),
+    ("Start TOILET_SEARCH lea", 0x144E2019F, "488d1542cdb102"),
+    ("Start memmove call", 0x144E20379, "e8bd619b01"),
+    ("Start terminal jmp", 0x144E203E5, "48ffa0f0020000"),
+    ("Start resume guard set c8", 0x144E203EC, "889fc8000000"),
+    ("Start count=1", 0x144E203FA, "c7477801000000"),
+    ("Resume version guard", 0x144E1E070, "83782807"),
+    ("Resume inprogress guard", 0x144E1E07A, "80b88002000000"),
+    ("Resume first vt call", 0x144E1E08D, "ff90e8020000"),
+    ("Resume flags word", 0x144E1E22B, "66c787f00100000101"),
+    ("Resume Start call", 0x144E1E302, "e8e91d0000"),
+    ("Resume clear f1_1", 0x144E1E30D, "4088b7f1010000"),
+    ("Resume second vt call", 0x144E1E314, "ff90e8020000"),
+    ("Resume success f1_2=0", 0x144E1E465, "c687f201000000"),
+    ("ForceEnd load count", 0x144E1A026, "8b4178"),
+    ("ForceEnd test jle", 0x144E1A02C, "85c07e49"),
+    ("ForceEnd store 0", 0x144E1A036, "894b78"),
+    ("ForceEnd bcast80", 0x144E1A042, "488d8b80000000"),
+    ("ForceEnd bcasta0", 0x144E1A04E, "488d8ba0000000"),
+    ("ForceEnd tail jmp", 0x144E1A074, "e987c4feff"),
+    ("SearchResumed guard", 0x144D9289B, "80b8f001000000"),
+    ("LoseSearch c8 guard", 0x144D9248B, "80b8c800000000"),
+    ("LoseSearch 70 guard", 0x144D92494, "80787000"),
+    ("OnUpdate f2 guard", 0x144E20DA6, "80b9f201000000"),
+    ("OnUpdate 213 guard", 0x144E20DB6, "80b91302000000"),
+    ("OnUpdate idiv", 0x144E20E45, "f7b908020000"),
+    ("OnUpdate max load", 0x144E20E50, "8b8904020000"),
+    ("OnUpdate cmovl", 0x144E20E58, "0f4cc8"),
+    ("OnUpdate min1 cmovg", 0x144E20E62, "0f4fc1"),
+    ("OnUpdate store74", 0x144E20E65, "894374"),
+    ("OnUpdate store78", 0x144E20E68, "894378"),
+    ("Status minss1", 0x144DAB059, "f30f5d0dd7b2b701"),
+    ("Status state2", 0x144DAB072, "c683a001000002"),
+    ("Status state1", 0x144DAB084, "c683a001000001"),
+    ("Status state0", 0x144DAB098, "c683a001000000"),
+]
+
+
 def parse_props(pe: PEImage, rec: int, count: int) -> list[dict]:
     prarr = pe.u64(rec + 0x28)
     out = []
@@ -395,8 +438,9 @@ def static_facts(pe: PEImage) -> dict:
         descs[name] = {
             "registration_record_va": f"0x{rec_va:x}",
             "class_registration_func_va": f"0x{reg:x}",
-            "declared_property_count": count,
-            "parsed_properties": len(props),
+            "raw_property_slots_scanned": count,
+            "offset_bearing_property_records": len(props),
+            "note": "Raw descriptor slot array includes map/array metadata records (q30==1, no byte offset) and type codes outside the offset-bearing set; only records with a byte offset (or bool bitfield flag) are listed.",
             "properties": props,
         }
     constants = {
@@ -439,6 +483,11 @@ def static_facts(pe: PEImage) -> dict:
         },
         "functions": funcs,
         "reflection_descriptors": descs,
+        "key_instruction_bytes": [
+            {"name": n, "va": f"0x{a:x}", "hex": pe.read(a, len(bytes.fromhex(h))).hex(),
+             "expected_hex": h, "first_insn": pe.disasm(a, 1)[0] if pe.disasm(a, 1) else None}
+            for n, a, h in KEY_BYTES
+        ],
         "constants": constants,
         "string_and_constant_checks": strings_ok,
     }
@@ -477,6 +526,9 @@ def static_checks(pe: PEImage) -> list[dict]:
         pe.wstr(0x14793CEE8))
     add("OnUpdateAlcohol_fname", pe.cstr(0x14793CE00) == "OnUpdateAlcohol",
         pe.cstr(0x14793CE00))
+    for n, a, h in KEY_BYTES:
+        add(f"bytes_{n}", pe.read(a, len(bytes.fromhex(h))).hex() == h,
+            pe.read(a, len(bytes.fromhex(h))).hex())
     # Key reflection field offsets (guards against descriptor misparse).
     d = {n: parse_props(pe, r, c) for n, r, c, _ in DESCRIPTORS}
     def find(cls, nm):
@@ -1317,7 +1369,7 @@ def make_resume_vectors(emu: Emulator) -> list[dict]:
         cfg = dict(won=1, arr1_count=2, arr2_count=1, player=True, bart=True, board=True,
                    old74=11, old78=22)
         cfg.update(over)
-        sp = _resume_setup(em, **cfg)
+        sp = _resume_setup(em, **cfg, init_flags=(0, 1, 0))
         sp["checks"] = happy_special_checks(em, sp)
         sp["inputs"].update({k: v for k, v in over.items()})
         # bartender level expected: won=1 -> max(1, win_count=5)=5 -> resolve->1005
@@ -1861,7 +1913,7 @@ def main(argv=None) -> int:
     data = run_all(pe, emu)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_bytes((json.dumps(data, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
     s = data["summary"]
     st = data["static"]
     print(f"STATIC: {st['checks_passed']}/{st['checks_total']}")

@@ -15,14 +15,14 @@ slice (alcohol-status thresholds and search-count recomputation) of task p06.
   pefile `2024.8.26`, unicorn `2.1.4`
 - Probe: `tools/rev/p06_agent27_probe.py`
   - `python tools/rev/p06_agent27_probe.py --check` →
-    `STATIC: 60/60` (exit 0)
+    `STATIC: 99/99` (exit 0)
   - `python tools/rev/p06_agent27_probe.py --emit --out analysis/rev/p06_agent27_u01_u09.json`
-    → `STATIC: 60/60`, `VECTORS: 85/85`, `ASSERTIONS: 555/555`,
-    `STUB_BOUNDARIES: 32`, output 264660 bytes, SHA-256
-    `85750afda0fc297958154847a851fa89874ed8db64c77c5bd80f3a7caa4caf6d`
+    → `STATIC: 99/99`, `VECTORS: 85/85`, `ASSERTIONS: 555/555`,
+    `STUB_BOUNDARIES: 32`, output 268423 bytes, SHA-256
+    `9c1a01e586fa09f58621de461dd37874f569574b6e80178344178f936d7becc0`
 - Derived evidence only: `analysis/rev/p06_agent27_u01_u09.json`
   (schema `p06_agent27_u01_u09_v1`). No original EXE/asset bytes are committed.
-- Tests: `tests/rev/test_p06_agent27_u01_u09.py` (17 tests; JSON-only models plus
+- Tests: `tests/rev/test_p06_agent27_u01_u09.py` (19 tests; JSON-only models plus
   optional live `--check`). See the report for exact command outputs.
 
 ## Method and coverage
@@ -32,10 +32,14 @@ Two independent layers are combined:
 1. **Static decode** (`pyelftools`-free PE mapping with `pefile`/`capstone`):
    function entry verification in `.text`, first 32-byte hex + SHA-256 per body,
    wrapper jump checks, exact bytes of tiny bodies, string literals
-   (`SEARCH_COUNT`, `TOILET_SEARCH`, `OnUpdateAlcohol`), float constants
-   (`1.0f`, `0.6f`, `0.2f`), and reflection property descriptors parsed from the
-   class registration records (offset = parsed `f30 >> 16`, bool bitfield
-   metadata skipped).
+   (`SEARCH_COUNT`, `TOILET_SEARCH`, `OnUpdateAlcohol`), 39 key instruction-byte
+   anchors at the exact branch/store/arithmetic sites relied on below (for
+   example `Start` guard `0x144e200fa` = `80 b9 f1 01 00 00 00`,
+   `ResumeFromSave` flags store `0x144e1e22b` = `66 c7 87 f0 01 00 00 01 01`,
+   `OnUpdateAlcohol` `idiv` `0x144e20e45` = `f7 b9 08 02 00 00`), float
+   constants (`1.0f`, `0.6f`, `0.2f`), and reflection property descriptors
+   parsed from the class registration records (offset = parsed `f30 >> 16`,
+   bool bitfield metadata skipped).
 2. **Unicorn execution** of the shipping x86-64 bodies with synthetic objects
    and logged stubs for external engine services. There are **85 vectors** in 9
    groups and **555 assertions** (all passing):
@@ -60,8 +64,10 @@ evidence (see Limits).
 ## Confirmed reflection offsets
 
 Parsed from class registration records in the shipping EXE. Counts in
-parentheses are `parsed_properties / declared_property_count`; properties not
-listed here are unrelated to this slice (or bool bitfields without a direct
+parentheses are `offset_bearing_property_records / raw_property_slots_scanned`;
+the raw slot arrays also contain map/array wrapper metadata records (`q30==1`,
+no byte offset) and type codes outside the offset-bearing set, and properties
+not listed here are unrelated to this slice (or bool bitfields without a direct
 byte offset).
 
 | Class (registration VA / func) | Property offsets used in this slice |
@@ -404,10 +410,10 @@ pair logger) and occurs on every call, including when values are unchanged.
   mapped globals leave those branches untaken and its 14 vectors do not exercise
   them. `UpdateAlcoholStatus` delegate subscriber side effects and `0x144e03a70`
   resolver internals are out of scope.
-- `SearchModeSubsystem` reflection parsed 15/20 declared properties;
-  `MainGameSubsystem` 50/62; `MainGameRuleDataAsset` 38/60;
-  `DrinkerStatusComponent` 24/31; `PlayerProgressSubsystem` 63/74. The
-  unparsed properties are not used by this slice. `bIsWon` has bool-bitfield
+- `SearchModeSubsystem` reflection parsed 15 of 20 raw descriptor slots as
+  offset-bearing records; `MainGameSubsystem` 50/62; `MainGameRuleDataAsset`
+  38/60; `DrinkerStatusComponent` 24/31; `PlayerProgressSubsystem` 63/74. The
+  skipped slots are metadata/other type codes not used by this slice. `bIsWon` has bool-bitfield
   metadata and no direct byte offset was decoded; the probe uses the observed
   `sm+0x70` byte written from Start Param2 and read by `LoseSearch`, and labels
   it `bIsWon70` in vector names (name attribution from prior owner analysis;

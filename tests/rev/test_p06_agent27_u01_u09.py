@@ -118,11 +118,57 @@ class EvidenceJsonTests(unittest.TestCase):
 
     def test_static_checks_all_passed(self):
         static = self.doc["static"]
-        self.assertEqual(static["checks_total"], 60)
-        self.assertEqual(static["checks_passed"], 60)
-        self.assertEqual(len(static["checks"]), 60)
+        self.assertEqual(static["checks_total"], 99)
+        self.assertEqual(static["checks_passed"], 99)
+        self.assertEqual(len(static["checks"]), 99)
         for chk in static["checks"]:
             self.assertTrue(chk["passed"], chk)
+
+    def test_key_instruction_byte_anchors(self):
+        anchors = self.doc["static"]["facts"]["key_instruction_bytes"]
+        self.assertEqual(len(anchors), 39)
+        by_name = {a["name"]: a for a in anchors}
+        for a in anchors:
+            self.assertEqual(a["hex"], a["expected_hex"], a["name"])
+            self.assertEqual(a["first_insn"]["va"], a["va"], a["name"])
+            self.assertTrue(a["hex"].startswith(a["first_insn"]["bytes"]), a["name"])
+        expected = {
+            "Start f1f1 guard": (0x144E200FA, "80b9f101000000"),
+            "Start f1f0 clear": (0x144E20111, "c681f001000000"),
+            "Resume flags word": (0x144E1E22B, "66c787f00100000101"),
+            "Resume clear f1_1": (0x144E1E30D, "4088b7f1010000"),
+            "OnUpdate idiv": (0x144E20E45, "f7b908020000"),
+            "Status state2": (0x144DAB072, "c683a001000002"),
+            "Status state1": (0x144DAB084, "c683a001000001"),
+        }
+        for name, (va, hexbytes) in expected.items():
+            self.assertEqual(by_name[name]["va"], hex(va), name)
+            self.assertEqual(by_name[name]["hex"], hexbytes, name)
+
+    def test_reflection_descriptor_counts_and_sources(self):
+        refl = self.doc["static"]["facts"]["reflection_descriptors"]
+        expected = {
+            "BCS_SearchModeSubsystem": (20, 15,
+                "0x1478faf90", "0x144d061c0"),
+            "BCS_MainGameSubsystem": (62, 50,
+                "0x1478e77d0", "0x144d01be0"),
+            "BCS_MainGameRuleDataAsset": (60, 38,
+                "0x1478e7960", "0x144d040b0"),
+            "BCS_DrinkerStatusComponent": (31, 24,
+                "0x1478a5250", "0x144ce8a90"),
+            "BCS_Drinker": (4, 4, "0x1478aa500", "0x144ce7a90"),
+            "BCS_Drinker_Player": (1, 1, "0x1478b4f50", "0x144ceb590"),
+            "BCS_PlayerProgressSubsystem": (74, 63,
+                "0x1478f6f40", "0x144cfba40"),
+        }
+        self.assertEqual(set(refl), set(expected))
+        for name, (raw_slots, parsed, record_va, reg_va) in expected.items():
+            d = refl[name]
+            self.assertEqual(d["raw_property_slots_scanned"], raw_slots, name)
+            self.assertEqual(d["offset_bearing_property_records"], parsed, name)
+            self.assertEqual(len(d["properties"]), parsed, name)
+            self.assertEqual(d["registration_record_va"], record_va, name)
+            self.assertEqual(d["class_registration_func_va"], reg_va, name)
 
     def test_expected_function_addresses_and_hashes(self):
         funcs = self.doc["static"]["facts"]["functions"]
@@ -512,7 +558,7 @@ class ProbeStaticCheckTests(unittest.TestCase):
             [sys.executable, str(PROBE_PY), "--check"],
             cwd=str(REPO_ROOT), env=env, capture_output=True, text=True, timeout=180)
         self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
-        self.assertIn("STATIC: 60/60", proc.stdout)
+        self.assertIn("STATIC: 99/99", proc.stdout)
         self.assertIn("PASS exe_sha256 " + EXE_SHA256, proc.stdout)
 
 
