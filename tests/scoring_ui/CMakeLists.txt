@@ -63,3 +63,21 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.scoring_ui_p16_agent7_crosscheck
            COMMAND dg_scoring_ui_p16_agent7_crosscheck)
 endif()
+
+# p16 helper agent-29: scoring_ui result-screen conformance tests over the real
+# extracted localization tables and differential parity with the recovered
+# scoring runtime (gameplay/scoring_recovered).
+add_executable(dg_scoring_ui_p16_agent29_tests test_p16_agent29_scoring_ui_conformance.cpp)
+target_include_directories(dg_scoring_ui_p16_agent29_tests
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_ui_p16_agent29_tests PRIVATE
+  "DG_SCORING_UI_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+target_link_libraries(dg_scoring_ui_p16_agent29_tests
+  PRIVATE dg_scoring_ui dg_gameplay_data dg_warnings)
+target_compile_features(dg_scoring_ui_p16_agent29_tests PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_p16_agent29_tests PROPERTIES CXX_EXTENSIONS OFF)
+
+if(NOT DG_TARGET_PS4)
+  add_test(NAME gameplay.scoring_ui_p16_agent29
+           COMMAND dg_scoring_ui_p16_agent29_tests)
+endif()

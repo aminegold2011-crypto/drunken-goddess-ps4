@@ -311,45 +311,54 @@ class LayoutResolutionTests(unittest.TestCase):
 
 class SaveLoadTests(unittest.TestCase):
     def _write(self, root: Path, magic: bytes):
-        save = root / "save_state/save/profile.sav"
-        config = root / "save_state/config/settings.sav"
-        save.parent.mkdir(parents=True)
-        config.parent.mkdir(parents=True)
-        prof = magic + b"payload-profile"
-        sett = magic + b"payload-settings"
-        save.write_bytes(prof)
-        config.write_bytes(sett)
+        save_root = root / "save_state"
+        save_root.mkdir(parents=True)
+        gamedata = save_root / "GameData.sav"
+        system = save_root / "SystemData.sav"
+        settings = save_root / "GameUserSettings.ini"
+        gd = magic + b"payload-gamedata"
+        sy = magic + b"payload-systemdata"
+        ini = b"[/Script/Bacchus.BCS_GameUserSettings]\nSoundVolumeMaster=100\n"
+        gamedata.write_bytes(gd)
+        system.write_bytes(sy)
+        settings.write_bytes(ini)
         fixture = root / "src/save/tests/fixtures/bcs_savegame_default.sav"
         fixture.parent.mkdir(parents=True)
         fixture.write_bytes(b"GVAS" + b"fixture")
-        return ("profile", _sha(prof), len(prof)), ("settings", _sha(sett), len(sett))
+        return (
+            ("GameData", _sha(gd), len(gd)),
+            ("SystemData", _sha(sy), len(sy)),
+            ("settings", _sha(ini), len(ini)),
+        )
 
-    def _records(self, prof, sett, fields=True):
+    def _records(self, *slots, fields=True):
         body = []
-        for tick, (slot, sha, size) in enumerate((prof, sett), start=1):
+        for tick, (slot, sha, size) in enumerate(slots, start=1):
             body.append({"type": "save", "tick": tick * 10, "slot": slot, "action": "save",
                          "sha256": sha if fields else "0" * 64, "size": size})
             body.append({"type": "save", "tick": tick * 10 + 1, "slot": slot, "action": "load",
                          "sha256": sha if fields else "0" * 64, "size": size})
         body.append({"type": "event", "tick": 100, "name": "save_load_verified",
-                     "data": {"profile_equal": True, "settings_equal": True}})
+                     "data": {"profile_equal": True, "system_equal": True,
+                              "settings_equal": True}})
         return [_header(), *body, _summary()]
 
     def test_gvas_files_pass_without_gap(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            prof, sett = self._write(root, b"GVAS")
-            res = chk.check_save_load(self._records(prof, sett), root, root)
+            slots = self._write(root, b"GVAS")
+            res = chk.check_save_load(self._records(*slots), root, root)
         self.assertTrue(res["pass"], res["errors"])
         self.assertTrue(res["recovered_gvas_format"])
         self.assertIsNone(res["gap"])
         self.assertEqual(res["recovered_fixture_magic"], "GVAS")
+        self.assertEqual(sorted(res["files"]), ["GameData", "SystemData", "settings"])
 
     def test_clean_room_magic_passes_integrity_but_records_gap(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            prof, sett = self._write(root, b"DGRS")
-            res = chk.check_save_load(self._records(prof, sett), root, root)
+            slots = self._write(root, b"DGRS")
+            res = chk.check_save_load(self._records(*slots), root, root)
         self.assertTrue(res["pass"], res["errors"])
         self.assertFalse(res["recovered_gvas_format"])
         self.assertIn("DGRS", res["gap"])
@@ -358,8 +367,8 @@ class SaveLoadTests(unittest.TestCase):
     def test_digest_mismatch_and_missing_verified_event_fail(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            prof, sett = self._write(root, b"GVAS")
-            recs = self._records(prof, sett, fields=False)
+            slots = self._write(root, b"GVAS")
+            recs = self._records(*slots, fields=False)
             recs = [r for r in recs if r.get("name") != "save_load_verified"]
             res = chk.check_save_load(recs, root, root)
         self.assertFalse(res["pass"])

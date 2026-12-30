@@ -9,7 +9,11 @@ bytes): **22 states, 42 transitions** = 39 `confirmed`, T12
 `blocked_reclassified`. Q1, Q2, Q4, Q5, Q6, Q7 and Q8 are resolved; Q3 is
 partial in the locked p05 JSON, while agent-52 resolved both Q3 blocker
 questions in code/docs (3672-package external-reference scan and
-`BCS_ChobiCommand_StartSearchMode` mapping). The controller uses the
+`BCS_ChobiCommand_StartSearchMode` mapping). p86 (merged into p20) rebound the
+scoring/result paths to the recovered p07 runtime (`scoring_recovered.*` and
+`scoring_ui/recovered_result_composition.*`) and removed the synthetic
+`victory_coin_reward=100` host hook in `run_full_round_scenario`; the remaining
+hypotheses stay policy-gated as listed in section 11. The controller uses the
 recovered branch rules (T06/T08/T10/T19/T23/T24/T25/T27/G09), the p04 bar
 rules (`bar_rules.*`: 24 units = 8 resolved, 14 partial, 2 blocked; 9
 `ActiveBlocked` + 6 `RemovedProven` hooks), and the Q6/Q8 helper modules

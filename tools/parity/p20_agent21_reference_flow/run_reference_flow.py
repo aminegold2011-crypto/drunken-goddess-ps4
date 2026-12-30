@@ -583,7 +583,7 @@ def compose_trace(
         "boot notice + EN logo video T_PRERENDER_OP_EN (2433 ticks) -> title; "
         "WB_GameMenu confirm/quit/back flow; cue manifest resolve + SoundCue "
         "dispatch; bar_round full round seed 20261229 (559 structured entries, "
-        "trace_hash 18ab32864d7c9869); search win start -> Gramophone/BookPile -> "
+        "trace_hash f142f4eacaa64e57); search win start -> Gramophone/BookPile -> "
         "WallMirror SOULS_SPECIAL_SILVER01 -> KEY_SILVER -> RabbitBarTable +50 "
         "-> bar drink -> level win/advance 1->2; result victory reward +90 / "
         "deck bonus +43; PersistenceService slot 2 DGRS save + fresh-instance "
@@ -935,7 +935,7 @@ def verify_oracle(
         and bar_done[0]["data"].get("entries") == 559
         and bar_done[0]["data"].get("ticks") == 32
         and bar_done[0]["data"].get("visited_states") == 15
-        and bar_done[0]["data"].get("trace_hash") == "18ab32864d7c9869"
+        and bar_done[0]["data"].get("trace_hash") == "f142f4eacaa64e57"
         and bar_done[0]["data"].get("name") == "full_round",
         f"bar_done={bar_done[0]['data'] if bar_done else None}",
     )
