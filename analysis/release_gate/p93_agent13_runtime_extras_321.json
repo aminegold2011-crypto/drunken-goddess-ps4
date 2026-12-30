@@ -1,0 +1,79 @@
+{
+  "addendum": [
+    {
+      "bytes": 119926,
+      "host": "C:/dgps4-a13/work/wt-final/analysis/gameplay/blueprint_probe.json",
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "stage": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+      "bytes": 8457,
+      "host": "C:/dgps4-a13/work/wt-final/analysis/gameplay/extracted/event_scripts/title.json",
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "stage": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+      "bytes": 491557,
+      "host": "C:/dgps4-a13/work/wt-final/analysis/video/video_inventory.json",
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "stage": "analysis/video/video_inventory.json"
+    }
+  ],
+  "addendum_count": 3,
+  "auto_appended": [
+    {
+      "bytes": 240,
+      "host": "C:/dgps4-a13/work/p93_full/shaders_src/shaders/clear.frag.sb",
+      "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "stage": "assets/shaders/clear.frag.sb"
+    },
+    {
+      "bytes": 340,
+      "host": "C:/dgps4-a13/work/p93_full/shaders_src/shaders/dg_2d.frag.sb",
+      "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "stage": "assets/shaders/dg_2d.frag.sb"
+    },
+    {
+      "bytes": 228,
+      "host": "C:/dgps4-a13/work/p93_full/shaders_src/shaders/dg_2d.vert.sb",
+      "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "stage": "assets/shaders/dg_2d.vert.sb"
+    },
+    {
+      "bytes": 384,
+      "host": "C:/dgps4-a13/work/p93_full/shaders_src/shaders/dg_scene3d.frag.sb",
+      "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "stage": "assets/shaders/dg_scene3d.frag.sb"
+    },
+    {
+      "bytes": 308,
+      "host": "C:/dgps4-a13/work/p93_full/shaders_src/shaders/dg_scene3d.vert.sb",
+      "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "stage": "assets/shaders/dg_scene3d.vert.sb"
+    },
+    {
+      "bytes": 248,
+      "host": "C:/dgps4-a13/work/p93_full/shaders_src/shaders/tri_static.frag.sb",
+      "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "stage": "assets/shaders/tri_static.frag.sb"
+    },
+    {
+      "bytes": 304,
+      "host": "C:/dgps4-a13/work/p93_full/shaders_src/shaders/tri_static.vert.sb",
+      "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "stage": "assets/shaders/tri_static.vert.sb"
+    },
+    {
+      "bytes": 165744,
+      "host": "C:/dgps4-a13/work/p93_full/runtime_inputs/analysis/video/prepared_movies_manifest.json",
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "stage": "assets/prepared_movies_manifest.json"
+    }
+  ],
+  "auto_appended_count": 8,
+  "base_count": 310,
+  "base_tsv": "interim_extra_files.tsv",
+  "combined_count": 321,
+  "out_tsv": "repo/analysis/release_gate/p93_agent13_runtime_extras_321.tsv",
+  "schema": "dgps4.p93.agent13.runtime_extras_addendum/1"
+}

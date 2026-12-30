@@ -1,0 +1,31 @@
+{
+  "hash_checked": 224,
+  "hash_mismatches": [],
+  "input_kind": "staging-manifest",
+  "input_ref": "interim_runtime_staging_manifest.json",
+  "label": "a30 interim 318 extras",
+  "missing_derived": [],
+  "missing_required_fatal": [
+    {
+      "anchor": "src/bootslice/boot_slice.cpp:59",
+      "path": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+      "anchor": "src/bootslice/boot_slice.cpp:60",
+      "path": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+      "anchor": "src/bootslice/boot_slice.cpp:61",
+      "path": "analysis/video/video_inventory.json"
+    }
+  ],
+  "missing_shaders": [],
+  "missing_total": 3,
+  "required_derived_count": 233,
+  "required_fatal_count": 15,
+  "required_shader_count": 7,
+  "required_total": 255,
+  "schema": "dgps4.p93.agent13.runtime_staging_audit/1",
+  "staged_count": 318,
+  "verdict": "INCOMPLETE"
+}

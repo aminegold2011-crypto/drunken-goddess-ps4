@@ -1,0 +1,22 @@
+# agent-13 p93 source blob check (2026-12-30T19:17:35.7878950+00:00)
+
+MISSING origin/agent-51/help-p92 scripts/ps4/ci/gnm_prepare.sh
+MISSING origin/agent-51/p93 scripts/ps4/ci/gnm_prepare.sh
+PRESENT origin/agent-13/p28 scripts/ps4/ci/gnm_prepare.sh 645e001856d4d1c3e44692737bdc074a60a58b1c
+PRESENT origin/agent-48/p92 scripts/ps4/ci/gnm_prepare.sh 645e001856d4d1c3e44692737bdc074a60a58b1c
+PRESENT origin/agent-51/help-p92 scripts/ps4/ci/build-ps4-runtime.sh 0ac43cca923145e4f72dd023222e044478b8e609
+PRESENT origin/agent-51/p93 scripts/ps4/ci/build-ps4-runtime.sh 0ac43cca923145e4f72dd023222e044478b8e609
+PRESENT origin/agent-13/p28 scripts/ps4/ci/build-ps4-runtime.sh bca894ae1187a09f67b0f576639fc3a7630671e7
+PRESENT origin/agent-48/p92 scripts/ps4/ci/build-ps4-runtime.sh bca894ae1187a09f67b0f576639fc3a7630671e7
+PRESENT origin/agent-51/help-p92 src/render/ps4/scripts/compile_shaders.py fedfdec2cfa51f7fbe4626c44715ac2abba8e4a9
+PRESENT origin/agent-51/p93 src/render/ps4/scripts/compile_shaders.py fedfdec2cfa51f7fbe4626c44715ac2abba8e4a9
+PRESENT origin/agent-13/p28 src/render/ps4/scripts/compile_shaders.py dbac06906bdf0a45ddf0418c11ab3b5e45a60521
+PRESENT origin/agent-48/p92 src/render/ps4/scripts/compile_shaders.py dbac06906bdf0a45ddf0418c11ab3b5e45a60521
+MISSING origin/agent-51/help-p92 src/render/ps4/shaders/dg_scene3d.vert.glsl
+MISSING origin/agent-51/p93 src/render/ps4/shaders/dg_scene3d.vert.glsl
+PRESENT origin/agent-13/p28 src/render/ps4/shaders/dg_scene3d.vert.glsl 6a29538dd82327db1f8d8782e35b33e6b90d7565
+PRESENT origin/agent-48/p92 src/render/ps4/shaders/dg_scene3d.vert.glsl 6a29538dd82327db1f8d8782e35b33e6b90d7565
+MISSING origin/agent-51/help-p92 src/render/ps4/shaders/dg_scene3d.frag.glsl
+MISSING origin/agent-51/p93 src/render/ps4/shaders/dg_scene3d.frag.glsl
+PRESENT origin/agent-13/p28 src/render/ps4/shaders/dg_scene3d.frag.glsl 316c4a45c11239f3c5762499cfd4258f9e05c0eb
+PRESENT origin/agent-48/p92 src/render/ps4/shaders/dg_scene3d.frag.glsl 316c4a45c11239f3c5762499cfd4258f9e05c0eb

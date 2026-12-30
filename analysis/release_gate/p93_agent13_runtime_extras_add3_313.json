@@ -1,0 +1,30 @@
+{
+  "addendum": [
+    {
+      "bytes": 119926,
+      "host": "C:/dgps4-a13/work/wt-final/analysis/gameplay/blueprint_probe.json",
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "stage": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+      "bytes": 8457,
+      "host": "C:/dgps4-a13/work/wt-final/analysis/gameplay/extracted/event_scripts/title.json",
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "stage": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+      "bytes": 491557,
+      "host": "C:/dgps4-a13/work/wt-final/analysis/video/video_inventory.json",
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "stage": "analysis/video/video_inventory.json"
+    }
+  ],
+  "addendum_count": 3,
+  "auto_appended": [],
+  "auto_appended_count": 0,
+  "base_count": 310,
+  "base_tsv": "interim_extra_files.tsv",
+  "combined_count": 313,
+  "out_tsv": "repo/analysis/release_gate/p93_agent13_runtime_extras_add3_313.tsv",
+  "schema": "dgps4.p93.agent13.runtime_extras_addendum/1"
+}
