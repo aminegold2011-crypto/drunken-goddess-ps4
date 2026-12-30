@@ -1,0 +1,3127 @@
+{
+  "schema": "p41_agent11_bytefacts/v1",
+  "task": "p41",
+  "agent": "agent-11",
+  "branch": "agent-11/help-p41",
+  "source_of_truth": {
+    "exe_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_size": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "note": "shipping Windows UE5.8 build; exe is never committed"
+  },
+  "method": "self-contained PE/.pdata + capstone decode; exact anchors/edges verified against raw bytes",
+  "functions": {
+    "searchmode_HandleSoulAcquired_impl": {
+      "label": "BCS_SearchModeSubsystem::HandleSoulAcquired impl",
+      "kind": "impl",
+      "va": 5450606336,
+      "rva": 81897216,
+      "extent": 5450606508,
+      "decoded_end": 5450606508,
+      "decoded_size": 172,
+      "instruction_count": 45,
+      "entry_sha256_32": "590983b5dae9679fda35d11688d656b3e1eb655be9d99d3a1efe657250f85b19",
+      "body_sha256": "73e6e1659e7f5203381ede861f980873c31ec80aa921b9b69d40986d7e3ec606",
+      "branches": [
+        {
+          "insn_va": 5450606366,
+          "mnemonic": "call",
+          "target": 5450605504,
+          "internal": false
+        },
+        {
+          "insn_va": 5450606435,
+          "mnemonic": "call",
+          "target": 5390748320,
+          "internal": false
+        },
+        {
+          "insn_va": 5450606454,
+          "mnemonic": "jmp",
+          "target": 5450606475,
+          "internal": true
+        },
+        {
+          "insn_va": 5450606470,
+          "mnemonic": "call",
+          "target": 5450712000,
+          "internal": false
+        },
+        {
+          "insn_va": 5450606503,
+          "mnemonic": "jmp",
+          "target": 5450616576,
+          "internal": false
+        }
+      ]
+    },
+    "searchmode_HandleSoulAcquired_wrapper": {
+      "label": "HandleSoulAcquired Blueprint thunk",
+      "kind": "wrapper",
+      "va": 5449591120,
+      "rva": 80882000,
+      "extent": 5449591253,
+      "decoded_end": 5449591253,
+      "decoded_size": 133,
+      "instruction_count": 34,
+      "entry_sha256_32": "29b298bdec85077033b681599b600ec8f6b48cb70535627779b5fcb3172a2bfe",
+      "body_sha256": "1dcc7951c98d5c863eeace7064ed292284d128bc9109e2d153210f9c335c0da1",
+      "branches": [
+        {
+          "insn_va": 5449591148,
+          "mnemonic": "call",
+          "target": 5390328800,
+          "internal": false
+        },
+        {
+          "insn_va": 5449591171,
+          "mnemonic": "call",
+          "target": 5390554448,
+          "internal": false
+        },
+        {
+          "insn_va": 5449591176,
+          "mnemonic": "jmp",
+          "target": 5449591206,
+          "internal": true
+        },
+        {
+          "insn_va": 5449591201,
+          "mnemonic": "call",
+          "target": 5390554496,
+          "internal": false
+        },
+        {
+          "insn_va": 5449591232,
+          "mnemonic": "call",
+          "target": 5450606336,
+          "internal": false
+        }
+      ]
+    },
+    "searchmode_RefreshSoulInteractPoints_impl": {
+      "label": "BCS_SearchModeSubsystem::RefreshSoulInteractPoints impl",
+      "kind": "impl",
+      "va": 5450616576,
+      "rva": 81907456,
+      "extent": 5450617063,
+      "decoded_end": 5450617063,
+      "decoded_size": 487,
+      "instruction_count": 116,
+      "entry_sha256_32": "061c57218b57ac9c9392d1ee5ad143da2ca6c2cd6efbe40ebd68ec7bf4356415",
+      "body_sha256": "c6c527666163f11afd337bcd4851a94b993ef2144d0bae215c0beef1711b0c15",
+      "branches": [
+        {
+          "insn_va": 5450616609,
+          "mnemonic": "call",
+          "target": 5450605504,
+          "internal": false
+        },
+        {
+          "insn_va": 5450616708,
+          "mnemonic": "call",
+          "target": 5390748320,
+          "internal": false
+        },
+        {
+          "insn_va": 5450616755,
+          "mnemonic": "call",
+          "target": 5450672128,
+          "internal": false
+        },
+        {
+          "insn_va": 5450616817,
+          "mnemonic": "call",
+          "target": 5386797264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450616822,
+          "mnemonic": "jmp",
+          "target": 5450616997,
+          "internal": true
+        },
+        {
+          "insn_va": 5450616845,
+          "mnemonic": "call",
+          "target": 5449451328,
+          "internal": false
+        },
+        {
+          "insn_va": 5450616911,
+          "mnemonic": "call",
+          "target": 5450683456,
+          "internal": false
+        },
+        {
+          "insn_va": 5450616932,
+          "mnemonic": "call",
+          "target": 5450690048,
+          "internal": false
+        },
+        {
+          "insn_va": 5450616957,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        },
+        {
+          "insn_va": 5450616992,
+          "mnemonic": "call",
+          "target": 5449525856,
+          "internal": false
+        }
+      ]
+    },
+    "searchmode_RefreshSoulInteractPoints_wrapper": {
+      "label": "RefreshSoulInteractPoints Blueprint thunk",
+      "kind": "wrapper",
+      "va": 5449606544,
+      "rva": 80897424,
+      "extent": null,
+      "decoded_end": 5449606570,
+      "decoded_size": 26,
+      "instruction_count": 7,
+      "entry_sha256_32": "917dd3de390e19feefcfee55e80cc7c877d48915a5b02d8eba48d44f95e1f385",
+      "body_sha256": "f68586d2d5611431ab53b1564321d738a767b2237c12adc1e9fb3274aa746a2b",
+      "branches": [
+        {
+          "insn_va": 5449606565,
+          "mnemonic": "jmp",
+          "target": 5450616576,
+          "internal": false
+        }
+      ]
+    },
+    "soul_HandleSearchStarted_impl": {
+      "label": "BCS_SoulSubsystem::HandleSearchStarted impl",
+      "kind": "impl",
+      "va": 5450687712,
+      "rva": 81978592,
+      "extent": 5450688406,
+      "decoded_end": 5450688406,
+      "decoded_size": 694,
+      "instruction_count": 169,
+      "entry_sha256_32": "65fe672dafc717ac9014c5c2c7988cbe27693bf8ed7fbc9e278080c82f3a409d",
+      "body_sha256": "a8c7eabbabcc66bd798089ea513e3148467e8db6255ac0a46b8e3d6e644f0eb3",
+      "branches": [
+        {
+          "insn_va": 5450687790,
+          "mnemonic": "call",
+          "target": 5386797264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450687835,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        },
+        {
+          "insn_va": 5450687859,
+          "mnemonic": "call",
+          "target": 5450685504,
+          "internal": false
+        },
+        {
+          "insn_va": 5450687888,
+          "mnemonic": "call",
+          "target": 5450541184,
+          "internal": false
+        },
+        {
+          "insn_va": 5450687998,
+          "mnemonic": "call",
+          "target": 5440538240,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688011,
+          "mnemonic": "call",
+          "target": 5390394800,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688037,
+          "mnemonic": "call",
+          "target": 5390555792,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688046,
+          "mnemonic": "call",
+          "target": 5390394800,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688061,
+          "mnemonic": "call",
+          "target": 5449470896,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688108,
+          "mnemonic": "jmp",
+          "target": 5450688122,
+          "internal": true
+        },
+        {
+          "insn_va": 5450688167,
+          "mnemonic": "call",
+          "target": 5450687040,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688287,
+          "mnemonic": "call",
+          "target": 5386797264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688337,
+          "mnemonic": "call",
+          "target": 5386797264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688354,
+          "mnemonic": "call",
+          "target": 5450671088,
+          "internal": false
+        },
+        {
+          "insn_va": 5450688393,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        }
+      ]
+    },
+    "soul_HandleSearchStarted_wrapper": {
+      "label": "HandleSearchStarted Blueprint thunk",
+      "kind": "wrapper",
+      "va": 5449590880,
+      "rva": 80881760,
+      "extent": 5449591015,
+      "decoded_end": 5449591015,
+      "decoded_size": 135,
+      "instruction_count": 35,
+      "entry_sha256_32": "201d44fafe75264f3ec605d1b41725ef1838dbd261d0d2427131a2284e8dabce",
+      "body_sha256": "24563f2f95d6382039016ccb6c24a95eda01b6590d83fe2e861c0f69cf555a88",
+      "branches": [
+        {
+          "insn_va": 5449590907,
+          "mnemonic": "call",
+          "target": 5390325456,
+          "internal": false
+        },
+        {
+          "insn_va": 5449590930,
+          "mnemonic": "call",
+          "target": 5390554448,
+          "internal": false
+        },
+        {
+          "insn_va": 5449590935,
+          "mnemonic": "jmp",
+          "target": 5449590965,
+          "internal": true
+        },
+        {
+          "insn_va": 5449590960,
+          "mnemonic": "call",
+          "target": 5390554496,
+          "internal": false
+        },
+        {
+          "insn_va": 5449590994,
+          "mnemonic": "call",
+          "target": 5450687712,
+          "internal": false
+        }
+      ]
+    },
+    "soul_GetSearchAssignments_impl": {
+      "label": "BCS_SoulSubsystem::GetSearchAssignments impl",
+      "kind": "impl",
+      "va": 5450685952,
+      "rva": 81976832,
+      "extent": 5450686573,
+      "decoded_end": 5450686573,
+      "decoded_size": 621,
+      "instruction_count": 182,
+      "entry_sha256_32": "5db115aca707c2b39f97713d7ff10801038532ab75b946d7b043bc07588a669c",
+      "body_sha256": "39ccb2b567f523426fb54df0414d5ba0a5fc83af08db5db073b1b7e4f171e83e",
+      "branches": [
+        {
+          "insn_va": 5450686050,
+          "mnemonic": "call",
+          "target": 5386797264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450686450,
+          "mnemonic": "call",
+          "target": 5386793824,
+          "internal": false
+        },
+        {
+          "insn_va": 5450686482,
+          "mnemonic": "call",
+          "target": 5450659232,
+          "internal": false
+        },
+        {
+          "insn_va": 5450686512,
+          "mnemonic": "call",
+          "target": 5386837888,
+          "internal": false
+        },
+        {
+          "insn_va": 5450686521,
+          "mnemonic": "jmp",
+          "target": 5450686400,
+          "internal": true
+        },
+        {
+          "insn_va": 5450686567,
+          "mnemonic": "call",
+          "target": 5387009616,
+          "internal": false
+        }
+      ]
+    },
+    "soul_GetSearchAssignments_wrapper": {
+      "label": "GetSearchAssignments Blueprint thunk",
+      "kind": "wrapper",
+      "va": 5449583536,
+      "rva": 80874416,
+      "extent": 5449583658,
+      "decoded_end": 5449583658,
+      "decoded_size": 122,
+      "instruction_count": 35,
+      "entry_sha256_32": "003c4ee02747a9c6469f1f15a2d0cec656f4487bec04744c8826cacb22878cf1",
+      "body_sha256": "dc6118da7891a5acbf7d6b6c41fa717f71dfa545c19151cf1ecfd236aa6603d5",
+      "branches": [
+        {
+          "insn_va": 5449583573,
+          "mnemonic": "call",
+          "target": 5450685952,
+          "internal": false
+        },
+        {
+          "insn_va": 5449583594,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        },
+        {
+          "insn_va": 5449583642,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        }
+      ]
+    },
+    "soul_ClearSearchAssignments_thunk": {
+      "label": "ClearSearchAssignments impl jump thunk",
+      "kind": "thunk",
+      "va": 5450672560,
+      "rva": 81963440,
+      "extent": null,
+      "decoded_end": 5450672565,
+      "decoded_size": 5,
+      "instruction_count": 1,
+      "entry_sha256_32": "fa2ab488436b9ec4aa668b96c90906864e0de9a73788981201eaa4a63805c5df",
+      "body_sha256": "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859",
+      "branches": [
+        {
+          "insn_va": 5450672560,
+          "mnemonic": "jmp",
+          "target": 5450672576,
+          "internal": false
+        }
+      ]
+    },
+    "soul_ClearSearchAssignments_body": {
+      "label": "ClearSearchAssignments real body",
+      "kind": "impl",
+      "va": 5450672576,
+      "rva": 81963456,
+      "extent": 5450674263,
+      "decoded_end": 5450674263,
+      "decoded_size": 1687,
+      "instruction_count": 470,
+      "entry_sha256_32": "2cffc3eecb34c63181d91f8cd3c4913efc52e67944818b256f870434b04e001b",
+      "body_sha256": "966321ecad053098e666515eb4c2c168701c9337c2367e666b900d183aa62205",
+      "branches": [
+        {
+          "insn_va": 5450672621,
+          "mnemonic": "call",
+          "target": 5448836624,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672626,
+          "mnemonic": "jmp",
+          "target": 5450672631,
+          "internal": true
+        },
+        {
+          "insn_va": 5450672669,
+          "mnemonic": "call",
+          "target": 5386797264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672714,
+          "mnemonic": "call",
+          "target": 5386867040,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672734,
+          "mnemonic": "call",
+          "target": 5450706816,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672782,
+          "mnemonic": "call",
+          "target": 5389689696,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672797,
+          "mnemonic": "call",
+          "target": 5450701248,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672816,
+          "mnemonic": "call",
+          "target": 5389787808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672843,
+          "mnemonic": "call",
+          "target": 5389787808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672856,
+          "mnemonic": "call",
+          "target": 5390740976,
+          "internal": false
+        },
+        {
+          "insn_va": 5450673534,
+          "mnemonic": "jmp",
+          "target": 5450673612,
+          "internal": true
+        },
+        {
+          "insn_va": 5450673540,
+          "mnemonic": "jmp",
+          "target": 5450673069,
+          "internal": true
+        },
+        {
+          "insn_va": 5450673549,
+          "mnemonic": "jmp",
+          "target": 5450673259,
+          "internal": true
+        },
+        {
+          "insn_va": 5450673578,
+          "mnemonic": "call",
+          "target": 5386793824,
+          "internal": false
+        },
+        {
+          "insn_va": 5450673607,
+          "mnemonic": "call",
+          "target": 5448959040,
+          "internal": false
+        },
+        {
+          "insn_va": 5450673624,
+          "mnemonic": "call",
+          "target": 5386837888,
+          "internal": false
+        },
+        {
+          "insn_va": 5450673641,
+          "mnemonic": "jmp",
+          "target": 5450673282,
+          "internal": true
+        },
+        {
+          "insn_va": 5450674086,
+          "mnemonic": "call",
+          "target": 5386837888,
+          "internal": false
+        },
+        {
+          "insn_va": 5450674095,
+          "mnemonic": "jmp",
+          "target": 5450674032,
+          "internal": true
+        },
+        {
+          "insn_va": 5450674101,
+          "mnemonic": "jmp",
+          "target": 5450673823,
+          "internal": true
+        },
+        {
+          "insn_va": 5450674110,
+          "mnemonic": "jmp",
+          "target": 5450674011,
+          "internal": true
+        },
+        {
+          "insn_va": 5450674170,
+          "mnemonic": "call",
+          "target": 5450708656,
+          "internal": false
+        },
+        {
+          "insn_va": 5450674194,
+          "mnemonic": "call",
+          "target": 5387437808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450674216,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        },
+        {
+          "insn_va": 5450674237,
+          "mnemonic": "jmp",
+          "target": 5390535200,
+          "internal": false
+        }
+      ]
+    },
+    "soul_ClearSearchAssignments_wrapper": {
+      "label": "ClearSearchAssignments Blueprint thunk",
+      "kind": "wrapper",
+      "va": 5449569744,
+      "rva": 80860624,
+      "extent": null,
+      "decoded_end": 5449569770,
+      "decoded_size": 26,
+      "instruction_count": 7,
+      "entry_sha256_32": "dec09e38d48785e304047c2ad35ed2b46dbf5721e58543f019ebc39f733285fd",
+      "body_sha256": "ad5a3170fe2711d67e3ab7ab681be53cd2e11e49d0d23f56b2a6b759f3828bd7",
+      "branches": [
+        {
+          "insn_va": 5449569765,
+          "mnemonic": "jmp",
+          "target": 5450672560,
+          "internal": false
+        }
+      ]
+    },
+    "soul_FindSoulByID_impl": {
+      "label": "BCS_SoulSubsystem::FindSoulByID / LookupSoulData impl",
+      "kind": "impl",
+      "va": 5450683456,
+      "rva": 81974336,
+      "extent": 5450683563,
+      "decoded_end": 5450683563,
+      "decoded_size": 107,
+      "instruction_count": 27,
+      "entry_sha256_32": "b84f28f7b078e614bfe6abb03f8b80358d4dd423b810bf51040b3e31c53d2254",
+      "body_sha256": "30d8477461212b1b6f01648d20156badfd215a31cdbd9350b4fbd8c25449095b",
+      "branches": [
+        {
+          "insn_va": 5450683497,
+          "mnemonic": "call",
+          "target": 5440538240,
+          "internal": false
+        },
+        {
+          "insn_va": 5450683515,
+          "mnemonic": "call",
+          "target": 5450669472,
+          "internal": false
+        },
+        {
+          "insn_va": 5450683530,
+          "mnemonic": "call",
+          "target": 5448826848,
+          "internal": false
+        }
+      ]
+    },
+    "soul_FindSoulByID_wrapper": {
+      "label": "FindSoulByID Blueprint thunk",
+      "kind": "wrapper",
+      "va": 5449572496,
+      "rva": 80863376,
+      "extent": 5449572645,
+      "decoded_end": 5449572645,
+      "decoded_size": 149,
+      "instruction_count": 38,
+      "entry_sha256_32": "f56ca6c4acd8b931dee2f6d88f5e4cd1280d5ca426ef4980cdb1e66ddbe49eea",
+      "body_sha256": "5a9d3ba384cdb2cd64994181ead3bc4cda5467c0e3b7bbf79c882d93282d9a85",
+      "branches": [
+        {
+          "insn_va": 5449572532,
+          "mnemonic": "call",
+          "target": 5390328272,
+          "internal": false
+        },
+        {
+          "insn_va": 5449572555,
+          "mnemonic": "call",
+          "target": 5390554448,
+          "internal": false
+        },
+        {
+          "insn_va": 5449572560,
+          "mnemonic": "jmp",
+          "target": 5449572590,
+          "internal": true
+        },
+        {
+          "insn_va": 5449572585,
+          "mnemonic": "call",
+          "target": 5390554496,
+          "internal": false
+        },
+        {
+          "insn_va": 5449572616,
+          "mnemonic": "call",
+          "target": 5450683456,
+          "internal": false
+        }
+      ]
+    },
+    "helper_RebuildSoulDataMaps": {
+      "label": "Soul source-map rebuild helper (soul+0x320 / soul+0x370)",
+      "kind": "helper",
+      "va": 5450669472,
+      "rva": 81960352,
+      "extent": 5450671083,
+      "decoded_end": 5450671083,
+      "decoded_size": 1611,
+      "instruction_count": 411,
+      "entry_sha256_32": "123c428188cdf90e664958c3577bf5a3e5738789eb5bd27e627674679ce82511",
+      "body_sha256": "ef3eabfcdf537b7eef8d5d9e81513b7bb139593244f2620d90e9c0652132a974",
+      "branches": [
+        {
+          "insn_va": 5450669521,
+          "mnemonic": "call",
+          "target": 5440538240,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669550,
+          "mnemonic": "call",
+          "target": 5448837152,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669555,
+          "mnemonic": "jmp",
+          "target": 5450669559,
+          "internal": true
+        },
+        {
+          "insn_va": 5450669601,
+          "mnemonic": "call",
+          "target": 5386797264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669648,
+          "mnemonic": "call",
+          "target": 5386867040,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669667,
+          "mnemonic": "call",
+          "target": 5447349648,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669690,
+          "mnemonic": "call",
+          "target": 5448837152,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669695,
+          "mnemonic": "jmp",
+          "target": 5450669699,
+          "internal": true
+        },
+        {
+          "insn_va": 5450669738,
+          "mnemonic": "call",
+          "target": 5386797264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669785,
+          "mnemonic": "call",
+          "target": 5386867040,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669804,
+          "mnemonic": "call",
+          "target": 5447349648,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669820,
+          "mnemonic": "call",
+          "target": 5388649296,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669828,
+          "mnemonic": "call",
+          "target": 5388522144,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669839,
+          "mnemonic": "call",
+          "target": 5388527264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669878,
+          "mnemonic": "call",
+          "target": 5449475040,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669891,
+          "mnemonic": "call",
+          "target": 5389603232,
+          "internal": false
+        },
+        {
+          "insn_va": 5450669971,
+          "mnemonic": "call",
+          "target": 5440538240,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670040,
+          "mnemonic": "call",
+          "target": 5387471152,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670053,
+          "mnemonic": "call",
+          "target": 5404383824,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670074,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670084,
+          "mnemonic": "call",
+          "target": 5387094064,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670100,
+          "mnemonic": "call",
+          "target": 5449475040,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670298,
+          "mnemonic": "call",
+          "target": 5389787808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670334,
+          "mnemonic": "call",
+          "target": 5450660992,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670388,
+          "mnemonic": "call",
+          "target": 5390652064,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670416,
+          "mnemonic": "call",
+          "target": 5450665616,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670424,
+          "mnemonic": "call",
+          "target": 5447349648,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670438,
+          "mnemonic": "call",
+          "target": 5390119968,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670453,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670482,
+          "mnemonic": "call",
+          "target": 5449470896,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670495,
+          "mnemonic": "call",
+          "target": 5389603232,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670565,
+          "mnemonic": "call",
+          "target": 5440538240,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670626,
+          "mnemonic": "call",
+          "target": 5387471152,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670639,
+          "mnemonic": "call",
+          "target": 5404383824,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670660,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670670,
+          "mnemonic": "call",
+          "target": 5387094064,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670686,
+          "mnemonic": "call",
+          "target": 5449470896,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670888,
+          "mnemonic": "call",
+          "target": 5389787808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670924,
+          "mnemonic": "call",
+          "target": 5450660992,
+          "internal": false
+        },
+        {
+          "insn_va": 5450670975,
+          "mnemonic": "call",
+          "target": 5390652064,
+          "internal": false
+        },
+        {
+          "insn_va": 5450671003,
+          "mnemonic": "call",
+          "target": 5450665616,
+          "internal": false
+        },
+        {
+          "insn_va": 5450671011,
+          "mnemonic": "call",
+          "target": 5447349648,
+          "internal": false
+        },
+        {
+          "insn_va": 5450671025,
+          "mnemonic": "call",
+          "target": 5390119968,
+          "internal": false
+        },
+        {
+          "insn_va": 5450671040,
+          "mnemonic": "call",
+          "target": 5387338800,
+          "internal": false
+        }
+      ]
+    },
+    "helper_get_soul_subsystem": {
+      "label": "SearchMode helper getter 0x144e1a3c0",
+      "kind": "helper",
+      "va": 5450605504,
+      "rva": 81896384,
+      "extent": 5450605663,
+      "decoded_end": 5450605663,
+      "decoded_size": 159,
+      "instruction_count": 49,
+      "entry_sha256_32": "c495f4af68ff70a85a5ee7fad9285997585279bc5f279a78b4cf9419184e829b",
+      "body_sha256": "9f170e2c8b43cde12815c04d0b66dcfb9e07fe83d3058a1f784a4bc08e617889",
+      "branches": [
+        {
+          "insn_va": 5450605510,
+          "mnemonic": "call",
+          "target": 5418022544,
+          "internal": false
+        },
+        {
+          "insn_va": 5450605543,
+          "mnemonic": "call",
+          "target": 5449447136,
+          "internal": false
+        },
+        {
+          "insn_va": 5450605568,
+          "mnemonic": "call",
+          "target": 5389787808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450605573,
+          "mnemonic": "jmp",
+          "target": 5450605580,
+          "internal": true
+        },
+        {
+          "insn_va": 5450605582,
+          "mnemonic": "call",
+          "target": 5449447136,
+          "internal": false
+        },
+        {
+          "insn_va": 5450605620,
+          "mnemonic": "jmp",
+          "target": 5450605624,
+          "internal": true
+        },
+        {
+          "insn_va": 5450605650,
+          "mnemonic": "jmp",
+          "target": 5418021600,
+          "internal": false
+        }
+      ]
+    },
+    "helper_get_progress_144e1a2a0": {
+      "label": "SearchMode helper 0x144e1a2a0",
+      "kind": "helper",
+      "va": 5450605216,
+      "rva": 81896096,
+      "extent": 5450605375,
+      "decoded_end": 5450605375,
+      "decoded_size": 159,
+      "instruction_count": 49,
+      "entry_sha256_32": "46a630813f3572b56abf3ccc3798338ea82a33fd0723729773342f102cc10f25",
+      "body_sha256": "5881e1a46b3875813f6bf14c0a347f886d6b4fb2363608c50677560116e0ecf2",
+      "branches": [
+        {
+          "insn_va": 5450605222,
+          "mnemonic": "call",
+          "target": 5418022544,
+          "internal": false
+        },
+        {
+          "insn_va": 5450605255,
+          "mnemonic": "call",
+          "target": 5449431616,
+          "internal": false
+        },
+        {
+          "insn_va": 5450605280,
+          "mnemonic": "call",
+          "target": 5389787808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450605285,
+          "mnemonic": "jmp",
+          "target": 5450605292,
+          "internal": true
+        },
+        {
+          "insn_va": 5450605294,
+          "mnemonic": "call",
+          "target": 5449431616,
+          "internal": false
+        },
+        {
+          "insn_va": 5450605332,
+          "mnemonic": "jmp",
+          "target": 5450605336,
+          "internal": true
+        },
+        {
+          "insn_va": 5450605362,
+          "mnemonic": "jmp",
+          "target": 5418021600,
+          "internal": false
+        }
+      ]
+    },
+    "helper_SoulAvailableGate": {
+      "label": "Soul availability gate helper 0x144e2a800",
+      "kind": "helper",
+      "va": 5450672128,
+      "rva": 81963008,
+      "extent": 5450672222,
+      "decoded_end": 5450672222,
+      "decoded_size": 94,
+      "instruction_count": 33,
+      "entry_sha256_32": "2072ef19069a0578b0498dc81f7ca833584fa4e827fbdc91620491c69743bc7e",
+      "body_sha256": "ea8965a2b70dd411b3a23b0703890f383530108ddd10539c71456b4c0a0175fa",
+      "branches": [
+        {
+          "insn_va": 5450672144,
+          "mnemonic": "call",
+          "target": 5450683456,
+          "internal": false
+        },
+        {
+          "insn_va": 5450672173,
+          "mnemonic": "call",
+          "target": 5394035920,
+          "internal": false
+        }
+      ]
+    },
+    "helper_EraseAssignedSoul": {
+      "label": "Soul assignment map erase helper 0x144e343c0",
+      "kind": "helper",
+      "va": 5450712000,
+      "rva": 82002880,
+      "extent": 5450712237,
+      "decoded_end": 5450712237,
+      "decoded_size": 237,
+      "instruction_count": 65,
+      "entry_sha256_32": "741bb320a8a98a776a89720b996ff24ecaf4cfd6e51ce7bc4bc7a6cb7c75eb48",
+      "body_sha256": "b7dee2445f4ba7e706649b7dba5db4d9491957fc92bb0f9ca4a4759665ebc0f0",
+      "branches": [
+        {
+          "insn_va": 5450712035,
+          "mnemonic": "call",
+          "target": 5450682208,
+          "internal": false
+        },
+        {
+          "insn_va": 5450712216,
+          "mnemonic": "call",
+          "target": 5387650448,
+          "internal": false
+        }
+      ]
+    },
+    "helper_MakeInteractPointData": {
+      "label": "BCS_SoulSubsystem::MakeInteractPointData impl",
+      "kind": "impl",
+      "va": 5450690048,
+      "rva": 81980928,
+      "extent": 5450690953,
+      "decoded_end": 5450690953,
+      "decoded_size": 905,
+      "instruction_count": 247,
+      "entry_sha256_32": "e75b142572b4ba9e45ad2ef6d14436ed55da98506e180de45c2c5c4c33d9109e",
+      "body_sha256": "b8f0202f47dad8f95ad76aed0773ed1f425c434a9705443cf7acc49ced96051c",
+      "branches": [
+        {
+          "insn_va": 5450690105,
+          "mnemonic": "call",
+          "target": 5387475264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690114,
+          "mnemonic": "call",
+          "target": 5387475264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690123,
+          "mnemonic": "call",
+          "target": 5387475264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690132,
+          "mnemonic": "call",
+          "target": 5387475264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690141,
+          "mnemonic": "call",
+          "target": 5387475264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690150,
+          "mnemonic": "call",
+          "target": 5387475264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690159,
+          "mnemonic": "call",
+          "target": 5387475264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690168,
+          "mnemonic": "call",
+          "target": 5387475264,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690564,
+          "mnemonic": "call",
+          "target": 5387607344,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690710,
+          "mnemonic": "call",
+          "target": 5450684896,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690742,
+          "mnemonic": "call",
+          "target": 5390649408,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690749,
+          "mnemonic": "call",
+          "target": 5449451328,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690762,
+          "mnemonic": "call",
+          "target": 5390637728,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690777,
+          "mnemonic": "call",
+          "target": 5390720416,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690842,
+          "mnemonic": "call",
+          "target": 5389787808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690868,
+          "mnemonic": "call",
+          "target": 5386793824,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690902,
+          "mnemonic": "call",
+          "target": 5389787808,
+          "internal": false
+        },
+        {
+          "insn_va": 5450690921,
+          "mnemonic": "call",
+          "target": 5477540944,
+          "internal": false
+        }
+      ]
+    },
+    "helper_DemoBuild_stub": {
+      "label": "DemoBuild stub (xor al,al; ret; int3)",
+      "kind": "helper",
+      "va": 5440538240,
+      "rva": 71829120,
+      "extent": null,
+      "decoded_end": 5440538243,
+      "decoded_size": 3,
+      "instruction_count": 2,
+      "entry_sha256_32": "05f2a80f50509af600a2175b11ee1995e7fae809dd1c34dfcd47abe9246e7847",
+      "body_sha256": "01cb47d078b4841b8408ec4fe278efa83115c6f6e101972987507d2b2b57dcf0",
+      "branches": []
+    }
+  },
+  "anchors": [
+    {
+      "name": "HSA_null_check",
+      "ok": true,
+      "va": 5450606352,
+      "expected": "test rdx, rdx",
+      "mnemonic": "test",
+      "op_str": "rdx, rdx",
+      "normalized": "test rdx, rdx",
+      "bytes": "4885d2"
+    },
+    {
+      "name": "HSA_get_soul",
+      "ok": true,
+      "va": 5450606366,
+      "expected": "call 0x144e1a3c0",
+      "mnemonic": "call",
+      "op_str": "0x144e1a3c0",
+      "normalized": "call 0x144e1a3c0",
+      "bytes": "e89dfcffff"
+    },
+    {
+      "name": "HSA_count",
+      "ok": true,
+      "va": 5450606379,
+      "expected": "movsxd rdx, dword ptr [rbp+0xd8]",
+      "mnemonic": "movsxd",
+      "op_str": "rdx, dword ptr [rbp + 0xd8]",
+      "normalized": "movsxd rdx, dword ptr [rbp+0xd8]",
+      "bytes": "486395d8000000"
+    },
+    {
+      "name": "HSA_flag_check",
+      "ok": true,
+      "va": 5450606416,
+      "expected": "cmp byte ptr [rbx+0x10], 0",
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [rbx + 0x10], 0",
+      "normalized": "cmp byte ptr [rbx+0x10], 0",
+      "bytes": "807b1000"
+    },
+    {
+      "name": "HSA_id_load",
+      "ok": true,
+      "va": 5450606422,
+      "expected": "mov rax, qword ptr [rsi+0x34]",
+      "mnemonic": "mov",
+      "op_str": "rax, qword ptr [rsi + 0x34]",
+      "normalized": "mov rax, qword ptr [rsi+0x34]",
+      "bytes": "488b4634"
+    },
+    {
+      "name": "HSA_id_cmp",
+      "ok": true,
+      "va": 5450606426,
+      "expected": "cmp qword ptr [rbx+8], rax",
+      "mnemonic": "cmp",
+      "op_str": "qword ptr [rbx + 8], rax",
+      "normalized": "cmp qword ptr [rbx+8], rax",
+      "bytes": "48394308"
+    },
+    {
+      "name": "HSA_weak_resolve",
+      "ok": true,
+      "va": 5450606435,
+      "expected": "call 0x141504aa0",
+      "mnemonic": "call",
+      "op_str": "0x141504aa0",
+      "normalized": "call 0x141504aa0",
+      "bytes": "e838a36efc"
+    },
+    {
+      "name": "HSA_slot_byte",
+      "ok": true,
+      "va": 5450606463,
+      "expected": "movzx edx, byte ptr [rax+0x2a8]",
+      "mnemonic": "movzx",
+      "op_str": "edx, byte ptr [rax + 0x2a8]",
+      "normalized": "movzx edx, byte ptr [rax+0x2a8]",
+      "bytes": "0fb690a8020000"
+    },
+    {
+      "name": "HSA_erase_call",
+      "ok": true,
+      "va": 5450606470,
+      "expected": "call 0x144e343c0",
+      "mnemonic": "call",
+      "op_str": "0x144e343c0",
+      "normalized": "call 0x144e343c0",
+      "bytes": "e8359c0100"
+    },
+    {
+      "name": "HSA_tail_refresh",
+      "ok": true,
+      "va": 5450606503,
+      "expected": "jmp 0x144e1cf00",
+      "mnemonic": "jmp",
+      "op_str": "0x144e1cf00",
+      "normalized": "jmp 0x144e1cf00",
+      "bytes": "e954270000"
+    },
+    {
+      "name": "RSIP_count_guard",
+      "ok": true,
+      "va": 5450616585,
+      "expected": "cmp dword ptr [rcx+0xd8], 0",
+      "mnemonic": "cmp",
+      "op_str": "dword ptr [rcx + 0xd8], 0",
+      "normalized": "cmp dword ptr [rcx+0xd8], 0",
+      "bytes": "83b9d800000000"
+    },
+    {
+      "name": "RSIP_get_soul",
+      "ok": true,
+      "va": 5450616609,
+      "expected": "call 0x144e1a3c0",
+      "mnemonic": "call",
+      "op_str": "0x144e1a3c0",
+      "normalized": "call 0x144e1a3c0",
+      "bytes": "e89ad4ffff"
+    },
+    {
+      "name": "RSIP_flag_check",
+      "ok": true,
+      "va": 5450616722,
+      "expected": "cmp byte ptr [rdi+8], r15b",
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [rdi + 8], r15b",
+      "normalized": "cmp byte ptr [rdi+8], r15b",
+      "bytes": "44387f08"
+    },
+    {
+      "name": "RSIP_active_bit",
+      "ok": true,
+      "va": 5450616732,
+      "expected": "test byte ptr [rax+0x5d], 1",
+      "mnemonic": "test",
+      "op_str": "byte ptr [rax + 0x5d], 1",
+      "normalized": "test byte ptr [rax+0x5d], 1",
+      "bytes": "f6405d01"
+    },
+    {
+      "name": "RSIP_entry_id",
+      "ok": true,
+      "va": 5450616742,
+      "expected": "mov rdx, qword ptr [rdi]",
+      "mnemonic": "mov",
+      "op_str": "rdx, qword ptr [rdi]",
+      "normalized": "mov rdx, qword ptr [rdi]",
+      "bytes": "488b17"
+    },
+    {
+      "name": "RSIP_display_array",
+      "ok": true,
+      "va": 5450616745,
+      "expected": "lea rbx, [rax+0x378]",
+      "mnemonic": "lea",
+      "op_str": "rbx, [rax + 0x378]",
+      "normalized": "lea rbx, [rax+0x378]",
+      "bytes": "488d9878030000"
+    },
+    {
+      "name": "RSIP_eligible_call",
+      "ok": true,
+      "va": 5450616755,
+      "expected": "call 0x144e2a800",
+      "mnemonic": "call",
+      "op_str": "0x144e2a800",
+      "normalized": "call 0x144e2a800",
+      "bytes": "e848d80000"
+    },
+    {
+      "name": "RSIP_clear_count",
+      "ok": true,
+      "va": 5450616782,
+      "expected": "mov dword ptr [rbx+8], r15d",
+      "mnemonic": "mov",
+      "op_str": "dword ptr [rbx + 8], r15d",
+      "normalized": "mov dword ptr [rbx+8], r15d",
+      "bytes": "44897b08"
+    },
+    {
+      "name": "RSIP_clear_helper",
+      "ok": true,
+      "va": 5450616817,
+      "expected": "call 0x1411400d0",
+      "mnemonic": "call",
+      "op_str": "0x1411400d0",
+      "normalized": "call 0x1411400d0",
+      "bytes": "e8da3032fc"
+    },
+    {
+      "name": "RSIP_count_eq1",
+      "ok": true,
+      "va": 5450616827,
+      "expected": "cmp ecx, 1",
+      "mnemonic": "cmp",
+      "op_str": "ecx, 1",
+      "normalized": "cmp ecx, 1",
+      "bytes": "83f901"
+    },
+    {
+      "name": "RSIP_existing_id",
+      "ok": true,
+      "va": 5450616896,
+      "expected": "mov rax, qword ptr [rdi]",
+      "mnemonic": "mov",
+      "op_str": "rax, qword ptr [rdi]",
+      "normalized": "mov rax, qword ptr [rdi]",
+      "bytes": "488b07"
+    },
+    {
+      "name": "RSIP_existing_obj_id",
+      "ok": true,
+      "va": 5450616899,
+      "expected": "cmp qword ptr [rsi+0x60], rax",
+      "mnemonic": "cmp",
+      "op_str": "qword ptr [rsi + 0x60], rax",
+      "normalized": "cmp qword ptr [rsi+0x60], rax",
+      "bytes": "48394660"
+    },
+    {
+      "name": "RSIP_source_lookup",
+      "ok": true,
+      "va": 5450616911,
+      "expected": "call 0x144e2d440",
+      "mnemonic": "call",
+      "op_str": "0x144e2d440",
+      "normalized": "call 0x144e2d440",
+      "bytes": "e8ec030100"
+    },
+    {
+      "name": "RSIP_make_data",
+      "ok": true,
+      "va": 5450616932,
+      "expected": "call 0x144e2ee00",
+      "mnemonic": "call",
+      "op_str": "0x144e2ee00",
+      "normalized": "call 0x144e2ee00",
+      "bytes": "e8971d0100"
+    },
+    {
+      "name": "RSIP_out_array",
+      "ok": true,
+      "va": 5450616937,
+      "expected": "lea rsi, [rax+0x88]",
+      "mnemonic": "lea",
+      "op_str": "rsi, [rax + 0x88]",
+      "normalized": "lea rsi, [rax+0x88]",
+      "bytes": "488db088000000"
+    },
+    {
+      "name": "RSIP_move_ptr",
+      "ok": true,
+      "va": 5450616965,
+      "expected": "mov qword ptr [rbx], rax",
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rbx], rax",
+      "normalized": "mov qword ptr [rbx], rax",
+      "bytes": "488903"
+    },
+    {
+      "name": "RSIP_destroy_tmp",
+      "ok": true,
+      "va": 5450616992,
+      "expected": "call 0x144d12a60",
+      "mnemonic": "call",
+      "op_str": "0x144d12a60",
+      "normalized": "call 0x144d12a60",
+      "bytes": "e8bb59efff"
+    },
+    {
+      "name": "RSIP_stride",
+      "ok": true,
+      "va": 5450616997,
+      "expected": "add rdi, 0x14",
+      "mnemonic": "add",
+      "op_str": "rdi, 0x14",
+      "normalized": "add rdi, 0x14",
+      "bytes": "4883c714"
+    },
+    {
+      "name": "GATE_lookup",
+      "ok": true,
+      "va": 5450672144,
+      "expected": "call 0x144e2d440",
+      "mnemonic": "call",
+      "op_str": "0x144e2d440",
+      "normalized": "call 0x144e2d440",
+      "bytes": "e82b2c0000"
+    },
+    {
+      "name": "GATE_enabled",
+      "ok": true,
+      "va": 5450672154,
+      "expected": "cmp byte ptr [rax+0x30], 0",
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [rax + 0x30], 0",
+      "normalized": "cmp byte ptr [rax+0x30], 0",
+      "bytes": "80783000"
+    },
+    {
+      "name": "GATE_reacquire",
+      "ok": true,
+      "va": 5450672160,
+      "expected": "cmp byte ptr [rax+0x3c], 1",
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [rax + 0x3c], 1",
+      "normalized": "cmp byte ptr [rax+0x3c], 1",
+      "bytes": "80783c01"
+    },
+    {
+      "name": "GATE_count_lookup",
+      "ok": true,
+      "va": 5450672173,
+      "expected": "call 0x1418274d0",
+      "mnemonic": "call",
+      "op_str": "0x1418274d0",
+      "normalized": "call 0x1418274d0",
+      "bytes": "e89ecc9ffc"
+    },
+    {
+      "name": "GATE_count_load",
+      "ok": true,
+      "va": 5450672183,
+      "expected": "mov eax, dword ptr [rax]",
+      "mnemonic": "mov",
+      "op_str": "eax, dword ptr [rax]",
+      "normalized": "mov eax, dword ptr [rax]",
+      "bytes": "8b00"
+    },
+    {
+      "name": "GATE_count_pos",
+      "ok": true,
+      "va": 5450672192,
+      "expected": "test eax, eax",
+      "mnemonic": "test",
+      "op_str": "eax, eax",
+      "normalized": "test eax, eax",
+      "bytes": "85c0"
+    },
+    {
+      "name": "ERASE_value_cmp",
+      "ok": true,
+      "va": 5450712049,
+      "expected": "cmp qword ptr [rax], rbx",
+      "mnemonic": "cmp",
+      "op_str": "qword ptr [rax], rbx",
+      "normalized": "cmp qword ptr [rax], rbx",
+      "bytes": "483918"
+    },
+    {
+      "name": "ERASE_key_cmp",
+      "ok": true,
+      "va": 5450712119,
+      "expected": "cmp byte ptr [r10+rcx*4], sil",
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [r10 + rcx*4], sil",
+      "normalized": "cmp byte ptr [r10+rcx*4], sil",
+      "bytes": "4138348a"
+    },
+    {
+      "name": "ERASE_unlink_write",
+      "ok": true,
+      "va": 5450712211,
+      "expected": "mov dword ptr [rcx], eax",
+      "mnemonic": "mov",
+      "op_str": "dword ptr [rcx], eax",
+      "normalized": "mov dword ptr [rcx], eax",
+      "bytes": "8901"
+    },
+    {
+      "name": "ERASE_free_call",
+      "ok": true,
+      "va": 5450712216,
+      "expected": "call 0x141210590",
+      "mnemonic": "call",
+      "op_str": "0x141210590",
+      "normalized": "call 0x141210590",
+      "bytes": "e8f3c03dfc"
+    },
+    {
+      "name": "HSS_progress_call",
+      "ok": true,
+      "va": 5450687859,
+      "expected": "call 0x144e2dc40",
+      "mnemonic": "call",
+      "op_str": "0x144e2dc40",
+      "normalized": "call 0x144e2dc40",
+      "bytes": "e8c8f6ffff"
+    },
+    {
+      "name": "HSS_gamelevel_call",
+      "ok": true,
+      "va": 5450687888,
+      "expected": "call 0x144e0a880",
+      "mnemonic": "call",
+      "op_str": "0x144e0a880",
+      "normalized": "call 0x144e0a880",
+      "bytes": "e8ebc2fdff"
+    },
+    {
+      "name": "HSS_stage_match",
+      "ok": true,
+      "va": 5450687952,
+      "expected": "cmp dword ptr [r14 - 8], r13d",
+      "mnemonic": "cmp",
+      "op_str": "dword ptr [r14 - 8], r13d",
+      "normalized": "cmp dword ptr [r14 - 8], r13d",
+      "bytes": "45396ef8"
+    },
+    {
+      "name": "HSS_demobuild",
+      "ok": true,
+      "va": 5450687998,
+      "expected": "call 0x144480680",
+      "mnemonic": "call",
+      "op_str": "0x144480680",
+      "normalized": "call 0x144480680",
+      "bytes": "e87d2065ff"
+    },
+    {
+      "name": "HSS_key_class",
+      "ok": true,
+      "va": 5450688061,
+      "expected": "call 0x144d053b0",
+      "mnemonic": "call",
+      "op_str": "0x144d053b0",
+      "normalized": "call 0x144d053b0",
+      "bytes": "e86e6dedff"
+    },
+    {
+      "name": "HSS_keyid_load",
+      "ok": true,
+      "va": 5450688096,
+      "expected": "mov rdx, qword ptr [rdi+0x2c]",
+      "mnemonic": "mov",
+      "op_str": "rdx, qword ptr [rdi + 0x2c]",
+      "normalized": "mov rdx, qword ptr [rdi+0x2c]",
+      "bytes": "488b572c"
+    },
+    {
+      "name": "HSS_owned_scan",
+      "ok": true,
+      "va": 5450688150,
+      "expected": "cmp qword ptr [rax], rdx",
+      "mnemonic": "cmp",
+      "op_str": "qword ptr [rax], rdx",
+      "normalized": "cmp qword ptr [rax], rdx",
+      "bytes": "483910"
+    },
+    {
+      "name": "HSS_grant_call",
+      "ok": true,
+      "va": 5450688167,
+      "expected": "call 0x144e2e240",
+      "mnemonic": "call",
+      "op_str": "0x144e2e240",
+      "normalized": "call 0x144e2e240",
+      "bytes": "e894fbffff"
+    },
+    {
+      "name": "HSS_build_call",
+      "ok": true,
+      "va": 5450688354,
+      "expected": "call 0x144e2a3f0",
+      "mnemonic": "call",
+      "op_str": "0x144e2a3f0",
+      "normalized": "call 0x144e2a3f0",
+      "bytes": "e889bcffff"
+    },
+    {
+      "name": "GSA_count_calc",
+      "ok": true,
+      "va": 5450685992,
+      "expected": "mov r8d, dword ptr [rcx+0x148]",
+      "mnemonic": "mov",
+      "op_str": "r8d, dword ptr [rcx + 0x148]",
+      "normalized": "mov r8d, dword ptr [rcx+0x148]",
+      "bytes": "448b8148010000"
+    },
+    {
+      "name": "GSA_holes_sub",
+      "ok": true,
+      "va": 5450685999,
+      "expected": "sub r8d, dword ptr [rcx+0x174]",
+      "mnemonic": "sub",
+      "op_str": "r8d, dword ptr [rcx + 0x174]",
+      "normalized": "sub r8d, dword ptr [rcx+0x174]",
+      "bytes": "442b8174010000"
+    },
+    {
+      "name": "GSA_map_base",
+      "ok": true,
+      "va": 5450686055,
+      "expected": "lea r12, [rsi+0x140]",
+      "mnemonic": "lea",
+      "op_str": "r12, [rsi + 0x140]",
+      "normalized": "lea r12, [rsi+0x140]",
+      "bytes": "4c8da640010000"
+    },
+    {
+      "name": "GSA_elem_stride",
+      "ok": true,
+      "va": 5450686420,
+      "expected": "lea rcx, [rax+rax*4]",
+      "mnemonic": "lea",
+      "op_str": "rcx, [rax + rax*4]",
+      "normalized": "lea rcx, [rax+rax*4]",
+      "bytes": "488d0c80"
+    },
+    {
+      "name": "GSA_key_load",
+      "ok": true,
+      "va": 5450686487,
+      "expected": "movzx eax, byte ptr [rsi]",
+      "mnemonic": "movzx",
+      "op_str": "eax, byte ptr [rsi]",
+      "normalized": "movzx eax, byte ptr [rsi]",
+      "bytes": "0fb606"
+    },
+    {
+      "name": "GSA_value_load",
+      "ok": true,
+      "va": 5450686496,
+      "expected": "mov rax, qword ptr [rsi+4]",
+      "mnemonic": "mov",
+      "op_str": "rax, qword ptr [rsi + 4]",
+      "normalized": "mov rax, qword ptr [rsi+4]",
+      "bytes": "488b4604"
+    },
+    {
+      "name": "GSA_value_store",
+      "ok": true,
+      "va": 5450686500,
+      "expected": "mov qword ptr [rbx+4], rax",
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rbx + 4], rax",
+      "normalized": "mov qword ptr [rbx+4], rax",
+      "bytes": "48894304"
+    },
+    {
+      "name": "CSA_thunk",
+      "ok": true,
+      "va": 5450672560,
+      "expected": "jmp 0x144e2a9c0",
+      "mnemonic": "jmp",
+      "op_str": "0x144e2a9c0",
+      "normalized": "jmp 0x144e2a9c0",
+      "bytes": "e90b000000"
+    },
+    {
+      "name": "CSA_map_base",
+      "ok": true,
+      "va": 5450672599,
+      "expected": "lea rbx, [rcx+0x140]",
+      "mnemonic": "lea",
+      "op_str": "rbx, [rcx + 0x140]",
+      "normalized": "lea rbx, [rcx+0x140]",
+      "bytes": "488d9940010000"
+    },
+    {
+      "name": "CSA_bucket_check",
+      "ok": true,
+      "va": 5450672609,
+      "expected": "cmp dword ptr [rbx+0x48], 1",
+      "mnemonic": "cmp",
+      "op_str": "dword ptr [rbx + 0x48], 1",
+      "normalized": "cmp dword ptr [rbx+0x48], 1",
+      "bytes": "837b4801"
+    },
+    {
+      "name": "CSA_map_clear_call",
+      "ok": true,
+      "va": 5450672621,
+      "expected": "call 0x144c6a610",
+      "mnemonic": "call",
+      "op_str": "0x144c6a610",
+      "normalized": "call 0x144c6a610",
+      "bytes": "e81efce3ff"
+    },
+    {
+      "name": "CSA_extra_ptr",
+      "ok": true,
+      "va": 5450672739,
+      "expected": "mov rsi, qword ptr [r13+0x190]",
+      "mnemonic": "mov",
+      "op_str": "rsi, qword ptr [r13 + 0x190]",
+      "normalized": "mov rsi, qword ptr [r13+0x190]",
+      "bytes": "498bb590010000"
+    },
+    {
+      "name": "CSA_cleanup_call",
+      "ok": true,
+      "va": 5450672797,
+      "expected": "call 0x144e319c0",
+      "mnemonic": "call",
+      "op_str": "0x144e319c0",
+      "normalized": "call 0x144e319c0",
+      "bytes": "e81e6f0000"
+    },
+    {
+      "name": "CSA_tail",
+      "ok": true,
+      "va": 5450674237,
+      "expected": "jmp 0x1414d0a20",
+      "mnemonic": "jmp",
+      "op_str": "0x1414d0a20",
+      "normalized": "jmp 0x1414d0a20",
+      "bytes": "e9de596afc"
+    },
+    {
+      "name": "LOOKUP_flag3c0",
+      "ok": true,
+      "va": 5450683460,
+      "expected": "cmp byte ptr [rcx+0x3c0], 0",
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [rcx + 0x3c0], 0",
+      "normalized": "cmp byte ptr [rcx+0x3c0], 0",
+      "bytes": "80b9c003000000"
+    },
+    {
+      "name": "LOOKUP_load_c3c1",
+      "ok": true,
+      "va": 5450683490,
+      "expected": "movzx edi, byte ptr [rcx+0x3c1]",
+      "mnemonic": "movzx",
+      "op_str": "edi, byte ptr [rcx + 0x3c1]",
+      "normalized": "movzx edi, byte ptr [rcx+0x3c1]",
+      "bytes": "0fb6b9c1030000"
+    },
+    {
+      "name": "LOOKUP_demobuild",
+      "ok": true,
+      "va": 5450683497,
+      "expected": "call 0x144480680",
+      "mnemonic": "call",
+      "op_str": "0x144480680",
+      "normalized": "call 0x144480680",
+      "bytes": "e8123265ff"
+    },
+    {
+      "name": "LOOKUP_cmp_dil_al",
+      "ok": true,
+      "va": 5450683502,
+      "expected": "cmp dil, al",
+      "mnemonic": "cmp",
+      "op_str": "dil, al",
+      "normalized": "cmp dil, al",
+      "bytes": "403af8"
+    },
+    {
+      "name": "LOOKUP_rebuild_call",
+      "ok": true,
+      "va": 5450683515,
+      "expected": "call 0x144e29da0",
+      "mnemonic": "call",
+      "op_str": "0x144e29da0",
+      "normalized": "call 0x144e29da0",
+      "bytes": "e820c9ffff"
+    },
+    {
+      "name": "LOOKUP_map_base",
+      "ok": true,
+      "va": 5450683520,
+      "expected": "lea rcx, [rsi+0x320]",
+      "mnemonic": "lea",
+      "op_str": "rcx, [rsi + 0x320]",
+      "normalized": "lea rcx, [rsi+0x320]",
+      "bytes": "488d8e20030000"
+    },
+    {
+      "name": "LOOKUP_map_find_call",
+      "ok": true,
+      "va": 5450683530,
+      "expected": "call 0x144c67fe0",
+      "mnemonic": "call",
+      "op_str": "0x144c67fe0",
+      "normalized": "call 0x144c67fe0",
+      "bytes": "e851abe3ff"
+    },
+    {
+      "name": "LOOKUP_deref_slot",
+      "ok": true,
+      "va": 5450683550,
+      "expected": "mov rax, qword ptr [rax]",
+      "mnemonic": "mov",
+      "op_str": "rax, qword ptr [rax]",
+      "normalized": "mov rax, qword ptr [rax]",
+      "bytes": "488b00"
+    },
+    {
+      "name": "REBUILD_set_c3c0",
+      "ok": true,
+      "va": 5450669514,
+      "expected": "mov byte ptr [rcx+0x3c0], 1",
+      "mnemonic": "mov",
+      "op_str": "byte ptr [rcx + 0x3c0], 1",
+      "normalized": "mov byte ptr [rcx+0x3c0], 1",
+      "bytes": "c681c003000001"
+    },
+    {
+      "name": "REBUILD_demobuild",
+      "ok": true,
+      "va": 5450669521,
+      "expected": "call 0x144480680",
+      "mnemonic": "call",
+      "op_str": "0x144480680",
+      "normalized": "call 0x144480680",
+      "bytes": "e8aa6865ff"
+    },
+    {
+      "name": "REBUILD_map1_base",
+      "ok": true,
+      "va": 5450669526,
+      "expected": "lea rdi, [rsi+0x320]",
+      "mnemonic": "lea",
+      "op_str": "rdi, [rsi + 0x320]",
+      "normalized": "lea rdi, [rsi+0x320]",
+      "bytes": "488dbe20030000"
+    },
+    {
+      "name": "REBUILD_store_c3c1",
+      "ok": true,
+      "va": 5450669533,
+      "expected": "mov byte ptr [rsi+0x3c1], al",
+      "mnemonic": "mov",
+      "op_str": "byte ptr [rsi + 0x3c1], al",
+      "normalized": "mov byte ptr [rsi+0x3c1], al",
+      "bytes": "8886c1030000"
+    },
+    {
+      "name": "REBUILD_map1_hash_cmp",
+      "ok": true,
+      "va": 5450669539,
+      "expected": "cmp dword ptr [rdi+0x48], 1",
+      "mnemonic": "cmp",
+      "op_str": "dword ptr [rdi + 0x48], 1",
+      "normalized": "cmp dword ptr [rdi+0x48], 1",
+      "bytes": "837f4801"
+    },
+    {
+      "name": "REBUILD_map1_reset_call",
+      "ok": true,
+      "va": 5450669550,
+      "expected": "call 0x144c6a820",
+      "mnemonic": "call",
+      "op_str": "0x144c6a820",
+      "normalized": "call 0x144c6a820",
+      "bytes": "e82d0ae4ff"
+    },
+    {
+      "name": "REBUILD_map1_reserve_call",
+      "ok": true,
+      "va": 5450669601,
+      "expected": "call 0x1411400d0",
+      "mnemonic": "call",
+      "op_str": "0x1411400d0",
+      "normalized": "call 0x1411400d0",
+      "bytes": "e8aa6231fc"
+    },
+    {
+      "name": "REBUILD_map1_firstfree_set",
+      "ok": true,
+      "va": 5450669610,
+      "expected": "mov dword ptr [rdi+0x30], 0xffffffff",
+      "mnemonic": "mov",
+      "op_str": "dword ptr [rdi + 0x30], 0xffffffff",
+      "normalized": "mov dword ptr [rdi+0x30], 0xffffffff",
+      "bytes": "c74730ffffffff"
+    },
+    {
+      "name": "REBUILD_map1_bitarr_call",
+      "ok": true,
+      "va": 5450669648,
+      "expected": "call 0x141151160",
+      "mnemonic": "call",
+      "op_str": "0x141151160",
+      "normalized": "call 0x141151160",
+      "bytes": "e80b7332fc"
+    },
+    {
+      "name": "REBUILD_map1_after_call",
+      "ok": true,
+      "va": 5450669667,
+      "expected": "call 0x144aff590",
+      "mnemonic": "call",
+      "op_str": "0x144aff590",
+      "normalized": "call 0x144aff590",
+      "bytes": "e82857cdff"
+    },
+    {
+      "name": "REBUILD_map2_base",
+      "ok": true,
+      "va": 5450669672,
+      "expected": "add rsi, 0x370",
+      "mnemonic": "add",
+      "op_str": "rsi, 0x370",
+      "normalized": "add rsi, 0x370",
+      "bytes": "4881c670030000"
+    },
+    {
+      "name": "REBUILD_map2_reset_call",
+      "ok": true,
+      "va": 5450669690,
+      "expected": "call 0x144c6a820",
+      "mnemonic": "call",
+      "op_str": "0x144c6a820",
+      "normalized": "call 0x144c6a820",
+      "bytes": "e8a109e4ff"
+    },
+    {
+      "name": "REBUILD_map2_reserve_call",
+      "ok": true,
+      "va": 5450669738,
+      "expected": "call 0x1411400d0",
+      "mnemonic": "call",
+      "op_str": "0x1411400d0",
+      "normalized": "call 0x1411400d0",
+      "bytes": "e8216231fc"
+    },
+    {
+      "name": "REBUILD_map2_bitarr_call",
+      "ok": true,
+      "va": 5450669785,
+      "expected": "call 0x141151160",
+      "mnemonic": "call",
+      "op_str": "0x141151160",
+      "normalized": "call 0x141151160",
+      "bytes": "e8827232fc"
+    },
+    {
+      "name": "REBUILD_map2_after_call",
+      "ok": true,
+      "va": 5450669804,
+      "expected": "call 0x144aff590",
+      "mnemonic": "call",
+      "op_str": "0x144aff590",
+      "normalized": "call 0x144aff590",
+      "bytes": "e89f56cdff"
+    },
+    {
+      "name": "REBUILD_enum_setup_call",
+      "ok": true,
+      "va": 5450669820,
+      "expected": "call 0x141304350",
+      "mnemonic": "call",
+      "op_str": "0x141304350",
+      "normalized": "call 0x141304350",
+      "bytes": "e84fa44dfc"
+    },
+    {
+      "name": "REBUILD_enum_52a0_call",
+      "ok": true,
+      "va": 5450669828,
+      "expected": "call 0x1412e52a0",
+      "mnemonic": "call",
+      "op_str": "0x1412e52a0",
+      "normalized": "call 0x1412e52a0",
+      "bytes": "e897b34bfc"
+    },
+    {
+      "name": "REBUILD_enum_66a0_call",
+      "ok": true,
+      "va": 5450669839,
+      "expected": "call 0x1412e66a0",
+      "mnemonic": "call",
+      "op_str": "0x1412e66a0",
+      "normalized": "call 0x1412e66a0",
+      "bytes": "e88cc74bfc"
+    },
+    {
+      "name": "REBUILD_class_soul_call",
+      "ok": true,
+      "va": 5450669878,
+      "expected": "call 0x144d063e0",
+      "mnemonic": "call",
+      "op_str": "0x144d063e0",
+      "normalized": "call 0x144d063e0",
+      "bytes": "e8a5c4edff"
+    },
+    {
+      "name": "REBUILD_insert_soul_call",
+      "ok": true,
+      "va": 5450670334,
+      "expected": "call 0x144e27c80",
+      "mnemonic": "call",
+      "op_str": "0x144e27c80",
+      "normalized": "call 0x144e27c80",
+      "bytes": "e87ddbffff"
+    },
+    {
+      "name": "REBUILD_class_key_call",
+      "ok": true,
+      "va": 5450670482,
+      "expected": "call 0x144d053b0",
+      "mnemonic": "call",
+      "op_str": "0x144d053b0",
+      "normalized": "call 0x144d053b0",
+      "bytes": "e819b2edff"
+    },
+    {
+      "name": "REBUILD_insert_key_call",
+      "ok": true,
+      "va": 5450670924,
+      "expected": "call 0x144e27c80",
+      "mnemonic": "call",
+      "op_str": "0x144e27c80",
+      "normalized": "call 0x144e27c80",
+      "bytes": "e82fd9ffff"
+    },
+    {
+      "name": "REBUILD_final_cleanup_call",
+      "ok": true,
+      "va": 5450671011,
+      "expected": "call 0x144aff590",
+      "mnemonic": "call",
+      "op_str": "0x144aff590",
+      "normalized": "call 0x144aff590",
+      "bytes": "e8e851cdff"
+    },
+    {
+      "name": "REBUILD_free_array_call",
+      "ok": true,
+      "va": 5450671040,
+      "expected": "call 0x1411c4430",
+      "mnemonic": "call",
+      "op_str": "0x1411c4430",
+      "normalized": "call 0x1411c4430",
+      "bytes": "e86ba039fc"
+    },
+    {
+      "name": "REBUILD_ret",
+      "ok": true,
+      "va": 5450671082,
+      "expected": "ret",
+      "mnemonic": "ret",
+      "op_str": "",
+      "normalized": "ret",
+      "bytes": "c3"
+    },
+    {
+      "name": "DEMO_stub",
+      "ok": true,
+      "va": 5440538240,
+      "expected": "xor al, al",
+      "mnemonic": "xor",
+      "op_str": "al, al",
+      "normalized": "xor al, al",
+      "bytes": "32c0"
+    }
+  ],
+  "edges": [
+    {
+      "name": "HSA_get_soul",
+      "ok": true,
+      "owner_va": 5450606336,
+      "site_va": 5450606366,
+      "expected_mnemonic": "call",
+      "expected_target": 5450605504,
+      "actual": {
+        "insn_va": 5450606366,
+        "mnemonic": "call",
+        "target": 5450605504,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSA_weak_resolve",
+      "ok": true,
+      "owner_va": 5450606336,
+      "site_va": 5450606435,
+      "expected_mnemonic": "call",
+      "expected_target": 5390748320,
+      "actual": {
+        "insn_va": 5450606435,
+        "mnemonic": "call",
+        "target": 5390748320,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSA_erase",
+      "ok": true,
+      "owner_va": 5450606336,
+      "site_va": 5450606470,
+      "expected_mnemonic": "call",
+      "expected_target": 5450712000,
+      "actual": {
+        "insn_va": 5450606470,
+        "mnemonic": "call",
+        "target": 5450712000,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSA_tail_refresh",
+      "ok": true,
+      "owner_va": 5450606336,
+      "site_va": 5450606503,
+      "expected_mnemonic": "jmp",
+      "expected_target": 5450616576,
+      "actual": {
+        "insn_va": 5450606503,
+        "mnemonic": "jmp",
+        "target": 5450616576,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_get_soul",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616609,
+      "expected_mnemonic": "call",
+      "expected_target": 5450605504,
+      "actual": {
+        "insn_va": 5450616609,
+        "mnemonic": "call",
+        "target": 5450605504,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_weak_resolve",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616708,
+      "expected_mnemonic": "call",
+      "expected_target": 5390748320,
+      "actual": {
+        "insn_va": 5450616708,
+        "mnemonic": "call",
+        "target": 5390748320,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_gate",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616755,
+      "expected_mnemonic": "call",
+      "expected_target": 5450672128,
+      "actual": {
+        "insn_va": 5450616755,
+        "mnemonic": "call",
+        "target": 5450672128,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_clear_helper",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616817,
+      "expected_mnemonic": "call",
+      "expected_target": 5386797264,
+      "actual": {
+        "insn_va": 5450616817,
+        "mnemonic": "call",
+        "target": 5386797264,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_class_default",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616845,
+      "expected_mnemonic": "call",
+      "expected_target": 5449451328,
+      "actual": {
+        "insn_va": 5450616845,
+        "mnemonic": "call",
+        "target": 5449451328,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_source_lookup",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616911,
+      "expected_mnemonic": "call",
+      "expected_target": 5450683456,
+      "actual": {
+        "insn_va": 5450616911,
+        "mnemonic": "call",
+        "target": 5450683456,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_make_data",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616932,
+      "expected_mnemonic": "call",
+      "expected_target": 5450690048,
+      "actual": {
+        "insn_va": 5450616932,
+        "mnemonic": "call",
+        "target": 5450690048,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_free_old",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616957,
+      "expected_mnemonic": "call",
+      "expected_target": 5387338800,
+      "actual": {
+        "insn_va": 5450616957,
+        "mnemonic": "call",
+        "target": 5387338800,
+        "internal": false
+      }
+    },
+    {
+      "name": "RSIP_destroy_tmp",
+      "ok": true,
+      "owner_va": 5450616576,
+      "site_va": 5450616992,
+      "expected_mnemonic": "call",
+      "expected_target": 5449525856,
+      "actual": {
+        "insn_va": 5450616992,
+        "mnemonic": "call",
+        "target": 5449525856,
+        "internal": false
+      }
+    },
+    {
+      "name": "GATE_data_lookup",
+      "ok": true,
+      "owner_va": 5450672128,
+      "site_va": 5450672144,
+      "expected_mnemonic": "call",
+      "expected_target": 5450683456,
+      "actual": {
+        "insn_va": 5450672144,
+        "mnemonic": "call",
+        "target": 5450683456,
+        "internal": false
+      }
+    },
+    {
+      "name": "GATE_count_lookup",
+      "ok": true,
+      "owner_va": 5450672128,
+      "site_va": 5450672173,
+      "expected_mnemonic": "call",
+      "expected_target": 5394035920,
+      "actual": {
+        "insn_va": 5450672173,
+        "mnemonic": "call",
+        "target": 5394035920,
+        "internal": false
+      }
+    },
+    {
+      "name": "ERASE_map_lookup",
+      "ok": true,
+      "owner_va": 5450712000,
+      "site_va": 5450712035,
+      "expected_mnemonic": "call",
+      "expected_target": 5450682208,
+      "actual": {
+        "insn_va": 5450712035,
+        "mnemonic": "call",
+        "target": 5450682208,
+        "internal": false
+      }
+    },
+    {
+      "name": "ERASE_remove",
+      "ok": true,
+      "owner_va": 5450712000,
+      "site_va": 5450712216,
+      "expected_mnemonic": "call",
+      "expected_target": 5387650448,
+      "actual": {
+        "insn_va": 5450712216,
+        "mnemonic": "call",
+        "target": 5387650448,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSS_progress",
+      "ok": true,
+      "owner_va": 5450687712,
+      "site_va": 5450687859,
+      "expected_mnemonic": "call",
+      "expected_target": 5450685504,
+      "actual": {
+        "insn_va": 5450687859,
+        "mnemonic": "call",
+        "target": 5450685504,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSS_gamelevel",
+      "ok": true,
+      "owner_va": 5450687712,
+      "site_va": 5450687888,
+      "expected_mnemonic": "call",
+      "expected_target": 5450541184,
+      "actual": {
+        "insn_va": 5450687888,
+        "mnemonic": "call",
+        "target": 5450541184,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSS_demobuild",
+      "ok": true,
+      "owner_va": 5450687712,
+      "site_va": 5450687998,
+      "expected_mnemonic": "call",
+      "expected_target": 5440538240,
+      "actual": {
+        "insn_va": 5450687998,
+        "mnemonic": "call",
+        "target": 5440538240,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSS_key_class",
+      "ok": true,
+      "owner_va": 5450687712,
+      "site_va": 5450688061,
+      "expected_mnemonic": "call",
+      "expected_target": 5449470896,
+      "actual": {
+        "insn_va": 5450688061,
+        "mnemonic": "call",
+        "target": 5449470896,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSS_grant",
+      "ok": true,
+      "owner_va": 5450687712,
+      "site_va": 5450688167,
+      "expected_mnemonic": "call",
+      "expected_target": 5450687040,
+      "actual": {
+        "insn_va": 5450688167,
+        "mnemonic": "call",
+        "target": 5450687040,
+        "internal": false
+      }
+    },
+    {
+      "name": "HSS_build",
+      "ok": true,
+      "owner_va": 5450687712,
+      "site_va": 5450688354,
+      "expected_mnemonic": "call",
+      "expected_target": 5450671088,
+      "actual": {
+        "insn_va": 5450688354,
+        "mnemonic": "call",
+        "target": 5450671088,
+        "internal": false
+      }
+    },
+    {
+      "name": "CSA_map_clear",
+      "ok": true,
+      "owner_va": 5450672576,
+      "site_va": 5450672621,
+      "expected_mnemonic": "call",
+      "expected_target": 5448836624,
+      "actual": {
+        "insn_va": 5450672621,
+        "mnemonic": "call",
+        "target": 5448836624,
+        "internal": false
+      }
+    },
+    {
+      "name": "CSA_cleanup",
+      "ok": true,
+      "owner_va": 5450672576,
+      "site_va": 5450672797,
+      "expected_mnemonic": "call",
+      "expected_target": 5450701248,
+      "actual": {
+        "insn_va": 5450672797,
+        "mnemonic": "call",
+        "target": 5450701248,
+        "internal": false
+      }
+    },
+    {
+      "name": "CSA_tail",
+      "ok": true,
+      "owner_va": 5450672576,
+      "site_va": 5450674237,
+      "expected_mnemonic": "jmp",
+      "expected_target": 5390535200,
+      "actual": {
+        "insn_va": 5450674237,
+        "mnemonic": "jmp",
+        "target": 5390535200,
+        "internal": false
+      }
+    },
+    {
+      "name": "LOOKUP_demobuild",
+      "ok": true,
+      "owner_va": 5450683456,
+      "site_va": 5450683497,
+      "expected_mnemonic": "call",
+      "expected_target": 5440538240,
+      "actual": {
+        "insn_va": 5450683497,
+        "mnemonic": "call",
+        "target": 5440538240,
+        "internal": false
+      }
+    },
+    {
+      "name": "LOOKUP_rebuild",
+      "ok": true,
+      "owner_va": 5450683456,
+      "site_va": 5450683515,
+      "expected_mnemonic": "call",
+      "expected_target": 5450669472,
+      "actual": {
+        "insn_va": 5450683515,
+        "mnemonic": "call",
+        "target": 5450669472,
+        "internal": false
+      }
+    },
+    {
+      "name": "LOOKUP_map_find",
+      "ok": true,
+      "owner_va": 5450683456,
+      "site_va": 5450683530,
+      "expected_mnemonic": "call",
+      "expected_target": 5448826848,
+      "actual": {
+        "insn_va": 5450683530,
+        "mnemonic": "call",
+        "target": 5448826848,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_demobuild",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669521,
+      "expected_mnemonic": "call",
+      "expected_target": 5440538240,
+      "actual": {
+        "insn_va": 5450669521,
+        "mnemonic": "call",
+        "target": 5440538240,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_map1_reset",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669550,
+      "expected_mnemonic": "call",
+      "expected_target": 5448837152,
+      "actual": {
+        "insn_va": 5450669550,
+        "mnemonic": "call",
+        "target": 5448837152,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_map1_reserve",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669601,
+      "expected_mnemonic": "call",
+      "expected_target": 5386797264,
+      "actual": {
+        "insn_va": 5450669601,
+        "mnemonic": "call",
+        "target": 5386797264,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_map1_bitarr",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669648,
+      "expected_mnemonic": "call",
+      "expected_target": 5386867040,
+      "actual": {
+        "insn_va": 5450669648,
+        "mnemonic": "call",
+        "target": 5386867040,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_map1_after",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669667,
+      "expected_mnemonic": "call",
+      "expected_target": 5447349648,
+      "actual": {
+        "insn_va": 5450669667,
+        "mnemonic": "call",
+        "target": 5447349648,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_map2_reset",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669690,
+      "expected_mnemonic": "call",
+      "expected_target": 5448837152,
+      "actual": {
+        "insn_va": 5450669690,
+        "mnemonic": "call",
+        "target": 5448837152,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_map2_reserve",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669738,
+      "expected_mnemonic": "call",
+      "expected_target": 5386797264,
+      "actual": {
+        "insn_va": 5450669738,
+        "mnemonic": "call",
+        "target": 5386797264,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_map2_bitarr",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669785,
+      "expected_mnemonic": "call",
+      "expected_target": 5386867040,
+      "actual": {
+        "insn_va": 5450669785,
+        "mnemonic": "call",
+        "target": 5386867040,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_map2_after",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669804,
+      "expected_mnemonic": "call",
+      "expected_target": 5447349648,
+      "actual": {
+        "insn_va": 5450669804,
+        "mnemonic": "call",
+        "target": 5447349648,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_enum_setup",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669820,
+      "expected_mnemonic": "call",
+      "expected_target": 5388649296,
+      "actual": {
+        "insn_va": 5450669820,
+        "mnemonic": "call",
+        "target": 5388649296,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_enum_52a0",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669828,
+      "expected_mnemonic": "call",
+      "expected_target": 5388522144,
+      "actual": {
+        "insn_va": 5450669828,
+        "mnemonic": "call",
+        "target": 5388522144,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_enum_66a0",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669839,
+      "expected_mnemonic": "call",
+      "expected_target": 5388527264,
+      "actual": {
+        "insn_va": 5450669839,
+        "mnemonic": "call",
+        "target": 5388527264,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_class_soul",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450669878,
+      "expected_mnemonic": "call",
+      "expected_target": 5449475040,
+      "actual": {
+        "insn_va": 5450669878,
+        "mnemonic": "call",
+        "target": 5449475040,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_add_soul",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450670334,
+      "expected_mnemonic": "call",
+      "expected_target": 5450660992,
+      "actual": {
+        "insn_va": 5450670334,
+        "mnemonic": "call",
+        "target": 5450660992,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_class_key",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450670482,
+      "expected_mnemonic": "call",
+      "expected_target": 5449470896,
+      "actual": {
+        "insn_va": 5450670482,
+        "mnemonic": "call",
+        "target": 5449470896,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_add_key",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450670924,
+      "expected_mnemonic": "call",
+      "expected_target": 5450660992,
+      "actual": {
+        "insn_va": 5450670924,
+        "mnemonic": "call",
+        "target": 5450660992,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_cleanup_1414ed2a0",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450670388,
+      "expected_mnemonic": "call",
+      "expected_target": 5390652064,
+      "actual": {
+        "insn_va": 5450670388,
+        "mnemonic": "call",
+        "target": 5390652064,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_cleanup_144e28e90",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450670416,
+      "expected_mnemonic": "call",
+      "expected_target": 5450665616,
+      "actual": {
+        "insn_va": 5450670416,
+        "mnemonic": "call",
+        "target": 5450665616,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_cleanup_144aff590",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450670424,
+      "expected_mnemonic": "call",
+      "expected_target": 5447349648,
+      "actual": {
+        "insn_va": 5450670424,
+        "mnemonic": "call",
+        "target": 5447349648,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_cleanup_14146b420",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450670438,
+      "expected_mnemonic": "call",
+      "expected_target": 5390119968,
+      "actual": {
+        "insn_va": 5450670438,
+        "mnemonic": "call",
+        "target": 5390119968,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_final_144aff590",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450671011,
+      "expected_mnemonic": "call",
+      "expected_target": 5447349648,
+      "actual": {
+        "insn_va": 5450671011,
+        "mnemonic": "call",
+        "target": 5447349648,
+        "internal": false
+      }
+    },
+    {
+      "name": "REBUILD_free_array",
+      "ok": true,
+      "owner_va": 5450669472,
+      "site_va": 5450671040,
+      "expected_mnemonic": "call",
+      "expected_target": 5387338800,
+      "actual": {
+        "insn_va": 5450671040,
+        "mnemonic": "call",
+        "target": 5387338800,
+        "internal": false
+      }
+    },
+    {
+      "name": "WRAP_HSA->impl",
+      "ok": true,
+      "owner_va": 5449591120,
+      "site_va": 5449591232,
+      "expected_mnemonic": "call",
+      "expected_target": 5450606336,
+      "actual": {
+        "insn_va": 5449591232,
+        "mnemonic": "call",
+        "target": 5450606336,
+        "internal": false
+      }
+    },
+    {
+      "name": "WRAP_RSIP->impl",
+      "ok": true,
+      "owner_va": 5449606544,
+      "site_va": 5449606565,
+      "expected_mnemonic": "jmp",
+      "expected_target": 5450616576,
+      "actual": {
+        "insn_va": 5449606565,
+        "mnemonic": "jmp",
+        "target": 5450616576,
+        "internal": false
+      }
+    },
+    {
+      "name": "WRAP_HSS->impl",
+      "ok": true,
+      "owner_va": 5449590880,
+      "site_va": 5449590994,
+      "expected_mnemonic": "call",
+      "expected_target": 5450687712,
+      "actual": {
+        "insn_va": 5449590994,
+        "mnemonic": "call",
+        "target": 5450687712,
+        "internal": false
+      }
+    },
+    {
+      "name": "WRAP_GSA->impl",
+      "ok": true,
+      "owner_va": 5449583536,
+      "site_va": 5449583573,
+      "expected_mnemonic": "call",
+      "expected_target": 5450685952,
+      "actual": {
+        "insn_va": 5449583573,
+        "mnemonic": "call",
+        "target": 5450685952,
+        "internal": false
+      }
+    },
+    {
+      "name": "WRAP_CSA->thunk",
+      "ok": true,
+      "owner_va": 5449569744,
+      "site_va": 5449569765,
+      "expected_mnemonic": "jmp",
+      "expected_target": 5450672560,
+      "actual": {
+        "insn_va": 5449569765,
+        "mnemonic": "jmp",
+        "target": 5450672560,
+        "internal": false
+      }
+    },
+    {
+      "name": "THUNK_CSA->body",
+      "ok": true,
+      "owner_va": 5450672560,
+      "site_va": 5450672560,
+      "expected_mnemonic": "jmp",
+      "expected_target": 5450672576,
+      "actual": {
+        "insn_va": 5450672560,
+        "mnemonic": "jmp",
+        "target": 5450672576,
+        "internal": false
+      }
+    },
+    {
+      "name": "WRAP_FINDSOUL->impl",
+      "ok": true,
+      "owner_va": 5449572496,
+      "site_va": 5449572616,
+      "expected_mnemonic": "call",
+      "expected_target": 5450683456,
+      "actual": {
+        "insn_va": 5449572616,
+        "mnemonic": "call",
+        "target": 5450683456,
+        "internal": false
+      }
+    }
+  ],
+  "rip_targets": [
+    {
+      "name": "REBUILD_gc_global_soul_map",
+      "ok": true,
+      "va": 5450670281,
+      "expected_target": 5512464832,
+      "actual_target": 5512464832
+    },
+    {
+      "name": "REBUILD_gc_global_key_map",
+      "ok": true,
+      "va": 5450670871,
+      "expected_target": 5512464832,
+      "actual_target": 5512464832
+    }
+  ],
+  "checks": [
+    {
+      "name": "exe_size",
+      "ok": true,
+      "detail": {
+        "actual": 151393064,
+        "expected": 151393064
+      }
+    },
+    {
+      "name": "exe_sha256",
+      "ok": true,
+      "detail": {
+        "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      }
+    },
+    {
+      "name": "anchor_instructions",
+      "ok": true,
+      "detail": {
+        "total": 95,
+        "passed": 95
+      }
+    },
+    {
+      "name": "direct_edges",
+      "ok": true,
+      "detail": {
+        "total": 58,
+        "passed": 58
+      }
+    },
+    {
+      "name": "rip_targets",
+      "ok": true,
+      "detail": {
+        "total": 2,
+        "passed": 2
+      }
+    },
+    {
+      "name": "demobuild_stub_bytes",
+      "ok": true,
+      "detail": {
+        "first_8_bytes": "32c0c3cccccccccc",
+        "expected_prefix": "32c0c3cc"
+      }
+    }
+  ],
+  "counts": {
+    "functions": 20,
+    "anchors": 95,
+    "edges": 58,
+    "rip_targets": 2,
+    "checks": 6,
+    "checks_passed": 6,
+    "checks_failed": 0
+  },
+  "all_checks_passed": true
+}
