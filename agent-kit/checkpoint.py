@@ -572,7 +572,11 @@ class Checkpointer:
         temp_dir = temp_root()
         changed, deleted = _scan_changes(self.work, self.baseline)
 
-        state_tmp = _backup_state_db(temp_dir)
+        # OpenCode session DB is intentionally NOT checkpointed: every RDP starts a
+        # fresh OpenCode session. Workspace files, Downloads and .agent state
+        # (current-task, watchdog-state, repo work) are still restored so no progress
+        # is lost.
+        state_tmp = None
         entries = list(changed)
         state_sha = ""
         if state_tmp:
@@ -827,7 +831,13 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         manifest = json.loads(man_path.read_text())
         if manifest.get("agent") != agent:
             raise RuntimeError("manifest agent mismatch")
-        files = manifest.get("files", {})
+        raw_files = manifest.get("files", {})
+        # Never restore the OpenCode session database: the RDP always starts a fresh
+        # OpenCode session. Older manifests may still contain state/opencode/opencode.db;
+        # skip it while restoring every other file so progress is preserved.
+        files = {k: v for k, v in raw_files.items() if k != STATE_KEY}
+        if len(files) != len(raw_files):
+            _log("Ignoring restored OpenCode session database (fresh session per RDP)")
         deleted = manifest.get("deleted", [])
         assets_by_name = {a.get("name"): a for a in assets}
         parts_needed = sorted({info["part"] for info in files.values()})

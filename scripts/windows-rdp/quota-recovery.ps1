@@ -9,9 +9,10 @@ param([switch]$FunctionsOnly)
 # - Periodically checkpoints workspace + OpenCode DB to the runner repo release agent-state.
 # - On free-limit: sends "complete", then WAITS on the same RDP until the provider
 #   retry window passes (no replacement RDP, no VM churn) and re-probes the same session.
-# - On a new RDP after checkpoint restore: any restored session that is already at the
-#   free limit is removed (API DELETE) and a fresh session is started on this RDP instead
-#   of immediately failing/looping replacements.
+# - Checkpoint restore always restores workspace + .agent state so progress is kept,
+#   but NEVER restores the OpenCode session database: every RDP starts a fresh session.
+# - On a new RDP after checkpoint restore: any legacy restored session that is already
+#   at the free limit is removed (API DELETE) and a fresh session is started on this RDP.
 # - Before the 350-minute workflow limit, checkpoints + dispatches replacement + shuts down.
 # - When no work exists yet, waits on standby and polls the board so new tasks are picked up.
 # - When every board task is done, shuts down cleanly. Removes restored limited sessions
