@@ -40,8 +40,7 @@ namespace Reception.UI
 
 		public unsafe void SetOutlineColor(Color c)
 		{
-			//IL_00b8: Expected VT, but got Ref
-			if (textComponent != null)
+				if (textComponent != null)
 			{
 				Outline component = textComponent.GetComponent<Outline>();
 				Outline outline2;
@@ -49,6 +48,10 @@ namespace Reception.UI
 				{
 					GameObject gameObject = textComponent.gameObject;
 					Outline outline = gameObject.AddComponent<Outline>();
+					// The IL stack for this method ends non-empty (Cpp2IL lost the
+					// effectDistance constant and the `c` argument load); effectColor
+					// definitely comes from the Color c parameter. effectDistance is
+					// left at its recorded default rather than inventing a constant.
 					Vector2 effectDistance = default;
 					outline.effectDistance = effectDistance;
 					outline2 = outline;
@@ -57,15 +60,13 @@ namespace Reception.UI
 				{
 					outline2 = component;
 				}
-				object obj = default;
-				outline2.effectColor = (Color)(&obj);
+				outline2.effectColor = c;
 			}
 		}
 
 		private void Update()
 		{
-			//IL_0180: Expected F4, but got I4
-			if (destroyed)
+				if (destroyed)
 			{
 				return;
 			}

@@ -9,13 +9,13 @@
   "rc": 1,
   "sources": 388,
   "refs": 239,
-  "errors": 16434,
-  "files_with_errors": 270,
-  "files_zero_error": 118,
-  "files_zero_error_zero_markers": 90,
+  "errors": 16424,
+  "files_with_errors": 265,
+  "files_zero_error": 123,
+  "files_zero_error_zero_markers": 94,
   "per_code": {
-   "CS0030": 9218,
-   "CS0019": 2269,
+   "CS0030": 9210,
+   "CS0019": 2267,
    "CS1061": 1861,
    "CS0266": 1046,
    "CS0037": 824,
@@ -52,10 +52,10 @@
   }
  },
  "counts": {
-  "unresolved_repaired_partial": 182,
-  "repaired_zero_error_clean": 21,
-  "repaired_zero_error_with_markers": 6,
-  "unresolved_unmodified": 88,
+  "unresolved_repaired_partial": 181,
+  "repaired_zero_error_clean": 25,
+  "repaired_zero_error_with_markers": 7,
+  "unresolved_unmodified": 84,
   "raw_clean_unmodified": 69,
   "raw_zero_error_with_markers": 22
  },
@@ -64,6 +64,7 @@
   "ArinBlinkController.cs",
   "ArinBlinkControllerSC.cs",
   "ArinTolerance.cs",
+  "ChapterTitle.cs",
   "ConfirmWindowManager.cs",
   "Cpp2ILInjected/Cpp2ILHelpers.cs",
   "CustomerSlot.cs",
@@ -80,16 +81,19 @@
   "LanguageSprite.cs",
   "LinkManager.cs",
   "LoadingType.cs",
+  "LobbyLanguageManager.cs",
   "LobbyMenuButton.cs",
   "LocalizationFonts.cs",
   "LocalizedFont.cs",
   "LocalizedText.cs",
   "LockerData.cs",
+  "LockerMiniGame/LockerHotspot.cs",
   "LockerMiniGame/LockerHotspotKind.cs",
   "LockerMiniGame/LockerResult.cs",
   "LockerMiniGame/LockerReturn.cs",
   "LockerMiniGame/LockerSkill.cs",
   "LockerMiniGame/LockerText.cs",
+  "LockerMiniGame/PointerInput.cs",
   "LockerMiniGame/RoomPhase.cs",
   "LockerMiniGame/ScrewView.cs",
   "LockerMiniGame/SkillPathSet.cs",
@@ -150,6 +154,7 @@
   "Reception/UI/ChoiceItem.cs",
   "Reception/UI/FirstVisitGuideUI.cs",
   "Reception/UI/StatusHeartsUI.cs",
+  "Reception/UI/SystemLogEntry.cs",
   "Reception/Utils/GameObjectUtils.cs",
   "Reception/Utils/PoseGroupParser.cs",
   "SetActive.cs",
@@ -275,7 +280,6 @@
   "Reception/UI/HeartGauge.cs",
   "Reception/UI/HoverHintIcon.cs",
   "Reception/UI/SystemLog.cs",
-  "Reception/UI/SystemLogEntry.cs",
   "Reception/UI/TopInfoUI.cs",
   "Reception/Utils/BlinkLoop.cs",
   "Reception/Utils/DanaVoiceManager.cs",
@@ -537,12 +541,12 @@
   },
   {
    "path": "ChapterTitle.cs",
-   "status": "unresolved_unmodified",
-   "errors": 1,
-   "markers": 10,
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
    "sha256_raw": "b94968a470b030b6a2f97c14a91c2b3b4dd1adff4e9b9fad2f08375af45d714f",
-   "sha256_repaired": "b94968a470b030b6a2f97c14a91c2b3b4dd1adff4e9b9fad2f08375af45d714f",
-   "changed": false
+   "sha256_repaired": "71f25197162f8e3afc2d3f7c6ea5e9af99bddce27c5e3741ac1208dcf7358b57",
+   "changed": true
   },
   {
    "path": "CharacterInteractionMenu.cs",
@@ -915,12 +919,12 @@
   },
   {
    "path": "LobbyLanguageManager.cs",
-   "status": "unresolved_unmodified",
-   "errors": 4,
-   "markers": 21,
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
    "sha256_raw": "b8442b40bb12afbdf5ed268b1556cb32c04a6d4b6017ee0e8fc6a8375d46b899",
-   "sha256_repaired": "b8442b40bb12afbdf5ed268b1556cb32c04a6d4b6017ee0e8fc6a8375d46b899",
-   "changed": false
+   "sha256_repaired": "5788088a187e7ca55fb25604b8dc996c92710ba9ab3089d298dc999f33193928",
+   "changed": true
   },
   {
    "path": "LobbyMenuButton.cs",
@@ -1086,12 +1090,12 @@
   },
   {
    "path": "LockerMiniGame/LockerHotspot.cs",
-   "status": "unresolved_unmodified",
-   "errors": 2,
-   "markers": 7,
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
    "sha256_raw": "c476b97c762e95364f2c4cbcfa80389f390dc6d0b4f6bc66d1553b150f1216e2",
-   "sha256_repaired": "c476b97c762e95364f2c4cbcfa80389f390dc6d0b4f6bc66d1553b150f1216e2",
-   "changed": false
+   "sha256_repaired": "829ec24217a1ef1789c2c3c243b98fb8fac1fa5947680b66aa6f2f2787626d62",
+   "changed": true
   },
   {
    "path": "LockerMiniGame/LockerHotspotKind.cs",
@@ -1185,12 +1189,12 @@
   },
   {
    "path": "LockerMiniGame/PointerInput.cs",
-   "status": "unresolved_unmodified",
-   "errors": 2,
-   "markers": 2,
+   "status": "repaired_zero_error_clean",
+   "errors": 0,
+   "markers": 0,
    "sha256_raw": "b8296502e4ce803a4293897bfe1f43c0f3345e97c3233a19d5968a33115925de",
-   "sha256_repaired": "b8296502e4ce803a4293897bfe1f43c0f3345e97c3233a19d5968a33115925de",
-   "changed": false
+   "sha256_repaired": "bac5ab7302901afe5d1e9ed90230631687d41289e0c1c44d4931ae000601838e",
+   "changed": true
   },
   {
    "path": "LockerMiniGame/RoomPhase.cs",
@@ -2472,11 +2476,11 @@
   },
   {
    "path": "Reception/UI/SystemLogEntry.cs",
-   "status": "unresolved_repaired_partial",
-   "errors": 1,
+   "status": "repaired_zero_error_with_markers",
+   "errors": 0,
    "markers": 2,
    "sha256_raw": "0379043a2e848e68125f7141500c8b145c40662287ed8d68c7cd965f4833585d",
-   "sha256_repaired": "cdd4ec95ac585d1d281304e3cbe0b10c5c3c35572fc993c6447e0f534a2fdc86",
+   "sha256_repaired": "80f9db7b13a0ce415993511b8c2e9d0f830bcc768036046664803181daf32d22",
    "changed": true
   },
   {
