@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/schemas/rev/capture_trace.schema.json",
+  "title": "Drunken Goddess Reflux reference capture trace record (dgps4.capture_trace/1, task p02)",
+  "description": "One JSON object per line of analysis/rev/captures/trace.jsonl (and any raw capture trace produced by tools/rev/capture/dg_capture_agent.py or dg_capture_interactive.py). Every line is one record: {schema:'dgps4.capture_trace/1', seq, ts_utc, t_ms, type, ...}. Lines are strictly ordered by seq (1-based, contiguous); t_ms is milliseconds since session start (monotonic, from the capture agent). All screenshots are BitBlt copies of the live game client area recorded from the original Windows UE 5.8 build running under D3D11 WARP at 960x540; inputs are real SendInput (or PostMessage fallback) events logged with their Win32 parameters. Coordinates in input/marker records are client-area pixels relative to the 960x540 client origin unless the field name ends in _screen. This schema validates a single parsed JSONL line; to validate a trace file, parse each non-empty line and validate it against this schema. The optional env record (env.json) shape is in $defs.env (schema id dgps4.capture_env/1).",
+  "type": "object",
+  "required": ["schema", "seq", "ts_utc", "t_ms", "type"],
+  "properties": {
+    "schema": {"const": "dgps4.capture_trace/1"},
+    "seq": {"type": "integer", "minimum": 1, "description": "1-based contiguous record sequence number"},
+    "ts_utc": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"},
+    "t_ms": {"type": "integer", "minimum": 0, "description": "Milliseconds since CaptureAgent construction (session start)"},
+    "type": {
+      "enum": [
+        "session_start", "process_launch", "process_terminated", "process_exit",
+        "window_found", "window_positioned", "focus",
+        "input", "screenshot", "marker",
+        "poll", "wait_done", "wait_title",
+        "step_begin", "step_end", "step_result",
+        "ctl_step", "ctl_error", "plan_error", "session_end"
+      ]
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "session_start"}}}, "then": {"$ref": "#/$defs/session_start"}},
+    {"if": {"properties": {"type": {"const": "process_launch"}}}, "then": {"$ref": "#/$defs/process_launch"}},
+    {"if": {"properties": {"type": {"const": "process_terminated"}}}, "then": {"$ref": "#/$defs/process_terminated"}},
+    {"if": {"properties": {"type": {"const": "process_exit"}}}, "then": {"$ref": "#/$defs/process_exit"}},
+    {"if": {"properties": {"type": {"const": "window_found"}}}, "then": {"$ref": "#/$defs/window_found"}},
+    {"if": {"properties": {"type": {"const": "window_positioned"}}}, "then": {"$ref": "#/$defs/window_found"}},
+    {"if": {"properties": {"type": {"const": "focus"}}}, "then": {"$ref": "#/$defs/focus"}},
+    {"if": {"properties": {"type": {"const": "input"}}}, "then": {"$ref": "#/$defs/input"}},
+    {"if": {"properties": {"type": {"const": "screenshot"}}}, "then": {"$ref": "#/$defs/screenshot"}},
+    {"if": {"properties": {"type": {"const": "marker"}}}, "then": {"$ref": "#/$defs/marker"}},
+    {"if": {"properties": {"type": {"const": "poll"}}}, "then": {"$ref": "#/$defs/poll"}},
+    {"if": {"properties": {"type": {"const": "wait_done"}}}, "then": {"$ref": "#/$defs/wait_done"}},
+    {"if": {"properties": {"type": {"const": "wait_title"}}}, "then": {"$ref": "#/$defs/wait_title"}},
+    {"if": {"properties": {"type": {"const": "step_begin"}}}, "then": {"$ref": "#/$defs/step_begin"}},
+    {"if": {"properties": {"type": {"const": "step_end"}}}, "then": {"$ref": "#/$defs/step_end"}},
+    {"if": {"properties": {"type": {"const": "step_result"}}}, "then": {"$ref": "#/$defs/step_result"}},
+    {"if": {"properties": {"type": {"const": "ctl_step"}}}, "then": {"$ref": "#/$defs/ctl_step"}},
+    {"if": {"properties": {"type": {"const": "ctl_error"}}}, "then": {"$ref": "#/$defs/ctl_step"}},
+    {"if": {"properties": {"type": {"const": "plan_error"}}}, "then": {"$ref": "#/$defs/plan_error"}},
+    {"if": {"properties": {"type": {"const": "session_end"}}}, "then": {"$ref": "#/$defs/session_end"}}
+  ],
+  "$defs": {
+    "step": {
+      "type": "object",
+      "description": "Plan / control step object as received by the agent (op-specific keys: shot{tag,note}, click{x,y,button,hold_ms,wait_ms}, key{key,hold_ms,wait_ms}, keys{...}, move{x,y}, sleep{sec|ms}, hold{key,ms}, marker{state,name}, wait_change, wait_stable, focus, position, shot_full, window_info, save_sig, wait_title, wait_exit, kill, exit).",
+      "required": ["op"],
+      "properties": {"op": {"type": "string"}}
+    },
+    "rect": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4},
+    "size": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2},
+    "point": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+    "hex64": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "window_common": {
+      "type": "object",
+      "properties": {
+        "hwnd": {"type": "integer"},
+        "title": {"type": "string"},
+        "class": {"type": "string"},
+        "window_rect": {"$ref": "#/$defs/rect", "description": "[left, top, right, bottom] screen pixels"},
+        "client_size": {"$ref": "#/$defs/size", "description": "[width, height] in pixels"},
+        "client_origin": {"$ref": "#/$defs/point", "description": "[x, y] screen pixels of client area origin"},
+        "iconic": {"type": "boolean"}
+      }
+    },
+    "session_start": {
+      "type": "object",
+      "required": ["type", "exe", "exe_sha256", "game_args"],
+      "properties": {
+        "type": {"const": "session_start"},
+        "exe": {"type": "string"},
+        "exe_sha256": {"$ref": "#/$defs/hex64"},
+        "game_args": {"type": "string", "description": "Command-line arguments passed to the game executable"},
+        "cwd": {"type": "string"},
+        "argv": {"type": "array", "items": {"type": "string"}},
+        "host": {"type": "string"},
+        "user": {"type": "string"},
+        "mode": {"enum": ["plan", "interactive"]}
+      }
+    },
+    "process_launch": {
+      "type": "object", "required": ["type", "pid"],
+      "properties": {"type": {"const": "process_launch"}, "pid": {"type": "integer", "minimum": 1}}
+    },
+    "process_terminated": {
+      "type": "object", "required": ["type", "pid"],
+      "properties": {"type": {"const": "process_terminated"}, "pid": {"type": "integer"}, "rc": {"type": ["integer", "null"]}}
+    },
+    "process_exit": {
+      "type": "object", "required": ["type", "pid"],
+      "properties": {"type": {"const": "process_exit"}, "pid": {"type": "integer"}, "rc": {"type": ["integer", "null"]}}
+    },
+    "window_found": {
+      "allOf": [
+        {"$ref": "#/$defs/window_common"},
+        {"type": "object", "required": ["type", "hwnd", "title", "class", "client_size"], "properties": {"type": {"enum": ["window_found", "window_positioned"]}, "ok": {"type": "boolean"}}}
+      ]
+    },
+    "focus": {
+      "type": "object", "required": ["type"],
+      "properties": {"type": {"const": "focus"}, "hwnd": {"type": "integer"}, "ok": {"type": "boolean"}}
+    },
+    "input": {
+      "type": "object",
+      "required": ["type", "action", "mode"],
+      "description": "Synthesised input event that was sent to the game window. action=key: key/vk/scan/extended/hold_ms; action=mouse: x/y (client px), screen_x/screen_y, button (left|right|middle|none); action=hold: key/vk/scan/hold_ms (key down, wait, key up). mode: sendinput (SendInput to foreground window) or postmessage (WM_KEYDOWN/WM_LBUTTONDOWN fallback). wait_ms is the settle delay after the event.",
+      "properties": {
+        "type": {"const": "input"},
+        "action": {"enum": ["key", "mouse", "hold"]},
+        "mode": {"enum": ["sendinput", "postmessage", "both"]},
+        "key": {"type": "string"},
+        "vk": {"type": "integer"},
+        "scan": {"type": "integer"},
+        "extended": {"type": "boolean"},
+        "hold_ms": {"type": "integer", "minimum": 0},
+        "wait_ms": {"type": "integer", "minimum": 0},
+        "x": {"type": "integer", "description": "client-area pixel x"},
+        "y": {"type": "integer", "description": "client-area pixel y"},
+        "screen_x": {"type": "integer"},
+        "screen_y": {"type": "integer"},
+        "button": {"enum": ["left", "right", "middle", "none"]},
+        "hwnd": {"type": "integer"}
+      }
+    },
+    "screenshot": {
+      "type": "object",
+      "required": ["type", "tag", "file", "png_sha256", "png_bytes", "width", "height", "frame_sha256"],
+      "description": "A PNG written under shots/ inside the capture directory. file is relative to the trace directory. png_sha256 is the SHA-256 of the PNG file bytes; frame_sha256 is the SHA-256 of the raw BGRA client-area pixels captured by BitBlt (independent of PNG encoding). stats.mean_luma/std_luma/lit_ratio describe the sampled frame (sample_step default 2). png_bytes <= 1048576 enforced by the agent (re-encoded/downscaled only if a PNG would exceed 1 MiB).",
+      "properties": {
+        "type": {"const": "screenshot"},
+        "tag": {"type": "string"},
+        "note": {"type": "string"},
+        "file": {"type": "string", "pattern": "^shots/[^/\\\\]+\\.png$"},
+        "png_sha256": {"$ref": "#/$defs/hex64"},
+        "png_bytes": {"type": "integer", "minimum": 1, "maximum": 1048576},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "scale": {"type": "number", "exclusiveMinimum": 0},
+        "source_width": {"type": "integer", "minimum": 1},
+        "source_height": {"type": "integer", "minimum": 1},
+        "frame_sha256": {"$ref": "#/$defs/hex64"},
+        "stats": {
+          "type": "object",
+          "properties": {
+            "mean_luma": {"type": "number"}, "std_luma": {"type": "number"},
+            "lit_ratio": {"type": "number"}, "sample_step": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "marker": {
+      "type": "object",
+      "required": ["type"],
+      "description": "Scenario annotation written by the plan (state label; loop/hold bookkeeping). It is an annotation only and never alters the game.",
+      "properties": {"type": {"const": "marker"}, "state": {}, "name": {"type": "string"}, "note": {"type": "string"}}
+    },
+    "poll": {
+      "type": "object", "required": ["type", "op", "poll"],
+      "properties": {"type": {"const": "poll"}, "op": {"enum": ["wait_stable", "wait_change"]}, "poll": {"type": "integer"}, "diff": {"type": "number"}, "diff_base": {"type": "number"}}
+    },
+    "wait_done": {
+      "type": "object", "required": ["type", "op"],
+      "properties": {"type": {"const": "wait_done"}, "op": {"enum": ["wait_stable", "wait_change"]}, "polls": {"type": "integer"}, "elapsed_ms": {"type": "integer"}}
+    },
+    "wait_title": {
+      "type": "object", "required": ["type", "title", "matched"],
+      "properties": {"type": {"const": "wait_title"}, "title": {"type": "string"}, "matched": {"type": "boolean"}}
+    },
+    "step_begin": {
+      "type": "object", "required": ["type", "op", "step"],
+      "properties": {"type": {"const": "step_begin"}, "op": {"type": "string"}, "step": {"$ref": "#/$defs/step"}}
+    },
+    "step_end": {
+      "type": "object", "required": ["type", "op", "elapsed_ms"],
+      "properties": {"type": {"const": "step_end"}, "op": {"type": "string"}, "elapsed_ms": {"type": "integer"}}
+    },
+    "step_result": {
+      "type": "object", "required": ["type", "op"],
+      "properties": {"type": {"const": "step_result"}, "op": {"type": "string"}, "ok": {"type": "boolean"}, "info": {}, "name": {"type": "string"}, "foreground": {}}
+    },
+    "ctl_step": {
+      "type": "object", "required": ["type", "id", "step"],
+      "description": "Interactive controller command batch entry (ctl_step) or failed step (ctl_error).",
+      "properties": {"type": {"enum": ["ctl_step", "ctl_error"]}, "id": {"type": "integer"}, "step": {"$ref": "#/$defs/step"}, "op": {"type": "string"}, "error": {"type": "string"}}
+    },
+    "plan_error": {
+      "type": "object", "required": ["type", "error"],
+      "properties": {"type": {"const": "plan_error"}, "error": {"type": "string"}}
+    },
+    "session_end": {
+      "type": "object", "required": ["type", "status"],
+      "properties": {"type": {"const": "session_end"}, "status": {"type": "string"}, "error": {"type": ["string", "null"]}, "process": {}, "shots": {"type": "integer"}, "records": {"type": "integer"}}
+    },
+    "env": {
+      "type": "object",
+      "title": "Capture environment record (dgps4.capture_env/1, env.json)",
+      "required": ["schema", "captured_utc", "host", "user", "screen", "exe", "exe_sha256", "game_args"],
+      "properties": {
+        "schema": {"const": "dgps4.capture_env/1"},
+        "captured_utc": {"type": "string"},
+        "host": {"type": "string"},
+        "windows": {"type": "string"},
+        "python": {"type": "string"},
+        "python_executable": {"type": "string"},
+        "pid": {"type": "integer"},
+        "session_id": {"type": "string"},
+        "user": {"type": "string"},
+        "screen": {"$ref": "#/$defs/size"},
+        "exe": {"type": "string"},
+        "exe_sha256": {"$ref": "#/$defs/hex64"},
+        "exe_bytes": {"type": "integer"},
+        "game_args": {"type": "string"},
+        "input_mode": {"type": "string"},
+        "trace_schema": {"const": "dgps4.capture_trace/1"},
+        "max_shot_bytes": {"type": "integer"},
+        "agent_argv": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
