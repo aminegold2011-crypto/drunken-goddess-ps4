@@ -46,6 +46,17 @@
 #   PS4_ALLOW_NONREFERENCE_BUNDLE      1 = full mode accepts another valid bundle
 #   PS4_PACKAGE_KEEP_EXTRACT           1 = keep verified pkg_extract tree in scratch
 #   PS4_PACKAGE_NO_HARDLINK            1 = copy bundle payloads into staging
+#   PS4_SPLIT_RELEASE                  1 = run scripts/ps4/release_split.py split after
+#                                      packaging and verify the <2 GiB release parts
+#                                      (default 0)
+#   PS4_SPLIT_CHUNK_BYTES              max bytes per split part (default 1992294400
+#                                      = 1,900 MiB; must be < 2 GiB)
+#   PS4_SHADER_DIR                     optional host dir of compiled GNM *.sb shaders
+#                                      staged at assets/shaders/<name>
+#   PS4_PREPARED_MOVIES_MANIFEST       optional host path of prepared_movies_manifest.json
+#                                      staged at assets/prepared_movies_manifest.json
+#   PS4_EXTRA_FILES                    optional newline-separated HOST<TAB>STAGE_REL
+#                                      entries staged via --extra-file (assets/ or movies/)
 #   PS4_COMPAT_LIBDIR                  optional libssl.so.1.1/libcrypto.so.1.1 dir
 #                                      for PkgTool.Core (Linux CI default below)
 set -euo pipefail
@@ -75,6 +86,16 @@ ELF_INPUT="${PS4_ELF:-}"
 EBOOT_INPUT="${PS4_EBOOT:-}"
 CMAKE_TARGET="${PS4_CMAKE_TARGET:-drunken_goddess}"
 RENDER_GNM="${PS4_RENDER_PS4_GNM:-OFF}"
+SPLIT_RELEASE="${PS4_SPLIT_RELEASE:-0}"
+SPLIT_CHUNK_BYTES="${PS4_SPLIT_CHUNK_BYTES:-1992294400}"
+SHADER_DIR="${PS4_SHADER_DIR:-}"
+PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
+EXTRA_FILES="${PS4_EXTRA_FILES:-}"
+REFERENCE_DIR="${PS4_REFERENCE_DIR:-}"
+if [[ -n "$REFERENCE_DIR" && ! -d "$REFERENCE_DIR" && -d "$REPO_ROOT/$REFERENCE_DIR" ]]; then
+    # Allow relative CI inputs such as analysis/bundle_v2 regardless of cwd.
+    REFERENCE_DIR="$REPO_ROOT/$REFERENCE_DIR"
+fi
 
 case "$MODE" in
     fixture | full) ;;
@@ -84,6 +105,29 @@ case "$DRY_RUN" in
     0 | 1) ;;
     *) die "PS4_PACKAGE_DRY_RUN must be 0 or 1 (got '$DRY_RUN')" ;;
 esac
+case "$SPLIT_RELEASE" in
+    0 | 1) ;;
+    *) die "PS4_SPLIT_RELEASE must be 0 or 1 (got '$SPLIT_RELEASE')" ;;
+esac
+[[ "$SPLIT_CHUNK_BYTES" =~ ^[0-9]+$ ]] || die "PS4_SPLIT_CHUNK_BYTES must be a positive integer (got '$SPLIT_CHUNK_BYTES')"
+if [[ -n "$SHADER_DIR" && ! -d "$SHADER_DIR" ]]; then
+    die "PS4_SHADER_DIR='$SHADER_DIR' is not a directory"
+fi
+if [[ -n "$PREPARED_MANIFEST" && ! -f "$PREPARED_MANIFEST" ]]; then
+    die "PS4_PREPARED_MOVIES_MANIFEST='$PREPARED_MANIFEST' not found"
+fi
+EXTRA_HOSTS=()
+EXTRA_STAGES=()
+if [[ -n "$EXTRA_FILES" ]]; then
+    while IFS=$'\t' read -r extra_host extra_stage; do
+        [[ -z "$extra_host" && -z "$extra_stage" ]] && continue
+        [[ -n "$extra_host" && -n "$extra_stage" ]] \
+            || die "PS4_EXTRA_FILES entries must be 'HOST<TAB>STAGE_REL' (got '$extra_host' / '$extra_stage')"
+        [[ -f "$extra_host" ]] || die "PS4_EXTRA_FILES host file not found: $extra_host"
+        EXTRA_HOSTS+=("$extra_host")
+        EXTRA_STAGES+=("$extra_stage")
+    done <<< "$EXTRA_FILES"
+fi
 if [[ "$MODE" == full ]]; then
     [[ -n "$BUNDLE_DIR" ]] || die "PS4_PACKAGE_MODE=full requires PS4_BUNDLE_DIR=<x12 bundle dir>"
     [[ -d "$BUNDLE_DIR" ]] || die "PS4_BUNDLE_DIR='$BUNDLE_DIR' is not a directory"
@@ -381,8 +425,8 @@ if [[ "$DRY_RUN" == 1 ]]; then
     # With only an ELF input package_full.py records the planned create-fself step.
     PKG_ARGS+=(--dry-run)
 fi
-if [[ -n "${PS4_REFERENCE_DIR:-}" ]]; then
-    PKG_ARGS+=(--reference-dir "$PS4_REFERENCE_DIR")
+if [[ -n "$REFERENCE_DIR" ]]; then
+    PKG_ARGS+=(--reference-dir "$(native "$REFERENCE_DIR")")
 fi
 if [[ "${PS4_ALLOW_NONREFERENCE_BUNDLE:-0}" == 1 ]]; then
     PKG_ARGS+=(--allow-nonreference-bundle)
@@ -392,6 +436,17 @@ if [[ "${PS4_PACKAGE_KEEP_EXTRACT:-0}" == 1 ]]; then
 fi
 if [[ "${PS4_PACKAGE_NO_HARDLINK:-0}" == 1 ]]; then
     PKG_ARGS+=(--no-hardlink)
+fi
+if [[ -n "$SHADER_DIR" ]]; then
+    PKG_ARGS+=(--shader-dir "$(native "$SHADER_DIR")")
+fi
+if [[ -n "$PREPARED_MANIFEST" ]]; then
+    PKG_ARGS+=(--extra-file "$(native "$PREPARED_MANIFEST")" "assets/prepared_movies_manifest.json")
+fi
+if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
+    for i in "${!EXTRA_HOSTS[@]}"; do
+        PKG_ARGS+=(--extra-file "$(native "${EXTRA_HOSTS[$i]}")" "${EXTRA_STAGES[$i]}")
+    done
 fi
 
 log "script: scripts/ps4/package_full.py"
@@ -448,7 +503,7 @@ sha256_of() {
 }
 
 # ---------------------------------------------------------------------------
-# 3. build-info.txt + SHA256SUMS.txt
+# 3. reproduce.sh + build-info.txt + optional split release + SHA256SUMS.txt
 # ---------------------------------------------------------------------------
 compiler_line="unused"
 linker_line="unused"
@@ -458,6 +513,69 @@ if [[ -n "$CXX_BIN" ]]; then
     linker_line="$("$LD_BIN" --version | sed -n '1p')"
     cmake_line="$("$CMAKE_BIN" --version | sed -n '1p')"
 fi
+
+toolchain_meta_value() {
+    local key env_val val
+    key="$1"
+    env_val="$2"
+    if [[ -n "$env_val" ]]; then
+        printf '%s\n' "$env_val"
+        return 0
+    fi
+    if [[ -f "$TOOLCHAIN/.dgps4-openorbis-ci" ]]; then
+        val="$(awk -F= -v k="$key" '$1 == k {print substr($0, index($0, "=") + 1); exit}' "$TOOLCHAIN/.dgps4-openorbis-ci" 2>/dev/null || true)"
+        if [[ -n "$val" ]]; then
+            printf '%s\n' "$val"
+            return 0
+        fi
+    fi
+    printf 'unknown\n'
+}
+TOOLCHAIN_VERSION="$(toolchain_meta_value openorbis_version "${OPENORBIS_VERSION:-}")"
+TOOLCHAIN_SHA256="$(toolchain_meta_value openorbis_sha256 "${OPENORBIS_SHA256:-}")"
+
+REPRO_ARGS=(
+    --out "$(native "$OUT_DIR/reproduce.sh")"
+    --repo-root "$REPO_ROOT"
+    --repo-commit "$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || printf 'unknown')"
+    --mode "$MODE"
+    --dry-run "$DRY_RUN"
+    --content-id "$CONTENT_ID"
+    --title-id "$TITLE_ID"
+    --title "$TITLE"
+    --version "$VERSION"
+    --toolchain "$TOOLCHAIN_NATIVE"
+    --toolchain-version "$TOOLCHAIN_VERSION"
+    --toolchain-sha256 "$TOOLCHAIN_SHA256"
+    --split-release "$SPLIT_RELEASE"
+    --split-chunk-bytes "$SPLIT_CHUNK_BYTES"
+    --python "$PYTHON_BIN"
+)
+if [[ -n "$BUNDLE_DIR" ]]; then
+    REPRO_ARGS+=(--bundle-dir "$BUNDLE_DIR")
+fi
+if [[ "$MODE" == full ]]; then
+    REPRO_ARGS+=(--reference-dir "${REFERENCE_DIR:-$REPO_ROOT/analysis/bundle}")
+elif [[ -n "$REFERENCE_DIR" ]]; then
+    REPRO_ARGS+=(--reference-dir "$REFERENCE_DIR")
+fi
+if [[ -n "$SHADER_DIR" ]]; then
+    REPRO_ARGS+=(--shader-dir "$SHADER_DIR")
+fi
+if [[ -n "$PREPARED_MANIFEST" ]]; then
+    REPRO_ARGS+=(--prepared-movies-manifest "$PREPARED_MANIFEST")
+fi
+if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
+    for i in "${!EXTRA_HOSTS[@]}"; do
+        REPRO_ARGS+=(--extra-file "${EXTRA_HOSTS[$i]}" "${EXTRA_STAGES[$i]}")
+    done
+fi
+if [[ -s "$OUT_DIR/package-report.json" ]]; then
+    REPRO_ARGS+=(--build-report "$(native "$OUT_DIR/package-report.json")")
+fi
+log "writing reproduce.sh"
+"$PYTHON_BIN" "$(native "$REPO_ROOT/scripts/ps4/ci/write_reproduce.py")" "${REPRO_ARGS[@]}"
+
 {
     if [[ -f "$TOOLCHAIN/.dgps4-openorbis-ci" ]]; then
         awk '{print}' "$TOOLCHAIN/.dgps4-openorbis-ci"
@@ -495,6 +613,17 @@ fi
     printf 'pkg_bytes=%s\n' "$(size_of "$OUT_DIR/$PKG_NAME")"
     printf 'pkg_sha256=%s\n' "$(sha256_of "$OUT_DIR/$PKG_NAME")"
     printf 'packaging=%s\n' "$packaging_status"
+    printf 'split_release=%s\n' "$SPLIT_RELEASE"
+    printf 'split_chunk_bytes=%s\n' "$SPLIT_CHUNK_BYTES"
+    printf 'reproduce_script=reproduce.sh\n'
+    printf 'shader_dir=%s\n' "${SHADER_DIR:-none}"
+    printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
+    printf 'extra_file_count=%s\n' "${#EXTRA_HOSTS[@]}"
+    if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
+        for i in "${!EXTRA_HOSTS[@]}"; do
+            printf 'extra_file_%s=%s -> %s\n' "$((i + 1))" "${EXTRA_HOSTS[$i]}" "${EXTRA_STAGES[$i]}"
+        done
+    fi
     if [[ -f "$OUT_DIR/package-report.json" ]]; then
         "$PYTHON_BIN" - "$(native "$OUT_DIR/package-report.json")" <<'PY'
 import json
@@ -509,6 +638,7 @@ package = report.get("package") or {}
 pv = package.get("pkg_validate") or {}
 pl = package.get("pkg_listentries") or {}
 extract = (report.get("validation") or {}).get("pkg_extract") or {}
+staging = report.get("staging") or {}
 
 
 def emit(key, value):
@@ -533,7 +663,11 @@ emit("bundle_budget_bytes", totals.get("budget_bytes"))
 emit("bundle_budget_headroom", totals.get("budget_headroom"))
 emit("bundle_budget_compliant", totals.get("budget_compliant"))
 emit("bundle_reference_verified", bundle["reference"].get("reference_verified"))
+emit("bundle_reference_kind", bundle["reference"].get("reference_kind"))
+emit("bundle_reference_label", bundle["reference"].get("reference_label"))
 emit("bundle_manifest_validator", (bundle.get("validator") or {}).get("line"))
+emit("extra_asset_file_count", staging.get("extra_asset_file_count"))
+emit("extra_asset_total_bytes", staging.get("extra_asset_total_bytes"))
 emit("app_fself", app.get("fself"))
 emit("app_eboot_sha256", (app.get("eboot") or {}).get("sha256"))
 emit("pkg_report_sha256", package.get("sha256"))
@@ -546,6 +680,32 @@ emit("pkg_extract_matched_files", extract.get("matched_files"))
 PY
     fi
 } > "$OUT_DIR/build-info.txt"
+
+split_status="skipped"
+if [[ "$SPLIT_RELEASE" == 1 ]]; then
+    if [[ "$packaging_status" == "ok" ]]; then
+        RELEASE_DIR="$OUT_DIR/release"
+        log "splitting PKG into <2 GiB parts -> $RELEASE_DIR"
+        set +e
+        "$PYTHON_BIN" "$(native "$REPO_ROOT/scripts/ps4/release_split.py")" split \
+            --pkg "$(native "$OUT_DIR/$PKG_NAME")" \
+            --report "$(native "$OUT_DIR/package-report.json")" \
+            --build-info "$(native "$OUT_DIR/build-info.txt")" \
+            --reproduce "$(native "$OUT_DIR/reproduce.sh")" \
+            --chunk-size "$SPLIT_CHUNK_BYTES" \
+            --out "$(native "$RELEASE_DIR")" \
+            2>&1 | tee "$OUT_DIR/release-split.log"
+        split_rc=${PIPESTATUS[0]}
+        set -e
+        if [[ "$split_rc" -eq 0 ]]; then
+            split_status="ok"
+        else
+            split_status="failed(exit=$split_rc)"
+        fi
+    else
+        log "release split skipped because packaging status is '$packaging_status'"
+    fi
+fi
 
 checksum_files=()
 while IFS= read -r name; do
@@ -563,11 +723,18 @@ ls -l "$OUT_DIR"
 log "SHA256SUMS:"
 cat "$OUT_DIR/SHA256SUMS.txt"
 
+if [[ "$split_status" != "skipped" && "$split_status" != "ok" ]]; then
+    die "release split failed: $split_status (see $OUT_DIR/release-split.log)"
+fi
 if [[ "$packaging_status" != "ok" && "$packaging_status" != "dry-run-ok" ]]; then
     die "full package build failed: $packaging_status (see $OUT_DIR/package-full.log); artifacts and logs were still written to $OUT_DIR"
 fi
 if [[ "$packaging_status" == "dry-run-ok" ]]; then
     log "dry-run validation complete (mode=$MODE; no staging/PKG/extract created)"
 else
-    log "full package complete (mode=$MODE, 28 pkg_validate checks OK, extract hashes verified, checksums written)"
+    if [[ "$SPLIT_RELEASE" == 1 ]]; then
+        log "full package complete (mode=$MODE, 28 pkg_validate checks OK, extract hashes verified, split release verified, checksums written)"
+    else
+        log "full package complete (mode=$MODE, 28 pkg_validate checks OK, extract hashes verified, checksums written)"
+    fi
 fi
