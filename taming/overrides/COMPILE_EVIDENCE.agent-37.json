@@ -1,0 +1,276 @@
+{
+  "agent": 37,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-37/help-tam02",
+  "baseline": {
+    "export_run": "52768422933",
+    "source_tree": "C:\\taming\\newpass7 (agent-36 newpass7 baseline of C:\\taming\\scripts\\inner\\Assets\\Scripts\\Assembly-CSharp)",
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 17031,
+    "files_with_errors": 282,
+    "log_sha256": "b926e2d08e39cc4441a34d12aed64474b4b4399759b68006f9bbcd7a62528eeb"
+  },
+  "compile_harness": {
+    "script": "C:\\taming\\tools\\compile_acs.py",
+    "compiler": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+    "compiler_version": "Roslyn 10.0.405 via dotnet SDK 10.0.405",
+    "language_version": "9.0",
+    "unsafe": true,
+    "nostdlib": true,
+    "unity_refs": "C:\\Unity6000\\Editor\\Data\\Managed (Unity 6000.0.85f1)",
+    "plugins": "C:\\taming\\scripts\\inner\\Assets\\Plugins",
+    "aux_assemblies": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "extra_refs": [
+      "C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll"
+    ],
+    "command": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\slice --out C:\\taming\\work\\slice_5.json --log C:\\taming\\work\\slice_5.log --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies"
+  },
+  "final_slice_5": {
+    "src": "C:\\taming\\work\\slice",
+    "file_count": 388,
+    "ref_count": 168,
+    "exit_code": 1,
+    "errors": 16945,
+    "files_with_errors": 259,
+    "seconds": 7.0,
+    "baseline_minus_slice5_errors": 86,
+    "files_decreased": 23,
+    "files_increased": 0,
+    "log": "C:\\taming\\work\\slice_5.log",
+    "log_sha256": "4de21e4a66c6f5ee817a0bced6e9f2845daa4e7f0ef2069dbb436e7d72afbf96",
+    "json": "C:\\taming\\work\\slice_5.json",
+    "json_sha256": "e46621b701145096e430f7dac3e6005b198717ed26aec85f26b419b8f152cb0d",
+    "note": "Full tree still exits 1 because pre-existing decompiler-broken files outside this helper slice remain; all 23 override files have 0 errors and no file error count increased."
+  },
+  "resolved_overrides": [
+    {
+      "file": "LanguageSettings.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LanguageSettings.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LanguageSettings.cs",
+      "baseline_errors": 3,
+      "after_errors_slice5": 0,
+      "sha256": "e8f6f5a38de03f4c56fb87d495bc39fcfd85104a65ec33d90764ec6d73194784",
+      "confidence": "high"
+    },
+    {
+      "file": "LockerMiniGame/FitOneLine.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/FitOneLine.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/FitOneLine.cs",
+      "baseline_errors": 5,
+      "after_errors_slice5": 0,
+      "sha256": "0de44801772240973397b72ccd9eae5c7af55620cac25d85c399660ac5deac3b",
+      "confidence": "high"
+    },
+    {
+      "file": "LockerMiniGame/LockerOutOfOrderSign.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerOutOfOrderSign.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerOutOfOrderSign.cs",
+      "baseline_errors": 2,
+      "after_errors_slice5": 0,
+      "sha256": "eb878f08872bff8e23c516da8331891b3ffc74d163e205d8af2e2ee7b92e55db",
+      "confidence": "high"
+    },
+    {
+      "file": "LockerMiniGame/LockerTexts.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerTexts.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerTexts.cs",
+      "baseline_errors": 4,
+      "after_errors_slice5": 0,
+      "sha256": "39abc5b5b837dc9691db158f65477d868273e72f72324a35817cc545ad04e82f",
+      "confidence": "high"
+    },
+    {
+      "file": "LockerMiniGame/LockerUiFx.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerUiFx.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerUiFx.cs",
+      "baseline_errors": 6,
+      "after_errors_slice5": 0,
+      "sha256": "8198622cd1b47e262b001f497bab264b51deb6e891278df87f6ee1b26dfcbb3d",
+      "confidence": "medium-high"
+    },
+    {
+      "file": "LogoVoice.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LogoVoice.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LogoVoice.cs",
+      "baseline_errors": 2,
+      "after_errors_slice5": 0,
+      "sha256": "df154f81122b77a8699239101e9bd5be4689e0a93114e75c929cec06e6e511f1",
+      "confidence": "high"
+    },
+    {
+      "file": "MSGInfoController.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MSGInfoController.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/MSGInfoController.cs",
+      "baseline_errors": 5,
+      "after_errors_slice5": 0,
+      "sha256": "edf7ce3e6b257c2afb2e50ebe7c452d31ea836c45616c7ea44b51eda062cb3fc",
+      "confidence": "medium-high (enum switch lowering reconstructed; anchoredPosition uses fixedPosition; direction param unused in recovered IL)"
+    },
+    {
+      "file": "MassageStateManager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MassageStateManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/MassageStateManager.cs",
+      "baseline_errors": 5,
+      "after_errors_slice5": 0,
+      "sha256": "c98015ee265209f0b6ea8e02c38b5af6b3064c0f3f4db1e517a383bc55dd6fac",
+      "confidence": "high"
+    },
+    {
+      "file": "PointerOver.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver.cs",
+      "baseline_errors": 6,
+      "after_errors_slice5": 0,
+      "sha256": "a0520ce64624155a3206b7059e25687ad542017e39f33e850bee175c9a034292",
+      "confidence": "medium-high (hoverScale xref only ctor default 1.2f; struct multiplication reconstructed from IL)"
+    },
+    {
+      "file": "PointerOver2.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver2.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver2.cs",
+      "baseline_errors": 5,
+      "after_errors_slice5": 0,
+      "sha256": "cd28583f94d36b42b620daa3242ce4be03356ba8745c810d0c41a62da32df24b",
+      "confidence": "medium-high (same pattern as PointerOver.cs)"
+    },
+    {
+      "file": "PointerOver4.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver4.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver4.cs",
+      "baseline_errors": 6,
+      "after_errors_slice5": 0,
+      "sha256": "c4dfc83f047d973778e9f73f7a64cfada195b073158591a2b9b7c45e4e2870fe",
+      "confidence": "medium-high (same pattern as PointerOver.cs)"
+    },
+    {
+      "file": "ProfileManager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ProfileManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/ProfileManager.cs",
+      "baseline_errors": 3,
+      "after_errors_slice5": 0,
+      "sha256": "a430fc21b074ba647c6c6d1820cbf9d05f29e5f6b56b941678766bddf8e307c0",
+      "confidence": "high"
+    },
+    {
+      "file": "Reception/Controllers/OngoingCommandRunner.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OngoingCommandRunner.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OngoingCommandRunner.cs",
+      "baseline_errors": 3,
+      "after_errors_slice5": 0,
+      "sha256": "f5d2cd949895a9ff3f6422f9b45b9c310d04479fb45724ae716d6dc2ec49bf13",
+      "confidence": "high"
+    },
+    {
+      "file": "Reception/UI/GuestInfoTable.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoTable.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoTable.cs",
+      "baseline_errors": 5,
+      "after_errors_slice5": 0,
+      "sha256": "e0e16988d6d0a2c0c0fc8c03fa0a99619e0164b75c4e40d97cb5c1819f8725db",
+      "confidence": "high"
+    },
+    {
+      "file": "Reception/Utils/PingPongLoop.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/PingPongLoop.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PingPongLoop.cs",
+      "baseline_errors": 2,
+      "after_errors_slice5": 0,
+      "sha256": "655a90e2ce019c66ec8b41e86f6bb97e780e6d18ad33b7c3f6ee23ec208fc8c7",
+      "confidence": "high"
+    },
+    {
+      "file": "TMPro/Examples/ShaderPropAnimator.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/ShaderPropAnimator.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/ShaderPropAnimator.cs",
+      "baseline_errors": 2,
+      "after_errors_slice5": 0,
+      "sha256": "aba06c0a33998d99686b7a58a575d57592ff187ce1887a5bb594d8c5f9004b71",
+      "confidence": "high"
+    },
+    {
+      "file": "TMPro/Examples/TMP_ExampleScript_01.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_ExampleScript_01.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_ExampleScript_01.cs",
+      "baseline_errors": 3,
+      "after_errors_slice5": 0,
+      "sha256": "449601c80c18edb897ba8b5e541079398094dd5ef53a29f83b109ee56c6614b8",
+      "confidence": "high"
+    },
+    {
+      "file": "TMPro/Examples/TMPro_InstructionOverlay.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMPro_InstructionOverlay.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMPro_InstructionOverlay.cs",
+      "baseline_errors": 4,
+      "after_errors_slice5": 0,
+      "sha256": "76d8f1c8d17df047bec2a7a9937cf44e5ba7b1e0ce5fadc5816827affafc5f10",
+      "confidence": "high"
+    },
+    {
+      "file": "TMPro/Examples/TextMeshSpawner.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshSpawner.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshSpawner.cs",
+      "baseline_errors": 5,
+      "after_errors_slice5": 0,
+      "sha256": "f5e095007679fe8685b82e8f9c23fc2ca274acd7b2ec76fcbcc86abcb49420c3",
+      "confidence": "high"
+    },
+    {
+      "file": "TMPro/TMP_DigitValidator.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/TMP_DigitValidator.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_DigitValidator.cs",
+      "baseline_errors": 3,
+      "after_errors_slice5": 0,
+      "sha256": "abafe55a65bd235759faf32c0f167290dca813323107271ad0c10183afe07610",
+      "confidence": "high"
+    },
+    {
+      "file": "TargetGroupFader.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TargetGroupFader.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TargetGroupFader.cs",
+      "baseline_errors": 2,
+      "after_errors_slice5": 0,
+      "sha256": "2c606b9e07cc4629fa19c60c1639f7a1173a8f87e6d554f23e3e5b1f04553ee7",
+      "confidence": "high"
+    },
+    {
+      "file": "VibrationAnimation.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/VibrationAnimation.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/VibrationAnimation.cs",
+      "baseline_errors": 2,
+      "after_errors_slice5": 0,
+      "sha256": "fb117dee903aa658a361f08ee860bbcb534d88bff2fac9da1e657ce39dfb7fe8",
+      "confidence": "high"
+    },
+    {
+      "file": "WRMY/Legal/TitleLanguageSelector.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/TitleLanguageSelector.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/TitleLanguageSelector.cs",
+      "baseline_errors": 3,
+      "after_errors_slice5": 0,
+      "sha256": "1de2fb7211ac98a025dda42af9f5c3f9db925a43b1221e9f76fcd6db4ef8e580",
+      "confidence": "medium-high"
+    }
+  ],
+  "unresolved_claimed": [
+    {
+      "file": "Reception/UI/ExpFullPulse.cs",
+      "baseline_errors": 3,
+      "after_errors_slice5": 3,
+      "blocker": "Cpp2IL lost Color struct local and minBrightness usage."
+    },
+    {
+      "file": "RoundedSprite.cs",
+      "baseline_errors": 4,
+      "after_errors_slice5": 4,
+      "blocker": "Cpp2IL lost the pixel Color computation and corner-distance math in RoundedSprite::Create."
+    },
+    {
+      "file": "GambleRoulette.cs",
+      "baseline_errors": 2,
+      "after_errors_slice5": 2,
+      "blocker": "Entire Roll coroutine state-machine body (switch jump table) was not recovered by Cpp2IL."
+    }
+  ]
+}
