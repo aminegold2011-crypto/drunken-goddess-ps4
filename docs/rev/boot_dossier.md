@@ -6,8 +6,9 @@ Reverse-engineered from the original Windows UE 5.8 shipping build
 cooked Blueprint bytecode and the p02 live Windows runtime capture.
 
 - Machine-readable evidence: [`analysis/rev/boot_functions.json`](../../analysis/rev/boot_functions.json)
-  (`schema: dgps4.boot_functions/1`, 42 native function records, 18 string
-  checks, 15 WB_Title handler records, 96 assertions — 0 failed).
+  (`schema: dgps4.boot_functions/1`, 43 native function records, 18 string
+  checks, 16 WB_Title handler records, 100 assertions — 0 failed, 5 open
+  questions).
 - Reproducible probe: [`tools/rev/p48_boot_probe.py`](../../tools/rev/p48_boot_probe.py).
 - Confidence labels used throughout:
   - **confirmed** — read directly from the shipping executable or from the
@@ -56,7 +57,12 @@ process start
        ├─ RemoveFromParent(WB_Boot); Create(WB_Title_C); AddToPlayerScreen(0)
        ├─ @193 bind title events; @216 LoadAsset(LV_Sandbox_MainGame)
        ├─ @1114 OnLoaded -> PrintString("Loaded MainGame Level")
-       └─ @379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, "")
+       └─ same offset-sorted ubergraph also contains @379
+          OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, "") and
+          DevelopmentBuild @1285 r.SetRes 1920x1080f. These are NOT
+          unconditional ShowTitle actions: p02 observed the Title menu still
+          displayed at +240.6 s, so the exact latent/DevelopmentBuild block
+          chaining is open (p48_o3).
 ```
 
 Facts behind each step:
@@ -110,6 +116,18 @@ Facts behind each step:
     `0x14287c260` / `0x14287b720`.
 - `WB_Title_Logo` `Update Image` compares the current culture string:
   `en` -> index 0, `ja` -> 1, `zh-Hans` -> 2, any other -> 0.
+- **ShowTitle caveat** — `Boot.umap`'s 127-opcode `ExecuteUbergraph_Boot` is
+  printed in bytecode-offset order. `@1729 Delay(0.2 s)` -> `@15` removes
+  `WB_Boot`, creates `WB_Title_C` and calls `AddToPlayerScreen(0)`; `@193`
+  binds `OnLoaded`, `@216` calls `LoadAsset(LV_Sandbox_MainGame)`, and `@1114`
+  prints `"Loaded MainGame Level"`. `@379`
+  `OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, "")` and `@1285`
+  `ExecuteConsoleCommand("r.SetRes 1920x1080f")` lie in blocks that are only
+  reachable through `DevelopmentBuild` checks / latent continuations
+  (`@1319`/`@1659`/`@1694`/`@1724`/`@1222`). Because p02 shows the title menu
+  still displayed at `+240.6 s`, `@379` must not be treated as normal
+  ShowTitle behavior; which debug/latent path reaches it is **open**
+  (`p48_o3`). **Confirmed bytecode offsets; runtime branch unresolved.**
 
 ## 2. BCS_BootNoticeWidget and timers
 
@@ -137,12 +155,24 @@ registration callback `0x144ccd0b0`).
   dispatches the finish event `0x144ccc4c0(this, 1)`. A null player
   dispatches `0x144ccc4c0(this, 0)` once (`+0x37d`).
 - **HandleLogoMovieEndReached** thunk `0x144ccf220` -> impl `0x144e48af0`
-  (3 insns) -> common finish `0x144e48770(this, 0)`.
-- **Common finish** `0x144e48770`: if `+0x37d == 0`, mark `+0x37d = 1`,
-  unbind `HandleLogoMovieEndReached` from source `+0x30`, call
-  `SetSkipAvailable(false)`, call `0x144ccc4c0(this, skipped)`.
-  `0x144e48b80` is the skip handler (requires `+0x37c != 0`, calls common
-  finish with `skipped = 1`).
+  (3 insns): `lea r8, [rip+0x1b8d409]` points to UTF-16 `"End"`
+  (`0x1469d5f00`), `xor edx, edx` sets `dl=0`, and `jmp 0x144e48770`
+  tail-calls the common finish. `r8` is not read by `0x144e48770`.
+- **SkipButton handler** `0x144e48b80` (6 insns): `cmp byte [rcx+0x37c], 0;
+  je ret`; `lea r8, [rip+0x1b1a0d0]` points to UTF-16 `"Skip"`
+  (`0x146962c60`), `mov dl, 1`, `jmp 0x144e48770`. (An earlier annotation
+  claimed this handler's `r8` pointed at `"Middle Mouse Button"` at
+  `0x1469d5c60`; that is wrong/unrelated — the handler references `"Skip"` and
+  `r8` is never read by `0x144e48770`.)
+- **Common finish** `0x144e48770` (85 insns): if `+0x37d == 0`, mark
+  `+0x37d = 1`; if the media player at `+0x360` is non-null, remove the
+  `HandleLogoMovieEndReached` delegate from player `+0x30` (helpers
+  `0x141304350`/`0x141504cc0`/`0x141486b20`); if `dl != 0`, close the player
+  (`0x143c25730`); if `SkipButton` at `+0x330` is non-null, call
+  `SetSkipAvailable(false)` (`0x144e5bca0`); finally dispatch
+  `0x144ccc4c0(this, dl)` (UFUNCTION dispatch by dynamic FName lookup
+  `0x1414ca620` and vtable `+0x250`). `dl` is the skipped flag: natural end
+  calls with `dl=0`, SkipButton with `dl=1`.
 - **GetLocalizedLogoMovie** thunk `0x144cce4a0` -> impl `0x144e488c0`:
   copies current culture (`0x1411fe200` -> `0x1411c7b60`); if
   `StartsWith("ja", ignore case)` -> `+0x348` (JP); else if
@@ -206,7 +236,7 @@ packages with bytecode):
 | `FirstLanguageSelectIfNeeded` | `@575` `ShowFirstLanguageSelectIfNeeded(self, WB_LanguageSelect_C, 10000)`; bind `OnFinished` -> `@560`; `@713` `Activate()` | `OnFinished` -> `Start Boot Flow` (`ExecuteUbergraph_Boot(560)` -> `@939`) |
 | `StartBootFlow` | `@1355`: `SetActorTickEnabled(false)`; `GetPlayerController(0)->bShowMouseCursor = true`; `Create(WB_Boot_C)`; bind `WB_Boot.OnFinishFadeOut` -> `Show Title`; `AddToPlayerScreen(10000)`; `@484` `IsValid(WB_Boot)` -> `@523` `RequestStart()` | `WB_Boot.OnFinishFadeOut` -> `Show Title` |
 | `WB_Boot` notice/logo | `@787` `RequestStart` -> `@73` / `@477` `OpenSourceLatent` -> `BeginLogoMovie`; natural end `HandleLogoMovieEndReached` -> `0x144e48af0` -> `0x144e48770(skipped=0)`; skip `0x144e48b80` -> `0x144e48770(skipped=1)`; `OnLogoMovieFinished` -> `@904` -> `@607 OnFinishFadeOut` | `OnFinishFadeOut` -> `Show Title` |
-| `ShowTitle` | `@1729` `Delay(0.2 s)` -> `@15`: `RemoveFromParent(WB_Boot)`; `Create(WB_Title_C)`; `AddToPlayerScreen(0)`; `@193` bind; `@216` `LoadAsset(LV_Sandbox_MainGame)` -> `@1114 OnLoaded` `PrintString("Loaded MainGame Level")`; `@379` `OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, "")`; `@1285` development build `r.SetRes 1920x1080f` | Title menu choices below |
+| `ShowTitle` | `@1729` `Delay(0.2 s)` -> `@15`: `RemoveFromParent(WB_Boot)`; `Create(WB_Title_C)`; `AddToPlayerScreen(0)`; `@193` bind; `@216` `LoadAsset(LV_Sandbox_MainGame)` -> `@1114 OnLoaded` `PrintString("Loaded MainGame Level")`. The same offset-sorted ubergraph also holds `@379` `OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, "")` and `DevelopmentBuild @1285` `r.SetRes 1920x1080f`, but p02 shows the Title screen still displayed at `+240.6 s`; `@379` is not unconditional ShowTitle behavior (latent/DevelopmentBuild block chaining open, `p48_o3`) | Title menu choices below |
 
 Development-only inputs in `Boot.umap`: `InpActEvt_AnyKey` (`@1784`),
 `InpActEvt_One` (`@1789`), `InpActEvt_F` (`@1794`), `InpActEvt_Two` (`@1799`
@@ -214,43 +244,57 @@ Development-only inputs in `Boot.umap`: `InpActEvt_AnyKey` (`@1784`),
 
 ## 5. WB_Title handler table (kismet-derived)
 
-`/Game/Bacchus/Art/UI/Title/WB_Title.uasset` (`WB_Title_C`, 49 functions).
+`/Game/Bacchus/Art/UI/Title/WB_Title.uasset` (`WB_Title_C`, 49 functions, 16
+handler records incl. `Construct` and `PreConstruct`).
 `OnRootWidgetAdded` / `OnRootWidgetRemoved` in `BP_PlayerController_Boot`
-(`@306` / `@420`) switch the input mode (`SetInputMode_GameAndUIEx` with
-mouse cursor and ignored look/move while a root widget is added,
-`SetInputMode_GameOnly` when removed).
+(`@306` / `@420`) switch the input mode (`bShowMouseCursor=true`,
+`SetIgnoreLookInput(true)`, `SetIgnoreMoveInput(true)`,
+`SetInputMode_GameAndUIEx(self, ActiveWidget, 1, true, false)` when a root
+widget is added; cursor false + ignores false + `SetInputMode_GameOnly(self,
+false)` when removed).
 
 | widget / event | ubergraph offset | direct actions |
 |---|---|---|
-| `Button_NewGame` | 6681 | `DoesSaveDataExist?`; if save exists: `OpenConfirmDialog(WB_Setting_Confirm_C, NewGameConfirmMessage, "NewGame", 120)`; else `OpenDifficultySelect(WB_DifficultySelect_C, 120)` |
+| `Button_NewGame` | 6681 | goto `@2342`: `DoesSaveDataExist?`; true -> `@2428 OpenConfirmDialog(WB_Setting_Confirm_C, NewGameConfirmMessage, "NewGame", 120)`; false -> `@2475 OpenDifficultySelect(WB_DifficultySelect_C, 120)` |
 | `Button_NewGame_1` | 6912 | `OpenConfirmDialog(WB_Setting_Confirm_C, DeleteSaveConfirmMessage, "DeleteSaveData", 120)` |
-| `Button_Continue` | 6686 | `PrepareNormalContinueFromTitle()`; `FadeInV2`; `Play Movie OpenDoor` (`T_PRERENDER_DOOR_OPEN`); `CS_Title_Continue` -> `OnCompleted` -> `OpenLevel(LV_Sandbox_MainGame, "From=Continue?")` |
-| `Button_Challenge` | 8271 | `MarkChallengeSeen`; hide `ChallengeNewBadge`; `StartChallengeFromTitle`; `OpenChoiceDialog(WB_ChoiseSimple_C, [continue label, SYS_05BTN_TTL_000], "ChallengeChoice", 120)` |
-| `Button_Setting` | 6691 | `OpenSettingMenu(OwningPlayer)`; `RunSettingMenuScript(self, CS_Title_Setting…)` |
-| `Button_Exit` | 6696 | `OpenConfirmDialog(WB_Setting_Confirm_C, ExitConfirmMessage, "Exit", 120)`; on confirm `Start Quit` -> `CS_Title_Exit` -> `QuitGame` |
+| `Button_Continue` | 6686 | goto `@3938`: `PrepareNormalContinueFromTitle()`; false -> return; true -> `@4020 SetMenuInputLocked(true)`; `@4031 FadeInV2 1.5 s` (Finished_D779 -> `@6680`); `@4224 bStartNewGame=false`; `@4257 Play Movie OpenDoor`; goto `@727`: `StopAllBGM(3f)`, `WB_Common_Frame.Play FadeOut`, `@928 RunScriptAsync(CS_Title_Continue)`; OnCompleted_83CD (`@2101`) -> `@2120 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, "From=Continue?")` |
+| `Button_Challenge` | 8271 | goto `@4918`: `MarkChallengeSeen`; `ChallengeNewBadge.SetVisibility(1)`; goto `@4810`: `DoesChallengeSaveExist?`; false -> `@4901 SetMenuInputLocked(true)`; goto `@3611 bStartNewGame=false`; goto `@3345 StartChallengeFromTitle` (false -> `@3599 SetMenuInputLocked(false)`); true -> `@3431 FadeInV2 1.5 s` (Finished_01AD -> `@2684`), `@2685 AsyncSaveData`, `@2757 Play Movie OpenDoor`, `@2972 RunScriptAsync(CS_Title_Continue)`, OnCompleted_640F (`@3719`) -> `@3768 GetChallengeStartMapOptions` -> `@3818 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, options)`. `@4810` true -> `@4542 GetChallengeContinueLabel` + `SYS_05BTN_TTL_000` -> `@4695 OpenChoiceDialog(WB_ChoiseSimple_C, [label, SYS_05BTN_TTL_000], "ChallengeChoice", 120)` |
+| `Button_Setting` | 6691 | goto `@5970`: `@6024 OpenSettingMenu(GetOwningPlayer(), false)`; `@6106 RunSettingMenuScript(self, CS_Title_Settings)` |
+| `Button_Exit` | 6696 | `OpenConfirmDialog(WB_Setting_Confirm_C, ExitConfirmMessage, "Exit", 120)`; OnConfirmDialogResult (`bConfirmed && RequestId=="Exit"`) -> `@8144 Start Quit` -> `@8179` goto `@7747`: `SetMenuInputLocked(true)`, `FadeInV2 1.5 s` (Finished_2173 -> `@1301`), `@1302 StopAllBGM(3f)`, `WB_Common_Frame.Play FadeOut`, `@1503 RunScriptAsync(CS_Title_Exit)`; OnCompleted_3252 (`@2287`) -> `@2306 QuitGame(self, NoObject, 0, false)` |
 | `Button_Credits` | 8276 | `OpenCreditsDialog(WB_Credits_C, 120)` |
 | `Button_QQ` | 6809 | `LaunchURL("https://x.com/pukeygoddess")` |
 | `Button_Discord` | 6743 | `LaunchURL("https://alliance-arts.co.jp/redirect/whoyou_discord/ ")` (trailing space present in bytecode) |
 | `Button_X` | 6848 | `LaunchURL("https://steamcommunity.com/app/4150720/discussions/")` |
 | `Button_StreamGuide` | 8716 | `LaunchURL("https://alliance-arts.co.jp/news-detail/2793/")` |
-| `OnDifficultySelected` | 8185 | `BCS_PlayerProgressSubsystem::StartNewGameWithDifficulty(Difficulty)` -> `Start New Game` (`CS_Title_NewGame`) |
-| `OnConfirmDialogResult` | 7926 | `bConfirmed == false` -> no-op; `NewGame` -> `OpenDifficultySelect`; `Exit` -> `Start Quit`; `ChallengeNewGame` -> `StartChallengeNewGame`; other (`DeleteSaveData`) -> `DeleteSavedLanguage` block (`@2501`) |
-| `OnChoiceDialogResult` | 8429 | `ChallengeChoice`: choice 1 -> `StartChallengeContinue`; choice 2 -> `OpenConfirmDialog(..., "ChallengeNewGame", 120)` |
-| `Construct` | 7348 | `FadeInV2`; `Button_Continue.SetIsEnabled(DoesSaveDataExist)`; `SetBGM(0, bgm010)` |
+| `OnDifficultySelected` | 8185 | `@8185 BCS_PlayerProgressSubsystem::StartNewGameWithDifficulty(Difficulty)`; goto `@8164 Start New Game`; goto `@7731 SetMenuInputLocked(true)`; goto `@5033`: `PlayManagedSE(DoorBell)`, `@5180 AsyncSaveData`, `@5252 bStartNewGame=true`, `@5286 FadeInV2 1.5 s`, `@5449 Play Movie OpenDoor`, `@5463 WB_Common_Frame.Play FadeOut`, `@5597 RunScriptAsync(CS_Title_NewGame)`; OnCompleted_FCE6 (`@1916`) -> `@1935 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, "From=NewGame?")` |
+| `OnConfirmDialogResult` | 7926 | `bConfirmed == false` -> return; `ChallengeNewGame` -> `@7992 StartChallengeNewGame` -> `@8301` goto `@4901`; `NewGame` -> `@8063 OpenDifficultySelect(WB_DifficultySelect_C, 120)`; `Exit` -> `@8144 Start Quit`; any other (`DeleteSaveData`) -> `@2501 GetGameInstanceSubsystem(BCS_UserSettingsSubsystem).DeleteSavedLanguage()` `@2531`; `@2563 Clear SaveData()` (`DeleteSaveData`, re-read `DoesSaveDataExist` -> `Button_Continue.SetIsEnabled`, `RefreshChallengeButton`); `@2607 PlayManagedSE(ClickButton_Important, "None")` |
+| `OnChoiceDialogResult` | 8429 | `RequestId == "ChallengeChoice"` else return; ChoiceIndex==1 -> `@8529 StartChallengeContinue` -> `@8306 PlayManagedSE(DoorBell)`, `@8412 SetMenuInputLocked(true)`, goto `@4742 bStartNewGame=false`, goto `@4276 PrepareChallengeContinueFromTitle` (false -> `@4530 SetMenuInputLocked(false)`; true -> `@4362 FadeInV2 1.5 s` (Finished_21F4 -> `@4917`), goto `@2757` OpenDoor / `@2972` CS_Title_Continue -> `GetChallengeStartMapOptions` -> OpenLevel options); ChoiceIndex==2 -> `@8588 MakeLiteralText(SYS_05BTN_TTL_081)` -> `@8669 OpenConfirmDialog(WB_Setting_Confirm_C, text, "ChallengeNewGame", 120)` |
+| `Construct` | 7348 | `@7348 FadeInV2 1.0 s` (bind Finished_3392 -> `@8184`); `@7541 DoesSaveDataExist` -> `@7583 Button_Continue.SetIsEnabled`; `@7628 GetGameInstanceSubsystem(BCS_AudioSubsystem)`; `@7658 SetBGM(0, bgm010)`; `@7711 RefreshChallengeButton()` |
+| `PreConstruct` | 7726 | goto `@6959`: `@7149 Version.SetText(IsDemoBuild() ? SYS_VERSION_DEMO_000 : SYS_VERSION_000)`; `@7238 BranchByGameEdition`: edition 0 -> `@337`, edition 1 -> `@175` (`Overlay_Issue` + `Box_StreamGuide` `SetVisibility(1)`; `Button_Discord`/`Button_Credits` explicit navigation), other -> pop-flow; `@337`/`@175` -> `@628 OpenSourceLatent(MediaPlayer, T_PRERENDER_TITLE, MediaPlayerOptions{Tracks={0,-1,-1,-1,-1,-1,0}, TrackSelection=1, SeekTimeType=1, PlayOnOpen=1, Loop=1})` |
 
 Other WB_Title facts:
 
-- Background video: `OpenSourceLatent(self, MediaPlayerOptions{TrackSelection=1,
-  SeekTimeType=1, PlayOnOpen=1, Loop=1}, Object<T_PRERENDER_TITLE>)` `@628`.
+- Background video: `OpenSourceLatent(self,
+  MediaPlayerOptions{Tracks={0,-1,-1,-1,-1,-1,0}, TrackSelection=1,
+  SeekTimeType=1, PlayOnOpen=1, Loop=1}, Object<T_PRERENDER_TITLE>)` `@628`
+  (reached from `PreConstruct` via `@6959`/`@7238`).
 - Door-open video: `T_PRERENDER_DOOR_OPEN` `@6526` (New Game / Continue
-  path).
+  path); `Play Movie OpenDoor` wrapper calls `ExecuteUbergraph_WB_Title(6159)`.
 - Scripts: `CS_Title_NewGame` `@5597`, `CS_Title_Continue` `@928`/`@2972`,
-  `CS_Title_Exit` `@1503`, `CS_Title_Setting` `@6106`.
+  `CS_Title_Exit` `@1503`, `CS_Title_Settings` `@6106`.
+- Helper functions called from the graph: `Clear SaveData` (`DeleteSaveData`,
+  re-read `DoesSaveDataExist`, `Button_Continue.SetIsEnabled`,
+  `RefreshChallengeButton`) and `RefreshChallengeButton`
+  (`IsChallengeUnlocked` -> `Button_Challenge.SetVisibility(4/1)`;
+  `IsChallengeNew` -> `ChallengeNewBadge.SetVisibility(3/1)`).
 - `NewGame` and `Continue` open `LV_Sandbox_MainGame` with option strings
   `"From=NewGame?"` (`@1935`) and `"From=Continue?"` (`@2120`),
   respectively. The `From` option is the same key read by
   `ShouldPlayBootFlow`, so returning to the title/menu with
   `From=Menu` suppresses the boot flow on the next map load.
+- Handler action lists above are extracted from the CUE4Parse kismet
+  pseudo-lines; exact CFG block ordering between latent continuations and
+  `DevelopmentBuild` branches remains open (`p48_o3`).
 
 ## 6. Corrections to b15 / b18 (citations)
 
@@ -293,12 +337,20 @@ functions were decompiled. Recovered facts correct them as follows:
    plays `T_FAM_STANDBY_A_TYPEC_07` first on `FamMediaPlayer`. **Confirmed
    code + kismet.**
 5. **Title menu actions** — b15 listed only New Game / Continue / Settings /
-   Exit and left Continue availability unverified. Recovered: 11 button
-   handlers plus the dialog callbacks listed in §5; `Button_Continue` is
-   enabled iff `BCS_PlayerProgressSubsystem::DoesSaveDataExist`, Challenge /
-   Credits / QQ / Discord / X / StreamGuide exist, and NewGame/Continue open
+   Exit and left Continue availability unverified. Recovered: 16 handler
+   records in §5 (11 button handlers, `OnDifficultySelected`,
+   `OnConfirmDialogResult`, `OnChoiceDialogResult`, `Construct`,
+   `PreConstruct`); `Button_Continue` is enabled iff
+   `BCS_PlayerProgressSubsystem::DoesSaveDataExist`, Challenge / Credits / QQ /
+   Discord / X / StreamGuide exist, `Challenge`/`Confirm` paths call
+   `DoesChallengeSaveExist`/`GetChallengeContinueLabel`/`StartChallengeFromTitle`
+   or `PrepareChallengeContinueFromTitle` and open options from
+   `GetChallengeStartMapOptions`, and NewGame/Continue open
    `LV_Sandbox_MainGame` with `From=NewGame?` / `From=Continue?`.
-   **Confirmed kismet handlers; some block chaining inferred.**
+   `OnConfirmDialogResult` `DeleteSaveData` calls `DeleteSavedLanguage` then
+   `Clear SaveData` (`DeleteSaveData` + refresh Continue/Challenge) and plays
+   `ClickButton_Important`. **Confirmed kismet handlers; exact CFG block
+   chaining for latent/DevelopmentBuild continuations open (`p48_o3`).**
 6. **Splash** — b15 treated the host splash as optional/synthetic (0.10 s)
    and unlinked from `Boot.umap`. Recovered: the visible boot splash/branding
    is `WB_Boot`'s Fam standby clip plus localized `T_PRERENDER_OP_*` logo
@@ -314,18 +366,25 @@ session UTC `2026-12-30T01:03:13.853Z..2026-12-30T02:07:37.705Z`,
 launch args `-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering
 -nosplash`). The capture was a first run with no system save.
 
-| observed event | time from launch | screenshot SHA-256 |
+| observed event | p02 trace (seq, t_ms, UTC) | screenshot (bytes, SHA-256) |
 |---|---|---|
-| window title `PUKEY GODDESS SHOT TRICK  ` | +1.4 s | — |
-| first drawn frame `probe_01` (black, WARP startup) | +32.4 s | — |
-| Language Select (`probe_02`, 15 language buttons + Confirm) | +96.8 s | `002_probe_02.png` = `23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95` |
-| ENTER x2 (`+136.5 s` / `+138.7 s`) -> Alliance Arts splash | +143.0 s | `003_after_lang_confirm.png` = `ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829` |
-| liver artwork notice "A Request from Hell's Bar" | +183.8 s | `004_after_splash_wait.png` = `79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f` |
-| Reflux logo | +190.4 s | `005_after_splash_wait2.png` = `805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6` |
-| Title menu (`006_video_05`) | +240.6 s | `006_video_05.png` = `7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3` |
+| window title `PUKEY GODDESS SHOT TRICK  ` | ~+1.4 s | — |
+| first drawn frame `probe_01` (pure black, WARP startup) | `seq 8`, `32399 ms`, `01:03:45.771Z` | `001_probe_01.png` (1,586 B) = `3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d` |
+| Language Select (`probe_02`, 15 language buttons + Confirm) | `seq 16`, `96823 ms`, `01:04:50.193Z` | `002_probe_02.png` (58,166 B) = `23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95` |
+| ENTER x2 (`seq 20` +136,524 ms / `seq 24` +138,695 ms) -> Alliance Arts splash | `seq 28`, `143010 ms`, `01:05:36.382Z` | `003_after_lang_confirm.png` (69,415 B) = `ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829` |
+| liver artwork notice "A Request from Hell's Bar" | `seq 35`, `183758 ms`, `01:06:17.129Z` | `004_after_splash_wait.png` (700,732 B) = `79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f` |
+| Reflux logo | `seq 42`, `190364 ms`, `01:06:23.736Z` | `005_after_splash_wait2.png` (478,457 B) = `805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6` |
+| Title menu (`006_video_05`) | `seq 49`, `240554 ms`, `01:07:13.926Z` | `006_video_05.png` (543,313 B) = `7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3` |
 
 The slow +32 s first frame is the WARP software-renderer startup, not a game
-timer. The observed sequence matches the static graph in §1.
+timer. The observed sequence matches the static graph in §1; the Title menu is
+still displayed at `+240.6 s`, which is why the `@379` main-game `OpenLevel`
+block in `Boot.umap` is treated as latent/DevelopmentBuild-only (`p48_o3`).
+The curated screenshot manifest (`work/p02_golden_manifest.json`) contains
+these six events with the exact `trace_seq`/`t_ms`/bytes/hash values; its
+`trace` field quotes a stale CRLF working-tree length/hash (`305,293 B`,
+`7f344ddb...`), while the committed trace blob is `304,001 B` with SHA-256
+`333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620`.
 
 ## 8. Helper functions checked
 
@@ -353,15 +412,29 @@ timer. The observed sequence matches the static graph in §1.
    how `HoldTime=5.0 s` composes with the `Start_INST` 4.5 s animation hold.
    Next probe: decompile `0x144e48290` / `0x144e48c80` and its wait/timeline
    consumers, and map `BCS_WaitDelayOrInputDelegate` flags.
-3. **p48_o3** — Exact WB_Title ubergraph block chaining for
-   `CS_Title_NewGame`/`Continue`/`Exit` and the `DeleteSaveData` ->
-   `DeleteSavedLanguage` -> `AsyncSaveData` sequence. Next probe: lift the
-   WB_Title CFG with jump targets or run a live title capture through the
-   p02 / `ueintrospect` harness.
+3. **p48_o3** — Exact `WB_Title`/`Boot` ubergraph block chaining for
+   `CS_Title_NewGame`/`Continue`/`Exit`, the `DeleteSaveData` ->
+   `DeleteSavedLanguage` -> `AsyncSaveData` sequence, and the `Boot.umap`
+   `ShowTitle` latent/DevelopmentBuild blocks `@379
+   OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, "")` / `@1285
+   r.SetRes 1920x1080f` (p02 shows Title remains displayed at `+240.6 s`, so
+   `@379` is not unconditional `ShowTitle` behavior). Next probe: lift the
+   `Boot`/`WB_Title` CFG with jump targets (the `push`/`pop-flow` continuation
+   stack) or run a live title capture through the p02 / `ueintrospect`
+   harness.
 4. **p48_o4** — The 10 s timeout in `ShowFirstLanguageSelectIfNeeded`: which
    language is auto-selected when no input arrives. Next probe: decompile the
    async action virtuals `+0x2b0`/`+0x2b8` and the timer set at `+0x30` in
    `0x144e47c60` / `0x144e47a70`.
+5. **p48_o5** — `WB_LanguageSelect` internal widget flow is not covered by the
+   hash-pinned kismet dump: it scanned 4,201 packages, matched 7, and has
+   functions for 5 packages (`Boot`, `WB_Boot`, `WB_Title`, `WB_Title_Logo`,
+   `BP_PlayerController_Boot`); no `WB_LanguageSelect` package is present.
+   Only p02 screenshot 002 (15 language buttons + Confirm) and the native
+   UserSettings/Culture helpers are confirmed. Next probe: dump
+   `/Game/Bacchus/.../WB_LanguageSelect` bytecode with `tools/rev/ui_kismet_dump`
+   (extend the package filter) and lift its `Construct`/handlers and
+   `OnFinished` dispatch.
 
 ## 10. Reproducing
 
@@ -371,7 +444,7 @@ Requirements: Python 3.10+, `pefile` (tested `2024.8.26`), `capstone`
 
 ```powershell
 # Quick verification from repo root (exe required; kismet section reused from committed JSON):
-python tools\rev\p48_boot_probe.py --check
+python tools\rev\p48_boot_probe.py --check --out analysis\rev\boot_functions.json
 
 # Full regeneration (requires kismet_boot.json from tools/rev/ui_kismet_dump, CUE4Parse 1.2.2.202612,
 # sha256 1b03f2a40ce2b8c03b14b2c73862e9426803aa16b79aa611635afdaec3b82785; raw dump not committed):
@@ -382,14 +455,16 @@ Observed output of the last regeneration:
 
 ```
 exe sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 bytes=151393064
-functions=42 strings=18 assertions=96 failed=0
+functions=43 strings=18 assertions=100 failed=0
 CDO defaults: HoldTime=5.0, FadeInEndTime=0.5, MinInputTime=0.5
-wrote analysis\rev\boot_functions.json (144710 bytes, sha256=6166e7d138e5836b34d73f912d56500b687e77272cf7d315be9e18da884dfddd)
+wrote analysis\rev\boot_functions.json (168669 bytes, sha256=a1b90aabd2827f5b4e2537a976d15fa184ad392c06180945d312815d8232a642)
 ```
 
 `--check` then prints
 `PASS --check: analysis\rev\boot_functions.json is byte-identical to regenerated probe output`.
+Both `--check` (embedded kismet) and `--kismet ..\work\kismet_boot.json --check`
+were run and passed after the final regeneration.
 The raw kismet dump is a derived extract of cooked `.uasset` bytecode and is
-intentionally not committed; only the compact per-package summary, function
-call lists and entry offsets are embedded in `boot_functions.json` alongside
-its input SHA-256.
+intentionally not committed; only the compact per-package summary, filtered
+pseudo-lines, function call lists and entry offsets are embedded in
+`boot_functions.json` alongside its input SHA-256.

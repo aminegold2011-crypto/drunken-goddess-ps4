@@ -210,13 +210,20 @@ FUNCTIONS = [
          va=0x144CCF220, expect_calls=[0x144E48AF0], table_va=0x14785D138,
          summary="Delegate target; calls 0x144e48af0 (which invokes common finish 0x144e48770 with skipped=0)."),
     dict(id="bootnotice_end_impl", cls="BCS_BootNoticeWidget", name="HandleLogoMovieEndReached (impl)",
-         va=0x144E48AF0, expect_calls=[0x144E48770],
-         summary="Calls common finish 0x144e48770(this, dl=0) distinguishing natural end from skip."),
+         va=0x144E48AF0, expect_calls=[0x144E48770], expect_strings=["End"],
+         summary="Lea r8=pointer to UTF-16 'End' (0x1469d5f00), zero dl, tail-jumps to common finish "
+                 "0x144e48770 (dl=0 = natural end; r8 is not read by 0x144e48770)."),
+    dict(id="bootnotice_skip_handler", cls="BCS_BootNoticeWidget", name="SkipButton handler (0x144e48b80)",
+         va=0x144E48B80, expect_calls=[0x144E48770], expect_strings=["Skip"],
+         summary="If +0x37c!=0, sets r8=pointer to UTF-16 'Skip' (0x146962c60), dl=1, and tail-jumps to "
+                 "common finish 0x144e48770; otherwise returns (r8 is not read by 0x144e48770)."),
     dict(id="bootnotice_finish", cls="BCS_BootNoticeWidget", name="Common finish (0x144e48770)",
-         va=0x144E48770, expect_calls=[0x144CCC4C0, 0x144E5BCA0],
-         summary="If guard +0x37d==0: mark +0x37d=1; unbind HandleLogoMovieEndReached from source+0x30; "
-                 "SetSkipAvailable(0); call 0x144ccc4c0(this, skipped). 0x144e48b80 is the Skip handler "
-                 "(+0x37c!=0 -> common finish with skipped=1)."),
+         va=0x144E48770, expect_calls=[0x144CCC4C0, 0x144E5BCA0], expect_strings=["HandleLogoMovieEndReached"],
+         summary="If guard +0x37d==0: mark +0x37d=1; unbind HandleLogoMovieEndReached from player+0x30; if "
+                 "dl!=0 close the player (0x143c25730); SetSkipAvailable(false) on SkipButton; dispatch "
+                 "0x144ccc4c0(this, dl) (UFUNCTION dispatch by dynamic FName lookup 0x1414ca620 + vtable "
+                 "+0x250). Callers: 0x144e48af0 (HandleLogoMovieEndReached: dl=0, r8='End'); 0x144e48b80 "
+                 "(SkipButton handler: +0x37c!=0 -> dl=1, r8='Skip' @0x146962c60)."),
     dict(id="bootnotice_init", cls="BCS_BootNoticeWidget", name="Widget init (0x144e48c80)",
          va=0x144E48C80, expect_calls=[0x1412842C0, 0x1412D38C0, 0x143DCF130, 0x144B38A20, 0x144E5BCA0],
          expect_strings=["BootNoticeAutoAdvance"],
@@ -565,13 +572,19 @@ PSEUDO_KEY_RE = re.compile(
     r"ExecuteUbergraph_\w+\(\d+\)|RunScriptAsync|OpenLevelBySoftObjectPtr|LaunchURL|OpenConfirmDialog|"
     r"OpenDifficultySelect|OpenChoiceDialog|OpenCreditsDialog|OpenSettingMenu|RunSettingMenuScript|"
     r"StartChallenge(?:FromTitle|NewGame|Continue)?|StartNewGameWithDifficulty|PrepareNormalContinueFromTitle|"
+    r"PrepareChallengeContinueFromTitle|GetChallengeContinueLabel|MarkChallengeSeen|GetChallengeStartMapOptions|"
+    r"DoesChallengeSaveExist|IsChallengeUnlocked|IsChallengeNew|RefreshChallengeButton|ChallengeNewBadge|"
     r"Play Movie OpenDoor|OpenSourceLatent|OpenSource\(|ShouldPlayBootFlow|ShowFirstLanguageSelectIfNeeded|"
     r"Start Boot Flow|Show Title|RequestStart|BeginLogoMovie|OnFinishFadeOut|OnLogoMovieFinished|IsPlaying|"
     r"GetLocalizedLogoMovie|SetVisibility|Delay\(|PrintString|SetBGM|StopAllBGM|SetMenuInputLocked|QuitGame|"
-    r"DeleteSavedLanguage|AsyncSaveData|DoesSaveDataExist|SetIsEnabled|SetActorTickEnabled|AddToPlayerScreen|"
-    r"LoadAsset|ExecuteConsoleCommand|LoadAsset|ExecuteConsoleCommand|Start Quit|Start New Game|Clear SaveData|"
-    r"Construct|PreConstruct|NewPlayAnimationProxyObject|Close\(\)|SetInputMode_|ToggleDebugMenu|"
-    r"Update Image|SetActiveWidgetIndex|GetCurrentCulture"
+    r"DeleteSavedLanguage|DeleteSaveData|AsyncSaveData|DoesSaveDataExist|SetIsEnabled|SetActorTickEnabled|"
+    r"AddToPlayerScreen|LoadAsset|ExecuteConsoleCommand|Start Quit|Start New Game|Clear SaveData|"
+    r"Construct|PreConstruct|NewPlayAnimationProxyObject|Close\(\)|SetInputMode_|SetIgnoreLookInput|"
+    r"SetIgnoreMoveInput|bShowMouseCursor|GetPlayerController|ToggleDebugMenu|Conv_InputActionValueToBool|"
+    r"Update Image|SetActiveWidgetIndex|GetCurrentCulture|OnCultureChanged|BranchByGameEdition|IsDemoBuild|"
+    r"SetText|PlayManagedSE|Play Fade Out|SetNavigationRuleExplicit|NotEqual_StriStri|MakeLiteralText|"
+    r"GetOwningPlayer|CallDelegate|BindDelegate|Play LogoMovie|OnLoaded|OnFinished_|Finished_|"
+    r"Create\(|RemoveFromParent|IsValid|CallLocalVirtual"
 )
 
 
@@ -589,13 +602,13 @@ def extract_kismet(path: str):
             if is_uber:
                 lines = [ln for ln in pseudo if PSEUDO_KEY_RE.search(ln)]
             else:
-                lines = pseudo[:14]
+                lines = pseudo[:32]
             rec = {
                 "name": fn["name"],
                 "export_index": fn.get("export_index"),
                 "bytecode_count": fn.get("bytecode_count"),
                 "calls": fn.get("calls", []),
-                "pseudo_lines": lines[:80],
+                "pseudo_lines": lines[:260],
             }
             if not is_uber:
                 m = None
@@ -697,11 +710,14 @@ STATE_GRAPH = {
             "state": "ShowTitle",
             "evidence": "ExecuteUbergraph_Boot @1729 Delay(0.2s) -> @15: RemoveFromParent(WB_Boot); Create(WB_Title_C); "
                         "AddToPlayerScreen(0); @193 Bind; @216 LoadAsset(LV_Sandbox_MainGame) -> OnLoaded @1114 PrintString "
-                        "'Loaded MainGame Level'; @379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, ''); DevelopmentBuild @1285 "
-                        "r.SetRes 1920x1080f",
-            "title_widget": "WB_Title: Construct plays FadeInV2, sets Button_Continue enabled=DoesSaveDataExist, "
-                            "SetBGM(bgm010); title background video T_PRERENDER_TITLE looped; NewGame/Continue open "
-                            "LV_Sandbox_MainGame with 'From=NewGame?' / 'From=Continue?'; Exit confirm runs CS_Title_Exit -> QuitGame",
+                        "'Loaded MainGame Level'. The same offset-sorted ubergraph also contains @379 "
+                        "OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, '') and DevelopmentBuild @1285 r.SetRes 1920x1080f, "
+                        "but p02 observed the Title menu still displayed at +240.6 s; @379 is therefore not unconditional "
+                        "ShowTitle behavior and its exact latent/DevelopmentBuild block chaining is open (p48_o3).",
+            "title_widget": "WB_Title: PreConstruct sets Version text, branches by game edition and opens T_PRERENDER_TITLE "
+                            "media source; Construct plays FadeInV2 1.0 s, sets Button_Continue enabled=DoesSaveDataExist, "
+                            "SetBGM(0, bgm010) and RefreshChallengeButton(); NewGame/Continue open LV_Sandbox_MainGame with "
+                            "'From=NewGame?' / 'From=Continue?'; Exit confirm runs CS_Title_Exit -> QuitGame",
             "transitions": [
                 {"guard": "NewGame + difficulty selected", "next": "LV_Sandbox_MainGame (From=NewGame?)",
                  "evidence": "WB_Title @1935 OpenLevelBySoftObjectPtr(..., 'From=NewGame?'); OnDifficultySelected @8185 "
@@ -717,27 +733,40 @@ STATE_GRAPH = {
 
 
 WB_TITLE_HANDLERS = [
-    {"widget": "Button_NewGame", "ubergraph_offset": 6681, "direct_actions": ["DoesSaveDataExist?",
-     "if save exists: OpenConfirmDialog(WB_Setting_Confirm_C, NewGameConfirmMessage, 'NewGame', 120)",
-     "else: OpenDifficultySelect(WB_DifficultySelect_C, 120)"],
-     "evidence": "WB_Title ExecuteUbergraph @2342-@2499"},
+    {"widget": "Button_NewGame", "ubergraph_offset": 6681, "direct_actions": [
+     "goto @2342: DoesSaveDataExist?",
+     "true -> @2428 OpenConfirmDialog(WB_Setting_Confirm_C, NewGameConfirmMessage, 'NewGame', 120)",
+     "false -> @2475 OpenDifficultySelect(WB_DifficultySelect_C, 120)"],
+     "evidence": "WB_Title ExecuteUbergraph @6681, @2342-@2499"},
     {"widget": "Button_NewGame_1", "ubergraph_offset": 6912, "direct_actions": [
      "OpenConfirmDialog(WB_Setting_Confirm_C, DeleteSaveConfirmMessage, 'DeleteSaveData', 120)"],
      "evidence": "WB_Title ExecuteUbergraph @6912"},
     {"widget": "Button_Continue", "ubergraph_offset": 6686, "direct_actions": [
-     "goto @3938; PrepareNormalContinueFromTitle(); FadeInV2; Play Movie OpenDoor (T_PRERENDER_DOOR_OPEN); "
-     "CS_Title_Continue -> OnCompleted OpenLevel(LV_Sandbox_MainGame, 'From=Continue?')"],
-     "evidence": "WB_Title ExecuteUbergraph @3968-@4271, @2120, @628, @6526"},
+     "goto @3938: PrepareNormalContinueFromTitle(); false -> pop-flow (return)",
+     "true -> @4020 SetMenuInputLocked(true); @4031 FadeInV2 1.5 s (bind Finished_D779... -> @6680); "
+     "@4224 bStartNewGame=false; @4257 Play Movie OpenDoor; goto @727: StopAllBGM(3f), WB_Common_Frame.Play FadeOut, "
+     "RunScriptAsync(CS_Title_Continue) @928",
+     "OnCompleted_83CD... (@2101) -> @2120 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, 'From=Continue?')"],
+     "evidence": "WB_Title ExecuteUbergraph @6686, @3938-@4271, @727-@930, @2101-@2120"},
     {"widget": "Button_Challenge", "ubergraph_offset": 8271, "direct_actions": [
-     "goto @4918; MarkChallengeSeen; ChallengeNewBadge hidden; StartChallengeFromTitle; "
-     "OpenChoiceDialog(WB_ChoiseSimple_C, [continue label, SYS_05BTN_TTL_000], 'ChallengeChoice', 120)"],
-     "evidence": "WB_Title ExecuteUbergraph @4918-@4990, @4695"},
+     "goto @4918: BCS_PlayerProgressSubsystem::MarkChallengeSeen; ChallengeNewBadge.SetVisibility(1); goto @4810",
+     "@4810 DoesChallengeSaveExist? false -> @4901 SetMenuInputLocked(true); goto @3611 bStartNewGame=false; goto @3345 "
+     "StartChallengeFromTitle; true -> @3431 FadeInV2 1.5 s (Finished_01AD... -> @2684), @2685 AsyncSaveData, "
+     "@2757 Play Movie OpenDoor, @2972 RunScriptAsync(CS_Title_Continue), OnCompleted_640F... (@3719) -> "
+     "@3768 GetChallengeStartMapOptions -> @3818 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, options); "
+     "StartChallengeFromTitle false -> @3599 SetMenuInputLocked(false)",
+     "@4810 true -> goto @4542 GetChallengeContinueLabel + TextConst SYS_05BTN_TTL_000 -> @4695 "
+     "OpenChoiceDialog(WB_ChoiseSimple_C, [label, SYS_05BTN_TTL_000], 'ChallengeChoice', 120)"],
+     "evidence": "WB_Title ExecuteUbergraph @8271, @4810-@5033, @4542-@4695, @3345-@3818, @2685-@3308"},
     {"widget": "Button_Setting", "ubergraph_offset": 6691, "direct_actions": [
-     "goto @5970; OpenSettingMenu(OwningPlayer); RunSettingMenuScript(self, CS_Title_Setting...)"],
-     "evidence": "WB_Title ExecuteUbergraph @5970-@6106"},
+     "goto @5970: OpenSettingMenu(GetOwningPlayer(), false) @6024; RunSettingMenuScript(self, CS_Title_Settings) @6106"],
+     "evidence": "WB_Title ExecuteUbergraph @6691, @5970-@6106"},
     {"widget": "Button_Exit", "ubergraph_offset": 6696, "direct_actions": [
-     "OpenConfirmDialog(WB_Setting_Confirm_C, ExitConfirmMessage, 'Exit', 120); on confirm Start Quit -> CS_Title_Exit -> QuitGame"],
-     "evidence": "WB_Title ExecuteUbergraph @6696, @8088-@8144, @1503, @2306"},
+     "@6696 OpenConfirmDialog(WB_Setting_Confirm_C, ExitConfirmMessage, 'Exit', 120)",
+     "OnConfirmDialogResult bConfirmed && RequestId=='Exit' -> @8144 Start Quit -> @8179 goto @7747: "
+     "SetMenuInputLocked(true), FadeInV2 1.5 s (Finished_2173... -> @1301), @1302 StopAllBGM(3f), "
+     "WB_Common_Frame.Play FadeOut, @1503 RunScriptAsync(CS_Title_Exit); OnCompleted_3252... (@2287) -> @2306 QuitGame(self, NoObject, 0, false)"],
+     "evidence": "WB_Title ExecuteUbergraph @6696, @7926-@8144, @8179, @7747-@7921, @1302-@1503, @2287-@2306"},
     {"widget": "Button_Credits", "ubergraph_offset": 8276, "direct_actions": [
      "OpenCreditsDialog(WB_Credits_C, 120)"], "evidence": "WB_Title ExecuteUbergraph @8276"},
     {"widget": "Button_QQ", "ubergraph_offset": 6809, "direct_actions": [
@@ -752,18 +781,38 @@ WB_TITLE_HANDLERS = [
      "LaunchURL('https://alliance-arts.co.jp/news-detail/2793/')"],
      "evidence": "WB_Title ExecuteUbergraph @8716"},
     {"widget": "OnDifficultySelected", "ubergraph_offset": 8185, "direct_actions": [
-     "BCS_PlayerProgressSubsystem::StartNewGameWithDifficulty(Difficulty) -> Start New Game (CS_Title_NewGame)"],
-     "evidence": "WB_Title ExecuteUbergraph @8185-@8266"},
+     "@8185 BCS_PlayerProgressSubsystem::StartNewGameWithDifficulty(Difficulty); goto @8164 Start New Game; goto @7731 "
+     "SetMenuInputLocked(true); goto @5033: PlayManagedSE(DoorBell), @5180 AsyncSaveData, @5252 bStartNewGame=true, "
+     "@5286 FadeInV2 1.5 s, @5449 Play Movie OpenDoor, @5463 WB_Common_Frame.Play FadeOut, "
+     "@5597 RunScriptAsync(CS_Title_NewGame); OnCompleted_FCE6... (@1916) -> @1935 "
+     "OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, 'From=NewGame?')"],
+     "evidence": "WB_Title ExecuteUbergraph @8185-@8266, @8159-@8179, @7731, @5033-@5597, @1916-@1935"},
     {"widget": "OnConfirmDialogResult", "ubergraph_offset": 7926, "direct_actions": [
-     "bConfirmed=false -> no-op; RequestId 'ChallengeNewGame' -> StartChallengeNewGame; 'NewGame' -> OpenDifficultySelect; "
-     "'Exit' -> Start Quit; other (DeleteSaveData) -> DeleteSavedLanguage block (@2501)"],
-     "evidence": "WB_Title ExecuteUbergraph @7926-@8158, @2501-@2531"},
+     "if !bConfirmed -> return",
+     "RequestId 'ChallengeNewGame' -> @7992 StartChallengeNewGame -> @8301 goto @4901 (lock input, bStartNewGame=false, StartChallengeFromTitle path)",
+     "RequestId 'NewGame' -> @8063 OpenDifficultySelect(WB_DifficultySelect_C, 120)",
+     "RequestId 'Exit' -> @8144 Start Quit (CS_Title_Exit -> QuitGame)",
+     "any other RequestId (DeleteSaveData) -> @2501 GetGameInstanceSubsystem(BCS_UserSettingsSubsystem).DeleteSavedLanguage() @2531; "
+     "@2563 Clear SaveData() (DeleteSaveData -> refresh Button_Continue + RefreshChallengeButton); @2607 PlayManagedSE(ClickButton_Important, 'None')"],
+     "evidence": "WB_Title ExecuteUbergraph @7926-@8158, @2501-@2683; Clear SaveData function"},
     {"widget": "OnChoiceDialogResult", "ubergraph_offset": 8429, "direct_actions": [
-     "RequestId 'ChallengeChoice': ChoiceIndex==1 -> StartChallengeContinue; ChoiceIndex==2 -> OpenConfirmDialog(..., 'ChallengeNewGame', 120)"],
-     "evidence": "WB_Title ExecuteUbergraph @8429-@8669"},
+     "RequestId 'ChallengeChoice' else return",
+     "ChoiceIndex==1 -> @8529 StartChallengeContinue -> @8306 PlayManagedSE(DoorBell), @8412 SetMenuInputLocked(true), "
+     "goto @4742 bStartNewGame=false, goto @4276 PrepareChallengeContinueFromTitle; false -> @4530 SetMenuInputLocked(false); "
+     "true -> @4362 FadeInV2 1.5 s (Finished_21F4... -> @4917), goto @2757 Play Movie OpenDoor, @2972 RunScriptAsync(CS_Title_Continue) "
+     "with OnCompleted_640F... -> GetChallengeStartMapOptions -> OpenLevel options",
+     "ChoiceIndex==2 -> @8588 MakeLiteralText(SYS_05BTN_TTL_081) -> @8669 OpenConfirmDialog(WB_Setting_Confirm_C, text, 'ChallengeNewGame', 120)"],
+     "evidence": "WB_Title ExecuteUbergraph @8429-@8669, @8306-@8423, @4276-@4530, @2757-@3308"},
     {"widget": "Construct", "ubergraph_offset": 7348, "direct_actions": [
-     "FadeInV2; Button_Continue SetIsEnabled(DoesSaveDataExist); SetBGM(0, bgm010)"],
-     "evidence": "WB_Title ExecuteUbergraph @7348-@7658"},
+     "@7348 FadeInV2 1.0 s (bind Finished_3392... -> @8184); @7541 DoesSaveDataExist -> @7583 Button_Continue.SetIsEnabled; "
+     "@7628 GetGameInstanceSubsystem(BCS_AudioSubsystem); @7658 SetBGM(0, bgm010); @7711 RefreshChallengeButton()"],
+     "evidence": "WB_Title ExecuteUbergraph @7348-@7726"},
+    {"widget": "PreConstruct", "ubergraph_offset": 7726, "direct_actions": [
+     "goto @6959: @7149 Version.SetText(IsDemoBuild ? SYS_VERSION_DEMO_000 : SYS_VERSION_000); "
+     "@7238 BranchByGameEdition: edition 0 -> @337, edition 1 -> @175 (Overlay_Issue + Box_StreamGuide SetVisibility(1); "
+     "Button_Discord/Button_Credits explicit navigation), other -> pop-flow; @337/@175 -> @628 OpenSourceLatent(MediaPlayer, "
+     "T_PRERENDER_TITLE, Tracks {0,-1,-1,-1,-1,-1,0}, TrackSelection=1, SeekTimeType=1, PlayOnOpen=1, Loop=1)"],
+     "evidence": "WB_Title ExecuteUbergraph @7726, @6959-@7347, @175-@726"},
 ]
 
 
@@ -839,7 +888,7 @@ def build_document(exe_path: str, kismet_path: str | None, existing: dict | None
             "newgame_script": "RunScriptAsync(self, CS_Title_NewGame, self, ...) @5597",
             "continue_script": "RunScriptAsync(self, CS_Title_Continue, ...) @928 and @2972",
             "exit_script": "RunScriptAsync(self, CS_Title_Exit, ...) @1503",
-            "setting_script": "RunSettingMenuScript(self, CS_Title_Setting...) @6106",
+            "setting_script": "RunSettingMenuScript(self, CS_Title_Settings) @6106",
             "title_logo_switch": "WB_Title_Logo Update Image: NotEqual_StriStri culture 'en'->0, 'ja'->1, 'zh-Hans'->2, default->0 "
                                  "(Source: WB_Title_Logo kismet dump; matches b18 u5)",
             "bp_playercontroller_boot": "OnRootWidgetAdded @306: bShowMouseCursor=true; SetIgnoreLookInput(true); "
@@ -901,11 +950,19 @@ def build_document(exe_path: str, kismet_path: str | None, existing: dict | None
             {"id": "p48_o2", "question": "Exact semantics of BCS_BootNoticeWidget +0x379/+0x37a/+0x37b/+0x37c/+0x37d state flags, "
              "0x144e48290 input gating, and how CDO HoldTime=5.0 s composes with the b18 Start_INST 4.5 s animation hold.",
              "next_probe": "Decompile 0x144e48290/0x144e48c80 and 0x144e48290's wait/timeline consumers and BCS_WaitDelayOrInputDelegate to map each byte flag and timer."},
-            {"id": "p48_o3", "question": "Exact title ubergraph block chaining for the CS_Title_NewGame/Continue/Exit scripts and the "
-             "DeleteSaveData -> DeleteSavedLanguage -> AsyncSaveData sequence.", "next_probe": "Lift WB_Title ubergraph CFG with jump targets or "
-             "run a live title capture using the p02/ueintrospect harness."},
+            {"id": "p48_o3", "question": "Exact WB_Title/Boot ubergraph block chaining for the CS_Title_NewGame/Continue/Exit scripts, the "
+             "DeleteSaveData -> DeleteSavedLanguage -> AsyncSaveData sequence, and the Boot.umap ShowTitle latent/DevelopmentBuild blocks "
+             "@379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, '') / @1285 r.SetRes 1920x1080f (p02 shows Title remains displayed at "
+             "+240.6 s, so @379 is not unconditional ShowTitle behavior).", "next_probe": "Lift the Boot/WB_Title ubergraph CFG with jump "
+             "targets (push/pop-flow continuation stack) or run a live title capture using the p02/ueintrospect harness."},
             {"id": "p48_o4", "question": "The 10 s timeout in ShowFirstLanguageSelectIfNeeded: exact auto-decided language when no input arrives.",
              "next_probe": "Decompile the async action virtual +0x2b0/+0x2b8 and the timer set at +0x30 in 0x144e47c60/0x144e47a70."},
+            {"id": "p48_o5", "question": "WB_LanguageSelect internal widget flow is not covered by the hash-pinned kismet dump: the dump "
+             "scanned 4201 packages, matched 7, has functions for 5 packages (Boot, WB_Boot, WB_Title, WB_Title_Logo, "
+             "BP_PlayerController_Boot) and contains no WB_LanguageSelect package; only p02 screenshot 002 (15 language buttons + Confirm) "
+             "and the native UserSettings/Culture helpers are confirmed.",
+             "next_probe": "Dump /Game/Bacchus/.../WB_LanguageSelect bytecode with tools/rev/ui_kismet_dump (extend the package filter) and "
+             "lift its Construct/handlers and OnFinished dispatch."},
         ],
         "runtime_trace_p02": {
             "order": ["launch 01:03:13.85", "window title 'PUKEY GODDESS SHOT TRICK  ' at +1.4 s",
@@ -915,13 +972,43 @@ def build_document(exe_path: str, kismet_path: str | None, existing: dict | None
                       "liver artwork notice 'A Request from Hell's Bar' 004 at +183.8 s",
                       "Reflux logo 005 at +190.4 s",
                       "Title menu 006/video_05 at +240.6 s"],
+            "events": [
+                {"order": 1, "tag": "probe_01", "file": "shots/001_probe_01.png", "description":
+                 "Initial frame right after launch: pure black (WARP startup)", "trace_seq": 8,
+                 "ts_utc": "2026-12-30T01:03:45.771Z", "t_ms": 32399, "width": 960, "height": 540,
+                 "bytes": 1586, "sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d"},
+                {"order": 2, "tag": "probe_02", "file": "shots/002_probe_02.png", "description":
+                 "Language select on first launch (15 language buttons, Confirm)", "trace_seq": 16,
+                 "ts_utc": "2026-12-30T01:04:50.193Z", "t_ms": 96823, "width": 960, "height": 540,
+                 "bytes": 58166, "sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95"},
+                {"order": 3, "tag": "after_lang_confirm", "file": "shots/003_after_lang_confirm.png", "description":
+                 "Boot logo video frame 1: Alliance Arts splash with in-frame Skip button (after ENTER x2 at +136.5 s / +138.7 s)",
+                 "trace_seq": 28, "ts_utc": "2026-12-30T01:05:36.382Z", "t_ms": 143010, "width": 960, "height": 540,
+                 "bytes": 69415, "sha256": "ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829"},
+                {"order": 4, "tag": "after_splash_wait", "file": "shots/004_after_splash_wait.png", "description":
+                 "Boot logo video frame 2: A Request from Hell's Bar (liver artwork) with Skip button", "trace_seq": 35,
+                 "ts_utc": "2026-12-30T01:06:17.129Z", "t_ms": 183758, "width": 960, "height": 540,
+                 "bytes": 700732, "sha256": "79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f"},
+                {"order": 5, "tag": "after_splash_wait2", "file": "shots/005_after_splash_wait2.png", "description":
+                 "Boot logo video frame 3: Drunken Goddess Reflux title logo with Skip button", "trace_seq": 42,
+                 "ts_utc": "2026-12-30T01:06:23.736Z", "t_ms": 190364, "width": 960, "height": 540,
+                 "bytes": 478457, "sha256": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6"},
+                {"order": 6, "tag": "video_05", "file": "shots/006_video_05.png", "description":
+                 "Title screen main menu (Ver.1.0.2): New Game, Continue (disabled), Settings, Quit Game, Delete Save Data (disabled)",
+                 "trace_seq": 49, "ts_utc": "2026-12-30T01:07:13.926Z", "t_ms": 240554, "width": 960, "height": 540,
+                 "bytes": 543313, "sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3"},
+            ],
             "screenshots": {
+                "001_probe_01.png": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
                 "002_probe_02.png": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95",
                 "003_after_lang_confirm.png": "ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829",
                 "004_after_splash_wait.png": "79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f",
                 "005_after_splash_wait2.png": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6",
                 "006_video_05.png": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
             },
+            "source": "p02 golden manifest curated_screenshots (trace.jsonl committed blob 304,001 bytes, sha256 "
+                      "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620; manifest trace field quotes a stale "
+                      "CRLF working-tree hash/length, so the committed-blob hash is cited)",
             "note": "First-run capture had no system save; the launch flags include -nosplash (engine platform splash).",
         },
         "counts": {

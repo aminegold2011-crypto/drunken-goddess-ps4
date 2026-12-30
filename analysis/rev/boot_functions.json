@@ -1074,7 +1074,31 @@
           "value": "End"
         }
       ],
-      "summary": "Calls common finish 0x144e48770(this, dl=0) distinguishing natural end from skip.",
+      "summary": "Lea r8=pointer to UTF-16 'End' (0x1469d5f00), zero dl, tail-jumps to common finish 0x144e48770 (dl=0 = natural end; r8 is not read by 0x144e48770).",
+      "verified_direct_targets": [
+        5450794864
+      ]
+    },
+    {
+      "id": "bootnotice_skip_handler",
+      "name": "SkipButton handler (0x144e48b80)",
+      "class": "BCS_BootNoticeWidget",
+      "va": 5450795904,
+      "rva": 82086784,
+      "entry32_sha256": "69aeac313d4c43105fd858da3a9b3f5806a4ce8a8f280cbf98cbe61dff08b79a",
+      "table_va": null,
+      "insn_count": 6,
+      "direct_calls_and_jmps": [
+        5450794864
+      ],
+      "rip_refs": [
+        {
+          "va": 5479214176,
+          "encoding": "utf16",
+          "value": "Skip"
+        }
+      ],
+      "summary": "If +0x37c!=0, sets r8=pointer to UTF-16 'Skip' (0x146962c60), dl=1, and tail-jumps to common finish 0x144e48770; otherwise returns (r8 is not read by 0x144e48770).",
       "verified_direct_targets": [
         5450794864
       ]
@@ -1105,7 +1129,7 @@
           "value": "HandleLogoMovieEndReached"
         }
       ],
-      "summary": "If guard +0x37d==0: mark +0x37d=1; unbind HandleLogoMovieEndReached from source+0x30; SetSkipAvailable(0); call 0x144ccc4c0(this, skipped). 0x144e48b80 is the Skip handler (+0x37c!=0 -> common finish with skipped=1).",
+      "summary": "If guard +0x37d==0: mark +0x37d=1; unbind HandleLogoMovieEndReached from player+0x30; if dl!=0 close the player (0x143c25730); SetSkipAvailable(false) on SkipButton; dispatch 0x144ccc4c0(this, dl) (UFUNCTION dispatch by dynamic FName lookup 0x1414ca620 + vtable +0x250). Callers: 0x144e48af0 (HandleLogoMovieEndReached: dl=0, r8='End'); 0x144e48b80 (SkipButton handler: +0x37c!=0 -> dl=1, r8='Skip' @0x146962c60).",
       "verified_direct_targets": [
         5449237696,
         5450874016
@@ -1494,8 +1518,8 @@
       },
       {
         "state": "ShowTitle",
-        "evidence": "ExecuteUbergraph_Boot @1729 Delay(0.2s) -> @15: RemoveFromParent(WB_Boot); Create(WB_Title_C); AddToPlayerScreen(0); @193 Bind; @216 LoadAsset(LV_Sandbox_MainGame) -> OnLoaded @1114 PrintString 'Loaded MainGame Level'; @379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, ''); DevelopmentBuild @1285 r.SetRes 1920x1080f",
-        "title_widget": "WB_Title: Construct plays FadeInV2, sets Button_Continue enabled=DoesSaveDataExist, SetBGM(bgm010); title background video T_PRERENDER_TITLE looped; NewGame/Continue open LV_Sandbox_MainGame with 'From=NewGame?' / 'From=Continue?'; Exit confirm runs CS_Title_Exit -> QuitGame",
+        "evidence": "ExecuteUbergraph_Boot @1729 Delay(0.2s) -> @15: RemoveFromParent(WB_Boot); Create(WB_Title_C); AddToPlayerScreen(0); @193 Bind; @216 LoadAsset(LV_Sandbox_MainGame) -> OnLoaded @1114 PrintString 'Loaded MainGame Level'. The same offset-sorted ubergraph also contains @379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, '') and DevelopmentBuild @1285 r.SetRes 1920x1080f, but p02 observed the Title menu still displayed at +240.6 s; @379 is therefore not unconditional ShowTitle behavior and its exact latent/DevelopmentBuild block chaining is open (p48_o3).",
+        "title_widget": "WB_Title: PreConstruct sets Version text, branches by game edition and opens T_PRERENDER_TITLE media source; Construct plays FadeInV2 1.0 s, sets Button_Continue enabled=DoesSaveDataExist, SetBGM(0, bgm010) and RefreshChallengeButton(); NewGame/Continue open LV_Sandbox_MainGame with 'From=NewGame?' / 'From=Continue?'; Exit confirm runs CS_Title_Exit -> QuitGame",
         "transitions": [
           {
             "guard": "NewGame + difficulty selected",
@@ -1521,11 +1545,11 @@
       "widget": "Button_NewGame",
       "ubergraph_offset": 6681,
       "direct_actions": [
-        "DoesSaveDataExist?",
-        "if save exists: OpenConfirmDialog(WB_Setting_Confirm_C, NewGameConfirmMessage, 'NewGame', 120)",
-        "else: OpenDifficultySelect(WB_DifficultySelect_C, 120)"
+        "goto @2342: DoesSaveDataExist?",
+        "true -> @2428 OpenConfirmDialog(WB_Setting_Confirm_C, NewGameConfirmMessage, 'NewGame', 120)",
+        "false -> @2475 OpenDifficultySelect(WB_DifficultySelect_C, 120)"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @2342-@2499"
+      "evidence": "WB_Title ExecuteUbergraph @6681, @2342-@2499"
     },
     {
       "widget": "Button_NewGame_1",
@@ -1539,33 +1563,38 @@
       "widget": "Button_Continue",
       "ubergraph_offset": 6686,
       "direct_actions": [
-        "goto @3938; PrepareNormalContinueFromTitle(); FadeInV2; Play Movie OpenDoor (T_PRERENDER_DOOR_OPEN); CS_Title_Continue -> OnCompleted OpenLevel(LV_Sandbox_MainGame, 'From=Continue?')"
+        "goto @3938: PrepareNormalContinueFromTitle(); false -> pop-flow (return)",
+        "true -> @4020 SetMenuInputLocked(true); @4031 FadeInV2 1.5 s (bind Finished_D779... -> @6680); @4224 bStartNewGame=false; @4257 Play Movie OpenDoor; goto @727: StopAllBGM(3f), WB_Common_Frame.Play FadeOut, RunScriptAsync(CS_Title_Continue) @928",
+        "OnCompleted_83CD... (@2101) -> @2120 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, 'From=Continue?')"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @3968-@4271, @2120, @628, @6526"
+      "evidence": "WB_Title ExecuteUbergraph @6686, @3938-@4271, @727-@930, @2101-@2120"
     },
     {
       "widget": "Button_Challenge",
       "ubergraph_offset": 8271,
       "direct_actions": [
-        "goto @4918; MarkChallengeSeen; ChallengeNewBadge hidden; StartChallengeFromTitle; OpenChoiceDialog(WB_ChoiseSimple_C, [continue label, SYS_05BTN_TTL_000], 'ChallengeChoice', 120)"
+        "goto @4918: BCS_PlayerProgressSubsystem::MarkChallengeSeen; ChallengeNewBadge.SetVisibility(1); goto @4810",
+        "@4810 DoesChallengeSaveExist? false -> @4901 SetMenuInputLocked(true); goto @3611 bStartNewGame=false; goto @3345 StartChallengeFromTitle; true -> @3431 FadeInV2 1.5 s (Finished_01AD... -> @2684), @2685 AsyncSaveData, @2757 Play Movie OpenDoor, @2972 RunScriptAsync(CS_Title_Continue), OnCompleted_640F... (@3719) -> @3768 GetChallengeStartMapOptions -> @3818 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, options); StartChallengeFromTitle false -> @3599 SetMenuInputLocked(false)",
+        "@4810 true -> goto @4542 GetChallengeContinueLabel + TextConst SYS_05BTN_TTL_000 -> @4695 OpenChoiceDialog(WB_ChoiseSimple_C, [label, SYS_05BTN_TTL_000], 'ChallengeChoice', 120)"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @4918-@4990, @4695"
+      "evidence": "WB_Title ExecuteUbergraph @8271, @4810-@5033, @4542-@4695, @3345-@3818, @2685-@3308"
     },
     {
       "widget": "Button_Setting",
       "ubergraph_offset": 6691,
       "direct_actions": [
-        "goto @5970; OpenSettingMenu(OwningPlayer); RunSettingMenuScript(self, CS_Title_Setting...)"
+        "goto @5970: OpenSettingMenu(GetOwningPlayer(), false) @6024; RunSettingMenuScript(self, CS_Title_Settings) @6106"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @5970-@6106"
+      "evidence": "WB_Title ExecuteUbergraph @6691, @5970-@6106"
     },
     {
       "widget": "Button_Exit",
       "ubergraph_offset": 6696,
       "direct_actions": [
-        "OpenConfirmDialog(WB_Setting_Confirm_C, ExitConfirmMessage, 'Exit', 120); on confirm Start Quit -> CS_Title_Exit -> QuitGame"
+        "@6696 OpenConfirmDialog(WB_Setting_Confirm_C, ExitConfirmMessage, 'Exit', 120)",
+        "OnConfirmDialogResult bConfirmed && RequestId=='Exit' -> @8144 Start Quit -> @8179 goto @7747: SetMenuInputLocked(true), FadeInV2 1.5 s (Finished_2173... -> @1301), @1302 StopAllBGM(3f), WB_Common_Frame.Play FadeOut, @1503 RunScriptAsync(CS_Title_Exit); OnCompleted_3252... (@2287) -> @2306 QuitGame(self, NoObject, 0, false)"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @6696, @8088-@8144, @1503, @2306"
+      "evidence": "WB_Title ExecuteUbergraph @6696, @7926-@8144, @8179, @7747-@7921, @1302-@1503, @2287-@2306"
     },
     {
       "widget": "Button_Credits",
@@ -1611,33 +1640,47 @@
       "widget": "OnDifficultySelected",
       "ubergraph_offset": 8185,
       "direct_actions": [
-        "BCS_PlayerProgressSubsystem::StartNewGameWithDifficulty(Difficulty) -> Start New Game (CS_Title_NewGame)"
+        "@8185 BCS_PlayerProgressSubsystem::StartNewGameWithDifficulty(Difficulty); goto @8164 Start New Game; goto @7731 SetMenuInputLocked(true); goto @5033: PlayManagedSE(DoorBell), @5180 AsyncSaveData, @5252 bStartNewGame=true, @5286 FadeInV2 1.5 s, @5449 Play Movie OpenDoor, @5463 WB_Common_Frame.Play FadeOut, @5597 RunScriptAsync(CS_Title_NewGame); OnCompleted_FCE6... (@1916) -> @1935 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, 'From=NewGame?')"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @8185-@8266"
+      "evidence": "WB_Title ExecuteUbergraph @8185-@8266, @8159-@8179, @7731, @5033-@5597, @1916-@1935"
     },
     {
       "widget": "OnConfirmDialogResult",
       "ubergraph_offset": 7926,
       "direct_actions": [
-        "bConfirmed=false -> no-op; RequestId 'ChallengeNewGame' -> StartChallengeNewGame; 'NewGame' -> OpenDifficultySelect; 'Exit' -> Start Quit; other (DeleteSaveData) -> DeleteSavedLanguage block (@2501)"
+        "if !bConfirmed -> return",
+        "RequestId 'ChallengeNewGame' -> @7992 StartChallengeNewGame -> @8301 goto @4901 (lock input, bStartNewGame=false, StartChallengeFromTitle path)",
+        "RequestId 'NewGame' -> @8063 OpenDifficultySelect(WB_DifficultySelect_C, 120)",
+        "RequestId 'Exit' -> @8144 Start Quit (CS_Title_Exit -> QuitGame)",
+        "any other RequestId (DeleteSaveData) -> @2501 GetGameInstanceSubsystem(BCS_UserSettingsSubsystem).DeleteSavedLanguage() @2531; @2563 Clear SaveData() (DeleteSaveData -> refresh Button_Continue + RefreshChallengeButton); @2607 PlayManagedSE(ClickButton_Important, 'None')"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @7926-@8158, @2501-@2531"
+      "evidence": "WB_Title ExecuteUbergraph @7926-@8158, @2501-@2683; Clear SaveData function"
     },
     {
       "widget": "OnChoiceDialogResult",
       "ubergraph_offset": 8429,
       "direct_actions": [
-        "RequestId 'ChallengeChoice': ChoiceIndex==1 -> StartChallengeContinue; ChoiceIndex==2 -> OpenConfirmDialog(..., 'ChallengeNewGame', 120)"
+        "RequestId 'ChallengeChoice' else return",
+        "ChoiceIndex==1 -> @8529 StartChallengeContinue -> @8306 PlayManagedSE(DoorBell), @8412 SetMenuInputLocked(true), goto @4742 bStartNewGame=false, goto @4276 PrepareChallengeContinueFromTitle; false -> @4530 SetMenuInputLocked(false); true -> @4362 FadeInV2 1.5 s (Finished_21F4... -> @4917), goto @2757 Play Movie OpenDoor, @2972 RunScriptAsync(CS_Title_Continue) with OnCompleted_640F... -> GetChallengeStartMapOptions -> OpenLevel options",
+        "ChoiceIndex==2 -> @8588 MakeLiteralText(SYS_05BTN_TTL_081) -> @8669 OpenConfirmDialog(WB_Setting_Confirm_C, text, 'ChallengeNewGame', 120)"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @8429-@8669"
+      "evidence": "WB_Title ExecuteUbergraph @8429-@8669, @8306-@8423, @4276-@4530, @2757-@3308"
     },
     {
       "widget": "Construct",
       "ubergraph_offset": 7348,
       "direct_actions": [
-        "FadeInV2; Button_Continue SetIsEnabled(DoesSaveDataExist); SetBGM(0, bgm010)"
+        "@7348 FadeInV2 1.0 s (bind Finished_3392... -> @8184); @7541 DoesSaveDataExist -> @7583 Button_Continue.SetIsEnabled; @7628 GetGameInstanceSubsystem(BCS_AudioSubsystem); @7658 SetBGM(0, bgm010); @7711 RefreshChallengeButton()"
       ],
-      "evidence": "WB_Title ExecuteUbergraph @7348-@7658"
+      "evidence": "WB_Title ExecuteUbergraph @7348-@7726"
+    },
+    {
+      "widget": "PreConstruct",
+      "ubergraph_offset": 7726,
+      "direct_actions": [
+        "goto @6959: @7149 Version.SetText(IsDemoBuild ? SYS_VERSION_DEMO_000 : SYS_VERSION_000); @7238 BranchByGameEdition: edition 0 -> @337, edition 1 -> @175 (Overlay_Issue + Box_StreamGuide SetVisibility(1); Button_Discord/Button_Credits explicit navigation), other -> pop-flow; @337/@175 -> @628 OpenSourceLatent(MediaPlayer, T_PRERENDER_TITLE, Tracks {0,-1,-1,-1,-1,-1,0}, TrackSelection=1, SeekTimeType=1, PlayOnOpen=1, Loop=1)"
+      ],
+      "evidence": "WB_Title ExecuteUbergraph @7726, @6959-@7347, @175-@726"
     }
   ],
   "wb_title_other_facts": {
@@ -1646,7 +1689,7 @@
     "newgame_script": "RunScriptAsync(self, CS_Title_NewGame, self, ...) @5597",
     "continue_script": "RunScriptAsync(self, CS_Title_Continue, ...) @928 and @2972",
     "exit_script": "RunScriptAsync(self, CS_Title_Exit, ...) @1503",
-    "setting_script": "RunSettingMenuScript(self, CS_Title_Setting...) @6106",
+    "setting_script": "RunSettingMenuScript(self, CS_Title_Settings) @6106",
     "title_logo_switch": "WB_Title_Logo Update Image: NotEqual_StriStri culture 'en'->0, 'ja'->1, 'zh-Hans'->2, default->0 (Source: WB_Title_Logo kismet dump; matches b18 u5)",
     "bp_playercontroller_boot": "OnRootWidgetAdded @306: bShowMouseCursor=true; SetIgnoreLookInput(true); SetIgnoreMoveInput(true); SetInputMode_GameAndUIEx(self, ActiveWidget, 1, true, false). OnRootWidgetRemoved @420: bShowMouseCursor=false; ignores false; SetInputMode_GameOnly(self,false). IA_ToggleDebugMenu @10 -> BCS_ImGuiEditorSubsystem::ToggleDebugMenu."
   },
@@ -1701,13 +1744,18 @@
     },
     {
       "id": "p48_o3",
-      "question": "Exact title ubergraph block chaining for the CS_Title_NewGame/Continue/Exit scripts and the DeleteSaveData -> DeleteSavedLanguage -> AsyncSaveData sequence.",
-      "next_probe": "Lift WB_Title ubergraph CFG with jump targets or run a live title capture using the p02/ueintrospect harness."
+      "question": "Exact WB_Title/Boot ubergraph block chaining for the CS_Title_NewGame/Continue/Exit scripts, the DeleteSaveData -> DeleteSavedLanguage -> AsyncSaveData sequence, and the Boot.umap ShowTitle latent/DevelopmentBuild blocks @379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, '') / @1285 r.SetRes 1920x1080f (p02 shows Title remains displayed at +240.6 s, so @379 is not unconditional ShowTitle behavior).",
+      "next_probe": "Lift the Boot/WB_Title ubergraph CFG with jump targets (push/pop-flow continuation stack) or run a live title capture using the p02/ueintrospect harness."
     },
     {
       "id": "p48_o4",
       "question": "The 10 s timeout in ShowFirstLanguageSelectIfNeeded: exact auto-decided language when no input arrives.",
       "next_probe": "Decompile the async action virtual +0x2b0/+0x2b8 and the timer set at +0x30 in 0x144e47c60/0x144e47a70."
+    },
+    {
+      "id": "p48_o5",
+      "question": "WB_LanguageSelect internal widget flow is not covered by the hash-pinned kismet dump: the dump scanned 4201 packages, matched 7, has functions for 5 packages (Boot, WB_Boot, WB_Title, WB_Title_Logo, BP_PlayerController_Boot) and contains no WB_LanguageSelect package; only p02 screenshot 002 (15 language buttons + Confirm) and the native UserSettings/Culture helpers are confirmed.",
+      "next_probe": "Dump /Game/Bacchus/.../WB_LanguageSelect bytecode with tools/rev/ui_kismet_dump (extend the package filter) and lift its Construct/handlers and OnFinished dispatch."
     }
   ],
   "runtime_trace_p02": {
@@ -1721,22 +1769,104 @@
       "Reflux logo 005 at +190.4 s",
       "Title menu 006/video_05 at +240.6 s"
     ],
+    "events": [
+      {
+        "order": 1,
+        "tag": "probe_01",
+        "file": "shots/001_probe_01.png",
+        "description": "Initial frame right after launch: pure black (WARP startup)",
+        "trace_seq": 8,
+        "ts_utc": "2026-12-30T01:03:45.771Z",
+        "t_ms": 32399,
+        "width": 960,
+        "height": 540,
+        "bytes": 1586,
+        "sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d"
+      },
+      {
+        "order": 2,
+        "tag": "probe_02",
+        "file": "shots/002_probe_02.png",
+        "description": "Language select on first launch (15 language buttons, Confirm)",
+        "trace_seq": 16,
+        "ts_utc": "2026-12-30T01:04:50.193Z",
+        "t_ms": 96823,
+        "width": 960,
+        "height": 540,
+        "bytes": 58166,
+        "sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95"
+      },
+      {
+        "order": 3,
+        "tag": "after_lang_confirm",
+        "file": "shots/003_after_lang_confirm.png",
+        "description": "Boot logo video frame 1: Alliance Arts splash with in-frame Skip button (after ENTER x2 at +136.5 s / +138.7 s)",
+        "trace_seq": 28,
+        "ts_utc": "2026-12-30T01:05:36.382Z",
+        "t_ms": 143010,
+        "width": 960,
+        "height": 540,
+        "bytes": 69415,
+        "sha256": "ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829"
+      },
+      {
+        "order": 4,
+        "tag": "after_splash_wait",
+        "file": "shots/004_after_splash_wait.png",
+        "description": "Boot logo video frame 2: A Request from Hell's Bar (liver artwork) with Skip button",
+        "trace_seq": 35,
+        "ts_utc": "2026-12-30T01:06:17.129Z",
+        "t_ms": 183758,
+        "width": 960,
+        "height": 540,
+        "bytes": 700732,
+        "sha256": "79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f"
+      },
+      {
+        "order": 5,
+        "tag": "after_splash_wait2",
+        "file": "shots/005_after_splash_wait2.png",
+        "description": "Boot logo video frame 3: Drunken Goddess Reflux title logo with Skip button",
+        "trace_seq": 42,
+        "ts_utc": "2026-12-30T01:06:23.736Z",
+        "t_ms": 190364,
+        "width": 960,
+        "height": 540,
+        "bytes": 478457,
+        "sha256": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6"
+      },
+      {
+        "order": 6,
+        "tag": "video_05",
+        "file": "shots/006_video_05.png",
+        "description": "Title screen main menu (Ver.1.0.2): New Game, Continue (disabled), Settings, Quit Game, Delete Save Data (disabled)",
+        "trace_seq": 49,
+        "ts_utc": "2026-12-30T01:07:13.926Z",
+        "t_ms": 240554,
+        "width": 960,
+        "height": 540,
+        "bytes": 543313,
+        "sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3"
+      }
+    ],
     "screenshots": {
+      "001_probe_01.png": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
       "002_probe_02.png": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95",
       "003_after_lang_confirm.png": "ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829",
       "004_after_splash_wait.png": "79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f",
       "005_after_splash_wait2.png": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6",
       "006_video_05.png": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3"
     },
+    "source": "p02 golden manifest curated_screenshots (trace.jsonl committed blob 304,001 bytes, sha256 333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620; manifest trace field quotes a stale CRLF working-tree hash/length, so the committed-blob hash is cited)",
     "note": "First-run capture had no system save; the launch flags include -nosplash (engine platform splash)."
   },
   "counts": {
-    "functions_probed": 42,
+    "functions_probed": 43,
     "strings_checked": 18,
-    "assertions": 96,
+    "assertions": 100,
     "assertions_failed": 0,
     "strings": 18,
-    "wb_title_handlers": 15,
+    "wb_title_handlers": 16,
     "kismet_packages": 5,
     "kismet_functions": 84
   },
@@ -2080,11 +2210,52 @@
       }
     },
     {
+      "check": "fn.bootnotice_end_impl.strings",
+      "ok": true,
+      "detail": {
+        "va": "0x144e48af0",
+        "missing": [],
+        "seen": [
+          "End"
+        ]
+      }
+    },
+    {
+      "check": "fn.bootnotice_skip_handler.calls",
+      "ok": true,
+      "detail": {
+        "va": "0x144e48b80",
+        "missing": []
+      }
+    },
+    {
+      "check": "fn.bootnotice_skip_handler.strings",
+      "ok": true,
+      "detail": {
+        "va": "0x144e48b80",
+        "missing": [],
+        "seen": [
+          "Skip"
+        ]
+      }
+    },
+    {
       "check": "fn.bootnotice_finish.calls",
       "ok": true,
       "detail": {
         "va": "0x144e48770",
         "missing": []
+      }
+    },
+    {
+      "check": "fn.bootnotice_finish.strings",
+      "ok": true,
+      "detail": {
+        "va": "0x144e48770",
+        "missing": [],
+        "seen": [
+          "HandleLogoMovieEndReached"
+        ]
       }
     },
     {
@@ -2426,11 +2597,14 @@
               "@15: Context(var:AA_logo |prop=?| CallVirtual SetVisibility(3))",
               "@53: CallFinal BeginLogoMovie(var:MediaPlayer)",
               "@73: Context(var:FamMediaPlayer |prop=?| CallFinal Close())",
+              "@105: CallLocalVirtual Play LogoMovie()",
               "@166: Let local:CallFunc_GetLocalizedLogoMovie_ReturnValue = CallFinal GetLocalizedLogoMovie()",
               "@477: Context(var:MediaPlayer |prop=?| CallFinal OpenSourceLatent(self, Struct LatentActionInfo { EX_SkipOffsetConst Value=15(EX_SkipOffsetConst), -1191990743, 'ExecuteUbergraph_WB_Boot', self }, local:CallFunc_GetLocalizedLogoMovie_ReturnValue, local:K2Node_MakeStruct_MediaPlayerOptions, local:CallFunc_OpenSourceLatent_bSuccess))",
               "@607: CallDelegate(var:OnFinishFadeOut)()",
               "@627: Let local:CallFunc_NewPlayAnimationProxyObject_ReturnValue = CallMath NewPlayAnimationProxyObject(local:CallFunc_NewPlayAnimationProxyObject_Result, self, var:Start, 0f, 1, 0, 1f)",
               "@683: Let local:CallFunc_IsValid_ReturnValue = CallMath IsValid(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue)",
+              "@712: if (!(local:CallFunc_IsValid_ReturnValue)) pop-flow",
+              "@722: BindDelegate 'Finished_32035D8A4CCF0D7170D3F6848960AEA3'(self, local:K2Node_CreateDelegate_OutputDelegate)",
               "@745: AddDelegate(Context(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue |prop=Finished| var:Finished), local:K2Node_CreateDelegate_OutputDelegate)",
               "@787: Let local:CallFunc_IsPlaying_ReturnValue = Context(var:FamMediaPlayer |prop=CallFunc_IsPlaying_ReturnValue| CallFinal IsPlaying())",
               "@829: if (!(local:CallFunc_IsPlaying_ReturnValue)) goto @848",
@@ -2558,8 +2732,12 @@
             ],
             "pseudo_lines": [
               "@10: BindDelegate 'Update Image'(self, local:K2Node_CreateDelegate_OutputDelegate)",
+              "@63: AddDelegate(Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue |prop=OnCultureChanged| var:OnCultureChanged), local:K2Node_CreateDelegate_OutputDelegate)",
               "@104: Let local:CallFunc_GetCurrentCulture_ReturnValue = CallMath GetCurrentCulture()",
               "@132: CallLocalVirtual Update Image(local:CallFunc_GetCurrentCulture_ReturnValue)",
+              "@160: Let local:K2Node_SwitchString_CmpSuccess = CallMath NotEqual_StriStri(local:K2Node_CustomEvent_CurrentCulture, \"en\")",
+              "@207: Let local:K2Node_SwitchString_CmpSuccess = CallMath NotEqual_StriStri(local:K2Node_CustomEvent_CurrentCulture, \"ja\")",
+              "@254: Let local:K2Node_SwitchString_CmpSuccess = CallMath NotEqual_StriStri(local:K2Node_CustomEvent_CurrentCulture, \"zh-Hans\")",
               "@306: Context(var:WidgetSwitcher_20 |prop=?| CallVirtual SetActiveWidgetIndex(0))",
               "@352: Context(var:WidgetSwitcher_20 |prop=?| CallVirtual SetActiveWidgetIndex(0))",
               "@398: Context(var:WidgetSwitcher_20 |prop=?| CallVirtual SetActiveWidgetIndex(1))",
@@ -2884,24 +3062,40 @@
             "pseudo_lines": [
               "@15: Let local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_4 = CallMath NewPlayAnimationProxyObject(local:CallFunc_NewPlayAnimationProxyObject_Result_4, self, var:BlackIn, 0f, 1, 0, 1f)",
               "@71: Let local:CallFunc_IsValid_ReturnValue_6 = CallMath IsValid(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_4)",
+              "@100: if (!(local:CallFunc_IsValid_ReturnValue_6)) pop-flow",
+              "@110: BindDelegate 'Finished_F9F071814F03AA734295CFB5B237BCAD'(self, local:K2Node_CreateDelegate_OutputDelegate_13)",
               "@133: AddDelegate(Context(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_4 |prop=Finished| var:Finished), local:K2Node_CreateDelegate_OutputDelegate_13)",
               "@175: Context(var:Overlay_Issue |prop=?| CallVirtual SetVisibility(1))",
               "@213: Context(var:Box_StreamGuide |prop=?| CallVirtual SetVisibility(1))",
+              "@251: Context(var:Button_Discord |prop=?| CallFinal SetNavigationRuleExplicit(2, var:Button_Credits))",
+              "@294: Context(var:Button_Credits |prop=?| CallFinal SetNavigationRuleExplicit(3, var:Button_Discord))",
               "@628: Context(var:MediaPlayer |prop=?| CallFinal OpenSourceLatent(self, Struct LatentActionInfo { -1, -1799874598, 'ExecuteUbergraph_WB_Title', self }, Object<T_PRERENDER_TITLE>, local:K2Node_MakeStruct_MediaPlayerOptions, local:CallFunc_OpenSourceLatent_bSuccess))",
               "@757: Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue |prop=?| CallFinal StopAllBGM(3f))",
+              "@794: Context(var:WB_Common_Frame |prop=?| CallLocalVirtual Play FadeOut())",
               "@928: Let local:CallFunc_RunScriptAsync_ReturnValue_2 = CallMath RunScriptAsync(self, Object<CS_Title_Continue>, NoObject, NoObject, local:Temp_struct_Variable_3)",
               "@969: Let local:CallFunc_IsValid_ReturnValue_7 = CallMath IsValid(local:CallFunc_RunScriptAsync_ReturnValue_2)",
+              "@998: if (!(local:CallFunc_IsValid_ReturnValue_7)) pop-flow",
+              "@1008: BindDelegate 'OnStarted_83CD953F41911B3DE7657D9F1EBCA3C8'(self, local:K2Node_CreateDelegate_OutputDelegate_8)",
               "@1031: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_2 |prop=OnStarted| var:OnStarted), local:K2Node_CreateDelegate_OutputDelegate_8)",
+              "@1072: BindDelegate 'OnCompleted_83CD953F41911B3DE7657D9F1EBCA3C8'(self, local:K2Node_CreateDelegate_OutputDelegate_7)",
               "@1095: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_2 |prop=OnCompleted| var:OnCompleted), local:K2Node_CreateDelegate_OutputDelegate_7)",
+              "@1136: BindDelegate 'OnAborted_83CD953F41911B3DE7657D9F1EBCA3C8'(self, local:K2Node_CreateDelegate_OutputDelegate_6)",
               "@1159: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_2 |prop=OnAborted| var:OnAborted), local:K2Node_CreateDelegate_OutputDelegate_6)",
+              "@1200: BindDelegate 'OnFailed_83CD953F41911B3DE7657D9F1EBCA3C8'(self, local:K2Node_CreateDelegate_OutputDelegate_5)",
               "@1223: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_2 |prop=OnFailed| var:OnFailed), local:K2Node_CreateDelegate_OutputDelegate_5)",
               "@1264: Context(local:CallFunc_RunScriptAsync_ReturnValue_2 |prop=?| CallVirtual Activate())",
               "@1332: Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_1 |prop=?| CallFinal StopAllBGM(3f))",
+              "@1369: Context(var:WB_Common_Frame |prop=?| CallLocalVirtual Play FadeOut())",
               "@1503: Let local:CallFunc_RunScriptAsync_ReturnValue_1 = CallMath RunScriptAsync(self, Object<CS_Title_Exit>, NoObject, NoObject, local:Temp_struct_Variable_1)",
               "@1544: Let local:CallFunc_IsValid_ReturnValue_5 = CallMath IsValid(local:CallFunc_RunScriptAsync_ReturnValue_1)",
+              "@1573: if (!(local:CallFunc_IsValid_ReturnValue_5)) pop-flow",
+              "@1583: BindDelegate 'OnStarted_325228CC47D52F532A089A8194A851EC'(self, local:K2Node_CreateDelegate_OutputDelegate_12)",
               "@1606: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_1 |prop=OnStarted| var:OnStarted), local:K2Node_CreateDelegate_OutputDelegate_12)",
+              "@1647: BindDelegate 'OnCompleted_325228CC47D52F532A089A8194A851EC'(self, local:K2Node_CreateDelegate_OutputDelegate_11)",
               "@1670: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_1 |prop=OnCompleted| var:OnCompleted), local:K2Node_CreateDelegate_OutputDelegate_11)",
+              "@1711: BindDelegate 'OnAborted_325228CC47D52F532A089A8194A851EC'(self, local:K2Node_CreateDelegate_OutputDelegate_10)",
               "@1734: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_1 |prop=OnAborted| var:OnAborted), local:K2Node_CreateDelegate_OutputDelegate_10)",
+              "@1775: BindDelegate 'OnFailed_325228CC47D52F532A089A8194A851EC'(self, local:K2Node_CreateDelegate_OutputDelegate_9)",
               "@1798: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_1 |prop=OnFailed| var:OnFailed), local:K2Node_CreateDelegate_OutputDelegate_9)",
               "@1839: Context(local:CallFunc_RunScriptAsync_ReturnValue_1 |prop=?| CallVirtual Activate())",
               "@1935: CallMath OpenLevelBySoftObjectPtr(self, SoftObject(\"/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame\"), true, \"From=NewGame?\")",
@@ -2913,55 +3107,123 @@
               "@2475: CallFinal OpenDifficultySelect(Object<WB_DifficultySelect_C>, 120)",
               "@2531: Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_4 |prop=?| CallFinal DeleteSavedLanguage())",
               "@2563: CallLocalVirtual Clear SaveData()",
+              "@2607: Let local:CallFunc_PlayManagedSE_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_13 |prop=CallFunc_PlayManagedSE_ReturnValue| CallFinal PlayManagedSE(Object<ClickButton_Important>, 'None', self, 1f, 0f, false))",
               "@2715: Let local:CallFunc_AsyncSaveData_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_5 |prop=CallFunc_AsyncSaveData_ReturnValue| CallFinal AsyncSaveData())",
               "@2757: CallLocalVirtual Play Movie OpenDoor()",
               "@2801: Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_6 |prop=?| CallFinal StopAllBGM(3f))",
+              "@2838: Context(var:WB_Common_Frame |prop=?| CallLocalVirtual Play FadeOut())",
               "@2972: Let local:CallFunc_RunScriptAsync_ReturnValue = CallMath RunScriptAsync(self, Object<CS_Title_Continue>, NoObject, NoObject, local:Temp_struct_Variable)",
               "@3013: Let local:CallFunc_IsValid_ReturnValue_3 = CallMath IsValid(local:CallFunc_RunScriptAsync_ReturnValue)",
+              "@3042: if (!(local:CallFunc_IsValid_ReturnValue_3)) pop-flow",
+              "@3052: BindDelegate 'OnStarted_640F404E4E7E259B3AF34CBC90DA1C2D'(self, local:K2Node_CreateDelegate_OutputDelegate_18)",
               "@3075: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue |prop=OnStarted| var:OnStarted), local:K2Node_CreateDelegate_OutputDelegate_18)",
+              "@3116: BindDelegate 'OnCompleted_640F404E4E7E259B3AF34CBC90DA1C2D'(self, local:K2Node_CreateDelegate_OutputDelegate_17)",
               "@3139: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue |prop=OnCompleted| var:OnCompleted), local:K2Node_CreateDelegate_OutputDelegate_17)",
+              "@3180: BindDelegate 'OnAborted_640F404E4E7E259B3AF34CBC90DA1C2D'(self, local:K2Node_CreateDelegate_OutputDelegate_16)",
               "@3203: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue |prop=OnAborted| var:OnAborted), local:K2Node_CreateDelegate_OutputDelegate_16)",
+              "@3244: BindDelegate 'OnFailed_640F404E4E7E259B3AF34CBC90DA1C2D'(self, local:K2Node_CreateDelegate_OutputDelegate_15)",
               "@3267: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue |prop=OnFailed| var:OnFailed), local:K2Node_CreateDelegate_OutputDelegate_15)",
               "@3308: Context(local:CallFunc_RunScriptAsync_ReturnValue |prop=?| CallVirtual Activate())",
               "@3375: Let local:CallFunc_StartChallengeFromTitle_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_5 |prop=CallFunc_StartChallengeFromTitle_ReturnValue| CallFinal StartChallengeFromTitle())",
               "@3417: if (!(local:CallFunc_StartChallengeFromTitle_ReturnValue)) goto @3599",
               "@3431: Let local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_5 = CallMath NewPlayAnimationProxyObject(local:CallFunc_NewPlayAnimationProxyObject_Result_5, self, var:FadeInV2, 0f, 1, 1, 1.5f)",
               "@3487: Let local:CallFunc_IsValid_ReturnValue_8 = CallMath IsValid(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_5)",
+              "@3516: if (!(local:CallFunc_IsValid_ReturnValue_8)) goto @2685",
+              "@3530: BindDelegate 'Finished_01AD59734E749A3E7372C7A2A06DFE7E'(self, local:K2Node_CreateDelegate_OutputDelegate_14)",
               "@3553: AddDelegate(Context(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_5 |prop=Finished| var:Finished), local:K2Node_CreateDelegate_OutputDelegate_14)",
               "@3599: CallFinal SetMenuInputLocked(false)",
+              "@3768: Let local:CallFunc_GetChallengeStartMapOptions_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_10 |prop=CallFunc_GetChallengeStartMapOptions_ReturnValue| CallFinal GetChallengeStartMapOptions())",
               "@3818: CallMath OpenLevelBySoftObjectPtr(self, SoftObject(\"/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame\"), true, local:CallFunc_GetChallengeStartMapOptions_ReturnValue)",
               "@3968: Let local:CallFunc_PrepareNormalContinueFromTitle_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_7 |prop=CallFunc_PrepareNormalContinueFromTitle_ReturnValue| CallFinal PrepareNormalContinueFromTitle())",
               "@4010: if (!(local:CallFunc_PrepareNormalContinueFromTitle_ReturnValue)) pop-flow",
               "@4020: CallFinal SetMenuInputLocked(true)",
               "@4031: Let local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_2 = CallMath NewPlayAnimationProxyObject(local:CallFunc_NewPlayAnimationProxyObject_Result_2, self, var:FadeInV2, 0f, 1, 1, 1.5f)",
               "@4087: Let local:CallFunc_IsValid_ReturnValue_2 = CallMath IsValid(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_2)",
+              "@4116: if (!(local:CallFunc_IsValid_ReturnValue_2)) goto @4194",
+              "@4130: BindDelegate 'Finished_D779750F4D27AE6B5F7B818AA538218F'(self, local:K2Node_CreateDelegate_OutputDelegate_20)",
               "@4153: AddDelegate(Context(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_2 |prop=Finished| var:Finished), local:K2Node_CreateDelegate_OutputDelegate_20)",
               "@4257: CallLocalVirtual Play Movie OpenDoor()",
+              "@4306: Let local:CallFunc_PrepareChallengeContinueFromTitle_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_9 |prop=CallFunc_PrepareChallengeContinueFromTitle_ReturnValue| CallFinal PrepareChallengeContinueFromTitle())",
+              "@4348: if (!(local:CallFunc_PrepareChallengeContinueFromTitle_ReturnValue)) goto @4530",
               "@4362: Let local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_6 = CallMath NewPlayAnimationProxyObject(local:CallFunc_NewPlayAnimationProxyObject_Result_6, self, var:FadeInV2, 0f, 1, 1, 1.5f)",
               "@4418: Let local:CallFunc_IsValid_ReturnValue_10 = CallMath IsValid(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_6)",
+              "@4447: if (!(local:CallFunc_IsValid_ReturnValue_10)) goto @2757",
+              "@4461: BindDelegate 'Finished_21F4B2BB40E7C41AE77A5E9D5FCFB6D8'(self, local:K2Node_CreateDelegate_OutputDelegate_19)",
               "@4484: AddDelegate(Context(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_6 |prop=Finished| var:Finished), local:K2Node_CreateDelegate_OutputDelegate_19)",
               "@4530: CallFinal SetMenuInputLocked(false)",
+              "@4572: Let local:CallFunc_GetChallengeContinueLabel_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_8 |prop=CallFunc_GetChallengeContinueLabel_ReturnValue| CallFinal GetChallengeContinueLabel())",
+              "@4622: SetArray local:K2Node_MakeArray_Array = [local:CallFunc_GetChallengeContinueLabel_ReturnValue, TextConst[type=StringTableEntry]{source=null, key=\"SYS_05BTN_TTL_000\", ns=null, table=None, tableId=\"DA_LocalizeTextData_UI\"}]",
               "@4695: CallFinal OpenChoiceDialog(Object<WB_ChoiseSimple_C>, local:K2Node_MakeArray_Array, 'ChallengeChoice', 120)",
+              "@4840: Let local:CallFunc_DoesChallengeSaveExist_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_8 |prop=CallFunc_DoesChallengeSaveExist_ReturnValue| CallFinal DoesChallengeSaveExist())",
+              "@4882: if (!(local:CallFunc_DoesChallengeSaveExist_ReturnValue)) goto @4901",
               "@4901: CallFinal SetMenuInputLocked(true)",
+              "@4948: Let local:CallFunc_MarkChallengeSeen_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_11 |prop=CallFunc_MarkChallengeSeen_ReturnValue| CallFinal MarkChallengeSeen())",
               "@4990: Context(var:ChallengeNewBadge |prop=?| CallVirtual SetVisibility(1))",
+              "@5073: Let local:CallFunc_PlayManagedSE_ReturnValue_1 = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_3 |prop=CallFunc_PlayManagedSE_ReturnValue_1| CallFinal PlayManagedSE(Object<DoorBell>, 'DoorBell', self, 1f, 0f, false))",
               "@5180: Let local:CallFunc_AsyncSaveData_ReturnValue_1 = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_18 |prop=CallFunc_AsyncSaveData_ReturnValue_1| CallFinal AsyncSaveData())",
               "@5286: Let local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_1 = CallMath NewPlayAnimationProxyObject(local:CallFunc_NewPlayAnimationProxyObject_Result_1, self, var:FadeInV2, 0f, 1, 1, 1.5f)",
               "@5342: Let local:CallFunc_IsValid_ReturnValue_1 = CallMath IsValid(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_1)",
+              "@5371: if (!(local:CallFunc_IsValid_ReturnValue_1)) goto @5449",
+              "@5385: BindDelegate 'Finished_138CA2B645339EEE77F363BDD7ED7014'(self, local:K2Node_CreateDelegate_OutputDelegate_22)",
               "@5408: AddDelegate(Context(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_1 |prop=Finished| var:Finished), local:K2Node_CreateDelegate_OutputDelegate_22)",
               "@5449: CallLocalVirtual Play Movie OpenDoor()",
+              "@5463: Context(var:WB_Common_Frame |prop=?| CallLocalVirtual Play FadeOut())",
               "@5597: Let local:CallFunc_RunScriptAsync_ReturnValue_3 = CallMath RunScriptAsync(self, Object<CS_Title_NewGame>, self, NoObject, local:Temp_struct_Variable_4)",
               "@5638: Let local:CallFunc_IsValid_ReturnValue_9 = CallMath IsValid(local:CallFunc_RunScriptAsync_ReturnValue_3)",
+              "@5667: if (!(local:CallFunc_IsValid_ReturnValue_9)) pop-flow",
+              "@5677: BindDelegate 'OnStarted_FCE6954F435400CA593ADEA841FC2EE7'(self, local:K2Node_CreateDelegate_OutputDelegate_4)",
               "@5700: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_3 |prop=OnStarted| var:OnStarted), local:K2Node_CreateDelegate_OutputDelegate_4)",
+              "@5741: BindDelegate 'OnCompleted_FCE6954F435400CA593ADEA841FC2EE7'(self, local:K2Node_CreateDelegate_OutputDelegate_3)",
               "@5764: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_3 |prop=OnCompleted| var:OnCompleted), local:K2Node_CreateDelegate_OutputDelegate_3)",
+              "@5805: BindDelegate 'OnAborted_FCE6954F435400CA593ADEA841FC2EE7'(self, local:K2Node_CreateDelegate_OutputDelegate_2)",
               "@5828: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_3 |prop=OnAborted| var:OnAborted), local:K2Node_CreateDelegate_OutputDelegate_2)",
+              "@5869: BindDelegate 'OnFailed_FCE6954F435400CA593ADEA841FC2EE7'(self, local:K2Node_CreateDelegate_OutputDelegate_1)",
               "@5892: AddDelegate(Context(local:CallFunc_RunScriptAsync_ReturnValue_3 |prop=OnFailed| var:OnFailed), local:K2Node_CreateDelegate_OutputDelegate_1)",
               "@5933: Context(local:CallFunc_RunScriptAsync_ReturnValue_3 |prop=?| CallVirtual Activate())",
+              "@5970: Let local:CallFunc_GetOwningPlayer_ReturnValue = CallVirtual GetOwningPlayer()",
               "@6024: Let local:CallFunc_OpenSettingMenu_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_15 |prop=CallFunc_OpenSettingMenu_ReturnValue| CallFinal OpenSettingMenu(local:CallFunc_GetOwningPlayer_ReturnValue, false))",
               "@6106: Let local:CallFunc_RunSettingMenuScript_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_15 |prop=CallFunc_RunSettingMenuScript_ReturnValue| CallFinal RunSettingMenuScript(self, Object<CS_Title_Settings>))",
               "@6526: Context(var:MediaPlayer |prop=?| CallFinal OpenSourceLatent(self, Struct LatentActionInfo { -1, -296306426, 'ExecuteUbergraph_WB_Title', self }, Object<T_PRERENDER_DOOR_OPEN>, local:K2Node_MakeStruct_MediaPlayerOptions_1, local:CallFunc_OpenSourceLatent_bSuccess_1))",
               "@6625: CallMath Delay(self, 2f, Struct LatentActionInfo { EX_SkipOffsetConst Value=15(EX_SkipOffsetConst), -1360037553, 'ExecuteUbergraph_WB_Title', self })",
               "@6696: CallFinal OpenConfirmDialog(Object<WB_Setting_Confirm_C>, var:ExitConfirmMessage, 'Exit', 120)",
-              "@6743: CallMath LaunchURL(\"https://alliance-arts.co.jp/redirect/whoyou_discord/ \")"
+              "@6743: CallMath LaunchURL(\"https://alliance-arts.co.jp/redirect/whoyou_discord/ \")",
+              "@6809: CallMath LaunchURL(\"https://x.com/pukeygoddess\")",
+              "@6848: CallMath LaunchURL(\"https://steamcommunity.com/app/4150720/discussions/\")",
+              "@6912: CallFinal OpenConfirmDialog(Object<WB_Setting_Confirm_C>, var:DeleteSaveConfirmMessage, 'DeleteSaveData', 120)",
+              "@7110: Let local:CallFunc_IsDemoBuild_ReturnValue = CallMath IsDemoBuild()",
+              "@7130: Let local:Temp_bool_Variable = local:CallFunc_IsDemoBuild_ReturnValue",
+              "@7149: Context(var:Version |prop=?| CallVirtual SetText(Switch(local:Temp_bool_Variable) { false => local:Temp_text_Variable; true => local:Temp_text_Variable_1; default => local:K2Node_Select_Default }))",
+              "@7238: CallMath BranchByGameEdition(local:CallFunc_BranchByGameEdition_Edition)",
+              "@7257: Let local:K2Node_SwitchEnum_CmpSuccess = CallMath NotEqual_ByteByte(local:CallFunc_BranchByGameEdition_Edition, 0)",
+              "@7302: Let local:K2Node_SwitchEnum_CmpSuccess = CallMath NotEqual_ByteByte(local:CallFunc_BranchByGameEdition_Edition, 1)",
+              "@7348: Let local:CallFunc_NewPlayAnimationProxyObject_ReturnValue = CallMath NewPlayAnimationProxyObject(local:CallFunc_NewPlayAnimationProxyObject_Result, self, var:FadeInV2, 0f, 1, 0, 1f)",
+              "@7404: Let local:CallFunc_IsValid_ReturnValue = CallMath IsValid(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue)",
+              "@7433: if (!(local:CallFunc_IsValid_ReturnValue)) goto @7511",
+              "@7447: BindDelegate 'Finished_33921E754B3CB8C0E5E35D8318B77BF5'(self, local:K2Node_CreateDelegate_OutputDelegate_21)",
+              "@7470: AddDelegate(Context(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue |prop=Finished| var:Finished), local:K2Node_CreateDelegate_OutputDelegate_21)",
+              "@7541: Let local:CallFunc_DoesSaveDataExist_ReturnValue_1 = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_17 |prop=CallFunc_DoesSaveDataExist_ReturnValue_1| CallFinal DoesSaveDataExist())",
+              "@7583: Context(var:Button_Continue |prop=?| CallVirtual SetIsEnabled(local:CallFunc_DoesSaveDataExist_ReturnValue_1))",
+              "@7658: Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_14 |prop=?| CallFinal SetBGM(0, Object<bgm010>, local:Temp_struct_Variable_2, NoObject))",
+              "@7711: CallLocalVirtual RefreshChallengeButton()",
+              "@7731: CallFinal SetMenuInputLocked(true)",
+              "@7747: CallFinal SetMenuInputLocked(true)",
+              "@7758: Let local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_3 = CallMath NewPlayAnimationProxyObject(local:CallFunc_NewPlayAnimationProxyObject_Result_3, self, var:FadeInV2, 0f, 1, 1, 1.5f)",
+              "@7814: Let local:CallFunc_IsValid_ReturnValue_4 = CallMath IsValid(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_3)",
+              "@7843: if (!(local:CallFunc_IsValid_ReturnValue_4)) goto @1302",
+              "@7857: BindDelegate 'Finished_217308354605A60DDD1FD89E0B407E47'(self, local:K2Node_CreateDelegate_OutputDelegate)",
+              "@7880: AddDelegate(Context(local:CallFunc_NewPlayAnimationProxyObject_ReturnValue_3 |prop=Finished| var:Finished), local:K2Node_CreateDelegate_OutputDelegate)",
+              "@7992: CallLocalVirtual StartChallengeNewGame()",
+              "@8063: CallFinal OpenDifficultySelect(Object<WB_DifficultySelect_C>, 120)",
+              "@8144: CallLocalVirtual Start Quit()",
+              "@8164: CallLocalVirtual Start New Game()",
+              "@8215: Let local:CallFunc_StartNewGameWithDifficulty_ReturnValue = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_18 |prop=CallFunc_StartNewGameWithDifficulty_ReturnValue| CallFinal StartNewGameWithDifficulty(local:K2Node_Event_Difficulty))",
+              "@8276: CallFinal OpenCreditsDialog(Object<WB_Credits_C>, 120)",
+              "@8336: Let local:CallFunc_PlayManagedSE_ReturnValue_2 = Context(local:CallFunc_GetGameInstanceSubsystem_ReturnValue_12 |prop=CallFunc_PlayManagedSE_ReturnValue_2| CallFinal PlayManagedSE(Object<DoorBell>, 'DoorBell', self, 1f, 0f, false))",
+              "@8412: CallFinal SetMenuInputLocked(true)",
+              "@8529: CallLocalVirtual StartChallengeContinue()",
+              "@8588: Let local:CallFunc_MakeLiteralText_ReturnValue = CallMath MakeLiteralText(TextConst[type=StringTableEntry]{source=null, key=\"SYS_05BTN_TTL_081\", ns=null, table=None, tableId=\"DA_LocalizeTextData_UI\"})",
+              "@8669: CallFinal OpenConfirmDialog(Object<WB_Setting_Confirm_C>, local:CallFunc_MakeLiteralText_ReturnValue, 'ChallengeNewGame', 120)",
+              "@8716: CallMath LaunchURL(\"https://alliance-arts.co.jp/news-detail/2793/\")"
             ]
           },
           {
@@ -3518,8 +3780,16 @@
               "ToggleDebugMenu"
             ],
             "pseudo_lines": [
+              "@10: Let local:CallFunc_Conv_InputActionValueToBool_ReturnValue = CallMath Conv_InputActionValueToBool(local:K2Node_EnhancedInputActionEvent_ActionValue)",
+              "@39: Let local:Temp_bool_Variable = local:CallFunc_Conv_InputActionValueToBool_ReturnValue",
               "@219: Context(local:CallFunc_GetWorldSubsystem_ReturnValue |prop=?| CallFinal ToggleDebugMenu())",
+              "@306: Let var:bShowMouseCursor = true",
+              "@317: CallVirtual SetIgnoreLookInput(true)",
+              "@332: CallVirtual SetIgnoreMoveInput(true)",
               "@347: Context(Object<Default__WidgetBlueprintLibrary> |prop=?| CallFinal SetInputMode_GameAndUIEx(self, Context(var:UINavPC |prop=ActiveWidget| var:ActiveWidget), 1, true, false))",
+              "@420: Let var:bShowMouseCursor = false",
+              "@431: CallVirtual SetIgnoreLookInput(false)",
+              "@446: CallVirtual SetIgnoreMoveInput(false)",
               "@461: Context(Object<Default__WidgetBlueprintLibrary> |prop=?| CallFinal SetInputMode_GameOnly(self, false))"
             ]
           },
@@ -3764,22 +4034,35 @@
               "Start Boot Flow"
             ],
             "pseudo_lines": [
+              "@25: Context(var:WB Boot |prop=?| CallVirtual RemoveFromParent())",
+              "@73: Let local:CallFunc_Create_ReturnValue = Context(Object<Default__WidgetBlueprintLibrary> |prop=CallFunc_Create_ReturnValue| CallFinal Create(self, Object<WB_Title_C>, NoObject))",
               "@145: Let local:CallFunc_AddToPlayerScreen_ReturnValue = Context(var:WB Title |prop=CallFunc_AddToPlayerScreen_ReturnValue| CallFinal AddToPlayerScreen(0))",
+              "@193: BindDelegate 'OnLoaded_BBE66253400E1BEEBEC61CB522652C7D'(self, local:K2Node_CreateDelegate_OutputDelegate_2)",
               "@216: CallMath LoadAsset(self, SoftObject(\"/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame\"), local:K2Node_CreateDelegate_OutputDelegate_2, Struct LatentActionInfo { -1, -1144511619, 'ExecuteUbergraph_Boot', self })",
               "@379: CallMath OpenLevelBySoftObjectPtr(self, SoftObject(\"/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame\"), true, \"\")",
+              "@484: Let local:CallFunc_IsValid_ReturnValue = CallMath IsValid(var:WB Boot)",
+              "@513: if (!(local:CallFunc_IsValid_ReturnValue)) pop-flow",
               "@523: Context(var:WB Boot |prop=?| CallLocalVirtual RequestStart())",
               "@560: CallLocalVirtual Start Boot Flow()",
               "@575: Let local:CallFunc_ShowFirstLanguageSelectIfNeeded_ReturnValue = CallMath ShowFirstLanguageSelectIfNeeded(self, Object<WB_LanguageSelect_C>, 10000)",
               "@610: Let local:CallFunc_IsValid_ReturnValue_1 = CallMath IsValid(local:CallFunc_ShowFirstLanguageSelectIfNeeded_ReturnValue)",
+              "@639: if (!(local:CallFunc_IsValid_ReturnValue_1)) pop-flow",
+              "@649: BindDelegate 'OnFinished_EC93AC954877A77CB3F1FFB5FC6963C5'(self, local:K2Node_CreateDelegate_OutputDelegate)",
               "@672: AddDelegate(Context(local:CallFunc_ShowFirstLanguageSelectIfNeeded_ReturnValue |prop=OnFinished| var:OnFinished), local:K2Node_CreateDelegate_OutputDelegate)",
               "@713: Context(local:CallFunc_ShowFirstLanguageSelectIfNeeded_ReturnValue |prop=?| CallVirtual Activate())",
+              "@790: Context(var:WB Boot |prop=?| CallLocalVirtual Play LogoMovie())",
               "@939: CallLocalVirtual Start Boot Flow()",
+              "@1045: Let local:CallFunc_IsValid_ReturnValue_2 = CallMath IsValid(var:WB Boot)",
+              "@1074: if (!(local:CallFunc_IsValid_ReturnValue_2)) pop-flow",
               "@1133: CallMath PrintString(self, \"Loaded MainGame Level\", false, true, Struct LinearColor { 0f, 0.66f, 1f, 1f }, 2f, 'None')",
               "@1229: Let local:CallFunc_ShouldPlayBootFlow_ReturnValue = CallMath ShouldPlayBootFlow(self)",
               "@1250: if (!(local:CallFunc_ShouldPlayBootFlow_ReturnValue)) goto @1269",
               "@1269: CallLocalVirtual Show Title()",
               "@1285: CallMath ExecuteConsoleCommand(self, \"r.SetRes 1920x1080f\", NoObject)",
               "@1360: CallVirtual SetActorTickEnabled(false)",
+              "@1375: Let local:CallFunc_GetPlayerController_ReturnValue = CallMath GetPlayerController(self, 0)",
+              "@1401: Let Context(local:CallFunc_GetPlayerController_ReturnValue |prop=bShowMouseCursor| var:bShowMouseCursor) = true",
+              "@1440: Let local:CallFunc_Create_ReturnValue_1 = Context(Object<Default__WidgetBlueprintLibrary> |prop=CallFunc_Create_ReturnValue_1| CallFinal Create(self, Object<WB_Boot_C>, NoObject))",
               "@1512: BindDelegate 'Show Title'(self, local:K2Node_CreateDelegate_OutputDelegate_1)",
               "@1535: AddDelegate(Context(var:WB Boot |prop=OnFinishFadeOut| var:OnFinishFadeOut), local:K2Node_CreateDelegate_OutputDelegate_1)",
               "@1576: Let local:CallFunc_AddToPlayerScreen_ReturnValue_1 = Context(var:WB Boot |prop=CallFunc_AddToPlayerScreen_ReturnValue_1| CallFinal AddToPlayerScreen(10000))",
