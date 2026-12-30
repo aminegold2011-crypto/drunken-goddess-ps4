@@ -3,6 +3,7 @@
 add_library(dg_event_runtime STATIC
   src/condition_providers.cpp
   src/event_router.cpp
+  src/recovered_condition_model.cpp
   src/runtime_adapter.cpp
   src/trace_harness.cpp
 )
