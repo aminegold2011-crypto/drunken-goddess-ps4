@@ -1,0 +1,1062 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch",
+  "file": "Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch.uasset",
+  "asset_name": "WB_CommonDialogue_ForSearch",
+  "counts": {
+    "exports": 39,
+    "widgets": 17,
+    "widgets_reachable": 17,
+    "slot_exports": 16,
+    "widget_slots": 16,
+    "texts": 8,
+    "animations": 0,
+    "asset_refs": 6,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_CommonDialogue_ForSearch_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_CommonDialogue_ForSearch_C",
+    "class_export_index": 37,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_CommonDialogue_ForSearch_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 38,
+    "root_widget_export": "Root",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "DialogueBox_Obi": "38CB67244B172F2F8468D9BC4BC0E27D",
+      "InteractPointData": "7EF9DA714EABB953590E198478B450BA",
+      "IsCanGetAnyReward": "F9381B7E4FCCB4308B1B168BF2410DEA",
+      "Text_Heading": "607C0F244BBF17E097EAE2919594871A",
+      "Text_Sub": "66EF07EB4CA1AE53B37B7C906806D08A",
+      "bPlayOpenSE": "22C4C26F4E39F5434F449A99F04EC0F7"
+    },
+    "default_class_object_export": "Default__WB_CommonDialogue_ForSearch_C",
+    "default_class_object_export_index": 35,
+    "defaults": {
+      "UberGraphFrame": {},
+      "InteractPointData": {
+        "RewardChoiceTitle": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "絵画に取り付いた魂",
+          "key": "425A0670490069572378B6B7EBFBDE6A",
+          "namespace": "",
+          "source_string": "絵画に取り付いた魂",
+          "localized_string": "絵画に取り付いた魂"
+        },
+        "RewardChoiceDescriptionMain": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "あなたの酔い度を-3する",
+          "key": "00B0772D45E0CAB3A27D918AA90F4A90",
+          "namespace": "",
+          "source_string": "あなたの酔い度を-3する",
+          "localized_string": "あなたの酔い度を-3する"
+        },
+        "RewardChoiceDescriptionSub": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "ウォッカの匂いがする。よし、魂を預けよう\r\nウォッカの匂いがする。よし、魂を預けよう",
+          "key": "E26899F648158FE1C1F72BAA1AB6DDB0",
+          "namespace": "",
+          "source_string": "ウォッカの匂いがする。よし、魂を預けよう\r\nウォッカの匂いがする。よし、魂を預けよう",
+          "localized_string": "ウォッカの匂いがする。よし、魂を預けよう\r\nウォッカの匂いがする。よし、魂を預けよう"
+        },
+        "ChoiceAcceptText": {
+          "history_type": "None",
+          "flags": "0",
+          "text": "",
+          "culture_invariant_string": ""
+        },
+        "ChoiceRejectText": {
+          "history_type": "None",
+          "flags": "0",
+          "text": "",
+          "culture_invariant_string": ""
+        },
+        "RewardAcceptTitle": {
+          "history_type": "None",
+          "flags": "0",
+          "text": "",
+          "culture_invariant_string": ""
+        },
+        "RewardAcceptDescriptionMain": {
+          "history_type": "None",
+          "flags": "0",
+          "text": "",
+          "culture_invariant_string": ""
+        },
+        "RewardAcceptDescriptionSub": {
+          "history_type": "None",
+          "flags": "0",
+          "text": "",
+          "culture_invariant_string": ""
+        },
+        "bIsSkipRewardChoiceUI": false,
+        "bIsSpendSearchCost": true,
+        "RewardEffects": [],
+        "Conditions": [],
+        "RequiredCoin": 0,
+        "SoulID": "None"
+      },
+      "bPlayOpenSE": true,
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_CommonDialogue_ForSearch",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch.WB_CommonDialogue_ForSearch_C:ExecuteUbergraph_WB_CommonDialogue_ForSearch",
+      "kind": "export",
+      "export_index": 3
+    }
+  },
+  "root_widget": "Root",
+  "widgets": [
+    {
+      "path": "Root",
+      "name": "Root",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/SizeBox_DialogueFrame"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame",
+      "name": "SizeBox_DialogueFrame",
+      "export_index": 19,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 304.0,
+            "right": 850.0,
+            "bottom": 234.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 850.0,
+        "HeightOverride": 234.0,
+        "MinDesiredHeight": 234.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true,
+        "bOverride_MinDesiredHeight": true
+      },
+      "children": [
+        "Root/SizeBox_DialogueFrame/Overlay_16"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16",
+      "name": "Overlay_16",
+      "export_index": 9,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 21,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/SizeBox_DialogueFrame/Overlay_16/DialogueBox",
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+        "Root/SizeBox_DialogueFrame/Overlay_16/SoulTrickHelpButton"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/DialogueBox",
+      "name": "DialogueBox",
+      "export_index": 5,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 12,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": -67.5,
+          "top": -2.0,
+          "right": -67.5,
+          "bottom": 2.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 985.0,
+            "y": 234.0
+          },
+          "ResourceObject": {
+            "name": "daialgue_0316",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/daialgue_0316.daialgue_0316",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+      "name": "VerticalBox_110",
+      "export_index": 27,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 13,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 2.0,
+          "right": 0.0,
+          "bottom": 9.075
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Bottom"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Spacer",
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0",
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Spacer_2",
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1",
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Spacer_1",
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Image_44",
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_0"
+      ],
+      "children_count": 7
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Spacer",
+      "name": "Spacer",
+      "export_index": 22,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_3",
+        "export_index": 31,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 1.0,
+          "y": 15.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0",
+      "name": "Overlay_0",
+      "export_index": 8,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 29,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0/DialogueBox_Obi",
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0/Text_Heading"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0/DialogueBox_Obi",
+      "name": "DialogueBox_Obi",
+      "export_index": 6,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 10,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 570.0,
+            "y": 38.0
+          },
+          "ResourceObject": {
+            "name": "T_MainGame_BeforeStart_V2_Obi",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/T_MainGame_BeforeStart_V2_Obi.T_MainGame_BeforeStart_V2_Obi",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0/Text_Heading",
+      "name": "Text_Heading",
+      "export_index": 25,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 11,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Scale": {
+          "x": 1.0,
+          "y": 0.85
+        }
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Heading",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 22.5
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0,
+            "hex": "000000"
+          }
+        },
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Spacer_2",
+      "name": "Spacer_2",
+      "export_index": 24,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_7",
+        "export_index": 34,
+        "class": "VerticalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 1.0,
+          "y": 5.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1",
+      "name": "SizeBox_1",
+      "export_index": 18,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_0",
+        "export_index": 28,
+        "class": "VerticalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 20.0,
+          "top": 0.0,
+          "right": 20.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "HeightOverride": 106.0,
+        "MinDesiredHeight": 60.0,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1/ScaleBox_0"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1/ScaleBox_0",
+      "name": "ScaleBox_0",
+      "export_index": 15,
+      "class": "ScaleBox",
+      "class_hierarchy": [
+        "ScaleBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 20,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "StretchDirection": "EStretchDirection::DownOnly"
+      },
+      "children": [
+        "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1/ScaleBox_0/Text_Sub"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1/ScaleBox_0/Text_Sub",
+      "name": "Text_Sub",
+      "export_index": 26,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1/ScaleBox_0",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ScaleBoxSlot_0",
+        "export_index": 16,
+        "class": "ScaleBoxSlot",
+        "order": 0,
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Left",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 18.0
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.0,
+            "g": 0.8388,
+            "b": 0.2582,
+            "a": 1.0,
+            "hex": "00EC8B"
+          }
+        },
+        "WrapTextAt": 810.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Spacer_1",
+      "name": "Spacer_1",
+      "export_index": 23,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_5",
+        "export_index": 32,
+        "class": "VerticalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 1.0,
+          "y": 5.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Image_44",
+      "name": "Image_44",
+      "export_index": 7,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_6",
+        "export_index": 33,
+        "class": "VerticalBoxSlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 906.0,
+            "y": 4.0
+          },
+          "ResourceObject": {
+            "name": "line_0316",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Common/line_0316.line_0316",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_0",
+      "name": "SizeBox_0",
+      "export_index": 17,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_2",
+        "export_index": 30,
+        "class": "VerticalBoxSlot",
+        "order": 6,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "HeightOverride": 50.0,
+        "MinDesiredHeight": 84.0,
+        "bOverride_HeightOverride": true
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/SizeBox_DialogueFrame/Overlay_16/SoulTrickHelpButton",
+      "name": "SoulTrickHelpButton",
+      "export_index": 36,
+      "class": "WB_Guide_Button_C",
+      "class_hierarchy": [
+        "WB_Guide_Button_C",
+        "BCS_HelpOpenButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/SizeBox_DialogueFrame/Overlay_16",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_2",
+        "export_index": 14,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": -20.0,
+          "right": -68.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Right",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Scale": {
+          "x": 0.8,
+          "y": 0.8
+        }
+      },
+      "properties": {
+        "HelpKind": "EBCS_HelpKind::SoulTrick",
+        "SoulTrickDialogClass": {
+          "name": "WB_SoulTrickHelpDialog_C",
+          "class": "WidgetBlueprintGeneratedClass",
+          "path": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.WB_SoulTrickHelpDialog_C",
+          "kind": "import"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "default:Default__WB_CommonDialogue_ForSearch_C.InteractPointData.RewardChoiceTitle",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "絵画に取り付いた魂",
+      "key": "425A0670490069572378B6B7EBFBDE6A",
+      "namespace": "",
+      "source_string": "絵画に取り付いた魂",
+      "localized_string": "絵画に取り付いた魂"
+    },
+    {
+      "location": "default:Default__WB_CommonDialogue_ForSearch_C.InteractPointData.RewardChoiceDescriptionMain",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "あなたの酔い度を-3する",
+      "key": "00B0772D45E0CAB3A27D918AA90F4A90",
+      "namespace": "",
+      "source_string": "あなたの酔い度を-3する",
+      "localized_string": "あなたの酔い度を-3する"
+    },
+    {
+      "location": "default:Default__WB_CommonDialogue_ForSearch_C.InteractPointData.RewardChoiceDescriptionSub",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "ウォッカの匂いがする。よし、魂を預けよう\r\nウォッカの匂いがする。よし、魂を預けよう",
+      "key": "E26899F648158FE1C1F72BAA1AB6DDB0",
+      "namespace": "",
+      "source_string": "ウォッカの匂いがする。よし、魂を預けよう\r\nウォッカの匂いがする。よし、魂を預けよう",
+      "localized_string": "ウォッカの匂いがする。よし、魂を預けよう\r\nウォッカの匂いがする。よし、魂を預けよう"
+    },
+    {
+      "location": "default:Default__WB_CommonDialogue_ForSearch_C.InteractPointData.ChoiceAcceptText",
+      "history_type": "None",
+      "flags": "0",
+      "text": "",
+      "culture_invariant_string": ""
+    },
+    {
+      "location": "default:Default__WB_CommonDialogue_ForSearch_C.InteractPointData.ChoiceRejectText",
+      "history_type": "None",
+      "flags": "0",
+      "text": "",
+      "culture_invariant_string": ""
+    },
+    {
+      "location": "default:Default__WB_CommonDialogue_ForSearch_C.InteractPointData.RewardAcceptTitle",
+      "history_type": "None",
+      "flags": "0",
+      "text": "",
+      "culture_invariant_string": ""
+    },
+    {
+      "location": "default:Default__WB_CommonDialogue_ForSearch_C.InteractPointData.RewardAcceptDescriptionMain",
+      "history_type": "None",
+      "flags": "0",
+      "text": "",
+      "culture_invariant_string": ""
+    },
+    {
+      "location": "default:Default__WB_CommonDialogue_ForSearch_C.InteractPointData.RewardAcceptDescriptionSub",
+      "history_type": "None",
+      "flags": "0",
+      "text": "",
+      "culture_invariant_string": ""
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "line_0316",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/line_0316.line_0316",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Image_44.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "T_MainGame_BeforeStart_V2_Obi",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/T_MainGame_BeforeStart_V2_Obi.T_MainGame_BeforeStart_V2_Obi",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0/DialogueBox_Obi.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "daialgue_0316",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/daialgue_0316.daialgue_0316",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/DialogueBox.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "WB_SoulTrickHelpDialog_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.WB_SoulTrickHelpDialog_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/SoulTrickHelpButton.SoulTrickDialogClass"
+      ]
+    },
+    {
+      "name": "Font_Heading",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0/Text_Heading.Font.FontObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1/ScaleBox_0/Text_Sub.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui",
+      "search_mode"
+    ]
+  }
+}

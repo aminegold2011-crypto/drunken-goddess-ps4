@@ -1,0 +1,424 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari",
+  "file": "Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset",
+  "asset_name": "WB_Ending_Kari",
+  "counts": {
+    "exports": 17,
+    "widgets": 6,
+    "widgets_reachable": 6,
+    "slot_exports": 5,
+    "widget_slots": 5,
+    "texts": 2,
+    "animations": 0,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Ending_Kari_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Ending_Kari_C",
+    "class_export_index": 15,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_Ending_Kari_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 16,
+    "root_widget_export": "CanvasPanel_0",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Ending ID": "206168CC489D288402C57B9375749638",
+      "Message": "E78B52E54BCA08990A7482869C1CEBC3",
+      "TextBlock_EndingID": "A7231FBF49151212AAE85E9CB13013AE",
+      "TextBlock_EndingMessage": "E0F69B9B4ACEE74718CA70BC3F9AB304"
+    },
+    "default_class_object_export": "Default__WB_Ending_Kari_C",
+    "default_class_object_export_index": 14,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_Ending_Kari",
+      "class": "Function",
+      "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C:ExecuteUbergraph_WB_Ending_Kari",
+      "kind": "export",
+      "export_index": 4
+    }
+  },
+  "root_widget": "CanvasPanel_0",
+  "widgets": [
+    {
+      "path": "CanvasPanel_0",
+      "name": "CanvasPanel_0",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_0/Image_14",
+        "CanvasPanel_0/VerticalBox_92"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "CanvasPanel_0/Image_14",
+      "name": "Image_14",
+      "export_index": 6,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.5,
+          "hex": "7F000000"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/VerticalBox_92",
+      "name": "VerticalBox_92",
+      "export_index": 10,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": -200.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_0/VerticalBox_92/TextBlock_EndingID",
+        "CanvasPanel_0/VerticalBox_92/Spacer_67",
+        "CanvasPanel_0/VerticalBox_92/TextBlock_EndingMessage"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "CanvasPanel_0/VerticalBox_92/TextBlock_EndingID",
+      "name": "TextBlock_EndingID",
+      "export_index": 8,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0/VerticalBox_92",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_0",
+        "export_index": 11,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "Ending ID 00",
+        "key": "BF5622FB4B11B6FD8C26588252C123FD",
+        "namespace": "",
+        "source_string": "Ending ID 00",
+        "localized_string": "Ending ID 00"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Amarante-Regular_Font",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Amarante-Regular_Font.Amarante-Regular_Font",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Default",
+        "Size": 48.0
+      },
+      "properties": {
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/VerticalBox_92/Spacer_67",
+      "name": "Spacer_67",
+      "export_index": 7,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0/VerticalBox_92",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_3",
+        "export_index": 13,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 1.0,
+          "y": 10.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/VerticalBox_92/TextBlock_EndingMessage",
+      "name": "TextBlock_EndingMessage",
+      "export_index": 9,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0/VerticalBox_92",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 12,
+        "class": "VerticalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "アハハハハ！　死は救い！　死は救い！\r\nまったくもって、死は救いだねえ！",
+        "key": "FC3AE0394E9E2485770CACB7705C3FAB",
+        "namespace": "",
+        "source_string": "アハハハハ！　死は救い！　死は救い！\r\nまったくもって、死は救いだねえ！",
+        "localized_string": "アハハハハ！　死は救い！　死は救い！\r\nまったくもって、死は救いだねえ！"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main"
+      },
+      "properties": {
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:CanvasPanel_0/VerticalBox_92/TextBlock_EndingID.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "Ending ID 00",
+      "key": "BF5622FB4B11B6FD8C26588252C123FD",
+      "namespace": "",
+      "source_string": "Ending ID 00",
+      "localized_string": "Ending ID 00"
+    },
+    {
+      "location": "widget:CanvasPanel_0/VerticalBox_92/TextBlock_EndingMessage.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "アハハハハ！　死は救い！　死は救い！\r\nまったくもって、死は救いだねえ！",
+      "key": "FC3AE0394E9E2485770CACB7705C3FAB",
+      "namespace": "",
+      "source_string": "アハハハハ！　死は救い！　死は救い！\r\nまったくもって、死は救いだねえ！",
+      "localized_string": "アハハハハ！　死は救い！　死は救い！\r\nまったくもって、死は救いだねえ！"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "Amarante-Regular_Font",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Amarante-Regular_Font.Amarante-Regular_Font",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:CanvasPanel_0/VerticalBox_92/TextBlock_EndingID.Font.FontObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:CanvasPanel_0/VerticalBox_92/TextBlock_EndingMessage.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "ending",
+    "groups": [
+      "ending",
+      "result"
+    ]
+  }
+}
