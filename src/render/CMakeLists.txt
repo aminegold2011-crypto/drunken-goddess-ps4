@@ -37,6 +37,7 @@ add_library(dg_render STATIC
   null_backend.cpp
   software_backend.cpp
   ps4/ps4_gnm_backend.cpp
+  ps4/ps4_gnm_texture.cpp
   ps4/ps4_gnm_device_ps4.cpp
   ps4/ps4_video_presenter.cpp
   ps4/ps4_vulkan_hooks.cpp

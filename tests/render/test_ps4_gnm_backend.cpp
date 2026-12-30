@@ -59,7 +59,13 @@ bool near(float a, float b, float eps = 1e-5f) {
 struct FakeTexture {
   std::uint32_t width = 0;
   std::uint32_t height = 0;
+  // Tight pixel/mip-chain bytes in the upload's native format (RGBA8 for the
+  // public RenderBackend path; field name kept for existing tests).
   std::vector<std::uint8_t> rgba;
+  ps4::GnmTextureFormat format = ps4::GnmTextureFormat::Rgba8;
+  bool srgb = false;
+  std::uint32_t mip_count = 1;
+  ps4::GnmTexturePlan plan{};
 };
 
 struct DrawRecord {
@@ -92,9 +98,17 @@ class FakeGnmDevice final : public Ps4GnmDevice {
   GnmDeviceConfig last_config{};
   std::pair<std::uint32_t, std::uint32_t> last_resize{0, 0};
   std::uint64_t next_handle = 0x100;
+  std::uint64_t last_created_handle = 0;
   std::uint64_t last_destroyed_handle = 0;
   std::unordered_map<std::uint64_t, FakeTexture> textures;
   std::vector<FrameRecord> frames;
+  // Last received upload metadata (pointers are only valid during the call).
+  ps4::GnmTextureFormat last_upload_format = ps4::GnmTextureFormat::Rgba8;
+  bool last_upload_srgb = false;
+  std::uint32_t last_upload_mip_count = 0;
+  bool last_upload_had_rgba8 = false;
+  std::size_t last_upload_size = 0;
+  std::size_t last_upload_pixels_size = 0;
 
   // Failure injection.
   bool fail_init = false;
@@ -143,15 +157,30 @@ class FakeGnmDevice final : public Ps4GnmDevice {
     return true;
   }
 
+  void record_upload(const GnmTextureUpload& upload) {
+    last_upload_format = upload.format;
+    last_upload_srgb = upload.srgb;
+    last_upload_mip_count = upload.mip_count;
+    last_upload_had_rgba8 = upload.rgba8 != nullptr;
+    last_upload_size = upload.size;
+    last_upload_pixels_size = upload.pixels_size;
+  }
+
   bool createTexture(const GnmTextureUpload& upload, std::uint64_t* out_handle,
                      std::string* error) override {
     ++create_texture_calls;
+    record_upload(upload);
     if (fail_create_texture) {
       set_error(error, "fake texture create failed");
       return false;
     }
-    if (upload.rgba8 == nullptr || upload.size != std::size_t(upload.width) * upload.height * 4u) {
-      set_error(error, "fake device received malformed upload");
+    ps4::GnmTexturePlan plan;
+    const std::uint8_t* pixels = nullptr;
+    std::size_t pixels_size = 0;
+    std::string upload_error;
+    if (!validate_gnm_texture_upload(upload, &plan, &pixels, &pixels_size, &upload_error) ||
+        pixels == nullptr) {
+      set_error(error, "fake device received malformed upload: " + upload_error);
       return false;
     }
     if (return_zero_handle) {
@@ -159,10 +188,15 @@ class FakeGnmDevice final : public Ps4GnmDevice {
       return true;
     }
     const std::uint64_t handle = next_handle++;
+    last_created_handle = handle;
     FakeTexture tex;
     tex.width = upload.width;
     tex.height = upload.height;
-    tex.rgba.assign(upload.rgba8, upload.rgba8 + upload.size);
+    tex.format = upload.format;
+    tex.srgb = upload.srgb;
+    tex.mip_count = upload.mip_count;
+    tex.plan = plan;
+    tex.rgba.assign(pixels, pixels + pixels_size);
     textures[handle] = std::move(tex);
     *out_handle = handle;
     return true;
@@ -171,6 +205,7 @@ class FakeGnmDevice final : public Ps4GnmDevice {
   bool updateTexture(std::uint64_t handle, const GnmTextureUpload& upload,
                      std::string* error) override {
     ++update_texture_calls;
+    record_upload(upload);
     if (fail_update_texture) {
       set_error(error, "fake texture update failed");
       return false;
@@ -180,11 +215,22 @@ class FakeGnmDevice final : public Ps4GnmDevice {
       set_error(error, "fake update of unknown handle");
       return false;
     }
-    if (upload.rgba8 == nullptr || upload.size != it->second.width * it->second.height * 4u) {
-      set_error(error, "fake update received malformed upload");
+    ps4::GnmTexturePlan plan;
+    const std::uint8_t* pixels = nullptr;
+    std::size_t pixels_size = 0;
+    std::string upload_error;
+    if (!validate_gnm_texture_upload(upload, &plan, &pixels, &pixels_size, &upload_error) ||
+        pixels == nullptr) {
+      set_error(error, "fake update received malformed upload: " + upload_error);
       return false;
     }
-    it->second.rgba.assign(upload.rgba8, upload.rgba8 + upload.size);
+    if (upload.width != it->second.width || upload.height != it->second.height ||
+        upload.format != it->second.format || upload.srgb != it->second.srgb ||
+        upload.mip_count != it->second.mip_count) {
+      set_error(error, "fake update descriptor mismatch");
+      return false;
+    }
+    it->second.rgba.assign(pixels, pixels + pixels_size);
     return true;
   }
 
@@ -716,6 +762,12 @@ void test_gnm_backend_textures_pipelines() {
   const TextureId zero_id = f.backend->createTexture(zero_desc, &err);
   CHECK(zero_id != kInvalidTexture);
   CHECK_EQ(f.fake->create_texture_calls, 1);
+  CHECK(f.fake->last_upload_format == ps4::GnmTextureFormat::Rgba8);
+  CHECK(!f.fake->last_upload_srgb);
+  CHECK_EQ(f.fake->last_upload_mip_count, 1);
+  CHECK(f.fake->last_upload_had_rgba8);
+  CHECK_EQ(f.fake->last_upload_size, 8);
+  CHECK_EQ(f.fake->last_upload_pixels_size, 8);
   CHECK_EQ(f.fake->textures.size(), 1);
   CHECK_EQ(f.fake->textures[0x100].rgba.size(), 8);
   for (std::uint8_t b : f.fake->textures[0x100].rgba) {
@@ -1097,6 +1149,252 @@ void test_gnm_backend_frames_draws_and_resize() {
   CHECK_EQ(f.fake->begin_calls, 5);
 }
 
+void test_gnm_extended_texture_uploads() {
+  std::cout << "[test] extended 8-format GNM texture uploads\n";
+  Fixture f = make_backend();
+  std::string err;
+  CHECK(f.backend->initialize(test_config(), &err));
+  auto* ext = dynamic_cast<Ps4GnmTextureBackend*>(f.backend.get());
+  CHECK(ext != nullptr);
+  if (ext == nullptr) {
+    return;
+  }
+
+  CHECK_EQ(ext->gnmTextureMemory().texture_count, 0u);
+  CHECK_EQ(ext->gnmTextureMemory().tiled_bytes, 0u);
+  CHECK_EQ(f.backend->stats().live_textures, 0u);
+
+  auto pattern_byte = [](std::size_t k) -> std::uint8_t {
+    std::uint32_t x = static_cast<std::uint32_t>(k) * 2654435761u + 0x9e3779b9u;
+    x ^= x >> 15;
+    x *= 2246822519u;
+    x ^= x >> 13;
+    return static_cast<std::uint8_t>(x & 0xffu);
+  };
+
+  struct Case {
+    const char* name;
+    ps4::GnmTextureFormat format;
+    bool srgb;
+    std::uint32_t w, h, mips;
+  };
+  const Case cases[] = {
+      {"rgba8", ps4::GnmTextureFormat::Rgba8, false, 5, 3, 1},
+      {"rgba8", ps4::GnmTextureFormat::Rgba8, true, 17, 9, 5},
+      {"bgra8", ps4::GnmTextureFormat::Bgra8, true, 300, 200, 1},
+      {"r8", ps4::GnmTextureFormat::R8, false, 7, 7, 3},
+      {"bc1", ps4::GnmTextureFormat::Bc1, true, 33, 17, 4},
+      {"bc3", ps4::GnmTextureFormat::Bc3, true, 500, 500, 9},
+      {"bc4", ps4::GnmTextureFormat::Bc4, false, 13, 7, 1},
+      {"bc5", ps4::GnmTextureFormat::Bc5, false, 64, 64, 7},
+      {"bc7", ps4::GnmTextureFormat::Bc7, true, 940, 164, 1},
+  };
+  const std::size_t case_count = sizeof(cases) / sizeof(cases[0]);
+  ps4::GnmTextureMemoryAccount expected;
+  std::vector<TextureId> ids;
+  std::vector<std::uint64_t> handles;
+  for (std::size_t ci = 0; ci < case_count; ++ci) {
+    const Case& c = cases[ci];
+    ps4::GnmTexturePlan expect_plan;
+    CHECK(ps4::plan_gnm_texture(c.format, c.srgb, c.w, c.h, c.mips, &expect_plan));
+    std::vector<std::uint8_t> tight(static_cast<std::size_t>(expect_plan.tight_size));
+    for (std::size_t k = 0; k < tight.size(); ++k) {
+      tight[k] = pattern_byte(k + ci * 11u);
+    }
+    GnmTextureDesc desc;
+    desc.width = c.w;
+    desc.height = c.h;
+    desc.format = c.format;
+    desc.srgb = c.srgb;
+    desc.mip_count = c.mips;
+    desc.pixels = tight.data();
+    desc.pixels_size = tight.size();
+    const TextureId id = ext->createGnmTexture(desc, &err);
+    CHECK(id != kInvalidTexture);
+    CHECK(err.empty());
+    if (id == kInvalidTexture) {
+      std::cerr << "  create failed " << c.name << ": " << err << "\n";
+      continue;
+    }
+    ids.push_back(id);
+    handles.push_back(f.fake->last_created_handle);
+    expected.add(expect_plan);
+
+    CHECK(f.fake->last_upload_format == c.format);
+    CHECK(f.fake->last_upload_srgb == c.srgb);
+    CHECK_EQ(f.fake->last_upload_mip_count, c.mips);
+    CHECK_EQ(f.fake->last_upload_pixels_size, tight.size());
+    if (c.format == ps4::GnmTextureFormat::Rgba8 && c.mips == 1) {
+      CHECK(f.fake->last_upload_had_rgba8);
+      CHECK_EQ(f.fake->last_upload_size, tight.size());
+    } else {
+      CHECK(!f.fake->last_upload_had_rgba8);
+    }
+    const auto fit = f.fake->textures.find(handles.back());
+    CHECK(fit != f.fake->textures.end());
+    if (fit != f.fake->textures.end()) {
+      CHECK(fit->second.rgba == tight);
+      CHECK(fit->second.format == c.format);
+      CHECK(fit->second.srgb == c.srgb);
+      CHECK_EQ(fit->second.mip_count, c.mips);
+      CHECK_EQ(fit->second.plan.tiled_size, expect_plan.tiled_size);
+      CHECK_EQ(fit->second.plan.tight_size, expect_plan.tight_size);
+    }
+    const ps4::GnmTexturePlan got = ext->gnmTexturePlan(id);
+    CHECK(got.format == c.format);
+    CHECK_EQ(got.tiled_size, expect_plan.tiled_size);
+    CHECK_EQ(got.tight_size, expect_plan.tight_size);
+    CHECK_EQ(got.pitch_pixels, expect_plan.pitch_pixels);
+    CHECK_EQ(got.mips.size(), static_cast<std::size_t>(c.mips));
+  }
+  CHECK_EQ(ids.size(), case_count);
+  CHECK_EQ(f.fake->textures.size(), case_count);
+  ps4::GnmTextureMemoryAccount mem = ext->gnmTextureMemory();
+  CHECK_EQ(mem.texture_count, expected.texture_count);
+  CHECK_EQ(mem.mip_count, expected.mip_count);
+  CHECK_EQ(mem.tight_bytes, expected.tight_bytes);
+  CHECK_EQ(mem.tiled_bytes, expected.tiled_bytes);
+  CHECK_EQ(mem.padding_bytes, expected.padding_bytes);
+  CHECK_EQ(mem.max_texture_tiled_bytes, expected.max_texture_tiled_bytes);
+  CHECK_EQ(f.backend->stats().live_textures, static_cast<std::uint32_t>(case_count));
+  // Live set is a few MiB, inside the UI budget target.
+  CHECK(ps4::evaluate_gnm_texture_budget(mem.tiled_bytes, ps4::kGnmTextureUiBudgetTargetBytes,
+                                         ps4::kGnmTextureUiBudgetCapBytes) ==
+        ps4::GnmTextureBudgetVerdict::WithinTarget);
+
+  // Null pixels create a zero-filled tight mip chain of the planned size.
+  GnmTextureDesc zero_desc;
+  zero_desc.width = 64;
+  zero_desc.height = 64;
+  zero_desc.format = ps4::GnmTextureFormat::Bc7;
+  zero_desc.srgb = true;
+  zero_desc.mip_count = 7;
+  const TextureId zero_id = ext->createGnmTexture(zero_desc, &err);
+  CHECK(zero_id != kInvalidTexture);
+  ps4::GnmTexturePlan zero_plan;
+  CHECK(ps4::plan_gnm_texture(zero_desc.format, true, 64, 64, 7, &zero_plan));
+  const std::uint64_t zero_handle = f.fake->last_created_handle;
+  const auto zit = f.fake->textures.find(zero_handle);
+  CHECK(zit != f.fake->textures.end());
+  if (zit != f.fake->textures.end()) {
+    CHECK_EQ(zit->second.rgba.size(), zero_plan.tight_size);
+    bool all_zero = true;
+    for (std::uint8_t b : zit->second.rgba) {
+      if (b != 0) {
+        all_zero = false;
+        break;
+      }
+    }
+    CHECK(all_zero);
+  }
+
+  // Extended update replaces the whole tight chain of the same texture.
+  const std::uint64_t tiled_before_updates = ext->gnmTextureMemory().tiled_bytes;
+  const TextureId bc7_id = ids.back();
+  const std::uint64_t bc7_handle = handles.back();
+  const ps4::GnmTexturePlan bc7_plan = ext->gnmTexturePlan(bc7_id);
+  std::vector<std::uint8_t> bc7_new(static_cast<std::size_t>(bc7_plan.tight_size));
+  for (std::size_t k = 0; k < bc7_new.size(); ++k) {
+    bc7_new[k] = pattern_byte(k + 7u);
+  }
+  CHECK(ext->updateGnmTexture(bc7_id, bc7_new.data(), bc7_new.size(), &err));
+  CHECK(f.fake->last_upload_format == ps4::GnmTextureFormat::Bc7);
+  CHECK(f.fake->last_upload_srgb);
+  CHECK_EQ(f.fake->last_upload_mip_count, 1);
+  CHECK(!f.fake->last_upload_had_rgba8);
+  CHECK_EQ(f.fake->last_upload_pixels_size, bc7_new.size());
+  CHECK(f.fake->textures[bc7_handle].rgba == bc7_new);
+  // Multi-mip texture update keeps the same tiled size in accounting.
+  const TextureId bc3_id = ids[5];
+  const ps4::GnmTexturePlan bc3_plan = ext->gnmTexturePlan(bc3_id);
+  std::vector<std::uint8_t> bc3_new(static_cast<std::size_t>(bc3_plan.tight_size), 0x3c);
+  CHECK(ext->updateGnmTexture(bc3_id, bc3_new.data(), bc3_new.size(), &err));
+  CHECK_EQ(f.fake->last_upload_mip_count, 9);
+  CHECK(f.fake->textures[handles[5]].rgba == bc3_new);
+  CHECK_EQ(ext->gnmTextureMemory().tiled_bytes, tiled_before_updates);
+
+  // Extended update rejections.
+  const std::uint64_t rej_before = f.backend->stats().rejected_commands;
+  CHECK(!ext->updateGnmTexture(bc7_id, nullptr, bc7_new.size(), &err));
+  CHECK(err.find("null or does not match") != std::string::npos);
+  CHECK(!ext->updateGnmTexture(bc7_id, bc7_new.data(), bc7_new.size() - 1, &err));
+  CHECK(!ext->updateGnmTexture(9999, bc7_new.data(), bc7_new.size(), &err));
+  CHECK(err.find("invalid texture handle") != std::string::npos);
+  // Public RGBA8 update cannot target an extended-API texture.
+  CHECK(!f.backend->updateTexture(bc7_id, bc7_new.data(), bc7_new.size(), &err));
+  CHECK(err.find("extended GNM texture API") != std::string::npos);
+  CHECK_EQ(f.backend->stats().rejected_commands, rej_before + 4);
+  f.fake->fail_update_texture = true;
+  CHECK(!ext->updateGnmTexture(bc7_id, bc7_new.data(), bc7_new.size(), &err));
+  CHECK(err == "fake texture update failed");
+  CHECK_EQ(f.backend->stats().rejected_commands, rej_before + 5);
+  f.fake->fail_update_texture = false;
+
+  // Invalid extended descriptions are rejected before touching the device.
+  const std::uint64_t reject_before = f.backend->stats().rejected_commands;
+  const int create_calls_before = f.fake->create_texture_calls;
+  GnmTextureDesc bad;
+  CHECK(ext->createGnmTexture(bad, &err) == kInvalidTexture);
+  CHECK(err.find("dimensions") != std::string::npos);
+  bad = zero_desc;
+  bad.format = static_cast<ps4::GnmTextureFormat>(42);
+  CHECK(ext->createGnmTexture(bad, &err) == kInvalidTexture);
+  CHECK(err.find("unknown texture format") != std::string::npos);
+  bad = zero_desc;
+  bad.format = ps4::GnmTextureFormat::R8;
+  CHECK(ext->createGnmTexture(bad, &err) == kInvalidTexture);
+  CHECK(err.find("does not support sRGB") != std::string::npos);
+  bad = zero_desc;
+  bad.mip_count = 0;
+  CHECK(ext->createGnmTexture(bad, &err) == kInvalidTexture);
+  CHECK(err.find("mip_count") != std::string::npos);
+  bad = zero_desc;
+  bad.mip_count = 8;  // 64x64 full chain is 7 levels
+  CHECK(ext->createGnmTexture(bad, &err) == kInvalidTexture);
+  bad = zero_desc;
+  bad.pixels = bc7_new.data();
+  bad.pixels_size = 1;
+  CHECK(ext->createGnmTexture(bad, &err) == kInvalidTexture);
+  CHECK(err.find("smaller than planned tight mip chain") != std::string::npos);
+  CHECK_EQ(f.fake->create_texture_calls, create_calls_before);
+  CHECK_EQ(f.backend->stats().rejected_commands, reject_before + 6);
+
+  // validate_gnm_texture_upload direct checks.
+  ps4::GnmTexturePlan vplan;
+  GnmTextureUpload empty_upload;
+  CHECK(!validate_gnm_texture_upload(empty_upload, &vplan, nullptr, nullptr, &err));
+  CHECK(err.find("dimensions") != std::string::npos);
+  GnmTextureUpload legacy_upload;
+  legacy_upload.width = 2;
+  legacy_upload.height = 2;
+  legacy_upload.rgba8 = bc7_new.data();
+  legacy_upload.size = 15;
+  CHECK(!validate_gnm_texture_upload(legacy_upload, &vplan, nullptr, nullptr, &err));
+  CHECK(err.find("legacy RGBA8") != std::string::npos);
+  legacy_upload.size = 16;
+  const std::uint8_t* resolved_pixels = nullptr;
+  std::size_t resolved_size = 0;
+  CHECK(validate_gnm_texture_upload(legacy_upload, &vplan, &resolved_pixels, &resolved_size,
+                                    &err));
+  CHECK(resolved_pixels == bc7_new.data());
+  CHECK_EQ(resolved_size, 16u);
+  CHECK_EQ(vplan.tiled_size, 256u);
+
+  // Destroy everything: live memory accounting returns to zero.
+  for (TextureId id : ids) {
+    CHECK(f.backend->destroyTexture(id, &err));
+  }
+  CHECK(f.backend->destroyTexture(zero_id, &err));
+  mem = ext->gnmTextureMemory();
+  CHECK_EQ(mem.texture_count, 0u);
+  CHECK_EQ(mem.mip_count, 0u);
+  CHECK_EQ(mem.tight_bytes, 0u);
+  CHECK_EQ(mem.tiled_bytes, 0u);
+  CHECK_EQ(mem.padding_bytes, 0u);
+  CHECK_EQ(f.backend->stats().live_textures, 0u);
+  CHECK_EQ(ext->gnmTexturePlan(ids[0]).tiled_size, 0u);
+}
+
 }  // namespace
 
 int main() {
@@ -1106,6 +1404,7 @@ int main() {
   test_gnm_backend_basics_and_init();
   test_gnm_backend_textures_pipelines();
   test_gnm_backend_frames_draws_and_resize();
+  test_gnm_extended_texture_uploads();
 
   std::cout << "\nSummary: " << g_checks << " checks, " << g_failures << " failures\n";
   if (g_failures == 0) {

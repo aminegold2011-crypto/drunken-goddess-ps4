@@ -1,0 +1,54 @@
+diff --git a/src/gpuaddr/surface.c b/src/gpuaddr/surface.c
+index 6f3b5f2..96714d1 100644
+--- a/src/gpuaddr/surface.c
++++ b/src/gpuaddr/surface.c
+@@ -1060,7 +1060,7 @@ GpaError sceGpaComputeSurfaceInfo(
+ 	uint32_t basePitch = params->basetiledpitch;
+ 	uint32_t expandX = 1;
+ 	uint32_t expandY = 1;
+-	/*if (params->isblockcompressed) {
++	if (params->isblockcompressed) {
+ 		// Evergreen family workaround
+ 		switch (bitsperelem) {
+ 		case 1:
+@@ -1090,7 +1090,7 @@ GpaError sceGpaComputeSurfaceInfo(
+ 		default:
+ 			return GPA_ERR_INVALID_ARGS;
+ 		}
+-	}*/
++	}
+ 
+ 	// Mipmap including level 0 must be pow2 padded since either SI
+ 	// hw expects so or it is required by CFX  for Hw Compatibility
+@@ -1119,6 +1119,7 @@ GpaError sceGpaComputeSurfaceInfo(
+ 	tpcopy.linearheight = linearheight;
+ 	tpcopy.lineardepth = lineardepth;
+ 	tpcopy.basetiledpitch = basePitch;
++	tpcopy.bitsperfrag = bitsperelem;
+ 
+ 	GpaError err = DispatchComputeSurfaceInfo(out, &tpcopy);
+ 	if (err != GPA_ERR_OK) {
+@@ -1126,6 +1127,7 @@ GpaError sceGpaComputeSurfaceInfo(
+ 	}
+ 
+ 	// ElemLib::RestoreSurfaceInfo
++	out->pitch *= expandX;
+ 	out->height *= expandY;
+ 	out->pitchalign *= expandX;
+ 	out->heightalign *= expandY;
+@@ -1446,14 +1448,7 @@ GpaError sceGpaInitSurfaceContext(
+ 		return GPA_ERR_OVERFLOW;
+ 	}
+ 
+-	GpaTileInfo tileinfo = {0};
+-	err = sceGpaGetTileInfo(
+-	    &tileinfo, tp->tilemode, tp->bitsperfrag, tp->numfragsperpixel,
+-	    tp->mingpumode
+-	);
+-	if (err != GPA_ERR_OK) {
+-		return err;
+-	}
++	GpaTileInfo tileinfo = surfinfo.tileinfo;
+ 
+ 	*ctx = (GpaSurfaceContext){
+ 	    .mingpumode = tp->mingpumode,

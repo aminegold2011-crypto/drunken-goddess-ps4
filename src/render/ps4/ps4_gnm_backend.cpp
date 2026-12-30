@@ -8,8 +8,11 @@
 //   * endFrame always consumes the active frame, even when the device fails
 //     to submit/present, so a retry cannot double-submit a command buffer;
 //     stats().frame_index only advances on success.
-//   * Texture uploads are normalized to RGBA8 on the CPU (RGB8 expands to
-//     opaque RGBA8); the device only ever sees tightly packed RGBA8.
+//   * Public RenderBackend texture uploads are normalized to RGBA8 on the CPU
+//     (RGB8 expands to opaque RGBA8). Converted x01 textures in any of the 8
+//     GNM formats (rgba8, bgra8, r8, bc1, bc3, bc4, bc5, bc7) are uploaded as
+//     their tight mip chain through Ps4GnmTextureBackend; both paths share
+//     validate_gnm_texture_upload / plan_gnm_texture (task p24).
 //   * Vertex positions are transformed to canonical NDC on the CPU; the
 //     backend passes 32-byte Gnm2DVertex batches to the device.
 #if defined(_MSC_VER) && !defined(_CRT_SECURE_NO_WARNINGS)
@@ -156,6 +159,56 @@ void build_gnm_rgba8_upload(std::uint32_t width, std::uint32_t height, TextureFo
   }
 }
 
+bool validate_gnm_texture_upload(const GnmTextureUpload& upload, ps4::GnmTexturePlan* out_plan,
+                                 const std::uint8_t** out_pixels, std::size_t* out_pixels_size,
+                                 std::string* error) {
+  ps4::GnmTexturePlan plan;
+  if (!ps4::plan_gnm_texture(upload.format, upload.srgb, upload.width, upload.height,
+                             upload.mip_count, &plan, error)) {
+    return false;
+  }
+  const std::uint64_t tight = plan.tight_size;
+  const bool rgba8_legacy_fields =
+      upload.format == ps4::GnmTextureFormat::Rgba8 && upload.mip_count == 1 &&
+      upload.rgba8 != nullptr;
+  if (rgba8_legacy_fields && static_cast<std::uint64_t>(upload.size) != tight) {
+    set_error(error, "ps4 gnm texture: legacy RGBA8 upload is " +
+                         std::to_string(upload.size) + " bytes, expected width*height*4 = " +
+                         std::to_string(tight));
+    return false;
+  }
+  const std::uint8_t* pixels = nullptr;
+  std::size_t pixels_size = 0;
+  if (upload.pixels != nullptr) {
+    if (static_cast<std::uint64_t>(upload.pixels_size) != tight) {
+      set_error(error, "ps4 gnm texture: upload pixel payload is " +
+                           std::to_string(upload.pixels_size) +
+                           " bytes, planned tight mip chain is " + std::to_string(tight) +
+                           " bytes");
+      return false;
+    }
+    pixels = upload.pixels;
+    pixels_size = upload.pixels_size;
+  } else if (rgba8_legacy_fields) {
+    pixels = upload.rgba8;
+    pixels_size = upload.size;
+  } else {
+    set_error(error, "ps4 gnm texture: upload has no tight pixel payload for format " +
+                         std::string(ps4::gnm_texture_format_name(upload.format)));
+    return false;
+  }
+  if (out_plan != nullptr) {
+    *out_plan = std::move(plan);
+  }
+  if (out_pixels != nullptr) {
+    *out_pixels = pixels;
+  }
+  if (out_pixels_size != nullptr) {
+    *out_pixels_size = pixels_size;
+  }
+  return true;
+}
+
 std::string default_ps4_shader_dir() {
   if (const char* env = std::getenv("DG_PS4_SHADER_DIR"); env != nullptr && env[0] != '\0') {
     return std::string(env);
@@ -179,7 +232,12 @@ struct TextureRecord {
   std::uint64_t device_handle = 0;
   std::uint32_t width = 0;
   std::uint32_t height = 0;
-  TextureFormat format = TextureFormat::RGBA8;
+  TextureFormat format = TextureFormat::RGBA8;  // public RGBA8/RGB8 source format
+  ps4::GnmTextureFormat gnm_format = ps4::GnmTextureFormat::Rgba8;
+  bool srgb = false;
+  std::uint32_t mip_count = 1;
+  bool public_api = true;  // created through RenderBackend::createTexture
+  ps4::GnmTexturePlan plan{};
 };
 
 struct PipelineRecord {
@@ -187,7 +245,7 @@ struct PipelineRecord {
   GnmPipelineState state{};
 };
 
-class Ps4GnmBackend final : public RenderBackend {
+class Ps4GnmBackend final : public RenderBackend, public Ps4GnmTextureBackend {
  public:
   explicit Ps4GnmBackend(std::unique_ptr<Ps4GnmDevice> device)
       : device_(std::move(device)) {}
@@ -319,32 +377,66 @@ class Ps4GnmBackend final : public RenderBackend {
     }
 
     build_gnm_rgba8_upload(desc.width, desc.height, desc.format, desc.pixels, &upload_scratch_);
+    ps4::GnmTexturePlan plan;
+    std::string plan_error;
+    if (!ps4::plan_gnm_texture(ps4::GnmTextureFormat::Rgba8, false, desc.width, desc.height, 1,
+                               &plan, &plan_error)) {
+      stats_.rejected_commands += 1;
+      set_error(error, plan_error);
+      return kInvalidTexture;
+    }
     GnmTextureUpload upload;
     upload.width = desc.width;
     upload.height = desc.height;
     upload.rgba8 = upload_scratch_.data();
     upload.size = upload_scratch_.size();
-    std::uint64_t device_handle = 0;
-    std::string device_error;
-    if (!device_->createTexture(upload, &device_handle, &device_error)) {
+    upload.format = ps4::GnmTextureFormat::Rgba8;
+    upload.srgb = false;
+    upload.mip_count = 1;
+    upload.pixels = upload_scratch_.data();
+    upload.pixels_size = upload_scratch_.size();
+    return create_texture_with_plan(upload, plan, desc.format, true, error);
+  }
+
+  TextureId createGnmTexture(const GnmTextureDesc& desc, std::string* error) override {
+    if (!check_initialized(error)) {
+      return kInvalidTexture;
+    }
+    ps4::GnmTexturePlan plan;
+    std::string plan_error;
+    if (!ps4::plan_gnm_texture(desc.format, desc.srgb, desc.width, desc.height, desc.mip_count,
+                               &plan, &plan_error)) {
       stats_.rejected_commands += 1;
-      set_error(error, device_error.empty() ? std::string("ps4 gnm texture creation failed")
-                                            : device_error);
+      set_error(error, plan_error);
       return kInvalidTexture;
     }
-    if (device_handle == 0) {
-      reject(error, "ps4 gnm device returned an invalid texture handle");
+    if (desc.pixels != nullptr &&
+        static_cast<std::uint64_t>(desc.pixels_size) < plan.tight_size) {
+      reject(error, "texture initial data buffer is smaller than planned tight mip chain");
       return kInvalidTexture;
     }
-    TextureRecord record;
-    record.device_handle = device_handle;
-    record.width = desc.width;
-    record.height = desc.height;
-    record.format = desc.format;
-    const TextureId id = next_texture_id_++;
-    textures_.emplace(id, record);
-    stats_.texture_creates += 1;
-    return id;
+    if (next_texture_id_ == 0) {
+      reject(error, "texture handle space exhausted");
+      return kInvalidTexture;
+    }
+    const std::uint8_t* payload = desc.pixels;
+    if (payload == nullptr) {
+      upload_scratch_.assign(static_cast<std::size_t>(plan.tight_size), 0u);
+      payload = upload_scratch_.data();
+    }
+    GnmTextureUpload upload;
+    upload.width = desc.width;
+    upload.height = desc.height;
+    upload.format = desc.format;
+    upload.srgb = desc.srgb;
+    upload.mip_count = desc.mip_count;
+    upload.pixels = payload;
+    upload.pixels_size = static_cast<std::size_t>(plan.tight_size);
+    if (desc.format == ps4::GnmTextureFormat::Rgba8 && desc.mip_count == 1) {
+      upload.rgba8 = payload;
+      upload.size = upload.pixels_size;
+    }
+    return create_texture_with_plan(upload, plan, TextureFormat::RGBA8, false, error);
   }
 
   bool updateTexture(TextureId texture, const void* pixels, std::size_t bytes,
@@ -355,6 +447,9 @@ class Ps4GnmBackend final : public RenderBackend {
     const auto it = textures_.find(texture);
     if (it == textures_.end()) {
       return reject(error, "invalid texture handle");
+    }
+    if (!it->second.public_api) {
+      return reject(error, "texture was created through the extended GNM texture API");
     }
     const std::uint64_t required =
         gnm_required_texture_bytes(it->second.width, it->second.height, it->second.format);
@@ -368,6 +463,11 @@ class Ps4GnmBackend final : public RenderBackend {
     upload.height = it->second.height;
     upload.rgba8 = upload_scratch_.data();
     upload.size = upload_scratch_.size();
+    upload.format = ps4::GnmTextureFormat::Rgba8;
+    upload.srgb = false;
+    upload.mip_count = 1;
+    upload.pixels = upload_scratch_.data();
+    upload.pixels_size = upload_scratch_.size();
     std::string device_error;
     if (!device_->updateTexture(it->second.device_handle, upload, &device_error)) {
       stats_.rejected_commands += 1;
@@ -376,6 +476,59 @@ class Ps4GnmBackend final : public RenderBackend {
       return false;
     }
     return true;
+  }
+
+  bool updateGnmTexture(TextureId texture, const void* pixels, std::size_t bytes,
+                        std::string* error) override {
+    if (!check_initialized(error)) {
+      return false;
+    }
+    const auto it = textures_.find(texture);
+    if (it == textures_.end()) {
+      return reject(error, "invalid texture handle");
+    }
+    const TextureRecord& record = it->second;
+    if (pixels == nullptr ||
+        static_cast<std::uint64_t>(bytes) != record.plan.tight_size) {
+      return reject(error, "texture update buffer is null or does not match the planned tight "
+                           "mip chain size");
+    }
+    GnmTextureUpload upload;
+    upload.width = record.width;
+    upload.height = record.height;
+    upload.format = record.gnm_format;
+    upload.srgb = record.srgb;
+    upload.mip_count = record.mip_count;
+    upload.pixels = static_cast<const std::uint8_t*>(pixels);
+    upload.pixels_size = bytes;
+    if (record.gnm_format == ps4::GnmTextureFormat::Rgba8 && record.mip_count == 1) {
+      upload.rgba8 = upload.pixels;
+      upload.size = bytes;
+    }
+    std::string device_error;
+    if (!device_->updateTexture(record.device_handle, upload, &device_error)) {
+      stats_.rejected_commands += 1;
+      set_error(error, device_error.empty() ? std::string("ps4 gnm texture update failed")
+                                            : device_error);
+      return false;
+    }
+    return true;
+  }
+
+  ps4::GnmTextureMemoryAccount gnmTextureMemory() const override {
+    ps4::GnmTextureMemoryAccount account;
+    for (const auto& entry : textures_) {
+      account.add(entry.second.plan);
+    }
+    return account;
+  }
+
+  ps4::GnmTexturePlan gnmTexturePlan(TextureId texture) const override {
+    const auto it = textures_.find(texture);
+    if (it == textures_.end()) {
+      return ps4::GnmTexturePlan{};
+    }
+    return it->second.plan;
   }
 
   bool destroyTexture(TextureId texture, std::string* error) override {
@@ -546,6 +699,38 @@ class Ps4GnmBackend final : public RenderBackend {
     stats_.rejected_commands += 1;
     set_error(error, message);
     return false;
+  }
+
+  TextureId create_texture_with_plan(const GnmTextureUpload& upload,
+                                     const ps4::GnmTexturePlan& plan,
+                                     TextureFormat public_format, bool public_api,
+                                     std::string* error) {
+    std::uint64_t device_handle = 0;
+    std::string device_error;
+    if (!device_->createTexture(upload, &device_handle, &device_error)) {
+      stats_.rejected_commands += 1;
+      set_error(error, device_error.empty() ? std::string("ps4 gnm texture creation failed")
+                                            : device_error);
+      return kInvalidTexture;
+    }
+    if (device_handle == 0) {
+      reject(error, "ps4 gnm device returned an invalid texture handle");
+      return kInvalidTexture;
+    }
+    TextureRecord record;
+    record.device_handle = device_handle;
+    record.width = upload.width;
+    record.height = upload.height;
+    record.format = public_format;
+    record.gnm_format = upload.format;
+    record.srgb = upload.srgb;
+    record.mip_count = upload.mip_count;
+    record.public_api = public_api;
+    record.plan = plan;
+    const TextureId id = next_texture_id_++;
+    textures_.emplace(id, record);
+    stats_.texture_creates += 1;
+    return id;
   }
 
   std::unique_ptr<Ps4GnmDevice> device_;

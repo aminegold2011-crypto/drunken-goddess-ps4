@@ -1,0 +1,482 @@
+{
+  "budgets": {
+    "all_tiled": {
+      "bytes": 1086700800,
+      "verdict": "over_cap"
+    },
+    "limits": {
+      "per_entry_cap_bytes": 1073741824,
+      "project_budget_bytes": 2684354560,
+      "runtime_cap_bytes": 1073741824,
+      "runtime_target_bytes": 805306368,
+      "ui_cap_bytes": 201326592,
+      "ui_target_bytes": 134217728
+    },
+    "max_entry_tiled": {
+      "bytes": 9676800,
+      "path": "textures/art/character/fam/texture/t_fam_stand/t_fam_stand2_i_typea",
+      "verdict": "within_target"
+    },
+    "project_raw": {
+      "budget_bytes": 2684354560,
+      "bytes": 1059831930,
+      "percent_used_centi": 3948
+    },
+    "runtime_raw": {
+      "bytes": 988486458,
+      "verdict": "within_cap"
+    },
+    "runtime_tiled": {
+      "bytes": 1013594112,
+      "verdict": "within_cap"
+    },
+    "ui_raw": {
+      "bytes": 71345472,
+      "verdict": "within_target"
+    },
+    "ui_tiled": {
+      "bytes": 73106688,
+      "verdict": "within_target"
+    }
+  },
+  "formats": {
+    "bc1": {
+      "entries": 169,
+      "max_tiled_entry_bytes": 4177920,
+      "mip_levels": 1314,
+      "padding_bytes": 5013280,
+      "raw_bytes": 131222752,
+      "tiled_bytes": 136236032
+    },
+    "bc3": {
+      "entries": 290,
+      "max_tiled_entry_bytes": 8355840,
+      "mip_levels": 698,
+      "padding_bytes": 5578592,
+      "raw_bytes": 385184928,
+      "tiled_bytes": 390763520
+    },
+    "bc5": {
+      "entries": 75,
+      "max_tiled_entry_bytes": 1404928,
+      "mip_levels": 810,
+      "padding_bytes": 353664,
+      "raw_bytes": 99726976,
+      "tiled_bytes": 100080640
+    },
+    "bc7": {
+      "entries": 509,
+      "max_tiled_entry_bytes": 9676800,
+      "mip_levels": 941,
+      "padding_bytes": 15405152,
+      "raw_bytes": 405956512,
+      "tiled_bytes": 421361664
+    },
+    "bgra8": {
+      "entries": 54,
+      "max_tiled_entry_bytes": 5248256,
+      "mip_levels": 72,
+      "padding_bytes": 502628,
+      "raw_bytes": 36560540,
+      "tiled_bytes": 37063168
+    },
+    "r8": {
+      "entries": 4,
+      "max_tiled_entry_bytes": 1048576,
+      "mip_levels": 22,
+      "padding_bytes": 15554,
+      "raw_bytes": 1180222,
+      "tiled_bytes": 1195776
+    }
+  },
+  "fragment": {
+    "entries": 1101,
+    "path": "analysis/textures/texture_fragment.json",
+    "producer": "x01-convert-textures/1.0",
+    "schema": "dg.asset-fragment/1",
+    "sha256": "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80"
+  },
+  "generator": "tools/ps4/validate_texture_corpus.py",
+  "largest_entry": {
+    "dataformat": 16435497,
+    "format": "bc7",
+    "height": 4312,
+    "mip_count": 1,
+    "padding_bytes": 104160,
+    "path": "textures/art/character/fam/texture/t_fam_stand/t_fam_stand2_i_typea",
+    "pitch_pixels": 2240,
+    "raw_size": 9572640,
+    "residency": "ondemand",
+    "srgb": true,
+    "tight_size": 9572640,
+    "tiled_size": 9676800,
+    "width": 2220
+  },
+  "payload_verification": {
+    "all_roundtrip_ok": true,
+    "formats_covered": [
+      "bc1",
+      "bc3",
+      "bc4",
+      "bc5",
+      "bc7",
+      "bgra8",
+      "r8",
+      "rgba8"
+    ],
+    "mode": "synthetic_pattern",
+    "samples": [
+      {
+        "format": "bc7",
+        "height": 24,
+        "id": "corpus:textures/art/character/fam/mouth/t_fammouth_standby_a_typea_08_a1",
+        "mip_count": 1,
+        "reason": "smallest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "96a827fa868af979",
+        "tight_size": 1440,
+        "tiled_fnv1a64": "b099b0183917b769",
+        "tiled_size": 2048,
+        "width": 60
+      },
+      {
+        "format": "bc7",
+        "height": 4312,
+        "id": "corpus:textures/art/character/fam/texture/t_fam_stand/t_fam_stand2_i_typea",
+        "mip_count": 1,
+        "reason": "largest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "1a1ae0355626a561",
+        "tight_size": 9572640,
+        "tiled_fnv1a64": "c26345cdde399959",
+        "tiled_size": 9676800,
+        "width": 2220
+      },
+      {
+        "format": "bc7",
+        "height": 800,
+        "id": "corpus:textures/art/prop/card/t_card_i_99_background",
+        "mip_count": 10,
+        "reason": "max_mips",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "5c87cc6a24aa5e7e",
+        "tight_size": 483664,
+        "tiled_fnv1a64": "0d490b4c77f278b6",
+        "tiled_size": 703488,
+        "width": 452
+      },
+      {
+        "format": "bc3",
+        "height": 28,
+        "id": "corpus:textures/ui/gameover/triangle_arrow",
+        "mip_count": 1,
+        "reason": "smallest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "cf78c83090b580cb",
+        "tight_size": 560,
+        "tiled_fnv1a64": "5bf26ee2294663ab",
+        "tiled_size": 1024,
+        "width": 20
+      },
+      {
+        "format": "bc3",
+        "height": 2160,
+        "id": "corpus:textures/art/shared/basematerial/filter_fam_shadow",
+        "mip_count": 1,
+        "reason": "largest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "1ef9661bc961fcdd",
+        "tight_size": 8294400,
+        "tiled_fnv1a64": "3d87f8fbcc17250d",
+        "tiled_size": 8355840,
+        "width": 3840
+      },
+      {
+        "format": "bc3",
+        "height": 1024,
+        "id": "corpus:textures/fab/stylizedrenderingsystem/textures/misc/t_srs_actor_icon",
+        "mip_count": 11,
+        "reason": "max_mips",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "5aa9617100ebe51a",
+        "tight_size": 1398128,
+        "tiled_fnv1a64": "591d90301d309396",
+        "tiled_size": 1402880,
+        "width": 1024
+      },
+      {
+        "format": "bc1",
+        "height": 16,
+        "id": "corpus:textures/fab/stylizedrenderingsystem/textures/patterns/t_srs_p_nopattern",
+        "mip_count": 5,
+        "reason": "smallest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "6808638105d5dc2a",
+        "tight_size": 184,
+        "tiled_fnv1a64": "56187c56c34001ce",
+        "tiled_size": 2560,
+        "width": 16
+      },
+      {
+        "format": "bc1",
+        "height": 2160,
+        "id": "corpus:textures/gameplay/maingame/other/t_drunkpostprocessmask",
+        "mip_count": 1,
+        "reason": "largest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "39549fcc4e762b56",
+        "tight_size": 4147200,
+        "tiled_fnv1a64": "1f8574a5fda31922",
+        "tiled_size": 4177920,
+        "width": 3840
+      },
+      {
+        "format": "bc1",
+        "height": 2048,
+        "id": "corpus:textures/fab/gknight/textures/wp_gothicsword/t_gothicknight_sword_d",
+        "mip_count": 12,
+        "reason": "max_mips",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "fd8daa4ae83d6404",
+        "tight_size": 699080,
+        "tiled_fnv1a64": "9ff8d5eeec93cc04",
+        "tiled_size": 702464,
+        "width": 512
+      },
+      {
+        "format": "bc5",
+        "height": 32,
+        "id": "corpus:textures/fab/advstylizedframework/textures/common/t_pattern_wave_normal",
+        "mip_count": 1,
+        "reason": "smallest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": false,
+        "tight_fnv1a64": "d22131d873546e3e",
+        "tight_size": 1024,
+        "tiled_fnv1a64": "78c1b5dcbcd95fe6",
+        "tiled_size": 1024,
+        "width": 32
+      },
+      {
+        "format": "bc5",
+        "height": 2048,
+        "id": "corpus:textures/fab/gknight/textures/wp_gothicsword/t_gothicknight_sword_n",
+        "mip_count": 12,
+        "reason": "largest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": false,
+        "tight_fnv1a64": "b23bc81bdea74a23",
+        "tight_size": 1398160,
+        "tiled_fnv1a64": "9b91c890ef8c9b27",
+        "tiled_size": 1404928,
+        "width": 512
+      },
+      {
+        "format": "bgra8",
+        "height": 1,
+        "id": "corpus:textures/fab/advstylizedframework/textures/common/t_1x1_white",
+        "mip_count": 1,
+        "reason": "smallest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "724b2ffa9528e38e",
+        "tight_size": 4,
+        "tiled_fnv1a64": "d7d5bae0139c61ae",
+        "tiled_size": 256,
+        "width": 1
+      },
+      {
+        "format": "bgra8",
+        "height": 660,
+        "id": "corpus:textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "mip_count": 1,
+        "reason": "largest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "ccbd9c3a33ab65ce",
+        "tight_size": 5200800,
+        "tiled_fnv1a64": "c28eac45a815713a",
+        "tiled_size": 5248256,
+        "width": 1970
+      },
+      {
+        "format": "bgra8",
+        "height": 1,
+        "id": "corpus:textures/fab/stylizedrenderingsystem/textures/gradients/t_srs_g_smoothflipped",
+        "mip_count": 10,
+        "reason": "max_mips",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": true,
+        "tight_fnv1a64": "1cead7c53886e0c5",
+        "tight_size": 4092,
+        "tiled_fnv1a64": "b34aab369371b2b5",
+        "tiled_size": 33280,
+        "width": 512
+      },
+      {
+        "format": "r8",
+        "height": 1,
+        "id": "corpus:textures/fab/stylizedrenderingsystem/textures/gradients/t_srs_g_smooth",
+        "mip_count": 10,
+        "reason": "smallest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": false,
+        "tight_fnv1a64": "aa73c07ac64ffefc",
+        "tight_size": 1023,
+        "tiled_fnv1a64": "53654390b6b212fc",
+        "tiled_size": 8320,
+        "width": 512
+      },
+      {
+        "format": "r8",
+        "height": 1024,
+        "id": "corpus:textures/art/postprocess/levellook/textures/t_levellook_grain",
+        "mip_count": 1,
+        "reason": "largest",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": false,
+        "tight_fnv1a64": "9b4aec984b06c3a9",
+        "tight_size": 1048576,
+        "tiled_fnv1a64": "6065a65afecfcf99",
+        "tiled_size": 1048576,
+        "width": 1024
+      },
+      {
+        "format": "r8",
+        "height": 1,
+        "id": "corpus:textures/fab/stylizedrenderingsystem/textures/gradients/t_srs_g_stripes2",
+        "mip_count": 10,
+        "reason": "max_mips",
+        "roundtrip_ok": true,
+        "source": "corpus",
+        "srgb": false,
+        "tight_fnv1a64": "aa73c07ac64ffefc",
+        "tight_size": 1023,
+        "tiled_fnv1a64": "53654390b6b212fc",
+        "tiled_size": 8320,
+        "width": 512
+      },
+      {
+        "format": "rgba8",
+        "height": 200,
+        "id": "synthetic:rgba8_unorm_300x200_m1",
+        "mip_count": 1,
+        "reason": "format_coverage",
+        "roundtrip_ok": true,
+        "source": "synthetic",
+        "srgb": false,
+        "tight_fnv1a64": "a0d1ed388c66bc64",
+        "tight_size": 240000,
+        "tiled_fnv1a64": "e61c8824a138157c",
+        "tiled_size": 243200,
+        "width": 300
+      },
+      {
+        "format": "rgba8",
+        "height": 256,
+        "id": "synthetic:rgba8_srgb_256x256_m9",
+        "mip_count": 9,
+        "reason": "format_coverage",
+        "roundtrip_ok": true,
+        "source": "synthetic",
+        "srgb": true,
+        "tight_fnv1a64": "b1e7d45a8a44c485",
+        "tight_size": 349524,
+        "tiled_fnv1a64": "cacdf4f000c9b009",
+        "tiled_size": 350208,
+        "width": 256
+      },
+      {
+        "format": "bc4",
+        "height": 7,
+        "id": "synthetic:bc4_unorm_13x7_m1",
+        "mip_count": 1,
+        "reason": "format_coverage",
+        "roundtrip_ok": true,
+        "source": "synthetic",
+        "srgb": false,
+        "tight_fnv1a64": "ed6f6070c7f36bf4",
+        "tight_size": 64,
+        "tiled_fnv1a64": "473c4773fe9ee348",
+        "tiled_size": 512,
+        "width": 13
+      },
+      {
+        "format": "bc4",
+        "height": 128,
+        "id": "synthetic:bc4_unorm_128x128_m8",
+        "mip_count": 8,
+        "reason": "format_coverage",
+        "roundtrip_ok": true,
+        "source": "synthetic",
+        "srgb": false,
+        "tight_fnv1a64": "137e6cae96c195cc",
+        "tight_size": 10936,
+        "tiled_fnv1a64": "611d3d285ea5c3f8",
+        "tiled_size": 13312,
+        "width": 128
+      }
+    ],
+    "samples_verified": 21
+  },
+  "planner_source": {
+    "cli": "tools/ps4/texture_plan_cli.cpp",
+    "header": "src/render/ps4/ps4_gnm_texture.h",
+    "source": "src/render/ps4/ps4_gnm_texture.cpp"
+  },
+  "residency": {
+    "runtime_ondemand": {
+      "entries": 983,
+      "mip_levels": 3739,
+      "padding_bytes": 25107654,
+      "raw_bytes": 988486458,
+      "tiled_bytes": 1013594112
+    },
+    "ui_preload": {
+      "entries": 118,
+      "mip_levels": 118,
+      "padding_bytes": 1761216,
+      "raw_bytes": 71345472,
+      "tiled_bytes": 73106688
+    }
+  },
+  "schema": "dg.ps4.texture_corpus_summary/1",
+  "task": "p24",
+  "totals": {
+    "entries": 1101,
+    "max_mip_levels": 12,
+    "mip0_raw_bytes": 995309812,
+    "mip_chain_extra_bytes": 64522118,
+    "mip_levels": 3857,
+    "multi_mip_entries": 283,
+    "padding_bytes": 26868870,
+    "raw_bytes": 1059831930,
+    "single_mip_entries": 818,
+    "tiled_bytes": 1086700800
+  }
+}

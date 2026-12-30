@@ -288,20 +288,16 @@ struct Ps2DDescSet {
 };
 static_assert(sizeof(Ps2DDescSet) == 0x30, "Ps2DDescSet must be 0x30 bytes");
 
-std::uint64_t pow2_ceil(std::uint64_t value) {
-  std::uint64_t out = 256;
-  while (out < value && out < (std::uint64_t{1} << 62)) {
-    out <<= 1;
-  }
-  return out;
-}
-
 struct TextureResource {
   GnmDirectMemory mem{};
   GnmTexture texture{};
   std::uint32_t width = 0;
   std::uint32_t height = 0;
   std::uint64_t bytes = 0;
+  ps4::GnmTextureFormat format = ps4::GnmTextureFormat::Rgba8;
+  bool srgb = false;
+  std::uint32_t mip_count = 1;
+  ps4::GnmTexturePlan plan{};
 };
 
 void release_texture_resource(TextureResource* res) {
@@ -310,6 +306,10 @@ void release_texture_resource(TextureResource* res) {
   res->width = 0;
   res->height = 0;
   res->bytes = 0;
+  res->format = ps4::GnmTextureFormat::Rgba8;
+  res->srgb = false;
+  res->mip_count = 1;
+  res->plan = ps4::GnmTexturePlan{};
 }
 
 class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
@@ -399,6 +399,9 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     fallback_upload.height = 1;
     fallback_upload.rgba8 = white;
     fallback_upload.size = sizeof(white);
+    fallback_upload.format = ps4::GnmTextureFormat::Rgba8;
+    fallback_upload.srgb = false;
+    fallback_upload.mip_count = 1;
     if (!create_texture_resource(fallback_upload, &fallback_, &stage_error)) {
       *error = stage_error;
       shutdown();
@@ -501,10 +504,31 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
       return false;
     }
     TextureResource& res = it->second;
-    if (!validate_upload(upload, res.width, res.height, error)) {
+    if (upload.width != res.width || upload.height != res.height ||
+        upload.format != res.format || upload.srgb != res.srgb ||
+        upload.mip_count != res.mip_count) {
+      *error = "ps4 gnm device: texture update descriptor does not match the created texture";
       return false;
     }
-    std::memcpy(res.mem.mapped, upload.rgba8, upload.size);
+    ps4::GnmTexturePlan plan;
+    const std::uint8_t* pixels = nullptr;
+    std::size_t pixels_size = 0;
+    std::string upload_error;
+    if (!validate_gnm_texture_upload(upload, &plan, &pixels, &pixels_size, &upload_error)) {
+      *error = "ps4 gnm device: " + upload_error;
+      return false;
+    }
+    if (plan.tiled_size != res.plan.tiled_size || plan.tight_size != res.plan.tight_size) {
+      *error = "ps4 gnm device: texture update plan does not match the created allocation";
+      return false;
+    }
+    std::string swizzle_error;
+    if (!swizzle_gnm_texture(res.plan, pixels, pixels_size,
+                             static_cast<std::uint8_t*>(res.mem.mapped),
+                             static_cast<std::size_t>(res.plan.tiled_size), &swizzle_error)) {
+      *error = "ps4 gnm device: texture update swizzle failed: " + swizzle_error;
+      return false;
+    }
     return true;
   }
 
@@ -871,71 +895,61 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     return true;
   }
 
-  bool validate_upload(const GnmTextureUpload& upload, std::uint32_t width, std::uint32_t height,
-                       std::string* error) const {
-    if (width == 0 || height == 0 || width > kMaxGnmDimension || height > kMaxGnmDimension) {
-      *error = "ps4 gnm device: invalid texture dimensions";
-      return false;
-    }
-    const std::uint64_t expected = static_cast<std::uint64_t>(width) * height * 4u;
-    if (upload.width != width || upload.height != height || upload.rgba8 == nullptr ||
-        upload.size != expected) {
-      *error = "ps4 gnm device: texture upload must provide width*height*4 tightly packed RGBA8 "
-               "bytes";
-      return false;
-    }
-    return true;
-  }
-
   bool create_texture_resource(const GnmTextureUpload& upload, TextureResource* out,
                                std::string* error) {
-    if (!validate_upload(upload, upload.width, upload.height, error)) {
+    ps4::GnmTexturePlan plan;
+    const std::uint8_t* pixels = nullptr;
+    std::size_t pixels_size = 0;
+    std::string upload_error;
+    if (!validate_gnm_texture_upload(upload, &plan, &pixels, &pixels_size, &upload_error)) {
+      *error = "ps4 gnm device: " + upload_error;
       return false;
     }
-    GnmTextureCreateInfo ci;
-    std::memset(&ci, 0, sizeof(ci));
-    ci.format = GNM_FMT_R8G8B8A8_UNORM;
-    ci.texturetype = GNM_TEXTURE_2D;
-    ci.width = upload.width;
-    ci.height = upload.height;
-    ci.depth = 1;
-    ci.pitch = upload.width;
-    ci.nummiplevels = 1;
-    ci.numslices = 1;
-    ci.numfragments = 1;
-    ci.tilemodehint = GNM_TM_DISPLAY_LINEAR_GENERAL;
-    ci.mingpumode = GNM_GPU_BASE;
-
-    GnmError ge = sceGnmCreateTexture(&out->texture, &ci);
-    if (ge != GNM_ERROR_OK) {
-      *error = "ps4 gnm device: sceGnmCreateTexture failed (" +
-               std::to_string(static_cast<int>(ge)) + ")";
+    if (plan.tiled_size == 0 || plan.tiled_size > static_cast<std::uint64_t>(SIZE_MAX)) {
+      *error = "ps4 gnm device: planned tiled texture size is not addressable";
       return false;
     }
-    std::uint64_t tex_size = 0;
-    std::uint32_t tex_align = 0;
-    ge = sceGnmTexCalcByteSize(&tex_size, &tex_align, &out->texture);
-    if (ge != GNM_ERROR_OK || tex_size < upload.size) {
-      *error = "ps4 gnm device: sceGnmTexCalcByteSize failed (" +
-               std::to_string(static_cast<int>(ge)) + ")";
-      return false;
-    }
-    const std::uint64_t alloc_align = pow2_ceil(std::max<std::uint64_t>(tex_align, 256u));
-    ge = sceGnmDirectMemoryAllocate(&out->mem, tex_size, alloc_align,
-                                    GNM_DIRECT_MEMORY_TYPE_WC_GARLIC, GNM_PROT_CPU_GPU_RW);
+    // Direct allocations are aligned to the 256-byte GNM texture base
+    // alignment; sceGnmDirectMemoryAllocate rounds the size up to alignment.
+    const std::uint64_t alloc_align = std::max<std::uint64_t>(plan.base_align, 256u);
+    GnmError ge = sceGnmDirectMemoryAllocate(&out->mem, plan.tiled_size, alloc_align,
+                                             GNM_DIRECT_MEMORY_TYPE_WC_GARLIC,
+                                             GNM_PROT_CPU_GPU_RW);
     if (ge != GNM_ERROR_OK) {
       *error = "ps4 gnm device: texture allocation failed (" +
                std::to_string(static_cast<int>(ge)) + ")";
       return false;
     }
-    // Linear (GNM_TM_DISPLAY_LINEAR_GENERAL) layout has a pitch equal to the
-    // texture width, so the tightly packed upload is a flat copy.
-    std::memcpy(out->mem.mapped, upload.rgba8, upload.size);
-    sceGnmTexSetBaseAddress(&out->texture, out->mem.mapped);
-    sceGnmTexSetMemoryType(&out->texture, GNM_MEMORY_READONLY, false);
+    auto* mapped = static_cast<std::uint8_t*>(out->mem.mapped);
+    std::string swizzle_error;
+    if (!ps4::swizzle_gnm_texture(plan, pixels, pixels_size, mapped,
+                                  static_cast<std::size_t>(plan.tiled_size), &swizzle_error)) {
+      release_direct(&out->mem);
+      *error = "ps4 gnm device: texture swizzle failed: " + swizzle_error;
+      return false;
+    }
+    // GnmTexture descriptors are built directly from the plan: the pinned
+    // OpenGNM sceGnmCreateTexture/sceGnmTexCalcByteSize BCn geometry path is
+    // broken (see docs/ps4/textures_upload.md), and the descriptor must carry
+    // the full 38-bit base address (OpenGNM's sceGnmTexSetBaseAddress truncates
+    // it to 32 bits in 256-byte units).
+    const std::uintptr_t base = reinterpret_cast<std::uintptr_t>(out->mem.mapped);
+    if ((base & (plan.base_align - 1u)) != 0) {
+      release_direct(&out->mem);
+      *error = "ps4 gnm device: allocated texture base address is not 256-byte aligned";
+      return false;
+    }
+    std::uint32_t words[8] = {};
+    ps4::gnm_texture_descriptor_with_base(plan, base, true /*readonly*/, words);
+    static_assert(sizeof(GnmTexture) == sizeof(words), "GnmTexture must be 8 uint32 words");
+    std::memcpy(&out->texture, words, sizeof(words));
     out->width = upload.width;
     out->height = upload.height;
-    out->bytes = upload.size;
+    out->bytes = plan.tiled_size;
+    out->format = upload.format;
+    out->srgb = upload.srgb;
+    out->mip_count = upload.mip_count;
+    out->plan = std::move(plan);
     return true;
   }
 
@@ -945,8 +959,6 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
   bool in_frame_ = false;
   std::uint32_t width_ = 0;
   std::uint32_t height_ = 0;
-  std::uint32_t cur_buffer_ = 0;
-  std::uint64_t frame_counter_ = 0;
   std::uint64_t next_handle_ = 1;
 
   ps4::VideoOutDisplay display_{};

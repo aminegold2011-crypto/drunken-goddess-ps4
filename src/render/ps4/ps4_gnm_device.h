@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include "render/ps4/ps4_gnm_texture.h"
 #include "render/renderer.h"
 
 namespace dg::render {
@@ -246,11 +247,32 @@ inline constexpr std::uint32_t kGnmMaxPresentationBuffers = 3;
 struct GnmTextureUpload {
   std::uint32_t width = 0;
   std::uint32_t height = 0;
-  // Tightly packed top-row-first RGBA8, width*height*4 bytes. Only valid for
-  // the duration of the createTexture/updateTexture call.
+  // Legacy tightly packed top-row-first RGBA8 (mip 0 only), width*height*4
+  // bytes. Still filled by the public RenderBackend RGBA8/RGB8 path; only
+  // valid for the duration of the createTexture/updateTexture call.
   const std::uint8_t* rgba8 = nullptr;
   std::size_t size = 0;
+  // Extended x01/GNM upload description covering all 8 GnmTextureFormat
+  // values. `pixels` points at the tightly packed mip chain (mip 0 followed by
+  // mip 1..mip_count-1, exactly plan.tight_size bytes; only valid for the
+  // duration of the call). When `pixels` is null, a 1-mip Rgba8 upload may
+  // instead provide the legacy `rgba8`/`size` fields.
+  ps4::GnmTextureFormat format = ps4::GnmTextureFormat::Rgba8;
+  bool srgb = false;
+  std::uint32_t mip_count = 1;
+  const std::uint8_t* pixels = nullptr;
+  std::size_t pixels_size = 0;
 };
+
+// Validates a GnmTextureUpload (format/sRGB/dimensions/mip count and tight
+// payload size) and builds its GnmTexturePlan. On success `out_pixels` and
+// `out_pixels_size` receive the resolved tight mip-chain pointer and length
+// (equal to plan.tight_size). Shared by the backend and the PS4 device.
+bool validate_gnm_texture_upload(const GnmTextureUpload& upload,
+                                 ps4::GnmTexturePlan* out_plan,
+                                 const std::uint8_t** out_pixels = nullptr,
+                                 std::size_t* out_pixels_size = nullptr,
+                                 std::string* error = nullptr);
 
 struct GnmDrawBatch {
   // Tightly packed Gnm2DVertex array; only valid for the duration of draw()
@@ -276,7 +298,9 @@ class Ps4GnmDevice {
   // called between frames. Existing textures stay valid.
   virtual bool resize(std::uint32_t width, std::uint32_t height, std::string* error) = 0;
 
-  // Creates/updates a linear RGBA8 2D texture in GPU-visible memory. On success
+  // Creates/updates a 2D texture in GPU-visible memory. Every upload format
+  // (rgba8, bgra8, r8, bc1, bc3, bc4, bc5, bc7) is planned by
+  // ps4_gnm_texture and uploaded micro-tiled (GNM_TM_THIN_1D_THIN). On success
   // createTexture writes a non-zero device handle (>= 1).
   virtual bool createTexture(const GnmTextureUpload& upload, std::uint64_t* out_handle,
                              std::string* error) = 0;

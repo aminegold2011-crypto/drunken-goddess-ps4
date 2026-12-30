@@ -39,6 +39,37 @@ endif()
 
 add_test(NAME ps4_gnm_backend_host COMMAND dg_ps4_gnm_tests)
 
+# Task p24: PS4 GNM texture planner/tiling/swizzle/descriptor host tests.
+if(NOT TARGET dg_ps4_gnm_texture_tests)
+  add_executable(dg_ps4_gnm_texture_tests test_ps4_gnm_texture.cpp)
+  target_link_libraries(dg_ps4_gnm_texture_tests PRIVATE dg_render)
+  target_compile_definitions(dg_ps4_gnm_texture_tests PRIVATE
+    DG_TEXTURE_GOLDEN_FILE="${CMAKE_CURRENT_SOURCE_DIR}/fixtures/ps4_gnm_texture_golden.tsv"
+  )
+  if(MSVC)
+    target_compile_options(dg_ps4_gnm_texture_tests PRIVATE /W4 /permissive-)
+  else()
+    target_compile_options(dg_ps4_gnm_texture_tests PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+  add_test(NAME ps4_gnm_texture_host COMMAND dg_ps4_gnm_texture_tests)
+
+  # The corpus validator compiles the planner with a host g++/clang++ on the
+  # fly, so register it on non-MSVC builds when Python 3 is available.
+  if(NOT MSVC)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+      add_test(
+        NAME ps4_texture_corpus_host
+        COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/ps4/validate_texture_corpus.py
+                --fragment ${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/textures/texture_fragment.json
+                --check ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/ps4_texture_corpus_summary.json
+                --work-dir ${CMAKE_CURRENT_BINARY_DIR}/ps4_texture_corpus_work
+      )
+    endif()
+  endif()
+endif()
+
 # Task s10: unified PS4 video presenter driven through the host software
 # renderer. Exercises configure/upload (RGBA8/YUV420p/NV12), aspect-fit draw,
 # overlay callback, pacing/audio/wall clock priority, lifecycle and report.
