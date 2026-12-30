@@ -37,6 +37,7 @@ WORKFLOW_REL = Path(".github/workflows/build-ps4.yml")
 INSTALLER_REL = Path("scripts/ps4/ci/install-openorbis-ci.sh")
 BUILDER_REL = Path("scripts/ps4/ci/build-ps4-samples.sh")
 RUNTIME_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-runtime.sh")
+AUDIO_SMOKE_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-audio-smoke.sh")
 CROSS_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-cross-compile.sh")
 CROSS_AUDIT_REL = Path("scripts/ps4/ci/ps4_cross_compile_audit.py")
 GNM_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-gnm.sh")
@@ -46,11 +47,15 @@ ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
 FULL_PACKAGE_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-full-package.sh")
 PACKAGE_FULL_SCRIPT_REL = Path("scripts/ps4/package_full.py")
 FIXTURE_BUNDLE_SCRIPT_REL = Path("scripts/ps4/ci/make_fixture_bundle.py")
-EXPECTED_JOBS = ("ps4-samples", "ps4-runtime", "ps4-cross-compile", "ps4-gnm", "ps4-full-package")
+EXPECTED_JOBS = (
+    "ps4-samples", "ps4-runtime", "ps4-audio-smoke", "ps4-cross-compile", "ps4-gnm",
+    "ps4-full-package",
+)
 EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/install-openorbis-ci.sh",
     "scripts/ps4/ci/build-ps4-samples.sh",
     "scripts/ps4/ci/build-ps4-runtime.sh",
+    "scripts/ps4/ci/build-ps4-audio-smoke.sh",
     "scripts/ps4/ci/build-ps4-cross-compile.sh",
     "scripts/ps4/ci/install-glslang-ci.sh",
     "scripts/ps4/ci/build-ps4-gnm.sh",
@@ -58,7 +63,8 @@ EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/build-ps4-full-package.sh",
 )
 EXPECTED_ARTIFACT_PREFIXES = (
-    "ps4-samples-", "ps4-runtime-", "ps4-cross-", "ps4-gnm-", "ps4-full-package-",
+    "ps4-samples-", "ps4-runtime-", "ps4-audio-smoke-", "ps4-cross-", "ps4-gnm-",
+    "ps4-full-package-",
 )
 GLSLANG_VERSION = "16.7.0"
 GLSLANG_SHA256 = "d0b5b4e5c49555481787cbe609dc1852e5b3c2c077d2ff2c1c1286f2d8697b9c"
@@ -159,6 +165,7 @@ def validate(root: Path) -> list[str]:
     for script_rel in (
         BUILDER_REL,
         RUNTIME_BUILDER_REL,
+        AUDIO_SMOKE_BUILDER_REL,
         CROSS_BUILDER_REL,
         CROSS_AUDIT_REL,
         GNM_BUILDER_REL,
@@ -336,6 +343,30 @@ def validate(root: Path) -> list[str]:
         for needle in ("scripts/ps4/build_pkg.py", "make_ps4_icon.py"):
             if needle not in runtime_text:
                 errors.append(f"{RUNTIME_BUILDER_REL} does not reference {needle}")
+
+    # Task p64: PS4 AudioOut smoke builder must drive the CMake target through
+    # the PS4 toolchain file, stage the cue manifest + TSV under /app0 assets,
+    # and package via build_pkg.py with the pinned OpenOrbis helpers.
+    audio_smoke_script = root / AUDIO_SMOKE_BUILDER_REL
+    if audio_smoke_script.is_file():
+        audio_smoke_text = audio_smoke_script.read_text(encoding="utf-8")
+        for needle in (
+            "cmake/toolchains/ps4.cmake",
+            "dg_ps4_audio_smoke",
+            "src/audio_smoke",
+            "scripts/ps4/build_pkg.py",
+            "make_ps4_icon.py",
+            "prepare_audio_smoke_assets.py",
+            "DG_AUDIO_SMOKE_REAL_DIR",
+            "--tsv-only",
+            "/app0/assets/audio",
+            "libSceAudioOut.so",
+            "sceAudioOutOutput",
+            "--paid 0x3800000000000011",
+            "DGOD00005",
+        ):
+            if needle not in audio_smoke_text:
+                errors.append(f"{AUDIO_SMOKE_BUILDER_REL} does not reference {needle}")
 
     # Task s09: the cross-compile job must drive the matrix script through the
     # PS4 toolchain file and audit every target's symbols/imports.

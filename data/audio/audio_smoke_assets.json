@@ -1,0 +1,72 @@
+{
+  "schema": "dgps4.audio_smoke_assets/v1",
+  "task": "p64",
+  "description": "Real converted WAV subset exercised by the PS4 AudioOut smoke (src/audio_smoke). The WAV files themselves are original game media and are never committed; tools/audio/prepare_audio_smoke_assets.py verifies each decoded WAV's sha256/bytes/header against this manifest and stages copies plus audio_smoke_assets.tsv (the table the smoke binary reads).",
+  "source_manifest": "analysis/audio/extracted_manifest.json",
+  "cue_manifest": "data/audio/audio_cue_manifest.json",
+  "decoded_dir_default": "C:/dgps4-cache/analysis/audio/decoded",
+  "tsv_name": "audio_smoke_assets.tsv",
+  "wav_subdir": "wav",
+  "assets": [
+    {
+      "asset_id": "bgm/bgm150_2",
+      "category": "bgm",
+      "role": "bgm_loop",
+      "cue_reference": "CS_Battle_Lose",
+      "wav_path": "BGM/bgm150_2.wav",
+      "frames": 2924308,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bytes": 11697276,
+      "sha256": "8723f376992ea1b0bebd88cf34c8b9b5109ea9e7be9dca925b3c780023a33877"
+    },
+    {
+      "asset_id": "se/ClickButton",
+      "category": "se",
+      "role": "se_loop",
+      "cue_reference": null,
+      "wav_path": "SE/ClickButton.wav",
+      "frames": 11520,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bytes": 46124,
+      "sha256": "76ecda2cb77a142699091a0e148ee1b6ac2796985208d9c7bd1d192863ab3575"
+    },
+    {
+      "asset_id": "se/TextNext",
+      "category": "se",
+      "role": "se_oneshot",
+      "cue_reference": null,
+      "wav_path": "SE/TextNext.wav",
+      "frames": 9000,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bytes": 36044,
+      "sha256": "0f77d286b0be1183eec4d2a71c4adeddef300cb088f37537d006da730705a14e"
+    },
+    {
+      "asset_id": "voice/BATTLE_B-CONFIRM_PHASE000_000",
+      "category": "voice",
+      "role": "voice_primary",
+      "cue_reference": "CS_Battle_Bottle_Confirm",
+      "wav_path": "Voice/BATTLE_B-CONFIRM_PHASE000_000.wav",
+      "frames": 27008,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bytes": 54060,
+      "sha256": "d6d6a07ad1268a8241272ae29adae76b19294d188ceea82f093e48f2ce2f44e7"
+    },
+    {
+      "asset_id": "voice/EVE_000_020",
+      "category": "voice",
+      "role": "voice_queued",
+      "cue_reference": "CS_EVENT_000_00",
+      "wav_path": "Voice/EVE_000_020.wav",
+      "frames": 80128,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bytes": 160300,
+      "sha256": "b1b13fbe670f234e821e67de9701ca16be0d2fd48794216ed1bf3f93978ee47c"
+    }
+  ]
+}

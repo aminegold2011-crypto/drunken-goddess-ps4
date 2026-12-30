@@ -88,6 +88,8 @@ add_subdirectory(src/assets)
 # d10 localization/text runtime (dependency-free C++17).
 add_subdirectory(src/text)
 add_subdirectory(src/audio)
+# p64 PS4 AudioOut smoke payload (48 kHz stereo mixing of staged real WAVs).
+add_subdirectory(src/audio_smoke)
 add_subdirectory(src/input)
 add_subdirectory(src/save)
 add_subdirectory(src/video)
@@ -227,6 +229,7 @@ set(_dg_required_targets
   dg_telemetry_demo
   dg_vertical_slice
   dg_ps4_probe
+  dg_ps4_audio_smoke
 )
 if(NOT DG_TARGET_PS4)
   list(APPEND _dg_required_targets
