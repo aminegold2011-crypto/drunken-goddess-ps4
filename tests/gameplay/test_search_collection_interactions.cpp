@@ -306,7 +306,8 @@ DG_TEST(fam_room_doors_memo_documents_and_misc) {
     DG_CHECK(door.entered_room);
     DG_CHECK(!door.ran_event);
     DG_CHECK(state.player_in_fam_room);
-    DG_CHECK(state.fam_in_room);  // fam_in_room gate is unchanged
+    // U06: case 1 calls propertyless SetFamInRoom -> false (clears fam_in_room).
+    DG_CHECK(!state.fam_in_room);
     DG_CHECK_EQ(count_event(door.events, EventType::FamRoomDoorChoice), 1);
     const SearchEvent* choice = first_event(door.events, EventType::FamRoomDoorChoice);
     if (choice != nullptr) {
@@ -314,6 +315,9 @@ DG_TEST(fam_room_doors_memo_documents_and_misc) {
         DG_CHECK_EQ(choice->b, 1);
     }
 
+    // Subsequent choice cases belong to the same prompt; restore the gate flag
+    // that case 1 consumed (SetFamInRoom false) to exercise cases 2 and 3.
+    state.fam_in_room = true;
     state.player_in_fam_room = false;
     door = choose_fam_room_door(catalog, state, 2);
     DG_CHECK(door.ok);
@@ -325,6 +329,8 @@ DG_TEST(fam_room_doors_memo_documents_and_misc) {
     DG_CHECK(door.ok);
     DG_CHECK(door.ran_event);
     DG_CHECK_EQ(door.event_script, "CS_EVENT_090_00");
+    // CS_EVENT_090_00 explicitly calls SetPlayerInFamRoom(bInRoom=True).
+    DG_CHECK(state.player_in_fam_room);
     DG_CHECK_EQ(count_event(door.events, EventType::EventScriptTriggered), 1);
     DG_CHECK(events_have_known_rules(door.events));
 
@@ -352,10 +358,13 @@ DG_TEST(fam_room_doors_memo_documents_and_misc) {
 
     state.player_in_fam_room = true;
     state.fam_room_morning_talk = true;
+    DG_CHECK(state.fam_in_room);
     exit = choose_fam_room_exit(catalog, state, 1);
     DG_CHECK(exit.ok);
     DG_CHECK(exit.ran_morning_event);
     DG_CHECK_EQ(exit.event_script, "CS_EVENT_090_01");
+    // CS_EVENT_090_01 calls propertyless SetFamInRoom -> false (U06).
+    DG_CHECK(!state.fam_in_room);
     DG_CHECK_EQ(count_event(exit.events, EventType::EventScriptTriggered), 1);
     DG_CHECK(events_have_known_rules(exit.events));
 
@@ -616,6 +625,7 @@ DG_TEST(generic_interaction_dispatch) {
     DG_CHECK(out.ok);
     DG_CHECK(out.flow == InteractionFlow::FamRoomExit);
     DG_CHECK(!state.player_in_fam_room);
+    DG_CHECK(!state.fam_in_room); // morning EVENT_090_01 SetFamInRoom(false)
     DG_CHECK_EQ(count_event(out.events, EventType::FamRoomExitResolved), 1);
     DG_CHECK_EQ(count_event(out.events, EventType::EventScriptTriggered), 1);
     DG_CHECK(events_have_known_rules(out.events));
