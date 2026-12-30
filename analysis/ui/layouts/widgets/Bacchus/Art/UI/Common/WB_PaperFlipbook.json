@@ -1,0 +1,110 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_PaperFlipbook",
+  "file": "Bacchus/Art/UI/Common/WB_PaperFlipbook.uasset",
+  "asset_name": "WB_PaperFlipbook",
+  "counts": {
+    "exports": 10,
+    "widgets": 1,
+    "widgets_reachable": 1,
+    "slot_exports": 0,
+    "widget_slots": 0,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_PaperFlipbook_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_PaperFlipbook_C",
+    "class_export_index": 8,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_PaperFlipbook_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 9,
+    "root_widget_export": "Image_Flipbook",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Counter": "D00E00EE4C65E451CAD8FC8F70751A75",
+      "FlipbookAnimation": "0BBF560B4DCA6E9927A05F946D22388D",
+      "Image_Flipbook": "662F83A94220B8806E163A833E364900",
+      "Size": "CEA69E854CDB49F7A51D5BBE9208F36D"
+    },
+    "default_class_object_export": "Default__WB_PaperFlipbook_C",
+    "default_class_object_export_index": 7,
+    "defaults": {
+      "UberGraphFrame": {},
+      "Size": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_PaperFlipbook",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/Common/WB_PaperFlipbook.WB_PaperFlipbook_C:ExecuteUbergraph_WB_PaperFlipbook",
+      "kind": "export",
+      "export_index": 0
+    }
+  },
+  "root_widget": "Image_Flipbook",
+  "widgets": [
+    {
+      "path": "Image_Flipbook",
+      "name": "Image_Flipbook",
+      "export_index": 6,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 2000.0,
+            "y": 2000.0
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
