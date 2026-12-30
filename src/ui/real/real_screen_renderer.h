@@ -15,6 +15,7 @@
 #pragma once
 
 #include <cstdint>
+#include <map>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -52,6 +53,10 @@ struct RealRenderStats {
     // textures; they are counted here instead of being mistaken for missing
     // textures or drawn as placeholders.
     uint32_t video_brushes = 0;
+    // Movie-brush quads actually drawn from a registered decoded video frame
+    // (RealScreenRenderer::register_video_frame). Zero when no frame is
+    // registered, keeping the old counted-but-skipped behaviour intact.
+    uint32_t video_quads = 0;
     // Non-texture brush resources preserved by the layout extractor:
     // Material/MaterialInstanceConstant effect brushes are counted (not drawn;
     // their shader graphs are not part of the converted bundle).
@@ -79,10 +84,20 @@ struct RealRenderStats {
     uint32_t fit_text_shrinks = 0;      // BCS_FitTextBlock nodes shrunk to fit
     std::vector<std::string> unresolved_resources;  // unique, sorted
     std::vector<std::string> video_brush_resources;    // unique, sorted
+    std::vector<std::string> video_frames_used;        // unique, sorted asset keys
     std::vector<std::string> material_brush_resources; // unique, sorted
     std::vector<std::string> sprite_brush_resources;   // unique, sorted
     std::vector<std::string> texture_paths_used;       // unique, sorted
     std::vector<std::string> font_stacks_used;      // unique, sorted
+};
+
+// A registered decoded video frame uploaded for a movie brush. Frames are
+// owned by RealScreenRenderer and destroyed with it (or by clear_video_frames).
+struct RealVideoFrame {
+    std::string asset_key;   // normalized brush asset key (lower-case leaf)
+    uint32_t width = 0;
+    uint32_t height = 0;
+    TextureId texture = kInvalidTexture;
 };
 
 class RealScreenRenderer {
@@ -102,6 +117,28 @@ public:
 
     const RealRenderStats& stats() const { return stats_; }
 
+    // Registers a decoded RGBA8 video frame (top-down, tightly packed) for a
+    // movie brush resource (the /Game/Bacchus/Movie/... material brushes, e.g.
+    // WB_Title Root/Movie -> M_EventScript and WB_Boot Root/AA_logo ->
+    // MP_Logo_Video_Mat). `resource_key` may be the UE package path
+    // ("/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript") or the asset
+    // leaf name ("M_EventScript"); matching ignores case, path and object
+    // suffix. The frame is uploaded to the sink once and drawn by matching
+    // movie brushes on subsequent render() calls, filling the brush slot with
+    // the real video surface (the brush tint/opacity still applies). Passing
+    // an existing key replaces its frame; clear_video_frames() destroys all
+    // frame textures. Returns false (with `error` filled) for an empty key,
+    // zero dimensions, a null buffer or a sink that rejects RGBA textures.
+    bool register_video_frame(const std::string& resource_key, uint32_t width,
+                              uint32_t height, const uint8_t* rgba,
+                              std::string* error = nullptr);
+    bool has_video_frame(const std::string& resource_key) const;
+    void clear_video_frames();
+    uint32_t video_frame_count() const
+    {
+        return static_cast<uint32_t>(video_frames_.size());
+    }
+
     // The white 1x1 RGBA texture used for tint-only fills. Destroyed in the
     // destructor if the sink still exists.
     TextureId white_texture() const { return white_; }
@@ -112,6 +149,7 @@ private:
     FontAtlasRuntime& fonts_;
     TextureId white_ = kInvalidTexture;
     RealRenderStats stats_{};
+    std::map<std::string, RealVideoFrame> video_frames_;
 };
 
 // Resolves a PaperSprite brush (for example

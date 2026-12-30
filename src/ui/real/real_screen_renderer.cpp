@@ -65,6 +65,35 @@ std::string strip_object_suffix(std::string_view leaf)
     return std::string(dot == std::string_view::npos ? leaf : leaf.substr(0, dot));
 }
 
+// Normalizes a movie brush resource reference (asset leaf name or full UE
+// package path "/Game/.../M_EventScript.M_EventScript") to a lower-case leaf
+// asset key ("m_eventscript") used to match registered video frames.
+std::string movie_asset_key(const std::string& resource_key)
+{
+    std::string s = resource_key;
+    const std::size_t slash = s.find_last_of("/\\");
+    const std::size_t dot = s.find_last_of('.');
+    if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) {
+        s = s.substr(0, dot);
+    }
+    const std::size_t leaf = s.find_last_of("/\\");
+    if (leaf != std::string::npos) {
+        s = s.substr(leaf + 1);
+    }
+    return ascii_lower_copy(s);
+}
+
+const RealVideoFrame* find_video_frame_in(
+    const std::map<std::string, RealVideoFrame>& frames, const std::string& resource_key)
+{
+    const std::string key = movie_asset_key(resource_key);
+    if (key.empty()) {
+        return nullptr;
+    }
+    const auto it = frames.find(key);
+    return it == frames.end() ? nullptr : &it->second;
+}
+
 void add_unique(std::vector<std::string>& list, const std::string& value)
 {
     if (std::find(list.begin(), list.end(), value) == list.end()) {
@@ -144,9 +173,10 @@ class RenderPass {
 public:
     RenderPass(ScreenRuntime& runtime, RenderSink& sink, DgTextureLibrary& textures,
                FontAtlasRuntime& fonts, TextureId white, const RealRenderOptions& options,
+               const std::map<std::string, RealVideoFrame>& video_frames,
                RealRenderStats* stats)
         : runtime_(runtime), sink_(sink), textures_(textures), fonts_(fonts), white_(white),
-          options_(options), stats_(stats)
+          options_(options), video_frames_(&video_frames), stats_(stats)
     {
         vt_ = runtime_.view();
         layout_ = &runtime_.layout();
@@ -160,6 +190,7 @@ public:
         draw_subtree(0, nullptr, false, Affine2D{});
         std::sort(stats_->unresolved_resources.begin(), stats_->unresolved_resources.end());
         std::sort(stats_->video_brush_resources.begin(), stats_->video_brush_resources.end());
+        std::sort(stats_->video_frames_used.begin(), stats_->video_frames_used.end());
         std::sort(stats_->material_brush_resources.begin(), stats_->material_brush_resources.end());
         std::sort(stats_->sprite_brush_resources.begin(), stats_->sprite_brush_resources.end());
         std::sort(stats_->texture_paths_used.begin(), stats_->texture_paths_used.end());
@@ -375,6 +406,20 @@ private:
             if (is_movie_brush(brush)) {
                 ++stats_->video_brushes;
                 add_unique(stats_->video_brush_resources, key);
+                // A movie brush (MediaPlayer material surface) draws the real
+                // decoded frame registered for its asset; without one it stays
+                // counted-but-skipped exactly as before.
+                const RealVideoFrame* frame = find_video_frame_in(
+                    *video_frames_, brush.resource_path.empty() ? brush.resource_name
+                                                                : brush.resource_path);
+                if (frame != nullptr && frame->texture != kInvalidTexture &&
+                    emit_quad(xf, design_rect.x, design_rect.y, design_rect.w, design_rect.h,
+                              0.0f, 0.0f, 1.0f, 1.0f, frame->texture, rgba, clip_screen,
+                              false)) {
+                    ++stats_->video_quads;
+                    add_unique(stats_->video_frames_used, frame->asset_key);
+                    return true;
+                }
                 return false;
             }
             if (is_material_brush(brush)) {
@@ -824,6 +869,7 @@ private:
     FontAtlasRuntime& fonts_;
     TextureId white_ = kInvalidTexture;
     const RealRenderOptions& options_;
+    const std::map<std::string, RealVideoFrame>* video_frames_ = nullptr;
     ViewTransform vt_;
     const LayoutResult* layout_ = nullptr;
     RealRenderStats* stats_ = nullptr;
@@ -841,10 +887,82 @@ RealScreenRenderer::RealScreenRenderer(RenderSink& sink, DgTextureLibrary& textu
 
 RealScreenRenderer::~RealScreenRenderer()
 {
+    clear_video_frames();
     if (white_ != kInvalidTexture) {
         sink_.destroy_texture(white_);
         white_ = kInvalidTexture;
     }
+}
+
+bool RealScreenRenderer::register_video_frame(const std::string& resource_key, uint32_t width,
+                                              uint32_t height, const uint8_t* rgba,
+                                              std::string* error)
+{
+    if (error != nullptr) {
+        error->clear();
+    }
+    const std::string key = movie_asset_key(resource_key);
+    if (key.empty()) {
+        if (error != nullptr) {
+            *error = "video frame resource key is empty";
+        }
+        return false;
+    }
+    if (width == 0 || height == 0) {
+        if (error != nullptr) {
+            *error = "video frame dimensions must be positive";
+        }
+        return false;
+    }
+    if (rgba == nullptr) {
+        if (error != nullptr) {
+            *error = "video frame RGBA buffer is null";
+        }
+        return false;
+    }
+    const TextureId texture = sink_.create_rgba_texture(width, height, rgba);
+    if (texture == kInvalidTexture) {
+        if (error != nullptr) {
+            *error = "render sink failed to create RGBA video frame texture";
+        }
+        return false;
+    }
+    const auto it = video_frames_.find(key);
+    if (it != video_frames_.end()) {
+        if (it->second.texture != kInvalidTexture) {
+            sink_.destroy_texture(it->second.texture);
+        }
+        RealVideoFrame frame;
+        frame.asset_key = key;
+        frame.width = width;
+        frame.height = height;
+        frame.texture = texture;
+        it->second = frame;
+    } else {
+        RealVideoFrame frame;
+        frame.asset_key = key;
+        frame.width = width;
+        frame.height = height;
+        frame.texture = texture;
+        video_frames_.emplace(key, frame);
+    }
+    return true;
+}
+
+bool RealScreenRenderer::has_video_frame(const std::string& resource_key) const
+{
+    return find_video_frame_in(video_frames_, resource_key) != nullptr;
+}
+
+void RealScreenRenderer::clear_video_frames()
+{
+    for (auto& kv : video_frames_) {
+        if (kv.second.texture != kInvalidTexture) {
+            sink_.destroy_texture(kv.second.texture);
+            kv.second.texture = kInvalidTexture;
+        }
+    }
+    video_frames_.clear();
 }
 
 bool RealScreenRenderer::render(ScreenRuntime& runtime, const RealRenderOptions& options,
@@ -863,7 +981,8 @@ bool RealScreenRenderer::render(ScreenRuntime& runtime, const RealRenderOptions&
         }
         return false;
     }
-    RenderPass pass(runtime, sink_, textures_, fonts_, white_, options, &stats_);
+    RenderPass pass(runtime, sink_, textures_, fonts_, white_, options, video_frames_,
+                    &stats_);
     pass.run();
     return true;
 }

@@ -22,6 +22,7 @@ set(DG_UI_TEST_SOURCES
     test_ui_flow_runtime.cpp
     test_ui_runtime_content.cpp
     test_ui_p18_agent43_preconstruct.cpp
+    test_ui_p18_agent58_video_brush.cpp
 )
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)
@@ -63,6 +64,16 @@ if(DG_UI_REAL_ASSETS_AVAILABLE)
     target_compile_definitions(dg_ui_real_flow_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
     if(MSVC)
         target_compile_options(dg_ui_real_flow_demo PRIVATE /utf-8)
+    endif()
+
+    # Helper p18/agent-58: flow demo with decoded movie-frame registration.
+    add_executable(dg_ui_p18_agent58_video_demo
+        ${CMAKE_CURRENT_SOURCE_DIR}/../demo/p18_agent58_video_demo.cpp)
+    target_link_libraries(dg_ui_p18_agent58_video_demo PRIVATE dg_ui)
+    target_compile_definitions(dg_ui_p18_agent58_video_demo
+        PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
+    if(MSVC)
+        target_compile_options(dg_ui_p18_agent58_video_demo PRIVATE /utf-8)
     endif()
 endif()
 

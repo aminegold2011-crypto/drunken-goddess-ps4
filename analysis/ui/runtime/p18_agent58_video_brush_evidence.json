@@ -1,0 +1,1862 @@
+{
+  "schema": "dg.ui.p18-agent58-video-brush-evidence/1",
+  "task": "p18",
+  "helper": "agent-58",
+  "slice": "real movie/video brush frame drawing: WB_Title Root/Movie -> M_EventScript (T_PRERENDER_TITLE) and WB_Boot Root/AA_logo -> MP_Logo_Video_Mat (T_PRERENDER_OP_EN)",
+  "generated_by": "tools/ui/p18_agent58_video_brush.py",
+  "status": {
+    "host": "VERIFIED",
+    "ps4_console": "PENDING",
+    "ps4_console_note": "No PS4 hardware / Orbis MediaPlayer H.264+AAC decode run; this evidence is host-side (Windows, ffmpeg-decoded RGBA8 frames uploaded through RealScreenRenderer::register_video_frame)."
+  },
+  "mapping_facts": {
+    "wb_title": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json",
+      "widget": "Root/Movie",
+      "widget_class": "Image",
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "anchors": {
+        "min": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "max": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "offsets": {
+        "left": 0.0,
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0
+      },
+      "z_order": 0,
+      "brush_image_type": "ESlateBrushImageType::FullColor",
+      "brush_image_size": {
+        "x": 1920.0,
+        "y": 1080.0
+      },
+      "movie_material": {
+        "name": "M_EventScript",
+        "class": "Material",
+        "path": "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript",
+        "referenced_by": [
+          "widget:Root/Movie.Brush.ResourceObject"
+        ]
+      },
+      "media_player": {
+        "name": "MP_EventScript",
+        "class": "MediaPlayer",
+        "path": "/Game/Bacchus/Movie/Event/MP_EventScript.MP_EventScript",
+        "referenced_by": [
+          "default:Default__WB_Title_C.MediaPlayer"
+        ]
+      },
+      "renderer_asset_key": "m_eventscript",
+      "bytecode_opens": [
+        {
+          "function": "ExecuteUbergraph_WB_Title",
+          "media_source": "T_PRERENDER_TITLE",
+          "open_source_latent": {
+            "index": 39,
+            "label": "L726",
+            "text": "MediaPlayer->MediaPlayer.OpenSourceLatent(self, MakeStruct(Class'LatentActionInfo', [-1, -1799874598, Name(\"ExecuteUbergraph_WB_Title\"), self]), FileMediaSource'T_PRERENDER_TITLE', K2Node_MakeStruct_MediaPlayerOptions, CallFunc_OpenSourceLatent_bSuccess)"
+          },
+          "play_on_open": {
+            "value": 1,
+            "index": 35,
+            "label": "L599",
+            "text": "K2Node_MakeStruct_MediaPlayerOptions.PlayOnOpen = 1"
+          },
+          "loop": {
+            "value": 1,
+            "index": 37,
+            "label": "L628",
+            "text": "K2Node_MakeStruct_MediaPlayerOptions.Loop = 1"
+          }
+        },
+        {
+          "function": "ExecuteUbergraph_WB_Title",
+          "media_source": "T_PRERENDER_DOOR_OPEN",
+          "open_source_latent": {
+            "index": 483,
+            "label": "L6624",
+            "text": "MediaPlayer->MediaPlayer.OpenSourceLatent(self, MakeStruct(Class'LatentActionInfo', [-1, -296306426, Name(\"ExecuteUbergraph_WB_Title\"), self]), FileMediaSource'T_PRERENDER_DOOR_OPEN', K2Node_MakeStruct_MediaPlayerOptions_1, CallFunc_OpenSourceLatent_bSuccess_1)"
+          },
+          "play_on_open": {
+            "value": 1,
+            "index": 479,
+            "label": "L6497",
+            "text": "K2Node_MakeStruct_MediaPlayerOptions_1.PlayOnOpen = 1"
+          },
+          "loop": {
+            "value": 2,
+            "index": 481,
+            "label": "L6526",
+            "text": "K2Node_MakeStruct_MediaPlayerOptions_1.Loop = 2"
+          }
+        }
+      ],
+      "blueprint_behavior": {
+        "call_tags_include": [
+          "OpenSourceLatent",
+          "Play Movie OpenDoor",
+          "SetVisibility"
+        ],
+        "functions": [
+          "ExecuteUbergraph_WB_Title",
+          "Play Movie OpenDoor"
+        ]
+      }
+    },
+    "wb_boot": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json",
+      "widget": "Root/AA_logo",
+      "widget_class": "Image",
+      "default_visibility": "ESlateVisibility::Collapsed",
+      "slot_order": 1,
+      "slot_z_order": 0,
+      "anchors": {
+        "min": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "max": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "offsets": {
+        "left": 0.0,
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0
+      },
+      "brush_image_type": "ESlateBrushImageType::FullColor",
+      "brush_image_size": {
+        "x": 1920.0,
+        "y": 1080.0
+      },
+      "movie_material": {
+        "name": "MP_Logo_Video_Mat",
+        "class": "Material",
+        "path": "/Game/Bacchus/Movie/Logo/MP_Logo_Video_Mat.MP_Logo_Video_Mat"
+      },
+      "renderer_asset_key": "mp_logo_video_mat",
+      "asset_refs": {
+        "MP_Logo": {
+          "class": "MediaPlayer",
+          "path": "/Game/Bacchus/Movie/Logo/MP_Logo.MP_Logo",
+          "referenced_by": [
+            "default:Default__WB_Boot_C.MediaPlayer"
+          ]
+        },
+        "MP_Logo_Video_Mat": {
+          "class": "Material",
+          "path": "/Game/Bacchus/Movie/Logo/MP_Logo_Video_Mat.MP_Logo_Video_Mat",
+          "referenced_by": [
+            "widget:Root/AA_logo.Brush.ResourceObject"
+          ]
+        },
+        "T_PRERENDER_OP_EN": {
+          "class": "FileMediaSource",
+          "path": "/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.T_PRERENDER_OP_EN",
+          "referenced_by": [
+            "default:Default__WB_Boot_C.LogoMovieEN"
+          ]
+        },
+        "T_PRERENDER_OP_JP": {
+          "class": "FileMediaSource",
+          "path": "/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.T_PRERENDER_OP_JP",
+          "referenced_by": [
+            "default:Default__WB_Boot_C.LogoMovieJP"
+          ]
+        },
+        "T_PRERENDER_OP_SC": {
+          "class": "FileMediaSource",
+          "path": "/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.T_PRERENDER_OP_SC",
+          "referenced_by": [
+            "default:Default__WB_Boot_C.LogoMovieSC"
+          ]
+        },
+        "MP_Boot_Fam": {
+          "class": "MediaPlayer",
+          "path": "/Game/Bacchus/Art/UI/Boot/MP_Boot_Fam.MP_Boot_Fam",
+          "referenced_by": [
+            "default:Default__WB_Boot_C.FamMediaPlayer"
+          ]
+        },
+        "MI_Boot_Fam_ChromaKey": {
+          "class": "MaterialInstanceConstant",
+          "path": "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey",
+          "referenced_by": [
+            "widget:Root/Fam.Brush.ResourceObject"
+          ]
+        }
+      },
+      "bytecode": {
+        "function": "ExecuteUbergraph_WB_Boot",
+        "aa_logo_set_visibility_3": {
+          "index": 5,
+          "label": "L53",
+          "text": "AA_logo.SetVisibility(3)"
+        },
+        "begin_logo_movie": {
+          "index": 7,
+          "label": "L72",
+          "text": "BCS_BootNoticeWidget.BeginLogoMovie(MediaPlayer)"
+        },
+        "get_localized_logo_movie": {
+          "index": 29,
+          "label": "L186",
+          "text": "CallFunc_GetLocalizedLogoMovie_ReturnValue = BCS_BootNoticeWidget.GetLocalizedLogoMovie()"
+        },
+        "open_source_latent": {
+          "index": 45,
+          "label": "L575",
+          "text": "MediaPlayer->MediaPlayer.OpenSourceLatent(self, MakeStruct(Class'LatentActionInfo', [skip(15), -1191990743, Name(\"ExecuteUbergraph_WB_Boot\"), self]), CallFunc_GetLocalizedLogoMovie_ReturnValue, K2Node_MakeStruct_MediaPlayerOptions, CallFunc_OpenSourceLatent_bSuccess)"
+        },
+        "play_on_open": {
+          "value": 0,
+          "index": 41,
+          "label": "L448",
+          "text": "K2Node_MakeStruct_MediaPlayerOptions.PlayOnOpen = 0"
+        },
+        "loop": {
+          "value": 0,
+          "index": 43,
+          "label": "L477",
+          "text": "K2Node_MakeStruct_MediaPlayerOptions.Loop = 0"
+        }
+      },
+      "blueprint_behavior": {
+        "call_tags_include": [
+          "BeginLogoMovie",
+          "GetLocalizedLogoMovie",
+          "OpenSourceLatent",
+          "Play LogoMovie",
+          "SetVisibility"
+        ],
+        "functions": [
+          "ExecuteUbergraph_WB_Boot",
+          "Play LogoMovie",
+          "OnLogoMovieFinished"
+        ]
+      },
+      "localized_logo_note": "Confirmed: three FileMediaSource defaults LogoMovieEN/JP/SC point at T_PRERENDER_OP_EN/JP/SC; GetLocalizedLogoMovie (0x144e488c0) is resolved in the shipping exe with zh-Hans/zh-CN/zh-SG strings. The exact branch mapping for every locale is not claimed here; the host 'en' run pairs the LogoMovieEN default with T_PRERENDER_OP_EN."
+    },
+    "resolved_exe_functions": {
+      "BeginLogoMovie": {
+        "analyzed_va": "0x144e48530",
+        "impl_va": "0x144e48530",
+        "analyzed_via": "resolved_impl",
+        "instruction_count": 225,
+        "analyzed_size": 893,
+        "strings": [
+          "HandleLogoMovieEndReached"
+        ],
+        "string_encodings": {
+          "HandleLogoMovieEndReached": "ascii"
+        },
+        "named_calls": [
+          "BCS_SkipButton::SetSkipAvailable"
+        ],
+        "direct_call_targets": 11
+      },
+      "GetLocalizedLogoMovie": {
+        "analyzed_va": "0x144e488c0",
+        "impl_va": "0x144e488c0",
+        "analyzed_via": "resolved_impl",
+        "instruction_count": 85,
+        "analyzed_size": 347,
+        "strings": [
+          "zh-Hans",
+          "zh-CN",
+          "zh-SG"
+        ],
+        "string_encodings": {
+          "zh-CN": "utf16",
+          "zh-Hans": "utf16",
+          "zh-SG": "utf16"
+        },
+        "named_calls": [
+          "UINavBlueprintFunctionLibrary::GetPostProcessSettings (+2 shared)"
+        ],
+        "direct_call_targets": 7
+      },
+      "HandleLogoMovieEndReached": {
+        "analyzed_va": "0x144e48af0",
+        "impl_va": "0x144e48af0",
+        "analyzed_via": "resolved_impl",
+        "instruction_count": 3,
+        "analyzed_size": 14,
+        "strings": [],
+        "string_encodings": {},
+        "named_calls": [],
+        "direct_call_targets": 0
+      }
+    },
+    "video_inventory": {
+      "source": "analysis/video/video_inventory.json",
+      "summary": {
+        "movie_count": 85,
+        "total_bytes": 484012981,
+        "total_video_frames": 8811
+      },
+      "movies": {
+        "T_PRERENDER_TITLE": {
+          "category": "Event",
+          "relative_path": "Event/T_PRERENDER_TITLE.mp4",
+          "sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+          "data_size": 3344485,
+          "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TITLE.mp4",
+          "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TITLE",
+          "video": {
+            "codec_name": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "bit_depth": 8,
+            "r_frame_rate": "30/1",
+            "nb_frames": 113,
+            "duration_seconds": 3.766667,
+            "bit_rate_bps": 6757015
+          },
+          "audio": {
+            "present": true,
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate_hz": 48000,
+            "channels": 2,
+            "duration_seconds": 3.766667
+          },
+          "companion_asset": {
+            "file": "Bacchus/Movie/Event/T_PRERENDER_TITLE.uasset",
+            "package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TITLE",
+            "media_path_string": "./Bacchus/Movie/Event/T_PRERENDER_TITLE.mp4",
+            "name_matches_file_stem": true
+          },
+          "referenced_by": [
+            "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Title.uasset",
+            "Bacchus/Art/UI/Title/WB_Title.uasset"
+          ],
+          "association_system": "event_comic_movie",
+          "ps4_playback_action": "remux_or_reencode"
+        },
+        "T_PRERENDER_OP_EN": {
+          "category": "Logo",
+          "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+          "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+          "data_size": 83715183,
+          "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "movie_package_path": "/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_EN",
+          "video": {
+            "codec_name": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "bit_depth": 8,
+            "r_frame_rate": "24/1",
+            "nb_frames": 973,
+            "duration_seconds": 40.541667,
+            "bit_rate_bps": 16196683
+          },
+          "audio": {
+            "present": true,
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate_hz": 48000,
+            "channels": 2,
+            "duration_seconds": 40.541667
+          },
+          "companion_asset": {
+            "file": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset",
+            "package_path": "/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_EN",
+            "media_path_string": "./Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+            "name_matches_file_stem": true
+          },
+          "referenced_by": [
+            "Bacchus/Art/UI/Boot/WB_Boot.uasset"
+          ],
+          "association_system": "logo_opening_movie",
+          "ps4_playback_action": "remux_or_reencode"
+        },
+        "T_PRERENDER_DOOR_OPEN": {
+          "category": "Event",
+          "relative_path": "Event/T_PRERENDER_DOOR_OPEN.mp4",
+          "sha256": "a5c596a9afea5a39257bd16f2add8b0bfb05121419f7ce87eedd17e761d73bcc",
+          "data_size": 3223201,
+          "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN.mp4",
+          "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN",
+          "video": {
+            "codec_name": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "bit_depth": 8,
+            "r_frame_rate": "30/1",
+            "nb_frames": 90,
+            "duration_seconds": 3.0,
+            "bit_rate_bps": 8242490
+          },
+          "audio": {
+            "present": true,
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate_hz": 48000,
+            "channels": 2,
+            "duration_seconds": 3.0
+          },
+          "companion_asset": {
+            "file": "Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN.uasset",
+            "package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN",
+            "media_path_string": "./Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN.mp4",
+            "name_matches_file_stem": true
+          },
+          "referenced_by": [
+            "Bacchus/Art/UI/Title/WB_Title.uasset"
+          ],
+          "association_system": "event_script_movie",
+          "ps4_playback_action": "remux_or_reencode"
+        }
+      }
+    }
+  },
+  "toolchain": {
+    "python": "3.12.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "ffmpeg": {
+      "version_line": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+      "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07"
+    }
+  },
+  "frames": {
+    "title_f030": {
+      "asset_key": "M_EventScript",
+      "movie": "T_PRERENDER_TITLE",
+      "movie_relative_path": "Event/T_PRERENDER_TITLE.mp4",
+      "inventory_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+      "extracted_movie_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+      "frame": 30,
+      "width": 1920,
+      "height": 1080,
+      "rgba_bytes": 8294400,
+      "rgba_sha256": "25b801d15c98d94f2d0db09f4b839b26ef22e78a05654e6aca203524b507f9ca",
+      "file": "frames/T_PRERENDER_TITLE_f030_1920x1080.rgba"
+    },
+    "title_f044": {
+      "asset_key": "M_EventScript",
+      "movie": "T_PRERENDER_TITLE",
+      "movie_relative_path": "Event/T_PRERENDER_TITLE.mp4",
+      "inventory_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+      "extracted_movie_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+      "frame": 44,
+      "width": 1920,
+      "height": 1080,
+      "rgba_bytes": 8294400,
+      "rgba_sha256": "20de45978f3c9b341e53cf1e45ebe1b82b1f621744f4a2693329c187b0fc2d48",
+      "file": "frames/T_PRERENDER_TITLE_f044_1920x1080.rgba"
+    },
+    "op_en_f864": {
+      "asset_key": "MP_Logo_Video_Mat",
+      "movie": "T_PRERENDER_OP_EN",
+      "movie_relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+      "inventory_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "extracted_movie_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "frame": 864,
+      "width": 1920,
+      "height": 1080,
+      "rgba_bytes": 8294400,
+      "rgba_sha256": "a788f36b44757c9d2787b0473843acf32ef952a2a8b0873c80ea909b682afbdb",
+      "file": "frames/T_PRERENDER_OP_EN_f864_1920x1080.rgba"
+    }
+  },
+  "renders": {
+    "title_default_base": {
+      "runner": "dg_ui_p18_agent58_video_demo",
+      "scenario": "title_default",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "quad",
+      "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+      "draw_calls": 131,
+      "live_textures": 8,
+      "fnv1a64": "0xCBEC7AA0624A2798",
+      "png": "renders/title_default_base.png",
+      "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+      "stack_screens": [
+        "title"
+      ],
+      "stats": {
+        "visited": 54,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 119,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 12,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "video_quads": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4425296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "video_frames_registered": [],
+      "node_visibility_overrides": [],
+      "video_frames_used": []
+    },
+    "title_default_owner_base": {
+      "runner": "dg_ui_real_flow_demo",
+      "scenario": "title_default",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "quad",
+      "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+      "draw_calls": 131,
+      "live_textures": 8,
+      "fnv1a64": "0xCBEC7AA0624A2798",
+      "png": "renders/title_default_owner_base.png",
+      "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+      "stack_screens": [
+        "title"
+      ],
+      "stats": {
+        "visited": 54,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 119,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 12,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4425296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "video_frames_registered": [],
+      "node_visibility_overrides": [],
+      "video_frames_used": null
+    },
+    "title_default_frame030": {
+      "runner": "dg_ui_p18_agent58_video_demo",
+      "scenario": "title_default",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "quad",
+      "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+      "draw_calls": 132,
+      "live_textures": 9,
+      "fnv1a64": "0xFEB695D05F24054C",
+      "png": "renders/title_default_frame030.png",
+      "png_sha256": "b2474a059167b3fbf7d51ba2aca7959a2c6f099cb52ea85539ffbea6c14b52bb",
+      "stack_screens": [
+        "title"
+      ],
+      "stats": {
+        "visited": 54,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 119,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 12,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "video_quads": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4425296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "video_frames_registered": [
+        {
+          "key": "M_EventScript",
+          "width": 1920,
+          "height": 1080,
+          "rgba_bytes": 8294400
+        }
+      ],
+      "node_visibility_overrides": [],
+      "video_frames_used": [
+        "m_eventscript"
+      ]
+    },
+    "title_default_frame044": {
+      "runner": "dg_ui_p18_agent58_video_demo",
+      "scenario": "title_default",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "quad",
+      "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+      "draw_calls": 132,
+      "live_textures": 9,
+      "fnv1a64": "0x77C9577EE7CE927D",
+      "png": "renders/title_default_frame044.png",
+      "png_sha256": "63612f43e880a43128227f3f05e294973446755cd61a6aba411dde5779492637",
+      "stack_screens": [
+        "title"
+      ],
+      "stats": {
+        "visited": 54,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 119,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 12,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "video_quads": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4425296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "video_frames_registered": [
+        {
+          "key": "M_EventScript",
+          "width": 1920,
+          "height": 1080,
+          "rgba_bytes": 8294400
+        }
+      ],
+      "node_visibility_overrides": [],
+      "video_frames_used": [
+        "m_eventscript"
+      ]
+    },
+    "title_default_frame030_d04": {
+      "runner": "dg_ui_p18_agent58_video_demo",
+      "scenario": "title_default",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "d04",
+      "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+      "draw_calls": 132,
+      "live_textures": 9,
+      "fnv1a64": "0xB87267B8F93412EF",
+      "png": "renders/title_default_frame030_d04.png",
+      "png_sha256": "00dc688d0fc372c679b9319f649b6de4fff80fa285af00c3b45b5b74be5f6bad",
+      "stack_screens": [
+        "title"
+      ],
+      "stats": {
+        "visited": 54,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 119,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 12,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "video_quads": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4425296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "video_frames_registered": [
+        {
+          "key": "M_EventScript",
+          "width": 1920,
+          "height": 1080,
+          "rgba_bytes": 8294400
+        }
+      ],
+      "node_visibility_overrides": [],
+      "video_frames_used": [
+        "m_eventscript"
+      ]
+    },
+    "boot_base": {
+      "runner": "dg_ui_p18_agent58_video_demo",
+      "scenario": "boot",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "quad",
+      "focus_path": "",
+      "draw_calls": 306,
+      "live_textures": 4,
+      "fnv1a64": "0x0A3C3402444A4290",
+      "png": "renders/boot_base.png",
+      "png_sha256": "53d88d1d19763d4e9eb57d1e772a1bdd0282b9145bf42a338502b2efa0f7ebf3",
+      "stack_screens": [
+        "boot"
+      ],
+      "stats": {
+        "visited": 11,
+        "texture_quads": 0,
+        "solid_quads": 2,
+        "glyph_quads": 304,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 3,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "video_quads": 0,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0
+      },
+      "texture_paths_used": [],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 0,
+        "lookup_misses": 0,
+        "uploads": 0,
+        "uploaded_bytes": 0,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "video_frames_registered": [],
+      "node_visibility_overrides": [],
+      "video_frames_used": []
+    },
+    "boot_owner_base": {
+      "runner": "dg_ui_real_flow_demo",
+      "scenario": "boot",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "quad",
+      "focus_path": "",
+      "draw_calls": 306,
+      "live_textures": 4,
+      "fnv1a64": "0x0A3C3402444A4290",
+      "png": "renders/boot_owner_base.png",
+      "png_sha256": "53d88d1d19763d4e9eb57d1e772a1bdd0282b9145bf42a338502b2efa0f7ebf3",
+      "stack_screens": [
+        "boot"
+      ],
+      "stats": {
+        "visited": 11,
+        "texture_quads": 0,
+        "solid_quads": 2,
+        "glyph_quads": 304,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 3,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0
+      },
+      "texture_paths_used": [],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 0,
+        "lookup_misses": 0,
+        "uploads": 0,
+        "uploaded_bytes": 0,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "video_frames_registered": [],
+      "node_visibility_overrides": [],
+      "video_frames_used": null
+    },
+    "boot_frame864_collapsed": {
+      "runner": "dg_ui_p18_agent58_video_demo",
+      "scenario": "boot",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "quad",
+      "focus_path": "",
+      "draw_calls": 306,
+      "live_textures": 5,
+      "fnv1a64": "0x0A3C3402444A4290",
+      "png": "renders/boot_frame864_collapsed.png",
+      "png_sha256": "53d88d1d19763d4e9eb57d1e772a1bdd0282b9145bf42a338502b2efa0f7ebf3",
+      "stack_screens": [
+        "boot"
+      ],
+      "stats": {
+        "visited": 11,
+        "texture_quads": 0,
+        "solid_quads": 2,
+        "glyph_quads": 304,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 3,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "video_quads": 0,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0
+      },
+      "texture_paths_used": [],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 0,
+        "lookup_misses": 0,
+        "uploads": 0,
+        "uploaded_bytes": 0,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "video_frames_registered": [
+        {
+          "key": "MP_Logo_Video_Mat",
+          "width": 1920,
+          "height": 1080,
+          "rgba_bytes": 8294400
+        }
+      ],
+      "node_visibility_overrides": [],
+      "video_frames_used": []
+    },
+    "boot_logo_frame864": {
+      "runner": "dg_ui_p18_agent58_video_demo",
+      "scenario": "boot",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "quad",
+      "focus_path": "",
+      "draw_calls": 7,
+      "live_textures": 4,
+      "fnv1a64": "0x5C380F202825C75C",
+      "png": "renders/boot_logo_frame864.png",
+      "png_sha256": "10f733f5185c9e29fdb6ef29f4e690482db9f778edd36225b5a0bc6aa5feb023",
+      "stack_screens": [
+        "boot"
+      ],
+      "stats": {
+        "visited": 7,
+        "texture_quads": 0,
+        "solid_quads": 2,
+        "glyph_quads": 4,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "video_quads": 1,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0
+      },
+      "texture_paths_used": [],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Logo/MP_Logo_Video_Mat.MP_Logo_Video_Mat"
+      ],
+      "material_brush_resources": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 0,
+        "lookup_misses": 0,
+        "uploads": 0,
+        "uploaded_bytes": 0,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 2,
+        "pages_loaded": 2,
+        "page_failures": 0,
+        "page_bytes": 2097152
+      },
+      "video_frames_registered": [
+        {
+          "key": "MP_Logo_Video_Mat",
+          "width": 1920,
+          "height": 1080,
+          "rgba_bytes": 8294400
+        }
+      ],
+      "node_visibility_overrides": [
+        {
+          "path": "Root/AA_logo",
+          "visibility": "hit_test_invisible"
+        },
+        {
+          "path": "Root/Attention",
+          "visibility": "collapsed"
+        }
+      ],
+      "video_frames_used": [
+        "mp_logo_video_mat"
+      ]
+    },
+    "boot_logo_frame864_d04": {
+      "runner": "dg_ui_p18_agent58_video_demo",
+      "scenario": "boot",
+      "language": "en",
+      "viewport": [
+        960,
+        540
+      ],
+      "backend": "d04",
+      "focus_path": "",
+      "draw_calls": 7,
+      "live_textures": 4,
+      "fnv1a64": "0xE764555DC9AB9C95",
+      "png": "renders/boot_logo_frame864_d04.png",
+      "png_sha256": "6aea69bdd5ce6b16fc82b1d24916937cbd33a99f7d9a8d7ed3878cb3722461e9",
+      "stack_screens": [
+        "boot"
+      ],
+      "stats": {
+        "visited": 7,
+        "texture_quads": 0,
+        "solid_quads": 2,
+        "glyph_quads": 4,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "video_quads": 1,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0
+      },
+      "texture_paths_used": [],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Logo/MP_Logo_Video_Mat.MP_Logo_Video_Mat"
+      ],
+      "material_brush_resources": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 0,
+        "lookup_misses": 0,
+        "uploads": 0,
+        "uploaded_bytes": 0,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 2,
+        "pages_loaded": 2,
+        "page_failures": 0,
+        "page_bytes": 2097152
+      },
+      "video_frames_registered": [
+        {
+          "key": "MP_Logo_Video_Mat",
+          "width": 1920,
+          "height": 1080,
+          "rgba_bytes": 8294400
+        }
+      ],
+      "node_visibility_overrides": [
+        {
+          "path": "Root/AA_logo",
+          "visibility": "hit_test_invisible"
+        },
+        {
+          "path": "Root/Attention",
+          "visibility": "collapsed"
+        }
+      ],
+      "video_frames_used": [
+        "mp_logo_video_mat"
+      ]
+    }
+  },
+  "regression": {
+    "checks": {
+      "owner_helper_title_default_png_identical": true,
+      "owner_helper_title_default_hash_equal": true,
+      "owner_helper_title_default_common_stats_equal": true,
+      "owner_helper_boot_base_png_identical": true,
+      "owner_helper_boot_base_hash_equal": true,
+      "owner_helper_boot_base_common_stats_equal": true,
+      "helper_title_baseline_video_brush_counted_not_drawn": true,
+      "helper_boot_baseline_material_brush_counted": true,
+      "boot_registered_frame_stays_undrawn_while_aa_logo_collapsed": true,
+      "title_frame030_draws_registered_frame": true,
+      "title_frame030_preserves_video_brush_resource_and_brush_count": true,
+      "boot_logo_frame864_draws_registered_frame": true,
+      "boot_logo_frame864_material_brush_still_counted": true,
+      "boot_logo_frame864_aa_logo_override_matches_exec_ubergraph_visibility": true
+    },
+    "all_pass": true,
+    "title_default_baseline_fnv1a64": "0xCBEC7AA0624A2798",
+    "boot_base_fnv1a64": "0x0A3C3402444A4290"
+  },
+  "quad_vs_d04": {
+    "title_frame030_quad_vs_d04": {
+      "reference": "renders/title_default_frame030.png",
+      "candidate": "renders/title_default_frame030_d04.png",
+      "verdict": "PASS",
+      "failure_reasons": [],
+      "profile": "default",
+      "imgdiff_exit_code": 0,
+      "reference_sha256": "b2474a059167b3fbf7d51ba2aca7959a2c6f099cb52ea85539ffbea6c14b52bb",
+      "candidate_sha256": "00dc688d0fc372c679b9319f649b6de4fff80fa285af00c3b45b5b74be5f6bad",
+      "reference_size": [
+        960,
+        540
+      ],
+      "candidate_size": [
+        960,
+        540
+      ],
+      "normalization": {
+        "analysis_width": 640,
+        "analysis_height": 360,
+        "analysis_tile_size": 4,
+        "aspect_mismatch": false
+      },
+      "metrics": {
+        "changed_pixel_fraction": 0.0,
+        "edge_cand_mean": 11.937475,
+        "edge_ratio": 1.000017,
+        "edge_ref_mean": 11.937259,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 0.033054,
+        "max_abs_diff": 1,
+        "psnr_db": 62.938549,
+        "ssim_luma": 0.999835,
+        "ssim_luma_min": 0.993465,
+        "ssim_luma_p01": 0.998311,
+        "ssim_luma_p05": 0.99908,
+        "tile_grid": {
+          "cols": 160,
+          "rows": 90,
+          "tile_size": 4,
+          "total_tiles": 14400
+        },
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      }
+    },
+    "boot_logo_frame864_quad_vs_d04": {
+      "reference": "renders/boot_logo_frame864.png",
+      "candidate": "renders/boot_logo_frame864_d04.png",
+      "verdict": "PASS",
+      "failure_reasons": [],
+      "profile": "default",
+      "imgdiff_exit_code": 0,
+      "reference_sha256": "10f733f5185c9e29fdb6ef29f4e690482db9f778edd36225b5a0bc6aa5feb023",
+      "candidate_sha256": "6aea69bdd5ce6b16fc82b1d24916937cbd33a99f7d9a8d7ed3878cb3722461e9",
+      "reference_size": [
+        960,
+        540
+      ],
+      "candidate_size": [
+        960,
+        540
+      ],
+      "normalization": {
+        "analysis_width": 640,
+        "analysis_height": 360,
+        "analysis_tile_size": 4,
+        "aspect_mismatch": false
+      },
+      "metrics": {
+        "changed_pixel_fraction": 0.0,
+        "edge_cand_mean": 8.895175,
+        "edge_ratio": 0.999872,
+        "edge_ref_mean": 8.896376,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 0.028744,
+        "max_abs_diff": 1,
+        "psnr_db": 63.545299,
+        "ssim_luma": 0.999894,
+        "ssim_luma_min": 0.996017,
+        "ssim_luma_p01": 0.99856,
+        "ssim_luma_p05": 0.999356,
+        "tile_grid": {
+          "cols": 160,
+          "rows": 90,
+          "tile_size": 4,
+          "total_tiles": 14400
+        },
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      }
+    }
+  },
+  "parity_p02": {
+    "reference_resolution": "960x540 PNG captures from p02 (original game)",
+    "profile": "default imgdiff normalisation profile; full-frame tolerances are NOT relaxed. Captures are expected to remain FAIL on strict UI tolerances; the deltas measure real movie content being restored.",
+    "references_present": {
+      "139_title_after_save_b.png": true,
+      "006_video_05.png": true,
+      "005_after_splash_wait2.png": true
+    },
+    "comparisons": {
+      "title_base_vs_139": {
+        "reference": "p02:139_title_after_save_b.png",
+        "candidate": "renders/title_default_base.png",
+        "candidate_description": "title_default without video frame (quad 960x540)",
+        "verdict": "FAIL",
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "profile": "default",
+        "imgdiff_exit_code": 1,
+        "reference_sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002",
+        "candidate_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+        "reference_size": [
+          960,
+          540
+        ],
+        "candidate_size": [
+          960,
+          540
+        ],
+        "normalization": {
+          "analysis_width": 640,
+          "analysis_height": 360,
+          "analysis_tile_size": 4,
+          "aspect_mismatch": false
+        },
+        "metrics": {
+          "changed_pixel_fraction": 0.33135,
+          "edge_cand_mean": 10.271231,
+          "edge_ratio": 0.825111,
+          "edge_ref_mean": 12.554279,
+          "failing_tile_fraction": 0.34625,
+          "failing_tiles": 4986,
+          "hard_fail_tiles": 4890,
+          "mae_rgb": 15.499617,
+          "max_abs_diff": 229,
+          "psnr_db": 17.223104,
+          "ssim_luma": 0.834989,
+          "ssim_luma_min": -0.735617,
+          "ssim_luma_p01": -0.149675,
+          "ssim_luma_p05": 0.127641,
+          "tile_grid": {
+            "cols": 160,
+            "rows": 90,
+            "tile_size": 4,
+            "total_tiles": 14400
+          },
+          "tile_reason_counts": {
+            "color_mismatch": 4719,
+            "content_missing": 1495,
+            "structure_mismatch": 96,
+            "unexpected_content": 98,
+            "wrong_structure": 1896
+          }
+        }
+      },
+      "title_frame030_vs_139": {
+        "reference": "p02:139_title_after_save_b.png",
+        "candidate": "renders/title_default_frame030.png",
+        "candidate_description": "title_default + M_EventScript=T_PRERENDER_TITLE frame 30 (quad 960x540)",
+        "verdict": "FAIL",
+        "failure_reasons": [
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "profile": "default",
+        "imgdiff_exit_code": 1,
+        "reference_sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002",
+        "candidate_sha256": "b2474a059167b3fbf7d51ba2aca7959a2c6f099cb52ea85539ffbea6c14b52bb",
+        "reference_size": [
+          960,
+          540
+        ],
+        "candidate_size": [
+          960,
+          540
+        ],
+        "normalization": {
+          "analysis_width": 640,
+          "analysis_height": 360,
+          "analysis_tile_size": 4,
+          "aspect_mismatch": false
+        },
+        "metrics": {
+          "changed_pixel_fraction": 0.036927,
+          "edge_cand_mean": 11.937259,
+          "edge_ratio": 0.952734,
+          "edge_ref_mean": 12.554279,
+          "failing_tile_fraction": 0.051944,
+          "failing_tiles": 748,
+          "hard_fail_tiles": 717,
+          "mae_rgb": 3.207998,
+          "max_abs_diff": 183,
+          "psnr_db": 28.262358,
+          "ssim_luma": 0.951027,
+          "ssim_luma_min": -0.75472,
+          "ssim_luma_p01": -0.153125,
+          "ssim_luma_p05": 0.825927,
+          "tile_grid": {
+            "cols": 160,
+            "rows": 90,
+            "tile_size": 4,
+            "total_tiles": 14400
+          },
+          "tile_reason_counts": {
+            "color_mismatch": 479,
+            "content_missing": 260,
+            "structure_mismatch": 31,
+            "unexpected_content": 85,
+            "wrong_structure": 564
+          }
+        }
+      },
+      "title_base_vs_006": {
+        "reference": "p02:006_video_05.png",
+        "candidate": "renders/title_default_base.png",
+        "candidate_description": "title_default without video frame (quad 960x540)",
+        "verdict": "FAIL",
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "profile": "default",
+        "imgdiff_exit_code": 1,
+        "reference_sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
+        "candidate_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+        "reference_size": [
+          960,
+          540
+        ],
+        "candidate_size": [
+          960,
+          540
+        ],
+        "normalization": {
+          "analysis_width": 640,
+          "analysis_height": 360,
+          "analysis_tile_size": 4,
+          "aspect_mismatch": false
+        },
+        "metrics": {
+          "changed_pixel_fraction": 0.311385,
+          "edge_cand_mean": 10.271231,
+          "edge_ratio": 0.825424,
+          "edge_ref_mean": 12.549328,
+          "failing_tile_fraction": 0.326319,
+          "failing_tiles": 4699,
+          "hard_fail_tiles": 4617,
+          "mae_rgb": 14.575408,
+          "max_abs_diff": 231,
+          "psnr_db": 17.616982,
+          "ssim_luma": 0.838134,
+          "ssim_luma_min": -0.736805,
+          "ssim_luma_p01": -0.156444,
+          "ssim_luma_p05": 0.112219,
+          "tile_grid": {
+            "cols": 160,
+            "rows": 90,
+            "tile_size": 4,
+            "total_tiles": 14400
+          },
+          "tile_reason_counts": {
+            "color_mismatch": 4423,
+            "content_missing": 1456,
+            "structure_mismatch": 82,
+            "unexpected_content": 110,
+            "wrong_structure": 1903
+          }
+        }
+      },
+      "title_frame044_vs_006": {
+        "reference": "p02:006_video_05.png",
+        "candidate": "renders/title_default_frame044.png",
+        "candidate_description": "title_default + M_EventScript=T_PRERENDER_TITLE frame 44 (quad 960x540)",
+        "verdict": "FAIL",
+        "failure_reasons": [
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "profile": "default",
+        "imgdiff_exit_code": 1,
+        "reference_sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
+        "candidate_sha256": "63612f43e880a43128227f3f05e294973446755cd61a6aba411dde5779492637",
+        "reference_size": [
+          960,
+          540
+        ],
+        "candidate_size": [
+          960,
+          540
+        ],
+        "normalization": {
+          "analysis_width": 640,
+          "analysis_height": 360,
+          "analysis_tile_size": 4,
+          "aspect_mismatch": false
+        },
+        "metrics": {
+          "changed_pixel_fraction": 0.052947,
+          "edge_cand_mean": 11.981714,
+          "edge_ratio": 0.956502,
+          "edge_ref_mean": 12.549328,
+          "failing_tile_fraction": 0.068611,
+          "failing_tiles": 988,
+          "hard_fail_tiles": 949,
+          "mae_rgb": 3.496179,
+          "max_abs_diff": 183,
+          "psnr_db": 27.587903,
+          "ssim_luma": 0.942082,
+          "ssim_luma_min": -0.7506,
+          "ssim_luma_p01": -0.162089,
+          "ssim_luma_p05": 0.647537,
+          "tile_grid": {
+            "cols": 160,
+            "rows": 90,
+            "tile_size": 4,
+            "total_tiles": 14400
+          },
+          "tile_reason_counts": {
+            "color_mismatch": 681,
+            "content_missing": 278,
+            "structure_mismatch": 39,
+            "unexpected_content": 100,
+            "wrong_structure": 684
+          }
+        }
+      },
+      "boot_base_vs_005": {
+        "reference": "p02:005_after_splash_wait2.png",
+        "candidate": "renders/boot_base.png",
+        "candidate_description": "boot without video frame/overrides (quad 960x540)",
+        "verdict": "FAIL",
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "profile": "default",
+        "imgdiff_exit_code": 1,
+        "reference_sha256": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6",
+        "candidate_sha256": "53d88d1d19763d4e9eb57d1e772a1bdd0282b9145bf42a338502b2efa0f7ebf3",
+        "reference_size": [
+          960,
+          540
+        ],
+        "candidate_size": [
+          960,
+          540
+        ],
+        "normalization": {
+          "analysis_width": 640,
+          "analysis_height": 360,
+          "analysis_tile_size": 4,
+          "aspect_mismatch": false
+        },
+        "metrics": {
+          "changed_pixel_fraction": 0.9502,
+          "edge_cand_mean": 3.212227,
+          "edge_ratio": 0.369479,
+          "edge_ref_mean": 9.547206,
+          "failing_tile_fraction": 1.0,
+          "failing_tiles": 14400,
+          "hard_fail_tiles": 14373,
+          "mae_rgb": 26.833219,
+          "max_abs_diff": 246,
+          "psnr_db": 15.034601,
+          "ssim_luma": 0.033242,
+          "ssim_luma_min": -0.865395,
+          "ssim_luma_p01": -0.069583,
+          "ssim_luma_p05": 0.000125,
+          "tile_grid": {
+            "cols": 160,
+            "rows": 90,
+            "tile_size": 4,
+            "total_tiles": 14400
+          },
+          "tile_reason_counts": {
+            "color_mismatch": 13691,
+            "content_missing": 4464,
+            "structure_mismatch": 27,
+            "unexpected_content": 370,
+            "wrong_structure": 14355
+          }
+        }
+      },
+      "boot_logo_frame864_vs_005": {
+        "reference": "p02:005_after_splash_wait2.png",
+        "candidate": "renders/boot_logo_frame864.png",
+        "candidate_description": "boot + AA_logo shown, Attention collapsed + MP_Logo_Video_Mat=T_PRERENDER_OP_EN frame 864 (quad 960x540)",
+        "verdict": "FAIL",
+        "failure_reasons": [
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "profile": "default",
+        "imgdiff_exit_code": 1,
+        "reference_sha256": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6",
+        "candidate_sha256": "10f733f5185c9e29fdb6ef29f4e690482db9f778edd36225b5a0bc6aa5feb023",
+        "reference_size": [
+          960,
+          540
+        ],
+        "candidate_size": [
+          960,
+          540
+        ],
+        "normalization": {
+          "analysis_width": 640,
+          "analysis_height": 360,
+          "analysis_tile_size": 4,
+          "aspect_mismatch": false
+        },
+        "metrics": {
+          "changed_pixel_fraction": 0.06339,
+          "edge_cand_mean": 8.896376,
+          "edge_ratio": 0.935223,
+          "edge_ref_mean": 9.547206,
+          "failing_tile_fraction": 0.061319,
+          "failing_tiles": 883,
+          "hard_fail_tiles": 814,
+          "mae_rgb": 2.916466,
+          "max_abs_diff": 146,
+          "psnr_db": 32.582162,
+          "ssim_luma": 0.968879,
+          "ssim_luma_min": -0.498441,
+          "ssim_luma_p01": 0.692329,
+          "ssim_luma_p05": 0.883061,
+          "tile_grid": {
+            "cols": 160,
+            "rows": 90,
+            "tile_size": 4,
+            "total_tiles": 14400
+          },
+          "tile_reason_counts": {
+            "color_mismatch": 723,
+            "content_missing": 94,
+            "structure_mismatch": 69,
+            "unexpected_content": 6,
+            "wrong_structure": 103
+          }
+        }
+      }
+    },
+    "deltas": {
+      "title_vs_139": {
+        "mae_rgb": {
+          "baseline": 15.499617,
+          "with_video": 3.207998,
+          "delta": -12.291619
+        },
+        "ssim_luma": {
+          "baseline": 0.834989,
+          "with_video": 0.951027,
+          "delta": 0.116038
+        },
+        "changed_pixel_fraction": {
+          "baseline": 0.33135,
+          "with_video": 0.036927,
+          "delta": -0.294423
+        },
+        "failing_tile_fraction": {
+          "baseline": 0.34625,
+          "with_video": 0.051944,
+          "delta": -0.294306
+        }
+      },
+      "title_vs_006": {
+        "mae_rgb": {
+          "baseline": 14.575408,
+          "with_video": 3.496179,
+          "delta": -11.079229
+        },
+        "ssim_luma": {
+          "baseline": 0.838134,
+          "with_video": 0.942082,
+          "delta": 0.103948
+        },
+        "changed_pixel_fraction": {
+          "baseline": 0.311385,
+          "with_video": 0.052947,
+          "delta": -0.258438
+        },
+        "failing_tile_fraction": {
+          "baseline": 0.326319,
+          "with_video": 0.068611,
+          "delta": -0.257708
+        }
+      },
+      "boot_vs_005": {
+        "mae_rgb": {
+          "baseline": 26.833219,
+          "with_video": 2.916466,
+          "delta": -23.916753
+        },
+        "ssim_luma": {
+          "baseline": 0.033242,
+          "with_video": 0.968879,
+          "delta": 0.935637
+        },
+        "changed_pixel_fraction": {
+          "baseline": 0.9502,
+          "with_video": 0.06339,
+          "delta": -0.88681
+        },
+        "failing_tile_fraction": {
+          "baseline": 1.0,
+          "with_video": 0.061319,
+          "delta": -0.938681
+        }
+      }
+    },
+    "improvement_checks": {
+      "title_vs_139": {
+        "mae_rgb_decreased": true,
+        "ssim_luma_increased": true,
+        "changed_pixel_fraction_decreased": true
+      },
+      "title_vs_006": {
+        "mae_rgb_decreased": true,
+        "ssim_luma_increased": true,
+        "changed_pixel_fraction_decreased": true
+      },
+      "boot_vs_005": {
+        "mae_rgb_decreased": true,
+        "ssim_luma_increased": true,
+        "changed_pixel_fraction_decreased": true
+      }
+    }
+  },
+  "limitations": [
+    "HOST-VERIFIED only: PS4 console is PENDING (no Orbis MediaPlayer / H.264 / AAC decode run on hardware).",
+    "The host register_video_frame() API takes one static decoded RGBA8 frame per render; it does not implement MediaPlayer OpenSourceLatent timing, looping, seeking, pause, playback clock or audio (movies carry AAC-LC 48 kHz stereo).",
+    "Frames are decoded on the host with ffmpeg (swscale yuv420p -> rgba8) as a proxy for the Orbis hardware decoder / UE MediaPlayer output; colour-matrix and gamma handling are not proven identical.",
+    "The movie brush material graphs (M_EventScript, MP_Logo_Video_Mat) are not executed; the decoded frame is sampled directly as a full-slot quad with the brush tint/opacity applied by draw_brush.",
+    "WB_Boot Root/Fam (MaterialInstanceConstant MI_Boot_Fam_ChromaKey / MediaPlayer MP_Boot_Fam) is still counted as material_brushes and skipped; it is outside this helper slice.",
+    "The p02 reference frame indices (T_PRERENDER_TITLE frames 30 and 44, T_PRENDER_OP_EN frame 864) were selected by an offline MAE sweep, not by a recovered playback clock; they show the real movie pixels reduce residual vs p02 but are not exact playback timestamps.",
+    "WB_Title title_default has has_save=false (owner scenario wiring), while p02 139_title_after_save_b.png shows Continue enabled; that UI-state difference remains part of the residual.",
+    "T_PRERENDER_DOOR_OPEN is extracted and inventory-verified here but no p02 capture of the door-open transition is paired, so it is not rendered in this pass.",
+    "WB_Boot Root/SkipButton (WB_Common_SkipButton_C) renders 4 glyphs in the host 'en' run; the p02 005 logo splash shows an English 'Skip' label. Skip-button localisation is outside this movie-brush slice."
+  ]
+}
