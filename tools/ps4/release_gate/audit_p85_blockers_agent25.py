@@ -36,6 +36,13 @@ What is verified
    which the verdict was produced (p14/p28 runtime files absent, p30 report
    present, etc.).  Without the flag the tree observations are still recorded
    as informational.
+6. Optional ``--p85-snapshot-root DIR`` / ``--signoff-snapshot FILE``: audit a
+   reconciled tree (for example p94) against the frozen p85 snapshot stored at
+   ``analysis/release_gate/p94_p85_snapshot``.  The snapshot supplies the p85
+   ``docs/ps4/release_signoff.md`` bytes for the anchor and the p85-only files
+   for the tree context without reverting the reconciled documents.  The full
+   p85 evidence bundle still lives at the canonical ``analysis/release_gate/``
+   paths and is hash-verified there.
 
 Exit codes: 0 = all required checks passed (15/15 OPEN_BLOCKED at p85 snapshot),
 1 = verification failure (anchor/manifest/component/blocker mismatch or
@@ -666,8 +673,17 @@ def eval_fact(data: Any, segments: list[Any], op: str, expected: Any) -> tuple[b
     raise ValueError(f"unknown fact operator: {op}")
 
 
-def build_audit(root: Path, require_p85_tree: bool = False) -> dict[str, Any]:
+def build_audit(
+    root: Path,
+    require_p85_tree: bool = False,
+    signoff_snapshot: Path | None = None,
+    snapshot_root: Path | None = None,
+) -> dict[str, Any]:
     root = root.resolve()
+    if signoff_snapshot is not None:
+        signoff_snapshot = signoff_snapshot.resolve()
+    if snapshot_root is not None:
+        snapshot_root = snapshot_root.resolve()
     evidence_dir = root / EVIDENCE_DIR_REL
     checks: list[dict[str, Any]] = []
 
@@ -680,6 +696,11 @@ def build_audit(root: Path, require_p85_tree: bool = False) -> dict[str, Any]:
     anchors_actual: dict[str, Any] = {}
     for rel, exp in ANCHORS.items():
         p = root / rel
+        if rel == "docs/ps4/release_signoff.md":
+            if signoff_snapshot is not None:
+                p = signoff_snapshot
+            elif snapshot_root is not None and (snapshot_root / rel).is_file():
+                p = snapshot_root / rel
         if p.is_file():
             b = p.read_bytes()
             actual = {"exists": True, "bytes": len(b), "sha256": sha256_bytes(b)}
@@ -1188,7 +1209,10 @@ def build_audit(root: Path, require_p85_tree: bool = False) -> dict[str, Any]:
     # ------------------------------------------------------------------
     tree_observations = []
     for rel, expected_exists, note in TREE_OBSERVATIONS:
-        exists = (root / rel).exists()
+        if snapshot_root is not None and (snapshot_root / rel).is_file():
+            exists = True
+        else:
+            exists = (root / rel).exists()
         tree_observations.append(
             {
                 "path": rel,
@@ -1329,6 +1353,25 @@ def build_audit(root: Path, require_p85_tree: bool = False) -> dict[str, Any]:
             },
         }
 
+    tree_context: dict[str, Any] = {
+        "asserted_required": bool(require_p85_tree),
+        "all_match_p85": tree_all_ok,
+        "matched": sum(1 for o in tree_observations if o["matches_p85"]),
+        "total": len(tree_observations),
+        "observations": tree_observations,
+    }
+
+    def _display_path(p: Path) -> str:
+        try:
+            return p.relative_to(root).as_posix()
+        except ValueError:
+            return f"external:{p.name}"
+
+    if snapshot_root is not None:
+        tree_context["snapshot_root"] = _display_path(snapshot_root)
+    if signoff_snapshot is not None:
+        tree_context["signoff_snapshot"] = _display_path(signoff_snapshot)
+
     audit = {
         "schema": SCHEMA,
         "task": TASK,
@@ -1345,13 +1388,7 @@ def build_audit(root: Path, require_p85_tree: bool = False) -> dict[str, Any]:
         "evidence_manifest": manifest_out,
         "components": components_out,
         "blockers": blockers_out,
-        "tree_context": {
-            "asserted_required": bool(require_p85_tree),
-            "all_match_p85": tree_all_ok,
-            "matched": sum(1 for o in tree_observations if o["matches_p85"]),
-            "total": len(tree_observations),
-            "observations": tree_observations,
-        },
+        "tree_context": tree_context,
         "evidence_recency": recency,
         "checks": checks,
         "summary": summary,
@@ -1376,6 +1413,23 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Make the p85 candidate-tree context observations a required check (run on p85 f32138b4)",
     )
+    parser.add_argument(
+        "--signoff-snapshot",
+        default="",
+        help=(
+            "Frozen p85 docs/ps4/release_signoff.md to hash for the signoff anchor "
+            "(relative paths resolve against --repo-root)"
+        ),
+    )
+    parser.add_argument(
+        "--p85-snapshot-root",
+        default="",
+        help=(
+            "Frozen p85 tree overlay directory (e.g. analysis/release_gate/p94_p85_snapshot); "
+            "supplies p85 signoff + p85-only tree-context files on a reconciled tree "
+            "(relative paths resolve against --repo-root)"
+        ),
+    )
     parser.add_argument("--quiet", action="store_true", help="Only print the one-line summary")
     args = parser.parse_args(argv)
 
@@ -1383,8 +1437,23 @@ def main(argv: list[str] | None = None) -> int:
     if not root.is_dir():
         print(f"ERROR: repo root not found: {root}", file=sys.stderr)
         return 2
+    signoff_snapshot = None
+    if args.signoff_snapshot:
+        signoff_snapshot = Path(args.signoff_snapshot)
+        if not signoff_snapshot.is_absolute():
+            signoff_snapshot = root / signoff_snapshot
+    snapshot_root = None
+    if args.p85_snapshot_root:
+        snapshot_root = Path(args.p85_snapshot_root)
+        if not snapshot_root.is_absolute():
+            snapshot_root = root / snapshot_root
     try:
-        audit = build_audit(root, require_p85_tree=args.require_p85_tree)
+        audit = build_audit(
+            root,
+            require_p85_tree=args.require_p85_tree,
+            signoff_snapshot=signoff_snapshot,
+            snapshot_root=snapshot_root,
+        )
     except Exception as exc:  # noqa: BLE001
         print(f"ERROR: audit failed unexpectedly: {exc}", file=sys.stderr)
         return 2

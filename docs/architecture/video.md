@@ -1,5 +1,10 @@
 # Video playback architecture and host frame sequencer
 
+> **Historical wave 1-4 host module retained on `main`.** Not the final wave-5
+> real video path; wave-5 work (`p25`, `p63`) is branch-only and console
+> PENDING. Current status: [project_status.md](../project_status.md); release
+> notes: [RELEASE_NOTES.md](../RELEASE_NOTES.md).
+
 Status: implemented for the clean-room PS4 port (`src/video/`, `tests/video/`).
 Owner task: `d11` (agent-32). No original game video files are stored in git;
 synthetic test frames are generated at runtime in temporary directories.
