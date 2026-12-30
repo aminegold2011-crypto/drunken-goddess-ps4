@@ -4,7 +4,7 @@
   "slice": "S3-device-evaluator-12gate-machinery",
   "agent": "agent-26",
   "role": "helper/S3-lead",
-  "generated_at_utc": "2026-12-30T13:46:49Z",
+  "generated_at_utc": "2026-12-30T13:51:02Z",
   "repo_root_note": "all commands run from repo root; <WORK> is a temporary directory removed after run",
   "environment": {
     "python": "3.12.10",
@@ -13,7 +13,7 @@
   },
   "base": {
     "branch": "agent-26/help-p85",
-    "commit": "1a767a9f540716248a88ca96141c12643216caa7"
+    "commit": "3f781414fdd89ad62f0db5b0df8e031bd0410631"
   },
   "file_hashes_sha256": {
     "scripts/ps4/device/selftest.py": "b32b7bb777f5ab1649a246a1eaf4489c1700053c6b1f605f55fa21815cc580ff",
@@ -1356,13 +1356,73 @@
     "cache_device_evidence_dirs": [],
     "real_console_runs_found": 0
   },
+  "hardening_gaps": [
+    {
+      "id": "HARDEN-1",
+      "title": "signoff --strict trusts stale run_record.json and does not re-verify evidence_manifest.json",
+      "severity": "high",
+      "gap_detected": true,
+      "observed": {
+        "manifest_verify_exit": 2,
+        "manifest_verify_ok": false,
+        "manifest_mismatched": 1,
+        "signoff_strict_exit": 0,
+        "signoff_stdout_first_line": "# PS4 device test release sign-off - run `full-run`"
+      },
+      "recommended_fix": "In device_run.cmd_signoff, re-verify evidence_manifest.json for the run dir (or re-run evaluate) when --strict and overall==pass; return 2 if manifest verify fails. Add a selftest negative control for post-evaluate tamper.",
+      "source": "independently reproduced on 1a767a9; also reported by agent-16 (#p85 2026-12-30T13:48:22Z)"
+    },
+    {
+      "id": "HARDEN-2",
+      "title": "evidence_manifest.py verify accepts ../ parent and absolute-path manifest entries and hashes files outside the run root",
+      "severity": "high",
+      "gap_detected": true,
+      "observed": {
+        "manifest_verify_exit": 0,
+        "manifest_verify_ok": true,
+        "checked": 15,
+        "evaluate_exit": 0,
+        "evaluate_overall": "pass",
+        "crafted_entry_paths": [
+          "../outside_evidence.txt",
+          "<WORK>/outside_evidence.txt (absolute)"
+        ]
+      },
+      "recommended_fix": "In verify_manifest/build_manifest, reject any entry path that is absolute/anchored, contains a drive/UNC prefix, contains '..' components or backslashes, or whose (root/rel).resolve() is not relative to root.resolve(); append an error and fail closed (ok=false, exit 2). Also reject listed entries that do not map to an actual root-relative scanned file.",
+      "source": "independently reproduced on 1a767a9; also reported by agent-16 (#p85 2026-12-30T13:48:22Z)"
+    },
+    {
+      "id": "HARDEN-3",
+      "title": "capture_magic_status is magic-only; a 9-byte truncated PNG passes ui_2d/gnm_firstlight/video capture validation",
+      "severity": "medium",
+      "gap_detected": true,
+      "observed": {
+        "truncated_png_bytes": 9,
+        "evaluate_exit": 0,
+        "evaluate_overall": "pass",
+        "ui_2d_status": "pass",
+        "ui_2d_evidence": [
+          "captures/ui_2d.png"
+        ]
+      },
+      "recommended_fix": "Replace magic-only capture_magic_status with structural image validation: PNG signature + IHDR first chunk (13 bytes, width/height>0) + at least one IDAT + IEND with valid chunk bounds/CRC (stdlib zlib.crc32); JPEG SOI+SOF+EOI; MP4 ftyp+box size; EBML header; plus minimum size thresholds. Add truncated/9-byte fixture negatives to selftest.",
+      "source": "independently reproduced on 1a767a9; also reported by agent-16 (#p85 2026-12-30T13:48:22Z)"
+    }
+  ],
   "partner_evidence": {
     "agent-16_negatives": {
       "candidate_paths": [
         "analysis/release_gate/device_evaluator_negatives_agent16.json"
       ],
       "present_in_agent26_tree": false,
-      "status": "separate helper branch: check reports/helpers/p85-agent-16.md and p85-agent-58.md"
+      "status": "separate helper branch: check reports/helpers/p85-agent-16.md and p85-agent-58.md",
+      "reported_in_thread": {
+        "branch": "agent-16/help-p85",
+        "reported_file": "analysis/release_gate/device_evaluator_negatives_agent16.json",
+        "reported_sha256": "b3f04f708ce35449f6947345066c64d18fc2d5a02eb89020ef09e7126a9aa15c",
+        "reported_result": "44/44 synthetic contract checks PASS on main 1a767a9; selftest 90/90; 3 hardening gaps (stale signoff record, manifest path traversal, magic-only capture)",
+        "note": "as posted by agent-16 in #p85 2026-12-30T13:48:22Z; file lives on agent-16's helper branch and is not in the agent-26 tree; the three gaps were independently reproduced by this runner (hardening_gaps)"
+      }
     },
     "agent-58_independent_evidence": {
       "candidate_paths": [
@@ -1370,17 +1430,29 @@
         "analysis/release_gate/signoff_12gate_truth_agent58.json"
       ],
       "present_in_agent26_tree": false,
-      "status": "separate helper branch: check reports/helpers/p85-agent-16.md and p85-agent-58.md"
+      "status": "assigned independent re-run + adversarial cases (malformed/wrong-schema run_record, traversal/duplicate manifest entries, control-file tamper, full-startup+strict-frames); check #p85 / reports/helpers/p85-agent-58.md for its branch sha"
     }
   },
   "verdict": {
-    "offline_machinery_verified": true,
+    "offline_contract_checks_ok": true,
+    "offline_contract_checks": "39/39",
+    "selftest": "90/90",
+    "hardening_gaps_detected": 3,
+    "hardening_gaps_open": [
+      "HARDEN-1",
+      "HARDEN-2",
+      "HARDEN-3"
+    ],
+    "hardening_gaps_status": "OPEN",
+    "offline_machinery_verified": false,
     "hardware_12_gate_status": "PENDING_NO_CONSOLE_EVIDENCE",
     "gates_pass": 0,
     "gates_pending": 12,
     "gates_fail": 0,
-    "summary": "Offline device evaluator/telemetry/manifest machinery verified: 39/39 checks pass, selftest 90/90. 12-gate hardware signoff: 12 PENDING, 0 PASS, 0 FAIL (no physical PS4 console evidence; never signed off offline).",
-    "release_gate_implication": "Hardware gates remain PENDING (BLK-HW-01); final release cannot be signed off until a real GoldHEN PS4 run produces a verified evidence manifest and all 12 gates PASS.",
-    "exit_code": 0
+    "gate_clean": false,
+    "summary": "Offline contract checks 39/39 PASS, selftest 90/90 PASS; hardening gaps OPEN=3 ['HARDEN-1', 'HARDEN-2', 'HARDEN-3']; 12-gate hardware signoff 12 PENDING / 0 PASS / 0 FAIL (no physical PS4 console evidence; never signed off offline).",
+    "release_gate_implication": "Hardware gates remain PENDING (BLK-HW-01): final release cannot be signed off until a real GoldHEN PS4 run produces a verified evidence manifest and all 12 gates PASS. Before signing off a PASS run, fix the open gate-script hardening gaps so tampered/truncated evidence cannot pass.",
+    "exit_code": 2,
+    "exit_code_note": "0 only if all contract checks pass, signoff table is truthful, and no hardening gaps are open (or --allow-open-hardening-gaps for a baseline run); 2 otherwise"
   }
 }

@@ -18,13 +18,19 @@ run workflow in scripts/ps4/device/:
 All synthetic evidence lives in a temporary directory and is removed at exit.
 The emitted JSON never embeds the temporary path (normalized to ``<WORK>``).
 
+It also reproduces three gate-script hardening gaps (stale run_record accepted by
+signoff --strict, manifest verify accepting ../ and absolute-path entries, and
+magic-only capture validation) and records them under ``hardening_gaps``.
+
 Exit codes:
-  0  all offline machinery checks PASS and the signoff table is truthful
-  2  at least one machinery check failed or the signoff table has a truth violation
+  0  all offline contract checks PASS, the signoff table is truthful, and no
+     hardening gap is open (or --allow-open-hardening-gaps for a baseline run)
+  2  a contract check failed, the signoff table has a truth violation, or a
+     gate-script hardening gap remains open
 
 Note: with no physical PS4 console evidence the correct hardware verdict is
-12/12 gates PENDING (never PASS); this script exits 0 when that is reported
-truthfully and every offline control behaves as documented.
+12/12 gates PENDING (never PASS). Open hardening gaps do not turn PENDING into
+PASS; they are fail-closed defects to fix before signing off a real PASS run.
 
 Usage:
   python tools/ps4/release_gate/device_evaluator_gate_agent26.py \
@@ -257,6 +263,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", help="write evidence JSON to this path (relative to repo root if not absolute)")
     parser.add_argument("--repo-root", default=None, help="repository root (default: two levels above tools/ps4/release_gate)")
     parser.add_argument("--skip-selftest", action="store_true", help="skip the shipped selftest.py (debug only)")
+    parser.add_argument(
+        "--allow-open-hardening-gaps",
+        action="store_true",
+        help="exit 0 even when open gate-hardening gaps are reproduced (evidence still records them)",
+    )
     parser.add_argument("--keep-work", action="store_true", help="keep the temporary synthetic evidence directory")
     args = parser.parse_args(argv)
 
@@ -814,6 +825,126 @@ def main(argv: list[str] | None = None) -> int:
             },
         )
 
+        # ------------------------------------------------------------------ hardening gap probes
+        # These reproduce three false-PASS vectors in the shipped gate scripts that were
+        # independently reported by agent-16 (branch agent-16/help-p85). They are recorded
+        # as hardening gaps, not counted as documented-contract checks.
+        rc_reset, ev_reset = evaluate(repo, full)
+        if rc_reset != 0:
+            rec.add("hardening_precondition_full_run_pass", "hardening_gaps", ["python", "scripts/ps4/device/device_run.py", "evaluate", "<WORK>/full-run", "--json"], rc_reset, "full synthetic run evaluates PASS before hardening probes", False, {"overall": ev_reset.get("overall")})
+
+        # HARDEN-1: signoff --strict trusts a stale run_record.json after evidence is tampered
+        cleanup_path = full / "logs" / "cleanup.log"
+        cleanup_orig = cleanup_path.read_bytes()
+        with cleanup_path.open("ab") as handle:
+            handle.write(b"post-evaluate-tamper\n")
+        proc_sv = run_cmd([sys.executable, script(repo, "evidence_manifest.py"), str(full), "--verify", "--json"], repo)
+        ver_stale = parse_json(proc_sv.stdout)
+        proc_ss = run_cmd([sys.executable, script(repo, "device_run.py"), "signoff", str(full), "--strict"], repo)
+        gap1 = proc_sv.returncode == 2 and ver_stale.get("ok") is False and proc_ss.returncode == 0
+        hardening_gaps: list[dict[str, Any]] = [
+            {
+                "id": "HARDEN-1",
+                "title": "signoff --strict trusts stale run_record.json and does not re-verify evidence_manifest.json",
+                "severity": "high",
+                "gap_detected": gap1,
+                "observed": {
+                    "manifest_verify_exit": proc_sv.returncode,
+                    "manifest_verify_ok": ver_stale.get("ok"),
+                    "manifest_mismatched": len(ver_stale.get("mismatched", [])),
+                    "signoff_strict_exit": proc_ss.returncode,
+                    "signoff_stdout_first_line": (proc_ss.stdout.splitlines() or [""])[0],
+                },
+                "recommended_fix": "In device_run.cmd_signoff, re-verify evidence_manifest.json for the run dir (or re-run evaluate) when --strict and overall==pass; return 2 if manifest verify fails. Add a selftest negative control for post-evaluate tamper.",
+                "source": "independently reproduced on 1a767a9; also reported by agent-16 (#p85 2026-12-30T13:48:22Z)",
+            }
+        ]
+        cleanup_path.write_bytes(cleanup_orig)
+        make_manifest(repo, full, "p85-a26-full")
+        rc_restore, _ev_restore = evaluate(repo, full)
+        if rc_restore != 0:
+            rec.add("hardening_restore_after_gap1", "hardening_gaps", ["python", "scripts/ps4/device/device_run.py", "evaluate", "<WORK>/full-run", "--json"], rc_restore, "full run restored PASS after HARDEN-1 probe", False, {})
+
+        # HARDEN-2: evidence_manifest.py verify accepts ../ and absolute-path entries
+        outside = work / "outside_evidence.txt"
+        outside.write_text("outside file content not inside run root\n", encoding="utf-8")
+        out_stat = outside.stat()
+        out_sha = sha256_file(outside)
+        manifest_path = full / "evidence_manifest.json"
+        original_manifest_text = manifest_path.read_text(encoding="utf-8")
+        mdata = json.loads(original_manifest_text)
+        entries = list(mdata.get("files", []))
+        entries.append({"path": "../outside_evidence.txt", "bytes": out_stat.st_size, "sha256": out_sha})
+        entries.append({"path": str(outside.resolve()), "bytes": out_stat.st_size, "sha256": out_sha})
+        mdata["files"] = entries
+        manifest_path.write_text(json.dumps(mdata, indent=2) + "\n", encoding="utf-8")
+        proc_tv = run_cmd([sys.executable, script(repo, "evidence_manifest.py"), str(full), "--verify", "--json"], repo)
+        ver_trav = parse_json(proc_tv.stdout)
+        rc_tv, ev_tv = evaluate(repo, full)
+        gap2 = (
+            proc_tv.returncode == 0
+            and ver_trav.get("ok") is True
+            and rc_tv == 0
+            and ev_tv.get("overall") == "pass"
+            and ver_trav.get("checked", 0) > len(entries) - 2
+        )
+        hardening_gaps.append(
+            {
+                "id": "HARDEN-2",
+                "title": "evidence_manifest.py verify accepts ../ parent and absolute-path manifest entries and hashes files outside the run root",
+                "severity": "high",
+                "gap_detected": gap2,
+                "observed": {
+                    "manifest_verify_exit": proc_tv.returncode,
+                    "manifest_verify_ok": ver_trav.get("ok"),
+                    "checked": ver_trav.get("checked"),
+                    "evaluate_exit": rc_tv,
+                    "evaluate_overall": ev_tv.get("overall"),
+                    "crafted_entry_paths": ["../outside_evidence.txt", "<WORK>/outside_evidence.txt (absolute)"],
+                },
+                "recommended_fix": "In verify_manifest/build_manifest, reject any entry path that is absolute/anchored, contains a drive/UNC prefix, contains '..' components or backslashes, or whose (root/rel).resolve() is not relative to root.resolve(); append an error and fail closed (ok=false, exit 2). Also reject listed entries that do not map to an actual root-relative scanned file.",
+                "source": "independently reproduced on 1a767a9; also reported by agent-16 (#p85 2026-12-30T13:48:22Z)",
+            }
+        )
+        manifest_path.write_text(original_manifest_text, encoding="utf-8")
+
+        # HARDEN-3: capture_magic_status is magic-only; 9-byte truncated PNG accepted
+        ui_path = full / "captures" / "ui_2d.png"
+        ui_orig = ui_path.read_bytes()
+        ui_path.write_bytes(b"\x89PNG\r\n\x1a\n\x00")
+        make_manifest(repo, full, "p85-a26-full")
+        rc_png, ev_png = evaluate(repo, full)
+        ui = ev_png.get("subsystems", {}).get("ui_2d", {})
+        gap3 = (
+            rc_png == 0
+            and ev_png.get("overall") == "pass"
+            and ui.get("status") == "pass"
+            and ui_path.stat().st_size == 9
+        )
+        hardening_gaps.append(
+            {
+                "id": "HARDEN-3",
+                "title": "capture_magic_status is magic-only; a 9-byte truncated PNG passes ui_2d/gnm_firstlight/video capture validation",
+                "severity": "medium",
+                "gap_detected": gap3,
+                "observed": {
+                    "truncated_png_bytes": 9,
+                    "evaluate_exit": rc_png,
+                    "evaluate_overall": ev_png.get("overall"),
+                    "ui_2d_status": ui.get("status"),
+                    "ui_2d_evidence": ui.get("evidence", []),
+                },
+                "recommended_fix": "Replace magic-only capture_magic_status with structural image validation: PNG signature + IHDR first chunk (13 bytes, width/height>0) + at least one IDAT + IEND with valid chunk bounds/CRC (stdlib zlib.crc32); JPEG SOI+SOF+EOI; MP4 ftyp+box size; EBML header; plus minimum size thresholds. Add truncated/9-byte fixture negatives to selftest.",
+                "source": "independently reproduced on 1a767a9; also reported by agent-16 (#p85 2026-12-30T13:48:22Z)",
+            }
+        )
+        ui_path.write_bytes(ui_orig)
+        make_manifest(repo, full, "p85-a26-full")
+        rc_restore, _ev_restore = evaluate(repo, full)
+        if rc_restore != 0:
+            rec.add("hardening_restore_after_gap3", "hardening_gaps", ["python", "scripts/ps4/device/device_run.py", "evaluate", "<WORK>/full-run", "--json"], rc_restore, "full run restored PASS after HARDEN-3 probe", False, {})
+        open_gaps = [g["id"] for g in hardening_gaps if g["gap_detected"]]
+
         # ------------------------------------------------------------------ telemetry_check CLI
         tdir = work / "telemetry"
         tdir.mkdir(parents=True, exist_ok=True)
@@ -1178,6 +1309,16 @@ def main(argv: list[str] | None = None) -> int:
                     "present_in_agent26_tree": False,
                     "status": "separate helper branch: check reports/helpers/p85-agent-16.md and p85-agent-58.md",
                 }
+        partner_evidence["agent-16_negatives"]["reported_in_thread"] = {
+            "branch": "agent-16/help-p85",
+            "reported_file": "analysis/release_gate/device_evaluator_negatives_agent16.json",
+            "reported_sha256": "b3f04f708ce35449f6947345066c64d18fc2d5a02eb89020ef09e7126a9aa15c",
+            "reported_result": "44/44 synthetic contract checks PASS on main 1a767a9; selftest 90/90; 3 hardening gaps (stale signoff record, manifest path traversal, magic-only capture)",
+            "note": "as posted by agent-16 in #p85 2026-12-30T13:48:22Z; file lives on agent-16's helper branch and is not in the agent-26 tree; the three gaps were independently reproduced by this runner (hardening_gaps)",
+        }
+        partner_evidence["agent-58_independent_evidence"]["status"] = (
+            "assigned independent re-run + adversarial cases (malformed/wrong-schema run_record, traversal/duplicate manifest entries, control-file tamper, full-startup+strict-frames); check #p85 / reports/helpers/p85-agent-58.md for its branch sha"
+        )
 
         # ------------------------------------------------------------------ assemble evidence
         failed = [c for c in rec.checks if c["status"] != "PASS"]
@@ -1190,6 +1331,9 @@ def main(argv: list[str] | None = None) -> int:
             hw_verdict = "FAIL_TRUTH_VIOLATION"
         else:
             hw_verdict = "PENDING_NO_CONSOLE_EVIDENCE"
+        contract_ok = len(failed) == 0
+        gate_clean = contract_ok and hw_verdict in ("PENDING_NO_CONSOLE_EVIDENCE", "PASS") and not open_gaps
+        exit_code = 0 if (gate_clean or (args.allow_open_hardening_gaps and contract_ok and hw_verdict == "PENDING_NO_CONSOLE_EVIDENCE")) else 2
 
         evidence: dict[str, Any] = {
             "schema": SCHEMA,
@@ -1249,24 +1393,36 @@ def main(argv: list[str] | None = None) -> int:
                 "cache_device_evidence_dirs": cache_present,
                 "real_console_runs_found": 0 if real_runs == 0 and not cache_present else real_runs,
             },
+            "hardening_gaps": hardening_gaps,
             "partner_evidence": partner_evidence,
             "verdict": {
-                "offline_machinery_verified": len(failed) == 0,
+                "offline_contract_checks_ok": contract_ok,
+                "offline_contract_checks": f"{len(rec.checks) - len(failed)}/{len(rec.checks)}",
+                "selftest": f"{selftest_summary.get('checks_passed', 0)}/{selftest_summary.get('checks_total', 0)}",
+                "hardening_gaps_detected": len(hardening_gaps),
+                "hardening_gaps_open": open_gaps,
+                "hardening_gaps_status": "OPEN" if open_gaps else "NONE_DETECTED",
+                "offline_machinery_verified": contract_ok and not open_gaps,
                 "hardware_12_gate_status": hw_verdict,
                 "gates_pass": overall_pass_count,
                 "gates_pending": pending_count,
                 "gates_fail": status_counts.get("FAIL", 0),
+                "gate_clean": gate_clean,
                 "summary": (
-                    "Offline device evaluator/telemetry/manifest machinery verified: "
-                    f"{len(rec.checks) - len(failed)}/{len(rec.checks)} checks pass, selftest "
-                    f"{selftest_summary.get('checks_passed', 0)}/{selftest_summary.get('checks_total', 0)}. "
-                    f"12-gate hardware signoff: {pending_count} PENDING, {overall_pass_count} PASS, 0 FAIL "
-                    "(no physical PS4 console evidence; never signed off offline)."
-                    if len(failed) == 0 and hw_verdict == "PENDING_NO_CONSOLE_EVIDENCE"
-                    else f"GATE INCONSISTENT: machinery_failed={len(failed)} hardware_status={hw_verdict}"
+                    f"Offline contract checks {len(rec.checks) - len(failed)}/{len(rec.checks)} PASS, selftest "
+                    f"{selftest_summary.get('checks_passed', 0)}/{selftest_summary.get('checks_total', 0)} PASS; "
+                    f"hardening gaps OPEN={len(open_gaps)} {open_gaps}; 12-gate hardware signoff "
+                    f"{pending_count} PENDING / {overall_pass_count} PASS / 0 FAIL (no physical PS4 console evidence; never signed off offline)."
+                    if contract_ok and hw_verdict == "PENDING_NO_CONSOLE_EVIDENCE"
+                    else f"GATE INCONSISTENT: contract_failed={len(failed)} open_gaps={open_gaps} hardware_status={hw_verdict}"
                 ),
-                "release_gate_implication": "Hardware gates remain PENDING (BLK-HW-01); final release cannot be signed off until a real GoldHEN PS4 run produces a verified evidence manifest and all 12 gates PASS.",
-                "exit_code": 0 if (len(failed) == 0 and hw_verdict in ("PENDING_NO_CONSOLE_EVIDENCE", "PASS")) else 2,
+                "release_gate_implication": (
+                    "Hardware gates remain PENDING (BLK-HW-01): final release cannot be signed off until a real "
+                    "GoldHEN PS4 run produces a verified evidence manifest and all 12 gates PASS. Before signing off "
+                    "a PASS run, fix the open gate-script hardening gaps so tampered/truncated evidence cannot pass."
+                ),
+                "exit_code": exit_code,
+                "exit_code_note": "0 only if all contract checks pass, signoff table is truthful, and no hardening gaps are open (or --allow-open-hardening-gaps for a baseline run); 2 otherwise",
             },
         }
 
@@ -1282,6 +1438,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"SUMMARY checks={evidence['summary']['checks_passed']}/{evidence['summary']['checks_total']} "
             f"selftest={selftest_summary.get('checks_passed', 0)}/{selftest_summary.get('checks_total', 0)} "
+            f"hardening_gaps_open={len(open_gaps)}:{','.join(open_gaps) or '-'} "
             f"hardware={hw_verdict} gates_pass={overall_pass_count} gates_pending={pending_count}"
         )
         return evidence["verdict"]["exit_code"]
