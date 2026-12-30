@@ -1,0 +1,93 @@
+{
+  "csc": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+  "defines": "UNITY_EDITOR;UNITY_6000_0_OR_NEWER;UNITY_6000_0;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_IOS;PLATFORM_IOS;ENABLE_MONO;NET_STANDARD_2_1;NETSTANDARD2_1;NETSTANDARD;UNITY_64",
+  "iosbuild": {
+    "dll": "C:\\taming\\ci-work\\baseline\\roslyn-out\\iOSBuild.dll",
+    "error_codes": {},
+    "error_count": 0,
+    "exit_code": 0,
+    "name": "iOSBuild",
+    "ok": true,
+    "sample_errors": [],
+    "sources": 1
+  },
+  "project": {
+    "assembly_csharp": {
+      "dll": null,
+      "error_codes": {
+        "CS1525": 72,
+        "CS1547": 70
+      },
+      "error_count": 142,
+      "errors_by_file": {
+        "Assets/Scripts/Assembly-CSharp/AlphaFade.cs": 4,
+        "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs": 8,
+        "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs": 6,
+        "Assets/Scripts/Assembly-CSharp/CustomerManager.cs": 2,
+        "Assets/Scripts/Assembly-CSharp/DialogueManager.cs": 12,
+        "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs": 4,
+        "Assets/Scripts/Assembly-CSharp/DialogueTrigger.cs": 2,
+        "Assets/Scripts/Assembly-CSharp/DoorOpen.cs": 2,
+        "Assets/Scripts/Assembly-CSharp/FadeInOut.cs": 14,
+        "Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs": 6,
+        "Assets/Scripts/Assembly-CSharp/LobbyLanguageManager.cs": 6,
+        "Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs": 22,
+        "Assets/Scripts/Assembly-CSharp/MapManager.cs": 4,
+        "Assets/Scripts/Assembly-CSharp/PlayerManager.cs": 12,
+        "Assets/Scripts/Assembly-CSharp/VoiceReferenceReel.cs": 38
+      },
+      "exit_code": 1,
+      "name": "Assembly-CSharp",
+      "note": "Assembly-CSharp compiled without Assembly-CSharp-firstpass output (firstpass failed)",
+      "ok": false,
+      "sample_errors": [
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(77,5): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\VoiceReferenceReel.cs(216,7): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\AlphaFade.cs(31,4): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs(625,4): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\AlphaFade.cs(31,55): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(77,56): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs(625,54): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\VoiceReferenceReel.cs(216,58): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\AlphaFade.cs(71,3): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(96,5): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\AlphaFade.cs(71,54): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(96,56): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(104,4): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs(666,4): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\VoiceReferenceReel.cs(339,5): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(104,55): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs(666,54): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\VoiceReferenceReel.cs(339,57): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\VoiceReferenceReel.cs(345,5): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\VoiceReferenceReel.cs(345,57): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(298,5): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(298,56): error CS1525: Invalid expression term ';'",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\VoiceReferenceReel.cs(451,4): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\FadeInOut.cs(317,5): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs(892,4): error CS1547: Keyword 'void' cannot be used in this context"
+      ],
+      "sources": 331
+    },
+    "firstpass": {
+      "dll": null,
+      "error_codes": {
+        "CS1525": 1,
+        "CS1547": 1
+      },
+      "error_count": 2,
+      "errors_by_file": {
+        "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs": 2
+      },
+      "exit_code": 1,
+      "name": "Assembly-CSharp-firstpass",
+      "ok": false,
+      "sample_errors": [
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Plugins\\Assembly-CSharp-firstpass\\DG\\Tweening\\DOTweenModuleUI.cs(247,8): error CS1547: Keyword 'void' cannot be used in this context",
+        "C:\\taming\\UnityProject-patched-test\\Assets\\Plugins\\Assembly-CSharp-firstpass\\DG\\Tweening\\DOTweenModuleUI.cs(247,59): error CS1525: Invalid expression term ';'"
+      ],
+      "sources": 8
+    }
+  },
+  "unity_data": "C:\\Unity6000\\Editor\\Data"
+}

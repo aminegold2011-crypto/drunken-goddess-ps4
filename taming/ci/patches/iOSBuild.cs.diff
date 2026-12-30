@@ -1,0 +1,122 @@
+--- a/scripts/taming/iOSBuild.cs
++++ b/scripts/taming/iOSBuild.cs
+@@ -154,11 +154,22 @@
+ 				"[iOSBuild] Expected " + ExpectedSceneCount + " enabled scenes in EditorBuildSettings.asset but found "
+ 				+ scenes.Length + ": " + string.Join(", ", scenes));
+ 		}
++		string projectRoot = Path.GetDirectoryName(Application.dataPath);
+ 		foreach (string scene in scenes)
+ 		{
+-			if (!File.Exists(scene))
+-			{
+-				throw new FileNotFoundException("[iOSBuild] Build scene is missing on disk: " + scene);
++			// Batch mode is launched with cwd = repository workspace while the
++			// Unity project lives in <workspace>/UnityProject, so a cwd-relative
++			// File.Exists(scene) check produced false negatives. Resolve both
++			// through the AssetDatabase (imported scene) and the project root.
++			SceneAsset sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(scene);
++			if (sceneAsset == null)
++			{
++				throw new FileNotFoundException("[iOSBuild] Build scene is not imported by Unity: " + scene);
++			}
++			string fullPath = Path.Combine(projectRoot, scene.Replace('/', Path.DirectorySeparatorChar));
++			if (!File.Exists(fullPath))
++			{
++				throw new FileNotFoundException("[iOSBuild] Build scene is missing on disk: " + fullPath);
+ 			}
+ 		}
+ 		return scenes;
+@@ -169,7 +180,7 @@
+ 		PlayerSettings.companyName = DefaultCompanyName;
+ 		PlayerSettings.productName = productName;
+ 		PlayerSettings.bundleVersion = version;
+-		PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, bundleId);
++		PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, bundleId);
+ 		PlayerSettings.iOS.buildNumber = buildNumber;
+ 		PlayerSettings.iOS.targetOSVersionString = targetOs;
+ 		PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
+@@ -186,17 +197,17 @@
+ 		PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+ 		PlayerSettings.allowedAutorotateToLandscapeRight = true;
+ 
+-		PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
+-		PlayerSettings.SetArchitecture(BuildTargetGroup.iOS, 1);
+-		PlayerSettings.SetIl2CppCompilerConfiguration(BuildTargetGroup.iOS, Il2CppCompilerConfiguration.Release);
++		PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
++		PlayerSettings.SetArchitecture(NamedBuildTarget.iOS, 1);
++		PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.iOS, Il2CppCompilerConfiguration.Release);
+ 		// Original ProjectSettings: iPhoneStrippingLevel 0, stripEngineCode 0.
+-		PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.iOS, ManagedStrippingLevel.Disabled);
++		PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Disabled);
+ 		PlayerSettings.stripEngineCode = false;
+ 		PlayerSettings.allowUnsafeCode = true;
+ 		PlayerSettings.usePlayerLog = true;
+ 
+ 		// Original ProjectSettings: apiCompatibilityLevel 3 (.NET Framework).
+-		PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.iOS, ApiCompatibilityLevel.NET_Unity_4_8);
++		PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.iOS, ApiCompatibilityLevel.NET_Unity_4_8);
+ 
+ 		// Original ProjectSettings: m_ActiveColorSpace 0 (Gamma).
+ 		PlayerSettings.colorSpace = ColorSpace.Gamma;
+@@ -216,6 +227,61 @@
+ 
+ 		ConfigureIosTextureCompression();
+ 		AssetDatabase.SaveAssets();
++		VerifyConfiguredPlayer(bundleId, version, buildNumber, targetOs, productName);
++	}
++
++	private static void VerifyConfiguredPlayer(string bundleId, string version, string buildNumber, string targetOs, string productName)
++	{
++		List<string> failures = new List<string>();
++		Action<string, object, object> expect = (name, actual, expected) =>
++		{
++			if (!object.Equals(actual, expected))
++			{
++				failures.Add(name + ": got '" + (actual ?? "<null>") + "', expected '" + (expected ?? "<null>") + "'");
++			}
++		};
++
++		expect("companyName", PlayerSettings.companyName, DefaultCompanyName);
++		expect("productName", PlayerSettings.productName, productName);
++		expect("bundleVersion", PlayerSettings.bundleVersion, version);
++		expect("applicationIdentifier(iOS)", PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.iOS), bundleId);
++		expect("iOS.buildNumber", PlayerSettings.iOS.buildNumber, buildNumber);
++		expect("iOS.targetOSVersionString", PlayerSettings.iOS.targetOSVersionString, targetOs);
++		expect("iOS.sdkVersion", PlayerSettings.iOS.sdkVersion, iOSSdkVersion.DeviceSDK);
++		expect("iOS.targetDevice", PlayerSettings.iOS.targetDevice, iOSTargetDevice.iPhoneAndiPad);
++		expect("iOS.requiresFullScreen", PlayerSettings.iOS.requiresFullScreen, true);
++		expect("statusBarHidden", PlayerSettings.statusBarHidden, true);
++		expect("defaultInterfaceOrientation", PlayerSettings.defaultInterfaceOrientation, UIOrientation.AutoRotation);
++		expect("allowedAutorotateToPortrait", PlayerSettings.allowedAutorotateToPortrait, false);
++		expect("allowedAutorotateToPortraitUpsideDown", PlayerSettings.allowedAutorotateToPortraitUpsideDown, false);
++		expect("allowedAutorotateToLandscapeLeft", PlayerSettings.allowedAutorotateToLandscapeLeft, true);
++		expect("allowedAutorotateToLandscapeRight", PlayerSettings.allowedAutorotateToLandscapeRight, true);
++		expect("scriptingBackend(iOS)", PlayerSettings.GetScriptingBackend(NamedBuildTarget.iOS), ScriptingImplementation.IL2CPP);
++		expect("architecture(iOS)", PlayerSettings.GetArchitecture(NamedBuildTarget.iOS), 1);
++		expect("il2CppCompilerConfiguration(iOS)", PlayerSettings.GetIl2CppCompilerConfiguration(NamedBuildTarget.iOS), Il2CppCompilerConfiguration.Release);
++		expect("managedStrippingLevel(iOS)", PlayerSettings.GetManagedStrippingLevel(NamedBuildTarget.iOS), ManagedStrippingLevel.Disabled);
++		expect("stripEngineCode", PlayerSettings.stripEngineCode, false);
++		expect("allowUnsafeCode", PlayerSettings.allowUnsafeCode, true);
++		expect("usePlayerLog", PlayerSettings.usePlayerLog, true);
++		expect("apiCompatibilityLevel(iOS)", PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.iOS), ApiCompatibilityLevel.NET_Unity_4_8);
++		expect("colorSpace", PlayerSettings.colorSpace, ColorSpace.Gamma);
++		expect("useDefaultGraphicsAPIs(iOS)", PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.iOS), false);
++		GraphicsDeviceType[] graphicsApis = PlayerSettings.GetGraphicsAPIs(BuildTarget.iOS);
++		bool onlyMetal = graphicsApis != null && graphicsApis.Length == 1 && graphicsApis[0] == GraphicsDeviceType.Metal;
++		expect("graphicsAPIs(iOS)", onlyMetal ? "Metal" : string.Join(",", graphicsApis ?? new GraphicsDeviceType[0]), "Metal");
++		expect("iOS.appleEnableAutomaticSigning", PlayerSettings.iOS.appleEnableAutomaticSigning, false);
++		expect("SplashScreen.show", PlayerSettings.SplashScreen.show, true);
++		expect("SplashScreen.showUnityLogo", PlayerSettings.SplashScreen.showUnityLogo, true);
++		expect("SplashScreen.unityLogoStyle", PlayerSettings.SplashScreen.unityLogoStyle, PlayerSettings.SplashScreen.UnityLogoStyle.LightOnDark);
++#if UNITY_2021_2_OR_NEWER
++		expect("iOSXcodeBuildConfig", EditorUserBuildSettings.iOSXcodeBuildConfig, XcodeBuildConfig.Release);
++#endif
++		if (failures.Count > 0)
++		{
++			throw new InvalidOperationException(
++				"[iOSBuild] PlayerSettings verification failed (" + failures.Count + "): " + string.Join("; ", failures));
++		}
++		Debug.Log("[iOSBuild] Verified configured iOS PlayerSettings.");
+ 	}
+ 
+ 	// Pin iOS texture compression to ASTC (Unity-recommended for A8+ iOS devices)

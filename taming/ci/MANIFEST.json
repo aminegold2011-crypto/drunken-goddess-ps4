@@ -1,0 +1,79 @@
+{
+  "description": "Install entries under target_path in the public CI repository. Patches and full replacement files are equivalent; new scripts must be copied (not in upstream).",
+  "files": [
+    {
+      "action": "replace",
+      "bundle_file": "taming/ci/files/.github/workflows/taming-ios.yml",
+      "bytes": 40339,
+      "patch": "taming/ci/patches/taming-ios.yml.diff",
+      "patched_sha256": "c3fb1025958070f6f8f3e0ab0d350bb209ffa7c4fa6637e4c2229bb5393d7b85",
+      "target_path": ".github/workflows/taming-ios.yml",
+      "upstream_sha256": "fabf9b9e5b338833ba06428baebc1354cf3fde44c0ffbb0c37695bdfdeb2f399"
+    },
+    {
+      "action": "replace",
+      "bundle_file": "taming/ci/files/scripts/taming/prepare_project.py",
+      "bytes": 13616,
+      "patch": "taming/ci/patches/prepare_project.py.diff",
+      "patched_sha256": "4687e94b7e19cac759d152f674a8d8046f03738c7e56b797738b7225d06ac135",
+      "target_path": "scripts/taming/prepare_project.py",
+      "upstream_sha256": "4ec511e3f391741e19a9c2b830c59434bf5467eec994f76edc0f57cb67763f74"
+    },
+    {
+      "action": "replace",
+      "bundle_file": "taming/ci/files/scripts/taming/iOSBuild.cs",
+      "bytes": 15870,
+      "patch": "taming/ci/patches/iOSBuild.cs.diff",
+      "patched_sha256": "7c5367b4b7a2a9b52355eb7a3b43f9faadeca89c5b2a6a96c5a10a032e6000bc",
+      "target_path": "scripts/taming/iOSBuild.cs",
+      "upstream_sha256": "d5ce8f96911780eed7780cfea32d6d26da5c85cdd0ee04d8960c596c6c3b34aa"
+    },
+    {
+      "action": "add_new",
+      "bundle_file": "taming/ci/files/scripts/taming/apply_taming_overlay.py",
+      "bytes": 6771,
+      "patch": null,
+      "patched_sha256": "e93dbab11221acc55afbe5de87e2f0074a56612efb9961bc999291abb14ed0e4",
+      "target_path": "scripts/taming/apply_taming_overlay.py",
+      "upstream_sha256": null
+    },
+    {
+      "action": "add_new",
+      "bundle_file": "taming/ci/files/scripts/taming/validate_taming_project.py",
+      "bytes": 11587,
+      "patch": null,
+      "patched_sha256": "3c52e2307110c01b08567e19a0b86fdfec9e287753486485a5208b8bf4a8821f",
+      "target_path": "scripts/taming/validate_taming_project.py",
+      "upstream_sha256": null
+    },
+    {
+      "action": "add_new",
+      "bundle_file": "taming/ci/files/scripts/taming/verify_ipa.py",
+      "bytes": 14929,
+      "patch": null,
+      "patched_sha256": "6fffeb6493155050bc67746455a66f0262eaa3ca3c588208a883462eca2710d2",
+      "target_path": "scripts/taming/verify_ipa.py",
+      "upstream_sha256": null
+    },
+    {
+      "action": "add_new",
+      "bundle_file": "taming/ci/files/taming-overrides/README.md",
+      "bytes": 1621,
+      "patch": null,
+      "patched_sha256": "4f7f3ec555a8ccd9e8385bd9bc853de88ae93e9403956cf1fb9c903b92e25b34",
+      "target_path": "taming-overrides/README.md",
+      "upstream_sha256": null
+    }
+  ],
+  "reference_commit": "c0f9f1e38e36bbff98a52f58dc1d636683dffc9c",
+  "reference_repo": "https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+  "task": "tam06",
+  "verification": {
+    "macos_unity_ci": "PENDING: requires GitHub Actions macos-26-intel runner and Unity license secrets",
+    "patched_iosbuild_roslyn": "taming/ci/baseline/roslyn_patched_iosbuild_raw.json (ok=true, errors=0)",
+    "preflight_raw": "taming/ci/baseline/project-preflight-raw.json (16 hard-marker files, 217 markers)",
+    "raw_baseline": "taming/ci/baseline/roslyn_baseline_raw.json (Assembly-CSharp 142 errors/15 files; firstpass 2 errors)",
+    "unit_tests": "python -m unittest discover -s taming/ci/tests -v (31 tests OK)",
+    "workflow_bash_syntax": "python taming/ci/tests/check_workflow_bash.py (steps=26 run_steps_checked=18 bad=0)"
+  }
+}

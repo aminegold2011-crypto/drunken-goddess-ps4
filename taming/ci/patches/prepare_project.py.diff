@@ -1,0 +1,101 @@
+--- a/scripts/taming/prepare_project.py
++++ b/scripts/taming/prepare_project.py
+@@ -81,6 +81,11 @@
+     return count
+ 
+ 
++def rel_posix(path, start):
++    """Stable forward-slash relative path (identical on Windows and POSIX)."""
++    return os.path.relpath(path, start).replace(os.sep, "/")
++
++
+ def drop_files(project):
+     removed = []
+     for rel in sorted(DROP_FILES):
+@@ -99,19 +104,25 @@
+     plugins = os.path.join(project, "Assets", "Plugins")
+     if not os.path.isdir(plugins):
+         raise PrepareError("Assets/Plugins directory missing from export")
+-    pattern = re.compile(r"(\n    Editor:\n      enabled: )0(\n)")
++    # Accept LF and CRLF metadata (read/write with newline="" to preserve the
++    # file's existing line endings instead of converting them).
++    pattern = re.compile(r"(\r?\n    Editor:\r?\n      enabled: )0(\r?\n)")
++    enabled_pattern = re.compile(r"\r?\n    Editor:\r?\n      enabled: 1\r?\n")
++    disabled_pattern = re.compile(r"\r?\n    Editor:\r?\n      enabled: 0\r?\n")
+     patched = []
+     for root, _dirs, files in os.walk(plugins):
+         for name in sorted(files):
+             if not name.endswith(".dll.meta"):
+                 continue
+             path = os.path.join(root, name)
+-            text = open(path, encoding="utf-8", errors="replace").read()
++            with open(path, encoding="utf-8", errors="replace", newline="") as handle:
++                text = handle.read()
+             new_text, n = pattern.subn(r"\g<1>1\g<2>", text)
+             if n:
+-                open(path, "w", encoding="utf-8").write(new_text)
+-                patched.append(os.path.relpath(path, project))
+-            elif not re.search(r"\n    Editor:\n      enabled: 1\n", text):
++                with open(path, "w", encoding="utf-8", newline="") as handle:
++                    handle.write(new_text)
++                patched.append(rel_posix(path, project))
++            elif not enabled_pattern.search(text):
+                 raise PrepareError("plugin meta has no Editor platform entry: " + path)
+     if len(patched) < min_patched:
+         raise PrepareError("expected >=%d plugin metas patched, got %d" % (min_patched, len(patched)))
+@@ -122,9 +133,10 @@
+             if not name.endswith(".dll.meta"):
+                 continue
+             path = os.path.join(root, name)
+-            text = open(path, encoding="utf-8", errors="replace").read()
+-            if re.search(r"\n    Editor:\n      enabled: 0\n", text):
+-                still_disabled.append(os.path.relpath(path, project))
++            with open(path, encoding="utf-8", errors="replace", newline="") as handle:
++                text = handle.read()
++            if disabled_pattern.search(text):
++                still_disabled.append(rel_posix(path, project))
+     if still_disabled:
+         raise PrepareError("plugin metas still Editor-disabled: %s" % still_disabled[:5])
+     return patched
+@@ -182,8 +194,10 @@
+     editor_script = os.path.join(project, *EDITOR_SCRIPT_TARGET.split("/"))
+     if not os.path.isfile(editor_script):
+         raise PrepareError("iOSBuild.cs editor script missing")
+-    if os.path.exists(os.path.join(project, "Assets", "Plugins", "UnityEngine.UnityConsentModule.dll")):
+-        raise PrepareError("UnityEngine.UnityConsentModule.dll was not dropped")
++    for rel in sorted(DROP_FILES):
++        for suffix in ("", ".meta"):
++            if os.path.exists(os.path.join(project, *rel.split("/")) + suffix):
++                raise PrepareError("duplicate exported file was not dropped: " + rel + suffix)
+     print("Prepared UnityProject: %d scripts, %d plugin DLLs, %d scenes, Unity %s"
+           % (len(scripts), len(plugin_dlls), len(EXPECTED_SCENES), version))
+     return {"scripts": len(scripts), "plugin_dlls": len(plugin_dlls), "scenes": len(EXPECTED_SCENES)}
+@@ -227,9 +241,13 @@
+     try:
+         zip_path = os.path.join(tmp, "export.zip")
+         with zipfile.ZipFile(zip_path, "w") as zf:
++            # Exercise both LF and CRLF metas so the Windows and macOS paths stay covered.
+             zf.writestr(EXPORT_PREFIX + "Assets/Plugins/Test.dll.meta",
+                         "fileFormatVersion: 2\nguid: 0123456789abcdef0123456789abcdef\nPluginImporter:\n  platformData:\n    Any:\n      enabled: 1\n    Editor:\n      enabled: 0\n")
++            zf.writestr(EXPORT_PREFIX + "Assets/Plugins/TestCrlf.dll.meta",
++                        "fileFormatVersion: 2\r\nguid: fedcba9876543210fedcba9876543210\r\nPluginImporter:\r\n  platformData:\r\n    Any:\r\n      enabled: 1\r\n    Editor:\r\n      enabled: 0\r\n")
+             zf.writestr(EXPORT_PREFIX + "Assets/Plugins/Test.dll", b"MZ")
++            zf.writestr(EXPORT_PREFIX + "Assets/Plugins/TestCrlf.dll", b"MZ")
+             zf.writestr(EXPORT_PREFIX + "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs", "")
+             zf.writestr(EXPORT_PREFIX + "ProjectSettings/ProjectVersion.txt",
+                         "m_EditorVersion: %s\n" % EXPECTED_UNITY_VERSION)
+@@ -244,10 +262,12 @@
+         extracted = extract_export(zip_path, project, min_files=1)
+         assert extracted >= 1
+         drop_files(project)
+-        patched = enable_editor_for_plugins(project, min_patched=1)
+-        assert patched == ["Assets/Plugins/Test.dll.meta"], patched
++        patched = enable_editor_for_plugins(project, min_patched=2)
++        assert patched == ["Assets/Plugins/Test.dll.meta", "Assets/Plugins/TestCrlf.dll.meta"], patched
+         text = open(os.path.join(project, "Assets", "Plugins", "Test.dll.meta"), encoding="utf-8").read()
+         assert "\n    Editor:\n      enabled: 1\n" in text
++        crlf_bytes = open(os.path.join(project, "Assets", "Plugins", "TestCrlf.dll.meta"), "rb").read()
++        assert b"\r\n    Editor:\r\n      enabled: 1\r\n" in crlf_bytes, crlf_bytes
+         install_editor_script(project)
+         validate(project, min_scripts=0, min_plugins=0)
+         print("selftest OK")
