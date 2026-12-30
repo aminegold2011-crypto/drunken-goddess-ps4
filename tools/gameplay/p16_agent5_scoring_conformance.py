@@ -59,8 +59,11 @@ EXPECTED_BY_UNIT = {
     "U19": 70, "U20": 1,
 }
 # SHA-256 over the canonical JSON encoding produced by _canonical_bytes().
-EXPECTED_CANONICAL_SHA256 = "f167e6e9aa3bc73723f49452019ea40495f72eb3237a05e39fe2e01561bcf7f9"
-EXPECTED_CANONICAL_BYTES = 164370
+# p86 refresh: analysis/gameplay/scoring_vectors.json at b6fd9a2/p86 carries the
+# agent-10 B_LP_START resolution (H5/U05 resolved) and is still 414 vectors / 60
+# runners / 30 units; only the canonical bytes/sha pins changed.
+EXPECTED_CANONICAL_SHA256 = "41d5367e1d377d84856471f3e3e852f343ca1a84544c23cb2328dba36b3bdd36"
+EXPECTED_CANONICAL_BYTES = 164377
 ID_RE = re.compile(r"^[A-Za-z0-9_]+$")
 
 

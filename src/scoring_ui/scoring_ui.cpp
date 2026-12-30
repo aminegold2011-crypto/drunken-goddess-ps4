@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <string>
-#include <type_traits>
 #include <utility>
 
 namespace dg::scoring_ui {
@@ -10,27 +9,6 @@ namespace dg::scoring_ui {
 namespace {
 
 using ui::Visibility;
-
-// U16 hide byte (+0x340) is carried by agent-36's recovered scoring.h as
-// GrowthTransitionInput::hide_retry_button / ChoiceDialogModel::hide_retry_button.
-// The detection keeps the adapter compiling against the pre-merge scoring.h too.
-template <typename T, typename = void>
-struct HasHideRetryButton : std::false_type {};
-
-template <typename T>
-struct HasHideRetryButton<T, std::void_t<decltype(std::declval<T>().hide_retry_button)>>
-    : std::true_type {};
-
-template <typename T>
-bool hide_retry_flag(const T& value)
-{
-    if constexpr (HasHideRetryButton<T>::value) {
-        return value.hide_retry_button;
-    } else {
-        (void)value;
-        return false;
-    }
-}
 
 void fail(BindingReport& report, const std::string& path)
 {
@@ -122,7 +100,7 @@ DifficultyUiResult bind_difficulty_selection(ui::ScreenRuntime& rt, const Scorin
     const std::string common = "Root/PanelOverlay/WB_Common_Frame";
     bind_vis(rt, report, common + "/HeadingRoot", Visibility::Visible);
     bind_text(rt, report, common + "/HeadingRoot/HeadingTextBlock",
-              texts.resolve_key("SYS_SELECT_DIFFICULTY", "Difficulty"));
+              texts.resolve_key("SYS_SELECT_DIFFICULTY"));
     bind_text(rt, report, common + "/HeadingRoot/HeadingSerifTextBlock", "");
 
     // Difficulty cards + selection check marks.
@@ -132,9 +110,9 @@ DifficultyUiResult bind_difficulty_selection(ui::ScreenRuntime& rt, const Scorin
         bind_text(rt, report,
                   card_path +
                       "/Overlay_Root/CardContent/CardBody/Header/BandRoot/Text_Title",
-                  texts.resolve_key(card.title_key, card.title_en));
+                  texts.resolve_key(card.title_key));
         bind_text(rt, report, card_path + "/Overlay_Root/CardContent/CardBody/Text_Description",
-                  texts.resolve_key(card.description_key, card.description_en));
+                  texts.resolve_key(card.description_key));
         bind_vis(rt, report,
                  card_path + "/Overlay_Root/CardContent/CardBody/Header/CheckRoot/"
                              "CheckOverlay/Image_Check",
@@ -160,7 +138,7 @@ DifficultyUiResult bind_difficulty_selection(ui::ScreenRuntime& rt, const Scorin
         const std::string base = std::string(kLeftPanel) + "/" + row.row + "/" + row.row +
                                  "_Size/" + row.row + "_Box";
         bind_text(rt, report, base + "/Label_" + row.suffix,
-                  texts.resolve_key(row.label_key, scoring::localized_text(row.label_key)));
+                  texts.resolve_key(row.label_key));
         bind_text(rt, report, base + "/Text_" + row.suffix, std::to_string(row.value));
     }
 
@@ -179,10 +157,10 @@ DifficultyUiResult bind_difficulty_selection(ui::ScreenRuntime& rt, const Scorin
     // Footer confirm/back labels.
     bind_text(rt, report,
               "Root/PanelOverlay/Content/FooterOverlay/YesButton/NavButton/NavText",
-              texts.resolve_key("SYS_05BTN_SET_051", "Confirm"));
+              texts.resolve_key("SYS_05BTN_SET_051"));
     bind_text(rt, report,
               "Root/PanelOverlay/Content/FooterOverlay/NoButton/NavButton/NavText",
-              texts.resolve_key("SYS_05BTN_SET_052", "Back"));
+              texts.resolve_key("SYS_05BTN_SET_052"));
 
     result.ok = report.ok();
     return result;
@@ -220,10 +198,10 @@ ScoringUiBinder::ScoringUiBinder(ui::WidgetCatalog& catalog, std::string languag
     ending_table_loaded_ = extra_loc_.load_table_file("EndingCall", path, &ending_table_error_);
 }
 
-std::string ScoringUiBinder::resolve_key(std::string_view key, std::string_view fallback_en) const
+std::string ScoringUiBinder::resolve_key(std::string_view key) const
 {
     if (key.empty()) {
-        return std::string(fallback_en);
+        return std::string();
     }
     const std::string k(key);
     std::string text = catalog_.localization().resolve("UI", k, language_);
@@ -235,9 +213,6 @@ std::string ScoringUiBinder::resolve_key(std::string_view key, std::string_view 
     }
     if (text.empty()) {
         text = std::string(scoring::localized_text(k));
-    }
-    if (text.empty()) {
-        text = std::string(fallback_en);
     }
     return text;
 }
@@ -261,7 +236,7 @@ bool bind_gauge(ui::ScreenRuntime& rt, std::string_view gauge_prefix,
         bind_text(rt, local, base + "/SizeBox_0/Overlay_Gauge/HorizontalBox_0/Text_NextXP",
                   std::to_string(state.next_xp));
         bind_text(rt, local, base + "/HorizontalBox_50/TextBlock_55",
-                  texts.resolve_key(label_key, scoring::localized_text(label_key)));
+                  texts.resolve_key(label_key));
         bind_text(rt, local, base + "/HorizontalBox_50/Text_CurrentLevel",
                   std::to_string(state.current_level));
         bind_text(rt, local, base + "/HorizontalBox_50/Text_MaxLevel",
@@ -314,9 +289,14 @@ int bind_status_rows(ui::ScreenRuntime& rt, ui::WidgetCatalog& ui_catalog,
             const std::string row_path =
                 rt.model().nodes[static_cast<std::size_t>(row_root)].path;
             // g02 StatusUpItem::category is a display key for stat rows (e.g.
-            // SYS_05BTN_MNU_020) or a raw parameter name (e.g. TrickCount).
-            bind_text(rt, local, row_path + "/HorizontalBox_22/Text_Category",
-                      texts.resolve_key(item.category, item.category));
+            // SYS_05BTN_MNU_020) or a raw parameter identity (e.g. LP,
+            // TrickCount). Raw identities that are not localization keys are
+            // rendered verbatim as their g02 parameter name.
+            std::string category_text = texts.resolve_key(item.category);
+            if (category_text.empty()) {
+                category_text = item.category;
+            }
+            bind_text(rt, local, row_path + "/HorizontalBox_22/Text_Category", category_text);
             bind_text(rt, local, row_path + "/HorizontalBox_22/SizeBox_1/Overlay_0/Text_Old",
                       std::to_string(item.old_value));
             bind_text(rt, local, row_path + "/HorizontalBox_22/SizeBox_1/Overlay_0/Text_New",
@@ -351,15 +331,15 @@ bool bind_choice_dialog(ui::ScreenRuntime& choice_rt, const ScoringUiBinder& tex
         right_switcher +
         "/Overlay_UseCoin_Right/SizeBox_UseCoin_Right/VerticalBox_UseCoin_Right";
 
-    const std::string left_text = texts.resolve_key(choice.left_text_key, choice.left_text_en);
-    const std::string right_base_text =
-        texts.resolve_key(choice.right_text_key, choice.right_text_en);
+    const std::string left_text = texts.resolve_key(choice.left_text_key);
+    const std::string right_base_text = texts.resolve_key(choice.right_text_key);
     // U16 ResolveRetryButtonText hide byte (+0x340) -> empty right label.
-    const bool hide_retry = hide_retry_flag(choice);
+    const bool hide_retry = choice.hide_retry_button;
     const std::string right_text = recovered::resolve_retry_button_text(
         hide_retry, right_base_text, right_base_text);
     const std::string count_text = std::to_string(use_money_count);
-    // Coin gating only checks GetCoin() < UseMoneyCount to disable; no deduction.
+    // Coin gating only checks GetCoin() < UseMoneyCount to disable; no
+    // deduction and no disabled widget state in the extracted WB_Choise tree.
     const recovered::ChoiceGating gating =
         recovered::evaluate_choice_gating(0, choice.use_money, use_money_count);
 
@@ -402,7 +382,7 @@ GrowthUiResult bind_game_over(ui::ScreenRuntime& rt, ui::ScreenRuntime* choice_r
     // the right label through ResolveRetryButtonText(SYS_05BTN_TTL_000):
     // hide byte -> empty, nonempty override key -> override, else default.
     result.transition.choice.use_money = recovered::kGameOverChoiceUseMoney;
-    const bool hide_retry = hide_retry_flag(input);
+    const bool hide_retry = input.hide_retry_button;
     const std::string default_retry_key = "SYS_05BTN_TTL_000";
     std::string right_key;
     if (hooks.resolve_retry_text) {
@@ -416,18 +396,9 @@ GrowthUiResult bind_game_over(ui::ScreenRuntime& rt, ui::ScreenRuntime* choice_r
             hide_retry, input.retry_text_override_key, default_retry_key);
     }
     result.transition.choice.retry_text_resolved = true;
-    if (result.transition.choice.right_text_key != right_key) {
-        result.transition.choice.right_text_key = right_key;
-        if (right_key.empty()) {
-            result.transition.choice.right_text_en.clear();
-        } else {
-            result.transition.choice.right_text_en =
-                texts.resolve_key(right_key, scoring::localized_text(right_key));
-            if (result.transition.choice.right_text_en.empty()) {
-                result.transition.choice.right_text_en = right_key;
-            }
-        }
-    }
+    result.transition.choice.right_text_key = right_key;
+    result.transition.choice.right_text_en =
+        right_key.empty() ? std::string() : texts.resolve_key(right_key);
 
     const scoring::ResultScreenLayout& layout = result.transition.layout;
 
@@ -438,7 +409,7 @@ GrowthUiResult bind_game_over(ui::ScreenRuntime& rt, ui::ScreenRuntime* choice_r
     bind_vis(rt, report, "CanvasPanel_19/SkipButton",
              layout.skip_button_available ? Visibility::Visible : Visibility::Collapsed);
     bind_text(rt, report, "CanvasPanel_19/SkipButton/SkipButton/LabelText",
-              texts.resolve_key("SYS_05BTN_EVT_000", "Skip"));
+              texts.resolve_key("SYS_05BTN_EVT_000"));
     bind_gauge(rt, "CanvasPanel_19/VerticalBox_67/WB_GameOver_Gauge",
                result.transition.gauge_after, texts, layout.gauge_label_key, &report);
 
@@ -467,10 +438,10 @@ EndingUiResult bind_ending(ui::ScreenRuntime& rt, const ScoringUiBinder& texts, 
         return result;
     }
 
-    result.name_text = texts.resolve_key(ending->name_key, ending->name_en);
-    result.heading_text = texts.resolve_key(ending->heading_key, ending->heading_en);
+    result.name_text = texts.resolve_key(ending->name_key);
+    result.heading_text = texts.resolve_key(ending->heading_key);
     const std::string voice_key = std::string(ending->name_key) + "_VOICE";
-    result.voice_text = texts.resolve_key(voice_key, "");
+    result.voice_text = texts.resolve_key(voice_key);
 
     bind_text(rt, report, "RootCanvas/NameText", result.name_text);
     bind_vis(rt, report, "RootCanvas/CommonFrame/HeadingRoot", Visibility::Visible);
@@ -503,9 +474,9 @@ DeckBonusUiResult bind_deck_bonus(ui::ScreenRuntime& rt, const ScoringUiBinder& 
     DeckBonusUiResult result;
     BindingReport& report = result.bind;
     result.display = scoring::build_deck_bonus_display(inputs, hooks);
-    // U09: OutBonusResult is recovered natively (CalcDrinkDeckBonus). The
-    // scoring layer only resolves it when the legacy hook is provided, so fill
-    // the recovered value while preserving hook/format override precedence.
+    // U09: OutBonusResult is recovered natively (CalcDrinkDeckBonus). When the
+    // scoring layer reports bonus_resolved=false, fill the recovered aggregate
+    // value and event trace while preserving hook/format override precedence.
     const bool scored_resolved = result.display.bonus_resolved;
     if (!scored_resolved) {
         const recovered::DeckBonusTotals totals = recovered::calc_drink_deck_bonus_aggregate(
@@ -535,7 +506,7 @@ DeckBonusUiResult bind_deck_bonus(ui::ScreenRuntime& rt, const ScoringUiBinder& 
 
     const std::string base = "CanvasPanel_54/Overlay_85/VerticalBox_26";
     bind_text(rt, report, base + "/Overlay_0/Text_Heading",
-              texts.resolve_key(result.display.heading_key, result.display.heading_en));
+              texts.resolve_key(result.display.heading_key));
 
     // g02 already formats the three lines ("<label> : <value>"); bind them
     // verbatim instead of re-formatting here.
@@ -614,6 +585,7 @@ BoardScoreUiResult bind_board_score(ui::ScreenRuntime& rt, int previous, int cur
     if (!result.plan.play_rate_resolved) {
         result.plan.play_rate = recovered::board_count_up_play_rate(
             static_cast<double>(result.plan.length), 1.0, 0.0);
+        result.plan.play_rate_resolved = true;
     }
     result.bind.events = result.plan.events;
     bind_text(rt, result.bind, "Overlay_Score/VerticalBox/TextBlock_Name", std::string(name));
@@ -675,16 +647,15 @@ OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, i
     if (hooks.overkill_predicate) {
         result.evaluation.overkill =
             hooks.overkill_predicate(intoxication, alcohol_max, reference_overkill);
-        result.evaluation.resolved = true;
     } else {
         result.evaluation.overkill = reference_overkill;
-        result.evaluation.resolved = false;
     }
+    result.evaluation.resolved = true;
     result.evaluation.events.push_back(scoring::make_event(
         scoring::EventType::OverkillEvaluated, "g02.overkill", intoxication, alcohol_max,
         result.evaluation.excess));
     result.widget_text_key = std::string(result.evaluation.widget_text_key);
-    result.widget_text = texts.resolve_key(result.widget_text_key, "Overkill Bonus");
+    result.widget_text = texts.resolve_key(result.widget_text_key);
     const ui::CatalogPackage* pkg = texts.catalog().find_package(screens::kOverkill);
     result.runtime_bindable = pkg != nullptr && pkg->widgets > 0;
     result.widget_layout = recovered::overkill_layout();

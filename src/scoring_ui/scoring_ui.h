@@ -1,17 +1,21 @@
-// Scoring / difficulty / result-screen UI adapter (task r17).
+// Scoring / difficulty / result-screen UI adapter (task r17; p16 recovered
+// conformance in p86).
 //
-// Binds the deterministic outputs of dg::gameplay::scoring (g02) onto the
-// executable extracted screen models driven by dg::ui::ScreenRuntime (r06).
+// Binds the deterministic outputs of dg::gameplay::scoring (g02, p16 recovered
+// rebind) onto the executable extracted screen models driven by
+// dg::ui::ScreenRuntime (r06).
 //
-// Design constraints (see reports/tasks/r17.md and reports/helpers/p16-agent-48.md):
+// Design constraints (see reports/helpers/p16-agent-48.md and
+// reports/helpers/p16-agent-4.md):
 //   * Result-screen composition recovered in p16 (deck U09, overkill H9/U10,
 //     retry text/flags U16, WB_Coin U12, board play-rate U13, signed number
 //     format U18 and result event-script plans) lives in
 //     scoring_ui/recovered_result_composition.h and is wired in here, taking
-//     precedence with the existing ScoringHooks kept as overrides. Non-result
-//     scoring data (XP, levels, rank, endings, difficulty) still comes from
-//     dg::gameplay::scoring. GrowthGauge/CoinAnimator/BoardScoreCountPlan are
-//     reused directly so animation stepping stays owned by g02.
+//     precedence with the existing ScoringHooks kept as overrides. Scoring
+//     values (XP, levels, rank, endings, difficulty, deck bonus, overkill,
+//     coin step and board play rate) come from dg::gameplay::scoring.
+//     GrowthGauge/CoinAnimator/BoardScoreCountPlan are reused directly so
+//     animation stepping stays owned by g02.
 //   * No parallel screen manager: the caller owns the ScreenRuntime instances
 //     (one per extracted widget screen) and the WidgetCatalog, loads them via
 //     ScreenRuntime::load_extracted, and passes them in. The adapter only
@@ -21,9 +25,11 @@
 //     unchanged; the adapter adds only two explicit binding parameters
 //     (choice dialog `use_money_count`, board score actor name).
 //
-// Evidence: extracted widget layouts analysis/ui/layouts/widgets/**/*.json,
-// docs/gameplay/scoring.md, analysis/gameplay/scoring.json (g02/b14) and
-// reports/tasks/g02.md. Unknowns are listed in reports/tasks/r17.md.
+// Evidence: recovered p07 dossier analysis/gameplay/scoring_recovered.json,
+// extracted widget layouts analysis/ui/layouts/widgets/**/*.json,
+// docs/gameplay/scoring.md, analysis/gameplay/scoring.json (g02/b14) and the
+// extracted localization tables
+// analysis/gameplay/extracted/text/DA_LocalizeTextData_*.json.
 #pragma once
 
 #include <array>
@@ -66,15 +72,17 @@ struct BindingReport {
 // Text resolver shared by all bind functions. Lookup order:
 //   1. WidgetCatalog localization tables (UI, System) in `language`,
 //   2. EndingCall table auto-loaded from the repo text directory,
-//   3. g02 localized_text(key) (English),
-//   4. `fallback_en`.
+//   3. dg::gameplay::scoring::localized_text(key) (recovered extracted
+//      English table).
+// Missing keys resolve to an empty string so the screen renders blank instead
+// of invented English text.
 class ScoringUiBinder {
 public:
     explicit ScoringUiBinder(ui::WidgetCatalog& catalog, std::string language = "en");
 
     const ui::WidgetCatalog& catalog() const { return catalog_; }
     const std::string& language() const { return language_; }
-    std::string resolve_key(std::string_view key, std::string_view fallback_en = {}) const;
+    std::string resolve_key(std::string_view key) const;
     bool ending_table_loaded() const { return ending_table_loaded_; }
     const std::string& ending_table_error() const { return ending_table_error_; }
 
@@ -147,12 +155,13 @@ int bind_status_rows(ui::ScreenRuntime& rt, ui::WidgetCatalog& ui_catalog,
 // Binds a ChoiceDialogModel onto WB_Choise: both text switchers
 // (0 = plain text, 1 = "use money" text + coin count), the plain/coin text
 // variants and the "View Hand" button label. `use_money_count` mirrors the
-// WB_Choise UseMoneyCount default (10); g02 ChoiceDialogModel does not carry a
-// cost field (unknown U-choice-cost). Recovered p07 U16: the WB_GameOver-created
-// WB_Choise has UseMoney=false; ResolveRetryButtonText hides the right label
-// when the hide byte (+0x340) is set, otherwise uses the override/default text.
-// Coin gating only disables the right button when GetCoin() < UseMoneyCount;
-// coins are never deducted here.
+// WB_Choise UseMoneyCount default (10, recovered kChoiceDefaultUseMoneyCount).
+// Recovered p07 U16: the WB_GameOver-created WB_Choise has UseMoney=false;
+// ResolveRetryButtonText hides the right label when hide_retry_button (+0x340)
+// is set, otherwise uses the override/default key. Coin gating disables the
+// right button only when use_money and GetCoin() < UseMoneyCount; coins are
+// never deducted here and the extracted WB_Choise layout exposes no disabled
+// button state.
 bool bind_choice_dialog(ui::ScreenRuntime& choice_rt, const ScoringUiBinder& texts,
                         const scoring::ChoiceDialogModel& choice, int use_money_count = 10,
                         BindingReport* report = nullptr);
@@ -170,7 +179,7 @@ struct EndingUiResult {
 
 // Binds an ending by ID (1..11): NameText, CommonFrame heading + serif voice
 // line, FullVoiceText and Normal/Full layout visibility. Picture textures
-// (T_ENDING_*) are not bound; see reports/tasks/r17.md.
+// (T_ENDING_*) are not bound; see analysis/gameplay/scoring_recovered.json.
 EndingUiResult bind_ending(ui::ScreenRuntime& rt, const ScoringUiBinder& texts, int ending_id,
                            const scoring::ScoringCatalog& scoring_catalog =
                                scoring::default_catalog());
@@ -187,8 +196,8 @@ struct DeckBonusUiResult {
 // bonus. U09 is resolved natively with the recovered CalcDrinkDeckBonus
 // formula: HorizontalBox_59 is Visible and TextBlock_CoinBonus carries
 // MakeSignedNumberText(OutBonusResult) ("+N"), overwriting the extracted CDO
-// "+28" placeholder. `hooks.deck_bonus_result` / `hooks.format_signed_number`
-// keep override precedence.
+// "+28" text. `hooks.deck_bonus_result` / `hooks.format_signed_number` keep
+// override precedence.
 DeckBonusUiResult bind_deck_bonus(ui::ScreenRuntime& rt, const ScoringUiBinder& texts,
                                   const scoring::DeckBonusInputs& inputs,
                                   const scoring::ScoringHooks& hooks = {});
@@ -225,9 +234,9 @@ struct BoardScoreUiResult {
 
 // Binds TextBlock_Name / TextBlock_Score (final `current`) / TextBlock_MAX and
 // returns g02 plan_board_score_count for per-step animation. Without
-// hooks.board_play_rate the recovered U13 fallback (1.0) applies; the Duration
-// source is unresolved (B_BOARD_DURATION), so callers with known animation
-// timing should use bind_board_score_timed.
+// hooks.board_play_rate the recovered U13 fallback (1.0) applies and sets
+// play_rate_resolved; the Duration source is unresolved (B_BOARD_DURATION), so
+// callers with known animation timing should use bind_board_score_timed.
 BoardScoreUiResult bind_board_score(ui::ScreenRuntime& rt, int previous, int current,
                                     int current_max, std::string_view name = "FAM",
                                     const scoring::ScoringHooks& hooks = {});
@@ -259,7 +268,9 @@ struct OverkillUiResult {
 };
 
 // Evaluates the recovered IsFamOverkill predicate (max(0, alcohol-alcohol_max)
-// >= 10, player_status.byte_0x120 == 0) and resolves SYS_05BTN_ING_070.
+// >= max(1, Rule.OverkillAlcoholMargin) with CDO margin 10,
+// player_status.byte_0x120 == 0) and resolves SYS_05BTN_ING_070. The default
+// path and hooks.overkill_predicate both report resolved=true.
 // WB_OverkillBonus has no extracted widget tree (0 widgets in
 // analysis/ui/layouts), so no ScreenRuntime binding is attempted; the recovered
 // ctor/CDO layout, brush and 4 native children are exposed in the result.
