@@ -1,0 +1,384 @@
+{
+  "checked_tree": "b9c4a2427139fa1deb8a254f97e8cb8e217a3a86",
+  "checks": {
+    "all_frames_vs_owner_harness": {
+      "frame_hashes_checked": 84,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "scenarios_checked": 28,
+      "scenarios_expected": 28
+    },
+    "colour_checks": {
+      "disabled_continue_label_region_455_349_505_361": {
+        "port_title_default": {
+          "C0C0C0_pixels": 75,
+          "FF005A_pixels": 0,
+          "dimmed_pink_139_22_66_pixels": 0
+        },
+        "port_title_has_save": {
+          "C0C0C0_pixels": 0,
+          "FF005A_pixels": 75,
+          "dimmed_pink_139_22_66_pixels": 0
+        }
+      },
+      "original_006_video_05": {
+        "FF005A_bbox_xyxy": [
+          453,
+          382,
+          505,
+          425
+        ],
+        "continue_label_region_455_349_505_361": {
+          "C0C0C0_pixels": 0,
+          "FF005A_pixels": 0,
+          "dimmed_pink_139_22_66_pixels": 94
+        },
+        "exact_2D2B2E_pixels": 14,
+        "exact_FF005A_pixels": 144
+      },
+      "original_139_title_after_save_b": {
+        "FF005A_bbox_xyxy": [
+          453,
+          350,
+          505,
+          423
+        ],
+        "continue_label_region_455_349_505_361": {
+          "C0C0C0_pixels": 0,
+          "FF005A_pixels": 74,
+          "dimmed_pink_139_22_66_pixels": 0
+        },
+        "exact_2D2B2E_pixels": 4,
+        "exact_FF005A_pixels": 215
+      },
+      "port_title_default_exact_2E2B30": {
+        "pixels": 1
+      },
+      "port_title_default_exact_FF005A": {
+        "bbox_xyxy": [
+          463,
+          383,
+          496,
+          423
+        ],
+        "pixels": 151
+      },
+      "port_title_has_save_exact_FF005A": {
+        "bbox_xyxy": [
+          463,
+          351,
+          496,
+          423
+        ],
+        "pixels": 226
+      },
+      "title_default_vs_has_save_distinct": true
+    },
+    "evidence_vs_owner": {
+      "entries_compared": 66,
+      "entry_diff_count": 0,
+      "entry_diffs": [],
+      "summary_diff_count": 0,
+      "summary_diffs": []
+    },
+    "exe_binary_diff": {
+      "differing_bytes": 42,
+      "differing_ranges": 8,
+      "ranges": [
+        [
+          "0xf8",
+          "0xf9"
+        ],
+        [
+          "0xba4d2",
+          "0xba4d3"
+        ],
+        [
+          "0xc5924",
+          "0xc5925"
+        ],
+        [
+          "0xd92fb",
+          "0xd9302"
+        ],
+        [
+          "0xd94bb",
+          "0xd94c2"
+        ],
+        [
+          "0xd9972",
+          "0xd9979"
+        ],
+        [
+          "0xd9e6c",
+          "0xd9e73"
+        ],
+        [
+          "0xd9eb0",
+          "0xd9eb7"
+        ]
+      ],
+      "same_size": true,
+      "sha256_a": "f949d6c95d5f22fed85b1df6da763616ca15ee40f5651ce80964362361fa45d4",
+      "sha256_b": "c3e8f8363161893b99ed785139e0c36335a4e7e056990f36d588efbdfc7ea2f9",
+      "size": 923648
+    },
+    "fresh_frames": {
+      "count": 28,
+      "scenarios": [
+        "bar_hud",
+        "boot",
+        "choice",
+        "choice_simple",
+        "comic",
+        "credits",
+        "difficulty_select",
+        "drink_result",
+        "ending",
+        "ending_kari",
+        "game_menu",
+        "game_menu_quit",
+        "game_menu_title_confirm",
+        "game_over",
+        "language_select",
+        "main_hud",
+        "search_level_round_banner",
+        "search_mode",
+        "settings_basic",
+        "settings_confirm",
+        "settings_language",
+        "settings_sound",
+        "tips",
+        "title_default",
+        "title_delete_confirm",
+        "title_exit_confirm",
+        "title_has_save",
+        "trick_list"
+      ],
+      "sidecar_fnv_matches": 0
+    },
+    "matte_linearity": {
+      "per_scenario": {
+        "bar_hud": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "boot": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "choice": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "choice_simple": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "comic": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "credits": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "difficulty_select": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "drink_result": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "ending": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "ending_kari": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "game_menu": {
+          "outliers": [
+            {
+              "deltas": [
+                4,
+                1,
+                4
+              ],
+              "spread": 3,
+              "x": 206,
+              "y": 263
+            }
+          ],
+          "spread_gt2_pixels": 1
+        },
+        "game_menu_quit": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "game_menu_title_confirm": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "game_over": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "language_select": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "main_hud": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "search_level_round_banner": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "search_mode": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "settings_basic": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "settings_confirm": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "settings_language": {
+          "outliers": [
+            {
+              "deltas": [
+                1,
+                4,
+                1
+              ],
+              "spread": 3,
+              "x": 746,
+              "y": 254
+            },
+            {
+              "deltas": [
+                3,
+                0,
+                2
+              ],
+              "spread": 3,
+              "x": 188,
+              "y": 270
+            },
+            {
+              "deltas": [
+                0,
+                3,
+                0
+              ],
+              "spread": 3,
+              "x": 768,
+              "y": 296
+            },
+            {
+              "deltas": [
+                4,
+                1,
+                4
+              ],
+              "spread": 3,
+              "x": 339,
+              "y": 336
+            },
+            {
+              "deltas": [
+                1,
+                4,
+                1
+              ],
+              "spread": 3,
+              "x": 360,
+              "y": 337
+            }
+          ],
+          "spread_gt2_pixels": 5
+        },
+        "settings_sound": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "tips": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "title_default": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "title_delete_confirm": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "title_exit_confirm": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "title_has_save": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        },
+        "trick_list": {
+          "outliers": [],
+          "spread_gt2_pixels": 0
+        }
+      },
+      "scenarios_checked": 28,
+      "total_spread_gt2_pixels": 6
+    },
+    "originals_manifest": {
+      "mapping_sha256": "b3ff1b05278313bef94f14f29c7513e60c85d322106e8f2370640508eb20ed16",
+      "owner_ok": true,
+      "owner_totals": {
+        "mapping_entries": 66,
+        "mapping_entries_no_port_scenario": 9,
+        "mapping_entries_with_port_scenario": 57,
+        "mapping_references_resolved": 66,
+        "mapping_unmapped_shots": 0,
+        "reference_sets": 3,
+        "shots": 66,
+        "shots_verified_against_manifest": 66,
+        "total_png_bytes": 31645947
+      }
+    },
+    "port_frames_vs_owner": {
+      "mismatch_count": 0,
+      "mismatches": [],
+      "scenarios_expected": 19,
+      "scenarios_fresh": 28
+    },
+    "sidecar_health": {
+      "missing_glyph_scenarios": [
+        {
+          "scenario": "settings_basic",
+          "text_missing_glyphs": 1,
+          "text_replacement_glyphs": 1
+        },
+        {
+          "scenario": "settings_confirm",
+          "text_missing_glyphs": 1,
+          "text_replacement_glyphs": 1
+        }
+      ],
+      "placeholders_total": 0,
+      "scenarios_with_last_errors": [],
+      "unresolved_total": 0,
+      "upload_failures_total": 0
+    }
+  },
+  "generator": "tools/ui/p88_agent46_verify.py",
+  "ok": true,
+  "role": "independent helper verification (agent-46)",
+  "schema": "dg.p88.agent46.verify/1"
+}
