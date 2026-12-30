@@ -787,7 +787,7 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
       return fail("renderer initialization failed: " + renderer_error);
     }
   }
-  AppScene scene(renderer, options.width, options.height);
+  AppScene scene(renderer, options.width, options.height, options.fonts);
   if (!scene.ready()) {
     renderer.shutdown();
     return fail("scene initialization failed: " + scene.lastError());

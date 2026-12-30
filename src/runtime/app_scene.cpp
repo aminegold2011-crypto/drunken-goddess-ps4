@@ -2,9 +2,11 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <utility>
 
 #include "gameplay/boot_sequence.h"
+#include "ui/system_fonts.h"
 
 namespace dg::app {
 namespace {
@@ -235,7 +237,8 @@ class SettingsOverlayState final : public dg::core::State {
 }  // namespace
 
 AppScene::AppScene(dg::render::Renderer& renderer, std::uint32_t width,
-                   std::uint32_t height)
+                   std::uint32_t height,
+                   const std::vector<std::string>& font_specs)
     : renderer_(renderer), width_(width), height_(height) {
   if (!renderer_.isInitialized()) {
     last_error_ = "renderer is not initialized";
@@ -244,6 +247,68 @@ AppScene::AppScene(dg::render::Renderer& renderer, std::uint32_t width,
   sink_ = std::make_unique<dg::ui::D04RenderSink>(renderer_);
   if (!sink_->ready()) {
     last_error_ = "D04RenderSink pipeline creation failed: " + sink_->last_error();
+    sink_.reset();
+    return;
+  }
+  // Text is drawn with real sfnt faces: explicit --font files when supplied,
+  // otherwise the host system font stack. There is no embedded fallback font,
+  // so refuse to initialize when no face loads.
+  if (!font_specs.empty()) {
+    for (const std::string& spec : font_specs) {
+      std::string font_path = spec;
+      int face_index = 0;
+      const std::size_t hash = font_path.rfind('#');
+      if (hash != std::string::npos && hash + 1 < font_path.size()) {
+        bool digits = true;
+        for (std::size_t i = hash + 1; i < font_path.size(); ++i) {
+          if (font_path[i] < '0' || font_path[i] > '9') {
+            digits = false;
+            break;
+          }
+        }
+        if (digits) {
+          face_index = std::atoi(font_path.c_str() + hash + 1);
+          font_path.resize(hash);
+        }
+      }
+      std::string font_error;
+      if (!fonts_.add_file(font_path, face_index, &font_error)) {
+        last_error_ = "failed to load font '" + spec + "': " + font_error;
+        fonts_ = dg::ui::FontStack{};
+        sink_.reset();
+        return;
+      }
+    }
+  } else {
+    const dg::ui::SystemFontSet system_fonts = dg::ui::discover_system_fonts();
+    for (const dg::ui::FontCandidate& candidate : system_fonts.latin) {
+      std::string font_error;
+      if (fonts_.add_file(candidate.path, candidate.face_index, &font_error)) {
+        break;
+      }
+    }
+    int cjk_loaded = 0;
+    for (const dg::ui::FontCandidate& candidate : system_fonts.cjk) {
+      if (cjk_loaded >= 2) {
+        break;
+      }
+      std::string font_error;
+      if (fonts_.add_file(candidate.path, candidate.face_index, &font_error)) {
+        ++cjk_loaded;
+      }
+    }
+    for (const dg::ui::FontCandidate& candidate : system_fonts.symbols) {
+      std::string font_error;
+      if (fonts_.add_file(candidate.path, candidate.face_index, &font_error)) {
+        break;
+      }
+    }
+  }
+  if (fonts_.empty()) {
+    last_error_ =
+        "no real TrueType/OpenType font loaded: install a system font, set "
+        "DG_UI_FONT_PRIMARY, or pass --font FILE[#FACE_INDEX] (there is no "
+        "fallback font)";
     sink_.reset();
     return;
   }
