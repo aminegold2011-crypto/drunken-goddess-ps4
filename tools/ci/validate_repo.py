@@ -321,6 +321,20 @@ def detail_asset_pipeline_gate(output: str) -> str:
     return _clip(_last_line(output), 160) or "asset pipeline gate checked"
 
 
+def detail_evidence_check(output: str) -> str:
+    m = re.search(
+        r"EVIDENCE-VALIDATOR: (PASS|FAIL) ledgers=(\d+) claims=(\d+) "
+        r"errors=(\d+) warnings=(\d+)",
+        output,
+    )
+    if m:
+        return (
+            f"{m.group(1).lower()}: {m.group(2)} ledgers, {m.group(3)} claims, "
+            f"{m.group(4)} errors, {m.group(5)} uncited report warnings"
+        )
+    return _clip(_last_line(output)) or "evidence checked"
+
+
 def detail_powershell(script_count: Optional[int] = None) -> Callable[[str], str]:
     def _inner(output: str) -> str:
         scripts = len(re.findall(r"(?m)^OK \[", output))
@@ -692,6 +706,24 @@ def check_manifest_builder_fixtures(ctx: Context) -> CheckResult:
         ctx,
         ["tools/assets/check_manifest_builder_fixtures.py", "--check"],
         detail_fn=detail_manifest_builder_fixtures,
+    )
+
+
+def check_evidence_validator_tests(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/rev/test_validate_evidence.py", "-v"],
+        detail_fn=detail_unittest,
+        timeout=600,
+    )
+
+
+def check_evidence_ledgers(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/rev/validate_evidence.py", "check", "--quiet"],
+        detail_fn=detail_evidence_check,
+        timeout=600,
     )
 
 
@@ -1243,6 +1275,8 @@ def build_checks() -> List[Check]:
         Check("dgpack-fixture-check", "python", "tools/assets/make_fixture.py --check", check_dgpack_fixture),
         Check("dgpack-verify-fixture", "python", "tools/assets/dgpack.py verify committed sample", check_dgpack_verify),
         Check("manifest-builder-fixtures", "python", "tools/assets/check_manifest_builder_fixtures.py deterministic e11 fixtures", check_manifest_builder_fixtures),
+        Check("evidence-validator-tests", "python", "tools/rev/test_validate_evidence.py evidence ledger schema + report checker tests", check_evidence_validator_tests),
+        Check("evidence-ledgers", "python", "tools/rev/validate_evidence.py check evidence ledgers + report citations", check_evidence_ledgers),
         Check("repo-hygiene-tests", "python", "tools/ci/test_audit_repo.py audit unit + injected integration tests", check_repo_hygiene_tests),
         Check("repo-hygiene-audit", "python", "tools/ci/audit_repo.py tree + history hygiene audit", check_repo_hygiene_audit),
         Check("asset-manifest-selftest", "python", "tools/ps4/selftest_validate_asset_manifest.py (20 checks)", check_asset_manifest_selftest),

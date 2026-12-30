@@ -1,0 +1,113 @@
+{
+  "$schema": "docs/rev/evidence_ledger.schema.json",
+  "schema": "dgps4.evidence-ledger.v1",
+  "ledger_id": "sample-p76",
+  "title": "Evidence validator schema example: committed cooked-data extracts (p76)",
+  "task": "p76",
+  "agent": 60,
+  "generated_by": "tools/rev/validate_evidence.py",
+  "notes": "Reference ledger demonstrating dgps4.evidence-ledger.v1. Every claim cites a committed cooked-data extract field and its SHA-256 digest; re-run `python tools/rev/validate_evidence.py check` to verify the hashes.",
+  "claims": [
+    {
+      "id": "DRINK-001",
+      "statement": "The cooked drinks extract contains 12 BCS_DrinkDataAsset rows; DA_Drink_0010 has serialized DrinkID=10 and Alcohol=1.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "data_asset",
+          "asset": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010",
+          "class_name": "BCS_DrinkDataAsset",
+          "value": "assetCount=12; exportIndex=0",
+          "artifact": "analysis/gameplay/extracted/data/drinks.json",
+          "artifact_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+        },
+        {
+          "type": "field",
+          "asset": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010",
+          "field": "DrinkID",
+          "value": 10,
+          "artifact": "analysis/gameplay/extracted/data/drinks.json",
+          "artifact_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+        },
+        {
+          "type": "field",
+          "asset": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010",
+          "field": "Alcohol",
+          "value": 1,
+          "artifact": "analysis/gameplay/extracted/data/drinks.json",
+          "artifact_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+        }
+      ],
+      "verification": {
+        "command": "python tools/rev/validate_evidence.py hash analysis/gameplay/extracted/data/drinks.json",
+        "sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+        "artifact": "analysis/gameplay/extracted/data/drinks.json",
+        "artifact_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+        "expected_output": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e  analysis/gameplay/extracted/data/drinks.json"
+      }
+    },
+    {
+      "id": "RULE-001",
+      "statement": "DA_MainGameRule (BCS_MainGameRuleDataAsset) serializes InitialAlcoholMax=14 and HardModifiers.FamAlcoholMaxMultiplier=1.5.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "field",
+          "asset": "/Game/Bacchus/Gameplay/MainGame/DA_MainGameRule",
+          "field": "InitialAlcoholMax",
+          "value": 14,
+          "artifact": "analysis/gameplay/extracted/data/main_game_rule.json",
+          "artifact_sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7"
+        },
+        {
+          "type": "field",
+          "asset": "/Game/Bacchus/Gameplay/MainGame/DA_MainGameRule",
+          "field": "HardModifiers.FamAlcoholMaxMultiplier",
+          "value": 1.5,
+          "artifact": "analysis/gameplay/extracted/data/main_game_rule.json",
+          "artifact_sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7"
+        }
+      ],
+      "verification": {
+        "command": "python tools/rev/validate_evidence.py hash analysis/gameplay/extracted/data/main_game_rule.json",
+        "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+        "artifact": "analysis/gameplay/extracted/data/main_game_rule.json",
+        "artifact_sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+        "expected_output": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7  analysis/gameplay/extracted/data/main_game_rule.json"
+      }
+    },
+    {
+      "id": "KEYITEM-001",
+      "statement": "The cooked key-items extract contains three BCS_KeyItemDataAsset rows with KeyItemID values KEY_GODDESS_FRAGMENT, KEY_GOLD and KEY_SILVER.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "data_asset",
+          "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold",
+          "class_name": "BCS_KeyItemDataAsset",
+          "value": "assetCount=3",
+          "artifact": "analysis/gameplay/extracted/data/key_items.json",
+          "artifact_sha256": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e"
+        },
+        {
+          "type": "field",
+          "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold",
+          "field": "KeyItemID",
+          "value": "KEY_GOLD",
+          "artifact": "analysis/gameplay/extracted/data/key_items.json",
+          "artifact_sha256": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e"
+        }
+      ],
+      "verification": {
+        "command": "python tools/rev/validate_evidence.py hash analysis/gameplay/extracted/data/key_items.json",
+        "sha256": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e",
+        "artifact": "analysis/gameplay/extracted/data/key_items.json",
+        "artifact_sha256": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e",
+        "expected_output": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e  analysis/gameplay/extracted/data/key_items.json"
+      }
+    }
+  ]
+}

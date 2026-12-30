@@ -67,6 +67,8 @@ check failed, `2` for an invalid `--root`.
 | `dgpack-fixture-check` | `python tools/assets/make_fixture.py --check tests/fixtures/dgpack` |
 | `dgpack-verify-fixture` | `python tools/assets/dgpack.py verify tests/fixtures/dgpack/sample.dgpack` |
 | `manifest-builder-fixtures` | `python tools/assets/check_manifest_builder_fixtures.py --check` (10 deterministic synthetic `.bin` payloads + 8 fragments + 3 source JSONs, 21 files / 16,250 B) |
+| `evidence-validator-tests` | `python tools/rev/test_validate_evidence.py -v` (39 tests: schema/source/confidence/hash validation, ledger discovery, report citation + uncited-claim warnings, strict mode, deterministic scan; optional `jsonschema` cross-check SKIPs when absent) |
+| `evidence-ledgers` | `python tools/rev/validate_evidence.py check --quiet` (validates `dgps4.evidence-ledger.v1` ledgers under `analysis/**` and repo-relative artifact SHA-256 hashes; fails on malformed/duplicate ledgers and broken/malformed `[ev:...]` report citations; uncited-claim warnings are reported in the detail line but non-fatal for legacy reports) |
 | `repo-hygiene-tests` | `python tools/ci/test_audit_repo.py` (unit tests + injected tree integration incl. new wave3 directories) |
 | `repo-hygiene-audit` | `python tools/ci/audit_repo.py --json` (tree + full git history, requires non-shallow checkout for history) |
 | `asset-manifest-selftest` | `python tools/ps4/selftest_validate_asset_manifest.py` (c08 validator, 20 checks) |
@@ -76,6 +78,38 @@ check failed, `2` for an invalid `--root`.
 | `decompress-probe-selftest` | `python tools/ue5/decompress_probe.py self-test` (22 checks) |
 | `input-manifest-unittest` | `python tools/input/test_extract_manifest.py` (real-cache tests self-skip without originals) |
 | `device-helper-selftest` | `python scripts/ps4/device/selftest.py` (31 loopback checks, no PS4 needed) |
+
+### Evidence ledger and report citation gate (p76)
+
+`tools/rev/validate_evidence.py` (stdlib only) implements the evidence contract
+documented in `docs/rev/evidence_schema.md`: schema
+`docs/rev/evidence_ledger.schema.json` (`dgps4.evidence-ledger.v1`), ledger
+discovery under `analysis/**` (`*.evidence.json`, `analysis/evidence/**`, or
+top-level `schema: dgps4.evidence-ledger.v1`), SHA-256 verification of
+repo-relative `artifact`/`artifact_sha256` pairs, and Markdown report citation
+checking (`[ev:<ledger_id>#<claim_id>]`, or `[ev:<claim_id>]` with
+`<!-- evidence-ledger: analysis/...evidence.json -->`). Ledger schema/semantic
+errors, duplicate ledger ids and broken/malformed citations fail the
+`evidence-ledgers` check. Claim-like report lines without citations
+(`strong-token` and `findings-section` heuristics) are reported as warnings and
+counted in the check detail; they only fail with `--strict-reports` (or
+`report --strict`) while the legacy report corpus is migrated. The committed
+snapshot `analysis/evidence/lint_baseline.json` (`dgps4.evidence-scan.v1`, written
+by `validate_evidence.py scan --json-out ...`) records 248 legacy analysis JSON
+artifacts (24 migration candidates) and per-report citation/warning stats; see
+`docs/rev/evidence_schema.md` section 6 for the migration plan.
+
+```powershell
+python tools\rev\validate_evidence.py check --quiet            # same command as evidence-ledgers
+python tools\rev\validate_evidence.py check --strict-reports   # promote uncited warnings to failures
+python tools\rev\validate_evidence.py report reports\tasks\p76.md --strict
+python tools\rev\validate_evidence.py scan --json-out analysis\evidence\lint_baseline.json
+python tools\rev\validate_evidence.py hash analysis\gameplay\extracted\data\drinks.json
+```
+
+The gate is wired into `tools/ci/validate_repo.py` (`build_checks()`), so the
+existing `.github/workflows/validate-repo.yml` job runs it with no workflow
+edits. Ledger `verification.command` strings are never executed by CI.
 
 ### Original-cache-dependent verifiers (skip if the cache is absent)
 
