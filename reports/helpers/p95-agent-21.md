@@ -177,10 +177,33 @@ in `docs/project_status.md` and `host_build_tests.json / host_ctest_final.txt` i
 (flagged by helper a47). Reported to agent-35 and #p95; these keep `docs_claims`
 stale-claim findings alive unless fixed or the refreshed bundle supersedes them.
 
+### Negative controls re-run on `6d4211a6`
+
+`python tools/ps4/release_gate/p95_verify_agent21.py --negative-controls --root C:\dgps4-a21\work\p95-cand-6d42 --baseline-blockers ... --json-out neg_6d42_agent21.json --md-out neg_6d42_agent21.md`
+-> `7/7 passed all_controls_ok=True` (rc 0). Artifact:
+`analysis/release_gate/p95_candidate_6d4211a6_negatives_agent21.json`. All 7 forged
+verdict/console/signoff/evidence controls rejected (`forged_release_ready_status`,
+`forged_blocked_exit0`, `forged_console_12_pass_without_run_dir`,
+`tampered_evidence_file_bytes`, `unlisted_evidence_file`,
+`forged_signoff_row_pass_matching_hash`, `forged_v21_evidence_without_component_pass`).
+
+### p93 candidate provenance check (`origin/agent-51/help-p92` @ `ef7b95f4`)
+
+Independently confirmed the open provenance gap reported by agent-16: `ef7b95f4`
+("p93 integration: input-driven RuntimeEngine entry flow on p95+a23 base") has
+input-driven `RecoveredFlowDriver::advance(const FrameState&)` calling
+`dispatchEntryFlowInput` (no auto-flow), but its tree lacks 4 of the 5 p28 GNM files
+(`scripts/ps4/ci/gnm_prepare.sh`, `scripts/ps4/ci/compile_shaders.py`,
+`src/render/ps4/shaders/dg_scene3d.vert.glsl`, `dg_scene3d.frag.glsl`) and
+`scripts/ps4/ci/build-ps4-runtime.sh` is the old GNM-OFF blob `0ac43cca`
+(`-DDG_RENDER_PS4_GNM=OFF`) instead of p28 `5b7ab1b` blob `bca894ae`. A tag on that
+commit cannot reproduce the GNM-ON ELF; a51 must commit the 5 exact p28 GNM files before
+publishing `ps4-fake-pkg-v2.1`.
+
 ### Handoff update
 
 The final candidate (owner merges + refreshed evidence bundle) had **not** been pushed
-as of 18:32Z; `origin/agent-2/p95` was still `6d4211a6`. Re-run the same audit and
+as of 18:40Z; `origin/agent-2/p95` was still `6d4211a6`. Re-run the same audit and
 `--negative-controls` on the final pushed head and require fresh (non-p85-reused)
 evidence, live ctest total matching `host_build_ctest.json`, and truthful closure.
 
