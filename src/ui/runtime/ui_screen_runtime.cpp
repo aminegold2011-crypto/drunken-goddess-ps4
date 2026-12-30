@@ -476,6 +476,9 @@ Vec2f ScreenRuntime::measure_node_text(const WidgetNode& node, const std::string
     if (text.empty()) {
         return Vec2f{0.0f, 0.0f};
     }
+    if (text_measure_) {
+        return text_measure_(node, text, max_width);
+    }
     TextStyle style;
     style.pixel_size =
         std::max(1.0f, node.text.font_size * kPointsToPixels);

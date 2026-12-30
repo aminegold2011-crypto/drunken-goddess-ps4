@@ -61,6 +61,12 @@ public:
     FontStack& fonts() { return fonts_; }
     const FontStack& fonts() const { return fonts_; }
     TextRenderer& text_renderer() { return text_renderer_; }
+    // Optional real-font text measurement callback (design-space pixels) used
+    // by the wave-5 real-asset renderer so layout uses the prebaked font atlas
+    // metrics. When unset, the legacy TextRenderer/FontStack measure is used.
+    // Call before load_* (or call refresh() afterwards) for it to affect layout.
+    void set_text_measure(TextMeasureFn fn) { text_measure_ = std::move(fn); }
+    bool has_text_measure() const { return static_cast<bool>(text_measure_); }
     // Releases TextRenderer atlas textures created on `sink`; call before the
     // sink or runtime is destroyed.
     void release_textures(RenderSink& sink);
@@ -144,6 +150,7 @@ private:
     ScreenModel model_;
     FontStack fonts_;
     TextRenderer text_renderer_;
+    TextMeasureFn text_measure_;
     float viewport_w_ = 1920.0f;
     float viewport_h_ = 1080.0f;
     ScaleMode scale_mode_ = ScaleMode::Fit;
