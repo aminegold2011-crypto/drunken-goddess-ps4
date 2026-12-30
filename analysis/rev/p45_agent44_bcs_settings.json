@@ -1,0 +1,3719 @@
+{
+ "schema": "dgps4.p45_agent44.bcs_settings.v1",
+ "task": "p45",
+ "agent": "agent-44",
+ "scope": "BCS_GameUserSettings 31-entry native table 0x1479065f0 + helper bodies; excludes SaveSettings 0x144d19b70 and vtable overrides 0x144d18570/0x144db6f80/0x144db75b0",
+ "source_binary": {
+  "name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000"
+ },
+ "table_va": "0x1479065f0",
+ "table_count": 31,
+ "table": [
+  {
+   "index": 0,
+   "name": "AdvanceTextReveal",
+   "thunk": "0x144d1bc00",
+   "core": "0x144db6bf0",
+   "params": [
+    "cur:int* (read/write)",
+    "target:int"
+   ],
+   "returns": "void",
+   "summary": "Advance *cur toward target by reveal delta (see reveal_step); fallback flag or interval==0 jumps to target.",
+   "call_site": "0x144d1bcbc"
+  },
+  {
+   "index": 1,
+   "name": "AdvanceTextRevealCount",
+   "thunk": "0x144d1bce0",
+   "core": "0x144db6d50",
+   "params": [
+    "cur:int",
+    "target:int"
+   ],
+   "returns": "int",
+   "summary": "Same delta logic as index 0, returns min(target, cur+delta).",
+   "call_site": "0x144d1bd8d"
+  },
+  {
+   "index": 2,
+   "name": "GetBacchusUserSettings",
+   "thunk": "0x144d1e520",
+   "core": "0x144db7280",
+   "params": [],
+   "returns": "BCS_GameUserSettings* (or null)",
+   "summary": "Resolve singleton from global 0x1489a1348 (0x1430490d0 + 0x144d09080 + GC token check); null if unavailable.",
+   "call_site": "0x144d1e53c"
+  },
+  {
+   "index": 3,
+   "name": "GetBorderlessRenderResolution",
+   "thunk": "0x144d1e640",
+   "core": "0x144db7490",
+   "params": [],
+   "returns": "FIntPoint (qword)",
+   "summary": "Copies qword [this+0x1f4] to result.",
+   "call_site": "0x144d1e663"
+  },
+  {
+   "index": 4,
+   "name": "GetFrameRateIndex",
+   "thunk": "0x144d1f800",
+   "core": "0x144db77f0",
+   "params": [],
+   "returns": "int",
+   "summary": "0 if 0<[this+0xf8]<=30.0; else if VSync flag (0x14136ccc0) then 2 if rate<=0 else 1, else 1.",
+   "call_site": "0x144d1f81e"
+  },
+  {
+   "index": 5,
+   "name": "GetLookSensitivity",
+   "thunk": "0x144d1ffe0",
+   "core": "0x144db7870",
+   "params": [
+    "axis:FEnum(uint8)"
+   ],
+   "returns": "int",
+   "summary": "Clamp int at this+(axis==1?0x1d8:0x1d4) into [1,10].",
+   "call_site": "0x144d20053"
+  },
+  {
+   "index": 6,
+   "name": "GetLookSensitivityScale",
+   "thunk": "0x144d20070",
+   "core": "0x144db78a0",
+   "params": [
+    "axis:FEnum(uint8)"
+   ],
+   "returns": "float",
+   "summary": "Clamp sensitivity 1..10, then 0x144db3e00(config, axis, value): TArray<float> at +0xd8 (axis!=1) or +0xe8 (axis==1), entry value-1, else 1.0f.",
+   "call_site": "0x144d200e3"
+  },
+  {
+   "index": 7,
+   "name": "GetMoveKeyPreset",
+   "thunk": "0x144d201b0",
+   "core": "0x144db7920",
+   "params": [],
+   "returns": "FName (qword)",
+   "summary": "Exact lookup of qword [this+0x1ec] in config preset array (+0x128,stride 0x58,count +0x130); if found return stored, else 0 (NAME_None) when empty else first entry FName.",
+   "call_site": "0x144d201d3"
+  },
+  {
+   "index": 8,
+   "name": "GetMoveKeyPresetIndex",
+   "thunk": "0x144d201f0",
+   "core": "0x144db79b0",
+   "params": [],
+   "returns": "int",
+   "summary": "Resolve effective preset FName as index 7 then 0x144db3da0 lookup; -1 if absent (or empty list).",
+   "call_site": "0x144d2020e"
+  },
+  {
+   "index": 9,
+   "name": "GetQualityIndex",
+   "thunk": "0x144d205f0",
+   "core": "0x144db7a60",
+   "params": [],
+   "returns": "int",
+   "summary": "-1 if config+0x40==0; cur=vtable[0x2c8](this); if cur<0 cur=min of 11 ints at this+0x34..0x5c; argmin |config+0x38[i]-cur| (ties keep lower index).",
+   "call_site": "0x144d2060e"
+  },
+  {
+   "index": 10,
+   "name": "GetSearchFieldOfView",
+   "thunk": "0x144d20c30",
+   "core": "0x144db7bc0",
+   "params": [],
+   "returns": "int",
+   "summary": "Snap raw [this+0x1e0] on grid config+0x100/+0x104/+0x108 (snap_grid formula, double math, +0.5, cvtsd2si, sar 1).",
+   "call_site": "0x144d20c4e"
+  },
+  {
+   "index": 11,
+   "name": "GetSearchMoveSpeedPercent",
+   "thunk": "0x144d20c60",
+   "core": "0x144db7d20",
+   "params": [],
+   "returns": "int",
+   "summary": "Snap raw [this+0x1e4] on grid config+0x114/+0x118/+0x11c (same formula).",
+   "call_site": "0x144d20c7e"
+  },
+  {
+   "index": 12,
+   "name": "GetTextRevealIntervalSeconds",
+   "thunk": "0x144d21970",
+   "core": "0x144db7e00",
+   "params": [],
+   "returns": "float",
+   "summary": "Static-like: resolves singleton and ignores wrapper this; interval=[singleton+0x1fc], effective param 0x144db74a0; returns 0.001f on flag or interval==0, max(param.value,0.001f) if interval==1.0, else max(delta/x,1/30).",
+   "call_site": "0x144d2198c"
+  },
+  {
+   "index": 13,
+   "name": "GetTextSpeedParam",
+   "thunk": "0x144d219a0",
+   "core": "0x144db7f50",
+   "params": [],
+   "returns": "struct{float value@0; int32 n@4; uint8 flag@8}",
+   "summary": "Lookup config+0xc0 12-byte entry at type index byte[this+0x1c0]; if out of range fallback {0.1f,1,0}. Does NOT honor +0x200 override (unlike 0x144db74a0).",
+   "call_site": "0x144d219c3"
+  },
+  {
+   "index": 14,
+   "name": "GetWindowModeIndex",
+   "thunk": "0x144d21ec0",
+   "core": "0x144db8000",
+   "params": [],
+   "returns": "int",
+   "summary": "raw=0x1428838a0(this)=map([this+0xb0]); result raw 0->1, 1->2, 2->0, other->2.",
+   "call_site": "0x144d21ede"
+  },
+  {
+   "index": 15,
+   "name": "IsLookYInverted",
+   "thunk": "0x144d23ae0",
+   "core": "0x144db80a0",
+   "params": [
+    "axis:FEnum(uint8)"
+   ],
+   "returns": "bool",
+   "summary": "Read byte [this+(axis==1?0x1e9:0x1e8)].",
+   "call_site": "0x144d23b53"
+  },
+  {
+   "index": 16,
+   "name": "IsSpecialScreenEffectEnabled",
+   "thunk": "0x144d241b0",
+   "core": null,
+   "params": [],
+   "returns": "bool",
+   "summary": "Inline wrapper (no FFrame parse): returns byte [this+0x1dc].",
+   "call_site": null
+  },
+  {
+   "index": 17,
+   "name": "RunQualityBenchmark",
+   "thunk": "0x144d27720",
+   "core": "0x144db8350",
+   "params": [
+    "apply:FBool(bool)"
+   ],
+   "returns": "int",
+   "summary": "Snapshot quality state (0x38 scalar bytes + two TArrays); QPC; vtable[0x330](this,10,1.0,1.0); QPC; raw=[this+0x124]; multiplier=0x144db3440(config,raw,byte[0x1489c3b99]); valid=(raw>0 && _finite(raw)); optional borderless candidate update via 0x144db3710 when apply&&valid&&mode==1 (unchanged pair -> global 0x14891f288); compute res scale; if valid: idx=0x144db3b50; if idx!=-1 restore snapshot, SetQualityIndex(idx), 0x142d90c00(this+0x30,0), return idx; else restore snapshot and return -1.",
+   "call_site": "0x144d2779a"
+  },
+  {
+   "index": 18,
+   "name": "SetBorderlessRenderResolution",
+   "thunk": "0x144d27d40",
+   "core": "0x144db8800",
+   "params": [
+    "value:FStruct(FIntPoint 8 bytes)"
+   ],
+   "returns": "void",
+   "summary": "Write qword [this+0x1f4] = arg.",
+   "call_site": "0x144d27da6"
+  },
+  {
+   "index": 19,
+   "name": "SetFrameRateIndex",
+   "thunk": "0x144d28770",
+   "core": "0x144db88b0",
+   "params": [
+    "index:int"
+   ],
+   "returns": "void",
+   "summary": "0 -> vsync byte +0x28=0, rate +0xf8=30.0f; 1 -> vsync=1, 60.0f; 2 -> vsync=1, 0.0f; other -> vsync=1, 60.0f.",
+   "call_site": "0x144d287de"
+  },
+  {
+   "index": 20,
+   "name": "SetLookSensitivity",
+   "thunk": "0x144d28c50",
+   "core": "0x144db8910",
+   "params": [
+    "axis:FEnum(uint8)",
+    "value:int"
+   ],
+   "returns": "void",
+   "summary": "Clamp value to [1,10]; write this+(axis==1?0x1d8:0x1d4).",
+   "call_site": "0x144d28d04"
+  },
+  {
+   "index": 21,
+   "name": "SetLookSensitivityAll",
+   "thunk": "0x144d28d20",
+   "core": "0x144db8940",
+   "params": [
+    "value:int"
+   ],
+   "returns": "void",
+   "summary": "Clamp value [1,10]; write both +0x1d4 and +0x1d8.",
+   "call_site": "0x144d28d8e"
+  },
+  {
+   "index": 22,
+   "name": "SetLookYInverted",
+   "thunk": "0x144d28db0",
+   "core": "0x144db8970",
+   "params": [
+    "axis:FEnum(uint8)",
+    "value:FBool(bool)"
+   ],
+   "returns": "void",
+   "summary": "Write byte this+(axis==1?0x1e9:0x1e8) = value.",
+   "call_site": "0x144d28e68"
+  },
+  {
+   "index": 23,
+   "name": "SetLookYInvertedAll",
+   "thunk": "0x144d28e80",
+   "core": "0x144db8990",
+   "params": [
+    "value:FBool(bool)"
+   ],
+   "returns": "void",
+   "summary": "Write byte +0x1e8 and +0x1e9 = value.",
+   "call_site": "0x144d28ef2"
+  },
+  {
+   "index": 24,
+   "name": "SetMoveKeyPreset",
+   "thunk": "0x144d29050",
+   "core": "0x144db89a0",
+   "params": [
+    "name:FName(qword)"
+   ],
+   "returns": "void",
+   "summary": "Validate name in config preset array; no-op if invalid or unchanged; else store +0x1ec, then notification/compaction code using globals 0x14874f590/0x14874f598/0x14874f59c/0x14874f5a0/0x14874f5a4 (vtable+0x50/+0x28, 0x141151930, 0x1411400d0), then iterate subsystem array [0x1489a1348+0x12b0]/count+0x12b8 invoking callbacks through 0x142fafdd0 (downstream types not classified).",
+   "call_site": "0x144d290c0"
+  },
+  {
+   "index": 25,
+   "name": "SetMoveKeyPresetByIndex",
+   "thunk": "0x144d290e0",
+   "core": "0x144db8c20",
+   "params": [
+    "index:int"
+   ],
+   "returns": "void",
+   "summary": "If 0<=index<config+0x130: call SetMoveKeyPreset(config+0x128+index*0x58 FName).",
+   "call_site": "0x144d2914e"
+  },
+  {
+   "index": 26,
+   "name": "SetQualityIndex",
+   "thunk": "0x144d29330",
+   "core": "0x144db8c90",
+   "params": [
+    "index:int"
+   ],
+   "returns": "void",
+   "summary": "If 0<=index<config+0x40: vtable[0x2c0](this, config+0x38[index]); this+0x50=config+0x84; this+0x30=0x144db7b40(this).",
+   "call_site": "0x144d2939e"
+  },
+  {
+   "index": 27,
+   "name": "SetSearchFieldOfView",
+   "thunk": "0x144d293c0",
+   "core": "0x144db8d10",
+   "params": [
+    "value:int"
+   ],
+   "returns": "void",
+   "summary": "Store +0x1e0=value then call GetSearchFieldOfView and store snapped result back.",
+   "call_site": "0x144d2942e"
+  },
+  {
+   "index": 28,
+   "name": "SetSearchMoveSpeedPercent",
+   "thunk": "0x144d29450",
+   "core": "0x144db8d30",
+   "params": [
+    "value:int"
+   ],
+   "returns": "void",
+   "summary": "Store +0x1e4=value then inline snap on config+0x114/+0x118/+0x11c and store snapped result back.",
+   "call_site": "0x144d294be"
+  },
+  {
+   "index": 29,
+   "name": "SetSpecialScreenEffectEnabled",
+   "thunk": "0x144d29a70",
+   "core": null,
+   "params": [
+    "value:FBool(bool)"
+   ],
+   "returns": "void",
+   "summary": "Full wrapper parses FBool then inline writes byte [this+0x1dc] = (arg != 0).",
+   "call_site": null
+  },
+  {
+   "index": 30,
+   "name": "SetWindowModeIndex",
+   "thunk": "0x144d29c80",
+   "core": "0x144db8e20",
+   "params": [
+    "index:int"
+   ],
+   "returns": "void",
+   "summary": "Map index 0->2, 1->0, other->1; tail-call 0x14289b550(this, mapped).",
+   "call_site": "0x144d29cee"
+  }
+ ],
+ "helpers": [
+  {
+   "va": "0x144cec630",
+   "role": "Get BCS_DeveloperSettings_UserSettings accessor wrapper (bool arg selects 0x148afc818 / 0x148afc820; constructs via 0x1413ec640 with names '/Script/Bacchus' + 'BCS_DeveloperSettings_UserSettings' + 'Game').",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x1413ee610",
+   "role": "vtable[0x3f0] lazy getter resolving wrapper+0x118 config object.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db3da0",
+   "role": "FName preset lookup: exact qword compare against entries at config+0x128 (stride 0x58, count +0x130); returns index or -1.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db3e00",
+   "role": "Sensitivity curve: TArray<float> at config+0xd8 (axis != 1) or config+0xe8 (axis==1), count at +8; value is 1-based; fallback 1.0f.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x142883420",
+   "role": "Read float [this+0xf8] (FrameRateLimit).",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x14289c970",
+   "role": "Write byte [this+0x28] = dl (VSync flag).",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x14289b540",
+   "role": "Write float [this+0xf8] = xmm1 (FrameRateLimit).",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x1428838a0",
+   "role": "Read dword [this+0xb0] and map 0->0, 1->1, other->2.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x142884f00",
+   "role": "Copy dwords [this+0x88], [this+0x8c] (ResolutionSizeX/Y) to result pair.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x14289b550",
+   "role": "Internal window-mode setter: if [this+0xb0]!=arg map arg 0->0,1->1,else->2; [this+0xb0]=mapped; [this+0x100]=0; if byte[this+0x108]==0 maxss([this+0x30],0) else this+0x30=vtable[0x320](this).",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x1428832a0",
+   "role": "Query current display/borderless resolution pair: if global 0x148946490 non-null calls 0x141605890 else TLS/game-thread path; then TMap call 0x1415aa060 on this+0xc0/+0xd0 (entry stride 0x70) subtracts fields +0x40/+0x48 and +0x44/+0x4c; writes/returns 2 ints. Internal object semantics partly unresolved.",
+   "confidence": "confirmed_partial"
+  },
+  {
+   "va": "0x142d7fff0",
+   "role": "Min of eleven int32 at [base+0x4..0x2c] (called with this+0x30).",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db3aa0",
+   "role": "Resolution percent: (override,current) valid iff all 4 ints >0 and override.height < current.height; then clamp(100.0f*override.height/current.height,0,100), else 100.0f.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db7b40",
+   "role": "Quality scale: if 0x1428838a0(this)==1 -> 0x144db3aa0(config, [this+0x1f4], current_pair_from_0x1428832a0); else 100.0f.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db73f0",
+   "role": "Resolution pair for quality input: if window mode raw==1 then current pair * (percent*0.02f) + 0.5f, cvtss2si>>1 each; else raw [this+0x88],[this+0x8c].",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db40f0",
+   "role": "Resolution scale formula: if dims/base/f70 valid -> res * min(pow((baseW*baseH)/(w*h), f70), max(f74,1.0)), else res.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db3b50",
+   "role": "Quality index from resolution: count float32 thresholds <= res in array config+0x50 (count +0x58, cmpleps/comiss), clamp to [0, config+0x40-1]; -1 if config+0x40==0.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db3440",
+   "role": "Benchmark multiplier: if r8b!=0 or res<=0 or !_finite(res) or !_finite(config+0x64) or config+0x64<=1.0 -> res else res*config+0x64.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db3710",
+   "role": "Benchmark candidate pick: preconditions config+0x7c!=0, res>0 finite, config+0x40!=0, current.height>=config+0x78; build candidates via 0x144db34b0; scan reverse skipping height<config+0x78, recompute scale, accept first candidate whose 0x144db3b50 index == config+0x40-1; else last valid candidate or current.",
+   "confidence": "confirmed_partial"
+  },
+  {
+   "va": "0x144db34b0",
+   "role": "Benchmark candidate list builder from config+0xa0 (qword pairs, count +0xa8): invalid current -> copy config array; else for each {a,b} with 0<b<current.height, dedupe by b, width= a if |a-scaledW|<=1 else scaledW where scaledW=round_half_even(2*b*curW/curH+0.5)>>1; append current pair; then calls 0x144db1bc0 (unresolved postprocess).",
+   "confidence": "confirmed_partial"
+  },
+  {
+   "va": "0x144db6970",
+   "role": "Copy quality snapshot: copy 0x38 bytes dword-wise then two 16-byte blocks at +0x38/+0x48 via 0x14138fc30.",
+   "confidence": "confirmed"
+  },
+  {
+   "va": "0x144db1bc0",
+   "role": "Postprocess called by 0x144db34b0 on candidate array (quickselect/partition-like code); semantics unresolved.",
+   "confidence": "blocker"
+  }
+ ],
+ "self_fields": [
+  {
+   "offset": "0x28",
+   "type": "uint8",
+   "name": "bUseVSync",
+   "evidence": "0x14289c970 write from SetFrameRateIndex"
+  },
+  {
+   "offset": "0x30",
+   "type": "float",
+   "name": "qualityScale",
+   "evidence": "0x144db7b40 result; snapshot/restore in RunQualityBenchmark"
+  },
+  {
+   "offset": "0x34..0x5c",
+   "type": "int32[11]",
+   "name": "scalabilityGroupValues",
+   "evidence": "RunQualityBenchmark snapshot copies 14 dwords +0x30..+0x64 (float + 11 int32 + 2 floats); 0x142d7fff0 min reads [+4..+0x2c] = 11 ints"
+  },
+  {
+   "offset": "0x50",
+   "type": "int32",
+   "name": "scalabilityGroupValues[7]",
+   "evidence": "SetQualityIndex writes config+0x84"
+  },
+  {
+   "offset": "0x60",
+   "type": "float",
+   "name": "qualityFloat60",
+   "evidence": "RunQualityBenchmark snapshot"
+  },
+  {
+   "offset": "0x64",
+   "type": "float",
+   "name": "qualityFloat64",
+   "evidence": "RunQualityBenchmark snapshot"
+  },
+  {
+   "offset": "0x68",
+   "type": "ptr",
+   "name": "qualityArray68.data",
+   "evidence": "RunQualityBenchmark snapshot TArray element size 4"
+  },
+  {
+   "offset": "0x70",
+   "type": "int32",
+   "name": "qualityArray68.count",
+   "evidence": "RunQualityBenchmark snapshot TArray count"
+  },
+  {
+   "offset": "0x78",
+   "type": "ptr",
+   "name": "qualityArray78.data",
+   "evidence": "RunQualityBenchmark snapshot TArray element size 4"
+  },
+  {
+   "offset": "0x80",
+   "type": "int32",
+   "name": "qualityArray78.count",
+   "evidence": "RunQualityBenchmark snapshot TArray count"
+  },
+  {
+   "offset": "0x88",
+   "type": "int32",
+   "name": "ResolutionSizeX",
+   "evidence": "0x142884f00 read"
+  },
+  {
+   "offset": "0x8c",
+   "type": "int32",
+   "name": "ResolutionSizeY",
+   "evidence": "0x142884f00 read"
+  },
+  {
+   "offset": "0xb0",
+   "type": "int32",
+   "name": "FullscreenModeRaw",
+   "evidence": "0x1428838a0 map; 0x14289b550 write"
+  },
+  {
+   "offset": "0xf8",
+   "type": "float",
+   "name": "FrameRateLimit",
+   "evidence": "0x142883420 read; 0x14289b540 write"
+  },
+  {
+   "offset": "0x100",
+   "type": "int32",
+   "name": "windowModeRelated100",
+   "evidence": "zeroed by 0x14289b550"
+  },
+  {
+   "offset": "0x108",
+   "type": "uint8",
+   "name": "windowModeRelated108",
+   "evidence": "branch in 0x14289b550"
+  },
+  {
+   "offset": "0x118",
+   "type": "ptr",
+   "name": "DeveloperSettingsObject",
+   "evidence": "lazy config resolution in 0x144cec630 wrapper"
+  },
+  {
+   "offset": "0x124",
+   "type": "float",
+   "name": "benchmarkRawScore",
+   "evidence": "RunQualityBenchmark reads [this+0x124] after vtable[0x330] benchmark call"
+  },
+  {
+   "offset": "0x1c0",
+   "type": "uint8",
+   "name": "TextSpeedType",
+   "evidence": "GetTextSpeedParam reads byte"
+  },
+  {
+   "offset": "0x1c4..0x1d0",
+   "type": "int32[4]",
+   "name": "SoundVolumeMaster/BGM/SE/Voice",
+   "evidence": "owner p45 ctor/ini evidence; not touched by 31 entries"
+  },
+  {
+   "offset": "0x1d4",
+   "type": "int32",
+   "name": "LookSensitivityMouse",
+   "evidence": "Get/SetLookSensitivity axis!=1"
+  },
+  {
+   "offset": "0x1d8",
+   "type": "int32",
+   "name": "LookSensitivityGamepad",
+   "evidence": "Get/SetLookSensitivity axis==1"
+  },
+  {
+   "offset": "0x1dc",
+   "type": "uint8",
+   "name": "bSpecialScreenEffect",
+   "evidence": "inline getter/setter wrappers"
+  },
+  {
+   "offset": "0x1e0",
+   "type": "int32",
+   "name": "SearchFieldOfView",
+   "evidence": "Get/SetSearchFieldOfView"
+  },
+  {
+   "offset": "0x1e4",
+   "type": "int32",
+   "name": "SearchMoveSpeedPercent",
+   "evidence": "Get/SetSearchMoveSpeedPercent"
+  },
+  {
+   "offset": "0x1e8",
+   "type": "uint8",
+   "name": "bInvertLookYMouse",
+   "evidence": "Is/SetLookYInverted axis!=1"
+  },
+  {
+   "offset": "0x1e9",
+   "type": "uint8",
+   "name": "bInvertLookYGamepad",
+   "evidence": "Is/SetLookYInverted axis==1"
+  },
+  {
+   "offset": "0x1ec",
+   "type": "FName (qword)",
+   "name": "MoveKeyPreset",
+   "evidence": "Get/SetMoveKeyPreset"
+  },
+  {
+   "offset": "0x1f4",
+   "type": "FIntPoint (int32 x,y)",
+   "name": "BorderlessRenderResolution",
+   "evidence": "Get/SetBorderlessRenderResolution"
+  },
+  {
+   "offset": "0x1fc",
+   "type": "float",
+   "name": "DialogueTextSpeedScale",
+   "evidence": "GetTextRevealIntervalSeconds reads interval"
+  },
+  {
+   "offset": "0x200",
+   "type": "uint8",
+   "name": "bDialogueIgnoreUserTextSpeed",
+   "evidence": "0x144db74a0 override selector"
+  }
+ ],
+ "config_fields": [
+  {
+   "offset": "0x38",
+   "type": "int32*",
+   "name": "qualityLevelValues.data",
+   "evidence": "GetQualityIndex/SetQualityIndex"
+  },
+  {
+   "offset": "0x40",
+   "type": "int32",
+   "name": "qualityLevelCount",
+   "evidence": "GetQualityIndex/SetQualityIndex/0x144db3b50/0x144db3710"
+  },
+  {
+   "offset": "0x50",
+   "type": "float*",
+   "name": "qualityResolutionThresholds.data",
+   "evidence": "0x144db3b50 and inlined copy in 0x144db3710 compare entries with cmpleps/comiss (float32), not integer"
+  },
+  {
+   "offset": "0x58",
+   "type": "int32",
+   "name": "qualityResolutionThresholds.count",
+   "evidence": "0x144db3b50/0x144db3710 loop count (independent of quality count at +0x40)"
+  },
+  {
+   "offset": "0x64",
+   "type": "float",
+   "name": "benchmarkMultiplier",
+   "evidence": "0x144db3440"
+  },
+  {
+   "offset": "0x68",
+   "type": "int32",
+   "name": "scaleBaseWidth",
+   "evidence": "0x144db40f0"
+  },
+  {
+   "offset": "0x6c",
+   "type": "int32",
+   "name": "scaleBaseHeight",
+   "evidence": "0x144db40f0"
+  },
+  {
+   "offset": "0x70",
+   "type": "float",
+   "name": "scaleExponent",
+   "evidence": "0x144db40f0 pow exponent"
+  },
+  {
+   "offset": "0x74",
+   "type": "float",
+   "name": "scaleCap",
+   "evidence": "0x144db40f0 maxss(cap,1.0)"
+  },
+  {
+   "offset": "0x78",
+   "type": "int32",
+   "name": "benchmarkMinHeight",
+   "evidence": "0x144db3710 precheck and candidate filter"
+  },
+  {
+   "offset": "0x7c",
+   "type": "uint8",
+   "name": "benchmarkCandidateEnabled",
+   "evidence": "0x144db3710 precheck"
+  },
+  {
+   "offset": "0x84",
+   "type": "int32",
+   "name": "defaultQualityRelatedValue",
+   "evidence": "SetQualityIndex copies to self+0x50"
+  },
+  {
+   "offset": "0xa0",
+   "type": "qword*",
+   "name": "benchmarkCandidateResolutions.data",
+   "evidence": "0x144db34b0"
+  },
+  {
+   "offset": "0xa8",
+   "type": "int32",
+   "name": "benchmarkCandidateResolutions.count",
+   "evidence": "0x144db34b0"
+  },
+  {
+   "offset": "0xc0",
+   "type": "struct[12]*",
+   "name": "textSpeedParamTable.data",
+   "evidence": "0x144db74a0/GetTextSpeedParam"
+  },
+  {
+   "offset": "0xc8",
+   "type": "int32",
+   "name": "textSpeedParamTable.count",
+   "evidence": "bounds check"
+  },
+  {
+   "offset": "0xd0",
+   "type": "int32",
+   "name": "forcedTextSpeedTypeIndex",
+   "evidence": "0x144db74a0 override clamp 0..3"
+  },
+  {
+   "offset": "0xd8",
+   "type": "TArray<float> (ptr@0,count@8)",
+   "name": "sensitivityCurveAxis0",
+   "evidence": "0x144db3e00 axis!=1"
+  },
+  {
+   "offset": "0xe8",
+   "type": "TArray<float> (ptr@0,count@8)",
+   "name": "sensitivityCurveAxis1",
+   "evidence": "0x144db3e00 axis==1"
+  },
+  {
+   "offset": "0x100",
+   "type": "int32",
+   "name": "searchFovMin",
+   "evidence": "GetSearchFieldOfView"
+  },
+  {
+   "offset": "0x104",
+   "type": "int32",
+   "name": "searchFovMax",
+   "evidence": "GetSearchFieldOfView"
+  },
+  {
+   "offset": "0x108",
+   "type": "int32",
+   "name": "searchFovDivs",
+   "evidence": "GetSearchFieldOfView"
+  },
+  {
+   "offset": "0x114",
+   "type": "int32",
+   "name": "searchMoveSpeedMin",
+   "evidence": "GetSearchMoveSpeedPercent"
+  },
+  {
+   "offset": "0x118",
+   "type": "int32",
+   "name": "searchMoveSpeedMax",
+   "evidence": "GetSearchMoveSpeedPercent"
+  },
+  {
+   "offset": "0x11c",
+   "type": "int32",
+   "name": "searchMoveSpeedDivs",
+   "evidence": "GetSearchMoveSpeedPercent"
+  },
+  {
+   "offset": "0x128",
+   "type": "struct[0x58]*",
+   "name": "moveKeyPresets.data (FName@0, FString@0x48, int@0x50)",
+   "evidence": "0x144db3da0/SetMoveKeyPresetByIndex/GetMoveKeyPreset fallback"
+  },
+  {
+   "offset": "0x130",
+   "type": "int32",
+   "name": "moveKeyPresets.count",
+   "evidence": "preset lookups"
+  }
+ ],
+ "constants": [
+  {
+   "va": "0x146926338",
+   "value": 1.0,
+   "kind": "f32",
+   "bytes": "0000803f",
+   "use": "1.0f thresholds / interval==1.0 / fallback scale"
+  },
+  {
+   "va": "0x1469262c4",
+   "value": 0.0010000000474974513,
+   "kind": "f32",
+   "bytes": "6f12833a",
+   "use": "0.001f text-speed floor and fallback interval"
+  },
+  {
+   "va": "0x146952cf4",
+   "value": 0.10000000149011612,
+   "kind": "f32",
+   "bytes": "cdcccc3d",
+   "use": "0.1f interval floor"
+  },
+  {
+   "va": "0x146926430",
+   "value": -0.5,
+   "kind": "f32",
+   "bytes": "000000bf",
+   "use": "-0.5f rounding bias"
+  },
+  {
+   "va": "0x147163318",
+   "value": 0.06666667014360428,
+   "kind": "f32",
+   "bytes": "8988883d",
+   "use": "1/15f text reveal divisor"
+  },
+  {
+   "va": "0x146c1dac8",
+   "value": 0.03333333507180214,
+   "kind": "f32",
+   "bytes": "8988083d",
+   "use": "1/30f minimum interval"
+  },
+  {
+   "va": "0x146926380",
+   "value": 0.5,
+   "kind": "f64",
+   "bytes": "000000000000e03f",
+   "use": "0.5 double grid rounding bias"
+  },
+  {
+   "va": "0x146952f20",
+   "value": 30.0,
+   "kind": "f32",
+   "bytes": "0000f041",
+   "use": "frame rate 30.0f"
+  },
+  {
+   "va": "0x14694ed94",
+   "value": 60.0,
+   "kind": "f32",
+   "bytes": "00007042",
+   "use": "frame rate 60.0f"
+  },
+  {
+   "va": "0x1469263f0",
+   "value": 100.0,
+   "kind": "f32",
+   "bytes": "0000c842",
+   "use": "100.0f resolution percent default"
+  },
+  {
+   "va": "0x146a81350",
+   "value": 0.019999999552965164,
+   "kind": "f32",
+   "bytes": "0ad7a33c",
+   "use": "0.02f percent scale in 0x144db73f0"
+  },
+  {
+   "va": "0x14692631c",
+   "value": 0.5,
+   "kind": "f32",
+   "bytes": "0000003f",
+   "use": "0.5f single-precision round bias"
+  },
+  {
+   "va": "0x14692aba0",
+   "kind": "bytes16",
+   "bytes": "01000000010000000100000001000000",
+   "use": "cmpleps all-ones mask"
+  }
+ ],
+ "string_anchors": [
+  {
+   "va": "0x1478bc100",
+   "encoding": "utf-16le",
+   "text": "BCS_DeveloperSettings_UserSettings"
+  },
+  {
+   "va": "0x1478458c0",
+   "encoding": "utf-16le",
+   "text": "/Script/Bacchus"
+  },
+  {
+   "va": "0x146939a30",
+   "encoding": "utf-16le",
+   "text": "Game"
+  },
+  {
+   "va": "0x1479067e0",
+   "encoding": "utf-16le",
+   "text": "BCS_GameUserSettings"
+  }
+ ],
+ "anchors": [
+  {
+   "va": "0x144d1bc00",
+   "bytes": "48895c24084889742418",
+   "insns": 2,
+   "note": "thunk0 AdvanceTextReveal prologue"
+  },
+  {
+   "va": "0x144db7490",
+   "bytes": "488b81f4010000488902488bc2",
+   "insns": 3,
+   "note": "GetBorderlessRenderResolution core reads +0x1f4"
+  },
+  {
+   "va": "0x144db8800",
+   "bytes": "488991f4010000c3",
+   "insns": 2,
+   "note": "SetBorderlessRenderResolution core writes +0x1f4"
+  },
+  {
+   "va": "0x144db892e",
+   "bytes": "448981d8010000c3",
+   "insns": 2,
+   "note": "SetLookSensitivity write +0x1d8"
+  },
+  {
+   "va": "0x144db8936",
+   "bytes": "448981d4010000c3",
+   "insns": 2,
+   "note": "SetLookSensitivity write +0x1d4"
+  },
+  {
+   "va": "0x144db8975",
+   "bytes": "448881e9010000c3",
+   "insns": 2,
+   "note": "SetLookYInverted write +0x1e9"
+  },
+  {
+   "va": "0x144db897d",
+   "bytes": "448881e8010000c3",
+   "insns": 2,
+   "note": "SetLookYInverted write +0x1e8"
+  },
+  {
+   "va": "0x144db8990",
+   "bytes": "8891e80100008891e9010000c3",
+   "insns": 3,
+   "note": "SetLookYInvertedAll writes both"
+  },
+  {
+   "va": "0x144db80a0",
+   "bytes": "80fa0175080fb681e9010000c30fb681e8010000c3cccc",
+   "insns": 8,
+   "note": "IsLookYInverted core select +0x1e9/+0x1e8"
+  },
+  {
+   "va": "0x1428838a0",
+   "bytes": "8b91b000000085d2741183fa017406b802000000c3b801000000c333c0c3",
+   "insns": 11,
+   "note": "0x1428838a0 maps +0xb0 0/1/else->0/1/2"
+  },
+  {
+   "va": "0x142883420",
+   "bytes": "f30f1081f8000000c3",
+   "insns": 2,
+   "note": "0x142883420 reads +0xf8 float"
+  },
+  {
+   "va": "0x14289c970",
+   "bytes": "885128",
+   "insns": 1,
+   "note": "0x14289c970 writes vsync byte +0x28"
+  },
+  {
+   "va": "0x14289b540",
+   "bytes": "f30f1189f8000000",
+   "insns": 1,
+   "note": "0x14289b540 writes +0xf8 float"
+  },
+  {
+   "va": "0x144db7813",
+   "bytes": "0f2f3506b7b901771233c00f28742430",
+   "insns": 4,
+   "note": "GetFrameRateIndex compares <=30.0"
+  },
+  {
+   "va": "0x144db7831",
+   "bytes": "e88a545bfc84c0741a33c00f2ff7",
+   "insns": 5,
+   "note": "GetFrameRateIndex vsync branch"
+  },
+  {
+   "va": "0x144db88d1",
+   "bytes": "f30f1035bb64b901b201eb0af30f10353ba6b90132d2",
+   "insns": 5,
+   "note": "SetFrameRateIndex default 60.0 vsync=1"
+  },
+  {
+   "va": "0x144db88dd",
+   "bytes": "f30f10353ba6b90132d2e88440aefd0f28ce488bcb",
+   "insns": 5,
+   "note": "SetFrameRateIndex index0 30.0 vsync=0"
+  },
+  {
+   "va": "0x144db7bc0",
+   "bytes": "48895c2408574883ec20488bf933c9e85c4af3ff488bd84883b818010000007508488bc8e8276a63fc488b931801000041bb01000000448b87e0010000458bd38b9a000100008b8208010000413bc3440f4fd08b82040100002bc39941f7fa66410f6ec2413bc3f30fe6c0440f4fd88bc3458bcb450fafca4403cb453bc1418bc9410f4cc83bd90f4cc12bc3660f6ec8f30fe6c9f20f58c9f20f5ec8f20f580d1ce7b601f2480f2dd148d1fa8bca410fafca03cb413bc9440f4cda450fafda418d0c1b3bd90f4cd98bc3488b5c24304883c4205fc3cccccccccccccccccccccc",
+   "insns": 69,
+   "note": "GetSearchFieldOfView full 69 insns (snap)"
+  },
+  {
+   "va": "0x144db7d20",
+   "bytes": "48895c2408574883ec20488bf933c9e8fc48f3ff488bd84883b818010000007508488bc8e8c76863fc488b931801000041bb01000000448b87e4010000458bd38b9a140100008b821c010000413bc3440f4fd08b82180100002bc39941f7fa66410f6ec2413bc3f30fe6c0440f4fd88bc3458bcb450fafca4403cb453bc1418bc9410f4cc83bd90f4cc12bc3660f6ec8f30fe6c9f20f58c9f20f5ec8f20f580dbce5b601f2480f2dd148d1fa8bca410fafca03cb413bc9440f4cda450fafda418d0c1b3bd90f4cd98bc3488b5c24304883c4205fc3cccccccccccccccccccc",
+   "insns": 68,
+   "note": "GetSearchMoveSpeedPercent full 68 insns (snap)"
+  },
+  {
+   "va": "0x144db8d10",
+   "bytes": "40534883ec20488bd9",
+   "insns": 3,
+   "note": "SetSearchFieldOfView store + getter resnap"
+  },
+  {
+   "va": "0x144db8d30",
+   "bytes": "48895c2408574883ec20",
+   "insns": 3,
+   "note": "SetSearchMoveSpeedPercent store then inline snap"
+  },
+  {
+   "va": "0x144db7a96",
+   "bytes": "b8ffffffff488b5c24384883c4205f",
+   "insns": 4,
+   "note": "GetQualityIndex empty count -> -1"
+  },
+  {
+   "va": "0x144db7ab9",
+   "bytes": "488d4f30e82e85fcfd448bd08b7b40",
+   "insns": 4,
+   "note": "GetQualityIndex fallback min(ints)"
+  },
+  {
+   "va": "0x144db7af0",
+   "bytes": "428b049e412bc28bd0",
+   "insns": 3,
+   "note": "GetQualityIndex nearest scan"
+  },
+  {
+   "va": "0x144db8cdb",
+   "bytes": "8b14baff90c00200008b8384000000488bce894650e84beefffff30f114630",
+   "insns": 7,
+   "note": "SetQualityIndex apply level / default quality / res scale"
+  },
+  {
+   "va": "0x144db7b40",
+   "bytes": "40574883ec20488bf9e852bdacfd83f801755233c948895c2430",
+   "insns": 8,
+   "note": "0x144db7b40 resolution percentage head"
+  },
+  {
+   "va": "0x144db73f0",
+   "bytes": "48895c2408574883ec20488bda488bf9e89bc4acfd488bcf83f8017563488d542440e889beacfd488bcfe821070000f30f5905299fcc01",
+   "insns": 14,
+   "note": "0x144db73f0 borderless current resolution path"
+  },
+  {
+   "va": "0x144db40f0",
+   "bytes": "40534883ec308b5168488bd90f297424200f28f185d27e7c8b496c85c97e754585c07e70498bc048c1e82085c07e65f30f1063700f57c00f2fe07658",
+   "insns": 21,
+   "note": "0x144db40f0 pow resolution scale formula"
+  },
+  {
+   "va": "0x144db3b50",
+   "bytes": "448b59400f28d10fc6d200488bc14585db7506",
+   "insns": 6,
+   "note": "0x144db3b50 level index head"
+  },
+  {
+   "va": "0x144db3aa0",
+   "bytes": "4585c07e4549c1e8204585c07e3c",
+   "insns": 5,
+   "note": "0x144db3aa0 resolution percent head"
+  },
+  {
+   "va": "0x144db3440",
+   "bytes": "40534883ec300f297424200f28f1488bd94584c075480f57c00f2ff07640",
+   "insns": 10,
+   "note": "0x144db3440 benchmark multiplier head"
+  },
+  {
+   "va": "0x144db3710",
+   "bytes": "4c894c2420535741574881ec8000000080797c00498bd90f297424604c8bfa440f29442440",
+   "insns": 10,
+   "note": "0x144db3710 candidate pick head"
+  },
+  {
+   "va": "0x144db6970",
+   "bytes": "48895c2408574883ec208b02",
+   "insns": 4,
+   "note": "0x144db6970 struct snapshot copy head"
+  },
+  {
+   "va": "0x144db74a0",
+   "bytes": "48895c24084889742410574883ec3080b90002000000488bda488bf1755233c9e86b51f3ff488bf84883b818010000007508488bc8e8367163fc488b97180100000fb686c00100003b82c80000007d6f488d0c40488b82c0000000f20f100488",
+   "insns": 22,
+   "note": "0x144db74a0 text speed param resolution"
+  },
+  {
+   "va": "0x144db7f50",
+   "bytes": "48895c24084889742410574883ec30488bf1488bfa33c9e8c446f3ff488bd84883b818010000007508488bc8e88f6663fc488b93180100000fb686c0010000",
+   "insns": 15,
+   "note": "GetTextSpeedParam reads +0x1c0"
+  },
+  {
+   "va": "0x144db7e00",
+   "bytes": "40574883ec40488b0d3b95be03bf0100000048895c24504885c97457e8af1229fe488bd84885c0742533c9",
+   "insns": 12,
+   "note": "GetTextRevealIntervalSeconds singleton resolution"
+  },
+  {
+   "va": "0x144db7ec5",
+   "bytes": "f30f5f05f7e3b60148c1e9200f2e0d60e4b6017463f30f5f0d12aeb9013bcf8bc70f4fc1",
+   "insns": 8,
+   "note": "GetTextRevealIntervalSeconds clamp/formula head"
+  },
+  {
+   "va": "0x144db7f03",
+   "bytes": "f30f59050db43a02f30f5cc8f30f2dc1d1f8f7d83bc70f4cc7",
+   "insns": 7,
+   "note": "GetTextRevealIntervalSeconds delta/interval math"
+  },
+  {
+   "va": "0x144db6cd2",
+   "bytes": "0f2e0d5ff6b6017446f30f5f0d11c0b9010f57d2660f6ec2f30f5f05d2f5b601f30f2ad1f30f5ed0",
+   "insns": 8,
+   "note": "AdvanceTextReveal interval==1 and delta math"
+  },
+  {
+   "va": "0x144db6d12",
+   "bytes": "f30f2dc9d1f9f7d9413bce410f4cce",
+   "insns": 5,
+   "note": "AdvanceTextReveal rounding/negate/min1"
+  },
+  {
+   "va": "0x144db89d8",
+   "bytes": "488bd3e8c0b3ffff83f8ff0f841e020000",
+   "insns": 4,
+   "note": "SetMoveKeyPreset validate + same check"
+  },
+  {
+   "va": "0x144db89fd",
+   "bytes": "8b0da16b9903448b058e6b9903ffc148896c24504032ed890d8a6b9903418d40ff4863f8",
+   "insns": 8,
+   "note": "SetMoveKeyPreset listener scan init"
+  },
+  {
+   "va": "0x144db8a47",
+   "bytes": "488b01488bd3ff505084c0",
+   "insns": 4,
+   "note": "SetMoveKeyPreset vtable+0x50 notify"
+  },
+  {
+   "va": "0x144db8b2b",
+   "bytes": "488b051688be034885c00f84c7000000488b98b0120000486380b8120000488d3cc3",
+   "insns": 6,
+   "note": "SetMoveKeyPreset subsystem array head"
+  },
+  {
+   "va": "0x144db8c64",
+   "bytes": "488b9228010000486bcb58488b1411488bcee825fdffff",
+   "insns": 5,
+   "note": "SetMoveKeyPresetByIndex lookup + tailcall"
+  },
+  {
+   "va": "0x144db8e20",
+   "bytes": "85d2741683fa01740aba01000000e91d27aefd33d2e91627aefdba02000000",
+   "insns": 9,
+   "note": "SetWindowModeIndex full mapping"
+  },
+  {
+   "va": "0x144d241b0",
+   "bytes": "488b42204533c94885c0410f95c14c03c84c894a20",
+   "insns": 6,
+   "note": "IsSpecialScreenEffectEnabled inline"
+  },
+  {
+   "va": "0x144d29a70",
+   "bytes": "48895c24104889742418574883ec2033ff488bda897c2430488bf1e8403c77fc488bcb48397b207410488b53184c8d442430e8a9ba7afceb1c4c8b8388000000488d542430498b4018",
+   "insns": 19,
+   "note": "SetSpecialScreenEffectEnabled full wrapper"
+  },
+  {
+   "va": "0x144db3440",
+   "bytes": "4053",
+   "insns": 1,
+   "note": "0x144db3440 start"
+  },
+  {
+   "va": "0x144db8350",
+   "bytes": "4055564154488d6c24b94881ecf0000000448b0588afdb03",
+   "insns": 6,
+   "note": "RunQualityBenchmark start/TLS guard"
+  },
+  {
+   "va": "0x144db85fd",
+   "bytes": "e80eb1ffff488b457f3b4577",
+   "insns": 3,
+   "note": "RunQualityBenchmark calls bench candidate helper"
+  },
+  {
+   "va": "0x144db8647",
+   "bytes": "e8a4baffff0f28bc24b000000084db74360f28c8498bcee8edb4ffff8bd883f8ff7424",
+   "insns": 10,
+   "note": "RunQualityBenchmark quality scale + index path"
+  },
+  {
+   "va": "0x14289b550",
+   "bytes": "40534883ec20488bd93991b0000000745c33c085d2741d83fa01740cc781b000000002000000eb12c781b000000001000000eb068981b00000008981000100003881080100007414488b01ff9020030000f30f1143304883c4205bc3f30f1049300f57c0f30f5fc8f30f1149304883c4205bc3",
+   "insns": 31,
+   "note": "0x14289b550 full window mode setter helper"
+  },
+  {
+   "va": "0x142884f00",
+   "bytes": "8b818800000089028b818c000000894204488bc2c3",
+   "insns": 6,
+   "note": "0x142884f00 reads ResolutionSizeX/Y +0x88/+0x8c"
+  },
+  {
+   "va": "0x142d7fff0",
+   "bytes": "8b51084c8bc13951048b410c0f4c51048b49103bd00f4cc23bc10f4cc8418b40143bc80f4cc1418b48183bc10f4cc8418b401c3bc80f4cc1418b48203bc10f4cc8418b40243bc80f4cc1418b48283bc10f4cc8418b402c3bc8",
+   "insns": 30,
+   "note": "0x142d7fff0 min of eleven ints"
+  },
+  {
+   "va": "0x144d1bc00",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 0"
+  },
+  {
+   "va": "0x144d1bce0",
+   "bytes": "48895c24084889742420574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 1"
+  },
+  {
+   "va": "0x144d1e520",
+   "bytes": "40534883ec20488b422033c9",
+   "insns": 4,
+   "note": "thunk start idx 2"
+  },
+  {
+   "va": "0x144d1e640",
+   "bytes": "40534883ec20488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 3"
+  },
+  {
+   "va": "0x144d1f800",
+   "bytes": "40534883ec20488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 4"
+  },
+  {
+   "va": "0x144d1ffe0",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 5"
+  },
+  {
+   "va": "0x144d20070",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 6"
+  },
+  {
+   "va": "0x144d201b0",
+   "bytes": "40534883ec20488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 7"
+  },
+  {
+   "va": "0x144d201f0",
+   "bytes": "40534883ec20488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 8"
+  },
+  {
+   "va": "0x144d205f0",
+   "bytes": "40534883ec20488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 9"
+  },
+  {
+   "va": "0x144d20c30",
+   "bytes": "40534883ec20488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 10"
+  },
+  {
+   "va": "0x144d20c60",
+   "bytes": "40534883ec20488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 11"
+  },
+  {
+   "va": "0x144d21970",
+   "bytes": "40534883ec20488b422033c9",
+   "insns": 4,
+   "note": "thunk start idx 12"
+  },
+  {
+   "va": "0x144d219a0",
+   "bytes": "40534883ec30488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 13"
+  },
+  {
+   "va": "0x144d21ec0",
+   "bytes": "40534883ec20488b42204533c9",
+   "insns": 4,
+   "note": "thunk start idx 14"
+  },
+  {
+   "va": "0x144d23ae0",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 15"
+  },
+  {
+   "va": "0x144d241b0",
+   "bytes": "488b42204533c94885c0410f95c1",
+   "insns": 4,
+   "note": "thunk start idx 16"
+  },
+  {
+   "va": "0x144d27720",
+   "bytes": "48895c240848896c2418488974242057",
+   "insns": 4,
+   "note": "thunk start idx 17"
+  },
+  {
+   "va": "0x144d27d40",
+   "bytes": "48895c2408574883ec20488bda",
+   "insns": 4,
+   "note": "thunk start idx 18"
+  },
+  {
+   "va": "0x144d28770",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 19"
+  },
+  {
+   "va": "0x144d28c50",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 20"
+  },
+  {
+   "va": "0x144d28d20",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 21"
+  },
+  {
+   "va": "0x144d28db0",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 22"
+  },
+  {
+   "va": "0x144d28e80",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 23"
+  },
+  {
+   "va": "0x144d29050",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 24"
+  },
+  {
+   "va": "0x144d290e0",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 25"
+  },
+  {
+   "va": "0x144d29330",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 26"
+  },
+  {
+   "va": "0x144d293c0",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 27"
+  },
+  {
+   "va": "0x144d29450",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 28"
+  },
+  {
+   "va": "0x144d29a70",
+   "bytes": "48895c24104889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 29"
+  },
+  {
+   "va": "0x144d29c80",
+   "bytes": "48895c24084889742418574883ec20",
+   "insns": 4,
+   "note": "thunk start idx 30"
+  },
+  {
+   "va": "0x144db6bf0",
+   "bytes": "48896c2410488974241848897c24204156",
+   "insns": 4,
+   "note": "core start idx 0"
+  },
+  {
+   "va": "0x144db6d50",
+   "bytes": "48896c24104889742418574883ec40",
+   "insns": 4,
+   "note": "core start idx 1"
+  },
+  {
+   "va": "0x144db7280",
+   "bytes": "40534883ec20488b0dbba0be034885c9",
+   "insns": 4,
+   "note": "core start idx 2"
+  },
+  {
+   "va": "0x144db7490",
+   "bytes": "488b81f4010000488902488bc2c3",
+   "insns": 4,
+   "note": "core start idx 3"
+  },
+  {
+   "va": "0x144db77f0",
+   "bytes": "40534883ec400f29742430488bd9",
+   "insns": 4,
+   "note": "core start idx 4"
+  },
+  {
+   "va": "0x144db7870",
+   "bytes": "80fa01b8d8010000ba0a00000041b8d4010000",
+   "insns": 4,
+   "note": "core start idx 5"
+  },
+  {
+   "va": "0x144db78a0",
+   "bytes": "48895c24084889742410574883ec20",
+   "insns": 4,
+   "note": "core start idx 6"
+  },
+  {
+   "va": "0x144db7920",
+   "bytes": "48895c24084889742410574883ec20",
+   "insns": 4,
+   "note": "core start idx 7"
+  },
+  {
+   "va": "0x144db79b0",
+   "bytes": "48895c24084889742410574883ec20",
+   "insns": 4,
+   "note": "core start idx 8"
+  },
+  {
+   "va": "0x144db7a60",
+   "bytes": "48895c2410574883ec20488bf9",
+   "insns": 4,
+   "note": "core start idx 9"
+  },
+  {
+   "va": "0x144db7bc0",
+   "bytes": "48895c2408574883ec20488bf9",
+   "insns": 4,
+   "note": "core start idx 10"
+  },
+  {
+   "va": "0x144db7d20",
+   "bytes": "48895c2408574883ec20488bf9",
+   "insns": 4,
+   "note": "core start idx 11"
+  },
+  {
+   "va": "0x144db7e00",
+   "bytes": "40574883ec40488b0d3b95be03bf01000000",
+   "insns": 4,
+   "note": "core start idx 12"
+  },
+  {
+   "va": "0x144db7f50",
+   "bytes": "48895c24084889742410574883ec30",
+   "insns": 4,
+   "note": "core start idx 13"
+  },
+  {
+   "va": "0x144db8000",
+   "bytes": "4883ec28e897b8acfd85c0741b",
+   "insns": 4,
+   "note": "core start idx 14"
+  },
+  {
+   "va": "0x144db80a0",
+   "bytes": "80fa0175080fb681e9010000c3",
+   "insns": 4,
+   "note": "core start idx 15"
+  },
+  {
+   "va": "0x144db8350",
+   "bytes": "4055564154488d6c24b9",
+   "insns": 4,
+   "note": "core start idx 17"
+  },
+  {
+   "va": "0x144db8800",
+   "bytes": "488991f4010000c3cccc",
+   "insns": 4,
+   "note": "core start idx 18"
+  },
+  {
+   "va": "0x144db88b0",
+   "bytes": "40534883ec300f29742420488bd9",
+   "insns": 4,
+   "note": "core start idx 19"
+  },
+  {
+   "va": "0x144db8910",
+   "bytes": "b80a000000443bc0410f4cc041b801000000",
+   "insns": 4,
+   "note": "core start idx 20"
+  },
+  {
+   "va": "0x144db8940",
+   "bytes": "41b80a000000b801000000413bd0440f4cc2",
+   "insns": 4,
+   "note": "core start idx 21"
+  },
+  {
+   "va": "0x144db8970",
+   "bytes": "80fa017508448881e9010000c3",
+   "insns": 4,
+   "note": "core start idx 22"
+  },
+  {
+   "va": "0x144db8990",
+   "bytes": "8891e80100008891e9010000c3cc",
+   "insns": 4,
+   "note": "core start idx 23"
+  },
+  {
+   "va": "0x144db89a0",
+   "bytes": "48895c24184889742420574883ec40",
+   "insns": 4,
+   "note": "core start idx 24"
+  },
+  {
+   "va": "0x144db8c20",
+   "bytes": "48895c24084889742410574883ec20",
+   "insns": 4,
+   "note": "core start idx 25"
+  },
+  {
+   "va": "0x144db8c90",
+   "bytes": "48895c24084889742410574883ec20",
+   "insns": 4,
+   "note": "core start idx 26"
+  },
+  {
+   "va": "0x144db8d10",
+   "bytes": "40534883ec20488bd98991e0010000",
+   "insns": 4,
+   "note": "core start idx 27"
+  },
+  {
+   "va": "0x144db8d30",
+   "bytes": "48895c2408574883ec20488bf9",
+   "insns": 4,
+   "note": "core start idx 28"
+  },
+  {
+   "va": "0x144db8e20",
+   "bytes": "85d2741683fa01740a",
+   "insns": 4,
+   "note": "core start idx 30"
+  },
+  {
+   "va": "0x144db3aa0",
+   "bytes": "4585c07e4549c1e8204585c07e3c85d27e3848c1ea2085d27e30413bd07d2b660f6ec20f5bc066410f6ec8f30f59051d29b7010f5bc9f30f5ec10f57c9f30f5d050b29b701f30f5fc1c3",
+   "insns": 22,
+   "note": "0x144db3aa0 full resolution percent function"
+  },
+  {
+   "va": "0x144db3568",
+   "bytes": "8b178bc266410f6ec9f30fe6c944898c2494000000660f6ec3f30fe6c0f20f59c866410f6ec6f30fe6c0f20f58c9f20f5ec8f20f58cef24c0f2dc149d1f8412bc08bc8",
+   "insns": 17,
+   "note": "0x144db34b0 per-candidate scaled width double math + |a-scaledW|>1 rule"
+  }
+ ],
+ "models": {
+  "frame_rate_get": "0 if 0<rate<=30.0 else (vsync ? (rate<=0 ? 2 : 1) : 1)",
+  "frame_rate_set": "0->(0,30.0); 1->(1,60.0); 2->(1,0.0); other->(1,60.0)",
+  "window_mode_get": "raw=map(self+0xb0: 0->0,1->1,else->2); raw 0->1,1->2,2->0,else->2",
+  "window_mode_set_arg": "0->2,1->0,else->1 (then 0x14289b550 maps raw 0->0,1->1,else->2)",
+  "look_sensitivity": "axis==1->+0x1d8 else +0x1d4; clamp [1,10]",
+  "quality_index": "argmin |levels[i]-cur| tie lower; cur<0 -> min(11 ints self+0x34..0x5c)",
+  "snap_grid": "r10=max(1,divs); steps=max(1,trunc((mx-mn)/r10)); gridMax=mn+steps*r10; v=clamp(raw,mn,gridMax); d=v-mn; q=round_half_even(2*d/r10+0.5)>>1; if mn+q*r10<gridMax steps=q; out=max(mn,mn+steps*r10)",
+  "text_speed_param": "effective table index = (override flag at +0x200 ? clamp(cfg+0xd0,0,3) : byte[+0x1c0]) (only 0x144db74a0 honors override); entry {f32 value,int32 n,uint8 flag}; fallback {0.1f,1,0}",
+  "text_reveal_step": "flag!=0 or interval==0 -> target; n=max(1,param.n); interval==1 -> delta=n; else iv=max(interval,0.1f), pf=max(value,0.001f), x=(f32(n)/pf)*iv, delta=max(1, -((cvtss2si(-0.5 - x*(1/15)))>>1)); result=min(target,cur+delta)",
+  "text_reveal_interval": "singleton absent -> param={0.1f,1,0}, interval=1.0; flag!=0 or interval==0 -> 0.001f; eff=max(value,0.001f); interval==1 -> eff; else iv=max(interval,0.1f), x=(f32(n)/eff)*iv, e=max(1,-((cvtss2si(-0.5-x*(1/15)))>>1)); out=max(e/x,1/30)",
+  "resolution_percent": "100.0f unless override and current dims >0 and override.height<current.height; then clamp(100.0f*override.height/current.height,0,100)",
+  "scaled_res_pair": "scale=f32(percent*0.02f); each dim=round_even(f32(dim*scale)+0.5f)>>1",
+  "resolution_scale": "invalid if base/dims<=0 or !(exponent>0, so NaN too) -> res; else res * min(pow((baseW*baseH)/(w*h), exponent), max(cap,1.0))",
+  "benchmark_multiplier": "0x144db3440: if flag_byte!=0 or res<=0 or !finite(res) or !finite(cfg+0x64) or cfg+0x64<=1.0 -> res; else res*cfg+0x64",
+  "quality_level_index": "0x144db3b50: if cfg+0x40==0 -> -1; count float32 thresholds (cfg+0x50,count+0x58) <= res; idx=min(count,cfg+0x40-1); result=max(0,idx)",
+  "benchmark_candidate_pick": "preconditions cfg+0x7c!=0,res>0 finite,cfg+0x40!=0,current.h>=cfg+0x78; scan candidates reverse; skip h<cfg+0x78; adjusted=resolution_scale; accept first whose quality_level_index==cfg+0x40-1; else last valid or current",
+  "preset": "FName qword exact equality in cfg+0x128 stride 0x58 count +0x130; stored if found else 0 if empty else first entry; index=lookup(effective); set only if valid and different"
+ },
+ "vectors": {
+  "frame_rate_get": [
+   {
+    "rate": 30.0,
+    "vsync": 0,
+    "expect": 0
+   },
+   {
+    "rate": 29.5,
+    "vsync": 0,
+    "expect": 0
+   },
+   {
+    "rate": 30.0,
+    "vsync": 1,
+    "expect": 0
+   },
+   {
+    "rate": 60.0,
+    "vsync": 0,
+    "expect": 1
+   },
+   {
+    "rate": 60.0,
+    "vsync": 1,
+    "expect": 1
+   },
+   {
+    "rate": 0.0,
+    "vsync": 0,
+    "expect": 1
+   },
+   {
+    "rate": 0.0,
+    "vsync": 1,
+    "expect": 2
+   },
+   {
+    "rate": -5.0,
+    "vsync": 1,
+    "expect": 2
+   },
+   {
+    "rate": 30.5,
+    "vsync": 1,
+    "expect": 1
+   },
+   {
+    "rate": 30.5,
+    "vsync": 0,
+    "expect": 1
+   }
+  ],
+  "frame_rate_set": [
+   {
+    "index": -1,
+    "expect": [
+     1,
+     60.0
+    ]
+   },
+   {
+    "index": 0,
+    "expect": [
+     0,
+     30.0
+    ]
+   },
+   {
+    "index": 1,
+    "expect": [
+     1,
+     60.0
+    ]
+   },
+   {
+    "index": 2,
+    "expect": [
+     1,
+     0.0
+    ]
+   },
+   {
+    "index": 3,
+    "expect": [
+     1,
+     60.0
+    ]
+   },
+   {
+    "index": 99,
+    "expect": [
+     1,
+     60.0
+    ]
+   }
+  ],
+  "window_mode_get": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    255,
+    0
+   ]
+  ],
+  "window_mode_set_arg": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    99,
+    1
+   ]
+  ],
+  "look_sensitivity": [
+   {
+    "mouse": 5,
+    "gamepad": 7,
+    "axis": 0,
+    "expect": 5
+   },
+   {
+    "mouse": 5,
+    "gamepad": 7,
+    "axis": 1,
+    "expect": 7
+   },
+   {
+    "mouse": 0,
+    "gamepad": 20,
+    "axis": 0,
+    "expect": 1
+   },
+   {
+    "mouse": 0,
+    "gamepad": 20,
+    "axis": 1,
+    "expect": 10
+   },
+   {
+    "mouse": 11,
+    "gamepad": 11,
+    "axis": 2,
+    "expect": 10
+   },
+   {
+    "mouse": -3,
+    "gamepad": -3,
+    "axis": 0,
+    "expect": 1
+   }
+  ],
+  "look_sensitivity_set": [
+   {
+    "mouse": 5,
+    "gamepad": 5,
+    "axis": 0,
+    "value": 0,
+    "expect": [
+     1,
+     5
+    ]
+   },
+   {
+    "mouse": 5,
+    "gamepad": 5,
+    "axis": 1,
+    "value": 20,
+    "expect": [
+     5,
+     10
+    ]
+   },
+   {
+    "mouse": 5,
+    "gamepad": 5,
+    "axis": 2,
+    "value": 7,
+    "expect": [
+     7,
+     5
+    ]
+   },
+   {
+    "mouse": 2,
+    "gamepad": 9,
+    "axis": 1,
+    "value": 3,
+    "expect": [
+     2,
+     3
+    ]
+   }
+  ],
+  "look_sensitivity_scale": [
+   {
+    "axis": 0,
+    "raw": 1,
+    "expect": 1.0
+   },
+   {
+    "axis": 0,
+    "raw": 2,
+    "expect": 0.75
+   },
+   {
+    "axis": 0,
+    "raw": 3,
+    "expect": 0.5
+   },
+   {
+    "axis": 0,
+    "raw": 0,
+    "expect": 1.0
+   },
+   {
+    "axis": 0,
+    "raw": 5,
+    "expect": 1.0
+   },
+   {
+    "axis": 1,
+    "raw": 2,
+    "expect": 1.5
+   },
+   {
+    "axis": 1,
+    "raw": 10,
+    "expect": 1.0
+   },
+   {
+    "axis": 1,
+    "raw": 3,
+    "expect": 1.0
+   }
+  ],
+  "quality_index": [
+   {
+    "levels": [],
+    "cur": 0,
+    "group_values": null,
+    "expect": -1
+   },
+   {
+    "levels": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "cur": 2,
+    "group_values": null,
+    "expect": 2
+   },
+   {
+    "levels": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "cur": 99,
+    "group_values": null,
+    "expect": 3
+   },
+   {
+    "levels": [
+     0,
+     2,
+     4
+    ],
+    "cur": 1,
+    "group_values": null,
+    "expect": 0
+   },
+   {
+    "levels": [
+     0,
+     2,
+     4
+    ],
+    "cur": 3,
+    "group_values": null,
+    "expect": 1
+   },
+   {
+    "levels": [
+     10,
+     20,
+     30
+    ],
+    "cur": -1,
+    "group_values": [
+     3,
+     1,
+     4,
+     1,
+     5,
+     9,
+     2,
+     6,
+     5,
+     3,
+     7
+    ],
+    "expect": 0
+   },
+   {
+    "levels": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "cur": -1,
+    "group_values": [
+     3,
+     1,
+     4,
+     1,
+     5,
+     9,
+     2,
+     6,
+     5,
+     3,
+     7
+    ],
+    "expect": 1
+   },
+   {
+    "levels": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "cur": -1,
+    "group_values": [
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     11
+    ],
+    "expect": 0
+   }
+  ],
+  "snap_grid": [
+   {
+    "raw": 50,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 50
+   },
+   {
+    "raw": 57,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 55
+   },
+   {
+    "raw": 58,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 60
+   },
+   {
+    "raw": 110,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 110
+   },
+   {
+    "raw": 111,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 110
+   },
+   {
+    "raw": 49,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 50
+   },
+   {
+    "raw": 0,
+    "min": 0,
+    "max": 11,
+    "divs": 5,
+    "expect": 0
+   },
+   {
+    "raw": 6,
+    "min": 0,
+    "max": 11,
+    "divs": 5,
+    "expect": 5
+   },
+   {
+    "raw": 10,
+    "min": 0,
+    "max": 11,
+    "divs": 5,
+    "expect": 10
+   },
+   {
+    "raw": 11,
+    "min": 0,
+    "max": 11,
+    "divs": 5,
+    "expect": 10
+   },
+   {
+    "raw": 10,
+    "min": 0,
+    "max": 10,
+    "divs": 0,
+    "expect": 10
+   },
+   {
+    "raw": 3,
+    "min": 0,
+    "max": 10,
+    "divs": 0,
+    "expect": 3
+   },
+   {
+    "raw": 12,
+    "min": 0,
+    "max": 10,
+    "divs": 0,
+    "expect": 10
+   },
+   {
+    "raw": 80,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 80
+   },
+   {
+    "raw": 83,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 85
+   },
+   {
+    "raw": 82,
+    "min": 50,
+    "max": 110,
+    "divs": 5,
+    "expect": 80
+   }
+  ],
+  "text_speed_param": [
+   {
+    "args": {
+     "type_index": 0,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ]
+    },
+    "expect": [
+     0.10000000149011612,
+     1,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 1,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ]
+    },
+    "expect": [
+     0.20000000298023224,
+     2,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 2,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ]
+    },
+    "expect": [
+     0.05000000074505806,
+     1,
+     1
+    ]
+   },
+   {
+    "args": {
+     "type_index": 3,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ]
+    },
+    "expect": [
+     0.5,
+     3,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 4,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ]
+    },
+    "expect": [
+     0.10000000149011612,
+     1,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 255,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ]
+    },
+    "expect": [
+     0.10000000149011612,
+     1,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 1,
+     "table": null
+    },
+    "expect": [
+     0.10000000149011612,
+     1,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 0,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ],
+     "use_override": false,
+     "override_flag": true,
+     "forced_index": 3
+    },
+    "expect": [
+     0.10000000149011612,
+     1,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 0,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ],
+     "use_override": true,
+     "override_flag": false,
+     "forced_index": 3
+    },
+    "expect": [
+     0.10000000149011612,
+     1,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 0,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ],
+     "use_override": true,
+     "override_flag": true,
+     "forced_index": -5
+    },
+    "expect": [
+     0.10000000149011612,
+     1,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 0,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ],
+     "use_override": true,
+     "override_flag": true,
+     "forced_index": 3
+    },
+    "expect": [
+     0.5,
+     3,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 0,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ],
+     "use_override": true,
+     "override_flag": true,
+     "forced_index": 99
+    },
+    "expect": [
+     0.5,
+     3,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 0,
+     "table": [
+      [
+       0.1,
+       1,
+       0
+      ],
+      [
+       0.2,
+       2,
+       0
+      ],
+      [
+       0.05,
+       1,
+       1
+      ],
+      [
+       0.5,
+       3,
+       0
+      ]
+     ],
+     "use_override": true,
+     "override_flag": true,
+     "forced_index": 9
+    },
+    "expect": [
+     0.5,
+     3,
+     0
+    ]
+   },
+   {
+    "args": {
+     "type_index": 0,
+     "table": null,
+     "use_override": true,
+     "override_flag": true,
+     "forced_index": 3
+    },
+    "expect": [
+     0.10000000149011612,
+     1,
+     0
+    ]
+   }
+  ],
+  "text_reveal_step": [
+   {
+    "cur": 0,
+    "target": 10,
+    "param": [
+     0.10000000149011612,
+     1,
+     0
+    ],
+    "interval": 1.0,
+    "expect": 1
+   },
+   {
+    "cur": 0,
+    "target": 10,
+    "param": [
+     0.2,
+     3,
+     0
+    ],
+    "interval": 1.0,
+    "expect": 3
+   },
+   {
+    "cur": 0,
+    "target": 10,
+    "param": [
+     0.2,
+     5,
+     0
+    ],
+    "interval": 1.0,
+    "expect": 5
+   },
+   {
+    "cur": 9,
+    "target": 10,
+    "param": [
+     0.2,
+     5,
+     0
+    ],
+    "interval": 1.0,
+    "expect": 10
+   },
+   {
+    "cur": 8,
+    "target": 5,
+    "param": [
+     0.2,
+     3,
+     0
+    ],
+    "interval": 1.0,
+    "expect": 5
+   },
+   {
+    "cur": 0,
+    "target": 10,
+    "param": [
+     0.10000000149011612,
+     1,
+     1
+    ],
+    "interval": 1.0,
+    "expect": 10
+   },
+   {
+    "cur": 3,
+    "target": 10,
+    "param": [
+     0.10000000149011612,
+     1,
+     0
+    ],
+    "interval": 0.0,
+    "expect": 10
+   },
+   {
+    "cur": 0,
+    "target": 10,
+    "param": [
+     0.2,
+     10,
+     0
+    ],
+    "interval": 2.0,
+    "expect": 4
+   },
+   {
+    "cur": 0,
+    "target": 10,
+    "param": [
+     0.10000000149011612,
+     1,
+     0
+    ],
+    "interval": 0.5,
+    "expect": 1
+   },
+   {
+    "cur": 0,
+    "target": 10,
+    "param": [
+     0.0,
+     1,
+     0
+    ],
+    "interval": 0.5,
+    "expect": 10
+   },
+   {
+    "cur": 10,
+    "target": 10,
+    "param": [
+     0.2,
+     10,
+     0
+    ],
+    "interval": 2.0,
+    "expect": 10
+   }
+  ],
+  "text_reveal_interval": [
+   {
+    "param": null,
+    "interval": 1.0,
+    "singleton_present": false,
+    "expect": 0.10000000149011612
+   },
+   {
+    "param": [
+     0.2,
+     3,
+     0
+    ],
+    "interval": 1.0,
+    "singleton_present": true,
+    "expect": 0.20000000298023224
+   },
+   {
+    "param": [
+     0.10000000149011612,
+     1,
+     1
+    ],
+    "interval": 1.0,
+    "singleton_present": true,
+    "expect": 0.0010000000474974513
+   },
+   {
+    "param": [
+     0.10000000149011612,
+     1,
+     0
+    ],
+    "interval": 0.0,
+    "singleton_present": true,
+    "expect": 0.0010000000474974513
+   },
+   {
+    "param": [
+     0.2,
+     10,
+     0
+    ],
+    "interval": 2.0,
+    "singleton_present": true,
+    "expect": 0.03999999910593033
+   },
+   {
+    "param": [
+     0.10000000149011612,
+     1,
+     0
+    ],
+    "interval": 0.5,
+    "singleton_present": true,
+    "expect": 0.20000000298023224
+   },
+   {
+    "param": [
+     0.0,
+     1,
+     0
+    ],
+    "interval": 1.0,
+    "singleton_present": true,
+    "expect": 0.0010000000474974513
+   },
+   {
+    "param": [
+     0.10000000149011612,
+     1,
+     0
+    ],
+    "interval": 1.0,
+    "singleton_present": true,
+    "expect": 0.10000000149011612
+   }
+  ],
+  "resolution_percent": [
+   {
+    "override": [
+     0,
+     0
+    ],
+    "current": [
+     1920,
+     1080
+    ],
+    "expect": 100.0
+   },
+   {
+    "override": [
+     1280,
+     720
+    ],
+    "current": [
+     1920,
+     1080
+    ],
+    "expect": 66.66666412353516
+   },
+   {
+    "override": [
+     1000,
+     1080
+    ],
+    "current": [
+     1920,
+     1080
+    ],
+    "expect": 100.0
+   },
+   {
+    "override": [
+     1000,
+     1081
+    ],
+    "current": [
+     1920,
+     1080
+    ],
+    "expect": 100.0
+   },
+   {
+    "override": [
+     4294967295,
+     720
+    ],
+    "current": [
+     1920,
+     1080
+    ],
+    "expect": 100.0
+   },
+   {
+    "override": [
+     1280,
+     720
+    ],
+    "current": [
+     0,
+     1080
+    ],
+    "expect": 100.0
+   },
+   {
+    "override": [
+     1920,
+     540
+    ],
+    "current": [
+     1920,
+     1080
+    ],
+    "expect": 50.0
+   }
+  ],
+  "scaled_res_pair": [
+   {
+    "current": [
+     1920,
+     1080
+    ],
+    "percent": 50.0,
+    "expect": [
+     960,
+     540
+    ]
+   },
+   {
+    "current": [
+     1920,
+     1080
+    ],
+    "percent": 66.66666412353516,
+    "expect": [
+     1280,
+     720
+    ]
+   },
+   {
+    "current": [
+     1280,
+     720
+    ],
+    "percent": 100.0,
+    "expect": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "resolution_scale": [
+   {
+    "base": [
+     1920,
+     1080
+    ],
+    "exponent": 0.5,
+    "cap": 1.0,
+    "res_q": [
+     3840,
+     2160
+    ],
+    "res": 100.0,
+    "expect": 50.0
+   },
+   {
+    "base": [
+     1920,
+     1080
+    ],
+    "exponent": 0.5,
+    "cap": 1.0,
+    "res_q": [
+     1920,
+     1080
+    ],
+    "res": 100.0,
+    "expect": 100.0
+   },
+   {
+    "base": [
+     1920,
+     1080
+    ],
+    "exponent": 0.5,
+    "cap": 1.5,
+    "res_q": [
+     960,
+     540
+    ],
+    "res": 100.0,
+    "expect": 150.0
+   },
+   {
+    "base": [
+     1920,
+     1080
+    ],
+    "exponent": 0.5,
+    "cap": 0.5,
+    "res_q": [
+     960,
+     540
+    ],
+    "res": 100.0,
+    "expect": 100.0
+   },
+   {
+    "base": [
+     1920,
+     1080
+    ],
+    "exponent": 0.5,
+    "cap": 1.0,
+    "res_q": [
+     0,
+     1080
+    ],
+    "res": 77.5,
+    "expect": 77.5
+   },
+   {
+    "base": [
+     1920,
+     1080
+    ],
+    "exponent": 0.0,
+    "cap": 1.0,
+    "res_q": [
+     960,
+     540
+    ],
+    "res": 77.5,
+    "expect": 77.5
+   },
+   {
+    "base": [
+     0,
+     1080
+    ],
+    "exponent": 0.5,
+    "cap": 1.0,
+    "res_q": [
+     960,
+     540
+    ],
+    "res": 77.5,
+    "expect": 77.5
+   }
+  ],
+  "benchmark_multiplier": [
+   {
+    "res": 50.0,
+    "cfg_mult": 2.0,
+    "flag_byte": 0,
+    "expect": 100.0
+   },
+   {
+    "res": 50.0,
+    "cfg_mult": 2.0,
+    "flag_byte": 1,
+    "expect": 50.0
+   },
+   {
+    "res": 50.0,
+    "cfg_mult": 1.0,
+    "flag_byte": 0,
+    "expect": 50.0
+   },
+   {
+    "res": 50.0,
+    "cfg_mult": 0.5,
+    "flag_byte": 0,
+    "expect": 50.0
+   },
+   {
+    "res": 0.0,
+    "cfg_mult": 2.0,
+    "flag_byte": 0,
+    "expect": 0.0
+   },
+   {
+    "res": -1.0,
+    "cfg_mult": 2.0,
+    "flag_byte": 0,
+    "expect": -1.0
+   },
+   {
+    "res": 75.0,
+    "cfg_mult": 1.5,
+    "flag_byte": 0,
+    "expect": 112.5
+   },
+   {
+    "res": Infinity,
+    "cfg_mult": 2.0,
+    "flag_byte": 0,
+    "expect": Infinity
+   }
+  ],
+  "quality_level_index": [
+   {
+    "thresholds": [],
+    "quality_count": 0,
+    "res": 100.0,
+    "expect": -1
+   },
+   {
+    "thresholds": [],
+    "quality_count": 2,
+    "res": 100.0,
+    "expect": 0
+   },
+   {
+    "thresholds": [
+     25,
+     50,
+     75,
+     100
+    ],
+    "quality_count": 4,
+    "res": 10.0,
+    "expect": 0
+   },
+   {
+    "thresholds": [
+     25,
+     50,
+     75,
+     100
+    ],
+    "quality_count": 4,
+    "res": 25.0,
+    "expect": 1
+   },
+   {
+    "thresholds": [
+     25,
+     50,
+     75,
+     100
+    ],
+    "quality_count": 4,
+    "res": 49.0,
+    "expect": 1
+   },
+   {
+    "thresholds": [
+     25,
+     50,
+     75,
+     100
+    ],
+    "quality_count": 4,
+    "res": 50.0,
+    "expect": 2
+   },
+   {
+    "thresholds": [
+     25,
+     50,
+     75,
+     100
+    ],
+    "quality_count": 4,
+    "res": 100.0,
+    "expect": 3
+   },
+   {
+    "thresholds": [
+     25,
+     50,
+     75,
+     100
+    ],
+    "quality_count": 4,
+    "res": 1000.0,
+    "expect": 3
+   },
+   {
+    "thresholds": [
+     25,
+     50,
+     75,
+     100
+    ],
+    "quality_count": 2,
+    "res": 100.0,
+    "expect": 1
+   },
+   {
+    "thresholds": [
+     25
+    ],
+    "quality_count": 1,
+    "res": 100.0,
+    "expect": 0
+   }
+  ],
+  "benchmark_candidate_pick": [
+   {
+    "case": "first_top_accepted",
+    "current": [
+     1280,
+     720
+    ],
+    "res": 95.0,
+    "candidates": [
+     [
+      1920,
+      720
+     ],
+     [
+      1280,
+      720
+     ],
+     [
+      1920,
+      1080
+     ],
+     [
+      1600,
+      600
+     ]
+    ],
+    "expect": [
+     1920,
+     1080
+    ]
+   },
+   {
+    "case": "none_top_returns_last_valid",
+    "current": [
+     1280,
+     720
+    ],
+    "res": 50.0,
+    "candidates": [
+     [
+      1920,
+      720
+     ],
+     [
+      1280,
+      720
+     ],
+     [
+      1920,
+      1080
+     ],
+     [
+      1600,
+      600
+     ]
+    ],
+    "expect": [
+     1920,
+     720
+    ]
+   },
+   {
+    "case": "current_below_min_height",
+    "current": [
+     1280,
+     600
+    ],
+    "res": 95.0,
+    "candidates": [
+     [
+      1920,
+      720
+     ],
+     [
+      1280,
+      720
+     ],
+     [
+      1920,
+      1080
+     ],
+     [
+      1600,
+      600
+     ]
+    ],
+    "expect": [
+     1280,
+     600
+    ]
+   },
+   {
+    "case": "disabled",
+    "current": [
+     1280,
+     720
+    ],
+    "res": 95.0,
+    "candidates": [
+     [
+      1920,
+      720
+     ],
+     [
+      1280,
+      720
+     ],
+     [
+      1920,
+      1080
+     ],
+     [
+      1600,
+      600
+     ]
+    ],
+    "expect": [
+     1280,
+     720
+    ]
+   },
+   {
+    "case": "no_levels",
+    "current": [
+     1280,
+     720
+    ],
+    "res": 95.0,
+    "candidates": [
+     [
+      1920,
+      720
+     ],
+     [
+      1280,
+      720
+     ],
+     [
+      1920,
+      1080
+     ],
+     [
+      1600,
+      600
+     ]
+    ],
+    "expect": [
+     1280,
+     720
+    ]
+   },
+   {
+    "case": "non_positive_res",
+    "current": [
+     1280,
+     720
+    ],
+    "res": 0.0,
+    "candidates": [
+     [
+      1920,
+      720
+     ],
+     [
+      1280,
+      720
+     ],
+     [
+      1920,
+      1080
+     ],
+     [
+      1600,
+      600
+     ]
+    ],
+    "expect": [
+     1280,
+     720
+    ]
+   },
+   {
+    "case": "no_candidates_valid",
+    "current": [
+     1280,
+     720
+    ],
+    "res": 95.0,
+    "candidates": [],
+    "expect": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "preset": [
+   {
+    "stored": "IJKL",
+    "presets": [
+     "WASD",
+     "IJKL",
+     "Arrows"
+    ],
+    "effective": "IJKL",
+    "index": 1
+   },
+   {
+    "stored": "Unknown",
+    "presets": [
+     "WASD",
+     "IJKL",
+     "Arrows"
+    ],
+    "effective": "WASD",
+    "index": 0
+   },
+   {
+    "stored": "Arrows",
+    "presets": [
+     "WASD",
+     "IJKL",
+     "Arrows"
+    ],
+    "effective": "Arrows",
+    "index": 2
+   },
+   {
+    "stored": "Unknown",
+    "presets": [],
+    "effective": 0,
+    "index": -1
+   }
+  ],
+  "preset_set": [
+   {
+    "name": "Arrows",
+    "stored": "WASD",
+    "presets": [
+     "WASD",
+     "IJKL",
+     "Arrows"
+    ],
+    "expect": [
+     true,
+     "Arrows"
+    ]
+   },
+   {
+    "name": "WASD",
+    "stored": "WASD",
+    "presets": [
+     "WASD",
+     "IJKL",
+     "Arrows"
+    ],
+    "expect": [
+     false,
+     "WASD"
+    ]
+   },
+   {
+    "name": "Nope",
+    "stored": "WASD",
+    "presets": [
+     "WASD",
+     "IJKL",
+     "Arrows"
+    ],
+    "expect": [
+     false,
+     "WASD"
+    ]
+   },
+   {
+    "name": "IJKL",
+    "stored": "WASD",
+    "presets": [
+     "WASD",
+     "IJKL",
+     "Arrows"
+    ],
+    "expect": [
+     true,
+     "IJKL"
+    ]
+   }
+  ],
+  "clamp_and_min": {
+   "clamp_-5_1_10": 1,
+   "clamp_11_1_10": 10,
+   "min_eleven": 1
+  }
+ },
+ "verification": {
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000",
+  "table_entries_verified": 31,
+  "table_entries_expected": 31,
+  "table": [
+   {
+    "index": 0,
+    "name": "AdvanceTextReveal",
+    "name_ptr": "0x1478f7498",
+    "thunk": "0x144d1bc00",
+    "core": "0x144db6bf0",
+    "call_site": "0x144d1bcbc"
+   },
+   {
+    "index": 1,
+    "name": "AdvanceTextRevealCount",
+    "name_ptr": "0x1478f8dc0",
+    "thunk": "0x144d1bce0",
+    "core": "0x144db6d50",
+    "call_site": "0x144d1bd8d"
+   },
+   {
+    "index": 2,
+    "name": "GetBacchusUserSettings",
+    "name_ptr": "0x1478f97d0",
+    "thunk": "0x144d1e520",
+    "core": "0x144db7280",
+    "call_site": "0x144d1e53c"
+   },
+   {
+    "index": 3,
+    "name": "GetBorderlessRenderResolution",
+    "name_ptr": "0x1478f9e28",
+    "thunk": "0x144d1e640",
+    "core": "0x144db7490",
+    "call_site": "0x144d1e663"
+   },
+   {
+    "index": 4,
+    "name": "GetFrameRateIndex",
+    "name_ptr": "0x1478fa828",
+    "thunk": "0x144d1f800",
+    "core": "0x144db77f0",
+    "call_site": "0x144d1f81e"
+   },
+   {
+    "index": 5,
+    "name": "GetLookSensitivity",
+    "name_ptr": "0x1478faf70",
+    "thunk": "0x144d1ffe0",
+    "core": "0x144db7870",
+    "call_site": "0x144d20053"
+   },
+   {
+    "index": 6,
+    "name": "GetLookSensitivityScale",
+    "name_ptr": "0x1478fb690",
+    "thunk": "0x144d20070",
+    "core": "0x144db78a0",
+    "call_site": "0x144d200e3"
+   },
+   {
+    "index": 7,
+    "name": "GetMoveKeyPreset",
+    "name_ptr": "0x1478fb9f0",
+    "thunk": "0x144d201b0",
+    "core": "0x144db7920",
+    "call_site": "0x144d201d3"
+   },
+   {
+    "index": 8,
+    "name": "GetMoveKeyPresetIndex",
+    "name_ptr": "0x1478fbe18",
+    "thunk": "0x144d201f0",
+    "core": "0x144db79b0",
+    "call_site": "0x144d2020e"
+   },
+   {
+    "index": 9,
+    "name": "GetQualityIndex",
+    "name_ptr": "0x1478fc248",
+    "thunk": "0x144d205f0",
+    "core": "0x144db7a60",
+    "call_site": "0x144d2060e"
+   },
+   {
+    "index": 10,
+    "name": "GetSearchFieldOfView",
+    "name_ptr": "0x1478fc5a0",
+    "thunk": "0x144d20c30",
+    "core": "0x144db7bc0",
+    "call_site": "0x144d20c4e"
+   },
+   {
+    "index": 11,
+    "name": "GetSearchMoveSpeedPercent",
+    "name_ptr": "0x1478fcc10",
+    "thunk": "0x144d20c60",
+    "core": "0x144db7d20",
+    "call_site": "0x144d20c7e"
+   },
+   {
+    "index": 12,
+    "name": "GetTextRevealIntervalSeconds",
+    "name_ptr": "0x1478fd1f0",
+    "thunk": "0x144d21970",
+    "core": "0x144db7e00",
+    "call_site": "0x144d2198c"
+   },
+   {
+    "index": 13,
+    "name": "GetTextSpeedParam",
+    "name_ptr": "0x1478fd860",
+    "thunk": "0x144d219a0",
+    "core": "0x144db7f50",
+    "call_site": "0x144d219c3"
+   },
+   {
+    "index": 14,
+    "name": "GetWindowModeIndex",
+    "name_ptr": "0x1478fe0a8",
+    "thunk": "0x144d21ec0",
+    "core": "0x144db8000",
+    "call_site": "0x144d21ede"
+   },
+   {
+    "index": 15,
+    "name": "IsLookYInverted",
+    "name_ptr": "0x1478fe628",
+    "thunk": "0x144d23ae0",
+    "core": "0x144db80a0",
+    "call_site": "0x144d23b53"
+   },
+   {
+    "index": 16,
+    "name": "IsSpecialScreenEffectEnabled",
+    "name_ptr": "0x1478feb38",
+    "thunk": "0x144d241b0",
+    "core": null,
+    "call_site": null
+   },
+   {
+    "index": 17,
+    "name": "RunQualityBenchmark",
+    "name_ptr": "0x1478ff2b0",
+    "thunk": "0x144d27720",
+    "core": "0x144db8350",
+    "call_site": "0x144d2779a"
+   },
+   {
+    "index": 18,
+    "name": "SetBorderlessRenderResolution",
+    "name_ptr": "0x1479000d0",
+    "thunk": "0x144d27d40",
+    "core": "0x144db8800",
+    "call_site": "0x144d27da6"
+   },
+   {
+    "index": 19,
+    "name": "SetFrameRateIndex",
+    "name_ptr": "0x1478cc9b8",
+    "thunk": "0x144d28770",
+    "core": "0x144db88b0",
+    "call_site": "0x144d287de"
+   },
+   {
+    "index": 20,
+    "name": "SetLookSensitivity",
+    "name_ptr": "0x1478cd320",
+    "thunk": "0x144d28c50",
+    "core": "0x144db8910",
+    "call_site": "0x144d28d04"
+   },
+   {
+    "index": 21,
+    "name": "SetLookSensitivityAll",
+    "name_ptr": "0x1478cd6e0",
+    "thunk": "0x144d28d20",
+    "core": "0x144db8940",
+    "call_site": "0x144d28d8e"
+   },
+   {
+    "index": 22,
+    "name": "SetLookYInverted",
+    "name_ptr": "0x1478cdd20",
+    "thunk": "0x144d28db0",
+    "core": "0x144db8970",
+    "call_site": "0x144d28e68"
+   },
+   {
+    "index": 23,
+    "name": "SetLookYInvertedAll",
+    "name_ptr": "0x1478ce480",
+    "thunk": "0x144d28e80",
+    "core": "0x144db8990",
+    "call_site": "0x144d28ef2"
+   },
+   {
+    "index": 24,
+    "name": "SetMoveKeyPreset",
+    "name_ptr": "0x1478ce988",
+    "thunk": "0x144d29050",
+    "core": "0x144db89a0",
+    "call_site": "0x144d290c0"
+   },
+   {
+    "index": 25,
+    "name": "SetMoveKeyPresetByIndex",
+    "name_ptr": "0x1478cece8",
+    "thunk": "0x144d290e0",
+    "core": "0x144db8c20",
+    "call_site": "0x144d2914e"
+   },
+   {
+    "index": 26,
+    "name": "SetQualityIndex",
+    "name_ptr": "0x1478cf770",
+    "thunk": "0x144d29330",
+    "core": "0x144db8c90",
+    "call_site": "0x144d2939e"
+   },
+   {
+    "index": 27,
+    "name": "SetSearchFieldOfView",
+    "name_ptr": "0x1478cfd58",
+    "thunk": "0x144d293c0",
+    "core": "0x144db8d10",
+    "call_site": "0x144d2942e"
+   },
+   {
+    "index": 28,
+    "name": "SetSearchMoveSpeedPercent",
+    "name_ptr": "0x1478d0418",
+    "thunk": "0x144d29450",
+    "core": "0x144db8d30",
+    "call_site": "0x144d294be"
+   },
+   {
+    "index": 29,
+    "name": "SetSpecialScreenEffectEnabled",
+    "name_ptr": "0x1478d0ad0",
+    "thunk": "0x144d29a70",
+    "core": null,
+    "call_site": null
+   },
+   {
+    "index": 30,
+    "name": "SetWindowModeIndex",
+    "name_ptr": "0x1478d1120",
+    "thunk": "0x144d29c80",
+    "core": "0x144db8e20",
+    "call_site": "0x144d29cee"
+   }
+  ],
+  "post_table_class_string": "BCS_GameUserSettings",
+  "call_sites_verified": 29,
+  "call_sites_expected": 29,
+  "anchors_verified": 117,
+  "anchors_expected": 117,
+  "constants_verified": 13,
+  "constants_expected": 13,
+  "strings_verified": 4,
+  "strings_expected": 4,
+  "errors": [],
+  "ok": true
+ }
+}
