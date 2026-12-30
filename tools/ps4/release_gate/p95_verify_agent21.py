@@ -740,25 +740,54 @@ def scan_parity_evidence(root: Path, ev_dir: Path, docs: List[Tuple[str, Any, st
         pair_ctx = any(t in lr for t in ("p88", "screenshot", "pair"))
         for key, cnt in extract_original_counts(obj, allow_pair_keys=pair_ctx):
             hits.append({"file": rel, "key": key, "count": cnt})
-    # Also scan analysis subdirs whose filenames suggest parity evidence.
-    for sub in ("analysis/parity", "analysis/goldens", "analysis/original", "analysis/p89", "analysis/p88",
-                "reports/evidence/p89", "reports/evidence/p88"):
+    # Also scan analysis/reports JSON files whose paths suggest parity evidence.
+    extra_paths: List[Path] = []
+    for sub in ("analysis", "reports/evidence"):
         d = root / sub
         if not d.is_dir():
             continue
         for p in sorted(d.rglob("*.json")):
-            obj = load_json_safe(p)
-            if obj is None:
-                continue
-            rel = str(p.relative_to(root)).replace("\\", "/")
-            pair_ctx = any(t in rel.lower() for t in ("p88", "screenshot", "pair"))
-            for key, cnt in extract_original_counts(obj, allow_pair_keys=pair_ctx):
-                hits.append({"file": rel, "key": key, "count": cnt})
+            rel = str(p.relative_to(root)).replace("\\", "/").lower()
+            if any(t in rel for t in ("parity", "golden", "original", "p89", "p14", "p88")):
+                extra_paths.append(p)
+    seen_rel = {h["file"] for h in hits}
+    for p in extra_paths:
+        obj = load_json_safe(p)
+        if obj is None:
+            continue
+        rel = str(p.relative_to(root)).replace("\\", "/")
+        if rel in seen_rel and any(h["file"] == rel for h in hits):
+            continue
+        pair_ctx = any(t in rel.lower() for t in ("p88", "screenshot", "pair"))
+        for key, cnt in extract_original_counts(obj, allow_pair_keys=pair_ctx):
+            hits.append({"file": rel, "key": key, "count": cnt})
     # Deduplicate.
     uniq = {}
     for h in hits:
         uniq[(h["file"], h["key"])] = h
     return sorted(uniq.values(), key=lambda x: (x["file"], x["key"]))
+
+
+def manifest_original_entries(manifest_obj: Any) -> Tuple[int, List[str]]:
+    """Count entries in a golden manifest whose source is a REAL original capture."""
+    ids: List[str] = []
+    if not isinstance(manifest_obj, dict):
+        return 0, ids
+    entries = manifest_obj.get("entries")
+    if not isinstance(entries, list):
+        return 0, ids
+    for e in entries:
+        if not isinstance(e, dict):
+            continue
+        src = str(e.get("source", "")).lower()
+        prov = str(e.get("provenance", "")).lower()
+        path = str(e.get("path", "")).lower()
+        eid = str(e.get("id", e.get("name", "")))
+        if "synthetic" in src or "synthetic" in prov or "synthetic" in path:
+            continue
+        if src == "original" or "original" in prov or path.startswith("originals/") or "original" in eid.lower():
+            ids.append(eid or path)
+    return len(ids), ids
 
 
 def strip_json_comments_noop(_text: str) -> str:
@@ -867,6 +896,14 @@ def evaluate_parity(
     observed.append(f"original_count_hits={len(hits)}")
     if hits:
         observed.append("counts=" + "; ".join(f"{h['file']}:{h['key']}={h['count']}" for h in hits[:6]))
+    manifest_path = root / "tools/parity/goldens/manifest.json"
+    man_count, man_ids = 0, []
+    if manifest_path.is_file():
+        man_count, man_ids = manifest_original_entries(load_json_safe(manifest_path))
+        if man_count > 0:
+            hits = list(hits) + [{"file": "tools/parity/goldens/manifest.json", "key": "source=original entries",
+                                  "count": man_count}]
+        observed.append(f"manifest_original_entries={man_count} ids={man_ids[:8]}")
     # Also accept explicit p89 evidence with real-original boolean + counts.
     tool_files = ["tools/parity/run_parity.py", "tools/parity/diff.py", "tools/parity/goldens.py", "tools/parity/runner.py"]
     tool_present = all((root / f).is_file() for f in tool_files)
@@ -892,23 +929,14 @@ def evaluate_p14_merged(
     observed.append(f"parity_tool_files_missing={missing}")
     manifest_path = root / "tools/parity/goldens/manifest.json"
     manifest_orig = 0
+    manifest_ids: List[str] = []
     if manifest_path.is_file():
         obj = load_json_safe(manifest_path)
         if obj is not None:
+            manifest_orig, manifest_ids = manifest_original_entries(obj)
             orig_hits = extract_original_counts(obj)
-            manifest_orig = sum(h[1] for h in orig_hits)
-            raw = manifest_path.read_text(encoding="utf-8", errors="replace")
-            manifest_orig = max(manifest_orig, len(re.findall(r"original[^\"\s/]*\.(?:json|jsonl|replay\.json)", raw, re.I)))
-            # count non-synthetic entries listing files
-            try:
-                if isinstance(obj, dict):
-                    entries = obj.get("goldens") or obj.get("entries") or obj.get("files") or []
-                    if isinstance(entries, list):
-                        names = [str(e.get("name", "") if isinstance(e, dict) else e).lower() for e in entries]
-                        manifest_orig = max(manifest_orig, sum(1 for n in names if "original" in n and "synthetic" not in n))
-            except Exception:
-                pass
-        observed.append(f"golden_manifest_original_entries={manifest_orig}")
+            manifest_orig = max(manifest_orig, sum(h[1] for h in orig_hits))
+        observed.append(f"golden_manifest_original_entries={manifest_orig} ids={manifest_ids[:8]}")
     else:
         observed.append("golden_manifest missing at tools/parity/goldens/manifest.json")
     orig_tree_files = [f for f in files if f.startswith("tools/parity/goldens/") and "original" in f.lower()

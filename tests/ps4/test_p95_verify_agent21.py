@@ -318,6 +318,19 @@ class P95VerifyAgent21Tests(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_manifest_original_entries_counts_only_real_originals(self):
+        manifest = {"entries": [
+            {"id": "synthetic.bar_round", "path": "synthetic/synthetic.bar_round.jsonl", "source": "synthetic"},
+            {"id": "p02.full_flow", "path": "originals/p02/p02.full_flow.jsonl", "source": "original"},
+            {"id": "p49.boot_title", "path": "originals/p49/p49.boot_title.jsonl", "source": "original"},
+            {"id": "mislabelled", "path": "synthetic/x.jsonl", "source": "original"},
+        ]}
+        count, ids = self.tool.manifest_original_entries(manifest)
+        self.assertEqual(count, 2)
+        self.assertEqual(ids, ["p02.full_flow", "p49.boot_title"])
+        self.assertEqual(self.tool.manifest_original_entries({"entries": [
+            {"id": "synthetic.x", "path": "synthetic/x.jsonl", "source": "synthetic"}]}), (0, []))
+
     def test_original_counts_reject_sizes_and_synthetic(self):
         obj = {
             "original_count": 0,
