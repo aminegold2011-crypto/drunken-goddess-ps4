@@ -1,0 +1,44 @@
+VideoPlayer timing report
+backend=host-directory
+hardware_accelerated=false
+state=playing
+width=4 height=4 fps=10.000000 frame_count=5 duration_s=0.500000
+options.loop_count=-1 playback_rate=1.000000 audio_stall_timeout_s=0.500000
+position_s=0.200000 current_frame=2
+stats.updates=25
+stats.frames_presented=13
+stats.frames_dropped=0
+stats.upload_failures=0
+stats.decode_failures=0
+stats.seeks=0
+stats.loops=2
+stats.audio_driven_updates=0
+stats.wall_driven_updates=25
+stats.audio_fallback_updates=0
+stats.audio_stall_fallbacks=0
+stats.max_audio_drift_s=0.000000
+stats.last_audio_drift_s=0.000000
+last_error=<none>
+
+---
+VideoPlayer timing report
+backend=host-directory
+hardware_accelerated=false
+state=playing
+width=4 height=4 fps=10.000000 frame_count=10 duration_s=1.000000
+options.loop_count=1 playback_rate=1.000000 audio_stall_timeout_s=0.500000
+position_s=0.100000 current_frame=1
+stats.updates=4
+stats.frames_presented=4
+stats.frames_dropped=8
+stats.upload_failures=0
+stats.decode_failures=0
+stats.seeks=0
+stats.loops=1
+stats.audio_driven_updates=4
+stats.wall_driven_updates=0
+stats.audio_fallback_updates=0
+stats.audio_stall_fallbacks=0
+stats.max_audio_drift_s=0.000000
+stats.last_audio_drift_s=0.000000
+last_error=<none>
