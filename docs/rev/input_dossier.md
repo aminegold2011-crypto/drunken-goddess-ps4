@@ -2,8 +2,8 @@
 
 Independent native reverse-engineering dossier for task **p46** (agent-47),
 cross-checked with peer task **p11** (agent-45). Machine-readable evidence is in
-`analysis/rev/input_functions.json` (28 function entries, 132497 bytes) and
-`analysis/rev/input_vectors.json` (fixtures plus DGRP v1 vectors, 26099 bytes).
+`analysis/rev/input_functions.json` (28 function entries, 132479 bytes) and
+`analysis/rev/input_vectors.json` (fixtures plus DGRP v1 vectors, 26075 bytes).
 
 - Original exe: `PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, 151,393,064 bytes,
   sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
@@ -246,28 +246,28 @@ Escape FName initializer is `0x140fa8a70` (string `0x1469d37a4`);
   evidence appears in game flow scans.
 
 **Host replay is project-defined, not original game replay.** DGRP v1 is
-specified in `docs/replay_format.md` (19193 B, sha256
-`32476d499848705015b530cf3dfc82a342a9b1765c2190d1918331daa043108f`),
+specified in `docs/replay_format.md` (19859 B, sha256
+`b3cbc22135d7608e7985657016d43a519f254e1efdc21fa452bd5306dc59697c`),
 `data/config/replay_version.json` (13496 B, sha256
 `68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358`) and
 `src/replay/**`. The verifier contains an independent encoder/decoder that
 reproduces:
 
-- golden `tests/replay/golden/placeholder_demo.replay.json` (10403 B, sha256
-  `b593f2fb79657a225bcc97bdaa403087f1f88730645ed54bfd4e946d64c75870`) ->
-  2114-byte binary sha256
-  `c91fa4070610b75b6edc635a732c5094eb8c00f1de1ba9d8e05b9da0f49d11ad`,
-  33 frames, 54 events (keyboard 16, gamepad 3, action_set 2, logical 33,
+- golden `tests/replay/golden/boot_flow.replay.json` (19977 B, sha256
+  `4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1`) ->
+  4067-byte binary sha256
+  `ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463`,
+  69 frames, 109 events (keyboard 40, gamepad 3, action_set 2, logical 64,
   core_event 0), 2 paused frames, trace hash
-  `9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93`;
+  `daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a`;
 - new p46 pause vector `analysis/rev/vectors/p46_pause_frames.replay.json`
   (706 B, sha256
-  `8ef02f3f991be8a3856038070e3babca42275cbd2002e234e32683a23a34b7f6`) ->
+  `618269ff0046dc128c161057168b0ec1cb7e27e78c20af68cdb6463c0969b87d`) ->
   233-byte binary sha256
-  `8db53bfb48c89055d7dbf41eeca61691ca56fd85045cdde8932468af048869d1`,
+  `ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8`,
   4 frames with paused pattern `[true,false,true,false]` at t = 0, 16 ms,
   32 ms, 65 ms, expected trace hash
-  `a3479e9f770d3dbfe8415c8a538deafe85261a139446f0bfc256e7db85dad54c`
+  `d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33`
   (the host simulation skips ticks on paused frames; this vector locks that
   behavior for the host runtime, not for the UE pause state).
 
@@ -330,9 +330,9 @@ ctest --test-dir C:\dgps4-cache\p46-work\replay-build --output-on-failure
 - Verifier with host CLI: all checks pass, including golden/pause JSON and
   binary replay stdout, 14 negative CLI diagnostics, and trace hash mismatch
   (`replay failed hash_match=no`, rc 1) for the tampered scenario.
-- Host CLI golden stdout: `scenario=placeholder_demo frames=33 ticks=45
-  events=5 transitions=7 renders=27 quit=1 stack_empty=1`; pause stdout:
-  `scenario=p46_pause_frames frames=4 ticks=2 events=0 transitions=1 renders=1
+- Host CLI golden stdout: `scenario=boot_flow frames=69 ticks=94 events=19
+  transitions=7 renders=62 quit=1 stack_empty=1`; pause stdout:
+  `scenario=p46_pause_frames frames=4 ticks=2 events=0 transitions=2 renders=1
   quit=0 stack_empty=0`; both `replay ok hash_match=yes` rc 0.
 - `ctest` host replay suite: 5/5 tests passed (reported by p46 run; see task
   report for exact output).

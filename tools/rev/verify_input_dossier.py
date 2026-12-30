@@ -40,17 +40,17 @@ ROOT = Path(__file__).resolve().parents[2]
 DOSSIER = "analysis/rev/input_functions.json"
 VECTORS = "analysis/rev/input_vectors.json"
 PAUSE_JSON = "analysis/rev/vectors/p46_pause_frames.replay.json"
-GOLDEN_JSON = "tests/replay/golden/placeholder_demo.replay.json"
+GOLDEN_JSON = "tests/replay/golden/boot_flow.replay.json"
 MANIFEST_JSON = "tests/replay/golden/manifest.json"
 DOC_PATH = "docs/rev/input_dossier.md"
 REPORT_PATH = "reports/tasks/p46.md"
 
-GOLDEN_BIN_LEN = 2114
-GOLDEN_BIN_SHA = "c91fa4070610b75b6edc635a732c5094eb8c00f1de1ba9d8e05b9da0f49d11ad"
+GOLDEN_BIN_LEN = 4067
+GOLDEN_BIN_SHA = "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463"
 PAUSE_BIN_LEN = 233
-PAUSE_BIN_SHA = "8db53bfb48c89055d7dbf41eeca61691ca56fd85045cdde8932468af048869d1"
-GOLDEN_JSON_SHA = "b593f2fb79657a225bcc97bdaa403087f1f88730645ed54bfd4e946d64c75870"
-PAUSE_JSON_SHA = "8ef02f3f991be8a3856038070e3babca42275cbd2002e234e32683a23a34b7f6"
+PAUSE_BIN_SHA = "ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8"
+GOLDEN_JSON_SHA = "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1"
+PAUSE_JSON_SHA = "618269ff0046dc128c161057168b0ec1cb7e27e78c20af68cdb6463c0969b87d"
 
 MAGIC = b"DGRP"
 END_MAGIC = b"DGRPEND\x00"
@@ -487,7 +487,7 @@ REQUIRED_REPO_INPUTS = {
     "data/config/input_map.json",
     "data/config/replay_version.json",
     "docs/replay_format.md",
-    "tests/replay/golden/placeholder_demo.replay.json",
+    "tests/replay/golden/boot_flow.replay.json",
     "tests/replay/golden/manifest.json",
     "src/input/mappings.hpp",
     "src/input/input_manager.cpp",
@@ -1249,9 +1249,9 @@ def check_pause_and_replay(checks: Checks, dossier: dict) -> None:
     checks.eq("pause binary sha in dossier", vec["pause_vector"]["binary_sha256"],
               PAUSE_BIN_SHA)
     checks.eq("golden trace hash in dossier", vec["golden"]["expected_trace_hash"],
-              "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93")
+              "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a")
     checks.eq("pause trace hash in dossier", vec["pause_vector"]["expected_trace_hash"],
-              "a3479e9f770d3dbfe8415c8a538deafe85261a139446f0bfc256e7db85dad54c")
+              "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33")
 
 
 def check_vectors(checks: Checks, root: Path, vectors: dict):
@@ -1277,7 +1277,7 @@ def check_vectors(checks: Checks, root: Path, vectors: dict):
     if golden_doc is None:
         return None, None, None
     golden_bytes = golden_path.read_bytes()
-    checks.eq("golden JSON bytes", len(golden_bytes), 10403)
+    checks.eq("golden JSON bytes", len(golden_bytes), 19977)
     checks.eq("golden JSON sha256", sha256_bytes(golden_bytes), GOLDEN_JSON_SHA)
     checks.eq("golden JSON validates", validate_replay_json(golden_doc), None)
     golden_bin = encode_replay(golden_doc)
@@ -1285,37 +1285,37 @@ def check_vectors(checks: Checks, root: Path, vectors: dict):
     checks.eq("golden binary sha256", sha256_bytes(golden_bin), GOLDEN_BIN_SHA)
     gdec = decode_replay_binary(golden_bin)
     checks.eq("golden decode re-encode identical", encode_replay(gdec), golden_bin)
-    checks.eq("golden binary frame count", len(gdec["frames"]), 33)
+    checks.eq("golden binary frame count", len(gdec["frames"]), 69)
     gevents = [e for f in gdec["frames"] for e in f["events"]]
-    checks.eq("golden binary event count", len(gevents), 54)
+    checks.eq("golden binary event count", len(gevents), 109)
     counts = {k: sum(1 for e in gevents if e["kind"] == k) for k in EVENT_KINDS}
     checks.eq("golden event counts", counts,
-              {"keyboard": 16, "gamepad": 3, "action_set": 2,
-               "logical": 33, "core_event": 0})
+              {"keyboard": 40, "gamepad": 3, "action_set": 2,
+               "logical": 64, "core_event": 0})
     checks.eq("golden paused frames",
               sum(1 for f in gdec["frames"] if f["paused"]), 2)
-    checks.eq("golden scenario", gdec["scenario"], "placeholder_demo")
+    checks.eq("golden scenario", gdec["scenario"], "boot_flow")
     checks.eq("golden trace hash field", gdec["expected_trace_hash"],
-              "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93")
+              "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a")
     manifest = load_json(checks, root, MANIFEST_JSON)
     if manifest:
-        entry = next(e for e in manifest["entries"] if e["id"] == "placeholder_demo")
+        entry = next(e for e in manifest["entries"] if e["id"] == "boot_flow")
         checks.eq("golden manifest expected hash", entry["expected_hash"],
                   gdec["expected_trace_hash"])
-        checks.eq("golden manifest input", entry["input"], "placeholder_demo.replay.json")
+        checks.eq("golden manifest input", entry["input"], "boot_flow.replay.json")
         gv = vectors["golden"]
         checks.eq("vectors golden expected metrics", gv["manifest_expected_metrics"],
                   entry["expected_metrics"])
         checks.eq("vectors golden json sha", gv["json_sha256"], GOLDEN_JSON_SHA)
         checks.eq("vectors golden binary sha", gv["binary_sha256"], GOLDEN_BIN_SHA)
         checks.eq("vectors golden event counts", gv["event_counts"], counts)
-        checks.eq("vectors golden frames", gv["frames"], 33)
-        checks.eq("vectors golden events", gv["events"], 54)
+        checks.eq("vectors golden frames", gv["frames"], 69)
+        checks.eq("vectors golden events", gv["events"], 109)
         checks.eq("vectors golden paused_frames", gv["paused_frames"], 2)
         checks.eq("golden cli expected", gv["cli_replay_expected"]["stdout_lines"], [
-            "actual_trace_hash=9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
-            "expected_trace_hash=9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
-            "scenario=placeholder_demo frames=33 ticks=45 events=5 transitions=7 renders=27 quit=1 stack_empty=1",
+            "actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+            "expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+            "scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1",
             "replay ok hash_match=yes",
         ])
 
@@ -1335,7 +1335,7 @@ def check_vectors(checks: Checks, root: Path, vectors: dict):
     checks.eq("pause decode re-encode identical", encode_replay(pdec), pause_bin)
     checks.eq("pause scenario", pdec["scenario"], "p46_pause_frames")
     checks.eq("pause trace hash", pdec["expected_trace_hash"],
-              "a3479e9f770d3dbfe8415c8a538deafe85261a139446f0bfc256e7db85dad54c")
+              "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33")
     checks.eq("pause frame count", len(pdec["frames"]), 4)
     checks.eq("pause frame timestamps", [f["t_ns"] for f in pdec["frames"]],
               [0, 16000000, 32000000, 65000000])
