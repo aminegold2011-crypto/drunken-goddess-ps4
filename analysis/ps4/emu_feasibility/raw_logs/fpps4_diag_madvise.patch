@@ -1,0 +1,45 @@
+diff --git a/kernel/ps4_libkernel.pas b/kernel/ps4_libkernel.pas
+index b97816e..bfda8ed 100644
+--- a/kernel/ps4_libkernel.pas
++++ b/kernel/ps4_libkernel.pas
+@@ -1815,6 +1815,7 @@ begin
+ 
+  lib^.set_proc($B59638F9264D1610,@ps4_msync);
+  lib^.set_proc($0E435E6F1989C952,@ps4_sceKernelMsync);
++ lib^.set_proc($25A86C9E1E0A2A48,@ps4_madvise);
+ 
+  //mmap
+ 
+diff --git a/kernel/ps4_map_mm.pas b/kernel/ps4_map_mm.pas
+index eb4ab7a..03395ba 100644
+--- a/kernel/ps4_map_mm.pas
++++ b/kernel/ps4_map_mm.pas
+@@ -262,6 +262,7 @@ function ps4_sceKernelMunlockall:Integer; SysV_ABI_CDecl;
+ 
+ function ps4_msync(addr:Pointer;len:size_t;flags:Integer):Integer; SysV_ABI_CDecl;
+ function ps4_sceKernelMsync(addr:Pointer;len:size_t;flags:Integer):Integer; SysV_ABI_CDecl;
++function ps4_madvise(addr:Pointer;len:size_t;advice:Integer):Integer; SysV_ABI_CDecl;
+ 
+ type
+  TGpuMemAlloc=function(addr:Pointer;len:size_t):Pointer;
+@@ -1886,6 +1887,12 @@ begin
+  Result:=px2sce(Result);
+ end;
+ 
++function ps4_madvise(addr:Pointer;len:size_t;advice:Integer):Integer; SysV_ABI_CDecl;
++begin
++ Writeln(StdWrn,'[DIAG]:madvise addr=',HexStr(PtrUInt(addr),16),' len=',len,' advice=',advice,' -> 0 (diag no-op)');
++ Result:=0;
++end;
++
+ Procedure _mem_init;
+ var
+  p:PQWORD;
+diff --git a/tag.inc b/tag.inc
+index a614936..dc87576 100644
+--- a/tag.inc
++++ b/tag.inc
+@@ -1 +1 @@
+-''
++'04cefd4'
+\ No newline at end of file

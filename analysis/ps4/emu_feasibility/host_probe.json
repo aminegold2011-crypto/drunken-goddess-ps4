@@ -1,0 +1,70 @@
+{
+  "schema": "dgps4.emulator_host_probe.v1",
+  "collected_utc": "2026-12-30T01:26:48Z",
+  "platform": {
+    "system": "Windows",
+    "release": "2022Server",
+    "version": "10.0.20348",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "machine": "AMD64",
+    "python": "3.12.10"
+  },
+  "cpu": {
+    "logical_count": 4,
+    "model": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+  },
+  "memory_gb": 15.99,
+  "gpu_adapters": [
+    {
+      "name": "Microsoft Hyper-V Video",
+      "driver_version": "10.0.20348.1",
+      "adapter_ram": "None"
+    }
+  ],
+  "vulkan_icds": [
+    "C:\\dgps4-cache\\p68\\tools\\mesa\\x64\\lvp_icd.x86_64.json=0"
+  ],
+  "display_env": {
+    "DISPLAY": "",
+    "WAYLAND_DISPLAY": "",
+    "SESSIONNAME": ""
+  },
+  "vulkaninfo": {
+    "path": "C:\\dgps4-cache\\p68\\tools\\vulkanrt\\VulkanRT-X64-1.4.370.0-Components\\x64\\vulkaninfo.exe",
+    "ok": true,
+    "exit_code": 0,
+    "duration_s": 0.12,
+    "error": "",
+    "stdout_bytes": 1741,
+    "stdout_sha256": "867d86d5099488e6cb012832a74eb61c3964941cb42bd9868c92682635659b7b"
+  },
+  "vulkan": {
+    "instance_version": "1.4.370",
+    "devices": [
+      {
+        "gpu_index": "0",
+        "apiVersion": "1.4.363",
+        "driverVersion": "26.3.3",
+        "vendorID": "0x10005",
+        "deviceID": "0x0000",
+        "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+        "deviceName": "llvmpipe (LLVM 23.1.8, 256 bits)",
+        "driverID": "DRIVER_ID_MESA_LLVMPIPE",
+        "driverName": "llvmpipe",
+        "driverInfo": "Mesa 26.3.3 (git-d49ebef131) (LLVM 23.1.8)",
+        "conformanceVersion": "1.3.1.1",
+        "deviceUUID": "6d657361-3236-2e33-2e33-000000000000",
+        "driverUUID": "6c6c766d-7069-7065-5555-494400000000"
+      }
+    ],
+    "gpu_kind": "software_cpu",
+    "suitability": "software_only",
+    "device_count": 1
+  },
+  "linux_runtime_hints": {
+    "wsl": false,
+    "docker": true,
+    "xvfb_run": false,
+    "vulkaninfo": false
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "dgps4.emulator_probe_selftest.v1",
+  "passed": 16,
+  "total": 16,
+  "failed": [],
+  "checks": [
+    {
+      "name": "run:usage_exit0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run:usage_class",
+      "ok": true,
+      "detail": "exited_ok"
+    },
+    {
+      "name": "run:hardware_flag_false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run:blocked_import",
+      "ok": true,
+      "detail": "{'unimplemented_imports': ['libkernel:25A86C9E1E0A2A48:madvise'], 'assertion_failed': False, 'swapchain_failure': False, 'interactive_ready': False, 'startup_complete': False, 'frame_stats_count': 0, 'audio_device_unavailable': False, 'permission_denied': False, 'critical_log_lines': 0}"
+    },
+    {
+      "name": "run:forced_terminate_flag",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "run:crash_assert",
+      "ok": true,
+      "detail": "{'unimplemented_imports': [], 'assertion_failed': True, 'swapchain_failure': True, 'interactive_ready': False, 'startup_complete': False, 'frame_stats_count': 0, 'audio_device_unavailable': False, 'permission_denied': False, 'critical_log_lines': 1}"
+    },
+    {
+      "name": "run:crash_assert_exit0",
+      "ok": true,
+      "detail": "crash_assertion"
+    },
+    {
+      "name": "run:interactive_boot",
+      "ok": true,
+      "detail": "{'unimplemented_imports': [], 'assertion_failed': False, 'swapchain_failure': False, 'interactive_ready': True, 'startup_complete': False, 'frame_stats_count': 3, 'audio_device_unavailable': False, 'permission_denied': False, 'critical_log_lines': 0}"
+    },
+    {
+      "name": "run:marker_pass",
+      "ok": true,
+      "detail": "exited_ok_with_markers"
+    },
+    {
+      "name": "run:dry_run_no_files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run:missing_exe_exit2",
+      "ok": true,
+      "detail": "ERROR: emulator executable not found: C:\\Users\\RDP\\AppData\\Local\\Temp\\definitely_missing_emulator.exe\n"
+    },
+    {
+      "name": "parse:vulkan_software",
+      "ok": true,
+      "detail": "{'instance_version': '1.4.370', 'devices': [{'gpu_index': '0', 'apiVersion': '1.4.363', 'deviceType': 'PHYSICAL_DEVICE_TYPE_CPU', 'deviceName': 'llvmpipe (LLVM 23.1.8, 256 bits)', 'driverName': 'llvmpipe'}], 'gpu_kind': 'software_cpu', 'suitability': 'software_only'}"
+    },
+    {
+      "name": "parse:vulkan_hardware",
+      "ok": true,
+      "detail": "{'instance_version': '1.3.280', 'devices': [{'gpu_index': '0', 'apiVersion': '1.3.280', 'deviceType': 'PHYSICAL_DEVICE_TYPE_DISCRETE_GPU', 'deviceName': 'Fake GPU'}], 'gpu_kind': 'hardware_gpu', 'suitability': 'hardware_gpu'}"
+    },
+    {
+      "name": "parse:vulkan_none",
+      "ok": true,
+      "detail": "{'instance_version': '', 'devices': [], 'gpu_kind': 'no_vulkan_device', 'suitability': 'no_vulkan_device'}"
+    },
+    {
+      "name": "host:collect_shape",
+      "ok": true,
+      "detail": "{'instance_version': '', 'devices': [], 'gpu_kind': 'vulkan_unavailable', 'suitability': 'vulkan_unavailable', 'error': 'no vulkaninfo executable found in PATH (pass --vulkaninfo PATH)'}"
+    },
+    {
+      "name": "static:ascii",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

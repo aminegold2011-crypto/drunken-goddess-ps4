@@ -1,0 +1,114 @@
+{
+  "schema": "dgps4.emulator_run_probe.v1",
+  "label": "fpps4_diag_v1_elf",
+  "started_utc": "2026-12-30T01:33:43Z",
+  "argv": [
+    "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk\\fpPS4-diag-madvise.exe",
+    "-e",
+    "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot\\eboot.bin",
+    "-f",
+    "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot",
+    "-s",
+    "C:\\dgps4-cache\\p68\\savedata_probe_diag"
+  ],
+  "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk",
+  "timeout_s": 50.0,
+  "kill_grace_s": 2.0,
+  "exe_sha256": "08ee56b008a3a0c5807dcd2ee055d798b02a9e74c3bf0a395f2d4ccdbea59d45",
+  "stdout_path": "C:\\dgps4-cache\\p68\\logs\\probe_runs\\fpps4_diag_v1_elf.out",
+  "stderr_path": "C:\\dgps4-cache\\p68\\logs\\probe_runs\\fpps4_diag_v1_elf.err",
+  "result_path": "C:\\dgps4-cache\\p68\\logs\\probe_runs\\fpps4_diag_v1_elf.result.json",
+  "evidence_scope": "host_emulator_feasibility_only",
+  "hardware_evidence": false,
+  "note": "Host emulator probe only. Not a PS4 hardware pass and not console evidence; do not copy classification/markers into a device run.",
+  "duration_s": 50.19,
+  "timed_out": true,
+  "forced_terminate": true,
+  "forced_kill": false,
+  "exit_code": 1,
+  "exit_hex": "0x00000001",
+  "stdout_bytes": 10516,
+  "stderr_bytes": 3566,
+  "stdout_sha256": "93c5afce9b4af1cbdaa9a3a19909740eb2be6413957699eb15815f394d886d31",
+  "stderr_sha256": "c7d3dd3ea2fc3b2e974d6ba2694b13864eb829000082e9016e59d76d8b845cae",
+  "classification": "booted_interactive_timeout",
+  "signals": {
+    "unimplemented_imports": [],
+    "assertion_failed": false,
+    "swapchain_failure": false,
+    "interactive_ready": true,
+    "startup_complete": true,
+    "frame_stats_count": 6,
+    "audio_device_unavailable": true,
+    "permission_denied": true,
+    "critical_log_lines": 0
+  },
+  "markers": {
+    "process_start": {
+      "count": 1,
+      "first": "[TTY]:2026-12-30T01:33:44Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:"
+    },
+    "platform_ready": {
+      "count": 1,
+      "first": "[TTY]:2026-12-30T01:33:44Z [INFO ] telemetry: MILESTONE name=platform_ready seq=2 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:"
+    },
+    "package_ready": {
+      "count": 1,
+      "first": "[TTY]:2026-12-30T01:34:01Z [WARN ] telemetry: MILESTONE name=package_ready seq=3 t_ms=13593 delta_ms=13593 frames=0 mem_total_bytes=0 over_budget=1[TTY]:"
+    },
+    "title_ready": {
+      "count": 1,
+      "first": "[TTY]:2026-12-30T01:34:01Z [INFO ] telemetry: MILESTONE name=title_ready seq=4 t_ms=13593 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:"
+    },
+    "interactive_ready": {
+      "count": 1,
+      "first": "[TTY]:2026-12-30T01:34:01Z [INFO ] telemetry: MILESTONE name=interactive_ready seq=5 t_ms=13593 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:"
+    },
+    "startup_complete": {
+      "count": 1,
+      "first": "[TTY]:2026-12-30T01:34:01Z [WARN ] telemetry: MILESTONE name=startup_complete seq=6 t_ms=13593 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=1[TTY]:"
+    },
+    "frame_stats": {
+      "count": 6,
+      "first": "[TTY]:2026-12-30T01:34:06Z [WARN ] telemetry: FRAME_STATS frames=300 window=240 mean_ms=3.281 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=304.76 over_budget=31 budget_ms=16.667[TTY]:"
+    },
+    "first_light_result": {
+      "count": 0,
+      "first": ""
+    },
+    "ui_2d_result": {
+      "count": 0,
+      "first": ""
+    },
+    "audio_result": {
+      "count": 0,
+      "first": ""
+    },
+    "pad_result": {
+      "count": 0,
+      "first": ""
+    },
+    "video_result": {
+      "count": 0,
+      "first": ""
+    },
+    "saves_result": {
+      "count": 0,
+      "first": ""
+    },
+    "console_commands_result": {
+      "count": 0,
+      "first": ""
+    },
+    "cleanup_result": {
+      "count": 0,
+      "first": ""
+    },
+    "probe_result": {
+      "count": 0,
+      "first": ""
+    }
+  },
+  "pass_marker_seen": false,
+  "finished_utc": "2026-12-30T01:34:34Z"
+}

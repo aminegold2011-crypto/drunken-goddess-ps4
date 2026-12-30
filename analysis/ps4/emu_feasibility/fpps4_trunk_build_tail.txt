@@ -1,0 +1,43 @@
+# fpPS4 trunk 04cefd4 stock build (lazbuild -B fpPS4.lpi)
+# Full local log: C:\dgps4-cache\p68\logs\fpps4_trunk_build.log (448819 bytes, sha256=01a11b932211ad0f554bbdf7bb86978311d3c0c28e820c8c257cdc06e815b4be)
+# Last 40 of 3415 lines
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(219,51) Hint: (5024) Parameter "pVideoSync" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(224,29) Hint: (5024) Parameter "handle" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(224,44) Hint: (5024) Parameter "pParam" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(229,36) Hint: (5024) Parameter "handle" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(229,51) Hint: (5024) Parameter "pFrameData" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(234,28) Hint: (5024) Parameter "userId" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(234,35) Hint: (5024) Parameter "_type" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(234,41) Hint: (5024) Parameter "index" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(234,55) Hint: (5024) Parameter "pParam" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(239,36) Hint: (5024) Parameter "handle" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(239,51) Hint: (5024) Parameter "pAttribute" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(251,33) Warning: (4110) range check error while evaluating constants (-6365284784449035890 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(254,33) Warning: (4110) range check error while evaluating constants (-4424872296972398526 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(255,33) Warning: (4110) range check error while evaluating constants (-843772503984984971 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecamera.pas(256,33) Warning: (4110) range check error while evaluating constants (-7271047746588169539 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(270,38) Hint: (5024) Parameter "param" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(270,44) Hint: (5024) Parameter "pResult" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(275,31) Hint: (5024) Parameter "param" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(285,47) Hint: (5024) Parameter "deviceType" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(286,47) Hint: (5024) Parameter "handle" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(291,42) Hint: (5024) Parameter "param" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(309,42) Hint: (5024) Parameter "param" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(309,76) Hint: (5024) Parameter "_result" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(314,55) Hint: (5024) Parameter "param" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(329,33) Warning: (4110) range check error while evaluating constants (-5726190470676169308 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(333,33) Warning: (4110) range check error while evaluating constants (-1178956021262951097 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscevrtracker.pas(334,33) Warning: (4110) range check error while evaluating constants (-721764300805594514 must be between 0 and 18446744073709551615)
+(3104) Compiling .\rtl\trace_manager.pas
+C:\dgps4-cache\p68\fpps4-src\.\rtl\trace_manager.pas(33,18) Hint: (5028) Local type "P_trace_cb_stub" is not used
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(265,24) Hint: (5024) Parameter "elf" not used
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(265,62) Hint: (5024) Parameter "data" not used
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(403,23) Hint: (5024) Parameter "elf" not used
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(474,9) Note: (6058) Call to subroutine "function AVX2Support:Boolean;" marked as inline is not inlined
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(251,11) Hint: (5028) Local proc "_nop_stub" is not used
+(9022) Compiling resource C:\dgps4-cache\p68\fpps4-src\lib\x86_64-win64\fpPS4.obj
+(9015) Linking C:\dgps4-cache\p68\fpps4-src\fpPS4.exe
+(1008) 286882 lines compiled, 14.9 sec, 3164712 bytes code, 1419380 bytes data
+(1021) 777 warning(s) issued
+(1022) 2219 hint(s) issued
+(1023) 174 note(s) issued

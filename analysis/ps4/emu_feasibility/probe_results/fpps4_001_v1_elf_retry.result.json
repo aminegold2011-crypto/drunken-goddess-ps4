@@ -1,0 +1,116 @@
+{
+  "schema": "dgps4.emulator_run_probe.v1",
+  "label": "fpps4_001_v1_retry",
+  "started_utc": "2026-12-30T01:35:06Z",
+  "argv": [
+    "C:\\dgps4-cache\\p68\\tools\\fpPS4-001\\fpPS4.exe",
+    "-e",
+    "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot\\eboot.bin",
+    "-f",
+    "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot",
+    "-s",
+    "C:\\dgps4-cache\\p68\\savedata_probe_001_retry"
+  ],
+  "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-001",
+  "timeout_s": 15.0,
+  "kill_grace_s": 2.0,
+  "exe_sha256": "ba25f9b0b410037e9aa1d43ec25450b6ad7ec43582ddb8a45974c3b88b28d8a5",
+  "stdout_path": "logs\\probe_runs_retry\\fpps4_001_v1_retry.out",
+  "stderr_path": "logs\\probe_runs_retry\\fpps4_001_v1_retry.err",
+  "result_path": "logs\\probe_runs_retry\\fpps4_001_v1_retry.result.json",
+  "evidence_scope": "host_emulator_feasibility_only",
+  "hardware_evidence": false,
+  "note": "Host emulator probe only. Not a PS4 hardware pass and not console evidence; do not copy classification/markers into a device run.",
+  "duration_s": 15.0,
+  "timed_out": true,
+  "forced_terminate": true,
+  "forced_kill": false,
+  "exit_code": 1,
+  "exit_hex": "0x00000001",
+  "stdout_bytes": 3374,
+  "stderr_bytes": 1137,
+  "stdout_sha256": "e9aa807f6ed2a1d64c63a2e426fcc4af6fab075d3ded4f3e9a8c9f49532803dc",
+  "stderr_sha256": "d669126fb1aba17fd69c1ea7c625aa8c4cb10fe8fee09442695d44254540ae3e",
+  "classification": "blocked_unimplemented_import_hang",
+  "signals": {
+    "unimplemented_imports": [
+      "libkernel:25A86C9E1E0A2A48:madvise"
+    ],
+    "assertion_failed": false,
+    "swapchain_failure": false,
+    "interactive_ready": false,
+    "startup_complete": false,
+    "frame_stats_count": 0,
+    "audio_device_unavailable": false,
+    "permission_denied": true,
+    "critical_log_lines": 0
+  },
+  "markers": {
+    "process_start": {
+      "count": 1,
+      "first": "2026-12-30T01:35:06Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0"
+    },
+    "platform_ready": {
+      "count": 1,
+      "first": "2026-12-30T01:35:06Z [INFO ] telemetry: MILESTONE name=platform_ready seq=2 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0"
+    },
+    "package_ready": {
+      "count": 0,
+      "first": ""
+    },
+    "title_ready": {
+      "count": 0,
+      "first": ""
+    },
+    "interactive_ready": {
+      "count": 0,
+      "first": ""
+    },
+    "startup_complete": {
+      "count": 0,
+      "first": ""
+    },
+    "frame_stats": {
+      "count": 0,
+      "first": ""
+    },
+    "first_light_result": {
+      "count": 0,
+      "first": ""
+    },
+    "ui_2d_result": {
+      "count": 0,
+      "first": ""
+    },
+    "audio_result": {
+      "count": 0,
+      "first": ""
+    },
+    "pad_result": {
+      "count": 0,
+      "first": ""
+    },
+    "video_result": {
+      "count": 0,
+      "first": ""
+    },
+    "saves_result": {
+      "count": 0,
+      "first": ""
+    },
+    "console_commands_result": {
+      "count": 0,
+      "first": ""
+    },
+    "cleanup_result": {
+      "count": 0,
+      "first": ""
+    },
+    "probe_result": {
+      "count": 0,
+      "first": ""
+    }
+  },
+  "pass_marker_seen": false,
+  "finished_utc": "2026-12-30T01:35:21Z"
+}

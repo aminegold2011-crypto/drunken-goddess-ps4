@@ -1,0 +1,43 @@
+# fpPS4 trunk 04cefd4 diagnostic madvise stub incremental build
+# Full local log: C:\dgps4-cache\p68\logs\fpps4_diag_build.log (88114 bytes, sha256=751df043c42c5bd0f6aff61412939c22e27d2ea74657a5599653698bbd9beed2)
+# Last 40 of 531 lines
+C:\dgps4-cache\p68\fpps4-src\.\vulkan\vHostBufferManager.pas(29,21) Hint: (5024) Parameter "Sender" not used
+C:\dgps4-cache\p68\fpps4-src\.\vulkan\vHostBufferManager.pas(295,33) Hint: (4055) Conversion between ordinals and pointers is not portable
+C:\dgps4-cache\p68\fpps4-src\.\vulkan\vHostBufferManager.pas(30,21) Hint: (5024) Parameter "Sender" not used
+C:\dgps4-cache\p68\fpps4-src\.\vulkan\vHostBufferManager.pas(10,2) Hint: (5023) Unit "sys_types" not used in vHostBufferManager
+(3104) Compiling .\src\ps4_libscecomposite.pas
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(244,38) Hint: (5024) Parameter "param" not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(258,33) Warning: (4110) range check error while evaluating constants (-4284862704292936004 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(267,33) Warning: (4110) range check error while evaluating constants (-3105834778728741214 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(274,33) Warning: (4110) range check error while evaluating constants (-6060665510290191809 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(275,33) Warning: (4110) range check error while evaluating constants (-71494525448840456 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(278,33) Warning: (4110) range check error while evaluating constants (-9125966218040160755 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(280,33) Warning: (4110) range check error while evaluating constants (-2517730463698461203 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(282,33) Warning: (4110) range check error while evaluating constants (-6227557085041621838 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(283,33) Warning: (4110) range check error while evaluating constants (-806487854513081359 must be between 0 and 18446744073709551615)
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(22,2) Hint: (5028) Local const "kSceCompositorCommandLocalStall" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(23,2) Hint: (5028) Local const "kSceCompositorCommandNop" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(24,2) Hint: (5028) Local const "kSceCompositorCommandGnmContext" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(25,2) Hint: (5028) Local const "kSceCompositorCommandSeparateContext" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(26,2) Hint: (5028) Local const "kSceCompositorCommandCompositeCanvas" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(27,2) Hint: (5028) Local const "kSceCompositorCommandRequestInvalideCanvas" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(28,2) Hint: (5028) Local const "kSceCompositorCommandEndOfFrame" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(29,2) Hint: (5028) Local const "kSceCompositorCommandRepeat" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(30,2) Hint: (5028) Local const "kSceCompositorCommandEvent" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(31,2) Hint: (5028) Local const "kSceCompositorCommandMemory" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(32,2) Hint: (5028) Local const "kSceCompositorCommandGameSurfaceControl" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(33,2) Hint: (5028) Local const "kSceCompositorCommandPatch" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(34,2) Hint: (5028) Local const "kSceCompositorCommandDebugPosition" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(35,2) Hint: (5028) Local const "kSceCompositorCommandAcceptQuitRequest" is not used
+C:\dgps4-cache\p68\fpps4-src\.\src\ps4_libscecomposite.pas(36,2) Hint: (5028) Local const "kSceCompositorCommandAcceptInvalidCanvas" is not used
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(265,24) Hint: (5024) Parameter "elf" not used
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(265,62) Hint: (5024) Parameter "data" not used
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(403,23) Hint: (5024) Parameter "elf" not used
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(474,9) Note: (6058) Call to subroutine "function AVX2Support:Boolean;" marked as inline is not inlined
+C:\dgps4-cache\p68\fpps4-src\fpPS4.lpr(251,11) Hint: (5028) Local proc "_nop_stub" is not used
+(9022) Compiling resource C:\dgps4-cache\p68\fpps4-src\lib\x86_64-win64\fpPS4.obj
+(9015) Linking C:\dgps4-cache\p68\fpps4-src\fpPS4.exe
+(1008) 12683 lines compiled, 2.8 sec, 3165000 bytes code, 1419380 bytes data
+(1021) 298 warning(s) issued
+(1022) 186 hint(s) issued
+(1023) 28 note(s) issued

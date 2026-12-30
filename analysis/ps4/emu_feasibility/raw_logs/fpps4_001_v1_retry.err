@@ -1,0 +1,8 @@
+2026-12-30T01:35:06Z [WARN ] telemetry: cannot open telemetry log file: cannot create telemetry log directory '/temp0/DrunkenGoddessReflux/cache/logs': sceKernelMkdir failed for '/temp0': 0x8002000D (EACCES)
+2026-12-30T01:35:06Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0
+2026-12-30T01:35:06Z [INFO ] app: drunken_goddess 0.1.0 starting (PS4 runtime entry, platform=ps4)
+2026-12-30T01:35:06Z [WARN ] platform: could not create application directories: sceKernelMkdir failed for '/data': 0x8002000D (EACCES)
+2026-12-30T01:35:06Z [INFO ] telemetry: MILESTONE name=platform_ready seq=2 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0
+2026-12-30T01:35:06Z [WARN ] persistence: ensure_directories failed: failed to create directory /data/DrunkenGoddessReflux/save/save/slots: sceKernelMkdir failed for '/data': 0x8002000D (EACCES)
+2026-12-30T01:35:06Z [WARN ] persistence: bootstrap failed: failed to create directory /data/DrunkenGoddessReflux/save/save/slots: sceKernelMkdir failed for '/data': 0x8002000D (EACCES)
+nop nid:libkernel:25A86C9E1E0A2A48:madvise

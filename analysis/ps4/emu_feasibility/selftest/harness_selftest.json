@@ -1,0 +1,163 @@
+{
+  "schema": "dgps4.harness_selftest.v1",
+  "passed": 31,
+  "total": 31,
+  "failed": [],
+  "checks": [
+    {
+      "name": "static:ascii",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "static:syntax",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cli:hw_run_help",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cli:emulator_probe_help",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "emulator_probe:selftest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preflight:dry_run_no_files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preflight:live_ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preflight:loader_status_parsed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preflight:loader_ok_flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preflight:run_id_mismatch_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "capture:canonical_path_traversal_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mark:dry_run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mark:live_ps4debug",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stage:dry_run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stage:live_ftp_upload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "capture:dry_run_no_files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:exit0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:klog_captured_exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:media_pulled_and_renamed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:marker_recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:staged_pkg_uploaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:artifacts_present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:manifest_verify",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:archive_zip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:archive_extracted_manifest_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:archive_sha_matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "finalize:gate_exit_propagates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "finalize:archive_inside_run_dir_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip:deterministic_and_content_sensitive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goldhen:dry_run_no_files",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

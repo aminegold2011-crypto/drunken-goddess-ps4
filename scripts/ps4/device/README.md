@@ -24,6 +24,9 @@ always a dry-run workflow plan.
 | `evidence_manifest.py` | Deterministic SHA-256 manifest (`dgps4.evidence.v1`) creation, `--verify`, `--dry-run` | n/a |
 | `device_run.py` | Workflow: `plan`, `init-run`, `evaluate` (per-subsystem pass/fail/pending), `signoff` | n/a |
 | `probe_run.py` | `dg_ps4_probe` harness: `offline`, `plan`, `parse`, `ingest`, `selftest` (offline only, no network) | n/a |
+| `emulator_probe.py` | Host GPU/Vulkan probe + timeout-bounded emulator runner (`host`, `run`, `selftest`); host feasibility evidence only | n/a |
+| `hw_run.py` | GoldHEN workflow wrapper: `preflight`, `stage-pkg`, `mark`, `capture`, `finalize`, one-command `goldhen`, `selftest` | 2121/9090/3232/744 |
+| `harness_selftest.py` | Offline loopback + synthetic self-test for `emulator_probe.py` and `hw_run.py` (no PS4 needed) | n/a |
 | `selftest.py` | Offline loopback integration test for all helpers (no PS4 needed) | n/a |
 
 Public default ports reference (see the design doc for source links):
@@ -95,7 +98,43 @@ python scripts/ps4/device/probe_run.py ingest path/to/klog_probe.log --run-dir r
 
 # 10. Offline helper verification (loopback mocks, ~5-15 seconds)
 python scripts/ps4/device/selftest.py
+
+# 11. Emulator feasibility probe (host evidence only; never a hardware pass)
+python scripts/ps4/device/emulator_probe.py selftest
+python scripts/ps4/device/emulator_probe.py host --json --out host_probe.json
+python scripts/ps4/device/emulator_probe.py run --exe path/to/emulator.exe \
+  --cwd path/to/emulator/dir --out-dir logs/emu --label attempt1 --timeout 25 --json -- \
+  -e path/to/eboot.bin -f path/to/app0 -s path/to/savedata
+
+# 12. GoldHEN hardware validation workflow (start here once a console is reachable)
+python scripts/ps4/device/hw_run.py preflight 192.0.2.10 --run-dir runs/run1 --run-id run1 --json
+python scripts/ps4/device/hw_run.py stage-pkg 192.0.2.10 build/app.pkg \
+  --remote-path /data/pkg/app.pkg --run-dir runs/run1 --anonymous --json
+python scripts/ps4/device/hw_run.py mark 192.0.2.10 --run-dir runs/run1 \
+  --text "DGPS4 run1 launch" --json
+python scripts/ps4/device/hw_run.py capture 192.0.2.10 --run-dir runs/run1 --run-id run1 \
+  --seconds 90 --media photo --anonymous --notify-marker "DGPS4 run1 capture" --json
+python scripts/ps4/device/hw_run.py finalize runs/run1 --run-id run1 \
+  --archive runs/run1-evidence.zip --json
+
+# One command: preflight -> optional --pkg stage -> capture window (launch app +
+# take screenshot during the window) -> manifest/verify/evaluate/signoff/archive
+python scripts/ps4/device/hw_run.py goldhen 192.0.2.10 --run-dir runs/run1 --run-id run1 \
+  --anonymous --seconds 90 --media photo --canonical-name gnm_firstlight.png \
+  --notify-marker "DGPS4 run1 capture" --archive runs/run1-evidence.zip --json
+
+# Offline verification of the new wrappers/probe (~10-20 seconds)
+python scripts/ps4/device/emulator_probe.py selftest
+python scripts/ps4/device/harness_selftest.py
 ```
+
+All `hw_run.py` subcommands accept `--dry-run` (validates arguments, prints the
+planned helper commands, opens no socket and writes no files). `finalize` exits
+`0` pass, `3` pending, `2` fail (`--allow-pending` maps pending to `0`);
+`goldhen` propagates the finalize gate code after archiving. `capture` and
+`mark` never fabricate markers: only real helper output/captured console bytes
+are recorded. Emulator runs are host feasibility evidence only (`hardware_evidence:
+false`) and must never be ingested as device-run console evidence.
 
 ## `device_run.py` run record and evidence layout
 
@@ -168,6 +207,15 @@ line, and `probe_run.py ingest` writes the canonical lines to `logs/probe.log`
   (nothing written), `1` usage/IO; `selftest` `0` all checks passed, `1` a
   check failed.
 * `selftest.py`: `0` all checks passed, `1` a check failed.
+* `emulator_probe.py`: `host` `0` probe completed, `2` explicit `--vulkaninfo`
+  missing/unusable, `1` usage; `run` `0` probe recorded (even on emulator
+  crash/timeout), `2` emulator exe missing/launch failed, `1` usage/IO;
+  `selftest` `0` passed, `1` failed.
+* `hw_run.py`: `0` success / gate pass (or allowed pending), `3` gate pending,
+  `2` helper/network failure or gate fail, `1` validation error. `goldhen`
+  returns the finalize gate code; `finalize` rejects archive paths inside the
+  run directory so the manifest stays verifiable.
+* `harness_selftest.py`: `0` all checks passed, `1` a check failed.
 
 ## Notes and limits
 

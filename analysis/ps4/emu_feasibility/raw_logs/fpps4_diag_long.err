@@ -1,0 +1,29 @@
+[TTY]:2026-12-30T01:22:19Z [WARN ] telemetry: cannot open telemetry log file: cannot create telemetry log directory '/temp0/DrunkenGoddessReflux/cache/logs': sceKernelMkdir failed for '/temp0': 0x8002000D (EACCES)[TTY]:
+[TTY]:2026-12-30T01:22:19Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:
+[TTY]:2026-12-30T01:22:19Z [INFO ] app: drunken_goddess 0.1.0 starting (PS4 runtime entry, platform=ps4)[TTY]:
+[TTY]:2026-12-30T01:22:19Z [WARN ] platform: could not create application directories: sceKernelMkdir failed for '/temp0': 0x8002000D (EACCES)[TTY]:
+[TTY]:2026-12-30T01:22:19Z [INFO ] telemetry: MILESTONE name=platform_ready seq=2 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:
+[TTY]:2026-12-30T01:22:19Z [INFO ] persistence: save root=/data/DrunkenGoddessReflux/save legacy=/data/drunken-goddess-reflux settings_created=1[TTY]:
+[TTY]:2026-12-30T01:22:33Z [INFO ] assets: mounted root=/app0/assets entries=2633 packs=10[TTY]:
+[TTY]:2026-12-30T01:22:33Z [WARN ] telemetry: MILESTONE name=package_ready seq=3 t_ms=12015 delta_ms=12015 frames=0 mem_total_bytes=0 over_budget=1[TTY]:
+[TTY]:2026-12-30T01:22:33Z [INFO ] render: renderer backend=software size=1280x720[TTY]:
+Pa_GetErrorText:paDeviceUnavailable:Device unavailable
+[TTY]:2026-12-30T01:22:33Z [INFO ] audio: PS4 audio runtime started (48000 Hz stereo, mixer=48000/64 voices)[TTY]:
+[TTY]:2026-12-30T01:22:33Z [INFO ] input: PS4 runtime input ready[TTY]:
+[TTY]:2026-12-30T01:22:33Z [INFO ] video: no prepared movie manifest found under /app0; video service idle (pack /app0/movies/prepared_movies_manifest.json to enable movies)[TTY]:
+[TTY]:2026-12-30T01:22:33Z [INFO ] telemetry: MILESTONE name=title_ready seq=4 t_ms=12015 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:
+[TTY]:2026-12-30T01:22:33Z [INFO ] persistence: interactive ready has_game_save=0[TTY]:
+[TTY]:2026-12-30T01:22:33Z [INFO ] app: interactive ready[TTY]:
+[TTY]:2026-12-30T01:22:33Z [INFO ] telemetry: MILESTONE name=interactive_ready seq=5 t_ms=12015 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:
+[TTY]:2026-12-30T01:22:33Z [WARN ] telemetry: MILESTONE name=startup_complete seq=6 t_ms=12015 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=1[TTY]:
+[TTY]:2026-12-30T01:22:38Z [WARN ] telemetry: FRAME_STATS frames=300 window=240 mean_ms=3.021 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=331.03 over_budget=29 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:22:44Z [WARN ] telemetry: FRAME_STATS frames=600 window=240 mean_ms=2.839 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=352.29 over_budget=53 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:22:49Z [WARN ] telemetry: FRAME_STATS frames=900 window=240 mean_ms=2.830 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=353.37 over_budget=80 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:22:54Z [WARN ] telemetry: FRAME_STATS frames=1200 window=240 mean_ms=2.786 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=358.88 over_budget=105 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:22:59Z [WARN ] telemetry: FRAME_STATS frames=1500 window=240 mean_ms=2.719 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=367.82 over_budget=128 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:23:04Z [WARN ] telemetry: FRAME_STATS frames=1800 window=240 mean_ms=2.752 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=363.41 over_budget=156 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:23:10Z [WARN ] telemetry: FRAME_STATS frames=2100 window=240 mean_ms=2.738 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=365.22 over_budget=181 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:23:15Z [WARN ] telemetry: FRAME_STATS frames=2400 window=240 mean_ms=2.780 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=359.72 over_budget=209 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:23:20Z [WARN ] telemetry: FRAME_STATS frames=2700 window=240 mean_ms=2.755 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=363.03 over_budget=233 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:23:25Z [WARN ] telemetry: FRAME_STATS frames=3000 window=240 mean_ms=2.802 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=356.88 over_budget=264 budget_ms=16.667[TTY]:
+[TTY]:2026-12-30T01:23:30Z [WARN ] telemetry: FRAME_STATS frames=3300 window=240 mean_ms=2.831 min_ms=0.000 p50_ms=0.000 p95_ms=31.250 p99_ms=31.250 max_ms=31.250 fps=353.18 over_budget=293 budget_ms=16.667[TTY]:

@@ -1,0 +1,108 @@
+{
+  "schema": "dgps4.emulator_run_probe.v1",
+  "label": "fpps4_001_usage",
+  "started_utc": "2026-12-30T01:33:18Z",
+  "argv": [
+    "C:\\dgps4-cache\\p68\\tools\\fpPS4-001\\fpPS4.exe"
+  ],
+  "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-001",
+  "timeout_s": 10.0,
+  "kill_grace_s": 2.0,
+  "exe_sha256": "ba25f9b0b410037e9aa1d43ec25450b6ad7ec43582ddb8a45974c3b88b28d8a5",
+  "stdout_path": "C:\\dgps4-cache\\p68\\logs\\probe_runs\\fpps4_001_usage.out",
+  "stderr_path": "C:\\dgps4-cache\\p68\\logs\\probe_runs\\fpps4_001_usage.err",
+  "result_path": "C:\\dgps4-cache\\p68\\logs\\probe_runs\\fpps4_001_usage.result.json",
+  "evidence_scope": "host_emulator_feasibility_only",
+  "hardware_evidence": false,
+  "note": "Host emulator probe only. Not a PS4 hardware pass and not console evidence; do not copy classification/markers into a device run.",
+  "duration_s": 0.01,
+  "timed_out": false,
+  "forced_terminate": false,
+  "forced_kill": false,
+  "exit_code": 0,
+  "exit_hex": "0x00000000",
+  "stdout_bytes": 671,
+  "stderr_bytes": 0,
+  "stdout_sha256": "12de5ec1028f4833ebddb672ddaa6937a74ed743428a084c5cb56d85d2962a77",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "classification": "exited_ok",
+  "signals": {
+    "unimplemented_imports": [],
+    "assertion_failed": false,
+    "swapchain_failure": false,
+    "interactive_ready": false,
+    "startup_complete": false,
+    "frame_stats_count": 0,
+    "audio_device_unavailable": false,
+    "permission_denied": false,
+    "critical_log_lines": 0
+  },
+  "markers": {
+    "process_start": {
+      "count": 0,
+      "first": ""
+    },
+    "platform_ready": {
+      "count": 0,
+      "first": ""
+    },
+    "package_ready": {
+      "count": 0,
+      "first": ""
+    },
+    "title_ready": {
+      "count": 0,
+      "first": ""
+    },
+    "interactive_ready": {
+      "count": 0,
+      "first": ""
+    },
+    "startup_complete": {
+      "count": 0,
+      "first": ""
+    },
+    "frame_stats": {
+      "count": 0,
+      "first": ""
+    },
+    "first_light_result": {
+      "count": 0,
+      "first": ""
+    },
+    "ui_2d_result": {
+      "count": 0,
+      "first": ""
+    },
+    "audio_result": {
+      "count": 0,
+      "first": ""
+    },
+    "pad_result": {
+      "count": 0,
+      "first": ""
+    },
+    "video_result": {
+      "count": 0,
+      "first": ""
+    },
+    "saves_result": {
+      "count": 0,
+      "first": ""
+    },
+    "console_commands_result": {
+      "count": 0,
+      "first": ""
+    },
+    "cleanup_result": {
+      "count": 0,
+      "first": ""
+    },
+    "probe_result": {
+      "count": 0,
+      "first": ""
+    }
+  },
+  "pass_marker_seen": false,
+  "finished_utc": "2026-12-30T01:33:18Z"
+}

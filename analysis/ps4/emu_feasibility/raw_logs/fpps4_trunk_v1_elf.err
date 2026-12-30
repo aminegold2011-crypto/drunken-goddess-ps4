@@ -1,0 +1,7 @@
+[TTY]:2026-12-30T01:33:18Z [WARN ] telemetry: cannot open telemetry log file: cannot create telemetry log directory '/temp0/DrunkenGoddessReflux/cache/logs': sceKernelMkdir failed for '/temp0': 0x8002000D (EACCES)[TTY]:
+[TTY]:2026-12-30T01:33:18Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:
+[TTY]:2026-12-30T01:33:18Z [INFO ] app: drunken_goddess 0.1.0 starting (PS4 runtime entry, platform=ps4)[TTY]:
+[TTY]:2026-12-30T01:33:18Z [WARN ] platform: could not create application directories: sceKernelMkdir failed for '/temp0': 0x8002000D (EACCES)[TTY]:
+[TTY]:2026-12-30T01:33:18Z [INFO ] telemetry: MILESTONE name=platform_ready seq=2 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0[TTY]:
+[TTY]:2026-12-30T01:33:18Z [WARN ] persistence: bootstrap failed: settings load failed: quarantined corrupt primary to /data/DrunkenGoddessReflux/save/config/settings.sav.corrupt; primary error: truncated DGRS header (3 bytes, need 48); no backup available[TTY]:
+[main:8048] nop nid:libkernel:25A86C9E1E0A2A48:madvise

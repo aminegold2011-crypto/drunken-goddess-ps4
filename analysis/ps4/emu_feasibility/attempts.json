@@ -1,0 +1,616 @@
+{
+  "schema": "dgps4.emulator_feasibility_attempts.v1",
+  "generated_utc": "2026-12-30T01:40:33Z",
+  "scope": "host-side emulator feasibility evidence only; NOT PS4 hardware/console evidence",
+  "hardware_evidence": false,
+  "host": {
+    "schema": "dgps4.emulator_host_probe.v1",
+    "collected_utc": "2026-12-30T01:26:48Z",
+    "platform": {
+      "system": "Windows",
+      "release": "2022Server",
+      "version": "10.0.20348",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "machine": "AMD64",
+      "python": "3.12.10"
+    },
+    "cpu": {
+      "logical_count": 4,
+      "model": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+    },
+    "memory_gb": 15.99,
+    "gpu_adapters": [
+      {
+        "name": "Microsoft Hyper-V Video",
+        "driver_version": "10.0.20348.1",
+        "adapter_ram": "None"
+      }
+    ],
+    "vulkan_icds": [
+      "C:\\dgps4-cache\\p68\\tools\\mesa\\x64\\lvp_icd.x86_64.json=0"
+    ],
+    "display_env": {
+      "DISPLAY": "",
+      "WAYLAND_DISPLAY": "",
+      "SESSIONNAME": ""
+    },
+    "vulkaninfo": {
+      "path": "C:\\dgps4-cache\\p68\\tools\\vulkanrt\\VulkanRT-X64-1.4.370.0-Components\\x64\\vulkaninfo.exe",
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 0.12,
+      "error": "",
+      "stdout_bytes": 1741,
+      "stdout_sha256": "867d86d5099488e6cb012832a74eb61c3964941cb42bd9868c92682635659b7b"
+    },
+    "vulkan": {
+      "instance_version": "1.4.370",
+      "devices": [
+        {
+          "gpu_index": "0",
+          "apiVersion": "1.4.363",
+          "driverVersion": "26.3.3",
+          "vendorID": "0x10005",
+          "deviceID": "0x0000",
+          "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+          "deviceName": "llvmpipe (LLVM 23.1.8, 256 bits)",
+          "driverID": "DRIVER_ID_MESA_LLVMPIPE",
+          "driverName": "llvmpipe",
+          "driverInfo": "Mesa 26.3.3 (git-d49ebef131) (LLVM 23.1.8)",
+          "conformanceVersion": "1.3.1.1",
+          "deviceUUID": "6d657361-3236-2e33-2e33-000000000000",
+          "driverUUID": "6c6c766d-7069-7065-5555-494400000000"
+        }
+      ],
+      "gpu_kind": "software_cpu",
+      "suitability": "software_only",
+      "device_count": 1
+    },
+    "linux_runtime_hints": {
+      "wsl": false,
+      "docker": true,
+      "xvfb_run": false,
+      "vulkaninfo": false
+    }
+  },
+  "test_subject": {
+    "pkg": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2554134528,
+      "sha256": "976f30c696a20faef6b45b78d9b17e6c00834aa4af8c2b644b5bab8095bd0467"
+    },
+    "extracted_eboot": {
+      "name": "eboot.bin",
+      "bytes": 2991904,
+      "sha256": "6c87d559044c25bc99a0ee08ecd9c04981b728c7f82e2a7782265fe80150d8d1",
+      "extraction_dir": "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot"
+    }
+  },
+  "tools": [
+    {
+      "id": "fpps4_001",
+      "name": "fpPS4 v0.0.1 (upstream binary release)",
+      "path": "C:\\dgps4-cache\\p68\\tools\\fpPS4-001\\fpPS4.exe",
+      "bytes": 10819584,
+      "sha256": "ba25f9b0b410037e9aa1d43ec25450b6ad7ec43582ddb8a45974c3b88b28d8a5"
+    },
+    {
+      "id": "fpps4_trunk",
+      "name": "fpPS4 trunk built locally (source HEAD 04cefd43e6fddd1ab033e7980cd356d14c964905, 2024-10-01, tag.inc fixed to 04cefd4)",
+      "path": "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk\\fpPS4.exe",
+      "bytes": 10768384,
+      "sha256": "fb2bfad21a0e5a2f0e0d7c6d59da05a21a843aa70e8899ab80572c6ebdea0b32",
+      "build_log_tail": "fpps4_trunk_build_tail.txt"
+    },
+    {
+      "id": "fpps4_diag_madvise",
+      "name": "fpPS4 trunk + EXPERIMENTAL local diagnostic madvise no-op stub (NOT upstream; experimental feasibility probe only)",
+      "path": "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk\\fpPS4-diag-madvise.exe",
+      "bytes": 10768384,
+      "sha256": "08ee56b008a3a0c5807dcd2ee055d798b02a9e74c3bf0a395f2d4ccdbea59d45",
+      "patch_artifact": "raw_logs/fpps4_diag_madvise.patch",
+      "build_log_tail": "fpps4_diag_build_tail.txt"
+    },
+    {
+      "id": "shadps4",
+      "name": "shadPS4 0.22.1.0 pre-release (win64, commit c8cca1063f9f821761dde6dbda08a19781f121de)",
+      "path": "C:\\dgps4-cache\\p68\\tools\\shadPS4\\shadPS4.exe",
+      "bytes": 64709120,
+      "sha256": "766ad65b81631d03d86c39f0634eb6e036b24c2d03c67f664536f9cf4e220be3"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "fpps4_001_usage",
+      "label": "fpps4_001_usage",
+      "tool_sha256": "ba25f9b0b410037e9aa1d43ec25450b6ad7ec43582ddb8a45974c3b88b28d8a5",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\fpPS4-001\\fpPS4.exe"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-001",
+      "timeout_s": 10.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "exit_hex": "0x00000000",
+      "duration_s": 0.01,
+      "classification": "exited_ok",
+      "signals": {
+        "unimplemented_imports": [],
+        "assertion_failed": false,
+        "swapchain_failure": false,
+        "interactive_ready": false,
+        "startup_complete": false,
+        "frame_stats_count": 0,
+        "audio_device_unavailable": false,
+        "permission_denied": false,
+        "critical_log_lines": 0
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/fpps4_001_usage.result.json",
+        "bytes": 2810,
+        "sha256": "9a341376afa65e4b5e80d7ca3ba03458bfe6b1fc377f180d17c11f4df914fb31"
+      },
+      "stdout_sha256": "12de5ec1028f4833ebddb672ddaa6937a74ed743428a084c5cb56d85d2962a77",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 671,
+      "stderr_bytes": 0,
+      "note": "No args: prints usage/options and exits 0 without booting."
+    },
+    {
+      "id": "fpps4_001_v1_elf_initial",
+      "label": "fpps4_001_v1_elf",
+      "tool_sha256": "ba25f9b0b410037e9aa1d43ec25450b6ad7ec43582ddb8a45974c3b88b28d8a5",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\fpPS4-001\\fpPS4.exe",
+        "-e",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot\\eboot.bin",
+        "-f",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot",
+        "-s",
+        "C:\\dgps4-cache\\p68\\savedata_probe_001"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-001",
+      "timeout_s": 25.0,
+      "timed_out": false,
+      "exit_code": 3762704451,
+      "exit_hex": "0xE0465043",
+      "duration_s": 0.05,
+      "classification": "nonzero_exit",
+      "signals": {
+        "unimplemented_imports": [],
+        "assertion_failed": false,
+        "swapchain_failure": false,
+        "interactive_ready": false,
+        "startup_complete": false,
+        "frame_stats_count": 0,
+        "audio_device_unavailable": false,
+        "permission_denied": false,
+        "critical_log_lines": 0
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/fpps4_001_v1_elf_initial.result.json",
+        "bytes": 3024,
+        "sha256": "81512b91194434bcb6112ca514253acf29056ed1ece8233a724ee4ca338a7447"
+      },
+      "stdout_sha256": "8772eaeaf933b617cae501189d5e700defe99af6ec9255d3cc50fd367ae29611",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3213,
+      "stderr_bytes": 0,
+      "note": "Initial batched launch exited after 0.05s with 0xE0465043 before entering mapCodeInit (no stderr). Immediate retry of the same command with a fresh savedata path succeeded; authoritative boot attempt is fpps4_001_v1_elf_retry."
+    },
+    {
+      "id": "fpps4_001_v1_elf_retry",
+      "label": "fpps4_001_v1_retry",
+      "tool_sha256": "ba25f9b0b410037e9aa1d43ec25450b6ad7ec43582ddb8a45974c3b88b28d8a5",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\fpPS4-001\\fpPS4.exe",
+        "-e",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot\\eboot.bin",
+        "-f",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot",
+        "-s",
+        "C:\\dgps4-cache\\p68\\savedata_probe_001_retry"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-001",
+      "timeout_s": 15.0,
+      "timed_out": true,
+      "exit_code": 1,
+      "exit_hex": "0x00000001",
+      "duration_s": 15.0,
+      "classification": "blocked_unimplemented_import_hang",
+      "signals": {
+        "unimplemented_imports": [
+          "libkernel:25A86C9E1E0A2A48:madvise"
+        ],
+        "assertion_failed": false,
+        "swapchain_failure": false,
+        "interactive_ready": false,
+        "startup_complete": false,
+        "frame_stats_count": 0,
+        "audio_device_unavailable": false,
+        "permission_denied": true,
+        "critical_log_lines": 0
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/fpps4_001_v1_elf_retry.result.json",
+        "bytes": 3319,
+        "sha256": "f555e2ec8d7ba9a6942264022961c87717dc2399f50e552c698a8b3195398bc7"
+      },
+      "stdout_sha256": "e9aa807f6ed2a1d64c63a2e426fcc4af6fab075d3ded4f3e9a8c9f49532803dc",
+      "stderr_sha256": "d669126fb1aba17fd69c1ea7c625aa8c4cb10fe8fee09442695d44254540ae3e",
+      "stdout_bytes": 3374,
+      "stderr_bytes": 1137,
+      "note": "Stock fpPS4 v0.0.1 on v1.0 extracted eboot under lavapipe: reaches platform_ready then hangs on unimplemented libkernel nid 25A86C9E1E0A2A48 (madvise); killed at 15s timeout. Also /temp0 mkdir EACCES (0x8002000D).",
+      "raw_out_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/fpps4_001_v1_retry.out",
+        "bytes": 3374,
+        "sha256": "e9aa807f6ed2a1d64c63a2e426fcc4af6fab075d3ded4f3e9a8c9f49532803dc"
+      },
+      "raw_err_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/fpps4_001_v1_retry.err",
+        "bytes": 1137,
+        "sha256": "d669126fb1aba17fd69c1ea7c625aa8c4cb10fe8fee09442695d44254540ae3e"
+      }
+    },
+    {
+      "id": "fpps4_trunk_usage",
+      "label": "fpps4_trunk_usage",
+      "tool_sha256": "fb2bfad21a0e5a2f0e0d7c6d59da05a21a843aa70e8899ab80572c6ebdea0b32",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk\\fpPS4.exe"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk",
+      "timeout_s": 10.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "exit_hex": "0x00000000",
+      "duration_s": 0.05,
+      "classification": "exited_ok",
+      "signals": {
+        "unimplemented_imports": [],
+        "assertion_failed": false,
+        "swapchain_failure": false,
+        "interactive_ready": false,
+        "startup_complete": false,
+        "frame_stats_count": 0,
+        "audio_device_unavailable": false,
+        "permission_denied": false,
+        "critical_log_lines": 0
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/fpps4_trunk_usage.result.json",
+        "bytes": 2823,
+        "sha256": "b698319817190460ad1305bf535c255a72c364b0ce0ce0031c203ff7186187bb"
+      },
+      "stdout_sha256": "a1cf1a74c49ebd020c3a4373b5dbe5675825892606a018e1e104357bb39d2330",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1014,
+      "stderr_bytes": 0,
+      "note": "No args: trunk prints usage and exits 0."
+    },
+    {
+      "id": "fpps4_trunk_v1_elf",
+      "label": "fpps4_trunk_v1_elf",
+      "tool_sha256": "fb2bfad21a0e5a2f0e0d7c6d59da05a21a843aa70e8899ab80572c6ebdea0b32",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk\\fpPS4.exe",
+        "-e",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot\\eboot.bin",
+        "-f",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot",
+        "-s",
+        "C:\\dgps4-cache\\p68\\savedata_probe_trunk"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk",
+      "timeout_s": 25.0,
+      "timed_out": true,
+      "exit_code": 1,
+      "exit_hex": "0x00000001",
+      "duration_s": 25.0,
+      "classification": "blocked_unimplemented_import_hang",
+      "signals": {
+        "unimplemented_imports": [
+          "libkernel:25A86C9E1E0A2A48:madvise"
+        ],
+        "assertion_failed": false,
+        "swapchain_failure": false,
+        "interactive_ready": false,
+        "startup_complete": false,
+        "frame_stats_count": 0,
+        "audio_device_unavailable": false,
+        "permission_denied": true,
+        "critical_log_lines": 0
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/fpps4_trunk_v1_elf.result.json",
+        "bytes": 3391,
+        "sha256": "03eedfd347ad1d279cb1ad79b4c151db979a8b2abf90526930692e5a9d1e5b34"
+      },
+      "stdout_sha256": "54708a8f54fa3e7a76ed92db21ad96d0788dff9018702fb9c185e6fecda53f28",
+      "stderr_sha256": "201f30c6432d436628230e74742734ace92d74ec0a1c05ebe815430587bc70a8",
+      "stdout_bytes": 4128,
+      "stderr_bytes": 1092,
+      "note": "Stock fpPS4 trunk 04cefd4 on v1.0 eboot under lavapipe: reaches platform_ready then hangs on the same unimplemented madvise NID; killed at 25s timeout.",
+      "raw_out_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/fpps4_trunk_v1_elf.out",
+        "bytes": 4128,
+        "sha256": "54708a8f54fa3e7a76ed92db21ad96d0788dff9018702fb9c185e6fecda53f28"
+      },
+      "raw_err_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/fpps4_trunk_v1_elf.err",
+        "bytes": 1092,
+        "sha256": "201f30c6432d436628230e74742734ace92d74ec0a1c05ebe815430587bc70a8"
+      }
+    },
+    {
+      "id": "fpps4_diag_v1_elf",
+      "label": "fpps4_diag_v1_elf",
+      "tool_sha256": "08ee56b008a3a0c5807dcd2ee055d798b02a9e74c3bf0a395f2d4ccdbea59d45",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk\\fpPS4-diag-madvise.exe",
+        "-e",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot\\eboot.bin",
+        "-f",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot",
+        "-s",
+        "C:\\dgps4-cache\\p68\\savedata_probe_diag"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\fpPS4-trunk",
+      "timeout_s": 50.0,
+      "timed_out": true,
+      "exit_code": 1,
+      "exit_hex": "0x00000001",
+      "duration_s": 50.19,
+      "classification": "booted_interactive_timeout",
+      "signals": {
+        "unimplemented_imports": [],
+        "assertion_failed": false,
+        "swapchain_failure": false,
+        "interactive_ready": true,
+        "startup_complete": true,
+        "frame_stats_count": 6,
+        "audio_device_unavailable": true,
+        "permission_denied": true,
+        "critical_log_lines": 0
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/fpps4_diag_v1_elf.result.json",
+        "bytes": 4156,
+        "sha256": "e51e21cef206e8f496352c612beba2f82eb1760f24bee090bdf55930eec61ee3"
+      },
+      "stdout_sha256": "93c5afce9b4af1cbdaa9a3a19909740eb2be6413957699eb15815f394d886d31",
+      "stderr_sha256": "c7d3dd3ea2fc3b2e974d6ba2694b13864eb829000082e9016e59d76d8b845cae",
+      "stdout_bytes": 10516,
+      "stderr_bytes": 3566,
+      "note": "EXPERIMENTAL local diagnostic patch only (no-op madvise stub, not upstream): reaches interactive_ready + startup_complete (software renderer 1280x720), 6 FRAME_STATS lines (300..1800 frames, ~280-311 fps) in 50s before forced stop. Audio paDeviceUnavailable; /temp0 EACCES; no RESULT PASS markers. Not hardware evidence.",
+      "raw_out_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/fpps4_diag_v1_elf.out",
+        "bytes": 10516,
+        "sha256": "93c5afce9b4af1cbdaa9a3a19909740eb2be6413957699eb15815f394d886d31"
+      },
+      "raw_err_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/fpps4_diag_v1_elf.err",
+        "bytes": 3566,
+        "sha256": "c7d3dd3ea2fc3b2e974d6ba2694b13864eb829000082e9016e59d76d8b845cae"
+      }
+    },
+    {
+      "id": "shadps4_help",
+      "label": "shadps4_help",
+      "tool_sha256": "766ad65b81631d03d86c39f0634eb6e036b24c2d03c67f664536f9cf4e220be3",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\shadPS4\\shadPS4.exe",
+        "--help"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\shadPS4",
+      "timeout_s": 10.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "exit_hex": "0x00000000",
+      "duration_s": 0.03,
+      "classification": "exited_ok",
+      "signals": {
+        "unimplemented_imports": [],
+        "assertion_failed": false,
+        "swapchain_failure": false,
+        "interactive_ready": false,
+        "startup_complete": false,
+        "frame_stats_count": 0,
+        "audio_device_unavailable": false,
+        "permission_denied": false,
+        "critical_log_lines": 0
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/shadps4_help.result.json",
+        "bytes": 2812,
+        "sha256": "05cdd89cc0a654eab73f0dcecf13fe0cdbe6e81dd635f5de01831a493eb10bef"
+      },
+      "stdout_sha256": "6e11d5b24769f23ae6fb927f7b1dacf3ac3045b0e53c6dc5dc23680373dce0a9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1095,
+      "stderr_bytes": 0,
+      "note": "CLI --help exits 0; usage shows -g/--game takes a game path or ID (no install subcommand)."
+    },
+    {
+      "id": "shadps4_v1_folder",
+      "label": "shadps4_v1_folder",
+      "tool_sha256": "766ad65b81631d03d86c39f0634eb6e036b24c2d03c67f664536f9cf4e220be3",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\shadPS4\\shadPS4.exe",
+        "-g",
+        "C:\\dgps4-cache\\p68\\pkg_extract_v1\\uroot"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\shadPS4",
+      "timeout_s": 20.0,
+      "timed_out": false,
+      "exit_code": 2147483651,
+      "exit_hex": "0x80000003",
+      "duration_s": 0.62,
+      "classification": "crash_assertion",
+      "signals": {
+        "unimplemented_imports": [],
+        "assertion_failed": true,
+        "swapchain_failure": true,
+        "interactive_ready": false,
+        "startup_complete": false,
+        "frame_stats_count": 0,
+        "audio_device_unavailable": false,
+        "permission_denied": false,
+        "critical_log_lines": 1
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/shadps4_v1_folder.result.json",
+        "bytes": 2894,
+        "sha256": "9bdc9a12f03c2ce1d309ff2a74cb70da10e185bf918f2d91b99297aa1baf737b"
+      },
+      "stdout_sha256": "db2fa95461f47b27605b14c9592ba33ce69ab6dba242deb2f47722ffb4cd2b7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 20938,
+      "stderr_bytes": 0,
+      "note": "shadPS4 0.22.1.0 pre-release on extracted v1.0 folder under lavapipe: loads eboot module, creates Vulkan device (GPU memory budget 11869 MiB), then PresentThread aborts at vk_swapchain.cpp:144 with Swapchain presentation failed: ErrorMemoryMapFailed (exit 0x80000003).",
+      "raw_out_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/shadps4_v1_folder.out",
+        "bytes": 20938,
+        "sha256": "db2fa95461f47b27605b14c9592ba33ce69ab6dba242deb2f47722ffb4cd2b7b"
+      }
+    },
+    {
+      "id": "shadps4_v1_pkg_direct",
+      "label": "shadps4_v1_pkg_direct",
+      "tool_sha256": "766ad65b81631d03d86c39f0634eb6e036b24c2d03c67f664536f9cf4e220be3",
+      "argv": [
+        "C:\\dgps4-cache\\p68\\tools\\shadPS4\\shadPS4.exe",
+        "-g",
+        "C:\\dgps4-cache\\p68\\dl\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+      ],
+      "cwd": "C:\\dgps4-cache\\p68\\tools\\shadPS4",
+      "timeout_s": 20.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "exit_hex": "0x00000000",
+      "duration_s": 0.51,
+      "classification": "crash_assertion",
+      "signals": {
+        "unimplemented_imports": [],
+        "assertion_failed": true,
+        "swapchain_failure": true,
+        "interactive_ready": false,
+        "startup_complete": false,
+        "frame_stats_count": 0,
+        "audio_device_unavailable": false,
+        "permission_denied": false,
+        "critical_log_lines": 2
+      },
+      "pass_marker_seen": false,
+      "hardware_evidence": false,
+      "result_artifact": {
+        "path": "analysis/ps4/emu_feasibility/probe_results/shadps4_v1_pkg_direct.result.json",
+        "bytes": 2858,
+        "sha256": "3b8f32fb6d4237b5276ffd49c7520d1c6cb9dbf2fcc8365b073597c9a9dd5f02"
+      },
+      "stdout_sha256": "3c45a9ec58b3a5f7b55a27fa2f0596fc4e8e1a54409d3dadf690fa4a1b61a372",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 21386,
+      "stderr_bytes": 0,
+      "note": "shadPS4 -g <v1.0 fake PKG> does not install/mount the PKG: log shows kern_execve failed for /app0/<pkg> (errno 8), then the same swapchain ErrorMemoryMapFailed assertion. Emulator exits 0 after catching the assertion; probe classifies crash_assertion.",
+      "raw_out_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/shadps4_v1_pkg_direct.out",
+        "bytes": 21386,
+        "sha256": "3c45a9ec58b3a5f7b55a27fa2f0596fc4e8e1a54409d3dadf690fa4a1b61a372"
+      }
+    }
+  ],
+  "supplementary": {
+    "fpps4_diag_long_75s": {
+      "description": "Earlier manual 75s run of the experimental diagnostic binary (no probe JSON); reached 3300 frames (~353 fps last FRAME_STATS) before timeout kill.",
+      "raw_out_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/fpps4_diag_long.out",
+        "bytes": 10516,
+        "sha256": "5eec6b7bf239aaf4440fe4291157951eebc20a8517b479081351b95d3269431c"
+      },
+      "raw_err_artifact": {
+        "path": "analysis/ps4/emu_feasibility/raw_logs/fpps4_diag_long.err",
+        "bytes": 4631,
+        "sha256": "aec439fe6044bc56f9f720f89e568388202ef0de32d80b11e4f9ae2e42eb7201"
+      },
+      "hardware_evidence": false
+    },
+    "build_summaries": [
+      {
+        "label": "fpPS4 trunk 04cefd4 stock build (lazbuild -B fpPS4.lpi)",
+        "full_local_path": "C:\\dgps4-cache\\p68\\logs\\fpps4_trunk_build.log",
+        "full_bytes": 448819,
+        "full_sha256": "01a11b932211ad0f554bbdf7bb86978311d3c0c28e820c8c257cdc06e815b4be",
+        "full_lines": 3415,
+        "tail_artifact": {
+          "path": "analysis/ps4/emu_feasibility/fpps4_trunk_build_tail.txt",
+          "bytes": 4704,
+          "sha256": "56f61243f3884133d8845d492d25ceeb884d7e924cd7c87a69df87fc772682b7"
+        }
+      },
+      {
+        "label": "fpPS4 trunk 04cefd4 diagnostic madvise stub incremental build",
+        "full_local_path": "C:\\dgps4-cache\\p68\\logs\\fpps4_diag_build.log",
+        "full_bytes": 88114,
+        "full_sha256": "751df043c42c5bd0f6aff61412939c22e27d2ea74657a5599653698bbd9beed2",
+        "full_lines": 531,
+        "tail_artifact": {
+          "path": "analysis/ps4/emu_feasibility/fpps4_diag_build_tail.txt",
+          "bytes": 5317,
+          "sha256": "c306a3b36ef70d52d678998836463dfe8b1eafe7ffa23345bda45d9284d4c981"
+        }
+      }
+    ],
+    "selftest_artifacts": {
+      "device_selftest.log": {
+        "path": "analysis/ps4/emu_feasibility/selftest/device_selftest.log",
+        "bytes": 2894,
+        "sha256": "61b6c2b745a22b02017dad5978714d605d2ed6c1933c8837faeed87f5403e1cc"
+      },
+      "harness_selftest.json": {
+        "path": "analysis/ps4/emu_feasibility/selftest/harness_selftest.json",
+        "bytes": 3132,
+        "sha256": "a5edb027262614e2ace3e7fc01130d5ddd09d9b7ded73c8bd2d29a79543a348a"
+      },
+      "emulator_probe_selftest.json": {
+        "path": "analysis/ps4/emu_feasibility/selftest/emulator_probe_selftest.json",
+        "bytes": 3320,
+        "sha256": "23ab76821907aa0a88ea9bbb0a863feeb306358b37eae3e7419896609303b919"
+      }
+    },
+    "vulkaninfo_lavapipe_summary": {
+      "path": "analysis/ps4/emu_feasibility/raw_logs/vulkaninfo_lavapipe_summary.txt",
+      "bytes": 1866,
+      "sha256": "f94677ac2d5e153727a6ee499bc78b77b9bb9b52cce695c34bc9c6a5a1ce6386"
+    }
+  },
+  "linux_ci": {
+    "status": "unverified_hypothesis",
+    "reason": "No local Linux runtime (no WSL distro, Docker daemon is Windows containers only) and gh is not authenticated here; no Linux runner attempt was executed.",
+    "candidate_requirements": [
+      "Linux x86_64 runner or container with Vulkan loader + software rasterizer (Mesa lavapipe) or GPU ICD",
+      "X11/Wayland display or Xvfb for shadPS4 Qt window/swapchain",
+      "shadPS4 Linux release build; fpPS4 has no official Linux binary (Wine not attempted)"
+    ],
+    "next_commands": [
+      "docker run --rm -v /path/to/eboot_dir:/app0 ubuntu:24.04 sh -c 'apt-get update && apt-get install -y vulkan-tools mesa-vulkan-drivers xvfb && vulkaninfo --summary'",
+      "xvfb-run -a -s '-screen 0 1280x720x24' ./shadPS4 -g /app0  # Linux shadPS4 build; expect swapchain/LLVM software path"
+    ]
+  }
+}
