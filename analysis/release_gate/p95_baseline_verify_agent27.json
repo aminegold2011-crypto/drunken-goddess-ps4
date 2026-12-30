@@ -1,0 +1,367 @@
+{
+  "check_count": 60,
+  "checks": [
+    {
+      "detail": "docs\\ps4\\release_signoff.md",
+      "id": "signoff_present",
+      "pass": true
+    },
+    {
+      "detail": "record section found",
+      "id": "signoff_record_section",
+      "pass": true
+    },
+    {
+      "detail": "len=12 keys=['boot', 'gnm_firstlight', 'ui_2d', 'audio', 'video', 'pad', 'saves', 'telemetry_fatal', 'console_commands', 'cleanup', 'evidence_manifest', 'workflow_evaluation']",
+      "id": "signoff_table_12_canonical_rows",
+      "pass": true
+    },
+    {
+      "detail": "bad=[]",
+      "id": "signoff_table_status_values",
+      "pass": true
+    },
+    {
+      "detail": "analysis\\release_gate\\final_verdict.json",
+      "id": "verdict_json_valid",
+      "pass": true
+    },
+    {
+      "detail": "schema='dgps4.p85.release-gate-verdict.v1'",
+      "id": "verdict_schema",
+      "pass": true
+    },
+    {
+      "detail": "dirty=False head='df88f5dd0d5d06f03e421d0278679261cf76d727'",
+      "id": "verdict_tree_clean",
+      "pass": true
+    },
+    {
+      "detail": "inputs='636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b' actual='636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b'",
+      "id": "signoff_sha_matches_verdict_inputs",
+      "pass": true
+    },
+    {
+      "detail": "analysis\\release_gate\\final\\components.json",
+      "id": "components_json_valid",
+      "pass": true
+    },
+    {
+      "detail": "schema='dgps4.p85.release-gate-components.v1'",
+      "id": "components_schema",
+      "pass": true
+    },
+    {
+      "detail": "ids=['host_build_tests', 'release_artifacts', 'parity_original', 'no_placeholder', 'device_evaluator_machinery', 'signoff_truth', 'release_pipeline', 'p28_runtime', 'p29_device_markers', 'p30_release', 'p31_hardware_attempt', 'p34_performance', 'docs_claims']",
+      "id": "components_required_ids",
+      "pass": true
+    },
+    {
+      "detail": "bad=[] n=13",
+      "id": "components_statuses_valid",
+      "pass": true
+    },
+    {
+      "detail": "analysis\\release_gate\\final\\evidence_manifest.json",
+      "id": "manifest_json_valid",
+      "pass": true
+    },
+    {
+      "detail": "schema='dgps4.p85.evidence-manifest.v1'",
+      "id": "manifest_schema",
+      "pass": true
+    },
+    {
+      "detail": "file_count=36 entries=36",
+      "id": "manifest_file_count_consistent",
+      "pass": true
+    },
+    {
+      "detail": "bad_schema=[] unsafe=[] dup=[]",
+      "id": "manifest_entries_schema",
+      "pass": true
+    },
+    {
+      "detail": "missing=[]",
+      "id": "manifest_files_exist",
+      "pass": true
+    },
+    {
+      "detail": "mismatch=[]",
+      "id": "manifest_files_bytes_match",
+      "pass": true
+    },
+    {
+      "detail": "mismatch=[]",
+      "id": "manifest_files_sha256_match",
+      "pass": true
+    },
+    {
+      "detail": "unlisted=[]",
+      "id": "manifest_covers_evidence_dir",
+      "pass": true
+    },
+    {
+      "detail": "missing=[]",
+      "id": "manifest_listed_files_on_disk",
+      "pass": true
+    },
+    {
+      "detail": "bad=[] unsafe=[] missing=[] sha=[] bytes=[]",
+      "id": "components_evidence_files_valid",
+      "pass": true
+    },
+    {
+      "detail": "conflicts=[]",
+      "id": "evidence_anchors_consistent",
+      "pass": true
+    },
+    {
+      "detail": "anchors=36",
+      "id": "evidence_has_anchor",
+      "pass": true
+    },
+    {
+      "detail": "issues=[]",
+      "id": "components_evidence_paths_exist",
+      "pass": true
+    },
+    {
+      "detail": "unanchored=[]",
+      "id": "components_evidence_anchored",
+      "pass": true
+    },
+    {
+      "detail": "ids=['evidence_integrity', 'host_build_tests', 'release_artifacts', 'parity_original', 'no_placeholder', 'device_evaluator_machinery', 'signoff_truth', 'release_pipeline', 'p28_runtime', 'p29_device_markers', 'p30_release', 'p31_hardware_attempt', 'p34_performance', 'docs_claims']",
+      "id": "verdict_components_required",
+      "pass": true
+    },
+    {
+      "detail": "mismatch={}",
+      "id": "verdict_components_match_components_json",
+      "pass": true
+    },
+    {
+      "detail": "bad=[]",
+      "id": "verdict_components_statuses_valid",
+      "pass": true
+    },
+    {
+      "detail": "status='PASS' anchored=True components_sha_match=True manifest_sha_match=True verified_files=36/36",
+      "id": "verdict_evidence_integrity_binding",
+      "pass": true
+    },
+    {
+      "detail": "issues=[]",
+      "id": "verdict_component_evidence_paths_exist",
+      "pass": true
+    },
+    {
+      "detail": "unanchored=[]",
+      "id": "verdict_component_evidence_paths_anchored",
+      "pass": true
+    },
+    {
+      "detail": "n=15",
+      "id": "verdict_blockers_well_formed",
+      "pass": true
+    },
+    {
+      "detail": "len=12 keys=['boot', 'gnm_firstlight', 'ui_2d', 'audio', 'video', 'pad', 'saves', 'telemetry_fatal', 'console_commands', 'cleanup', 'evidence_manifest', 'workflow_evaluation'] statuses=['PENDING', 'PENDING', 'PENDING', 'PENDING', 'PENDING', 'PENDING', 'PENDING', 'PENDING', 'PENDING', 'PENDING', 'PENDING', 'PENDING']",
+      "id": "verdict_console_gate_rows",
+      "pass": true
+    },
+    {
+      "detail": "declared=(0,12,0) rows=(0,12,0)",
+      "id": "verdict_console_gate_counts",
+      "pass": true
+    },
+    {
+      "detail": "verdict=['boot', 'gnm_firstlight', 'ui_2d', 'audio', 'video', 'pad', 'saves', 'telemetry_fatal', 'console_commands', 'cleanup', 'evidence_manifest', 'workflow_evaluation'] rows=['boot', 'gnm_firstlight', 'ui_2d', 'audio', 'video', 'pad', 'saves', 'telemetry_fatal', 'console_commands', 'cleanup', 'evidence_manifest', 'workflow_evaluation']",
+      "id": "verdict_console_pending_list",
+      "pass": true
+    },
+    {
+      "detail": "truth_errors=[] n=0",
+      "id": "verdict_console_truth_errors_shape",
+      "pass": true
+    },
+    {
+      "detail": "doc=[('boot', 'PENDING'), ('gnm_firstlight', 'PENDING'), ('ui_2d', 'PENDING'), ('audio', 'PENDING'), ('video', 'PENDING'), ('pad', 'PENDING'), ('saves', 'PENDING'), ('telemetry_fatal', 'PENDING'), ('console_commands', 'PENDING'), ('cleanup', 'PENDING'), ('evidence_manifest', 'PENDING'), ('workflow_evaluation', 'PENDING')] verdict=[('boot', 'PENDING'), ('gnm_firstlight', 'PENDING'), ('ui_2d', 'PENDING'), ('audio', 'PENDING'), ('video', 'PENDING'), ('pad', 'PENDING'), ('saves', 'PENDING'), ('telemetry_fatal', 'PENDING'), ('console_commands', 'PENDING'), ('cleanup', 'PENDING'), ('evidence_manifest', 'PENDING'), ('workflow_evaluation', 'PENDING')]",
+      "id": "signoff_table_matches_verdict",
+      "pass": true
+    },
+    {
+      "detail": "verdict=False independent=False errors=['no --run-dir supplied and none recorded in verdict']",
+      "id": "verdict_console_run_dir_verified_consistent",
+      "pass": true
+    },
+    {
+      "detail": "issues=[]",
+      "id": "verdict_pass_rows_backed",
+      "pass": true
+    },
+    {
+      "detail": "truth_errors=0 status='BLOCKED'",
+      "id": "verdict_truth_errors_block",
+      "pass": true
+    },
+    {
+      "detail": "gates_pass=0 truth_errors=0",
+      "id": "verdict_pass_rows_no_truth_errors",
+      "pass": true
+    },
+    {
+      "detail": "doc=['Run ID', 'Date (UTC)', 'Console model / firmware', 'GoldHEN build / exploit entry', 'Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256', 'Artifact drunken_goddess.elf SHA-256 (if used)', 'Evidence manifest SHA-256', 'device_run.py evaluate overall', 'device_run.py signoff --strict', 'Open risks / follow-ups', 'Signed off by'] verdict=['Run ID', 'Date (UTC)', 'Console model / firmware', 'GoldHEN build / exploit entry', 'Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256', 'Artifact drunken_goddess.elf SHA-256 (if used)', 'Evidence manifest SHA-256', 'device_run.py evaluate overall', 'device_run.py signoff --strict', 'Open risks / follow-ups', 'Signed off by']",
+      "id": "signoff_record_placeholder_fields_match",
+      "pass": true
+    },
+    {
+      "detail": "doc=[] verdict=[]",
+      "id": "signoff_record_missing_fields_match",
+      "pass": true
+    },
+    {
+      "detail": "doc=False verdict=False invalid=[]",
+      "id": "signoff_record_complete_consistent",
+      "pass": true
+    },
+    {
+      "detail": "issues=[]",
+      "id": "signoff_record_run_binding",
+      "pass": true
+    },
+    {
+      "detail": "record_complete=False gates=(0,12,0) run_ok=False",
+      "id": "signoff_record_not_premature",
+      "pass": true
+    },
+    {
+      "detail": "verdict='PENDING' derived='PENDING'",
+      "id": "verdict_console_status_consistent",
+      "pass": true
+    },
+    {
+      "detail": "missing=[]",
+      "id": "verdict_blockers_cover_nonpass_components",
+      "pass": true
+    },
+    {
+      "detail": "status='BLOCKED' exit=2 derived=BLOCKED(2) issues=[]",
+      "id": "verdict_status_exit_truthful",
+      "pass": true
+    },
+    {
+      "detail": "issues=[]",
+      "id": "verdict_host_checks_flag_consistent",
+      "pass": true
+    },
+    {
+      "detail": "observed=2 verdict=2",
+      "id": "verdict_observed_exit_code_matches",
+      "pass": true
+    },
+    {
+      "detail": "pass_rows=0 issues=[]",
+      "id": "signoff_no_unbacked_pass",
+      "pass": true
+    },
+    {
+      "detail": "C:\\Users\\RDP\\AppData\\Local\\Temp\\a27_p95_baseline_fresh_verdict.json",
+      "id": "fresh_verdict_json_valid",
+      "pass": true
+    },
+    {
+      "detail": "issues=[]",
+      "id": "fresh_verdict_matches_committed",
+      "pass": true
+    },
+    {
+      "detail": "issues=[]",
+      "id": "fresh_verdict_clean_tree",
+      "pass": true
+    },
+    {
+      "detail": "reports\\tasks\\p85.md",
+      "id": "report_present",
+      "pass": true
+    },
+    {
+      "detail": "missing=[]",
+      "id": "report_headings",
+      "pass": true
+    },
+    {
+      "detail": "bytes=21687 min=900",
+      "id": "report_min_bytes",
+      "pass": true
+    },
+    {
+      "detail": "lines=[]",
+      "id": "report_no_unchecked_boxes",
+      "pass": true
+    }
+  ],
+  "evidence_dir": "analysis\\release_gate\\final",
+  "failed_count": 0,
+  "failures": [],
+  "fresh_verdict_path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\a27_p95_baseline_fresh_verdict.json",
+  "hashes": {
+    "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+    "fresh_verdict_sha256": "c289904ed037be07407c50b4030cdfef8ae657627e5a31cef9cd16ac2e849cc3",
+    "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+    "report_sha256": "484e5bcb5673ed982e6c11909bf7e2d84fb9c46f4c67aaae80f872902c27f261",
+    "signoff_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+    "verdict_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+  },
+  "overall_pass": true,
+  "passed_count": 60,
+  "report_path": "reports\\tasks\\p85.md",
+  "root": ".",
+  "schema": "dgps4.p95.bundle-verification.v1",
+  "signoff_path": "docs\\ps4\\release_signoff.md",
+  "summary": {
+    "blockers": 15,
+    "components": {
+      "device_evaluator_machinery": "PASS",
+      "docs_claims": "BLOCKED",
+      "host_build_tests": "PASS",
+      "no_placeholder": "FAIL",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "PASS",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "PASS",
+      "parity_original": "BLOCKED",
+      "release_artifacts": "BLOCKED",
+      "release_pipeline": "PASS",
+      "signoff_truth": "PASS"
+    },
+    "evidence_dir_file_count": 37,
+    "evidence_files_in_manifest": 36,
+    "exit_code": 2,
+    "fresh_verdict_path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\a27_p95_baseline_fresh_verdict.json",
+    "head_expected": "f32138b4f01e1ce838db38ff289ba395c95d1103",
+    "host_checks_passed": false,
+    "non_pass_components": [
+      "release_artifacts",
+      "parity_original",
+      "no_placeholder",
+      "p28_runtime",
+      "p30_release",
+      "docs_claims"
+    ],
+    "release_ready": false,
+    "run_dir": {
+      "manifest_sha256": null,
+      "path": null,
+      "verified": false
+    },
+    "verdict_status": "BLOCKED",
+    "verdict_tree_branch": "agent-2/p85",
+    "verdict_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727"
+  },
+  "tool": "verify_p95_bundle_agent27.py",
+  "verdict_generated_utc": "2026-12-30T15:41:38Z",
+  "verdict_path": "analysis\\release_gate\\final_verdict.json"
+}

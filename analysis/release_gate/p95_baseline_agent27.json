@@ -1,0 +1,2058 @@
+{
+  "schema": "dgps4.p95.verify-bundle-agent27.v1",
+  "generated_utc": "2026-12-30T16:26:19Z",
+  "repo_root": "C:\\dgps4-work\\p95-base",
+  "evidence_dir": "analysis/release_gate/final",
+  "verdict_path": "C:\\dgps4-work\\p95-base\\analysis\\release_gate\\final_verdict.json",
+  "summary": {
+    "checks": 406,
+    "passed": 406,
+    "failed": 0,
+    "verdict_status": "BLOCKED",
+    "verdict_exit_code": 2,
+    "release_ready": false,
+    "host_checks_passed": false,
+    "blockers": 15,
+    "console": {
+      "status": "PENDING",
+      "gates_pass": 0,
+      "gates_pending": 12,
+      "gates_fail": 0,
+      "record_complete": false,
+      "run_dir_verified": false
+    },
+    "fresh_equal": null
+  },
+  "checks": [
+    {
+      "id": "bundle_dir_exists",
+      "ok": true,
+      "detail": "C:\\dgps4-work\\p95-base\\analysis\\release_gate\\final"
+    },
+    {
+      "id": "bundle_manifest_exists",
+      "ok": true,
+      "detail": "C:\\dgps4-work\\p95-base\\analysis\\release_gate\\final\\evidence_manifest.json"
+    },
+    {
+      "id": "bundle_components_exists",
+      "ok": true,
+      "detail": "C:\\dgps4-work\\p95-base\\analysis\\release_gate\\final\\components.json"
+    },
+    {
+      "id": "manifest_schema",
+      "ok": true,
+      "detail": "dgps4.p85.evidence-manifest.v1"
+    },
+    {
+      "id": "manifest_files_nonempty",
+      "ok": true,
+      "detail": "36"
+    },
+    {
+      "id": "manifest_file_count",
+      "ok": true,
+      "detail": "file_count=36 len=36"
+    },
+    {
+      "id": "manifest_path_safe[branch_heads.json]",
+      "ok": true,
+      "detail": "branch_heads.json"
+    },
+    {
+      "id": "manifest_bytes[branch_heads.json]",
+      "ok": true,
+      "detail": "manifest=1030 disk=1030"
+    },
+    {
+      "id": "manifest_sha256[branch_heads.json]",
+      "ok": true,
+      "detail": "manifest=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb disk=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb"
+    },
+    {
+      "id": "manifest_path_safe[bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "bundle_release_verification_agent56.json"
+    },
+    {
+      "id": "manifest_bytes[bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "manifest=26935 disk=26935"
+    },
+    {
+      "id": "manifest_sha256[bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "manifest=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b disk=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+    },
+    {
+      "id": "manifest_path_safe[components.json]",
+      "ok": true,
+      "detail": "components.json"
+    },
+    {
+      "id": "manifest_bytes[components.json]",
+      "ok": true,
+      "detail": "manifest=26192 disk=26192"
+    },
+    {
+      "id": "manifest_sha256[components.json]",
+      "ok": true,
+      "detail": "manifest=274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937 disk=274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+    },
+    {
+      "id": "manifest_path_safe[device_evaluator_evidence.json]",
+      "ok": true,
+      "detail": "device_evaluator_evidence.json"
+    },
+    {
+      "id": "manifest_bytes[device_evaluator_evidence.json]",
+      "ok": true,
+      "detail": "manifest=47216 disk=47216"
+    },
+    {
+      "id": "manifest_sha256[device_evaluator_evidence.json]",
+      "ok": true,
+      "detail": "manifest=a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98 disk=a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98"
+    },
+    {
+      "id": "manifest_path_safe[device_evaluator_evidence_agent58.json]",
+      "ok": true,
+      "detail": "device_evaluator_evidence_agent58.json"
+    },
+    {
+      "id": "manifest_bytes[device_evaluator_evidence_agent58.json]",
+      "ok": true,
+      "detail": "manifest=37568 disk=37568"
+    },
+    {
+      "id": "manifest_sha256[device_evaluator_evidence_agent58.json]",
+      "ok": true,
+      "detail": "manifest=370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af disk=370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af"
+    },
+    {
+      "id": "manifest_path_safe[device_evaluator_gate_final.json]",
+      "ok": true,
+      "detail": "device_evaluator_gate_final.json"
+    },
+    {
+      "id": "manifest_bytes[device_evaluator_gate_final.json]",
+      "ok": true,
+      "detail": "manifest=52863 disk=52863"
+    },
+    {
+      "id": "manifest_sha256[device_evaluator_gate_final.json]",
+      "ok": true,
+      "detail": "manifest=77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446 disk=77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446"
+    },
+    {
+      "id": "manifest_path_safe[device_evaluator_negatives_agent16.json]",
+      "ok": true,
+      "detail": "device_evaluator_negatives_agent16.json"
+    },
+    {
+      "id": "manifest_bytes[device_evaluator_negatives_agent16.json]",
+      "ok": true,
+      "detail": "manifest=16549 disk=16549"
+    },
+    {
+      "id": "manifest_sha256[device_evaluator_negatives_agent16.json]",
+      "ok": true,
+      "detail": "manifest=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949 disk=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949"
+    },
+    {
+      "id": "manifest_path_safe[device_evaluator_negatives_agent16.txt]",
+      "ok": true,
+      "detail": "device_evaluator_negatives_agent16.txt"
+    },
+    {
+      "id": "manifest_bytes[device_evaluator_negatives_agent16.txt]",
+      "ok": true,
+      "detail": "manifest=16549 disk=16549"
+    },
+    {
+      "id": "manifest_sha256[device_evaluator_negatives_agent16.txt]",
+      "ok": true,
+      "detail": "manifest=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949 disk=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949"
+    },
+    {
+      "id": "manifest_path_safe[device_selftest.txt]",
+      "ok": true,
+      "detail": "device_selftest.txt"
+    },
+    {
+      "id": "manifest_bytes[device_selftest.txt]",
+      "ok": true,
+      "detail": "manifest=3910 disk=3910"
+    },
+    {
+      "id": "manifest_sha256[device_selftest.txt]",
+      "ok": true,
+      "detail": "manifest=b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571 disk=b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571"
+    },
+    {
+      "id": "manifest_path_safe[doc_audit_agent8.json]",
+      "ok": true,
+      "detail": "doc_audit_agent8.json"
+    },
+    {
+      "id": "manifest_bytes[doc_audit_agent8.json]",
+      "ok": true,
+      "detail": "manifest=40259 disk=40259"
+    },
+    {
+      "id": "manifest_sha256[doc_audit_agent8.json]",
+      "ok": true,
+      "detail": "manifest=d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786 disk=d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786"
+    },
+    {
+      "id": "manifest_path_safe[doc_audit_agent8.txt]",
+      "ok": true,
+      "detail": "doc_audit_agent8.txt"
+    },
+    {
+      "id": "manifest_bytes[doc_audit_agent8.txt]",
+      "ok": true,
+      "detail": "manifest=1803 disk=1803"
+    },
+    {
+      "id": "manifest_sha256[doc_audit_agent8.txt]",
+      "ok": true,
+      "detail": "manifest=949919a62d4ac6a1e2945317017714eaf8d5111c722a5e925abfdac4a42a7b7f disk=949919a62d4ac6a1e2945317017714eaf8d5111c722a5e925abfdac4a42a7b7f"
+    },
+    {
+      "id": "manifest_path_safe[docs_claims_agent11.json]",
+      "ok": true,
+      "detail": "docs_claims_agent11.json"
+    },
+    {
+      "id": "manifest_bytes[docs_claims_agent11.json]",
+      "ok": true,
+      "detail": "manifest=4985 disk=4985"
+    },
+    {
+      "id": "manifest_sha256[docs_claims_agent11.json]",
+      "ok": true,
+      "detail": "manifest=33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2 disk=33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2"
+    },
+    {
+      "id": "manifest_path_safe[host_build_ctest.json]",
+      "ok": true,
+      "detail": "host_build_ctest.json"
+    },
+    {
+      "id": "manifest_bytes[host_build_ctest.json]",
+      "ok": true,
+      "detail": "manifest=1869 disk=1869"
+    },
+    {
+      "id": "manifest_sha256[host_build_ctest.json]",
+      "ok": true,
+      "detail": "manifest=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44 disk=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+    },
+    {
+      "id": "manifest_path_safe[host_build_p85.txt]",
+      "ok": true,
+      "detail": "host_build_p85.txt"
+    },
+    {
+      "id": "manifest_bytes[host_build_p85.txt]",
+      "ok": true,
+      "detail": "manifest=98174 disk=98174"
+    },
+    {
+      "id": "manifest_sha256[host_build_p85.txt]",
+      "ok": true,
+      "detail": "manifest=0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6 disk=0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6"
+    },
+    {
+      "id": "manifest_path_safe[host_ctest_final.txt]",
+      "ok": true,
+      "detail": "host_ctest_final.txt"
+    },
+    {
+      "id": "manifest_bytes[host_ctest_final.txt]",
+      "ok": true,
+      "detail": "manifest=22171 disk=22171"
+    },
+    {
+      "id": "manifest_sha256[host_ctest_final.txt]",
+      "ok": true,
+      "detail": "manifest=16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391 disk=16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391"
+    },
+    {
+      "id": "manifest_path_safe[live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "live_release_verification_agent51.json"
+    },
+    {
+      "id": "manifest_bytes[live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "manifest=80110 disk=80110"
+    },
+    {
+      "id": "manifest_sha256[live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "manifest=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe disk=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe"
+    },
+    {
+      "id": "manifest_path_safe[p28_runtime_audit.json]",
+      "ok": true,
+      "detail": "p28_runtime_audit.json"
+    },
+    {
+      "id": "manifest_bytes[p28_runtime_audit.json]",
+      "ok": true,
+      "detail": "manifest=1940 disk=1940"
+    },
+    {
+      "id": "manifest_sha256[p28_runtime_audit.json]",
+      "ok": true,
+      "detail": "manifest=36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb disk=36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb"
+    },
+    {
+      "id": "manifest_path_safe[p29_verify.json]",
+      "ok": true,
+      "detail": "p29_verify.json"
+    },
+    {
+      "id": "manifest_bytes[p29_verify.json]",
+      "ok": true,
+      "detail": "manifest=27325 disk=27325"
+    },
+    {
+      "id": "manifest_sha256[p29_verify.json]",
+      "ok": true,
+      "detail": "manifest=de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450 disk=de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450"
+    },
+    {
+      "id": "manifest_path_safe[p29_verify.txt]",
+      "ok": true,
+      "detail": "p29_verify.txt"
+    },
+    {
+      "id": "manifest_bytes[p29_verify.txt]",
+      "ok": true,
+      "detail": "manifest=1147 disk=1147"
+    },
+    {
+      "id": "manifest_sha256[p29_verify.txt]",
+      "ok": true,
+      "detail": "manifest=5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039 disk=5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039"
+    },
+    {
+      "id": "manifest_path_safe[p30_reference_verify.json]",
+      "ok": true,
+      "detail": "p30_reference_verify.json"
+    },
+    {
+      "id": "manifest_bytes[p30_reference_verify.json]",
+      "ok": true,
+      "detail": "manifest=7887 disk=7887"
+    },
+    {
+      "id": "manifest_sha256[p30_reference_verify.json]",
+      "ok": true,
+      "detail": "manifest=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284 disk=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284"
+    },
+    {
+      "id": "manifest_path_safe[p31_verify.json]",
+      "ok": true,
+      "detail": "p31_verify.json"
+    },
+    {
+      "id": "manifest_bytes[p31_verify.json]",
+      "ok": true,
+      "detail": "manifest=20352 disk=20352"
+    },
+    {
+      "id": "manifest_sha256[p31_verify.json]",
+      "ok": true,
+      "detail": "manifest=c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740 disk=c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740"
+    },
+    {
+      "id": "manifest_path_safe[p31_verify.txt]",
+      "ok": true,
+      "detail": "p31_verify.txt"
+    },
+    {
+      "id": "manifest_bytes[p31_verify.txt]",
+      "ok": true,
+      "detail": "manifest=204 disk=204"
+    },
+    {
+      "id": "manifest_sha256[p31_verify.txt]",
+      "ok": true,
+      "detail": "manifest=38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a disk=38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a"
+    },
+    {
+      "id": "manifest_path_safe[p34_opt_recheck.json]",
+      "ok": true,
+      "detail": "p34_opt_recheck.json"
+    },
+    {
+      "id": "manifest_bytes[p34_opt_recheck.json]",
+      "ok": true,
+      "detail": "manifest=53635 disk=53635"
+    },
+    {
+      "id": "manifest_sha256[p34_opt_recheck.json]",
+      "ok": true,
+      "detail": "manifest=c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e disk=c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e"
+    },
+    {
+      "id": "manifest_path_safe[p36_hardening_evidence.json]",
+      "ok": true,
+      "detail": "p36_hardening_evidence.json"
+    },
+    {
+      "id": "manifest_bytes[p36_hardening_evidence.json]",
+      "ok": true,
+      "detail": "manifest=10263 disk=10263"
+    },
+    {
+      "id": "manifest_sha256[p36_hardening_evidence.json]",
+      "ok": true,
+      "detail": "manifest=4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab disk=4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab"
+    },
+    {
+      "id": "manifest_path_safe[parity_placeholder_evidence.json]",
+      "ok": true,
+      "detail": "parity_placeholder_evidence.json"
+    },
+    {
+      "id": "manifest_bytes[parity_placeholder_evidence.json]",
+      "ok": true,
+      "detail": "manifest=22733 disk=22733"
+    },
+    {
+      "id": "manifest_sha256[parity_placeholder_evidence.json]",
+      "ok": true,
+      "detail": "manifest=026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05 disk=026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05"
+    },
+    {
+      "id": "manifest_path_safe[release_gaps_wave5_agent11.json]",
+      "ok": true,
+      "detail": "release_gaps_wave5_agent11.json"
+    },
+    {
+      "id": "manifest_bytes[release_gaps_wave5_agent11.json]",
+      "ok": true,
+      "detail": "manifest=128848 disk=128848"
+    },
+    {
+      "id": "manifest_sha256[release_gaps_wave5_agent11.json]",
+      "ok": true,
+      "detail": "manifest=36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4 disk=36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4"
+    },
+    {
+      "id": "manifest_path_safe[release_gaps_wave5_evidence_agent11.json]",
+      "ok": true,
+      "detail": "release_gaps_wave5_evidence_agent11.json"
+    },
+    {
+      "id": "manifest_bytes[release_gaps_wave5_evidence_agent11.json]",
+      "ok": true,
+      "detail": "manifest=86381 disk=86381"
+    },
+    {
+      "id": "manifest_sha256[release_gaps_wave5_evidence_agent11.json]",
+      "ok": true,
+      "detail": "manifest=25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee disk=25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee"
+    },
+    {
+      "id": "manifest_path_safe[release_gate_audit_agent41.json]",
+      "ok": true,
+      "detail": "release_gate_audit_agent41.json"
+    },
+    {
+      "id": "manifest_bytes[release_gate_audit_agent41.json]",
+      "ok": true,
+      "detail": "manifest=18382 disk=18382"
+    },
+    {
+      "id": "manifest_sha256[release_gate_audit_agent41.json]",
+      "ok": true,
+      "detail": "manifest=65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504 disk=65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504"
+    },
+    {
+      "id": "manifest_path_safe[release_gate_selftest_agent35.json]",
+      "ok": true,
+      "detail": "release_gate_selftest_agent35.json"
+    },
+    {
+      "id": "manifest_bytes[release_gate_selftest_agent35.json]",
+      "ok": true,
+      "detail": "manifest=116051 disk=116051"
+    },
+    {
+      "id": "manifest_sha256[release_gate_selftest_agent35.json]",
+      "ok": true,
+      "detail": "manifest=0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2 disk=0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2"
+    },
+    {
+      "id": "manifest_path_safe[release_pipeline_preflight.json]",
+      "ok": true,
+      "detail": "release_pipeline_preflight.json"
+    },
+    {
+      "id": "manifest_bytes[release_pipeline_preflight.json]",
+      "ok": true,
+      "detail": "manifest=26406 disk=26406"
+    },
+    {
+      "id": "manifest_sha256[release_pipeline_preflight.json]",
+      "ok": true,
+      "detail": "manifest=19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0 disk=19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0"
+    },
+    {
+      "id": "manifest_path_safe[signoff_12gate_truth_agent58.json]",
+      "ok": true,
+      "detail": "signoff_12gate_truth_agent58.json"
+    },
+    {
+      "id": "manifest_bytes[signoff_12gate_truth_agent58.json]",
+      "ok": true,
+      "detail": "manifest=22525 disk=22525"
+    },
+    {
+      "id": "manifest_sha256[signoff_12gate_truth_agent58.json]",
+      "ok": true,
+      "detail": "manifest=00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2 disk=00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2"
+    },
+    {
+      "id": "manifest_path_safe[truth_gate.json]",
+      "ok": true,
+      "detail": "truth_gate.json"
+    },
+    {
+      "id": "manifest_bytes[truth_gate.json]",
+      "ok": true,
+      "detail": "manifest=12111 disk=12111"
+    },
+    {
+      "id": "manifest_sha256[truth_gate.json]",
+      "ok": true,
+      "detail": "manifest=ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e disk=ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e"
+    },
+    {
+      "id": "manifest_path_safe[truth_gate.txt]",
+      "ok": true,
+      "detail": "truth_gate.txt"
+    },
+    {
+      "id": "manifest_bytes[truth_gate.txt]",
+      "ok": true,
+      "detail": "manifest=1060 disk=1060"
+    },
+    {
+      "id": "manifest_sha256[truth_gate.txt]",
+      "ok": true,
+      "detail": "manifest=ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0 disk=ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0"
+    },
+    {
+      "id": "manifest_path_safe[validate_repo_quick.json]",
+      "ok": true,
+      "detail": "validate_repo_quick.json"
+    },
+    {
+      "id": "manifest_bytes[validate_repo_quick.json]",
+      "ok": true,
+      "detail": "manifest=10510 disk=10510"
+    },
+    {
+      "id": "manifest_sha256[validate_repo_quick.json]",
+      "ok": true,
+      "detail": "manifest=cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84 disk=cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84"
+    },
+    {
+      "id": "manifest_path_safe[wave5_no_placeholders.json]",
+      "ok": true,
+      "detail": "wave5_no_placeholders.json"
+    },
+    {
+      "id": "manifest_bytes[wave5_no_placeholders.json]",
+      "ok": true,
+      "detail": "manifest=25627 disk=25627"
+    },
+    {
+      "id": "manifest_sha256[wave5_no_placeholders.json]",
+      "ok": true,
+      "detail": "manifest=0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a disk=0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a"
+    },
+    {
+      "id": "manifest_path_safe[wave5_no_placeholders.txt]",
+      "ok": true,
+      "detail": "wave5_no_placeholders.txt"
+    },
+    {
+      "id": "manifest_bytes[wave5_no_placeholders.txt]",
+      "ok": true,
+      "detail": "manifest=8441 disk=8441"
+    },
+    {
+      "id": "manifest_sha256[wave5_no_placeholders.txt]",
+      "ok": true,
+      "detail": "manifest=2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39 disk=2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39"
+    },
+    {
+      "id": "manifest_no_unlisted_files",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "manifest_lists_components_json",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "id": "components_schema",
+      "ok": true,
+      "detail": "dgps4.p85.release-gate-components.v1"
+    },
+    {
+      "id": "components_list",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "id": "components_no_duplicates",
+      "ok": true,
+      "detail": "['host_build_tests', 'release_artifacts', 'parity_original', 'no_placeholder', 'device_evaluator_machinery', 'signoff_truth', 'release_pipeline', 'p28_runtime', 'p29_device_markers', 'p30_release', 'p31_hardware_attempt', 'p34_performance', 'docs_claims']"
+    },
+    {
+      "id": "components_required_ids",
+      "ok": true,
+      "detail": "missing=[] extra=[]"
+    },
+    {
+      "id": "component_status_valid[host_build_tests]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "component_evidence_list[host_build_tests]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[host_build_tests:host_build_ctest.json]",
+      "ok": true,
+      "detail": "host_build_ctest.json"
+    },
+    {
+      "id": "component_evidence_anchored[host_build_tests:host_build_ctest.json]",
+      "ok": true,
+      "detail": "host_build_ctest.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[host_build_tests:host_build_ctest.json]",
+      "ok": true,
+      "detail": "manifest=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44 disk=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+    },
+    {
+      "id": "component_evidence_pinned_sha[host_build_tests:host_build_ctest.json]",
+      "ok": true,
+      "detail": "pinned=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44 disk=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+    },
+    {
+      "id": "component_evidence_exists[host_build_tests:host_build_p85.txt]",
+      "ok": true,
+      "detail": "host_build_p85.txt"
+    },
+    {
+      "id": "component_evidence_anchored[host_build_tests:host_build_p85.txt]",
+      "ok": true,
+      "detail": "host_build_p85.txt"
+    },
+    {
+      "id": "component_evidence_manifest_sha[host_build_tests:host_build_p85.txt]",
+      "ok": true,
+      "detail": "manifest=0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6 disk=0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6"
+    },
+    {
+      "id": "component_evidence_pinned_sha[host_build_tests:host_build_p85.txt]",
+      "ok": true,
+      "detail": "pinned=0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6 disk=0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6"
+    },
+    {
+      "id": "component_evidence_exists[host_build_tests:host_ctest_final.txt]",
+      "ok": true,
+      "detail": "host_ctest_final.txt"
+    },
+    {
+      "id": "component_evidence_anchored[host_build_tests:host_ctest_final.txt]",
+      "ok": true,
+      "detail": "host_ctest_final.txt"
+    },
+    {
+      "id": "component_evidence_manifest_sha[host_build_tests:host_ctest_final.txt]",
+      "ok": true,
+      "detail": "manifest=16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391 disk=16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391"
+    },
+    {
+      "id": "component_evidence_pinned_sha[host_build_tests:host_ctest_final.txt]",
+      "ok": true,
+      "detail": "pinned=16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391 disk=16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391"
+    },
+    {
+      "id": "component_evidence_exists[host_build_tests:validate_repo_quick.json]",
+      "ok": true,
+      "detail": "validate_repo_quick.json"
+    },
+    {
+      "id": "component_evidence_anchored[host_build_tests:validate_repo_quick.json]",
+      "ok": true,
+      "detail": "validate_repo_quick.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[host_build_tests:validate_repo_quick.json]",
+      "ok": true,
+      "detail": "manifest=cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84 disk=cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84"
+    },
+    {
+      "id": "component_evidence_pinned_sha[host_build_tests:validate_repo_quick.json]",
+      "ok": true,
+      "detail": "pinned=cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84 disk=cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84"
+    },
+    {
+      "id": "component_status_valid[release_artifacts]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "component_evidence_list[release_artifacts]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[release_artifacts:live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "live_release_verification_agent51.json"
+    },
+    {
+      "id": "component_evidence_anchored[release_artifacts:live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "live_release_verification_agent51.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[release_artifacts:live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "manifest=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe disk=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe"
+    },
+    {
+      "id": "component_evidence_pinned_sha[release_artifacts:live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "pinned=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe disk=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe"
+    },
+    {
+      "id": "component_evidence_exists[release_artifacts:p30_reference_verify.json]",
+      "ok": true,
+      "detail": "p30_reference_verify.json"
+    },
+    {
+      "id": "component_evidence_anchored[release_artifacts:p30_reference_verify.json]",
+      "ok": true,
+      "detail": "p30_reference_verify.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[release_artifacts:p30_reference_verify.json]",
+      "ok": true,
+      "detail": "manifest=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284 disk=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284"
+    },
+    {
+      "id": "component_evidence_pinned_sha[release_artifacts:p30_reference_verify.json]",
+      "ok": true,
+      "detail": "pinned=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284 disk=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284"
+    },
+    {
+      "id": "component_evidence_exists[release_artifacts:branch_heads.json]",
+      "ok": true,
+      "detail": "branch_heads.json"
+    },
+    {
+      "id": "component_evidence_anchored[release_artifacts:branch_heads.json]",
+      "ok": true,
+      "detail": "branch_heads.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[release_artifacts:branch_heads.json]",
+      "ok": true,
+      "detail": "manifest=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb disk=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb"
+    },
+    {
+      "id": "component_evidence_pinned_sha[release_artifacts:branch_heads.json]",
+      "ok": true,
+      "detail": "pinned=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb disk=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb"
+    },
+    {
+      "id": "component_evidence_exists[release_artifacts:bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "bundle_release_verification_agent56.json"
+    },
+    {
+      "id": "component_evidence_anchored[release_artifacts:bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "bundle_release_verification_agent56.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[release_artifacts:bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "manifest=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b disk=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+    },
+    {
+      "id": "component_evidence_pinned_sha[release_artifacts:bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "pinned=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b disk=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+    },
+    {
+      "id": "component_status_valid[parity_original]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "component_evidence_list[parity_original]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[parity_original:parity_placeholder_evidence.json]",
+      "ok": true,
+      "detail": "parity_placeholder_evidence.json"
+    },
+    {
+      "id": "component_evidence_anchored[parity_original:parity_placeholder_evidence.json]",
+      "ok": true,
+      "detail": "parity_placeholder_evidence.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[parity_original:parity_placeholder_evidence.json]",
+      "ok": true,
+      "detail": "manifest=026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05 disk=026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05"
+    },
+    {
+      "id": "component_evidence_pinned_sha[parity_original:parity_placeholder_evidence.json]",
+      "ok": true,
+      "detail": "pinned=026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05 disk=026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05"
+    },
+    {
+      "id": "component_status_valid[no_placeholder]",
+      "ok": true,
+      "detail": "FAIL"
+    },
+    {
+      "id": "component_evidence_list[no_placeholder]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[no_placeholder:wave5_no_placeholders.json]",
+      "ok": true,
+      "detail": "wave5_no_placeholders.json"
+    },
+    {
+      "id": "component_evidence_anchored[no_placeholder:wave5_no_placeholders.json]",
+      "ok": true,
+      "detail": "wave5_no_placeholders.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[no_placeholder:wave5_no_placeholders.json]",
+      "ok": true,
+      "detail": "manifest=0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a disk=0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a"
+    },
+    {
+      "id": "component_evidence_pinned_sha[no_placeholder:wave5_no_placeholders.json]",
+      "ok": true,
+      "detail": "pinned=0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a disk=0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a"
+    },
+    {
+      "id": "component_evidence_exists[no_placeholder:wave5_no_placeholders.txt]",
+      "ok": true,
+      "detail": "wave5_no_placeholders.txt"
+    },
+    {
+      "id": "component_evidence_anchored[no_placeholder:wave5_no_placeholders.txt]",
+      "ok": true,
+      "detail": "wave5_no_placeholders.txt"
+    },
+    {
+      "id": "component_evidence_manifest_sha[no_placeholder:wave5_no_placeholders.txt]",
+      "ok": true,
+      "detail": "manifest=2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39 disk=2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39"
+    },
+    {
+      "id": "component_evidence_pinned_sha[no_placeholder:wave5_no_placeholders.txt]",
+      "ok": true,
+      "detail": "pinned=2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39 disk=2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39"
+    },
+    {
+      "id": "component_status_valid[device_evaluator_machinery]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "component_evidence_list[device_evaluator_machinery]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:device_selftest.txt]",
+      "ok": true,
+      "detail": "device_selftest.txt"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:device_selftest.txt]",
+      "ok": true,
+      "detail": "device_selftest.txt"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:device_selftest.txt]",
+      "ok": true,
+      "detail": "manifest=b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571 disk=b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:device_selftest.txt]",
+      "ok": true,
+      "detail": "pinned=b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571 disk=b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:device_evaluator_gate_final.json]",
+      "ok": true,
+      "detail": "device_evaluator_gate_final.json"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:device_evaluator_gate_final.json]",
+      "ok": true,
+      "detail": "device_evaluator_gate_final.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:device_evaluator_gate_final.json]",
+      "ok": true,
+      "detail": "manifest=77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446 disk=77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:device_evaluator_gate_final.json]",
+      "ok": true,
+      "detail": "pinned=77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446 disk=77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:device_evaluator_evidence.json]",
+      "ok": true,
+      "detail": "device_evaluator_evidence.json"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:device_evaluator_evidence.json]",
+      "ok": true,
+      "detail": "device_evaluator_evidence.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:device_evaluator_evidence.json]",
+      "ok": true,
+      "detail": "manifest=a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98 disk=a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:device_evaluator_evidence.json]",
+      "ok": true,
+      "detail": "pinned=a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98 disk=a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:device_evaluator_evidence_agent58.json]",
+      "ok": true,
+      "detail": "device_evaluator_evidence_agent58.json"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:device_evaluator_evidence_agent58.json]",
+      "ok": true,
+      "detail": "device_evaluator_evidence_agent58.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:device_evaluator_evidence_agent58.json]",
+      "ok": true,
+      "detail": "manifest=370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af disk=370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:device_evaluator_evidence_agent58.json]",
+      "ok": true,
+      "detail": "pinned=370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af disk=370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:device_evaluator_negatives_agent16.json]",
+      "ok": true,
+      "detail": "device_evaluator_negatives_agent16.json"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:device_evaluator_negatives_agent16.json]",
+      "ok": true,
+      "detail": "device_evaluator_negatives_agent16.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:device_evaluator_negatives_agent16.json]",
+      "ok": true,
+      "detail": "manifest=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949 disk=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:device_evaluator_negatives_agent16.json]",
+      "ok": true,
+      "detail": "pinned=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949 disk=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:device_evaluator_negatives_agent16.txt]",
+      "ok": true,
+      "detail": "device_evaluator_negatives_agent16.txt"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:device_evaluator_negatives_agent16.txt]",
+      "ok": true,
+      "detail": "device_evaluator_negatives_agent16.txt"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:device_evaluator_negatives_agent16.txt]",
+      "ok": true,
+      "detail": "manifest=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949 disk=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:device_evaluator_negatives_agent16.txt]",
+      "ok": true,
+      "detail": "pinned=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949 disk=d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:p36_hardening_evidence.json]",
+      "ok": true,
+      "detail": "p36_hardening_evidence.json"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:p36_hardening_evidence.json]",
+      "ok": true,
+      "detail": "p36_hardening_evidence.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:p36_hardening_evidence.json]",
+      "ok": true,
+      "detail": "manifest=4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab disk=4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:p36_hardening_evidence.json]",
+      "ok": true,
+      "detail": "pinned=4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab disk=4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:release_gate_audit_agent41.json]",
+      "ok": true,
+      "detail": "release_gate_audit_agent41.json"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:release_gate_audit_agent41.json]",
+      "ok": true,
+      "detail": "release_gate_audit_agent41.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:release_gate_audit_agent41.json]",
+      "ok": true,
+      "detail": "manifest=65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504 disk=65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:release_gate_audit_agent41.json]",
+      "ok": true,
+      "detail": "pinned=65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504 disk=65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504"
+    },
+    {
+      "id": "component_evidence_exists[device_evaluator_machinery:release_gate_selftest_agent35.json]",
+      "ok": true,
+      "detail": "release_gate_selftest_agent35.json"
+    },
+    {
+      "id": "component_evidence_anchored[device_evaluator_machinery:release_gate_selftest_agent35.json]",
+      "ok": true,
+      "detail": "release_gate_selftest_agent35.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[device_evaluator_machinery:release_gate_selftest_agent35.json]",
+      "ok": true,
+      "detail": "manifest=0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2 disk=0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2"
+    },
+    {
+      "id": "component_evidence_pinned_sha[device_evaluator_machinery:release_gate_selftest_agent35.json]",
+      "ok": true,
+      "detail": "pinned=0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2 disk=0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2"
+    },
+    {
+      "id": "component_status_valid[signoff_truth]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "component_evidence_list[signoff_truth]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[signoff_truth:truth_gate.json]",
+      "ok": true,
+      "detail": "truth_gate.json"
+    },
+    {
+      "id": "component_evidence_anchored[signoff_truth:truth_gate.json]",
+      "ok": true,
+      "detail": "truth_gate.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[signoff_truth:truth_gate.json]",
+      "ok": true,
+      "detail": "manifest=ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e disk=ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e"
+    },
+    {
+      "id": "component_evidence_pinned_sha[signoff_truth:truth_gate.json]",
+      "ok": true,
+      "detail": "pinned=ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e disk=ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e"
+    },
+    {
+      "id": "component_evidence_exists[signoff_truth:truth_gate.txt]",
+      "ok": true,
+      "detail": "truth_gate.txt"
+    },
+    {
+      "id": "component_evidence_anchored[signoff_truth:truth_gate.txt]",
+      "ok": true,
+      "detail": "truth_gate.txt"
+    },
+    {
+      "id": "component_evidence_manifest_sha[signoff_truth:truth_gate.txt]",
+      "ok": true,
+      "detail": "manifest=ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0 disk=ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0"
+    },
+    {
+      "id": "component_evidence_pinned_sha[signoff_truth:truth_gate.txt]",
+      "ok": true,
+      "detail": "pinned=ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0 disk=ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0"
+    },
+    {
+      "id": "component_evidence_exists[signoff_truth:signoff_12gate_truth_agent58.json]",
+      "ok": true,
+      "detail": "signoff_12gate_truth_agent58.json"
+    },
+    {
+      "id": "component_evidence_anchored[signoff_truth:signoff_12gate_truth_agent58.json]",
+      "ok": true,
+      "detail": "signoff_12gate_truth_agent58.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[signoff_truth:signoff_12gate_truth_agent58.json]",
+      "ok": true,
+      "detail": "manifest=00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2 disk=00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2"
+    },
+    {
+      "id": "component_evidence_pinned_sha[signoff_truth:signoff_12gate_truth_agent58.json]",
+      "ok": true,
+      "detail": "pinned=00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2 disk=00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2"
+    },
+    {
+      "id": "component_status_valid[release_pipeline]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "component_evidence_list[release_pipeline]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[release_pipeline:release_pipeline_preflight.json]",
+      "ok": true,
+      "detail": "release_pipeline_preflight.json"
+    },
+    {
+      "id": "component_evidence_anchored[release_pipeline:release_pipeline_preflight.json]",
+      "ok": true,
+      "detail": "release_pipeline_preflight.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[release_pipeline:release_pipeline_preflight.json]",
+      "ok": true,
+      "detail": "manifest=19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0 disk=19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0"
+    },
+    {
+      "id": "component_evidence_pinned_sha[release_pipeline:release_pipeline_preflight.json]",
+      "ok": true,
+      "detail": "pinned=19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0 disk=19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0"
+    },
+    {
+      "id": "component_status_valid[p28_runtime]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "component_evidence_list[p28_runtime]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[p28_runtime:p28_runtime_audit.json]",
+      "ok": true,
+      "detail": "p28_runtime_audit.json"
+    },
+    {
+      "id": "component_evidence_anchored[p28_runtime:p28_runtime_audit.json]",
+      "ok": true,
+      "detail": "p28_runtime_audit.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p28_runtime:p28_runtime_audit.json]",
+      "ok": true,
+      "detail": "manifest=36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb disk=36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p28_runtime:p28_runtime_audit.json]",
+      "ok": true,
+      "detail": "pinned=36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb disk=36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb"
+    },
+    {
+      "id": "component_status_valid[p29_device_markers]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "component_evidence_list[p29_device_markers]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[p29_device_markers:p29_verify.json]",
+      "ok": true,
+      "detail": "p29_verify.json"
+    },
+    {
+      "id": "component_evidence_anchored[p29_device_markers:p29_verify.json]",
+      "ok": true,
+      "detail": "p29_verify.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p29_device_markers:p29_verify.json]",
+      "ok": true,
+      "detail": "manifest=de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450 disk=de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p29_device_markers:p29_verify.json]",
+      "ok": true,
+      "detail": "pinned=de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450 disk=de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450"
+    },
+    {
+      "id": "component_evidence_exists[p29_device_markers:p29_verify.txt]",
+      "ok": true,
+      "detail": "p29_verify.txt"
+    },
+    {
+      "id": "component_evidence_anchored[p29_device_markers:p29_verify.txt]",
+      "ok": true,
+      "detail": "p29_verify.txt"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p29_device_markers:p29_verify.txt]",
+      "ok": true,
+      "detail": "manifest=5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039 disk=5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p29_device_markers:p29_verify.txt]",
+      "ok": true,
+      "detail": "pinned=5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039 disk=5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039"
+    },
+    {
+      "id": "component_status_valid[p30_release]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "component_evidence_list[p30_release]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[p30_release:live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "live_release_verification_agent51.json"
+    },
+    {
+      "id": "component_evidence_anchored[p30_release:live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "live_release_verification_agent51.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p30_release:live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "manifest=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe disk=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p30_release:live_release_verification_agent51.json]",
+      "ok": true,
+      "detail": "pinned=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe disk=46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe"
+    },
+    {
+      "id": "component_evidence_exists[p30_release:p30_reference_verify.json]",
+      "ok": true,
+      "detail": "p30_reference_verify.json"
+    },
+    {
+      "id": "component_evidence_anchored[p30_release:p30_reference_verify.json]",
+      "ok": true,
+      "detail": "p30_reference_verify.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p30_release:p30_reference_verify.json]",
+      "ok": true,
+      "detail": "manifest=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284 disk=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p30_release:p30_reference_verify.json]",
+      "ok": true,
+      "detail": "pinned=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284 disk=92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284"
+    },
+    {
+      "id": "component_evidence_exists[p30_release:branch_heads.json]",
+      "ok": true,
+      "detail": "branch_heads.json"
+    },
+    {
+      "id": "component_evidence_anchored[p30_release:branch_heads.json]",
+      "ok": true,
+      "detail": "branch_heads.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p30_release:branch_heads.json]",
+      "ok": true,
+      "detail": "manifest=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb disk=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p30_release:branch_heads.json]",
+      "ok": true,
+      "detail": "pinned=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb disk=5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb"
+    },
+    {
+      "id": "component_evidence_exists[p30_release:bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "bundle_release_verification_agent56.json"
+    },
+    {
+      "id": "component_evidence_anchored[p30_release:bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "bundle_release_verification_agent56.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p30_release:bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "manifest=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b disk=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p30_release:bundle_release_verification_agent56.json]",
+      "ok": true,
+      "detail": "pinned=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b disk=362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+    },
+    {
+      "id": "component_status_valid[p31_hardware_attempt]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "component_evidence_list[p31_hardware_attempt]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[p31_hardware_attempt:p31_verify.json]",
+      "ok": true,
+      "detail": "p31_verify.json"
+    },
+    {
+      "id": "component_evidence_anchored[p31_hardware_attempt:p31_verify.json]",
+      "ok": true,
+      "detail": "p31_verify.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p31_hardware_attempt:p31_verify.json]",
+      "ok": true,
+      "detail": "manifest=c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740 disk=c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p31_hardware_attempt:p31_verify.json]",
+      "ok": true,
+      "detail": "pinned=c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740 disk=c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740"
+    },
+    {
+      "id": "component_evidence_exists[p31_hardware_attempt:p31_verify.txt]",
+      "ok": true,
+      "detail": "p31_verify.txt"
+    },
+    {
+      "id": "component_evidence_anchored[p31_hardware_attempt:p31_verify.txt]",
+      "ok": true,
+      "detail": "p31_verify.txt"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p31_hardware_attempt:p31_verify.txt]",
+      "ok": true,
+      "detail": "manifest=38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a disk=38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p31_hardware_attempt:p31_verify.txt]",
+      "ok": true,
+      "detail": "pinned=38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a disk=38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a"
+    },
+    {
+      "id": "component_status_valid[p34_performance]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "component_evidence_list[p34_performance]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[p34_performance:p34_opt_recheck.json]",
+      "ok": true,
+      "detail": "p34_opt_recheck.json"
+    },
+    {
+      "id": "component_evidence_anchored[p34_performance:p34_opt_recheck.json]",
+      "ok": true,
+      "detail": "p34_opt_recheck.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p34_performance:p34_opt_recheck.json]",
+      "ok": true,
+      "detail": "manifest=c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e disk=c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p34_performance:p34_opt_recheck.json]",
+      "ok": true,
+      "detail": "pinned=c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e disk=c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e"
+    },
+    {
+      "id": "component_evidence_exists[p34_performance:host_build_ctest.json]",
+      "ok": true,
+      "detail": "host_build_ctest.json"
+    },
+    {
+      "id": "component_evidence_anchored[p34_performance:host_build_ctest.json]",
+      "ok": true,
+      "detail": "host_build_ctest.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[p34_performance:host_build_ctest.json]",
+      "ok": true,
+      "detail": "manifest=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44 disk=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+    },
+    {
+      "id": "component_evidence_pinned_sha[p34_performance:host_build_ctest.json]",
+      "ok": true,
+      "detail": "pinned=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44 disk=ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+    },
+    {
+      "id": "component_status_valid[docs_claims]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "component_evidence_list[docs_claims]",
+      "ok": true,
+      "detail": "list"
+    },
+    {
+      "id": "component_evidence_exists[docs_claims:docs_claims_agent11.json]",
+      "ok": true,
+      "detail": "docs_claims_agent11.json"
+    },
+    {
+      "id": "component_evidence_anchored[docs_claims:docs_claims_agent11.json]",
+      "ok": true,
+      "detail": "docs_claims_agent11.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[docs_claims:docs_claims_agent11.json]",
+      "ok": true,
+      "detail": "manifest=33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2 disk=33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2"
+    },
+    {
+      "id": "component_evidence_pinned_sha[docs_claims:docs_claims_agent11.json]",
+      "ok": true,
+      "detail": "pinned=33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2 disk=33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2"
+    },
+    {
+      "id": "component_evidence_exists[docs_claims:release_gaps_wave5_agent11.json]",
+      "ok": true,
+      "detail": "release_gaps_wave5_agent11.json"
+    },
+    {
+      "id": "component_evidence_anchored[docs_claims:release_gaps_wave5_agent11.json]",
+      "ok": true,
+      "detail": "release_gaps_wave5_agent11.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[docs_claims:release_gaps_wave5_agent11.json]",
+      "ok": true,
+      "detail": "manifest=36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4 disk=36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4"
+    },
+    {
+      "id": "component_evidence_pinned_sha[docs_claims:release_gaps_wave5_agent11.json]",
+      "ok": true,
+      "detail": "pinned=36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4 disk=36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4"
+    },
+    {
+      "id": "component_evidence_exists[docs_claims:release_gaps_wave5_evidence_agent11.json]",
+      "ok": true,
+      "detail": "release_gaps_wave5_evidence_agent11.json"
+    },
+    {
+      "id": "component_evidence_anchored[docs_claims:release_gaps_wave5_evidence_agent11.json]",
+      "ok": true,
+      "detail": "release_gaps_wave5_evidence_agent11.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[docs_claims:release_gaps_wave5_evidence_agent11.json]",
+      "ok": true,
+      "detail": "manifest=25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee disk=25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee"
+    },
+    {
+      "id": "component_evidence_pinned_sha[docs_claims:release_gaps_wave5_evidence_agent11.json]",
+      "ok": true,
+      "detail": "pinned=25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee disk=25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee"
+    },
+    {
+      "id": "component_evidence_exists[docs_claims:doc_audit_agent8.json]",
+      "ok": true,
+      "detail": "doc_audit_agent8.json"
+    },
+    {
+      "id": "component_evidence_anchored[docs_claims:doc_audit_agent8.json]",
+      "ok": true,
+      "detail": "doc_audit_agent8.json"
+    },
+    {
+      "id": "component_evidence_manifest_sha[docs_claims:doc_audit_agent8.json]",
+      "ok": true,
+      "detail": "manifest=d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786 disk=d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786"
+    },
+    {
+      "id": "component_evidence_pinned_sha[docs_claims:doc_audit_agent8.json]",
+      "ok": true,
+      "detail": "pinned=d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786 disk=d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786"
+    },
+    {
+      "id": "components_evidence_files_nonempty",
+      "ok": true,
+      "detail": "35"
+    },
+    {
+      "id": "verdict_exists",
+      "ok": true,
+      "detail": "C:\\dgps4-work\\p95-base\\analysis\\release_gate\\final_verdict.json"
+    },
+    {
+      "id": "verdict_schema",
+      "ok": true,
+      "detail": "dgps4.p85.release-gate-verdict.v1"
+    },
+    {
+      "id": "signoff_doc_exists",
+      "ok": true,
+      "detail": "C:\\dgps4-work\\p95-base\\docs\\ps4\\release_signoff.md"
+    },
+    {
+      "id": "signoff_doc_parses",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "inputs_signoff_sha256",
+      "ok": true,
+      "detail": "verdict=636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b disk=636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b"
+    },
+    {
+      "id": "verdict_evidence_dir",
+      "ok": true,
+      "detail": "verdict=analysis\\release_gate\\final expected=analysis/release_gate/final"
+    },
+    {
+      "id": "tree_head_hex",
+      "ok": true,
+      "detail": "df88f5dd0d5d06f03e421d0278679261cf76d727"
+    },
+    {
+      "id": "tree_clean",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "id": "tree_head_is_repo_head_or_ancestor",
+      "ok": true,
+      "detail": "verdict=df88f5dd0d5d06f03e421d0278679261cf76d727 repo=f32138b4f01e1ce838db38ff289ba395c95d1103"
+    },
+    {
+      "id": "verdict_components_list",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "id": "verdict_component_ids",
+      "ok": true,
+      "detail": "missing=[] extra=[]"
+    },
+    {
+      "id": "verdict_no_duplicate_components",
+      "ok": true,
+      "detail": "['evidence_integrity', 'host_build_tests', 'release_artifacts', 'parity_original', 'no_placeholder', 'device_evaluator_machinery', 'signoff_truth', 'release_pipeline', 'p28_runtime', 'p29_device_markers', 'p30_release', 'p31_hardware_attempt', 'p34_performance', 'docs_claims']"
+    },
+    {
+      "id": "verdict_component_status_valid[evidence_integrity]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "verdict_component_status_valid[host_build_tests]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "verdict_component_status_match[host_build_tests]",
+      "ok": true,
+      "detail": "verdict=PASS components=PASS"
+    },
+    {
+      "id": "verdict_component_summary_match[host_build_tests]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[host_build_tests]",
+      "ok": true,
+      "detail": "verdict=[] components=[]"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[host_build_tests]",
+      "ok": true,
+      "detail": "verdict=['host_build_ctest.json', 'host_build_p85.txt', 'host_ctest_final.txt', 'validate_repo_quick.json'] components=['host_build_ctest.json', 'host_build_p85.txt', 'host_ctest_final.txt', 'validate_repo_quick.json']"
+    },
+    {
+      "id": "verdict_component_details_match[host_build_tests]",
+      "ok": true,
+      "detail": "details differ"
+    },
+    {
+      "id": "verdict_component_status_valid[release_artifacts]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "verdict_component_status_match[release_artifacts]",
+      "ok": true,
+      "detail": "verdict=BLOCKED components=BLOCKED"
+    },
+    {
+      "id": "verdict_component_summary_match[release_artifacts]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[release_artifacts]",
+      "ok": true,
+      "detail": "verdict=['published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required', '0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)'] components=['published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required', '0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)']"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[release_artifacts]",
+      "ok": true,
+      "detail": "verdict=['live_release_verification_agent51.json', 'p30_reference_verify.json', 'branch_heads.json', 'bundle_release_verification_agent56.json'] components=['live_release_verification_agent51.json', 'p30_reference_verify.json', 'branch_heads.json', 'bundle_release_verification_agent56.json']"
+    },
+    {
+      "id": "verdict_component_details_match[release_artifacts]",
+      "ok": true,
+      "detail": "details differ"
+    },
+    {
+      "id": "verdict_component_status_valid[parity_original]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "verdict_component_status_match[parity_original]",
+      "ok": true,
+      "detail": "verdict=BLOCKED components=BLOCKED"
+    },
+    {
+      "id": "verdict_component_summary_match[parity_original]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[parity_original]",
+      "ok": true,
+      "detail": "verdict=['0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass', 'p14 parity tool not merged into candidate tree; original game cache not present on this host'] components=['0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass', 'p14 parity tool not merged into candidate tree; original game cache not present on this host']"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[parity_original]",
+      "ok": true,
+      "detail": "verdict=['parity_placeholder_evidence.json'] components=['parity_placeholder_evidence.json']"
+    },
+    {
+      "id": "verdict_component_status_valid[no_placeholder]",
+      "ok": true,
+      "detail": "FAIL"
+    },
+    {
+      "id": "verdict_component_status_match[no_placeholder]",
+      "ok": true,
+      "detail": "verdict=FAIL components=FAIL"
+    },
+    {
+      "id": "verdict_component_summary_match[no_placeholder]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[no_placeholder]",
+      "ok": true,
+      "detail": "verdict=['44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)'] components=['44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)']"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[no_placeholder]",
+      "ok": true,
+      "detail": "verdict=['wave5_no_placeholders.json', 'wave5_no_placeholders.txt'] components=['wave5_no_placeholders.json', 'wave5_no_placeholders.txt']"
+    },
+    {
+      "id": "verdict_component_status_valid[device_evaluator_machinery]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "verdict_component_status_match[device_evaluator_machinery]",
+      "ok": true,
+      "detail": "verdict=PASS components=PASS"
+    },
+    {
+      "id": "verdict_component_summary_match[device_evaluator_machinery]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[device_evaluator_machinery]",
+      "ok": true,
+      "detail": "verdict=[] components=[]"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[device_evaluator_machinery]",
+      "ok": true,
+      "detail": "verdict=['device_selftest.txt', 'device_evaluator_gate_final.json', 'device_evaluator_evidence.json', 'device_evaluator_evidence_agent58.json', 'device_evaluator_negatives_agent16.json', 'device_evaluator_negatives_agent16.txt', 'p36_hardening_evidence.json', 'release_gate_audit_agent41.json', 'release_gate_selftest_agent35.json'] components=['device_selftest.txt', 'device_evaluator_gate_final.json', 'device_evaluator_evidence.json', 'device_evaluator_evidence_agent58.json', 'device_evaluator_negatives_agent16.json', 'device_evaluator_negatives_agent16.txt', 'p36_hardening_evidence.json', 'release_gate_audit_agent41.json', 'release_gate_selftest_agent35.json']"
+    },
+    {
+      "id": "verdict_component_details_match[device_evaluator_machinery]",
+      "ok": true,
+      "detail": "details differ"
+    },
+    {
+      "id": "verdict_component_status_valid[signoff_truth]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "verdict_component_status_match[signoff_truth]",
+      "ok": true,
+      "detail": "verdict=PASS components=PASS"
+    },
+    {
+      "id": "verdict_component_summary_match[signoff_truth]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[signoff_truth]",
+      "ok": true,
+      "detail": "verdict=[] components=[]"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[signoff_truth]",
+      "ok": true,
+      "detail": "verdict=['truth_gate.json', 'truth_gate.txt', 'signoff_12gate_truth_agent58.json'] components=['truth_gate.json', 'truth_gate.txt', 'signoff_12gate_truth_agent58.json']"
+    },
+    {
+      "id": "verdict_component_details_match[signoff_truth]",
+      "ok": true,
+      "detail": "details differ"
+    },
+    {
+      "id": "verdict_component_status_valid[release_pipeline]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "verdict_component_status_match[release_pipeline]",
+      "ok": true,
+      "detail": "verdict=PASS components=PASS"
+    },
+    {
+      "id": "verdict_component_summary_match[release_pipeline]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[release_pipeline]",
+      "ok": true,
+      "detail": "verdict=[] components=[]"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[release_pipeline]",
+      "ok": true,
+      "detail": "verdict=['release_pipeline_preflight.json'] components=['release_pipeline_preflight.json']"
+    },
+    {
+      "id": "verdict_component_status_valid[p28_runtime]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "verdict_component_status_match[p28_runtime]",
+      "ok": true,
+      "detail": "verdict=BLOCKED components=BLOCKED"
+    },
+    {
+      "id": "verdict_component_summary_match[p28_runtime]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[p28_runtime]",
+      "ok": true,
+      "detail": "verdict=['origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md', 'ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)', 'p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree', 'no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated'] components=['origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md', 'ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)', 'p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree', 'no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated']"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[p28_runtime]",
+      "ok": true,
+      "detail": "verdict=['p28_runtime_audit.json'] components=['p28_runtime_audit.json']"
+    },
+    {
+      "id": "verdict_component_status_valid[p29_device_markers]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "verdict_component_status_match[p29_device_markers]",
+      "ok": true,
+      "detail": "verdict=PASS components=PASS"
+    },
+    {
+      "id": "verdict_component_summary_match[p29_device_markers]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[p29_device_markers]",
+      "ok": true,
+      "detail": "verdict=[] components=[]"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[p29_device_markers]",
+      "ok": true,
+      "detail": "verdict=['p29_verify.json', 'p29_verify.txt'] components=['p29_verify.json', 'p29_verify.txt']"
+    },
+    {
+      "id": "verdict_component_details_match[p29_device_markers]",
+      "ok": true,
+      "detail": "details differ"
+    },
+    {
+      "id": "verdict_component_status_valid[p30_release]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "verdict_component_status_match[p30_release]",
+      "ok": true,
+      "detail": "verdict=BLOCKED components=BLOCKED"
+    },
+    {
+      "id": "verdict_component_summary_match[p30_release]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[p30_release]",
+      "ok": true,
+      "detail": "verdict=['v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)', 'agent-4/p30 @75e5882 unmerged into main 4d32e97'] components=['v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)', 'agent-4/p30 @75e5882 unmerged into main 4d32e97']"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[p30_release]",
+      "ok": true,
+      "detail": "verdict=['live_release_verification_agent51.json', 'p30_reference_verify.json', 'branch_heads.json', 'bundle_release_verification_agent56.json'] components=['live_release_verification_agent51.json', 'p30_reference_verify.json', 'branch_heads.json', 'bundle_release_verification_agent56.json']"
+    },
+    {
+      "id": "verdict_component_status_valid[p31_hardware_attempt]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "verdict_component_status_match[p31_hardware_attempt]",
+      "ok": true,
+      "detail": "verdict=PASS components=PASS"
+    },
+    {
+      "id": "verdict_component_summary_match[p31_hardware_attempt]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[p31_hardware_attempt]",
+      "ok": true,
+      "detail": "verdict=[] components=[]"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[p31_hardware_attempt]",
+      "ok": true,
+      "detail": "verdict=['p31_verify.json', 'p31_verify.txt'] components=['p31_verify.json', 'p31_verify.txt']"
+    },
+    {
+      "id": "verdict_component_status_valid[p34_performance]",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "verdict_component_status_match[p34_performance]",
+      "ok": true,
+      "detail": "verdict=PASS components=PASS"
+    },
+    {
+      "id": "verdict_component_summary_match[p34_performance]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[p34_performance]",
+      "ok": true,
+      "detail": "verdict=[] components=[]"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[p34_performance]",
+      "ok": true,
+      "detail": "verdict=['p34_opt_recheck.json', 'host_build_ctest.json'] components=['p34_opt_recheck.json', 'host_build_ctest.json']"
+    },
+    {
+      "id": "verdict_component_status_valid[docs_claims]",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "verdict_component_status_match[docs_claims]",
+      "ok": true,
+      "detail": "verdict=BLOCKED components=BLOCKED"
+    },
+    {
+      "id": "verdict_component_summary_match[docs_claims]",
+      "ok": true,
+      "detail": "summary differs"
+    },
+    {
+      "id": "verdict_component_blockers_match[docs_claims]",
+      "ok": true,
+      "detail": "verdict=['0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence', 'canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims', '66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending', 'wave-5 parity vs original and no-placeholder criteria unmet'] components=['0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence', 'canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims', '66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending', 'wave-5 parity vs original and no-placeholder criteria unmet']"
+    },
+    {
+      "id": "verdict_component_evidence_paths_match[docs_claims]",
+      "ok": true,
+      "detail": "verdict=['docs_claims_agent11.json', 'release_gaps_wave5_agent11.json', 'release_gaps_wave5_evidence_agent11.json', 'doc_audit_agent8.json'] components=['docs_claims_agent11.json', 'release_gaps_wave5_agent11.json', 'release_gaps_wave5_evidence_agent11.json', 'doc_audit_agent8.json']"
+    },
+    {
+      "id": "verdict_component_details_match[docs_claims]",
+      "ok": true,
+      "detail": "details differ"
+    },
+    {
+      "id": "evidence_integrity_anchored",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "id": "evidence_integrity_status_truthful",
+      "ok": true,
+      "detail": "verdict=PASS derived=PASS"
+    },
+    {
+      "id": "evidence_integrity_manifest_sha",
+      "ok": true,
+      "detail": "verdict=e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2 disk=e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+    },
+    {
+      "id": "evidence_integrity_components_sha",
+      "ok": true,
+      "detail": "verdict=274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937 disk=274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+    },
+    {
+      "id": "evidence_integrity_verified_files_match",
+      "ok": true,
+      "detail": "verdict=36 manifest=36"
+    },
+    {
+      "id": "console_gates_12_rows",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "id": "console_gates_row_keys",
+      "ok": true,
+      "detail": "['boot', 'gnm_firstlight', 'ui_2d', 'audio', 'video', 'pad', 'saves', 'telemetry_fatal', 'console_commands', 'cleanup', 'evidence_manifest', 'workflow_evaluation']"
+    },
+    {
+      "id": "console_gates_match_signoff_rows",
+      "ok": true,
+      "detail": "verdict rows differ from docs/ps4/release_signoff.md"
+    },
+    {
+      "id": "console_gates_counts",
+      "ok": true,
+      "detail": "verdict=(0,12,0) derived=(0,12,0)"
+    },
+    {
+      "id": "console_pending_list",
+      "ok": true,
+      "detail": "['boot', 'gnm_firstlight', 'ui_2d', 'audio', 'video', 'pad', 'saves', 'telemetry_fatal', 'console_commands', 'cleanup', 'evidence_manifest', 'workflow_evaluation']"
+    },
+    {
+      "id": "run_dir_verified_consistency",
+      "ok": true,
+      "detail": "run_dir_verified=False run_dir.ok=False"
+    },
+    {
+      "id": "no_pass_without_verified_run",
+      "ok": true,
+      "detail": "gates_pass=0 run_dir_verified=False"
+    },
+    {
+      "id": "record_placeholders_match_doc",
+      "ok": true,
+      "detail": "placeholder fields differ from independent doc parse"
+    },
+    {
+      "id": "console_status_derived",
+      "ok": true,
+      "detail": "verdict=PENDING derived=PENDING"
+    },
+    {
+      "id": "blockers_match_components",
+      "ok": true,
+      "detail": "verdict=15 derived=15 first_diff=None"
+    },
+    {
+      "id": "host_checks_passed_derived",
+      "ok": true,
+      "detail": "verdict=False derived=False"
+    },
+    {
+      "id": "verdict_status_derived",
+      "ok": true,
+      "detail": "verdict=(BLOCKED,2) derived=(BLOCKED,2)"
+    },
+    {
+      "id": "verdict_release_ready_derived",
+      "ok": true,
+      "detail": "verdict=False derived=False"
+    },
+    {
+      "id": "not_ready_marked_not_ready",
+      "ok": true,
+      "detail": "False"
+    }
+  ]
+}
