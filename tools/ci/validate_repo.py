@@ -600,6 +600,14 @@ def check_asset_pipeline_unittest(ctx: Context) -> CheckResult:
     )
 
 
+def check_scene3d_inventory_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/assets/test_build_scene3d_inventory.py", "-v"],
+        detail_fn=detail_unittest,
+    )
+
+
 def check_dgpack_fixture(ctx: Context) -> CheckResult:
     return _cmd_check(
         ctx,
@@ -1239,6 +1247,7 @@ def build_checks() -> List[Check]:
         Check("asset-pipeline-unittest", "python", "tests/assets/test_check_asset_pipeline.py gate metadata checks", check_asset_pipeline_unittest),
         Check("build-manifest-unittest", "python", "tests/assets/test_build_manifest.py synthetic builder tests", check_build_manifest_unittest),
         Check("build-game-bundle-unittest", "python", "tests/assets/test_build_game_bundle.py orchestrator tests", check_build_game_bundle_unittest),
+        Check("scene3d-inventory-unittest", "python", "tests/assets/test_build_scene3d_inventory.py inventory + doc consistency tests", check_scene3d_inventory_unittest),
         Check("dgpack-unittest", "python", "tools/assets/test_dgpack.py unit + fixture tests", check_dgpack_unittest),
         Check("dgpack-fixture-check", "python", "tools/assets/make_fixture.py --check", check_dgpack_fixture),
         Check("dgpack-verify-fixture", "python", "tools/assets/dgpack.py verify committed sample", check_dgpack_verify),
