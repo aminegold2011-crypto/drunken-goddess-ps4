@@ -1,0 +1,33 @@
+# r17 scoring/difficulty/result-screen integration adapter tests (host only).
+cmake_minimum_required(VERSION 3.16)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(dg_scoring_ui_tests LANGUAGES CXX)
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+  enable_testing()
+  add_library(dg_warnings INTERFACE)
+  target_compile_options(dg_warnings INTERFACE
+    "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/W4>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wall>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wextra>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wpedantic>"
+  )
+  if(NOT TARGET dg_scoring_ui)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/scoring_ui
+                     ${CMAKE_CURRENT_BINARY_DIR}/dg_scoring_ui_build)
+  endif()
+endif()
+
+add_executable(dg_scoring_ui_tests test_scoring_ui.cpp)
+target_include_directories(dg_scoring_ui_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_ui_tests PRIVATE
+  "DG_SCORING_UI_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+target_link_libraries(dg_scoring_ui_tests PRIVATE dg_scoring_ui dg_warnings)
+target_compile_features(dg_scoring_ui_tests PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_tests PROPERTIES CXX_EXTENSIONS OFF)
+
+if(NOT DG_TARGET_PS4)
+  add_test(NAME gameplay.scoring_ui COMMAND dg_scoring_ui_tests)
+endif()

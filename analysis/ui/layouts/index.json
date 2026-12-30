@@ -1,0 +1,3759 @@
+{
+  "schema": "dgps4.ui_layout_index/1",
+  "tool": "tools/ue5/ui_layout_extract",
+  "cue4parse_version": "1.2.2.202612",
+  "engine": {
+    "egame": "GAME_UE5_8",
+    "note": "Cooked UE5 packages are unversioned (PKG_UnversionedProperties); decoding requires a .usmap mapping."
+  },
+  "mappings": {
+    "required_for_unversioned_packages": true,
+    "source": "generated_from_shipping_executable",
+    "usmap_bytes": 1651197,
+    "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+    "struct_types": 11593,
+    "enum_types": 2079,
+    "committed": false
+  },
+  "extraction": {
+    "discovery": "all mounted *.uasset whose filename starts with WB_ or WBP_ and exports a non-Default__ WidgetBlueprintGeneratedClass",
+    "candidates": 101,
+    "loaded": 101,
+    "failed": 0,
+    "skipped_non_widget": 0,
+    "number_format": "floats rounded to 4 decimals (AwayFromZero); -0 normalized to 0",
+    "default_omitted_fields": "Cooked packages omit properties equal to native defaults. Layout/slot defaults are filled from UMG/CDO defaults and documented per package in README; CDO defaults only contain serialized (non-default) properties."
+  },
+  "counts": {
+    "packages": 101,
+    "packages_failed": 0,
+    "exports": 3696,
+    "widgets": 1028,
+    "widgets_reachable": 1028,
+    "widget_slots": 928,
+    "slot_exports": 928,
+    "texts": 279,
+    "animations": 77,
+    "asset_refs": 381,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "screen_order": [
+    "title",
+    "boot",
+    "main_hud",
+    "bar_drink",
+    "result",
+    "game_menu",
+    "settings",
+    "game_over",
+    "ending",
+    "choice",
+    "comic",
+    "tips",
+    "search_mode",
+    "common_ui",
+    "fx_misc",
+    "engine_common",
+    "misc"
+  ],
+  "screens": [
+    {
+      "id": "title",
+      "package_count": 5,
+      "primary_package_count": 5,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 106,
+        "widget_slots": 101,
+        "texts": 40,
+        "animations": 3,
+        "asset_refs": 29
+      }
+    },
+    {
+      "id": "boot",
+      "package_count": 2,
+      "primary_package_count": 2,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 17,
+        "widget_slots": 15,
+        "texts": 3,
+        "animations": 1,
+        "asset_refs": 12
+      }
+    },
+    {
+      "id": "main_hud",
+      "package_count": 30,
+      "primary_package_count": 24,
+      "secondary_package_count": 6,
+      "totals": {
+        "widgets": 265,
+        "widget_slots": 236,
+        "texts": 34,
+        "animations": 30,
+        "asset_refs": 86
+      }
+    },
+    {
+      "id": "bar_drink",
+      "package_count": 10,
+      "primary_package_count": 4,
+      "secondary_package_count": 6,
+      "totals": {
+        "widgets": 131,
+        "widget_slots": 121,
+        "texts": 20,
+        "animations": 17,
+        "asset_refs": 45
+      }
+    },
+    {
+      "id": "result",
+      "package_count": 14,
+      "primary_package_count": 6,
+      "secondary_package_count": 8,
+      "totals": {
+        "widgets": 170,
+        "widget_slots": 156,
+        "texts": 43,
+        "animations": 9,
+        "asset_refs": 50
+      }
+    },
+    {
+      "id": "game_menu",
+      "package_count": 15,
+      "primary_package_count": 7,
+      "secondary_package_count": 8,
+      "totals": {
+        "widgets": 215,
+        "widget_slots": 200,
+        "texts": 89,
+        "animations": 4,
+        "asset_refs": 80
+      }
+    },
+    {
+      "id": "settings",
+      "package_count": 8,
+      "primary_package_count": 8,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 89,
+        "widget_slots": 81,
+        "texts": 41,
+        "animations": 1,
+        "asset_refs": 41
+      }
+    },
+    {
+      "id": "game_over",
+      "package_count": 4,
+      "primary_package_count": 4,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 38,
+        "widget_slots": 34,
+        "texts": 10,
+        "animations": 4,
+        "asset_refs": 15
+      }
+    },
+    {
+      "id": "ending",
+      "package_count": 2,
+      "primary_package_count": 2,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 18,
+        "widget_slots": 16,
+        "texts": 5,
+        "animations": 0,
+        "asset_refs": 4
+      }
+    },
+    {
+      "id": "choice",
+      "package_count": 4,
+      "primary_package_count": 4,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 73,
+        "widget_slots": 69,
+        "texts": 12,
+        "animations": 11,
+        "asset_refs": 24
+      }
+    },
+    {
+      "id": "comic",
+      "package_count": 1,
+      "primary_package_count": 1,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 20,
+        "widget_slots": 19,
+        "texts": 2,
+        "animations": 3,
+        "asset_refs": 4
+      }
+    },
+    {
+      "id": "tips",
+      "package_count": 2,
+      "primary_package_count": 2,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 19,
+        "widget_slots": 17,
+        "texts": 8,
+        "animations": 0,
+        "asset_refs": 14
+      }
+    },
+    {
+      "id": "search_mode",
+      "package_count": 10,
+      "primary_package_count": 6,
+      "secondary_package_count": 4,
+      "totals": {
+        "widgets": 123,
+        "widget_slots": 113,
+        "texts": 48,
+        "animations": 5,
+        "asset_refs": 32
+      }
+    },
+    {
+      "id": "common_ui",
+      "package_count": 23,
+      "primary_package_count": 23,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 119,
+        "widget_slots": 96,
+        "texts": 36,
+        "animations": 12,
+        "asset_refs": 70
+      }
+    },
+    {
+      "id": "fx_misc",
+      "package_count": 2,
+      "primary_package_count": 2,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 8,
+        "widget_slots": 6,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 23
+      }
+    },
+    {
+      "id": "engine_common",
+      "package_count": 1,
+      "primary_package_count": 1,
+      "secondary_package_count": 0,
+      "totals": {
+        "widgets": 3,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2
+      }
+    }
+  ],
+  "packages": [
+    {
+      "file": "Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.uasset",
+      "package": "/Game/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX",
+      "asset_name": "WB_CardBurnFX",
+      "widget_output": "widgets/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.json",
+      "class": "WB_CardBurnFX_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_CardBurnFX_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_0",
+      "root_widget_class": "Overlay",
+      "screen_primary": "fx_misc",
+      "screen_groups": [
+        "fx_misc"
+      ],
+      "counts": {
+        "exports": 8,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Boot/WB_Boot.uasset",
+      "package": "/Game/Bacchus/Art/UI/Boot/WB_Boot",
+      "asset_name": "WB_Boot",
+      "widget_output": "widgets/Bacchus/Art/UI/Boot/WB_Boot.json",
+      "class": "WB_Boot_C",
+      "parent_class": "BCS_BootNoticeWidget",
+      "class_hierarchy": [
+        "WB_Boot_C",
+        "BCS_BootNoticeWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "boot",
+      "screen_groups": [
+        "boot"
+      ],
+      "counts": {
+        "exports": 44,
+        "widgets": 10,
+        "widgets_reachable": 10,
+        "slot_exports": 9,
+        "widget_slots": 9,
+        "texts": 2,
+        "animations": 1,
+        "asset_refs": 8,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Boot/WB_LanguageSelect.uasset",
+      "package": "/Game/Bacchus/Art/UI/Boot/WB_LanguageSelect",
+      "asset_name": "WB_LanguageSelect",
+      "widget_output": "widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json",
+      "class": "WB_LanguageSelect_C",
+      "parent_class": "BCS_LanguageSelectWidget",
+      "class_hierarchy": [
+        "WB_LanguageSelect_C",
+        "BCS_LanguageSelectWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "boot",
+      "screen_groups": [
+        "boot"
+      ],
+      "counts": {
+        "exports": 16,
+        "widgets": 7,
+        "widgets_reachable": 7,
+        "slot_exports": 6,
+        "widget_slots": 6,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Choice/WB_Choise.uasset",
+      "package": "/Game/Bacchus/Art/UI/Choice/WB_Choise",
+      "asset_name": "WB_Choise",
+      "widget_output": "widgets/Bacchus/Art/UI/Choice/WB_Choise.json",
+      "class": "WB_Choise_C",
+      "parent_class": "BCS_HandChoiceWidget",
+      "class_hierarchy": [
+        "WB_Choise_C",
+        "BCS_HandChoiceWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_12",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "choice",
+      "screen_groups": [
+        "choice",
+        "bar_drink"
+      ],
+      "counts": {
+        "exports": 222,
+        "widgets": 56,
+        "widgets_reachable": 56,
+        "slot_exports": 55,
+        "widget_slots": 55,
+        "texts": 8,
+        "animations": 7,
+        "asset_refs": 9,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.uasset",
+      "package": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right",
+      "asset_name": "WB_ChoiseHandItem_Right",
+      "widget_output": "widgets/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.json",
+      "class": "WB_ChoiseHandItem_Right_C",
+      "parent_class": "UINavComponent",
+      "class_hierarchy": [
+        "WB_ChoiseHandItem_Right_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_19",
+      "root_widget_class": "Overlay",
+      "screen_primary": "choice",
+      "screen_groups": [
+        "choice",
+        "bar_drink"
+      ],
+      "counts": {
+        "exports": 70,
+        "widgets": 12,
+        "widgets_reachable": 12,
+        "slot_exports": 11,
+        "widget_slots": 11,
+        "texts": 2,
+        "animations": 4,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Choice/WB_ChoiseSimple.uasset",
+      "package": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseSimple",
+      "asset_name": "WB_ChoiseSimple",
+      "widget_output": "widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimple.json",
+      "class": "WB_ChoiseSimple_C",
+      "parent_class": "BCS_ChoiceListWidget",
+      "class_hierarchy": [
+        "WB_ChoiseSimple_C",
+        "BCS_ChoiceListWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_25",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "choice",
+      "screen_groups": [
+        "choice",
+        "bar_drink"
+      ],
+      "counts": {
+        "exports": 6,
+        "widgets": 2,
+        "widgets_reachable": 2,
+        "slot_exports": 1,
+        "widget_slots": 1,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton",
+      "asset_name": "WB_ChoiseSimpleButton",
+      "widget_output": "widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.json",
+      "class": "WB_ChoiseSimpleButton_C",
+      "parent_class": "UINavComponent",
+      "class_hierarchy": [
+        "WB_ChoiseSimpleButton_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_0",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "choice",
+      "screen_groups": [
+        "choice",
+        "bar_drink"
+      ],
+      "counts": {
+        "exports": 11,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 9,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Comic/WB_ComicEvent.uasset",
+      "package": "/Game/Bacchus/Art/UI/Comic/WB_ComicEvent",
+      "asset_name": "WB_ComicEvent",
+      "widget_output": "widgets/Bacchus/Art/UI/Comic/WB_ComicEvent.json",
+      "class": "WB_ComicEvent_C",
+      "parent_class": "BCS_ComicEventWidget",
+      "class_hierarchy": [
+        "WB_ComicEvent_C",
+        "BCS_ComicEventWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_0",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "comic",
+      "screen_groups": [
+        "comic"
+      ],
+      "counts": {
+        "exports": 91,
+        "widgets": 20,
+        "widgets_reachable": 20,
+        "slot_exports": 19,
+        "widget_slots": 19,
+        "texts": 2,
+        "animations": 3,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_ApproachMessage.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_ApproachMessage",
+      "asset_name": "WB_ApproachMessage",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_ApproachMessage.json",
+      "class": "WB_ApproachMessage_C",
+      "parent_class": "BCS_ApproachMessageWidget",
+      "class_hierarchy": [
+        "WB_ApproachMessage_C",
+        "BCS_ApproachMessageWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "TextBlock_Message",
+      "root_widget_class": "TextBlock",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 4,
+        "widgets": 1,
+        "widgets_reachable": 1,
+        "slot_exports": 0,
+        "widget_slots": 0,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_AutoSaveToast.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_AutoSaveToast",
+      "asset_name": "WB_AutoSaveToast",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_AutoSaveToast.json",
+      "class": "WB_AutoSaveToast_C",
+      "parent_class": "BCS_AutoSaveToastWidget",
+      "class_hierarchy": [
+        "WB_AutoSaveToast_C",
+        "BCS_AutoSaveToastWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 32,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 1,
+        "animations": 2,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_Coin.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_Coin",
+      "asset_name": "WB_Coin",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_Coin.json",
+      "class": "WB_Coin_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_Coin_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_24",
+      "root_widget_class": "Overlay",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 59,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 2,
+        "animations": 4,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_CommonButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_CommonButton",
+      "asset_name": "WB_CommonButton",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_CommonButton.json",
+      "class": "WB_CommonButton_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_CommonButton_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_0",
+      "root_widget_class": "Overlay",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 19,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_CommonDialogue.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue",
+      "asset_name": "WB_CommonDialogue",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_CommonDialogue.json",
+      "class": "WB_CommonDialogue_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_CommonDialogue_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_1",
+      "root_widget_class": "Overlay",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 72,
+        "widgets": 23,
+        "widgets_reachable": 23,
+        "slot_exports": 22,
+        "widget_slots": 22,
+        "texts": 4,
+        "animations": 2,
+        "asset_refs": 6,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch",
+      "asset_name": "WB_CommonDialogue_ForSearch",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch.json",
+      "class": "WB_CommonDialogue_ForSearch_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_CommonDialogue_ForSearch_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui",
+        "search_mode"
+      ],
+      "counts": {
+        "exports": 39,
+        "widgets": 17,
+        "widgets_reachable": 17,
+        "slot_exports": 16,
+        "widget_slots": 16,
+        "texts": 8,
+        "animations": 0,
+        "asset_refs": 6,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_Common_Frame.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame",
+      "asset_name": "WB_Common_Frame",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_Common_Frame.json",
+      "class": "WB_Common_Frame_C",
+      "parent_class": "BCS_CommonFrameWidget",
+      "class_hierarchy": [
+        "WB_Common_Frame_C",
+        "BCS_CommonFrameWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_0",
+      "root_widget_class": "Overlay",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 42,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 0,
+        "animations": 2,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_Common_SkipButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_Common_SkipButton",
+      "asset_name": "WB_Common_SkipButton",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_Common_SkipButton.json",
+      "class": "WB_Common_SkipButton_C",
+      "parent_class": "BCS_SkipButton",
+      "class_hierarchy": [
+        "WB_Common_SkipButton_C",
+        "BCS_SkipButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "RootSize",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 8,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_Common_TrickCancelButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_Common_TrickCancelButton",
+      "asset_name": "WB_Common_TrickCancelButton",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_Common_TrickCancelButton.json",
+      "class": "WB_Common_TrickCancelButton_C",
+      "parent_class": "BCS_SkipButton",
+      "class_hierarchy": [
+        "WB_Common_TrickCancelButton_C",
+        "BCS_SkipButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "RootSize",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 8,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_Guide_Button.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_Guide_Button",
+      "asset_name": "WB_Guide_Button",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_Guide_Button.json",
+      "class": "WB_Guide_Button_C",
+      "parent_class": "BCS_HelpOpenButton",
+      "class_hierarchy": [
+        "WB_Guide_Button_C",
+        "BCS_HelpOpenButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_0",
+      "root_widget_class": "Overlay",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 8,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_LetterBox.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_LetterBox",
+      "asset_name": "WB_LetterBox",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_LetterBox.json",
+      "class": "WB_LetterBox_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_LetterBox_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_25",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 8,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_MessageBlackBelt.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_MessageBlackBelt",
+      "asset_name": "WB_MessageBlackBelt",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_MessageBlackBelt.json",
+      "class": "WB_MessageBlackBelt_C",
+      "parent_class": "BCS_MessageBlackBeltWidget",
+      "class_hierarchy": [
+        "WB_MessageBlackBelt_C",
+        "BCS_MessageBlackBeltWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_18",
+      "root_widget_class": "Overlay",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 19,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 1,
+        "animations": 1,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_PaperFlipbook.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_PaperFlipbook",
+      "asset_name": "WB_PaperFlipbook",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_PaperFlipbook.json",
+      "class": "WB_PaperFlipbook_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_PaperFlipbook_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Image_Flipbook",
+      "root_widget_class": "Image",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 10,
+        "widgets": 1,
+        "widgets_reachable": 1,
+        "slot_exports": 0,
+        "widget_slots": 0,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_SharedDialogue.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue",
+      "asset_name": "WB_SharedDialogue",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_SharedDialogue.json",
+      "class": "WB_SharedDialogue_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_SharedDialogue_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_33",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 16,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 1,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_ShowImageCommand.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_ShowImageCommand",
+      "asset_name": "WB_ShowImageCommand",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_ShowImageCommand.json",
+      "class": "WB_ShowImageCommand_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_ShowImageCommand_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Image_31",
+      "root_widget_class": "Image",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 7,
+        "widgets": 1,
+        "widgets_reachable": 1,
+        "slot_exports": 0,
+        "widget_slots": 0,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_TutorialDialog.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_TutorialDialog",
+      "asset_name": "WB_TutorialDialog",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_TutorialDialog.json",
+      "class": "WB_TutorialDialog_C",
+      "parent_class": "BCS_TutorialDialogWidget",
+      "class_hierarchy": [
+        "WB_TutorialDialog_C",
+        "BCS_TutorialDialogWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 26,
+        "widgets": 12,
+        "widgets_reachable": 12,
+        "slot_exports": 11,
+        "widget_slots": 11,
+        "texts": 6,
+        "animations": 0,
+        "asset_refs": 6,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Common/WB_TutorialDialogButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/Common/WB_TutorialDialogButton",
+      "asset_name": "WB_TutorialDialogButton",
+      "widget_output": "widgets/Bacchus/Art/UI/Common/WB_TutorialDialogButton.json",
+      "class": "WB_TutorialDialogButton_C",
+      "parent_class": "UINavComponent",
+      "class_hierarchy": [
+        "WB_TutorialDialogButton_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_0",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 11,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Ending/WB_Ending.uasset",
+      "package": "/Game/Bacchus/Art/UI/Ending/WB_Ending",
+      "asset_name": "WB_Ending",
+      "widget_output": "widgets/Bacchus/Art/UI/Ending/WB_Ending.json",
+      "class": "WB_Ending_C",
+      "parent_class": "BCS_EndingWidget",
+      "class_hierarchy": [
+        "WB_Ending_C",
+        "BCS_EndingWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "RootCanvas",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "ending",
+      "screen_groups": [
+        "ending",
+        "result"
+      ],
+      "counts": {
+        "exports": 26,
+        "widgets": 12,
+        "widgets_reachable": 12,
+        "slot_exports": 11,
+        "widget_slots": 11,
+        "texts": 3,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameMenu/WB_GameMenu.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu",
+      "asset_name": "WB_GameMenu",
+      "widget_output": "widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu.json",
+      "class": "WB_GameMenu_C",
+      "parent_class": "BCS_GameMenuWidget",
+      "class_hierarchy": [
+        "WB_GameMenu_C",
+        "BCS_GameMenuWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "game_menu",
+      "screen_groups": [
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 348,
+        "widgets": 83,
+        "widgets_reachable": 83,
+        "slot_exports": 82,
+        "widget_slots": 82,
+        "texts": 31,
+        "animations": 3,
+        "asset_refs": 18,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton",
+      "asset_name": "WB_GameMenu_OpenButton",
+      "widget_output": "widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton.json",
+      "class": "WB_GameMenu_OpenButton_C",
+      "parent_class": "BCS_GameMenuOpenButton",
+      "class_hierarchy": [
+        "WB_GameMenu_OpenButton_C",
+        "BCS_GameMenuOpenButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "RootSize",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "game_menu",
+      "screen_groups": [
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 12,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue",
+      "asset_name": "WB_GameMenu_QuitDialogue",
+      "widget_output": "widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue.json",
+      "class": "WB_GameMenu_QuitDialogue_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_GameMenu_QuitDialogue_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "game_menu",
+      "screen_groups": [
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 6,
+        "widgets": 2,
+        "widgets_reachable": 2,
+        "slot_exports": 1,
+        "widget_slots": 1,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameMenu/WB_GameMenu_SoulButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu_SoulButton",
+      "asset_name": "WB_GameMenu_SoulButton",
+      "widget_output": "widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_SoulButton.json",
+      "class": "WB_GameMenu_SoulButton_C",
+      "parent_class": "BCS_GameMenuSoulButton",
+      "class_hierarchy": [
+        "WB_GameMenu_SoulButton_C",
+        "BCS_GameMenuSoulButton",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "game_menu",
+      "screen_groups": [
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 8,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 1,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameMenu/WB_TrickList.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList",
+      "asset_name": "WB_TrickList",
+      "widget_output": "widgets/Bacchus/Art/UI/GameMenu/WB_TrickList.json",
+      "class": "WB_TrickList_C",
+      "parent_class": "BCS_TrickListWidget",
+      "class_hierarchy": [
+        "WB_TrickList_C",
+        "BCS_TrickListWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "game_menu",
+      "screen_groups": [
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 32,
+        "widgets": 15,
+        "widgets_reachable": 15,
+        "slot_exports": 14,
+        "widget_slots": 14,
+        "texts": 10,
+        "animations": 0,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameMenu/WB_TrickList_Card.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_Card",
+      "asset_name": "WB_TrickList_Card",
+      "widget_output": "widgets/Bacchus/Art/UI/GameMenu/WB_TrickList_Card.json",
+      "class": "WB_TrickList_Card_C",
+      "parent_class": "BCS_TrickCardButton",
+      "class_hierarchy": [
+        "WB_TrickList_Card_C",
+        "BCS_TrickCardButton",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "game_menu",
+      "screen_groups": [
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 12,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel",
+      "asset_name": "WB_TrickList_RankPanel",
+      "widget_output": "widgets/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.json",
+      "class": "WB_TrickList_RankPanel_C",
+      "parent_class": "BCS_TrickRankPanel",
+      "class_hierarchy": [
+        "WB_TrickList_RankPanel_C",
+        "BCS_TrickRankPanel",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "game_menu",
+      "screen_groups": [
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 28,
+        "widgets": 13,
+        "widgets_reachable": 13,
+        "slot_exports": 12,
+        "widget_slots": 12,
+        "texts": 5,
+        "animations": 0,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameOver/WB_GameOver.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameOver/WB_GameOver",
+      "asset_name": "WB_GameOver",
+      "widget_output": "widgets/Bacchus/Art/UI/GameOver/WB_GameOver.json",
+      "class": "WB_GameOver_C",
+      "parent_class": "BCS_GrowthScreenWidget",
+      "class_hierarchy": [
+        "WB_GameOver_C",
+        "BCS_GrowthScreenWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_19",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "game_over",
+      "screen_groups": [
+        "game_over",
+        "result"
+      ],
+      "counts": {
+        "exports": 62,
+        "widgets": 7,
+        "widgets_reachable": 7,
+        "slot_exports": 6,
+        "widget_slots": 6,
+        "texts": 0,
+        "animations": 2,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge",
+      "asset_name": "WB_GameOver_Gauge",
+      "widget_output": "widgets/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.json",
+      "class": "WB_GameOver_Gauge_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_GameOver_Gauge_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_3",
+      "root_widget_class": "Overlay",
+      "screen_primary": "game_over",
+      "screen_groups": [
+        "game_over",
+        "result"
+      ],
+      "counts": {
+        "exports": 62,
+        "widgets": 19,
+        "widgets_reachable": 19,
+        "slot_exports": 18,
+        "widget_slots": 18,
+        "texts": 7,
+        "animations": 1,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp",
+      "asset_name": "WB_GameOver_StatusUp",
+      "widget_output": "widgets/Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp.json",
+      "class": "WB_GameOver_StatusUp_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_GameOver_StatusUp_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "VerticalBox_0",
+      "root_widget_class": "VerticalBox",
+      "screen_primary": "game_over",
+      "screen_groups": [
+        "game_over",
+        "result"
+      ],
+      "counts": {
+        "exports": 35,
+        "widgets": 9,
+        "widgets_reachable": 9,
+        "slot_exports": 8,
+        "widget_slots": 8,
+        "texts": 3,
+        "animations": 1,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/GameOver/WB_LevelUpOk.uasset",
+      "package": "/Game/Bacchus/Art/UI/GameOver/WB_LevelUpOk",
+      "asset_name": "WB_LevelUpOk",
+      "widget_output": "widgets/Bacchus/Art/UI/GameOver/WB_LevelUpOk.json",
+      "class": "WB_LevelUpOk_C",
+      "parent_class": "BCS_TutorialDialogWidget",
+      "class_hierarchy": [
+        "WB_LevelUpOk_C",
+        "BCS_TutorialDialogWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "game_over",
+      "screen_groups": [
+        "game_over",
+        "result"
+      ],
+      "counts": {
+        "exports": 8,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Logo/WB_Title_Logo.uasset",
+      "package": "/Game/Bacchus/Art/UI/Logo/WB_Title_Logo",
+      "asset_name": "WB_Title_Logo",
+      "widget_output": "widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json",
+      "class": "WB_Title_Logo_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_Title_Logo_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "WidgetSwitcher_20",
+      "root_widget_class": "WidgetSwitcher",
+      "screen_primary": "title",
+      "screen_groups": [
+        "title"
+      ],
+      "counts": {
+        "exports": 13,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart",
+      "asset_name": "WB_MainGame_BeforeStart",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart.json",
+      "class": "WB_MainGame_BeforeStart_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_BeforeStart_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_13",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 10,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2",
+      "asset_name": "WB_MainGame_BeforeStart_V2",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.json",
+      "class": "WB_MainGame_BeforeStart_V2_C",
+      "parent_class": "BCS_HandCardsWidget",
+      "class_hierarchy": [
+        "WB_MainGame_BeforeStart_V2_C",
+        "BCS_HandCardsWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_32",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 191,
+        "widgets": 85,
+        "widgets_reachable": 85,
+        "slot_exports": 84,
+        "widget_slots": 84,
+        "texts": 5,
+        "animations": 0,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_SkillCard.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_SkillCard",
+      "asset_name": "WB_MainGame_SkillCard",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_SkillCard.json",
+      "class": "WB_MainGame_SkillCard_C",
+      "parent_class": "UINavComponent",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_13",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 53,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 0,
+        "animations": 4,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board",
+      "asset_name": "WB_MainGame_Board",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board.json",
+      "class": "WB_MainGame_Board_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_Board_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_24",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "bar_drink",
+      "screen_groups": [
+        "bar_drink",
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 32,
+        "widgets": 13,
+        "widgets_reachable": 13,
+        "slot_exports": 12,
+        "widget_slots": 12,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 1,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Back.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Back",
+      "asset_name": "WB_MainGame_Board_Back",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Back.json",
+      "class": "WB_MainGame_Board_Back_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_Board_Back_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_24",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "bar_drink",
+      "screen_groups": [
+        "bar_drink",
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 10,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink",
+      "asset_name": "WB_MainGame_Board_Drink",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink.json",
+      "class": "WB_MainGame_Board_Drink_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_Board_Drink_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_Score",
+      "root_widget_class": "Overlay",
+      "screen_primary": "bar_drink",
+      "screen_groups": [
+        "bar_drink",
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 25,
+        "widgets": 9,
+        "widgets_reachable": 9,
+        "slot_exports": 8,
+        "widget_slots": 8,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score",
+      "asset_name": "WB_MainGame_Board_Score",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.json",
+      "class": "WB_MainGame_Board_Score_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_Board_Score_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_Score",
+      "root_widget_class": "Overlay",
+      "screen_primary": "bar_drink",
+      "screen_groups": [
+        "bar_drink",
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 42,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 4,
+        "animations": 2,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip",
+      "asset_name": "WB_CoinFlip",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.json",
+      "class": "WB_CoinFlip_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_CoinFlip_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_30",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 21,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult",
+      "asset_name": "WB_CoinFlipResult",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.json",
+      "class": "WB_CoinFlipResult_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_CoinFlipResult_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_33",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "result",
+      "screen_groups": [
+        "result",
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 24,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 1,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard",
+      "asset_name": "WB_MainGame_DrawCard",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.json",
+      "class": "WB_MainGame_DrawCard_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_DrawCard_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_55",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 39,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 0,
+        "animations": 2,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_SkillCard_Draw.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_SkillCard_Draw",
+      "asset_name": "WB_MainGame_SkillCard_Draw",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_SkillCard_Draw.json",
+      "class": "WB_MainGame_SkillCard_Draw_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_Draw_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_13",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 28,
+        "widgets": 2,
+        "widgets_reachable": 2,
+        "slot_exports": 1,
+        "widget_slots": 1,
+        "texts": 0,
+        "animations": 2,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult",
+      "asset_name": "WB_MainGame_DrinkResult",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult.json",
+      "class": "WB_MainGame_DrinkResult_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_DrinkResult_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_25",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "result",
+      "screen_groups": [
+        "result",
+        "bar_drink"
+      ],
+      "counts": {
+        "exports": 69,
+        "widgets": 19,
+        "widgets_reachable": 19,
+        "slot_exports": 18,
+        "widget_slots": 18,
+        "texts": 0,
+        "animations": 3,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number",
+      "asset_name": "WB_MainGame_DrinkResult_Number",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.json",
+      "class": "WB_MainGame_DrinkResult_Number_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_DrinkResult_Number_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_0",
+      "root_widget_class": "Overlay",
+      "screen_primary": "result",
+      "screen_groups": [
+        "result",
+        "bar_drink"
+      ],
+      "counts": {
+        "exports": 27,
+        "widgets": 7,
+        "widgets_reachable": 7,
+        "slot_exports": 6,
+        "widget_slots": 6,
+        "texts": 0,
+        "animations": 1,
+        "asset_refs": 11,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_CurrentFamRule.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_CurrentFamRule",
+      "asset_name": "WB_MainGame_CurrentFamRule",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_CurrentFamRule.json",
+      "class": "WB_MainGame_CurrentFamRule_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_CurrentFamRule_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_16",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 59,
+        "widgets": 11,
+        "widgets_reachable": 11,
+        "slot_exports": 10,
+        "widget_slots": 10,
+        "texts": 3,
+        "animations": 2,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_FamTrickHelpDialog.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_FamTrickHelpDialog",
+      "asset_name": "WB_MainGame_FamTrickHelpDialog",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_FamTrickHelpDialog.json",
+      "class": "WB_MainGame_FamTrickHelpDialog_C",
+      "parent_class": "BCS_FamTrickHelpDialogWidget",
+      "class_hierarchy": [
+        "WB_MainGame_FamTrickHelpDialog_C",
+        "BCS_FamTrickHelpDialogWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 10,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_SuggestFamRule.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_SuggestFamRule",
+      "asset_name": "WB_MainGame_SuggestFamRule",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_SuggestFamRule.json",
+      "class": "WB_MainGame_SuggestFamRule_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_SuggestFamRule_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_19",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 9,
+        "widgets": 2,
+        "widgets_reachable": 2,
+        "slot_exports": 1,
+        "widget_slots": 1,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/Rope/WB_MainGame_Rope.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/Rope/WB_MainGame_Rope",
+      "asset_name": "WB_MainGame_Rope",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/Rope/WB_MainGame_Rope.json",
+      "class": "WB_MainGame_Rope_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_Rope_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_16",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 40,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 0,
+        "animations": 3,
+        "asset_refs": 1,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount",
+      "asset_name": "WB_MainGame_RountTurnCount",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount.json",
+      "class": "WB_MainGame_RountTurnCount_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_RountTurnCount_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_18",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 67,
+        "widgets": 10,
+        "widgets_reachable": 10,
+        "slot_exports": 9,
+        "widget_slots": 9,
+        "texts": 4,
+        "animations": 3,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill",
+      "asset_name": "WB_MainGame_RunSkill",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill.json",
+      "class": "WB_MainGame_RunSkill_C",
+      "parent_class": "BCS_RunSkillWidget",
+      "class_hierarchy": [
+        "WB_MainGame_RunSkill_C",
+        "BCS_RunSkillWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_18",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 81,
+        "widgets": 11,
+        "widgets_reachable": 11,
+        "slot_exports": 10,
+        "widget_slots": 10,
+        "texts": 0,
+        "animations": 4,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide",
+      "asset_name": "WB_MainGame_SelectGlassGuide",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.json",
+      "class": "WB_MainGame_SelectGlassGuide_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_SelectGlassGuide_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_Root",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 25,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 1,
+        "animations": 2,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/SelectSkillCard/WB_MainGame_SelectSkillCard.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/SelectSkillCard/WB_MainGame_SelectSkillCard",
+      "asset_name": "WB_MainGame_SelectSkillCard",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/SelectSkillCard/WB_MainGame_SelectSkillCard.json",
+      "class": "WB_MainGame_SelectSkillCard_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_SelectSkillCard_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_19",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 6,
+        "widgets": 2,
+        "widgets_reachable": 2,
+        "slot_exports": 1,
+        "widget_slots": 1,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem",
+      "asset_name": "WB_MainGame_SelectSkillItem",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem.json",
+      "class": "WB_MainGame_SelectSkillItem_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_SelectSkillItem_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_15",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 23,
+        "widgets": 8,
+        "widgets_reachable": 8,
+        "slot_exports": 7,
+        "widget_slots": 7,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 1,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover",
+      "asset_name": "WB_MainGame_SelectSkillItem_Hover",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover.json",
+      "class": "WB_MainGame_SelectSkillItem_Hover_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_SelectSkillItem_Hover_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_15",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 9,
+        "widgets": 2,
+        "widgets_reachable": 2,
+        "slot_exports": 1,
+        "widget_slots": 1,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck",
+      "asset_name": "WB_MainGame_HandCheck",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck.json",
+      "class": "WB_MainGame_HandCheck_C",
+      "parent_class": "BCS_HandCheckWidget",
+      "class_hierarchy": [
+        "WB_MainGame_HandCheck_C",
+        "BCS_HandCheckWidget",
+        "BCS_StatusCheckWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 10,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton",
+      "asset_name": "WB_MainGame_HandCheckButton",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton.json",
+      "class": "WB_MainGame_HandCheckButton_C",
+      "parent_class": "BCS_StatusCheckButton",
+      "class_hierarchy": [
+        "WB_MainGame_HandCheckButton_C",
+        "BCS_StatusCheckButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 12,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck",
+      "asset_name": "WB_MainGame_StatusCheck",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.json",
+      "class": "WB_MainGame_StatusCheck_C",
+      "parent_class": "BCS_StatusCheckWidget",
+      "class_hierarchy": [
+        "WB_MainGame_StatusCheck_C",
+        "BCS_StatusCheckWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 8,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheckButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheckButton",
+      "asset_name": "WB_MainGame_StatusCheckButton",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheckButton.json",
+      "class": "WB_MainGame_StatusCheckButton_C",
+      "parent_class": "BCS_StatusCheckButton",
+      "class_hierarchy": [
+        "WB_MainGame_StatusCheckButton_C",
+        "BCS_StatusCheckButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 12,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 6,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/WB_MainGame.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame",
+      "asset_name": "WB_MainGame",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/WB_MainGame.json",
+      "class": "WB_MainGame_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_0",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 24,
+        "widgets": 8,
+        "widgets_reachable": 8,
+        "slot_exports": 7,
+        "widget_slots": 7,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText",
+      "asset_name": "WB_MainGame_DialogueText",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.json",
+      "class": "WB_MainGame_DialogueText_C",
+      "parent_class": "BCS_DialogueTextWidget",
+      "class_hierarchy": [
+        "WB_MainGame_DialogueText_C",
+        "BCS_DialogueTextWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_0",
+      "root_widget_class": "Overlay",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 70,
+        "widgets": 15,
+        "widgets_reachable": 15,
+        "slot_exports": 14,
+        "widget_slots": 14,
+        "texts": 3,
+        "animations": 3,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus",
+      "asset_name": "WB_MainGame_DrinkDeckBonus",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus.json",
+      "class": "WB_MainGame_DrinkDeckBonus_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_MainGame_DrinkDeckBonus_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_54",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 72,
+        "widgets": 23,
+        "widgets_reachable": 23,
+        "slot_exports": 22,
+        "widget_slots": 22,
+        "texts": 2,
+        "animations": 2,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/WB_OverkillBonus.uasset",
+      "package": "/Game/Bacchus/Art/UI/MainGame/WB_OverkillBonus",
+      "asset_name": "WB_OverkillBonus",
+      "widget_output": "widgets/Bacchus/Art/UI/MainGame/WB_OverkillBonus.json",
+      "class": "WB_OverkillBonus_C",
+      "parent_class": "BCS_OverkillBonusWidget",
+      "class_hierarchy": [
+        "WB_OverkillBonus_C",
+        "BCS_OverkillBonusWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": null,
+      "root_widget_class": null,
+      "screen_primary": "main_hud",
+      "screen_groups": [
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 3,
+        "widgets": 0,
+        "widgets_reachable": 0,
+        "slot_exports": 0,
+        "widget_slots": 0,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide.uasset",
+      "package": "/Game/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide",
+      "asset_name": "WB_Common_OperateGuide",
+      "widget_output": "widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide.json",
+      "class": "WB_Common_OperateGuide_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_Common_OperateGuide_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "HorizontalBox_0",
+      "root_widget_class": "HorizontalBox",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 10,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.uasset",
+      "package": "/Game/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem",
+      "asset_name": "WB_Common_OperateGuideItem",
+      "widget_output": "widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.json",
+      "class": "WB_Common_OperateGuideItem_C",
+      "parent_class": "BCS_OperateGuideItem",
+      "class_hierarchy": [
+        "WB_Common_OperateGuideItem_C",
+        "BCS_OperateGuideItem",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "HorizontalBox_22",
+      "root_widget_class": "HorizontalBox",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 15,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 3,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.uasset",
+      "package": "/Game/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation",
+      "asset_name": "WB_PlayerAnimation",
+      "widget_output": "widgets/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.json",
+      "class": "WB_PlayerAnimation_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_PlayerAnimation_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Overlay_26",
+      "root_widget_class": "Overlay",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 33,
+        "widgets": 4,
+        "widgets_reachable": 4,
+        "slot_exports": 3,
+        "widget_slots": 3,
+        "texts": 0,
+        "animations": 1,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_InteractInputButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_InteractInputButton",
+      "asset_name": "WB_InteractInputButton",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.json",
+      "class": "WB_InteractInputButton_C",
+      "parent_class": "BCS_InputGuideWidget",
+      "class_hierarchy": [
+        "WB_InteractInputButton_C",
+        "BCS_InputGuideWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_24",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "search_mode",
+      "screen_groups": [
+        "search_mode"
+      ],
+      "counts": {
+        "exports": 41,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 1,
+        "animations": 2,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_ItemGet.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_ItemGet",
+      "asset_name": "WB_ItemGet",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_ItemGet.json",
+      "class": "WB_ItemGet_C",
+      "parent_class": "BCS_ItemGetWidget",
+      "class_hierarchy": [
+        "WB_ItemGet_C",
+        "BCS_ItemGetWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "search_mode",
+      "screen_groups": [
+        "search_mode",
+        "result"
+      ],
+      "counts": {
+        "exports": 17,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 1,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_RewardAcceptDialogue.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_RewardAcceptDialogue",
+      "asset_name": "WB_RewardAcceptDialogue",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_RewardAcceptDialogue.json",
+      "class": "WB_RewardAcceptDialogue_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_RewardAcceptDialogue_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "search_mode",
+      "screen_groups": [
+        "search_mode",
+        "result"
+      ],
+      "counts": {
+        "exports": 15,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 3,
+        "animations": 0,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_SearchLevelRoundBanner.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SearchLevelRoundBanner",
+      "asset_name": "WB_SearchLevelRoundBanner",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_SearchLevelRoundBanner.json",
+      "class": "WB_SearchLevelRoundBanner_C",
+      "parent_class": "BCS_LevelRoundBannerWidget",
+      "class_hierarchy": [
+        "WB_SearchLevelRoundBanner_C",
+        "BCS_LevelRoundBannerWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "search_mode",
+      "screen_groups": [
+        "search_mode"
+      ],
+      "counts": {
+        "exports": 36,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 4,
+        "animations": 2,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_SearchMode.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SearchMode",
+      "asset_name": "WB_SearchMode",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_SearchMode.json",
+      "class": "WB_SearchMode_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_SearchMode_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_21",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "search_mode",
+      "screen_groups": [
+        "search_mode"
+      ],
+      "counts": {
+        "exports": 17,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 1,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_SoulResult.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulResult",
+      "asset_name": "WB_SoulResult",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_SoulResult.json",
+      "class": "WB_SoulResult_C",
+      "parent_class": "BCS_SoulResultWidget",
+      "class_hierarchy": [
+        "WB_SoulResult_C",
+        "BCS_SoulResultWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "result",
+      "screen_groups": [
+        "result",
+        "search_mode"
+      ],
+      "counts": {
+        "exports": 114,
+        "widgets": 56,
+        "widgets_reachable": 56,
+        "slot_exports": 55,
+        "widget_slots": 55,
+        "texts": 13,
+        "animations": 0,
+        "asset_refs": 6,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon",
+      "asset_name": "WB_SoulResult_SoulIcon",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon.json",
+      "class": "WB_SoulResult_SoulIcon_C",
+      "parent_class": "BCS_SoulResultIcon",
+      "class_hierarchy": [
+        "WB_SoulResult_SoulIcon_C",
+        "BCS_SoulResultIcon",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "result",
+      "screen_groups": [
+        "result",
+        "search_mode"
+      ],
+      "counts": {
+        "exports": 6,
+        "widgets": 2,
+        "widgets_reachable": 2,
+        "slot_exports": 1,
+        "widget_slots": 1,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 1,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog",
+      "asset_name": "WB_SoulTrickHelpDialog",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.json",
+      "class": "WB_SoulTrickHelpDialog_C",
+      "parent_class": "BCS_SoulTrickHelpDialogWidget",
+      "class_hierarchy": [
+        "WB_SoulTrickHelpDialog_C",
+        "BCS_SoulTrickHelpDialogWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "search_mode",
+      "screen_groups": [
+        "search_mode"
+      ],
+      "counts": {
+        "exports": 14,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 7,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/SeachMode/WB_SoulTrickResult.uasset",
+      "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult",
+      "asset_name": "WB_SoulTrickResult",
+      "widget_output": "widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult.json",
+      "class": "WB_SoulTrickResult_C",
+      "parent_class": "BCS_SoulTrickResultWidget",
+      "class_hierarchy": [
+        "WB_SoulTrickResult_C",
+        "BCS_SoulTrickResultWidget",
+        "BCS_TrickListWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "result",
+      "screen_groups": [
+        "result",
+        "search_mode"
+      ],
+      "counts": {
+        "exports": 34,
+        "widgets": 16,
+        "widgets_reachable": 16,
+        "slot_exports": 15,
+        "widget_slots": 15,
+        "texts": 11,
+        "animations": 0,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Setting/WB_Setting.uasset",
+      "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting",
+      "asset_name": "WB_Setting",
+      "widget_output": "widgets/Bacchus/Art/UI/Setting/WB_Setting.json",
+      "class": "WB_Setting_C",
+      "parent_class": "BCS_SettingMenuWidget",
+      "class_hierarchy": [
+        "WB_Setting_C",
+        "BCS_SettingMenuWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "settings",
+      "screen_groups": [
+        "settings",
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 94,
+        "widgets": 44,
+        "widgets_reachable": 44,
+        "slot_exports": 43,
+        "widget_slots": 43,
+        "texts": 27,
+        "animations": 0,
+        "asset_refs": 10,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Setting/WB_Setting_ChoiceButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButton",
+      "asset_name": "WB_Setting_ChoiceButton",
+      "widget_output": "widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButton.json",
+      "class": "WB_Setting_ChoiceButton_C",
+      "parent_class": "BCS_SettingChoiceButton",
+      "class_hierarchy": [
+        "WB_Setting_ChoiceButton_C",
+        "BCS_SettingChoiceButton",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "settings",
+      "screen_groups": [
+        "settings",
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 12,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.uasset",
+      "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang",
+      "asset_name": "WB_Setting_ChoiceButtonLang",
+      "widget_output": "widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.json",
+      "class": "WB_Setting_ChoiceButtonLang_C",
+      "parent_class": "BCS_SettingChoiceButton",
+      "class_hierarchy": [
+        "WB_Setting_ChoiceButtonLang_C",
+        "BCS_SettingChoiceButton",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "settings",
+      "screen_groups": [
+        "settings",
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 12,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Setting/WB_Setting_Confirm.uasset",
+      "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting_Confirm",
+      "asset_name": "WB_Setting_Confirm",
+      "widget_output": "widgets/Bacchus/Art/UI/Setting/WB_Setting_Confirm.json",
+      "class": "WB_Setting_Confirm_C",
+      "parent_class": "BCS_SettingConfirmDialog",
+      "class_hierarchy": [
+        "WB_Setting_Confirm_C",
+        "BCS_SettingConfirmDialog",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_12",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "settings",
+      "screen_groups": [
+        "settings",
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 31,
+        "widgets": 8,
+        "widgets_reachable": 8,
+        "slot_exports": 7,
+        "widget_slots": 7,
+        "texts": 3,
+        "animations": 1,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Setting/WB_Setting_OptionList.uasset",
+      "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting_OptionList",
+      "asset_name": "WB_Setting_OptionList",
+      "widget_output": "widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionList.json",
+      "class": "WB_Setting_OptionList_C",
+      "parent_class": "BCS_SettingOptionList",
+      "class_hierarchy": [
+        "WB_Setting_OptionList_C",
+        "BCS_SettingOptionList",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "settings",
+      "screen_groups": [
+        "settings",
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 12,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 1,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Setting/WB_Setting_OptionRow.uasset",
+      "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting_OptionRow",
+      "asset_name": "WB_Setting_OptionRow",
+      "widget_output": "widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionRow.json",
+      "class": "WB_Setting_OptionRow_C",
+      "parent_class": "BCS_SettingOptionRow",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "settings",
+      "screen_groups": [
+        "settings",
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 14,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 3,
+        "animations": 0,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Setting/WB_Setting_TabButton.uasset",
+      "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting_TabButton",
+      "asset_name": "WB_Setting_TabButton",
+      "widget_output": "widgets/Bacchus/Art/UI/Setting/WB_Setting_TabButton.json",
+      "class": "WB_Setting_TabButton_C",
+      "parent_class": "BCS_SettingTabButton",
+      "class_hierarchy": [
+        "WB_Setting_TabButton_C",
+        "BCS_SettingTabButton",
+        "UINavSectionButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "settings",
+      "screen_groups": [
+        "settings",
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 14,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 6,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.uasset",
+      "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting_VolumeRow",
+      "asset_name": "WB_Setting_VolumeRow",
+      "widget_output": "widgets/Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.json",
+      "class": "WB_Setting_VolumeRow_C",
+      "parent_class": "BCS_SettingVolumeRow",
+      "class_hierarchy": [
+        "WB_Setting_VolumeRow_C",
+        "BCS_SettingVolumeRow",
+        "UINavSlider",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "settings",
+      "screen_groups": [
+        "settings",
+        "game_menu"
+      ],
+      "counts": {
+        "exports": 26,
+        "widgets": 11,
+        "widgets_reachable": 11,
+        "slot_exports": 10,
+        "widget_slots": 10,
+        "texts": 4,
+        "animations": 0,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Tips/WB_TipsList.uasset",
+      "package": "/Game/Bacchus/Art/UI/Tips/WB_TipsList",
+      "asset_name": "WB_TipsList",
+      "widget_output": "widgets/Bacchus/Art/UI/Tips/WB_TipsList.json",
+      "class": "WB_TipsList_C",
+      "parent_class": "BCS_TipsListWidget",
+      "class_hierarchy": [
+        "WB_TipsList_C",
+        "BCS_TipsListWidget",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "tips",
+      "screen_groups": [
+        "tips"
+      ],
+      "counts": {
+        "exports": 30,
+        "widgets": 14,
+        "widgets_reachable": 14,
+        "slot_exports": 13,
+        "widget_slots": 13,
+        "texts": 6,
+        "animations": 0,
+        "asset_refs": 8,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Tips/WB_TipsList_Entry.uasset",
+      "package": "/Game/Bacchus/Art/UI/Tips/WB_TipsList_Entry",
+      "asset_name": "WB_TipsList_Entry",
+      "widget_output": "widgets/Bacchus/Art/UI/Tips/WB_TipsList_Entry.json",
+      "class": "WB_TipsList_Entry_C",
+      "parent_class": "BCS_TipsEntryButton",
+      "class_hierarchy": [
+        "WB_TipsList_Entry_C",
+        "BCS_TipsEntryButton",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "tips",
+      "screen_groups": [
+        "tips"
+      ],
+      "counts": {
+        "exports": 15,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 6,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Title/WB_Credits.uasset",
+      "package": "/Game/Bacchus/Art/UI/Title/WB_Credits",
+      "asset_name": "WB_Credits",
+      "widget_output": "widgets/Bacchus/Art/UI/Title/WB_Credits.json",
+      "class": "WB_Credits_C",
+      "parent_class": "BCS_CreditsDialog",
+      "class_hierarchy": [
+        "WB_Credits_C",
+        "BCS_CreditsDialog",
+        "BCS_SettingConfirmDialog",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "title",
+      "screen_groups": [
+        "title"
+      ],
+      "counts": {
+        "exports": 36,
+        "widgets": 17,
+        "widgets_reachable": 17,
+        "slot_exports": 16,
+        "widget_slots": 16,
+        "texts": 5,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Title/WB_DifficultyCard.uasset",
+      "package": "/Game/Bacchus/Art/UI/Title/WB_DifficultyCard",
+      "asset_name": "WB_DifficultyCard",
+      "widget_output": "widgets/Bacchus/Art/UI/Title/WB_DifficultyCard.json",
+      "class": "WB_DifficultyCard_C",
+      "parent_class": "BCS_DifficultyCard",
+      "class_hierarchy": [
+        "WB_DifficultyCard_C",
+        "BCS_DifficultyCard",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_Root",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "title",
+      "screen_groups": [
+        "title"
+      ],
+      "counts": {
+        "exports": 32,
+        "widgets": 15,
+        "widgets_reachable": 15,
+        "slot_exports": 14,
+        "widget_slots": 14,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Title/WB_DifficultySelect.uasset",
+      "package": "/Game/Bacchus/Art/UI/Title/WB_DifficultySelect",
+      "asset_name": "WB_DifficultySelect",
+      "widget_output": "widgets/Bacchus/Art/UI/Title/WB_DifficultySelect.json",
+      "class": "WB_DifficultySelect_C",
+      "parent_class": "BCS_DifficultySelectDialog",
+      "class_hierarchy": [
+        "WB_DifficultySelect_C",
+        "BCS_DifficultySelectDialog",
+        "BCS_SettingConfirmDialog",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "title",
+      "screen_groups": [
+        "title"
+      ],
+      "counts": {
+        "exports": 86,
+        "widgets": 41,
+        "widgets_reachable": 41,
+        "slot_exports": 40,
+        "widget_slots": 40,
+        "texts": 16,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/Title/WB_Title.uasset",
+      "package": "/Game/Bacchus/Art/UI/Title/WB_Title",
+      "asset_name": "WB_Title",
+      "widget_output": "widgets/Bacchus/Art/UI/Title/WB_Title.json",
+      "class": "WB_Title_C",
+      "parent_class": "BCS_MenuRootWidget",
+      "class_hierarchy": [
+        "WB_Title_C",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "title",
+      "screen_groups": [
+        "title"
+      ],
+      "counts": {
+        "exports": 231,
+        "widgets": 29,
+        "widgets_reachable": 29,
+        "slot_exports": 28,
+        "widget_slots": 28,
+        "texts": 17,
+        "animations": 3,
+        "asset_refs": 11,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.uasset",
+      "package": "/Game/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage",
+      "asset_name": "WB_UINavButton_NoImage",
+      "widget_output": "widgets/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.json",
+      "class": "WB_UINavButton_NoImage_C",
+      "parent_class": "UINavComponent",
+      "class_hierarchy": [
+        "WB_UINavButton_NoImage_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_0",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 9,
+        "widgets": 2,
+        "widgets_reachable": 2,
+        "slot_exports": 1,
+        "widget_slots": 1,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 0,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/UINav/WB_UINavButton_Text.uasset",
+      "package": "/Game/Bacchus/Art/UI/UINav/WB_UINavButton_Text",
+      "asset_name": "WB_UINavButton_Text",
+      "widget_output": "widgets/Bacchus/Art/UI/UINav/WB_UINavButton_Text.json",
+      "class": "WB_UINavButton_Text_C",
+      "parent_class": "UINavComponent",
+      "class_hierarchy": [
+        "WB_UINavButton_Text_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_0",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 11,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 9,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Art/UI/UINav/WB_UINavButton_UseImage.uasset",
+      "package": "/Game/Bacchus/Art/UI/UINav/WB_UINavButton_UseImage",
+      "asset_name": "WB_UINavButton_UseImage",
+      "widget_output": "widgets/Bacchus/Art/UI/UINav/WB_UINavButton_UseImage.json",
+      "class": "WB_UINavButton_UseImage_C",
+      "parent_class": "UINavComponent",
+      "class_hierarchy": [
+        "WB_UINavButton_UseImage_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "SizeBox_0",
+      "root_widget_class": "SizeBox",
+      "screen_primary": "common_ui",
+      "screen_groups": [
+        "common_ui"
+      ],
+      "counts": {
+        "exports": 11,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset",
+      "package": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari",
+      "asset_name": "WB_Ending_Kari",
+      "widget_output": "widgets/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.json",
+      "class": "WB_Ending_Kari_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_Ending_Kari_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "CanvasPanel_0",
+      "root_widget_class": "CanvasPanel",
+      "screen_primary": "ending",
+      "screen_groups": [
+        "ending",
+        "result"
+      ],
+      "counts": {
+        "exports": 17,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Bacchus/Gameplay/Prop/Glass/WB_GlassLabel.uasset",
+      "package": "/Game/Bacchus/Gameplay/Prop/Glass/WB_GlassLabel",
+      "asset_name": "WB_GlassLabel",
+      "widget_output": "widgets/Bacchus/Gameplay/Prop/Glass/WB_GlassLabel.json",
+      "class": "WB_GlassLabel_C",
+      "parent_class": "UserWidget",
+      "class_hierarchy": [
+        "WB_GlassLabel_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "Root",
+      "root_widget_class": "Overlay",
+      "screen_primary": "fx_misc",
+      "screen_groups": [
+        "fx_misc",
+        "main_hud"
+      ],
+      "counts": {
+        "exports": 14,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 21,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    },
+    {
+      "file": "Engine/Plugins/Runtime/CommonUI/Content/WBP_VirtualPointer.uasset",
+      "package": "/CommonUI/WBP_VirtualPointer",
+      "asset_name": "WBP_VirtualPointer",
+      "widget_output": "widgets/Engine/Plugins/Runtime/CommonUI/Content/WBP_VirtualPointer.json",
+      "class": "WBP_VirtualPointer_C",
+      "parent_class": "CommonUserWidget",
+      "class_hierarchy": [
+        "WBP_VirtualPointer_C",
+        "CommonUserWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "root_widget": "GridPanel_56",
+      "root_widget_class": "GridPanel",
+      "screen_primary": "engine_common",
+      "screen_groups": [
+        "engine_common"
+      ],
+      "counts": {
+        "exports": 18,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 0,
+        "animations": 0,
+        "asset_refs": 2,
+        "unresolved_refs": 0,
+        "issues": 0
+      }
+    }
+  ],
+  "failed": [],
+  "skipped_non_widget": []
+}
