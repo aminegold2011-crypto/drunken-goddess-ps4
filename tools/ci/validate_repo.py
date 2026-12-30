@@ -680,6 +680,48 @@ def check_device_selftest(ctx: Context) -> CheckResult:
     )
 
 
+def detail_placeholder_gate(output: str) -> str:
+    current = re.search(
+        r"(?m)^\s*current:\s+(\d+) findings across (\d+) files", output
+    )
+    new_count = re.search(r"(?m)^\s*new:\s+(\d+)", output)
+    stale_count = re.search(r"(?m)^\s*stale:\s+(\d+)", output)
+    parts: List[str] = []
+    if current:
+        parts.append(f"{current.group(1)} baselined findings")
+    if new_count:
+        parts.append(f"{new_count.group(1)} new")
+    if stale_count:
+        parts.append(f"{stale_count.group(1)} stale")
+    if "config:   matched" in output:
+        parts.append("config matched")
+    return ", ".join(parts) or _clip(_last_line(output)) or "gate passed"
+
+
+def check_placeholder_scan_tests(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/qa/test_placeholder_scan.py"],
+        detail_fn=detail_unittest,
+        timeout=300,
+    )
+
+
+def check_placeholder_gate(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        [
+            "tools/qa/placeholder_scan.py",
+            "--gate",
+            "--strict-stale",
+            "--baseline",
+            "analysis/placeholder_scan.json",
+        ],
+        detail_fn=detail_placeholder_gate,
+        timeout=300,
+    )
+
+
 def detail_manifest_builder_fixtures(output: str) -> str:
     last = _last_line(output)
     if last.startswith("MANIFEST BUILDER FIXTURES OK "):
@@ -1252,6 +1294,8 @@ def build_checks() -> List[Check]:
         Check("decompress-probe-selftest", "python", "tools/ue5/decompress_probe.py self-test", check_decompress_probe_selftest),
         Check("input-manifest-unittest", "python", "tools/input/test_extract_manifest.py unittest", check_input_manifest_unittest),
         Check("device-helper-selftest", "python", "scripts/ps4/device/selftest.py loopback integration", check_device_selftest),
+        Check("placeholder-scan-tests", "python", "tools/qa/test_placeholder_scan.py rule/allowlist/gate tests", check_placeholder_scan_tests),
+        Check("placeholder-gate", "python", "tools/qa/placeholder_scan.py --gate --strict-stale against analysis/placeholder_scan.json", check_placeholder_gate),
         # Original-cache-dependent verifiers
         Check("steaminput-manifest-check", "original", "extract_steaminput_manifest.py --check (needs originals)", check_steaminput_manifest),
         Check("iostore-package-index-verify", "original", "verify_package_index.py against source TOCs (needs originals)", check_iostore_verify_package_index),
