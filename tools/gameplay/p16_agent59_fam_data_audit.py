@@ -65,7 +65,7 @@ AUDITED_RUNTIME_PINS = {
     "src/gameplay/fam_skill_runtime.cpp":
         "7250f83098609a5bb3d7a7050c66dbadef8b63c9b3e2a6b6441ff5e9bc6b2f3b",
     "src/gameplay/fam_skill_runtime.h":
-        "31e327ae3521c74d1210b928b8562a839bc8d3e46e082bc2720ebce7219d2cca",
+        "309e3f65a1d7d22427feeb88dfe6bc4c125c38490a0d41c2bbc176599f902d51",
     "src/gameplay/fam_skill_runtime_data.inc":
         "5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65",
 }

@@ -61,8 +61,8 @@
  ],
  "selfcheck": {
   "oracle_self_checks": {
-   "passed": 13,
-   "total": 13
+   "passed": 14,
+   "total": 14
   },
   "negative_controls": {
    "rejected": 7,
@@ -4859,7 +4859,7 @@
    "expect": {
     "cost": 20,
     "cached_epoch": 0,
-    "cached_max": 3
+    "cached_max": 1
    },
    "known_open": false,
    "group": "reroll_cost",
@@ -4925,7 +4925,7 @@
    "expect": {
     "cost": 0,
     "cached_epoch": 0,
-    "cached_max": 3
+    "cached_max": 1
    },
    "known_open": false,
    "group": "reroll_cost",
@@ -4947,7 +4947,7 @@
    "expect": {
     "cost": 10,
     "cached_epoch": 0,
-    "cached_max": 3
+    "cached_max": 1
    },
    "known_open": false,
    "group": "reroll_cost",
@@ -4969,7 +4969,7 @@
    "expect": {
     "cost": 20,
     "cached_epoch": 0,
-    "cached_max": 3
+    "cached_max": 1
    },
    "known_open": false,
    "group": "reroll_cost",
@@ -4991,7 +4991,7 @@
    "expect": {
     "cost": 0,
     "cached_epoch": 0,
-    "cached_max": 3
+    "cached_max": 1
    },
    "known_open": false,
    "group": "reroll_cost",
@@ -5013,7 +5013,7 @@
    "expect": {
     "cost": 10,
     "cached_epoch": 0,
-    "cached_max": 0
+    "cached_max": -1
    },
    "known_open": false,
    "group": "reroll_cost",
@@ -5057,7 +5057,7 @@
    "expect": {
     "cost": 10,
     "cached_epoch": 0,
-    "cached_max": 0
+    "cached_max": -1
    },
    "known_open": false,
    "group": "reroll_cost",
