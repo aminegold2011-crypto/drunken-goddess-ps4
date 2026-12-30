@@ -1,0 +1,1358 @@
+{
+ "schema": "dgps4.rev.key_functions_spec/1",
+ "description": "Curated key-function map for task p01. Addresses/names verified against native reflection rows, targeted decompilation and PE disassembly; build_key_functions.py appends observed evidence from committed indexes.",
+ "string_watch": [
+  "ExecuteUbergraph",
+  "RunScript"
+ ],
+ "cross_reference_reports": [
+  "a14",
+  "b01",
+  "b05",
+  "b08",
+  "b09",
+  "b14",
+  "b15",
+  "b18",
+  "g01",
+  "g02",
+  "g03",
+  "b10",
+  "d09"
+ ],
+ "functions": [
+  {
+   "id": "p01_entry_pe_entry",
+   "name": "p01_entry_pe_entry",
+   "category": "entry",
+   "address": "0x1467cb628",
+   "confidence": "confirmed",
+   "role": "PE AddressOfEntryPoint (CRT/security init and jump to CRT main)",
+   "evidence": [
+    "pe_meta.json entry_va = 0x1467cb628 (entry_rva 0x67cb628)",
+    "llvm-objdump 0x1467cb628: sub rsp,0x28; call 0x1467d4bbc; add rsp,0x28; jmp 0x1467cb4b4",
+    "0x1467d4bbc is a __security_init_cookie-style routine reading cookie global 0x1487eee00 and comparing 0x2b992ddfa232"
+   ],
+   "cross_refs": [
+    "b15",
+    "a01"
+   ]
+  },
+  {
+   "id": "p01_entry_crt_main",
+   "name": "p01_entry_crt_main",
+   "category": "entry",
+   "address": "0x1467cb4b4",
+   "confidence": "high",
+   "role": "CRT main trampoline that builds WinMain arguments and calls the UE WinMain wrapper",
+   "evidence": [
+    "reached by jmp from PE entry 0x1467cb628",
+    "llvm-objdump: calls CRT init helpers (0x1467ca744, 0x1467ca708, 0x1467d67c3/0x1467d67bd etc.) and then call 0x14446c5c0",
+    "call 0x14446c5c0 is set up with rcx=0x140000000 (hInstance), rdx=0, r8=command line, r9=show command (standard WinMain signature)"
+   ],
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_entry_winmain_wrapper",
+   "name": "p01_entry_winmain_wrapper",
+   "category": "entry",
+   "address": "0x14446c5c0",
+   "confidence": "high",
+   "role": "UE WinMain wrapper; forwards to guarded main and runs post-main cleanup",
+   "evidence": [
+    "direct call target of CRT main 0x1467cb4b4",
+    "llvm-objdump: body calls 0x144464d10 early; later calls cleanup/atexit helpers including 0x1415b8bc0, 0x141325cc0, 0x14127f8c0, 0x1412cdfb0, 0x1412d9060",
+    "no literal WinMain string is available in the stripped binary; identification is from call convention and callee chain"
+   ],
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_entry_guarded_main_call",
+   "name": "p01_entry_guarded_main_call",
+   "category": "entry",
+   "address": "0x144464d10",
+   "confidence": "high",
+   "role": "Guarded main/launch routine: parses crash/affinity command-line switches and invokes the engine loop wrapper",
+   "evidence": [
+    "direct call target of WinMain wrapper 0x14446c5c0",
+    "string xrefs in body include -noexceptionhandler (0x1475555b8/0x1475555d8), -unattended (0x147555600/0x146969c60), -crashreports (0x147555638), -processaffinity= (0x147555658), -processaffinityphysical= (0x146966a08)",
+    "llvm-objdump: calls 0x1444639e0 near the end of the routine; also calls 0x14446a870, 0x1412d38c0, 0x1412dcb10, 0x141329550, 0x142c92cb0"
+   ],
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_entry_engine_loop_alt",
+   "name": "p01_entry_engine_loop_alt",
+   "category": "entry",
+   "address": "0x1444639e0",
+   "confidence": "high",
+   "role": "Engine-loop wrapper called by guarded main; tail-calls the loop runner 0x1444636c0",
+   "evidence": [
+    "called by 0x144464d10",
+    "llvm-objdump: wrapper calls 0x1444636c0; 0x144464d10 tails to this wrapper when global 0x148707820 == 0",
+    "single internal call target observed is the engine loop runner 0x1444636c0"
+   ],
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_entry_engine_loop_runner",
+   "name": "p01_entry_engine_loop_runner",
+   "category": "engine_loop",
+   "address": "0x1444636c0",
+   "confidence": "confirmed",
+   "role": "UE engine loop runner (GuardedMain-equivalent): PreInit, Init, tick loop, Exit",
+   "evidence": [
+    "called from 0x1444639e0",
+    "llvm-objdump: calls PreInit 0x1444679b0, Init 0x144463a20, loop call 0x14446b0a0 while global 0x148842e0a == 0, then Exit 0x144462f70",
+    "sequence matches UE FEngineLoop guarded-main structure without symbols"
+   ],
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_engine_preinit_prestartup",
+   "name": "p01_engine_preinit_prestartup",
+   "category": "engine_loop",
+   "address": "0x1444679b0",
+   "confidence": "high",
+   "role": "Engine pre-initialization (pre-startup-screen) stage called by the loop runner",
+   "evidence": [
+    "first stage call in 0x1444636c0 before Init 0x144463a20",
+    "llvm-objdump: calls many engine helpers including 0x1412b7870, 0x14115eda0, 0x1412cdfb0, 0x1412d78d0, 0x1412d38c0, 0x1413292f0",
+    "exact UE function name is inferred from order in guarded-main chain (stripped binary)"
+   ]
+  },
+  {
+   "id": "p01_engine_preinit_poststartup",
+   "name": "p01_engine_preinit_poststartup",
+   "category": "engine_loop",
+   "address": "0x144465c70",
+   "confidence": "medium",
+   "role": "Candidate PostInit/PreInitPostStartupScreen stage in engine startup (single-helper body)",
+   "evidence": [
+    "located in the engine startup region adjacent to 0x1444679b0 and 0x144463a20",
+    "decompiled/call evidence shows one direct call to 0x14115eda0",
+    "role/name inferred from UE engine-loop stage ordering; not confirmed by symbol or string"
+   ]
+  },
+  {
+   "id": "p01_engine_init",
+   "name": "p01_engine_init",
+   "category": "engine_loop",
+   "address": "0x144463a20",
+   "confidence": "high",
+   "role": "Engine loop initialization stage (FEngineLoop::Init candidate)",
+   "evidence": [
+    "called by engine loop runner 0x1444636c0 between PreInit 0x1444679b0 and Tick 0x14446b0a0",
+    "llvm-objdump: calls engine/subsystem init helpers 0x14115eda0, 0x1411e5940, 0x1412c1de0, 0x1412d0400, 0x141149e30, 0x141148e30"
+   ],
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_engine_tick",
+   "name": "p01_engine_tick",
+   "category": "engine_loop",
+   "address": "0x14446b0a0",
+   "confidence": "high",
+   "role": "Engine frame/tick routine called repeatedly by loop runner",
+   "evidence": [
+    "called inside the while-loop of 0x1444636c0 (loop guarded by global 0x148842e0a == 0)",
+    "decompiled body is the engine per-frame update; no debug symbol exists to confirm exact UE method name"
+   ],
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_engine_exit",
+   "name": "p01_engine_exit",
+   "category": "engine_loop",
+   "address": "0x144462f70",
+   "confidence": "high",
+   "role": "Engine loop exit/cleanup stage called after the tick loop terminates",
+   "evidence": [
+    "called by 0x1444636c0 after the tick-loop branch",
+    "llvm-objdump: calls cleanup helpers 0x1411688d0, 0x141178b20, 0x1411d12d0, 0x143183720, 0x143184710, 0x143187450",
+    "role inferred from position and cleanup call pattern"
+   ],
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_bp_ubergraph_accessor",
+   "name": "p01_bp_ubergraph_accessor",
+   "category": "blueprint_dispatch",
+   "address": "0x14130e261",
+   "confidence": "low",
+   "role": "Tiny accessor returning the UTF-16 ExecuteUbergraph string pointer (supporting evidence only)",
+   "evidence": [
+    "target note: tiny lea accessor returning wide ExecuteUbergraph string 0x146962dc0",
+    "not a dispatcher; included to document why the wide ExecuteUbergraph string is not ProcessEvent"
+   ],
+   "string_watch": [
+    "ExecuteUbergraph"
+   ]
+  },
+  {
+   "id": "p01_bp_static_string_helper",
+   "name": "p01_bp_static_string_helper",
+   "category": "blueprint_dispatch",
+   "address": "0x141304720",
+   "confidence": "medium",
+   "role": "Helper that processes the wide ExecuteUbergraph string (length/high-bit flag, static string bookkeeping)",
+   "evidence": [
+    "called by 0x140f9cbc0 with the UTF-16 ExecuteUbergraph string at 0x146962dc0",
+    "llvm-objdump: scans wide string, computes length + high-bit flag; calls 0x141302d10 and 0x14130fb70",
+    "supporting string helper, not confirmed ProcessEvent"
+   ],
+   "string_watch": [
+    "ExecuteUbergraph"
+   ]
+  },
+  {
+   "id": "p01_bp_string_wrapper",
+   "name": "p01_bp_string_wrapper",
+   "category": "blueprint_dispatch",
+   "address": "0x140f9cbc0",
+   "confidence": "medium",
+   "role": "Wrapper loading the UTF-16 ExecuteUbergraph string and calling 0x141304720",
+   "evidence": [
+    "llvm-objdump: lea rdx,[0x146962dc0] (wide ExecuteUbergraph); lea rcx,[0x1488f5aa0]; jmp 0x141304720",
+    "also calls 0x1414d0060",
+    "related to ExecuteUbergraph string handling; not directly demonstrated to be ProcessEvent"
+   ],
+   "string_watch": [
+    "ExecuteUbergraph"
+   ]
+  },
+  {
+   "id": "p01_bp_ubergraph_dispatch",
+   "name": "p01_bp_ubergraph_dispatch",
+   "category": "blueprint_dispatch",
+   "address": "0x141304920",
+   "confidence": "hypothesis",
+   "role": "Candidate Blueprint/reflection dispatch routine containing an ASCII ExecuteUbergraph code xref (ProcessEvent not confirmed)",
+   "evidence": [
+    "ASCII string ExecuteUbergraph at 0x146963e80; code xref 0x1413069c0 lies inside this function (0x141304920..0x141307a76, 13,590 bytes)",
+    "function references 229 strings including property type names ByteProperty/IntProperty/etc.; calls helper 0x141312450; writes offsets 0x143b8/0x143bc/0x143c0(%rsi)",
+    "literal strings ProcessEvent, ProcessInternal and ProcessLocalScriptFunction do not occur in the exe; attribution to UE ProcessEvent is a hypothesis, not confirmed"
+   ],
+   "string_watch": [
+    "ExecuteUbergraph"
+   ]
+  },
+  {
+   "id": "p01_event_execute_event_script",
+   "name": "p01_event_execute_event_script",
+   "category": "event_script",
+   "address": "0x144cf7320",
+   "confidence": "confirmed",
+   "role": "BCS_EventScriptSubsystem::ExecuteEventScript UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_EventScriptSubsystem::ExecuteEventScript to this exec thunk",
+    "llvm-objdump: wrapper body calls implementation 0x144db09c0 after parameter setup",
+    "cross-check: b10/b05 event-script flows call ExecuteEventScript/RunScript on event script assets"
+   ],
+   "reflection_class": "BCS_EventScriptSubsystem",
+   "reflection_function": "ExecuteEventScript",
+   "cross_refs": [
+    "b10",
+    "b05"
+   ]
+  },
+  {
+   "id": "p01_event_execute_event_script_impl",
+   "name": "p01_event_execute_event_script_impl",
+   "category": "event_script",
+   "address": "0x144db09c0",
+   "confidence": "high",
+   "role": "Implementation body reached from BCS_EventScriptSubsystem::ExecuteEventScript",
+   "evidence": [
+    "direct call target of reflection exec thunk 0x144cf7320 (0x144db09c0)",
+    "decompiled body inspected for script-asset lookup/instance start flow"
+   ],
+   "cross_refs": [
+    "b10",
+    "b05"
+   ]
+  },
+  {
+   "id": "p01_event_command_execute_thunk",
+   "name": "p01_event_command_execute_thunk",
+   "category": "event_script",
+   "address": "0x144c55110",
+   "confidence": "medium",
+   "role": "Shared vtable/reflection exec thunk mapped to BCS_EventScriptCommand::Execute (also mapped to PaperZDAnimInstance::OnInit)",
+   "evidence": [
+    "native UFunction reflection row maps BCS_EventScriptCommand::Execute to 0x144c55110",
+    "same address is also the exec thunk for PaperZDAnimInstance::OnInit; address is not a unique function symbol",
+    "llvm-objdump: 0x144c55128 jmpq *0x2a0(%rax); other calls 0x14149da40/0x1414d5550/0x1414d5580"
+   ],
+   "reflection_class": "BCS_EventScriptCommand",
+   "reflection_function": "Execute",
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_command_finish_execute",
+   "name": "p01_event_command_finish_execute",
+   "category": "event_script",
+   "address": "0x144cf74d0",
+   "confidence": "high",
+   "role": "BCS_EventScriptCommand::FinishExecute UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_EventScriptCommand::FinishExecute to this exec thunk",
+    "llvm-objdump: wrapper calls 0x144db0d10 and bookkeeping helpers 0x1414bb700/0x1414d5550/0x1414d5580/0x14149da40/0x144d95000"
+   ],
+   "reflection_class": "BCS_EventScriptCommand",
+   "reflection_function": "FinishExecute",
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_script_start",
+   "name": "p01_event_script_start",
+   "category": "event_script",
+   "address": "0x144484090",
+   "confidence": "confirmed",
+   "role": "CBS_ScriptInstance::Start UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps CBS_ScriptInstance::Start to this exec thunk",
+    "llvm-objdump: wrapper body calls implementation 0x14448af30"
+   ],
+   "reflection_class": "CBS_ScriptInstance",
+   "reflection_function": "Start",
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_script_start_impl",
+   "name": "p01_event_script_start_impl",
+   "category": "event_script",
+   "address": "0x14448af30",
+   "confidence": "high",
+   "role": "CBS_ScriptInstance::Start implementation body called by the reflection thunk",
+   "evidence": [
+    "direct call target of 0x144484090 (CBS_ScriptInstance::Start exec thunk)",
+    "decompiled body inspected for script section/command startup"
+   ],
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_script_abort",
+   "name": "p01_event_script_abort",
+   "category": "event_script",
+   "address": "0x144480ec0",
+   "confidence": "high",
+   "role": "CBS_ScriptInstance::Abort UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps CBS_ScriptInstance::Abort to this exec thunk",
+    "llvm-objdump: body calls 0x1444886f0, 0x14448bdd0, 0x14448ba80 and reflection/context helpers"
+   ],
+   "reflection_class": "CBS_ScriptInstance",
+   "reflection_function": "Abort",
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_command_execute",
+   "name": "p01_event_command_execute",
+   "category": "event_script",
+   "address": "0x144481480",
+   "confidence": "medium",
+   "role": "Shared reflection exec thunk mapped to CBS_Command::Execute (also mapped to BCS_DrinkResultEffect::PostApply)",
+   "evidence": [
+    "native UFunction reflection row maps CBS_Command::Execute to 0x144481480",
+    "same address is also listed for BCS_DrinkResultEffect::PostApply in the reflection tables; treat attribution cautiously",
+    "llvm-objdump: body calls 0x144487660 and reflection helpers"
+   ],
+   "reflection_class": "CBS_Command",
+   "reflection_function": "Execute",
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_command_finish",
+   "name": "p01_event_command_finish",
+   "category": "event_script",
+   "address": "0x1444817c0",
+   "confidence": "high",
+   "role": "CBS_Command::FinishExecute UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps CBS_Command::FinishExecute to this exec thunk",
+    "llvm-objdump: body calls command-instance completion helpers 0x144486980/0x1444869f0/0x144487720/0x14447ee20"
+   ],
+   "reflection_class": "CBS_Command",
+   "reflection_function": "FinishExecute",
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_exec_context_init",
+   "name": "p01_event_exec_context_init",
+   "category": "event_script",
+   "address": "0x144482090",
+   "confidence": "high",
+   "role": "CBS_ExecutionContext::Initialize UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps CBS_ExecutionContext::Initialize to this exec thunk",
+    "llvm-objdump: wrapper performs reflection parameter setup helpers (0x14149e3e0/0x1414d5550/0x1414d5580)"
+   ],
+   "reflection_class": "CBS_ExecutionContext",
+   "reflection_function": "Initialize",
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_dialogue_text_revealed",
+   "name": "p01_event_dialogue_text_revealed",
+   "category": "event_script",
+   "address": "0x144ccf3e0",
+   "confidence": "high",
+   "role": "BCS_ChobiCommand_Dialogue::HandleTextRevealed event callback (exec thunk)",
+   "evidence": [
+    "native UFunction reflection row maps BCS_ChobiCommand_Dialogue::HandleTextRevealed to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144d7d920"
+   ],
+   "reflection_class": "BCS_ChobiCommand_Dialogue",
+   "reflection_function": "HandleTextRevealed",
+   "cross_refs": [
+    "b10",
+    "b18"
+   ]
+  },
+  {
+   "id": "p01_event_select_glass_selected",
+   "name": "p01_event_select_glass_selected",
+   "category": "event_script",
+   "address": "0x144ce3cc0",
+   "confidence": "high",
+   "role": "BCS_ChobiCommand_WaitSelectGlass::HandleGlassSelected event callback (exec thunk)",
+   "evidence": [
+    "native UFunction reflection row maps BCS_ChobiCommand_WaitSelectGlass::HandleGlassSelected to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144d6ede0"
+   ],
+   "reflection_class": "BCS_ChobiCommand_WaitSelectGlass",
+   "reflection_function": "HandleGlassSelected",
+   "cross_refs": [
+    "b05",
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_event_play_movie",
+   "name": "p01_event_play_movie",
+   "category": "event_script",
+   "address": "0x144cdbcd0",
+   "confidence": "high",
+   "role": "BCS_ChobiCommand_PlayMovie::HandlePlayMovie event callback (exec thunk)",
+   "evidence": [
+    "native UFunction reflection row maps BCS_ChobiCommand_PlayMovie::HandlePlayMovie to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144d81cb0"
+   ],
+   "reflection_class": "BCS_ChobiCommand_PlayMovie",
+   "reflection_function": "HandlePlayMovie",
+   "cross_refs": [
+    "b10",
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_event_pick_key_confirmed",
+   "name": "p01_event_pick_key_confirmed",
+   "category": "event_script",
+   "address": "0x144ce3e40",
+   "confidence": "high",
+   "role": "BCS_ChobiCommand_WaitPickKeyItems::HandleSelectionConfirmed event callback (exec thunk)",
+   "evidence": [
+    "native UFunction reflection row maps BCS_ChobiCommand_WaitPickKeyItems::HandleSelectionConfirmed to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144d78c00"
+   ],
+   "reflection_class": "BCS_ChobiCommand_WaitPickKeyItems",
+   "reflection_function": "HandleSelectionConfirmed",
+   "cross_refs": [
+    "b10"
+   ]
+  },
+  {
+   "id": "p01_maingame_init_drink_deck",
+   "name": "p01_maingame_init_drink_deck",
+   "category": "bar_drink_skill",
+   "address": "0x144d232e0",
+   "confidence": "high",
+   "role": "BCS_MainGameSubsystem::InitDrinkDeck UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::InitDrinkDeck to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144df1ee0"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "InitDrinkDeck",
+   "cross_refs": [
+    "b05",
+    "g01",
+    "b09"
+   ]
+  },
+  {
+   "id": "p01_maingame_setup_drink_deck",
+   "name": "p01_maingame_setup_drink_deck",
+   "category": "bar_drink_skill",
+   "address": "0x144d29d40",
+   "confidence": "high",
+   "role": "BCS_MainGameSubsystem::SetupDrinkDeck UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::SetupDrinkDeck to this exec thunk",
+    "llvm-objdump: body calls 0x144df7710, 0x144dfbd80, 0x144e755c0 and reflection helpers"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "SetupDrinkDeck",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_maingame_take_drink_deck",
+   "name": "p01_maingame_take_drink_deck",
+   "category": "bar_drink_skill",
+   "address": "0x144d2a7d0",
+   "confidence": "high",
+   "role": "BCS_MainGameSubsystem::TakeDrinkFromDeck UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::TakeDrinkFromDeck to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144df8bf0"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "TakeDrinkFromDeck",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_maingame_can_use_trick",
+   "name": "p01_maingame_can_use_trick",
+   "category": "bar_drink_skill",
+   "address": "0x144d1ceb0",
+   "confidence": "high",
+   "role": "BCS_MainGameSubsystem::CanUseTrick UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::CanUseTrick to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144ded680"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "CanUseTrick",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_bar_calc_drink_deck_bonus",
+   "name": "p01_bar_calc_drink_deck_bonus",
+   "category": "bar_drink_skill",
+   "address": "0x144d1c8c0",
+   "confidence": "confirmed",
+   "role": "BCS_MainGameSubsystem::CalcDrinkDeckBonus UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::CalcDrinkDeckBonus to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144decde0",
+    "b14/g02 identify this method as the native source of OutSumAlcohol/OutSpecialDrinkCount/OutSameAlcoholCount/OutBonusResult; decompiled body now available"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "CalcDrinkDeckBonus",
+   "cross_refs": [
+    "b14",
+    "g01",
+    "g02"
+   ]
+  },
+  {
+   "id": "p01_bar_calc_victory_coin_reward",
+   "name": "p01_bar_calc_victory_coin_reward",
+   "category": "bar_drink_skill",
+   "address": "0x144d1ca70",
+   "confidence": "confirmed",
+   "role": "BCS_MainGameSubsystem::CalcVictoryCoinReward UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::CalcVictoryCoinReward to this exec thunk",
+    "llvm-objdump: wrapper tail-calls implementation 0x144ded2b0",
+    "b14/g02 identify this native method behind GA_MainGameState_BustBartender victory coin reward"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "CalcVictoryCoinReward",
+   "cross_refs": [
+    "b14",
+    "g02"
+   ]
+  },
+  {
+   "id": "p01_drink_status_drink",
+   "name": "p01_drink_status_drink",
+   "category": "bar_drink_skill",
+   "address": "0x144cf70e0",
+   "confidence": "confirmed",
+   "role": "BCS_DrinkerStatusComponent::Drink UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_DrinkerStatusComponent::Drink to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144da9a40",
+    "b05 Cheer state calls BCS_DrinkerStatusComponent:Drink on player/bartender"
+   ],
+   "reflection_class": "BCS_DrinkerStatusComponent",
+   "reflection_function": "Drink",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_drink_status_init",
+   "name": "p01_drink_status_init",
+   "category": "bar_drink_skill",
+   "address": "0x144cf8b00",
+   "confidence": "high",
+   "role": "BCS_DrinkerStatusComponent::Init UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_DrinkerStatusComponent::Init to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144daa7f0"
+   ],
+   "reflection_class": "BCS_DrinkerStatusComponent",
+   "reflection_function": "Init",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_drink_status_would_bust",
+   "name": "p01_drink_status_would_bust",
+   "category": "bar_drink_skill",
+   "address": "0x144cfb360",
+   "confidence": "confirmed",
+   "role": "BCS_DrinkerStatusComponent::WouldBustOnDrink UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_DrinkerStatusComponent::WouldBustOnDrink to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144dab4b0",
+    "b05 Cheer state uses WouldBustOnDrink alongside Drink for bust evaluation"
+   ],
+   "reflection_class": "BCS_DrinkerStatusComponent",
+   "reflection_function": "WouldBustOnDrink",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_drink_status_can_drink",
+   "name": "p01_drink_status_can_drink",
+   "category": "bar_drink_skill",
+   "address": "0x144cf6d30",
+   "confidence": "high",
+   "role": "BCS_DrinkerStatusComponent::CanDrink UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_DrinkerStatusComponent::CanDrink to this exec thunk",
+    "llvm-objdump: body calls 0x144de29b0 and reflection setup helpers"
+   ],
+   "reflection_class": "BCS_DrinkerStatusComponent",
+   "reflection_function": "CanDrink",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_skill_component_activate",
+   "name": "p01_skill_component_activate",
+   "category": "bar_drink_skill",
+   "address": "0x144cf6440",
+   "confidence": "confirmed",
+   "role": "BCS_DrinkerSkillComponent::ActivateSkillItem UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_DrinkerSkillComponent::ActivateSkillItem to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144da8760",
+    "g01 skill-use rules and b09 skill item data reference ActivateSkillItem"
+   ],
+   "reflection_class": "BCS_DrinkerSkillComponent",
+   "reflection_function": "ActivateSkillItem",
+   "cross_refs": [
+    "b05",
+    "b09",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_search_build_assignments",
+   "name": "p01_search_build_assignments",
+   "category": "search_scoring_fam",
+   "address": "0x144d1c7e0",
+   "confidence": "confirmed",
+   "role": "BCS_SoulSubsystem::BuildSearchAssignments UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SoulSubsystem::BuildSearchAssignments to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e2a3f0",
+    "b10/r18 note the native body previously was not decompiled; this pipeline decompiles thunk and implementation"
+   ],
+   "reflection_class": "BCS_SoulSubsystem",
+   "reflection_function": "BuildSearchAssignments",
+   "cross_refs": [
+    "b10",
+    "g03",
+    "r18"
+   ]
+  },
+  {
+   "id": "p01_search_start",
+   "name": "p01_search_start",
+   "category": "search_scoring_fam",
+   "address": "0x144d2a550",
+   "confidence": "high",
+   "role": "BCS_SearchModeSubsystem::Start UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SearchModeSubsystem::Start to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e200f0",
+    "b05: BP_PlayerController_MainGame calls SearchModeSubsystem:Start(true/false,false)"
+   ],
+   "reflection_class": "BCS_SearchModeSubsystem",
+   "reflection_function": "Start",
+   "cross_refs": [
+    "b05",
+    "g03"
+   ]
+  },
+  {
+   "id": "p01_search_update_alcohol",
+   "name": "p01_search_update_alcohol",
+   "category": "search_scoring_fam",
+   "address": "0x144d25a00",
+   "confidence": "high",
+   "role": "BCS_SearchModeSubsystem::OnUpdateAlcohol UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SearchModeSubsystem::OnUpdateAlcohol to this exec thunk",
+    "decompile target and implementation thunk resolve to body 0x144e20da0 via 0x144e1b430"
+   ],
+   "reflection_class": "BCS_SearchModeSubsystem",
+   "reflection_function": "OnUpdateAlcohol",
+   "cross_refs": [
+    "b10",
+    "g03"
+   ]
+  },
+  {
+   "id": "p01_search_resume_from_save",
+   "name": "p01_search_resume_from_save",
+   "category": "search_scoring_fam",
+   "address": "0x144d27630",
+   "confidence": "high",
+   "role": "BCS_SearchModeSubsystem::ResumeFromSave UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SearchModeSubsystem::ResumeFromSave to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e1e040"
+   ],
+   "reflection_class": "BCS_SearchModeSubsystem",
+   "reflection_function": "ResumeFromSave",
+   "cross_refs": [
+    "b10",
+    "g03"
+   ]
+  },
+  {
+   "id": "p01_soul_round_coin_multiplier",
+   "name": "p01_soul_round_coin_multiplier",
+   "category": "search_scoring_fam",
+   "address": "0x144d20980",
+   "confidence": "high",
+   "role": "BCS_SoulSubsystem::GetRoundCoinGainedMultiplier UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SoulSubsystem::GetRoundCoinGainedMultiplier to this exec thunk",
+    "body calls 0x141189300, 0x144d14460, 0x1411c4430, 0x1411400d0; used by win coin calculation (g02 U08)"
+   ],
+   "reflection_class": "BCS_SoulSubsystem",
+   "reflection_function": "GetRoundCoinGainedMultiplier",
+   "cross_refs": [
+    "b10",
+    "g02",
+    "g03"
+   ]
+  },
+  {
+   "id": "p01_soul_special_drink_multiplier",
+   "name": "p01_soul_special_drink_multiplier",
+   "category": "search_scoring_fam",
+   "address": "0x144d218a0",
+   "confidence": "confirmed",
+   "role": "BCS_SoulSubsystem::GetSpecialDrinkRateMultiplier UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SoulSubsystem::GetSpecialDrinkRateMultiplier to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e2e120"
+   ],
+   "reflection_class": "BCS_SoulSubsystem",
+   "reflection_function": "GetSpecialDrinkRateMultiplier",
+   "cross_refs": [
+    "b09",
+    "g01",
+    "g03"
+   ]
+  },
+  {
+   "id": "p01_soul_effective_required_coin",
+   "name": "p01_soul_effective_required_coin",
+   "category": "search_scoring_fam",
+   "address": "0x144d1f4b0",
+   "confidence": "high",
+   "role": "BCS_SoulSubsystem::GetEffectiveRequiredCoin UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SoulSubsystem::GetEffectiveRequiredCoin to this exec thunk",
+    "decompile target 0x144d1f4b0; implementation body at 0x144e2d9e0"
+   ],
+   "reflection_class": "BCS_SoulSubsystem",
+   "reflection_function": "GetEffectiveRequiredCoin",
+   "cross_refs": [
+    "b10",
+    "g03"
+   ]
+  },
+  {
+   "id": "p01_maingame_select_random_fam_skill",
+   "name": "p01_maingame_select_random_fam_skill",
+   "category": "search_scoring_fam",
+   "address": "0x144d279a0",
+   "confidence": "confirmed",
+   "role": "BCS_MainGameSubsystem::SelectRandomFamSkillItem UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::SelectRandomFamSkillItem to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144df6c00",
+    "b05 SuggestChangeRules state calls SelectRandomFamSkillItem K[116]"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "SelectRandomFamSkillItem",
+   "cross_refs": [
+    "b05",
+    "b09",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_maingame_add_fam_rule_gauge",
+   "name": "p01_maingame_add_fam_rule_gauge",
+   "category": "search_scoring_fam",
+   "address": "0x144d1b7f0",
+   "confidence": "confirmed",
+   "role": "BCS_MainGameSubsystem::AddFamRuleGauge UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::AddFamRuleGauge to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144deb110"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "AddFamRuleGauge",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_maingame_apply_fam_skill",
+   "name": "p01_maingame_apply_fam_skill",
+   "category": "search_scoring_fam",
+   "address": "0x144d1bf50",
+   "confidence": "confirmed",
+   "role": "BCS_MainGameSubsystem::ApplyFamSkill UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::ApplyFamSkill to this exec thunk",
+    "llvm-objdump: wrapper calls implementation entry 0x144deb9c0 (jumps to 0x144deb9f0)"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "ApplyFamSkill",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_maingame_pay_fam_rule_cost",
+   "name": "p01_maingame_pay_fam_rule_cost",
+   "category": "search_scoring_fam",
+   "address": "0x144d26100",
+   "confidence": "high",
+   "role": "BCS_MainGameSubsystem::PayFamRuleChangeCost UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::PayFamRuleChangeCost to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144df3310"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "PayFamRuleChangeCost",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_maingame_reset_fam_gauge",
+   "name": "p01_maingame_reset_fam_gauge",
+   "category": "search_scoring_fam",
+   "address": "0x144d273a0",
+   "confidence": "high",
+   "role": "BCS_MainGameSubsystem::ResetFamRuleGauge UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::ResetFamRuleGauge to this exec thunk",
+    "b05 SuggestChangeRules fast path calls ResetFamRuleGauge K[9]",
+    "llvm-objdump: body calls 0x144df5cd0, 0x144e106e0, 0x144e106f0, 0x144e344b0"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "ResetFamRuleGauge",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_maingame_fam_gauge_full",
+   "name": "p01_maingame_fam_gauge_full",
+   "category": "search_scoring_fam",
+   "address": "0x144d239a0",
+   "confidence": "high",
+   "role": "BCS_MainGameSubsystem::IsFamRuleGaugeFull UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::IsFamRuleGaugeFull to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144df2790"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "IsFamRuleGaugeFull",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_maingame_bartender_fam_gauge",
+   "name": "p01_maingame_bartender_fam_gauge",
+   "category": "search_scoring_fam",
+   "address": "0x144d24f40",
+   "confidence": "high",
+   "role": "BCS_MainGameSubsystem::OnBartenderDrinkedForFamRuleGauge UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::OnBartenderDrinkedForFamRuleGauge to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144df2fa0"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "OnBartenderDrinkedForFamRuleGauge",
+   "cross_refs": [
+    "b05",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_game_phase_start_thunk",
+   "name": "p01_game_phase_start_thunk",
+   "category": "search_scoring_fam",
+   "address": "0x144d2a620",
+   "confidence": "high",
+   "role": "BCS_GamePhaseSubsystem::StartGamePhase UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_GamePhaseSubsystem::StartGamePhase to this exec thunk",
+    "b05: LV_Sandbox_MainGame script and BP_PlayerController_MainGame call StartGamePhase; MainGame subsystem overrides",
+    "implementation candidate 0x144dd6b90 in decompile set; exact body target confirmed when decompiled wrapper is inspected"
+   ],
+   "reflection_class": "BCS_GamePhaseSubsystem",
+   "reflection_function": "StartGamePhase",
+   "cross_refs": [
+    "b05"
+   ]
+  },
+  {
+   "id": "p01_ui_open_choice_dialog",
+   "name": "p01_ui_open_choice_dialog",
+   "category": "umg_ui",
+   "address": "0x144d25a90",
+   "confidence": "confirmed",
+   "role": "BCS_MenuRootWidget::OpenChoiceDialog UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MenuRootWidget::OpenChoiceDialog to this exec thunk",
+    "b05: WB_Title calls OpenChoiceDialog K[170] @4695 for challenge continue; generic choice dialog path",
+    "llvm-objdump: wrapper calls implementation 0x144e3ae00"
+   ],
+   "reflection_class": "BCS_MenuRootWidget",
+   "reflection_function": "OpenChoiceDialog",
+   "cross_refs": [
+    "b05",
+    "b18"
+   ]
+  },
+  {
+   "id": "p01_ui_open_confirm_dialog",
+   "name": "p01_ui_open_confirm_dialog",
+   "category": "umg_ui",
+   "address": "0x144d25c30",
+   "confidence": "confirmed",
+   "role": "BCS_MenuRootWidget::OpenConfirmDialog UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MenuRootWidget::OpenConfirmDialog to this exec thunk",
+    "b05: WB_Title calls OpenConfirmDialog(WB_Setting_Confirm_C, request NewGame) when a save exists",
+    "llvm-objdump: wrapper calls implementation 0x144e3b0a0"
+   ],
+   "reflection_class": "BCS_MenuRootWidget",
+   "reflection_function": "OpenConfirmDialog",
+   "cross_refs": [
+    "b05",
+    "b18"
+   ]
+  },
+  {
+   "id": "p01_ui_choice_dialog_result",
+   "name": "p01_ui_choice_dialog_result",
+   "category": "umg_ui",
+   "address": "0x144d220c0",
+   "confidence": "confirmed",
+   "role": "BCS_MenuRootWidget::HandleChoiceDialogResult UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MenuRootWidget::HandleChoiceDialogResult to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e39df0"
+   ],
+   "reflection_class": "BCS_MenuRootWidget",
+   "reflection_function": "HandleChoiceDialogResult",
+   "cross_refs": [
+    "b05",
+    "b18"
+   ]
+  },
+  {
+   "id": "p01_ui_run_skill_set_item",
+   "name": "p01_ui_run_skill_set_item",
+   "category": "umg_ui",
+   "address": "0x144d29880",
+   "confidence": "high",
+   "role": "BCS_RunSkillWidget::SetSkillScriptFromItem UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_RunSkillWidget::SetSkillScriptFromItem to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e7dd50",
+    "companion widgets BCS_ViewModel_SkillItemCard and BCS_RunSkillWidget appear in native UMG/MVVM class list"
+   ],
+   "reflection_class": "BCS_RunSkillWidget",
+   "reflection_function": "SetSkillScriptFromItem",
+   "cross_refs": [
+    "b05",
+    "a14"
+   ]
+  },
+  {
+   "id": "p01_ui_run_skill_start",
+   "name": "p01_ui_run_skill_start",
+   "category": "umg_ui",
+   "address": "0x144d2a6e0",
+   "confidence": "high",
+   "role": "BCS_RunSkillWidget::StartSkillScript UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_RunSkillWidget::StartSkillScript to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x14448bba0",
+    "skill activation UI flow pairs with BCS_DrinkerSkillComponent::ActivateSkillItem"
+   ],
+   "reflection_class": "BCS_RunSkillWidget",
+   "reflection_function": "StartSkillScript",
+   "cross_refs": [
+    "b05",
+    "b09"
+   ]
+  },
+  {
+   "id": "p01_ui_settings_decide",
+   "name": "p01_ui_settings_decide",
+   "category": "umg_ui",
+   "address": "0x144d1d860",
+   "confidence": "high",
+   "role": "BCS_SettingMenuWidget::Decide UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SettingMenuWidget::Decide to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144cec630",
+    "b15/Boot state machine documents WB_Setting settings flow (SettingMenuWidgetClass)"
+   ],
+   "reflection_class": "BCS_SettingMenuWidget",
+   "reflection_function": "Decide",
+   "cross_refs": [
+    "b15"
+   ]
+  },
+  {
+   "id": "p01_ui_skill_card_init",
+   "name": "p01_ui_skill_card_init",
+   "category": "umg_ui",
+   "address": "0x144d356d0",
+   "confidence": "high",
+   "role": "BCS_ViewModel_SkillItemCard::Initialize UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_ViewModel_SkillItemCard::Initialize to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e94da0",
+    "MVVM view-model class surfaced in native reflection tables; g01 catalog supplies skill card fields"
+   ],
+   "reflection_class": "BCS_ViewModel_SkillItemCard",
+   "reflection_function": "Initialize",
+   "cross_refs": [
+    "b09",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_save_async_save_data",
+   "name": "p01_save_async_save_data",
+   "category": "save_profile",
+   "address": "0x144d1c540",
+   "confidence": "confirmed",
+   "role": "BCS_PlayerProgressSubsystem::AsyncSaveData UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::AsyncSaveData to this exec thunk",
+    "b05: WB_GameOver calls AsyncSaveData after growth/retry flows (K[32], K[42])",
+    "llvm-objdump: wrapper calls implementation entry 0x144e06500 (jumps to body 0x144e06510)"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "AsyncSaveData",
+   "cross_refs": [
+    "b05",
+    "d09"
+   ]
+  },
+  {
+   "id": "p01_save_delete_save_data",
+   "name": "p01_save_delete_save_data",
+   "category": "save_profile",
+   "address": "0x144d1d8a0",
+   "confidence": "high",
+   "role": "BCS_PlayerProgressSubsystem::DeleteSaveData UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::DeleteSaveData to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e09660"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "DeleteSaveData",
+   "cross_refs": [
+    "d09"
+   ]
+  },
+  {
+   "id": "p01_save_does_save_exist",
+   "name": "p01_save_does_save_exist",
+   "category": "save_profile",
+   "address": "0x144d1d9e0",
+   "confidence": "confirmed",
+   "role": "BCS_PlayerProgressSubsystem::DoesSaveDataExist UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::DoesSaveDataExist to this exec thunk",
+    "b05: WB_Title Button_Continue enabled iff DoesSaveDataExist K[277] and New Game checks it K[84]",
+    "llvm-objdump: wrapper calls implementation 0x144e09b70"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "DoesSaveDataExist",
+   "cross_refs": [
+    "b05",
+    "d09"
+   ]
+  },
+  {
+   "id": "p01_save_request_initial",
+   "name": "p01_save_request_initial",
+   "category": "save_profile",
+   "address": "0x144d27160",
+   "confidence": "high",
+   "role": "BCS_PlayerProgressSubsystem::RequestCreateInitialSaveData UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::RequestCreateInitialSaveData to this exec thunk",
+    "save lifecycle entry for new-game initial save; paired with AsyncSaveData"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "RequestCreateInitialSaveData",
+   "cross_refs": [
+    "d09"
+   ]
+  },
+  {
+   "id": "p01_save_restore_skill_items",
+   "name": "p01_save_restore_skill_items",
+   "category": "save_profile",
+   "address": "0x144d275f0",
+   "confidence": "high",
+   "role": "BCS_PlayerProgressSubsystem::RestoreCurrentSkillItemsFromSaveData UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::RestoreCurrentSkillItemsFromSaveData to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e09fe0"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "RestoreCurrentSkillItemsFromSaveData",
+   "cross_refs": [
+    "d09",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_save_skill_items",
+   "name": "p01_save_skill_items",
+   "category": "save_profile",
+   "address": "0x144d277e0",
+   "confidence": "medium",
+   "role": "BCS_MainGameSubsystem::SaveSkillItemsToSaveData UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_MainGameSubsystem::SaveSkillItemsToSaveData to this exec thunk (decompile-target note called it PlayerProgressSubsystem; reflection row is the authority)",
+    "llvm-objdump: wrapper calls implementation 0x144df6be0"
+   ],
+   "reflection_class": "BCS_MainGameSubsystem",
+   "reflection_function": "SaveSkillItemsToSaveData",
+   "cross_refs": [
+    "d09",
+    "g01"
+   ]
+  },
+  {
+   "id": "p01_soul_read_save",
+   "name": "p01_soul_read_save",
+   "category": "save_profile",
+   "address": "0x144d26460",
+   "confidence": "high",
+   "role": "BCS_SoulSubsystem::ReadFromSaveData UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SoulSubsystem::ReadFromSaveData to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e31ec0",
+    "b08 save-schema report lists SoulSubsystem ReadFromSaveData/WriteToSaveData"
+   ],
+   "reflection_class": "BCS_SoulSubsystem",
+   "reflection_function": "ReadFromSaveData",
+   "cross_refs": [
+    "b08",
+    "d09"
+   ]
+  },
+  {
+   "id": "p01_soul_write_save",
+   "name": "p01_soul_write_save",
+   "category": "save_profile",
+   "address": "0x144d2ad20",
+   "confidence": "high",
+   "role": "BCS_SoulSubsystem::WriteToSaveData UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_SoulSubsystem::WriteToSaveData to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e35e90",
+    "b08 save-schema report lists WriteToSaveData and SearchAssignments serialization"
+   ],
+   "reflection_class": "BCS_SoulSubsystem",
+   "reflection_function": "WriteToSaveData",
+   "cross_refs": [
+    "b08",
+    "d09"
+   ]
+  },
+  {
+   "id": "p01_progress_add_battle_xp",
+   "name": "p01_progress_add_battle_xp",
+   "category": "save_profile",
+   "address": "0x144d1b220",
+   "confidence": "high",
+   "role": "BCS_PlayerProgressSubsystem::AddBattleXP UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::AddBattleXP to this exec thunk",
+    "b05: WB_GameOver calls AddBattleXP K[23]-K[24]; b14 H2/H3 and g02 U01 track exact formula",
+    "llvm-objdump: wrapper calls implementation 0x144e05570"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "AddBattleXP",
+   "cross_refs": [
+    "b05",
+    "b14",
+    "g02"
+   ]
+  },
+  {
+   "id": "p01_progress_add_coin",
+   "name": "p01_progress_add_coin",
+   "category": "save_profile",
+   "address": "0x144d1b310",
+   "confidence": "high",
+   "role": "BCS_PlayerProgressSubsystem::AddCoin UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::AddCoin to this exec thunk",
+    "b14 Victories call CalcVictoryCoinReward then AddCoin; g02 U08 tracks coin multipliers",
+    "llvm-objdump: wrapper calls implementation entry 0x144e12810 (body 0x144e12820)"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "AddCoin",
+   "cross_refs": [
+    "b05",
+    "b14",
+    "g02"
+   ]
+  },
+  {
+   "id": "p01_progress_cumulative_xp_table",
+   "name": "p01_progress_cumulative_xp_table",
+   "category": "save_profile",
+   "address": "0x144d1eac0",
+   "confidence": "high",
+   "role": "BCS_PlayerProgressSubsystem::GetCumulativeXPTable UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::GetCumulativeXPTable to this exec thunk",
+    "b14 H1/g02 xp table identify cumulative XP table derived from DT_PlayerLevelStatus; decompile resolves body",
+    "llvm-objdump: wrapper calls implementation 0x144e0a7b0"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "GetCumulativeXPTable",
+   "cross_refs": [
+    "b14",
+    "g02",
+    "a14"
+   ]
+  },
+  {
+   "id": "p01_progress_level_params",
+   "name": "p01_progress_level_params",
+   "category": "save_profile",
+   "address": "0x144d1fd10",
+   "confidence": "high",
+   "role": "BCS_PlayerProgressSubsystem::GetLevelParams UE reflection exec thunk",
+   "evidence": [
+    "native UFunction reflection row maps BCS_PlayerProgressSubsystem::GetLevelParams to this exec thunk",
+    "b05 WB_GameOver calls GetLevelParams K[9]-K[21]; b14/g02 U04 tracks display names/rows",
+    "llvm-objdump: wrapper calls implementation 0x144e0b060"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "GetLevelParams",
+   "cross_refs": [
+    "b05",
+    "b14",
+    "g02"
+   ]
+  },
+  {
+   "id": "p01_progress_effective_total_xp",
+   "name": "p01_progress_effective_total_xp",
+   "category": "save_profile",
+   "address": "0x144d1f550",
+   "confidence": "medium",
+   "role": "BCS_PlayerProgressSubsystem::GetEffectiveTotalXP exec thunk (shared with GetTotalXP row)",
+   "evidence": [
+    "native UFunction reflection row(s) map BCS_PlayerProgressSubsystem::GetEffectiveTotalXP and GetTotalXP to this exec thunk",
+    "llvm-objdump: wrapper calls implementation 0x144e0ad70"
+   ],
+   "reflection_class": "BCS_PlayerProgressSubsystem",
+   "reflection_function": "GetEffectiveTotalXP",
+   "cross_refs": [
+    "b14",
+    "g02"
+   ]
+  }
+ ]
+}

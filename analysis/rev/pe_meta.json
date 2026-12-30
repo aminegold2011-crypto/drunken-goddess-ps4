@@ -1,0 +1,180 @@
+{
+ "schema": "dgps4.rev.pe_meta/1",
+ "machine": "0x8664",
+ "pe_magic": "0x020b",
+ "timestamp": 2396626175,
+ "image_base": "0x140000000",
+ "entry_rva": "0x67cb628",
+ "entry_va": "0x1467cb628",
+ "size_of_image": "0x93de000",
+ "size_of_headers": "0x600",
+ "subsystem": 2,
+ "dll_characteristics": "0x8160",
+ "section_alignment": 4096,
+ "file_alignment": 512,
+ "sections": [
+  {
+   "name": ".text",
+   "rva": "0x1000",
+   "vsize": "0x68efbac",
+   "raw_offset": "0x600",
+   "raw_size": "0x68efc00",
+   "characteristics": "0x60000020"
+  },
+  {
+   "name": ".rdata",
+   "rva": "0x68f1000",
+   "vsize": "0x1d3adec",
+   "raw_offset": "0x68f0200",
+   "raw_size": "0x1d3ae00",
+   "characteristics": "0x40000040"
+  },
+  {
+   "name": ".data",
+   "rva": "0x862c000",
+   "vsize": "0x5478e8",
+   "raw_offset": "0x862b000",
+   "raw_size": "0x1cb600",
+   "characteristics": "0xc0000040"
+  },
+  {
+   "name": ".pdata",
+   "rva": "0x8b74000",
+   "vsize": "0x53fa0c",
+   "raw_offset": "0x87f6600",
+   "raw_size": "0x53fc00",
+   "characteristics": "0x40000040"
+  },
+  {
+   "name": ".msvcjmc",
+   "rva": "0x90b4000",
+   "vsize": "0x8",
+   "raw_offset": "0x8d36200",
+   "raw_size": "0x200",
+   "characteristics": "0xc0000040"
+  },
+  {
+   "name": "_RDATA",
+   "rva": "0x90b5000",
+   "vsize": "0x5d410",
+   "raw_offset": "0x8d36400",
+   "raw_size": "0x5d600",
+   "characteristics": "0x40000040"
+  },
+  {
+   "name": ".rsrc",
+   "rva": "0x9113000",
+   "vsize": "0x8c6ec",
+   "raw_offset": "0x8d93a00",
+   "raw_size": "0x8c800",
+   "characteristics": "0x40000040"
+  },
+  {
+   "name": ".reloc",
+   "rva": "0x91a0000",
+   "vsize": "0x23d218",
+   "raw_offset": "0x8e20200",
+   "raw_size": "0x23d400",
+   "characteristics": "0x42000040"
+  }
+ ],
+ "data_directories": [
+  {
+   "name": "export",
+   "rva": "0x8623bf0",
+   "size": 3804
+  },
+  {
+   "name": "import",
+   "rva": "0x8624acc",
+   "size": 840
+  },
+  {
+   "name": "resource",
+   "rva": "0x9113000",
+   "size": 575212
+  },
+  {
+   "name": "exception",
+   "rva": "0x8b74000",
+   "size": 5503500
+  },
+  {
+   "name": "security",
+   "rva": "0x905d600",
+   "size": 15656
+  },
+  {
+   "name": "basereloc",
+   "rva": "0x91a0000",
+   "size": 2347544
+  },
+  {
+   "name": "debug",
+   "rva": "0x8110340",
+   "size": 112
+  },
+  {
+   "name": "architecture",
+   "rva": null,
+   "size": 0
+  },
+  {
+   "name": "globalptr",
+   "rva": null,
+   "size": 0
+  },
+  {
+   "name": "tls",
+   "rva": "0x8110400",
+   "size": 40
+  },
+  {
+   "name": "load_config",
+   "rva": "0x80cf2d0",
+   "size": 320
+  },
+  {
+   "name": "bound_import",
+   "rva": null,
+   "size": 0
+  },
+  {
+   "name": "iat",
+   "rva": "0x68f1000",
+   "size": 8032
+  },
+  {
+   "name": "delay_import",
+   "rva": "0x86217d4",
+   "size": 448
+  },
+  {
+   "name": "clr_runtime",
+   "rva": null,
+   "size": 0
+  },
+  {
+   "name": "reserved",
+   "rva": null,
+   "size": 0
+  }
+ ],
+ "input": {
+  "size_bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "pdata": {
+  "entry_count": 458666,
+  "valid_text_ranges": 458625,
+  "unique_ranges": 458625,
+  "primary_function_starts": 275393,
+  "chained_unwind_fragments": 183232,
+  "unwind_info_unreadable": 0,
+  "text_bytes_covered": 105105438,
+  "text_vsize": 110033836,
+  "coverage_ratio": 0.95521,
+  "ranges_sha256": "24a2e15f6b98bacc482f01bd45b6c4ac54280100da8257917705ad48308d251c",
+  "note": "valid_text_ranges counts every .pdata RUNTIME_FUNCTION in .text; MSVC chained-unwind entries (UNW_FLAG_CHAININFO) are contiguous prologue/epilogue/funclet fragments of a primary function and are not separate function starts."
+ }
+}

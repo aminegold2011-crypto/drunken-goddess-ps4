@@ -1,0 +1,574 @@
+{
+ "schema": "dgps4.rev.exports/1",
+ "count": 94,
+ "dll_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+ "functions": [
+  {
+   "ordinal": 1,
+   "name": "AmdPowerXpressRequestHighPerformance",
+   "rva": "0x8707814",
+   "va": "0x148707814"
+  },
+  {
+   "ordinal": 2,
+   "name": "D3D12SDKPath",
+   "rva": "0x8707818",
+   "va": "0x148707818"
+  },
+  {
+   "ordinal": 3,
+   "name": "D3D12SDKVersion",
+   "rva": "0x755344c",
+   "va": "0x14755344c"
+  },
+  {
+   "ordinal": 4,
+   "name": "INTC_D3D11_XessCreateContext",
+   "rva": "0x64b4d20",
+   "va": "0x1464b4d20"
+  },
+  {
+   "ordinal": 5,
+   "name": "INTC_D3D11_XessDestroyContext",
+   "rva": "0x64b4d50",
+   "va": "0x1464b4d50"
+  },
+  {
+   "ordinal": 6,
+   "name": "INTC_D3D11_XessExecute",
+   "rva": "0x64b4d80",
+   "va": "0x1464b4d80"
+  },
+  {
+   "ordinal": 7,
+   "name": "INTC_D3D11_XessForceLegacyScaleFactors",
+   "rva": "0x64b4db0",
+   "va": "0x1464b4db0"
+  },
+  {
+   "ordinal": 8,
+   "name": "INTC_D3D11_XessGetExposureMultiplier",
+   "rva": "0x64b4de0",
+   "va": "0x1464b4de0"
+  },
+  {
+   "ordinal": 9,
+   "name": "INTC_D3D11_XessGetInitParams",
+   "rva": "0x64b4e10",
+   "va": "0x1464b4e10"
+  },
+  {
+   "ordinal": 10,
+   "name": "INTC_D3D11_XessGetInputResolution",
+   "rva": "0x64b4e40",
+   "va": "0x1464b4e40"
+  },
+  {
+   "ordinal": 11,
+   "name": "INTC_D3D11_XessGetIntelXeFXVersion",
+   "rva": "0x64b4e90",
+   "va": "0x1464b4e90"
+  },
+  {
+   "ordinal": 12,
+   "name": "INTC_D3D11_XessGetJitterScale",
+   "rva": "0x64b4ec0",
+   "va": "0x1464b4ec0"
+  },
+  {
+   "ordinal": 13,
+   "name": "INTC_D3D11_XessGetOptimalInputResolution",
+   "rva": "0x64b4f00",
+   "va": "0x1464b4f00"
+  },
+  {
+   "ordinal": 14,
+   "name": "INTC_D3D11_XessGetProfilingData",
+   "rva": "0x64b4f60",
+   "va": "0x1464b4f60"
+  },
+  {
+   "ordinal": 15,
+   "name": "INTC_D3D11_XessGetVelocityScale",
+   "rva": "0x64b4f90",
+   "va": "0x1464b4f90"
+  },
+  {
+   "ordinal": 16,
+   "name": "INTC_D3D11_XessGetVersion",
+   "rva": "0x64b4fd0",
+   "va": "0x1464b4fd0"
+  },
+  {
+   "ordinal": 17,
+   "name": "INTC_D3D11_XessInit",
+   "rva": "0x64b5000",
+   "va": "0x1464b5000"
+  },
+  {
+   "ordinal": 18,
+   "name": "INTC_D3D11_XessIsOptimalDriver",
+   "rva": "0x64b5030",
+   "va": "0x1464b5030"
+  },
+  {
+   "ordinal": 19,
+   "name": "INTC_D3D11_XessSelectNetworkModel",
+   "rva": "0x64b5060",
+   "va": "0x1464b5060"
+  },
+  {
+   "ordinal": 20,
+   "name": "INTC_D3D11_XessSetExposureMultiplier",
+   "rva": "0x64b5090",
+   "va": "0x1464b5090"
+  },
+  {
+   "ordinal": 21,
+   "name": "INTC_D3D11_XessSetJitterScale",
+   "rva": "0x64b50c0",
+   "va": "0x1464b50c0"
+  },
+  {
+   "ordinal": 22,
+   "name": "INTC_D3D11_XessSetLoggingCallback",
+   "rva": "0x64b5100",
+   "va": "0x1464b5100"
+  },
+  {
+   "ordinal": 23,
+   "name": "INTC_D3D11_XessSetVelocityScale",
+   "rva": "0x64b5140",
+   "va": "0x1464b5140"
+  },
+  {
+   "ordinal": 24,
+   "name": "INTC_D3D12_GetApplicationInfo",
+   "rva": "0x64b52d0",
+   "va": "0x1464b52d0"
+  },
+  {
+   "ordinal": 25,
+   "name": "INTC_D3D12_GetDeviceParams",
+   "rva": "0x64b5330",
+   "va": "0x1464b5330"
+  },
+  {
+   "ordinal": 26,
+   "name": "INTC_D3D12_GetGpuCrashDumpBufferInfo",
+   "rva": "0x64b5360",
+   "va": "0x1464b5360"
+  },
+  {
+   "ordinal": 27,
+   "name": "INTC_D3D12_GetOfflineCompilationDevice",
+   "rva": "0x64b5380",
+   "va": "0x1464b5380"
+  },
+  {
+   "ordinal": 28,
+   "name": "INTC_D3D12_GpuCrashDumpOnCommandListCreate",
+   "rva": "0x64b5450",
+   "va": "0x1464b5450"
+  },
+  {
+   "ordinal": 29,
+   "name": "INTC_D3D12_GpuCrashDumpOnCommandListDestroy",
+   "rva": "0x64b5470",
+   "va": "0x1464b5470"
+  },
+  {
+   "ordinal": 30,
+   "name": "INTC_D3D12_GpuCrashDumpOnCommandListSubmit",
+   "rva": "0x64b5490",
+   "va": "0x1464b5490"
+  },
+  {
+   "ordinal": 31,
+   "name": "INTC_D3D12_GpuCrashDumpOnDeviceDestroy",
+   "rva": "0x64b54e0",
+   "va": "0x1464b54e0"
+  },
+  {
+   "ordinal": 32,
+   "name": "INTC_D3D12_RegisterDriverCallbacks",
+   "rva": "0x64b5500",
+   "va": "0x1464b5500"
+  },
+  {
+   "ordinal": 33,
+   "name": "INTC_D3D12_SetOfflineCompilationDevice",
+   "rva": "0x64b5580",
+   "va": "0x1464b5580"
+  },
+  {
+   "ordinal": 34,
+   "name": "NvOptimusEnablement",
+   "rva": "0x8707810",
+   "va": "0x148707810"
+  },
+  {
+   "ordinal": 35,
+   "name": "agsCheckDriverVersion",
+   "rva": "0x677aa40",
+   "va": "0x14677aa40"
+  },
+  {
+   "ordinal": 36,
+   "name": "agsDeInitialize",
+   "rva": "0x67767e0",
+   "va": "0x1467767e0"
+  },
+  {
+   "ordinal": 37,
+   "name": "agsDriverExtensionsDX11_BeginUAVOverlap",
+   "rva": "0x67773a0",
+   "va": "0x1467773a0"
+  },
+  {
+   "ordinal": 38,
+   "name": "agsDriverExtensionsDX11_CreateDevice",
+   "rva": "0x6777420",
+   "va": "0x146777420"
+  },
+  {
+   "ordinal": 39,
+   "name": "agsDriverExtensionsDX11_CreateFromDevice",
+   "rva": "0x67777e0",
+   "va": "0x1467777e0"
+  },
+  {
+   "ordinal": 40,
+   "name": "agsDriverExtensionsDX11_Destroy",
+   "rva": "0x6777870",
+   "va": "0x146777870"
+  },
+  {
+   "ordinal": 41,
+   "name": "agsDriverExtensionsDX11_DestroyDevice",
+   "rva": "0x6777890",
+   "va": "0x146777890"
+  },
+  {
+   "ordinal": 42,
+   "name": "agsDriverExtensionsDX11_EndUAVOverlap",
+   "rva": "0x6777980",
+   "va": "0x146777980"
+  },
+  {
+   "ordinal": 43,
+   "name": "agsDriverExtensionsDX11_GetMaxClipRects",
+   "rva": "0x6777a00",
+   "va": "0x146777a00"
+  },
+  {
+   "ordinal": 44,
+   "name": "agsDriverExtensionsDX11_IASetPrimitiveTopology",
+   "rva": "0x6777a50",
+   "va": "0x146777a50"
+  },
+  {
+   "ordinal": 45,
+   "name": "agsDriverExtensionsDX11_MultiDrawIndexedInstancedIndirect",
+   "rva": "0x6777ab0",
+   "va": "0x146777ab0"
+  },
+  {
+   "ordinal": 46,
+   "name": "agsDriverExtensionsDX11_MultiDrawIndexedInstancedIndirectCountIndirect",
+   "rva": "0x6777b80",
+   "va": "0x146777b80"
+  },
+  {
+   "ordinal": 47,
+   "name": "agsDriverExtensionsDX11_MultiDrawInstancedIndirect",
+   "rva": "0x6777c80",
+   "va": "0x146777c80"
+  },
+  {
+   "ordinal": 48,
+   "name": "agsDriverExtensionsDX11_MultiDrawInstancedIndirectCountIndirect",
+   "rva": "0x6777d50",
+   "va": "0x146777d50"
+  },
+  {
+   "ordinal": 49,
+   "name": "agsDriverExtensionsDX11_NumPendingAsyncCompileJobs",
+   "rva": "0x6777e50",
+   "va": "0x146777e50"
+  },
+  {
+   "ordinal": 50,
+   "name": "agsDriverExtensionsDX11_SetClipRects",
+   "rva": "0x6777ea0",
+   "va": "0x146777ea0"
+  },
+  {
+   "ordinal": 51,
+   "name": "agsDriverExtensionsDX11_SetDepthBounds",
+   "rva": "0x6778030",
+   "va": "0x146778030"
+  },
+  {
+   "ordinal": 52,
+   "name": "agsDriverExtensionsDX11_SetDiskShaderCacheEnabled",
+   "rva": "0x67780d0",
+   "va": "0x1467780d0"
+  },
+  {
+   "ordinal": 53,
+   "name": "agsDriverExtensionsDX11_SetMaxAsyncCompileThreadCount",
+   "rva": "0x6778120",
+   "va": "0x146778120"
+  },
+  {
+   "ordinal": 54,
+   "name": "agsDriverExtensionsDX11_SetViewBroadcastMasks",
+   "rva": "0x6778160",
+   "va": "0x146778160"
+  },
+  {
+   "ordinal": 55,
+   "name": "agsDriverExtensionsDX11_WriteBreadcrumb",
+   "rva": "0x67781b0",
+   "va": "0x1467781b0"
+  },
+  {
+   "ordinal": 56,
+   "name": "agsDriverExtensionsDX12_CreateDevice",
+   "rva": "0x6778940",
+   "va": "0x146778940"
+  },
+  {
+   "ordinal": 57,
+   "name": "agsDriverExtensionsDX12_CreateFromDevice",
+   "rva": "0x6778b50",
+   "va": "0x146778b50"
+  },
+  {
+   "ordinal": 58,
+   "name": "agsDriverExtensionsDX12_Destroy",
+   "rva": "0x6778bf0",
+   "va": "0x146778bf0"
+  },
+  {
+   "ordinal": 59,
+   "name": "agsDriverExtensionsDX12_DestroyDevice",
+   "rva": "0x6778c10",
+   "va": "0x146778c10"
+  },
+  {
+   "ordinal": 60,
+   "name": "agsDriverExtensionsDX12_PopMarker",
+   "rva": "0x6778cd0",
+   "va": "0x146778cd0"
+  },
+  {
+   "ordinal": 61,
+   "name": "agsDriverExtensionsDX12_PushMarker",
+   "rva": "0x6778d10",
+   "va": "0x146778d10"
+  },
+  {
+   "ordinal": 62,
+   "name": "agsDriverExtensionsDX12_SetMarker",
+   "rva": "0x6778d50",
+   "va": "0x146778d50"
+  },
+  {
+   "ordinal": 63,
+   "name": "agsGetVersionNumber",
+   "rva": "0x6776920",
+   "va": "0x146776920"
+  },
+  {
+   "ordinal": 64,
+   "name": "agsInitialize",
+   "rva": "0x6776930",
+   "va": "0x146776930"
+  },
+  {
+   "ordinal": 65,
+   "name": "agsSetDisplayMode",
+   "rva": "0x677b1d0",
+   "va": "0x14677b1d0"
+  },
+  {
+   "ordinal": 66,
+   "name": "nsvgCreateRasterizer",
+   "rva": "0x15ff4a0",
+   "va": "0x1415ff4a0"
+  },
+  {
+   "ordinal": 67,
+   "name": "nsvgDelete",
+   "rva": "0x15ff4f0",
+   "va": "0x1415ff4f0"
+  },
+  {
+   "ordinal": 68,
+   "name": "nsvgDeleteRasterizer",
+   "rva": "0x15ff5d0",
+   "va": "0x1415ff5d0"
+  },
+  {
+   "ordinal": 69,
+   "name": "nsvgDuplicatePath",
+   "rva": "0x15ff660",
+   "va": "0x1415ff660"
+  },
+  {
+   "ordinal": 70,
+   "name": "nsvgParse",
+   "rva": "0x15ff710",
+   "va": "0x1415ff710"
+  },
+  {
+   "ordinal": 71,
+   "name": "nsvgParseFromFile",
+   "rva": "0x15ff9e0",
+   "va": "0x1415ff9e0"
+  },
+  {
+   "ordinal": 72,
+   "name": "nsvgParseTransform",
+   "rva": "0x15ffad0",
+   "va": "0x1415ffad0"
+  },
+  {
+   "ordinal": 73,
+   "name": "nsvgRasterize",
+   "rva": "0x15ffae0",
+   "va": "0x1415ffae0"
+  },
+  {
+   "ordinal": 74,
+   "name": "nsvgRasterizeFull",
+   "rva": "0x15ffb40",
+   "va": "0x1415ffb40"
+  },
+  {
+   "ordinal": 75,
+   "name": "src_callback_new",
+   "rva": "0x1f9b3f0",
+   "va": "0x141f9b3f0"
+  },
+  {
+   "ordinal": 76,
+   "name": "src_callback_read",
+   "rva": "0x1f9b4b0",
+   "va": "0x141f9b4b0"
+  },
+  {
+   "ordinal": 77,
+   "name": "src_clone",
+   "rva": "0x1f9b7f0",
+   "va": "0x141f9b7f0"
+  },
+  {
+   "ordinal": 78,
+   "name": "src_delete",
+   "rva": "0x1f9b8b0",
+   "va": "0x141f9b8b0"
+  },
+  {
+   "ordinal": 79,
+   "name": "src_error",
+   "rva": "0x1f9b900",
+   "va": "0x141f9b900"
+  },
+  {
+   "ordinal": 80,
+   "name": "src_float_to_int_array",
+   "rva": "0x1f9b910",
+   "va": "0x141f9b910"
+  },
+  {
+   "ordinal": 81,
+   "name": "src_float_to_short_array",
+   "rva": "0x1f9b980",
+   "va": "0x141f9b980"
+  },
+  {
+   "ordinal": 82,
+   "name": "src_get_channels",
+   "rva": "0x1f9b9f0",
+   "va": "0x141f9b9f0"
+  },
+  {
+   "ordinal": 83,
+   "name": "src_get_description",
+   "rva": "0x1f9ba20",
+   "va": "0x141f9ba20"
+  },
+  {
+   "ordinal": 84,
+   "name": "src_get_name",
+   "rva": "0x1f9ba70",
+   "va": "0x141f9ba70"
+  },
+  {
+   "ordinal": 85,
+   "name": "src_get_version",
+   "rva": "0x1f9bac0",
+   "va": "0x141f9bac0"
+  },
+  {
+   "ordinal": 86,
+   "name": "src_int_to_float_array",
+   "rva": "0x1f9bad0",
+   "va": "0x141f9bad0"
+  },
+  {
+   "ordinal": 87,
+   "name": "src_is_valid_ratio",
+   "rva": "0x1f9bb20",
+   "va": "0x141f9bb20"
+  },
+  {
+   "ordinal": 88,
+   "name": "src_new",
+   "rva": "0x1f9bb40",
+   "va": "0x141f9bb40"
+  },
+  {
+   "ordinal": 89,
+   "name": "src_process",
+   "rva": "0x1f9bd60",
+   "va": "0x141f9bd60"
+  },
+  {
+   "ordinal": 90,
+   "name": "src_reset",
+   "rva": "0x1f9bee0",
+   "va": "0x141f9bee0"
+  },
+  {
+   "ordinal": 91,
+   "name": "src_set_ratio",
+   "rva": "0x1f9bf20",
+   "va": "0x141f9bf20"
+  },
+  {
+   "ordinal": 92,
+   "name": "src_short_to_float_array",
+   "rva": "0x1f9bf60",
+   "va": "0x141f9bf60"
+  },
+  {
+   "ordinal": 93,
+   "name": "src_simple",
+   "rva": "0x1f9bfb0",
+   "va": "0x141f9bfb0"
+  },
+  {
+   "ordinal": 94,
+   "name": "src_strerror",
+   "rva": "0x1f9c040",
+   "va": "0x141f9c040"
+  }
+ ],
+ "ordinal_base": 1,
+ "declared_functions": 94,
+ "declared_names": 94
+}
