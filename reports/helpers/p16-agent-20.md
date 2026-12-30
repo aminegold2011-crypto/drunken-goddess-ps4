@@ -1,182 +1,201 @@
-# p16 — helper agent-20: original search trace/parity evidence (p89) + search matrix verification
+# p16 - helper agent-20: independent search verification, U10 overflow fix, U11/U18/U19 native rules + a6 parity integration
 
 ## Summary
 
-Helper slice for p16 (agent-20), on branch `agent-20/help-p16` based on owner
-`agent-60/p16` @ `b6fd9a2f`:
+Helper slice for p16 (agent-20) on branch `agent-20/help-p16` based on owner
+head `agent-60/p16` @ `5a820621175c23d5402cbf2f92e7d5d2a93b5670`.
 
-1. Integrated the outstanding helper branches `origin/agent-52/help-p16`
-   (`3e870fa5`, includes agent-17's `030d9d13`/`31a828c5` catalog commits) and
-   `origin/agent-28/help-p16` (`6d8e4523`, search_runtime B02 native placement
-   rebind) via merge commit `43b27fde`.
-2. Delivered real original-build search trace evidence from the p89 captures:
-   `tools/gameplay/p16_agent20_p89_search_trace.py` extracts, pins and verifies
-   the search-mode windows of `p02.full_flow` and `p49.late_flow` into
-   `analysis/gameplay/p16_agent20_p89_search_trace.json`, derives two
-   `dg-parity-trace-v1` search-window slices validated with
-   `tools/parity/schema.py`, and cross-checks visible capture text against the
-   pinned cooked localization tables.
-3. Added deterministic tests
-   (`tests/gameplay/test_p16_agent20_p89_search_trace.py`, registered as CTest
-   `gameplay.p16_agent20_p89_search_trace`), documented the evidence in
-   `docs/gameplay/search_runtime.md`, and re-verified the full search
-   conformance matrix.
+1. **Independent verification of owner head 5a82062** (fresh configure +
+   Ninja Release build, 505/505 targets compiled): full CTest **162/162
+   passed**, including `gameplay.p16_agent45_signed_number` (the earlier
+   ctest 161/162 `signed_number` drift is fixed; `python -m unittest
+   tests.gameplay.test_p16_agent45_signed_number` = **8 tests OK**). Full
+   search conformance matrix re-run independently and PASS:
+   p06 oracle 281 vectors, exe probe 128/128, agent-50 40/40+10+12, agent-29
+   STRICT 88/88, agent-51 200/200, agent-53 15/15, agent-28 provenance 81/81,
+   agent-20 p89 trace fixture, agent-57 audit, agent-52 literal audit,
+   agent-46 C02/C09 vectors, generated data check.
+2. **Real search-gap closure - U10 `native_can_advance_challenge` overflow
+   defect (confirmed against the shipping exe, not just the oracle):** agent-6
+   parity found 5 mismatches at `win_count` near `INT_MAX`. I disassembled the
+   original `0x144e08170..0x144e08241` and proved the exe does 32-bit
+   `inc eax` for `win+1`, signed `cmp eax,1; jl` reject, then sign-extends
+   `win+1` and `rounds` to 64-bit and compares the sum against sign-extended
+   `required_wins`. The C++ Release build had folded `win + 1 < 1` to `win < 0`
+   and wrapped the sum in 32 bits (signed-overflow UB), returning true where
+   both the exe and oracle reject. Fixed with explicit `uint32_t` wrap +
+   `memcpy` + `long long` sum, added 2 regression tests (edge cases + 1080-case
+   can/advance agreement matrix), and verified **1284/1284** parity items PASS
+   (previously 1279/1284).
+3. **Integrated two outstanding verified helper branches** onto the helper
+   branch: `origin/agent-23/help-p16` (`e5ae214`, recovered U11/U18/U19 native
+   predicates, 27 oracle vectors + edge tests = **4/4 tests OK**) and
+   `origin/agent-6/help-p16` (`c02784e`, independent runtime parity harness,
+   now registered in CMake/CTest as `gameplay.p16_agent6_search_parity`).
+   Post-integration full CTest: **165/165 passed**.
+
+The earlier agent-20 p89 trace slice (already merged at `c59f5fa`) remains in
+place and was re-verified: 2 captures, 2 windows, 2 derived traces, 3
+localization pins, 14 unit tests.
 
 ## Findings
 
-### p89 original search windows (confirmed: WARP capture transcription, UI level)
-
-Source goldens are on `origin/agent-34/p89` (not on the owner branch), pinned by
-sha256/bytes/records; the original exe pin is size `151393064`, sha256
-`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
-
-| Capture | Golden | sha256 / bytes / records | Search window |
-| --- | --- | --- | --- |
-| `p02.full_flow` | `tools/parity/goldens/originals/p02/p02.full_flow.jsonl` | `703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5` / 27434 / 178 | state 162 `menu -> search`, raw `explore_w3`, tick 3350537 through `search_bar_choose5` tick 3532767 (no exit state; capture ends in search, summary result quit); 15 records = 1 state, 4 screenshots, 1 input, 9 mouse events |
-| `p49.late_flow` | `tools/parity/goldens/originals/p49/p49.late_flow.jsonl` | `48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745` / 17896 / 106 | state 16 `bar_round -> search`, raw `talk_dialogue_bottom`, tick 433476 through state 22 `search -> bar_round`, raw `challenge_intro_table`, tick 575528; 8 records = 2 states, 4 screenshots, 2 mouse events |
-
-- **p02**: E press at tick 3379012 -> `search_talk_d1` (tick 3416545); four
-  left clicks at client (480,300) ticks 3450783/3454869/3457813/3460217 ->
-  `search_talk_c4` (3463908); five clicks at (479,476),(479,380),(479,476),
-  (479,476),(479,476) -> `search_bar_choose5` (3532767). Pre-entry context:
-  `deception_click_b` (menu, 3286117), click (810,450) [screen (818,481)] at
-  3306594, W holds and an ESC press at 3335300.
-- **p49**: pre-entry E press at 421543 from `bar_explore_round2` (bar_round,
-  313391); screenshots `search_talk_menu` (433476, talk line "Bottom"),
-  `search_talk_options` (498685, "Bottoms up."), `search_talk_c1` (535340,
-  three-option menu), click (480,300)@531432 and click (480,222)@568592 ->
-  exit to `challenge_intro_table`; post-exit click (480,470)@703443 ->
-  `challenge_start` (709629, Level 1 Round 2 challenge bonus turn).
-- **Localization cross-check (confirmed cooked data + visible capture text)**:
-  `DA_LocalizeTextData_Bar_Femme` `BAR_F_NEXTBATTLE_PHASE000_030` = `Bottoms up.`
-  (capture shows partial `Bottom` then `Bottoms up.`);
-  `BAR_F_NEXTBATTLE_PHASE000_080` = `Hurry, let's do it. Hearts racing, heads floating,\nI'll let you finish happy.`
-  (p02 `search_talk_d1` shows its prefix);
-  `DA_LocalizeTextData_Battle` `BATTLE_D-HIGH_PHASE000_030` = `That's the stuff!`
-  (p02 `search_bar_choose5`); `DA_LocalizeTextData_UI`
-  `SYS_05BTN_CHO_000/_010/_020` = `Challenge Femme` / `Continue Exploring` /
-  `One Drink, One Chat` in that order, matching `build_fam_talk_choices` normal
-  mode order (p49 `search_talk_c1`).
-- **Derived parity slices** (validated by `tools/parity/schema.py`):
-  `p02_full_flow_search_window` sha256
-  `8e305a5706f5278bb786bab0b7a34ebb23ad383495908bf82271aabd175f85f9`;
-  `p49_late_flow_search_window` sha256
-  `271249250c49a37b68a383a8fcc65402de1fb900dc327a4dad487e0fa36b5e1a`.
-- **Limitations (explicit)**: p89 goldens are curated screenshot + `SendInput`
-  transcriptions (reference-only, gate=false); they contain no search-rule event
-  log, RNG draw, soul assignment or memory state. The p89 port replay on that
-  branch reached only boot/title with a null renderer (port-vs-original diffs
-  0/6 pass, original screens absent from port traces including `search`), so
-  this delivery is original UI-flow / visible-text evidence, **not** rule-level
-  or port-vs-original search parity. Rule behavior remains backed by p06/p16
-  exe evidence and host tests.
-
-### Search matrix verification (confirmed)
-
-- `python tools/gameplay/p06_search_rules_oracle.py --check`: PASS, 281 vectors
-  (`U01`..`U21` distribution as pinned), vectors sha256
-  `f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868`.
-- `python tools/rev/p06_search_rules_probe.py --check --expect-json analysis/rev/p06_search_rules_probe.json`:
-  PASS, 128/128 checks, exe pin matched.
-- `python tools/gameplay/p06_agent50_conformance.py --check`: PASS, 10 host
-  conformance checks, 12 source anchors, 40/40 native vectors, 0 failures.
-- `python -m unittest tests.rev.test_p06_agent50_conformance`: 9 tests OK;
-  `python -m unittest tests.gameplay.test_p06_search_rules`: 40 tests OK.
-- `python tools/gameplay/p16_agent29_search_conformance.py --harness <build>/bin/dg_p16_agent29_search_exe_conformance.exe --quiet`:
-  PASS (STRICT), vectors 88/88, anchors 40/40, p06 oracle 65 match / 8
-  divergence, 0 unexpected, 0 skipped.
-- `python tools/gameplay/p16_agent51_search_conformance.py --harness <build>/bin/dg_p16_agent51_search_conformance.exe --extra-vectors analysis/gameplay/p16_agent51_extra_vectors.json`:
-  PASS 200/200 (extra_agent51 160 + native_agent50 40, 9 groups, 0 failed).
-- `python tools/gameplay/p16_agent46_c02_c09_vectors.py --check`: up to date,
-  sha256 `62c2e74ea5474f6be4a87613a4a1017c90b338ed8c503228b0a71873354d8391`.
-- `python tools/gameplay/p16_agent57_cleanroom_audit.py --diff`: drift items 167
-  (moved lines only), new unclassified generic markers 0.
-- `python tools/gameplay/p16_agent52_literal_audit.py --check`: PASS, files=6,
-  raw_literals=14, violations=0.
-
-### Pre-existing failures observed (outside this slice; not introduced here)
-
-- `ctest` `gameplay.p16_agent45_signed_number` fails on
-  `test_dossier_u18_resolved_grouping_evidence` (`scoring_recovered.json`
-  summary resolved 18 vs expected 16); scoring/p86 scope, also failed on the
-  base before these changes.
-- `python -m unittest tests.gameplay.test_p16_agent57_cleanroom_audit` has 3
-  failures on stale agent-57 inventory expectations (SRCH-UNRES-U17 now
-  `recovered_with_caveats`, recovered-source sha256 drift after a17/a52/a28
-  merges, synthetic SCOR-HYPO-H5 now `resolved`). The audit tool itself passes
-  (`--diff` above); inventory refresh belongs to agent-57/owner.
-- `tests/gameplay/test_p16_agent52_generated_data_literals.py` passes 20/20 on
-  this branch (the earlier stale file-count issue noted in the a56 matrix is
-  already resolved).
+- **Owner head correctness:** all owner-report claims reproduced on an
+  independent host build (`g++ 14.2.0`, CMake 3.31.6, Ninja 1.13.2, Python
+  3.12.10, Windows RDP agent-20; PS4 console still PENDING). No regression from
+  the signed_number test-only fix; ctest count rose to 165 with the new tests.
+- **U10 defect (confirmed):** shipping-exe bytes at `0x144e08212..0x144e08241`:
+  `mov eax,[rdi+0x274] / inc eax / cmp eax,1 / jl fail / ... / movsxd rdx,
+  [rsi+0xa8] / ... / movsxd rcx,eax / add rcx,rbx / cmp rcx,rdx / jg fail`.
+  Pre-fix agent-6 parity mismatches were `u10_can_advance[12..16]` (win_count
+  2147483647, 2147483646, 2147483642, plus required_wins=INT_MAX variants)
+  where actual=true, expected=false. Post-fix evidence
+  `analysis/gameplay/p16_agent6_search_parity_results.json` is `PASS`,
+  `total_compared_items=1284`, `mismatch_count=0` (pre-fix evidence at
+  `c59f5fa` recorded 5 mismatches; git history retains it).
+- **U11/U18/U19 native rules (verified):** agent-23's module provides 1:1
+  recovered predicate bodies (`native_soul_endures_recall`
+  `0x144d92950 -> HasKeyItem 0x144e2e7e0`; `native_has_escape_special_soul`
+  `0x144d91a70` / `IsSoulAcquired 0x144e2ea20`; `native_reward_effect_decision`
+  and `native_reward_slot` 10-slot map; `native_notify_fam_defeated_by_skill_item`
+  `0x144e2f190` + `native_grant_key_item` `0x144e2e240`). It checks all 27 p06
+  U11/U18/U19 vectors (5+16+6) plus edge cases and builds cleanly.
+- **Oracle vector generator inconsistency (reported, NOT edited):**
+  `tools/gameplay/p06_search_rules_oracle.py:1774` computes vector
+  `U19_grant_challenge_gate` with `challenge_mode=False` (`reason=not_found`)
+  but stores the vector input with `challenge_mode=True`; calling the oracle
+  on that input returns `challenge_gate`. The pinned vectors JSON
+  (`sha256 f46131ac...`) and oracle were intentionally left untouched
+  (owned/hash-pinned by owner/a52; a23's C++ test pins boolean result and
+  asserts the gate separately). Fixing it requires regenerating the vectors
+  and refreshing 8 pins (oracle/docs/tests/agent51 extra vectors).
+- **Remaining blockers are still explicit and not claimed closed:** U07/C01
+  IMC modifier math (agent-52 branch still at merged `3e870fa`, no new push),
+  rabbit native assignment/layout generation, C09 packaged FixedSeed activation
+  and CRT `rand()` order, C10/U08 targeting collision matrix, C14/U12 BP K2
+  summary-only, C04/U05 repeat interactions, C05/U11 battle/drink consumption
+  combination (predicates now exposed; grouping/consumption not modeled),
+  C06/U18 effect bodies beyond 10-slot map, C08/U19 battle caller wiring,
+  C12/U20 Start wrapper ordering, U21 non-en/ja strings, PS4 hardware PENDING.
 
 ## Changes
 
-- `tools/gameplay/p16_agent20_p89_search_trace.py` (new, 35709 bytes, sha256
-  `f2c074cbbfb98f790d556ee713bfd19fc08e740744e0c54dd375f3adec26011d`):
-  `--emit --goldens <dir>`, `--check [--goldens <dir>]`, `--json`; pins source
-  goldens and localization tables; validates derived slices with
-  `tools/parity/schema.py`.
-- `analysis/gameplay/p16_agent20_p89_search_trace.json` (new, 25170 bytes,
-  sha256 `bd776dbeab1d4fe978495a2ff87744200ea091db5c6175d47f7b816b339f674f`):
-  schema `dgps4.p16-agent20-p89-search-trace.v1`, 2 captures / 2 search windows
-  / 2 derived traces / 3 localization pins / 4 localization observations / 4
-  UI-level observations with confidence labels.
-- `tests/gameplay/test_p16_agent20_p89_search_trace.py` (new, 16771 bytes,
-  sha256 `15f697b4cc44e84483bc96466fa3cf4e67d676feccedb322658b54241249b7d0`):
-  14 unittest cases covering fixture pins, window records, derived schema
-  validation, localization, tamper detection, CLI modes and optional
-  re-extraction from p89 goldens (`P16_P89_GOLDENS` or `--goldens`).
-- `tests/gameplay/CMakeLists.txt`: registers CTest
-  `gameplay.p16_agent20_p89_search_trace`.
-- `docs/gameplay/search_runtime.md`: added "Original capture evidence (p89)"
-  section with pins, window facts, hashes and limitations.
-- Merged helper commits already on branch: `3e870fa5` (a52: U10
-  AdvanceChallengeRounds inline gates, U06 SetFamInRoom early-return, C03 ctor
-  `0x14448f6f0` evidence, 281 oracle vectors; includes a17 catalog commits) and
-  `6d8e4523` (a28: search_runtime B02 native placement rebind, context mapping,
-  parity tests, docs), merge `43b27fde`.
+Branch `agent-20/help-p16` commits on top of owner `5a82062`:
+
+- `6992cc5` merge `origin/agent-23/help-p16` (`e5ae214`):
+  `src/gameplay/search_native_rules.{h,cpp}` (9,024 B sha256 `9bd8cc2e...`,
+  7,847 B sha256 `14114924...`), `tests/gameplay/test_p16_agent23_search_native_rules.cpp`
+  (sha256 `28de889d...`), `src/gameplay/CMakeLists.txt` (+13),
+  `tests/gameplay/CMakeLists.txt` (+10), `reports/helpers/p16-agent-23.md`.
+- `b2f47b8` merge `origin/agent-6/help-p16` (`c02784e`):
+  `tests/gameplay/p16_agent6_search_parity_probe.cpp` (877 lines),
+  `tools/gameplay/p16_agent6_{search_parity,parity_model,parity_flows}.py`
+  (1017/937/498 lines), `analysis/gameplay/p16_agent6_search_parity_results.json`,
+  `reports/helpers/p16-agent-6.md`.
+- `e8abe70` U10 fix + tests + harness registration:
+  - `src/gameplay/search_collection.cpp`: `native_can_advance_challenge`
+    now computes wrapped `win_plus_one` via `uint32_t` + `memcpy` (matching
+    `native_advance_challenge_rounds`), rejects `<1`, and compares
+    `long long` `win_plus_one + rounds` against `required_wins`; comment pins
+    the `0x144e08212..0x144e0823f` disassembly. File sha256 `6a7ee7e5...`.
+  - `tests/gameplay/test_p16_agent20_search_native_overflow.cpp` (new, sha256
+    `c15631a2...`): 2 tests - explicit INT_MAX/INT_MAX-1/INT_MAX-5/INT_MAX-6/
+    INT_MIN/rounds-INT_MAX edges and a 1080-case agreement matrix
+    (`can_advance == advance.ok`, reasons and no-mutation on rejects).
+  - `tests/gameplay/CMakeLists.txt`: registers
+    `dg_search_p16_agent20_overflow_tests` (CTest
+    `gameplay.p16_agent20_can_advance_overflow`) and CMake target
+    `dg_p16_agent6_search_parity_probe` + CTest
+    `gameplay.p16_agent6_search_parity` (runs the 1284-item harness).
+  - `analysis/gameplay/p16_agent6_search_parity_results.json` regenerated
+    post-fix: `result=PASS`, `mismatch_count=0`, `total_compared_items=1284`,
+    sha256 `960c7bf2...` (pre-fix: FAIL/5 mismatches).
+- `reports/helpers/p16-agent-20.md` (this report).
+
+No scoring/Fam logic, generated search data, pinned oracle/vectors, or other
+agents' reports were modified.
 
 ## Verification
 
-Commands run from `C:\dgps4-a20\repo` (Ninja Release build at
-`C:\Users\RDP\AppData\Local\Temp\opencode\build-a20`, 505 targets, GCC
-`C:/mingw64/bin/g++.exe`):
+Commands run from `C:\dgps4-a20\repo` (host Windows; `PATH` includes
+`C:\mingw64\bin`, `C:\Program Files\CMake\bin`, `C:\ProgramData\Chocolatey\bin`;
+`capstone 5.0.7` installed via pip for optional probe CFG checks):
 
-- `python tools/gameplay/p16_agent20_p89_search_trace.py --emit --goldens C:\Users\RDP\AppData\Local\Temp\opencode\p89\tools\parity\goldens\originals`
-  -> `EMIT OK: analysis/gameplay/p16_agent20_p89_search_trace.json sha256=bd776dbeab1d4fe978495a2ff87744200ea091db5c6175d47f7b816b339f674f captures=2 windows=2`
-- `python tools/gameplay/p16_agent20_p89_search_trace.py --check` -> PASS,
-  captures=2 windows=2 source_goldens=2 derived_traces=2 localization_pins=3
-  localization_observations=4 observations=4 source_regenerated=no.
-- `python tools/gameplay/p16_agent20_p89_search_trace.py --check --goldens ...\p89\tools\parity\goldens\originals`
-  -> PASS, `source_regenerated=yes`, same fixture sha256.
-- `python -m unittest tests.gameplay.test_p16_agent20_p89_search_trace` -> 14
-  tests OK with `P16_P89_GOLDENS` set; 13 OK + 1 skipped (re-extraction) without.
-- `cmake --build C:\Users\RDP\AppData\Local\Temp\opencode\build-a20 -j 8` ->
-  re-ran CMake and configured cleanly (no compile work needed).
-- `ctest --test-dir C:\Users\RDP\AppData\Local\Temp\opencode\build-a20 --output-on-failure -j 4`
-  -> 162 tests, 161 passed, 1 failed (`gameplay.p16_agent45_signed_number`,
-  pre-existing p86/scoring issue above); new
-  `gameplay.p16_agent20_p89_search_trace` passed in 0.16s.
-- Full search matrix commands listed under Findings all PASS; targeted search
-  CTest set 13/13 PASS (including `search_runtime`,
-  `search_p16_agent28_rebind`, `p16_agent51_search_conformance`,
-  `p16_agent29_search_exe_conformance`, `p16_agent53_count_drinks_conformance`).
+- Configure/build: `cmake -S . -B build\ninja -G Ninja -DCMAKE_BUILD_TYPE=Release
+  -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++` then
+  `cmake --build build\ninja --parallel 8` -> 505/505 targets.
+- Owner-head CTest: `ctest --test-dir build\ninja --output-on-failure -j 8` ->
+  `100% tests passed, 0 tests failed out of 162` (including test
+  `gameplay.p16_agent45_signed_number`; direct unittest = 8 tests OK).
+- Post-integration CTest: `ctest --test-dir build\ninja --output-on-failure
+  -j 8` -> `100% tests passed, 0 tests failed out of 165` (12.50 s), including
+  new `gameplay.p16_agent20_can_advance_overflow`,
+  `gameplay.p16_agent23_search_native_rules`, and
+  `gameplay.p16_agent6_search_parity`.
+- New tests directly: `build\ninja\bin\dg_search_p16_agent20_overflow_tests.exe`
+  -> `Summary: 2/2 tests passed, 0 failed checks`;
+  `dg_search_p16_agent23_tests.exe` -> `Summary: 4/4 tests passed, 0 failed
+  checks` (27 U11/U18/U19 vectors).
+- Exe disassembly: capstone 5.0.7 on
+  `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
+  at VA `0x144e08170` (section `.text`, file offset `0x4e07770`) confirmed the
+  227-byte `CanAdvanceChallenge` body and `inc eax`/`movsxd`/`add rcx,rbx`
+  gates at `0x144e08212..0x144e0823f`.
+- Parity harness: `python tools\gameplay\p16_agent6_search_parity.py --check
+  --probe build\ninja\bin\dg_p16_agent6_search_parity_probe.exe` ->
+  `total_items=1284 mismatches=0 RESULT: PASS`; inputs sha256
+  `7db13c19cf635c7f587ea08d0ad64a7b5a64d84d75bd56acfd4fdb93d9000ba9`, probe
+  output sha256 `20c3e0b45e672634c29c2384b4a0b8ba62d08054f9f8dc4c4d671abccef64521`.
+- Search conformance matrix (run independently on owner head and re-run on the
+  final branch): `p06_search_rules_oracle.py --check` PASS 281 vectors
+  (sha256 `f46131ac...`); `p06_search_rules_probe.py --check --expect-json
+  analysis\rev\p06_search_rules_probe.json` 128/128 (exe size 151393064 sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`);
+  `p06_agent50_conformance.py --check` 40/40 + 10 + 12, failures=0;
+  `p16_agent29_search_conformance.py --harness
+  build\ninja\bin\dg_p16_agent29_search_exe_conformance.exe --quiet` PASS STRICT
+  88/88, known_open=0; `p16_agent51_search_conformance.py --harness ...
+  --extra-vectors analysis\gameplay\p16_agent51_extra_vectors.json` 200/200;
+  `p16_agent53_count_drinks_conformance.py --harness ...` 15/15;
+  `p16_agent28_search_provenance_probe.py --check` 81/81;
+  `p16_agent20_p89_search_trace.py --check` PASS
+  (fixture sha256 `bd776dbeab1d4fe978495a2ff87744200ea091db5c6175d47f7b816b339f674f`).
+- Audits: `gen_search_collection_data.py --check` ok (134,499 B);
+  `p16_agent52_literal_audit.py --check` PASS (6 files, 14 raw literals, 0
+  violations); `p16_agent57_cleanroom_audit.py --diff` 0 new unclassified
+  generic markers, 170 drift items; `p16_agent46_c02_c09_vectors.py --check`
+  up to date sha256 `62c2e74e...` (needed fetching `agent-12/help-p41` and
+  `agent-2/help-p41` refs); `p16_agent56_gap_audit.py` exit 0, 117 residual
+  markers (search 34).
+- Python unittests:
+  `python -m unittest tests.gameplay.test_p06_search_rules
+  tests.gameplay.test_p16_agent20_p89_search_trace
+  tests.gameplay.test_p16_agent29_search_conformance
+  tests.gameplay.test_p16_agent51_search_conformance
+  tests.gameplay.test_p16_agent53_count_drinks_conformance
+  tests.gameplay.test_p16_agent45_signed_number
+  tests.gameplay.test_p16_agent57_cleanroom_audit
+  tests.rev.test_p16_agent28_search_provenance_probe` -> 111 tests OK (2
+  skipped).
 
 ## Handoff / Next steps
 
-- Owner agent-60 can merge `agent-20/help-p16` (contains `3e870fa5`, `6d8e4523`,
-  `43b27fde` plus this p89 evidence commit); no conflicts with scoring/result,
-  Fam/skill/level data, or other agents' reports were touched.
-- Residual search items (tracked, unchanged by this slice): `param3`
-  `DrawSearchAssignments` pass-byte caller provenance; native rabbit assignment
-  layout; C09/B03 process-wide `srand`/CRT `rand()` call order; legacy
-  host-only `draw_souls()`/`build_soul_draw_pool()`/`RuntimeOptions.draw_seed`
-  remain explicitly labelled and are not called by the runtime.
-- p89 goldens are not on the owner branch; re-extraction runs only when
-  `--goldens` / `P16_P89_GOLDENS` points at
-  `tools/parity/goldens/originals` from `origin/agent-34/p89` (or once the
-  owner branch carries them). No game files or screenshots were committed.
-- Follow-ups for other owners: p86/agent-45 should update the signed-number
-  dossier summary expectation (18 vs 16); agent-57/owner should refresh the
-  clean-room audit inventory after merged helper changes. Neither is caused by
-  this slice.
+- Owner: merge `agent-20/help-p16` as a whole (or cherry-pick `6992cc5`,
+  `b2f47b8`, `e8abe70`) to get the U10 overflow fix, a23 U11/U18/U19 native
+  rules, and the registered a6 parity harness. Run full ctest and confirm
+  165/165.
+- Optional next closure for the only known oracle defect: fix
+  `tools/gameplay/p06_search_rules_oracle.py:1774` to pass `{"challenge_mode":
+  True}` into `g3`, regenerate `analysis/gameplay/p06_search_rules_vectors.json`
+  (expected `U19_grant_challenge_gate.reason = "challenge_gate"`), refresh the 8
+  hash pins and agent-23's semantic-only assertion. Not done here to avoid
+  editing hash-pinned owner/a52 artifacts.
+- U07/C01 IMC modifiers: agent-52 owned; branch `agent-52/help-p16` remains at
+  merged `3e870fa`. Merge/verify when delivered; static chat facts (DeadZone
+  ctor `0x1444bfe90`, mrv `0x1444cf350`; Scalar ctor `0x1444bffe0`, mrv
+  `0x1444cfd40`; Negate ctor `0x1444bff10`, mrv `0x1444cfa60`; SwizzleAxis ctor
+  `0x1444c0130`, mrv `0x1444d0830`; LookSettings ctor `0x144d0ea10`, mrv
+  `0x144dc2b30`, sensitivity table `[0.2,0.4,0.6,0.8,1.0,1.25,1.5,1.75,2.0,2.5]`)
+  are the next probe basis.
+- Other blockers remain as listed in Findings; PS4/Orbis hardware runs remain
+  console-PENDING (host verification only, no console claim).
