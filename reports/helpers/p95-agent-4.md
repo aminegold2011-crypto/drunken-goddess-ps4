@@ -221,6 +221,40 @@ merged (`reconcile_release_gaps_agent11 --check` fails on
 `host_build_tests.json`). These are owner blockers, reported not silently
 fixed by this helper.
 
+## 15-blocker closure table (truthful, refreshed base `44401792`)
+
+Baseline = p85 committed bundle `analysis/release_gate/final/components.json`
+(13 components, 15 blockers). Status below is derived from the fresh full
+refresh on `44401792` (not from copying p85 claims). "PARTIAL" means part of
+the original blocker text is satisfied on the refreshed tree but the overall
+criterion still fails. This table is for the refreshed base; owner candidate
+`6d4211a6` (44401792 + p91) changes up to four p28-related rows but is not the
+final candidate and was not refreshed by this helper.
+
+| # | Baseline blocker (component) | Status on refreshed `44401792` | Fresh evidence |
+|---|---|---|---|
+| 01 | v2 PKG embeds p21 ELF, no v2.1 repack (release_artifacts) | REMAINING / BLOCKED | no verified v2.1 final-runtime artifact; p30 reference verify 37/37 local only |
+| 02 | 0/12 console hardware sign-off gates PASS (release_artifacts) | REMAINING | truth gate 0 PASS / 12 PENDING / 0 FAIL |
+| 03 | 0 original golden traces / real original-vs-port pairs (parity_original) | REMAINING | manifest 6 synthetic / 0 original; no port-vs-original report |
+| 04 | p14 parity tool not merged / original cache absent (parity_original) | PARTIAL | `tools/parity/run_parity.py` + manifest present on tree, but require-original gate fails (original_loaded=0) |
+| 05 | 44 blocker + 41 warning = 85 placeholder/stub findings (no_placeholder) | REMAINING / FAIL | strict scan 45 blocker + 36 warning = 81 findings, 10/10 rules, 273 files |
+| 06 | p28 owner branch WIP, no reports/tasks/p28.md (p28_runtime) | REMAINING on refreshed base | p28 runtime sources/report absent on `44401792`; p28 report exists only on upstream branches |
+| 07 | ps4_entry.cpp lacks RuntimeEngine real-flow wiring (p28_runtime) | REMAINING on refreshed base | 0/6 p28 source checks on `44401792`; `6d4211a6` has wiring but auto-advance advisory |
+| 08 | p28 modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) absent (p28_runtime) | REMAINING on refreshed base | absent from `44401792`; p91 merge upstream does not satisfy final p92 input-driven entry/scene3d per helper reports |
+| 09 | no runtime_engine.* / runtime_entry_v2.md / integrated host test (p28_runtime) | REMAINING on refreshed base | absent on `44401792`; exists on upstream `6d4211a6` but not yet final |
+| 10 | p30 v2.1 repack with final runtime required (p30_release) | REMAINING / BLOCKED | no verified final-runtime PKG artifact evidence; fail-closed |
+| 11 | agent-4/p30 branch unmerged (p30_release) | REMAINING / BLOCKED | p30 release gate remains BLOCKED (no verified final artifact); no merge claim |
+| 12 | 0/12 console gates PASS (docs_claims) | REMAINING | truth gate 12 PENDING; docs_claims BLOCKED |
+| 13 | canonical docs reconciliation branch-local/stale (docs_claims) | REMAINING | doc_audit_agent8 blockers WAVE5_NOT_ON_TREE + OPEN_GAPS_ON_MAIN; `reconcile_release_gaps_agent11 --check` rc=1 (signoff drift) |
+| 14 | 66-item dispositions partially/open/hardware-pending (docs_claims) | REMAINING | doc_audit_agent8 OPEN_GAPS_ON_MAIN 66 items/11 partial; docs_claims BLOCKED |
+| 15 | wave-5 parity vs original and no-placeholder criteria unmet (docs_claims) | REMAINING | parity_original BLOCKED + no_placeholder FAIL -> docs_claims BLOCKED |
+
+Refreshed-base closure: **0 CLOSED, 1 PARTIAL (#04), 14 REMAINING**. No
+RELEASE_READY claim. Independent helper reports (a21/a27) on upstream
+`6d4211a6` also report BLOCKED with p28/parity/docs/artifacts remaining, but
+final closure must be judged by rerunning this refresh + final gate on the
+owner's final assembled commit.
+
 ## Handoff / Next steps
 
 - Owner `agent-2`: when the final candidate commit is on `origin/agent-2/p95`,
