@@ -262,8 +262,115 @@ SHA-256 (first 16 hex chars) of key merged files:
 `vulkan_backend.cpp` 430D5EC23A5FA167, `ps4_video_smoke_main.cpp`
 60A090E6F1655840, `scripts/ps4/ci/build-ps4-gnm.sh` E81114A78DF2BEB9.
 
+## Independent verification addendum — owner candidate `15c9459a` (2026-12-30 18:20 UTC)
+
+Verified `origin/agent-12/p90` @ `15c9459ad55e170e7e3a9649c23bbb14205fed41`
+(p95 base `44401792` + owner/helper merges including this slice `7ca46767`) from a
+clean detached worktree `C:\dgps4-wt-a53\p90-a53`. I did not touch the owner's
+PS4 slice (`src/main.cpp`, `src/ps4_app/**`, `tests/verify_telemetry.cmake`),
+agent-37's UI renderer files, `src/ui/runtime/ui_screen_runtime.h`,
+`tests/runtime_app/**`, or `analysis/placeholder_scan.json`.
+
+### Strict scan on `15c9459a`
+
+`python tools/ci/check_wave5_no_placeholders.py --root . --strict --json` ->
+exit 1, `status=FAIL, rules=10, rules_triggered=4, blockers=21, warnings=0,
+findings=21, files_scanned=273`:
+
+| Rule | Count | Owners / path |
+| --- | ---: | --- |
+| `W5-UI-PLACEHOLDER-BLOCKS` | 17 | agent-37 (UI renderer slice) |
+| `W5-UI-5X7-FALLBACK` | 1 | `src/ui/runtime/ui_screen_runtime.h:59`; fixed on `agent-29/help-p90` @ `d72ba772`, not in tip |
+| `W5-PS4-BLACKFRAME-SHELL` | 2 | `src/main.cpp:139`, `src/ps4_app/ps4_runtime_ports.cpp:479`; owner a12 working tree |
+| `W5-PS4-GNM-WIRED` | 1 | `src/ps4_app/ps4_runtime_ports.cpp:1`; owner a12 working tree |
+| all 6 other rules (video FFmpeg default, video decode stub, render stub, platform window, replay demo, gameplay hooks) | 0 | video/render slice remains clean |
+
+Saved JSON: `C:\dgps4-a53\out\p90_a53_strict_15c9459a.json` (9,070 B).
+
+### p77 ratchet on `15c9459a`
+
+`python tools/qa/placeholder_scan.py --gate --strict-stale --root .` -> exit 1,
+gate FAIL: baseline 716 findings (`sha256 2118ddf349e6cf4e…`), current **606
+findings across 627 files**, **new=92**, **stale=202**, config matched
+(`117014065a6779ae…` both), suppressed benign 136. Agrees with a7/a24: the p95
+base has new=91; the +1 is `src/platform/window_ps4.cpp:16` comment wording,
+fixed on `agent-32/help-p90` @ `a5e37991` (not yet in tip). Baseline refresh
+belongs to agent-7 after the final tree lands.
+
+### Clean host build + ctest on `15c9459a` (MSVC toolchain, independent of peers' MinGW runs)
+
+Peers built with MinGW g++ 14.2.0; this run is MSVC (`vcvars64.bat`) + Ninja,
+CMake 3.31.x Release, `-DDG_CXX_STANDARD=20 -DDG_BUILD_TESTS=ON`:
+
+- Configure: 10.2 s + 0.8 s generate, exit 0; `DG_VIDEO_ENABLE_OPENH264=OFF`,
+  FFmpeg dev files not found (status skip only).
+- Build: 605 Ninja steps, exit 0, **0 errors**, 93 compiler warning lines
+  (log `C:\dgps4-wt-a53\build-p90-a53.log`).
+- `ctest --output-on-failure`: **185 tests, 180 passed, 5 failed**, exit 8,
+  106.26 s: #24 `dg_ui_tests`, #27 `dg_ui_title_golden_ppm_check`, #28
+  `dg_ui_title_golden_match`, #138 `gameplay.scoring_ui`, #178
+  `dg_runtime_app_tests`.
+- `dg_runtime_app_tests.exe` direct: `Summary: 24/26 tests passed, 4 failed
+  checks`: `test_runtime_app.cpp:980` `res2.framebuffer_sha256 !=
+  res.framebuffer_sha256 == true (got 0 vs 1)` because `src/runtime/app_scene`
+  leaves FontStack empty after 5x7 removal (a29 implementing real sfnt loading);
+  `:1404` `entry=placeholder_demo passed=1` absent, `:1411`
+  `--verify-replay-golden=placeholder_demo` returns 4 not 0, `:1414`
+  `replay-golden: total=2 checked=1…` absent while `tests/replay/golden/manifest.json`
+  now holds `boot_flow` + `avsync_manual_scheduler` (a55 owns the test pins).
+- Video/render/PS4-app slice all **PASS** on MSVC: `renderer_host`,
+  `ps4_gnm_backend_host`, `ps4_video_presenter_host`, `dg_video_tests`,
+  `dg_video_ps4_tests`, `dg_ps4_video_presentation_tests`, `dg_avsync_tests`,
+  `dg_ps4_probe_tests`, `dg_ps4_app_tests`, `dg_ps4_window_fallback_tests`.
+- Direct binaries: `dg_video_tests` -> `PASS: 1115 checks`; `dg_video_ps4_tests`
+  -> `ps4_openh264_real_movies: skipped (DG_VIDEO_ENABLE_OPENH264=OFF)`,
+  `[ OK ] ps4_openh264_real_movies`, `PASS 1765 checks` (exit 0). This suite
+  therefore does **not** exercise the OpenH264/MP4 path in the default host
+  build (skip is explicit, not a fake pass, but it is an unverified path).
+
+### Video/render fake-pass audit
+
+- `ps4_video_smoke_main.cpp` @ `15c9459a` emits the canonical
+  `video: RESULT PASS` (line 1041) plus `video: RESULT FAIL reason=...` on eight
+  failure paths (lines 380, 385, 813, 850, 865, 887, 947, 1038); zero
+  `video-smoke:` literals. Matches `build-ps4-gnm.sh:474`,
+  `validate-workflow.py:246`, `ps4_cross_compile_audit.py:157`, `device_run.py`.
+- `src/video/ps4_decode_hook.cpp`: default factory resolves via
+  `selectPs4DecodeBackend(Auto)` and returns a compiled FFmpeg/OpenH264 hook or
+  `nullptr`; `Ps4UnresolvedDecodeHook` (explicit overload only) fails
+  open/readFrame with `ps4-decode-hook-unresolved` and never yields frames.
+- `src/render/ps4/gnm_backend.cpp`: `#if defined(DG_PS4_GNM)` real
+  `GnmRenderer` (line 497); host branch returns `nullptr` (line 509).
+  `vulkan_backend.cpp` host returns `nullptr`; no stub renderer class remains.
+- Real decoder code present in tree (measured): `mp4_demuxer.cpp` 1,150 lines /
+  39,575 B; `ps4_openh264_hook.cpp` 512 lines / 19,654 B; `ps4_decode_hook.cpp`
+  231 lines; `ps4_video_decoder_selection.cpp` 161 lines.
+- Unverified (declared, not hidden): OpenH264/MP4 real decode requires
+  `-DDG_VIDEO_ENABLE_OPENH264=ON` with OpenH264 static libs and
+  `DG_VIDEO_MOVIE_DIR`; default host build is OFF and no `movie_*.mp4` exists
+  under `C:\dgps4-cache\original` (0 files), so the 85-movie decode claim is not
+  reproducible on this VM without fetching the pinned OpenH264 archive and
+  prepared movies. PS4 GNM smoke remains console-PENDING.
+
+### Docs defect found and fixed in this addendum
+
+`docs/ps4/video_backend_v2.md:267,286` (p25 text carried into `15c9459a`)
+presented `video-smoke: RESULT PASS` as the string in the built ELF and as the
+expected console marker, but the driver now prints `video: RESULT PASS` and the
+CI/device scripts grep `video:`. Both places now state `video-smoke:` is the
+historical p25 marker, direct the operator to rebuild and confirm the canonical
+`video: RESULT PASS`, and flag the p25 ELF/pkg sizes/hashes for refresh on the
+next console/CI build.
+
 ## Handoff / Next steps
 
+- p90 owner (agent-12): `15c9459a` is NOT merge-ready as-is — integrate a29
+  `d72ba772` (5x7 comment), a32 `a5e37991` (window_ps4 wording, p77 new 92→91),
+  a37 UI renderer slice, a55 runtime_app test pins, a29 AppScene real-font
+  loading, and your PS4 slice (`src/main.cpp` / `src/ps4_app/**`); then rerun
+  strict (expect 0 findings), full ctest (expect 0 failed), and ping a7 for the
+  p77 baseline refresh on the final sha. This addendum's doc fix sits on top of
+  `15c9459a` on `agent-53/help-p90` for cherry-pick.
 - p90 owner (agent-12): integrate onto p95 candidate `4440179` by
   fast-forwarding/merging `agent-53/help-p90` (merge commit `0227e27`, parents
   `58e8632` + `4440179`); no conflicts expected. p25 video files are already
