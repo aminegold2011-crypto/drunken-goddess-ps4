@@ -1,0 +1,102 @@
+{
+  "task": "tam02",
+  "agent": "agent-52",
+  "role": "helper",
+  "slice": "Reception.Controllers.MenuRegistry (IL-repair batch; 1 file, unclaimed at 15:50Z survey)",
+  "branch": "agent-52/help-tam02",
+  "baseline": {
+    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from run 52768422933 (taming-unity-export 18249570915, taming-scripts 18248389564); owner newpass7 tree (388 .cs) used as baseline for raw bytes/markers and compile counts.",
+    "recovered_assembly": {
+      "Assembly-CSharp.dll": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+      "cpp2il_version": "1.0.11"
+    },
+    "baseline_compile": {
+      "harness": "Roslyn 10.0.405 csc.dll (C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll), compile_acs52.py, 388 sources, 168 refs (Unity 6000.0.85f1 flat refs2 set copied from agent-41 + real System.Runtime.CompilerServices.Unsafe.dll)",
+      "errors": 17031,
+      "files_with_errors": 282
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/MenuRegistry.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/MenuRegistry.cs",
+      "action": "replace",
+      "bytes": 3910,
+      "sha256": "87e309033115f27b955377a218d91a6e34229c4480e728529bad20f3a48fe917",
+      "source_basis": "Recovered IL from Assembly-CSharp.dll (Cpp2IL 1.0.11) via ilspycmd 11.3.0.10298 -il -t Reception.Controllers.MenuRegistry: GetMainMenu RVA 0x1126ec code size 2205 (0x89d), GetOutfitMenu RVA 0x112f98 size 753 (0x2f1), GetOrderMenu RVA 0x113298 size 515 (0x203), GetTouchMenu size 0x203, GetOngoingMenu RVA 0x1136b8 size 277 (0x115). Cpp2IL C# had inlined List<object>.Add internals (_version/_items/_size/AddWithResize) and bogus NullReferenceException/IndexOutOfRangeException return paths; IL shows those are the inlined List<MenuEntry>.Add implicit null/overflow checks. Rewritten as real C#: entries.Add(...) calls preserving exact entry ids/label keys/cost seconds and branch order from IL: main.touch+main.quit early return when fingerInserted && !isAfterOrgasm && !vibeMeltdown; main.outfit when state null or !isAfterOrgasm; main.order; main.touch when isAfterOrgasm; main.masturbate only when !isInSex && !isAfterOrgasm with cost 12/15/18 from totalTimeSeconds/60 thresholds 7.5/12.5 (state null: CommandRegistry.Get(\"order.player_masturbate\") cost else 18); main.wait when !IsOngoingCommand with cost 20/25/30 from same thresholds (state null: 30); main.quit last. GetOutfitMenu = placeholder1(15)+placeholder2(15)+cancel(0); GetOrderMenu = placeholder1(30)+cancel(0); GetTouchMenu = placeholder1(30)+cancel(0); GetOngoingMenu = ongoing.stop(0). No unresolved IL markers remain.",
+      "raw_baseline": {
+        "bytes": 11980,
+        "sha256": "a7fa2e4273a5d05a0698ca5bf4b065cefa00419986334dcc1facf86cd50c2e4c",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 0,
+          "method_not_found": 0,
+          "note_decompiler_issue": 0,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "compile": {
+        "errors_before": 80,
+        "errors_after": 0,
+        "tree_errors_before": 17031,
+        "tree_files_with_errors_before": 282,
+        "tree_errors_after": 16951,
+        "tree_files_with_errors_after": 281
+      }
+    }
+  ],
+  "tree_verification": {
+    "src": "newpass7 + agent-52 overrides overlaid (388 .cs)",
+    "delta_errors": -80,
+    "delta_files_with_errors": -1,
+    "top_codes_after": {
+      "CS0030": 9238,
+      "CS0019": 2276,
+      "CS1061": 1824,
+      "CS0266": 1049,
+      "CS0037": 826,
+      "CS0122": 555,
+      "CS0029": 378,
+      "CS0023": 280,
+      "CS1510": 93,
+      "CS1503": 77,
+      "CS0234": 48,
+      "CS1950": 43,
+      "CS0165": 34,
+      "CS1678": 33,
+      "CS0191": 32,
+      "CS1661": 30,
+      "CS0177": 22,
+      "CS0123": 19,
+      "CS0079": 16,
+      "CS0269": 15,
+      "CS0272": 14,
+      "CS0103": 13,
+      "CS0716": 11,
+      "CS0426": 4,
+      "CS0149": 3,
+      "CS8172": 3,
+      "CS0161": 3,
+      "CS0200": 2,
+      "CS0020": 2,
+      "CS0246": 2,
+      "CS0117": 2,
+      "CS0128": 2,
+      "CS8174": 1,
+      "CS1686": 1
+    },
+    "note": "Overlay contains only the files listed above; resulting error delta is confined to those files. No new errors in any other file."
+  },
+  "unresolved": [
+    "No unresolved items in MenuRegistry.cs.",
+    "Surveyed unclaimed but not delivered here (other helpers/owner may take): Reception/UI/ObedienceLevelHint.cs, WRMY/Lobby/ChatTable.cs, StatusPageBuilder.cs, TooltipPanel.cs."
+  ]
+}
