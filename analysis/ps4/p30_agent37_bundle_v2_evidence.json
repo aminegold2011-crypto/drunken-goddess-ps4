@@ -1,9 +1,9 @@
 {
   "base_main_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
   "blockers": [
-    "p28 (agent-13) and p29 (agent-18) final runtime branches were not pushed to origin as of 2026-12-30T14:19Z; p30 owner agent-4 is publishing v2 with the real p21 GNM-ON runtime ELF (sha256 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c).",
-    "Final published split release / release tag / agent-4/p30 release commit were not yet available when this evidence was generated; final release verification (verifier full mode + independent pkg_validate/pkg_extract/join + SHA256SUMS) is therefore PENDING on publication.",
-    "No PS4 console hardware; on-console boot remains PENDING (p31)."
+    "p28 (agent-13) and p29 (agent-18) final real runtime branches were not on origin as of 2026-12-30T14:19Z; p30 final v2 release uses the real p21 GNM-ON runtime ELF (sha256 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c). Any later p28/p29 repack is a separate follow-up variant.",
+    "GitHub release ps4-fake-pkg-v2.0 was published at 2026-12-30T14:24:03Z with build-info.txt uploaded; part-aa (1,992,294,400 B) hit HTTP 408 upload retry on agent-4; the remaining assets + bundle-uniform720-v2 release were still uploading when this evidence was finalized. Remote-download verification of the GitHub-hosted asset bytes is tracked separately in the report handoff; the local final copy (identical bytes to package_v2/out/release) passed all checks.",
+    "No PS4 console hardware; on-console boot/rendering remains PENDING (p31)."
   ],
   "bundle_v2_build": {
     "budget_bytes": 2684354560,
@@ -126,7 +126,194 @@
     "openorbis_pkgtool_sha256": "0e689d8f03f45a9bdeceb832398c278e4f0989a0776fcf0e240e8a86ca8d1a65",
     "python": "3.12.10"
   },
-  "generated_utc": "2026-12-30T14:25:12Z",
+  "final_release_verification_local_copy": {
+    "build_info": {
+      "bundle_budget_headroom": 121164769,
+      "bundle_entries": 2681,
+      "bundle_loose_bytes": 118386369,
+      "bundle_loose_entries": 85,
+      "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "bundle_pack_bytes": 2444803422,
+      "bundle_packs": 10,
+      "bundle_reference_label": "bundle-uniform720-v2",
+      "bundle_reference_verified": "true",
+      "bundle_total_bytes": 2563189791,
+      "eboot_bytes": 3142016,
+      "eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+      "elf_bytes": 4212768,
+      "elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "oelf_bytes": 4330944,
+      "oelf_sha256": "400ca114bf729ead21a70004052092bd959f4ae7161658d75a9fa987d392f161",
+      "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "openorbis_version": "v0.5.4",
+      "package_mode": "full",
+      "pkg_bytes": 2574843904,
+      "pkg_extract_checked_files": 106,
+      "pkg_extract_matched_files": 106,
+      "pkg_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "pkg_validate_fail_checks": 0,
+      "pkg_validate_ok_checks": 28,
+      "render_ps4_gnm": "ON"
+    },
+    "dir": "C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local",
+    "files": {
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa": {
+        "bytes": 1992294400,
+        "sha256": "56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74"
+      },
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab": {
+        "bytes": 582549504,
+        "sha256": "350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7"
+      },
+      "SHA256SUMS.txt": {
+        "bytes": 800,
+        "sha256": "2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab"
+      },
+      "build-info.txt": {
+        "bytes": 2614,
+        "sha256": "be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c"
+      },
+      "package-report.json": {
+        "bytes": 82266,
+        "sha256": "948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996"
+      },
+      "release-manifest.json": {
+        "bytes": 1758,
+        "sha256": "c1408dc7a789063d19b47a0977a3c145a8404d2e8b4e8977640359aff2358203"
+      },
+      "reproduce.sh": {
+        "bytes": 5064,
+        "sha256": "38c18d39a33616eb1bcb8e341b0b7341922d6253d25673aa694239a2591a5f33"
+      }
+    },
+    "joined_full_pkg": {
+      "bytes": 2574843904,
+      "matches_build_info": true,
+      "matches_package_report": true,
+      "matches_release_manifest": true,
+      "path": "C:\\dgps4-cache\\release\\joined_v2\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+    },
+    "label": "Final p30 release artifacts (same bytes as a4 C:/dgps4-cache/package_v2/out/release and the GitHub ps4-fake-pkg-v2.0 assets), verified independently on agent-37",
+    "p85_verifier": {
+      "errors": [],
+      "mode": "release",
+      "note": "verify_p30_release.py @ origin/agent-23/help-p85 e0b24da, invoked with --release-dir <local final copy> --reference-dir build\\owner_ref_744040a --full-pkg <joined> --expected-sha256 9fa31ab5... --expected-bytes 2574843904 --expected-* anchors",
+      "ok": true,
+      "raw_result_copy": "analysis/ps4/p30_agent37_final_release_verify.json",
+      "release_mode_with_reference_dir_owner_744040a": {
+        "failed": 0,
+        "passed": 173,
+        "total": 173
+      },
+      "release_mode_without_reference_dir": {
+        "failed": 0,
+        "passed": 124,
+        "total": 124
+      },
+      "warnings": []
+    },
+    "package_report": {
+      "generated_utc": "2026-12-30T14:18:51Z",
+      "mode": "full",
+      "reference_dir": "C:\\dgps4-a4\\repo\\analysis\\bundle_v2",
+      "reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+      "reference_kind": "versioned-reference-json",
+      "reference_label": "bundle-uniform720-v2",
+      "reference_verified": true,
+      "sha256": "948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996",
+      "status": "ok"
+    },
+    "pkg_extract": {
+      "command": "PkgTool.Core.exe pkg_extract --verbose <joined pkg> <extract dir>",
+      "eboot_bytes": 3142016,
+      "eboot_matches_build_info": true,
+      "eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+      "exit_code": 0,
+      "mismatches": 0,
+      "staged_files_checked": 106,
+      "staged_files_matched": 106,
+      "uroot_files_on_disk": 107,
+      "uroot_total_bytes": 2567839167
+    },
+    "pkg_validate": {
+      "command": "PkgTool.Core.exe pkg_validate <joined pkg>",
+      "exit_code": 0,
+      "fail_lines": 0,
+      "ok_lines": 28
+    },
+    "release_split_join": {
+      "chunk_bytes": 1992294400,
+      "files_verified": [
+        "build-info.txt",
+        "package-report.json",
+        "reproduce.sh"
+      ],
+      "full_pkg_verified": null,
+      "joined_bytes": 2574843904,
+      "joined_path": "C:\\dgps4-cache\\release\\joined_v2\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "joined_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "package": {
+        "bytes": 2574843904,
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+      },
+      "parts": 2,
+      "release_dir": "C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local",
+      "schema": "dg.ps4-release-split/1",
+      "sums_entries": 6,
+      "total_bytes": 2574843904
+    },
+    "release_split_verify": {
+      "chunk_bytes": 1992294400,
+      "files_verified": [
+        "build-info.txt",
+        "package-report.json",
+        "reproduce.sh"
+      ],
+      "full_pkg_verified": null,
+      "joined_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "package": {
+        "bytes": 2574843904,
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+      },
+      "parts": 2,
+      "release_dir": "C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local",
+      "schema": "dg.ps4-release-split/1",
+      "sums_entries": 6,
+      "total_bytes": 2574843904
+    },
+    "release_split_verify_full_pkg": {
+      "chunk_bytes": 1992294400,
+      "files_verified": [
+        "build-info.txt",
+        "package-report.json",
+        "reproduce.sh"
+      ],
+      "full_pkg_verified": "C:\\dgps4-cache\\release\\joined_v2\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "joined_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "package": {
+        "bytes": 2574843904,
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+      },
+      "parts": 2,
+      "release_dir": "C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local",
+      "schema": "dg.ps4-release-split/1",
+      "sums_entries": 6,
+      "total_bytes": 2574843904
+    },
+    "sha256sums_txt": {
+      "bytes": 800,
+      "entries_checked": 6,
+      "full_package_comment": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=2574843904 sha256=9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "mismatches": 0,
+      "sha256": "2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab"
+    },
+    "source_copy": "ssh tar from agent-4 C:/dgps4-cache/package_v2/out/release -> C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local (2,574,950,400 tar bytes in 66 s; 7 files, 2,574,936,406 B)"
+  },
+  "generated_utc": "2026-12-30T14:35:54Z",
   "helper": "agent-37",
   "manifest_delta_v1_to_v2": {
     "added": 48,

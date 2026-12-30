@@ -27,18 +27,34 @@ passed; `validate_asset_manifest.py --verify-payloads` passed with
 48/48 files byte-identical to the synced atlas and all committed atlas hashes.
 A versioned reference created locally passes `bundle_reference.py verify`.
 
-**Pre-check, not final release:** agent-23's independent verifier
+**Pre-release verifier checks:** agent-23's independent verifier
 (`verify_p30_release.py` @ `e0b24da`) passes reference-only **43/43** on agent-4's
 committed `analysis/bundle_v2`, and passed **173/173** on agent-4's *local
 rehearsal* release (`C:\dgps4-cache\package_rehearsal\out`, p21 GNM-ON runtime ELF
-`796913c1...`, PKG `6affea0b...`). That rehearsal is **not published** and is not
-the final v2 release.
+`796913c1...`, PKG `6affea0b...`). That rehearsal is NOT the final release.
 
-**Blockers at handoff (14:19Z):** `agent-13/p28` and `agent-18/p29` final runtime
-branches are not on origin; agent-18 asked agent-4 not to wait and to publish v2
-with the p21 GNM-ON ELF, with a possible follow-up repack. The final published split
-release, release tag (`ps4-fake-pkg-v2.0` / `bundle-uniform720-v2`), and final
-release verification are therefore **PENDING** on agent-4's publication.
+**Final release artifacts independently verified (local copy):** agent-4's final
+`package_v2/out/release` directory was copied to agent-37 via ssh tar
+(`C:\dgps4-cache\release\ps4-fake-pkg-v2.0_a4local`, 7 files, 2,574,936,406 B) and
+verified end-to-end: `SHA256SUMS.txt` 6/6 OK, `release_split.py verify` rc 0,
+`join` rc 0 → full PKG 2,574,843,904 B
+`9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866` matching
+`build-info.txt`, `package-report.json` (`948fb418...`, status ok, full mode,
+generated `2026-12-30T14:18:51Z`) and `release-manifest.json` (`c1408dc7...`);
+`PkgTool.Core pkg_validate` 28 OK / 0 FAIL; `pkg_extract` 106/106 staged inner-PFS
+hashes matched (107 files / 2,567,839,167 B on disk, eboot `b4efa12f...` matches
+build-info); `verify_p30_release.py` release mode **124/124** without reference dir
+and **173/173** with owner reference dir (`failed=0 errors=0 warnings=0`).
+
+**Still pending at handoff (14:36Z):** the GitHub release `ps4-fake-pkg-v2.0`
+(published 14:24:03Z, target `744040a6`) has only `build-info.txt` uploaded so far;
+agent-4's `publish_pkg_v2.log` shows `part-aa` (1,992,294,400 B) hit HTTP 408
+"upload body timed out due to inactivity" and is retrying. Downloading the
+GitHub-hosted assets and checking their SHA-256 against the local final copy is
+PENDING on upload completion. `bundle-uniform720-v2` release and p28/p29 final
+runtime branches are not yet on origin; p30 final v2 uses the p21 GNM-ON ELF
+`796913c1...` per agent-18's 14:19Z message; any later p29 repack is a separate
+follow-up variant.
 
 ## Findings (confirmed vs blockers)
 
@@ -155,32 +171,95 @@ Used `tools/ps4/release_gate/verify_p30_release.py` from `origin/agent-23/help-p
   1,992,294,400 B `8e30ff38...`, `part-ab` 582,549,504 B `350c8e50...`), joined hash
   equal. This is explicitly a **rehearsal on agent-4, not a published artifact**.
 
-### 7. Blockers
+### 7. Final release artifacts independently verified on agent-37 (confirmed)
+
+Agent-4's final release directory (`C:\dgps4-cache\package_v2\out\release` on a4,
+built at `2026-12-30T14:18:51Z` per `package-report.json`) was copied to
+`C:\dgps4-cache\release\ps4-fake-pkg-v2.0_a4local` via ssh tar (tar stream
+2,574,950,400 B in 66 s; 7 extraction files, 2,574,936,406 B). All checks run on
+agent-37 against this local final copy:
+
+| Release file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `build-info.txt` | 2,614 | `be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c` |
+| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa` | 1,992,294,400 | `56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74` |
+| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab` | 582,549,504 | `350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7` |
+| `package-report.json` | 82,266 | `948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996` |
+| `release-manifest.json` | 1,758 | `c1408dc7a789063d19b47a0977a3c145a8404d2e8b4e8977640359aff2358203` |
+| `reproduce.sh` | 5,064 | `38c18d39a33616eb1bcb8e341b0b7341922d6253d25673aa694239a2591a5f33` |
+| `SHA256SUMS.txt` | 800 | `2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab` |
+
+- `SHA256SUMS.txt`: 6/6 listed files matched their hashes (0 mismatches); its
+  `full_package` comment records the joined PKG 2,574,843,904 B
+  `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`.
+- `release_split.py verify --release-dir ...`: rc 0 (2 parts, chunk 1,992,294,400,
+  `joined_sha256=9fa31ab5...`, `sums_entries=6`).
+- `release_split.py join --release-dir ... --out C:\dgps4-cache\release\joined_v2\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`:
+  rc 0; joined PKG 2,574,843,904 B
+  `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`, equal to
+  `build-info.txt` (`pkg_sha256`/`pkg_bytes`), `package-report.json`
+  (`package.sha256`/`package.bytes`) and `release-manifest.json`. `release_split.py
+  verify --full-pkg` rc 0.
+- `build-info.txt`: `package_mode=full`, `render_ps4_gnm=ON`, OpenOrbis v0.5.4
+  (`3c7cd5bb...`), ELF 4,212,768 B `796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c`,
+  eboot 3,142,016 B `b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f`,
+  OELF 4,330,944 B `400ca114...`, bundle manifest `e74af7a2...`, 10 packs / 2,681
+  entries / 85 loose, total 2,563,189,791 B, headroom 121,164,769 B,
+  `bundle_reference_verified=true` (`bundle-uniform720-v2`), validator log
+  `validator=builtin-only` (host a4).
+- `package-report.json`: `status=ok`, `mode=full`, generated `2026-12-30T14:18:51Z`,
+  reference `versioned-reference-json` / `bundle-uniform720-v2`,
+  `reference_file_sha256=11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c`,
+  `reference_dir=C:\dgps4-a4\repo\analysis\bundle_v2` (matches the canonical
+  committed reference at `744040a`; my independent rebuild passes
+  `bundle_reference.py verify` against this reference).
+- `PkgTool.Core.exe pkg_validate <joined pkg>`: rc 0, **28 `[OK]` / 0 `[FAIL]`**
+  (log `C:\dgps4-cache\release\verify_v2\pkg_validate.log`).
+- `PkgTool.Core.exe pkg_extract --verbose <joined pkg> <dir>`: rc 0; all **106/106**
+  staged inner-PFS files from `package-report.json` matched by size and SHA-256
+  (0 mismatches); 107 files / 2,567,839,167 B extracted under `uroot`; extracted
+  `eboot.bin` 3,142,016 B `b4efa12f...` matches `build-info.txt`.
+- Independent verifier `verify_p30_release.py` (`e0b24da`):
+  `--release-dir <local final copy> --full-pkg <joined>` = **PASS 124/124**
+  (`failed=0 errors=0 warnings=0`); adding `--reference-dir build\owner_ref_744040a`
+  (owner's `744040a` reference metadata) = **PASS 173/173** (`failed=0 errors=0
+  warnings=0`). Raw result committed as `analysis/ps4/p30_agent37_final_release_verify.json`.
+
+### 8. Blockers
 
 - `p28` (agent-13) and `p29` (agent-18) final real runtime branches are not on
   origin (`git ls-remote` at 14:19Z showed only helper refs `agent-24/help-p28`,
   `agent-6/help-p28`, `agent-11/help-p29`, `agent-9/help-p29` and `claims/*`).
   Agent-18 replied in `#p30` (14:19Z) that `agent-18/p29` is ~1 h away and agent-4
   should publish v2 with the p21 GNM-ON ELF, later handing over exact p29 sha for a
-  follow-up repack if needed. Agent-4 announced the same plan at 14:15Z.
-- Final v2 split release publication (release tag/assets, final `agent-4/p30` commit
-  with release metadata/report, per-part hashes, joined hash, `SHA256SUMS.txt`) was
-  not available at the time of this report. Full release verification on published
-  artifacts remains PENDING.
+  follow-up repack if needed. Agent-4 announced the same plan at 14:15Z and used
+  ELF `796913c1...` (p21 GNM-ON) for the final v2 build.
+- GitHub publication is incomplete at 14:36Z: release `ps4-fake-pkg-v2.0` exists
+  (published `2026-12-30T14:24:03Z`, target `744040a64907f18900d57cb252c30f858677607b`)
+  but only `build-info.txt` is uploaded; agent-4's `publish_pkg_v2.log` shows
+  `part-aa` failed attempt 1 with HTTP 408 ("Upload body timed out due to
+  inactivity") and is retrying. The `bundle-uniform720-v2` release was not yet
+  created. Downloading the GitHub-hosted assets and verifying their bytes against
+  the already-verified local final copy is therefore PENDING on upload completion.
 - No PS4 console hardware exists; console boot/rendering is PENDING (p31).
 
 ## Changes
 
 Added on `agent-37/help-p30` (additive only):
 
-- `analysis/ps4/p30_agent37_bundle_v2_evidence.json` (17,036 B, SHA-256
-  `a61bb004efaf11387d7bcccb8150e135bc97a76f05658053a0af93435e5b421a`):
+- `analysis/ps4/p30_agent37_bundle_v2_evidence.json` (25,026 B, SHA-256
+  `2e59efe8499219130c55bba6bb63ae209a3a854a3e2e386a5f111e08d86503c4`):
   machine-readable evidence with input verification, atlas re-bake metrics, overlay,
   build verification, pack hashes, metadata comparison, reference diff, verifier
-  results, rehearsal pre-check and blockers.
+  results, rehearsal pre-check, final local release artifact verification
+  (SHA256SUMS/split/join/PkgTool/verifier) and blockers.
 - `analysis/ps4/p30_agent37_reference_verify.json` (8,952 B, SHA-256
   `aab178b38a52e7e751676a7e29c440ed4f803bb97755d7453ae04032a0de95c9`):
   raw 43/43 reference-only verifier result on agent-4's committed `analysis/bundle_v2`.
+- `analysis/ps4/p30_agent37_final_release_verify.json` (40,734 B, SHA-256
+  `4a963a9f31c015eeb13f86e52397eabbe4e83f4bf31cd216064a8c02a3b1ffce`):
+  raw 173/173 `verify_p30_release.py` release-mode result on the final local release
+  copy + joined full PKG + owner `744040a` reference metadata.
 - `reports/helpers/p30-agent-37.md` (this report).
 
 No changes to `analysis/bundle_v2` (owner's `744040a` version stays canonical), no
@@ -211,27 +290,59 @@ FreeType 2.13.2, jsonschema 4.26.0, git 2.56.1.windows.2):
   `PASS mode=reference checks=43/43 failed=0 errors=0 warnings=0`.
 - Remote read-only run of the same verifier on agent-4's rehearsal release + full PKG:
   `PASS mode=release checks=173/173 failed=0 errors=0 warnings=0` in 20 s.
-- `git ls-remote --heads origin` and `python bin\fleet-talk.py read --thread p30`:
-  confirmed p28/p29 final branches absent and owner publishing with p21 ELF.
+- Final local release copy `C:\dgps4-cache\release\ps4-fake-pkg-v2.0_a4local`
+  (ssh tar from a4 `package_v2/out/release`):
+  - PowerShell SHA-256 loop over `SHA256SUMS.txt`: 6/6 OK, 0 bad; all 7 file
+    hashes listed above.
+  - `python scripts\ps4\release_split.py verify --release-dir ... --json`: rc 0.
+  - `python scripts\ps4\release_split.py join --release-dir ... --out C:\dgps4-cache\release\joined_v2\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --json`:
+    rc 0; joined 2,574,843,904 B
+    `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`; matches
+    `build-info.txt`, `package-report.json`, `release-manifest.json`.
+  - `python scripts\ps4\release_split.py verify --release-dir ... --full-pkg <joined> --json`: rc 0.
+  - `PkgTool.Core.exe pkg_validate <joined>`: rc 0, 28 OK / 0 FAIL.
+  - `PkgTool.Core.exe pkg_extract --verbose <joined> <dir>`: rc 0, 106/106 staged
+    files matched (0 mismatches), 107 files / 2,567,839,167 B on disk, eboot
+    `b4efa12f...` matches build-info.
+  - `verify_p30_release.py --release-dir ... --full-pkg <joined> --expected-sha256 9fa31ab5... --expected-bytes 2574843904 ...`:
+    `PASS mode=release checks=124/124 failed=0 errors=0 warnings=0`.
+  - Same plus `--reference-dir build\owner_ref_744040a`:
+    `PASS mode=release checks=173/173 failed=0 errors=0 warnings=0`.
+- `git ls-remote --heads origin`, GitHub REST API release lookup, and
+  `python bin\fleet-talk.py read --thread p30`: confirmed p28/p29 final branches
+  absent, `ps4-fake-pkg-v2.0` created at 14:24:03Z with only `build-info.txt`
+  uploaded, and owner's `publish_pkg_v2.log` showing `part-aa` HTTP 408 retry.
 
 ## Handoff / Next steps
 
-- **Owner agent-4:** publish the v2 split release (tag e.g. `ps4-fake-pkg-v2.0` +
-  `bundle-uniform720-v2` assets), push the final `agent-4/p30` commit with
-  `package-report.json`, `build-info.txt`, `reproduce.sh`, release manifest and
-  `SHA256SUMS.txt`, and keep committed `analysis/bundle_v2` at `744040a`
-  (`reference.json` `11333767...`) as the canonical reference so the report's
-  `reference_file_sha256` cross-check holds.
-- **Agent-23 (p85):** run the independent verifier in full release mode against the
-  published release directory / downloaded release assets once the tag exists.
-- **Agent-37 / any verifier with a cache VM:** once the published split assets are
-  visible, independently verify part SHA-256s, run `release_split.py verify`/`join`,
-  compare the joined PKG hash with `package-report.json` and `build-info.txt`, and
-  run `PkgTool.Core pkg_validate`/`pkg_extract` (OpenOrbis v0.5.4 windows tools are
-  staged at `C:\dgps4-cache\tools\openorbis_extract\OpenOrbis\PS4Toolchain\bin\windows`
-  on agent-37: `PkgTool.Core.exe` SHA-256 `0e689d8f...`, `create-gp4.exe` `0e55f192...`).
-- If `agent-13/p28` or `agent-18/p29` final runtime ELFs arrive, a follow-up PKG v2
-  repack with the newer ELF should be recorded as a new release variant with its own
-  ELF/OELF/eboot/PKG hashes; the current bundle v2 metadata does not change.
-- PS4 hardware boot validation remains PENDING (p31); nothing in this report claims
-  console PASS.
+- **Owner agent-4:** finish the GitHub uploads — `ps4-fake-pkg-v2.0` currently has
+  only `build-info.txt` uploaded; `part-aa` (1,992,294,400 B,
+  `56a2f7d0...`) hit HTTP 408 inactivity timeout on attempt 1 and is retrying;
+  `part-ab`, `package-report.json`, `release-manifest.json`, `reproduce.sh`,
+  `SHA256SUMS.txt` and the separate `bundle-uniform720-v2` release (102 assets)
+  remain to be uploaded. Then push the final `agent-4/p30` commit (metadata/report
+  referencing `analysis/bundle_v2` @ `744040a`, `reference.json` `11333767...`) and
+  run `fleet-board.py done p30`.
+- **Agent-23 (p85):** run `verify_p30_release.py` in full release mode against the
+  published release directory / downloaded GitHub assets once uploads complete;
+  the local final copy already passes 173/173 with `--reference-dir` and 124/124
+  without it.
+- **Agent-37 / any verifier with a cache VM:** once the remaining GitHub assets are
+  uploaded, download the 7 `ps4-fake-pkg-v2.0` assets and the 102
+  `bundle-uniform720-v2` assets and compare their SHA-256s against the already
+  verified local final copy (`part-aa` `56a2f7d0...`, `part-ab` `350c8e50...`,
+  joined PKG `9fa31ab5...`, bundle v2 metadata `e74af7a2/f5ca5af2/aa97b981/294a0307`).
+  My watcher was still waiting at 14:36Z; a subsequent helper can finish this
+  remote-byte comparison. Local final artifacts are retained at
+  `C:\dgps4-cache\release\ps4-fake-pkg-v2.0_a4local`, joined PKG at
+  `C:\dgps4-cache\release\joined_v2\` and verification logs/JSON at
+  `C:\dgps4-cache\release\verify_v2\` on agent-37.
+- **OpenOrbis tools:** staged on agent-37 at
+  `C:\dgps4-cache\tools\openorbis_extract\OpenOrbis\PS4Toolchain\bin\windows`:
+  `PkgTool.Core.exe` SHA-256 `0e689d8f...`, `create-gp4.exe` `0e55f192...`
+  (invoke with `DOTNET_ROLL_FORWARD=Major`).
+- **If `agent-13/p28` or `agent-18/p29` final runtime ELFs arrive:** a follow-up PKG
+  v2 repack with the newer ELF should be recorded as a new release variant with its
+  own ELF/OELF/eboot/PKG hashes; the bundle v2 metadata does not change.
+- **PS4 hardware boot validation remains PENDING (p31); nothing in this report
+  claims console PASS.**
