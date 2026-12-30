@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess.local/schemas/config/save_schema.schema.json",
+  "title": "Compiled runtime save schema and defaults (dg.config.save_schema/1)",
+  "description": "Canonical clean-room save format configuration: DGRS envelope, storage paths, GameUserSettings/profile/challenge/system/achievements field definitions with defaults and limits, and migrations. Clean-room only; not compatible with original UE saves.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "dataset",
+    "generator",
+    "generator_version",
+    "provenance",
+    "format_compatibility",
+    "dgrs_envelope",
+    "paths",
+    "schemas",
+    "enums",
+    "caps",
+    "migrations",
+    "evidence_unknowns",
+    "source_policy",
+    "original_storage_plan_status",
+    "cross_references"
+  ],
+  "properties": {
+    "schema": { "const": "dg.config.save_schema/1" },
+    "dataset": { "const": "save_schema" },
+    "generator": { "const": "tools/assets/compile_config_data.py" },
+    "generator_version": { "const": "1.0.0" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "format_compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clean_room_only", "compatible_with_original_saves", "note"],
+      "properties": {
+        "clean_room_only": { "const": true },
+        "compatible_with_original_saves": { "const": false },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "dgrs_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magic",
+        "magic_hex",
+        "envelope_version",
+        "payload_encoding_json",
+        "header_size",
+        "max_payload_bytes",
+        "endianness",
+        "header_layout",
+        "payload",
+        "crc32",
+        "sha256"
+      ],
+      "properties": {
+        "magic": { "const": "DGRS" },
+        "magic_hex": { "const": "44475253" },
+        "envelope_version": { "const": 1 },
+        "payload_encoding_json": { "const": 1 },
+        "header_size": { "const": 48 },
+        "max_payload_bytes": { "const": 67108864 },
+        "endianness": { "const": "little-endian" },
+        "header_layout": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["field", "offset", "size", "type"],
+            "properties": {
+              "field": {
+                "enum": [
+                  "magic",
+                  "envelope_version",
+                  "payload_encoding",
+                  "payload_length",
+                  "payload_crc32",
+                  "payload_sha256"
+                ]
+              },
+              "offset": { "type": "integer", "minimum": 0, "maximum": 47 },
+              "size": { "type": "integer", "minimum": 1, "maximum": 48 },
+              "type": { "type": "string", "minLength": 1 },
+              "value": { "type": ["string", "integer"] }
+            }
+          }
+        },
+        "payload": { "type": "string", "minLength": 1 },
+        "crc32": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "minLength": 1 }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ps4_root",
+        "ps4_legacy_root",
+        "host_root",
+        "env_override",
+        "dgrs_files",
+        "legacy_files",
+        "status"
+      ],
+      "properties": {
+        "ps4_root": { "const": "/data/DGR-PS4" },
+        "ps4_legacy_root": { "const": "/data/drunken-goddess-reflux" },
+        "host_root": { "const": "dg-savedata" },
+        "env_override": { "const": "DG_SAVE_DIR" },
+        "dgrs_files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile",
+            "challenge",
+            "system",
+            "settings",
+            "achievements",
+            "benchmark_marker"
+          ],
+          "properties": {
+            "profile": { "const": "save/profile.sav" },
+            "challenge": { "const": "save/challenge.sav" },
+            "system": { "const": "save/system.sav" },
+            "settings": { "const": "config/settings.sav" },
+            "achievements": { "const": "config/achievements.sav" },
+            "benchmark_marker": { "const": "config/benchmark_in_progress.txt" }
+          }
+        },
+        "legacy_files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["settings", "slot"],
+          "properties": {
+            "settings": { "const": "settings.json" },
+            "slot": { "const": "saves/slot_<n>.json" }
+          }
+        },
+        "status": { "type": "string", "minLength": 1 }
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["user_settings", "profile", "challenge", "system", "achievements"],
+      "properties": {
+        "user_settings": { "$ref": "#/$defs/user_settings_schema" },
+        "profile": { "$ref": "#/$defs/profile_schema" },
+        "challenge": { "$ref": "#/$defs/simple_schema" },
+        "system": { "$ref": "#/$defs/simple_schema" },
+        "achievements": { "$ref": "#/$defs/simple_schema" }
+      }
+    },
+    "enums": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cultures", "resolutions", "text_speed_types"],
+      "properties": {
+        "cultures": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "resolutions": {
+          "const": ["480p", "576p", "720p", "900p", "1080p", "1440p", "4K"]
+        },
+        "text_speed_types": { "const": ["Slow", "Normal", "Fast", "Maximum"] }
+      }
+    },
+    "caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_id_entries",
+        "max_id_length",
+        "max_assignments",
+        "max_timestamp_length",
+        "max_text_length",
+        "max_window_title_length",
+        "max_achievement_records",
+        "max_achievement_stats",
+        "max_gameplay_counter",
+        "max_key_mapping_entries",
+        "max_key_field_length"
+      ],
+      "properties": {
+        "max_id_entries": { "type": "integer", "minimum": 1 },
+        "max_id_length": { "type": "integer", "minimum": 1 },
+        "max_assignments": { "type": "integer", "minimum": 1 },
+        "max_timestamp_length": { "type": "integer", "minimum": 1 },
+        "max_text_length": { "type": "integer", "minimum": 1 },
+        "max_window_title_length": { "type": "integer", "minimum": 1 },
+        "max_achievement_records": { "type": "integer", "minimum": 1 },
+        "max_achievement_stats": { "type": "integer", "minimum": 1 },
+        "max_gameplay_counter": { "type": "integer", "minimum": 1 },
+        "max_key_mapping_entries": { "type": "integer", "minimum": 1 },
+        "max_key_field_length": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "migrations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["settings_legacy_v1_to_v2", "profile_v1_to_v2", "newer_versions"],
+      "properties": {
+        "settings_legacy_v1_to_v2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "codec_kind",
+            "from_version",
+            "to_version",
+            "trigger",
+            "volume_mapping",
+            "text_speed_mapping",
+            "dropped_legacy_fields",
+            "post_migration"
+          ],
+          "properties": {
+            "codec_kind": { "const": "settings" },
+            "from_version": { "const": 1 },
+            "to_version": { "const": 2 },
+            "trigger": { "type": "string", "minLength": 1 },
+            "volume_mapping": { "type": "string", "minLength": 1 },
+            "text_speed_mapping": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scale_lt_0.75",
+                "scale_0.75_to_1.25",
+                "scale_gt_1.25_to_1.75",
+                "scale_gt_1.75",
+                "non_finite",
+                "dialogueTextSpeedScale"
+              ],
+              "properties": {
+                "scale_lt_0.75": { "const": "Slow" },
+                "scale_0.75_to_1.25": { "const": "Normal" },
+                "scale_gt_1.25_to_1.75": { "const": "Fast" },
+                "scale_gt_1.75": { "const": "Maximum" },
+                "non_finite": { "const": "Normal" },
+                "dialogueTextSpeedScale": { "type": "string", "minLength": 1 }
+              }
+            },
+            "dropped_legacy_fields": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "post_migration": { "type": "string", "minLength": 1 }
+          }
+        },
+        "profile_v1_to_v2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "codec_kind",
+            "from_version",
+            "to_version",
+            "trigger",
+            "added_fields",
+            "preserved_fields",
+            "invalid_payload",
+            "post_migration"
+          ],
+          "properties": {
+            "codec_kind": { "const": "profile" },
+            "from_version": { "const": 1 },
+            "to_version": { "const": 2 },
+            "trigger": { "type": "string", "minLength": 1 },
+            "added_fields": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "gameLevel",
+                "levelWinCount",
+                "skillItemRanks",
+                "seenSkillRanks",
+                "bHasWonAgainstFam",
+                "bBarDrinkBonusPending",
+                "bFamRoomMorningTalkPending",
+                "bFamInRoom"
+              ],
+              "properties": {
+                "gameLevel": { "const": 0 },
+                "levelWinCount": { "const": 0 },
+                "skillItemRanks": { "type": "object", "maxProperties": 0 },
+                "seenSkillRanks": { "type": "object", "maxProperties": 0 },
+                "bHasWonAgainstFam": { "const": false },
+                "bBarDrinkBonusPending": { "const": false },
+                "bFamRoomMorningTalkPending": { "const": false },
+                "bFamInRoom": { "const": false }
+              }
+            },
+            "preserved_fields": { "type": "string", "minLength": 1 },
+            "invalid_payload": { "type": "string", "minLength": 1 },
+            "post_migration": { "type": "string", "minLength": 1 }
+          }
+        },
+        "newer_versions": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidence_unknowns": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source_policy": { "type": "string", "minLength": 1 },
+    "original_storage_plan_status": { "type": "string", "minLength": 1 },
+    "cross_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "user_settings_fields",
+        "profile_fields",
+        "profile_search_fields",
+        "challenge_fields",
+        "system_fields",
+        "achievements_fields",
+        "cultures",
+        "resolutions",
+        "text_speed_types",
+        "counts",
+        "checks"
+      ],
+      "properties": {
+        "user_settings_fields": {
+          "type": "array",
+          "minItems": 36,
+          "maxItems": 36,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/field_key" }
+        },
+        "profile_fields": {
+          "type": "array",
+          "minItems": 36,
+          "maxItems": 36,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/field_key" }
+        },
+        "profile_search_fields": {
+          "type": "array",
+          "minItems": 14,
+          "maxItems": 14,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/field_key" }
+        },
+        "challenge_fields": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/field_key" }
+        },
+        "system_fields": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/field_key" }
+        },
+        "achievements_fields": {
+          "const": ["records", "stats"]
+        },
+        "cultures": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "resolutions": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "text_speed_types": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "user_settings_fields",
+            "profile_fields",
+            "profile_search_fields",
+            "challenge_fields",
+            "system_fields",
+            "achievements_fields",
+            "cultures",
+            "resolutions",
+            "text_speed_types"
+          ],
+          "properties": {
+            "user_settings_fields": { "type": "integer", "minimum": 0 },
+            "profile_fields": { "type": "integer", "minimum": 0 },
+            "profile_search_fields": { "type": "integer", "minimum": 0 },
+            "challenge_fields": { "type": "integer", "minimum": 0 },
+            "system_fields": { "type": "integer", "minimum": 0 },
+            "achievements_fields": { "type": "integer", "minimum": 0 },
+            "cultures": { "type": "integer", "minimum": 0 },
+            "resolutions": { "type": "integer", "minimum": 0 },
+            "text_speed_types": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "user_settings_keys_unique",
+            "profile_keys_unique",
+            "search_keys_unique",
+            "default_payloads_match_fields"
+          ],
+          "properties": {
+            "user_settings_keys_unique": { "const": true },
+            "profile_keys_unique": { "const": true },
+            "search_keys_unique": { "const": true },
+            "default_payloads_match_fields": { "const": true }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "field_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources", "notes"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "bytes", "sha256"],
+            "properties": {
+              "path": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+$" },
+              "bytes": { "type": "integer", "minimum": 1 },
+              "sha256": { "$ref": "#/$defs/sha256" }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "type", "default"],
+      "properties": {
+        "key": { "$ref": "#/$defs/field_key" },
+        "type": { "enum": ["string", "integer", "number", "boolean", "enum", "array", "object"] },
+        "default": {},
+        "minimum": { "type": "number" },
+        "maximum": { "type": "number" },
+        "clamp": { "type": "string" },
+        "minLength": { "type": "integer", "minimum": 0 },
+        "maxLength": { "type": "integer", "minimum": 0 },
+        "printable_ascii": { "type": "boolean" },
+        "enum": { "type": "array", "minItems": 1 },
+        "on_invalid": { "type": "string" },
+        "uniqueItems": { "type": "boolean" },
+        "minItems": { "type": "integer", "minimum": 0 },
+        "maxItems": { "type": "integer", "minimum": 0 },
+        "minProperties": { "type": "integer", "minimum": 0 },
+        "maxProperties": { "type": "integer", "minimum": 0 },
+        "propertyNames": { "type": "object" },
+        "additionalProperties": { "type": ["boolean", "object"] },
+        "items": { "type": "object" },
+        "fields": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "item_default": { "type": "object" }
+      }
+    },
+    "user_settings_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schema_version",
+        "legacy_schema_version",
+        "schema_version_field",
+        "schema_version_injected_by",
+        "fields",
+        "default_payload",
+        "field_groups",
+        "provenance_note"
+      ],
+      "properties": {
+        "kind": { "const": "settings" },
+        "schema_version": { "const": 2 },
+        "legacy_schema_version": { "const": 1 },
+        "schema_version_field": { "const": "schemaVersion" },
+        "schema_version_injected_by": { "type": "string", "minLength": 1 },
+        "fields": {
+          "type": "array",
+          "minItems": 36,
+          "maxItems": 36,
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "default_payload": {
+          "type": "object",
+          "required": ["schemaVersion"],
+          "properties": { "schemaVersion": { "const": 2 } }
+        },
+        "field_groups": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bcs_confirmed_names",
+            "bcs_inferred_names",
+            "engine_base_fields",
+            "language_mirror"
+          ],
+          "properties": {
+            "bcs_confirmed_names": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/field_key" }
+            },
+            "bcs_inferred_names": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/field_key" }
+            },
+            "engine_base_fields": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/field_key" }
+            },
+            "language_mirror": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/field_key" }
+            }
+          }
+        },
+        "provenance_note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "profile_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schema_version",
+        "schema_version_field",
+        "schema_version_injected_by",
+        "fields",
+        "search_fields",
+        "default_payload",
+        "provenance_note"
+      ],
+      "properties": {
+        "kind": { "const": "profile" },
+        "schema_version": { "const": 2 },
+        "schema_version_field": { "const": "schemaVersion" },
+        "schema_version_injected_by": { "type": "string", "minLength": 1 },
+        "fields": {
+          "type": "array",
+          "minItems": 36,
+          "maxItems": 36,
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "search_fields": {
+          "type": "array",
+          "minItems": 14,
+          "maxItems": 14,
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "default_payload": {
+          "type": "object",
+          "required": ["schemaVersion"],
+          "properties": { "schemaVersion": { "const": 2 } }
+        },
+        "provenance_note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "simple_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schema_version",
+        "schema_version_field",
+        "schema_version_injected_by",
+        "fields",
+        "default_payload",
+        "provenance_note"
+      ],
+      "properties": {
+        "kind": { "enum": ["challenge", "system", "achievements"] },
+        "schema_version": { "const": 1 },
+        "schema_version_field": { "const": "schemaVersion" },
+        "schema_version_injected_by": { "type": "string", "minLength": 1 },
+        "fields": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "default_payload": {
+          "type": "object",
+          "required": ["schemaVersion"],
+          "properties": { "schemaVersion": { "const": 1 } }
+        },
+        "provenance_note": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
