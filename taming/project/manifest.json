@@ -1,0 +1,1329 @@
+{
+  "baseline": {
+    "existing_script_metas_formula_verified": 329,
+    "export_artifact": "taming-unity-export id 18249570915 (workflow run 52768422933)",
+    "export_artifact_outer_zip_bytes": 271248264,
+    "export_artifact_outer_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+    "inner_export_zip_bytes": 268010617,
+    "inner_export_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02",
+    "massage_room_patched_bytes": 873642,
+    "massage_room_patched_docs": 1501,
+    "massage_room_patched_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+    "massage_room_source_bytes": 875343,
+    "massage_room_source_docs": 1506,
+    "massage_room_source_sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+    "missing_cs_meta_after": 0,
+    "missing_cs_meta_before": 68,
+    "prepare_output": "extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False",
+    "prepared_with": "scripts/taming/prepare_project.py @ CI repo main 8a37e22",
+    "project_settings_source_sha256": "852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e",
+    "scene_build_list": [
+      {
+        "guid": "81866990987eef34983fafeec4bb09c9",
+        "path": "Assets/Scenes/OpeningTitle.unity"
+      },
+      {
+        "guid": "f270e98193abc294a9070f59b629fbed",
+        "path": "Assets/Scenes/StartMenu.unity"
+      },
+      {
+        "guid": "dd5ad5bee51939345b48618922a3b788",
+        "path": "Assets/Scenes/Opening.unity"
+      },
+      {
+        "guid": "374aafc5e550abd48ae18d30b6d411af",
+        "path": "Assets/Scenes/Lobby.unity"
+      },
+      {
+        "guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+        "path": "Assets/Scenes/MassageRoom.unity"
+      },
+      {
+        "guid": "86bfca19d40502542a0dc586172078f7",
+        "path": "Assets/Scenes/Reception.unity"
+      },
+      {
+        "guid": "53fa2c47ff45a4c43afb37dc1253a539",
+        "path": "Assets/Scenes/DateSkip.unity"
+      },
+      {
+        "guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+        "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity"
+      },
+      {
+        "guid": "76ade07adb19efa42b142922033899d0",
+        "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      }
+    ],
+    "scripts_total": 397,
+    "unity_revision": "ee7790f1426a",
+    "unity_version": "6000.0.85f1"
+  },
+  "branch": "agent-56/tam04",
+  "file_count": 96,
+  "files": [
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Editor/iOSBuild.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp-Editor iOSBuild)",
+      "sha256": "3a76f67914b2e5da830604a6dd5223714d788b1e9ba9f488f9213db5f9d885ed"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp-firstpass Cpp2ILInjectedCpp2ILHelpers)",
+      "sha256": "b7c8a83d91817fc104e170e79245241a4bdc2ce708ad5676d3e8324a19c29e9c"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp-firstpass DG.TweeningDOTweenCYInstruction)",
+      "sha256": "8760eef7e6ecccea3465706ebf293cb542e6ed3597ab43511f2032e447ca23f0"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/DOTween.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "2bca9b5c04c206164e577affede34a85ba6dfecaebe39e391ca7cc0214ae4407"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/System.Runtime.CompilerServices.Unsafe.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "c963d64984b8901a4fc408c67acea1f88ff4c2330fb2c80e64a620611a0d078f"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.2D.Animation.Runtime.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "e5df91ae1c6fdbf9d0f9f9a2dc5ab44900d280936e4963dfeaee811c32fd964d"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.2D.Common.Runtime.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "201ea3209668ea7ad58f5cfd9459b90e23314f5f925faae36574dbabbc8f981f"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.2D.SpriteShape.Runtime.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "01eaa5c45a0e84853a20b0fb5960cb0e30fc8e6886d874fdee539c0f3a89b9ed"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.Burst.Unsafe.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "e155c98d7163cc744426bacda7a4a4b10678882ae8525b3c2bfaaa9fd13a13fa"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.Burst.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "c3d8cb535168c967f04739977871cd7dbafc6904cef468841770b9a8aa0d182e"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.Collections.LowLevel.ILSupport.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "a3bbdfc253c9a31a63fdc80a1def24783ea16978ba59a945c95c518d6bb48d90"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.Collections.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "409cd769a0cc04acdefebfe07665b30dcc93baf231d1dceaa40af85cd39c6544"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.InputSystem.ForUI.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "61605e97df5d59218e047b01d1d8b3185a2b86edd6b25e7a6522d6bbc8f0ab03"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.InputSystem.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "e44190152babf2bac817987230d4d895ab034405514f8033849d2d781c2fa7f6"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "09e5df652265d58bc4e3e167b691389b11b50f8c675626589a95fd656227d92e"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.Mathematics.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "967b5ae09f6475df03a4d57759cf71f866c242a75ecc2f269220b8cfdf559e0f"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.RenderPipeline.Universal.ShaderLibrary.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "c58fae5f4a0e4225afb6e150794098fdc646cc8c453b7bb094f536cf3f897a35"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.Shared.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "bf8d8b289de57e3cf820157ae7a6e964fdb25f93490279d69380a39f01920e87"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "4d9bd9a05814f2a93d105d58b1d635cee1d134c21c400e8efd65781958b4a50b"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.RenderPipelines.GPUDriven.Runtime.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "9f307e35c98834018b70e5e0c4205b68ba9ccbeea15a78acbfb62632114c6ce1"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "3d488e1076b6b1906f4dcaf0156f92fab70f7b1f8835745e1ac1049fbaf62ed2"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "8bd2853c74cd4349e69fd86384ed1c01db7a9a0b6c01552d20d0a93d924e6294"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/Unity.TextMeshPro.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "23fdf4950dc1cb1cfec310a0c4deddb38b2bae2e60d74e06fa4b36baa47f4272"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/UnityEngine.UI.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "15d3ed86153abe5c4b1ef31faad6a44542f077f4b2350aceeb9f685836fae358"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/__Generated.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "0af263b233d5451fc5c44e7ba12fdcaf2e5c996e22f98ba43371db9a7efc6e73"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/spine-csharp.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "92a266c3ae83b535dcb8fe8f410a71d82ff0ba7d03dbad88e15f89f21b6de6ae"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "issue_ids": [
+        "TAM04-22"
+      ],
+      "path": "Assets/Plugins/spine-unity.dll.meta",
+      "reason": "Pin plugin .dll.meta with platform Any enabled: 1 and Editor enabled: 1",
+      "sha256": "d0f0c9aede32897f7d29bc320a8bacd765126b22adc2bd4b27cefd37a62c7c8c"
+    },
+    {
+      "action": "replace",
+      "bytes": 873642,
+      "issue_ids": [
+        "TAM04-20",
+        "TAM04-21"
+      ],
+      "path": "Assets/Scenes/MassageRoom.unity",
+      "reason": "Prune 2 unresolved-script orphan MonoBehaviours (1108/1388) and 3 scriptless MonoBehaviours (1209/1333/1412) plus their component entries",
+      "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp ArinTolerance)",
+      "sha256": "02798777a1d4d9034b5d77bf1e14071b82d26203b4ef3567e8ff6d3707593f50"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Cpp2ILInjectedCpp2ILHelpers)",
+      "sha256": "35e63abc62a34900708065db07c1527fb1c878c9d0013ec19b2aa0bd82860327"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp CustomerSlot)",
+      "sha256": "0b61a00f9697de570023c0249fd02d36a8625a6d474553f912f5fad3f725738a"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Dialogue.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Dialogue)",
+      "sha256": "3f02f6d525b3fb5351dc92a34acc9dbfbf6e94a8403aaa4a99fff7f3630eb5cc"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Fetish.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Fetish)",
+      "sha256": "1d8ae7ab7726c04cef962807cd932d2ee1469a77eee6d745241df8b93b82596e"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LanguageManager.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LanguageManager)",
+      "sha256": "56c83fd042dc71f33217a72bcfe1bdd5a1efb9f54eeb48a3c72400c302e3f7a5"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LoadingType.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LoadingType)",
+      "sha256": "86f5224a169d2441afa2e7e1dd1991e154cf89d0fbf1610163497b67217dffc6"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LockerData.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LockerData)",
+      "sha256": "9db7b45107aa38fb01c9b3c7874fa7b841b57bb1c1b8d40054370e51f7519b0d"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LockerMiniGameLockerHotspotKind)",
+      "sha256": "8f1972e654da3281168d6067942bcc254d58390af2fa33a4b3c00664236ded00"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LockerMiniGameLockerResult)",
+      "sha256": "e28a8824269c4898021ca4d0c755e5cdfe54445c8fa9f651846b2aef5500f228"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LockerMiniGameLockerReturn)",
+      "sha256": "71edcf7a2452abfe2043dc9a81c524c670a0e749b8c5b641245b499e328db437"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LockerMiniGameRoomPhase)",
+      "sha256": "6b37e41d27003cca31cac37fc0549d1355f52c07abee3fd4fc7fed625d0b06a0"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LockerMiniGameSkillPathSet)",
+      "sha256": "7dff2563ec71f79f084b9f58c77915376aae67eade24e561b37bd92d528cfbf1"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/LockerType.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp LockerType)",
+      "sha256": "68d0c8e2680815658ae34fc7b4d407cb90c1703407cf038b60975128fec0a25f"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp MapPlayerData)",
+      "sha256": "be728a1e83d979ff9c4ecd7d2e50ccf98e9a99e159e82c55986fbbfff01cc418"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp MassageActionInfo)",
+      "sha256": "9c8ec40964d50c04b78e9b52c8da869bc5e6ab70feedb3a3a363784ca548f565"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp MassagePartProgress)",
+      "sha256": "6eccf1cfa0779ee43c9cdbe89572d5d66976ff7e6178b36f4810ce020e76848a"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/PartNeglect.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp PartNeglect)",
+      "sha256": "25336231db19dc4501db2859668b9c457d57b554b1ebaa9ac8d8f7a9e15344bb"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/PlayerData.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp PlayerData)",
+      "sha256": "f83175b16472a7ac0d419c309a8ba8fdabfd27390117d89bbb5406b13aaca3e7"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.ControllersEndReason)",
+      "sha256": "43331162cad9f8eb1c98bd6bdf5151a5da38b5481f9b0114bbf325b196bc064f"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.ControllersExpressionRotationMode)",
+      "sha256": "e08914dd845b2f02a8241ee088c15d4152946860c36aef0f12ea48f686ae59ff"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.ControllersGuestSpawnInfo)",
+      "sha256": "3807fda47bb91c03c459bf25fd020f4f5cc045fbde38575db7a75d1cd7f21238"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataArousalLevel)",
+      "sha256": "149a539868bc2be0761fcf289ee6311e187a80b84c40ba7ce1a8024616fe53bb"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataB2Context)",
+      "sha256": "9022cc1e4dea7df7bb83c8a03029f142d4678454c1838d1f481cd3d2814cb216"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataBodyArmGroup)",
+      "sha256": "5824c41a683a1645f2ab6a8b0d83a2e1dbf900e8913735c6cc5dbea72bd9be42"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataCommandCategory)",
+      "sha256": "a3525f63d28cd49dc8d4a271f0a2bd6abd84e0d164e9f4833c7db536fd16ef8d"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataDanaPose)",
+      "sha256": "a7140432054dec1cb3fc22c8336fe47889aa911c39274288dd3da0638e15710e"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataExpressionCategory)",
+      "sha256": "9a8c085580fd89ce455c8d8e98ae4bbdb85c17e44e4fc329f5585a9c785e574e"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataGuestActionState)",
+      "sha256": "15351d8f71b714987ed06409732d3be3d2c28c8e7921559cdbf5aae8b2401751"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataGuestFace1State)",
+      "sha256": "b14b47c7a1e5cbcef89769a73640a355da5c4e876cbfa5ff286c04ee031316a9"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataGuestGender)",
+      "sha256": "3cfa07fbf23a001fa309ffab6cc6e7b950fa1175032199777a5d2244fdaa0f60"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataGuestRoute1Status)",
+      "sha256": "a81f60c4053087308397fed863e18d2171da3b24b40e664a9fc4425fc51f4644"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataGuestServiceContext)",
+      "sha256": "d67dbf7b8613824d5a78f8578fc46ed48f1fbef0d3cdb958347e4aee0e1cd648"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataGuestStep)",
+      "sha256": "6b12391cb7dcd8adf15b5e8664a25cb38cba91584d141a69c8e9c9af91396074"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataLangCode)",
+      "sha256": "29814030e2645ab28521187118f793e41864434a04ac861e229a87cd0d461747"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataMasturbationType)",
+      "sha256": "cd27b234308f5a49e764ddf7fdeeddd66dfa945f67029a5a9be8893416d2bf83"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataMenuEntry)",
+      "sha256": "b7b342d6ca4ceb6b3e2bc03e5c6c493eed41e07f765b3d9ca2d58331c917c532"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataObedienceCategory)",
+      "sha256": "4293d88ef4a0026ee786241035b62af7d42184ec5585d2d84ad2d98d44dd2135"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataObedienceTier)",
+      "sha256": "a016b483fbff506eba5be1d9636d85153a184f4a9ef96188b84f6309381eb605"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataOrgasmStage)",
+      "sha256": "ef02416a5dc58ae848f6a1b878600e1bff71216ac354eca8ba1efbc4f4b13ae2"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataOutfitState)",
+      "sha256": "bf53f6545595bbbe80ffdb4d159b1423943589ddd0d6fa2971cd14520db6b4ae"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataReaction)",
+      "sha256": "05bcf097cd94b52c27f9d235ccd27a191ae64d1b16a39438f58f79934fdeb816"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataRoute1Outcome)",
+      "sha256": "b0b0242d55334d2716341c3e81b560ee4380a098ba7848d619b3f5abbbd6001e"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataSexTempo)",
+      "sha256": "87d7003b116c77b1734595e39739bfd9f9c2440955222bf8aa55224ea60cf1f1"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataSubmissionLevel)",
+      "sha256": "4edcc1e4f2f32adfb177ebf2d31ed5718f15447bc47a587f7ddb1e5d8b277f2f"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataTimeOption)",
+      "sha256": "f369851be55430519537001cbadcb9bae6e1e74914b6493c753bbc3569a43373"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataTouchCategory)",
+      "sha256": "595052e6ac1efb685c02dd5443ad7d4b539fad26799d230f07d6a2844243f950"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataTouchEffect)",
+      "sha256": "8d03f38f107f99035efb8f25279e423441e45389b56be320384c8e06efc0ec41"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataTouchPermission)",
+      "sha256": "7717cf1a46def6aaadc505e212e10604b8e30d57357eb7fc21525f06e7f99af7"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.DataTouchPoseTable)",
+      "sha256": "8d3a5e489367eb94d63d8ee1f95d95ecb27969f0e9e431de535834883e92c974"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp Reception.UIChoiceItem)",
+      "sha256": "b3bb5c9584f91626e525dc905ecc51539e9e2a5952283cd6a2765bbad611d882"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp SleepCutAction)",
+      "sha256": "3045bc12ead588afcafe845353e089d0ff6346af03a626ba723949bf18783da5"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp SleepCutActionMode)",
+      "sha256": "64627e8c7acd9b850ecd029f2ae972863d472452277e98f46361e1b30d500fac"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp StatusPageBuilder)",
+      "sha256": "75ccf8b3de598ffd05c7386b81d62df3672fc0a77f1ea1bb90d5a95ebe11e9d9"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp StatusPageOptions)",
+      "sha256": "2f7d998c82306ade5a51673fb1cbe8786fcd0e3912e8dd36ff4d2adf026b838b"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/StatusRow.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp StatusRow)",
+      "sha256": "2d6856774271d9ff1a5912736633094e27c52f31ce98ef19dbbd95a9c57fcdf8"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp StatusRowStyle)",
+      "sha256": "e063414d35fc1e4e199919af2233611f38ab3864e4ef2443cd235463bec39d85"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp WRMYIAchievementBackend)",
+      "sha256": "ef3d71169bc08fdb9c4370c5aa58c0be378495e0b22129007490563ae7e145d9"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp WRMY.LobbyChatEntry)",
+      "sha256": "f713de7823fd81a18b47cee0b1d046f2b392be7d755fcb7a65dbe2555b9bd635"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp WRMY.LobbyChatStageCast)",
+      "sha256": "a06fbdfd56e338078151cb4754a535ea39681acf21d9ce7946e2d7964a9f16c3"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp WRMY.LobbyChatStageSettings)",
+      "sha256": "1692a4d2a8599ca250aab240af15ca4c6f64cc613900cdd08c7772300f89ade7"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp WRMY.LobbyChatState)",
+      "sha256": "55bdda775dcf602ff50d94be7811378f09b24a9aaca1f4d82d80fd21e03da662"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp WRMY.LobbyChoiceRowHover)",
+      "sha256": "7a61c83eae278bb6ec0449d3d70e0fbc56433a5350a6f0739d78d65ac670c58a"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp WRMY.LobbyXwitterPost)",
+      "sha256": "a59d57ca116a81b870e0eec761309ed218d9c549607b4e2e41615517bc4caba2"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "issue_ids": [
+        "TAM04-19"
+      ],
+      "path": "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+      "reason": "Deterministic MonoImporter meta (Assembly-CSharp _PrivateImplementationDetails_)",
+      "sha256": "14b79ed9eac7768a858f2d783b5ddb95cc27ac94bf1c841e24c24e653e7145d4"
+    },
+    {
+      "action": "replace",
+      "bytes": 1559,
+      "issue_ids": [
+        "TAM04-17",
+        "TAM04-18",
+        "TAM04-26"
+      ],
+      "path": "Packages/manifest.json",
+      "reason": "Add three original built-in modules omitted from export manifest; keep plugin-DLL architecture (no colliding UPM packages)",
+      "sha256": "64e079e1c60bba69b2fa253275818e18abdb1a55e9e494bfd31e08815f8dc822"
+    },
+    {
+      "action": "replace",
+      "bytes": 20117,
+      "issue_ids": [
+        "TAM04-01",
+        "TAM04-02",
+        "TAM04-03",
+        "TAM04-04",
+        "TAM04-05",
+        "TAM04-06",
+        "TAM04-07",
+        "TAM04-08",
+        "TAM04-09",
+        "TAM04-10",
+        "TAM04-11",
+        "TAM04-12",
+        "TAM04-13",
+        "TAM04-14",
+        "TAM04-15",
+        "TAM04-25"
+      ],
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "reason": "Unity 6000.0.85f1 iOS PlayerSettings repaired to match recovered game identity and iOSBuild.cs VerifyConfiguredPlayer",
+      "sha256": "6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca"
+    },
+    {
+      "action": "replace",
+      "bytes": 85,
+      "issue_ids": [
+        "TAM04-16"
+      ],
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "reason": "Add m_EditorVersionWithRevision for Unity 6000.0.85f1 (ee7790f1426a)",
+      "sha256": "5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77"
+    }
+  ],
+  "issues": [
+    {
+      "after": "allowedAutorotateToPortrait: 0; allowedAutorotateToPortraitUpsideDown: 0 (landscapeLeft/Right stay 1; defaultScreenOrientation: 4 AutoRotation already correct)",
+      "before": "allowedAutorotateToPortrait: 1; allowedAutorotateToPortraitUpsideDown: 1",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-01",
+      "issue": "Portrait and portrait-upside-down autorotation allowed in landscape-only game",
+      "status": "fixed"
+    },
+    {
+      "after": "applicationIdentifier: iPhone: com.warumiyo.tamingmassageparlor; overrideDefaultApplicationIdentifier: 1",
+      "before": "applicationIdentifier: {}; overrideDefaultApplicationIdentifier: 0",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-02",
+      "issue": "iOS application identifier missing and default override disabled",
+      "status": "fixed"
+    },
+    {
+      "after": "buildNumber: iPhone: 1",
+      "before": "buildNumber: {}",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-03",
+      "issue": "iOS build number missing",
+      "status": "fixed"
+    },
+    {
+      "after": "iPhoneSdkVersion: 988 (iOSSdkVersion.DeviceSDK)",
+      "before": "iPhoneSdkVersion: 0",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-04",
+      "issue": "iOS SDK version unset",
+      "status": "fixed"
+    },
+    {
+      "after": "iOSTargetOSVersionString: 15.0",
+      "before": "iOSTargetOSVersionString: (empty)",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-05",
+      "issue": "Minimum iOS version missing",
+      "status": "fixed"
+    },
+    {
+      "after": "uIRequiresFullScreen: 1",
+      "before": "uIRequiresFullScreen: 0",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-06",
+      "issue": "Full-screen requirement disabled",
+      "status": "fixed"
+    },
+    {
+      "after": "uIStatusBarHidden: 1",
+      "before": "uIStatusBarHidden: 0",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-07",
+      "issue": "Status bar not hidden",
+      "status": "fixed"
+    },
+    {
+      "after": "appleEnableAutomaticSigning: 2 (AutomaticallySignValueFalse)",
+      "before": "appleEnableAutomaticSigning: 0 (AutomaticallySignValueNotSet)",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-08",
+      "issue": "Automatic signing left at NotSet (EditorPrefs-dependent)",
+      "status": "fixed"
+    },
+    {
+      "after": "scriptingBackend: iPhone: 1 (ScriptingImplementation.IL2CPP)",
+      "before": "scriptingBackend: {}",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-09",
+      "issue": "iOS scripting backend unset (Mono default risk)",
+      "status": "fixed"
+    },
+    {
+      "after": "platformArchitecture: iPhone: 1 (ARM64)",
+      "before": "platformArchitecture: {}",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-10",
+      "issue": "iOS architecture unset",
+      "status": "fixed"
+    },
+    {
+      "after": "il2cppCompilerConfiguration: iPhone: 1 (Release)",
+      "before": "il2cppCompilerConfiguration: {}",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-11",
+      "issue": "IL2CPP compiler configuration unset",
+      "status": "fixed"
+    },
+    {
+      "after": "managedStrippingLevel: iPhone: 0 (Disabled)",
+      "before": "managedStrippingLevel: {}",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-12",
+      "issue": "Managed stripping level unset",
+      "status": "fixed"
+    },
+    {
+      "after": "apiCompatibilityLevelPerPlatform: iPhone: 3 (NET_Unity_4_8 = NET_4_6 = 3)",
+      "before": "apiCompatibilityLevelPerPlatform: {} (top-level apiCompatibilityLevel: 3)",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-13",
+      "issue": "Per-platform API compatibility level unset",
+      "status": "fixed"
+    },
+    {
+      "after": "m_BuildTargetGraphicsAPIs: - m_BuildTarget: iOSSupport; m_APIs: 10000000 (GraphicsDeviceType.Metal=16 LE int32); m_Automatic: 0",
+      "before": "m_BuildTargetGraphicsAPIs: []",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-14",
+      "issue": "No explicit iOS graphics API list",
+      "status": "fixed"
+    },
+    {
+      "after": "m_BuildTargetDefaultTextureCompressionFormat: - serializedVersion: 3; m_BuildTarget: iOS; m_Formats: 03000000 (ASTC=3 LE int32)",
+      "before": "m_BuildTargetDefaultTextureCompressionFormat: []",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-15",
+      "issue": "No explicit iOS texture compression format",
+      "status": "fixed"
+    },
+    {
+      "after": "m_EditorVersion: 6000.0.85f1 + m_EditorVersionWithRevision: 6000.0.85f1 (ee7790f1426a)",
+      "before": "m_EditorVersion: 6000.0.85f1",
+      "file": "ProjectSettings/ProjectVersion.txt",
+      "id": "TAM04-16",
+      "issue": "ProjectVersion.txt missing editor revision line",
+      "status": "fixed"
+    },
+    {
+      "after": "34 com.unity.modules.* entries (added com.unity.modules.accessibility, com.unity.modules.hierarchycore, com.unity.modules.subsystems at 1.0.0)",
+      "before": "31 com.unity.modules.* entries (accessibility, hierarchycore, subsystems absent)",
+      "file": "Packages/manifest.json",
+      "id": "TAM04-17",
+      "issue": "Three built-in modules present in original PerformanceTestRunInfo Dependencies missing from export manifest",
+      "status": "fixed"
+    },
+    {
+      "after": "Not added: duplicate assembly names with the 24 plugin DLLs (e.g. UnityEngine.UI.dll vs com.unity.ugui, Unity.TextMeshPro.dll vs TMP, Unity.InputSystem.dll vs inputsystem, URP/Core DLLs vs SRP 17.0.4); copy-only overlay cannot delete DLLs and validator requires >=20 plugin DLLs; DOTween/Spine are asset/plugin assemblies",
+      "before": "No non-module dependencies in export manifest; runtime assemblies shipped as DLLs in Assets/Plugins",
+      "file": "Packages/manifest.json",
+      "id": "TAM04-18",
+      "issue": "Missing non-module UPM/TMP/DOTween/Spine/URP/2D entries",
+      "status": "documented"
+    },
+    {
+      "after": "68 deterministic MonoImporter .cs.meta files added (GUID = .NET Guid(md5(assembly+namespace+type))); 329 existing .cs.meta verified with same formula and zero GUID collisions",
+      "before": "68 missing .cs.meta (65 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)",
+      "file": "Assets/**/*.cs.meta",
+      "id": "TAM04-19",
+      "issue": "Missing .cs.meta files for recovered scripts",
+      "status": "fixed"
+    },
+    {
+      "after": "Orphan MonoBehaviour docs 1108 and 1388 and their m_Component entries removed; GameObjects 71 and 308 and all other components preserved; no stub scripts invented",
+      "before": "component 1108 (GO 71 ActionOrder) MBScript guid dbbf95a7d8276e45c738f588a71798c2 = Assembly-CSharp MassageDebugTool; component 1388 (GO 308 Debug) MBScript guid b59dea4edaf6998877c99268e575505e = Assembly-CSharp LanguageDebugSwitcher; both scripts absent from recovered sources and DLLs; zero serialized fields",
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "id": "TAM04-20",
+      "issue": "Two unresolved script GUIDs in MassageRoom.unity",
+      "status": "fixed"
+    },
+    {
+      "after": "Scriptless MB docs and m_Component entries removed; TMPUGUI components 1028/1031/1033 and Text_Rage GameObjects preserved; scene now 1501 docs",
+      "before": "components 1209 (GO 157 Text_Rage (1)), 1333 (GO 268 Text_Rage), 1412 (GO 330 Text_Rage (1)) had m_Script: {fileID: 0} and zero serialized fields",
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "id": "TAM04-21",
+      "issue": "Three scriptless MonoBehaviours with m_Script {fileID: 0}",
+      "status": "fixed"
+    },
+    {
+      "after": "24 plugin .dll.meta files pinned in overlay with Any enabled: 1 and Editor enabled: 1 (GUIDs verified = Guid(md5(assemblyName)))",
+      "before": "Exported plugin metas had Editor enabled: 0 (prepare_project.py patches them at extraction)",
+      "file": "Assets/Plugins/*.dll.meta",
+      "id": "TAM04-22",
+      "issue": "AssetRipper exports plugin DLL metas player-only by default",
+      "status": "fixed"
+    },
+    {
+      "after": "Dropped by scripts/taming/prepare_project.py DROP_FILES before overlay; verified absent; validate_taming_project.py hard-fails if present",
+      "before": "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs (+meta) and Assets/Plugins/UnityEngine.UnityConsentModule.dll (+meta) present in raw export",
+      "file": "Assets/Plugins + Assets/Scripts",
+      "id": "TAM04-23",
+      "issue": "Duplicate AssemblyInfo and bundled UnityConsentModule DLL",
+      "status": "fixed-by-prepare"
+    },
+    {
+      "after": "Verified 9/9 paths in exact order and 9/9 GUIDs equal each .unity.meta guid; no overlay overwrite needed",
+      "before": "9 scenes listed in order; GUIDs re-randomized by the new export",
+      "file": "ProjectSettings/EditorBuildSettings.asset",
+      "id": "TAM04-24",
+      "issue": "Scene build list must contain the 9 game scenes in order with matching GUIDs",
+      "status": "verified"
+    },
+    {
+      "after": "Unchanged; verified equal to iOSBuild.cs VerifyConfiguredPlayer expectations",
+      "before": "companyName Warumiyo; productName The Taming Massage Parlor - Arin Demo; bundleVersion 1.0.0; m_ActiveColorSpace 0 (Gamma); activeInputHandler 2; targetDevice 2 (iPhoneAndiPad); defaultScreenOrientation 4; stripEngineCode 0; allowUnsafeCode 1; usePlayerLog 1; m_ShowUnitySplashScreen 1; m_ShowUnitySplashLogo 1; m_SplashScreenLogoStyle 1 (LightOnDark); splash background (0.13725491,0.12156863,0.1254902,1)",
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "id": "TAM04-25",
+      "issue": "Identity/appearance values already matching original Windows build",
+      "status": "verified"
+    },
+    {
+      "after": "Keep plugin DLLs (Editor=1); manifest lists only 34 built-in modules; colliding UPM packages intentionally excluded and documented",
+      "before": "Original deployment included UPM packages; export provides 24 plugin DLLs and 3339 scene m_Script refs to 7 plugin DLL GUIDs",
+      "file": "Packages/manifest.json",
+      "id": "TAM04-26",
+      "issue": "Package policy for TMP/InputSystem/DOTween/Spine/URP/2D modules",
+      "status": "documented"
+    },
+    {
+      "after": "Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land",
+      "before": "6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders",
+      "file": "Assets/**/*.cs + *.shader",
+      "id": "TAM04-27",
+      "issue": "Upstream IL recovery markers, empty compiler-generated file and dummy shaders",
+      "status": "upstream"
+    }
+  ],
+  "manifest_policy": {
+    "kept": "34 built-in com.unity.modules.* entries (31 from export manifest + accessibility, hierarchycore, subsystems from original PerformanceTestRunInfo.json Dependencies)",
+    "not_added": [
+      "com.unity.ugui",
+      "com.unity.inputsystem",
+      "com.unity.textmeshpro",
+      "com.unity.render-pipelines.universal",
+      "com.unity.render-pipelines.core",
+      "com.unity.render-pipelines.universal-config",
+      "com.unity.shadergraph",
+      "com.unity.2d.animation",
+      "com.unity.2d.common",
+      "com.unity.2d.spriteshape",
+      "com.unity.2d.pixel-perfect",
+      "com.unity.2d.psdimporter",
+      "com.unity.2d.sprite",
+      "com.unity.2d.aseprite",
+      "com.unity.2d.tilemap",
+      "com.unity.2d.tilemap.extras",
+      "com.unity.burst",
+      "com.unity.collections",
+      "com.unity.mathematics",
+      "com.unity.feature.2d",
+      "com.unity.rendering.light-transport",
+      "com.esotericsoftware.spine.spine-csharp",
+      "com.esotericsoftware.spine.spine-unity"
+    ],
+    "reason": "Assets/Plugins ships 24 managed plugin DLLs supplying these runtime assemblies and 3339 scene m_Script references use their DLL GUIDs/fileIDs; adding matching UPM packages would duplicate assembly names and the copy-only overlay cannot delete DLLs (validate_taming_project.py also requires >=20 plugin DLLs). DOTween and Spine are asset/plugin assemblies, not UPM packages."
+  },
+  "overlay_contract": {
+    "applies_after": "scripts/taming/prepare_project.py (which drops duplicate AssemblyInfo/UnityConsentModule files and installs iOSBuild.cs)",
+    "apply_command": "python3 scripts/taming/apply_taming_overlay.py taming-overrides UnityProject --manifest overlay-manifest.json",
+    "copy_to_ci_repo": "copy Assets/, Packages/, ProjectSettings/ from this overlay into the CI repo taming-overrides/ directory",
+    "layout": "Assets/, Packages/, ProjectSettings/ mirrored over prepared UnityProject; README.md and manifest.json at the overlay root are ignored by apply_taming_overlay.py",
+    "validator_command": "python3 scripts/taming/validate_taming_project.py UnityProject --json-out project-preflight.json",
+    "verify_command": "python3 taming/tam04/verify_project.py UnityProject --overlay taming/project --json-out tam04-verify.json"
+  },
+  "owner": "agent-56",
+  "prepared_only_handling": [
+    {
+      "handling": "scripts/taming/prepare_project.py DROP_FILES removes AssemblyInfo.cs (both assemblies) and UnityEngine.UnityConsentModule.dll plus their .meta files before overlay application; apply_taming_overlay.py cannot delete files and validate_taming_project.py hard-fails if any remain.",
+      "issue_id": "TAM04-23",
+      "paths": [
+        "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs",
+        "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs.meta",
+        "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+        "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
+        "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+        "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta"
+      ]
+    },
+    {
+      "handling": "Verified 9 scenes in exact order with GUIDs matching Assets/**.unity.meta; not overwritten by the overlay because scene GUIDs are re-randomized on each export run and the prepared file is already correct for the same export.",
+      "issue_id": "TAM04-24",
+      "paths": [
+        "ProjectSettings/EditorBuildSettings.asset"
+      ]
+    }
+  ],
+  "schema": "taming-tam04-project-overlay-v1",
+  "task": "tam04",
+  "total_bytes": 927819,
+  "upstream_out_of_scope": [
+    "6 C# files with IL recovery hard markers (tam02)",
+    "1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)",
+    "59 DummyShaderTextExporter shaders (tam05)"
+  ]
+}
