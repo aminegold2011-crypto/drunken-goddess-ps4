@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated": "2026-12-29",
-  "wave": "wave1+wave2+wave3+wave4+wave5 (real reverse-engineered port)",
-  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p36, see docs/ps4/real_port_plan.md) is the REAL reverse-engineered port: decompile the original UE5.8 shipping exe, recover exact gameplay/UI/EventScript/save/audio/video logic, port it 1:1 into the PS4 runtime with real assets/UI/3D/GNM rendering, wire the PS4 entry, rebuild the fake PKG, audit parity (no placeholders) and validate on hardware.",
+  "generated": "2026-12-30",
+  "wave": "wave1+wave2+wave3+wave4+wave5 (real reverse-engineered port, 60-agent self-organized squads)",
+  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p84, see docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md, docs/ps4/fleet_roles.md) is the REAL faithful reverse-engineered port: decompile/recover exact logic from the original UE5.8 shipping exe, use the original assets for real, port 1:1 into the PS4 runtime with real UI/3D/GNM/audio/video/input/save, wire the PS4 entry, rebuild the fake PKG, audit parity/no-placeholder and validate on hardware. 60 RDP agents self-organize into 12 squads, choose roles/tasks, talk via fleet-talk/SSH and have full control of their RDP tools/apps.",
   "tasks": [
     {
       "id": "a01",
@@ -1841,7 +1841,7 @@
       "acceptance": "Gap register covers every subsystem with evidence links and honest status; JSON validates; checklist actionable; report summarizes readiness and top blockers."
     },
     {
-      "id": "rel01",
+      "id": "r99",
       "title": "Rebuild real uniform720 x12 asset bundle and deliver full-mode fake PKG",
       "area": "ps4",
       "priority": 1,
@@ -1851,7 +1851,7 @@
         "q08"
       ],
       "mode": "build",
-      "report": "reports/tasks/rel01.md",
+      "report": "reports/tasks/r99.md",
       "brief": "POST-RELEASE DELIVERY TASK (wave4, user asked for the real fake PKG): 140/140 tasks are done on main 22387d7, but the only fake PKG so far is fixture mode (6.6 MB, synthetic bundle). The real 2.5 GiB x12 payloads were never persisted and full-mode packaging (PRE-03 / BLK-PKG-05 in docs/RELEASE_GAPS.md, reports/tasks/x12.md + s14.md) never ran. Deliver the real full-asset unsigned fake PKG. All tools/reports are on main. Work on branch agent-<N>/rel01.\n\nSTEPS:\n1) python bin\\ps4-git.py ensure-clone; start task; python bin\\ps4-fetch.py ensure (originals 1.2 GB -> C:\\dgps4-cache\\original).\n2) Deps on fresh windows-2022 runner: .NET 10 SDK (install via dotnet-install.ps1 -Channel 10.0 if missing), LLVM clang/clang++ (C:\\Program Files\\LLVM\\bin; set CC/CXX if convert_textures cannot find a C compiler), FFmpeg 9.1-essentials EXACTLY from https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip unpacked to C:\\dgps4-cache\\tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin (add to PATH; expected ffmpeg.exe sha256 starts ed8f66cb / ffprobe df0199f6, see e10 report), Git Bash, clang-cl or cl for build_binka.ps1.\n3) Regenerate payload caches with the committed tools (defaults write under C:\\dgps4-cache\\analysis; commands + findings in reports/tasks/e01..e10, x01..x11; use logs under $env:TEMP\\dgwork):\n   - e01: python tools\\textures\\extract_textures.py (auto-downloads verified Oodle DLL cba195... to C:\\dgps4-cache\\tools\\oodle\\oodle-data-shared.dll; builds net10 C# extractor; ~380 MB PNGs)\n   - x01: python tools\\assets\\convert_textures.py --jobs 4 --json (runtime 1.06 GB)\n   - e02: python tools\\fonts\\font_inventory.py --clean --oodle-dll C:\\dgps4-cache\\tools\\oodle\\oodle-data-shared.dll ; x03: python tools\\assets\\convert_fonts.py\n   - e03: powershell -NoProfile -ExecutionPolicy Bypass -File tools\\audio\\build_binka.ps1 ; python tools\\audio\\extract_audio.py --oodle-dll C:\\dgps4-cache\\tools\\oodle\\oodle-data-shared.dll --binka-dll tools\\audio\\_build\\binka.dll --out-dir C:\\dgps4-cache\\analysis\\audio\\decoded --manifest $env:TEMP\\dgwork\\extracted_work.json (898 WAVs; do not overwrite committed analysis\\audio\\extracted_manifest.json with volatile timings) ; x02: python tools\\assets\\convert_audio.py --json (runtime 0.99 GB)\n   - e04: python tools\\video\\extract_videos.py (ffmpeg/ffprobe on PATH) ; x10 uniform720: python tools\\ps4\\prepare_movies.py --policy uniform720 --out-dir C:\\dgps4-cache\\analysis\\video_prepared_720 --output-manifest $env:TEMP\\dgwork\\prepared720.json (85 mp4s)\n   - e05: python tools\\e05_models\\run_e05_models.py --mode all (~10 min) ; x08: python tools\\assets\\convert_models.py ; x09: python tools\\assets\\convert_flipbooks.py\n   - x04/x05/x06/x07/x11 payloads are already in the repo.\n   IMPORTANT: these tools may rewrite committed fragments/manifests (analysis\\..., data\\...). They must stay byte-identical to main: after each step run `git diff --stat` / `git checkout -- analysis data` if only volatile fields changed; if a real content diff appears, record it as a finding and do NOT commit changed payload manifests. Never commit payloads/binaries.\n4) Build bundle: python tools\\assets\\build_game_bundle.py --video-variant uniform720 --out build\\assets\\bundle_uniform720 --clean --json. Verify with tools\\ps4\\validate_asset_manifest.py ... --root build\\assets\\bundle_uniform720 --verify-payloads: expect complete=true, 10 packs, 2,548 packed entries, 85 loose videos, total payload 2,543,275,823 B, gaps none, and manifest.json sha256 2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8 (reference pins in reports/tasks/x12.md). If a hash differs, diagnose using the report (wrong ffmpeg version, wrong fragment, etc.); never fake hashes.\n5) PERSIST IMMEDIATELY before packaging (protect against 350-min job timeout/disk loss): create pre-release `bundle-uniform720-v1` on aminegold2011-crypto/drunken-goddess-ps4 and upload the whole bundle tree (manifest.json, 10 packs/*.dgpack each <1.1 GiB, 85 video/*.mp4, bundle_lock/sha256_index/SHA256SUMS/budget reports; all files <2 GiB) with GH_TOKEN=$env:PROJECT_TOKEN (never print the token; gh release create/upload). Verify asset count/sizes on the release. If GitHub release upload is denied, record the exact error and request-help/leave a blocker.\n6) Full-mode package on Windows Git Bash: obtain OpenOrbis v0.5.4 toolchain (inspect scripts/ps4/ci/install-openorbis-ci.sh + s14 report; s14 verified Windows Git Bash using the v0.5.4 tarball with host tools bin/windows) and prebuilt app ELF from CI artifact ps4-runtime-52607217864-1 (or any latest ps4-runtime artifact), then run with env PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=<bundle dir> PS4_ELF=<drunken_goddess.elf> PS4_EBOOT=<drunken_goddess.eboot.bin> PS4_OUT_DIR=... bash scripts/ps4/ci/build-ps4-full-package.sh. Expect package-report.json mode full, reference_verified=true (if bundle matches pins), pkg_validate 28 [OK]/0 [FAIL], pkg_extract verifies every staged inner-PFS file hash, PKG ~2.5 GB. Free disk first: delete C:\\dgps4-cache\\original, PNGs, decoded WAVs, runtime caches after the bundle release is complete (runner C: is ~14 GB).\n7) Publish PKG: split the final fake PKG into <2 GiB parts (e.g. split -b 1900m or 7z volumes) and upload the parts + SHA256SUMS.txt + package-report.json to pre-release `ps4-fake-pkg-v1.0` on the canonical repo (CONVENTIONS: parts named IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa/.part-ab, join instructions in release body; give full PKG sha256 and part sha256s). Write reports/tasks/rel01.md with exact commands, sizes, sha256s, release tags/URLs, verification and any failures/blockers. Commit only report/small helper scripts; deliver branch, validate, done. If blocked, record exact blocker + next command in the report and request-help; keep whatever payload release was completed.\n\nTIME/DISK: job timeout 350 min; run steps sequentially with logs; monitor disk free. Record milestone progress on the board.",
       "acceptance": "Real uniform720 x12 payload bundle rebuilt from originals and persisted in GitHub release bundle-uniform720-v1 (manifest sha256 2e4720f6... and 2,543,275,823 payload bytes per reference); full-mode fake PKG built by scripts/ps4/ci/build-ps4-full-package.sh with reference_verified=true, pkg_validate 28 OK, pkg_extract hashes verified; PKG split into <2 GiB parts with SHA256SUMS and package-report.json published in release ps4-fake-pkg-v1.0 with join instructions; reports/tasks/rel01.md committed with commands/hashes/evidence; task done on the board."
     },
@@ -1882,12 +1882,10 @@
       "title": "Recover exact boot/title/screen flow from the shipping exe",
       "area": "gameplay",
       "priority": 2,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p03.md",
-      "brief": "WAVE 5. Using p01's decompilation indexes and p02 captures where available, recover the exact boot/title/menu/screen flow from the shipping exe: startup sequence, splash/notices, title gating, screen state machine, transitions/timers/input gating, EventScript/UMG/config involvement. Verify against b15/b18 evidence (data/config/boot_config.json, boot_sequence.json, b18 state probe) and existing runtime analysis. Decompile the relevant functions with address + pseudocode + data fields cited for every state/transition. Deliver docs/gameplay/boot_flow_recovered.md + analysis/gameplay/boot_flow_recovered.json (state table, guards, timers, evidence) + tests/traces. Mark any unproven item explicitly.",
+      "brief": "WAVE 5. Use your own exe probes (Ghidra/REA/r2/x64dbg) plus p01 indexes/p02 captures as they land, recover the exact boot/title/menu/screen flow from the shipping exe: startup sequence, splash/notices, title gating, screen state machine, transitions/timers/input gating, EventScript/UMG/config involvement. Verify against b15/b18 evidence (data/config/boot_config.json, boot_sequence.json, b18 state probe) and existing runtime analysis. Decompile the relevant functions with address + pseudocode + data fields cited for every state/transition. Deliver docs/gameplay/boot_flow_recovered.md + analysis/gameplay/boot_flow_recovered.json (state table, guards, timers, evidence) + tests/traces. Mark any unproven item explicitly. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "Every boot/title/menu state and transition is documented with exe address/pseudocode and data-file evidence; JSON schema-valid and deterministic; any item without binary evidence is listed as open with next probe; report includes verification commands and matches b15/b18 or documents corrections."
     },
     {
@@ -1895,12 +1893,10 @@
       "title": "Recover exact bar, drink and skill-item rules from the shipping exe",
       "area": "gameplay",
       "priority": 1,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p04.md",
-      "brief": "WAVE 5. Reverse-engineer the bar/drink/skill rules in the shipping exe and resolve g01 U01–U24 plus rank parameter U15/U22, skill outcome rolls, deck pattern/draw/bust, alcohol/ABV, special bottles, buff cards, Fam gauge/select/blessing. Cross-check every formula against g01 bar_rules_data.inc + DataAssets (drinks, skill_items, fam_skills, main_game_rule, key_items, deck_templates, DT_*). For each resolved mechanic cite exe address + pseudocode and give input/output test vectors; mark anything still unproven as an explicit blocker with next probe (never invent formulas). Deliver docs/gameplay/bar_rules_recovered.md, analysis/gameplay/bar_rules_recovered.json, analysis/gameplay/bar_rule_vectors.json.",
+      "brief": "WAVE 5. Reverse-engineer the bar/drink/skill rules in the shipping exe and resolve g01 U01–U24 plus rank parameter U15/U22, skill outcome rolls, deck pattern/draw/bust, alcohol/ABV, special bottles, buff cards, Fam gauge/select/blessing. Cross-check every formula against g01 bar_rules_data.inc + DataAssets (drinks, skill_items, fam_skills, main_game_rule, key_items, deck_templates, DT_*). For each resolved mechanic cite exe address + pseudocode and give input/output test vectors; mark anything still unproven as an explicit blocker with next probe (never invent formulas). Deliver docs/gameplay/bar_rules_recovered.md, analysis/gameplay/bar_rules_recovered.json, analysis/gameplay/bar_rule_vectors.json. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "All U01–U24 each have either (a) resolved formula with address/pseudocode + test vectors, or (b) explicit blocker with next probe; recovered JSON + vectors are deterministic and validated by a test/script; report maps each U id to evidence and lists remaining blockers."
     },
     {
@@ -1908,12 +1904,10 @@
       "title": "Recover exact bar state machine (T01–T29, Q1–Q8, b16 answers)",
       "area": "gameplay",
       "priority": 1,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p05.md",
-      "brief": "WAVE 5. Recover the exact bar-loop state machine from the shipping exe: all transitions T01–T29, session questions Q1–Q8 and the b16 helper answers (Q1-Q4 state machine evidence on main 22387d7), guards, timers, triggers, ordering, unknown/mixed transitions (T06/T08/T19/T29/G09/G13, mixed T10/T23/T24/T25/T27). Decompile guard handlers and prove each transition with address/pseudocode + deterministic trace; validate against b16 state_probe(--scan-refs) and analysis/gameplay/state_machine.json. Deliver analysis/gameplay/bar_state_machine_recovered.json, docs/gameplay/bar_state_machine_recovered.md, trace tests.",
+      "brief": "WAVE 5. Recover the exact bar-loop state machine from the shipping exe: all transitions T01–T29, session questions Q1–Q8 and the b16 helper answers (Q1-Q4 state machine evidence on main 22387d7), guards, timers, triggers, ordering, unknown/mixed transitions (T06/T08/T19/T29/G09/G13, mixed T10/T23/T24/T25/T27). Decompile guard handlers and prove each transition with address/pseudocode + deterministic trace; validate against b16 state_probe(--scan-refs) and analysis/gameplay/state_machine.json. Deliver analysis/gameplay/bar_state_machine_recovered.json, docs/gameplay/bar_state_machine_recovered.md, trace tests. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "Every T01–T29/Q1–Q8 entry has binary evidence (address+pseudocode) and a deterministic trace test or an explicit open blocker with next probe; recovered state machine JSON validates and matches or corrects b16 with citations; tests run in CI."
     },
     {
@@ -1921,12 +1915,10 @@
       "title": "Recover exact search/collection rules and missing-event behavior",
       "area": "gameplay",
       "priority": 2,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p06.md",
-      "brief": "WAVE 5. Reverse-engineer search/collection logic in the shipping exe and resolve g03 U01–U21: stool branch, soul scattering/award, collection rules, profile persistence. Find the original behavior for the missing CS_EVENT_060_00 target and T_SRS_G_NoGradient texture (is it handled dynamically/fallback in exe or an asset-name alias?) and document exactly what the original does. Cross-check with b02/b10/r02/r18 reports and decoded scripts. Deliver docs/gameplay/search_rules_recovered.md, analysis/gameplay/search_rules_recovered.json, test vectors.",
+      "brief": "WAVE 5. Reverse-engineer search/collection logic in the shipping exe and resolve g03 U01–U21: stool branch, soul scattering/award, collection rules, profile persistence. Find the original behavior for the missing CS_EVENT_060_00 target and T_SRS_G_NoGradient texture (is it handled dynamically/fallback in exe or an asset-name alias?) and document exactly what the original does. Cross-check with b02/b10/r02/r18 reports and decoded scripts. Deliver docs/gameplay/search_rules_recovered.md, analysis/gameplay/search_rules_recovered.json, test vectors. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "U01–U21 each resolved with exe address/pseudocode + vectors or listed as explicit blocker+next probe; CS_EVENT_060_00 and T_SRS_G_NoGradient original semantics proven (or exact blocker); recovered spec validated by deterministic tests."
     },
     {
@@ -1934,12 +1926,10 @@
       "title": "Recover exact scoring, difficulty, rank and result-screen logic",
       "area": "gameplay",
       "priority": 2,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p07.md",
-      "brief": "WAVE 5. Reverse-engineer scoring/result logic in the shipping exe: g02 H1–H10 and U01–U20, rank thresholds/parameters, deck bonus '+28' resolution, WB_OverkillBonus/WB_Choise/HandCheckButton logic, score calculation order/rounding, result screen composition/flow. Cite address/pseudocode + data fields and provide test vectors; mark unproven items as explicit blockers (no guesses). Deliver docs/gameplay/scoring_recovered.md, analysis/gameplay/scoring_recovered.json, analysis/gameplay/scoring_vectors.json.",
+      "brief": "WAVE 5. Reverse-engineer scoring/result logic in the shipping exe: g02 H1–H10 and U01–U20, rank thresholds/parameters, deck bonus '+28' resolution, WB_OverkillBonus/WB_Choise/HandCheckButton logic, score calculation order/rounding, result screen composition/flow. Cite address/pseudocode + data fields and provide test vectors; mark unproven items as explicit blockers (no guesses). Deliver docs/gameplay/scoring_recovered.md, analysis/gameplay/scoring_recovered.json, analysis/gameplay/scoring_vectors.json. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "All H1–H10/U01–U20 have resolved formula with binary evidence + test vectors or explicit blocker with next probe; result composition flow documented with evidence; tests/scripts validate vectors deterministically."
     },
     {
@@ -1947,12 +1937,10 @@
       "title": "Recover exact Fam/skill runtime and cut-in/trick flow",
       "area": "gameplay",
       "priority": 2,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p08.md",
-      "brief": "WAVE 5. Reverse-engineer the Fam/skill runtime in the shipping exe: activation, gauge, select, Femme blessing, rule 0010 (missing localization keys SYS_01RUL_10_00/01 and abilities), legacy disabled skill placeholders, 20 Fam manifest gaps, and cut-in/trick flow mapped to b17 analysis/gameplay/fam_animations.json (3,088,333 B; 604 checks) and fam_runtime_manifest.json. Cite exe address/pseudocode + data fields; provide test vectors. Deliver docs/gameplay/fam_runtime_recovered.md, analysis/gameplay/fam_runtime_recovered.json.",
+      "brief": "WAVE 5. Reverse-engineer the Fam/skill runtime in the shipping exe: activation, gauge, select, Femme blessing, rule 0010 (missing localization keys SYS_01RUL_10_00/01 and abilities), legacy disabled skill placeholders, 20 Fam manifest gaps, and cut-in/trick flow mapped to b17 analysis/gameplay/fam_animations.json (3,088,333 B; 604 checks) and fam_runtime_manifest.json. Cite exe address/pseudocode + data fields; provide test vectors. Deliver docs/gameplay/fam_runtime_recovered.md, analysis/gameplay/fam_runtime_recovered.json. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "Every Fam rule/flow gap (incl. rule 0010 and 20 manifest gaps) has binary evidence + behavior or explicit blocker with next probe; b17 manifest triggers mapped to recovered functions; deterministic tests validate."
     },
     {
@@ -1960,12 +1948,10 @@
       "title": "Recover exact EventScript VM and all command handler semantics",
       "area": "gameplay",
       "priority": 1,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p09.md",
-      "brief": "WAVE 5. Decompile the EventScript VM and command dispatcher in the shipping exe; recover semantics of every command handler in analysis/gameplay/event_command_schema.json/handlers, resolve the 4 generic-unknown command classes (~17 exports), parameter serialization, default/missing-target behavior, and validate against all 126 decoded scripts (analysis/gameplay/event_scripts_decoded.json). Include CS_EVENT_060_00 semantics. Deliver docs/gameplay/eventscript_vm_recovered.md, analysis/gameplay/eventscript_vm_recovered.json, tests/vectors for each opcode.",
+      "brief": "WAVE 5. Decompile the EventScript VM and command dispatcher in the shipping exe; recover semantics of every command handler in analysis/gameplay/event_command_schema.json/handlers, resolve the 4 generic-unknown command classes (~17 exports), parameter serialization, default/missing-target behavior, and validate against all 126 decoded scripts (analysis/gameplay/event_scripts_decoded.json). Include CS_EVENT_060_00 semantics. Deliver docs/gameplay/eventscript_vm_recovered.md, analysis/gameplay/eventscript_vm_recovered.json, tests/vectors for each opcode. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "VM dispatch and every command handler documented with exe address/pseudocode; 4 unknown command classes resolved (or explicit blocker+probe); all 126 scripts parse/execute with recovered semantics; tests validate handler vectors."
     },
     {
@@ -1973,12 +1959,10 @@
       "title": "Recover real UI/UMG screen flow, widgets and asset references",
       "area": "gameplay",
       "priority": 2,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p10.md",
-      "brief": "WAVE 5. Recover the real UI system from the shipping exe + cooked UMG/UI exports: screen graph for title/menus/settings/pause/bar HUD/search/result, widget behavior/timers/animations, r13 19 unknown items, missing x07 navigation rules, r17 placeholders (WB_OverkillBonus, WB_Choise/HandCheckButton, deck '+28'), text formatting/localization lookup. Map every widget/node to real extracted textures/fonts/atlases/layout data (which real asset each placeholder must become) and document references. Deliver docs/ui/recovered_ui_flow.md, analysis/ui/recovered_ui_flow.json, analysis/ui/widget_assets_map.json, expected screen tree goldens.",
+      "brief": "WAVE 5. Recover the real UI system from the shipping exe + cooked UMG/UI exports: screen graph for title/menus/settings/pause/bar HUD/search/result, widget behavior/timers/animations, r13 19 unknown items, missing x07 navigation rules, r17 placeholders (WB_OverkillBonus, WB_Choise/HandCheckButton, deck '+28'), text formatting/localization lookup. Map every widget/node to real extracted textures/fonts/atlases/layout data (which real asset each placeholder must become) and document references. Deliver docs/ui/recovered_ui_flow.md, analysis/ui/recovered_ui_flow.json, analysis/ui/widget_assets_map.json, expected screen tree goldens. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "All screens/widgets incl. r13 19 items and r17 placeholders resolved to real assets/behavior with exe or cooked-data evidence; navigation rules complete; widget_assets_map covers every rendered node; schema validated; remaining unknowns explicit."
     },
     {
@@ -1986,12 +1970,10 @@
       "title": "Recover exact input mapping, navigation and replay behavior",
       "area": "gameplay",
       "priority": 3,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p11.md",
-      "brief": "WAVE 5. Recover input behavior from the shipping exe + data/config/input_map.json: keyboard/mouse->action mapping, UI focus/navigation/repeat/timers, pause/hotkeys, and the replay format/version semantics. Provide a concrete DS4 mapping preserving original actions. Deliver docs/gameplay/input_recovered.md, analysis/gameplay/input_recovered.json, tests.",
+      "brief": "WAVE 5. Recover input behavior from the shipping exe + data/config/input_map.json: keyboard/mouse->action mapping, UI focus/navigation/repeat/timers, pause/hotkeys, and the replay format/version semantics. Provide a concrete DS4 mapping preserving original actions. Deliver docs/gameplay/input_recovered.md, analysis/gameplay/input_recovered.json, tests. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "Input action map, navigation/repeat rules and replay format documented with exe/config evidence; tests validate mapping and replay round-trip; no boundary stubs referenced as final."
     },
     {
@@ -1999,12 +1981,10 @@
       "title": "Recover exact save/profile/settings format and behavior",
       "area": "gameplay",
       "priority": 3,
-      "deps": [
-        "p01"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p12.md",
-      "brief": "WAVE 5. Reverse-engineer save/profile/settings serialization in the shipping exe: binary/JSON layout, magic/versioning, checksum/validation, corrupt/newer-save refusal behavior, default values, file paths/names. Deliver docs/gameplay/save_format_recovered.md, analysis/gameplay/save_format_recovered.json + schema, parser/serializer test vectors.",
+      "brief": "WAVE 5. Reverse-engineer save/profile/settings serialization in the shipping exe: binary/JSON layout, magic/versioning, checksum/validation, corrupt/newer-save refusal behavior, default values, file paths/names. Deliver docs/gameplay/save_format_recovered.md, analysis/gameplay/save_format_recovered.json + schema, parser/serializer test vectors. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "Exact layout/validation rules proven with exe address/pseudocode + data evidence; round-trip + corrupt/newer file tests pass; report lists exact paths/names and open items if any."
     },
     {
@@ -2012,13 +1992,10 @@
       "title": "Recover exact audio/video cue semantics and trigger tables",
       "area": "gameplay",
       "priority": 3,
-      "deps": [
-        "p01",
-        "p09"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p13.md",
-      "brief": "WAVE 5. Recover audio/video cue triggering from the shipping exe + EventScripts: BGM/SFX/voice cue IDs, play/skip/pause/loop rules, transition timing, video control and A/V sync cues. Cross-check b12 audio cues, audio runtime fragment, uniform720 video manifest and prepared manifest; produce complete cue tables mapped to real converted assets. Deliver docs/gameplay/av_cues_recovered.md, analysis/gameplay/av_cues_recovered.json, tests.",
+      "brief": "WAVE 5. Recover audio/video cue triggering from the shipping exe + EventScripts: BGM/SFX/voice cue IDs, play/skip/pause/loop rules, transition timing, video control and A/V sync cues. Cross-check b12 audio cues, audio runtime fragment, uniform720 video manifest and prepared manifest; produce complete cue tables mapped to real converted assets. Deliver docs/gameplay/av_cues_recovered.md, analysis/gameplay/av_cues_recovered.json, tests. START NOW in parallel with p01/p02: do not wait for those tasks; announce your probe plan in fleet chat (task thread), share tool recipes/addresses early, and coordinate with p01's owner for decompilation indexes.",
       "acceptance": "Cue tables for all scripts/scenes with exe/script evidence; each cue mapped to real asset path/hash; video control rules proven; tests validate cue selection deterministically."
     },
     {
@@ -2026,9 +2003,7 @@
       "title": "Golden trace parity harness (original vs port)",
       "area": "core",
       "priority": 2,
-      "deps": [
-        "p02"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p14.md",
       "brief": "WAVE 5. Build the deterministic parity harness: a shared JSONL trace schema, input replay runner for the port host runtime, golden loader for p02 original captures, diff tool with documented tolerance rules, and a CI gate. Support boot/title/menu, bar rounds, search, result, save/load and settings. Seed with available p02 goldens and synthetic unit vectors; make it easy for p15–p20 to add goldens. Deliver tools/parity/*, docs/parity.md, tests, CI wiring.",
@@ -2137,10 +2112,7 @@
       "title": "GNM 2D renderer with real UI textures, atlases and fonts",
       "area": "ps4",
       "priority": 2,
-      "deps": [
-        "p21",
-        "p10"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p22.md",
       "brief": "WAVE 5. Implement the real PS4 GNM 2D UI renderer: textured quad pipeline with BCn texture upload, font atlas/sfnt glyph rendering, real screen/widget tree from p10/p18 (no hashed placeholder blocks, no 5x7 fallback glyphs). Render real title/bar/search/result/settings frames; capture evidence (host GNM/firstlight offscreen or PS4/fpPS4 if available); compare to original screenshots from p02. Deliver code + docs + captures + report.",
@@ -2190,9 +2162,7 @@
       "title": "Real PS4 audio output and mixing",
       "area": "ps4",
       "priority": 3,
-      "deps": [
-        "p13"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p26.md",
       "brief": "WAVE 5. Implement/wire real PS4 audio output and mixing for BGM/SFX/voice cues (p13): AudioOut 48k stereo buffers/threads, volume/mixing, audio clock for video sync, cue table wiring; emit audio device markers for device_run. Add tests and a smoke artifact; document console-PENDING parts. Deliver code + docs + report.",
@@ -2203,10 +2173,7 @@
       "title": "Real PS4 input, save and persistence paths",
       "area": "ps4",
       "priority": 3,
-      "deps": [
-        "p11",
-        "p12"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p27.md",
       "brief": "WAVE 5. Implement/wire real PS4 input (scePad DS4 mapping from p11, replay on console) and save/persistence (p12 format on a real PS4 save root, round-trip/corrupt/newer refusal). Replace window_ps4.cpp boundary stubs and assumed paths. Add tests + smoke artifact; docs update. Deliver code + report.",
@@ -2316,9 +2283,7 @@
       "title": "Recover and verify localization, text formatting and font stack parity",
       "area": "gameplay",
       "priority": 4,
-      "deps": [
-        "p03"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p35.md",
       "brief": "WAVE 5. Verify/recover localization + text formatting + font rendering exactly from the original exe/data: all shipped locales/strings, positional placeholder behavior, line-wrap/font selection/fallbacks, font assets/atlases used per UI. Fix host/PS4 text renderer parity; compare rendered text against original captures where available. Deliver docs + code + tests + report.",
@@ -2336,6 +2301,534 @@
       "report": "reports/tasks/p36.md",
       "brief": "WAVE 5. For every failure found in p31 hardware validation (or fpPS4 run), implement fixes, rebuild ELF/PKG as needed, re-run affected gates and record evidence. If many independent failures appear, propose sub-tasks via proposals/<id> instead of one giant change. Deliver fixes + report with gate results.",
       "acceptance": "Every failure from p31 either fixed with re-test evidence or documented as open blocker with next step; report lists gate-by-gate status after fixes."
+    },
+    {
+      "id": "p37",
+      "title": "RE squad: UE5.8 runtime and reflection anchor map (ProcessEvent, FName, UObject, UMG)",
+      "area": "analysis",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p37.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Decompile/locate the UE5.8 runtime anchors that everything else hangs off: PE entry/WinMain, engine init/main loop, ProcessEvent/Blueprint dispatch, UFunction/reflection lookup, FName/string handling, UObject lifetime and UMG/widget base classes. Build reusable Ghidra/REA/r2 analysis scripts under tools/rev/ (pin versions + sha256; coordinate with p01 to avoid duplicated setup). Deliver analysis/rev/ue_runtime_anchors.json + docs/rev/ue_runtime_anchors.md with address, pseudocode/xref evidence and confidence per anchor; list the exact Ghidra/REA commands to reproduce. Talk to p01/p09/p10 owners in chat and share the anchor map as soon as it is usable. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "analysis/rev/ue_runtime_anchors.json + docs/rev/ue_runtime_anchors.md exist with >=8 anchors (entry/main loop/ProcessEvent/reflection/FName/UObject callbacks/UMG bases); each has address, xref/pseudocode evidence and confidence; scripts reproduce extraction from originals; no originals/blobs committed."
+    },
+    {
+      "id": "p38",
+      "title": "RE squad: EventScript VM and command dispatch decompilation dossier",
+      "area": "analysis",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p38.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the EventScript VM owner (p09): decompile the script asset loader, VM loop, opcode/command dispatch, parameter decoding, call/return and jump/condition handling in the shipping exe. Cross-reference analysis/gameplay/event_command_schema.json, event_command_handlers.json and the 126 decoded scripts. Deliver analysis/rev/eventscript_vm_functions.json + docs/rev/eventscript_vm_dossier.md with function addresses, pseudocode excerpts, opcode-to-handler mapping and unresolved unknowns with next probes. Share findings in the task thread and cross-check with p09/p54. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Dossier maps VM entry/loop/dispatch and handler functions for all known EventScript command classes with address + pseudocode evidence; unknowns listed with next probe; JSON parses and is referenced from the report; p09/p54 owners notified via chat."
+    },
+    {
+      "id": "p39",
+      "title": "RE squad: bar, drink and skill-item rule functions dossier",
+      "area": "analysis",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p39.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the bar rules owner (p04): find and decompile the shipping-exe functions implementing drink/alcohol/ABV effects, skill item outcomes, deck pattern/draw/bust, rank parameters (U15/U22), buff cards, Fam gauge/select/blessing, special bottles. Cross-check every formula against g01 bar_rules_data.inc + DataAssets. Deliver analysis/rev/bar_rules_functions.json + docs/rev/bar_rules_dossier.md with address/pseudocode and deterministic input->output vectors; mark anything unproven as an explicit blocker + next probe. Share early in #p04 and with p58. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Dossier covers U01-U24 with address/pseudocode evidence and test vectors or explicit blockers; vectors reproduce a deterministic check script; p04/p58 owners notified; no guessed formulas marked resolved."
+    },
+    {
+      "id": "p40",
+      "title": "RE squad: bar state machine (T01-T29, Q1-Q8) function dossier",
+      "area": "analysis",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p40.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the state machine owner (p05): decompile the bar-loop state machine, transition guards, timers, session questions Q1-Q8 and b16's Q1-Q4 evidence; prove each transition T01-T29/Q1-Q8 with address + pseudocode + deterministic trace. Validate/correct analysis/gameplay/state_machine.json and b16 state_probe evidence. Deliver analysis/rev/bar_state_machine_functions.json + docs/rev/bar_state_machine_dossier.md. Share findings in #p05 and with p03/p48. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Every T01-T29 and Q1-Q8 entry has exe address/pseudocode evidence and a trace/vector or explicit blocker; recovered mapping documented and cross-checked with p05; reproducible probe scripts included."
+    },
+    {
+      "id": "p41",
+      "title": "RE squad: search and collection function dossier",
+      "area": "analysis",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p41.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the search/collection owner (p06): decompile/locate the stool branch, soul scattering/award, collection rules and profile persistence functions in the shipping exe; cross-check g03 U01-U21 and decoded scripts, including original behavior for the missing CS_EVENT_060_00 target. Deliver analysis/rev/search_functions.json + docs/rev/search_dossier.md with addresses, pseudocode and vectors or explicit blockers. Share in #p06 and with p59. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Search U01-U21 mapped to exe functions with address/pseudocode evidence and vectors or explicit blockers; CS_EVENT_060_00 behavior addressed with evidence; p06/p59 owners notified."
+    },
+    {
+      "id": "p42",
+      "title": "RE squad: scoring, rank and result-screen function dossier",
+      "area": "analysis",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p42.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the scoring owner (p07): locate/decompile score accumulation, multipliers/order/rounding, rank threshold parameters, deck bonus '+28', WB_OverkillBonus/WB_Choise/HandCheckButton logic and result screen composition. Cross-check g02 H1-H10/U01-U20 and DataAssets. Deliver analysis/rev/scoring_functions.json + docs/rev/scoring_dossier.md with addresses, pseudocode and test vectors or explicit blockers. Share in #p07 and with p58. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Threat/score/rank/result functions mapped with address/pseudocode + vectors or explicit blockers for all H1-H10/U01-U20; '+28' and WB_* logic resolved or blocked with probe; p07/p58 notified."
+    },
+    {
+      "id": "p43",
+      "title": "RE squad: Fam, skill runtime and cut-in/trick flow dossier",
+      "area": "analysis",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p43.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the Fam owner (p08): decompile the Fam/skill runtime (activation, gauge, select, Femme blessing, rule 0010, legacy disabled skill placeholders, cut-in/trick flow); map b17 fam_animations.json checks + fam_runtime_manifest.json triggers to functions. Deliver analysis/rev/fam_functions.json + docs/rev/fam_dossier.md with addresses/pseudocode and vectors or explicit blockers. Share in #p08 and with p57. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Fam/skill runtime, rule 0010 and cut-in/trick triggers mapped to exe functions with address/pseudocode evidence + vectors or explicit blockers; 20 manifest gaps cross-referenced; p08/p57 notified."
+    },
+    {
+      "id": "p44",
+      "title": "RE squad: UMG/UI screen-flow and widget behavior dossier",
+      "area": "analysis",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p44.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the UI owner (p10): decompile/locate UMG screen graph, widget visibility/enable/animation/timer handlers, text formatting/localization lookup and click/navigation handling for title/menus/settings/pause/bar HUD/search/result. Cross-check cooked UMG exports and r13/r17 unknowns. Deliver analysis/rev/ui_functions.json + docs/rev/ui_dossier.md with addresses/pseudocode + recovered state tables; coordinate with p53/p55/p69. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "UI screen graph and widget behaviors mapped to exe functions/cooked assets with evidence; r13 unknowns and x07 nav addressed or explicitly blocked; p10/p53/p69 owners notified."
+    },
+    {
+      "id": "p45",
+      "title": "RE squad: save, profile and settings serialization dossier",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p45.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the save owner (p12): locate/decompile save/profile/settings serialization (magic, versioning, checksums/validation, corrupt/newer refusal, defaults, file names/paths) in the shipping exe. Deliver analysis/rev/save_functions.json + docs/rev/save_dossier.md with addresses/pseudocode and parser/serializer test vectors; cross-check any existing save probes under tools/save. Share in #p12 and with p73. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Exact save/profile/settings format proven with exe address/pseudocode + vectors or explicit blockers; round-trip and corrupt/newer cases covered; p12/p73 notified."
+    },
+    {
+      "id": "p46",
+      "title": "RE squad: input, navigation and replay dossier",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p46.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the input owner (p11): locate/decompile input mapping, UI focus/navigation/repeat timers, pause/hotkeys and replay format/version semantics in the shipping exe and data/config/input_map.json. Deliver analysis/rev/input_functions.json + docs/rev/input_dossier.md with addresses/pseudocode, action maps and replay test vectors; propose concrete DS4 mapping preserving original actions. Share in #p11 and with p65. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Input action map, navigation/repeat and replay semantics documented with exe/config evidence and tests or explicit blockers; DS4 mapping proposal included; p11/p65 notified."
+    },
+    {
+      "id": "p47",
+      "title": "RE squad: audio and video cue/playback function dossier",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p47.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the cue owner (p13): locate/decompile audio/video cue dispatch/playback control (BGM/SFX/voice, play/skip/pause/loop, transition timing, video control, A/V sync) and map cues to the converted WAV/MP4 assets. Deliver analysis/rev/av_cue_functions.json + docs/rev/av_cue_dossier.md with addresses/pseudocode and deterministic cue tables/vectors. Share in #p13 and with p56/p63/p64. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Cue dispatch/playback functions mapped with address/pseudocode evidence; cue tables map to real assets; skip/pause/loop/sync rules proven or blocked with probe; p13/p56/p63/p64 notified."
+    },
+    {
+      "id": "p48",
+      "title": "RE squad: boot, title and startup sequence dossier",
+      "area": "analysis",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p48.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Pair with the boot flow owner (p03): locate/decompile startup/splash/notice/title gating and screen transition functions in the shipping exe; cross-check b15/b18 boot_config/boot_sequence evidence and existing runtime data. Deliver analysis/rev/boot_functions.json + docs/rev/boot_dossier.md with addresses/pseudocode and a recovered state/timer table. Share in #p03 and with p75. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Boot/title/menu startup states and transitions documented with exe address/pseudocode + data fields; matches or corrects b15/b18 with citations; reproducible probe scripts included."
+    },
+    {
+      "id": "p49",
+      "title": "Original runtime capture automation for menus, bar, search, result, settings",
+      "area": "analysis",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p49.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Support p02's capture oracle: the original exe already renders under D3D11 WARP (-d3d11 -AllowSoftwareRendering). Build scripted input+window/screenshot automation (PowerShell/C#/AutoHotkey/etc.) that starts the exe, drives keyboard/mouse inputs and captures deterministic golden screenshots+event logs for: boot->title, language select, new game/menu navigation, one bar round (drink/skill/deck/Fam), search branch, result screen, pause/settings and one cutscene/video. You own the input-driver + capture scripts under tools/rev/capture/ and compact derived evidence under analysis/rev/captures/ (<=1 MiB PNGs, hashes, trace JSONL); coordinate with p02 so you don't both capture the same screen. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Automation script reproducibly launches original exe under WARP and captures >=6 distinct screens with input scripts, trace hashes and screenshots (<=1 MiB each) committed or referenced compactly; commands/results documented; no fabricated traces; p02 owner coordinated."
+    },
+    {
+      "id": "p50",
+      "title": "Original runtime live introspection tooling (reflection/UObject/log/memory dumps)",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p50.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (run python bin\\ps4-fetch.py ensure; never commit originals). Build tooling to introspect the running original exe under WARP for parity evidence: enumerate UObjects/reflection names, dump UMG widget tree/state, hook/log key events or memory reads (x64dbg/WinDbg/scripted plugins or non-invasive log/ETW where possible), and emit compact JSONL snapshots for boot/title/bar/search/result/settings. Tools under tools/rev/introspect/, docs in docs/rev/introspect.md, sample derived snapshots under analysis/rev/snapshots/. Coordinate with p02/p14/p49. Report exact feasibility, anti-cheat/UE protections if any, and safe reproducible commands. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Tooling produces real reflection/widget/state snapshots from the running original (or documents exact blockers with logs); sample snapshots committed for >=3 screens with hashes; reproducible commands documented; p02/p14 owners notified."
+    },
+    {
+      "id": "p51",
+      "title": "Parity: host input replay runner and JSONL trace emitter",
+      "area": "core",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p51.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build a deterministic input-replay runner for the host runtime: scripted input sequences (keyboard/DS4 action ids) drive the host runtime and emit JSONL traces (state transitions, RNG draws, scores, screen ids, audio/video cue events, save events). Define the shared trace schema usable by p14/p02 original captures, seed with synthetic unit vectors clearly labelled, and add tests. Reuse src/replay, src/host, analysis/input. Deliver tools/parity/replay.py (or C++ tool), docs/parity/trace_schema.md, tests + sample traces; coordinate with p14/p52/p02. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Host replay runner runs deterministically on CI with tests; trace schema documented and versioned; sample replay traces (synthetic labelled) committed with hashes; p14/p52 owners notified."
+    },
+    {
+      "id": "p52",
+      "title": "Parity: screenshot capture and perceptual/layout diff comparator",
+      "area": "core",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p52.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build a screenshot capture + comparison tool that takes original screenshots (p02/p49) and port frames (host/p18 or PS4 captures) at 1280x720/1920x1080, normalizes resolution, computes perceptual metrics (e.g. SSIM/layout region diffs), generates diff heatmaps/JSON reports and supports documented tolerances for GPU/filtering differences while failing on missing UI text/layout/content. Include tests with synthetic fixture pairs and docs/parity/screenshot_diff.md. Deliver tools/parity/imgdiff.py + tests + sample report; coordinate with p14/p18/p22/p49. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Tool computes reproducible diff metrics/reports on fixture pairs, detects content/layout mismatches and tolerates documented rendering differences; tests pass; docs specify tolerances and capture protocol; p14/p18 owners notified."
+    },
+    {
+      "id": "p53",
+      "title": "Cooked UMG/UI widget tree, slots, animations and real asset map",
+      "area": "assets",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p53.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Extract and structure the real UI data from the cooked packages: every UMG/UI widget tree, slot/layout anchors, animations, timers, visibility/enable bindings, text/localization keys, and exact texture/atlas/font/material asset references. Reuse/extend tools/ue5/ui_layout_extract + ui_probe + CUE4Parse JSON exports and existing analysis/ui/*. Deliver analysis/ui/recovered_widget_trees.json + analysis/ui/widget_assets_map.json + docs/ui/widget_inventory.md; every rendered UI node maps to a real original asset/path. Coordinate with p10/p18/p22/p44. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Schema-valid JSON covers all shipped screens (language select, title, menus, settings, pause, bar HUD, search, result) with widget hierarchy, slot/layout, animation/timer data and asset references; asset map has real paths/hashes; gaps listed with evidence."
+    },
+    {
+      "id": "p54",
+      "title": "EventScript opcode/handler catalog and 126-script decoded reference",
+      "area": "analysis",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p54.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build the verified reference catalog of EventScript assets: all 126 decoded scripts, every opcode/command class and serialized parameter shape, default/missing-target behavior and unknown classes. Reuse/extend tools/ue5/event_schema_dump, cue_meta_dump and analysis/gameplay/event_scripts*.json; cross-check with the exe dossier (p38/p09). Deliver analysis/gameplay/eventscript_catalog.json + docs/gameplay/eventscript_catalog.md + a validation script that re-parses all 126 scripts; flag scripts that fail or use unknown commands with exact evidence. Coordinate with p09/p17/p70. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Catalog enumerates all 126 scripts and every command class with parameter schemas and references; unknown command classes listed with counts/examples; validation script runs deterministically and reports pass/fail; p09/p17 notified."
+    },
+    {
+      "id": "p55",
+      "title": "Localization, text formatting and font-stack parity data",
+      "area": "assets",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p55.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Extract and verify all shipped locales/string tables, placeholder/format behavior, line-wrap/font selection/fallback rules, and font assets/atlases used per UI. Reuse analysis/localization, analysis/text, analysis/fonts, tools/text, tools/fonts. Deliver analysis/localization/locale_parity.json + analysis/text/font_usage_map.json + docs/text/localization_parity.md; identify any missing keys/fallbacks and exact original policy where evidenced. Coordinate with p35/p18/p22. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "All shipped locales/strings extracted with counts/hashes; placeholder and fallback rules documented with evidence; every UI font asset/atlas mapped; missing keys listed; reproducible extraction scripts."
+    },
+    {
+      "id": "p56",
+      "title": "Audio/video asset inventory and cue map from scripts/data",
+      "area": "assets",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p56.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build the authoritative inventory of all original audio/video assets (898 WAVs, 85 MP4s, BGM/SFX/voice, flipbook/video references) and the cue map/trigger table referenced by EventScripts/data: IDs, asset paths, hashes, durations/formats, loop/volume/transition metadata. Reuse analysis/audio, analysis/video, uniform720 manifest, tools/b12_audio_cues.py, prepared manifests. Deliver analysis/audio/av_asset_inventory.json + analysis/av/cue_map.json + docs/audio/av_inventory.md. Coordinate with p13/p25/p26/p47/p63/p64. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Inventory covers all audio/video assets with sizes/hashes/formats validated against bundle; cue map links scripts/data to real assets; unresolved cues/unknowns listed with next probe; deterministic validation script included."
+    },
+    {
+      "id": "p57",
+      "title": "3D content inventory: meshes, skeletons, animations, materials, flipbooks, cut-ins, scene composition",
+      "area": "assets",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p57.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Inventory and verify all original 3D content needed by the GNM 3D renderer: 89 meshes (vertex/index formats, skin weights/bones, bounds), skeletons/animations, 305 materials and their textures/shader hints, 74 flipbooks, cut-ins and bar/title scene composition/camera/lighting from cooked maps. Reuse analysis/models, analysis/flipbooks, analysis/rendering, analysis/textures and tools/e05_models. Deliver analysis/models/scene3d_inventory.json + docs/rendering/scene3d_inventory.md mapping every item to real converted payloads/paths. Coordinate with p23/p24/p61/p79. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Inventory covers every mesh/skeleton/animation/material/flipbook/cut-in with paths, formats, counts, hashes and scene usage; gaps/unknowns with evidence; conversion-validation script runs deterministically."
+    },
+    {
+      "id": "p58",
+      "title": "DataAsset field catalog and cross-links (bar, scoring, fam, deck, key items)",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p58.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build a complete schema-level catalog of the gameplay DataAssets (drinks, skill items, fam skills, main game rule, key items, deck templates, DT_* tables, scoring/rank tables): every field name/type/default, row counts, value ranges, and cross-links to exe functions/UI strings/EventScripts. Reuse analysis/gameplay/*, tools/gameplay/GameplayExtractor and existing dumps. Deliver analysis/gameplay/dataasset_catalog.json + docs/gameplay/dataasset_catalog.md + a verification script; flag fields with unknown semantics and next probe. Coordinate with p04/p07/p08/p39/p42/p43. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "All gameplay DataAssets have complete field-level catalog with counts/types/defaults and cross-links; unknown fields listed with probe; validation script confirms catalog parses/reproduces; owners notified."
+    },
+    {
+      "id": "p59",
+      "title": "Asset gap audit: CS_EVENT_060_00, T_SRS_G_NoGradient, 20 Fam manifest gaps",
+      "area": "assets",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p59.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Investigate the known original-content gaps and determine what the original game actually does: missing target CS_EVENT_060_00, missing texture T_SRS_G_NoGradient, 20 Fam manifest gaps, rule 0010 missing localization keys SYS_01RUL_10_00/01/abilities, and legacy disabled skill placeholders. Use exe strings/xrefs/REA + cooked data + original runtime behavior; do not invent assets. Deliver analysis/asset_gap_audit.json + docs/asset_gap_audit.md with exact evidence and required handling for the port. Coordinate with p06/p08/p09/p10/p38/p41/p43. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Every listed gap has an evidence-backed finding (real original asset alias/dynamic handling/disabled placeholder/etc.) or exact blocker + next probe; remediation for the port specified; owners notified."
+    },
+    {
+      "id": "p69",
+      "title": "Host UI screen harness with real layouts, textures and fonts (no placeholders)",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p69.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build/upgrade the host UI harness so it renders real screens from real extracted layout/texture/font data rather than hashed placeholder blocks/5x7 glyphs/flat approximations: load widget trees + slots + animations + real textures/atlases/fonts, render title/menus/settings/pause/bar HUD/search/result frames to PNG and dump a screen-tree JSON. Reuse src/ui, src/render, analysis/ui, tools/fonts; coordinate with p18/p22/p53/p55. Deliver code + tests + docs/ui/host_ui_harness.md + sample frames; keep scope host-only (PS4 GNM comes from p22). Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Host harness renders all listed screens using real layouts/textures/fonts (no placeholder drawing/5x7 fallback in rendered path); tests run deterministically; sample frame captures + screen-tree JSON committed; report states exact parity and residual gaps."
+    },
+    {
+      "id": "p70",
+      "title": "Host EventScript VM interpreter scaffold and 126-script execution harness",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p70.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Implement/extend the host EventScript interpreter to execute all 126 decoded scripts deterministically: asset loading, opcodes/commands, parameter decode, jump/condition/state, target resolution, default/missing-target behavior; start with current schema and update as p09/p38/p54 prove semantics. Include a test harness that runs every script and emits JSONL traces. Reuse src/event_runtime, tests/event_runtime. Deliver code + tests + docs/gameplay/eventscript_host_vm.md; no diagnostic+continue defaults where real semantics are known; coordinate with p09/p17/p38/p54. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "All 126 scripts execute deterministically under the host VM with a trace per script; tests cover command classes and edge cases; unknown commands explicit; report lists evidence status per handler."
+    },
+    {
+      "id": "p71",
+      "title": "Host bar rules refactor: remove RuleHooks for proven rules",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p71.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Refactor the host bar/drink/skill module away from clean-room RuleHooks toward exact recovered behavior as evidence lands (pair p04/p05/p15/p39/p40): isolate each rule behind a documented evidence key, implement proven formulas with vectors, remove hooks only when proven, and keep an explicit register of remaining unknowns. Add unit/vector tests. Reuse src/gameplay, tools/gameplay. Deliver code + docs/gameplay/bar_rules_refactor.md; coordinate live with p04/p05/p15/p39/p40. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Proven bar rules implemented and RuleHooks removed for them; every remaining hook/unknown in an explicit blocker register; unit/vector tests pass; report maps each rule to evidence source."
+    },
+    {
+      "id": "p72",
+      "title": "Host search/scoring/Fam module refactor and vector harness",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p72.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Refactor the host search, scoring/result and Fam modules to accept exact recovered behavior (pair p06/p07/p08/p16/p41/p42/p43): define rule interfaces, implement proven pieces with deterministic vectors, strip clean-room guesses/hooks for resolved items, and add regression tests/vectors. Reuse src/gameplay, src/scoring_ui, tests. Deliver code + docs/gameplay/search_scoring_fam_refactor.md; coordinate live with subsystem owners. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Resolved search/scoring/Fam rules implemented exactly with tests/vectors; hooks/guesses removed for resolved items; remaining unknowns explicit; tests pass; report maps each item to evidence."
+    },
+    {
+      "id": "p73",
+      "title": "Host save format loader/serializer tests and fixtures",
+      "area": "core",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p73.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build host save/profile/settings loader+serializer and a robust test suite (round-trip, corrupt, truncated, newer-version refusal, defaults, paths) driven by recovered format spec from p12/p45; use safe synthetic fixtures only (no real user data). Reuse src/save, tools/save, tests/save. Deliver code + tests + docs/gameplay/save_format_host.md; keep interfaces ready for PS4 save root in p27/p65. Coordinate with p12/p45. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Loader/serializer match recovered spec with round-trip and corrupt/newer/truncated/default tests passing; fixtures synthetic and committed; unknown fields explicit; report maps format bytes to evidence."
+    },
+    {
+      "id": "p74",
+      "title": "Host real audio/video playback path with tests",
+      "area": "core",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p74.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Implement a real host audio/video playback path for the port (decode the original converted WAV/MP4 assets, mixing, sync, play/pause/skip/loop per recovered cue semantics) to replace stub hooks; expose interfaces reused by PS4 backends p25/p26 and p63/p64. Reuse src/audio, src/video, src/avsync, tools/video, tools/audio. Deliver code + host playback smoke tests + docs/audio/host_av_playback.md; coordinate with p13/p25/p26/p56. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Host plays real converted audio/video assets with A/V sync and cue semantics under tests; no stub decode hook in the host path; docs list exact backend/versions; PS4-facing interfaces documented; report lists console-PENDING items."
+    },
+    {
+      "id": "p75",
+      "title": "Host boot/title/menu state-flow harness driven by real data",
+      "area": "core",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p75.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build the host boot/title/menu flow harness from the original boot config/state evidence (pair p03/p48): load real boot sequence/config data, model states/transitions/timers/guards, drive through splash/title/language select/menu/settings/pause with scripted input, emit traces/screens for parity. Reuse src/bootslice, src/slice, src/runtime, analysis/config. Deliver code + tests + docs/gameplay/boot_host_harness.md; coordinate with p03/p48/p14/p51. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Host harness drives boot->title->menu->settings->pause deterministically from real data with scripted inputs; trace output matches documented states; tests pass; deviations from original listed with evidence."
+    },
+    {
+      "id": "p60",
+      "title": "PS4 GNM spike: textured 2D quad and font atlas sample ELF",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p60.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Independently of p22, build a minimal real PS4 homebrew sample using the existing OpenOrbis/OpenGNM toolchain (see docs/ps4/shaders.md, docs/ps4/renderer_plan.md, scripts/ps4/opengnm, scripts/ps4/ci): upload a real converted BCn UI texture + font atlas, compile the 2D shader to .sb, render textured quads/text to a 1280x720 frame, and produce a reproducible CI artifact (ELF + fake PKG or smoke ELF) with logs/offscreen capture or exact expected console output. Deliver sample sources under tools/ps4/gnm_2d_sample/, docs/ps4/gnm_2d_spike.md, CI job or script; coordinate with p22/p67/p62. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Sample builds reproducibly with GNM ON; .sb shaders + ELF artifact recorded with hashes/run id; source renders real texture + font glyphs (evidence/capture or exact console runbook); console-PENDING items stated honestly."
+    },
+    {
+      "id": "p61",
+      "title": "PS4 GNM spike: textured 3D mesh and skeletal skinning sample ELF",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p61.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build a minimal real PS4 GNM 3D sample with OpenOrbis/OpenGNM: load a real converted mesh (GLB/metadata from analysis/models, tools/e05_models), upload vertex/index buffers, texture, compile mesh+skinning shaders to .sb, apply a real animation pose and render a frame; produce reproducible CI artifact (ELF/PKG) + logs/capture or exact console runbook. Keep sample under tools/ps4/gnm_3d_sample/ and docs/ps4/gnm_3d_spike.md. Coordinate with p23/p67/p24/p79. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Sample builds reproducibly with GNM ON; .sb + ELF artifact hashes/run id recorded; renders a real converted skinned mesh/animation (evidence/capture or exact console runbook); PS4 constraints/memory noted honestly."
+    },
+    {
+      "id": "p62",
+      "title": "PS4 texture pipeline: validate all converted BCn formats and GNM upload metadata",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p62.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Verify/build the PS4 texture upload path across every converted texture format in the bundle (BCn family, dimensions/mips/tiling/swizzle, memory sizing): consume converted payload metadata, produce GNM-ready upload plans/buffers, validate round-trip against sample textures, and document formats/limits. Work with analysis/textures + p24/p57/p60/p61. Deliver code + tests + docs/ps4/textures_upload_validation.md. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "All converted texture formats covered with validation tests and memory accounting; unsupported formats listed with explicit evidence/plan; no placeholder format path; docs list exact format/size stats."
+    },
+    {
+      "id": "p63",
+      "title": "PS4 video smoke: software H.264 decoder + VideoOut build/run harness",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p63.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Support p25 by getting a real decoder cross-compiled for Orbis (e.g. openh264/minih264/ffmpeg subset) and a VideoOut presentation smoke ELF: decode a real converted uniform720 MP4/H.264 sample, output frames via sceVideoOut with correct color range/stride and A/V clock hook, package/build reproducibly on Linux CI. Deliver sources under src/video/ps4 or tools/ps4/video_smoke, scripts/CI, docs/ps4/video_smoke.md with exact toolchain/pin/hashes; console-PENDING steps explicit. Coordinate with the p25 owner. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Decoder builds for Orbis and smoke artifacts (ELF/PKG, logs, hashes/run id) are reproducible; host-side decode test proves real frames from original video samples; console-only steps explicit; no decode stub."
+    },
+    {
+      "id": "p64",
+      "title": "PS4 audio smoke: sceAudioOut backend, mixing and cue playback sample",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p64.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Support p26 by building a real PS4 AudioOut smoke path: 48k stereo output via sceAudioOut, mixing of real converted WAV assets (BGM/SFX/voice), volume/loop support, audio clock hook for video sync, and a smoke ELF/PKG artifact reproducible in CI. Reuse src/audio/ps4_audio_out_backend, tools/audio. Deliver code + docs/ps4/audio_smoke.md + artifact evidence; coordinate with p26/p13/p56/p74. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "AudioOut smoke builds for Orbis with reproducible artifacts/hashes/run id; plays real converted WAVs through real mixing path with tests; console-only verification explicitly listed; no stubbed audio output."
+    },
+    {
+      "id": "p65",
+      "title": "PS4 input/save smoke: scePad mapping and save-root persistence sample",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p65.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Support p27 by building real PS4 input/persistence plumbing: scePad (DS4) button/axis mapping to recovered actions, save-root file persistence/round-trip/corrupt recovery, and a smoke ELF/PKG artifact reproducible in CI. Reuse src/input, src/save, src/platform. Deliver code + tests + docs/ps4/input_save_smoke.md + artifact evidence; coordinate with p11/p12/p46/p73/p27. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "scePad mapping + save-root persistence implemented and tested; smoke artifact reproducible with hashes; console-PENDING checks explicit; no boundary stub in the ported paths."
+    },
+    {
+      "id": "p66",
+      "title": "PKG v2 packaging tooling: build, validate, extract and split-release harness",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p66.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Extend/verify the packaging tooling for a full-mode fake PKG v2 with the wave-5 runtime: scripts/ps4/package_full.py, build_pkg.py, pkg_validate/pkg_extract, split release parts (<2 GiB) + SHA256SUMS + build-info + reproduction script. Do not build a fake/placeholder package; test on a synthetic fixture and prepare the exact real bundle/PKG v2 pipeline for p30. Deliver scripts/docs/tests + dry-run evidence; coordinate with p30/p84. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Packaging scripts reproducibly validate/build/extract a full-mode fixture PKG (0 FAIL, extract 100%) and produce split parts + SHA256SUMS; real bundle v2 pipeline documented; no fake release claims; report lists exact commands/hashes."
+    },
+    {
+      "id": "p67",
+      "title": "GNM shader bank: compile .sb for UI, text, 3D, skinning, flipbook and postprocess",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p67.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build on p21's GNM/PSBC activation to create the full shader bank needed by the real renderer: UI textured quad, font/SDF or bitmap text, 3D static/skinned mesh, flipbook, simple postprocess/clear — compile all to real .sb with opengnm-psbc in CI, validate sizes/hashes and runtime expectations. Deliver sources under src/render/ps4/shaders, build scripts/CI, docs/ps4/gnm_shader_bank.md + artifact evidence; coordinate with p22/p23/p60/p61/p79. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "All required shader variants compile to validated .sb reproducibly in CI with hashes; build script uses them (GNM ON); validation evidence recorded; any unsupported feature documented with exact error."
+    },
+    {
+      "id": "p68",
+      "title": "fpPS4/emulator feasibility and hardware validation harness prep",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p68.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Determine whether fpPS4 or another PS4 emulator can run the fake PKG/ELF on a Windows RDP or Linux CI runner (install, requirements, GPU/Vulkan availability, actual boot attempt with logs). Regardless of outcome, prepare the hardware validation runbook/scripts so a GoldHEN PS4 run can be executed quickly once available (device_run.py, markers, capture, evidence archive). Deliver docs/ps4/emulator_and_hw_harness.md + scripts + exact attempt logs; coordinate with p31/p82/p29. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Feasibility proven with real attempt logs (success or exact blockers); hardware validation harness/runbook scripts tested offline; no fabricated console pass; report lists exact next commands for a real console."
+    },
+    {
+      "id": "p81",
+      "title": "Performance and memory harness baselines for host and PS4 build paths",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p81.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build profiling/telemetry harnesses for the real port: frame-time breakdown, memory accounting (textures/meshes/audio/video buffers), load/stream timings, draw-call counters; run on host workloads and PS4 build-path samples, record baseline numbers against the 8 GB/base-PS4 budget in docs/ps4/real_port_plan.md. Reuse telemetry code and tools/ps4. Deliver code + docs/ps4/performance_baselines.md; coordinate with p34/p28. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Harness measures frame time/memory/load/draw calls reproducibly; baseline report with real numbers (or explicit host-only scope) and budget analysis committed; integration hooks ready for p34."
+    },
+    {
+      "id": "p79",
+      "title": "Research: UE5.8 material/shader to GNM mapping study",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p79.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Study the original converted materials/textures (analysis/rendering, analysis/textures, 305 materials) and UE5 material metadata to define how they map onto the PS4 GNM pipeline: texture slots/UVs/alpha blend/masks/color space, flipbook/UI materials, lighting/camera needs, and what can be faithfully rendered vs approximate. Deliver docs/ps4/material_gnm_mapping.md + analysis/rendering/material_gnm_map.json. Coordinate with p23/p24/p57/p67. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Study maps every material category/shader mode to concrete GNM pipeline states/textures with counts/evidence; gaps/limits listed honestly; JSON validates; GNM/texture/3D owners notified."
+    },
+    {
+      "id": "p80",
+      "title": "Research: OpenGNM/PS4 API patterns for 2D, 3D, texture, video, audio, input, save",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p80.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Collect and verify working API patterns from pinned PS4-OpenGNM/opengnm samples, Orbis SDK headers, and existing repo code for: GNM command buffers/shaders/textures/depth, VideoOut, AudioOut, scePad, save/data APIs, memory budgets. Produce concise cookbook docs + minimal compilable snippets/links with exact pins/hashes under docs/ps4/ps4_api_cookbook.md (plus tools/ps4/cookbook snippets) so p22-p28/p60-p65 don't rediscover APIs. Coordinate with p21/p60/p61/p63/p64/p65. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Cookbook covers the seven API areas with verified signatures/pins and compile-checked or documented snippets; uncertain items flagged; no invented APIs; platform owners notified."
+    },
+    {
+      "id": "p76",
+      "title": "Evidence validator: citation schema and report evidence checker",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p76.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Create a schema + checker that every RE/port report can use to cite claims: source (address/pseudocode/xref/data asset/field/runtime trace), confidence, verification command/hash; validate JSON evidence ledgers in analysis/** and warn on uncited claims. Wire into tools/ci and docs/rev/evidence_schema.md with tests. Coordinate with p32/p77/p01/p37. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Schema + validator implemented with tests and docs; accepts valid ledgers, rejects malformed/uncited entries; CI wiring documented; existing analysis samples linted or migration plan listed."
+    },
+    {
+      "id": "p77",
+      "title": "Placeholder/stub/hypothesis scanner and no-placeholder gate",
+      "area": "core",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p77.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Build a static scanner that finds placeholders, stubs, hashed blocks, 5x7 fallback glyphs, decode stubs, clean-room RuleHooks/hypotheses, diagnostic+continue defaults, TODO/FIXME placeholders, and unchecked/unproven claims in wave-5 runtime/UI/renderer paths; produce baseline report and a gate usable in CI for p32/audit. Coordinate with p32/p33/p76; do not modify others' branches. Deliver tool + baseline analysis/placeholder_scan.json + docs/qa/no_placeholder_gate.md. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Scanner detects the defined placeholder/stub patterns with tests; baseline scan lists real current hits with file:line; CI gate usage documented; report distinguishes genuine placeholders from benign strings."
+    },
+    {
+      "id": "p78",
+      "title": "CI integration: wave-5 host/RE validation workflow wiring",
+      "area": "core",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p78.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Extend CI workflows (validate-repo/build-host) with wave-5 gates that run on PRs/pushes: evidence validator (when present), placeholder scanner (when present), host tests for new modules, deterministic probe scripts, and compact artifact checks; avoid duplicating existing jobs and keep runtime bounded. Coordinate with p32/p76/p77/p14/p29. Deliver workflow changes + docs/ci/wave5_ci.md + test run evidence (workflow_dispatch run). Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "CI workflow additions are valid YAML, run successfully via workflow_dispatch on a branch with evidence (run id + logs summary), and enforce at least two wave-5 gates; docs explain jobs/budgets; no secret exposure."
+    },
+    {
+      "id": "p82",
+      "title": "Device markers and telemetry spec reconciliation with device_run.py",
+      "area": "analysis",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p82.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Reconcile the 12-gate device test harness (scripts/device or docs/ps4/device_testing.md, release_signoff.md, device_run.py) with the real wave-5 ELF requirements: enumerate every marker/telemetry event expected, exact names/format/order, and write a spec + validator/emitter test harness ready for p29/p31; identify stale docs/expectations (e.g. from waves 1-4). Deliver docs/ps4/device_markers_wave5.md + analysis/ps4/device_markers.json + tests; coordinate with p29/p31/p68. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Spec lists every required marker/gate with exact expected format and consumer in device_run/evaluator; validator tests pass on synthetic streams; stale wave1-4 expectations flagged; p29/p31 owners notified."
+    },
+    {
+      "id": "p83",
+      "title": "RDP tool doctor: verify and report installed RE/build tools per agent",
+      "area": "core",
+      "priority": 3,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p83.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Write tools/rdp/doctor.ps1 (plus README) that checks the availability/versions of core tools on an agent RDP (git, python, node, npm, java, Ghidra, REA, r2/radare2, llvm-objdump, dotnet, ffmpeg, 7zip, cmake, clang/cl, winget/choco/scoop) and emits a compact JSON/text report; include safe install hints/recipes for common tools (Ghidra, Java, x64dbg, ffmpeg) without printing secrets. Test the script under Windows PowerShell/pwsh where possible and document usage in docs/rdp/tool_doctor.md; coordinate with agents sharing tool recipes in #tools. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Doctor script parses cleanly and reports tool presence/versions with missing-tool hints; README/docs explain usage and install recipes; no secrets printed; tested output sample included or clear offline validation."
+    },
+    {
+      "id": "p84",
+      "title": "Asset bundle v2 planning: manifest delta, verification script and size budget",
+      "area": "assets",
+      "priority": 4,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p84.md",
+      "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Plan and automate the bundle v2 rebuild for the real port: analyze current bundle-uniform720-v1 manifest (2,633 entries, 2,543,275,823 B) vs p53-p59 inventory needs (real UI atlases/fonts, extra mesh/material/texture/video/audio payloads if any), define deterministic manifest delta + verification script (hashes/sizes/byte-identical reference policy), packaging split budget (<2 GiB parts), and reproduction steps for p30. Do not publish a release now. Deliver tools/assets/bundle_v2_plan.py + analysis/bundle/bundle_v2_plan.json + docs/assets/bundle_v2_plan.md; coordinate with p30/p66. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
+      "acceptance": "Plan identifies exact additions/changes with sizes/hashes from real extracted assets, verification script validates existing v1 manifest and simulates delta deterministically, size/split budget documented; no fake hashes or release claims; p30/p66 notified."
     }
   ]
 }
