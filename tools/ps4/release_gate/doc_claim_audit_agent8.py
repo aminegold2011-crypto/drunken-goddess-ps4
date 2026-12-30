@@ -13,11 +13,19 @@ no network, no wall-clock timestamps in the output JSON):
 
   1. stale/overclaim wording (clean-room era text, outdated snapshots,
      "not yet built" statements contradicted by committed wave 1-4 artifacts,
-     unchecked plan gates, missing wave-5 docs such as RELEASE_NOTES);
+     unchecked plan gates, missing wave-5 docs such as RELEASE_NOTES).
+     docs/RELEASE_GAPS.md checks are archive-aware: the historical wave-4 q08
+     appendix (delimited by ``<!-- historical-wave4-q08-audit:start/end -->``
+     comment markers, the appendix heading, or the HISTORICAL WAVE-4 AUDIT
+     blockquote) is excluded from current-claim hits, while the current
+     wave-5 sections stay fully checked;
   2. every 64-hex SHA-256 cited in the audited docs, resolved against the
-     actual file contents in the tree (hash index) or classified as an
+     actual file contents in the tree (hash index), classified as an
      external third-party pin (OpenOrbis/GoldHEN) that cannot be verified
-     without the external cache;
+     without the external cache, or classified as a historical/artifact hash
+     recorded inside the q08 archive, in analysis/release_gaps_wave5.json, or
+     in analysis/release_gate/final/*.{json,txt,md}; hashes with no such
+     provenance stay unresolved;
   3. the 15 committed artifacts listed in docs/RELEASE_GAPS.md section 6.1
      and analysis/release_gaps.json artifacts[] (bytes + sha256 re-hashed);
   4. relative Markdown links in the audited docs (must resolve in-tree);
@@ -58,11 +66,27 @@ AUDITED_DOCS = [
 ]
 REGISTER_JSON = "analysis/release_gaps.json"
 BOARD_JSON = "board/tasks.json"
+HISTORICAL_ARCHIVE_DOC = "docs/RELEASE_GAPS.md"
+WAVE5_GAPS_JSON = "analysis/release_gaps_wave5.json"
+FINAL_EVIDENCE_DIR = "analysis/release_gate/final"
+FINAL_EVIDENCE_EXTS = (".json", ".txt", ".md")
 
 HEX64 = re.compile(r"\b[0-9a-f]{64}\b")
 SHORT_HASH = re.compile(r"\b[0-9a-f]{8}\.\.\.")
 GIT_SHA = re.compile(r"\b[0-9a-f]{7,40}\b")
 MD_LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+
+# Historical wave-4 q08 appendix delimiters in docs/RELEASE_GAPS.md.
+ARCHIVE_START_COMMENT = re.compile(r"<!--\s*historical-wave4-q08-audit:start\s*-->", re.IGNORECASE)
+ARCHIVE_END_COMMENT = re.compile(r"<!--\s*historical-wave4-q08-audit:end\s*-->", re.IGNORECASE)
+ARCHIVE_HEADING = re.compile(
+    r"^#{1,6}\s+(?:(?:\d+(?:\.\d+)*\.?\s+)?Appendix\b"
+    r"|.*historical\s+wave[- ]?4\s+q08\s+audit)",
+    re.IGNORECASE,
+)
+ARCHIVE_HISTORICAL_BLOCKQUOTE = re.compile(
+    r"^>\s*\*\*HISTORICAL\s+WAVE-4\s+AUDIT\b", re.IGNORECASE
+)
 
 # Explicit stale-claim rules. Each hit reports doc/line/excerpt + correction.
 STALE_RULES = [
@@ -249,6 +273,91 @@ def find_line(lines: list[str], regex: str) -> list[tuple[int, str]]:
     return out
 
 
+def detect_historical_archive(text: str) -> dict:
+    """Locate the historical wave-4 q08 appendix in docs/RELEASE_GAPS.md.
+
+    Accepted delimiters (earliest start wins; the archive runs to the matching
+    end comment when one follows the start, otherwise to end of file):
+
+      * ``<!-- historical-wave4-q08-audit:start -->`` and
+        ``<!-- historical-wave4-q08-audit:end -->`` HTML comment markers;
+      * an appendix heading (``# Appendix ...`` or the planned
+        ``## Appendix (historical wave-4 q08 audit, superseded)``);
+      * the ``> **HISTORICAL WAVE-4 AUDIT ...**`` blockquote marker.
+
+    Line numbers are 1-based and inclusive. ``detected`` is False when the
+    document has no archive delimiter (nothing is treated as historical).
+    """
+    lines = doc_lines(text or "")
+    start_comment = None
+    end_comment = None
+    heading_line = None
+    heading_kind = None
+    for i, line in enumerate(lines, 1):
+        if start_comment is None and ARCHIVE_START_COMMENT.search(line):
+            start_comment = i
+        if end_comment is None and ARCHIVE_END_COMMENT.search(line):
+            end_comment = i
+        if heading_line is None:
+            if ARCHIVE_HEADING.match(line):
+                heading_line = i
+                heading_kind = "appendix_heading"
+            elif ARCHIVE_HISTORICAL_BLOCKQUOTE.match(line):
+                heading_line = i
+                heading_kind = "historical_blockquote"
+    candidates = [x for x in (start_comment, heading_line) if x is not None]
+    methods: list[str] = []
+    if start_comment is not None:
+        methods.append("html_comment_start")
+    if heading_kind is not None:
+        methods.append(heading_kind)
+    if end_comment is not None:
+        methods.append("html_comment_end")
+    if not candidates:
+        return {
+            "detected": False,
+            "start_line": None,
+            "end_line": None,
+            "start_comment_line": None,
+            "end_comment_line": None,
+            "heading_line": None,
+            "heading_kind": None,
+            "end": None,
+            "methods": methods,
+            "total_lines": len(lines),
+        }
+    start = min(candidates)
+    if end_comment is not None and end_comment > start:
+        end = end_comment
+        end_kind = "html_comment"
+        effective_end_comment = end_comment
+    else:
+        end = len(lines)
+        end_kind = "eof"
+        effective_end_comment = None
+    return {
+        "detected": True,
+        "start_line": start,
+        "end_line": end,
+        "start_comment_line": start_comment,
+        "end_comment_line": effective_end_comment,
+        "heading_line": heading_line,
+        "heading_kind": heading_kind,
+        "end": end_kind,
+        "methods": methods,
+        "total_lines": len(lines),
+    }
+
+
+def in_historical_archive(archive: dict, lineno: int) -> bool:
+    return bool(
+        archive.get("detected")
+        and archive.get("start_line") is not None
+        and archive.get("end_line") is not None
+        and archive["start_line"] <= lineno <= archive["end_line"]
+    )
+
+
 def git_tracked_files(root: Path) -> list[str]:
     rc, out = git(root, "ls-files", "-z")
     if rc != 0:
@@ -296,6 +405,22 @@ def audit_docs(root: Path) -> dict:
 def audit_stale_claims(texts: dict[str, str], head_sha: str, report_count: int,
                        bundle_entries: int | None) -> dict:
     hits = []
+    archived_hits = []
+    archive = detect_historical_archive(texts.get(HISTORICAL_ARCHIVE_DOC, ""))
+
+    def record_hit(rule: dict, doc: str, lineno: int, excerpt: str) -> None:
+        entry = {
+            "rule": rule["id"], "doc": doc, "line": lineno,
+            "category": rule["category"], "severity": rule["severity"],
+            "excerpt": excerpt[:240],
+            "why": rule["why"], "correction": rule["correction"],
+        }
+        if doc == HISTORICAL_ARCHIVE_DOC and in_historical_archive(archive, lineno):
+            entry["ignored_reason"] = "inside_historical_wave4_q08_archive_appendix"
+            archived_hits.append(entry)
+        else:
+            hits.append(entry)
+
     for rule in STALE_RULES:
         doc = rule["doc"]
         text = texts.get(doc)
@@ -303,7 +428,7 @@ def audit_stale_claims(texts: dict[str, str], head_sha: str, report_count: int,
             continue
         lines = doc_lines(text)
         if rule["regex"] is None:
-            # absence rule
+            # absence rule (README only; not scoped to the historical archive)
             if rule["id"] == "README-NO-WAVE5-LINK":
                 if "real_port_plan" not in text and "wave-5" not in text.lower() and "wave 5" not in text.lower():
                     hits.append({
@@ -314,12 +439,7 @@ def audit_stale_claims(texts: dict[str, str], head_sha: str, report_count: int,
                     })
             continue
         for lineno, excerpt in find_line(lines, rule["regex"]):
-            hits.append({
-                "rule": rule["id"], "doc": doc, "line": lineno,
-                "category": rule["category"], "severity": rule["severity"],
-                "excerpt": excerpt[:240],
-                "why": rule["why"], "correction": rule["correction"],
-            })
+            record_hit(rule, doc, lineno, excerpt)
     # dynamic: project_status report count claim
     status = texts.get("docs/project_status.md", "")
     for lineno, excerpt in find_line(doc_lines(status), r"28 task reports are present"):
@@ -333,7 +453,68 @@ def audit_stale_claims(texts: dict[str, str], head_sha: str, report_count: int,
     by_severity = {"high": 0, "medium": 0, "low": 0}
     for h in hits:
         by_severity[h["severity"]] = by_severity.get(h["severity"], 0) + 1
-    return {"total_hits": len(hits), "by_severity": by_severity, "hits": hits}
+    archived_by_severity = {"high": 0, "medium": 0, "low": 0}
+    for h in archived_hits:
+        archived_by_severity[h["severity"]] = archived_by_severity.get(h["severity"], 0) + 1
+    return {
+        "total_hits": len(hits),
+        "by_severity": by_severity,
+        "hits": hits,
+        "archived_hits_ignored_total": len(archived_hits),
+        "archived_hits_by_severity": archived_by_severity,
+        "archived_hits_ignored": archived_hits,
+        "historical_archive": archive,
+    }
+
+
+def collect_historical_hash_corpus(root: Path, archive_text: str) -> tuple[dict[str, set[str]], dict]:
+    """Collect 64-hex hashes recorded in historical archive and release evidence.
+
+    Sources (all optional, deterministic sorted scan):
+      * the historical wave-4 q08 appendix text inside docs/RELEASE_GAPS.md;
+      * analysis/release_gaps_wave5.json;
+      * analysis/release_gate/final/*.{json,txt,md}.
+    """
+    archive_hashes = set(HEX64.findall(archive_text or ""))
+
+    wave5_hashes: set[str] = set()
+    wave5_path = root / WAVE5_GAPS_JSON
+    wave5_present = wave5_path.is_file()
+    if wave5_present:
+        wave5_hashes = set(HEX64.findall(read_text(wave5_path)))
+
+    final_hashes: set[str] = set()
+    final_files: list[str] = []
+    final_dir = root / FINAL_EVIDENCE_DIR
+    if final_dir.is_dir():
+        for p in sorted(final_dir.iterdir(), key=lambda x: x.name):
+            if p.is_file() and p.suffix.lower() in FINAL_EVIDENCE_EXTS:
+                final_files.append(p.name)
+                final_hashes.update(HEX64.findall(read_text(p)))
+
+    combined = archive_hashes | wave5_hashes | final_hashes
+    meta = {
+        "archive": {"hashes_unique": len(archive_hashes)},
+        "wave5_json": {
+            "path": WAVE5_GAPS_JSON,
+            "present": wave5_present,
+            "hashes_unique": len(wave5_hashes),
+        },
+        "final_evidence": {
+            "path": FINAL_EVIDENCE_DIR,
+            "extensions": list(FINAL_EVIDENCE_EXTS),
+            "files_scanned": len(final_files),
+            "files": final_files,
+            "hashes_unique": len(final_hashes),
+        },
+        "combined_unique_hashes": len(combined),
+    }
+    return {
+        "archive": archive_hashes,
+        "wave5": wave5_hashes,
+        "final": final_hashes,
+        "combined": combined,
+    }, meta
 
 
 def audit_hashes(root: Path, texts: dict[str, str], index: dict[str, list[dict]]) -> dict:
@@ -349,6 +530,25 @@ def audit_hashes(root: Path, texts: dict[str, str], index: dict[str, list[dict]]
         for h in HEX64.findall(text):
             if h not in index:
                 external_pins.add(h)
+
+    # Archive-aware historical hash provenance: only the q08 appendix region
+    # of docs/RELEASE_GAPS.md counts as historical archive text.
+    gaps_text = texts.get(HISTORICAL_ARCHIVE_DOC, "")
+    archive = detect_historical_archive(gaps_text)
+    gaps_lines = doc_lines(gaps_text)
+    if archive["detected"]:
+        archive_text = "\n".join(gaps_lines[archive["start_line"] - 1:archive["end_line"]])
+    else:
+        archive_text = ""
+    corpus, corpus_meta = collect_historical_hash_corpus(root, archive_text)
+    corpus_meta["archive"].update({
+        "detected": archive["detected"],
+        "start_line": archive["start_line"],
+        "end_line": archive["end_line"],
+        "end": archive["end"],
+        "methods": archive["methods"],
+    })
+
     occurrences = []
     unresolved = []
     for rel in AUDITED_DOCS:
@@ -359,22 +559,39 @@ def audit_hashes(root: Path, texts: dict[str, str], index: dict[str, list[dict]]
             for m in HEX64.finditer(line):
                 h = m.group(0)
                 matches = index.get(h, [])
+                line_in_archive = (
+                    rel == HISTORICAL_ARCHIVE_DOC and in_historical_archive(archive, lineno)
+                )
+                sources = []
+                if h in corpus["archive"]:
+                    sources.append("historical_archive")
+                if h in corpus["wave5"]:
+                    sources.append(WAVE5_GAPS_JSON)
+                if h in corpus["final"]:
+                    sources.append(FINAL_EVIDENCE_DIR)
                 if matches:
                     status = "matches_repo_file"
                 elif h in external_pins:
                     status = "external_toolchain_or_build_pin_not_in_repo"
-                elif rel == "docs/RELEASE_GAPS.md" and ("drift" in line.lower() or "records" in line.lower()):
+                elif rel == HISTORICAL_ARCHIVE_DOC and ("drift" in line.lower() or "records" in line.lower()):
                     status = "drift_note_historical_hash_not_in_tree"
+                elif line_in_archive:
+                    status = "historical_archive_hash"
+                elif h in corpus["combined"]:
+                    status = "historical_artifact_hash"
                 else:
                     status = "unresolved_not_in_tree"
                     unresolved.append({"doc": rel, "line": lineno, "sha256": h,
                                        "excerpt": line.strip()[:200]})
-                occurrences.append({
+                entry = {
                     "doc": rel, "line": lineno, "sha256": h,
                     "status": status,
                     "matches": [m["path"] for m in matches],
                     "excerpt": line.strip()[:200],
-                })
+                }
+                if status in ("historical_archive_hash", "historical_artifact_hash"):
+                    entry["historical_sources"] = sources
+                occurrences.append(entry)
     unique = sorted({o["sha256"] for o in occurrences})
     by_status: dict[str, int] = {}
     for o in occurrences:
@@ -391,6 +608,8 @@ def audit_hashes(root: Path, texts: dict[str, str], index: dict[str, list[dict]]
         "by_status": by_status,
         "unresolved_not_in_tree": unresolved,
         "abbreviated_8hex_refs_informational": short_refs,
+        "historical_archive": archive,
+        "historical_hash_corpus": corpus_meta,
         "occurrences": occurrences,
     }
 
@@ -702,6 +921,7 @@ def main(argv: list[str] | None = None) -> int:
     self_outputs = {
         "analysis/release_gate/doc_audit_agent8.json",
         "reports/helpers/p85-agent-8.md",
+        "reports/helpers/p94-agent-8.md",
     }
     tracked_all = git_tracked_files(root)
     tracked = [t for t in tracked_all if t not in self_outputs]
@@ -770,7 +990,10 @@ def main(argv: list[str] | None = None) -> int:
     if not checks["register_artifacts_all_match"]:
         blockers.append("ARTIFACT_HASH_MISMATCH: release_gaps artifact fingerprints do not match tree.")
     if not checks["no_unresolved_64hex_hashes"]:
-        blockers.append("UNRESOLVED_DOC_HASHES: documented 64-hex hashes not found in tree and not classified external.")
+        blockers.append(
+            "UNRESOLVED_DOC_HASHES: documented 64-hex hashes not found in tree and not "
+            "classified as external, historical archive, or release-evidence artifact hashes."
+        )
     if not checks["all_markdown_links_resolve"]:
         blockers.append(f"BROKEN_DOC_LINKS: {links['missing_count']} links do not resolve.")
 
@@ -791,8 +1014,20 @@ def main(argv: list[str] | None = None) -> int:
             "release_ready": release_ready,
             "stale_claim_hits": stale["total_hits"],
             "stale_claim_hits_by_severity": stale["by_severity"],
+            "stale_claim_archived_hits_ignored": stale["archived_hits_ignored_total"],
+            "release_gaps_historical_archive_detected": stale["historical_archive"]["detected"],
+            "release_gaps_historical_archive_range": (
+                [stale["historical_archive"]["start_line"], stale["historical_archive"]["end_line"]]
+                if stale["historical_archive"]["detected"] else []
+            ),
             "doc_64hex_occurrences": hashes["listed_doc_occurrences"],
             "doc_64hex_matched_repo": hashes["by_status"].get("matches_repo_file", 0),
+            "doc_64hex_historical_archive": hashes["by_status"].get("historical_archive_hash", 0),
+            "doc_64hex_historical_artifact": hashes["by_status"].get("historical_artifact_hash", 0),
+            "doc_64hex_external_or_drift_note": (
+                hashes["by_status"].get("external_toolchain_or_build_pin_not_in_repo", 0)
+                + hashes["by_status"].get("drift_note_historical_hash_not_in_tree", 0)
+            ),
             "doc_64hex_unresolved": len(hashes["unresolved_not_in_tree"]),
             "register_artifacts_ok": f"{artifacts['register_artifacts_ok']}/{artifacts['register_artifacts_checked']}",
             "release_gaps_md_table_matches": f"{artifacts['md_table_matches']}/{artifacts['md_table_rows']}",
@@ -827,8 +1062,15 @@ def main(argv: list[str] | None = None) -> int:
         s = result["summary"]
         print(f"DOC CLAIM AUDIT (agent-8, p85 S5b) tree={head_sha[:7]} docs={len(AUDITED_DOCS)}")
         print(f"verdict={verdict} release_ready={release_ready}")
-        print(f"stale_claims={s['stale_claim_hits']} by_severity={s['stale_claim_hits_by_severity']}")
-        print(f"doc_64hex occ={s['doc_64hex_occurrences']} matched_repo={s['doc_64hex_matched_repo']} unresolved={s['doc_64hex_unresolved']}")
+        print(f"stale_claims={s['stale_claim_hits']} by_severity={s['stale_claim_hits_by_severity']} archived_ignored={s['stale_claim_archived_hits_ignored']}")
+        print(f"release_gaps_archive detected={s['release_gaps_historical_archive_detected']} range={s['release_gaps_historical_archive_range']}")
+        print(
+            f"doc_64hex occ={s['doc_64hex_occurrences']} matched_repo={s['doc_64hex_matched_repo']} "
+            f"historical_archive={s['doc_64hex_historical_archive']} "
+            f"historical_artifact={s['doc_64hex_historical_artifact']} "
+            f"external_or_drift={s['doc_64hex_external_or_drift_note']} "
+            f"unresolved={s['doc_64hex_unresolved']}"
+        )
         print(f"register_artifacts_match={s['register_artifacts_ok']} release_gaps_md_table_match={s['release_gaps_md_table_matches']}")
         print(f"links checked={s['markdown_links_checked']} missing={s['markdown_links_missing']}")
         print(f"signoff rows={s['signoff_table_rows']} statuses={s['signoff_by_status']} device_testing_rows={s['device_testing_rows']} non_pending={s['device_testing_non_pending_rows']}")
