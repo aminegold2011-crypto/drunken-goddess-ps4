@@ -1,0 +1,822 @@
+// r15 evidence-table, service-adapter, policy and trace-format tests.
+#include <cstddef>
+#include <cstdint>
+#include <iomanip>
+#include <memory>
+#include <optional>
+#include <set>
+#include <sstream>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "gameplay/data/json.h"
+#include "gameplay/main_game_session.h"
+#include "gameplay_test_runner.h"
+#include "session_test_helpers.h"
+#include "test_harness.h"
+
+#ifndef DG_R15_STATE_MACHINE_JSON
+#define DG_R15_STATE_MACHINE_JSON "analysis/gameplay/state_machine.json"
+#endif
+
+namespace bar = dg::gameplay::bar;
+namespace scoring = dg::gameplay::scoring;
+namespace jdata = dg::gameplay::data;
+using namespace dg::gameplay::session;
+using namespace dg::test::session_helpers;
+
+namespace {
+
+const jdata::JsonValue& state_machine_json() {
+    static const jdata::JsonValue doc = [] {
+        std::string text;
+        std::string error;
+        jdata::JsonValue value;
+        if (!jdata::read_text_file(DG_R15_STATE_MACHINE_JSON, text, &error)) {
+            dg::test::report_failure(__FILE__, __LINE__,
+                                     "unable to read state_machine.json: " + error);
+            return value;
+        }
+        jdata::JsonParseError parse_error;
+        if (!jdata::parse_json(text, value, &parse_error)) {
+            dg::test::report_failure(
+                __FILE__, __LINE__,
+                "unable to parse state_machine.json at " +
+                    std::to_string(parse_error.offset) + ": " + parse_error.message);
+        }
+        return value;
+    }();
+    return doc;
+}
+
+std::string must_str(const jdata::JsonValue& obj, const char* key) {
+    const jdata::JsonValue* value = obj.find(key);
+    if (value == nullptr || !value->is_string()) {
+        dg::test::report_failure(__FILE__, __LINE__,
+                                 std::string("missing string key ") + key);
+        return {};
+    }
+    return value->as_string();
+}
+
+bool must_bool(const jdata::JsonValue& obj, const char* key) {
+    const jdata::JsonValue* value = obj.find(key);
+    if (value == nullptr || !value->is_bool()) {
+        dg::test::report_failure(__FILE__, __LINE__,
+                                 std::string("missing bool key ") + key);
+        return false;
+    }
+    return value->as_bool();
+}
+
+std::optional<int> opt_int(const jdata::JsonValue& obj, const char* key) {
+    const jdata::JsonValue* value = obj.find(key);
+    if (value == nullptr) {
+        return std::nullopt;
+    }
+    int out = 0;
+    if (!value->as_int(out)) {
+        dg::test::report_failure(__FILE__, __LINE__,
+                                 std::string("non-integer key ") + key);
+        return std::nullopt;
+    }
+    return out;
+}
+
+std::optional<bool> opt_bool(const jdata::JsonValue& obj, const char* key) {
+    const jdata::JsonValue* value = obj.find(key);
+    if (value == nullptr) {
+        return std::nullopt;
+    }
+    if (!value->is_bool()) {
+        dg::test::report_failure(__FILE__, __LINE__,
+                                 std::string("non-bool key ") + key);
+        return std::nullopt;
+    }
+    return value->as_bool();
+}
+
+std::optional<std::string> opt_str(const jdata::JsonValue& obj, const char* key) {
+    const jdata::JsonValue* value = obj.find(key);
+    if (value == nullptr || value->is_null()) {
+        return std::nullopt;
+    }
+    if (!value->is_string()) {
+        dg::test::report_failure(__FILE__, __LINE__,
+                                 std::string("non-string key ") + key);
+        return std::nullopt;
+    }
+    return value->as_string();
+}
+
+std::string joined_evidence(const jdata::JsonValue& obj) {
+    const jdata::JsonValue* value = obj.find("evidence");
+    if (value == nullptr || !value->is_array()) {
+        dg::test::report_failure(__FILE__, __LINE__, "missing evidence array");
+        return {};
+    }
+    std::string out;
+    for (const jdata::JsonValue& item : value->as_array()) {
+        if (!item.is_string()) {
+            dg::test::report_failure(__FILE__, __LINE__, "non-string evidence item");
+            continue;
+        }
+        if (!out.empty()) {
+            out += " | ";
+        }
+        out += item.as_string();
+    }
+    return out;
+}
+
+const jdata::JsonValue& require_object(const jdata::JsonValue& obj, const char* key) {
+    const jdata::JsonValue* value = obj.find(key);
+    static const jdata::JsonValue empty;
+    if (value == nullptr || !value->is_object()) {
+        dg::test::report_failure(__FILE__, __LINE__,
+                                 std::string("missing object key ") + key);
+        return empty;
+    }
+    return *value;
+}
+
+StatusCheckPhase parse_status_phase(const std::optional<std::string>& value) {
+    if (!value.has_value() || *value == "None") {
+        return StatusCheckPhase::None;
+    }
+    if (*value == "CardSelect") {
+        return StatusCheckPhase::CardSelect;
+    }
+    if (*value == "GlassSelect") {
+        return StatusCheckPhase::GlassSelect;
+    }
+    if (*value == "HandCheck") {
+        return StatusCheckPhase::HandCheck;
+    }
+    dg::test::report_failure(__FILE__, __LINE__, "unknown status phase " + *value);
+    return StatusCheckPhase::None;
+}
+
+DG_TEST(r15_evidence_state_table_matches_b05_json) {
+    const jdata::JsonValue& doc = state_machine_json();
+    const jdata::JsonValue* states = doc.find("states");
+    DG_CHECK(states != nullptr && states->is_array());
+    if (states == nullptr || !states->is_array()) {
+        return;
+    }
+    const auto& array = states->as_array();
+    DG_CHECK_EQ(array.size(), kStateCount);
+    DG_CHECK_EQ(state_specs().size(), kStateCount);
+
+    int blocks = 0;
+    int fam_skill_ends = 0;
+    int reroll_states = 0;
+    int terminal_states = 0;
+    int ending_states = 0;
+    std::set<std::string> ids;
+
+    const std::size_t count = array.size() < kStateCount ? array.size() : kStateCount;
+    for (std::size_t i = 0; i < count; ++i) {
+        const jdata::JsonValue& js = array[i];
+        const StateSpec& spec = state_specs()[i];
+        DG_CHECK(spec.index == static_cast<StateIndex>(i));
+        DG_CHECK_EQ(spec.b05_index, static_cast<int>(i + 1));
+        DG_CHECK_EQ(static_cast<int>(spec.index), static_cast<int>(i));
+        DG_CHECK_EQ(must_str(js, "id"), std::string(spec.id));
+        DG_CHECK_EQ(must_str(js, "asset"), std::string(spec.asset));
+        DG_CHECK_EQ(must_str(js, "class_path"), std::string(spec.class_path));
+        DG_CHECK_EQ(static_cast<int>(opt_int(js, "index").value_or(-1)), spec.b05_index);
+        DG_CHECK_EQ(must_str(js, "phase"),
+                    std::string(game_phase_name(spec.phase)));
+        DG_CHECK_EQ(must_bool(js, "terminal"), spec.terminal);
+        DG_CHECK_EQ(must_bool(js, "blocks_game_menu"), spec.blocks_game_menu);
+        DG_CHECK_EQ(static_cast<int>(parse_status_phase(opt_str(js, "status_check_phase"))),
+                    static_cast<int>(spec.status_check_phase));
+        DG_CHECK_EQ(std::string(status_check_phase_name(spec.status_check_phase)),
+                    opt_str(js, "status_check_phase").value_or("None"));
+        DG_CHECK(ids.insert(std::string(spec.id)).second);
+        DG_CHECK(!spec.evidence.empty());
+
+        const jdata::JsonValue* tags = js.find("owned_tags");
+        DG_CHECK(tags != nullptr && tags->is_array());
+        if (tags != nullptr && tags->is_array()) {
+            DG_CHECK_EQ(spec.owned_tags.size(), tags->as_array().size());
+            const std::size_t tag_count =
+                spec.owned_tags.size() < tags->as_array().size() ? spec.owned_tags.size()
+                                                                 : tags->as_array().size();
+            for (std::size_t t = 0; t < tag_count; ++t) {
+                DG_CHECK(tags->as_array()[t].is_string());
+                if (tags->as_array()[t].is_string()) {
+                    DG_CHECK_EQ(std::string(spec.owned_tags[t]),
+                                tags->as_array()[t].as_string());
+                }
+            }
+        }
+
+        const jdata::JsonValue& cdo = require_object(js, "cdo_properties");
+        std::string expected_name;
+        if (const auto state_name = opt_str(cdo, "StateName")) {
+            expected_name = *state_name;
+        } else if (const auto ending_name = opt_str(cdo, "Ending Name")) {
+            expected_name = *ending_name;
+        }
+        DG_CHECK_EQ(std::string(spec.state_name_ja), expected_name);
+        DG_CHECK_EQ(std::string(spec.next_state_class),
+                    opt_str(cdo, "NextStateAbilityClass").value_or(""));
+        // next_state mirrors the fixed CDO NextStateAbilityClass successor; states
+        // with dynamic/conditional or absent CDO Next keep Count.
+        StateIndex expected_next = StateIndex::Count;
+        const std::optional<std::string> next_class = opt_str(cdo, "NextStateAbilityClass");
+        if (next_class.has_value() && !next_class->empty()) {
+            const std::string prefix = "GA_MainGameState_";
+            const std::string suffix = "_C";
+            if (next_class->size() > prefix.size() + suffix.size() &&
+                next_class->compare(0, prefix.size(), prefix) == 0 &&
+                next_class->compare(next_class->size() - suffix.size(), suffix.size(), suffix) ==
+                    0) {
+                const std::string next_id =
+                    next_class->substr(prefix.size(), next_class->size() - prefix.size() -
+                                                         suffix.size());
+                expected_next = state_index_from_id(next_id);
+            }
+        }
+        DG_CHECK(spec.next_state == expected_next);
+        DG_CHECK_EQ(spec.reroll_cost, opt_int(cdo, "RerollCost").value_or(0));
+        DG_CHECK_EQ(spec.ends_fam_skill_on_begin,
+                    opt_bool(cdo, "bEndsFamSkillOnBegin").value_or(false));
+        DG_CHECK_EQ(std::string(spec.achievement_stat),
+                    opt_str(cdo, "AchievementStatOnActivate").value_or(""));
+        DG_CHECK_EQ(spec.ending_id, opt_int(cdo, "Ending ID").value_or(kNoEndingId));
+
+        if (spec.blocks_game_menu) {
+            ++blocks;
+        }
+        if (spec.ends_fam_skill_on_begin) {
+            ++fam_skill_ends;
+        }
+        if (spec.reroll_cost != 0) {
+            ++reroll_states;
+        }
+        if (spec.terminal) {
+            ++terminal_states;
+        }
+        if (spec.ending_id != kNoEndingId) {
+            ++ending_states;
+        }
+    }
+
+    DG_CHECK_EQ(blocks, 2);
+    DG_CHECK_EQ(fam_skill_ends, 1);
+    DG_CHECK_EQ(reroll_states, 2);
+    DG_CHECK_EQ(terminal_states, 5);
+    DG_CHECK_EQ(ending_states, 3);
+    DG_CHECK(state_spec(StateIndex::DrawCard).blocks_game_menu);
+    DG_CHECK(state_spec(StateIndex::Cheer).blocks_game_menu);
+    DG_CHECK(state_spec(StateIndex::DrawCard).ends_fam_skill_on_begin);
+    DG_CHECK_EQ(state_spec(StateIndex::PlayDrinkToBoard).reroll_cost, 10);
+    DG_CHECK_EQ(state_spec(StateIndex::CustomDeck).reroll_cost, 10);
+    DG_CHECK_EQ(std::string(state_spec(StateIndex::BustPlayer).achievement_stat),
+                std::string("FAM_LOSE"));
+    DG_CHECK_EQ(std::string(state_spec(StateIndex::BustBartender).achievement_stat),
+                std::string("FAM_WIN"));
+    DG_CHECK_EQ(state_spec(StateIndex::Ending).ending_id, -1);
+    DG_CHECK_EQ(state_spec(StateIndex::Ending_01).ending_id, 1);
+    DG_CHECK_EQ(state_spec(StateIndex::Ending_02).ending_id, 2);
+    DG_CHECK_EQ(std::string(state_spec(StateIndex::FirstCheers).id), std::string("1stCheers"));
+    DG_CHECK_EQ(std::string(state_spec(StateIndex::Ending_01).state_name_ja),
+                std::string("敗北"));
+    DG_CHECK_EQ(std::string(state_spec(StateIndex::Ending_02).state_name_ja),
+                std::string("通常勝利"));
+}
+
+DG_TEST(r15_evidence_transition_table_matches_b05_json) {
+    const jdata::JsonValue& doc = state_machine_json();
+    const jdata::JsonValue* transitions = doc.find("transitions");
+    DG_CHECK(transitions != nullptr && transitions->is_array());
+    if (transitions == nullptr || !transitions->is_array()) {
+        return;
+    }
+    const auto& array = transitions->as_array();
+    DG_CHECK_EQ(array.size(), transition_specs().size());
+    DG_CHECK_EQ(array.size(), static_cast<std::size_t>(42));
+
+    int confirmed = 0;
+    int mixed = 0;
+    int hypothesized = 0;
+    std::set<std::string> ids;
+    const std::size_t count =
+        array.size() < transition_specs().size() ? array.size() : transition_specs().size();
+    for (std::size_t i = 0; i < count; ++i) {
+        const jdata::JsonValue& jt = array[i];
+        const TransitionSpec& spec = transition_specs()[i];
+        DG_CHECK_EQ(std::string(spec.id), must_str(jt, "id"));
+        DG_CHECK_EQ(std::string(spec.from), must_str(jt, "from"));
+        DG_CHECK_EQ(std::string(spec.to), must_str(jt, "to"));
+        DG_CHECK_EQ(std::string(spec.trigger), must_str(jt, "trigger"));
+        DG_CHECK_EQ(std::string(spec.condition), must_str(jt, "condition"));
+        DG_CHECK_EQ(std::string(spec.evidence), joined_evidence(jt));
+        DG_CHECK(!spec.evidence.empty());
+        DG_CHECK(!spec.hook.empty());
+        DG_CHECK(ids.insert(std::string(spec.id)).second);
+
+        const std::string confidence = must_str(jt, "confidence");
+        TransitionConfidence expected = TransitionConfidence::Hypothesized;
+        if (confidence == "confirmed") {
+            expected = TransitionConfidence::Confirmed;
+            ++confirmed;
+        } else if (confidence == "hypothesized") {
+            expected = TransitionConfidence::Hypothesized;
+            ++hypothesized;
+        } else if (confidence.find("confirmed") != std::string::npos &&
+                   confidence.find("hypothesized") != std::string::npos) {
+            expected = TransitionConfidence::ConfirmedCallHypothesizedCondition;
+            ++mixed;
+        } else {
+            dg::test::report_failure(__FILE__, __LINE__,
+                                     std::string("unexpected confidence: ") + confidence);
+        }
+        DG_CHECK(spec.confidence == expected);
+        DG_CHECK(spec.from_state == state_index_from_id(spec.from));
+        DG_CHECK(spec.to_state == state_index_from_id(spec.to));
+
+        const TransitionSpec* found = find_transition(spec.id);
+        DG_CHECK(found == &spec);
+        if (found != nullptr) {
+            DG_CHECK_EQ(std::string(found->id), std::string(spec.id));
+            DG_CHECK(found->from_state == spec.from_state);
+            DG_CHECK(found->to_state == spec.to_state);
+            DG_CHECK(found->confidence == spec.confidence);
+        }
+    }
+    DG_CHECK_EQ(confirmed, 31);
+    DG_CHECK_EQ(mixed, 5);
+    DG_CHECK_EQ(hypothesized, 6);
+    DG_CHECK(find_transition("NOPE") == nullptr);
+    DG_CHECK(find_transition("T20") != nullptr);
+    if (find_transition("T20") != nullptr) {
+        DG_CHECK(find_transition("T20")->from_state == StateIndex::Cheer);
+        DG_CHECK(find_transition("T20")->to_state == StateIndex::BustPlayer);
+    }
+    if (find_transition("T24") != nullptr) {
+        DG_CHECK(find_transition("T24")->to_state == StateIndex::Count);
+        DG_CHECK(find_transition("T24")->hook == "policy.bust_player_decision + SearchModeService::start");
+    }
+    if (find_transition("T17") != nullptr) {
+        DG_CHECK(find_transition("T17")->from_state == StateIndex::FirstCheers);
+        DG_CHECK(find_transition("T17")->to_state == StateIndex::SelectGlassBartender);
+    }
+    if (find_transition("T29") != nullptr) {
+        DG_CHECK(find_transition("T29")->from_state == StateIndex::Count);
+        DG_CHECK(find_transition("T29")->to_state == StateIndex::Count);
+    }
+    if (find_transition("T28") != nullptr) {
+        DG_CHECK(find_transition("T28")->from_state == StateIndex::Ending_01);
+        DG_CHECK(find_transition("T28")->to_state == StateIndex::Count);
+        DG_CHECK_EQ(std::string(find_transition("T28")->hook),
+                    std::string("WB_Ending_Kari To GameOver"));
+    }
+    if (find_transition("G10") != nullptr) {
+        DG_CHECK_EQ(std::string(find_transition("G10")->hook),
+                    std::string("policy.retry_open_level_options"));
+    }
+    if (find_transition("G11") != nullptr) {
+        DG_CHECK_EQ(std::string(find_transition("G11")->hook),
+                    std::string("OpenLevelBySoftObjectPtr(Boot, From=Menu?)"));
+    }
+}
+
+DG_TEST(r15_names_enums_and_state_factories) {
+    DG_CHECK_EQ(std::string(state_id(StateIndex::FirstCheers)), std::string("1stCheers"));
+    DG_CHECK_EQ(std::string(state_name(StateIndex::FirstCheers)), std::string("FirstCheers"));
+    DG_CHECK(state_index_from_id("1stCheers") == StateIndex::FirstCheers);
+    DG_CHECK(state_index_from_id("FirstCheers") == StateIndex::FirstCheers);
+    DG_CHECK(state_index_from_id("SelectGlassBartender") == StateIndex::SelectGlassBartender);
+    DG_CHECK(state_index_from_id("MissingState") == StateIndex::Count);
+    DG_CHECK_EQ(std::string(state_id(StateIndex::Count)), std::string("Invalid"));
+    DG_CHECK_EQ(std::string(state_name(StateIndex::Count)), std::string("Invalid"));
+    DG_CHECK(state_spec(StateIndex::Count).index == StateIndex::Start);
+    DG_CHECK(state_spec(StateIndex::Ending_02).index == StateIndex::Ending_02);
+
+    DG_CHECK_EQ(std::string(game_phase_name(GamePhase::MainGameEntry)),
+                std::string("main_game_entry"));
+    DG_CHECK_EQ(std::string(game_phase_name(GamePhase::MainGameTurn)),
+                std::string("main_game_turn"));
+    DG_CHECK_EQ(std::string(game_phase_name(GamePhase::MainGameReward)),
+                std::string("main_game_reward"));
+    DG_CHECK_EQ(std::string(game_phase_name(GamePhase::MainGameFirstRound)),
+                std::string("main_game_first_round"));
+    DG_CHECK_EQ(std::string(game_phase_name(GamePhase::MainGameResult)),
+                std::string("main_game_result"));
+    DG_CHECK_EQ(std::string(game_phase_name(GamePhase::GameOver)), std::string("game_over"));
+    DG_CHECK_EQ(std::string(game_phase_name(GamePhase::Ending)), std::string("ending"));
+
+    DG_CHECK_EQ(std::string(status_check_phase_name(StatusCheckPhase::None)),
+                std::string("None"));
+    DG_CHECK_EQ(std::string(status_check_phase_name(StatusCheckPhase::CardSelect)),
+                std::string("CardSelect"));
+    DG_CHECK_EQ(std::string(status_check_phase_name(StatusCheckPhase::GlassSelect)),
+                std::string("GlassSelect"));
+    DG_CHECK_EQ(std::string(status_check_phase_name(StatusCheckPhase::HandCheck)),
+                std::string("HandCheck"));
+
+    DG_CHECK_EQ(std::string(transition_confidence_name(TransitionConfidence::Confirmed)),
+                std::string("confirmed"));
+    DG_CHECK_EQ(
+        std::string(transition_confidence_name(
+            TransitionConfidence::ConfirmedCallHypothesizedCondition)),
+        std::string("confirmed_call/hypothesized_condition"));
+    DG_CHECK_EQ(std::string(transition_confidence_name(TransitionConfidence::Hypothesized)),
+                std::string("hypothesized"));
+
+    DG_CHECK_EQ(std::string(map_entry_mode_name(MapEntryMode::NewGame)),
+                std::string("NewGame"));
+    DG_CHECK_EQ(std::string(map_entry_mode_name(MapEntryMode::Continue)),
+                std::string("Continue"));
+    DG_CHECK_EQ(std::string(map_entry_mode_name(MapEntryMode::Direct)),
+                std::string("Direct/StartGamePhase"));
+
+    DG_CHECK_EQ(std::string(bust_player_decision_name(BustPlayerDecision::GameOver)),
+                std::string("GameOver"));
+    DG_CHECK_EQ(std::string(bust_player_decision_name(BustPlayerDecision::SearchMode)),
+                std::string("SearchMode"));
+    DG_CHECK_EQ(std::string(bust_player_decision_name(BustPlayerDecision::ChoiceSkillItem)),
+                std::string("ChoiceSkillItem"));
+
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kShuffleStart)),
+                std::string("Shuffle.Start"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kShuffleEnd)),
+                std::string("Shuffle.End"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kSkillMovieEnd)),
+                std::string("Skill.Movie.End"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kGlassSelected)),
+                std::string("Glass.Selected"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kGlassSelectedFam)),
+                std::string("Glass.Selected.Fam"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kGlassReturnToDeck)),
+                std::string("Glass.ReturnToDeck"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kTurnEnd)),
+                std::string("Turn.End"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kDrank)), std::string("Drank"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kCoinFlipFinish)),
+                std::string("CoinFlip.Finish"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kCoolOffFinish)),
+                std::string("CoolOff.Finish"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kSkillItemHovered)),
+                std::string("SkillItem.Hovered"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kSkillItemUnHovered)),
+                std::string("SkillItem.UnHovered"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kSkillItemSelected)),
+                std::string("SkillItem.Selected"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kInputNext)),
+                std::string("Input.Next"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kInputDown)),
+                std::string("Input.Down"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kInputUp)), std::string("Input.Up"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kInputRight)),
+                std::string("Input.Right"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kInputLeft)),
+                std::string("Input.Left"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kInputInteract)),
+                std::string("Input.Interact"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kGameOverRetry)),
+                std::string("GameOver.Retry"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kGameOverTitle)),
+                std::string("GameOver.Title"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kReroll)), std::string("Reroll"));
+    DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kAppQuit)),
+                std::string("App.Quit"));
+    DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kMenuConfirm)),
+                std::string("Menu.Confirm"));
+    DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kMenuCancel)),
+                std::string("Menu.Cancel"));
+    DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kMenuPause)),
+                std::string("Menu.Pause"));
+    DG_CHECK_EQ(std::string(event_type_name(4242u)), std::string("Unknown"));
+
+    auto ctx = std::make_shared<SessionContext>();
+    for (int i = 0; i < static_cast<int>(StateIndex::Count); ++i) {
+        const StateIndex index = static_cast<StateIndex>(i);
+        auto state = make_state(index, ctx);
+        DG_CHECK(state != nullptr);
+        if (state != nullptr) {
+            DG_CHECK_EQ(std::string(state->name()), std::string(state_id(index)));
+        }
+    }
+    DG_CHECK(make_state(StateIndex::Count, ctx) == nullptr);
+    auto map_state = make_map_entry_state(ctx, "From=NewGame?");
+    DG_CHECK(map_state != nullptr);
+    if (map_state != nullptr) {
+        DG_CHECK_EQ(std::string(map_state->name()), std::string("MapEntry"));
+    }
+}
+
+DG_TEST(r15_map_entry_option_parser) {
+    struct Case {
+        const char* input;
+        const char* from;
+        MapEntryMode mode;
+        const char* script;
+        bool async;
+    };
+    const Case cases[] = {
+        {"", "", MapEntryMode::Direct, "", false},
+        {"From=NewGame?", "NewGame", MapEntryMode::NewGame, "CS_EVENT_000_00", true},
+        {"From=Continue?", "Continue", MapEntryMode::Continue, "CS_Search_Continue", false},
+        {"from=continue?", "continue", MapEntryMode::Continue, "CS_Search_Continue", false},
+        {"FROM=NEWGAME?", "NEWGAME", MapEntryMode::NewGame, "CS_EVENT_000_00", true},
+        {"?From=Continue?", "Continue", MapEntryMode::Continue, "CS_Search_Continue", false},
+        {" From=NewGame?extra=1", "NewGame", MapEntryMode::NewGame, "CS_EVENT_000_00", true},
+        {"Foo=Bar?From=NewGame?", "NewGame", MapEntryMode::NewGame, "CS_EVENT_000_00", true},
+        {"NoEquals?From=Continue?", "Continue", MapEntryMode::Continue, "CS_Search_Continue",
+         false},
+        {"From=Unknown?", "Unknown", MapEntryMode::Direct, "", false},
+        {"From=", "", MapEntryMode::Direct, "", false},
+        {"From=NewGame", "NewGame", MapEntryMode::NewGame, "CS_EVENT_000_00", true},
+        {"From=NewGame?From=Continue?", "NewGame", MapEntryMode::NewGame, "CS_EVENT_000_00",
+         true},
+        {"From=Direct?", "Direct", MapEntryMode::Direct, "", false},
+        {"Continue", "", MapEntryMode::Direct, "", false},
+    };
+    for (const Case& item : cases) {
+        const MapEntryPlan plan = parse_map_entry_options(item.input);
+        DG_CHECK_EQ(plan.from_option, std::string(item.from));
+        DG_CHECK(plan.mode == item.mode);
+        DG_CHECK_EQ(plan.script, std::string(item.script));
+        DG_CHECK_EQ(plan.script_async, item.async);
+    }
+}
+
+DG_TEST(r15_memory_services) {
+    // --- Script runner: immediate vs deferred FIFO pump ---
+    {
+        MemoryScriptRunner immediate(true);
+        int completed = 0;
+        immediate.run_script("A", true, [&completed] { ++completed; });
+        DG_CHECK_EQ(completed, 1);
+        DG_CHECK_EQ(immediate.calls().size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(immediate.calls()[0].script, std::string("A"));
+        DG_CHECK(immediate.calls()[0].async);
+        DG_CHECK_EQ(immediate.pending_count(), static_cast<std::size_t>(0));
+        DG_CHECK(immediate.has_call("A"));
+        DG_CHECK(!immediate.has_call("B"));
+
+        int sync_completed = 0;
+        immediate.run_script("B", false, [&sync_completed] { ++sync_completed; });
+        DG_CHECK_EQ(sync_completed, 1);
+        DG_CHECK_EQ(immediate.calls().size(), static_cast<std::size_t>(2));
+        DG_CHECK(!immediate.calls()[1].async);
+
+        MemoryScriptRunner deferred(false);
+        std::vector<std::string> order;
+        deferred.run_script("X", true, [&order] { order.push_back("X"); });
+        deferred.run_script("Y", true, [&order] { order.push_back("Y"); });
+        deferred.run_script("S", false, [&order] { order.push_back("S"); });
+        DG_CHECK_EQ(deferred.calls().size(), static_cast<std::size_t>(3));
+        DG_CHECK_EQ(deferred.pending_count(), static_cast<std::size_t>(2));
+        DG_CHECK_EQ(order.size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(order[0], std::string("S"));
+        deferred.pump();
+        DG_CHECK_EQ(order.size(), static_cast<std::size_t>(3));
+        DG_CHECK_EQ(order[1], std::string("X"));
+        DG_CHECK_EQ(order[2], std::string("Y"));
+        DG_CHECK_EQ(deferred.pending_count(), static_cast<std::size_t>(0));
+        deferred.pump();
+        DG_CHECK_EQ(order.size(), static_cast<std::size_t>(3));
+    }
+
+    // --- Progress / save mirrors ---
+    {
+        ProgressSnapshot snapshot;
+        snapshot.coin = 10;
+        snapshot.lp = 2;
+        snapshot.initial_lp = 4;
+        snapshot.run_alcohol_consumed = 7;
+        snapshot.fam_won = true;
+        snapshot.save_exists = true;
+        snapshot.difficulty = scoring::Difficulty::Normal;
+        MemoryProgressService progress(snapshot);
+        progress.add_coin(5);
+        DG_CHECK_EQ(progress.coin(), 15);
+
+        progress.start_new_game_with_difficulty(scoring::Difficulty::Hard);
+        DG_CHECK(progress.difficulty() == scoring::Difficulty::Hard);
+        DG_CHECK(progress.b_start_new_game());
+        DG_CHECK_EQ(progress.get_lp(), 4);
+        DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
+        DG_CHECK(!progress.fam_won());
+        DG_CHECK_EQ(progress.new_game_count(), 1);
+
+        progress.prepare_normal_continue_from_title();
+        DG_CHECK(progress.difficulty() == scoring::Difficulty::Normal);
+        DG_CHECK(!progress.b_start_new_game());
+        DG_CHECK_EQ(progress.continue_count(), 1);
+
+        progress.set_lp(1);
+        progress.set_run_alcohol_consumed(9);
+        progress.mark_fam_won();
+        progress.reset_progress_for_new_game();
+        DG_CHECK_EQ(progress.get_lp(), 4);
+        DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
+        DG_CHECK(!progress.fam_won());
+        DG_CHECK_EQ(progress.reset_count(), 1);
+
+        progress.set_total_xp_and_level(0, 1);
+        progress.set_difficulty(scoring::Difficulty::Normal);
+        const int total = progress.add_battle_xp(50);
+        DG_CHECK_EQ(total, 50);
+        DG_CHECK_EQ(progress.total_xp(), 50);
+        DG_CHECK_EQ(progress.player_level(),
+                    scoring::player_level_for_total_xp(scoring::Difficulty::Normal, 50));
+
+        progress.achieve_ending(1);
+        progress.achieve_ending(1);
+        progress.achieve_ending(2);
+        DG_CHECK_EQ(progress.achieved_endings().size(), static_cast<std::size_t>(2));
+        if (progress.achieved_endings().size() == 2) {
+            DG_CHECK_EQ(progress.achieved_endings()[0], 1);
+            DG_CHECK_EQ(progress.achieved_endings()[1], 2);
+        }
+        progress.async_save_data();
+        DG_CHECK_EQ(progress.save_count(), 1);
+        progress.set_b_start_new_game(true);
+        DG_CHECK(progress.b_start_new_game());
+        progress.set_save_exists(true);
+        DG_CHECK(progress.does_save_data_exist());
+        progress.set_save_exists(false);
+        DG_CHECK(!progress.does_save_data_exist());
+        progress.set_b_level_advanced_on_this_start(true);
+        DG_CHECK(progress.b_level_advanced_on_this_start());
+    }
+
+    // --- Presentation, search mode, navigation and game-menu sinks ---
+    {
+        MemoryPresentationService pres;
+        pres.show_widget("W");
+        pres.hide_widget("H");
+        pres.set_text("T", "V");
+        pres.play_audio("A");
+        pres.play_sequence("S");
+        pres.set_camera_mode("Near");
+        pres.start_camera_fade(0.5);
+        pres.update_coin_display(25, 15);
+        pres.set_draw_cards(3);
+        scoring::ChoiceDialogModel dialog;
+        dialog.left_text_key = "L";
+        dialog.right_text_key = "R";
+        dialog.use_money = false;
+        dialog.retry_text_resolved = true;
+        pres.show_choice_dialog(dialog);
+        DG_CHECK_EQ(pres.events().size(), static_cast<std::size_t>(10));
+        DG_CHECK_EQ(pres.count("show_widget"), 1);
+        DG_CHECK_EQ(pres.count("hide_widget"), 1);
+        DG_CHECK_EQ(pres.count("sequence"), 1);
+        DG_CHECK(pres.has("set_text", "T=V"));
+        DG_CHECK(pres.has("audio", "A"));
+        DG_CHECK(pres.has("sequence", "S"));
+        DG_CHECK(pres.has("camera_mode", "Near"));
+        DG_CHECK(pres.has("camera_fade", "0.50"));
+        DG_CHECK(pres.has("coin_display", "old=25 new=15"));
+        DG_CHECK(pres.has("draw_cards", "3"));
+        DG_CHECK(pres.has("choice_dialog",
+                          "left=L right=R use_money=false retry_text_resolved=true"));
+    }
+    {
+        MemorySearchModeService search;
+        search.start(true, false);
+        DG_CHECK_EQ(search.calls().size(), static_cast<std::size_t>(1));
+        if (!search.calls().empty()) {
+            DG_CHECK(search.calls()[0].arg_a);
+            DG_CHECK(!search.calls()[0].arg_b);
+        }
+        MemoryMapNavigationService nav;
+        nav.open_level_by_soft_object_ptr("/Map", true, "From=NewGame?");
+        DG_CHECK_EQ(nav.requests().size(), static_cast<std::size_t>(1));
+        if (!nav.requests().empty()) {
+            DG_CHECK_EQ(nav.requests()[0].map_path, std::string("/Map"));
+            DG_CHECK(nav.requests()[0].absolute);
+            DG_CHECK_EQ(nav.requests()[0].options, std::string("From=NewGame?"));
+        }
+        MemoryGameMenuService menu;
+        menu.open_game_menu();
+        DG_CHECK_EQ(menu.open_count(), 1);
+    }
+}
+
+DG_TEST(r15_default_policies_and_rig_merge) {
+    auto progress = std::make_shared<MemoryProgressService>();
+    SessionContext ctx;
+    ctx.progress = progress;
+    const SessionPolicies policies = default_session_policies();
+    DG_CHECK(policies.should_launch_cheer && policies.should_launch_cheer(ctx));
+    DG_CHECK(policies.player_glass_reselect && !policies.player_glass_reselect(ctx));
+    DG_CHECK(policies.both_glass_selected && policies.both_glass_selected(ctx));
+    DG_CHECK(policies.coin_flip_bartender_first && !policies.coin_flip_bartender_first(ctx));
+    DG_CHECK(policies.suggest_rules_fast_path && !policies.suggest_rules_fast_path(ctx));
+    DG_CHECK(policies.accept_fam_rule_suggestion &&
+             policies.accept_fam_rule_suggestion(ctx, 1));
+    DG_CHECK(policies.accept_fam_rule_suggestion &&
+             !policies.accept_fam_rule_suggestion(ctx, 0));
+    DG_CHECK(policies.retry_open_level_options &&
+             policies.retry_open_level_options(ctx).empty());
+    DG_CHECK(policies.retry_text_override_key && policies.retry_text_override_key(ctx).empty());
+    DG_CHECK(!policies.start_game_phase);
+    DG_CHECK(!policies.on_state_entered);
+
+    progress->set_lp(0);
+    DG_CHECK(policies.bust_player_decision(ctx) == BustPlayerDecision::GameOver);
+    progress->set_lp(1);
+    ctx.bust_player_search_mode = false;
+    DG_CHECK(policies.bust_player_decision(ctx) == BustPlayerDecision::ChoiceSkillItem);
+    ctx.bust_player_search_mode = true;
+    DG_CHECK(policies.bust_player_decision(ctx) == BustPlayerDecision::SearchMode);
+
+    SessionContext no_progress;
+    DG_CHECK(policies.bust_player_decision(no_progress) ==
+             BustPlayerDecision::ChoiceSkillItem);
+    no_progress.bust_player_search_mode = true;
+    DG_CHECK(policies.bust_player_decision(no_progress) == BustPlayerDecision::SearchMode);
+
+    SessionDependencies deps;
+    deps.policies.should_launch_cheer = [](const SessionContext&) { return false; };
+    Rig rig(std::move(deps));
+    const SessionPolicies& merged = rig.ctx().policies;
+    DG_CHECK(merged.should_launch_cheer && !merged.should_launch_cheer(rig.ctx()));
+    DG_CHECK(merged.player_glass_reselect && !merged.player_glass_reselect(rig.ctx()));
+    DG_CHECK(merged.both_glass_selected && merged.both_glass_selected(rig.ctx()));
+    DG_CHECK(merged.coin_flip_bartender_first &&
+             !merged.coin_flip_bartender_first(rig.ctx()));
+    DG_CHECK(merged.suggest_rules_fast_path && !merged.suggest_rules_fast_path(rig.ctx()));
+    DG_CHECK(merged.accept_fam_rule_suggestion &&
+             merged.accept_fam_rule_suggestion(rig.ctx(), 1));
+    DG_CHECK(merged.retry_open_level_options &&
+             merged.retry_open_level_options(rig.ctx()).empty());
+    DG_CHECK(merged.retry_text_override_key &&
+             merged.retry_text_override_key(rig.ctx()).empty());
+    DG_CHECK_EQ(rig.ctx().rng_seed, 20261229ULL);
+    DG_CHECK_EQ(rig.progress->get_lp(), 3);
+    DG_CHECK(!rig.ctx().unlocked_drinks.empty());
+    DG_CHECK(rig.scripts != nullptr);
+    DG_CHECK(rig.progress != nullptr);
+    DG_CHECK(rig.presentation != nullptr);
+    DG_CHECK(rig.search_mode != nullptr);
+    DG_CHECK(rig.navigation != nullptr);
+    DG_CHECK(rig.game_menu != nullptr);
+}
+
+DG_TEST(r15_title_handoff_helpers) {
+    Rig rig;
+    const std::string new_game = begin_new_game_from_title(rig.ctx(), scoring::Difficulty::Hard);
+    DG_CHECK_EQ(new_game, std::string("From=NewGame?"));
+    DG_CHECK(rig.progress->difficulty() == scoring::Difficulty::Hard);
+    DG_CHECK(rig.progress->b_start_new_game());
+    DG_CHECK_EQ(rig.progress->new_game_count(), 1);
+    DG_CHECK(trace_has(rig.ctx(), "title_new_game", "Title", "difficulty=Hard"));
+    DG_CHECK(trace_has(rig.ctx(), "title_new_game", "Title", "bStartNewGame=true"));
+    const MapEntryPlan parsed_new = parse_map_entry_options(new_game);
+    DG_CHECK(parsed_new.mode == MapEntryMode::NewGame);
+    DG_CHECK_EQ(parsed_new.script, std::string("CS_EVENT_000_00"));
+
+    const std::string cont = begin_continue_from_title(rig.ctx());
+    DG_CHECK_EQ(cont, std::string("From=Continue?"));
+    DG_CHECK(rig.progress->difficulty() == scoring::Difficulty::Normal);
+    DG_CHECK(!rig.progress->b_start_new_game());
+    DG_CHECK_EQ(rig.progress->continue_count(), 1);
+    DG_CHECK(trace_has(rig.ctx(), "title_continue", "Title",
+                       "PrepareNormalContinueFromTitle"));
+    const MapEntryPlan parsed_cont = parse_map_entry_options(cont);
+    DG_CHECK(parsed_cont.mode == MapEntryMode::Continue);
+    DG_CHECK_EQ(parsed_cont.script, std::string("CS_Search_Continue"));
+}
+
+DG_TEST(r15_trace_format_and_hash) {
+    DG_CHECK_EQ(MainGameSession::hash_trace({}), std::string("cbf29ce484222325"));
+    std::vector<SessionTraceEntry> trace;
+    SessionTraceEntry enter;
+    enter.tick = 5;
+    enter.sequence = 1;
+    enter.action = "enter";
+    enter.state = "Start";
+    trace.push_back(enter);
+    SessionTraceEntry transition;
+    transition.tick = 7;
+    transition.sequence = 2;
+    transition.action = "transition";
+    transition.state = "Start";
+    transition.detail = "to=PlayDrinkToBoard T01";
+    trace.push_back(transition);
+
+    const std::string formatted = MainGameSession::format_trace(trace);
+    DG_CHECK_EQ(formatted,
+                std::string("1|5|enter|Start\n2|7|transition|Start|to=PlayDrinkToBoard T01"));
+    std::uint64_t hash = 14695981039346656037ULL;
+    for (const unsigned char ch : formatted) {
+        hash ^= static_cast<std::uint64_t>(ch);
+        hash *= 1099511628211ULL;
+    }
+    std::ostringstream oss;
+    oss << std::hex << std::setw(16) << std::setfill('0') << hash;
+    DG_CHECK_EQ(MainGameSession::hash_trace(trace), oss.str());
+}
+
+}  // namespace
