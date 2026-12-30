@@ -1,0 +1,26 @@
+﻿{
+    "worktree":  "C:\\dgps4-a49-work\\a23-p91",
+    "label":  "owner_a23_6d4211a6",
+    "stages":  {
+                   "verify_p91_entry":  {
+                                            "ok":  true,
+                                            "detail":  "30/30 checks (rc=0)"
+                                        },
+                   "agent16_strict":  {
+                                          "ok":  true,
+                                          "detail":  "10/10 checks (rc=0)"
+                                      },
+                   "clang_syntax":  {
+                                        "ok":  true,
+                                        "detail":  "6 translation-unit checks (see owner_a23_6d4211a6_clang_syntax.txt)"
+                                    },
+                   "host_build_ctest":  {
+                                            "ok":  true,
+                                            "detail":  "skipped"
+                                        }
+               },
+    "failed":  [
+
+               ],
+    "head":  "6d4211a677"
+}

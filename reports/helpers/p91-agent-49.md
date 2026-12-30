@@ -12,9 +12,15 @@ ports commits. I did not edit `runtime_engine.*`, `ps4_real_flow.*`,
 `ps4_entry.cpp`, `ps4_runtime_ports.*`, `docs/ps4/runtime_entry_v2.md`, or
 `tests/**`; the owner/helpers own those files.
 
-At delivery time neither `agent-23/p91` (owner) nor a p28 `runtime_engine`
-commit had been pushed to origin, so the integrated wiring/ELF run is handed
-off below rather than claimed.
+At initial delivery time neither `agent-23/p91` (owner) nor a p28
+`runtime_engine` commit had been pushed to origin, so the integrated wiring/ELF
+run was handed off below. Follow-up rounds added the p95-base preservation
+audit (8 checks, 32 unit tests), the one-shot candidate runner, and verified
+`agent-15/help-p91` @ `f964d46c` plus the wired owner head `agent-23/p91` @
+`6d4211a6` (verifier 30/30, strict 10/10, clang PS4 6/6, full MSVC build +
+ctest 188/189 with only the known pre-existing `gameplay.scoring_ui` failure).
+PS4 GNM-ON ELF and console behavior remain PENDING (no PS4 toolchain/console
+on this runner).
 
 ## Findings
 
@@ -207,3 +213,154 @@ origin at 18:00Z; agent-13/agent-1 own the entry rewrite/doc. Final run on the
 wired head remains: `verify --p95 --log <real log> --elf <PS4 ELF> --strict-script
 entry_audit.py`, clean host ctest, PS4 clang syntax, and ELF/telemetry evidence.
 PS4 console launch remains PENDING (no hardware).
+
+## Final verification (2026-12-30 18:30–18:40Z): owner `agent-23/p91` @ `6d4211a6`
+
+### Head verified
+
+Owner pushed `agent-23/p91` @ `6d4211a677f80b335d576c0be6a12a5e36df1bd3` on base
+`f964d46c` (p95 base + a15 ports/telemetry + p28 RuntimeEngine): 7 files,
+`+1100/-9` — `src/ps4_app/ps4_entry.cpp` (+389/-9, wired RuntimeEngine flow),
+`src/ps4_app/ps4_runtime_ports.{h,cpp}` (+11, additive `frame_step` hook at top
+of `stepFrame()`), `docs/ps4/runtime_entry_v2.md` (new, 14,105 B),
+`tests/ps4_app/test_entry_real_flow.cpp` (new, 277 lines), registration in
+`tests/ps4_app/CMakeLists.txt`, `reports/tasks/p91.md`. No
+`runtime_engine.*`/`device_markers.*` changes.
+
+### Results (all independent, this RDP)
+
+- `verify_candidate.ps1 -Worktree C:\dgps4-a49-work\a23-p91 -StrictScript
+  entry_audit.py -SkipBuild` -> `ALL STAGES PASSED`: `verify_p91_entry` **30/30**
+  (wiring **12/12**, p95 **8/8**, agent-16 strict **10/10**), `clang_syntax`
+  **6/6** (`ps4_entry.cpp`, `ps4_runtime_ports.cpp` under
+  `DG_TARGET_PS4=1 DG_PS4_GNM=1`; `runtime_engine.cpp` host+PS4+GNM;
+  `runtime_state_telemetry.cpp`/`replay_runtime_input.cpp` host; clang 20.1.8
+  `-std=c++17 -fsyntax-only -Wall -Wextra -Wpedantic`).
+- Full run with fresh MSVC 19.44 Release/Ninja build in
+  `C:\dgps4-a49-work\build-a23-p91` -> `ALL STAGES PASSED`; ctest **189 tests,
+  188 passed**, only pre-existing `#138 gameplay.scoring_ui` failed (the runner
+  accepts exactly that failure; matches p95 base/a15 failure and owner report).
+  `dg_ps4_entry_real_flow_tests` PASS (1.11 s); all `dg_ps4_*`,
+  `dg_device_markers_tests`, `dg_replay_runtime_input_tests` PASS.
+- Real host log captured from the owner test binary
+  (`dg_ps4_entry_real_flow_tests.exe <log>` -> PASS):
+  `reports/evidence/p91-agent49/owner_a23_6d4211a6_entry_flow.log` (1,730 B,
+  sha256 `37eb01455dd88ad78c5881c616710895456cdfd056074f13e6d4bc0afd8b74d7`),
+  9 `STATE` records + 1 `STATE_SUMMARY` (`transitions=9 coverage=9/9 missing=none
+  current=save_load frame=8`), order
+  `boot>title>menu>bar>search>result>pause>settings>save_load`. Verifier
+  `telemetry` **5/5 PASS**; agent-16 `entry_audit.py state` **5/5 PASS**.
+- File hashes match owner report: `ps4_entry.cpp`
+  `13911fba020929341ecf9d16056761f6f63fe12c4008b34c8d99c7548372d5c1` (20,354 B),
+  `ps4_runtime_ports.cpp`
+  `daa359f496b513bc9266c789d69cb9483807c64587c0137f22f39a3957f77c35`,
+  `ps4_runtime_ports.h`
+  `395f74720a9ff6d71b94d673df03c6ae06de4b8062eef045b4599359498549c7`,
+  `test_entry_real_flow.cpp`
+  `4095c360e40f5da31265a35e4aa385d75aa8c8d33b60226657ea534360ed513d`,
+  `docs/ps4/runtime_entry_v2.md`
+  `8d5ea5d93ff916729a53d5162db763e145d4e2dab354b4939c5e360a55a1f045`.
+
+### Wiring review (read of `ps4_entry.cpp` + ports/engine)
+
+- `runtime_config.frame_step` calls `engine.tick(delta)` at the start of every
+  ports frame; `frame_observer` records frame telemetry (+memory snapshot every
+  300 frames) then `flow.advance()` performs exactly one real transition per
+  presented frame: `start()` -> boot/title, then `beginNewGame`,
+  `launchGameplay`, `openSearch`, `completeSearch(true)`, `pauseGame`,
+  `openSettings`, `openSaveLoad`; `exit_requested` is true on flow complete or
+  fail. Frame 1 draws title, frame 8 draws save_load and completes -> 8 frames,
+  9/9 states. Matches `test_entry_real_flow.cpp` (asserts `frames==8`,
+  `overlay_callback_frames==8`, 9 STATE + 1 SUMMARY).
+- `runtime_config.overlay_callback` lazily constructs one
+  `dg::ui::D04RenderSink` for the active renderer and calls
+  `engine.renderOverlay(sink, error)`; `engine_config.overlay_callback` is a
+  non-empty no-op observer so the engine's host `SoftwareQuadSink` is not used.
+  On overlay failure the ports set `fatal_error`, `exitRequested()` stops the
+  pump (so no hang), and `main` logs + returns 1. `engine.initialize()`
+  failure (missing bundle/font/data) returns 1 before `start()`.
+- Telemetry: `AppTelemetry` created before engine; `attachTelemetry` binds
+  `RuntimeStateTelemetry`; `finishStateTelemetry()` (engine_ready guard) emits
+  the single `STATE_SUMMARY` before `engine.shutdown()` and
+  `telemetry.shutdown()`; engine dtor is `= default` and does not touch
+  telemetry after shutdown. p95 hooks preserved: `--console-commands-check`
+  before logger/telemetry, `--simulate-fatal` after telemetry init + flush,
+  measured executable memory usage, startup + 300-frame memory snapshots,
+  5 device-marker formatters, and the 4 p28 platform tests.
+- Launch options (`--replay/--save-root/--asset-root/--repo-root/
+  --movies-manifest/--language`) parsed before core `parse_cli`, supporting
+  both `--opt VALUE` and `--opt=VALUE`; `--` passthrough retained.
+
+### Console blocker evidence (for p92 / packaging; p91 itself is host-verified only)
+
+`ps4_entry.cpp` sets `allow_missing_assets=false` with `repo_root=/app0`, so a
+packaged run fails closed unless `/app0` contains the recovered inputs read by
+`RuntimeEngine::initialize()` (`runtime_engine.cpp:302-531`):
+
+- `analysis/fonts/font_atlas_manifest.json` (committed, 4,096,679 B)
+- `analysis/fonts/atlas/` pages — **not in git**; baked via
+  `tools/.../bake_font_atlas.py` (must be staged at this path)
+- `data/ui/font_manifest.json` (57,142 B)
+- `analysis/ui/layouts/**` (committed, 104 files, 3,316,801 B) +
+  `analysis/ui/widget_inventory.json`
+- `analysis/ui/runtime/ui_texture_index.json` (56,881 B)
+- `analysis/ui/runtime/p18_flow_bindings.json` (294,157 B)
+- `analysis/gameplay/story_bundle.json` (3,475,630 B)
+- `data/audio/audio_cue_manifest.json` (125,487 B)
+- prepared movies manifest: entry resolves
+  `/app0/assets/prepared_movies_manifest.json` (already staged by
+  `scripts/ps4/ci/build-ps4-full-package.sh` line 444 when
+  `PS4_PREPARED_MOVIES_MANIFEST` is set), else
+  `/app0/analysis/video/prepared_movies_manifest.json`
+- `/app0/assets` dgpack bundles + manifest (`allow_missing_assets=false` fails
+  on mount error; `verify_pack_sha256=true`)
+- default save root on PS4 is `/data/<appName>/save`, cache
+  `/temp0/<appName>/cache` (`src/platform/paths_ps4.cpp`); `ensure_directories`
+  failure stops init, so console run should confirm `/data` writability or pass
+  `--save-root /temp0/...`.
+
+`scripts/ps4/package_full.py:118` restricts staged extras to
+`ALLOWED_EXTRA_STAGE_PREFIXES = ("assets/", "movies/")` (enforced line 953), so
+`analysis/**` and `data/**` cannot currently be staged under `/app0`. Packaging
+(p92) must allow + stage them (plus baked atlas pages) for the real entry to
+boot on console. No placeholder/fallback was added to bypass this.
+
+### Helper branches cross-checked
+
+- `agent-1/help-p91` @ `931737e` (doc + `test_ps4_entry_flow.cpp`): wiring
+  10/12 (only entry hook + entry telemetry binding failing), p95 8/8, agent-16
+  strict 8/10, host telemetry log 5/5. Its doc is superseded by the owner's
+  `runtime_entry_v2.md`; its test registration collides with a17's only at the
+  end of `tests/ps4_app/CMakeLists.txt` (keep both blocks, each closing
+  `endif()`).
+- `agent-17/help-p91` @ `1203f6b` (independent `test_runtime_engine_host.cpp`,
+  PASS 668 checks) adds an additive CMake target. Combined a1+a17 scratch merge
+  (`9ec8d1b`) passed verifier/agent-16/clang; full build was superseded by the
+  owner head before completing.
+- `agent-13/help-p91` (p28 5b7ab1b GNM port) was in progress; `6d4211a6` does
+  not include GNM build-script/source additions, so GNM-ON ELF build and
+  `verify_p91_entry.py elf` remain PENDING for p92's integrated tree. PS4
+  hardware launch is PENDING (no console).
+
+### Evidence added (this round)
+
+`reports/evidence/p91-agent49/`: `owner_a23_6d4211a6_verify.{json,txt}`,
+`owner_a23_6d4211a6_agent16.{json,txt}`,
+`owner_a23_6d4211a6_clang_syntax.txt`,
+`owner_a23_6d4211a6_full_{verify,agent16,summary}.{json,txt}`,
+`owner_a23_6d4211a6_full_clang_syntax.txt`,
+`owner_a23_6d4211a6_full_build_ctest.txt` (build+ctest log; 189 tests, only
+scoring_ui failed), `owner_a23_6d4211a6_entry_flow.log`,
+`owner_a23_6d4211a6_entry_flow_audit.json`,
+`owner_a23_6d4211a6_entry_flow_agent16_state.json`,
+`candidate_a1_931737e_{wiring,p95,telemetry,agent16_source}.json`,
+`int_a1_a17_{verify,agent16,clang_syntax}.*`.
+
+### Final status
+
+Owner head `agent-23/p91` @ `6d4211a6` passes every host/static check
+independently reproducible here (verifier 30/30 with p95, agent-16 strict 10/10,
+clang PS4 syntax 6/6, MSVC Release build + ctest 188/189 with only pre-existing
+`gameplay.scoring_ui`, real 9-state telemetry log 5/5). Still PENDING and not
+claimed: PS4 GNM-ON ELF link/symbol audit, packaging staging of `analysis/**` +
+`data/**`, and console launch/telemetry capture.

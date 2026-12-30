@@ -1,0 +1,67 @@
+{
+  "command": "telemetry",
+  "passed": true,
+  "checks_passed": 5,
+  "checks_total": 5,
+  "checks": [
+    {
+      "name": "state_records_present",
+      "ok": true,
+      "detail": "records=9 schema_errors=0"
+    },
+    {
+      "name": "state_sequence_consistent",
+      "ok": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "state_coverage_9_of_9",
+      "ok": true,
+      "detail": "visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load"
+    },
+    {
+      "name": "state_order_boot_title_first",
+      "ok": true,
+      "detail": "first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load"
+    },
+    {
+      "name": "state_summary_consistent",
+      "ok": true,
+      "detail": "summaries=1 errors=0"
+    }
+  ],
+  "details": {
+    "log": "reports\\evidence\\p91-agent49\\owner_a23_6d4211a6_entry_flow.log",
+    "state_records": 9,
+    "summary_records": 1,
+    "visits": {
+      "boot": 1,
+      "title": 1,
+      "menu": 1,
+      "bar": 1,
+      "search": 1,
+      "result": 1,
+      "pause": 1,
+      "settings": 1,
+      "save_load": 1
+    },
+    "first_seen_order": [
+      "boot",
+      "title",
+      "menu",
+      "bar",
+      "search",
+      "result",
+      "pause",
+      "settings",
+      "save_load"
+    ],
+    "missing_states": [],
+    "summary": {
+      "transitions": 9,
+      "coverage": "9/9",
+      "current": "save_load",
+      "missing": "none"
+    }
+  }
+}
