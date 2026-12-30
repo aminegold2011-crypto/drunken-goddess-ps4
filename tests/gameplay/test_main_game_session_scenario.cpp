@@ -85,10 +85,12 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(547));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
-    // p16 agent-12: hash refreshed after the default FAM path moved from the
-    // clean-room bar:: selector/activation/describe to the recovered runtime
-    // (previous clean-room hash 5e94c23f6c5e4bbf).
-    DG_CHECK_EQ(first.trace_hash, std::string("5ec7854c0be48da2"));
+    // p16 agent-12 refreshed the hash after the default FAM path moved to the
+    // recovered runtime (5ec7854c0be48da2). p86 removed the synthetic
+    // victory_coin_reward=100 host hook so BustBartender uses the recovered
+    // p07 U08 CalcVictoryCoinReward default; the scenario context carries zero
+    // battle alcohol/overkill, so the trace records base=0 coins=0 resolved=true.
+    DG_CHECK_EQ(first.trace_hash, std::string("9b591e95711a7b4e"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -160,7 +162,9 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "transition", "Cheer",
                           "to=BustBartender T21 (K2Node_Select Busted)"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
-                          "base=100 coins=200 resolved=true"));
+                          "base=0 coins=0 resolved=true"));
+    DG_CHECK(scenario_has(first, "add_coin", "BustBartender",
+                          "amount=0 coin=0->0"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
@@ -187,8 +191,9 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(547));
-    // Previous clean-room seed-12345 hash 23d5f1879e5234cd.
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("7d6438dfb5e33dd7"));
+    // Previous clean-room seed-12345 hash 23d5f1879e5234cd, p16 agent-12
+    // 7d6438dfb5e33dd7; p86 refresh after removing the synthetic coin hook.
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("2107e5fbaadcf063"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

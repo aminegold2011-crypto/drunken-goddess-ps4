@@ -1,22 +1,22 @@
-// Drunken Goddess Reflux PS4 port - clean-room scoring, difficulty and
-// result-screen logic (task g02).
+// Drunken Goddess Reflux PS4 port - recovered scoring, difficulty and
+// result-screen logic (g02 facade over p07/p16 runtime).
 //
-// Evidence provenance (b14):
-//   * reports/tasks/b14.md, docs/gameplay/scoring.md and
+// Evidence provenance:
+//   * p07 recovery: docs/gameplay/scoring_recovered.md,
+//     analysis/gameplay/scoring_recovered.json,
+//     analysis/gameplay/scoring_vectors.json and src/gameplay/scoring_recovered.*
+//     (authoritative defaults).
+//   * b14 analysis: reports/tasks/b14.md, docs/gameplay/scoring.md and
 //     analysis/gameplay/scoring.json (schema dgps4.scoring-analysis.v1).
-//   * analysis/gameplay/extracted/data/*.json (e08 typed extraction):
-//     DT_PlayerLevelStatus, main_game_rule, game_levels, key_items, skill_items.
-//   * analysis/gameplay/extracted/text/DA_LocalizeTextData_*.json (UI, Trick,
-//     EndingCall, Help, FamRule).
-//   * analysis/gameplay/extracted/audio/cues.json (SoundWave durations/formats).
+//   * e08 typed extraction under analysis/gameplay/extracted/{data,text,audio}.
 //
-// Confidence conventions mirror g01/g03:
-//   * Confidence::Confirmed - typed values or decoded Blueprint control flow
-//     transcribed from b14/extracted JSON.
-//   * Confidence::High/Medium - reference implementation derived from typed data
-//     plus localized text or field names; native arithmetic is isolated.
-//   * Confidence::Low/Blocked - hypothesis or untraced native method, always
-//     isolated behind ScoringHooks and listed in unresolved_mechanics().
+// Confidence conventions:
+//   * Confidence::Confirmed - recovered native functions, typed values or
+//     decoded Blueprint control flow.
+//   * Confidence::High/Medium - recovered static evidence with a pending live
+//     capture or partial item.
+//   * Confidence::Low/Blocked - explicit hook override signalling that a
+//     caller-supplied value is absent or a capture is still pending.
 //
 // Every table in scoring_data.inc is generated deterministically from the
 // committed extracts by tools/gameplay/gen_scoring_data.py (run with --check to

@@ -1,22 +1,32 @@
-// Drunken Goddess Reflux PS4 port - clean-room main-game session controller.
+// Drunken Goddess Reflux PS4 port - recovered main-game session controller
+// (p86 owner conformance pass; originally r15).
 //
-// Implements the b05-reconstructed main-game state machine (analysis/gameplay/
-// state_machine.json + docs/gameplay/state_machine.md): 22 BCS_MainGameStateAbility
-// states installed on the d08 StateMachine, plus the LV_Sandbox_MainGame map
-// entry flow (G06-G08) and the hypothesized StartGamePhase -> Start link (G09).
+// Implements the main-game state machine recovered from the shipping build
+// (analysis/gameplay/state_machine.json + docs/gameplay/state_machine.md and
+// docs/gameplay/session_controller.md): 22 BCS_MainGameStateAbility states
+// installed on the d08 StateMachine, plus the LV_Sandbox_MainGame map entry
+// flow (G06-G08) and the StartGamePhase -> Start link (G09).
 //
-// Design boundaries (task r15):
+// Design boundaries (task r15 / p86):
 //   * This module does NOT re-implement the r14 story/script VM.  Scripts named
-//     by b05 (CS_Battle_*, CS_EVENT_*, CS_Search_Continue, ...) are dispatched
-//     through the ScriptRunner service so r14's ScriptVm adapter can run them.
+//     by the recovered scripts (CS_Battle_*, CS_EVENT_*, CS_Search_Continue, ...)
+//     are dispatched through the ScriptRunner service so r14's ScriptVm adapter
+//     can run them.
 //   * This module does NOT own the r11 title/boot flow.  WB_Title actions are
 //     summarized by begin_new_game_from_title() / begin_continue_from_title()
 //     and the map-entry parser parse_map_entry_options().
-//   * Every unresolved b05 branch (open questions Q1-Q8, mixed-confidence
-//     transitions) is isolated behind SessionPolicies or a service interface,
-//     never hard-wired as if confirmed.  TransitionSpec::hook names the policy.
-//   * Pure rules come from the g01 bar/drink module (bar_rules.h) and the g02
-//     scoring module (scoring.h); no formulas are re-derived here.
+//   * Recovered p07/p16 scoring/result logic comes from scoring.{h,cpp} and
+//     scoring_recovered.{h,cpp} (victory coin U08, growth/retry U16, FX/XP);
+//     this module never re-derives those formulas.
+//   * Remaining policy-gated branches are isolated behind SessionPolicies or a
+//     service interface with explicit confidence and policy names. The only
+//     remaining hypotheses are: T06 player_glass_reselect, T08 both_glass_selected
+//     dynamic-class policy, T10 should_launch_cheer, T19 coin_flip_bartender_first,
+//     T23-T25 bust_player_decision LP==0 branch, T27 BustBoth terminal resume,
+//     T29 ending trigger, G09 start_game_phase and G13 debug shortcut; T12/T13
+//     fast-path/accept predicates remain policy-gated until probed.
+//   * Pure drink rules come from the g01 bar/drink module (bar_rules.h) and the
+//     recovered scoring module (scoring.h); no formulas are re-derived here.
 //
 // Subsystem mirrors (BCS_MainGameSubsystem fields, analysis I5) live in
 // SessionContext so UI/r14 adapters can observe them without touching state
@@ -45,7 +55,7 @@ namespace dg::gameplay::session {
 
 namespace session_events {
 
-// Gameplay tags broadcast by the reconstructed abilities (b05 evidence).
+// Gameplay tags broadcast by the recovered abilities (b05 evidence).
 inline constexpr dg::core::EventType kShuffleStart = 1000;      // ShuffleDrinksOnBoard K[76] @2893
 inline constexpr dg::core::EventType kShuffleEnd = 1001;        // ShuffleDrinksOnBoard K[5] @130
 inline constexpr dg::core::EventType kSkillMovieEnd = 1002;     // SelectTrickCard K[224] @5709

@@ -1,4 +1,7 @@
-// Drunken Goddess Reflux PS4 port - clean-room main-game session controller.
+// Drunken Goddess Reflux PS4 port - recovered main-game session controller
+// (originally r15; p86 conformance pass removes the host coin override, aligns
+// scoring defaults with p07 recovered runtime and keeps remaining hypotheses
+// behind explicit SessionPolicies; see main_game_session.h).
 //
 // Evidence: analysis/gameplay/state_machine.json + docs/gameplay/state_machine.md
 // (task b05), pure rules from src/gameplay/bar_rules.* (g01) and
@@ -477,9 +480,12 @@ SessionPolicies default_session_policies() {
     policies.both_glass_selected = [](const SessionContext&) { return true; };
     // T18/T19: CoinFlip.Finish default confirmed branch -> SelectGlassPlayer.
     policies.coin_flip_bartender_first = [](const SessionContext&) { return false; };
-    // T23/T24/T25: LP==0 -> GameOver (constant 0 hypothesized); otherwise the
-    // confirmed K[108]->K[110] Turn.End -> ChoiseSkillItem path, unless the
-    // host opts into the T24 search-mode branch.
+    // T23/T24/T25: LP==0 -> GameOver; the b05 BranchNode constant is 0 and
+    // p07 H5/U05 (agent-10 B_LP_START) recovered LP as the absolute row value
+    // (fresh level 1 row LP = 0, ApplyLevelRow copies row.LP directly). The
+    // branch predicate itself remains a policy until live capture; otherwise
+    // the confirmed K[108]->K[110] Turn.End -> ChoiseSkillItem path, unless
+    // the host opts into the T24 search-mode branch.
     policies.bust_player_decision = [](const SessionContext& ctx) {
         if (ctx.progress && ctx.progress->get_lp() <= 0) {
             return BustPlayerDecision::GameOver;
@@ -514,9 +520,9 @@ SessionPolicies default_session_policies() {
         }
         return std::string("From=NewGame?");
     };
-    // U16 ResolveRetryButtonText override: empty -> scoring reference key.
+    // p07 U16: retry label resolver recovered (ResolveRetryButtonText).
+    // Empty override uses the resolved default key; hide byte +0x340 -> false.
     policies.retry_text_override_key = [](const SessionContext&) { return std::string(); };
-    // U16 ResolveRetryButtonText hide byte (+0x340): default not hidden.
     policies.retry_text_hidden = [](const SessionContext&) { return false; };
     // G09 policy.start_game_phase intentionally empty: maybe_start_game_phase
     // uses the default deferred replace with GA_MainGameState_Start.
@@ -2317,10 +2323,11 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
         return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak
                                                   : bar::DrinkStrength::Strong;
     };
-    // Host policy for U08 (victory coin base unresolved): 100 coins base so the
-    // BustBartender reward path produces a deterministic, visible coin change.
-    deps.scoring_hooks.victory_coin_reward = [](const scoring::VictoryCoinInput&)
-        -> std::optional<int> { return 100; };
+    // p86: no host coin override hook. BustBartender uses the recovered
+    // p07 U08 CalcVictoryCoinReward default (evaluate_victory_coin_reward,
+    // level multiplier 2, overkill +5/excess); the scenario context carries
+    // zero battle alcohol / overkill, so the recovered reward is deterministic
+    // and resolved=true without a host-invented coin base.
     // Host policy for the unresolved T12/T13 predicate: suggest a Fam rule
     // change (T13 main path) on every third completed Cheer, fast path (T12)
     // otherwise. See default_session_policies() for the ResetFamRuleGauge note.

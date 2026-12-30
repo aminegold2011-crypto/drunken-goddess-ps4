@@ -95,8 +95,10 @@ DG_TEST(evidence_unresolved_and_sources_invariants) {
   }
   DG_CHECK(find_hypothesis("H11") == nullptr);
 
+  // p86: p07 resolved U01-U09, U15 and U18 are implemented in the default
+  // runtime; only the 9 partial items remain in the hook/blocker table.
   const auto& unresolved = unresolved_mechanics();
-  DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(20));
+  DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(9));
   for (const UnresolvedMechanic& mech : unresolved) {
     DG_CHECK(!mech.id.empty());
     DG_CHECK(!mech.title.empty());
@@ -109,7 +111,9 @@ DG_TEST(evidence_unresolved_and_sources_invariants) {
       DG_CHECK(find_evidence(rule_id) != nullptr);
     }
   }
-  DG_CHECK(find_unresolved("U01") != nullptr);
+  DG_CHECK(find_unresolved("U01") == nullptr);
+  DG_CHECK(find_unresolved("U08") == nullptr);
+  DG_CHECK(find_unresolved("U10") != nullptr);
   DG_CHECK(find_unresolved("U20") != nullptr);
   DG_CHECK(find_unresolved("U21") == nullptr);
 
@@ -1217,7 +1221,7 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(has_rule(unresolved.events, "g02.coin.victory_reward"));
   check_events_registered(unresolved.events);
   if (!unresolved.events.empty()) {
-    DG_CHECK(unresolved.events[0].confidence == Confidence::Blocked);
+    DG_CHECK(unresolved.events[0].confidence == Confidence::Confirmed);
   }
 
   ScoringHooks coin_hooks;
@@ -2119,12 +2123,14 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   const EvidenceRef* xp_cumulative = find_evidence("g02.xp.cumulative");
   DG_CHECK(xp_cumulative != nullptr);
   if (xp_cumulative != nullptr) {
-    DG_CHECK(xp_cumulative->confidence == Confidence::Low);
+    DG_CHECK(xp_cumulative->source == "analysis/gameplay/scoring_recovered.json");
+    DG_CHECK(xp_cumulative->confidence == Confidence::Confirmed);
   }
   const EvidenceRef* victory_ref = find_evidence("g02.coin.victory_reward");
   DG_CHECK(victory_ref != nullptr);
   if (victory_ref != nullptr) {
-    DG_CHECK(victory_ref->confidence == Confidence::Blocked);
+    DG_CHECK(victory_ref->source == "analysis/gameplay/scoring_recovered.json");
+    DG_CHECK(victory_ref->confidence == Confidence::Confirmed);
   }
   const EvidenceRef* difficulty_ref = find_evidence("g02.difficulty.enum");
   DG_CHECK(difficulty_ref != nullptr);
