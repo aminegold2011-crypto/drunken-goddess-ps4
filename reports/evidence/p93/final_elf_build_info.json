@@ -1,0 +1,80 @@
+{
+  "task": "p93",
+  "agent": 51,
+  "purpose": "final p92/p93 GNM-ON runtime ELF (p95 base + p29 device_markers + p86 scoring + a15 RuntimeEngine + a23 p91 entry wiring + input-driven flow)",
+  "source_tree": {
+    "base_branch": "origin/agent-23/p91",
+    "base_commit": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+    "integration_branch": "agent-51/help-p92",
+    "integration_commit": "ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+    "patch_file": "reports/evidence/p93/input_driven_entry_patch.diff",
+    "upstream_base_p95": "44401792 (p95 candidate)",
+    "components": [
+      "p95 base 44401792",
+      "a15 RuntimeEngine + fail-fast ports (f964d46c/dc04093e)",
+      "a23 p91 runtime entry wiring (6d4211a)",
+      "a48/p92 input-driven router + Ps4RuntimePorts::inputState (from 078516f5)",
+      "p29 device_markers",
+      "p86 recovered result composition"
+    ]
+  },
+  "elf": {
+    "path": "v21/final_cand2_out/drunken_goddess.elf",
+    "bytes": 8424520,
+    "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "magic": "7f454c46",
+    "e_type": 3,
+    "e_machine": 62
+  },
+  "toolchain": {
+    "openorbis": "v0.5.4",
+    "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+    "clang": "20.1.8 (C:/Program Files/LLVM/bin/clang++.exe)",
+    "lld": "20.1.8",
+    "cmake": "3.31.6",
+    "ninja": "1.13.2",
+    "libopengnm_sha256": "fd82adff (cached v21/rt_baseline_work/opengnm-ps4/libopengnm.a)",
+    "cmake_flags": "-DDG_RENDER_PS4_GNM=ON -DDG_OPENGNM_INCLUDE_DIR=<psbc-work/opengnm/include> -DDG_OPENORBIS_INCLUDE_DIR=<openorbis>/include -DDG_OPENGNM_LIBRARY=<libopengnm.a> -DDG_PS4_SHADER_DIR=/app0/assets/shaders"
+  },
+  "shaders": {
+    "shader_dir": "C:/dgps4-a51/v21/rt_baseline_out/app0/assets/shaders",
+    "count": 7,
+    "manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "files": [
+      "clear.frag.sb",
+      "dg_2d.frag.sb",
+      "dg_2d.vert.sb",
+      "dg_scene3d.frag.sb",
+      "dg_scene3d.vert.sb",
+      "tri_static.frag.sb",
+      "tri_static.vert.sb"
+    ]
+  },
+  "audits": {
+    "a16_strict_source": {
+      "passed": true,
+      "checks_passed": 10,
+      "checks_total": 10,
+      "evidence": "reports/evidence/p93/audit_source_elfsrc.json"
+    },
+    "a16_strict_elf": {
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "gnm_imports": 14,
+      "flow_groups": "10/10",
+      "evidence": "reports/evidence/p93/audit_elf.json"
+    },
+    "p91_verify_elf": {
+      "passed": true,
+      "checks_passed": 2,
+      "checks_total": 2,
+      "evidence": "reports/evidence/p93/p91_verify_elf.json"
+    }
+  },
+  "notes": [
+    "a48 p92 ELF d6942f9a was built on the old p28 chain (2e0d4475) without p29 device_markers / p86 recovered_result_composition and with bundle-v2-mismatched data/config.",
+    "a23 p91 ELF 931aa31a on the p95 base had auto-advancing demo flow (7 transitions with no input, exit after 8 frames); a16/a14 flagged it as not publishable.",
+    "This integration patch applies a48 input-driven flow router (Confirm/Cancel/Menu/TabRight fresh edges, Quit only on explicit input) to the p95+a15+a23 tree and exposes Ps4RuntimePorts::inputState(); strict audits pass 10/10 source + 7/7 ELF."
+  ]
+}
