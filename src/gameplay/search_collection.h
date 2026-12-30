@@ -93,6 +93,9 @@ struct DrinkDef {
   bool is_special = false;
   bool draw_only_by_transform = false;
   bool alcohol_follows_bartender = false;
+  // Native data asset +0x30 bIsEnabled (C02 0x144dcdac0 filter). Data assets
+  // in the shipped catalog are enabled unless explicitly disabled.
+  bool enabled = true;
 };
 
 struct WeightedSkillCandidate {
@@ -548,34 +551,65 @@ class DeterministicRng final : public RandomSource {
 // Native recovered-rule entry points (p06; independent of catalog string ids)
 // ---------------------------------------------------------------------------
 
-// Eligibility predicate 0x144e2f600 (p06 U04).
+// Native drink element consumed by 0x144dcdac0 (progress UnlockedDrinks
+// TArray element pointer -> BCS_DrinkDataAsset fields).
+struct NativeDrinkElement {
+  bool present = true;                 // false models a null element pointer
+  int drink_id = 0;                    // +0x34 DrinkID (TSet key is low 32 bits)
+  bool enabled = true;                 // +0x30 bIsEnabled
+  bool is_special = true;              // +0x48 bIsSpecial
+  bool draw_only_by_transform = false; // +0x49 bDrawOnlyByTransform
+};
+// 0x144dcdac0: distinct valid special-drink count; null/disabled/non-special/
+// transform-only elements are skipped and keys collide on the low 32 bits.
+int native_count_unique_special_drinks(const std::vector<NativeDrinkElement>& drinks);
+
+// Eligibility predicate 0x144e2f600 (p06 U04 / C02/B01 closed).
+// Field names recovered from reflected descriptors (agent-2 C1-C4):
+//   +0x108 MinGameLevel, +0x110/+0x118 AllowedGameLevels,
+//   +0x120 RequiredLevelWinCount (compared to the phase/win-count arg r9d),
+//   +0x124 RequiredUnlockedSpecialDrinkCount,
+//   +0x128/+0x130 RequiredSoulIDs, +0x138 RequiredTipID (FName),
+//   +0x198 AcquireEffect.GrantKeyItems.Num().
 struct NativeEligibilityObject {
   bool enabled = true;      // soul+0x30
-  int category = 0;         // soul+0x3c: 1 == Unique
-  int min_level = 0;        // soul+0x108
-  std::vector<int> stage_list; // soul+0x110/+0x118
-  int min_phase = 0;        // soul+0x120
+  int category = 0;         // soul+0x3c: only exact byte 1 (Unique) bypasses owned
+  int min_level = 0;        // soul+0x108 MinGameLevel
+  std::vector<int> stage_list; // soul+0x110/+0x118 AllowedGameLevels
+  int min_phase = 0;        // soul+0x120 RequiredLevelWinCount (p06 name)
   std::vector<std::uint64_t> required_soul_ids; // soul+0x128/+0x130
-  bool required_flag = false; // soul+0x138
-  bool final_gate = false;    // soul+0x198 != 0
-  bool challenge_gate = false; // soul+0x124 (unvectorized blocker B01)
+  bool required_flag = false; // legacy p06 bool alias for RequiredTipID != 0
+  std::uint64_t required_tip_id = 0; // soul+0x138 RequiredTipID (FName)
+  bool final_gate = false;    // legacy p06 bool alias for grant_key_items_num != 0
+  int grant_key_items_num = 0; // soul+0x198 AcquireEffect.GrantKeyItems.Num()
+  bool challenge_gate = false; // legacy p06 bool alias for special drinks req == 1
+  int required_unlocked_special_drink_count = 0; // soul+0x124
 };
 
 struct NativeEligibilityInput {
-  int level = 0;
-  int phase = 0;
-  bool final_level_flag = false;
-  bool flag_satisfied = false;
-  int acquired_value = 0; // raw int32 from acquired-count map
+  int level = 0;           // r8d game level (progress+0x19c)
+  int phase = 0;           // r9d CurrentLevelWinCount (progress+0x274)
+  bool final_level_flag = false; // legacy p06 alias: challenge mode active
+  bool flag_satisfied = false;   // HasTipOrMemo(progress, RequiredTipID) result
+  int acquired_value = 0;  // raw int32 from acquired-count map (missing == 0 here)
   std::map<std::uint64_t, int> required_soul_counts;
+  // C02 recovered inputs.
+  bool progress_present = true;      // player progress getter 0x144e2dc40 non-null
+  bool is_challenge_mode = false;    // IsChallengeMode(progress) 0x144e0c540
+  std::vector<NativeDrinkElement> unlocked_drinks; // progress+0x2e0/+0x2e8
 };
 
 struct NativeEligibilityOutcome {
   bool eligible = false;
-  bool challenge_gate_blocked = false; // B01: obj+0x124 branch stubbed/unknown
+  bool challenge_gate_blocked = false; // retained for p06 test compat; now always false
+  bool challenge_shortcut = false;     // IsChallengeMode shortcut taken
+  int unique_special_drink_count = 0;  // computed only when the +0x124 gate runs
   const char* deny = "";               // first failing predicate, "" if eligible
 };
 NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject& object,
+                                                 const NativeEligibilityInput& input);
+// Null-object entry (native `test rdx, rdx; je false` at 0x144e2f630).
+NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject* object,
                                                  const NativeEligibilityInput& input);
 
 // AcquireSoul 0x144e293e0 (p06 U04). The 52-byte gate at soul+0x1d8 suppresses
@@ -637,9 +671,12 @@ struct NativeDrawSpot {
   bool enabled = true;
   int min_level = 0;
   int min_phase = 0;
-  bool final_gate = false;
-  bool required_flag = false;
-  bool challenge_gate = false;
+  bool final_gate = false;    // legacy alias: grant_key_items_num != 0
+  std::uint64_t required_tip_id = 0; // soul+0x138 RequiredTipID
+  bool required_flag = false; // legacy alias: RequiredTipID != 0
+  int grant_key_items_num = 0; // soul+0x198 AcquireEffect.GrantKeyItems.Num()
+  bool challenge_gate = false; // legacy alias: required special drinks == 1
+  int required_unlocked_special_drink_count = 0; // soul+0x124
   std::vector<int> stage_list;
   std::vector<std::uint8_t> appear_on;
   int appearon_flag = 0; // obj+0x140: nonzero excludes spot from pass 2
@@ -654,9 +691,17 @@ struct NativeDrawInput {
   int phase = 0;
   bool final_level_flag = false;
   bool flag_satisfied = false;
+  // C02 recovered eligibility context for spot predicates.
+  bool progress_present = true;
+  bool is_challenge_mode = false;
+  std::vector<NativeDrinkElement> unlocked_drinks;
   NativeDrawLevelData level_data;
   std::vector<NativeDrawSpot> spots;
   std::map<std::uint64_t, int> acquired_soul_counts;
+  // C09: when valid, models the single CRT rand() result consumed by
+  // BuildSearchAssignments at 0x144e2a418; exposed via NativeBuildOutput.
+  bool crt_rand_value_valid = false;
+  std::uint32_t crt_rand_value = 0;
 };
 
 struct NativeDrawRecord {
@@ -679,9 +724,65 @@ struct NativeBuildOutput {
   std::uint32_t final_state = 0;
   bool seed_pair_equal = true; // song+seed_pair both dwords set from rand()
   int rand_calls = 1;
+  bool seed_pair_from_crt_rand = false; // input.crt_rand_value_valid was set
+  std::uint32_t seed_pair_dword0 = 0;
+  std::uint32_t seed_pair_dword1 = 0;
 };
 NativeBuildOutput native_build_search_assignments(
     const NativeDrawInput& input, const std::map<std::uint64_t, std::uint64_t>& slot_values);
+
+// C09 / p06 U02: seed initialization 0x1444679b0 (fixed branch iff
+// -Deterministic or -FixedSeed; -UseFixedTimeStep alone only affects the
+// copied config byte [rbp+0x1a0]), GuardedRun 0x14132d4e0 (skips its QPC
+// srand reseed iff global 0x1488140b8 != 0), float stream 0x1411a4070
+// (state 0x14880857c, lower 23 bits as mantissa, v - truncf(v)), and the
+// Windows UCRT srand/rand LCG whose vectors were captured from ucrtbase.dll.
+struct NativeSeedInitInput {
+  bool deterministic = false;       // -Deterministic
+  bool use_fixed_time_step = false; // -UseFixedTimeStep
+  bool fixed_seed = false;          // -FixedSeed
+  std::uint32_t qpc1_low32 = 0;     // first QueryPerformanceCounter low dword
+  std::uint32_t qpc2_low32 = 0;     // second QueryPerformanceCounter low dword
+};
+struct NativeSeedInitOutput {
+  bool fixed_branch = false;           // Deterministic || FixedSeed
+  bool fixed_time_step_config = false; // copied [rbp+0x1a0] = Deterministic || UseFixedTimeStep
+  std::uint8_t fixed_flag_byte = 0;    // global 0x1488140b8 (1 fixed, 0 default)
+  std::uint32_t crt_srand_seed = 0;    // srand arg at 0x144468878
+  std::uint32_t float_stream_seed = 0; // 0x1411a40c0 arg -> 0x14880857c
+};
+NativeSeedInitOutput native_seed_init(const NativeSeedInitInput& input);
+
+struct NativeGuardedRunSeedOutcome {
+  bool qpc_srand_called = false;
+  std::uint32_t crt_srand_seed = 0;
+};
+NativeGuardedRunSeedOutcome native_guarded_run_seed(std::uint8_t fixed_flag_byte,
+                                                    std::uint32_t prior_srand_seed,
+                                                    std::uint32_t qpc_low32);
+
+class NativeFloatStream {
+ public:
+  explicit NativeFloatStream(std::uint32_t seed = 0);
+  std::uint32_t next_state();
+  float next_float();
+  std::uint32_t state() const { return state_; }
+  void set_state(std::uint32_t seed) { state_ = seed; }
+
+ private:
+  std::uint32_t state_ = 0;
+};
+float native_float_stream_fraction(std::uint32_t state);
+
+class NativeCrtRand {
+ public:
+  explicit NativeCrtRand(std::uint32_t seed = 1);
+  void seed(std::uint32_t seed) { state_ = seed; }
+  std::uint32_t next();
+
+ private:
+  std::uint32_t state_ = 1;
+};
 
 // Native search counter / alcohol rules (p06 U09).
 struct NativeAlcoholRule {
