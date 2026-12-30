@@ -8,6 +8,7 @@
 #include "gameplay/main_game_session.h"
 
 #include "gameplay/p16_agent12_fam_session.h"
+#include "gameplay/p16_agent37_fam_session.h"
 
 #include <algorithm>
 #include <iomanip>
@@ -18,6 +19,7 @@
 namespace dg::gameplay::session {
 
 namespace fam_session = p16_agent12;
+namespace fam_session_a37 = p16_agent37;
 
 // ---------------------------------------------------------------------------
 // Names / evidence tables
@@ -782,8 +784,10 @@ bool is_bust_outcome(bar::BustOutcome outcome) {
 }
 
 bool handle_reroll(SessionContext& ctx, StateMachine& sm, std::string_view state) {
+    // p16 agent-37: recovered MultiplyCostCoin magnitude through the recovered
+    // CostScaler (0x144decd20) replaces bar::adjust_coin_amount.
     const int cost =
-        bar::adjust_coin_amount(ctx.rules_catalog(), ctx.reroll_cost, ctx.active_fam_rule_id);
+        fam_session_a37::fam_session_spend_cost(ctx.reroll_cost, ctx.active_fam_rule_id);
     if (ctx.progress->coin() < cost) {
         ctx.record("reroll_rejected", state, sm.tick_index(),
                    "cost=" + std::to_string(cost) +
@@ -1549,9 +1553,13 @@ public:
         const bar::GlassResolution fam_res =
             bar::resolve_glass_intoxication(catalog, fin, rc, hooks);
 
-        const bar::FemmeBlessingResult blessing = bar::evaluate_femme_blessing(
-            catalog, ctx.active_fam_rule_id, player_res.abv_after_multipliers,
-            fam_res.abv_after_multipliers, ctx.player_alcohol_max, hooks);
+        // p16 agent-37: recovered 0x144dd55f0 comparator + 0x144deb260 max-down
+        // replace bar::evaluate_femme_blessing (hook preserved).
+        const fam_session_a37::FemmeBlessingOutcome blessing =
+            fam_session_a37::evaluate_fam_session_femme_blessing(
+                ctx.active_fam_rule_id, player_res.abv_after_multipliers,
+                fam_res.abv_after_multipliers, ctx.player_alcohol_max,
+                hooks.femme_blessing_triggers);
         if (blessing.triggered) {
             ctx.player_alcohol_max = blessing.player_alcohol_max_after;
             ctx.record("femme_blessing", name(), sm.tick_index(),
@@ -1585,9 +1593,26 @@ public:
                        " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
                        std::to_string(ctx.fam_alcohol_max));
 
-        const bar::FamGaugeResult gauge =
-            bar::advance_fam_rule_gauge(catalog, ctx.fam_rule_gauge, 1,
-                                        ctx.active_fam_rule_id, hooks);
+        // p16 agent-37: recovered FamRuleGauge add/clamp/overflow replaces
+        // bar::advance_fam_rule_gauge; RuleHooks::fam_rule_trigger is preserved.
+        fam_session_a37::FamGaugeHook gauge_hook;
+        if (hooks.fam_rule_trigger) {
+            gauge_hook = [&hooks](int progress_before, int glasses,
+                                  int active_fam_rule_id,
+                                  const fam_session_a37::FamGaugeReference& reference) {
+                bar::FamGaugeOutput reference_output;
+                reference_output.progress_after = reference.progress_after;
+                reference_output.trigger_due = reference.trigger_due;
+                const bar::FamGaugeOutput applied =
+                    hooks.fam_rule_trigger(progress_before, glasses,
+                                           active_fam_rule_id, reference_output);
+                return fam_session_a37::FamGaugeReference{
+                    applied.progress_after, applied.trigger_due};
+            };
+        }
+        const fam_session_a37::FamGaugeStepResult gauge =
+            fam_session_a37::advance_fam_session_gauge(
+                ctx.fam_rule_gauge, 1, ctx.active_fam_rule_id, gauge_hook);
         ctx.fam_rule_gauge = gauge.progress_after;
         ctx.fam_rule_gauge_trigger_due = gauge.trigger_due;
         ctx.forced_next_turn = gauge.forced_next_turn;
