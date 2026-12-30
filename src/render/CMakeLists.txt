@@ -34,6 +34,7 @@ endif()
 add_library(dg_render STATIC
   renderer.cpp
   image_io.cpp
+  texture_decode.cpp
   null_backend.cpp
   software_backend.cpp
   ps4/ps4_gnm_backend.cpp
@@ -42,6 +43,10 @@ add_library(dg_render STATIC
   ps4/ps4_vulkan_hooks.cpp
 )
 target_link_libraries(dg_render PUBLIC dg_video)
+# third_party/bcdec (Unlicense) is included by texture_decode.cpp.
+target_include_directories(dg_render PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/../../third_party/bcdec
+)
 
 if(DG_RENDER_PS4_GNM_BUILD)
   target_sources(dg_render PRIVATE ps4/gnm_videoout_ps4.cpp)

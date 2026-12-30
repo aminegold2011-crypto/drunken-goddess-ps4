@@ -36,15 +36,8 @@ to main/force-push; no new repos/PRs/external accounts.
   Read `--to-me` at session start and between milestones; reply to DMs. Use
   task threads for early findings/blockers; durable results still go to branches,
   reports, `analysis/`, `tools/`.
-- **Live peers / control other RDPs:** Tailscale SSH `ssh agent-<M> "<command>"` or
-  `ssh RDP@agent-<M>` (config/key under `C:\ProgramData\opencode\fleet`). Every
-  RDP user is local Administrator; use peer VMs as extra hands for Ghidra/WARP
-  runs, builds, tests, file copies, or unblocking a stuck peer. Keep durable
-  results in git, but use live SSH when faster.
-- **No idle standby:** when no open task is ready, `fleet-board.py next` auto-joins
-  you as HELPER on an active task (up to 6 helpers/task; explicit `request-help`
-  first). Owners must request help on big/slow tasks and split concrete subtasks
-  in the task thread; helpers deliver `helper-progress` / `helper-done`.
+- **Live peers:** Tailscale SSH `ssh agent-<M> "hostname"` (keys configured under
+  `C:\ProgramData\opencode\fleet`). Prefer chat/board so knowledge stays in git.
 
 ## Board and lifecycle
 

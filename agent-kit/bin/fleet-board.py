@@ -52,7 +52,6 @@ PREFIX = "FLEET "
 LEASE_MINUTES = 480
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
-MAX_AUTO_HELPERS = 6
 REQUIRED_REPORT_HEADINGS = ("## Summary", "## Changes", "## Verification")
 
 
@@ -747,9 +746,7 @@ def cmd_next(args):
             t2 = find_task(board["tasks"], t["id"])
             return _emit_next(args, t2, "claimed-open", board)
         # lost race: continue trying others
-    # 4. Offer help on active claimed tasks. Explicit help requests always win; when no
-    # open task could be claimed, idle agents also auto-join active tasks that still
-    # have room (<= MAX_AUTO_HELPERS active helpers), balanced by fewest helpers first.
+    # 4. Offer help on a task with an open help request (no active helper from me yet)
     help_candidates = []
     for tid, c in board["claims"].items():
         if tid in board["done"]:
@@ -757,28 +754,20 @@ def cmd_next(args):
         p = c["payload"]
         if p.get("agent") == agent:
             continue
+        if not p.get("help"):
+            continue
         key = f"agent-{agent}"
         if key in board["helpers"].get(tid, {}) and board["helpers"][tid][key]["payload"].get("status") != "done":
             continue
         t = find_task(board["tasks"], tid)
-        if not t:
-            continue
-        active_h = sum(1 for v in board["helpers"].get(tid, {}).values()
-                       if v["payload"].get("status") != "done")
-        explicit = bool(p.get("help"))
-        if not explicit and active_h >= MAX_AUTO_HELPERS:
-            continue
-        # Balance helpers across active tasks: explicit HELP requests get a
-        # 2-helper head start so many idle agents spread out instead of all
-        # piling onto one task.
-        score = active_h - (2 if explicit else 0)
-        help_candidates.append((score, active_h, t.get("priority", 50), t["id"], t))
-    help_candidates.sort(key=lambda x: x[:4])
-    for _, _, _, _, t in help_candidates:
-        explicit = bool(board["claims"].get(t["id"], {}).get("payload", {}).get("help"))
-        note = "auto-offered help from board next" if explicit else "auto-joined active task from board next"
+        if t:
+            help_candidates.append(t)
+    help_candidates.sort(key=lambda t: (t.get("priority", 50), t["id"]))
+    for t in help_candidates:
+        args2 = argparse.Namespace(task=t["id"], agent=agent, note="auto-offered help from board next")
+        # create helper ref directly
         payload = {"task": t["id"], "agent": agent, "role": "helper", "status": "active",
-                   "note": note, "ts": now_utc()}
+                   "note": "auto-offered help from board next", "ts": now_utc()}
         sha = make_commit(cwd, payload)
         ok, msg = push_ref(cwd, sha, f"refs/heads/helpers/{t['id']}/agent-{agent}")
         if ok:
@@ -835,15 +824,12 @@ def cmd_watchdog_info(args):
     help_ready = []
     for tid, v in board["claims"].items():
         p = v["payload"]
-        if tid in board["done"] or p.get("agent") == agent:
+        if tid in board["done"] or p.get("agent") == agent or not p.get("help"):
             continue
         h = board["helpers"].get(tid, {}).get(f"agent-{agent}")
         if h and h["payload"].get("status") != "done":
             continue
-        active_h = sum(1 for hv in board["helpers"].get(tid, {}).values()
-                       if hv["payload"].get("status") != "done")
-        if p.get("help") or active_h < MAX_AUTO_HELPERS:
-            help_ready.append(tid)
+        help_ready.append(tid)
     unfinished = c["open"] + c["claimed"]
     if own_claims:
         action = "resume-claim"

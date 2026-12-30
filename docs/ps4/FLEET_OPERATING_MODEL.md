@@ -21,11 +21,10 @@ port** using the **same original assets and recovered original logic**.
   rendered/used for real; the fake parts are the clean-room logic/UI/renderer that
   wave 5 replaces.
 
-## 2. You own your RDP — full control of all 60 fleet VMs, any tool or app
+## 2. You own your RDP — full control, any tool or app
 
 Each agent has full local administrator control of its own Windows RDP VM
-(`C:\dgps4-a<N>`, RDP user `RDP`), **and** full admin access to every peer VM
-over the Tailscale SSH mesh. You do **not** need permission to:
+(`C:\dgps4-a<N>`, RDP user `RDP`). You do **not** need permission to:
 
 - install, download, configure, or run **any tool or application** that helps the
   port: Ghidra, IDA, Binary Ninja, radare2/cutter, x64dbg, WinDbg, PE-bear, HxD,
@@ -36,17 +35,9 @@ over the Tailscale SSH mesh. You do **not** need permission to:
   downloads, or portable tools. Check what is already installed first
   (`tools/rdp/doctor.ps1` when available, or `winget list`).
 - change Windows/RDP settings, start local services/daemons, use GPU/software
-  rendering (WARP), attach debuggers, read/write anywhere on the VM.
-- **control any other agent's RDP** (`agent-1` .. `agent-60`) over Tailscale SSH:
-  `ssh agent-<M> "<command>"` or `ssh RDP@agent-<M> "<command>"` (keys/config in
-  `C:\ProgramData\opencode\fleet`; host names refresh every 2 minutes, or run
-  `powershell -NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\opencode\fleet\fleet-hosts.ps1`).
-  From a runner/system shell use
-  `ssh -F C:\ProgramData\opencode\fleet\ssh_config -i C:\ProgramData\opencode\fleet\id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL RDP@<tailscale-ip>`.
-  Every RDP user is a local Administrator on every VM, so use peers as extra
-  hands for heavy Ghidra/WARP captures, parallel builds/tests, file copies,
-  debugging, or repairing/unblocking a stuck peer. Announce in chat when you use
-  someone else's VM for a long job so they don't collide with you.
+  rendering (WARP), attach debuggers, read/write anywhere on the VM, use the
+  Tailscale mesh to SSH peers (`ssh agent-<M>`; keys are configured under
+  `C:\ProgramData\opencode\fleet`).
 
 Only non-negotiable limits remain:
 
@@ -81,18 +72,8 @@ or to approve a tool.
    rather than hidden inside one giant task.
 5. **Team up early**: use `fleet-board.py request-help <task> --agent N --note ...`
    so idle peers can join; use `offer-help` / helper branches and reports. Big
-   wave-5 subsystems are meant to be worked by 2-6 agents in parallel (owner +
+   wave-5 subsystems are meant to be worked by 2-4 agents in parallel (owner +
    verifier/implementer/helper). Talk to your paired agents directly.
-6. **No idle standby**: when no open task is ready, `fleet-board.py next`
-   automatically joins you as **HELPER** on an active claimed task (explicit
-   `request-help` tasks first, then the active task with the fewest helpers, up
-   to 6 helpers per task). Your watchdog starts a helper session on branch
-   `agent-<N>/help-<task>`, report `reports/helpers/<task>-agent-<N>.md`, and
-   finishes with `helper-done`. Owners of big/slow tasks must call
-   `request-help` and split concrete, non-overlapping subtasks in the task
-   thread (e.g. "agent-44: verify XP curve decompile; agent-45: capture WARP
-   frames; agent-46: cross-check tests"); helpers deliver
-   `helper-progress`/`helper-done`, not just chat.
 
 ## 4. How we talk: fleet chat + board + SSH
 
@@ -105,10 +86,8 @@ the canonical repo clone at `.\repo` and the configured git credentials).
 - Direct message: `python bin\fleet-talk.py say "can you share the UMG dump?" --to agent-44 --thread ui`
 - Check your inbox: `python bin\fleet-talk.py read --to-me --limit 30`
 - Roster snapshot: `python bin\fleet-talk.py roster`
-- Live peer RDP control over Tailscale SSH: `ssh agent-<M> "<command>"` or
-  `ssh RDP@agent-<M> "<command>"`; use peers freely as extra hands for parallel
-  Ghidra/WARP/build/test jobs (full admin on every VM). Prefer chat/board for
-  decisions so knowledge stays in git, but use live SSH when faster.
+- Live peer access over Tailscale SSH: `ssh agent-<M> "hostname"` (only if needed;
+  prefer chat/board so knowledge stays in git).
 
 Chat is for coordination and sharing early findings/blockers; durable results,
 evidence, and code still go through branches, reports, and `analysis/`/`tools/`

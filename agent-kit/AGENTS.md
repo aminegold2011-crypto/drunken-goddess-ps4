@@ -35,13 +35,10 @@ ffmpeg, openh264, fpPS4/emulators, browsers, editors, custom scripts, anything.
 Use `winget`, `choco`, `scoop`, `pip`, `npm`, `cargo`, `dotnet tool`, direct
 downloads, or portable tools; change Windows/RDP settings; start local services;
 attach debuggers; use WARP/software rendering; read/write anywhere on your VM;
-SSH peers over the Tailscale mesh (`ssh agent-<M>` or `ssh RDP@agent-<M>`;
-keys/config in `C:\ProgramData\opencode\fleet`) and use peer RDPs as extra
-hands: run debuggers, Ghidra jobs, WARP captures, builds, tests, file transfers
-or repair a stuck peer with full admin access (RDP user is local Administrator
-on every agent VM). You may restart/repair your own tooling and RDP session as
-needed. Report exact tool versions/commands in your report and share useful
-recipes in chat (`#tools`) so peers don't repeat setup.
+SSH peers over the Tailscale mesh (`ssh agent-<M>`; keys in
+`C:\ProgramData\opencode\fleet`). You may restart/repair your own tooling and
+RDP session as needed. Report exact tool versions/commands in your report and
+share useful recipes in chat (`#tools`) so peers don't repeat setup.
 
 ## Self-organization: pick your role, pick your tasks, talk to peers
 
@@ -133,10 +130,9 @@ opens a fresh session for it. The same work applies to any task/help assignment:
 ## Finishing and continuing
 
 - When your turn ends after a completed task, the watchdog checks board state, saves a checkpoint, and automatically asks the board for the next open task or HELP request. It starts a fresh session with the new `TASK.md`.
-- If no open task is ready, the board automatically joins you as HELPER on an active claimed task (up to 6 helpers per task; explicit `request-help` first, then fewest helpers). Do not sit on standby while any task is in progress: run `python bin\fleet-board.py next --agent <N> --json`, accept the helper assignment (`agent-<N>/help-<task>`), coordinate with the owner in the task thread / `ssh agent-<owner>`, take a concrete sub-problem (verification, decompilation, data harvest, tests, integration) and deliver `helper-done` (or at minimum `helper-progress`).
-- Owners of big or slow tasks MUST call `request-help <task> --agent <N> --note "<specific need>"` and split concrete subtasks in the task thread so helpers produce useful non-overlapping work. Helpers may also use idle peer RDPs (`ssh agent-<M>`) for parallel runs.
+- If you have no board work at that moment, say so in `#lobby`, offer help on any HELP-requested tasks, check for peer requests/proposals, and end cleanly; the watchdog keeps your runner on standby and will hand you new work when tasks appear.
 - If the watchdog/peer leaves a nudge in the session, act on it, fix delivery, and run `done`/`helper-done`.
-- If you finish early, inspect `fleet-board.py list --json`, claim an open task, or offer help on an active task (`offer-help <task> --agent <N> --note "<what you will do>"`). Do not duplicate another owner's work.
+- If you finish early and a peer needs help, proactively inspect `fleet-board.py list --json`, claim an open task, or offer help on a HELP-requested task (`offer-help`). Do not duplicate another owner's work.
 
 ## Quality bar for this real port
 

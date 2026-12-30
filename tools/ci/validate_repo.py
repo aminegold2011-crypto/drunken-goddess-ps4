@@ -293,6 +293,13 @@ def detail_input_tests(output: str) -> str:
     return _clip(_last_line(output)) or "input tests OK"
 
 
+def detail_ui_recovery(output: str) -> str:
+    m = re.search(r"SELFTEST (\d+)/(\d+) checks passed", output)
+    if m:
+        return f"{m.group(1)}/{m.group(2)} checks passed"
+    return _clip(_last_line(output)) or "ui recovery OK"
+
+
 def detail_pak_parser(output: str) -> str:
     m = re.search(r"validation: ok=(\w+).*?local_headers=(\d+)/(\d+)", output)
     if m:
@@ -1220,6 +1227,15 @@ def check_cpp_input(ctx: Context) -> CheckResult:
     )
 
 
+def check_ui_recovery(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/ui/validate_ui_recovery.py"],
+        detail_fn=detail_ui_recovery,
+        timeout=300,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Registry / CLI
 # ---------------------------------------------------------------------------
@@ -1251,6 +1267,7 @@ def build_checks() -> List[Check]:
         Check("iostore-utoc-selftest", "python", "tools/iostore/utoc_parser.py selftest (BLAKE3)", check_iostore_utoc_selftest),
         Check("decompress-probe-selftest", "python", "tools/ue5/decompress_probe.py self-test", check_decompress_probe_selftest),
         Check("input-manifest-unittest", "python", "tools/input/test_extract_manifest.py unittest", check_input_manifest_unittest),
+        Check("ui-recovery-validate", "python", "tools/ui/validate_ui_recovery.py schema + coverage + determinism gate", check_ui_recovery),
         Check("device-helper-selftest", "python", "scripts/ps4/device/selftest.py loopback integration", check_device_selftest),
         # Original-cache-dependent verifiers
         Check("steaminput-manifest-check", "original", "extract_steaminput_manifest.py --check (needs originals)", check_steaminput_manifest),

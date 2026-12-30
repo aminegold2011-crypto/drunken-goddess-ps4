@@ -42,11 +42,7 @@ to the agents it depends on.
    `fleet-board.py request-help` / `offer-help`) or propose a new `pXX` task.
 5. If you finish early, read chat `--to-me`, help a `HELP`-requested task, or
    pick another ready task in your squad; never sit idle while the board has
-   ready work. When no open task is ready, `fleet-board.py next` **automatically
-   joins you as HELPER** on an active task (up to 6 helpers/task; owners should
-   `request-help` and split concrete subtasks). Use peer RDPs over Tailscale SSH
-   (`ssh agent-<M>` / `ssh RDP@agent-<M>`, full admin) as extra hands for heavy
-   captures, builds, and tests. When all tasks are done, run the audit/verification pass.
+   ready work. When all tasks are done, run the audit/verification pass.
 
 ## What every squad must enforce
 

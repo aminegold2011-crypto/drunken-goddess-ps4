@@ -1,0 +1,1441 @@
+{
+ "schema": "dgps4.native_ui_evidence/1",
+ "source_exe": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+ "provenance": {
+  "base_evidence": "p44 analysis/rev/ui_functions.json (branch agent-22/p44 45d4392), copied in inputs/p44/ui_functions.json",
+  "additional_probes": "agent-12 capstone disassembly / class reflection probes in work/p10, summarized here; full function tables in inputs/p44/ui_functions.json"
+ },
+ "classes": {
+  "BCS_SettingMenuWidget": {
+   "parent": "BCS_MenuRootWidget",
+   "category": "ui_widget",
+   "function_count": 9,
+   "functions": [
+    {
+     "name": "Decide",
+     "exec_thunk_va": "0x144d1d860",
+     "impl_va": "0x144e77a60",
+     "analyzed_va": "0x144e77a60",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 17,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetCurrentTab",
+     "exec_thunk_va": "0x144d1f040",
+     "impl_va": "0x144e77cb0",
+     "analyzed_va": "0x144e77cb0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 56,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetSettingViewModel",
+     "exec_thunk_va": "0x144d20d40",
+     "impl_va": "0x144d20e61",
+     "analyzed_va": "0x144d20e61",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 290,
+     "impl_resolved": true
+    },
+    {
+     "name": "HandleKeyboardInputTypeChanged",
+     "exec_thunk_va": "0x144d22630",
+     "impl_va": "0x144e78570",
+     "analyzed_va": "0x144e78570",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 178,
+     "impl_resolved": true
+    },
+    {
+     "name": "HandlePendingChanged",
+     "exec_thunk_va": "0x144d22730",
+     "impl_va": "0x144e78650",
+     "analyzed_va": "0x144e78650",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 235,
+     "impl_resolved": true
+    },
+    {
+     "name": "HandleTabClicked",
+     "exec_thunk_va": "0x144d22a40",
+     "impl_va": "0x144e78750",
+     "analyzed_va": "0x144e78750",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 148,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenControllerConfig",
+     "exec_thunk_va": "0x144d25de0",
+     "impl_va": "0x144e7a2c0",
+     "analyzed_va": "0x144e7a2c0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 171,
+     "impl_resolved": true
+    },
+    {
+     "name": "RequestClose",
+     "exec_thunk_va": "0x144d270b0",
+     "impl_va": "0x144e7ac70",
+     "analyzed_va": "0x144e7ac70",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 604,
+     "impl_resolved": true
+    },
+    {
+     "name": "ResetCurrentTabToDefaults",
+     "exec_thunk_va": "0x144d27340",
+     "impl_va": "0x144e7aed0",
+     "analyzed_va": "0x144e7aed0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 91,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_SettingConfirmDialog": {
+   "parent": "BCS_MenuRootWidget",
+   "category": "ui_widget",
+   "function_count": 2,
+   "functions": [
+    {
+     "name": "SetMessage",
+     "exec_thunk_va": "0x144d28fa0",
+     "impl_va": "0x144e7b100",
+     "analyzed_va": "0x144e7b100",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 92,
+     "impl_resolved": true
+    },
+    {
+     "name": "SubmitAnswer",
+     "exec_thunk_va": "0x144d2a740",
+     "impl_va": "0x144e7b4d0",
+     "analyzed_va": "0x144e7b4d0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 894,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_ViewModel_Setting": {
+   "parent": "BCS_MVVMViewModelBase",
+   "category": "view_model",
+   "function_count": 26,
+   "functions": [
+    {
+     "name": "BeginEdit",
+     "exec_thunk_va": "0x144d344a0",
+     "impl_va": "0x144e951e0",
+     "analyzed_va": "0x144e951e0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 356,
+     "impl_resolved": true
+    },
+    {
+     "name": "Commit",
+     "exec_thunk_va": "0x144d34790",
+     "impl_va": "0x144e95880",
+     "analyzed_va": "0x144e95880",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 7,
+     "impl_resolved": true
+    },
+    {
+     "name": "Discard",
+     "exec_thunk_va": "0x144d34810",
+     "impl_va": "0x144e95d20",
+     "analyzed_va": "0x144e95d20",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 185,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetCurrentFramerate",
+     "exec_thunk_va": "0x144d34910",
+     "impl_va": "0x144e95eb0",
+     "analyzed_va": "0x144e95eb0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 101,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetCurrentScreenResolution",
+     "exec_thunk_va": "0x144d349c0",
+     "impl_va": "0x144e95f20",
+     "analyzed_va": "0x144e95f20",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 118,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetCurrentTextSpeed",
+     "exec_thunk_va": "0x144d34a40",
+     "impl_va": "0x144e95fa0",
+     "analyzed_va": "0x144e95fa0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 243,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetCurrentWindowMode",
+     "exec_thunk_va": "0x144d34ac0",
+     "impl_va": "0x144e96020",
+     "analyzed_va": "0x144e96020",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 115,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetFramerateOptions",
+     "exec_thunk_va": "0x144d34da0",
+     "impl_va": "0x144e960a0",
+     "analyzed_va": "0x144e960a0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 161,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetOptionTexts",
+     "exec_thunk_va": "0x144d34ec0",
+     "impl_va": "0x144e96200",
+     "analyzed_va": "0x144e96200",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 1696,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetScreenResolutionOptions",
+     "exec_thunk_va": "0x144d35020",
+     "impl_va": "0x144e96a70",
+     "analyzed_va": "0x144e96a70",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 379,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetSelectedIndex",
+     "exec_thunk_va": "0x144d350c0",
+     "impl_va": "0x144e96bf0",
+     "analyzed_va": "0x144e96bf0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 172,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetTextSpeedOptions",
+     "exec_thunk_va": "0x144d351f0",
+     "impl_va": "0x144e96e20",
+     "analyzed_va": "0x144e96e20",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 265,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetValueText",
+     "exec_thunk_va": "0x144d35290",
+     "impl_va": "0x144e96f30",
+     "analyzed_va": "0x144e96f30",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 426,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetWindowModeOptions",
+     "exec_thunk_va": "0x144d35360",
+     "impl_va": "0x144e970e0",
+     "analyzed_va": "0x144e970e0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 227,
+     "impl_resolved": true
+    },
+    {
+     "name": "HasPendingChanges",
+     "exec_thunk_va": "0x144d354a0",
+     "impl_va": "0x144e971d0",
+     "analyzed_va": "0x144e971d0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 276,
+     "impl_resolved": true
+    },
+    {
+     "name": "Initialize",
+     "exec_thunk_va": "0x144d356b0",
+     "impl_va": "0x144e972f0",
+     "analyzed_va": "0x144e972f0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 168,
+     "impl_resolved": true
+    },
+    {
+     "name": "IsItemEnabled",
+     "exec_thunk_va": "0x144d35960",
+     "impl_va": null,
+     "analyzed_va": "0x144d35960",
+     "analyzed_via": "exec_thunk_body",
+     "analyzed_size": 138,
+     "impl_resolved": false
+    },
+    {
+     "name": "OnApplySettings",
+     "exec_thunk_va": "0x144d35ab0",
+     "impl_va": "0x144e973a0",
+     "analyzed_va": "0x144e973a0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 59,
+     "impl_resolved": true
+    },
+    {
+     "name": "OnChangedFramerate",
+     "exec_thunk_va": "0x144d35ad0",
+     "impl_va": "0x144e973e0",
+     "analyzed_va": "0x144e973e0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 340,
+     "impl_resolved": true
+    },
+    {
+     "name": "OnChangedScreenResolution",
+     "exec_thunk_va": "0x144d35c40",
+     "impl_va": "0x144e97440",
+     "analyzed_va": "0x144e97440",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 244,
+     "impl_resolved": true
+    },
+    {
+     "name": "OnChangedTextSpeed",
+     "exec_thunk_va": "0x144d35ce0",
+     "impl_va": "0x144e97540",
+     "analyzed_va": "0x144e97540",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 175,
+     "impl_resolved": true
+    },
+    {
+     "name": "OnChangedWindowMode",
+     "exec_thunk_va": "0x144d35d80",
+     "impl_va": "0x144e975f0",
+     "analyzed_va": "0x144e975f0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 539,
+     "impl_resolved": true
+    },
+    {
+     "name": "OnUserSettingsChanged",
+     "exec_thunk_va": "0x144481020",
+     "impl_va": "0x144479830",
+     "analyzed_va": "0x144479830",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 3,
+     "impl_resolved": true
+    },
+    {
+     "name": "ResetTabToDefaults",
+     "exec_thunk_va": "0x144d363e0",
+     "impl_va": "0x144e97a60",
+     "analyzed_va": "0x144e97a60",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 865,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetSelectedIndex",
+     "exec_thunk_va": "0x144d36ed0",
+     "impl_va": "0x144e97dd0",
+     "analyzed_va": "0x144e97dd0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 807,
+     "impl_resolved": true
+    },
+    {
+     "name": "StepSelectedIndex",
+     "exec_thunk_va": "0x144d374d0",
+     "impl_va": "0x144e98050",
+     "analyzed_va": "0x144e98050",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 167,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_DifficultySelectDialog": {
+   "parent": "BCS_SettingConfirmDialog",
+   "category": "ui_widget",
+   "function_count": 2,
+   "functions": [
+    {
+     "name": "GetSelectedDifficulty",
+     "exec_thunk_va": "0x144cf82d0",
+     "impl_va": "0x144cf8346",
+     "analyzed_va": "0x144cf8346",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 46,
+     "impl_resolved": true
+    },
+    {
+     "name": "SelectDifficulty",
+     "exec_thunk_va": "0x144cfa360",
+     "impl_va": "0x144e5d900",
+     "analyzed_va": "0x144e5d900",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 459,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_DifficultyCard": {
+   "parent": "UINavComponent",
+   "category": "ui_widget",
+   "function_count": 2,
+   "functions": [
+    {
+     "name": "IsCardSelected",
+     "exec_thunk_va": "0x144cf8d50",
+     "impl_va": "0x144cf8de6",
+     "analyzed_va": "0x144cf8de6",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 46,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetCardSelected",
+     "exec_thunk_va": "0x144cfa600",
+     "impl_va": "0x144e5d0b0",
+     "analyzed_va": "0x144e5d0b0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 158,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_GameMenuWidget": {
+   "parent": "BCS_MenuRootWidget",
+   "category": "ui_widget",
+   "function_count": 2,
+   "functions": [
+    {
+     "name": "HandleOutAnimationFinished",
+     "exec_thunk_va": "0x144d22710",
+     "impl_va": "0x144e60320",
+     "analyzed_va": "0x144e60320",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 25,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenTrickList",
+     "exec_thunk_va": "0x144d260e0",
+     "impl_va": "0x144e60d70",
+     "analyzed_va": "0x144e60d70",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 284,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_GameMenuOpenButton": {
+   "parent": "UserWidget",
+   "category": "ui_widget",
+   "function_count": 2,
+   "functions": [
+    {
+     "name": "HandleOpenButtonClicked",
+     "exec_thunk_va": "0x144d226f0",
+     "impl_va": "0x144e5dcd0",
+     "analyzed_va": "0x144e5dcd0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 65,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenGameMenu",
+     "exec_thunk_va": "0x144d226f0",
+     "impl_va": "0x144e5dcd0",
+     "analyzed_va": "0x144e5dcd0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 65,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_MenuRootWidget": {
+   "parent": "UINavWidget",
+   "category": "ui_widget",
+   "function_count": 8,
+   "functions": [
+    {
+     "name": "HandleChoiceDialogResult",
+     "exec_thunk_va": "0x144d220c0",
+     "impl_va": "0x144e39df0",
+     "analyzed_va": "0x144e39df0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 148,
+     "impl_resolved": true
+    },
+    {
+     "name": "HandleInputTypeChanged",
+     "exec_thunk_va": "0x144d22480",
+     "impl_va": "0x144e39f80",
+     "analyzed_va": "0x144e39f80",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 1144,
+     "impl_resolved": true
+    },
+    {
+     "name": "IsMenuInputLocked",
+     "exec_thunk_va": "0x144d23ba0",
+     "impl_va": "0x144e3a570",
+     "analyzed_va": "0x144e3a570",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 8,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenChoiceDialog",
+     "exec_thunk_va": "0x144d25a90",
+     "impl_va": "0x144e3ae00",
+     "analyzed_va": "0x144e3ae00",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 657,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenConfirmDialog",
+     "exec_thunk_va": "0x144d25c30",
+     "impl_va": "0x144e3b0a0",
+     "analyzed_va": "0x144e3b0a0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 450,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenCreditsDialog",
+     "exec_thunk_va": "0x144d25e00",
+     "impl_va": "0x144e3b270",
+     "analyzed_va": "0x144e3b270",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 125,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenDifficultySelect",
+     "exec_thunk_va": "0x144d25ef0",
+     "impl_va": "0x144e3b2f0",
+     "analyzed_va": "0x144e3b2f0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 153,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetMenuInputLocked",
+     "exec_thunk_va": "0x144d28f10",
+     "impl_va": "0x144e3bee0",
+     "analyzed_va": "0x144e3bee0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 943,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_UserSettingsSubsystem": {
+   "parent": "GameInstanceSubsystem",
+   "category": "subsystem",
+   "function_count": 18,
+   "functions": [
+    {
+     "name": "AddGameMenuBlock",
+     "exec_thunk_va": "0x144d34230",
+     "impl_va": "0x144dbcac0",
+     "analyzed_va": "0x144dbcac0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 39,
+     "impl_resolved": true
+    },
+    {
+     "name": "ApplySavedSoundVolumes",
+     "exec_thunk_va": "0x144d342c0",
+     "impl_va": "0x144dbd220",
+     "analyzed_va": "0x144dbd220",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 92,
+     "impl_resolved": true
+    },
+    {
+     "name": "ApplySoundVolumes",
+     "exec_thunk_va": "0x144d342e0",
+     "impl_va": "0x144dbd280",
+     "analyzed_va": "0x144dbd280",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 415,
+     "impl_resolved": true
+    },
+    {
+     "name": "CanOpenGameMenu",
+     "exec_thunk_va": "0x144d34560",
+     "impl_va": "0x144dbd420",
+     "analyzed_va": "0x144dbd420",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 19,
+     "impl_resolved": true
+    },
+    {
+     "name": "DeleteSavedLanguage",
+     "exec_thunk_va": "0x144d347f0",
+     "impl_va": "0x144dbd7d0",
+     "analyzed_va": "0x144dbd7d0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 118,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetCurrentLanguageIndex",
+     "exec_thunk_va": "0x144d34990",
+     "impl_va": "0x144dbdcd0",
+     "analyzed_va": "0x144dbdcd0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 209,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetDefaultCulture",
+     "exec_thunk_va": "0x144d34b40",
+     "impl_va": "0x144dbddb0",
+     "analyzed_va": "0x144dbddb0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 2014,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetSavedSoundVolumes",
+     "exec_thunk_va": "0x144d34fe0",
+     "impl_va": "0x144dbef50",
+     "analyzed_va": "0x144dbef50",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 90,
+     "impl_resolved": true
+    },
+    {
+     "name": "IsGameMenuOpen",
+     "exec_thunk_va": "0x144d358f0",
+     "impl_va": null,
+     "analyzed_va": "0x144d358f0",
+     "analyzed_via": "exec_thunk_body",
+     "analyzed_size": 50,
+     "impl_resolved": false
+    },
+    {
+     "name": "IsSettingMenuOpen",
+     "exec_thunk_va": "0x144d35a30",
+     "impl_va": null,
+     "analyzed_va": "0x144d35a30",
+     "analyzed_via": "exec_thunk_body",
+     "analyzed_size": 47,
+     "impl_resolved": false
+    },
+    {
+     "name": "NeedsFirstLanguageSelect",
+     "exec_thunk_va": "0x144d35a80",
+     "impl_va": "0x144dc0750",
+     "analyzed_va": "0x144dc0750",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 54,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenGameMenu",
+     "exec_thunk_va": "0x144d35ef0",
+     "impl_va": "0x144dc0aa0",
+     "analyzed_va": "0x144dc0aa0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 978,
+     "impl_resolved": true
+    },
+    {
+     "name": "OpenSettingMenu",
+     "exec_thunk_va": "0x144d36040",
+     "impl_va": "0x144dc0e80",
+     "analyzed_va": "0x144dc0e80",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 962,
+     "impl_resolved": true
+    },
+    {
+     "name": "RemoveGameMenuBlock",
+     "exec_thunk_va": "0x144d36290",
+     "impl_va": "0x144dc1250",
+     "analyzed_va": "0x144dc1250",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 968,
+     "impl_resolved": true
+    },
+    {
+     "name": "RunGameMenuScript",
+     "exec_thunk_va": "0x144d36460",
+     "impl_va": "0x144dc1330",
+     "analyzed_va": "0x144dc1330",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 744,
+     "impl_resolved": true
+    },
+    {
+     "name": "RunSettingMenuScript",
+     "exec_thunk_va": "0x144d36530",
+     "impl_va": "0x144dc1620",
+     "analyzed_va": "0x144dc1620",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 759,
+     "impl_resolved": true
+    },
+    {
+     "name": "SaveCurrentLanguageIfNotSaved",
+     "exec_thunk_va": "0x144d36600",
+     "impl_va": "0x144dc19c0",
+     "analyzed_va": "0x144dc19c0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 345,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetLanguageByIndex",
+     "exec_thunk_va": "0x144d36bc0",
+     "impl_va": "0x144dc1ef0",
+     "analyzed_va": "0x144dc1ef0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 120,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_TipsListWidget": {
+   "parent": "BCS_MenuRootWidget",
+   "category": "ui_widget",
+   "function_count": 1,
+   "functions": [
+    {
+     "name": "OnReadClosed",
+     "exec_thunk_va": "0x144d35e20",
+     "impl_va": "0x144e94080",
+     "analyzed_va": "0x144e94080",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 278,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_TipsEntryButton": {
+   "parent": "UINavComponent",
+   "category": "ui_widget",
+   "function_count": 5,
+   "functions": [
+    {
+     "name": "GetTipID",
+     "exec_thunk_va": "0x144d35150",
+     "impl_va": "0x144e94d50",
+     "analyzed_va": "0x144e94d50",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 71,
+     "impl_resolved": true
+    },
+    {
+     "name": "IsAcquired",
+     "exec_thunk_va": "0x144d358d0",
+     "impl_va": null,
+     "analyzed_va": "0x144d358d0",
+     "analyzed_via": "exec_thunk_body",
+     "analyzed_size": 82,
+     "impl_resolved": false
+    },
+    {
+     "name": "IsNew",
+     "exec_thunk_va": "0x144d359f0",
+     "impl_va": null,
+     "analyzed_va": "0x144d359f0",
+     "analyzed_via": "exec_thunk_body",
+     "analyzed_size": 111,
+     "impl_resolved": false
+    },
+    {
+     "name": "SetEntry",
+     "exec_thunk_va": "0x144d36a80",
+     "impl_va": "0x144e941b0",
+     "analyzed_va": "0x144e941b0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 164,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetNew",
+     "exec_thunk_va": "0x144d36d20",
+     "impl_va": "0x144e94260",
+     "analyzed_va": "0x144e94260",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 33,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_ChobiCommand_ShowTipsList": {
+   "parent": "BCS_ChobiCommand",
+   "category": "event_script",
+   "function_count": 1,
+   "functions": [
+    {
+     "name": "HandleCloseRequested",
+     "exec_thunk_va": "0x144ce3c40",
+     "impl_va": "0x144d8b5b0",
+     "analyzed_va": "0x144d8b5b0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 79,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_ChobiComicSkipSubsystem": {
+   "parent": "WorldSubsystem",
+   "category": "subsystem",
+   "function_count": 6,
+   "functions": [
+    {
+     "name": "CanSkip",
+     "exec_thunk_va": "0x144ccd630",
+     "impl_va": "0x144d55d60",
+     "analyzed_va": "0x144d55d60",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 66,
+     "impl_resolved": true
+    },
+    {
+     "name": "Get",
+     "exec_thunk_va": "0x144ccdc60",
+     "impl_va": "0x144d55f90",
+     "analyzed_va": "0x144d55f90",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 165,
+     "impl_resolved": true
+    },
+    {
+     "name": "IsSkipping",
+     "exec_thunk_va": "0x144ccf7b0",
+     "impl_va": null,
+     "analyzed_va": "0x144ccf7b0",
+     "analyzed_via": "exec_thunk_body",
+     "analyzed_size": 67,
+     "impl_resolved": false
+    },
+    {
+     "name": "NotifyComicEnded",
+     "exec_thunk_va": "0x144ccf970",
+     "impl_va": "0x144d56080",
+     "analyzed_va": "0x144d56080",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 56,
+     "impl_resolved": true
+    },
+    {
+     "name": "NotifyComicStarted",
+     "exec_thunk_va": "0x144ccfa00",
+     "impl_va": "0x144d560c0",
+     "analyzed_va": "0x144d560c0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 130,
+     "impl_resolved": true
+    },
+    {
+     "name": "RequestSkip",
+     "exec_thunk_va": "0x144cd18e0",
+     "impl_va": "0x144d56180",
+     "analyzed_va": "0x144d56180",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 177,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_StatusCheckButton": {
+   "parent": "UserWidget",
+   "category": "ui_widget",
+   "function_count": 2,
+   "functions": [
+    {
+     "name": "HandleClicked",
+     "exec_thunk_va": "0x144d35400",
+     "impl_va": "0x144e88f00",
+     "analyzed_va": "0x144e88f00",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 167,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetProxyHighlighted",
+     "exec_thunk_va": "0x144d36e40",
+     "impl_va": "0x144e89bd0",
+     "analyzed_va": "0x144e89bd0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 30,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_LevelRoundBannerWidget": {
+   "parent": "UserWidget",
+   "category": "ui_widget",
+   "function_count": 4,
+   "functions": [
+    {
+     "name": "GetLevelLabelText",
+     "exec_thunk_va": "0x144d1fc40",
+     "impl_va": "0x144e75120",
+     "analyzed_va": "0x144e75120",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 370,
+     "impl_resolved": true
+    },
+    {
+     "name": "HandleSearchEnded",
+     "exec_thunk_va": "0x144d22820",
+     "impl_va": "0x144e752a0",
+     "analyzed_va": "0x144e752a0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 12,
+     "impl_resolved": true
+    },
+    {
+     "name": "HideBannerNow",
+     "exec_thunk_va": "0x144d22820",
+     "impl_va": "0x144e752a0",
+     "analyzed_va": "0x144e752a0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 12,
+     "impl_resolved": true
+    },
+    {
+     "name": "ShowBanner",
+     "exec_thunk_va": "0x144d29e00",
+     "impl_va": "0x144e755c0",
+     "analyzed_va": "0x144e755c0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 1203,
+     "impl_resolved": true
+    }
+   ]
+  },
+  "BCS_OverkillBonusWidget": {
+   "parent": "UserWidget",
+   "category": "ui_widget",
+   "function_count": 0,
+   "functions": []
+  },
+  "BCS_GameUserSettings": {
+   "parent": "GameUserSettings",
+   "category": "settings",
+   "function_count": 31,
+   "functions": [
+    {
+     "name": "AdvanceTextReveal",
+     "exec_thunk_va": "0x144d1bc00",
+     "impl_va": "0x144db6bf0",
+     "analyzed_va": "0x144db6bf0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 337,
+     "impl_resolved": true
+    },
+    {
+     "name": "AdvanceTextRevealCount",
+     "exec_thunk_va": "0x144d1bce0",
+     "impl_va": "0x144db6d50",
+     "analyzed_va": "0x144db6d50",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 317,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetBacchusUserSettings",
+     "exec_thunk_va": "0x144d1e520",
+     "impl_va": "0x144db7280",
+     "analyzed_va": "0x144db7280",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 79,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetBorderlessRenderResolution",
+     "exec_thunk_va": "0x144d1e640",
+     "impl_va": "0x144db7490",
+     "analyzed_va": "0x144db7490",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 14,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetFrameRateIndex",
+     "exec_thunk_va": "0x144d1f800",
+     "impl_va": "0x144db77f0",
+     "analyzed_va": "0x144db77f0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 121,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetLookSensitivity",
+     "exec_thunk_va": "0x144d1ffe0",
+     "impl_va": "0x144db7870",
+     "analyzed_va": "0x144db7870",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 41,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetLookSensitivityScale",
+     "exec_thunk_va": "0x144d20070",
+     "impl_va": "0x144db78a0",
+     "analyzed_va": "0x144db78a0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 122,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetMoveKeyPreset",
+     "exec_thunk_va": "0x144d201b0",
+     "impl_va": "0x144db7920",
+     "analyzed_va": "0x144db7920",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 130,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetMoveKeyPresetIndex",
+     "exec_thunk_va": "0x144d201f0",
+     "impl_va": "0x144db79b0",
+     "analyzed_va": "0x144db79b0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 163,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetQualityIndex",
+     "exec_thunk_va": "0x144d205f0",
+     "impl_va": "0x144db7a60",
+     "analyzed_va": "0x144db7a60",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 223,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetSearchFieldOfView",
+     "exec_thunk_va": "0x144d20c30",
+     "impl_va": "0x144db7bc0",
+     "analyzed_va": "0x144db7bc0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 213,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetSearchMoveSpeedPercent",
+     "exec_thunk_va": "0x144d20c60",
+     "impl_va": "0x144db7d20",
+     "analyzed_va": "0x144db7d20",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 213,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetTextRevealIntervalSeconds",
+     "exec_thunk_va": "0x144d21970",
+     "impl_va": "0x144db7e00",
+     "analyzed_va": "0x144db7e00",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 323,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetTextSpeedParam",
+     "exec_thunk_va": "0x144d219a0",
+     "impl_va": "0x144db7f50",
+     "analyzed_va": "0x144db7f50",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 169,
+     "impl_resolved": true
+    },
+    {
+     "name": "GetWindowModeIndex",
+     "exec_thunk_va": "0x144d21ec0",
+     "impl_va": "0x144db8000",
+     "analyzed_va": "0x144db8000",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 50,
+     "impl_resolved": true
+    },
+    {
+     "name": "IsLookYInverted",
+     "exec_thunk_va": "0x144d23ae0",
+     "impl_va": "0x144db80a0",
+     "analyzed_va": "0x144db80a0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 21,
+     "impl_resolved": true
+    },
+    {
+     "name": "IsSpecialScreenEffectEnabled",
+     "exec_thunk_va": "0x144d241b0",
+     "impl_va": "0x144d24226",
+     "analyzed_va": "0x144d24226",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 46,
+     "impl_resolved": true
+    },
+    {
+     "name": "RunQualityBenchmark",
+     "exec_thunk_va": "0x144d27720",
+     "impl_va": "0x144db8350",
+     "analyzed_va": "0x144db8350",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 989,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetBorderlessRenderResolution",
+     "exec_thunk_va": "0x144d27d40",
+     "impl_va": "0x144db8800",
+     "analyzed_va": "0x144db8800",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 8,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetFrameRateIndex",
+     "exec_thunk_va": "0x144d28770",
+     "impl_va": "0x144db88b0",
+     "analyzed_va": "0x144db88b0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 81,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetLookSensitivity",
+     "exec_thunk_va": "0x144d28c50",
+     "impl_va": "0x144db8910",
+     "analyzed_va": "0x144db8910",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 46,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetLookSensitivityAll",
+     "exec_thunk_va": "0x144d28d20",
+     "impl_va": "0x144db8940",
+     "analyzed_va": "0x144db8940",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 38,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetLookYInverted",
+     "exec_thunk_va": "0x144d28db0",
+     "impl_va": "0x144db8970",
+     "analyzed_va": "0x144db8970",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 21,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetLookYInvertedAll",
+     "exec_thunk_va": "0x144d28e80",
+     "impl_va": "0x144db8990",
+     "analyzed_va": "0x144db8990",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 13,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetMoveKeyPreset",
+     "exec_thunk_va": "0x144d29050",
+     "impl_va": "0x144db89a0",
+     "analyzed_va": "0x144db89a0",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 631,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetMoveKeyPresetByIndex",
+     "exec_thunk_va": "0x144d290e0",
+     "impl_va": "0x144db8c20",
+     "analyzed_va": "0x144db8c20",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 107,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetQualityIndex",
+     "exec_thunk_va": "0x144d29330",
+     "impl_va": "0x144db8c90",
+     "analyzed_va": "0x144db8c90",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 122,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetSearchFieldOfView",
+     "exec_thunk_va": "0x144d293c0",
+     "impl_va": "0x144db8d10",
+     "analyzed_va": "0x144db8d10",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 262,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetSearchMoveSpeedPercent",
+     "exec_thunk_va": "0x144d29450",
+     "impl_va": "0x144db8d30",
+     "analyzed_va": "0x144db8d30",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 230,
+     "impl_resolved": true
+    },
+    {
+     "name": "SetSpecialScreenEffectEnabled",
+     "exec_thunk_va": "0x144d29a70",
+     "impl_va": null,
+     "analyzed_va": "0x144d29a70",
+     "analyzed_via": "exec_thunk_body",
+     "analyzed_size": 133,
+     "impl_resolved": false
+    },
+    {
+     "name": "SetWindowModeIndex",
+     "exec_thunk_va": "0x144d29c80",
+     "impl_va": "0x144db8e20",
+     "analyzed_va": "0x144db8e20",
+     "analyzed_via": "resolved_impl",
+     "analyzed_size": 36,
+     "impl_resolved": true
+    }
+   ]
+  }
+ },
+ "setting_viewmodel": {
+  "option_text_jump_table": "BCS_ViewModel_Setting::GetOptionTexts 0x144e96200 (1696 B) switches on EBCS_SettingItem r8b 0..13 via jump table",
+  "value_text": "BCS_ViewModel_Setting::GetValueText 0x144e96f30: item==15 (EBCS_SettingItem::Volume?) formats \"%d%%\"; other items call GetSelectedIndex/option text helper",
+  "screen_resolutions": [
+   "854x480",
+   "1280x720",
+   "1600x900",
+   "1920x1080",
+   "2560x1440",
+   "3200x1800",
+   "3840x2160"
+  ],
+  "text_speed_options": [
+   "Slow",
+   "Normal",
+   "Fast"
+  ],
+  "framerate_options": [
+   "30FPS",
+   "60FPS"
+  ],
+  "window_mode_options": [
+   "WINDOWED",
+   "BORDERLESS",
+   "FULLSCREEN"
+  ],
+  "apply_flow": "BCS_SettingMenuWidget::Decide 0x144d1d860 -> impl 0x144e77a60: loads [rcx+0x5d8] viewmodel and tail-jumps to BCS_ViewModel_Setting::Commit 0x144e95880. Confirm handler 0x144e78080: [rcx+0x5d8] -> Commit if dl!=0 else Discard 0x144e95d20, then sets [rbx+0x650]=1 and dispatches delegate. Discard 0x144e95d20 (185 B) calls ApplySoundVolumes; Commit 0x144e95880 (7 B) tail-jumps to OnApplySettings/apply path.",
+  "tabs": "BCS_SettingMenuWidget::GetCurrentTab 0x144e77cb0 clamps selector index to 0..2; HandleTabClicked 0x144e78750; ResetCurrentTabToDefaults 0x144e7aed0",
+  "request_close": "BCS_SettingMenuWidget::RequestClose 0x144e7ac70 (604 B, 136 insns) checks pending changes and invokes confirm dialog path"
+ },
+ "difficulty": {
+  "get_selected": "BCS_DifficultySelectDialog::GetSelectedDifficulty exec 0x144cf82d0 -> impl 0x144cf8346 (46 B) -> 0x144e6a6c0",
+  "select": "BCS_DifficultySelectDialog::SelectDifficulty 0x144e5d900 (459 B): sets byte +0x5f0 = (arg==1) and toggles selection bools at +0x5c0/+0x5c8 (hard/normal cards)",
+  "card_selected": "BCS_DifficultyCard::SetCardSelected 0x144e5d0b0 (158 B): writes bool +0x978, style/visibility +0x950/+0x958, opacity +0x970; default state +0x948; IsCardSelected 0x144cf8de6"
+ },
+ "game_menu": {
+  "open_trick_list": "BCS_GameMenuWidget::OpenTrickList 0x144e60d70 (284 B): checks byte +0x6ca / field +0x648, registers BCS_TrickListWidget and calls UINavWidget::GoToBuiltWidget",
+  "handle_out_anim": "BCS_GameMenuWidget::HandleOutAnimationFinished 0x144e60320",
+  "open_button": "BCS_GameMenuOpenButton::HandleOpenButtonClicked / OpenGameMenu 0x144d226f0 -> 0x144e5dcd0 (65 B): calls BCS_UserSettingsSubsystem::OpenGameMenu",
+  "subsystem_open": "BCS_UserSettingsSubsystem::OpenGameMenu 0x144dc0aa0 (235 insns) / OpenSettingMenu 0x144dc0e80 (238 insns): UINavPCComponent::SetActiveWidget, BCS_GameMenuWidget::__Register, GoToBuiltWidget; RunGameMenuScript 0x144dc1330 strings SettingMenuOpened/Restart (see p44)",
+  "badge": "WB_GameMenu badge 83 widgets, parent BCS_GameMenuWidget, defaults QuitScript=CS_Menu_Exit, QuitDialogueWidgetClass=WB_GameMenu_QuitDialogue_C, ConfirmDialogClass=WB_Setting_Confirm_C, TrickListWidgetClass=WB_TrickList_C"
+ },
+ "tips": {
+  "entry": "CS_Search_Tips event script contains BCS_ChobiCommand_ShowTipsList with WidgetClass=/Game/Bacchus/Art/UI/Tips/WB_TipsList.WB_TipsList_C",
+  "close": "BCS_ChobiCommand_ShowTipsList::HandleCloseRequested 0x144d8b5b0 (79 B)",
+  "widget": "BCS_TipsListWidget::OnReadClosed 0x144d35e20 -> 0x144e94080 (278 B): looks up delegate named OnReadClosed at [this+0x600]+0x570, removes index from array",
+  "entry_button": "BCS_TipsEntryButton::SetEntry 0x144e941b0 (164 B) writes FText +0x910/acquired +0x918/text widget +0x900; GetTipID 0x144e94d50; IsAcquired +0x918; IsNew +0x919; SetNew 0x144e94260",
+  "layout_defaults": {
+   "TipData": "DA_Tips",
+   "EntryClass": "WB_TipsList_Entry_C",
+   "ColumnCount": 3,
+   "EntriesPerPage": 18
+  }
+ },
+ "comic_skip": {
+  "can_skip": "BCS_ChobiComicSkipSubsystem::CanSkip 0x144d55d60 (66 B)",
+  "get": "BCS_ChobiComicSkipSubsystem::Get 0x144d55f90 (165 B)",
+  "is_skipping": "BCS_ChobiComicSkipSubsystem::IsSkipping inline 0x144ccf7b0 (67 B)",
+  "notify_started": "BCS_ChobiComicSkipSubsystem::NotifyComicStarted 0x144d560c0 (130 B)",
+  "notify_ended": "BCS_ChobiComicSkipSubsystem::NotifyComicEnded 0x144d56080 (56 B)",
+  "request_skip": "BCS_ChobiComicSkipSubsystem::RequestSkip 0x144d56180 (177 B): checks guards, sets byte [this+0x60]=1, plays SE \"Skip\", invokes 0x14448aef0(Get(), 1)",
+  "widget_commands": "Chobi commands StartComic, StartComicNoSkip, EndComic exist in event scripts; WB_ComicEvent has 20 Kismet functions"
+ },
+ "status_check_button": {
+  "handle_clicked": "BCS_StatusCheckButton::HandleClicked 0x144d35400 -> 0x144e88f00 (167 B)",
+  "proxy_highlight": "BCS_StatusCheckButton::SetProxyHighlighted 0x144e89bd0 (30 B)",
+  "embedded_package": "WB_Choise embeds WB_MainGame_HandCheckButton_C; real package /Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton.uasset has 5 widgets, 7 refs, 1 text key SYS_05BTN_ING_091",
+  "parent_chain": "WB_MainGame_HandCheckButton_C -> BCS_StatusCheckButton -> UserWidget; WB_MainGame_HandCheck_C -> BCS_HandCheckWidget -> BCS_StatusCheckWidget -> BCS_MenuRootWidget -> UINavWidget",
+  "defaults": {
+   "Phase": "EBCS_StatusCheckPhase::HandCheck",
+   "ScreenClass": "WB_MainGame_HandCheck_C",
+   "BattleHandClass": "WB_MainGame_BeforeStart_V2",
+   "CardClass": "WB_MainGame_SkillCard_C",
+   "DialogueClass": "WB_CommonDialogue_C"
+  }
+ },
+ "level_round_banner": {
+  "get_level_label": "BCS_LevelRoundBannerWidget::GetLevelLabelText 0x144e75120 (370 B)",
+  "hide_now": "BCS_LevelRoundBannerWidget::HandleSearchEnded / HideBannerNow 0x144e752a0 (12 B)",
+  "show_banner": "BCS_LevelRoundBannerWidget::ShowBanner 0x144e755c0 (1203 B)",
+  "layout_formats": {
+   "LevelFormat": "SYS_05BTN_TURN_000",
+   "RoundFormat": "SYS_05BTN_TURN_010",
+   "literal_templates": [
+    "Level {0}",
+    "Round {0}"
+   ]
+  }
+ },
+ "deck_bonus_calc": {
+  "symbol": "BCS_MainGameSubsystem::CalcDrinkDeckBonus",
+  "function_table": "BCS_MainGameSubsystem function table 0x147915790 (count 0x6d), entry thunk 0x144d1c8c0 -> impl 0x144decde0",
+  "impl_va": "0x144decde0",
+  "impl_end_va": "0x144ded23f",
+  "impl_bytes": 1119,
+  "signature": "void CalcDrinkDeckBonus(BCS_MainGameSubsystem* this, int32* OutSumAlcohol, int32* OutSpecialDrinkCount, int32* OutSameAlcoholCount, int32* OutBonusResult)",
+  "algorithm": [
+   "zero the four out-params",
+   "iterate the subsystem drink deck array [this+0xc8] count dword [this+0xd0]; each element pointer item at [entry]",
+   "OutSumAlcohol += dword [item+0x4c]",
+   "if byte [item+0x48] != 0: OutSpecialDrinkCount += 1",
+   "TMap count multiplicity of dword [item+0x4c]; OutSameAlcoholCount = max multiplicity",
+   "if OutSumAlcohol > 0: raw = OutSumAlcohol + 5*OutSpecialDrinkCount",
+   "if OutSameAlcoholCount == 2: raw = trunc(double(raw) * 1.5); else if OutSameAlcoholCount == 3: raw = raw * 2",
+   "if raw > 0: f1 = float[this+0x398] (fallback 1.0 if NaN or <0), f2 = float[this+0x3a0] (same fallback); OutBonusResult = floor(raw * double(f1) * double(f2)), clamped 0..2147483647; else OutBonusResult=0",
+   "note: counts other than 2 or 3 receive no multiplicity multiplier; checker at +0x398/+0x3a0 use finiteness helper 0x1468f2910 and fallback constant 1.0 at 0x146926338"
+  ],
+  "constants": {
+   "double_1.5_0x1469fbcd0": {
+    "va": "0x1469fbcd0",
+    "double": 1.5,
+    "bytes": "000000000000f83f"
+   },
+   "float_1.0_0x146926338": {
+    "va": "0x146926338",
+    "float": 1.0,
+    "bytes": "0000803f3d0a873f"
+   },
+   "double_cap_0x14695a190": {
+    "va": "0x14695a190",
+    "double": 2147483647.0,
+    "bytes": "0000c0ffffffdf41"
+   }
+  },
+  "unknowns": [
+   "symbolic property names/initial CDO values of subsystem float fields +0x398 and +0x3a0 are not resolved in this pass; both default to 1.0 when invalid per code, and are applied multiplicatively to OutBonusResult"
+  ],
+  "disassembly_file": "analysis/ui/inputs/native/deck_bonus_calc_disassembly.txt",
+  "umg_consumer": {
+   "package": "WB_MainGame_DrinkDeckBonus",
+   "procedure": "ExecuteUbergraph gate entry L30 obtains BCS_MainGameSubsystem via GetWorldSubsystem, calls CalcDrinkDeckBonus, then formats 4 UI rows",
+   "rows": [
+    {
+     "widget": "TextBlock_Basic",
+     "format": "{Basic} : {Count}",
+     "label_key": "SYS_05BTN_ING_011",
+     "label_en": "Base Score",
+     "value": "OutSumAlcohol",
+     "arg": "Count"
+    },
+    {
+     "widget": "TextBlock_Special",
+     "format": "{Basic} : {Count}",
+     "label_key": "SYS_05BTN_ING_013",
+     "label_en": "House Special",
+     "value": "OutSpecialDrinkCount * 5",
+     "arg": "Count"
+    },
+    {
+     "widget": "TextBlock_SameAlcohol",
+     "format": "{Basic} : {Rate}",
+     "label_key": "SYS_05BTN_ING_012",
+     "label_en": "Type Bonus",
+     "value": "switch(OutSameAlcoholCount): 0 => \"0\", 1 => \"0\", 2 => \"× 1.5\", 3 => \"× 2\", default => default select",
+     "arg": "Rate"
+    },
+    {
+     "widget": "TextBlock_CoinBonus",
+     "format": "MakeSignedNumberText(OutBonusResult, true)",
+     "label_key": null,
+     "label_en": null,
+     "value": "signed OutBonusResult (extracted layout literal \"+28\" is a placeholder Base FText key 396FFAF6495AB0CD11CEBD8431B0F68F)",
+     "arg": null
+    }
+   ],
+   "audio_anim": "plays SoundWave ChallengeBonus only when OutSameAlcoholCount == 3; plays OpenInfoPanel managed SE; FadeIn on open; FadeOut proxy -> RemoveFromParent"
+  }
+ },
+ "overkill_bonus": {
+  "status": "native_rooted_zero_widget_layout_confirmed",
+  "package": "/Game/Bacchus/Art/UI/MainGame/WB_OverkillBonus",
+  "parent_class": "BCS_OverkillBonusWidget",
+  "parent_methods": 0,
+  "widgets": 0,
+  "texts": 0,
+  "text_key": "SYS_05BTN_ING_070",
+  "text_en": "Overkill Bonus",
+  "defaults": {
+   "BandBrush": "Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi (/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_01_DaialogueBASE-02_psd/Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi)",
+   "TextFont": "Font_Heading size 20",
+   "BandPosition": {
+    "x": 36,
+    "y": 290
+   },
+   "BandSize": {
+    "x": 430,
+    "y": 34
+   }
+  },
+  "commands": [
+   "BCS_ChobiCommand_ShowOverkillBonus",
+   "BCS_ChobiCommand_HideOverkillBonus"
+  ],
+  "interpretation": "Cooked class is intentionally data-only: no serialized widget tree, 3 exports, CDO supplies brush/font/geometry consumed by native BCS_OverkillBonusWidget or renderer; PS4 renderer must draw the 430x34 band from CDO properties rather than expect child widgets."
+ },
+ "handcheck_button": {
+  "status": "resolved_real_package",
+  "embedded_reference": "WB_Choise default HandCheckButtonClass points to WB_MainGame_HandCheckButton_C; placeholder in WB_Choise tree is a nested widget instance, fully defined in its own package",
+  "package": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton",
+  "widgets": 5,
+  "exports": 12,
+  "asset_refs": 7,
+  "text_key": "SYS_05BTN_ING_091",
+  "widget_paths": [
+   "SizeBox_Root",
+   "SizeBox_Root/Overlay_Root",
+   "SizeBox_Root/Overlay_Root/Image_Backplate",
+   "SizeBox_Root/Overlay_Root/OpenButton",
+   "SizeBox_Root/Overlay_Root/OpenButton/Label"
+  ],
+  "assets": [
+   "T_StatusCheckButton_Fill",
+   "title03_Button_Normal_",
+   "title03_Button_Hovered_",
+   "title03_Button_Pressed_",
+   "ClickButton"
+  ]
+ },
+ "fam_overkill": {
+  "symbol": "BCS_MainGameSubsystem?::IsFamOverkill (see p44 function table)",
+  "impl_va": "0x144df26b0",
+  "algorithm": "r = call 0x144daa4d0([this->b8->340]); threshold = max(1, [this->2d0->ec]) or 10 if null; flag = ([this->b0->340->120] != 0); return r >= threshold && !flag (with non-null guards on both object chains).",
+  "note": "r17 default excess > 10 matches the null-object fallback threshold; real threshold comes from object +0x2d0 / +0xec, and suppression flag at +0xb0/+0x340/+0x120."
+ }
+}
