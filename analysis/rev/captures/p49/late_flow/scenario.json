@@ -1,0 +1,1117 @@
+{
+ "1": [
+  {
+   "op": "sleep",
+   "sec": 70
+  },
+  {
+   "op": "shot",
+   "tag": "probe_boot"
+  }
+ ],
+ "2": [
+  {
+   "op": "key",
+   "key": "ENTER",
+   "hold_ms": 100,
+   "wait_ms": 2000
+  },
+  {
+   "op": "sleep",
+   "sec": 12
+  },
+  {
+   "op": "shot",
+   "tag": "probe_title"
+  }
+ ],
+ "3": [
+  {
+   "op": "click",
+   "x": 878,
+   "y": 514,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 12
+  },
+  {
+   "op": "shot",
+   "tag": "probe_title2"
+  }
+ ],
+ "4": [
+  {
+   "op": "click",
+   "x": 479,
+   "y": 356,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "sleep",
+   "sec": 20
+  },
+  {
+   "op": "shot",
+   "tag": "probe_continue"
+  }
+ ],
+ "5": [
+  {
+   "op": "key",
+   "key": "E",
+   "hold_ms": 100,
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "probe_e"
+  }
+ ],
+ "6": [
+  {
+   "op": "hold",
+   "key": "W",
+   "ms": 1500,
+   "sleep_ms": 800
+  },
+  {
+   "op": "hold",
+   "key": "W",
+   "ms": 2200,
+   "sleep_ms": 800
+  },
+  {
+   "op": "hold",
+   "key": "W",
+   "ms": 2200,
+   "sleep_ms": 1000
+  },
+  {
+   "op": "shot",
+   "tag": "walk3"
+  },
+  {
+   "op": "key",
+   "key": "E",
+   "hold_ms": 90,
+   "wait_ms": 2000
+  },
+  {
+   "op": "sleep",
+   "sec": 8
+  },
+  {
+   "op": "shot",
+   "tag": "search_talk_menu"
+  }
+ ],
+ "7": [
+  {
+   "op": "sleep",
+   "sec": 5
+  },
+  {
+   "op": "shot",
+   "tag": "search_talk_options"
+  }
+ ],
+ "8": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 300,
+   "button": "left",
+   "wait_ms": 2000
+  },
+  {
+   "op": "shot",
+   "tag": "search_talk_c1"
+  }
+ ],
+ "9": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 222,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "search_challenge"
+  }
+ ],
+ "10": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 470,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_start"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_start_b"
+  }
+ ],
+ "11": [
+  {
+   "op": "click",
+   "x": 492,
+   "y": 255,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_sel_mid"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_after_lockin"
+  }
+ ],
+ "12": [
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_lock_result"
+  }
+ ],
+ "13": [
+  {
+   "op": "click",
+   "x": 478,
+   "y": 476,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "sleep",
+   "sec": 1
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_choose_after"
+  }
+ ],
+ "14": [
+  {
+   "op": "click",
+   "x": 338,
+   "y": 380,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_glass_sel"
+  }
+ ],
+ "15": [
+  {
+   "op": "click",
+   "x": 478,
+   "y": 476,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 1
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_after_choose"
+  }
+ ],
+ "16": [
+  {
+   "op": "click",
+   "x": 338,
+   "y": 385,
+   "button": "left",
+   "wait_ms": 1200
+  },
+  {
+   "op": "click",
+   "x": 478,
+   "y": 476,
+   "button": "left",
+   "wait_ms": 800
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_after_choose2"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_after_choose2b"
+  }
+ ],
+ "17": [
+  {
+   "op": "click",
+   "x": 337,
+   "y": 258,
+   "button": "left",
+   "wait_ms": 2200
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_glass_chosen"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_glass_chosen_b"
+  }
+ ],
+ "18": [
+  {
+   "op": "click",
+   "x": 333,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "c_hl"
+  },
+  {
+   "op": "click",
+   "x": 333,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "c_dbl"
+  }
+ ],
+ "19": [
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "c_grabbed"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 360,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "c_sel"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 479,
+   "button": "left",
+   "wait_ms": 2600
+  },
+  {
+   "op": "shot",
+   "tag": "c_drank"
+  }
+ ],
+ "20": [
+  {
+   "op": "click",
+   "x": 492,
+   "y": 255,
+   "button": "left",
+   "wait_ms": 1200
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_sel"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_after_lockin"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_after_lockin_b"
+  }
+ ],
+ "21": [
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_lockin2"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_lockin2b"
+  }
+ ],
+ "22": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 250,
+   "button": "left",
+   "wait_ms": 1400
+  },
+  {
+   "op": "shot",
+   "tag": "skill_glass_hl"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 250,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "skill_glass_grab"
+  }
+ ],
+ "23": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "c2_hl"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "c2_grab"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "c2_after"
+  }
+ ],
+ "24": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 360,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "c2_sel"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 479,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "c2_drank"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "c2_drank_b"
+  }
+ ],
+ "25": [
+  {
+   "op": "click",
+   "x": 492,
+   "y": 255,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 3500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_lockin1"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_lockin1b"
+  }
+ ],
+ "26": [
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_lockin2"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_lockin2b"
+  }
+ ],
+ "27": [
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_choose_wait"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_hl"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 2800
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_grab"
+  }
+ ],
+ "28": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 360,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 479,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_state"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_state_b"
+  }
+ ],
+ "29": [
+  {
+   "op": "click",
+   "x": 300,
+   "y": 385,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "discard_card_sel"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 450,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "discard_after"
+  }
+ ],
+ "30": [
+  {
+   "op": "click",
+   "x": 858,
+   "y": 450,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "discard_confirm"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "discard_confirm_b"
+  }
+ ],
+ "31": [
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "after_discard_wait"
+  }
+ ],
+ "32": [
+  {
+   "op": "click",
+   "x": 860,
+   "y": 438,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "after_rule_accept"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "after_rule_accept_b"
+  }
+ ],
+ "33": [
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "after_cutin_wait"
+  }
+ ],
+ "34": [
+  {
+   "op": "click",
+   "x": 425,
+   "y": 245,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_sel"
+  },
+  {
+   "op": "click",
+   "x": 860,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_lock1"
+  },
+  {
+   "op": "click",
+   "x": 860,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 3500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_lock2"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_lock2b"
+  }
+ ],
+ "35": [
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_choose_wait"
+  },
+  {
+   "op": "click",
+   "x": 335,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_hl"
+  },
+  {
+   "op": "click",
+   "x": 335,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 2800
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_grab"
+  }
+ ],
+ "36": [
+  {
+   "op": "click",
+   "x": 720,
+   "y": 445,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "after_skip_skill"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "after_skip_skill_b"
+  }
+ ],
+ "37": [
+  {
+   "op": "click",
+   "x": 330,
+   "y": 335,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_hl2"
+  },
+  {
+   "op": "click",
+   "x": 330,
+   "y": 335,
+   "button": "left",
+   "wait_ms": 2800
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_grab2"
+  }
+ ],
+ "38": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 360,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_sel2"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 479,
+   "button": "left",
+   "wait_ms": 3200
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_drank"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_drank_b"
+  }
+ ],
+ "39": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "end_dlg1"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "end_dlg2"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "end_dlg3"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "end_dlg4"
+  }
+ ],
+ "40": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 370,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "after_level_ok"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "after_level_ok_b"
+  }
+ ],
+ "41": [
+  {
+   "op": "key",
+   "key": "ESC",
+   "hold_ms": 90,
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "pause_menu"
+  }
+ ],
+ "42": [
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "post_d1"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "post_d2"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "post_d3"
+  }
+ ],
+ "43": [
+  {
+   "op": "click",
+   "x": 640,
+   "y": 260,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "settings_general"
+  }
+ ],
+ "44": [
+  {
+   "op": "click",
+   "x": 482,
+   "y": 156,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "settings_sound"
+  },
+  {
+   "op": "click",
+   "x": 749,
+   "y": 156,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "settings_language"
+  },
+  {
+   "op": "sleep",
+   "sec": 1
+  },
+  {
+   "op": "shot",
+   "tag": "settings_language_b"
+  }
+ ],
+ "45": [
+  {
+   "op": "click",
+   "x": 815,
+   "y": 450,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "settings_back1"
+  },
+  {
+   "op": "click",
+   "x": 815,
+   "y": 450,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "pause_again"
+  }
+ ],
+ "46": [
+  {
+   "op": "click",
+   "x": 640,
+   "y": 202,
+   "button": "left",
+   "wait_ms": 2200
+  },
+  {
+   "op": "shot",
+   "tag": "drunken_deception_menu"
+  },
+  {
+   "op": "sleep",
+   "sec": 1
+  },
+  {
+   "op": "shot",
+   "tag": "drunken_deception_menu_b"
+  }
+ ],
+ "47": [
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "current_check"
+  }
+ ],
+ "48": [
+  {
+   "op": "key",
+   "key": "ESC",
+   "hold_ms": 90,
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "esc_check"
+  }
+ ],
+ "49": [
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "esc_check_b"
+  }
+ ],
+ "50": [
+  {
+   "op": "click",
+   "x": 640,
+   "y": 202,
+   "button": "left",
+   "wait_ms": 3500
+  },
+  {
+   "op": "shot",
+   "tag": "drunken_deception_1"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "drunken_deception_2"
+  }
+ ],
+ "51": [
+  {
+   "op": "exit"
+  }
+ ]
+}

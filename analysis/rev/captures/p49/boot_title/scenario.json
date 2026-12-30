@@ -1,0 +1,361 @@
+{
+  "schema": "dgps4.capture_plan/1",
+  "name": "p49_owner_boot_title_960x540",
+  "description": "Owner fresh-launch scripted capture of the original Drunken Goddess Reflux UE 5.8 shipping build under D3D11 WARP at 960x540. Transitions are gated closed-loop on the live frame: wait_any_sig / wait_nearest_sig against 16x9 luma reference signatures in sigs/boot_title.json (disambiguating Settings General/Sound/Language tabs by nearest-signature margin) plus wait_color for the Confirm hover; the transient Alliance Arts splash and moving boot-video card use wait_change luma jumps. Covers Language Select, legal notice, boot splash + video card, Title, Settings General/Sound/Language, New Game, Difficulty, opening quote, opening cutscene. Requires --fresh-userdata (SystemData.sav would skip Language Select).",
+  "resolution": [
+    960,
+    540
+  ],
+  "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+  "sigs_file": "sigs/boot_title.json",
+  "steps": [
+    {
+      "op": "launch"
+    },
+    {
+      "op": "wait_window",
+      "timeout": 120,
+      "position": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "op": "wait_nonblack",
+      "min_lit": 0.02,
+      "timeout": 200,
+      "interval": 2.0
+    },
+    {
+      "op": "wait_any_sig",
+      "sigs": [
+        "01_lang_select"
+      ],
+      "max_mad": 4.5,
+      "timeout": 90,
+      "interval": 0.8
+    },
+    {
+      "op": "sleep",
+      "ms": 500
+    },
+    {
+      "op": "shot",
+      "tag": "01_lang_select",
+      "state": "lang_select",
+      "note": "Language Selection screen (fresh launch, 960x540, no hover)"
+    },
+    {
+      "op": "hover",
+      "x": 400,
+      "y": 367
+    },
+    {
+      "op": "wait_color",
+      "x": 400,
+      "y": 367,
+      "r": 224,
+      "g": 27,
+      "b": 97,
+      "tol": 45,
+      "radius": 4,
+      "timeout": 12,
+      "interval": 0.4
+    },
+    {
+      "op": "sleep",
+      "ms": 300
+    },
+    {
+      "op": "shot",
+      "tag": "02_lang_select_confirm_hover",
+      "state": "lang_select_hover",
+      "note": "Language Selection with Confirm hovered (pink highlight)"
+    },
+    {
+      "op": "click",
+      "x": 480,
+      "y": 367,
+      "wait_ms": 300,
+      "settle_ms": 120
+    },
+    {
+      "op": "wait_any_sig",
+      "sigs": [
+        "03_legal_notice"
+      ],
+      "max_mad": 4.5,
+      "timeout": 20,
+      "interval": 0.5
+    },
+    {
+      "op": "sleep",
+      "ms": 300
+    },
+    {
+      "op": "shot",
+      "tag": "03_legal_notice",
+      "state": "legal_notice",
+      "note": "A Request from Hell's Bar legal notice"
+    },
+    {
+      "op": "key",
+      "key": "ENTER",
+      "hold_ms": 120,
+      "wait_ms": 300
+    },
+    {
+      "op": "wait_change",
+      "threshold": 20.0,
+      "timeout": 15,
+      "interval": 0.25,
+      "settle_ms": 0
+    },
+    {
+      "op": "shot",
+      "tag": "04_splash_alliance",
+      "state": "splash_alliance",
+      "note": "Alliance Arts boot splash (white logo card) captured at the luma jump"
+    },
+    {
+      "op": "wait_change",
+      "threshold": 35.0,
+      "timeout": 12,
+      "interval": 0.25,
+      "settle_ms": 200
+    },
+    {
+      "op": "sleep",
+      "ms": 200
+    },
+    {
+      "op": "shot",
+      "tag": "04b_boot_video_card",
+      "state": "boot_video_card",
+      "note": "Boot video card ('So, you know... shall we say cheers?') with Skip button"
+    },
+    {
+      "op": "click",
+      "x": 878,
+      "y": 514,
+      "wait_ms": 300,
+      "settle_ms": 120
+    },
+    {
+      "op": "wait_any_sig",
+      "sigs": [
+        "05_title",
+        "09_title_after_settings"
+      ],
+      "max_mad": 6.5,
+      "timeout": 25,
+      "interval": 0.6
+    },
+    {
+      "op": "sleep",
+      "ms": 500
+    },
+    {
+      "op": "shot",
+      "tag": "05_title",
+      "state": "title",
+      "note": "Title screen (New Game, Continue disabled, Settings, Quit Game)"
+    },
+    {
+      "op": "click",
+      "x": 480,
+      "y": 388,
+      "wait_ms": 300,
+      "settle_ms": 120
+    },
+    {
+      "op": "wait_nearest_sig",
+      "target": "06_settings_general",
+      "candidates": [
+        "06_settings_general",
+        "07_settings_sound",
+        "08_settings_language",
+        "05_title"
+      ],
+      "max_mad": 8.0,
+      "min_margin": 0.8,
+      "timeout": 15,
+      "interval": 0.5
+    },
+    {
+      "op": "sleep",
+      "ms": 500
+    },
+    {
+      "op": "shot",
+      "tag": "06_settings_general",
+      "state": "settings_general",
+      "note": "Settings dialog - General Settings tab"
+    },
+    {
+      "op": "click",
+      "x": 480,
+      "y": 156,
+      "wait_ms": 300,
+      "settle_ms": 120
+    },
+    {
+      "op": "wait_nearest_sig",
+      "target": "07_settings_sound",
+      "candidates": [
+        "06_settings_general",
+        "07_settings_sound",
+        "08_settings_language",
+        "05_title"
+      ],
+      "max_mad": 8.0,
+      "min_margin": 0.8,
+      "timeout": 15,
+      "interval": 0.5
+    },
+    {
+      "op": "sleep",
+      "ms": 500
+    },
+    {
+      "op": "shot",
+      "tag": "07_settings_sound",
+      "state": "settings_sound",
+      "note": "Settings dialog - Sound Settings tab"
+    },
+    {
+      "op": "click",
+      "x": 750,
+      "y": 156,
+      "wait_ms": 300,
+      "settle_ms": 120
+    },
+    {
+      "op": "wait_nearest_sig",
+      "target": "08_settings_language",
+      "candidates": [
+        "06_settings_general",
+        "07_settings_sound",
+        "08_settings_language",
+        "05_title"
+      ],
+      "max_mad": 8.0,
+      "min_margin": 0.8,
+      "timeout": 15,
+      "interval": 0.5
+    },
+    {
+      "op": "sleep",
+      "ms": 500
+    },
+    {
+      "op": "shot",
+      "tag": "08_settings_language",
+      "state": "settings_language",
+      "note": "Settings dialog - Language Settings tab (15 languages, English selected)"
+    },
+    {
+      "op": "click",
+      "x": 810,
+      "y": 450,
+      "wait_ms": 300,
+      "settle_ms": 120
+    },
+    {
+      "op": "wait_any_sig",
+      "sigs": [
+        "05_title",
+        "09_title_after_settings"
+      ],
+      "max_mad": 6.5,
+      "timeout": 15,
+      "interval": 0.5
+    },
+    {
+      "op": "sleep",
+      "ms": 500
+    },
+    {
+      "op": "shot",
+      "tag": "09_title_after_settings",
+      "state": "title",
+      "note": "Title screen after Back from Settings"
+    },
+    {
+      "op": "click",
+      "x": 480,
+      "y": 323,
+      "wait_ms": 300,
+      "settle_ms": 120
+    },
+    {
+      "op": "wait_nearest_sig",
+      "target": "10_difficulty",
+      "candidates": [
+        "10_difficulty",
+        "05_title",
+        "09_title_after_settings",
+        "06_settings_general"
+      ],
+      "max_mad": 8.0,
+      "min_margin": 1.0,
+      "timeout": 15,
+      "interval": 0.5
+    },
+    {
+      "op": "sleep",
+      "ms": 500
+    },
+    {
+      "op": "shot",
+      "tag": "10_difficulty",
+      "state": "difficulty",
+      "note": "Difficulty prompt after New Game (Straight selected, Level 1/20)"
+    },
+    {
+      "op": "click",
+      "x": 461,
+      "y": 424,
+      "wait_ms": 300,
+      "settle_ms": 120
+    },
+    {
+      "op": "wait_any_sig",
+      "sigs": [
+        "11_opening_quote"
+      ],
+      "max_mad": 5.0,
+      "timeout": 15,
+      "interval": 0.5
+    },
+    {
+      "op": "sleep",
+      "ms": 600
+    },
+    {
+      "op": "shot",
+      "tag": "11_opening_quote",
+      "state": "opening_quote",
+      "note": "Opening quote page ('Abandon all despair, ye who enter here.')"
+    },
+    {
+      "op": "advance_until_change",
+      "key": "SPACE",
+      "hold_ms": 120,
+      "attempts": 3,
+      "threshold": 0.6,
+      "timeout": 2.5,
+      "interval": 0.3,
+      "settle_ms": 500
+    },
+    {
+      "op": "sleep",
+      "ms": 600
+    },
+    {
+      "op": "shot",
+      "tag": "12_opening_cutscene",
+      "state": "opening_cutscene",
+      "note": "Opening cutscene page ('I love you. I love you') with Skip button"
+    }
+  ]
+}
