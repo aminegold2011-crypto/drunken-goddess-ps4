@@ -138,3 +138,29 @@ endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)
 endif()
+
+# p28 helper (agent-55): independent RuntimeEngine acceptance trace test.
+# Drives the public RuntimeEngine API through the full nine-state flow with a
+# real dg::core::Telemetry log file bound via RuntimeEngineConfig::telemetry,
+# then reads the log back from disk and asserts the STATE / STATE_SUMMARY
+# contract validated by tools/ps4/p28/agent55/verify_runtime_engine.py.
+# Host-only ctest registration; no PS4 SDK headers.
+add_executable(dg_ps4_runtime_engine_trace_tests test_runtime_engine_trace.cpp)
+target_link_libraries(dg_ps4_runtime_engine_trace_tests PRIVATE
+  dg_ps4_app
+  dg_core
+  dg_warnings
+)
+target_compile_features(dg_ps4_runtime_engine_trace_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_runtime_engine_trace_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_ps4_runtime_engine_trace_tests PRIVATE
+  DG_P28_TRACE_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_ps4_runtime_engine_trace_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_runtime_engine_trace_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_runtime_engine_trace_tests COMMAND dg_ps4_runtime_engine_trace_tests)
+endif()
