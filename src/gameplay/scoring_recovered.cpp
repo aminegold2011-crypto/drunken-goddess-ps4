@@ -136,19 +136,43 @@ const std::map<std::string, int>& modifier_rule_offsets_map() {
   return value;
 }
 
-double clamp01(double v) {
-  // Native MINSS(v, 1.0) then MAXSS(..., 0.0): NaN maps to 1.0 (second
-  // source operand of minss) and -0.0 maps to +0.0.
-  const double t = (v < 1.0) ? v : 1.0;
-  return (t > 0.0) ? t : 0.0;
+double minss(double a, double b) {
+  // x86 MINSS dst, src: NaN in either operand yields src.
+  if (std::isnan(a) || std::isnan(b)) return b;
+  return a < b ? a : b;
 }
 
-double sse_div_f32(double a, double b) {
-  // divss on two single-precision fields: IEEE binary32 divide including
-  // zero/NaN divisors (hardware returns +/-inf or NaN, never traps).
+double maxss(double a, double b) {
+  // x86 MAXSS dst, src: NaN in either operand yields src.
+  if (std::isnan(a) || std::isnan(b)) return b;
+  return a > b ? a : b;
+}
+
+double divss(double a, double b) {
+  // IEEE-754 binary32 DIVSS without C++ FP exceptions / double rounding.
   const float fa = static_cast<float>(a);
   const float fb = static_cast<float>(b);
-  return static_cast<double>(fa / fb);
+  if (std::isnan(fa) || std::isnan(fb)) {
+    return std::numeric_limits<double>::quiet_NaN();
+  }
+  if (fb == 0.0f) {
+    if (fa == 0.0f) return std::numeric_limits<double>::quiet_NaN();
+    return std::copysign(std::numeric_limits<double>::infinity(), static_cast<double>(fa)) *
+           std::copysign(1.0, static_cast<double>(fb));
+  }
+  if (std::isinf(fa) && std::isinf(fb)) {
+    return std::numeric_limits<double>::quiet_NaN();
+  }
+  if (std::isinf(fa)) {
+    return std::copysign(std::numeric_limits<double>::infinity(), static_cast<double>(fa)) *
+           std::copysign(1.0, static_cast<double>(fb));
+  }
+  if (std::isinf(fb)) {
+    return std::copysign(0.0, static_cast<double>(fa)) *
+           std::copysign(1.0, static_cast<double>(fb));
+  }
+  const float quotient = fa / fb;
+  return static_cast<double>(quotient);
 }
 
 }  // namespace
@@ -1733,35 +1757,52 @@ void OverkillWidgetState::hide() {
 }
 
 void OverkillWidgetState::tick(double dt_in) {
-  // Literal SSE order of BCS_OverkillBonusWidget::Tick 0x144E76130 (see
-  // p16 agent-4 audit): slide uses mulss/subss in float32 for x; fade uses
-  // mulss/subss float32 for opacity and double subsd/mulsd/addsd for x/y.
-  const double dt = f32(dt_in);
+  // Overkill_Tick 0x144e76130, exact SSE instruction order (see p07 dossier).
+  const float dt = static_cast<float>(dt_in);
   if (slide_active()) {
-    elapsed = f32(elapsed + dt);
+    // 0x144e76229: addss xmm7,[+0x488]; movss elapsed.
+    const float elapsed_f = dt + static_cast<float>(elapsed);
+    elapsed = static_cast<double>(elapsed_f);
     double alpha = 1.0;
+    // 0x144e7623c: comiss dur,0; jbe -> alpha = 1.0 (dur<=0 or NaN).
     if (slide_duration > 0.0) {
-      alpha = clamp01(sse_div_f32(elapsed, slide_duration));
+      alpha = minss(divss(elapsed, slide_duration), 1.0);
+      alpha = maxss(alpha, 0.0);
     }
     opacity = alpha;
-    x = f32(slide_offset_x - f32(slide_offset_x * alpha));
+    // 0x144e76280: mulss xmm0(offset), alpha; subss offset, product.
+    const float offset = static_cast<float>(slide_offset_x);
+    const float alpha_f = static_cast<float>(alpha);
+    const float scaled = offset * alpha_f;
+    x = static_cast<double>(offset - scaled);
     y = 0.0;
-    if (alpha >= 1.0) state_word = 0;
+    if (alpha >= 1.0) state_word &= ~0x00FFLL;
   } else if (fade_active()) {
-    elapsed = f32(elapsed + dt);
-    const double progress = clamp01(sse_div_f32(elapsed, fade_duration));
-    opacity = f32(saved_opacity - f32(saved_opacity * progress));
-    x = (slide_offset_x - saved_x) * progress + saved_x;
-    y = saved_y - saved_y * progress;
-    if (progress >= 1.0) {
-      state_word = 0;
+    // 0x144e76165: addss xmm7,[+0x488]; movss elapsed.
+    const float elapsed_f = dt + static_cast<float>(elapsed);
+    elapsed = static_cast<double>(elapsed_f);
+    // 0x144e7617b: divss xmm7,[+0x478]; minss 1.0; maxss 0.0.
+    // Note: no fade_duration<=0 guard in native; NaN/0 clamps to 1.0.
+    double alpha = minss(divss(elapsed, fade_duration), 1.0);
+    alpha = maxss(alpha, 0.0);
+    // 0x144e76197: mulss(saved_opacity, alpha); subss saved_opacity, product.
+    const float saved_op = static_cast<float>(saved_opacity);
+    const float alpha_f = static_cast<float>(alpha);
+    opacity = static_cast<double>(saved_op - (saved_op * alpha_f));
+    // 0x144e761a7..0x144e761ee: translation interpolated in double precision.
+    const double a_d = alpha;
+    x = ((slide_offset_x - saved_x) * a_d) + saved_x;
+    y = saved_y - (saved_y * a_d);
+    if (alpha >= 1.0) {
+      state_word &= ~0xFF00LL;
       removed = true;
     }
   }
 }
 
-bool OverkillWidgetState::set_text(const std::string& /*text*/) {
+bool OverkillWidgetState::set_text(const std::string& text) {
   if (!bonus_text_present) return false;
+  bonus_text = text;
   return true;
 }
 

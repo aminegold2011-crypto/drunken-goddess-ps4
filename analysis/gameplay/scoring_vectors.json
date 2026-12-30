@@ -13,7 +13,7 @@
  },
  "generated_by": "tools/gameplay/p07_validate.py --emit-vectors",
  "model": "tools/gameplay/p07_scoring_model.py",
- "model_sha256": "2f9c18624a89443afad63684df814ef6ee0cef807494567befc3b00fad1a5caa",
+ "model_sha256": "eed14217a84ba0fe3af3f4d820c77a4f86a7a82421f262a4833c06aed5b53ab8",
  "schema": "dgps4.p07.scoring-vectors.v1",
  "summary": {
   "by_unit": {
@@ -26,7 +26,7 @@
    "H6": 13,
    "H7": 21,
    "H8": 14,
-   "H9": 31,
+   "H9": 32,
    "U01": 8,
    "U02": 26,
    "U03": 28,
@@ -36,7 +36,7 @@
    "U07": 2,
    "U08": 21,
    "U09": 13,
-   "U10": 31,
+   "U10": 32,
    "U11": 3,
    "U12": 10,
    "U13": 1,
@@ -48,7 +48,7 @@
    "U19": 70,
    "U20": 1
   },
-  "total": 413
+  "total": 414
  },
  "task": "p07",
  "vectors": [
@@ -9416,6 +9416,280 @@
   {
    "expected": {
     "final": {
+     "elapsed": 0.15000000596046448,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": -0.05,
+      "op": "tick",
+      "state": {
+       "elapsed": -0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.15000000596046448,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "H9_U10_115_overkill_negative_dt_clamps_alpha",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      -0.05
+     ],
+     [
+      "tick",
+      0.2
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": true,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": -120.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "H9_U10_116_overkill_nan_fade_duration_clamps_complete",
+   "inputs": {
+    "defaults": {
+     "fade_duration": "nan"
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "H9_U10_117_overkill_nan_slide_duration_immediate",
+   "inputs": {
+    "defaults": {
+     "slide_duration": "nan"
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
      "elapsed": 0.10000000149011612,
      "fade_active": false,
      "opacity": 0.6666666269302368,
@@ -9464,7 +9738,7 @@
      }
     ]
    },
-   "id": "H9_U10_115_overkill_slide_non_dyadic_sse_x",
+   "id": "H9_U10_118_overkill_non_dyadic_slide_x_sse",
    "inputs": {
     "ops": [
      [
@@ -9515,10 +9789,10 @@
       }
      },
      {
-      "dt": 0.15,
+      "dt": 0.2,
       "op": "tick",
       "state": {
-       "elapsed": 0.15000000596046448,
+       "elapsed": 0.20000000298023224,
        "fade_active": false,
        "opacity": 1.0,
        "removed": false,
@@ -9566,7 +9840,7 @@
      }
     ]
    },
-   "id": "H9_U10_116_overkill_fade_non_dyadic_after_slide",
+   "id": "H9_U10_119_overkill_non_dyadic_fade_double_x_zero",
    "inputs": {
     "ops": [
      [
@@ -9574,7 +9848,7 @@
      ],
      [
       "tick",
-      0.15
+      0.2
      ],
      [
       "hide"
@@ -9675,7 +9949,7 @@
      }
     ]
    },
-   "id": "H9_U10_117_overkill_fade_non_dyadic_hide_mid_slide",
+   "id": "H9_U10_120_overkill_non_dyadic_fade_double_x_slide",
    "inputs": {
     "ops": [
      [
@@ -9691,151 +9965,6 @@
      [
       "tick",
       0.07
-     ]
-    ]
-   },
-   "runner": "overkill_widget_sequence",
-   "units": [
-    "H9",
-    "U10"
-   ]
-  },
-  {
-   "expected": {
-    "final": {
-     "elapsed": 0.10000000149011612,
-     "fade_active": false,
-     "opacity": 0.3333333134651184,
-     "removed": false,
-     "saved_opacity": 0.0,
-     "saved_x": 0.0,
-     "saved_y": 0.0,
-     "slide_active": true,
-     "state_word": 1,
-     "translation_x": -66.66667175292969,
-     "translation_y": 0.0
-    },
-    "steps": [
-     {
-      "op": "show_start",
-      "state": {
-       "elapsed": 0.0,
-       "fade_active": false,
-       "opacity": 0.0,
-       "removed": false,
-       "saved_opacity": 0.0,
-       "saved_x": 0.0,
-       "saved_y": 0.0,
-       "slide_active": true,
-       "state_word": 1,
-       "translation_x": -100.0,
-       "translation_y": 0.0
-      }
-     },
-     {
-      "dt": 0.1,
-      "op": "tick",
-      "state": {
-       "elapsed": 0.10000000149011612,
-       "fade_active": false,
-       "opacity": 0.3333333134651184,
-       "removed": false,
-       "saved_opacity": 0.0,
-       "saved_x": 0.0,
-       "saved_y": 0.0,
-       "slide_active": true,
-       "state_word": 1,
-       "translation_x": -66.66667175292969,
-       "translation_y": 0.0
-      }
-     }
-    ]
-   },
-   "id": "H9_U10_118_overkill_slide_custom_offset_non_dyadic",
-   "inputs": {
-    "defaults": {
-     "slide_duration": 0.3,
-     "slide_offset_x": -100.0
-    },
-    "ops": [
-     [
-      "show_start"
-     ],
-     [
-      "tick",
-      0.1
-     ]
-    ]
-   },
-   "runner": "overkill_widget_sequence",
-   "units": [
-    "H9",
-    "U10"
-   ]
-  },
-  {
-   "expected": {
-    "final": {
-     "elapsed": 0.10000000149011612,
-     "fade_active": false,
-     "opacity": 1.0,
-     "removed": false,
-     "saved_opacity": 0.0,
-     "saved_x": 0.0,
-     "saved_y": 0.0,
-     "slide_active": false,
-     "state_word": 0,
-     "translation_x": 0.0,
-     "translation_y": 0.0
-    },
-    "steps": [
-     {
-      "op": "show_start",
-      "state": {
-       "elapsed": 0.0,
-       "fade_active": false,
-       "opacity": 0.0,
-       "removed": false,
-       "saved_opacity": 0.0,
-       "saved_x": 0.0,
-       "saved_y": 0.0,
-       "slide_active": true,
-       "state_word": 1,
-       "translation_x": -120.0,
-       "translation_y": 0.0
-      }
-     },
-     {
-      "dt": 0.1,
-      "op": "tick",
-      "state": {
-       "elapsed": 0.10000000149011612,
-       "fade_active": false,
-       "opacity": 1.0,
-       "removed": false,
-       "saved_opacity": 0.0,
-       "saved_x": 0.0,
-       "saved_y": 0.0,
-       "slide_active": false,
-       "state_word": 0,
-       "translation_x": 0.0,
-       "translation_y": 0.0
-      }
-     }
-    ]
-   },
-   "id": "H9_U10_119_overkill_negative_slide_duration_immediate",
-   "inputs": {
-    "defaults": {
-     "slide_duration": -1.0
-    },
-    "ops": [
-     [
-      "show_start"
-     ],
-     [
-      "tick",
-      0.1
      ]
     ]
    },

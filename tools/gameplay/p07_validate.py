@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import struct
 import sys
 from pathlib import Path
@@ -342,6 +343,79 @@ def check_known_constants() -> Tuple[List[str], int]:
     eq("wb coin step 10->60", m.wb_coin_step(10, 60), 2)
     eq("wb coin tick 10->60", m.wb_coin_tick(10, 60), 12)
     eq("wb coin step diff26", m.wb_coin_step(0, 26), 2)
+
+    # H4 descriptor table pointers (exe table @0x14793c9e0; LP fallback is
+    # 0x14793caf0, not the interior key pointer 0x14793cae0).
+    eq("level descriptors fallback VAs",
+       [d["fallback_va"] for d in m.LEVEL_PARAM_DESCRIPTORS],
+       [0x14793CA40, 0x14793CA78, 0x14793CAB8, 0x14793CAF0])
+    eq("level descriptors key VAs",
+       [d["key_va"] for d in m.LEVEL_PARAM_DESCRIPTORS],
+       [0x14793CA50, 0x14793CA90, 0x14793CAC8, 0x14793CB08])
+    eq("LP descriptor fallback VA", m.LEVEL_PARAM_DESCRIPTORS[3]["fallback_va"], 5495835376)
+    eq("LP row1 parameter name VA",
+       m.make_level_params_from_row(rows[0])[3]["parameter_name_va"], 0x14793CAF0)
+
+    # H9 Overkill_Tick 0x144e76130 SSE order / double precision / NaN edges.
+    wk = m.OverkillWidgetState()
+    wk.show_start()
+    for _ in range(3):
+        wk.tick(0.05)
+    eq("overkill slide complete x +0.0 (offset - offset*alpha)", wk.x, 0.0)
+    eq("overkill slide complete opacity", wk.opacity, 1.0)
+    eq("overkill slide complete state word", wk.state_word, 0)
+    wk = m.OverkillWidgetState()
+    wk.show_start()
+    wk.tick(0.1)
+    eq("overkill slide non-dyadic x SSE order", wk.x, -40.00000762939453)
+    eq("overkill slide non-dyadic opacity", wk.opacity, 0.6666666269302368)
+    wk = m.OverkillWidgetState(fade_duration=float("nan"))
+    wk.show_start()
+    wk.tick(0.2)
+    wk.hide()
+    eq("overkill hide keeps fade state for NaN duration", wk.state_word, 0x100)
+    wk.tick(0.1)
+    eq("overkill NaN fade tick completes", [wk.state_word, wk.removed, wk.opacity, wk.x, wk.y],
+       [0, True, 0.0, -120.0, 0.0])
+    wk = m.OverkillWidgetState(slide_duration=float("nan"))
+    wk.show_start()
+    wk.tick(0.1)
+    eq("overkill NaN slide tick immediate alpha 1", [wk.state_word, wk.opacity, wk.x],
+       [0, 1.0, 0.0])
+    wk = m.OverkillWidgetState()
+    wk.show_start()
+    wk.tick(float("nan"))
+    eq("overkill NaN dt slide clamps alpha to 1",
+       [wk.state_word, wk.opacity, wk.x, math.isnan(wk.elapsed)], [0, 1.0, 0.0, True])
+    wk = m.OverkillWidgetState()
+    wk.show_start()
+    wk.tick(0.2)
+    wk.hide()
+    wk.tick(float("nan"))
+    eq("overkill NaN dt fade clamps alpha to 1 and removes",
+       [wk.state_word, wk.removed, wk.opacity, wk.x, math.isnan(wk.elapsed)],
+       [0, True, 0.0, -120.0, True])
+    wk = m.OverkillWidgetState()
+    wk.show_start()
+    wk.tick(0.05)
+    wk.hide()
+    wk.tick(0.07)
+    eq("overkill fade double x from -80",
+       [wk.opacity, wk.x, wk.y], [0.21666665375232697, -93.99999976158142, 0.0])
+    wk = m.OverkillWidgetState()
+    wk.show_start()
+    wk.tick(0.2)
+    wk.hide()
+    wk.tick(0.07)
+    eq("overkill fade double x from zero",
+       [wk.opacity, wk.x, wk.y], [0.6499999761581421, -41.99999928474426, 0.0])
+    wk = m.OverkillWidgetState()
+    eq("overkill set_text absent", wk.set_text("+28"), False)
+    eq("overkill set_text absent keeps none", wk.bonus_text, None)
+    wk2 = m.OverkillWidgetState()
+    wk2.bonus_text = "Overkill Bonus"
+    eq("overkill set_text present", wk2.set_text("+28"), True)
+    eq("overkill set_text stores text", wk2.bonus_text, "+28")
 
     rf = m.RESULT_FLOW
     eq("CS_Battle_Win exec order", rf["event_scripts"]["CS_Battle_Win"]["exec_order"], [26, 53, 54, 60])

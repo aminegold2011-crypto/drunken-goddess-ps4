@@ -52,11 +52,17 @@ Latest run result (observed):
 
 ```text
 [data]     hashes 5/5 PASS
-[vectors]  408/408 PASS units=30
-[dossier]  items 30/30 resolved=15 partial=15 blocked=0 referenced_vectors=408 PASS
-[constants] 86/86 PASS
+[vectors]  414/414 PASS units=30
+[dossier]  items 30/30 resolved=15 partial=15 blocked=0 referenced_vectors=414 PASS
+[constants] 106/106 PASS
 [exe]      sha256/size + image_base + fingerprints 81/81 + data_checks 14/14 PASS
 OVERALL PASS
+
+# independent native-exe probe (static + capstone + optional Unicorn emulation)
+python tools/rev/p16_agent47_scoring_exe_probe.py --emulate
+# [static] descriptor table + 9 fingerprints + 46 tick byte anchors: PASS
+# [capstone] 84 insns, anchors 37/37, ret@0x144e762ba=True
+# [unicorn] 11 scenarios / 33 ops, failed_ops=0: PASS
 ```
 
 ## H1–H10 hypotheses — recovered resolutions
@@ -117,18 +123,25 @@ Vectors: `H3_U03_001..028` (28).
 
 ### H4 — `GetLevelParams` / `GetLevelUpParamDiff` (resolved; U04)
 
-Descriptor table `0x14793c9e0`, stride `0x28`, 4 entries:
+Descriptor table `0x14793c9e0`, 4 records × `0x18` bytes (`0x60` total):
+`FallbackName` TCHAR* at `+0x00`, `DisplayKey` TCHAR* at `+0x08`, `RowOffset`
+uint32 at `+0x10`, padding `+0x14`:
 
-| Entry | Row offset | Localized key | JP fallback |
-| --- | --- | --- | --- |
-| AlcoholMax | `+0x10` | `SYS_05BTN_MNU_020` | 酔い度上限 |
-| TrickCount | `+0x14` | `SYS_05BTN_MNU_022` | 初期トリック使用可能数 |
-| HandLimit | `+0x18` | `SYS_05BTN_MNU_023` | 手札上限 |
-| LP | `+0x1c` | `SYS_05BTN_MNU_021` | 残機（ロウソクの数） |
+| Entry | Row offset | Fallback VA | Key VA | Localized key | JP fallback |
+| --- | --- | --- | --- | --- | --- |
+| AlcoholMax | `+0x10` | `0x14793ca40` | `0x14793ca50` | `SYS_05BTN_MNU_020` | 酔い度上限 |
+| TrickCount | `+0x14` | `0x14793ca78` | `0x14793ca90` | `SYS_05BTN_MNU_022` | 初期トリック使用可能数 |
+| HandLimit | `+0x18` | `0x14793cab8` | `0x14793cac8` | `SYS_05BTN_MNU_023` | 手札上限 |
+| LP | `+0x1c` | `0x14793caf0` | `0x14793cb08` | `SYS_05BTN_MNU_021` | 残機（ロウソクの数） |
 
-Element: `ParameterName +0x00` (JP fallback), `DisplayName +0x10` (localized key,
-JP fallback), `OldValue +0x20`, `NewValue +0x24`. `SoulCapacity`, `SoulVariety`,
-`XP` are not emitted.
+The LP fallback pointer is `0x14793caf0` (raw qword at `0x14793ca28`;
+`p07_scoring_model.LEVEL_PARAM_DESCRIPTORS[3]["fallback_va"]`). `0x14793cae0` is
+not a pointer target — it decodes to `U_023`, an interior address of the HandLimit
+key string `SYS_05BTN_MNU_023`.
+
+Output element: `ParameterName +0x00` (JP fallback), `DisplayName +0x10` (localized
+key, JP fallback), `OldValue +0x20`, `NewValue +0x24`. `SoulCapacity`,
+`SoulVariety`, `XP` are not emitted.
 
 * `MakeLevelParamsFromRow` `0x144e03bd0` (flag 0): all 4, old == new.
 * `MakeLevelUpParamDiff` `0x144e03bf0`/`0x144e03c10` (flag 1): only changed values.
@@ -241,11 +254,37 @@ Vectors: `H8_U09_001..013` (13) + shared H8 vectors (14 total).
   `Tick` `0x144e76130`: slide 0.15 s then fade 0.2 s; hide takes priority during slide;
   zero durations complete immediately; show restarts fade. Wrappers
   `ShowOverkillBonus` `0x144d8a290` / `HideOverkillBonus` `0x144d8a200`.
+* `Overkill_Tick` `0x144e76130` exact native order (confirmed by disassembly and
+  Unicorn real-body emulation in `tools/rev/p16_agent47_scoring_exe_probe.py`):
+  prologue calls helper `0x143dd2680` (early-returns when `byte[this+0x2e0]==0`);
+  slide byte `+0x4a0` has priority over fade byte `+0x4a1`.
+  * Slide: `addss` elapsed (`elapsed = f32(elapsed + dt)`); `comiss dur,0; jbe`
+    takes alpha=1.0 when `dur<=0` or `dur` is NaN; otherwise `divss elapsed/dur`,
+    `minss xmm,1.0`, `maxss xmm,0.0` (`MINSS`/`MAXSS` return the second operand on
+    NaN/unordered, so NaN elapsed/dt clamps to 1.0). `opacity=alpha`;
+    `x = f32(offset - f32(offset * alpha))` (`mulss`/`subss`, x86 SSE order);
+    `y=0`; `alpha>=1.0` clears only the slide byte (`state_word &= ~0x00FF`).
+  * Fade: `addss` elapsed; `divss elapsed/fadeDuration`, `minss 1.0`, `maxss 0.0`
+    with **no** duration `<=0` guard (NaN/0 fade duration clamps alpha to 1.0);
+    `opacity = f32(saved_opacity - f32(saved_opacity * alpha))` (`mulss`/`subss`);
+    translation is interpolated in **double** precision (`cvtps2pd` offset,
+    `cvtss2sd` alpha, `subsd`/`mulsd`/`addsd`):
+    `x = ((double)offset - saved_x) * double(alpha) + saved_x`,
+    `y = saved_y - saved_y * double(alpha)`.
+    `alpha>=1.0` clears the fade byte (`state_word &= ~0xFF00`) and tail-jumps
+    remove (`vtable+0x2c0`).
+  * `Hide` `0x144e76320`: `comiss 0.0,fadeDuration; jb` keeps fade state for NaN
+    fade duration (sets `state_word=0x100`, `removed` stays false); ordered
+    `fadeDuration<=0` clears the fade byte and calls remove.
+  * `SetText` `0x144e76380`: void; only updates `BonusText +0x480` when its
+    pointer is non-null.
 
 Unresolved: live overkill win visibility/timeline not captured. Next probe: break
 `0x144e762c0` during `CS_EVENT_110_00` and record rendered band + Tick.
 
-Vectors: `H9_U10_001..012` (12) + `H9_U10_101..114` (14) = 26.
+Vectors: `H9_U10_001..012` (12) + `H9_U10_101..120` (20) = 32
+(`115..120` cover negative dt, NaN slide/fade duration, NaN dt, and non-dyadic
+SSE/double translation values).
 
 ### H10 — Lose/draw coin handling (partial; blockers `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RUNTIME_CAPTURE`)
 
@@ -277,13 +316,13 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | U01 | resolved | `GetCumulativeXPTable` prefix sums as H1; real Normal/Hard tables match | 8 | — |
 | U02 | resolved | 1-based indexing, max level 20 / override `rule+0x180`, `CalcLevelForXP` boundaries | 26 | — |
 | U03 | resolved | `AddBattleXP` full control flow, run-alcohol consume, LP carry, CDO XP multiplier 1.0 | 28 | `B_DIFFICULTY_FINAL_LEVEL`, `B_RUNTIME_CAPTURE` |
-| U04 | resolved | Descriptor table `0x14793c9e0` (4 entries) and preview 12-int layout | 8 | — |
+| U04 | resolved | Descriptor table `0x14793c9e0` (4×`0x18`-byte records; LP fallback `0x14793caf0`) and preview 12-int layout | 8 | — |
 | U05 | partial | `ApplyLevelRow` writes `LP` to current/max LP; fresh-save base LP unresolved | 5 | `B_LP_START`, `B_RUNTIME_CAPTURE` |
 | U06 | resolved | `GetDifficultyPreview` layout + raw enum fallback Normal | 18 | — |
 | U07 | resolved | `GetDefaultDifficultyModifiers` block: 3 empty TArrays + 7×`1.0f`; shipped HardModifiers serialized fields | 2 | `B_RULE_UNSERIALIZED` |
 | U08 | resolved | Victory coin reward + `ApplyCoinGainedMultiplier`; per-level field missing → 2 | 21 | `B_LEVEL_MULT_RUNTIME`, `B_OVERKILL_RUNTIME`, `B_RUNTIME_CAPTURE` |
 | U09 | resolved | `CalcDrinkDeckBonus` formula, tie-break by max multiplicity, multiplier floor | 13 | — |
-| U10 | partial | Overkill predicate (`>= max(1,margin)`, status byte 0), widget state machine; live capture pending | 26 | `B_OVERKILL_RUNTIME` |
+| U10 | partial | Overkill predicate (`>= max(1,margin)`, status byte 0), widget state machine (exact SSE/double/NaN Tick semantics); live capture pending | 32 | `B_OVERKILL_RUNTIME` |
 | U11 | partial | Rule ctor core defaults recovered (InitialCoins 300, MaxCoins 999, margin 10, per-alcohol 5, InitialAlcoholMax 14, MaxAlcoholMax 99, GameLevelDatas 5, MaxPlayerLevelOverride 0) | 3 | `B_RULE_UNSERIALIZED` |
 | U12 | partial | `WB_Coin` Step/Tick clamp algebra + timer/SE; End PingPong 2.0 intent unverified live | 10 | `B_COIN_END_SEMANTIC` |
 | U13 | partial | `CountUpPlayRate = CountUpLength * EndTime / Duration` fallback 1.0; duration source un-serialized | 1 | `B_BOARD_DURATION` |
