@@ -211,9 +211,11 @@ class ModelAndVectorTests(unittest.TestCase):
         self.assertEqual(u18["blockers"], [])
         self.assertNotIn("B_SIGNED_ASNUMBER", dossier["blocker_catalog"])
         self.assertNotIn("B_SIGNED_ASNUMBER", dossier["global_blockers"])
-        self.assertEqual(dossier["summary"]["resolved"], 16)
-        self.assertEqual(dossier["summary"]["partial"], 14)
-        self.assertEqual(dossier["summary"]["blockers"], 16)
+        # p86: refreshed summary after p16 agent-10 resolved B_LP_START
+        # (H5/U05 resolved -> resolved 16->18, partial 14->12, blockers 16->15).
+        self.assertEqual(dossier["summary"]["resolved"], 18)
+        self.assertEqual(dossier["summary"]["partial"], 12)
+        self.assertEqual(dossier["summary"]["blockers"], 15)
         self.assertEqual(dossier["summary"]["vectors"], 414)
         text = u18["recovered"]
         for token in (
