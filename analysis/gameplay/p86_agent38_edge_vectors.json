@@ -1,0 +1,6562 @@
+{
+ "meta": {
+  "categories": [
+   "P86_EDGE_BOUNDS",
+   "P86_EDGE_OVERKILL",
+   "P86_EDGE_RANK",
+   "P86_EDGE_ROUNDING",
+   "P86_EDGE_SESSION",
+   "P86_EDGE_TIES"
+  ],
+  "description": "p86 agent-38 independent edge/tie/rounding supplemental vectors for the recovered p07 scoring/result model",
+  "oracle": "tools/gameplay/p07_scoring_model.py",
+  "oracle_sha256": "cd6943953b9fbdfd6063a249125385cb94ef0bb43056468e88faec0769249264",
+  "runners_source_sha256": "40b76c800e531516117c625d6c35b699e10754b14e99bf9a7ac89eb0f8f1d676",
+  "tool": "tools/gameplay/p86_agent38_edge_vectors.py",
+  "vector_count": 246
+ },
+ "schema": "dgps4.gameplay.p86_agent38_edge_vectors.v1",
+ "vectors": [
+  {
+   "expected": 0,
+   "id": "A38_R01_mult_half_tie_1",
+   "inputs": {
+    "mult_a": 0.5,
+    "mult_b": 1.0,
+    "reward": 1
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_R02_mult_half_tie_3",
+   "inputs": {
+    "mult_a": 0.5,
+    "mult_b": 1.0,
+    "reward": 3
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_R03_mult_quarters_7",
+   "inputs": {
+    "mult_a": 0.5,
+    "mult_b": 0.5,
+    "reward": 7
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 100,
+   "id": "A38_R04_mult_f32_1p005",
+   "inputs": {
+    "mult_a": 1.005,
+    "mult_b": 1.0,
+    "reward": 100
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_R05_mult_f32_below_one",
+   "inputs": {
+    "mult_a": 0.99999994,
+    "mult_b": 1.0,
+    "reward": 1
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_R06_mult_f32_just_below_half",
+   "inputs": {
+    "mult_a": 0.49999997,
+    "mult_b": 1.0,
+    "reward": 2
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_R07_mult_zero_reward",
+   "inputs": {
+    "mult_a": 2.0,
+    "mult_b": 2.0,
+    "reward": 0
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": -5,
+   "id": "A38_R08_mult_negative_reward",
+   "inputs": {
+    "mult_a": 2.0,
+    "mult_b": 2.0,
+    "reward": -5
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_R09_mult_zero_factor_allowed",
+   "inputs": {
+    "mult_a": 0.0,
+    "mult_b": 2.0,
+    "reward": 10
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 20,
+   "id": "A38_R10_mult_negative_fallback",
+   "inputs": {
+    "mult_a": -1.0,
+    "mult_b": 2.0,
+    "reward": 10
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 20,
+   "id": "A38_R11_mult_nan_fallback",
+   "inputs": {
+    "mult_a": "nan",
+    "mult_b": 2.0,
+    "reward": 10
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 20,
+   "id": "A38_R12_mult_inf_fallback",
+   "inputs": {
+    "mult_a": "inf",
+    "mult_b": 2.0,
+    "reward": 10
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 2147483647,
+   "id": "A38_R13_mult_clamp_int_max",
+   "inputs": {
+    "mult_a": 2.0,
+    "mult_b": 2.0,
+    "reward": 2147483647
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_R14_mult_point3_pair_5",
+   "inputs": {
+    "mult_a": 0.3,
+    "mult_b": 0.3,
+    "reward": 5
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_R15_mult_point3_pair_12",
+   "inputs": {
+    "mult_a": 0.3,
+    "mult_b": 0.3,
+    "reward": 12
+   },
+   "runner": "apply_coin_gained_multiplier",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 9,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 6
+   },
+   "id": "A38_D01_same2_even_base",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3,
+      "is_special": 0
+     },
+     {
+      "alcohol": 3,
+      "is_special": 0
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 7,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 5
+   },
+   "id": "A38_D02_same2_odd_trunc_7p5",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 2,
+      "is_special": 0
+     },
+     {
+      "alcohol": 2,
+      "is_special": 0
+     },
+     {
+      "alcohol": 1,
+      "is_special": 0
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 1,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 1
+   },
+   "id": "A38_D03_same2_base1_trunc_1p5",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 0,
+      "is_special": 0
+     },
+     {
+      "alcohol": 0,
+      "is_special": 0
+     },
+     {
+      "alcohol": 1,
+      "is_special": 0
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 0,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": -6
+   },
+   "id": "A38_D04_same2_negative_clamp0",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": -3,
+      "is_special": 0
+     },
+     {
+      "alcohol": -3,
+      "is_special": 0
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 24,
+    "same_alcohol_count": 3,
+    "special_count": 0,
+    "sum_alcohol": 12
+   },
+   "id": "A38_D05_same3_double",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 4,
+      "is_special": 0
+     },
+     {
+      "alcohol": 4,
+      "is_special": 0
+     },
+     {
+      "alcohol": 4,
+      "is_special": 0
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 16,
+    "same_alcohol_count": 4,
+    "special_count": 0,
+    "sum_alcohol": 16
+   },
+   "id": "A38_D06_same4_no_double",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 4,
+      "is_special": 0
+     },
+     {
+      "alcohol": 4,
+      "is_special": 0
+     },
+     {
+      "alcohol": 4,
+      "is_special": 0
+     },
+     {
+      "alcohol": 4,
+      "is_special": 0
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 25,
+    "same_alcohol_count": 2,
+    "special_count": 1,
+    "sum_alcohol": 12
+   },
+   "id": "A38_D07_same2_with_specials",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 5,
+      "is_special": 0
+     },
+     {
+      "alcohol": 5,
+      "is_special": 0
+     },
+     {
+      "alcohol": 2,
+      "is_special": 1
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 21,
+    "same_alcohol_count": 2,
+    "special_count": 2,
+    "sum_alcohol": 4
+   },
+   "id": "A38_D08_same2_two_specials",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 2,
+      "is_special": 1
+     },
+     {
+      "alcohol": 2,
+      "is_special": 1
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 0,
+    "same_alcohol_count": 3,
+    "special_count": 0,
+    "sum_alcohol": 2147483646
+   },
+   "id": "A38_D09_same3_wrap_to_zero",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 715827882,
+      "is_special": 0
+     },
+     {
+      "alcohol": 715827882,
+      "is_special": 0
+     },
+     {
+      "alcohol": 715827882,
+      "is_special": 0
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 0,
+    "same_alcohol_count": 1,
+    "special_count": 0,
+    "sum_alcohol": -2147483648
+   },
+   "id": "A38_D10_sum_wrap_int_min",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 2147483647,
+      "is_special": 0
+     },
+     {
+      "alcohol": 1,
+      "is_special": 0
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 22,
+    "same_alcohol_count": 2,
+    "special_count": 1,
+    "sum_alcohol": 10
+   },
+   "id": "A38_D11_none_components_skipped",
+   "inputs": {
+    "components": [
+     null,
+     {
+      "alcohol": 5,
+      "is_special": 0
+     },
+     null,
+     {
+      "alcohol": 5,
+      "is_special": 1
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 4,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 6
+   },
+   "id": "A38_D12_mult_half_floor",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3,
+      "is_special": 0
+     },
+     {
+      "alcohol": 3,
+      "is_special": 0
+     }
+    ],
+    "mult_a": 0.5,
+    "mult_b": 1.0
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 2,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 6
+   },
+   "id": "A38_D13_mult_quarter_floor",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3,
+      "is_special": 0
+     },
+     {
+      "alcohol": 3,
+      "is_special": 0
+     }
+    ],
+    "mult_a": 0.5,
+    "mult_b": 0.5
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 18,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 6
+   },
+   "id": "A38_D14_mult_nan_fallback",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3,
+      "is_special": 0
+     },
+     {
+      "alcohol": 3,
+      "is_special": 0
+     }
+    ],
+    "mult_a": "nan",
+    "mult_b": 2.0
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 0,
+    "same_alcohol_count": 0,
+    "special_count": 0,
+    "sum_alcohol": 0
+   },
+   "id": "A38_D15_empty_components",
+   "inputs": {
+    "components": []
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 8,
+    "same_alcohol_count": 3,
+    "special_count": 2,
+    "sum_alcohol": -6
+   },
+   "id": "A38_D16_negative_specials_base",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": -2,
+      "is_special": 0
+     },
+     {
+      "alcohol": -2,
+      "is_special": 1
+     },
+     {
+      "alcohol": -2,
+      "is_special": 1
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 24,
+    "base": 98,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 98,
+    "reward": 98
+   },
+   "id": "A38_V01_overkill_exact_margin_10",
+   "inputs": {
+    "fam": {
+     "alcohol": 24,
+     "alcohol_max": 14
+    },
+    "level_multiplier": null,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 23,
+    "base": 46,
+    "multiplier": 2,
+    "overkill": false,
+    "pre_multiplier_reward": 46,
+    "reward": 46
+   },
+   "id": "A38_V02_overkill_below_margin_9",
+   "inputs": {
+    "fam": {
+     "alcohol": 23,
+     "alcohol_max": 14
+    },
+    "level_multiplier": null,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 24,
+    "base": 48,
+    "multiplier": 2,
+    "overkill": false,
+    "pre_multiplier_reward": 48,
+    "reward": 48
+   },
+   "id": "A38_V03_overkill_blocked_flag",
+   "inputs": {
+    "fam": {
+     "alcohol": 24,
+     "alcohol_max": 14
+    },
+    "level_multiplier": null,
+    "player_status": {
+     "byte_0x120": 1
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 24,
+    "base": 48,
+    "multiplier": 2,
+    "overkill": false,
+    "pre_multiplier_reward": 48,
+    "reward": 48
+   },
+   "id": "A38_V04_overkill_no_player_status",
+   "inputs": {
+    "fam": {
+     "alcohol": 24,
+     "alcohol_max": 14
+    },
+    "level_multiplier": null
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 15,
+    "base": 35,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 35,
+    "reward": 35
+   },
+   "id": "A38_V05_margin_zero_clamped_to_1",
+   "inputs": {
+    "fam": {
+     "alcohol": 15,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 2,
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xEC": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 15,
+    "base": 35,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 35,
+    "reward": 35
+   },
+   "id": "A38_V06_margin_negative_clamped_to_1",
+   "inputs": {
+    "fam": {
+     "alcohol": 15,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 2,
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xEC": -5
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 30,
+    "base": 60,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 60,
+    "reward": 60
+   },
+   "id": "A38_V07_per_alcohol_negative_zero",
+   "inputs": {
+    "fam": {
+     "alcohol": 30,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 2,
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xF0": -3
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 30,
+    "base": 60,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 60,
+    "reward": 60
+   },
+   "id": "A38_V08_per_alcohol_zero",
+   "inputs": {
+    "fam": {
+     "alcohol": 30,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 2,
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xF0": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 15,
+    "base": 45,
+    "multiplier": 3,
+    "overkill": false,
+    "pre_multiplier_reward": 45,
+    "reward": 45
+   },
+   "id": "A38_V09_player_plus_fam_sum",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 3,
+    "player": {
+     "alcohol": 5
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": -3,
+    "base": -6,
+    "multiplier": 2,
+    "overkill": false,
+    "pre_multiplier_reward": 0,
+    "reward": 0
+   },
+   "id": "A38_V10_negative_alcohol_sum_clamp0",
+   "inputs": {
+    "fam": {
+     "alcohol": -5,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 2,
+    "player": {
+     "alcohol": 2
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 20,
+    "base": 0,
+    "multiplier": 0,
+    "overkill": false,
+    "pre_multiplier_reward": 0,
+    "reward": 0
+   },
+   "id": "A38_V11_level_multiplier_zero",
+   "inputs": {
+    "fam": {
+     "alcohol": 20,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 20,
+    "base": 0,
+    "multiplier": 0,
+    "overkill": false,
+    "pre_multiplier_reward": 0,
+    "reward": 0
+   },
+   "id": "A38_V12_level_multiplier_negative",
+   "inputs": {
+    "fam": {
+     "alcohol": 20,
+     "alcohol_max": 14
+    },
+    "level_multiplier": -7,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 2,
+    "base": 4294967294,
+    "multiplier": 2147483647,
+    "overkill": false,
+    "pre_multiplier_reward": 2147483647,
+    "reward": 2147483647
+   },
+   "id": "A38_V13_level_multiplier_int_max_clamp",
+   "inputs": {
+    "fam": {
+     "alcohol": 2,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 2147483647,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": -2147483648,
+    "base": 6442450869,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 2147483647,
+    "reward": 2147483647
+   },
+   "id": "A38_V14_alcohol_sum_int32_wrap",
+   "inputs": {
+    "fam": {
+     "alcohol": 2147483647,
+     "alcohol_max": 14
+    },
+    "level_multiplier": 2,
+    "player": {
+     "alcohol": 1
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 24,
+    "base": 98,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 98,
+    "reward": 24
+   },
+   "id": "A38_V15_mult_fraction_half_quarter",
+   "inputs": {
+    "fam": {
+     "alcohol": 24,
+     "alcohol_max": 14
+    },
+    "level_multiplier": null,
+    "mult_a": 0.5,
+    "mult_b": 0.5,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 24,
+    "base": 98,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 98,
+    "reward": 196
+   },
+   "id": "A38_V16_mult_nan_fallback",
+   "inputs": {
+    "fam": {
+     "alcohol": 24,
+     "alcohol_max": 14
+    },
+    "level_multiplier": null,
+    "mult_a": "nan",
+    "mult_b": 2.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 30,
+    "base": 140,
+    "multiplier": 2,
+    "overkill": true,
+    "pre_multiplier_reward": 140,
+    "reward": 140
+   },
+   "id": "A38_V17_rule_null_defaults",
+   "inputs": {
+    "fam": {
+     "alcohol": 30,
+     "alcohol_max": 14
+    },
+    "level_multiplier": null,
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": "null"
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": {
+    "alcohol_sum": 9,
+    "base": 18,
+    "multiplier": 2,
+    "overkill": false,
+    "pre_multiplier_reward": 18,
+    "reward": 18
+   },
+   "id": "A38_V18_fam_null_player_only",
+   "inputs": {
+    "fam": null,
+    "level_multiplier": 2,
+    "player": {
+     "alcohol": 9
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "calc_victory_coin_reward",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_O01_excess_exact_margin_true",
+   "inputs": {
+    "fam": {
+     "alcohol": 24,
+     "alcohol_max": 14
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_O02_excess_margin_minus1_false",
+   "inputs": {
+    "fam": {
+     "alcohol": 23,
+     "alcohol_max": 14
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_O03_excess_zero_false",
+   "inputs": {
+    "fam": {
+     "alcohol": 14,
+     "alcohol_max": 14
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_O04_status_byte_nonzero_false",
+   "inputs": {
+    "fam": {
+     "alcohol": 40,
+     "alcohol_max": 14
+    },
+    "player_status": {
+     "byte_0x120": 1
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_O05_rule_margin_negative_clamp1",
+   "inputs": {
+    "fam": {
+     "alcohol": 15,
+     "alcohol_max": 14
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xEC": -9
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_O06_rule_null_margin10",
+   "inputs": {
+    "fam": {
+     "alcohol": 24,
+     "alcohol_max": 14
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": "null"
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_O07_excess_wrap_int_min_minus_int_max",
+   "inputs": {
+    "fam": {
+     "alcohol": -2147483648,
+     "alcohol_max": 2147483647
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_O08_excess_wrap_rule_margin1_true",
+   "inputs": {
+    "fam": {
+     "alcohol": -2147483648,
+     "alcohol_max": 2147483647
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xEC": 1
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_O09_get_excess_wrap",
+   "inputs": {
+    "fam": {
+     "alcohol": -2147483648,
+     "alcohol_max": 2147483647
+    }
+   },
+   "runner": "get_excess_alcohol",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_O10_get_excess_negative_clamped",
+   "inputs": {
+    "fam": {
+     "alcohol": 5,
+     "alcohol_max": 14
+    }
+   },
+   "runner": "get_excess_alcohol",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_O11_get_excess_null",
+   "inputs": {
+    "fam": null
+   },
+   "runner": "get_excess_alcohol",
+   "units": [
+    "P86_EDGE_OVERKILL"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_LN1_minus1_0",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 0
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_LN1_exact_0",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 0
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_LN1_plus1_1",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 1
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_LN2_minus1_29",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 29
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_LN2_exact_30",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 30
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_LN2_plus1_31",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 31
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_LN3_minus1_62",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 62
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_LN3_exact_63",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 63
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_LN3_plus1_64",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 64
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_LN4_minus1_99",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 99
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_LN4_exact_100",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 100
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_LN4_plus1_101",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 101
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_LH1_minus1_0",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 0
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_LH1_exact_0",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 0
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_LH1_plus1_1",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 1
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_LH2_minus1_32",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 32
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_LH2_exact_33",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 33
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_LH2_plus1_34",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 34
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_LH3_minus1_70",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 70
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_LH3_exact_71",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 71
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_LH3_plus1_72",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 72
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_LH4_minus1_114",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 114
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_LH4_exact_115",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 115
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_LH4_plus1_116",
+   "inputs": {
+    "difficulty": 1,
+    "xp": 116
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_L_neg_xp_normal",
+   "inputs": {
+    "difficulty": 0,
+    "xp": -1
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_L_neg_xp_hard",
+   "inputs": {
+    "difficulty": 1,
+    "xp": -1
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 20,
+   "id": "A38_L_int_max_xp",
+   "inputs": {
+    "difficulty": 0,
+    "xp": 2147483647
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_L_rows_null",
+   "inputs": {
+    "difficulty": 0,
+    "rows": "null",
+    "xp": 100
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_L_rows_empty",
+   "inputs": {
+    "difficulty": 0,
+    "rows": [],
+    "xp": 100
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_L_hard_neg_falls_back_normal",
+   "inputs": {
+    "difficulty": 1,
+    "rows": [
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 0,
+      "XPToThisLevelHard": 0
+     },
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 10,
+      "XPToThisLevelHard": -1
+     },
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 20,
+      "XPToThisLevelHard": 30
+     }
+    ],
+    "xp": 10
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_L_override_1",
+   "inputs": {
+    "difficulty": 0,
+    "rule": {
+     "0x180": 1
+    },
+    "xp": 500
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_L_override_3",
+   "inputs": {
+    "difficulty": 0,
+    "rule": {
+     "0x180": 3
+    },
+    "xp": 500
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 11,
+   "id": "A38_L_override_0_ignored",
+   "inputs": {
+    "difficulty": 0,
+    "rule": {
+     "0x180": 0
+    },
+    "xp": 500
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 11,
+   "id": "A38_L_override_neg_ignored",
+   "inputs": {
+    "difficulty": 0,
+    "rule": {
+     "0x180": -2
+    },
+    "xp": 500
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 11,
+   "id": "A38_L_override_gt_rows",
+   "inputs": {
+    "difficulty": 0,
+    "rule": {
+     "0x180": 100
+    },
+    "xp": 500
+   },
+   "runner": "calc_level_for_xp",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "id": "A38_L_cum_table_normal",
+   "inputs": {
+    "difficulty": 0
+   },
+   "runner": "cumulative_xp_table",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "id": "A38_L_cum_table_hard",
+   "inputs": {
+    "difficulty": 1
+   },
+   "runner": "cumulative_xp_table",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": [
+    0,
+    10,
+    40
+   ],
+   "id": "A38_L_cum_table_hard_neg_fallback",
+   "inputs": {
+    "difficulty": 1,
+    "rows": [
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 0,
+      "XPToThisLevelHard": 0
+     },
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 10,
+      "XPToThisLevelHard": -1
+     },
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 20,
+      "XPToThisLevelHard": 30
+     }
+    ]
+   },
+   "runner": "cumulative_xp_table",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": [],
+   "id": "A38_L_cum_table_rows_null",
+   "inputs": {
+    "difficulty": 0,
+    "rows": "null"
+   },
+   "runner": "cumulative_xp_table",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 20,
+   "id": "A38_L_max_level_rows_null",
+   "inputs": {
+    "rows": "null"
+   },
+   "runner": "max_player_level",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_L_max_level_rows_empty",
+   "inputs": {
+    "rows": []
+   },
+   "runner": "max_player_level",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_L_max_level_override",
+   "inputs": {
+    "rule": {
+     "0x180": 4
+    }
+   },
+   "runner": "max_player_level",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_X01_eff_neg_xp_clamp0",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": -10
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 99,
+   "id": "A38_X02_eff_normal_ignores_mult",
+   "inputs": {
+    "difficulty": 0,
+    "rule": {
+     "0x84": 1.5
+    },
+    "total_xp": 99
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 148,
+   "id": "A38_X03_eff_hard_1p5",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {
+     "0x84": 1.5
+    },
+    "total_xp": 99
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 123,
+   "id": "A38_X04_eff_hard_1p25_floor",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {
+     "0x84": 1.25
+    },
+    "total_xp": 99
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_X05_eff_hard_0_mult_allowed",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {
+     "0x84": 0.0
+    },
+    "total_xp": 99
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 99,
+   "id": "A38_X06_eff_hard_neg_fallback",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {
+     "0x84": -2.0
+    },
+    "total_xp": 99
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_X07_eff_hard_tiny_positive_floor0",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {
+     "0x84": 1e-09
+    },
+    "total_xp": 99
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 2147483647,
+   "id": "A38_X08_eff_int_max_clamp",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {
+     "0x84": 2.0
+    },
+    "total_xp": 2147483647
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 99,
+   "id": "A38_X09_eff_rule_null",
+   "inputs": {
+    "difficulty": 1,
+    "rule": "null",
+    "total_xp": 99
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": 16777217,
+   "id": "A38_X10_eff_f32_precision_floor",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {
+     "0x84": 1.0
+    },
+    "total_xp": 16777217
+   },
+   "runner": "effective_total_xp",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": null,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": 10
+    },
+    "run_before": 5,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 10,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B01_early_out_zero_run_flag",
+   "inputs": {
+    "amount": 0,
+    "state": {
+     "broadcast_flag": 0,
+     "run_alcohol_consumed": 5,
+     "total_xp": 10
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "result": {
+     "effective_xp": null,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": 10
+    },
+    "run_before": 5,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 10,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B02_early_out_negative_amount",
+   "inputs": {
+    "amount": -50,
+    "state": {
+     "broadcast_flag": 1,
+     "run_alcohol_consumed": 5,
+     "total_xp": 10
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "result": {
+     "effective_xp": null,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": 10
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 0,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 10,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B03_early_out_rows_null",
+   "inputs": {
+    "amount": 50,
+    "rows": "null",
+    "state": {
+     "run_alcohol_consumed": 0,
+     "total_xp": 10
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "result": {
+     "effective_xp": null,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": 10
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 0,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 10,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B04_zero_xp_keeps_total",
+   "inputs": {
+    "amount": 0,
+    "state": {
+     "broadcast_flag": 0,
+     "level": 1,
+     "total_xp": 10
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "effective_xp_changed",
+      2147483647
+     ],
+     [
+      "alcohol_max_changed",
+      [
+       0,
+       34
+      ]
+     ],
+     [
+      "lp_changed",
+      [
+       0,
+       3
+      ]
+     ],
+     [
+      "level_changed",
+      [
+       1,
+       20
+      ]
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": 2147483647,
+     "level": 20,
+     "level_up_params": [
+      {
+       "display_fallback": "酔い度上限",
+       "display_key": "SYS_05BTN_MNU_020",
+       "display_key_va": 5495835216,
+       "field": "AlcoholMax",
+       "new_value": 34,
+       "old_value": 15,
+       "parameter_name": "酔い度上限",
+       "parameter_name_va": 5495835200,
+       "row_offset": 16
+      },
+      {
+       "display_fallback": "初期トリック使用可能数",
+       "display_key": "SYS_05BTN_MNU_022",
+       "display_key_va": 5495835280,
+       "field": "TrickCount",
+       "new_value": 2,
+       "old_value": 0,
+       "parameter_name": "初期トリック使用可能数",
+       "parameter_name_va": 5495835256,
+       "row_offset": 20
+      },
+      {
+       "display_fallback": "手札上限",
+       "display_key": "SYS_05BTN_MNU_023",
+       "display_key_va": 5495835336,
+       "field": "HandLimit",
+       "new_value": 7,
+       "old_value": 2,
+       "parameter_name": "手札上限",
+       "parameter_name_va": 5495835320,
+       "row_offset": 24
+      },
+      {
+       "display_fallback": "残機（ロウソクの数）",
+       "display_key": "SYS_05BTN_MNU_021",
+       "display_key_va": 5495835400,
+       "field": "LP",
+       "new_value": 3,
+       "old_value": 0,
+       "parameter_name": "残機（ロウソクの数）",
+       "parameter_name_va": 5495835376,
+       "row_offset": 28
+      }
+     ],
+     "leveled_up": true,
+     "total_xp": 2147483647
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 34,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 7,
+     "level": 20,
+     "lp": 3,
+     "max_lp": 3,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 7,
+     "soul_variety": 13,
+     "total_xp": 2147483647,
+     "trick_count": 2
+    }
+   },
+   "id": "A38_B05_sum_clamp_int_max",
+   "inputs": {
+    "amount": 100,
+    "state": {
+     "level": 1,
+     "total_xp": 2147483642
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "effective_xp_changed",
+      0
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": 0,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": -50
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": -50,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B06_negative_total_plus_amount",
+   "inputs": {
+    "amount": 50,
+    "state": {
+     "level": 1,
+     "total_xp": -100
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "effective_xp_changed",
+      30
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": 30,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": 20
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 1,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 20,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B07_hard_1p5_mult_level_up",
+   "inputs": {
+    "amount": 20,
+    "rule": {
+     "0x84": 1.5
+    },
+    "state": {
+     "difficulty": 1,
+     "level": 1,
+     "total_xp": 0
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "effective_xp_changed",
+      0
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": 0,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": 1000
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 1,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 1000,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B08_hard_0_mult_no_level_up",
+   "inputs": {
+    "amount": 1000,
+    "rule": {
+     "0x84": 0.0
+    },
+    "state": {
+     "difficulty": 1,
+     "level": 1,
+     "total_xp": 0
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "effective_xp_changed",
+      30
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": 30,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": 20
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 5,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 20,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B09_final_level_forces_hard",
+   "inputs": {
+    "amount": 20,
+    "rule": {
+     "0x84": 1.5
+    },
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 0,
+     "level": 1,
+     "total_xp": 0
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "effective_xp_changed",
+      30
+     ],
+     [
+      "alcohol_max_changed",
+      [
+       0,
+       10
+      ]
+     ],
+     [
+      "lp_changed",
+      [
+       10,
+       8
+      ]
+     ],
+     [
+      "level_changed",
+      [
+       1,
+       2
+      ]
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": 30,
+     "level": 2,
+     "level_up_params": [
+      {
+       "display_fallback": "残機（ロウソクの数）",
+       "display_key": "SYS_05BTN_MNU_021",
+       "display_key_va": 5495835400,
+       "field": "LP",
+       "new_value": 8,
+       "old_value": 5,
+       "parameter_name": "残機（ロウソクの数）",
+       "parameter_name_va": 5495835376,
+       "row_offset": 28
+      }
+     ],
+     "leveled_up": true,
+     "total_xp": 30
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 2,
+     "level": 2,
+     "lp": 8,
+     "max_lp": 8,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 1,
+     "soul_variety": 1,
+     "total_xp": 30,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B10_lp_carry_old_max_greater",
+   "inputs": {
+    "amount": 30,
+    "rows": [
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 5,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 0,
+      "XPToThisLevelHard": 0
+     },
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 8,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 30,
+      "XPToThisLevelHard": 30
+     }
+    ],
+    "state": {
+     "level": 1,
+     "lp": 10,
+     "max_lp": 20,
+     "total_xp": 0
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "effective_xp_changed",
+      30
+     ],
+     [
+      "alcohol_max_changed",
+      [
+       0,
+       10
+      ]
+     ],
+     [
+      "lp_changed",
+      [
+       -3,
+       1
+      ]
+     ],
+     [
+      "level_changed",
+      [
+       1,
+       2
+      ]
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": 30,
+     "level": 2,
+     "level_up_params": [
+      {
+       "display_fallback": "残機（ロウソクの数）",
+       "display_key": "SYS_05BTN_MNU_021",
+       "display_key_va": 5495835400,
+       "field": "LP",
+       "new_value": 9,
+       "old_value": 5,
+       "parameter_name": "残機（ロウソクの数）",
+       "parameter_name_va": 5495835376,
+       "row_offset": 28
+      }
+     ],
+     "leveled_up": true,
+     "total_xp": 30
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 2,
+     "level": 2,
+     "lp": 1,
+     "max_lp": 9,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 1,
+     "soul_variety": 1,
+     "total_xp": 30,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B11_lp_carry_negative_old_lp",
+   "inputs": {
+    "amount": 30,
+    "rows": [
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 5,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 0,
+      "XPToThisLevelHard": 0
+     },
+     {
+      "AlcoholMax": 10,
+      "HandLimit": 2,
+      "LP": 9,
+      "SoulCapacity": 1,
+      "SoulVariety": 1,
+      "TrickCount": 0,
+      "XPToThisLevel": 30,
+      "XPToThisLevelHard": 30
+     }
+    ],
+    "state": {
+     "level": 1,
+     "lp": -3,
+     "max_lp": 5,
+     "total_xp": 0
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "effective_xp_changed",
+      500
+     ],
+     [
+      "alcohol_max_changed",
+      [
+       0,
+       25
+      ]
+     ],
+     [
+      "lp_changed",
+      [
+       0,
+       3
+      ]
+     ],
+     [
+      "level_changed",
+      [
+       1,
+       11
+      ]
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "result": {
+     "effective_xp": 500,
+     "level": 11,
+     "level_up_params": [
+      {
+       "display_fallback": "酔い度上限",
+       "display_key": "SYS_05BTN_MNU_020",
+       "display_key_va": 5495835216,
+       "field": "AlcoholMax",
+       "new_value": 25,
+       "old_value": 15,
+       "parameter_name": "酔い度上限",
+       "parameter_name_va": 5495835200,
+       "row_offset": 16
+      },
+      {
+       "display_fallback": "初期トリック使用可能数",
+       "display_key": "SYS_05BTN_MNU_022",
+       "display_key_va": 5495835280,
+       "field": "TrickCount",
+       "new_value": 1,
+       "old_value": 0,
+       "parameter_name": "初期トリック使用可能数",
+       "parameter_name_va": 5495835256,
+       "row_offset": 20
+      },
+      {
+       "display_fallback": "手札上限",
+       "display_key": "SYS_05BTN_MNU_023",
+       "display_key_va": 5495835336,
+       "field": "HandLimit",
+       "new_value": 5,
+       "old_value": 2,
+       "parameter_name": "手札上限",
+       "parameter_name_va": 5495835320,
+       "row_offset": 24
+      },
+      {
+       "display_fallback": "残機（ロウソクの数）",
+       "display_key": "SYS_05BTN_MNU_021",
+       "display_key_va": 5495835400,
+       "field": "LP",
+       "new_value": 3,
+       "old_value": 0,
+       "parameter_name": "残機（ロウソクの数）",
+       "parameter_name_va": 5495835376,
+       "row_offset": 28
+      }
+     ],
+     "leveled_up": true,
+     "total_xp": 500
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 25,
+     "broadcast_flag": 1,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 5,
+     "level": 11,
+     "lp": 3,
+     "max_lp": 3,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 5,
+     "soul_variety": 10,
+     "total_xp": 500,
+     "trick_count": 1
+    }
+   },
+   "id": "A38_B12_skip_multiple_levels",
+   "inputs": {
+    "amount": 500,
+    "state": {
+     "level": 1,
+     "total_xp": 0
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "result": {
+     "effective_xp": null,
+     "level": 1,
+     "level_up_params": [],
+     "leveled_up": false,
+     "total_xp": 10
+    },
+    "run_before": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 0,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 10,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_B13_amount_zero_keeps_flag",
+   "inputs": {
+    "amount": 0,
+    "state": {
+     "broadcast_flag": 0,
+     "level": 1,
+     "run_alcohol_consumed": 0,
+     "total_xp": 10
+    }
+   },
+   "runner": "add_battle_xp",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "+0",
+   "id": "A38_S_zero_plain",
+   "inputs": {
+    "leading_space": false,
+    "value": 0
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "+ 0",
+   "id": "A38_S_zero_space",
+   "inputs": {
+    "leading_space": true,
+    "value": 0
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "-1",
+   "id": "A38_S_neg1_plain",
+   "inputs": {
+    "leading_space": false,
+    "value": -1
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "- 1",
+   "id": "A38_S_neg1_space",
+   "inputs": {
+    "leading_space": true,
+    "value": -1
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "+999",
+   "id": "A38_S_999_plain",
+   "inputs": {
+    "leading_space": false,
+    "value": 999
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "+ 999",
+   "id": "A38_S_999_space",
+   "inputs": {
+    "leading_space": true,
+    "value": 999
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "+1,000",
+   "id": "A38_S_1000_plain",
+   "inputs": {
+    "leading_space": false,
+    "value": 1000
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "+ 1,000",
+   "id": "A38_S_1000_space",
+   "inputs": {
+    "leading_space": true,
+    "value": 1000
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "-999",
+   "id": "A38_S_neg999_plain",
+   "inputs": {
+    "leading_space": false,
+    "value": -999
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "- 999",
+   "id": "A38_S_neg999_space",
+   "inputs": {
+    "leading_space": true,
+    "value": -999
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "-1,000",
+   "id": "A38_S_neg1000_plain",
+   "inputs": {
+    "leading_space": false,
+    "value": -1000
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "- 1,000",
+   "id": "A38_S_neg1000_space",
+   "inputs": {
+    "leading_space": true,
+    "value": -1000
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "-2,147,483,648",
+   "id": "A38_S_int_min_plain",
+   "inputs": {
+    "leading_space": false,
+    "value": -2147483648
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "- 2,147,483,648",
+   "id": "A38_S_int_min_space",
+   "inputs": {
+    "leading_space": true,
+    "value": -2147483648
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "+2,147,483,647",
+   "id": "A38_S_int_max_plain",
+   "inputs": {
+    "leading_space": false,
+    "value": 2147483647
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "+ 2,147,483,647",
+   "id": "A38_S_int_max_space",
+   "inputs": {
+    "leading_space": true,
+    "value": 2147483647
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_C_step_0_24",
+   "inputs": {
+    "current": 0,
+    "goal": 24
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_C_step_0_25",
+   "inputs": {
+    "current": 0,
+    "goal": 25
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_C_step_0_26",
+   "inputs": {
+    "current": 0,
+    "goal": 26
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_C_step_0_49",
+   "inputs": {
+    "current": 0,
+    "goal": 49
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "A38_C_step_0_50",
+   "inputs": {
+    "current": 0,
+    "goal": 50
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_C_step_0_51",
+   "inputs": {
+    "current": 0,
+    "goal": 51
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_C_step_0_74",
+   "inputs": {
+    "current": 0,
+    "goal": 74
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_C_step_0_75",
+   "inputs": {
+    "current": 0,
+    "goal": 75
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_C_step_0_76",
+   "inputs": {
+    "current": 0,
+    "goal": 76
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_C_step_100_100",
+   "inputs": {
+    "current": 100,
+    "goal": 100
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_C_step_100_101",
+   "inputs": {
+    "current": 100,
+    "goal": 101
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_C_step_100_99",
+   "inputs": {
+    "current": 100,
+    "goal": 99
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 40,
+   "id": "A38_C_step_1000_0",
+   "inputs": {
+    "current": 1000,
+    "goal": 0
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 40,
+   "id": "A38_C_step_0_1000",
+   "inputs": {
+    "current": 0,
+    "goal": 1000
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_C_step_-50_50",
+   "inputs": {
+    "current": -50,
+    "goal": 50
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": {
+    "final": 79,
+    "reached": false,
+    "step_from_start": 4,
+    "trace": [
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     31,
+     34,
+     37,
+     40,
+     43,
+     46,
+     49,
+     52,
+     54,
+     56,
+     58,
+     60,
+     62,
+     64,
+     66,
+     68,
+     70,
+     72,
+     74,
+     76,
+     77,
+     78,
+     79
+    ]
+   },
+   "id": "A38_C_tick_0_100_30",
+   "inputs": {
+    "current": 0,
+    "goal": 100,
+    "steps": 30
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": {
+    "final": 995,
+    "reached": false,
+    "step_from_start": 40,
+    "trace": [
+     40,
+     79,
+     116,
+     152,
+     186,
+     219,
+     251,
+     281,
+     310,
+     338,
+     365,
+     391,
+     416,
+     440,
+     463,
+     485,
+     506,
+     526,
+     545,
+     564,
+     582,
+     599,
+     616,
+     632,
+     647,
+     662,
+     676,
+     689,
+     702,
+     714,
+     726,
+     737,
+     748,
+     759,
+     769,
+     779,
+     788,
+     797,
+     806,
+     814,
+     822,
+     830,
+     837,
+     844,
+     851,
+     857,
+     863,
+     869,
+     875,
+     880,
+     885,
+     890,
+     895,
+     900,
+     904,
+     908,
+     912,
+     916,
+     920,
+     924,
+     928,
+     931,
+     934,
+     937,
+     940,
+     943,
+     946,
+     949,
+     952,
+     954,
+     956,
+     958,
+     960,
+     962,
+     964,
+     966,
+     968,
+     970,
+     972,
+     974,
+     976,
+     977,
+     978,
+     979,
+     980,
+     981,
+     982,
+     983,
+     984,
+     985,
+     986,
+     987,
+     988,
+     989,
+     990,
+     991,
+     992,
+     993,
+     994,
+     995
+    ]
+   },
+   "id": "A38_C_tick_0_1000_100",
+   "inputs": {
+    "current": 0,
+    "goal": 1000,
+    "steps": 100
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": {
+    "final": 5,
+    "reached": false,
+    "step_from_start": 40,
+    "trace": [
+     960,
+     921,
+     884,
+     848,
+     814,
+     781,
+     749,
+     719,
+     690,
+     662,
+     635,
+     609,
+     584,
+     560,
+     537,
+     515,
+     494,
+     474,
+     455,
+     436,
+     418,
+     401,
+     384,
+     368,
+     353,
+     338,
+     324,
+     311,
+     298,
+     286,
+     274,
+     263,
+     252,
+     241,
+     231,
+     221,
+     212,
+     203,
+     194,
+     186,
+     178,
+     170,
+     163,
+     156,
+     149,
+     143,
+     137,
+     131,
+     125,
+     120,
+     115,
+     110,
+     105,
+     100,
+     96,
+     92,
+     88,
+     84,
+     80,
+     76,
+     72,
+     69,
+     66,
+     63,
+     60,
+     57,
+     54,
+     51,
+     48,
+     46,
+     44,
+     42,
+     40,
+     38,
+     36,
+     34,
+     32,
+     30,
+     28,
+     26,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5
+    ]
+   },
+   "id": "A38_C_tick_1000_0_100",
+   "inputs": {
+    "current": 1000,
+    "goal": 0,
+    "steps": 100
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": {
+    "final": 50,
+    "reached": true,
+    "step_from_start": 1,
+    "trace": [
+     50
+    ]
+   },
+   "id": "A38_C_tick_50_50_5",
+   "inputs": {
+    "current": 50,
+    "goal": 50,
+    "steps": 5
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": {
+    "final": 6,
+    "reached": false,
+    "step_from_start": 2,
+    "trace": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "id": "A38_C_tick_0_26_5",
+   "inputs": {
+    "current": 0,
+    "goal": 26,
+    "steps": 5
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": {
+    "final": 97,
+    "reached": true,
+    "step_from_start": 1,
+    "trace": [
+     99,
+     98,
+     97
+    ]
+   },
+   "id": "A38_C_tick_100_97_3",
+   "inputs": {
+    "current": 100,
+    "goal": 97,
+    "steps": 3
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "P86_EDGE_TIES"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "coin_changed_0x40",
+      [
+       900,
+       999
+      ]
+     ],
+     [
+      "COIN_EARNED",
+      {
+       "amount": 99,
+       "fname_va": 5495835632
+      }
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "return": 999,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 999,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K01_add_overflow_clamp_cap",
+   "inputs": {
+    "delta": 2147483647,
+    "state": {
+     "coin": 900
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "coin_changed_0x40",
+      [
+       5,
+       0
+      ]
+     ],
+     [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 0
+      }
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "return": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 0,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K02_add_underflow_clamp0",
+   "inputs": {
+    "delta": -2147483648,
+    "state": {
+     "coin": 5
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "coin_changed_0x40",
+      [
+       5,
+       0
+      ]
+     ],
+     [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 0
+      }
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "return": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 0,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K03_add_to_zero_coin_zero_event",
+   "inputs": {
+    "delta": -5,
+    "state": {
+     "broadcast_flag": 0,
+     "coin": 5
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "return": 5,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 0,
+     "coin": 5,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K04_add_same_no_events",
+   "inputs": {
+    "delta": 0,
+    "state": {
+     "broadcast_flag": 0,
+     "coin": 5
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "return": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 0,
+     "coin": 0,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K05_add_cap_zero",
+   "inputs": {
+    "delta": 10,
+    "rule": {
+     "0xE4": 0
+    },
+    "state": {
+     "coin": 0
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "coin_changed_0x40",
+      [
+       3,
+       0
+      ]
+     ],
+     [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 0
+      }
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "return": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 0,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K06_add_cap_negative",
+   "inputs": {
+    "delta": 10,
+    "rule": {
+     "0xE4": -1
+    },
+    "state": {
+     "coin": 3
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "coin_changed_0x40",
+      [
+       -10,
+       5
+      ]
+     ],
+     [
+      "COIN_EARNED",
+      {
+       "amount": 15,
+       "fname_va": 5495835632
+      }
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "return": 5,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 5,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K07_add_negative_coin_state",
+   "inputs": {
+    "delta": 15,
+    "state": {
+     "coin": -10
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "coin_changed_0x40",
+      [
+       7,
+       0
+      ]
+     ],
+     [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 0
+      }
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "return": 0,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 0,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K08_set_negative_clamp0",
+   "inputs": {
+    "state": {
+     "coin": 7
+    },
+    "value": -100
+   },
+   "runner": "set_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "coin_changed_0x40",
+      [
+       7,
+       999
+      ]
+     ],
+     [
+      "COIN_EARNED",
+      {
+       "amount": 992,
+       "fname_va": 5495835632
+      }
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "return": 999,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 999,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K09_set_above_cap",
+   "inputs": {
+    "state": {
+     "coin": 7
+    },
+    "value": 5000
+   },
+   "runner": "set_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "return": 7,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 0,
+     "coin": 7,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K10_set_same_noop",
+   "inputs": {
+    "state": {
+     "broadcast_flag": 0,
+     "coin": 7
+    },
+    "value": 7
+   },
+   "runner": "set_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "coin_changed_0x40",
+      [
+       0,
+       10
+      ]
+     ],
+     [
+      "one_shot_flag_broadcast",
+      true
+     ]
+    ],
+    "return": 10,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "coin": 10,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K11_add_broadcast_gain_false",
+   "inputs": {
+    "broadcast_gain": false,
+    "delta": 10,
+    "state": {
+     "coin": 0
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "return": 2147483647,
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 0,
+     "coin": 2147483647,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_K12_add_int_max_coin_state_wrap",
+   "inputs": {
+    "delta": 1,
+    "rule": "null",
+    "state": {
+     "coin": 2147483647
+    }
+   },
+   "runner": "add_coin",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "alcohol_max_changed",
+      [
+       0,
+       99
+      ]
+     ]
+    ],
+    "state": {
+     "alcohol_max": 99,
+     "broadcast_flag": 0,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": -2,
+     "max_lp": -2,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": -1,
+     "soul_variety": -4,
+     "total_xp": 0,
+     "trick_count": 5
+    }
+   },
+   "id": "A38_P01_apply_level_row_caps",
+   "inputs": {
+    "row": {
+     "AlcoholMax": 500,
+     "HandLimit": -3,
+     "LP": -2,
+     "SoulCapacity": -1,
+     "SoulVariety": -4,
+     "TrickCount": 9,
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0
+    },
+    "state": {
+     "alcohol_max": 0
+    }
+   },
+   "runner": "apply_level_row",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 0,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 0,
+     "level": 1,
+     "lp": 3,
+     "max_lp": 3,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 1,
+     "soul_variety": 1,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_P02_apply_level_row_neg_alc",
+   "inputs": {
+    "row": {
+     "AlcoholMax": -5,
+     "HandLimit": 0,
+     "LP": 3,
+     "SoulCapacity": 1,
+     "SoulVariety": 1,
+     "TrickCount": -1,
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0
+    },
+    "state": {
+     "alcohol_max": 0
+    }
+   },
+   "runner": "apply_level_row",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [
+     [
+      "alcohol_max_changed",
+      [
+       99,
+       50
+      ]
+     ]
+    ],
+    "state": {
+     "alcohol_max": 50,
+     "broadcast_flag": 0,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 2,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 1,
+     "soul_variety": 1,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_P03_apply_level_row_rule_cap",
+   "inputs": {
+    "row": {
+     "AlcoholMax": 99,
+     "HandLimit": 2,
+     "LP": 0,
+     "SoulCapacity": 1,
+     "SoulVariety": 1,
+     "TrickCount": 0,
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0
+    },
+    "rule": {
+     "0xF8": 50
+    },
+    "state": {
+     "alcohol_max": 99
+    }
+   },
+   "runner": "apply_level_row",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": {
+    "events": [],
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "coin": 300,
+     "current_game_level": 1,
+     "difficulty": 0,
+     "hand_limit": 2,
+     "level": 1,
+     "lp": 0,
+     "max_lp": 0,
+     "run_alcohol_consumed": 0,
+     "soul_capacity": 1,
+     "soul_variety": 1,
+     "total_xp": 0,
+     "trick_count": 0
+    }
+   },
+   "id": "A38_P04_apply_level_row_no_change_event",
+   "inputs": {
+    "row": {
+     "AlcoholMax": 10,
+     "HandLimit": 2,
+     "LP": 0,
+     "SoulCapacity": 1,
+     "SoulVariety": 1,
+     "TrickCount": 0,
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0
+    },
+    "state": {
+     "alcohol_max": 10
+    }
+   },
+   "runner": "apply_level_row",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": [],
+   "id": "A38_P05_param_diff_equal_rows",
+   "inputs": {
+    "new_row": {
+     "AlcoholMax": 10,
+     "HandLimit": 2,
+     "LP": 3,
+     "SoulCapacity": 1,
+     "SoulVariety": 1,
+     "TrickCount": 1,
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0
+    },
+    "old_row": {
+     "AlcoholMax": 10,
+     "HandLimit": 2,
+     "LP": 3,
+     "SoulCapacity": 1,
+     "SoulVariety": 1,
+     "TrickCount": 1,
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0
+    }
+   },
+   "runner": "make_level_up_param_diff",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": [
+    {
+     "display_fallback": "残機（ロウソクの数）",
+     "display_key": "SYS_05BTN_MNU_021",
+     "display_key_va": 5495835400,
+     "field": "LP",
+     "new_value": 4,
+     "old_value": 3,
+     "parameter_name": "残機（ロウソクの数）",
+     "parameter_name_va": 5495835376,
+     "row_offset": 28
+    }
+   ],
+   "id": "A38_P06_param_diff_only_lp_changed",
+   "inputs": {
+    "new_row": {
+     "AlcoholMax": 10,
+     "HandLimit": 2,
+     "LP": 4,
+     "SoulCapacity": 1,
+     "SoulVariety": 1,
+     "TrickCount": 1,
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0
+    },
+    "old_row": {
+     "AlcoholMax": 10,
+     "HandLimit": 2,
+     "LP": 3,
+     "SoulCapacity": 1,
+     "SoulVariety": 1,
+     "TrickCount": 1,
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0
+    }
+   },
+   "runner": "make_level_up_param_diff",
+   "units": [
+    "P86_EDGE_BOUNDS"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "A38_T01_retry_hidden_override",
+   "inputs": {
+    "default_text": "D",
+    "hide_retry_button": true,
+    "override_text": "X"
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": "D",
+   "id": "A38_T02_retry_override_empty_falls_default",
+   "inputs": {
+    "default_text": "D",
+    "hide_retry_button": false,
+    "override_text": ""
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": "D",
+   "id": "A38_T03_retry_override_null_falls_default",
+   "inputs": {
+    "default_text": "D",
+    "hide_retry_button": false,
+    "override_text": null
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "A38_T04_retry_default_empty",
+   "inputs": {
+    "default_text": "",
+    "hide_retry_button": false,
+    "override_text": null
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_T05_difficulty_persisted_hard",
+   "inputs": {
+    "state": {
+     "difficulty": 1
+    }
+   },
+   "runner": "get_difficulty",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_T06_difficulty_final_level_forces_hard",
+   "inputs": {
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 0
+    }
+   },
+   "runner": "get_difficulty",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_T07_difficulty_final_level_rule_count1",
+   "inputs": {
+    "rule": {
+     "0x120": 1
+    },
+    "state": {
+     "current_game_level": 1,
+     "difficulty": 0
+    }
+   },
+   "runner": "get_difficulty",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_T08_difficulty_demo_build",
+   "inputs": {
+    "demo_build": true,
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 1
+    }
+   },
+   "runner": "get_difficulty",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "path": "copy_0x100_from_1c8_plus_0x280_to_3d8_plus_0x280",
+    "sets_0x41c": true,
+    "status_0x2c": 128,
+    "status_0x30": -1
+   },
+   "id": "A38_T09_growth_apply_all_true",
+   "inputs": {
+    "conds": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "runner": "apply_game_over_growth",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "path": "no_widget",
+    "sets_0x41c": true,
+    "status_0x2c": 128,
+    "status_0x30": -1
+   },
+   "id": "A38_T10_growth_apply_reset_path",
+   "inputs": {
+    "conds": [
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "runner": "apply_game_over_growth",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "path": "no_widget",
+    "sets_0x41c": true,
+    "status_0x2c": 128,
+    "status_0x30": -1
+   },
+   "id": "A38_T11_growth_apply_short_conds",
+   "inputs": {
+    "conds": [
+     true,
+     true
+    ]
+   },
+   "runner": "apply_game_over_growth",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "array_cleared": true,
+    "delegate_cleared": true,
+    "invoked": [
+     "a",
+     "b"
+    ],
+    "notified": true
+   },
+   "id": "A38_T12_growth_notify_first",
+   "inputs": {
+    "already_notified": false,
+    "delegates": [
+     "a",
+     null,
+     "b"
+    ]
+   },
+   "runner": "notify_growth_finished",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "array_cleared": false,
+    "delegate_cleared": false,
+    "invoked": [],
+    "notified": true
+   },
+   "id": "A38_T13_growth_notify_repeat",
+   "inputs": {
+    "already_notified": true,
+    "delegates": [
+     "a"
+    ]
+   },
+   "runner": "notify_growth_finished",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "flag_after": false,
+    "post_action_invoked": false,
+    "return": false
+   },
+   "id": "A38_T14_challenge_setup_demo",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "demo_build": true,
+    "post_action_returns": true
+   },
+   "runner": "setup_challenge_game_over",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "flag_after": true,
+    "post_action_invoked": false,
+    "return": true
+   },
+   "id": "A38_T15_challenge_setup_post_action_false",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "flag_0x341": true,
+    "post_action_returns": false
+   },
+   "runner": "setup_challenge_game_over",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "A38_T16_retry_options_challenge",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "continue_flag_1b7": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": "From=Continue?",
+   "id": "A38_T17_retry_options_continue",
+   "inputs": {
+    "continue_flag_1b7": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "A38_T18_retry_options_flags",
+   "inputs": {
+    "flag_1b5": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": "From=NewGame?",
+   "id": "A38_T19_retry_options_no_gi",
+   "inputs": {
+    "has_gi": false
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_A01_advance_win_exact_tie_true",
+   "inputs": {
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 3,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "win_count": 3
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_A02_advance_win_below_false",
+   "inputs": {
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 3,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "win_count": 2
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_A03_advance_extra_wins_tie",
+   "inputs": {
+    "extra_wins": 1,
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 3,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "win_count": 2
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_A04_advance_approval_required_no_latch",
+   "inputs": {
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": true
+      },
+      "name": "L"
+     }
+    ],
+    "win_count": 99
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_A05_advance_approval_latch_true",
+   "inputs": {
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": true
+      },
+      "name": "L"
+     }
+    ],
+    "script_approval": true
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_A06_advance_key_item_required",
+   "inputs": {
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [
+        "KEY_SILVER"
+       ],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "owned": [
+     "KEY_SILVER"
+    ]
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_A07_advance_key_item_missing",
+   "inputs": {
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [
+        "KEY_SILVER"
+       ],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "owned": []
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_A08_advance_disabled_false",
+   "inputs": {
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": false,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ]
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_A09_advance_current_level_clamped",
+   "inputs": {
+    "current_level": 9,
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     },
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 5,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "win_count": 4
+   },
+   "runner": "evaluate_advance_condition",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "owned": [],
+    "prog": {
+     "challenge_bgm_level": 0,
+     "cleared_round": 0,
+     "current_level": 2,
+     "disable_auto_advance": false,
+     "events": [
+      "broadcast +0x120 {1,2}",
+      "mark_dirty +0xb0",
+      "level_advanced 1->2 clear_script_approval"
+     ],
+     "level_advanced_this_start": true,
+     "pending_flag": false,
+     "pending_win": 0,
+     "retry_continue_level": 0,
+     "round_index": 0,
+     "round_wins": {},
+     "skip_resource": 0,
+     "upcoming_level_hint": 0,
+     "win_count": 0
+    },
+    "return": 1,
+    "script_approval": false,
+    "sm_events": []
+   },
+   "id": "A38_A10_advance_level_up_clears_approval",
+   "inputs": {
+    "current_level": 1,
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     },
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "script_approval": true,
+    "win_count": 0
+   },
+   "runner": "try_advance_game_level_on_round_start",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "owned": [],
+    "prog": {
+     "challenge_bgm_level": 0,
+     "cleared_round": 0,
+     "current_level": 1,
+     "disable_auto_advance": true,
+     "events": [],
+     "level_advanced_this_start": false,
+     "pending_flag": false,
+     "pending_win": 0,
+     "retry_continue_level": 0,
+     "round_index": 0,
+     "round_wins": {},
+     "skip_resource": 0,
+     "upcoming_level_hint": 0,
+     "win_count": 0
+    },
+    "return": 0,
+    "script_approval": false,
+    "sm_events": []
+   },
+   "id": "A38_A11_advance_disabled_auto",
+   "inputs": {
+    "current_level": 1,
+    "disable_auto_advance": true,
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     },
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ]
+   },
+   "runner": "try_advance_game_level_on_round_start",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "A38_A12_final_level_cleared_tie",
+   "inputs": {
+    "current_level": 2,
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     },
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 2,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "win_count": 2
+   },
+   "runner": "is_final_level_cleared",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "A38_A13_final_level_cleared_below",
+   "inputs": {
+    "current_level": 2,
+    "levels_spec": [
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 0,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     },
+     {
+      "advance_condition": {
+       "RequiredKeyItems": [],
+       "RequiredLevelWinCount": 2,
+       "bEnabled": true,
+       "bRequireScriptApproval": false
+      },
+      "name": "L"
+     }
+    ],
+    "win_count": 1
+   },
+   "runner": "is_final_level_cleared",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "challenge_bgm_level": 0,
+    "cleared_round": 2,
+    "current_level": 1,
+    "disable_auto_advance": false,
+    "events": [],
+    "level_advanced_this_start": false,
+    "pending_flag": false,
+    "pending_win": 0,
+    "retry_continue_level": 0,
+    "round_index": 2,
+    "round_wins": {
+     "0": 1,
+     "1": 2
+    },
+    "skip_resource": 0,
+    "upcoming_level_hint": 0,
+    "win_count": 5
+   },
+   "id": "A38_A14_cleared_round_equal_no_advance",
+   "inputs": {
+    "cleared_round": 2,
+    "current_level": 1,
+    "round_index": 2,
+    "round_wins": {
+     "0": 1,
+     "1": 2
+    },
+    "win_count": 5
+   },
+   "runner": "advance_cleared_round_index",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "challenge_bgm_level": 0,
+    "cleared_round": 2,
+    "current_level": 1,
+    "disable_auto_advance": false,
+    "events": [
+     "broadcast +0x110 {1,2}",
+     "mark_dirty +0xb0"
+    ],
+    "level_advanced_this_start": false,
+    "pending_flag": false,
+    "pending_win": 0,
+    "retry_continue_level": 0,
+    "round_index": 2,
+    "round_wins": {
+     "0": 1,
+     "1": 3
+    },
+    "skip_resource": 0,
+    "upcoming_level_hint": 0,
+    "win_count": 6
+   },
+   "id": "A38_A15_cleared_round_below_advance",
+   "inputs": {
+    "cleared_round": 1,
+    "current_level": 1,
+    "round_index": 2,
+    "round_wins": {
+     "0": 1,
+     "1": 2
+    },
+    "win_count": 5
+   },
+   "runner": "advance_cleared_round_index",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "challenge_bgm_level": 0,
+    "cleared_round": 0,
+    "current_level": 1,
+    "disable_auto_advance": false,
+    "events": [
+     "mark_dirty +0xb0"
+    ],
+    "level_advanced_this_start": false,
+    "pending_flag": false,
+    "pending_win": 0,
+    "retry_continue_level": 0,
+    "round_index": 2,
+    "round_wins": {},
+    "skip_resource": 0,
+    "upcoming_level_hint": 0,
+    "win_count": 0
+   },
+   "id": "A38_A16_reset_cleared_round",
+   "inputs": {
+    "cleared_round": 1,
+    "current_level": 1,
+    "round_index": 2,
+    "round_wins": {
+     "0": 1
+    },
+    "win_count": 5
+   },
+   "runner": "reset_cleared_round_index",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": 11,
+   "id": "A38_Q01_rank_req_half_even_even",
+   "inputs": {
+    "adj": 0,
+    "base": 10,
+    "scale": 0.25,
+    "thr": 1
+   },
+   "runner": "rank_req_value",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 11,
+   "id": "A38_Q02_rank_req_half_even_odd",
+   "inputs": {
+    "adj": 0,
+    "base": 10,
+    "scale": 0.25,
+    "thr": 3
+   },
+   "runner": "rank_req_value",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_Q03_rank_req_adj_clamp0",
+   "inputs": {
+    "adj": -100,
+    "base": 0,
+    "scale": 1.0,
+    "thr": 4
+   },
+   "runner": "rank_req_value",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_Q04_rank_req_no_adj_negative",
+   "inputs": {
+    "adj": 0,
+    "base": 0,
+    "scale": 1.0,
+    "thr": 4
+   },
+   "runner": "rank_req_value",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 4,
+   "id": "A38_Q05_rank_req_negative_scale",
+   "inputs": {
+    "adj": 0,
+    "base": 5,
+    "scale": -0.5,
+    "thr": 2
+   },
+   "runner": "rank_req_value",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "id": "A38_Q06_thresholds_pct_zero_max",
+   "inputs": {
+    "item": {
+     "rank_required_alcohol_percent": true,
+     "required_alcohol": 50
+    },
+    "max_alcohol": 0
+   },
+   "runner": "build_rank_thresholds",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "id": "A38_Q07_thresholds_pct_positive",
+   "inputs": {
+    "item": {
+     "rank_required_alcohol_percent": true,
+     "required_alcohol": 50
+    },
+    "max_alcohol": 25
+   },
+   "runner": "build_rank_thresholds",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": [
+    -5,
+    -5,
+    -5,
+    -5
+   ],
+   "id": "A38_Q08_thresholds_fixed_negative",
+   "inputs": {
+    "item": {
+     "required_alcohol": -5
+    },
+    "max_alcohol": 25
+   },
+   "runner": "build_rank_thresholds",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "id": "A38_Q09_thresholds_offset_monotonic",
+   "inputs": {
+    "item": {
+     "mode": 1,
+     "rank_required_alcohol": [
+      3,
+      -2,
+      1
+     ]
+    },
+    "max_alcohol": 10
+   },
+   "runner": "build_rank_thresholds",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "id": "A38_Q10_thresholds_offset_zero_max",
+   "inputs": {
+    "item": {
+     "mode": 1,
+     "rank_required_alcohol": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "max_alcohol": 0
+   },
+   "runner": "build_rank_thresholds",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "A38_Q11_trick_rank_tie_current_eq_req",
+   "inputs": {
+    "current_alcohol": 13,
+    "item_id": 1,
+    "max_alcohol": 20,
+    "scale": 1.0,
+    "sign_base": 0,
+    "stored_rank": 3
+   },
+   "runner": "get_effective_trick_rank",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_Q12_trick_rank_below_tie",
+   "inputs": {
+    "current_alcohol": 12,
+    "item_id": 1,
+    "max_alcohol": 20,
+    "scale": 1.0,
+    "sign_base": 0,
+    "stored_rank": 3
+   },
+   "runner": "get_effective_trick_rank",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "A38_Q13_trick_rank_stored_gt3_clamped",
+   "inputs": {
+    "current_alcohol": 100,
+    "item_id": 1,
+    "max_alcohol": 20,
+    "stored_rank": 9
+   },
+   "runner": "get_effective_trick_rank",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 7,
+   "id": "A38_Q14_trick_rank_fam_skill_unclamped",
+   "inputs": {
+    "is_fam_skill": true,
+    "item_id": 1,
+    "stored_rank": 7
+   },
+   "runner": "get_effective_trick_rank",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "A38_Q15_trick_rank_owner_missing_stored",
+   "inputs": {
+    "item_id": 1,
+    "owner_present": false,
+    "stored_rank": 2
+   },
+   "runner": "get_effective_trick_rank",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": 13,
+   "id": "A38_Q16_trick_req_live_tie",
+   "inputs": {
+    "current_alcohol": 13,
+    "item_id": 1,
+    "max_alcohol": 20,
+    "scale": 1.0,
+    "sign_base": 0,
+    "stored_rank": 3
+   },
+   "runner": "get_effective_trick_required_alcohol",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": {
+    "map": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "results": [
+     [
+      "up",
+      1,
+      3
+     ],
+     [
+      "up",
+      2,
+      3
+     ],
+     [
+      "set",
+      3,
+      9,
+      3
+     ],
+     [
+      "set",
+      0,
+      2,
+      0
+     ],
+     [
+      "reset",
+      3,
+      0
+     ],
+     [
+      "get",
+      0,
+      0
+     ],
+     [
+      "up",
+      0,
+      0
+     ]
+    ]
+   },
+   "id": "A38_Q17_rank_ops_clamp_and_zero_id",
+   "inputs": {
+    "initial": {
+     "1": 2,
+     "2": 3
+    },
+    "ops": [
+     [
+      "up",
+      1
+     ],
+     [
+      "up",
+      2
+     ],
+     [
+      "set",
+      3,
+      9
+     ],
+     [
+      "set",
+      0,
+      2
+     ],
+     [
+      "reset",
+      3
+     ],
+     [
+      "get",
+      0
+     ],
+     [
+      "up",
+      0
+     ]
+    ]
+   },
+   "runner": "skill_rank_ops",
+   "units": [
+    "P86_EDGE_RANK"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.15000000596046448,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.075,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.07500000298023224,
+       "fade_active": false,
+       "opacity": 0.5,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -60.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.075,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.15000000596046448,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "A38_W01_overkill_slide_alpha_half",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.075
+     ],
+     [
+      "tick",
+      0.075
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": true,
+     "state_word": 1,
+     "translation_x": -120.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.0,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.0,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "A38_W02_overkill_slide_zero_dt",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.0
+     ],
+     [
+      "tick",
+      0.0
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.15000000596046448,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": -0.05,
+      "op": "tick",
+      "state": {
+       "elapsed": -0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.15000000596046448,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "A38_W03_overkill_slide_negative_dt",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      -0.05
+     ],
+     [
+      "tick",
+      0.2
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.20000000298023224,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": true,
+     "saved_opacity": 0.3333333134651184,
+     "saved_x": -80.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": -120.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.05,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": true,
+       "opacity": 0.1666666567325592,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -100.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": true,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "A38_W04_overkill_hide_from_slide",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.05
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.1
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": true,
+     "opacity": 0.5,
+     "removed": false,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 256,
+     "translation_x": -60.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": true,
+       "opacity": 0.5,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -60.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "A38_W05_overkill_fade_partial",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": true,
+     "state_word": 1,
+     "translation_x": -120.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "bonus_text": "+28",
+      "op": "set_text",
+      "return": true,
+      "text": "+28"
+     }
+    ]
+   },
+   "id": "A38_W06_overkill_set_text_present",
+   "inputs": {
+    "bonus_text": "+0",
+    "has_bonus_text": true,
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "set_text",
+      "+28"
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": true,
+     "state_word": 1,
+     "translation_x": -120.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "bonus_text": null,
+      "op": "set_text",
+      "return": false,
+      "text": "+28"
+     }
+    ]
+   },
+   "id": "A38_W07_overkill_set_text_absent",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "set_text",
+      "+28"
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.0,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "A38_W08_overkill_zero_slide_duration",
+   "inputs": {
+    "defaults": {
+     "slide_duration": 0.0
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.0
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": true,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.0,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "A38_W09_overkill_zero_fade_duration",
+   "inputs": {
+    "defaults": {
+     "fade_duration": 0.0
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.0
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "P86_EDGE_ROUNDING"
+   ]
+  },
+  {
+   "expected": {
+    "call_show": true,
+    "create_widget": true,
+    "restart_slide": true,
+    "set_text": true
+   },
+   "id": "A38_F01_show_overkill_absent",
+   "inputs": {
+    "fade_active": false,
+    "widget_exists": false
+   },
+   "runner": "plan_show_overkill_bonus",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "call_show": false,
+    "create_widget": false,
+    "restart_slide": true,
+    "set_text": true
+   },
+   "id": "A38_F02_show_overkill_fading",
+   "inputs": {
+    "fade_active": true,
+    "widget_exists": true
+   },
+   "runner": "plan_show_overkill_bonus",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "call_show": false,
+    "create_widget": false,
+    "restart_slide": false,
+    "set_text": true
+   },
+   "id": "A38_F03_show_overkill_visible",
+   "inputs": {
+    "fade_active": false,
+    "widget_exists": true
+   },
+   "runner": "plan_show_overkill_bonus",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "event_scripts.CS_Battle_Draw": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI"
+     ],
+     "exec_order": [
+      26,
+      30
+     ],
+     "note": "Shares AddCoinBattleWin_C with Win; battle restarts after coin grant."
+    },
+    "event_scripts.CS_Battle_Lose": {
+     "commands": [],
+     "exec_order": [],
+     "note": "No decoded result commands; Lose proceeds to search mode."
+    },
+    "event_scripts.CS_Battle_Win": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI",
+      "HideOverkillBonus",
+      "ShowLevelUp"
+     ],
+     "exec_order": [
+      26,
+      53,
+      54,
+      60
+     ]
+    }
+   },
+   "id": "A38_F04_result_scripts_tie",
+   "inputs": {
+    "keys": [
+     "event_scripts.CS_Battle_Win",
+     "event_scripts.CS_Battle_Draw",
+     "event_scripts.CS_Battle_Lose"
+    ]
+   },
+   "runner": "result_flow_snapshot",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  },
+  {
+   "expected": {
+    "game_over_choice": {
+     "add_battle_xp": "WB_GameOver calls AddBattleXP(GetRunAlcoholConsumed()) @710",
+     "callbacks": {
+      "OnPressedLeftFast": "Title",
+      "OnPressedRightFast": "Retry"
+     },
+     "coin_gating": "WB_Choise only checks GetCoin()<UseMoneyCount to disable; no deduction",
+     "is_level_up_only": "When IsLevelUpOnly is true NotifyGrowthFinished is skipped",
+     "retry_text": "ResolveRetryButtonText(SYS_05BTN_TTL_000)",
+     "title_text": "SYS_05BTN_END_000",
+     "widget": "WB_Choise created by WB_GameOver with UseMoney=false"
+    }
+   },
+   "id": "A38_F05_result_game_over_choice",
+   "inputs": {
+    "keys": [
+     "game_over_choice"
+    ]
+   },
+   "runner": "result_flow_snapshot",
+   "units": [
+    "P86_EDGE_SESSION"
+   ]
+  }
+ ]
+}

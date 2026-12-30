@@ -314,6 +314,20 @@ if(NOT DG_TARGET_PS4)
         --harness "$<TARGET_FILE:dg_p16_agent5_scoring_conformance>"
         --extra-vectors "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p16_agent5_extra_vectors.json"
         --quiet)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p86_agent38_edge_vectors.json")
+      add_test(NAME gameplay.p86_agent38_edge_conformance
+        COMMAND "${Python3_EXECUTABLE}"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent5_scoring_conformance.py"
+          --harness "$<TARGET_FILE:dg_p16_agent5_scoring_conformance>"
+          --extra-vectors "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p86_agent38_edge_vectors.json"
+          --quiet)
+      add_test(NAME gameplay.p86_agent38_edge_vectors
+        COMMAND "${Python3_EXECUTABLE}" -m unittest
+          tests.gameplay.test_p86_agent38_edge_vectors
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+      set_tests_properties(gameplay.p86_agent38_edge_vectors PROPERTIES
+        ENVIRONMENT "PYTHONUTF8=1")
+    endif()
     if(TARGET dg_p16_agent51_search_conformance)
       add_test(NAME gameplay.p16_agent51_search_conformance
         COMMAND "${Python3_EXECUTABLE}"
