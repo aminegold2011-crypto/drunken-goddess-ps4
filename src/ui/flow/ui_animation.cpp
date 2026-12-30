@@ -72,6 +72,14 @@ const JsonValue* find_channel(const JsonValue& channels, const char* name)
     return first.is_object() ? &first : nullptr;
 }
 
+bool has_transform_channel(const JsonValue& channels)
+{
+    return find_channel(channels, "Translation") != nullptr ||
+           find_channel(channels, "Rotation") != nullptr ||
+           find_channel(channels, "Scale") != nullptr ||
+           find_channel(channels, "Shear") != nullptr;
+}
+
 AnimCurve channel_curve(const JsonValue& channels, const char* name, int index)
 {
     const JsonValue* arr = channels.find(name);
@@ -96,14 +104,6 @@ double read_curve_tick(const JsonValue& channels, const char* name)
     }
     const JsonValue& ch = arr->array_items.front();
     return ch.is_object() ? read_tick_resolution(ch) : 60000.0;
-}
-
-AnimInterp prev_interp(const std::vector<AnimKey>& keys, std::size_t i)
-{
-    if (i == 0) {
-        return AnimInterp::Cubic;
-    }
-    return keys[i - 1].interp;
 }
 
 double tangent(const std::vector<AnimKey>& keys, std::size_t i)
@@ -174,7 +174,13 @@ double AnimCurve::sample(double frame) const
     for (std::size_t i = 0; i + 1 < keys.size(); ++i) {
         const AnimKey& a = keys[i];
         const AnimKey& b = keys[i + 1];
-        if (frame < a.frame || frame > b.frame) {
+        // Intervals are half-open [a, b): a keyframe exactly on a later key's
+        // frame belongs to the interval starting there. This matters for
+        // RCIM_Constant keys (e.g. WB_MainGame_SkillCard_Draw
+        // ChangeToCard_INST Image scale, 1.39/1.39/0.91/1.02/... every 2000
+        // ticks), which hold the previous key up to -- but not including --
+        // the next key frame.
+        if (frame < a.frame || frame >= b.frame) {
             continue;
         }
         const double dt = b.frame - a.frame;
@@ -232,6 +238,35 @@ std::vector<WidgetAnimation> parse_widget_animations(const JsonValue& document)
     if (anims == nullptr || !anims->is_array()) {
         return out;
     }
+    // Names of widget nodes/paths present in the layout document. A binding
+    // target missing from this set is checked against the animation's
+    // is_root_widget bindings and remapped to the document's root widget.
+    std::vector<std::string> widget_names;
+    if (const JsonValue* widgets = document.find("widgets"); widgets != nullptr && widgets->is_array()) {
+        for (const JsonValue& w : widgets->array_items) {
+            if (!w.is_object()) {
+                continue;
+            }
+            const std::string wn = w.get_string("name", "");
+            if (!wn.empty()) {
+                widget_names.push_back(wn);
+            }
+            const std::string wp = w.get_string("path", "");
+            if (!wp.empty()) {
+                widget_names.push_back(wp);
+            }
+        }
+    }
+    std::string root_widget;
+    if (const JsonValue* rw = document.find("root_widget"); rw != nullptr && rw->is_string()) {
+        root_widget = rw->string_value;
+    }
+    if (root_widget.empty() && !widget_names.empty()) {
+        root_widget = widget_names.front();
+    }
+    const auto is_widget = [&widget_names](const std::string& name) {
+        return std::find(widget_names.begin(), widget_names.end(), name) != widget_names.end();
+    };
     for (const JsonValue& a : anims->array_items) {
         if (!a.is_object()) {
             continue;
@@ -252,6 +287,19 @@ std::vector<WidgetAnimation> parse_widget_animations(const JsonValue& document)
         anim.start_frame = start;
         anim.end_frame = end;
 
+        // Binding targets that address the UserWidget root itself (flagged
+        // is_root_widget in animation_bindings); remap them to root_widget.
+        std::vector<std::string> root_binding_names;
+        if (const JsonValue* abind = a.find("animation_bindings"); abind != nullptr && abind->is_array()) {
+            for (const JsonValue& ab : abind->array_items) {
+                if (ab.is_object() && ab.get_bool("is_root_widget", false)) {
+                    const std::string rn = ab.get_string("widget_name", "");
+                    if (!rn.empty()) {
+                        root_binding_names.push_back(rn);
+                    }
+                }
+            }
+        }
         double detected_tick = 60000.0;
         const JsonValue* bindings = a.find("bindings");
         if (bindings != nullptr && bindings->is_array()) {
@@ -259,9 +307,14 @@ std::vector<WidgetAnimation> parse_widget_animations(const JsonValue& document)
                 if (!b.is_object()) {
                     continue;
                 }
-                const std::string widget = widget_name_for_binding(a, b);
+                std::string widget = widget_name_for_binding(a, b);
                 if (widget.empty()) {
                     continue;
+                }
+                if (!is_widget(widget) && !root_widget.empty() &&
+                    std::find(root_binding_names.begin(), root_binding_names.end(), widget) !=
+                        root_binding_names.end()) {
+                    widget = root_widget;
                 }
                 const JsonValue* tracks = b.find("tracks");
                 if (tracks == nullptr || !tracks->is_array()) {
@@ -307,7 +360,7 @@ std::vector<WidgetAnimation> parse_widget_animations(const JsonValue& document)
                                 anim.float_tracks.push_back(std::move(ft));
                             }
                         }
-                        if (const JsonValue* tr = find_channel(*channels, "Translation")) {
+                        if (has_transform_channel(*channels)) {
                             TransformTrack tt;
                             tt.widget_name = widget;
                             tt.range_start = rstart;
@@ -319,9 +372,14 @@ std::vector<WidgetAnimation> parse_widget_animations(const JsonValue& document)
                             tt.scale_y = channel_curve(*channels, "Scale", 1);
                             tt.shear_x = channel_curve(*channels, "Shear", 0);
                             tt.shear_y = channel_curve(*channels, "Shear", 1);
-                            detected_tick = read_curve_tick(*channels, "Translation");
-                            (void)tr;
-                            anim.transform_tracks.push_back(std::move(tt));
+                            for (const char* cn : {"Translation", "Rotation", "Scale", "Shear"}) {
+                                if (find_channel(*channels, cn) != nullptr) {
+                                    detected_tick = read_curve_tick(*channels, cn);
+                                }
+                            }
+                            if (!tt.empty()) {
+                                anim.transform_tracks.push_back(std::move(tt));
+                            }
                         }
                         if (const JsonValue* bc = find_channel(*channels, "ByteCurve")) {
                             VisibilityTrack vt;
@@ -399,17 +457,24 @@ LayerAnimationState sample_animation_state(
         }
         const double frame = anim.frame_at_seconds(seconds);
         for (const FloatTrack& tr : anim.float_tracks) {
-            if (tr.property != "RenderOpacity" || tr.curve.empty() || !tr.active_at(frame)) {
+            if (tr.curve.empty() || !tr.active_at(frame)) {
                 continue;
             }
             const double v = tr.curve.sample(frame);
-            auto it = state.opacity_scale.find(tr.widget_name);
-            const float prev = it == state.opacity_scale.end() ? 1.0f : it->second;
-            state.opacity_scale[tr.widget_name] =
-                static_cast<float>(std::max(0.0, prev * std::max(0.0, v)));
+            if (tr.property == "RenderOpacity") {
+                auto it = state.opacity_scale.find(tr.widget_name);
+                const float prev = it == state.opacity_scale.end() ? 1.0f : it->second;
+                state.opacity_scale[tr.widget_name] =
+                    static_cast<float>(std::max(0.0, prev * std::max(0.0, v)));
+                state.opacity[tr.widget_name] =
+                    static_cast<float>(std::clamp(v, 0.0, 1.0));
+            } else if (tr.property == "BlurStrength") {
+                state.blur_strength[tr.widget_name] =
+                    static_cast<float>(std::max(0.0, v));
+            }
         }
         for (const TransformTrack& tr : anim.transform_tracks) {
-            if (!tr.active_at(frame)) {
+            if (!tr.active_at(frame) || tr.empty()) {
                 continue;
             }
             RenderTransformData base;
@@ -465,11 +530,31 @@ void apply_animation_state(ScreenRuntime& runtime,
 
     runtime.begin_update();
     if (previous != nullptr) {
+        for (const auto& kv : previous->opacity) {
+            if (state.opacity.find(kv.first) == state.opacity.end()) {
+                const std::string path = resolve_path(kv.first);
+                if (!path.empty()) {
+                    runtime.clear_render_opacity(path);
+                }
+            }
+        }
         for (const auto& kv : previous->opacity_scale) {
-            if (state.opacity_scale.find(kv.first) == state.opacity_scale.end()) {
+            // Clear a previous multiplicative scale when it disappears or when
+            // the new state assigns the absolute RenderOpacity property for
+            // the same widget (the absolute override takes over rendering).
+            if (state.opacity_scale.find(kv.first) == state.opacity_scale.end() ||
+                state.opacity.find(kv.first) != state.opacity.end()) {
                 const std::string path = resolve_path(kv.first);
                 if (!path.empty()) {
                     runtime.clear_opacity_scale(path);
+                }
+            }
+        }
+        for (const auto& kv : previous->blur_strength) {
+            if (state.blur_strength.find(kv.first) == state.blur_strength.end()) {
+                const std::string path = resolve_path(kv.first);
+                if (!path.empty()) {
+                    runtime.clear_blur_strength(path);
                 }
             }
         }
@@ -501,13 +586,32 @@ void apply_animation_state(ScreenRuntime& runtime,
         }
     };
 
+    for (const auto& kv : state.opacity) {
+        const std::string path = resolve_path(kv.first);
+        if (path.empty()) {
+            note_unresolved(kv.first);
+            continue;
+        }
+        runtime.set_render_opacity(path, kv.second);
+    }
     for (const auto& kv : state.opacity_scale) {
+        if (state.opacity.find(kv.first) != state.opacity.end()) {
+            continue;  // absolute override already applied for this widget
+        }
         const std::string path = resolve_path(kv.first);
         if (path.empty()) {
             note_unresolved(kv.first);
             continue;
         }
         runtime.set_opacity_scale(path, kv.second);
+    }
+    for (const auto& kv : state.blur_strength) {
+        const std::string path = resolve_path(kv.first);
+        if (path.empty()) {
+            note_unresolved(kv.first);
+            continue;
+        }
+        runtime.set_blur_strength(path, kv.second);
     }
     for (const auto& kv : state.transforms) {
         const std::string path = resolve_path(kv.first);

@@ -15,6 +15,7 @@ set(DG_UI_TEST_SOURCES
     test_ui_extracted_screen.cpp
     test_ui_screens.cpp
     test_ui_real_renderer.cpp
+    test_ui_animation.cpp
 )
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)
