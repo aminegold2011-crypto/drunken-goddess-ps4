@@ -1,11 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
 
-# s12: PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
-# The facade is always built; ps4_runtime_ports.cpp is compiled only for
+# s12/p28: PS4 runtime entry facade (host-testable), real-flow state telemetry
+# observer (host-testable) + concrete PS4 runtime ports. The facade and state
+# observer are always built; ps4_runtime_ports.cpp is compiled only for
 # DG_TARGET_PS4 and pulls the OpenOrbis-backed platform/audio/input/video/
 # render/runtime/persistence/asset services together behind RuntimePorts.
 add_library(dg_ps4_app STATIC
   runtime_facade.cpp
+  runtime_state_telemetry.cpp
 )
 add_library(dg::ps4_app ALIAS dg_ps4_app)
 target_include_directories(dg_ps4_app PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")

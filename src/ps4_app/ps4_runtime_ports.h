@@ -1,8 +1,9 @@
-// Concrete PS4 runtime ports for the s12 application entry point.
+// Concrete PS4 runtime ports for the PS4 application entry point (s12/p28).
 //
 // Compiled only for PS4 targets (DG_TARGET_PS4=1); host builds never include
 // the OpenOrbis-backed services below. The host-testable lifecycle logic lives
-// in ps4_app/runtime_facade.h.
+// in ps4_app/runtime_facade.h and the real-flow state telemetry observer lives
+// in ps4_app/runtime_state_telemetry.h.
 #pragma once
 
 #if defined(DG_TARGET_PS4) && DG_TARGET_PS4
@@ -12,9 +13,27 @@
 #include <memory>
 #include <string>
 
+#include "core/telemetry.h"
 #include "ps4_app/runtime_facade.h"
+#include "ps4_app/runtime_state_telemetry.h"
+#include "render/ps4/ps4_video_presenter.h"
 
 namespace dg::ps4app {
+
+// Renderer backend preference for the PS4 ports.
+//   Auto     - real PS4 GNM (OpenGNM/OpenOrbis) when this build has
+//              DG_RENDER_PS4_GNM=ON (DG_PS4_GNM), otherwise the legacy
+//              software_renderer selection.
+//   Gnm      - force BackendKind::Ps4Gcm (initialization fails clearly when the
+//              build was configured with DG_RENDER_PS4_GNM=OFF).
+//   Software - force BackendKind::Software (CPU rasterizer).
+//   Null     - force BackendKind::Null (headless command tracker).
+enum class Ps4RendererPreference : std::uint8_t {
+  Auto = 0,
+  Gnm = 1,
+  Software = 2,
+  Null = 3,
+};
 
 struct Ps4RuntimeConfig {
   bool enable_persistence = true;
@@ -22,7 +41,11 @@ struct Ps4RuntimeConfig {
   bool enable_audio = true;
   bool enable_input = true;
   bool enable_video = true;
-  // Software backend on PS4 when DG_RENDER_PS4_GNM=OFF; false selects Null.
+  // Renderer selection; Auto prefers the real PS4 GNM backend when compiled.
+  Ps4RendererPreference renderer = Ps4RendererPreference::Auto;
+  // Legacy fallback used when Auto runs in a DG_RENDER_PS4_GNM=OFF build (or
+  // when renderer is not explicitly Gnm/Software/Null): true selects
+  // Software, false selects Null.
   bool software_renderer = true;
   std::uint32_t render_width = 1280;
   std::uint32_t render_height = 720;
@@ -35,6 +58,22 @@ struct Ps4RuntimeConfig {
   std::string movies_manifest_path;
   // Empty resolves /data/DrunkenGoddessReflux/save on PS4.
   std::string save_root_override;
+  // Optional dg_core Telemetry binding for the real-flow state observer
+  // (STATE / STATE_SUMMARY records). May be bound later with attachTelemetry();
+  // the caller must keep the Telemetry alive while bound, or detach first.
+  dg::core::Telemetry* telemetry = nullptr;
+  // Optional overlay callback invoked inside every presented frame, after the
+  // movie quad and between beginFrame/endFrame, with the active Renderer and
+  // the presented-frame context. On GNM builds this runs inside the unified
+  // Ps4VideoPresenter::present path (the GNM device owns the single VideoOut
+  // handle); on GNM-OFF builds it runs between the ports' own
+  // beginFrame/endFrame calls. This is the p28 seam for the recovered
+  // UI/GNM 2D/3D renderer.
+  dg::render::ps4::Ps4VideoOverlayCallback overlay_callback;
+  // Optional observer receiving the presented-frame context after frame
+  // submission (before pacing). Useful for frame/telemetry capture.
+  std::function<void(const dg::render::ps4::Ps4VideoPresentContext&)>
+      present_observer;
   // Called after every stepped frame (frame index, observed frame duration).
   std::function<void(std::uint64_t, std::uint64_t)> frame_observer;
 };
@@ -61,6 +100,26 @@ class Ps4RuntimePorts final : public RuntimePorts {
 
   const Ps4RuntimeConfig& config() const noexcept;
   std::uint64_t framesStepped() const noexcept;
+
+  // Real-flow state telemetry observer (boot -> title -> menu -> bar ->
+  // search -> result -> pause/settings -> save_load). The entry point / real
+  // runtime engine calls stateTelemetry().enter(state, trigger, detail, frame)
+  // at each real state transition and finish() before AppTelemetry::shutdown().
+  RuntimeStateTelemetry& stateTelemetry() noexcept;
+  const RuntimeStateTelemetry& stateTelemetry() const noexcept;
+  // Emits the STATE_SUMMARY record once with the final frame index. Call
+  // before AppTelemetry::shutdown(); also invoked by ~Ps4RuntimePorts() when
+  // still unfinished (the caller must keep any bound Telemetry alive until the
+  // ports are destroyed or detach it with attachTelemetry(nullptr)).
+  bool finishStateTelemetry(std::uint64_t frame);
+  // Binds/unbinds dg_core Telemetry for STATE/STATE_SUMMARY emission.
+  void attachTelemetry(dg::core::Telemetry* telemetry) noexcept;
+
+  // True when the active renderer is the real PS4 GNM backend.
+  bool gnmBackendActive() const noexcept;
+  // True when the unified GNM video/overlay presenter owns frame presentation
+  // (compiled with DG_RENDER_PS4_GNM=ON and the renderer initialized).
+  bool usesPresenter() const noexcept;
 
  private:
   struct Impl;
