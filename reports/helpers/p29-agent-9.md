@@ -29,7 +29,7 @@ Commands run from `C:\dgps4-a9\repo` (branch `agent-9/help-p29`):
 
 ```powershell
 python scripts\ps4\device\p29_marker_verify.py selftest
-# SELFTEST 19/19 checks passed (spec=git:origin/agent-32/p82:analysis/ps4/device_markers.json)
+# SELFTEST 21/21 checks passed (spec=git:origin/agent-32/p82:analysis/ps4/device_markers.json)
 python scripts\ps4\device\p29_marker_verify.py audit
 # baseline main: 8/12 pass; FAIL ui_2d, saves, telemetry_fatal, console_commands; hardware_status=PENDING
 python scripts\ps4\device\p29_marker_verify.py audit --root <wt of origin/agent-11/help-p29>

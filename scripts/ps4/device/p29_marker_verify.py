@@ -1062,6 +1062,74 @@ def audit_emitters(root: Path, spec: dict, elf_path: Optional[str]) -> Tuple[Lis
 
 
 # --------------------------------------------------------------------------
+# Stale doc-anchor scan (informational; p82 stale_wave1_4 list)
+# --------------------------------------------------------------------------
+def _norm_anchor_text(text: str) -> str:
+    text = text.lower().replace("`", "").replace("*", "")
+    text = re.sub(r"[^a-z0-9_./:+-]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def scan_stale_anchors(root: Path, spec: dict) -> dict:
+    """Heuristically check whether each p82 stale_wave1_4 quote fragment is
+    still present in its target file.
+
+    Quotes in the spec are abbreviated with '...', so each non-trivial
+    fragment (>=12 normalized chars) is matched case-insensitively against the
+    whitespace/markdown-normalized file text. A hit means the stale wording (or
+    an unedited sentence of it) is still present. This is advisory evidence,
+    not a gate and not a PASS/FAIL authority on its own.
+    """
+    entries: List[dict] = []
+    for item in spec.get("stale_wave1_4", []):
+        rel = item.get("file", "")
+        path = root / rel
+        row: dict = {
+            "id": item.get("id"),
+            "severity": item.get("severity"),
+            "file": rel,
+            "owner": item.get("owner"),
+            "status": "clear",
+            "hits": [],
+        }
+        if not rel or not path.is_file():
+            row["status"] = "missing_file"
+            entries.append(row)
+            continue
+        try:
+            raw = path.read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            row["status"] = "unreadable"
+            row["detail"] = str(exc)
+            entries.append(row)
+            continue
+        norm_file = _norm_anchor_text(raw)
+        for fragment in str(item.get("quote", "")).split("..."):
+            norm_frag = _norm_anchor_text(fragment)
+            if len(norm_frag) < 12:
+                continue
+            if norm_frag in norm_file:
+                row["hits"].append(fragment.strip()[:80])
+        if row["hits"]:
+            row["status"] = "present"
+        entries.append(row)
+    present = [e["id"] for e in entries if e["status"] == "present"]
+    clear = [e["id"] for e in entries if e["status"] == "clear"]
+    missing = [e["id"] for e in entries if e["status"] not in ("present", "clear")]
+    return {
+        "heuristic": True,
+        "note": "Normalized abbreviated-quote fragment match from p82 stale_wave1_4; advisory only.",
+        "total": len(entries),
+        "clear": len(clear),
+        "present": len(present),
+        "present_ids": present,
+        "clear_ids": clear,
+        "other_ids": missing,
+        "entries": entries,
+    }
+
+
+# --------------------------------------------------------------------------
 # Samples validation
 # --------------------------------------------------------------------------
 def validate_samples(
@@ -1642,6 +1710,56 @@ def run_selftest(root: Path, spec: dict) -> Tuple[bool, List[dict]]:
             bad_elf_rejected = True
         record("elf_scan.rejects_non_elf_input", bad_elf_rejected, "bad magic rejected")
 
+        # 15. Stale doc-anchor scan (advisory): detects a verbatim stale quote
+        # and clears once the wording is replaced.
+        anchor_spec = next(
+            (x for x in spec.get("stale_wave1_4", []) if x.get("id") == "STALE-01"),
+            None,
+        )
+        anchor_root = tmp / "anchor-root"
+        anchor_file = anchor_root / "docs" / "ps4" / "device_testing.md"
+        anchor_file.parent.mkdir(parents=True, exist_ok=True)
+        if anchor_spec is not None:
+            anchor_file.write_text(anchor_spec["quote"] + "\n", encoding="utf-8")
+            present_scan = scan_stale_anchors(anchor_root, spec)
+            present_ok = "STALE-01" in present_scan["present_ids"]
+            anchor_file.write_text("wave-5 refreshed wording\n", encoding="utf-8")
+            clear_scan = scan_stale_anchors(anchor_root, spec)
+            clear_ok = "STALE-01" in clear_scan["clear_ids"]
+            record(
+                "docs_anchors.advisory_scan_detects_and_clears",
+                present_ok and clear_ok,
+                f"present={present_ok} clear={clear_ok}",
+            )
+        else:
+            record("docs_anchors.advisory_scan_detects_and_clears", True, "spec has no stale_wave1_4 list")
+
+        # 16. Run-dir negative controls through the same validator: an invalid
+        # capture magic and an audio non-zero deviceErrors line must fail in
+        # both independent classification and device_run.evaluate_run, with 0
+        # classifier mismatches reported.
+        pass_png = make_valid_png()
+        (run_dir / "captures" / "ui_2d.png").write_bytes(b"not a png file")
+        with (run_dir / "logs" / "device.log").open("a", encoding="utf-8") as handle:
+            handle.write("audio: open=true running=true sampleRate=48000 channels=2 deviceErrors=3\n")
+        neg_run = validate_run_dir(spec, run_dir, full_startup=True, require_manifest=False)
+        by_gate = {row["gate"]: row for row in neg_run["gates"]}
+        neg_ok = (
+            neg_run["status"] == "pass"
+            and not neg_run["mismatches"]
+            and by_gate["ui_2d"]["independent"] == "fail"
+            and by_gate["ui_2d"]["evaluator"] == "fail"
+            and by_gate["audio"]["independent"] == "fail"
+            and by_gate["audio"]["evaluator"] == "fail"
+        )
+        (run_dir / "captures" / "ui_2d.png").write_bytes(pass_png)
+        record(
+            "run_dir.negative_controls_invalid_capture_and_audio_errors",
+            neg_ok,
+            f"status={neg_run['status']} ui_2d={by_gate['ui_2d']['independent']}/{by_gate['ui_2d']['evaluator']} "
+            f"audio={by_gate['audio']['independent']}/{by_gate['audio']['evaluator']} mismatches={neg_run['mismatches']}",
+        )
+
     overall = all(c["passed"] for c in checks)
     return overall, checks
 
@@ -1653,6 +1771,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
     root = Path(args.root).resolve()
     spec, spec_source = load_spec(root, args.spec, args.spec_ref)
     gate_reports, meta = audit_emitters(root, spec, args.elf)
+    docs_anchors = scan_stale_anchors(root, spec)
 
     samples_report = None
     if args.samples:
@@ -1699,12 +1818,15 @@ def cmd_audit(args: argparse.Namespace) -> int:
         },
         "evidence": meta,
         "gates": gate_reports,
+        "docs_anchors": docs_anchors,
         "samples": samples_report,
         "run_dir": run_report,
         "summary": {
             "gates_total": len(gate_reports),
             "gates_pass": passed,
             "gates_fail": failed,
+            "docs_anchors_clear": docs_anchors["clear"],
+            "docs_anchors_present": docs_anchors["present"],
             "samples_status": samples_report["status"] if samples_report else "not-run",
             "run_dir_status": run_report["status"] if run_report else "not-run",
         },
@@ -1733,6 +1855,11 @@ def cmd_audit(args: argparse.Namespace) -> int:
             mark = "PASS" if gate["status"] == "pass" else "FAIL"
             detail = "" if gate["status"] == "pass" else " :: " + " | ".join(gate["missing"])
             print(f"  [{mark}] {gate['order']:>2} {gate['id']}{detail}")
+        print(
+            f"docs anchors (advisory heuristic): {docs_anchors['clear']}/{docs_anchors['total']} clear; "
+            f"present={','.join(docs_anchors['present_ids']) or 'none'}; "
+            f"other={','.join(docs_anchors['other_ids']) or 'none'}"
+        )
         if samples_report is not None:
             print(
                 f"samples: {samples_report['status']} states={samples_report['independent_states']} "
