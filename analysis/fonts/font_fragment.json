@@ -1,0 +1,297 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "x03-convert-fonts/1.0",
+  "source_root": "C:/dgps4-cache/analysis/fonts",
+  "notes": "x03: 17 evidenced game UI/localization faces converted from e02 payloads; payloads stay in the cache fonts root (override with build_manifest --source-root); see docs/ui/fonts.md and data/ui/font_manifest.json",
+  "entries": [
+    {
+      "path": "fonts/oswald_medium",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Oswald-Medium/Oswald-Medium.ttf",
+      "residency": "resident",
+      "priority": 0,
+      "meta": {
+        "family": "Oswald",
+        "style": "Medium",
+        "glyph_count": 869,
+        "kind": "truetype"
+      },
+      "sha256": "d59f15623d7920a75bfc1fbe2e0099d17fd98931fae8c268e3d1777b78c7a30f",
+      "raw_size": 87592,
+      "note": "Font_Main default typeface and en culture subtypeface; primary UI text face"
+    },
+    {
+      "path": "fonts/noto_serif_black",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerif/NotoSerif-Black.ttf",
+      "residency": "resident",
+      "priority": 1,
+      "meta": {
+        "family": "Noto Serif",
+        "style": "Black",
+        "glyph_count": 3784,
+        "kind": "truetype"
+      },
+      "sha256": "e4eabcacb66e365eebc3aa4a5fbf9ca672725e7cd99966a22b84ae5c60b739ec",
+      "raw_size": 506576,
+      "note": "Font_Heading default typeface and en culture subtypeface; primary heading face"
+    },
+    {
+      "path": "fonts/promptfont",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/promptfont/promptfont.ttf",
+      "residency": "preload",
+      "priority": 20,
+      "meta": {
+        "family": "PromptFont",
+        "style": "Regular",
+        "glyph_count": 1342,
+        "kind": "truetype"
+      },
+      "sha256": "a5fe3498acda95c12694ddb5c1b6eccd56a73826977bdda85756b24c7cf0eeb3",
+      "raw_size": 255828,
+      "note": "promptfont_Font wrapper referenced by 11 widgets; controller/keyboard prompt glyphs"
+    },
+    {
+      "path": "fonts/amarante_regular",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Amarante-Regular/Amarante-Regular.ttf",
+      "residency": "preload",
+      "priority": 21,
+      "meta": {
+        "family": "Amarante",
+        "style": "Regular",
+        "glyph_count": 411,
+        "kind": "truetype"
+      },
+      "sha256": "33883758bd97923064ff9af521397fb616942346f8f949b8ecc061bfbb9c7373",
+      "raw_size": 144788,
+      "note": "Amarante-Regular_Font wrapper referenced by 5 widgets; score/coin/menu accent"
+    },
+    {
+      "path": "fonts/noto_sans_symbols",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSansSymbols/NotoSansSymbols.ttf",
+      "residency": "preload",
+      "priority": 22,
+      "meta": {
+        "family": "Noto Sans Symbols",
+        "style": "Regular",
+        "glyph_count": 1115,
+        "kind": "truetype"
+      },
+      "sha256": "f7e7e04b4a24b6c78893d50cbfd2b2f6cae49617ab047bfef668d252adb128f7",
+      "raw_size": 372684,
+      "note": "Font_Main culture-less range fallback (symbols, number forms, arrows)"
+    },
+    {
+      "path": "fonts/noto_emoji",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoEmoji/NotoEmoji.ttf",
+      "residency": "preload",
+      "priority": 23,
+      "meta": {
+        "family": "Noto Emoji",
+        "style": "Regular",
+        "glyph_count": 1891,
+        "kind": "truetype"
+      },
+      "sha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551",
+      "raw_size": 1982596,
+      "note": "Font_Main culture-less range fallback U+1F300..1FAFF (monochrome outline emoji)"
+    },
+    {
+      "path": "fonts/shippori_antique_b1_regular",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/ShipporiAntiqueB1/ShipporiAntiqueB1-Regular.ttf",
+      "residency": "ondemand",
+      "priority": 30,
+      "meta": {
+        "family": "Shippori Antique B1",
+        "style": "Regular",
+        "glyph_count": 16166,
+        "kind": "truetype"
+      },
+      "sha256": "ea16a672a1441fe2a18366de830b5643022c77f8fd90f9cc7471ff44593ebde0",
+      "raw_size": 13051212,
+      "note": "Font_Main ja culture subtypeface, ja fallback and font warmup entry"
+    },
+    {
+      "path": "fonts/mi_sans_demibold",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSans-Demibold/MiSans-Demibold.ttf",
+      "residency": "ondemand",
+      "priority": 31,
+      "meta": {
+        "family": "MiSans",
+        "style": "Demibold",
+        "glyph_count": 29758,
+        "kind": "truetype"
+      },
+      "sha256": "209bc982dda59dc05f6dda1c6145b91dea8fd24a28f903fe7f009313b06dc8e3",
+      "raw_size": 8066052,
+      "note": "Font_Main zh-Hans culture subtypeface; MiSans-Demibold_Font wrapper (4 refs) and warmup"
+    },
+    {
+      "path": "fonts/mi_sans_tc_demibold",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSansTC-Demibold/MiSansTC-Demibold.ttf",
+      "residency": "ondemand",
+      "priority": 32,
+      "meta": {
+        "family": "MiSans TC",
+        "style": "Demibold",
+        "glyph_count": 15254,
+        "kind": "truetype"
+      },
+      "sha256": "3d1562c14c1f1677f389b4cc041bd9b45294215176a2742994c344241e5b05dd",
+      "raw_size": 4037180,
+      "note": "Font_Main zh-Hant culture subtypeface"
+    },
+    {
+      "path": "fonts/min_sans_semibold",
+      "type": "font",
+      "format": "otf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MinSans-SemiBold/MinSans-SemiBold.otf",
+      "residency": "ondemand",
+      "priority": 33,
+      "meta": {
+        "family": "Min Sans",
+        "style": "SemiBold",
+        "glyph_count": 23158,
+        "kind": "opentype"
+      },
+      "sha256": "be38facf4fd285e1e1c0d6b898e89e98e0aa2e4406cb23b11dfae44fdd358711",
+      "raw_size": 3810156,
+      "note": "Font_Main culture-less Hangul range fallback (OpenType CFF1)"
+    },
+    {
+      "path": "fonts/mi_sans_thai_demibold",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSansThai-Demibold/MiSansThai-Demibold.ttf",
+      "residency": "ondemand",
+      "priority": 34,
+      "meta": {
+        "family": "MiSans Thai",
+        "style": "Demibold",
+        "glyph_count": 152,
+        "kind": "truetype"
+      },
+      "sha256": "0f29697791b0f14c58e0465650f2db22511c2bb261c315025bc39a1b98f9064f",
+      "raw_size": 36728,
+      "note": "Font_Main culture-less Thai range fallback"
+    },
+    {
+      "path": "fonts/noto_serif_tibetan",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifTibetan/NotoSerifTibetan.ttf",
+      "residency": "ondemand",
+      "priority": 35,
+      "meta": {
+        "family": "Noto Serif Tibetan",
+        "style": "Bold",
+        "glyph_count": 1895,
+        "kind": "truetype"
+      },
+      "sha256": "1e8ca12dff8bf6adee21f5b0a6ba827fc2f9b3c515655983438371d1275e1d53",
+      "raw_size": 602368,
+      "note": "Font_Main culture-less Tibetan range fallback"
+    },
+    {
+      "path": "fonts/noto_serif_sc_black",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifSC-Black/NotoSerifSC-Black.ttf",
+      "residency": "ondemand",
+      "priority": 36,
+      "meta": {
+        "family": "Noto Serif SC",
+        "style": "Black",
+        "glyph_count": 30916,
+        "kind": "truetype"
+      },
+      "sha256": "723e9a6b062f1c6b85c274d1da8724c5d81094c9c8f45c9da8feeba7a60ac3bc",
+      "raw_size": 14808452,
+      "note": "Font_Heading zh-Hans culture subtypeface; shared Font_Main/Font_Heading fallback"
+    },
+    {
+      "path": "fonts/noto_serif_jp_black",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerif/NotoSerifJP-Black.ttf",
+      "residency": "ondemand",
+      "priority": 37,
+      "meta": {
+        "family": "Noto Serif JP",
+        "style": "Black",
+        "glyph_count": 17082,
+        "kind": "truetype"
+      },
+      "sha256": "095f170409309962ab32abbbeade4c5675f17b27bd6e8ce3eda0280e6b941243",
+      "raw_size": 7651204,
+      "note": "Font_Heading ja culture subtypeface and fallback"
+    },
+    {
+      "path": "fonts/noto_serif_tc_black",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifTC-Black/NotoSerifTC-Black.ttf",
+      "residency": "ondemand",
+      "priority": 38,
+      "meta": {
+        "family": "Noto Serif TC",
+        "style": "Black",
+        "glyph_count": 20803,
+        "kind": "truetype"
+      },
+      "sha256": "46a0371a479dd5984d0628f7d37c1cf9326bf781c602bd36775be75ff8beb72d",
+      "raw_size": 9960964,
+      "note": "Font_Heading zh-Hant culture subtypeface"
+    },
+    {
+      "path": "fonts/noto_serif_kr_black",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifKR-Black/NotoSerifKR-Black.ttf",
+      "residency": "ondemand",
+      "priority": 39,
+      "meta": {
+        "family": "Noto Serif KR",
+        "style": "Black",
+        "glyph_count": 24825,
+        "kind": "truetype"
+      },
+      "sha256": "5bd66d49a493c05855bbace8d635022e53d32e731b7141088aba3bdb4c445d2b",
+      "raw_size": 14079148,
+      "note": "Font_Heading culture-less Hangul range fallback"
+    },
+    {
+      "path": "fonts/noto_serif_thai_black",
+      "type": "font",
+      "format": "ttf",
+      "source": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifThai-Black/NotoSerifThai-Black.ttf",
+      "residency": "ondemand",
+      "priority": 40,
+      "meta": {
+        "family": "Noto Serif Thai",
+        "style": "Black",
+        "glyph_count": 459,
+        "kind": "truetype"
+      },
+      "sha256": "10e4de572992d04e5562f528bac1e6d6ab17d78291d69ac7b53658824ac5a625",
+      "raw_size": 61744,
+      "note": "Font_Heading culture-less Thai range fallback"
+    }
+  ]
+}

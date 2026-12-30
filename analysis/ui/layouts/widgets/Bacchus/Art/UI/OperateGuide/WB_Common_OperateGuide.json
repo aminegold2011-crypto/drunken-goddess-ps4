@@ -1,0 +1,259 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide",
+  "file": "Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide.uasset",
+  "asset_name": "WB_Common_OperateGuide",
+  "counts": {
+    "exports": 10,
+    "widgets": 4,
+    "widgets_reachable": 4,
+    "slot_exports": 3,
+    "widget_slots": 3,
+    "texts": 2,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Common_OperateGuide_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Common_OperateGuide_C",
+    "class_export_index": 8,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_Common_OperateGuide_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 9,
+    "root_widget_export": "HorizontalBox_0",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_Common_OperateGuide_C",
+    "default_class_object_export_index": 4,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    }
+  },
+  "root_widget": "HorizontalBox_0",
+  "widgets": [
+    {
+      "path": "HorizontalBox_0",
+      "name": "HorizontalBox_0",
+      "export_index": 0,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "HorizontalBox_0/WB_Common_OperateGuideItem",
+        "HorizontalBox_0/WB_Common_OperateGuideItem_1",
+        "HorizontalBox_0/WB_Common_OperateGuideItem_2"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "HorizontalBox_0/WB_Common_OperateGuideItem",
+      "name": "WB_Common_OperateGuideItem",
+      "export_index": 5,
+      "class": "WB_Common_OperateGuideItem_C",
+      "class_hierarchy": [
+        "WB_Common_OperateGuideItem_C",
+        "BCS_OperateGuideItem",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "HorizontalBox_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 1,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "HorizontalBox_0/WB_Common_OperateGuideItem_1",
+      "name": "WB_Common_OperateGuideItem_1",
+      "export_index": 6,
+      "class": "WB_Common_OperateGuideItem_C",
+      "class_hierarchy": [
+        "WB_Common_OperateGuideItem_C",
+        "BCS_OperateGuideItem",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "HorizontalBox_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 2,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "In Text": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "決定 / 引く",
+          "key": "C5B84CFB42B4F371E65F2D95ACBBA8A2",
+          "namespace": "",
+          "source_string": "決定 / 引く",
+          "localized_string": "決定 / 引く"
+        },
+        "Action": "EBCS_ButtonGuideAction::Confirm"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "HorizontalBox_0/WB_Common_OperateGuideItem_2",
+      "name": "WB_Common_OperateGuideItem_2",
+      "export_index": 7,
+      "class": "WB_Common_OperateGuideItem_C",
+      "class_hierarchy": [
+        "WB_Common_OperateGuideItem_C",
+        "BCS_OperateGuideItem",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "HorizontalBox_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 3,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "In Text": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "ポーズ",
+          "key": "D03B96B046FC53AB05A9EB82B2AB1709",
+          "namespace": "",
+          "source_string": "ポーズ",
+          "localized_string": "ポーズ"
+        },
+        "Action": "EBCS_ButtonGuideAction::Menu"
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:HorizontalBox_0/WB_Common_OperateGuideItem_1.In Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "決定 / 引く",
+      "key": "C5B84CFB42B4F371E65F2D95ACBBA8A2",
+      "namespace": "",
+      "source_string": "決定 / 引く",
+      "localized_string": "決定 / 引く"
+    },
+    {
+      "location": "widget:HorizontalBox_0/WB_Common_OperateGuideItem_2.In Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "ポーズ",
+      "key": "D03B96B046FC53AB05A9EB82B2AB1709",
+      "namespace": "",
+      "source_string": "ポーズ",
+      "localized_string": "ポーズ"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
