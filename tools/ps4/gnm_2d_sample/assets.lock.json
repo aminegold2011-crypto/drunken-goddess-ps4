@@ -1,0 +1,90 @@
+{
+  "schema": "dg.ps4-gnm-2d-sample-assets/1",
+  "description": "Pinned real game assets staged into /app0/assets for the p60 PS4 GNM 2D sample. Payloads are extracted from the bundle-uniform720-v1 release packs (never committed) and verified by SHA-256 and FNV-1a 64 before staging/upload.",
+  "bundle": {
+    "tag": "bundle-uniform720-v1",
+    "manifest_sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8",
+    "packs": [
+      {
+        "id": "ui",
+        "asset": "ui.dgpack",
+        "bytes": 73603712,
+        "sha256": "cd13831cfc9902cf9383c89086c4ef50b50a8d3c1a2666efcef4783916fc9aab"
+      },
+      {
+        "id": "fonts",
+        "asset": "fonts.dgpack",
+        "bytes": 41789450,
+        "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e"
+      },
+      {
+        "id": "core",
+        "asset": "core.dgpack",
+        "bytes": 915955,
+        "sha256": "135f795c2a424ddd481f0112b17ff8bbb12eba48b8952f9dde9684c41a872f69"
+      }
+    ]
+  },
+  "font_atlas": {
+    "manifest_path": "analysis/fonts/font_atlas_manifest.json",
+    "manifest_bytes": 4096679,
+    "manifest_sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+    "bake_tool": "tools/assets/bake_font_atlas.py",
+    "bake_generator": "x13-bake-font-atlas/1.0",
+    "pixel_format": "r8",
+    "srgb": false,
+    "page_index": 39,
+    "page_width": 1024,
+    "page_height": 1024
+  },
+  "staged_assets": [
+    {
+      "rel_path": "textures/base_button_normal_.bc7",
+      "source": {
+        "kind": "dgpack-entry",
+        "pack": "ui",
+        "entry_path": "textures/ui/common/texture/base_button_normal_",
+        "format": "bc7",
+        "srgb": true,
+        "width": 940,
+        "height": 164
+      },
+      "bytes": 154160,
+      "sha256": "6b96aebe6c6a09d91c8738568bd54cf85edeb36f2f21ec2d03645b5964129946",
+      "fnv1a64": "0x4bb9750689ad6b39",
+      "gnm_format": "BC7_SRGB"
+    },
+    {
+      "rel_path": "textures/help_icon.bc3",
+      "source": {
+        "kind": "dgpack-entry",
+        "pack": "ui",
+        "entry_path": "textures/ui/common/texture/help_icon",
+        "format": "bc3",
+        "srgb": true,
+        "width": 500,
+        "height": 500
+      },
+      "bytes": 250000,
+      "sha256": "028f00d1db2ba29b859461a33ac6387a7e10fbed949e77b7a42c29a8c577a578",
+      "fnv1a64": "0x6ed2f9a782ae349c",
+      "gnm_format": "BC3_SRGB"
+    },
+    {
+      "rel_path": "fonts/font_atlas_039.r8",
+      "source": {
+        "kind": "font-atlas-page",
+        "manifest_path": "analysis/fonts/font_atlas_manifest.json",
+        "page_index": 39,
+        "format": "r8",
+        "srgb": false,
+        "width": 1024,
+        "height": 1024
+      },
+      "bytes": 1048576,
+      "sha256": "e9d262b4486e6fd0ce002a8c633b7aff3b96b89ef40511824af00aa287cb270e",
+      "fnv1a64": "0xaef4358639942dab",
+      "gnm_format": "R8_UNORM"
+    }
+  ]
+}

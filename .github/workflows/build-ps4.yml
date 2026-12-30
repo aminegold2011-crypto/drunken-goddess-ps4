@@ -11,6 +11,8 @@ run-name: "ps4-ci ${{ github.ref_name }} run ${{ github.run_number }}"
 # opengnm-psbc + validated GNM .sb shaders + OpenGNM and the PS4 GNM test apps
 # (dg_ps4_firstlight, dg_ps4_ui2d, dg_ps4_video_smoke ELF/OELF/fake PKG with
 # /app0/assets/shaders),
+# builds the PS4 GNM 2D sample (real BC7/BC3/R8 assets from the pinned public
+# asset bundle, 4 validated .sb shaders, ELF/OELF/fake PKG; p60),
 # builds and validates the full app + asset-bundle fake PKG (fixture mode by
 # default, full mode with a supplied x12 bundle dir), and uploads all artifact
 # sets. No secrets are used.
@@ -47,6 +49,12 @@ on:
       - "CMakeLists.txt"
       - "cmake/**"
       - "src/**"
+      - "tools/ps4/gnm_2d_sample/**"
+      - "tools/assets/bake_font_atlas.py"
+      - "tools/assets/dgpack.py"
+      - "analysis/fonts/font_atlas_manifest.json"
+      - "analysis/fonts/font_atlas_corpus.json"
+      - "data/ui/font_manifest.json"
   push:
     branches:
       - main
@@ -56,6 +64,12 @@ on:
       - "CMakeLists.txt"
       - "cmake/**"
       - "src/**"
+      - "tools/ps4/gnm_2d_sample/**"
+      - "tools/assets/bake_font_atlas.py"
+      - "tools/assets/dgpack.py"
+      - "analysis/fonts/font_atlas_manifest.json"
+      - "analysis/fonts/font_atlas_corpus.json"
+      - "data/ui/font_manifest.json"
 
 permissions:
   contents: read
@@ -572,6 +586,143 @@ jobs:
             else
               echo ""
               echo "PS4 GNM build did not produce artifacts; see the build log above."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  ps4-gnm-2d-sample:
+    name: PS4 GNM 2D sample (real BC7/BC3/R8 assets, .sb shaders, ELF + fake PKG)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+          printf 'glslang %s sha256=%s\n' "$GLSLANG_VERSION" "$GLSLANG_SHA256"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18, lld 18, codegen Python deps and PkgTool.Core libssl1.1 compat
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends \
+            clang-18 lld-18 binutils python3-yaml python3-mako
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+          readelf --version | sed -n '1p'
+          bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Install pinned glslang 16.7.0 CLI
+        run: bash scripts/ps4/ci/install-glslang-ci.sh
+
+      - name: Install pinned font atlas baking Python deps (freetype-py, fonttools)
+        run: |
+          set -euo pipefail
+          python3 -m venv --system-site-packages "$RUNNER_TEMP/p60-venv"
+          "$RUNNER_TEMP/p60-venv/bin/python" -m pip install --disable-pip-version-check \
+            'freetype-py==2.5.1' 'fonttools==4.69.1'
+          "$RUNNER_TEMP/p60-venv/bin/python" -c 'import freetype, fontTools; print("freetype-py", freetype.version(), "fonttools", fontTools.version)'
+
+      - name: Build PS4 GNM 2D sample (real BC7/BC3/R8 assets, .sb shaders, ELF + fake PKG)
+        id: gnm2d
+        env:
+          PYTHON: ${{ runner.temp }}/p60-venv/bin/python
+          PS4_COMPAT_LIBDIR: ${{ env.LIBSSL11_ROOT }}/usr/lib/x86_64-linux-gnu
+        run: bash scripts/ps4/ci/build-ps4-gnm-2d-sample.sh
+
+      - name: Upload PS4 GNM 2D sample artifacts (ELF, OELF, fake PKG, shaders, real assets, logs)
+        if: ${{ (success() || steps.gnm2d.outcome == 'failure') && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-gnm-2d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 GNM 2D sample build (${EVENT_NAME})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- glslang: \`${GLSLANG_VERSION}\` (sha256 \`${GLSLANG_SHA256}\`)"
+            echo "- Console execution: **pending** (no PS4 hardware in CI; see docs/ps4/gnm_2d_spike.md)"
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/asset-verify.log" ]; then
+              echo ""
+              echo "### Verified real assets"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/asset-verify.log"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Artifact checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo '```'
+            else
+              echo ""
+              echo "PS4 GNM 2D sample build did not produce checksums; see the build log above."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
