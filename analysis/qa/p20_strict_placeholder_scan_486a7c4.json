@@ -1,0 +1,736 @@
+{
+  "schema": "dgps4.no-placeholder-audit/1",
+  "tool": "check_wave5_no_placeholders.py",
+  "summary": {
+    "strict": true,
+    "status": "FAIL",
+    "rules": 10,
+    "rules_triggered": 10,
+    "blockers": 45,
+    "warnings": 36,
+    "findings": 81,
+    "files_scanned": 271
+  },
+  "rules": [
+    {
+      "id": "W5-UI-PLACEHOLDER-BLOCKS",
+      "title": "hashed placeholder UI brush blocks in ship UI renderer",
+      "severity": "blocker",
+      "remediation": "p18/p22: render decoded UI layouts/textures/atlases through the real asset/GNM path instead of placeholder blocks",
+      "finding_count": 17
+    },
+    {
+      "id": "W5-UI-5X7-FALLBACK",
+      "title": "embedded 5x7 bitmap fallback glyphs in ship UI paths",
+      "severity": "blocker",
+      "remediation": "p18/p22/p35: use the real x13 glyph atlas / font stack on device; remove the embedded 5x7 fallback from ship UI rendering",
+      "finding_count": 24
+    },
+    {
+      "id": "W5-VIDEO-FFMPEG-DEFAULT-OFF",
+      "title": "DG_VIDEO_ENABLE_FFMPEG defaults to OFF",
+      "severity": "blocker",
+      "remediation": "p25/p28: build the real PS4 decode path with DG_VIDEO_ENABLE_FFMPEG enabled by default for PS4 release builds",
+      "finding_count": 1
+    },
+    {
+      "id": "W5-PS4-BLACKFRAME-SHELL",
+      "title": "black-frame service shell on the PS4/host entry path",
+      "severity": "blocker",
+      "remediation": "p28: replace the service shell with the real boot/title/game-loop runtime (no black-frame step, no skeleton-only main)",
+      "finding_count": 2
+    },
+    {
+      "id": "W5-PS4-GNM-WIRED",
+      "title": "PS4 runtime entry selects the real GNM backend",
+      "severity": "blocker",
+      "remediation": "p21/p28: select BackendKind::Ps4Gcm (OpenGNM) in the PS4 runtime ports instead of Software/Null",
+      "finding_count": 1
+    },
+    {
+      "id": "W5-VIDEO-DECODE-STUB-FALLBACK",
+      "title": "PS4 decode hook stub/unavailable backend classes remain",
+      "severity": "warning",
+      "remediation": "p25/p28: confirm the PS4 release build resolves the real FFmpeg/VideoOut decode path and keep stubs only for host unit tests",
+      "finding_count": 4
+    },
+    {
+      "id": "W5-RENDER-STUB-PROTOTYPES",
+      "title": "host stub renderer prototypes remain under src/render/ps4",
+      "severity": "warning",
+      "remediation": "p21: confirm the PS4 build links the real GNM device backend and stub prototypes are not selected on device",
+      "finding_count": 6
+    },
+    {
+      "id": "W5-PLATFORM-WINDOW-STUB",
+      "title": "window_ps4.cpp boundary stub and TODO markers remain",
+      "severity": "warning",
+      "remediation": "p27/p28: confirm video pacing and quit/pad events are wired through the real VideoOut/input path or document the accepted boundary",
+      "finding_count": 4
+    },
+    {
+      "id": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "title": "placeholder_demo replay scenario still in replay module/goldens",
+      "severity": "warning",
+      "remediation": "p20/p14: add real golden input traces for boot/bar/search/result/save and retire placeholder-only parity evidence",
+      "finding_count": 21
+    },
+    {
+      "id": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+      "title": "unresolved gameplay mechanics still assigned at runtime",
+      "severity": "warning",
+      "remediation": "p04/p05/p07/p16: replace unresolved rule hooks with recovered original-exe logic or record an explicit documented blocker",
+      "finding_count": 1
+    }
+  ],
+  "findings": [
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/real/real_screen_renderer.h",
+      "line": 48,
+      "excerpt": "uint32_t placeholder_quads = 0; // always 0 (kept for legacy comparison)",
+      "pattern": "\\bplaceholder_quads\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 95,
+      "excerpt": "Color placeholder_color(const std::string& key) const",
+      "pattern": "\\bplaceholder_color\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 98,
+      "excerpt": "const float lo = options_.placeholder_min;",
+      "pattern": "\\bplaceholder_min\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 99,
+      "excerpt": "const float span = options_.placeholder_max - options_.placeholder_min;",
+      "pattern": "\\bplaceholder_min\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 115,
+      "excerpt": "Color c = placeholder_color(res_key);",
+      "pattern": "\\bplaceholder_color\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 119,
+      "excerpt": "c.a *= clamp01(options_.placeholder_alpha);",
+      "pattern": "\\bplaceholder_alpha\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 128,
+      "excerpt": "float opacity, bool* was_placeholder = nullptr)",
+      "pattern": "\\bwas_placeholder\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 134,
+      "excerpt": "if (was_placeholder) {",
+      "pattern": "\\bwas_placeholder\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 135,
+      "excerpt": "*was_placeholder = brush.has_resource;",
+      "pattern": "\\bwas_placeholder\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 245,
+      "excerpt": "++stats_->placeholder_quads;",
+      "pattern": "\\bplaceholder_quads\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 253,
+      "excerpt": "++stats_->placeholder_quads;",
+      "pattern": "\\bplaceholder_quads\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.cpp",
+      "line": 268,
+      "excerpt": "++stats_->placeholder_quads;",
+      "pattern": "\\bplaceholder_quads\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.h",
+      "line": 21,
+      "excerpt": "// `placeholder_alpha` so overlapping layout layers stay visible.",
+      "pattern": "\\bplaceholder_alpha\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.h",
+      "line": 22,
+      "excerpt": "float placeholder_min = 0.25f;",
+      "pattern": "\\bplaceholder_min\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.h",
+      "line": 23,
+      "excerpt": "float placeholder_max = 0.80f;",
+      "pattern": "\\bplaceholder_max\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.h",
+      "line": 24,
+      "excerpt": "float placeholder_alpha = 0.35f;",
+      "pattern": "\\bplaceholder_alpha\\b"
+    },
+    {
+      "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_renderer.h",
+      "line": 32,
+      "excerpt": "uint32_t placeholder_quads = 0;",
+      "pattern": "\\bplaceholder_quads\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/bitmap_fallback_font.cpp",
+      "line": 1,
+      "excerpt": "#include \"ui/bitmap_fallback_font.h\"",
+      "pattern": "bitmap_fallback_font"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/bitmap_fallback_font.h",
+      "line": 1,
+      "excerpt": "// Built-in generated 5x7 bitmap fallback font (ASCII 0x20..0x7E).",
+      "pattern": "\\b5x7\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/font_stack.cpp",
+      "line": 3,
+      "excerpt": "#include \"ui/bitmap_fallback_font.h\"",
+      "pattern": "bitmap_fallback_font"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/font_stack.cpp",
+      "line": 52,
+      "excerpt": "out.via_bitmap = false;",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/font_stack.cpp",
+      "line": 60,
+      "excerpt": "out.via_bitmap = true;",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/font_stack.cpp",
+      "line": 69,
+      "excerpt": "out.via_bitmap = false;",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/font_stack.cpp",
+      "line": 78,
+      "excerpt": "out.via_bitmap = true;",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/font_stack.h",
+      "line": 25,
+      "excerpt": "bool via_bitmap = false; // true -> embedded 5x7 fallback font",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/font_stack.h",
+      "line": 47,
+      "excerpt": "// 2. embedded 5x7 bitmap font (ASCII 0x20..0x7E)",
+      "pattern": "\\b5x7\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/glyph_atlas.cpp",
+      "line": 6,
+      "excerpt": "#include \"ui/bitmap_fallback_font.h\"",
+      "pattern": "bitmap_fallback_font"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/glyph_atlas.cpp",
+      "line": 153,
+      "excerpt": "slot.via_bitmap = resolved.via_bitmap;",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/glyph_atlas.cpp",
+      "line": 163,
+      "excerpt": "if (resolved.via_bitmap) {",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/glyph_atlas.h",
+      "line": 39,
+      "excerpt": "bool via_bitmap = false; // rendered with the embedded 5x7 fallback font",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+      "line": 6,
+      "excerpt": "// embedded 5x7 bitmap fallback font, and frame presentation.",
+      "pattern": "\\b5x7\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+      "line": 151,
+      "excerpt": "fm.line1.bitmap_fallback_count != expected_line1.bitmap_fallback_count ||",
+      "pattern": "bitmap_fallback_count"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+      "line": 152,
+      "excerpt": "fm.line2.bitmap_fallback_count != expected_line2.bitmap_fallback_count) {",
+      "pattern": "bitmap_fallback_count"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/runtime/ui_screen_runtime.h",
+      "line": 59,
+      "excerpt": "// TextRenderer use its deterministic embedded 5x7 bitmap fallback.",
+      "pattern": "\\b5x7\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/system_fonts.h",
+      "line": 5,
+      "excerpt": "// and the embedded 5x7 bitmap fallback otherwise.",
+      "pattern": "\\b5x7\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/text_renderer.cpp",
+      "line": 7,
+      "excerpt": "#include \"ui/bitmap_fallback_font.h\"",
+      "pattern": "bitmap_fallback_font"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/text_renderer.cpp",
+      "line": 147,
+      "excerpt": "if (atom.slot.via_bitmap && !atom.is_space) {",
+      "pattern": "\\bvia_bitmap\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/text_renderer.cpp",
+      "line": 148,
+      "excerpt": "++metrics.bitmap_fallback_count;",
+      "pattern": "bitmap_fallback_count"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/text_renderer.h",
+      "line": 56,
+      "excerpt": "uint32_t bitmap_fallback_count = 0; // drawn with embedded 5x7 bitmap font",
+      "pattern": "bitmap_fallback_count"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/ui2d_scene.cpp",
+      "line": 124,
+      "excerpt": "// Keep the embedded 5x7 fallback path explicit: font_stack_ has no",
+      "pattern": "\\b5x7\\b"
+    },
+    {
+      "rule": "W5-UI-5X7-FALLBACK",
+      "severity": "blocker",
+      "path": "src/ui/ui2d_scene.h",
+      "line": 11,
+      "excerpt": "// embedded 5x7 bitmap fallback font (no system/TrueType font files needed,",
+      "pattern": "\\b5x7\\b"
+    },
+    {
+      "rule": "W5-VIDEO-FFMPEG-DEFAULT-OFF",
+      "severity": "blocker",
+      "path": "src/video/CMakeLists.txt",
+      "line": 31,
+      "excerpt": "option(DG_VIDEO_ENABLE_FFMPEG",
+      "pattern": "(?s)option\\s*\\(\\s*DG_VIDEO_ENABLE_FFMPEG\\s+\\\"[^\\\"]*\\\"\\s+OFF\\s*\\)"
+    },
+    {
+      "rule": "W5-PS4-BLACKFRAME-SHELL",
+      "severity": "blocker",
+      "path": "src/main.cpp",
+      "line": 123,
+      "excerpt": "dg::core::log_info(\"app\", \"runtime skeleton ready (no game content loaded)\");",
+      "pattern": "runtime skeleton ready \\(no game content loaded\\)"
+    },
+    {
+      "rule": "W5-PS4-BLACKFRAME-SHELL",
+      "severity": "blocker",
+      "path": "src/ps4_app/ps4_runtime_ports.cpp",
+      "line": 331,
+      "excerpt": "if (!impl_->renderer.beginFrame(dg::render::Color::black(),",
+      "pattern": "beginFrame\\(\\s*dg::render::Color::black\\(\\)"
+    },
+    {
+      "rule": "W5-PS4-GNM-WIRED",
+      "severity": "blocker",
+      "path": "src/ps4_app/ps4_runtime_ports.cpp",
+      "line": 1,
+      "excerpt": "required wave-5 marker missing: BackendKind::Ps4Gcm",
+      "pattern": "require:BackendKind::Ps4Gcm"
+    },
+    {
+      "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+      "severity": "warning",
+      "path": "src/video/ps4_decode_hook.cpp",
+      "line": 26,
+      "excerpt": "class Ps4DecodeHookStub final : public Ps4VideoDecodeHook {",
+      "pattern": "\\bPs4DecodeHookStub\\b"
+    },
+    {
+      "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+      "severity": "warning",
+      "path": "src/video/ps4_decode_hook.cpp",
+      "line": 67,
+      "excerpt": "return \"ps4-decode-hook-stub\";",
+      "pattern": "ps4-decode-hook-stub"
+    },
+    {
+      "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+      "severity": "warning",
+      "path": "src/video/ps4_decode_hook.cpp",
+      "line": 112,
+      "excerpt": "return \"ps4-decode-hook-unavailable\";",
+      "pattern": "ps4-decode-hook-unavailable"
+    },
+    {
+      "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+      "severity": "warning",
+      "path": "src/video/ps4_decode_hook.cpp",
+      "line": 154,
+      "excerpt": "return std::make_unique<Ps4DecodeHookStub>();",
+      "pattern": "\\bPs4DecodeHookStub\\b"
+    },
+    {
+      "rule": "W5-RENDER-STUB-PROTOTYPES",
+      "severity": "warning",
+      "path": "src/render/ps4/gnm_backend.cpp",
+      "line": 506,
+      "excerpt": "class GnmStubRenderer final : public IRenderer {",
+      "pattern": "\\bGnmStubRenderer\\b"
+    },
+    {
+      "rule": "W5-RENDER-STUB-PROTOTYPES",
+      "severity": "warning",
+      "path": "src/render/ps4/gnm_backend.cpp",
+      "line": 508,
+      "excerpt": "GnmStubRenderer() {",
+      "pattern": "\\bGnmStubRenderer\\b"
+    },
+    {
+      "rule": "W5-RENDER-STUB-PROTOTYPES",
+      "severity": "warning",
+      "path": "src/render/ps4/gnm_backend.cpp",
+      "line": 546,
+      "excerpt": "IRenderer* create_ps4_gnm_renderer() { return new GnmStubRenderer(); }",
+      "pattern": "\\bGnmStubRenderer\\b"
+    },
+    {
+      "rule": "W5-RENDER-STUB-PROTOTYPES",
+      "severity": "warning",
+      "path": "src/render/ps4/vulkan_backend.cpp",
+      "line": 18,
+      "excerpt": "class VulkanStubRenderer final : public IRenderer {",
+      "pattern": "\\bVulkanStubRenderer\\b"
+    },
+    {
+      "rule": "W5-RENDER-STUB-PROTOTYPES",
+      "severity": "warning",
+      "path": "src/render/ps4/vulkan_backend.cpp",
+      "line": 20,
+      "excerpt": "VulkanStubRenderer() {",
+      "pattern": "\\bVulkanStubRenderer\\b"
+    },
+    {
+      "rule": "W5-RENDER-STUB-PROTOTYPES",
+      "severity": "warning",
+      "path": "src/render/ps4/vulkan_backend.cpp",
+      "line": 58,
+      "excerpt": "IRenderer* create_ps4_vulkan_renderer() { return new VulkanStubRenderer(); }",
+      "pattern": "\\bVulkanStubRenderer\\b"
+    },
+    {
+      "rule": "W5-PLATFORM-WINDOW-STUB",
+      "severity": "warning",
+      "path": "src/platform/window_ps4.cpp",
+      "line": 12,
+      "excerpt": "// PS4 window backend (intentionally still a boundary stub after s03).",
+      "pattern": "intentionally still a boundary stub"
+    },
+    {
+      "rule": "W5-PLATFORM-WINDOW-STUB",
+      "severity": "warning",
+      "path": "src/platform/window_ps4.cpp",
+      "line": 22,
+      "excerpt": "// TODO(c06/d04): register with the video output backend and return its",
+      "pattern": "TODO\\(c06/d04\\)"
+    },
+    {
+      "rule": "W5-PLATFORM-WINDOW-STUB",
+      "severity": "warning",
+      "path": "src/platform/window_ps4.cpp",
+      "line": 25,
+      "excerpt": "// TODO(c06/d04): translate video flip/vblank events into frame pacing and",
+      "pattern": "TODO\\(c06/d04\\)"
+    },
+    {
+      "rule": "W5-PLATFORM-WINDOW-STUB",
+      "severity": "warning",
+      "path": "src/platform/window_ps4.cpp",
+      "line": 27,
+      "excerpt": "// TODO(c07/d07): feed pad/system events (PS button / quit request) from the",
+      "pattern": "TODO\\(c07/d07\\)"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/include/dg/replay/harness.hpp",
+      "line": 54,
+      "excerpt": "DemoRecordResult record_placeholder_demo(const std::string& scenario_override = std::string());",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/include/dg/replay/harness.hpp",
+      "line": 58,
+      "excerpt": "DemoReplayResult replay_placeholder_demo(const ReplayData& data);",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/include/dg/replay/regression.hpp",
+      "line": 22,
+      "excerpt": "inline constexpr const char* kPlaceholderDemoScenario = \"placeholder_demo\";",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/include/dg/replay/regression.hpp",
+      "line": 80,
+      "excerpt": "// Replay entries only: \"\" (static replay file) or \"placeholder_demo\"",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/include/dg/replay/regression.hpp",
+      "line": 81,
+      "excerpt": "// (input must match record_placeholder_demo(entry.scenario) exactly and is",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/include/dg/replay/regression.hpp",
+      "line": 200,
+      "excerpt": "// rewrites regenerate=\"placeholder_demo\" replay inputs (and replay headers with",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/cli_main.cpp",
+      "line": 129,
+      "excerpt": "DemoRecordResult recorded = record_placeholder_demo(args.scenario);",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/cli_main.cpp",
+      "line": 167,
+      "excerpt": "DemoReplayResult replayed = replay_placeholder_demo(loaded.data);",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/harness.cpp",
+      "line": 17,
+      "excerpt": "header.scenario = \"placeholder_demo\";",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/harness.cpp",
+      "line": 26,
+      "excerpt": "DemoRecordResult record_placeholder_demo(const std::string& scenario_override) {",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/harness.cpp",
+      "line": 170,
+      "excerpt": "DemoReplayResult replay_placeholder_demo(const ReplayData& data) {",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression.cpp",
+      "line": 481,
+      "excerpt": "if (entry.regenerate != \"placeholder_demo\") {",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression.cpp",
+      "line": 485,
+      "excerpt": "DemoRecordResult live = record_placeholder_demo(entry.scenario);",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression.cpp",
+      "line": 495,
+      "excerpt": "\"record_placeholder_demo output\");",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression.cpp",
+      "line": 968,
+      "excerpt": "if (regenerate_value != \"placeholder_demo\") {",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression.cpp",
+      "line": 970,
+      "excerpt": "regenerate_value + \"' (expected 'placeholder_demo')\";",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression.cpp",
+      "line": 1122,
+      "excerpt": "if (entry.regenerate == \"placeholder_demo\") {",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression.cpp",
+      "line": 1123,
+      "excerpt": "DemoRecordResult recorded = record_placeholder_demo(entry.scenario);",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression.cpp",
+      "line": 1154,
+      "excerpt": "if (entry.regenerate == \"placeholder_demo\") {",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/regression_main.cpp",
+      "line": 643,
+      "excerpt": "DemoRecordResult recorded = record_placeholder_demo(args.scenario);",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "severity": "warning",
+      "path": "src/replay/src/shell_adapter.cpp",
+      "line": 28,
+      "excerpt": "return record_placeholder_demo(scenario);",
+      "pattern": "placeholder_demo"
+    },
+    {
+      "rule": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+      "severity": "warning",
+      "path": "src/gameplay/bar_rules.cpp",
+      "line": 3042,
+      "excerpt": "*unresolved_id = std::string_view();",
+      "pattern": "\\*unresolved_id\\s*="
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "coverage": {
+    "complete": false,
+    "missing": [
+      "menu",
+      "bar_round",
+      "search",
+      "result",
+      "save",
+      "load"
+    ],
+    "raw_states_union": [
+      "boot_checks",
+      "loading",
+      "boot_notice",
+      "boot_logo",
+      "language_select",
+      "title",
+      "gameplay",
+      "pause",
+      "settings"
+    ],
+    "reached_union": [
+      "boot",
+      "title",
+      "gameplay",
+      "pause",
+      "settings"
+    ],
+    "required": [
+      "boot",
+      "title",
+      "menu",
+      "bar_round",
+      "search",
+      "result",
+      "pause",
+      "settings",
+      "save",
+      "load"
+    ]
+  },
+  "errors": [],
+  "host_binary": {
+    "bytes": 4305493,
+    "name": "dg_runtime.exe",
+    "sha256": "52e56f93bf5f7382063a4e58651ad9df9df52d2b290d34b19460d58e0ab15cc4"
+  },
+  "scenarios": [
+    {
+      "exit_code": 0,
+      "final_screen": "gameplay",
+      "final_state": "gameplay",
+      "name": "ds4_boot_to_settings",
+      "ok": true,
+      "parity_schema": {
+        "available": true,
+        "errors_count": 4708,
+        "errors_sample": [
+          "header: missing required field 'provenance'",
+          "header: missing required field 'screens'",
+          "header: missing required field 'tick_rate'",
+          "header: unknown field 'backend'",
+          "header: unknown field 'fixed_dt'"
+        ]
+      },
+      "producer": null,
+      "provenance": null,
+      "raw_states_reached": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title",
+        "gameplay",
+        "pause",
+        "settings"
+      ],
+      "record_types": {
+        "audio_cue": 9,
+        "header": 1,
+        "input": 220,
+        "save_event": 2,
+        "score": 2,
+        "screen": 11,
+        "state_transition": 11,
+        "summary": 1,
+        "video_cue": 2
+      },
+      "result": null,
+      "screens_reached": [
+        "boot",
+        "title",
+        "gameplay",
+        "pause",
+        "settings"
+      ],
+      "script": "tools/parity/scenarios/ds4_boot_to_settings.script",
+      "source": "host",
+      "state_transitions": 22,
+      "stderr_tail": [],
+      "summary_counters": {},
+      "ticks_requested": 220,
+      "trace_bytes": 81907,
+      "trace_records": 259,
+      "trace_sha256": "56f0d17b915e3683084740ac0cb527e930f32b0b30a5bc2bbd7aaedde827d60c",
+      "transitions": [
+        {
+          "kind": "push",
+          "raw": "boot_checks",
+          "screen": "boot",
+          "stack": [
+            "boot_checks"
+          ],
+          "tick": 1
+        },
+        {
+          "kind": "screen",
+          "raw": "boot_checks",
+          "screen": "boot",
+          "tick": 1
+        },
+        {
+          "kind": "replace",
+          "raw": "loading",
+          "screen": "boot",
+          "stack": [
+            "loading"
+          ],
+          "tick": 1
+        },
+        {
+          "kind": "screen",
+          "raw": "loading",
+          "screen": "boot",
+          "tick": 1
+        },
+        {
+          "kind": "replace",
+          "raw": "boot_notice",
+          "screen": "boot",
+          "stack": [
+            "boot_notice"
+          ],
+          "tick": 3
+        },
+        {
+          "kind": "screen",
+          "raw": "boot_notice",
+          "screen": "boot",
+          "tick": 3
+        },
+        {
+          "kind": "replace",
+          "raw": "boot_logo",
+          "screen": "boot",
+          "stack": [
+            "boot_logo"
+          ],
+          "tick": 47
+        },
+        {
+          "kind": "screen",
+          "raw": "boot_logo",
+          "screen": "boot",
+          "tick": 47
+        },
+        {
+          "kind": "replace",
+          "raw": "language_select",
+          "screen": "boot",
+          "stack": [
+            "language_select"
+          ],
+          "tick": 131
+        },
+        {
+          "kind": "screen",
+          "raw": "language_select",
+          "screen": "boot",
+          "tick": 131
+        },
+        {
+          "kind": "replace",
+          "raw": "title",
+          "screen": "title",
+          "stack": [
+            "title"
+          ],
+          "tick": 159
+        },
+        {
+          "kind": "screen",
+          "raw": "title",
+          "screen": "title",
+          "tick": 159
+        },
+        {
+          "kind": "replace",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "stack": [
+            "gameplay"
+          ],
+          "tick": 164
+        },
+        {
+          "kind": "screen",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "tick": 164
+        },
+        {
+          "kind": "push",
+          "raw": "pause",
+          "screen": "pause",
+          "stack": [
+            "gameplay",
+            "pause"
+          ],
+          "tick": 180
+        },
+        {
+          "kind": "screen",
+          "raw": "pause",
+          "screen": "pause",
+          "tick": 180
+        },
+        {
+          "kind": "push",
+          "raw": "settings",
+          "screen": "settings",
+          "stack": [
+            "gameplay",
+            "pause",
+            "settings"
+          ],
+          "tick": 188
+        },
+        {
+          "kind": "screen",
+          "raw": "settings",
+          "screen": "settings",
+          "tick": 188
+        },
+        {
+          "kind": "pop",
+          "raw": "pause",
+          "screen": "pause",
+          "stack": [
+            "gameplay",
+            "pause"
+          ],
+          "tick": 196
+        },
+        {
+          "kind": "screen",
+          "raw": "pause",
+          "screen": "pause",
+          "tick": 196
+        },
+        {
+          "kind": "pop",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "stack": [
+            "gameplay"
+          ],
+          "tick": 200
+        },
+        {
+          "kind": "screen",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "tick": 200
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "final_screen": "gameplay",
+      "final_state": "gameplay",
+      "name": "keyboard_fast_flow",
+      "ok": true,
+      "parity_schema": {
+        "available": true,
+        "errors_count": 998,
+        "errors_sample": [
+          "header: missing required field 'provenance'",
+          "header: missing required field 'screens'",
+          "header: missing required field 'tick_rate'",
+          "header: unknown field 'backend'",
+          "header: unknown field 'fixed_dt'"
+        ]
+      },
+      "producer": null,
+      "provenance": null,
+      "raw_states_reached": [
+        "boot_checks",
+        "loading",
+        "title",
+        "gameplay",
+        "pause",
+        "settings"
+      ],
+      "record_types": {
+        "audio_cue": 5,
+        "header": 1,
+        "input": 44,
+        "score": 2,
+        "screen": 8,
+        "state_transition": 8,
+        "summary": 1
+      },
+      "result": null,
+      "screens_reached": [
+        "boot",
+        "title",
+        "gameplay",
+        "pause",
+        "settings"
+      ],
+      "script": "tools/parity/scenarios/keyboard_fast_flow.script",
+      "source": "host",
+      "state_transitions": 16,
+      "stderr_tail": [],
+      "summary_counters": {},
+      "ticks_requested": 44,
+      "trace_bytes": 20299,
+      "trace_records": 69,
+      "trace_sha256": "1e9c0877db74249384859022a8b48290aeed15f45ada884a2e341a6e396792dc",
+      "transitions": [
+        {
+          "kind": "push",
+          "raw": "boot_checks",
+          "screen": "boot",
+          "stack": [
+            "boot_checks"
+          ],
+          "tick": 1
+        },
+        {
+          "kind": "screen",
+          "raw": "boot_checks",
+          "screen": "boot",
+          "tick": 1
+        },
+        {
+          "kind": "replace",
+          "raw": "loading",
+          "screen": "boot",
+          "stack": [
+            "loading"
+          ],
+          "tick": 1
+        },
+        {
+          "kind": "screen",
+          "raw": "loading",
+          "screen": "boot",
+          "tick": 1
+        },
+        {
+          "kind": "replace",
+          "raw": "title",
+          "screen": "title",
+          "stack": [
+            "title"
+          ],
+          "tick": 3
+        },
+        {
+          "kind": "screen",
+          "raw": "title",
+          "screen": "title",
+          "tick": 3
+        },
+        {
+          "kind": "replace",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "stack": [
+            "gameplay"
+          ],
+          "tick": 4
+        },
+        {
+          "kind": "screen",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "tick": 4
+        },
+        {
+          "kind": "push",
+          "raw": "pause",
+          "screen": "pause",
+          "stack": [
+            "gameplay",
+            "pause"
+          ],
+          "tick": 12
+        },
+        {
+          "kind": "screen",
+          "raw": "pause",
+          "screen": "pause",
+          "tick": 12
+        },
+        {
+          "kind": "push",
+          "raw": "settings",
+          "screen": "settings",
+          "stack": [
+            "gameplay",
+            "pause",
+            "settings"
+          ],
+          "tick": 20
+        },
+        {
+          "kind": "screen",
+          "raw": "settings",
+          "screen": "settings",
+          "tick": 20
+        },
+        {
+          "kind": "pop",
+          "raw": "pause",
+          "screen": "pause",
+          "stack": [
+            "gameplay",
+            "pause"
+          ],
+          "tick": 28
+        },
+        {
+          "kind": "screen",
+          "raw": "pause",
+          "screen": "pause",
+          "tick": 28
+        },
+        {
+          "kind": "pop",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "stack": [
+            "gameplay"
+          ],
+          "tick": 32
+        },
+        {
+          "kind": "screen",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "tick": 32
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "final_screen": "title",
+      "final_state": "title",
+      "name": "rng_probe_seed42",
+      "ok": true,
+      "parity_schema": {
+        "available": true,
+        "errors_count": 228,
+        "errors_sample": [
+          "header: missing required field 'provenance'",
+          "header: missing required field 'screens'",
+          "header: missing required field 'tick_rate'",
+          "header: unknown field 'backend'",
+          "header: unknown field 'fixed_dt'"
+        ]
+      },
+      "producer": null,
+      "provenance": null,
+      "raw_states_reached": [
+        "boot_checks",
+        "loading",
+        "title"
+      ],
+      "record_types": {
+        "header": 1,
+        "input": 8,
+        "rng": 3,
+        "screen": 3,
+        "state_transition": 3,
+        "summary": 1
+      },
+      "result": null,
+      "screens_reached": [
+        "boot",
+        "title"
+      ],
+      "script": "tools/parity/scenarios/rng_probe_seed42.script",
+      "source": "host",
+      "state_transitions": 6,
+      "stderr_tail": [],
+      "summary_counters": {},
+      "ticks_requested": 8,
+      "trace_bytes": 5873,
+      "trace_records": 19,
+      "trace_sha256": "339964fa981bfa023c3fcc05a00acf37722378a65cc4cc37b9f6431d2409a90f",
+      "transitions": [
+        {
+          "kind": "push",
+          "raw": "boot_checks",
+          "screen": "boot",
+          "stack": [
+            "boot_checks"
+          ],
+          "tick": 1
+        },
+        {
+          "kind": "screen",
+          "raw": "boot_checks",
+          "screen": "boot",
+          "tick": 1
+        },
+        {
+          "kind": "replace",
+          "raw": "loading",
+          "screen": "boot",
+          "stack": [
+            "loading"
+          ],
+          "tick": 1
+        },
+        {
+          "kind": "screen",
+          "raw": "loading",
+          "screen": "boot",
+          "tick": 1
+        },
+        {
+          "kind": "replace",
+          "raw": "title",
+          "screen": "title",
+          "stack": [
+            "title"
+          ],
+          "tick": 3
+        },
+        {
+          "kind": "screen",
+          "raw": "title",
+          "screen": "title",
+          "tick": 3
+        }
+      ]
+    }
+  ],
+  "scenarios_source": "tools/parity/scenarios.json",
+  "schema": "dgps4.p20.host-playthrough-probe.v1",
+  "tool": "p20-host-playthrough-probe",
+  "tool_version": 1,
+  "verdict": "INCOMPLETE"
+}
