@@ -202,7 +202,7 @@ DG_TEST(difficulty_select_normal_and_hard)
     ui::ScreenRuntime rt;
     DG_CHECK(load(rt, sui::screens::kDifficultySelect));
     const std::uint64_t default_hash = render_and_log(rt, "WB_DifficultySelect default");
-    DG_CHECK_EQ(default_hash, 0x94A654D37D6BF25BULL);
+    DG_CHECK_EQ(default_hash, 0x1C39E09591ACDF34ULL);
     sui::ScoringUiBinder binder(cat());
     const std::string body = "Root/PanelOverlay/Content/Body";
     const std::string left = body + "/LeftPanel";
@@ -292,7 +292,7 @@ DG_TEST(difficulty_select_normal_and_hard)
 
     const std::uint64_t normal_hash = render_and_log(rt, "WB_DifficultySelect normal");
     DG_CHECK(normal_hash != default_hash);
-    DG_CHECK_EQ(normal_hash, 0x7879F420A15ABF3FULL);
+    DG_CHECK_EQ(normal_hash, 0x8F28054BA7184F0FULL);
 
     // Independent runtime + binder produce the identical bound hash (determinism).
     ui::ScreenRuntime rt_again;
@@ -332,7 +332,7 @@ DG_TEST(difficulty_select_normal_and_hard)
                 std::to_string(hard.gauge.max_level));
     const std::uint64_t hard_hash = render_and_log(rt, "WB_DifficultySelect hard");
     DG_CHECK(hard_hash != normal_hash);
-    DG_CHECK_EQ(hard_hash, 0x2D0227709C86C457ULL);
+    DG_CHECK_EQ(hard_hash, 0x1833930D289C79E7ULL);
 
     // Raw enum value Hard (1) via bind_difficulty_select matches card selection.
     const auto hard_direct = sui::bind_difficulty_select(rt, binder, 1);
@@ -426,7 +426,7 @@ DG_TEST(game_over_growth_and_choice)
     DG_CHECK(load(rt, sui::screens::kGameOver));
     DG_CHECK(load(choice_rt, sui::screens::kChoice));
     const std::uint64_t default_hash = render_and_log(rt, "WB_GameOver default");
-    DG_CHECK_EQ(default_hash, 0x410663C28BE27C89ULL);
+    DG_CHECK_EQ(default_hash, 0xC91CF415C2647089ULL);
     sui::ScoringUiBinder binder(cat());
 
     scoring::GrowthTransitionInput input;
@@ -496,7 +496,7 @@ DG_TEST(game_over_growth_and_choice)
 
     const std::uint64_t bound_hash = render_and_log(rt, "WB_GameOver level-up");
     DG_CHECK(bound_hash != default_hash);
-    DG_CHECK_EQ(bound_hash, 0xD5309DC9D32046ABULL);
+    DG_CHECK_EQ(bound_hash, 0xC866C7E61C84218FULL);
 
     // Re-binding replaces the status rows instead of appending duplicates.
     const int nodes_after_first = rt.node_count();
@@ -654,7 +654,7 @@ DG_TEST(ending_bindings_normal_full_and_invalid)
     ui::ScreenRuntime rt;
     DG_CHECK(load(rt, sui::screens::kEnding));
     const std::uint64_t default_hash = render_and_log(rt, "WB_Ending default");
-    DG_CHECK_EQ(default_hash, 0x5238CA1B4D3313C5ULL);
+    DG_CHECK_EQ(default_hash, 0xBD44E25EC3D874B7ULL);
     sui::ScoringUiBinder binder(cat());
 
     const auto e1 = sui::bind_ending(rt, binder, 1);

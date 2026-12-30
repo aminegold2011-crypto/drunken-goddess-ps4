@@ -69,7 +69,6 @@ REQUIRED_LINK_LIBS = (
     "dg_gameplay_session",
     "dg_search_runtime",
     "dg_scoring_ui",
-    "dg_persistence",
     "dg_ui",
     "dg_scoring",
     "dg_save",
@@ -81,7 +80,7 @@ REQUIRED_SOURCE_INCLUDES = (
     "gameplay/search_runtime.h",
     "scoring_ui/scoring_ui.h",
     "ui/flow/ui_flow_runtime.h",
-    "dg/persistence/service.hpp",
+    "dg/save/bcs_save.hpp",
 )
 SUSPICIOUS_CODE_PATTERNS = (
     (r"app_scene\.h", "clean-room app_scene include"),
@@ -748,6 +747,40 @@ def golden_manifest_audit(repo_root: Path):
     }
 
 
+def save_format_audit(run_dir: Path) -> dict:
+    save_root = run_dir / "save_state"
+    paths = {
+        "GameData": save_root / "GameData.sav",
+        "SystemData": save_root / "SystemData.sav",
+        "settings": save_root / "GameUserSettings.ini",
+    }
+    info = {}
+    for slot, path in paths.items():
+        entry = {"path": str(path.relative_to(run_dir)).replace("\\", "/") if path.is_file() else str(path.name),
+                 "present": path.is_file()}
+        if path.is_file():
+            raw = path.read_bytes()
+            entry["bytes"] = len(raw)
+            entry["magic"] = raw[:4].decode("latin-1")
+            entry["magic_hex"] = raw[:4].hex()
+            if slot == "settings":
+                entry["bcs_game_user_settings_section"] = (
+                    b"[/Script/Bacchus.BCS_GameUserSettings]" in raw
+                )
+            else:
+                entry["gvas_magic"] = raw[:4] == b"GVAS"
+        info[slot] = entry
+    recovered = (
+        info["GameData"].get("gvas_magic") is True
+        and info["SystemData"].get("gvas_magic") is True
+        and info["settings"].get("bcs_game_user_settings_section") is True
+    )
+    return {
+        "recovered_p73_gvas_ini": recovered,
+        "files": info,
+    }
+
+
 def build_report(repo_root: Path, binary: Path, run_info, trace_path: Path, tmp_root: Path):
     files = find_optional_files(repo_root)
     deliverables, source_hashes = deliverable_checks(repo_root)
@@ -757,6 +790,7 @@ def build_report(repo_root: Path, binary: Path, run_info, trace_path: Path, tmp_
     av_audit = av_cue_table_audit(repo_root, records)
     p86_audit = p86_scoring_audit(repo_root, trace_audit, records)
     run_files = collect_run_files(run_info["run1_dir"])
+    save_format = save_format_audit(run_info["run1_dir"])
     # Attach disk digest verification for payload save/load pairs.
     disk_by_sha = {v["sha256"]: (rel, v["bytes"]) for rel, v in run_files.items()
                    if rel not in ("trace.jsonl", "summary.json")}
@@ -934,17 +968,31 @@ def build_report(repo_root: Path, binary: Path, run_info, trace_path: Path, tmp_
                 for e in trace_audit["growth_events"]
             ],
         })
-    gaps.append({
-        "id": "save_schema_clean_room_dgrs",
-        "severity": "medium",
-        "detail": "save/load stage uses dg::save DGRS PersistenceService "
-                  "(save/profile.sav 3577 B, config/settings.sav 1144 B at snapshot); "
-                  "the format is the port's clean-room DGRS schema and is not byte-compatible "
-                  "with original UE save files. Load digest is re-hashed from the same files "
-                  "after load_profile/load_settings equality checks (not a separate copy).",
-        "run_files": {k: v for k, v in run_files.items()
-                      if k not in ("trace.jsonl", "summary.json")},
-    })
+    if save_format["recovered_p73_gvas_ini"]:
+        gaps.append({
+            "id": "save_format_p73_host_payload",
+            "severity": "low",
+            "detail": "save/load stage writes the recovered p73 serializers: "
+                      "GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame "
+                      "(SystemData.sav) and BCS_GameUserSettings INI "
+                      "(GameUserSettings.ini); files are re-read from disk and parsed by "
+                      "the recovered loaders. Payload values come from the host r15/r18 "
+                      "scenario (LastSavedTime pinned 0), not a live original-game save capture.",
+            "save_format": save_format,
+            "run_files": {k: v for k, v in run_files.items()
+                          if k not in ("trace.jsonl", "summary.json")},
+        })
+    else:
+        gaps.append({
+            "id": "save_format_not_recovered_gvas_ini",
+            "severity": "medium",
+            "detail": "save/load stage does not write the recovered p73 GVAS/INI "
+                      "files (GameData.sav, SystemData.sav, GameUserSettings.ini); "
+                      "see save_format evidence.",
+            "save_format": save_format,
+            "run_files": {k: v for k, v in run_files.items()
+                          if k not in ("trace.jsonl", "summary.json")},
+        })
     if not p86_audit["ok"]:
         gaps.append({
             "id": "pre_p86_scoring_adapters",
@@ -1027,6 +1075,7 @@ def build_report(repo_root: Path, binary: Path, run_info, trace_path: Path, tmp_
         },
         "trace": trace_audit,
         "av_cue_table": av_audit,
+        "save_format": save_format,
         "p86_scoring": p86_audit,
         "static": static_audit,
         "deliverables": deliverables,

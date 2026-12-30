@@ -475,30 +475,6 @@ void MemoryMapNavigationService::open_level_by_soft_object_ptr(std::string_view 
 
 SessionPolicies default_session_policies() {
     SessionPolicies policies;
-    // T10: Cheer is activated once per SelectedGlassBoth entry (condition
-    // hypothesized in b05; call confirmed at K[103] @2961).
-    policies.should_launch_cheer = [](const SessionContext&) { return true; };
-    // T06: standard player selection goes T05 SelectGlassBartender.
-    policies.player_glass_reselect = [](const SessionContext&) { return false; };
-    // T07/T08: IsSelectedByPlayerAndBartender default true -> SelectedGlassBoth.
-    policies.both_glass_selected = [](const SessionContext&) { return true; };
-    // T18/T19: CoinFlip.Finish default confirmed branch -> SelectGlassPlayer.
-    policies.coin_flip_bartender_first = [](const SessionContext&) { return false; };
-    // T23/T24/T25: LP==0 -> GameOver; the b05 BranchNode constant is 0 and
-    // p07 H5/U05 (agent-10 B_LP_START) recovered LP as the absolute row value
-    // (fresh level 1 row LP = 0, ApplyLevelRow copies row.LP directly). The
-    // branch predicate itself remains a policy until live capture; otherwise
-    // the confirmed K[108]->K[110] Turn.End -> ChoiseSkillItem path, unless
-    // the host opts into the T24 search-mode branch.
-    policies.bust_player_decision = [](const SessionContext& ctx) {
-        if (ctx.progress && ctx.progress->get_lp() <= 0) {
-            return BustPlayerDecision::GameOver;
-        }
-        if (ctx.bust_player_search_mode) {
-            return BustPlayerDecision::SearchMode;
-        }
-        return BustPlayerDecision::ChoiceSkillItem;
-    };
     // T12/T13: the recovered Kismet predicate is
     // BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) (agent-36 decode);
     // the exact native helper bodies / ForceSuggest writer remain a documented

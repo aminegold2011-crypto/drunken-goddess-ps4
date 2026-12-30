@@ -603,8 +603,9 @@ def check_save_load(
     body = body_records(records)
     save_root = run_dir / "save_state"
     files = {
-        "profile": save_root / "save" / "profile.sav",
-        "settings": save_root / "config" / "settings.sav",
+        "GameData": save_root / "GameData.sav",
+        "SystemData": save_root / "SystemData.sav",
+        "settings": save_root / "GameUserSettings.ini",
     }
     saves: dict[str, dict[str, Any]] = {}
     loads: dict[str, dict[str, Any]] = {}
@@ -614,19 +615,32 @@ def check_save_load(
                 saves[str(r.get("slot"))] = r
             elif r.get("action") == "load":
                 loads[str(r.get("slot"))] = r
-    file_info: dict[str, Any] = {}
+    file_info: dict[str, dict[str, Any]] = {}
+    ini_section_ok = False
     for slot, path in files.items():
         if not path.is_file():
             errors.append(f"save file missing: {path}")
             continue
         sha, size = sha256_file(path)
-        magic = path.read_bytes()[:4]
+        raw = path.read_bytes()
+        magic = raw[:4].decode("latin-1")
+        if slot == "settings":
+            text = raw.decode("utf-8", errors="replace")
+            ini_section_ok = "[/Script/Bacchus.BCS_GameUserSettings]" in text
+            if not ini_section_ok:
+                errors.append(
+                    "settings: missing [/Script/Bacchus.BCS_GameUserSettings] section"
+                )
+            kind = "ini"
+        else:
+            kind = "gvas" if magic == "GVAS" else "other"
         file_info[slot] = {
             "path": path.relative_to(run_dir).as_posix(),
             "sha256": sha,
             "size": size,
-            "magic": magic.decode("latin-1"),
-            "magic_hex": magic.hex(),
+            "magic": magic,
+            "magic_hex": raw[:4].hex(),
+            "kind": kind,
         }
         sv = saves.get(slot)
         ld = loads.get(slot)
@@ -651,20 +665,31 @@ def check_save_load(
         errors.append("missing save_load_verified event")
     else:
         data = verified[0].get("data") or {}
-        if data.get("profile_equal") is not True or data.get("settings_equal") is not True:
+        if (
+            data.get("profile_equal") is not True
+            or data.get("system_equal") is not True
+            or data.get("settings_equal") is not True
+        ):
             errors.append(f"save_load_verified not equal: {data}")
     fixture = repo / "src" / "save" / "tests" / "fixtures" / "bcs_savegame_default.sav"
     fixture_magic = fixture.read_bytes()[:4].decode("latin-1") if fixture.is_file() else None
-    recovered_gvas = bool(file_info) and all(v["magic"] == "GVAS" for v in file_info.values())
+    recovered_gvas = (
+        bool(file_info)
+        and all(
+            v["kind"] == "gvas" for k, v in file_info.items() if k != "settings"
+        )
+        and file_info.get("settings", {}).get("kind") == "ini"
+        and ini_section_ok
+    )
     gap = None
     if not recovered_gvas:
         gap = (
-            "playthrough save/load stage writes clean-room DGRS files "
-            f"(magic={sorted({v['magic'] for v in file_info.values()})}) via r28 "
-            "PersistenceService, not the recovered original GVAS serializers "
-            "(src/save save_bcs_savegame_file/save_bcs_game_user_settings_file, "
-            f"fixture magic={fixture_magic!r}); digests are real but the byte layout "
-            "is not UE/GVAS-compatible"
+            "playthrough save/load stage does not use the recovered p73 GVAS/INI "
+            f"serializers (files={sorted(file_info)}, "
+            f"magics={sorted({v['magic'] for v in file_info.values()})}); "
+            "the recovered src/save fixture magic is "
+            f"{fixture_magic!r} and settings must use GameUserSettings.ini with "
+            "[/Script/Bacchus.BCS_GameUserSettings]"
         )
     return {
         "pass": not errors,
@@ -836,7 +861,11 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
     if runs[0].get("summary") != runs[1].get("summary"):
         det_errors.append("summary.json differs between runs")
     save_bytes_equal = {}
-    for rel in ("save_state/save/profile.sav", "save_state/config/settings.sav"):
+    for rel in (
+        "save_state/GameData.sav",
+        "save_state/SystemData.sav",
+        "save_state/GameUserSettings.ini",
+    ):
         p1, p2 = run1_dir / rel, Path(runs[1]["dir"]) / rel
         same = p1.is_file() and p2.is_file() and p1.read_bytes() == p2.read_bytes()
         save_bytes_equal[rel] = same

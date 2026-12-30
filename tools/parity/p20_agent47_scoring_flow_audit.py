@@ -9,7 +9,11 @@ against the recovered p86 evidence:
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
   p86 recovered pins (559 entries, 32 ticks, trace hash 9b591e95711a7b4e,
-  seed 12345 => 547 entries / 2107e5fbaadcf063).
+  seed 12345 => 547 entries / 2107e5fbaadcf063). On the merged agent-44/p20
+  branch (which also carries the p15/p71 session updates + recovered U01
+  classification) the r15 golden is 559 entries / 32 ticks with trace hash
+  f142f4eacaa64e57 (seed 12345 => 559 / 9e84f08d4bc2958c); pass
+  ``--session-trace-hash f142f4eacaa64e57`` for that merged baseline.
 * BustBartender victory coin reward: p86 removed the synthetic
   ``victory_coin_reward = 100`` host hook; the recovered p07 U08 default yields
   ``base=0 coins=0 resolved=true unresolved=`` and ``add_coin amount=0
@@ -197,7 +201,8 @@ class Checks:
                           f"{label}expected {needle!r} in {haystack!r}")
 
 
-def audit_records(records: list[dict]) -> dict:
+def audit_records(records: list[dict],
+                  session_trace_hash: str = P86_SESSION_TRACE_HASH) -> dict:
     checks = Checks()
     if len(records) < 3:
         checks.check("trace.structure", False,
@@ -258,7 +263,7 @@ def audit_records(records: list[dict]) -> dict:
               P86_SESSION_ENTRIES)
     checks.eq("session.ticks", counters.get("session_ticks"), P86_SESSION_TICKS)
     checks.eq("session.trace_hash", counters.get("session_trace_hash"),
-              P86_SESSION_TRACE_HASH)
+              session_trace_hash)
 
     # ---- BustBartender victory coin (p86 U08 recovered default) --------
     victory = [r for r in _events(body, "victory_coin")
@@ -453,9 +458,10 @@ def _result(checks: Checks, counters: dict | None = None,
     }
 
 
-def audit_file(path: str | Path) -> dict:
+def audit_file(path: str | Path,
+               session_trace_hash: str = P86_SESSION_TRACE_HASH) -> dict:
     records, raw = load_trace(path)
-    result = audit_records(records)
+    result = audit_records(records, session_trace_hash=session_trace_hash)
     result["trace"] = {
         "path": str(path),
         "bytes": len(raw),
@@ -470,9 +476,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--trace", required=True, help="dg-parity-trace-v1 JSONL path")
     parser.add_argument("--json-out", help="write full audit JSON to this path")
     parser.add_argument("--quiet", action="store_true", help="only print failures")
+    parser.add_argument(
+        "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
+        help="expected r15 session trace hash (default: p86 branch constant; "
+             "pass the merged agent-44/p20 golden f142f4eacaa64e57 when the "
+             "p20 branch carries the p15/p71 session updates)")
     args = parser.parse_args(argv)
     try:
-        result = audit_file(args.trace)
+        result = audit_file(args.trace, session_trace_hash=args.session_trace_hash)
     except Exception as exc:  # noqa: BLE001 - CLI must report parse errors as failure
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

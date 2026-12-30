@@ -3,7 +3,7 @@
 Status: host playthrough **implemented and deterministic** (Windows host build,
 MinGW g++ 14.2.0, CMake 3.31.6, Release). Console/PS4 hardware execution of the
 composed flow is still **PENDING** (no console evidence in this task) and the
-open visual/asset gaps are listed in [Limitations](#limitations).
+open visual/asset/EventScript gaps are listed in [Limitations](#limitations).
 
 This document describes the `dg_playthrough` host composition:
 
@@ -15,21 +15,21 @@ boot -> title -> pause/settings -> title -> menu -> bar_round -> search
 It emits **one** canonical `dg-parity-trace-v1` JSONL trace (`source: "port"`,
 scenario `p20.full_playthrough`) built from the recovered port modules and the
 real extracted UI layouts/localization. The trace is a reference port trace,
-**not** an original-game capture and **not** a claim of pixel parity.
+**not an original-game capture** and **not a claim of pixel parity**.
 
 ## 1. What is composed
 
 | Stage | Ticks | Recovered module / data | What runs | Trace records |
 | --- | --- | --- | --- | --- |
 | boot / title / pause / settings | 0-2549 | `dg_boot_harness` (`replay_boot_flow` scenario, `data/config/boot_harness_scenarios.json`), `Boot.umap` order per p48/p02 | notice (`boot_notice`), logo movie (`boot_logo`, asset `T_PRENDER_OP_EN`, 2433 ticks), `title_entered`, Continue -> gameplay boundary, pause push/pop, embedded settings (tab switch, master volume, close), pause resume, return to title. The scripted Quit Game tail after the final `title_entered` is omitted so the playthrough continues Title -> menu. | 108 records, ticks 0-2549 (`state` 11, `event` 42, `input` 39, `ui` 12, `save` 2, `video` 2) |
-| menu | 2550-2569 | `dg_ui` `UiFlowRuntime` + `dg::ui::WidgetCatalog::load_repo` (extracted layouts `analysis/ui/layouts`), `analysis/ui/runtime/p18_flow_bindings.json`, `dg_scoring_ui::bind_difficulty_select` | Extracted `WB_DifficultySelect` mounted through scenario `difficulty_select`; recovered difficulty preview bound (27 bindings, no missing paths); Normal card selected and confirmed. | 12 records, ticks 2550-2559 (`state` 1, `event` 1 `difficulty_selected`, `ui` 10) |
-| bar_round | 2570-2609 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`) | `MapEntry From=NewGame` -> 6 turns of the recovered state machine (`Start`, `PlayDrinkToBoard`, `ShuffleDrinksOnBoard`, `SelectTrickCard`, `SelectGlassPlayer`, `SelectGlassBartender`, `SelectedGlassBoth`, `Cheer`, `DrawCard`, `SuggestChangeRules`; `BustBartender` turn 4, `BustPlayer` turns 5-6, `GameOver` + Retry) with 17 distinct EventScripts dispatched (57 `script`/`script_completed` pairs), recovered scoring hooks, growth transition and choice dialog, and the projected recovered audio cues (section 2). | 577 records, ticks 2570-2602 (`event` 502, `state` 58, `audio` 14, `score` 1, `ui` 2) |
-| search | 2610-2629 | `dg_search_runtime` r18 `SearchRuntime` over the g03 default catalog, `dg_ui` scenario `search_mode` (`WB_SearchMode` over `WB_MainGame`) | `start_search_from_lose` (2,0,3), `execute_interaction` (ToiletMirror), `collect_soul_at_spot` (WallMirror, `SOULS_SPECIAL_SILVER01`), `resolve_rabbit` (RabbitBarTable, +50 coins), `reduce_search_count`; event-log digest `6851bd110e522968`. | 13 records, ticks 2610-2612 (`event` 9, `score` 1, `state` 1, `ui` 2) |
-| result | 2630-2649 | `dg_ui` scenarios `game_over` + `choice_modal` (`WB_GameOver` + `WB_Choise` over `WB_MainGame`), `dg_scoring_ui::bind_game_over`, g02 growth transition | Growth transition with the same input as the r15 GameOver state (xp 0 -> 0, level 1 -> 1, run alcohol 0, 1 tick, `finished=true`), 47 UI bindings / 6 status rows, choice dialog keys `SYS_05BTN_END_000` (retry) / `SYS_05BTN_TTL_000` (title), `use_money=false`, retry label resolved. | 11 records, ticks 2630-2632 (`state` 1, `event` 2, `score` 2, `ui` 6) |
-| save | 2650-2669 | `dg::persistence::PersistenceService` (r28) over DGRS files `save/profile.sav`, `config/settings.sav` | Profile save (level 1, coins 50, 1 soul, 2 unlocked drinks, language `en`) and settings save to a fresh per-run directory; digests/sizes are computed from the bytes written. | 3 records, ticks 2650-2652 (`state` 1, `save` 2) |
-| load | 2670-2673 | same `PersistenceService` (recovery-aware load) | Fresh service instance loads both files; decoded values and file digests/sizes match the saved files (`save_load_verified`). | 5 records, ticks 2670-2673 (`state` 1, `save` 2, `event` 1, `summary` 1) |
+| menu | 2550-2559 | `dg_ui` `UiFlowRuntime` + `dg::ui::WidgetCatalog::load_repo` (extracted layouts `analysis/ui/layouts`), `analysis/ui/runtime/p18_flow_bindings.json`, `dg_scoring_ui::bind_difficulty_select` | Extracted `WB_DifficultySelect` mounted through scenario `difficulty_select`; recovered difficulty preview bound (27 bindings, no missing paths); Normal card selected and confirmed. | 12 records, ticks 2550-2559 (`state` 1, `event` 1 `difficulty_selected`, `ui` 10) |
+| bar_round | 2570-2602 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6 turns of the recovered state machine (`Start`, `PlayDrinkToBoard`, `ShuffleDrinksOnBoard`, `SelectTrickCard`, `SelectGlassPlayer`, `SelectGlassBartender`, `SelectedGlassBoth`, `Cheer`, `DrawCard`, `SuggestChangeRules`; `BustBartender` turn 4, `BustPlayer` turns 5-6, `GameOver` + Retry) with 17 distinct EventScripts dispatched (57 `script`/`script_completed` pairs), recovered scoring hooks (no synthetic coin hook), growth transition and choice dialog, and the projected recovered audio cues (section 2). The r15 scenario hash is `f142f4eacaa64e57` (559 entries, 32 ticks, 15 visited states); `victory_coin` records `base=0 coins=0 resolved=true unresolved=` and `add_coin` records `amount=0 coin=0->0` from the recovered reward model. | 577 records, ticks 2570-2602 (`event` 502, `state` 58, `audio` 14, `score` 1, `ui` 2) |
+| search | 2610-2612 | `dg_search_runtime` r18 `SearchRuntime` over the g03 default catalog, `dg_ui` scenario `search_mode` (`WB_SearchMode` over `WB_MainGame`) | `start_search_from_lose` (2,0,3), `execute_interaction` (ToiletMirror), `collect_soul_at_spot` (WallMirror, `SOULS_SPECIAL_SILVER01`), `resolve_rabbit` (RabbitBarTable, +50 coins), `reduce_search_count`; 8 events, event-log digest `6851bd110e522968`, remaining search count 3, 1 soul acquired. | 13 records, ticks 2610-2612 (`event` 9, `score` 1, `state` 1, `ui` 2) |
+| result | 2630-2632 | `dg_ui` scenarios `game_over` + `choice_modal` (`WB_GameOver` + `WB_Choise` over `WB_MainGame`), `dg_scoring_ui::bind_game_over`, g02 growth transition | Growth transition with the same input as the r15 GameOver state (xp 0 -> 0, level 1 -> 1, run alcohol 0, 1 tick, `finished=true`), 37 UI bindings / 4 status rows, choice dialog keys `SYS_05BTN_END_000` (retry) / `SYS_05BTN_TTL_000` (title), `use_money=false`, retry label resolved. | 11 records, ticks 2630-2632 (`state` 1, `event` 2, `score` 2, `ui` 6) |
+| save | 2650-2653 | recovered p73 `dg_save` serializers (`src/save`, GVAS UE 5.8 format + INI) | Writes `save_state/GameData.sav` (GVAS `BCS_SaveGame`: level 1, coins 50, 1 soul, 2 unlocked drinks, `en-US`, save data version 3), `save_state/SystemData.sav` (GVAS `BCS_SystemSaveGame`), and `save_state/GameUserSettings.ini` (`[/Script/Bacchus.BCS_GameUserSettings]`, master volume 100) into a fresh per-run directory; digests/sizes are computed from the bytes written by the recovered serializers. | 4 records, ticks 2650-2653 (`state` 1, `save` 3) |
+| load | 2670-2674 | recovered p73 `dg_save` loaders | Fresh loaders re-read and parse all three files from disk; decoded values and file digests/sizes match the saved files (`save_load_verified`, `format: "GVAS+INI"`). | 5 records, ticks 2670-2674 (`state` 1, `save` 3, `event` 1) |
 
-Record composition of the full trace (`730` records = header + `728` body +
+Record composition of the full trace (`732` records = header + `730` body +
 summary):
 
 | type | count |
@@ -39,7 +39,7 @@ summary):
 | `input` | 39 |
 | `ui` | 32 |
 | `audio` | 14 |
-| `save` | 6 |
+| `save` | 8 |
 | `score` | 4 |
 | `video` | 2 |
 
@@ -48,11 +48,19 @@ records: `boot, title, menu, bar_round, search, result, pause, settings, save,
 load` (the header additionally declares `gameplay` and `video`, both also
 entered). Save/load digests (real bytes written and re-read on disk):
 
-| slot | bytes | sha256 | save tick | load tick |
-| --- | ---: | --- | ---: | ---: |
-| `profile` | 3577 | `0f0515a6e4e531c4cd4287c1f5fc5729b5765513a460ed1d7dd50518a7a46b88` | 2651 | 2671 |
-| `settings` | 1144 | `f8dd4a451784af77ee562b340cf2f8e9e23df89120ce5d85f3a8411c57449bdb` | 2652 | 2672 |
-| `system` (boot harness store) | 172 | digest not emitted by the harness store | 2489 | 0 |
+| slot | file | bytes | sha256 | save tick | load tick |
+| --- | --- | ---: | --- | ---: | ---: |
+| `GameData` | `save_state/GameData.sav` (GVAS) | 5752 | `7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7` | 2651 | 2671 |
+| `SystemData` | `save_state/SystemData.sav` (GVAS) | 1869 | `d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071` | 2652 | 2672 |
+| `settings` | `save_state/GameUserSettings.ini` (INI) | 464 | `e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83` | 2653 | 2673 |
+
+The boot harness prefix additionally emits a system-slot load at tick 0 and a
+save at tick 2489 (harness boot state); that boot-prefix store does not emit a
+file digest. The 8 `save` records are those 2 boot-prefix records plus the 3
+save and 3 load records above. `save_load_verified` (tick 2674) reports
+`profile_equal=true`, `system_equal=true`, `settings_equal=true`, coins 50,
+acquired souls 1, unlocked drinks 2, player level 1, game level 1,
+`save_data_version=3`, `culture_name=en-US`, `sound_volume_master=100`.
 
 ## 2. Recovered audio cues (`audio` records)
 
@@ -130,32 +138,37 @@ Header (`source: "port"`, `scenario: "p20.full_playthrough"`,
 `capture_tool: "dg_playthrough (p20 host composition)"`, `tick_rate: 60`,
 `screens: [boot, title, menu, bar_round, gameplay, search, result, save, load,
 settings, pause, video]`) records staged provenance and pins the recovered
-evidence (r15 trace hash `18ab32864d7c9869`, r18 event-log digest
-`6851bd110e522968`, audio cue table sha256, original shipping exe sha256).
+evidence (r15 trace hash `f142f4eacaa64e57`, r18 event-log digest
+`6851bd110e522968`, audio cue table sha256 `5c38fa85...`, original shipping
+exe sha256 `9c657b78...`; the original executable is not re-executed by this
+host run).
 
 Summary `counters` (all values emitted by the run, none hand-written):
 
 ```
 audio_cue_bgm 5              audio_cue_one_shot 9        audio_cue_records 14
 audio_cue_scripts 5          script_dispatches 57        av_cue_table_sha256 5c38fa85...
-body_records 728             records 730                 final_tick 2673
+body_records 730             records 732                 final_tick 2674
 boot_harness_records 108     boot_harness_ticks 2550     menu_bound 27
 session_entries 559          session_ticks 32            session_states 15
-session_score_records 1      session_trace_hash 18ab32864d7c9869
-result_bound 47              result_status_rows 6
+session_score_records 1      session_trace_hash f142f4eacaa64e57
+result_bound 37              result_status_rows 4
 search_coins 50              search_events 8             search_log_hash 6851bd110e522968
 search_rabbit_coin 50        search_log_hash_low32 240265576
-save_profile_bytes 3577      save_settings_bytes 1144
+save_profile_bytes 5752      save_settings_bytes 464     save_system_bytes 1869
+save_profile_sha256 7a3a1ba2...  save_settings_sha256 e57b3c0a...  save_system_sha256 d007c2b8...
 ```
 
 Reference artifact committed with this task (byte-identical to a fresh run):
 
-- `analysis/parity/p20_full_playthrough.trace.jsonl` - 730 records, 98170
+- `analysis/parity/p20_full_playthrough.trace.jsonl` - 732 records, 99102
   bytes, sha256
-  `e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246`.
+  `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`.
 - `analysis/parity/p20_trace_golden.json` - p20 golden summary produced by
   `tools/parity/p20_trace_tool.py golden` (label `p20.full_playthrough`,
-  covered screens, cue counts, save/load pairs, sha256/bytes/records).
+  covered screens, cue counts, save/load pairs, sha256/bytes/records); 2595
+  bytes, sha256
+  `48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76`.
 
 ## 4. Building and running
 
@@ -187,21 +200,21 @@ table) and `analysis/parity/p20_av_cue_table.json`. Original game files in
 ## 5. Determinism and validation
 
 Two fresh runs (`run1`, `run2`, each with its own reset save directory)
-produce byte-identical traces:
+produce byte-identical traces and save files:
 
 | run | sha256 | bytes | records | final tick | final screen |
 | --- | --- | ---: | ---: | ---: | --- |
-| `run1` | `e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246` | 98170 | 730 | 2673 | `load` |
-| `run2` | `e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246` | 98170 | 730 | 2673 | `load` |
+| `run1` | `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8` | 99102 | 732 | 2674 | `load` |
+| `run2` | `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8` | 99102 | 732 | 2674 | `load` |
 
 Validation commands and expected output:
 
 ```powershell
 python tools\parity\run_parity.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# VALID ... records=730 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=e5c546ee...
+# VALID ... records=732 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=8b579471...
 
 python tools\parity\p20_trace_tool.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# PASS ... covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+# PASS ... sha256=8b579471... bytes=99102 records=732 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
 
 python tools\parity\p20_trace_tool.py determinism `
   --trace out\run1\trace.jsonl --trace out\run2\trace.jsonl
@@ -210,10 +223,11 @@ python tools\parity\p20_trace_tool.py determinism `
 python tools\parity\p20_trace_tool.py check-golden `
   --trace analysis\parity\p20_full_playthrough.trace.jsonl `
   --golden analysis\parity\p20_trace_golden.json
-# PASS golden=p20.full_playthrough trace_sha256=e5c546ee...
+# PASS golden=p20.full_playthrough trace_sha256=8b579471...
 
 # regenerate the cue table and verify it matches the committed one
 python tools\parity\p20_build_av_cue_table.py --check
+# OK ... sha256=5c38fa85... bytes=25213
 ```
 
 `tools/parity/p20_trace_tool.py` (helper agent-7, merged into this branch with
@@ -233,19 +247,44 @@ contain audio records (the original captures have none) and are not a golden
 for this port trace; they document what the original evidence does and does
 not cover.
 
+Helper acceptance/integration audits are rerun against this branch:
+
+- `tools/parity/p20_agent9_host_integration_check.py` (helper agent-9; updated
+  for the recovered p73 save layout): all 10 checks PASS on two fresh runs
+  (audio/video/UI provenance, boot prefix, determinism, linkage, p14 schema,
+  p20 profile, p20 trace tool, save/load); evidence in
+  `analysis/parity/p20_agent9_host_integration.json`.
+- `tools/qa/p20_agent35_acceptance_audit.py` (helper agent-35; updated for
+  `dg_save` linkage and p73 GVAS/INI files and the merged p86 scoring slice):
+  self-test PASS, deliverables/recovered/trace/schema hard checks PASS; its
+  remaining items are the explicitly documented gaps in section 7
+  (`eventscript_vm_not_linked`, no post-title `input` records, hand-authored
+  stage transitions at fixed tick bases, growth-transition result inputs,
+  audio cue projection scope, original golden gate status); evidence in
+  `analysis/parity/p20_agent35_acceptance_audit.json`.
+- `tools/parity/p20_agent47_scoring_flow_audit.py` (helper agent-47) with
+  `--session-trace-hash f142f4eacaa64e57`: 79/79 checks PASS on the merged
+  trace; `tools/parity/p20_agent31_acceptance.py run` with the
+  `dg_playthrough.exe` runner: PASS on two fresh runs (identical trace sha256
+  `8b579471...`), evidence in
+  `analysis/parity/p20_agent31_full_run_acceptance.json`.
+
 ## 6. Tests
 
 - `tests/playthrough/test_playthrough.cpp` (`dg_playthrough_tests`):
   `playthrough.compose_full_flow` checks structure, canonical ordering,
   monotonic ticks, all ten screens, save/load digest records, the 14 audio
-  cue records and exact per-cue counts, summary counters, non-empty save files
-  and determinism (identical trace text/sha256 and save bytes) across two
-  runs; `playthrough.option_validation` checks that a missing repo root fails
-  with a non-empty error.
+  cue records and exact per-cue counts, summary counters, non-empty GVAS/INI
+  save files on disk and determinism (identical trace text/sha256 and save
+  bytes) across two runs; `playthrough.option_validation` checks that a
+  missing repo root fails with a non-empty error.
 - `dg_playthrough_cli` (ctest): runs the binary end-to-end and matches
-  `ok=1 records=730 body_records=728 .* final_screen=load`.
-- `tests/parity/test_p20_trace_tool.py` (57 tests) and
-  `tests/parity/test_import_original_capture.py` (11 tests): helper tooling.
+  `ok=1 records=732 body_records=730 .* final_screen=load`.
+- `tests/parity/test_p20*.py` (150 tests, 1 skipped): helper tooling
+  (trace tool, import capture, agent-9 host integration, agent-21 reference
+  flow, agent-31 acceptance, agent-47 scoring flow, etc.).
+- Full host matrix on the merged branch: `ctest --test-dir build-p20 -j 4
+  --output-on-failure` = **185/185 passed**.
 
 ## 7. Limitations
 
@@ -255,41 +294,59 @@ Confirmed limits, stated explicitly so nothing here is read as more than it is:
    evidence (p02/p49 captures, `analysis/rev/captures`) covers boot/title,
    menu, bar_round, search, result, pause/settings with screenshots and inputs,
    but no audio records and no complete save/load digest pair. This trace is a
-   port reference trace; parity against original goldens is bounded by that
-   evidence and is not claimed here.
+   port reference trace (**not a capture**, not an original-game capture);
+   parity against original goldens is bounded by that evidence and is not
+   claimed here. The p14 original-golden gate remains reference-only
+   (`gate=false`).
 2. **No pixels.** The playthrough emits structural `ui` records (mounted
    layouts, bound widget text) from the extracted layouts; it does not render
    frames or capture screenshots. Screenshot parity is owned by p88.
-3. **Audio cue projection, not EventScript VM playback.** Only unconditional
-   direct `PlaySE`/`PlayBGM` commands of dispatched scripts are emitted, all at
-   the script dispatch tick. Conditional cues, `StopBGM`/`StopSE`, movie cue
-   projection, voice lines, fade times and intra-script wait timing are not
-   simulated. Running the EventScript VM presentation sink end-to-end in this
-   host composition remains follow-up work.
-4. **Save format.** `save/profile.sav` and `config/settings.sav` use the
-   clean-room DGRS schema (`dg::save`). Digests and sizes are real for the
-   bytes written by this port, but DGRS is **not** byte-compatible with the
-   original UE save files, and the original save format was not recovered in
-   this task.
-5. **Host-only scope.** The composed flow runs on Windows host; it is not
+3. **EventScript VM not linked; audio cue projection instead of VM playback.**
+   `dg_playthrough_core` does not link `dg_event_runtime`/`dg_story` (the
+   recovered EventScript VM), which is an explicit blocker against the
+   original p20 brief wording "using recovered EventScript ... logic" for
+   script execution itself. Only unconditional direct `PlaySE`/`PlayBGM`
+   commands of dispatched scripts are emitted, all at the script dispatch
+   tick. Conditional cues, `StopBGM`/`StopSE`, movie cue projection, voice
+   lines, fade times and intra-script wait timing are **not modelled** in the
+   projection.
+4. **Stage boundaries and inputs are composed by host code, not one
+   continuous state machine.** Transitions between stages after the boot
+   harness prefix are emitted at fixed composition tick bases (`2550` title ->
+   menu, `2570` menu -> bar_round, `2610` bar_round -> search, `2630` search ->
+   result, `2650` result -> save, `2670` save -> load). All 39 `input` records
+   are inside the boot_harness prefix (tick < 2550); the post-title stages are
+   scripted module calls without input records. The result growth transition
+   mirrors the r15 GameOver inputs (xp 0, level 1) rather than an independent
+   result-screen state transition. These are known host composition gaps, not
+   simulated original session continuity.
+5. **Save format recovered from p73, payload not a live original capture.**
+   The earlier clean-room DGRS save format (`save/profile.sav`,
+   `config/settings.sav`) is no longer used; the stage now writes the recovered
+   p73 GVAS/INI files (`GameData.sav`, `SystemData.sav`,
+   `GameUserSettings.ini`) with the recovered serializers and re-reads them
+   with the recovered loaders. The payload values come from the host r15/r18
+   scenario (`LastSavedTime` pinned to 0), so byte-identity with a save written
+   by the running original game is not claimed and was not captured.
+6. **Host-only scope.** The composed flow runs on Windows host; it is not
    wired into the PS4/OpenOrbis app path or executed on console hardware
    (console PENDING). `runtime_app`/`app_scene.cpp` remain separate work.
-6. **Original executable not re-executed.** The shipping executable SHA-256 is
+7. **Original executable not re-executed.** The shipping executable SHA-256 is
    pinned as provenance; no original runtime execution was performed during
    this playthrough run.
-7. **Stage gaps between modules.** Transitions between stages are host
-   composition boundaries (e.g. title menu selection -> `difficulty_select`,
-   GameOver -> search start from lose). They follow the recovered flows but
-   are not a continuous EventScript/UMG session as in the original game.
 
 ## 8. Next steps
 
-- Run the same trace through the EventScript VM with the presentation sink so
-  cue timing (Wait/order) and conditional/stop cues come from execution rather
-  than projection.
+- Link the recovered EventScript VM (`dg_event_runtime`/`dg_story`) and its
+  presentation sink so script dispatch, cue timing (Wait/order), conditional
+  and stop cues, and session state transitions come from VM execution rather
+  than projection/composition tick bases (removes the main blocker above).
+- Add input records and continuous flow transitions across menu/bar_round/
+  search/result if the recovered UI/session drivers expose them without host
+  tick-base padding.
 - Add screenshot records for the ten screens (p88 renderer path) and compare
   against the p02/p49 original goldens via `tools/parity/diff.py`.
-- Recover the original save file layout so profile/settings digests can be
-  compared with original captures.
+- Capture a live original-game save pair to compare against the recovered
+  p73 GVAS/INI bytes and payload values.
 - Wire the host composition into the PS4/OpenOrbis app flow and run on console
   CI/hardware; document console evidence separately.

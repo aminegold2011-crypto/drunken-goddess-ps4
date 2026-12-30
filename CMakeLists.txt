@@ -198,6 +198,8 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/runtime_app)
   # p20 host full-playthrough composition tests.
   add_subdirectory(tests/playthrough)
+  # p20 helper agent-31 cross-module edge-flow regression tests.
+  add_subdirectory(tests/p20_edge_flows)
 endif()
 
 # ---------------------------------------------------------------------------
