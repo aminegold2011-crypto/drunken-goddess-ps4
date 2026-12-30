@@ -70,6 +70,8 @@ void ScreenRuntime::reset_transient_state()
     original_text_.clear();
     original_visibility_.clear();
     original_percent_.clear();
+    opacity_scale_.clear();
+    original_transform_.clear();
     appended_ranges_.clear();
     focused_ = -1;
     hovered_ = -1;
@@ -77,6 +79,7 @@ void ScreenRuntime::reset_transient_state()
     pressed_button_ = PointerButton::Primary;
     clicks_.clear();
     actions_.clear();
+    update_depth_ = 0;
 }
 
 void ScreenRuntime::recompute_view()
@@ -135,7 +138,7 @@ void ScreenRuntime::release_textures(RenderSink& sink)
 void ScreenRuntime::set_state(const std::string& name, StateValue value)
 {
     state_[name] = std::move(value);
-    recompute();
+    request_recompute();
 }
 
 StateValue ScreenRuntime::state(const std::string& name) const
@@ -146,7 +149,7 @@ StateValue ScreenRuntime::state(const std::string& name) const
 void ScreenRuntime::clear_state()
 {
     state_.clear();
-    recompute();
+    request_recompute();
 }
 
 bool ScreenRuntime::is_drawn(int idx) const
@@ -209,7 +212,7 @@ bool ScreenRuntime::set_text(const std::string& path, const std::string& text)
         original_text_[idx] = model_.nodes[static_cast<std::size_t>(idx)].resolved_text;
     }
     model_.nodes[static_cast<std::size_t>(idx)].resolved_text = text;
-    recompute();
+    request_recompute();
     return true;
 }
 
@@ -225,7 +228,7 @@ bool ScreenRuntime::clear_text(const std::string& path)
     }
     model_.nodes[static_cast<std::size_t>(idx)].resolved_text = it->second;
     original_text_.erase(it);
-    recompute();
+    request_recompute();
     return true;
 }
 
@@ -255,7 +258,7 @@ bool ScreenRuntime::set_visibility(const std::string& path, Visibility visibilit
         original_visibility_[idx] = model_.nodes[static_cast<std::size_t>(idx)].visibility;
     }
     model_.nodes[static_cast<std::size_t>(idx)].visibility = visibility;
-    recompute();
+    request_recompute();
     return true;
 }
 
@@ -271,7 +274,7 @@ bool ScreenRuntime::clear_visibility(const std::string& path)
     }
     model_.nodes[static_cast<std::size_t>(idx)].visibility = it->second;
     original_visibility_.erase(it);
-    recompute();
+    request_recompute();
     return true;
 }
 
@@ -285,7 +288,7 @@ bool ScreenRuntime::set_percent(const std::string& path, float percent)
         original_percent_[idx] = model_.nodes[static_cast<std::size_t>(idx)].percent;
     }
     model_.nodes[static_cast<std::size_t>(idx)].percent = std::clamp(percent, 0.0f, 1.0f);
-    recompute();
+    request_recompute();
     return true;
 }
 
@@ -301,7 +304,7 @@ bool ScreenRuntime::clear_percent(const std::string& path)
     }
     model_.nodes[static_cast<std::size_t>(idx)].percent = it->second;
     original_percent_.erase(it);
-    recompute();
+    request_recompute();
     return true;
 }
 
@@ -376,7 +379,7 @@ int ScreenRuntime::append_template_child(const std::string& parent_path, WidgetC
     }
     model_.nodes[static_cast<std::size_t>(parent_idx)].children.push_back(base_index);
     appended_ranges_[parent_idx].emplace_back(base_index, count);
-    recompute();
+    request_recompute();
     return base_index;
 }
 
@@ -417,6 +420,8 @@ int ScreenRuntime::clear_appended_children(const std::string& parent_path)
         trim(switcher_overrides_);
         trim(original_visibility_);
         trim(original_percent_);
+        trim(opacity_scale_);
+        trim(original_transform_);
     }
     if (ranges.empty()) {
         appended_ranges_.erase(it);
@@ -427,7 +432,7 @@ int ScreenRuntime::clear_appended_children(const std::string& parent_path)
         children.erase(std::remove_if(children.begin(), children.end(),
                                       [remaining](int c) { return c >= remaining; }),
                        children.end());
-        recompute();
+        request_recompute();
     }
     return removed;
 }
@@ -446,13 +451,68 @@ bool ScreenRuntime::set_switcher_index(const std::string& path, int index)
         return false;
     }
     switcher_overrides_[idx] = index;
-    recompute();
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::set_opacity_scale(const std::string& path, float scale)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    opacity_scale_[idx] = std::max(0.0f, scale);
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::clear_opacity_scale(const std::string& path)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    opacity_scale_.erase(idx);
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::set_render_transform(const std::string& path,
+                                         const RenderTransformData& transform)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    if (original_transform_.find(idx) == original_transform_.end()) {
+        original_transform_[idx] = model_.nodes[static_cast<std::size_t>(idx)].render_transform;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].render_transform = transform;
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::clear_render_transform(const std::string& path)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    const auto it = original_transform_.find(idx);
+    if (it == original_transform_.end()) {
+        return false;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].render_transform = it->second;
+    original_transform_.erase(it);
+    request_recompute();
     return true;
 }
 
 void ScreenRuntime::refresh()
 {
-    recompute();
+    if (update_depth_ == 0) {
+        recompute();
+    }
 }
 
 int ScreenRuntime::active_switcher_child(const WidgetNode& node) const
@@ -475,6 +535,9 @@ Vec2f ScreenRuntime::measure_node_text(const WidgetNode& node, const std::string
 {
     if (text.empty()) {
         return Vec2f{0.0f, 0.0f};
+    }
+    if (text_measure_) {
+        return text_measure_(node, text, max_width);
     }
     TextStyle style;
     style.pixel_size =
@@ -568,7 +631,13 @@ void ScreenRuntime::recompute()
 
             const float parent_opacity =
                 p >= 0 && p < static_cast<int>(n) ? opacity[static_cast<std::size_t>(p)] : 1.0f;
-            opacity[i] = std::clamp(parent_opacity * clamp01(node.render_opacity), 0.0f, 1.0f);
+            float scale = 1.0f;
+            const auto scale_it = opacity_scale_.find(static_cast<int>(i));
+            if (scale_it != opacity_scale_.end()) {
+                scale = scale_it->second;
+            }
+            opacity[i] = std::clamp(
+                parent_opacity * clamp01(clamp01(node.render_opacity) * scale), 0.0f, 1.0f);
 
             const bool parent_draw_ok =
                 p < 0 ? true : (p < static_cast<int>(n) && draw_ok[static_cast<std::size_t>(p)] != 0);
