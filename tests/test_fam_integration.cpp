@@ -1302,7 +1302,7 @@ TEST_CASE("fam_integration.host_uninitialized_guards") {
            std::string("FamRuntimeHost is not initialized"));
 
   FamTrickCutInRequest request;
-  request.cutin_key = "Bottle";
+  request.selected_categories = {FamTrickCategory::Bottle};
   request.table_level = 4;
   std::string error;
   CHECK(!host.start_trick(request, &error));
@@ -1896,36 +1896,23 @@ TEST_CASE("fam_integration.host_trick_cutin_non_movie_fixed_step") {
   FamRuntimeHost host(&cat, config);
   REQUIRE(host.initialize(&error));
 
-  // Invalid requests are recorded as failed TrickRequest entries and do not
-  // disturb the sequence player.
-  FamTrickCutInRequest bad;
-  bad.table_level = 4;
-  CHECK(!host.start_trick(bad, &error));
-  CHECK(contains(error, "cutin_key is empty"));
-  REQUIRE(host.trace().size() == 1u);
+  // p72 native semantics: an empty selection computes EBCS_FamTrickCutIn::None,
+  // which takes the entry If ThenCommands movie branch (movie_branch=1).
+  FamTrickCutInRequest none_request;
+  none_request.table_level = 4;
+  error.clear();
+  REQUIRE(host.start_trick(none_request, &error));
+  CHECK(error.empty());
+  REQUIRE(host.trace().size() == 3u);
   CHECK_EQ(host.trace()[0].kind, std::string("TrickRequest"));
   CHECK_EQ(host.trace()[0].detail,
-           std::string("cutin=- level=4 movie_branch=0 built=0 ok=0 steps=0 "
-                       "error=cutin_key is empty (skill items with "
-                       "CutInCategory None do not trigger a trick cut-in)"));
-  CHECK(host.sequence().state() == FamSequenceState::Idle);
-
-  host.clear_trace();
-  bad.cutin_key = "Bogus";
-  bad.table_level = 0;
-  error.clear();
-  CHECK(!host.start_trick(bad, &error));
-  CHECK_EQ(error, std::string("unknown FamTrickCutIn enum key 'Bogus'"));
-  REQUIRE(host.trace().size() == 1u);
-  CHECK_EQ(host.trace()[0].detail,
-           std::string("cutin=Bogus level=0 movie_branch=0 built=0 ok=0 "
-                       "steps=0 error=unknown FamTrickCutIn enum key "
-                       "'Bogus'"));
-  CHECK(host.sequence().state() == FamSequenceState::Idle);
+           std::string("cutin=None level=4 movie_branch=1 built=1 ok=1 "
+                       "steps=4 error=-"));
+  host.cancel_sequence("test");
 
   host.clear_trace();
   FamTrickCutInRequest request;
-  request.cutin_key = "Bottle";
+  request.selected_categories = {FamTrickCategory::Bottle};
   request.table_level = 4;
   error.clear();
   REQUIRE(host.start_trick(request, &error));
@@ -2083,7 +2070,7 @@ TEST_CASE("fam_integration.host_trick_cutin_completion_and_trailing_threshold") 
     FamRuntimeHost host(&cat, config);
     REQUIRE(host.initialize(&error));
     FamTrickCutInRequest request;
-    request.cutin_key = "Bottle";
+    request.selected_categories = {FamTrickCategory::Bottle};
     request.table_level = 4;
     REQUIRE(host.start_trick(request, &error));
     for (int tick = 1; tick <= 124; ++tick) {
@@ -2207,7 +2194,7 @@ TEST_CASE("fam_integration.host_trick_cutin_completion_and_trailing_threshold") 
     FamRuntimeHost host(&cat, config);
     REQUIRE(host.initialize(&error));
     FamTrickCutInRequest request;
-    request.cutin_key = "Bottle";
+    request.selected_categories = {FamTrickCategory::Bottle};
     request.table_level = 3;
     REQUIRE(host.start_trick(request, &error));
     REQUIRE(host.trace().size() == 3u);
@@ -2272,15 +2259,15 @@ TEST_CASE("fam_integration.host_trick_movie_branch_and_resolution_methods") {
     FamRuntimeHost host(&cat, config);
     REQUIRE(host.initialize(&error));
     FamTrickCutInRequest request;
-    request.cutin_key = "Bottle";
+    // Native computed None selects the ThenCommands fullscreen-movie branch.
+    request.selected_categories = {FamTrickCategory::None};
     request.table_level = 4;
-    request.cutin_movie_branch = true;
     error.clear();
     REQUIRE(host.start_trick(request, &error));
     CHECK(error.empty());
     REQUIRE(host.trace().size() == 3u);
     CHECK_EQ(host.trace()[0].detail,
-             std::string("cutin=Bottle level=4 movie_branch=1 built=1 ok=1 "
+             std::string("cutin=None level=4 movie_branch=1 built=1 ok=1 "
                          "steps=4 error=-"));
     CHECK_EQ(host.ui_state().sequence_name,
              std::string("CS_Battle_FamRule_CutIn"));
@@ -2346,7 +2333,7 @@ TEST_CASE("fam_integration.host_trick_movie_branch_and_resolution_methods") {
     REQUIRE(sound_entry != nullptr);
     CHECK_EQ(sound_entry->tick, static_cast<std::uint64_t>(20));
     CHECK(contains(sound_entry->detail,
-                   "cue=FemmeTrick_Bottle resolved=1 duration_ms=1093"));
+                   "cue=FemmeTrick_Combo2 resolved=1 duration_ms=1353"));
 
     const FamTraceEntry* movie_open = host.last_trace_of_kind("MovieOpen");
     REQUIRE(movie_open != nullptr);
@@ -2530,13 +2517,12 @@ TEST_CASE("fam_integration.host_trick_movie_branch_and_resolution_methods") {
     FamRuntimeHost host(&cat, config);
     REQUIRE(host.initialize(&error));
     FamTrickCutInRequest request;
-    request.cutin_key = "Bottle";
+    request.selected_categories = {FamTrickCategory::None};
     request.table_level = 0;
-    request.cutin_movie_branch = true;
     REQUIRE(host.start_trick(request, &error));
     REQUIRE(host.trace().size() == 3u);
     CHECK_EQ(host.trace()[0].detail,
-             std::string("cutin=Bottle level=0 movie_branch=1 built=1 ok=1 "
+             std::string("cutin=None level=0 movie_branch=1 built=1 ok=1 "
                          "steps=3 error=-"));
     for (int tick = 1; tick <= 20; ++tick) {
       REQUIRE(host.tick(kDt));
@@ -2597,9 +2583,8 @@ TEST_CASE("fam_integration.host_trick_movie_branch_and_resolution_methods") {
     FamRuntimeHost host(&cat, config);
     REQUIRE(host.initialize(&error));
     FamTrickCutInRequest request;
-    request.cutin_key = "Bottle";
+    request.selected_categories = {FamTrickCategory::None};
     request.table_level = 0;
-    request.cutin_movie_branch = true;
     REQUIRE(host.start_trick(request, &error));
     for (int tick = 1; tick <= 20; ++tick) {
       REQUIRE(host.tick(kDt));
@@ -2731,9 +2716,8 @@ TEST_CASE("fam_integration.host_shutdown_mid_movie_and_reinitialize") {
   FamRuntimeHost host(&cat, config);
   REQUIRE(host.initialize(&error));
   FamTrickCutInRequest request;
-  request.cutin_key = "Bottle";
+  request.selected_categories = {FamTrickCategory::None};
   request.table_level = 4;
-  request.cutin_movie_branch = true;
   REQUIRE(host.start_trick(request, &error));
   for (int tick = 1; tick <= 20; ++tick) {
     REQUIRE(host.tick(kDt));
@@ -2825,7 +2809,7 @@ TEST_CASE("fam_integration.host_ui_listener_trace_format_and_determinism") {
       }
     }
     FamTrickCutInRequest request;
-    request.cutin_key = "Bottle";
+    request.selected_categories = {FamTrickCategory::Bottle};
     request.table_level = 4;
     if (!host.start_trick(request, &error)) {
       return false;

@@ -7,11 +7,11 @@ and adds reproducible probes. This document is the narrative companion to:
 | Artifact | Size | SHA-256 |
 | --- | ---: | --- |
 | `analysis/gameplay/fam_animations.json` (generator v1.1.0, 604/604 checks) | 3,088,333 | `08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c` |
-| `analysis/gameplay/fam_runtime_manifest.json` (`dgps4.fam-runtime.v1`) | 159,754 | `6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d` |
+| `analysis/gameplay/fam_runtime_manifest.json` (`dgps4.fam-runtime.v1`) | 159,957 | `1e4317e8aba5b09a2948c5f8d318938cec53fc70e8b9879eb14d4fb388a19ace` |
 | `tools/ue5/fam_animations_inventory.py` (v1.1.0) | 217,392 | `7ca2752d2a0a438862f054dad20d80863453308512d6f4f71615f37a348982a0` |
 | `tools/gameplay/fam_b17_probe.py` | 54,415 | `3ea7b4b62c02cff1d4ba668cd5f09a69b6d109193a48655c6b51484728436ce5` |
 | `tools/gameplay/fam_chooser_eval.py` | 31,207 | `73fc701c6e84570ab7f4cc18f9a2198b43cf8659a95f82aaf722e707f35adf48` |
-| `tools/gameplay/build_fam_runtime_manifest.py` (runtime manifest reducer) | 22,209 | `76efb85dfda6ce709fbd997f243ce3884054193dd287649fbfba44122d29fe15` |
+| `tools/gameplay/build_fam_runtime_manifest.py` (runtime manifest reducer) | 22,412 | `ebe9950a1f50273dffb0592b98571c77376bffbbb6c992fd467016a8e803c614` |
 
 Evidence levels used below: **confirmed** = observed in cooked assets or native
 x86-64 code; **inferred** = derived from serialized rows/settings and checked
@@ -98,6 +98,16 @@ The manifest records this in `scripts.cutin_semantics.condition_semantics`,
 `trick_sequence.summary.flow_summary.post_cutin_condition_note`, and
 `playback.reconstruction_plan[5]`. Raw serialized tree properties are preserved
 unchanged (`{}` and `{"Value": 4}`).
+
+p72 moved these rules into the host runtime (`src/gameplay/fam_trick_rules.cpp`,
+covered by the `gameplay.rule_vectors` fixture): the combiner
+`combine_fam_trick_cutin_categories` mirrors `0x144dce340`, the entry check
+`eval_fam_trick_cutin_condition` and trailing check
+`eval_fam_table_level_condition` mirror the native evaluators and comparator
+tables, and `select_fam_trick_cutin_sound` implements the exact single/combo
+selection. `FamTrickCutInRequest` no longer accepts explicit branch/predicate
+hooks; it carries only `selected_categories` (up to two skill items) and
+`table_level`, both still supplied by untraced gameplay callers.
 
 ### 2.3 Curve keyframe data (confirmed)
 
@@ -222,10 +232,16 @@ Still open / blocked:
   20 slots with `SkillItemDataAsset=None` and `need_round_count=0`; gameplay
   code/save data that fills the deck is not in the asset or dumps. Next step:
   inspect deck-building gameplay code or observe a live/save fixture.
-- Blueprint/gameplay callers that compute the `EBCS_FamTrickCutIn` input and
-  current `FamTableLevel` are not decompiled; the C++ runtime therefore still
-  takes `cutin_movie_branch` and an optional `trailing_level_predicate` as
-  explicit inputs.
+- Blueprint/gameplay callers that supply the two selected skill categories and
+  current `FamTableLevel` are not decompiled. Since p72 the C++ runtime no
+  longer takes `cutin_movie_branch` or `trailing_level_predicate`: it computes
+  the trick via the native combiner (`combine_fam_trick_cutin_categories`,
+  `0x144dce340`), evaluates the entry and trailing predicates with the native
+  evaluators (`eval_fam_trick_cutin_condition`,
+  `eval_fam_table_level_condition`), and selects the SE with the native
+  single/combo rules (`select_fam_trick_cutin_sound`). The request carries only
+  `selected_categories` and `table_level`; see
+  `docs/gameplay/search_scoring_fam_refactor.md`.
 - Voice-clip selection inside the dialogue/voice system (37 waves) is not
   decoded, and raw audio payloads remain out of scope.
 - `PF_FAM_CHEERS_A_TYPEA` has no serialized reference from the dumped Fam DAs;

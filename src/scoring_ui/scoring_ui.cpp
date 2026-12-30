@@ -145,7 +145,7 @@ DifficultyUiResult bind_difficulty_selection(ui::ScreenRuntime& rt, const Scorin
     // Embedded WB_GameOver_Gauge preview: g02 GrowthGauge initialized with the
     // preview total XP and level (Init(Preview.EffectiveTotalXP, Preview.Level)).
     scoring::GrowthGauge gauge(scoring_catalog, result.difficulty,
-                               result.preview.effective_total_xp, result.preview.level, hooks);
+                               result.preview.effective_total_xp, result.preview.level);
     result.gauge = gauge.state();
     bind_gauge(rt, kDifficultyGaugePrefix, result.gauge, texts, "SYS_05BTN_MNU_015", &report);
 

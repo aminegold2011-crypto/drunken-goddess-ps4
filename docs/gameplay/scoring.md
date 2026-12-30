@@ -1,6 +1,6 @@
 # Scoring, difficulty and result-screen logic clues (b14)
 
-Status: **evidence-backed reconstruction from the original Windows UE5 shipping build**, with confirmed constants separated from hypotheses and unresolved native code.
+Status: **evidence-backed reconstruction from the original Windows UE5 shipping build**, with confirmed constants separated from hypotheses and unresolved native code. Task p72 resolved U01 (`GetCumulativeXPTable`) and U02 (`GetMaxPlayerLevel`) against native code; see [`search_scoring_fam_refactor.md`](search_scoring_fam_refactor.md) and `src/gameplay/scoring.cpp`.
 Machine-readable companion: [`analysis/gameplay/scoring.json`](../../analysis/gameplay/scoring.json) (`schema: dgps4.scoring-analysis.v1`; 141,155 bytes, SHA-256 `8a051d660d34635203c14cdddace7a36aba369858b7c108bbdb25a8a25b1515c`).
 Task report: [`reports/tasks/b14.md`](../../reports/tasks/b14.md).
 
@@ -90,9 +90,9 @@ Note: the raw `LP` column is `0` at levels 1–2 and reaches `3` only from level
 - **SkipToEnd** (stub `@4088`): `SkipStartLevel = CurrentLevel` (`@4088`); `CurrentXP = GetTotalXP()` (`@3976`-`@4056`); `CurrentLevel = GetPlayerLevel()` (`@3696`-`@3776`); `Update Next XP` (`@3803`); `Update Text` (`@3817`); if `SkipStartLevel != CurrentLevel`: `OnLevelUp(SkipStartLevel, CurrentLevel)` (`@3879`) and `PlayAnimation(LevelUp, 0.5)` (`@3916`); then managed SE `LevelUp` (`@3615`) and `LevelCountUp` (`@3508`) before returning.
 - Widget defaults: `Text_CurrentXP="50"`, `Text_NextXP="100"`, `Text_CurrentLevel="10"`, `Text_MaxLevel="10"`, label `TextBlock_55` = `SYS_05BTN_MNU_015` ("LEVEL"), animation `LevelUp_INST`.
 
-**[HYPOTHESIS H1]** `GetCumulativeXPTable` prefix-sums `XPToThisLevel` (Normal) or `XPToThisLevelHard` (Hard) into a 20-entry cumulative array (`index k` = total XP to reach level `k+1`). Normal prefix sums: `0, 30, 63, 100, 141, 186, 236, 290, 349, 413, 482, 557, 637, 723, 815, 913, 1018, 1129, 1247, 1372`; Hard: `0, 33, 71, 115, 165, 222, 286, 357, 436, 523, 619, 724, 838, 962, 1096, 1241, 1397, 1564, 1743, 1934`. Reason: `Update Next XP` uses `NeedTotalXP[m] - NeedTotalXP[m-1]`; a raw column would make level-1 `NextXP = 0` → division by zero, and 3–7 XP level deltas do not fit `RunAlcoholConsumed`-sized XP. Native verification required.
+**[CONFIRMED — p72, native `GetCumulativeXPTable` `0x144E0A7B0`, thunk `0x144D1EAC0`]** `GetCumulativeXPTable(Difficulty)` returns empty when subsystem `+0x2d8` is null. Otherwise it loops `i = 1..GetMaxPlayerLevel()`, looks up the decimal-level row with helper `0x144E0B130`, stops on a null row, takes `XPToThisLevelHard` (`row+0xc`) for Hard when non-negative else `XPToThisLevel` (`row+0x8`), and prefix-sums with wrapping int32 addition. Normal cumulative table: `0, 30, 63, 100, 141, 186, 236, 290, 349, 413, 482, 557, 637, 723, 815, 913, 1018, 1129, 1247, 1372`; Hard: `0, 33, 71, 115, 165, 222, 286, 357, 436, 523, 619, 724, 838, 962, 1096, 1241, 1397, 1564, 1743, 1934`. Implemented as `native_cumulative_xp_table` / `resolve_cumulative_xp_table` and covered by `p72_rule_vectors`.
 
-**[HYPOTHESIS H2]** `CurrentLevel` is 1-based (1..20) and `GetMaxPlayerLevel()` returns 20 (unless un-serialized `MaxPlayerLevelOverride` overrides it). `InRange_IntInt(CurrentLevel, 0, GetMaxPlayerLevel())` guards level-up at the cap.
+**[CONFIRMED — p72, native `GetMaxPlayerLevel` `0x144E0B670`, thunk `0x144D20150`]** `base = (subsystem+0x2d8 != null) ? level_table.size() : 20`; clamp `base >= 1`; return `(MaxPlayerLevelOverride >= 1) ? min(base, override) : base`. `DA_MainGameRule` CDO (`0x144D0F1C0`) defaults `MaxPlayerLevelOverride` at `+0x180` to 0, and `0x144480680` (`xor al,al; ret`) confirms the difficulty/override bypass predicate is always false. Implemented as `native_max_player_level` / `max_player_level` and covered by `p72_rule_vectors`.
 
 ## 4. Result / growth screen flow
 
@@ -253,8 +253,8 @@ SoundCues `SC_MainGame_Board_Count_Up` and `SC_MainGame_Board_Count_Down` (`/Gam
 
 | ID | Topic | Hypothesis | Cheapest verification |
 | --- | --- | --- | --- |
-| H1 | XP table | `GetCumulativeXPTable` prefix-sums XP column into 20-entry cumulative totals (Normal max 1372, Hard max 1934) | Decompile native method / runtime dump |
-| H2 | Level indexing | `CurrentLevel` 1..20, `GetMaxPlayerLevel()` = 20 unless `MaxPlayerLevelOverride` | Native method + runtime level-20 test |
+| H1 | XP table | **RESOLVED (p72)** native `0x144E0A7B0`: wrapping int32 prefix sum of Normal/Hard column (Hard negative falls back to Normal), empty when subsystem table is null, stops at first missing level | Confirmed in `src/gameplay/scoring.cpp` + `p72_rule_vectors` |
+| H2 | Level indexing | **RESOLVED (p72)** native `0x144E0B670`: row count or 20 fallback, clamp `>=1`, override capped `min(base, override)` only when override `>=1` | Confirmed in `src/gameplay/scoring.cpp` + `p72_rule_vectors` |
 | H3 | Run XP | XP comes from `AddBattleXP(GetRunAlcoholConsumed())`; Hard uses Hard column and possibly un-serialized `XPMultiplier` | Native `AddBattleXP`; save before/after run |
 | H4 | Growth rows | `GetLevelParams(level)` returns current-level stat rows; `GetLevelUpParamDiff(old,new)` returns per-parameter old/new rows | Native methods; runtime growth screen capture |
 | H5 | LP column | Table `LP` is additive/delta (0 at Lv 1–2) on top of a base life count, or native base LP exists elsewhere | Native `GetLP` / fresh-save LP value |
@@ -266,11 +266,11 @@ SoundCues `SC_MainGame_Board_Count_Up` and `SC_MainGame_Board_Count_Down` (`/Gam
 
 ## 11. Unresolved and next extraction steps
 
-**Unresolved now**: all `BCS_PlayerProgressSubsystem` / `BCS_MainGameSubsystem` / `BCS_GrowthScreenWidget` / `BCS_DifficultySelectDialog` / `BCS_OverkillBonusWidget` / `BCS_CoinFlipAssetLibrary` native methods; `BP_ChobiCommand_AddCoinBattleWin_C` and `HideCoinUI_C` graphs; 30 un-serialized `DA_MainGameRule` props; 7 un-serialized `BCS_DifficultyModifiers` fields; per-level un-serialized fields (notably `VictoryCoinMultiplier`); `Difficulty` save-schema discrepancy; exact `PlayRate` algebra in `WB_MainGame_Board_Score`; semantic intent of the `In` PingPong/2.0 animation during `WB_Coin.End` and its unreferenced `Out_INST`.
+**Unresolved now** (p72 resolved only U01 `GetCumulativeXPTable` and U02 `GetMaxPlayerLevel`; U03–U20 remain): remaining `BCS_PlayerProgressSubsystem` / `BCS_MainGameSubsystem` / `BCS_GrowthScreenWidget` / `BCS_DifficultySelectDialog` / `BCS_OverkillBonusWidget` / `BCS_CoinFlipAssetLibrary` native methods (`CalcLevelForXP 0x144E07FB0`, `GetLevelParams 0x144E0B060`, `GetLevelUpParamDiff 0x144E0B1C0`, `GetDifficultyPreview 0x144E0ABB0`, `AddBattleXP 0x144E05570`, `GetEffectiveTotalXP 0x144E0AD70`, `GetDifficulty 0x144E0AAD0`, `CalcDrinkDeckBonus 0x144DECDE0`, `CalcVictoryCoinReward 0x144DED2B0`, `IsFamOverkill 0x144DF26B0`, `MakeSignedNumberText 0x144E57270` are located but not yet implemented in `src/gameplay/scoring.cpp`); `BP_ChobiCommand_AddCoinBattleWin_C` and `HideCoinUI_C` graphs; 30 un-serialized `DA_MainGameRule` props; 7 un-serialized `BCS_DifficultyModifiers` fields; per-level un-serialized fields (notably `VictoryCoinMultiplier`); `Difficulty` save-schema discrepancy; exact `PlayRate` algebra in `WB_MainGame_Board_Score`; semantic intent of the `In` PingPong/2.0 animation during `WB_Coin.End` and its unreferenced `Out_INST`.
 
 **Next extraction steps (concrete)**:
 
-1. Decompile `BCS_PlayerProgressSubsystem` native methods from original binaries (priority: `GetCumulativeXPTable`, `GetMaxPlayerLevel`, `GetLevelParams`, `GetLevelUpParamDiff`, `AddBattleXP`, `GetRunAlcoholConsumed`, `GetLP`, `AddCoin`, `ResetProgressForNewGame`, `StartNewGameWithDifficulty`).
+1. Implement the remaining located `BCS_PlayerProgressSubsystem` natives in `src/gameplay/scoring.cpp` (priority: `GetLevelParams 0x144E0B060`, `GetLevelUpParamDiff 0x144E0B1C0`, `AddBattleXP 0x144E05570`, `GetEffectiveTotalXP 0x144E0AD70`, `CalcVictoryCoinReward 0x144DED2B0`, `CalcDrinkDeckBonus 0x144DECDE0`, `IsFamOverkill 0x144DF26B0`, `MakeSignedNumberText 0x144E57270`) and remove their `ScoringHooks` entries.
 2. Decompile `BCS_MainGameSubsystem.CalcVictoryCoinReward` and `CalcDrinkDeckBonus`; capture outputs for controlled drink combos to verify H7/H8.
 3. Extract bytecode for `BP_ChobiCommand_AddCoinBattleWin_C` and `BP_ChobiCommand_HideCoinUI_C` with the existing state-probe pipeline (they are currently `generic_unknown` in `event_command_handlers.json`).
 4. Decompile `BCS_OverkillBonusWidget` native methods and `BCS_ChobiCondition_FamOverkill` to obtain slide/fade timings, `BonusText` format and threshold.

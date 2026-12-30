@@ -1770,7 +1770,7 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
 
   // --- Default flipbook branch, level 4 includes the trailing idle loop. ---
   FamTrickCutInRequest bottle_req;
-  bottle_req.cutin_key = "Bottle";
+  bottle_req.selected_categories = {FamTrickCategory::Bottle};
   bottle_req.table_level = 4;
   FamSequence bottle_seq = build_trick_cutin_sequence(m, bottle_req);
   CHECK(bottle_seq.valid);
@@ -1807,13 +1807,17 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
            std::string("FemmeTrick_Combo2"));
   CHECK_EQ(flow.select_sound("RuleCard", 5), std::string("FemmeTrick_Combo2"));
   CHECK_EQ(flow.select_sound("CardCard", 0), std::string("FemmeTrick_Combo1"));
+  CHECK_EQ(flow.select_sound("None", 4), std::string("FemmeTrick_Combo2"));
+  CHECK_EQ(flow.select_sound("None", 0), std::string("FemmeTrick_Combo1"));
+  CHECK_EQ(flow.select_sound("Nope", 4), std::string());
   CHECK_EQ(flow.select_cutin_flipbook("Bottle"),
            std::string("PF_FAM_TRICK_TYPE-BOTTLE"));
   CHECK_EQ(flow.select_cutin_flipbook("Nope"), std::string());
 
   // Double key at level 4: combo sound + trailing idle.
   FamTrickCutInRequest double_req;
-  double_req.cutin_key = "BottleBottle";
+  double_req.selected_categories = {FamTrickCategory::Bottle,
+                                     FamTrickCategory::Bottle};
   double_req.table_level = 4;
   FamSequence double_seq = build_trick_cutin_sequence(m, double_req);
   CHECK(double_seq.valid);
@@ -1823,9 +1827,10 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
            std::string("PF_FAM_TRICK_TYPE-BOTTLE-BOTTLE"));
   CHECK_EQ(double_seq.steps[2].asset, std::string("BottleBottle"));
 
-  // Level 3 double: Combo1 and no trailing idle (default predicate is == 4).
+  // Level 3 double: Combo1 and no trailing idle (native predicate is == 4).
   FamTrickCutInRequest low_req;
-  low_req.cutin_key = "BottleBottle";
+  low_req.selected_categories = {FamTrickCategory::Bottle,
+                                 FamTrickCategory::Bottle};
   low_req.table_level = 3;
   FamSequence low_seq = build_trick_cutin_sequence(m, low_req);
   CHECK(low_seq.valid);
@@ -1840,30 +1845,31 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
   REQUIRE(bottle_low_seq.steps.size() == 3u);
   CHECK(bottle_low_seq.steps[2].kind == FamStepKind::PlayCutIn);
 
-  // Custom trailing predicate overrides both equality outcomes.
+  // Native trailing predicate is table_level == 4: level 2 and level 5 omit
+  // the idle loop, level 4 includes it.
   FamTrickCutInRequest custom_req = bottle_req;
   custom_req.table_level = 2;
-  custom_req.trailing_level_predicate = [](int level) { return level >= 2; };
   FamSequence custom_seq = build_trick_cutin_sequence(m, custom_req);
   CHECK(custom_seq.valid);
-  REQUIRE(custom_seq.steps.size() == 4u);
-  CHECK_EQ(custom_seq.steps[3].animation,
-           std::string("DA_FamAnim_Idle_C_06_Loop"));
-  custom_req.table_level = 4;
-  custom_req.trailing_level_predicate = [](int) { return false; };
-  FamSequence custom_no_seq = build_trick_cutin_sequence(m, custom_req);
-  CHECK(custom_no_seq.valid);
-  REQUIRE(custom_no_seq.steps.size() == 3u);
+  REQUIRE(custom_seq.steps.size() == 3u);
+  CHECK(custom_seq.steps[2].kind == FamStepKind::PlayCutIn);
+  custom_req.table_level = 5;
+  FamSequence custom_high_seq = build_trick_cutin_sequence(m, custom_req);
+  CHECK(custom_high_seq.valid);
+  REQUIRE(custom_high_seq.steps.size() == 3u);
+  CHECK(custom_high_seq.steps[2].kind == FamStepKind::PlayCutIn);
 
-  // --- Movie branch (ThenCommands): non-waiting fullscreen movie. ---
-  FamTrickCutInRequest movie_req = bottle_req;
-  movie_req.cutin_movie_branch = true;
+  // --- Movie branch (ThenCommands = computed trick == None): non-waiting
+  // fullscreen movie. Empty selection and a None category both compute None.
+  FamTrickCutInRequest movie_req;
+  movie_req.selected_categories = {FamTrickCategory::None};
+  movie_req.table_level = 4;
   FamSequence movie_seq = build_trick_cutin_sequence(m, movie_req);
   CHECK(movie_seq.valid);
   REQUIRE(movie_seq.steps.size() == 4u);
   CHECK(movie_seq.steps[0].kind == FamStepKind::Wait);
   CHECK(movie_seq.steps[1].kind == FamStepKind::PlaySound);
-  CHECK_EQ(movie_seq.steps[1].asset, std::string("FemmeTrick_Bottle"));
+  CHECK_EQ(movie_seq.steps[1].asset, std::string("FemmeTrick_Combo2"));
   CHECK(movie_seq.steps[2].kind == FamStepKind::FullscreenMovie);
   CHECK_EQ(movie_seq.steps[2].label, std::string("cutin_movie"));
   CHECK_EQ(movie_seq.steps[2].asset, std::string("T_FAM_RULE_CUTIN"));
@@ -1880,6 +1886,7 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
   FamSequence movie_low_seq = build_trick_cutin_sequence(m, movie_low);
   CHECK(movie_low_seq.valid);
   REQUIRE(movie_low_seq.steps.size() == 3u);
+  CHECK_EQ(movie_low_seq.steps[1].asset, std::string("FemmeTrick_Combo1"));
   CHECK(movie_low_seq.steps[2].kind == FamStepKind::FullscreenMovie);
 
   // --- Skill items: 19 total, 16 trigger, 3 have CutInCategory None. ---
@@ -1914,26 +1921,25 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
   CHECK(!skill_item_triggers_cutin(*item18));
   CHECK(flow.find_skill_item(99) == nullptr);
 
-  // --- Invalid builder requests. ---
-  FamTrickCutInRequest bad;
-  bad.cutin_key = "";
-  FamSequence bad_seq = build_trick_cutin_sequence(m, bad);
+  // --- Invalid builder requests (all driven by native computed trick). ---
+  // Unknown computed cut-in enum (manifest trick.cutins entry removed).
+  FamManifest missing_cutin = m;
+  missing_cutin.trick.cutins.erase(
+      std::remove_if(missing_cutin.trick.cutins.begin(),
+                     missing_cutin.trick.cutins.end(),
+                     [](const FamTrickCutInEntry& e) {
+                       return e.enum_key == "Bottle";
+                     }),
+      missing_cutin.trick.cutins.end());
+  FamSequence bad_seq = build_trick_cutin_sequence(missing_cutin, bottle_req);
   CHECK(!bad_seq.valid);
   CHECK(bad_seq.steps.empty());
-  CHECK(contains(bad_seq.error, "cutin_key is empty"));
+  CHECK(contains(bad_seq.error, "unknown FamTrickCutIn enum key 'Bottle'"));
   FamSequencePlayer player(&m);
   std::string err;
   CHECK(!player.start(bad_seq, &err));
   CHECK_EQ(err, bad_seq.error);
   CHECK(player.state() == FamSequenceState::Idle);
-
-  bad.cutin_key = "NoSuchTrick";
-  bad_seq = build_trick_cutin_sequence(m, bad);
-  CHECK(!bad_seq.valid);
-  CHECK(bad_seq.steps.empty());
-  CHECK(contains(bad_seq.error,
-                 "unknown FamTrickCutIn enum key 'NoSuchTrick'"));
-  CHECK(!player.start(bad_seq));
 
   // Missing cut-in flipbook in manifest.
   FamManifest missing_fb = m;
@@ -1944,8 +1950,7 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
                        return f.name == "PF_FAM_TRICK_TYPE-BOTTLE";
                      }),
       missing_fb.flipbooks.end());
-  bad = bottle_req;
-  bad_seq = build_trick_cutin_sequence(missing_fb, bad);
+  bad_seq = build_trick_cutin_sequence(missing_fb, bottle_req);
   CHECK(!bad_seq.valid);
   CHECK(bad_seq.steps.empty());
   CHECK(contains(bad_seq.error,
@@ -1960,18 +1965,16 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
                        return a.name == "DA_FamAnim_Idle_C_06_Loop";
                      }),
       missing_anim.animations.end());
-  bad_seq = build_trick_cutin_sequence(missing_anim, bad);
+  bad_seq = build_trick_cutin_sequence(missing_anim, bottle_req);
   CHECK(!bad_seq.valid);
   CHECK(contains(bad_seq.error,
                  "trailing animation 'DA_FamAnim_Idle_C_06_Loop' is not in "
                  "the manifest"));
 
-  // Movie branch with no fullscreen_movie configured.
+  // Movie branch (computed None) with no fullscreen_movie configured.
   FamManifest no_movie = m;
   no_movie.trick.fullscreen_movie.clear();
-  FamTrickCutInRequest movie_bad = bottle_req;
-  movie_bad.cutin_movie_branch = true;
-  bad_seq = build_trick_cutin_sequence(no_movie, movie_bad);
+  bad_seq = build_trick_cutin_sequence(no_movie, movie_req);
   CHECK(!bad_seq.valid);
   CHECK(contains(bad_seq.error, "trick flow has no fullscreen_movie"));
 
@@ -1986,6 +1989,12 @@ TEST_CASE("fam_sequence.trick_cutin_builder_branches_and_errors") {
   CHECK(!bad_seq.valid);
   CHECK(contains(bad_seq.error,
                  "no cut-in sound cue selected for 'Bottle'"));
+  // Same empty sound config on the None movie branch reports 'None'.
+  no_sound_req.selected_categories = {FamTrickCategory::None};
+  bad_seq = build_trick_cutin_sequence(no_sound, no_sound_req);
+  CHECK(!bad_seq.valid);
+  CHECK(contains(bad_seq.error,
+                 "no cut-in sound cue selected for 'None'"));
 }
 
 TEST_CASE("fam_sequence.fixed_step_game_loop_integration") {
@@ -2010,7 +2019,7 @@ TEST_CASE("fam_sequence.fixed_step_game_loop_integration") {
       [&](const FamEvent& event) { captured.push_back(event); });
 
   FamTrickCutInRequest req;
-  req.cutin_key = "Bottle";
+  req.selected_categories = {FamTrickCategory::Bottle};
   req.table_level = 4;
   FamSequence cutin = build_trick_cutin_sequence(m, req);
   REQUIRE(cutin.valid);

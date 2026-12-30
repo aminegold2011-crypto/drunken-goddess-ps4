@@ -38,17 +38,19 @@
 //     loop_source=media_player_setting_unresolved and can be overridden per
 //     play request (FamPlayRequest::loop_override).
 //   * The entry If condition BCS_ChobiCondition_FamTrickCutIn serializes no
-//     properties. b17 native ctor/evaluator analysis confirmed default
-//     Op=Equal, Value=None -> predicate computed_trick == None, so
-//     ThenCommands (true: fullscreen movie T_FAM_RULE_CUTIN) is the no-trick
-//     branch and ElseCommands (false: DA_FamTrickCutIn flipbook) is the
-//     non-None-trick branch. FamTrickCutInRequest::cutin_movie_branch still
-//     selects the branch explicitly until gameplay callers computing the
-//     trick enum are decoded.
+//     properties. Direct exe disassembly of ctor 0x144D91800 and evaluator
+//     0x144D91840 (p72, fam_trick_rules.cpp) confirmed default Op=Equal,
+//     Value=None -> predicate computed_trick == None, so ThenCommands (true:
+//     fullscreen movie T_FAM_RULE_CUTIN) is the no-trick branch and
+//     ElseCommands (false: DA_FamTrickCutIn flipbook) is the non-None-trick
+//     branch. computed_trick comes from the native pair combiner 0x144DCE340
+//     over FamTrickCutInRequest::selected_categories.
 //   * The trailing root If on BCS_ChobiCondition_FamTableLevel serializes
-//     Value=4 without Op; b17 confirmed default Op=Equal, so the predicate is
-//     table_level == 4. It can be replaced through
-//     FamTrickCutInRequest::trailing_level_predicate.
+//     Value=4 without Op; evaluator 0x144D91720 (p72) confirmed default
+//     Op=Equal, so the predicate is table_level == trailing_level_value (4).
+//   * Which gameplay caller supplies the selected items and table level is
+//     still untraced (rule contract fam.cutin.inputs); callers pass the exact
+//     inputs explicitly in FamTrickCutInRequest.
 //   * The trailing idle animation DA_FamAnim_Idle_C_06_Loop is played on the
 //     attached FamCharacterRuntime (wait=false). The trick sequence itself
 //     never renders; it only requests sounds, movies, cut-in frames and the
@@ -70,6 +72,7 @@
 #include <string_view>
 #include <vector>
 
+#include "gameplay/fam_trick_rules.h"
 #include "video/video_source.h"
 #include "video/video_uploader.h"
 
@@ -840,31 +843,37 @@ class FamSequencePlayer {
 // ---------------------------------------------------------------------------
 
 struct FamTrickCutInRequest {
-  // EBCS_FamTrickCutIn enum key from manifest.trick.cutins. Required; a
-  // skill item with CutInCategory None does not trigger this sequence.
-  std::string cutin_key;
-  // BCS_ChobiCondition_FamTableLevel input (default switch case: Combo2 when
-  // >= combo_threshold (4), else Combo1; trailing root If: default predicate
-  // table_level == trailing_level_value (4)).
+  // CutInCategory of the selected Fam skill items (native combiner
+  // 0x144DCE340 reads at most the first two non-null item pointers; a
+  // std::nullopt entry represents a null item pointer slot and is skipped).
+  // Empty/None-only input computes EBCS_FamTrickCutIn::None, which takes the
+  // ThenCommands fullscreen-movie branch; any non-None trick takes the
+  // ElseCommands in-scene flipbook branch.
+  std::vector<std::optional<FamTrickCategory>> selected_categories;
+  // BCS_ChobiCondition_FamTableLevel input (current Fam table level). Native
+  // switch default combo If: table_level >= combo_threshold (Op=GreaterOrEqual
+  // Value=4); trailing root If: table_level == trailing_level_value (Value=4
+  // serialized with ctor-default Op=Equal).
   int table_level = 0;
-  // Explicit branch selector for the entry If (BCS_ChobiCondition_FamTrickCutIn
-  // serializes no Value): true = serialized ThenCommands branch -> non-waiting
-  // fullscreen movie T_FAM_RULE_CUTIN (chroma key); false = serialized
-  // ElseCommands branch -> in-scene DA_FamTrickCutIn flipbook cut-in.
-  bool cutin_movie_branch = false;
-  // Optional override for the trailing FamTableLevel predicate. When empty the
-  // runtime uses `table_level == manifest.trick.trailing_level_value`.
-  std::function<bool(int)> trailing_level_predicate;
+
+  FamTrickCutIn computed_cutin() const {
+    return combine_fam_trick_cutin_categories(selected_categories);
+  }
 };
 
-// Builds the deterministic cut-in sequence from manifest.trick:
+// Builds the deterministic cut-in sequence from manifest.trick using the
+// recovered native conditions (no branch/predicate overrides):
+//   computed = combine_fam_trick_cutin_categories(selected_categories)
 //   Wait(entry_wait_seconds) ->
-//   PlaySound(selected cue) ->
-//   branch: FullscreenMovie(fullscreen_movie, chroma_key, wait=false)
-//        or PlayCutIn(cutin flipbook, blocking for 42f/24fps = 1.75 s) ->
-//   [if trailing predicate true] PlayAnimation(trailing_animation, wait=false)
-// Invalid cutin_key / missing manifest entries return sequence.valid=false
-// with sequence.error set.
+//   PlaySound(select_fam_trick_cutin_sound(computed, table_level, ...)) ->
+//   if computed == None (eval_fam_trick_cutin_condition default):
+//       FullscreenMovie(fullscreen_movie, chroma_key, wait=false)
+//   else:
+//       PlayCutIn(cutin flipbook for computed, blocking 42f/24fps = 1.75 s) ->
+//   if eval_fam_table_level_condition(table_level, {Equal, trailing_level_value}):
+//       PlayAnimation(trailing_animation, wait=false)
+// Missing manifest entries or an empty selected sound cue return
+// sequence.valid=false with sequence.error set.
 FamSequence build_trick_cutin_sequence(const FamManifest& manifest,
                                        const FamTrickCutInRequest& request);
 

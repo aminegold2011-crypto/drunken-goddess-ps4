@@ -1016,11 +1016,19 @@ const FamSkillItem* FamTrickFlow::find_skill_item(int id) const {
 
 std::string FamTrickFlow::select_sound(std::string_view cutin_key,
                                        int table_level) const {
-  const auto it = single_sounds.find(std::string(cutin_key));
-  if (it != single_sounds.end()) {
-    return it->second;
+  const std::optional<FamTrickCutIn> parsed =
+      parse_fam_trick_cutin(cutin_key);
+  if (!parsed.has_value()) {
+    return {};
   }
-  return table_level >= combo_threshold ? combo_then_sound : combo_else_sound;
+  const auto sound_for = [this](const char* key) -> std::string_view {
+    const auto it = single_sounds.find(key);
+    return it == single_sounds.end() ? std::string_view()
+                                     : std::string_view(it->second);
+  };
+  return std::string(select_fam_trick_cutin_sound(
+      *parsed, table_level, sound_for("Bottle"), sound_for("Rule"),
+      sound_for("Card"), combo_then_sound, combo_else_sound, combo_threshold));
 }
 
 std::string FamTrickFlow::select_cutin_flipbook(std::string_view cutin_key) const {

@@ -801,10 +801,13 @@ bool FamRuntimeHost::start_trick(const FamTrickCutInRequest& request,
   if (!ok && final_error.empty()) {
     final_error = build_error;
   }
+  const FamTrickCutIn computed = request.computed_cutin();
+  const bool movie_branch =
+      eval_fam_trick_cutin_condition(computed, FamTrickCutInCondition{});
   std::ostringstream out;
-  out << "cutin=" << dashed(request.cutin_key)
+  out << "cutin=" << dashed(fam_trick_cutin_name(computed))
       << " level=" << request.table_level
-      << " movie_branch=" << (request.cutin_movie_branch ? 1 : 0)
+      << " movie_branch=" << (movie_branch ? 1 : 0)
       << " built=" << (built_valid ? 1 : 0) << " ok=" << (ok ? 1 : 0)
       << " steps=" << steps
       << " error=" << sanitize_detail(dashed(final_error));

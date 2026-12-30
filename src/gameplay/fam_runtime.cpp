@@ -1822,34 +1822,47 @@ FamSequence build_trick_cutin_sequence(const FamManifest& manifest,
     return sequence;
   };
 
-  if (request.cutin_key.empty()) {
-    return invalid(
-        "cutin_key is empty (skill items with CutInCategory None do not "
-        "trigger a trick cut-in)");
-  }
-  const FamTrickCutInEntry* entry = flow.find_cutin(request.cutin_key);
-  if (entry == nullptr) {
-    return invalid("unknown FamTrickCutIn enum key '" + request.cutin_key +
-                   "'");
-  }
-  if (entry->flipbook.empty() ||
-      manifest.find_flipbook(entry->flipbook) == nullptr) {
-    return invalid("cut-in '" + entry->enum_key +
-                   "' references missing flipbook '" + entry->flipbook + "'");
+  const FamTrickCutIn computed = request.computed_cutin();
+  const char* computed_name = fam_trick_cutin_name(computed);
+  // Native entry condition BCS_ChobiCondition_FamTrickCutIn (0x144D91840)
+  // with ctor defaults Op=Equal, Value=None (0x144D91800): true selects
+  // ThenCommands = fullscreen movie (no-trick branch), false selects
+  // ElseCommands = switch sounds + in-scene flipbook cut-in.
+  const bool movie_branch =
+      eval_fam_trick_cutin_condition(computed, FamTrickCutInCondition{});
+  const FamTrickCutInEntry* entry = nullptr;
+  if (!movie_branch) {
+    entry = flow.find_cutin(computed_name);
+    if (entry == nullptr) {
+      return invalid("unknown FamTrickCutIn enum key '" +
+                     std::string(computed_name) + "'");
+    }
+    if (entry->flipbook.empty() ||
+        manifest.find_flipbook(entry->flipbook) == nullptr) {
+      return invalid("cut-in '" + entry->enum_key +
+                     "' references missing flipbook '" + entry->flipbook + "'");
+    }
   }
   if (manifest.find_animation(flow.trailing_animation) == nullptr) {
     return invalid("trailing animation '" + flow.trailing_animation +
                    "' is not in the manifest");
   }
-  const bool movie_branch = request.cutin_movie_branch;
   if (movie_branch && flow.fullscreen_movie.empty()) {
     return invalid("trick flow has no fullscreen_movie");
   }
-  const std::string sound_cue =
-      flow.select_sound(request.cutin_key, request.table_level);
+  const auto sound_for = [&flow](const char* key) -> std::string_view {
+    const auto it = flow.single_sounds.find(key);
+    return it == flow.single_sounds.end() ? std::string_view()
+                                          : std::string_view(it->second);
+  };
+  const std::string_view sound_view = select_fam_trick_cutin_sound(
+      computed, request.table_level, sound_for("Bottle"), sound_for("Rule"),
+      sound_for("Card"), flow.combo_then_sound, flow.combo_else_sound,
+      flow.combo_threshold);
+  const std::string sound_cue(sound_view);
   if (sound_cue.empty()) {
-    return invalid("no cut-in sound cue selected for '" + request.cutin_key +
-                   "'");
+    return invalid("no cut-in sound cue selected for '" +
+                   std::string(computed_name) + "'");
   }
 
   // 1. Entry wait (CS_Battle_FamRule_CutIn: the only Wait command, 0.33 s).
@@ -1892,11 +1905,13 @@ FamSequence build_trick_cutin_sequence(const FamManifest& manifest,
   }
 
   // 4. Trailing root If on BCS_ChobiCondition_FamTableLevel (Value=4 without
-  //    Op): default predicate table_level == trailing_level_value; overridable.
+  //    Op; ctor default Op=Equal): exact native predicate
+  //    table_level == trailing_level_value.
+  FamTableLevelCondition trailing_condition;
+  trailing_condition.op = CompareOp::Equal;
+  trailing_condition.value = flow.trailing_level_value;
   const bool play_idle =
-      request.trailing_level_predicate
-          ? request.trailing_level_predicate(request.table_level)
-          : (request.table_level == flow.trailing_level_value);
+      eval_fam_table_level_condition(request.table_level, trailing_condition);
   if (play_idle) {
     FamSequenceStep step;
     step.kind = FamStepKind::PlayAnimation;

@@ -374,12 +374,16 @@ const std::vector<EvidenceRef>& evidence_table() {
       {kRuleXpTable, "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
        "rows 1..20 (BCS_PlayerLevelTableRow)", Confidence::Confirmed,
        "XPToThisLevel, XPToThisLevelHard, AlcoholMax, TrickCount, HandLimit, LP, SoulCapacity, SoulVariety."},
-      {kRuleXpCumulative, "analysis/gameplay/scoring.json",
-       "hypotheses H1 + blueprint_logic.WB_GameOver_Gauge (@1816/@2139)", Confidence::Low,
-       "Prefix-sum of the XP column is a hypothesis; native GetCumulativeXPTable is untraced (U01)."},
-      {kRuleXpMaxLevel, "analysis/gameplay/scoring.json",
-       "hypotheses H2 + blueprint_logic.WB_GameOver_Gauge.notes", Confidence::Low,
-       "1-based CurrentLevel 1..20 and GetMaxPlayerLevel()=20 are hypotheses; MaxPlayerLevelOverride un-serialized (U02)."},
+      {kRuleXpCumulative,
+       "original exe PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe 0x144E0A7B0 (thunk 0x144D1EAC0); DT_PlayerLevelStatus.json",
+       "GetCumulativeXPTable: loop level 1..GetMaxPlayerLevel, FindRow 0x144E0B130, Null row break, Hard row+0xc if >=0 else row+0x8, wrapping int32 prefix sum",
+       Confidence::Confirmed,
+       "Recovered native implementation in native_cumulative_xp_table/resolve_cumulative_xp_table (p72); supersedes H1."},
+      {kRuleXpMaxLevel,
+       "original exe 0x144E0B670 (thunk 0x144D20150); CDO 0x144D0F1C0 (MainGameRule.MaxPlayerLevelOverride +0x180)",
+       "GetMaxPlayerLevel: base = PlayerLevelDataTable row count (fallback 20 when subsystem+0x2d8 null), clamp >= 1, min(base, rule+0x180) when rule+0x180 >= 1",
+       Confidence::Confirmed,
+       "Recovered native implementation in native_max_player_level/max_player_level (p72); supersedes H2."},
       {kRuleXpBattle, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_GameOver.lifecycle (@710/@760) + H3", Confidence::Low,
        "AddBattleXP(GetRunAlcoholConsumed()) return semantics and Hard XPMultiplier are native (U03)."},
@@ -553,16 +557,6 @@ const HypothesisRef* find_hypothesis(std::string_view id) {
 
 const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
   static const std::vector<UnresolvedMechanic> values = {
-      {"U01", "Cumulative XP table arithmetic",
-       "Native GetCumulativeXPTable: prefix-sum reference (H1) vs raw column or another transform.",
-       "Isolated behind ScoringHooks::cumulative_xp_table; default is documented prefix-sum (Low).",
-       "Decompile BCS_PlayerProgressSubsystem.GetCumulativeXPTable and compare with H1 arrays.",
-       {kRuleXpCumulative, kRuleXpTable}},
-      {"U02", "Level indexing and max player level",
-       "CurrentLevel is 1..20 and GetMaxPlayerLevel()=20 (H2); MaxPlayerLevelOverride CDO unknown.",
-       "Isolated behind ScoringHooks::max_player_level; default uses row count (20).",
-       "Decompile GetMaxPlayerLevel and dump DA_MainGameRule.MaxPlayerLevelOverride.",
-       {kRuleXpMaxLevel}},
       {"U03", "Battle XP grant and Hard XPMultiplier",
        "Exact AddBattleXP(GetRunAlcoholConsumed()) result and whether un-serialized XPMultiplier applies (H3/H6).",
        "Isolated behind ScoringHooks::xp_multiplier and battle_xp_grant; default grants 1 XP per consumed alcohol * 1.0.",
@@ -919,44 +913,58 @@ std::vector<int> raw_xp_column(Difficulty difficulty) {
   return out;
 }
 
-std::vector<int> reference_cumulative_xp_table(Difficulty difficulty) {
-  const std::vector<int> raw = raw_xp_column(difficulty);
+std::vector<int> native_cumulative_xp_table(const ScoringCatalog& catalog,
+                                            Difficulty difficulty, int max_level) {
+  // Exact native loop 0x144E0A7B0: i = 1..max_level; missing row breaks;
+  // Hard prefers row+0xc only when it is >= 0 (else row+0x8); running sum
+  // wraps as int32.
   std::vector<int> out;
-  out.reserve(raw.size());
-  int running = 0;
-  for (int value : raw) {
-    running += value;
-    out.push_back(running);
+  if (max_level <= 0) {
+    return out;
+  }
+  out.reserve(static_cast<std::size_t>(max_level));
+  std::uint32_t running = 0;
+  for (int level = 1; level <= max_level; ++level) {
+    const PlayerLevelRow* row = catalog.find_level(level);
+    if (row == nullptr) {
+      break;
+    }
+    int delta = row->xp_to_this_level;
+    if (difficulty == Difficulty::Hard && row->xp_to_this_level_hard >= 0) {
+      delta = row->xp_to_this_level_hard;
+    }
+    running += static_cast<std::uint32_t>(delta);
+    out.push_back(static_cast<int>(static_cast<std::int32_t>(running)));
   }
   return out;
 }
 
-int reference_max_total_xp(Difficulty difficulty) {
-  const std::vector<int> table = reference_cumulative_xp_table(difficulty);
-  return table.empty() ? 0 : table.back();
-}
-
-std::vector<int> resolve_cumulative_xp_table(Difficulty difficulty, const ScoringHooks& hooks) {
-  if (hooks.cumulative_xp_table) {
-    return hooks.cumulative_xp_table(difficulty);
+int native_max_player_level(int row_count, int max_level_override) {
+  // Exact native GetMaxPlayerLevel 0x144E0B670: base = max(row_count, 1);
+  // MaxPlayerLevelOverride (+0x180) applies only when >= 1.
+  const int base = row_count > 1 ? row_count : 1;
+  if (max_level_override >= 1) {
+    return std::min(base, max_level_override);
   }
-  return reference_cumulative_xp_table(difficulty);
+  return base;
 }
 
-bool cumulative_xp_is_hypothesis(const ScoringHooks& hooks) {
-  return !static_cast<bool>(hooks.cumulative_xp_table);
+std::vector<int> resolve_cumulative_xp_table(Difficulty difficulty, int max_level_override) {
+  const ScoringCatalog& catalog = default_catalog();
+  const int max_level =
+      max_player_level(catalog, difficulty, max_level_override);
+  return native_cumulative_xp_table(catalog, difficulty, max_level);
 }
 
 int max_player_level(const ScoringCatalog& catalog, Difficulty difficulty,
-                     const ScoringHooks& hooks) {
-  if (hooks.max_player_level) {
-    return hooks.max_player_level(catalog, difficulty);
-  }
-  return static_cast<int>(catalog.level_table.size());
+                     int max_level_override) {
+  (void)difficulty;
+  return native_max_player_level(static_cast<int>(catalog.level_table.size()),
+                                 max_level_override);
 }
 
-int player_level_for_total_xp(Difficulty difficulty, int total_xp, const ScoringHooks& hooks) {
-  const std::vector<int> table = resolve_cumulative_xp_table(difficulty, hooks);
+int player_level_for_total_xp(Difficulty difficulty, int total_xp, int max_level_override) {
+  const std::vector<int> table = resolve_cumulative_xp_table(difficulty, max_level_override);
   if (table.empty()) {
     return 1;
   }
@@ -977,7 +985,7 @@ BattleXpResult apply_battle_xp(int run_alcohol_consumed, Difficulty difficulty,
   out.run_alcohol_consumed = run_alcohol_consumed;
   out.difficulty = difficulty;
   out.total_xp_before = total_xp_before;
-  out.level_before = player_level_for_total_xp(difficulty, total_xp_before, hooks);
+  out.level_before = player_level_for_total_xp(difficulty, total_xp_before);
   if (hooks.xp_multiplier) {
     out.xp_multiplier = hooks.xp_multiplier(difficulty, 1.0);
     out.multiplier_resolved = true;
@@ -999,7 +1007,7 @@ BattleXpResult apply_battle_xp(int run_alcohol_consumed, Difficulty difficulty,
     out.grant_resolved = false;
   }
   out.total_xp_after = total_xp_before + out.xp_granted;
-  out.level_after = player_level_for_total_xp(difficulty, out.total_xp_after, hooks);
+  out.level_after = player_level_for_total_xp(difficulty, out.total_xp_after);
   out.events.push_back(event_for(EventType::BattleXpApplied, kRuleXpBattle,
                                  run_alcohol_consumed, out.xp_granted, out.total_xp_after));
   return out;
@@ -1079,7 +1087,7 @@ DifficultyPreview preview_difficulty(const ScoringCatalog& catalog, Difficulty d
                                    out.effective_total_xp));
     return out;
   }
-  out.max_level = max_player_level(catalog, difficulty, hooks);
+  out.max_level = max_player_level(catalog, difficulty);
   out.level = 1;
   out.effective_total_xp = 0;
   out.coin = 0;
@@ -1105,21 +1113,21 @@ DifficultyPreview preview_difficulty(const ScoringCatalog& catalog, Difficulty d
 // ---------------------------------------------------------------------------
 
 GrowthGauge::GrowthGauge(const ScoringCatalog& catalog, Difficulty difficulty, int current_xp,
-                         int current_level, const ScoringHooks& hooks)
-    : catalog_(&catalog), difficulty_(difficulty) {
-  need_total_xp_ = resolve_cumulative_xp_table(difficulty_, hooks);
-  cumulative_hypothesis_ = cumulative_xp_is_hypothesis(hooks);
-  max_level_ = max_player_level(catalog, difficulty_, hooks);
+                         int current_level, int max_level_override)
+    : catalog_(&catalog),
+      difficulty_(difficulty),
+      max_level_override_(max_level_override) {
+  max_level_ = max_player_level(*catalog_, difficulty_, max_level_override_);
+  need_total_xp_ = native_cumulative_xp_table(*catalog_, difficulty_, max_level_);
   target_total_xp_ = current_xp;
   target_player_level_ = current_level;
   init(current_xp, current_level);
 }
 
-void GrowthGauge::set_xp_table_difficulty(Difficulty difficulty, const ScoringHooks& hooks) {
+void GrowthGauge::set_xp_table_difficulty(Difficulty difficulty) {
   difficulty_ = difficulty;
-  need_total_xp_ = resolve_cumulative_xp_table(difficulty_, hooks);
-  cumulative_hypothesis_ = cumulative_xp_is_hypothesis(hooks);
-  max_level_ = max_player_level(*catalog_, difficulty_, hooks);
+  max_level_ = max_player_level(*catalog_, difficulty_, max_level_override_);
+  need_total_xp_ = native_cumulative_xp_table(*catalog_, difficulty_, max_level_);
   update_next_xp();
   update_text();
 }
@@ -2063,8 +2071,7 @@ GrowthTransitionResult simulate_growth_transition(const ScoringCatalog& catalog,
   GrowthTransitionResult result;
   result.layout = result_screen_layout(input.challenge_choice_only);
 
-  GrowthGauge gauge(catalog, input.difficulty, input.total_xp_before, input.player_level_before,
-                    hooks);
+  GrowthGauge gauge(catalog, input.difficulty, input.total_xp_before, input.player_level_before);
   auto start_and_bind = [&]() {
     GaugeStartOutcome start = gauge.start_update();
     append_events(result.events, start.events);

@@ -11,12 +11,14 @@
 //   * analysis/gameplay/extracted/audio/cues.json (SoundWave durations/formats).
 //
 // Confidence conventions mirror g01/g03:
-//   * Confidence::Confirmed - typed values or decoded Blueprint control flow
-//     transcribed from b14/extracted JSON.
+//   * Confidence::Confirmed - typed values, decoded Blueprint control flow from
+//     b14/extracted JSON, or recovered native code (p72: GetCumulativeXPTable
+//     and GetMaxPlayerLevel are implemented exactly from the shipping exe).
 //   * Confidence::High/Medium - reference implementation derived from typed data
 //     plus localized text or field names; native arithmetic is isolated.
 //   * Confidence::Low/Blocked - hypothesis or untraced native method, always
 //     isolated behind ScoringHooks and listed in unresolved_mechanics().
+//     p72 resolved U01/U02, so only U03..U20 remain open.
 //
 // Every table in scoring_data.inc is generated deterministically from the
 // committed extracts by tools/gameplay/gen_scoring_data.py (run with --check to
@@ -371,16 +373,13 @@ struct LevelProgress {
 // ScoringHooks: every untraced native method / hypothesis is replaceable here.
 // Default behaviour (when a hook is empty) is always the documented reference
 // implementation, never presented as confirmed native code.
+//
+// p72 removed the U01 (cumulative XP table) and U02 (max player level) hooks:
+// both are implemented exactly from the shipping exe (0x144E0A7B0 /
+// 0x144E0B670) and are no longer replaceable.
 // ---------------------------------------------------------------------------
 
 struct ScoringHooks {
-  // U01 / H1: cumulative XP table. Empty => prefix-sum reference.
-  std::function<std::vector<int>(Difficulty)> cumulative_xp_table;
-
-  // U02 / H2: max player level (MaxPlayerLevelOverride is un-serialized).
-  // Empty => 20.
-  std::function<int(const ScoringCatalog&, Difficulty)> max_player_level;
-
   // U03 / H3: AddBattleXP and HardModifiers.XPMultiplier.
   // xp_multiplier receives the reference multiplier 1.0.
   std::function<double(Difficulty, double reference)> xp_multiplier;
@@ -479,16 +478,29 @@ std::vector<std::string_view> declared_coin_multiplier_fields();
 // ---------------------------------------------------------------------------
 
 std::vector<int> raw_xp_column(Difficulty difficulty);
-// H1 reference: prefix sums of XPToThisLevel / XPToThisLevelHard (20 entries).
-std::vector<int> reference_cumulative_xp_table(Difficulty difficulty);
-int reference_max_total_xp(Difficulty difficulty);
+
+// Exact native BCS_PlayerProgressSubsystem::GetCumulativeXPTable helper
+// (0x144E0A7B0, thunk 0x144D1EAC0): loops level 1..max_level, fetches the
+// DT_PlayerLevelStatus row (FindRow helper 0x144E0B130), breaks on a missing
+// row, reads row+0x8 for Normal or row+0xc for Hard when >=0 (else row+0x8),
+// and accumulates a wrapping int32 prefix sum into the returned array.
+std::vector<int> native_cumulative_xp_table(const ScoringCatalog& catalog,
+                                            Difficulty difficulty, int max_level);
+
+// Exact native GetMaxPlayerLevel (0x144E0B670, thunk 0x144D20150): base is the
+// player-level row count clamped to >= 1; MainGameRule.MaxPlayerLevelOverride
+// (+0x180) applies only when >= 1, returning min(base, override).
+int native_max_player_level(int row_count, int max_level_override);
+
+// Convenience wrappers over default_catalog()/catalog using the exact native
+// arithmetic above. max_level_override = 0 (or any value < 1) selects the
+// un-capped row count, matching the default CDO value of MaxPlayerLevelOverride.
 std::vector<int> resolve_cumulative_xp_table(Difficulty difficulty,
-                                             const ScoringHooks& hooks = ScoringHooks{});
-bool cumulative_xp_is_hypothesis(const ScoringHooks& hooks = ScoringHooks{});
+                                             int max_level_override = 0);
 int max_player_level(const ScoringCatalog& catalog, Difficulty difficulty,
-                     const ScoringHooks& hooks = ScoringHooks{});
+                     int max_level_override = 0);
 int player_level_for_total_xp(Difficulty difficulty, int total_xp,
-                              const ScoringHooks& hooks = ScoringHooks{});
+                              int max_level_override = 0);
 
 struct BattleXpResult {
   int run_alcohol_consumed = 0;
@@ -575,11 +587,10 @@ struct GaugeTickOutcome {
 class GrowthGauge {
  public:
   GrowthGauge(const ScoringCatalog& catalog, Difficulty difficulty, int current_xp,
-              int current_level, const ScoringHooks& hooks = ScoringHooks{});
+              int current_level, int max_level_override = 0);
 
   // SetXPTableDifficulty: reload NeedTotalXPList, recompute text.
-  void set_xp_table_difficulty(Difficulty difficulty,
-                               const ScoringHooks& hooks = ScoringHooks{});
+  void set_xp_table_difficulty(Difficulty difficulty);
   // Target values read by GetTotalXP()/GetPlayerLevel() in Tick/SkipToEnd.
   void set_target_progress(int total_xp, int player_level);
   // Init(CurrentXP, CurrentLevel) writes the animating values.
@@ -592,7 +603,6 @@ class GrowthGauge {
   GaugeTextState state() const;
   const std::vector<int>& need_total_xp() const { return need_total_xp_; }
   Difficulty difficulty() const { return difficulty_; }
-  bool cumulative_table_hypothesis() const { return cumulative_hypothesis_; }
   int max_level() const { return max_level_; }
 
  private:
@@ -603,7 +613,7 @@ class GrowthGauge {
   const ScoringCatalog* catalog_ = nullptr;
   Difficulty difficulty_ = Difficulty::Normal;
   std::vector<int> need_total_xp_;
-  bool cumulative_hypothesis_ = true;
+  int max_level_override_ = 0;
   int max_level_ = 20;
   int current_level_ = 0;
   int current_xp_ = 0;

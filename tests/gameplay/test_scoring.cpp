@@ -4,7 +4,8 @@
 // Expectations trace to reports/tasks/b14.md, docs/gameplay/scoring.md,
 // analysis/gameplay/scoring.json and the generated catalog from
 // analysis/gameplay/extracted/*.json. Synthetic overrides exercise every
-// ScoringHooks boundary for unresolved native logic (U01-U20).
+// ScoringHooks boundary for unresolved native logic (U03-U20); U01/U02 are
+// implemented from the shipping exe and covered by native vectors.
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -96,7 +97,7 @@ DG_TEST(evidence_unresolved_and_sources_invariants) {
   DG_CHECK(find_hypothesis("H11") == nullptr);
 
   const auto& unresolved = unresolved_mechanics();
-  DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(20));
+  DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(18));
   for (const UnresolvedMechanic& mech : unresolved) {
     DG_CHECK(!mech.id.empty());
     DG_CHECK(!mech.title.empty());
@@ -109,7 +110,9 @@ DG_TEST(evidence_unresolved_and_sources_invariants) {
       DG_CHECK(find_evidence(rule_id) != nullptr);
     }
   }
-  DG_CHECK(find_unresolved("U01") != nullptr);
+  DG_CHECK(find_unresolved("U01") == nullptr);
+  DG_CHECK(find_unresolved("U02") == nullptr);
+  DG_CHECK(find_unresolved("U03") != nullptr);
   DG_CHECK(find_unresolved("U20") != nullptr);
   DG_CHECK(find_unresolved("U21") == nullptr);
 
@@ -376,42 +379,44 @@ DG_TEST(xp_table_prefix_sums_and_level_lookup) {
   DG_CHECK(ints_are(raw_hard, {0, 33, 38, 44, 50, 57, 64, 71, 79, 87, 96, 105, 114, 124, 134,
                                145, 156, 167, 179, 191}));
 
-  const std::vector<int> cumulative_normal = reference_cumulative_xp_table(Difficulty::Normal);
-  const std::vector<int> cumulative_hard = reference_cumulative_xp_table(Difficulty::Hard);
+  // Exact native GetCumulativeXPTable / GetMaxPlayerLevel (p72).
+  const std::vector<int> cumulative_normal = resolve_cumulative_xp_table(Difficulty::Normal);
+  const std::vector<int> cumulative_hard = resolve_cumulative_xp_table(Difficulty::Hard);
   DG_CHECK(ints_are(cumulative_normal, {0, 30, 63, 100, 141, 186, 236, 290, 349, 413, 482,
                                         557, 637, 723, 815, 913, 1018, 1129, 1247, 1372}));
   DG_CHECK(ints_are(cumulative_hard, {0, 33, 71, 115, 165, 222, 286, 357, 436, 523, 619, 724,
                                       838, 962, 1096, 1241, 1397, 1564, 1743, 1934}));
-  DG_CHECK_EQ(reference_max_total_xp(Difficulty::Normal), 1372);
-  DG_CHECK_EQ(reference_max_total_xp(Difficulty::Hard), 1934);
+  DG_CHECK_EQ(cumulative_normal.back(), 1372);
+  DG_CHECK_EQ(cumulative_hard.back(), 1934);
+  DG_CHECK_EQ(max_player_level(catalog, Difficulty::Normal), 20);
+  DG_CHECK_EQ(native_max_player_level(20, 0), 20);
+  DG_CHECK_EQ(native_max_player_level(20, -3), 20);
+  DG_CHECK_EQ(native_max_player_level(20, 5), 5);
+  DG_CHECK_EQ(native_max_player_level(20, 99), 20);
+  DG_CHECK_EQ(native_max_player_level(0, 0), 1);
+  DG_CHECK_EQ(native_max_player_level(5, 0), 5);
+  DG_CHECK(ints_are(resolve_cumulative_xp_table(Difficulty::Normal, 3), {0, 30, 63}));
+  DG_CHECK(ints_are(resolve_cumulative_xp_table(Difficulty::Hard, 3), {0, 33, 71}));
+  DG_CHECK(ints_are(resolve_cumulative_xp_table(Difficulty::Normal, 1), {0}));
+  DG_CHECK(resolve_cumulative_xp_table(Difficulty::Normal, 0) == cumulative_normal);
 
-  ScoringHooks hooks;
-  DG_CHECK(cumulative_xp_is_hypothesis(hooks));
-  DG_CHECK(resolve_cumulative_xp_table(Difficulty::Normal) == cumulative_normal);
-  DG_CHECK_EQ(max_player_level(catalog, Difficulty::Normal, hooks), 20);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, -5, hooks), 1);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 0, hooks), 1);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 29, hooks), 1);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 30, hooks), 2);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 62, hooks), 2);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 63, hooks), 3);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 1247, hooks), 19);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 1371, hooks), 19);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 1372, hooks), 20);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 99999, hooks), 20);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Hard, 33, hooks), 2);
-
-  hooks.cumulative_xp_table = [](Difficulty) { return std::vector<int>{0, 10, 20}; };
-  hooks.max_player_level = [](const ScoringCatalog&, Difficulty) { return 3; };
-  DG_CHECK(!cumulative_xp_is_hypothesis(hooks));
-  DG_CHECK(ints_are(resolve_cumulative_xp_table(Difficulty::Normal, hooks), {0, 10, 20}));
-  DG_CHECK_EQ(max_player_level(catalog, Difficulty::Normal, hooks), 3);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 0, hooks), 1);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 9, hooks), 1);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 10, hooks), 2);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 19, hooks), 2);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 20, hooks), 3);
-  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 50, hooks), 3);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, -5), 1);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 0), 1);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 29), 1);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 30), 2);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 62), 2);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 63), 3);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 1247), 19);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 1371), 19);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 1372), 20);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 99999), 20);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Hard, 33), 2);
+  // MaxPlayerLevelOverride caps the resolved table and player level.
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 50, 3), 2);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 62, 3), 2);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 63, 3), 3);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 99999, 3), 3);
+  DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, 50, 0), 2);
 }
 
 DG_TEST(battle_xp_and_level_param_rows) {
@@ -587,8 +592,7 @@ DG_TEST(battle_xp_and_level_param_rows) {
 
 DG_TEST(gauge_increment_finish_and_state) {
   const ScoringCatalog& catalog = default_catalog();
-  GrowthGauge gauge(catalog, Difficulty::Normal, 0, 1, ScoringHooks{});
-  DG_CHECK(gauge.cumulative_table_hypothesis());
+  GrowthGauge gauge(catalog, Difficulty::Normal, 0, 1);
   DG_CHECK_EQ(gauge.need_total_xp().size(), static_cast<std::size_t>(20));
   DG_CHECK_EQ(gauge.max_level(), 20);
   GaugeTextState s = gauge.state();
@@ -657,7 +661,7 @@ DG_TEST(gauge_increment_finish_and_state) {
 
 DG_TEST(gauge_level_up_cap_and_difficulty_switch) {
   const ScoringCatalog& catalog = default_catalog();
-  GrowthGauge gauge(catalog, Difficulty::Normal, 29, 1, ScoringHooks{});
+  GrowthGauge gauge(catalog, Difficulty::Normal, 29, 1);
   gauge.set_target_progress(30, 2);
   GaugeStartOutcome start = gauge.start_update();
   check_events_registered(start.events);
@@ -687,7 +691,7 @@ DG_TEST(gauge_level_up_cap_and_difficulty_switch) {
   DG_CHECK(has_rule(finish.events, "g02.gauge.finish"));
 
   // Reaching level 20 (cumulative 1372) is the last allowed level-up.
-  GrowthGauge top(catalog, Difficulty::Normal, 1371, 19, ScoringHooks{});
+  GrowthGauge top(catalog, Difficulty::Normal, 1371, 19);
   top.set_target_progress(1372, 20);
   top.start_update();
   GaugeTickOutcome to_top = top.tick();
@@ -707,42 +711,42 @@ DG_TEST(gauge_level_up_cap_and_difficulty_switch) {
   DG_CHECK(!top_finish.leveled_up);
   DG_CHECK_EQ(top.state().current_level, 20);
 
-  // Hooked MaxPlayerLevel guard blocks the level-up.
-  ScoringHooks cap_hooks;
-  cap_hooks.max_player_level = [](const ScoringCatalog&, Difficulty) { return 1; };
-  GrowthGauge capped(catalog, Difficulty::Normal, 29, 1, cap_hooks);
+  // Native MaxPlayerLevelOverride=1 truncates the table to [0]: the gauge
+  // has no level-2 slot, so the tick finishes without incrementing/level-up.
+  GrowthGauge capped(catalog, Difficulty::Normal, 29, 1, 1);
+  DG_CHECK_EQ(capped.max_level(), 1);
+  DG_CHECK_EQ(capped.need_total_xp().size(), static_cast<std::size_t>(1));
   capped.set_target_progress(30, 2);
   capped.start_update();
   GaugeTickOutcome blocked = capped.tick();
-  DG_CHECK(blocked.incremented_xp);
+  DG_CHECK(blocked.finished_update);
+  DG_CHECK(!blocked.incremented_xp);
   DG_CHECK(!blocked.leveled_up);
   DG_CHECK_EQ(capped.state().current_level, 1);
-  DG_CHECK_EQ(capped.state().current_xp, 30);
+  DG_CHECK_EQ(capped.state().current_xp, 29);
 
-  // SetXPTableDifficulty swaps the cumulative table (Hard level-2 delta 33).
-  GrowthGauge switched(catalog, Difficulty::Normal, 0, 1, ScoringHooks{});
+  // SetXPTableDifficulty swaps the native cumulative table (Hard level-2 = 33).
+  GrowthGauge switched(catalog, Difficulty::Normal, 0, 1);
   DG_CHECK_EQ(switched.state().next_xp, 30);
-  switched.set_xp_table_difficulty(Difficulty::Hard, ScoringHooks{});
+  switched.set_xp_table_difficulty(Difficulty::Hard);
   DG_CHECK(switched.difficulty() == Difficulty::Hard);
   DG_CHECK_EQ(switched.state().next_xp, 33);
   DG_CHECK_EQ(switched.need_total_xp().back(), 1934);
 
-  // Hooked XP table is used by the gauge and clears the H1 hypothesis flag.
-  ScoringHooks table_hooks;
-  table_hooks.cumulative_xp_table = [](Difficulty) { return std::vector<int>{0, 5, 12}; };
-  table_hooks.max_player_level = [](const ScoringCatalog&, Difficulty) { return 3; };
-  GrowthGauge custom(catalog, Difficulty::Normal, 0, 1, table_hooks);
-  DG_CHECK(!custom.cumulative_table_hypothesis());
+  // MaxPlayerLevelOverride=3 truncates the native table to levels 1..3.
+  GrowthGauge custom(catalog, Difficulty::Normal, 0, 1, 3);
   DG_CHECK_EQ(custom.max_level(), 3);
-  DG_CHECK_EQ(custom.state().next_xp, 5);
-  custom.set_xp_table_difficulty(Difficulty::Normal, table_hooks);
-  DG_CHECK(!custom.cumulative_table_hypothesis());
-  DG_CHECK_EQ(custom.state().next_xp, 5);
+  DG_CHECK_EQ(custom.need_total_xp().size(), static_cast<std::size_t>(3));
+  DG_CHECK_EQ(custom.need_total_xp().back(), 63);
+  DG_CHECK_EQ(custom.state().next_xp, 30);
+  custom.set_xp_table_difficulty(Difficulty::Hard);
+  DG_CHECK_EQ(custom.need_total_xp().back(), 71);
+  DG_CHECK_EQ(custom.state().next_xp, 33);
 }
 
 DG_TEST(gauge_skip_to_end_behaviour) {
   const ScoringCatalog& catalog = default_catalog();
-  GrowthGauge gauge(catalog, Difficulty::Normal, 0, 1, ScoringHooks{});
+  GrowthGauge gauge(catalog, Difficulty::Normal, 0, 1);
   gauge.set_target_progress(63, 3);
   gauge.start_update();
   GaugeTickOutcome skip = gauge.skip_to_end();
@@ -782,7 +786,7 @@ DG_TEST(gauge_skip_to_end_behaviour) {
 
   // Skipping without any level change emits no OnLevelUp event but still
   // plays both SEs (confirmed SkipToEnd bytecode).
-  GrowthGauge flat(catalog, Difficulty::Normal, 10, 1, ScoringHooks{});
+  GrowthGauge flat(catalog, Difficulty::Normal, 10, 1);
   flat.set_target_progress(20, 1);
   flat.start_update();
   GaugeTickOutcome flat_skip = flat.skip_to_end();
@@ -2104,7 +2108,12 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   const EvidenceRef* xp_cumulative = find_evidence("g02.xp.cumulative");
   DG_CHECK(xp_cumulative != nullptr);
   if (xp_cumulative != nullptr) {
-    DG_CHECK(xp_cumulative->confidence == Confidence::Low);
+    DG_CHECK(xp_cumulative->confidence == Confidence::Confirmed);
+  }
+  const EvidenceRef* xp_max_level = find_evidence("g02.xp.max_level");
+  DG_CHECK(xp_max_level != nullptr);
+  if (xp_max_level != nullptr) {
+    DG_CHECK(xp_max_level->confidence == Confidence::Confirmed);
   }
   const EvidenceRef* victory_ref = find_evidence("g02.coin.victory_reward");
   DG_CHECK(victory_ref != nullptr);
@@ -2121,8 +2130,7 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
       const EvidenceRef* ref = find_evidence(rule_id);
       DG_CHECK(ref != nullptr);
       if (ref != nullptr) {
-        DG_CHECK(mech.id != "U01" || rule_id != "g02.xp.table" ||
-                 ref->confidence == Confidence::Confirmed);
+        DG_CHECK(mech.id != "U01" && mech.id != "U02");
       }
     }
   }

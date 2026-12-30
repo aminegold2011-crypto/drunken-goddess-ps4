@@ -65,6 +65,18 @@ add_executable(dg_scoring_tests
 target_include_directories(dg_scoring_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_scoring_tests PRIVATE dg_scoring dg_warnings)
 
+# p72 deterministic rule vectors + canonical transcript hash + contract registry.
+add_executable(dg_gameplay_vectors
+  test_rule_vectors.cpp)
+target_include_directories(dg_gameplay_vectors PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_gameplay_vectors PRIVATE
+  "DG_P72_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../fixtures/gameplay/p72_rule_vectors.json\"")
+target_link_libraries(dg_gameplay_vectors PRIVATE
+  dg_gameplay_contract
+  dg_scoring
+  dg_gameplay_data
+  dg_warnings)
+
 # r15 main-game session controller tests (b05 evidence tables, state flows,
 # bust/game-over/ending branches, deterministic full-round scenario).
 if(TARGET dg_gameplay_session)
@@ -91,6 +103,7 @@ if(NOT DG_TARGET_PS4)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
   endif()
   add_test(NAME gameplay.scoring COMMAND dg_scoring_tests)
+  add_test(NAME gameplay.rule_vectors COMMAND dg_gameplay_vectors)
   if(TARGET dg_gameplay_session_tests)
     add_test(NAME gameplay.session_controller COMMAND dg_gameplay_session_tests)
   endif()
