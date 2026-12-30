@@ -1,0 +1,25 @@
+test_cli_exit_codes_and_json (__main__.ClaimsAuditTests.test_cli_exit_codes_and_json) ... ok
+test_p85_claims_hold_on_wip_then_resolve (__main__.ClaimsAuditTests.test_p85_claims_hold_on_wip_then_resolve) ... ok
+test_good_elf_passes_all (__main__.ElfAuditTests.test_good_elf_passes_all) ... ok
+test_missing_gnm_lib_fails_needed (__main__.ElfAuditTests.test_missing_gnm_lib_fails_needed) ... ok
+test_missing_main_and_gnm_imports_fail (__main__.ElfAuditTests.test_missing_main_and_gnm_imports_fail) ... ok
+test_missing_real_flow_symbols_fails (__main__.ElfAuditTests.test_missing_real_flow_symbols_fails) ... ok
+test_not_an_elf_is_reported (__main__.ElfAuditTests.test_not_an_elf_is_reported) ... ok
+test_black_frame_clear_with_engine_drive_passes (__main__.SourceAuditTests.test_black_frame_clear_with_engine_drive_passes) ... ok
+test_black_frame_shell_marker_without_engine_drive_fails (__main__.SourceAuditTests.test_black_frame_shell_marker_without_engine_drive_fails) ... ok
+test_good_tree_passes_all_checks (__main__.SourceAuditTests.test_good_tree_passes_all_checks) ... ok
+test_missing_one_state_fails (__main__.SourceAuditTests.test_missing_one_state_fails) ... ok
+test_placeholder_marker_in_engine_fails (__main__.SourceAuditTests.test_placeholder_marker_in_engine_fails) ... ok
+test_placeholder_only_in_comment_is_ignored (__main__.SourceAuditTests.test_placeholder_only_in_comment_is_ignored) ... ok
+test_shell_tree_fails_entry_flow_docs_tests (__main__.SourceAuditTests.test_shell_tree_fails_entry_flow_docs_tests) ... ok
+test_strip_cpp_comments_preserves_strings (__main__.SourceAuditTests.test_strip_cpp_comments_preserves_strings) ... ok
+test_bad_summary_fails (__main__.StateAuditTests.test_bad_summary_fails) ... ok
+test_duplicate_state_fails_sequence (__main__.StateAuditTests.test_duplicate_state_fails_sequence) ... ok
+test_good_log_passes_all (__main__.StateAuditTests.test_good_log_passes_all) ... ok
+test_missing_state_fails_coverage (__main__.StateAuditTests.test_missing_state_fails_coverage) ... ok
+test_out_of_order_fails (__main__.StateAuditTests.test_out_of_order_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.180s
+
+OK

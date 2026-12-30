@@ -1,0 +1,83 @@
+{
+  "schema": "dgps4.p28.agent2-audit.v1",
+  "tool": "tools/ps4/p28/agent2/audit_p28_runtime.py",
+  "generated_utc": "2026-12-30T15:57:14Z",
+  "mode": "claims",
+  "inputs": {
+    "repo": "C:\\dgps4-a2\\repo",
+    "ref": "origin/agent-13/p28",
+    "sha": "20ad5406c69a530dd7d48cb55086854796d623eb",
+    "candidate_ref": "origin/agent-2/p85",
+    "candidate_sha": "f32138b4f01e1ce838db38ff289ba395c95d1103"
+  },
+  "status": "PASS",
+  "passed": 8,
+  "total": 8,
+  "blockers": [],
+  "checks": [
+    {
+      "id": "ref_exists",
+      "ok": true,
+      "detail": "origin/agent-13/p28 -> 20ad5406c69a530dd7d48cb55086854796d623eb",
+      "group": "claims"
+    },
+    {
+      "id": "p85_claim_report_missing",
+      "ok": true,
+      "detail": "CLAIM HOLDS: reports/tasks/p28.md absent or <900B",
+      "group": "claims"
+    },
+    {
+      "id": "p85_claim_entry_wires_engine",
+      "ok": true,
+      "detail": "CLAIM HOLDS: ps4_entry.cpp lacks RuntimeEngine/telemetry binding (legacy shell)",
+      "group": "claims"
+    },
+    {
+      "id": "p85_claim_no_runtime_engine",
+      "ok": true,
+      "detail": "CLAIM HOLDS: runtime_engine.h=False runtime_engine.cpp=False",
+      "group": "claims"
+    },
+    {
+      "id": "p85_claim_no_runtime_entry_v2_doc",
+      "ok": true,
+      "detail": "CLAIM HOLDS: docs/ps4/runtime_entry_v2.md=absent",
+      "group": "claims"
+    },
+    {
+      "id": "p85_claim_a9_not_integrated",
+      "ok": true,
+      "detail": "CLAIM HOLDS: a9_test_file=False a9_tip=de2a75649c ancestor=False",
+      "group": "claims"
+    },
+    {
+      "id": "candidate_ref_exists",
+      "ok": true,
+      "detail": "origin/agent-2/p85 -> f32138b4f01e1ce838db38ff289ba395c95d1103",
+      "group": "claims"
+    },
+    {
+      "id": "p85_claim_modules_absent_from_candidate",
+      "ok": true,
+      "detail": "CLAIM HOLDS: candidate has 0/6 p28 modules",
+      "group": "claims"
+    }
+  ],
+  "data": {
+    "owner_ref_modules_present": [
+      "src/ps4_app/runtime_state_telemetry.cpp",
+      "src/ps4_app/runtime_state_telemetry.h",
+      "src/runtime/bcs_runtime.cpp",
+      "src/runtime/bcs_runtime.h",
+      "src/ps4_app/replay_runtime_input.cpp",
+      "src/ps4_app/replay_runtime_input.hpp"
+    ],
+    "candidate_modules_present": [],
+    "helper_ancestry": {
+      "origin/agent-9/help-p28": false,
+      "origin/agent-24/help-p28": false
+    },
+    "owner_tip": "20ad5406c69a530dd7d48cb55086854796d623eb"
+  }
+}

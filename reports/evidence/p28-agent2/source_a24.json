@@ -1,0 +1,172 @@
+{
+  "schema": "dgps4.p28.agent2-audit.v1",
+  "tool": "tools/ps4/p28/agent2/audit_p28_runtime.py",
+  "generated_utc": "2026-12-30T15:57:13Z",
+  "mode": "source",
+  "inputs": {
+    "repo_root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p28-audit\\a24",
+    "is_git": true
+  },
+  "status": "FAIL",
+  "passed": 3,
+  "total": 14,
+  "blockers": [
+    {
+      "id": "entry_real_engine_hook",
+      "detail": "engine_hook=0 telemetry_bind=0 finish=0 (legacy RuntimeFacade shell) (state telemetry not bound in entry)"
+    },
+    {
+      "id": "telemetry_finished_before_shutdown",
+      "detail": "finish_tokens=0"
+    },
+    {
+      "id": "engine_driver_present",
+      "detail": "engine_files=0 bytes=0 driver_tokens=0 critical_modules=0"
+    },
+    {
+      "id": "flow_states_entered_in_flow_code",
+      "detail": "states=0/9 missing=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad"
+    },
+    {
+      "id": "all_subsystems_wired",
+      "detail": "6/10 groups missing=runtime_boot,story_event,gameplay,ui"
+    },
+    {
+      "id": "overlay_ui_rendered",
+      "detail": "overlay_assigned=False ui_tokens=10"
+    },
+    {
+      "id": "runtime_engine_files",
+      "detail": "runtime_engine.h=False runtime_engine.cpp=False cpp_bytes=0"
+    },
+    {
+      "id": "runtime_entry_v2_doc",
+      "detail": "exists=False bytes=0 missing_states=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad missing_keywords=ps4_entry,gnm,build,tests,hardware_pending"
+    },
+    {
+      "id": "host_flow_tests",
+      "detail": "registered_flow_tests=none"
+    },
+    {
+      "id": "a9_real_flow_test_integrated",
+      "detail": "test_runtime_real_flow.cpp=False registered_in_cmake=False"
+    },
+    {
+      "id": "owner_report_present",
+      "detail": "exists=False bytes=0 missing_headings=## Summary,## Findings,## Changes,## Verification,## Handoff"
+    }
+  ],
+  "checks": [
+    {
+      "id": "entry_real_engine_hook",
+      "ok": false,
+      "detail": "engine_hook=0 telemetry_bind=0 finish=0 (legacy RuntimeFacade shell) (state telemetry not bound in entry)",
+      "group": "source"
+    },
+    {
+      "id": "telemetry_finished_before_shutdown",
+      "ok": false,
+      "detail": "finish_tokens=0",
+      "group": "source"
+    },
+    {
+      "id": "engine_driver_present",
+      "ok": false,
+      "detail": "engine_files=0 bytes=0 driver_tokens=0 critical_modules=0",
+      "group": "source"
+    },
+    {
+      "id": "flow_states_entered_in_flow_code",
+      "ok": false,
+      "detail": "states=0/9 missing=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad",
+      "group": "source"
+    },
+    {
+      "id": "all_subsystems_wired",
+      "ok": false,
+      "detail": "6/10 groups missing=runtime_boot,story_event,gameplay,ui",
+      "group": "source"
+    },
+    {
+      "id": "overlay_ui_rendered",
+      "ok": false,
+      "detail": "overlay_assigned=False ui_tokens=10",
+      "group": "source"
+    },
+    {
+      "id": "engine_frame_advance",
+      "ok": true,
+      "detail": "files_with_advance=1 (src/ps4_app/ps4_runtime_ports.cpp)",
+      "group": "source"
+    },
+    {
+      "id": "no_black_frame_shell",
+      "ok": true,
+      "detail": "black_frame_marker=True real_drive_in_ports=True",
+      "group": "source"
+    },
+    {
+      "id": "runtime_engine_files",
+      "ok": false,
+      "detail": "runtime_engine.h=False runtime_engine.cpp=False cpp_bytes=0",
+      "group": "source"
+    },
+    {
+      "id": "runtime_entry_v2_doc",
+      "ok": false,
+      "detail": "exists=False bytes=0 missing_states=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad missing_keywords=ps4_entry,gnm,build,tests,hardware_pending",
+      "group": "source"
+    },
+    {
+      "id": "host_flow_tests",
+      "ok": false,
+      "detail": "registered_flow_tests=none",
+      "group": "source"
+    },
+    {
+      "id": "a9_real_flow_test_integrated",
+      "ok": false,
+      "detail": "test_runtime_real_flow.cpp=False registered_in_cmake=False",
+      "group": "source"
+    },
+    {
+      "id": "owner_report_present",
+      "ok": false,
+      "detail": "exists=False bytes=0 missing_headings=## Summary,## Findings,## Changes,## Verification,## Handoff",
+      "group": "source"
+    },
+    {
+      "id": "no_placeholder_markers",
+      "ok": true,
+      "detail": "findings=0",
+      "group": "source"
+    }
+  ],
+  "data": {
+    "flow_source_files": [
+      "src/ps4_app/ps4_entry.cpp",
+      "src/ps4_app/ps4_runtime_ports.cpp",
+      "src/ps4_app/ps4_runtime_ports.h",
+      "src/ps4_app/runtime_facade.cpp",
+      "src/ps4_app/runtime_facade.h"
+    ],
+    "engine_files": [],
+    "engine_bytes": 0,
+    "driver_tokens": [],
+    "critical_modules": [],
+    "subsystem_hits": {
+      "runtime_boot": false,
+      "story_event": false,
+      "gameplay": false,
+      "ui": false,
+      "render": true,
+      "audio": true,
+      "input": true,
+      "video": true,
+      "persistence": true,
+      "assets": true
+    },
+    "placeholder_findings": [],
+    "entry_calls_facade_run": true
+  }
+}

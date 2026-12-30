@@ -1,0 +1,9 @@
+[FAIL] source: 2/10 checks passed
+  [FAIL] entry_real_engine_hook -- hooks=none (legacy RuntimeFacade shell)
+  [FAIL] engine_driver_present -- tokens=none flow_critical=none
+  [FAIL] flow_states_entered_in_flow_code -- states=0/9 missing=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad enter_calls=0
+  [FAIL] all_subsystems_wired -- 6/10 groups: assets,audio,input,persistence,render,video missing=gameplay,runtime_boot,story_event,ui
+  [FAIL] telemetry_bound_in_entry -- app_telemetry=True bind=False finish=False state_symbol=False
+  [FAIL] overlay_ui_rendered -- overlay_assigned=False ui_renderer=none
+  [FAIL] engine_frame_advance -- calls=0
+  [FAIL] runtime_entry_v2_doc -- exists=False bytes=0 missing_states=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad keywords={'ps4_entry': False, 'gnm': False, 'build': False, 'tests': False, 'hardware_pending': False}
