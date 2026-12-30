@@ -1,0 +1,94 @@
+2026-12-30T14:21:51Z [INFO ] perf: PERF_SESSION schema=dg.perf.session/1 workload=asset-load target=host backend=stdio width=0 height=0 profile=base_ps4_8gb console_memory_total_bytes=8589934592 game_pool_bytes=5368709120 frame_budget_ms=16.667 frame_hard_cap_ms=33.333
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/audio/audio_catalog.json kind=data_file bytes=532255 ms=0.202 mib_per_s=2512.861 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/audio/audio_cue_manifest.json kind=data_file bytes=125487 ms=0.023 mib_per_s=5295.298 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/config/audio_cues.json kind=data_file bytes=416091 ms=0.152 mib_per_s=2603.775 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/config/boot_config.json kind=data_file bytes=43321 ms=0.017 mib_per_s=2473.900 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/config/index.json kind=data_file bytes=7019 ms=0.017 mib_per_s=384.703 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/config/input_map.json kind=data_file bytes=255568 ms=0.087 mib_per_s=2807.934 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/config/replay_version.json kind=data_file bytes=13496 ms=0.020 mib_per_s=650.040 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/config/save_schema.json kind=data_file bytes=49914 ms=0.026 mib_per_s=1845.027 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/asset_census.json kind=data_file bytes=450339 ms=0.135 mib_per_s=3183.667 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/audio_metadata.json kind=data_file bytes=578734 ms=0.189 mib_per_s=2915.604 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/bar_rules.json kind=data_file bytes=5404 ms=0.014 mib_per_s=362.934 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/chobi_assets.json kind=data_file bytes=1506 ms=0.018 mib_per_s=80.687 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/config.json kind=data_file bytes=8675 ms=0.015 mib_per_s=540.727 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/curves.json kind=data_file bytes=4320 ms=0.014 mib_per_s=290.132 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/decks.json kind=data_file bytes=1624 ms=0.013 mib_per_s=122.918 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/diagnostics.json kind=data_file bytes=142805 ms=0.052 mib_per_s=2629.140 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/drinks.json kind=data_file bytes=9456 ms=0.017 mib_per_s=543.250 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/fam_animations.json kind=data_file bytes=67610 ms=0.032 mib_per_s=2034.004 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/fam_mouth_table.json kind=data_file bytes=13822 ms=0.019 mib_per_s=697.444 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/fam_rules.json kind=data_file bytes=30122 ms=0.019 mib_per_s=1536.181 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/index.json kind=data_file bytes=13794 ms=0.014 mib_per_s=946.402 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/level_looks.json kind=data_file bytes=2491 ms=0.013 mib_per_s=175.971 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/levels.json kind=data_file bytes=31352 ms=0.015 mib_per_s=2033.986 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/localization_keys.json kind=data_file bytes=101397 ms=0.035 mib_per_s=2723.936 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/nega_pulse.json kind=data_file bytes=1004 ms=0.016 mib_per_s=59.471 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/r03_bundle.json kind=data_file bytes=364372 ms=0.119 mib_per_s=2917.651 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/scoring.json kind=data_file bytes=4235 ms=0.015 mib_per_s=262.260 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/script_metadata.json kind=data_file bytes=379214 ms=0.125 mib_per_s=2900.134 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/search_mode.json kind=data_file bytes=13958 ms=0.019 mib_per_s=693.301 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/skill_items.json kind=data_file bytes=55156 ms=0.026 mib_per_s=2054.721 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/souls.json kind=data_file bytes=72380 ms=0.023 mib_per_s=2975.299 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/text.json kind=data_file bytes=1500726 ms=0.241 mib_per_s=5926.310 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/tips.json kind=data_file bytes=4329 ms=0.016 mib_per_s=251.735 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/gameplay/ui_metadata.json kind=data_file bytes=151490 ms=0.058 mib_per_s=2499.518 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/input/steaminput_manifest.json kind=data_file bytes=19354 ms=0.021 mib_per_s=895.991 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/localization/index.json kind=data_file bytes=24281 ms=0.016 mib_per_s=1420.624 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/localization/localization.json kind=data_file bytes=1489004 ms=0.232 mib_per_s=6128.722 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/text/localization_extract_subset.compact.json kind=data_file bytes=19334 ms=0.015 mib_per_s=1213.049 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/text/localization_extract_subset.coverage.json kind=data_file bytes=32343 ms=0.019 mib_per_s=1649.449 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/text/localization_extract_subset.manifest.json kind=data_file bytes=7058 ms=0.014 mib_per_s=491.316 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/ui/font_cmap_ranges.json kind=data_file bytes=249590 ms=0.080 mib_per_s=2967.925 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=data/ui/font_manifest.json kind=data_file bytes=57142 ms=0.034 mib_per_s=1617.058 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=analysis/bundle/manifest.json kind=manifest bytes=1111625 ms=0.182 mib_per_s=5815.295 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=analysis/bundle/budget_report.json kind=manifest bytes=22408 ms=0.022 mib_per_s=966.965 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=analysis/fonts/font_atlas_manifest.json kind=manifest bytes=4096679 ms=0.894 mib_per_s=4369.154 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=analysis/audio/extracted_manifest.json kind=manifest bytes=1339186 ms=0.220 mib_per_s=5805.215 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=analysis/video/prepared_movies_manifest.json kind=manifest bytes=165744 ms=0.053 mib_per_s=2982.374 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=analysis/models/model_inventory.json kind=manifest bytes=2180785 ms=0.513 mib_per_s=4056.483 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_0 kind=stream bytes=65536 ms=0.010 mib_per_s=6377.551 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_1 kind=stream bytes=65536 ms=0.004 mib_per_s=13888.889 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_2 kind=stream bytes=65536 ms=0.003 mib_per_s=18382.353 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_3 kind=stream bytes=65536 ms=0.004 mib_per_s=16891.892 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_4 kind=stream bytes=65536 ms=0.005 mib_per_s=12500.000 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_5 kind=stream bytes=65536 ms=0.003 mib_per_s=20161.290 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_6 kind=stream bytes=65536 ms=0.003 mib_per_s=18382.353 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_7 kind=stream bytes=65536 ms=0.004 mib_per_s=17857.143 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_8 kind=stream bytes=65536 ms=0.005 mib_per_s=13586.957 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_9 kind=stream bytes=65536 ms=0.004 mib_per_s=16447.368 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_10 kind=stream bytes=65536 ms=0.003 mib_per_s=18939.394 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_11 kind=stream bytes=65536 ms=0.003 mib_per_s=19531.250 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_12 kind=stream bytes=65536 ms=0.005 mib_per_s=13020.833 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_13 kind=stream bytes=65536 ms=0.004 mib_per_s=17857.143 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_14 kind=stream bytes=65536 ms=0.004 mib_per_s=17857.143 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_15 kind=stream bytes=65536 ms=0.003 mib_per_s=19531.250 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD name=manifest_chunk_16 kind=stream bytes=63049 ms=0.005 mib_per_s=12025.642 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_FRAME_SUMMARY frames=0 mean_ms=0.000 min_ms=0.000 p50_ms=0.000 p95_ms=0.000 p99_ms=0.000 max_ms=0.000 fps=0.00 budget_ms=16.667 hard_cap_ms=33.333 over_budget=0 over_hard_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_STAGE stage=input samples=0 mean_ms=0.000 min_ms=0.000 p50_ms=0.000 p95_ms=0.000 p99_ms=0.000 max_ms=0.000 total_ms=0.000 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_STAGE stage=update samples=0 mean_ms=0.000 min_ms=0.000 p50_ms=0.000 p95_ms=0.000 p99_ms=0.000 max_ms=0.000 total_ms=0.000 target_ms=4.000 cap_ms=7.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_STAGE stage=ui samples=0 mean_ms=0.000 min_ms=0.000 p50_ms=0.000 p95_ms=0.000 p99_ms=0.000 max_ms=0.000 total_ms=0.000 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_STAGE stage=render_record samples=0 mean_ms=0.000 min_ms=0.000 p50_ms=0.000 p95_ms=0.000 p99_ms=0.000 max_ms=0.000 total_ms=0.000 target_ms=4.000 cap_ms=7.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_STAGE stage=present samples=0 mean_ms=0.000 min_ms=0.000 p50_ms=0.000 p95_ms=0.000 p99_ms=0.000 max_ms=0.000 total_ms=0.000 target_ms=0.000 cap_ms=0.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_STAGE stage=audio samples=0 mean_ms=0.000 min_ms=0.000 p50_ms=0.000 p95_ms=0.000 p99_ms=0.000 max_ms=0.000 total_ms=0.000 target_ms=0.500 cap_ms=1.500 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_STAGE stage=streaming samples=0 mean_ms=0.000 min_ms=0.000 p50_ms=0.000 p95_ms=0.000 p99_ms=0.000 max_ms=0.000 total_ms=0.000 target_ms=1.000 cap_ms=3.000 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_DRAW_SUMMARY frames=0 draw_calls_total=0 draw_calls_mean=0.000 draw_calls_max=0 tris_total=0 tris_mean=0.000 tris_max=0 verts_total=0 tex_binds_total=0 tex_binds_mean=0.000 tex_switches_total=0 tex_switches_mean=0.000 tex_switches_max=0 pipe_switches_total=0 rt_switches_total=0 draw_target=400 draw_cap=1000 tex_switch_target=128 tex_switch_cap=256 over_draw_target=0 over_draw_cap=0 over_tex_switch_target=0 over_tex_switch_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_RESOURCE kind=data items=42 bytes=7351572 target_bytes=201326592 cap_bytes=268435456 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_RESOURCE kind=other items=6 bytes=8916427 target_bytes=50331648 cap_bytes=100663296 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=executable current_bytes=0 peak_bytes=0 target_bytes=100663296 cap_bytes=167772160 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=runtime current_bytes=0 peak_bytes=0 target_bytes=50331648 cap_bytes=100663296 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=gpu_driver current_bytes=0 peak_bytes=0 target_bytes=167772160 cap_bytes=268435456 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=render_targets current_bytes=0 peak_bytes=0 target_bytes=41943040 cap_bytes=67108864 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=textures current_bytes=0 peak_bytes=0 target_bytes=805306368 cap_bytes=1073741824 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=geometry current_bytes=0 peak_bytes=0 target_bytes=201326592 cap_bytes=268435456 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=audio current_bytes=0 peak_bytes=0 target_bytes=50331648 cap_bytes=67108864 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=video current_bytes=0 peak_bytes=0 target_bytes=100663296 cap_bytes=134217728 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=gameplay current_bytes=7351572 peak_bytes=7351572 target_bytes=201326592 cap_bytes=268435456 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=streaming current_bytes=65536 peak_bytes=65536 target_bytes=100663296 cap_bytes=134217728 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY category=file_cache current_bytes=0 peak_bytes=0 target_bytes=33554432 cap_bytes=67108864 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_MEMORY_TOTAL profile=base_ps4_8gb current_bytes=7417108 peak_bytes=7417108 target_bytes=1753219072 cap_bytes=2483027968 video_active=0 over_target=0 over_cap=0 process_rss_bytes=4071424 process_rss_peak_bytes=8126464 process_rss_available=1
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD_SUMMARY kind=all events=65 bytes=17379624 total_ms=4.202 mean_ms=0.065 p50_ms=0.017 p95_ms=0.232 p99_ms=0.894 max_ms=0.894 mean_mib_per_s=5746.908 aggregate_mib_per_s=3944.619 budgeted_events=17 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD_SUMMARY kind=data_file events=42 bytes=7351572 total_ms=2.246 mean_ms=0.053 p50_ms=0.019 p95_ms=0.202 p99_ms=0.241 max_ms=0.241 mean_mib_per_s=1817.025 aggregate_mib_per_s=3121.274 budgeted_events=0 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD_SUMMARY kind=manifest events=6 bytes=8916427 total_ms=1.884 mean_ms=0.314 p50_ms=0.182 p95_ms=0.894 p99_ms=0.894 max_ms=0.894 mean_mib_per_s=3999.248 aggregate_mib_per_s=4512.746 budgeted_events=0 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_LOAD_SUMMARY kind=stream events=17 bytes=1111625 total_ms=0.071 mean_ms=0.004 p50_ms=0.004 p95_ms=0.010 p99_ms=0.010 max_ms=0.010 mean_mib_per_s=16072.850 aggregate_mib_per_s=14868.558 budgeted_events=17 over_target=0 over_cap=0
+2026-12-30T14:21:51Z [INFO ] perf: PERF_BUDGET profile=base_ps4_8gb frames=0 ok=1 warnings=0 failures=0 frame_over_budget=0 frame_over_hard_cap=0 stage_over_target=0 stage_over_cap=0 draw_over_target=0 draw_over_cap=0 tex_switch_over_target=0 tex_switch_over_cap=0 mem_over_target=0 mem_over_cap=0 load_over_target=0 load_over_cap=0 process_rss_peak_bytes=8126464 process_rss_available=1

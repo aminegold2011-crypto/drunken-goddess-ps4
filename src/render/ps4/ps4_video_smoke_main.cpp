@@ -313,7 +313,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
   dg::video::Mp4Demuxer probe;
   std::string error;
   if (!probe.openFile(opts.moviePath, &error)) {
-    std::printf("video-smoke: movie probe failed: %s\n", error.c_str());
+    std::printf("video: movie probe failed: %s\n", error.c_str());
     return 3;
   }
   const bool hasAudio = probe.audio().present && probe.audio().sampleCount > 0;
@@ -326,7 +326,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
   dg::video::Ps4AudioOutClock clock(clockConfig);
   if (useAudioClock) {
     if (!clock.configure(clockConfig, &error) || !clock.anchor(0.0)) {
-      std::printf("video-smoke: audio clock setup failed: %s\n",
+      std::printf("video: audio clock setup failed: %s\n",
                   error.empty() ? "anchor failed" : error.c_str());
       return 3;
     }
@@ -347,7 +347,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
   const PipelineId overlayPipeline =
       renderer.createPipeline(overlayDesc, &error);
   if (overlayPipeline == dg::render::kInvalidPipeline) {
-    std::printf("video-smoke: overlay createPipeline failed: %s\n",
+    std::printf("video: overlay createPipeline failed: %s\n",
                 error.c_str());
     return 3;
   }
@@ -360,7 +360,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
     const dg::video::Ps4VideoBackendAvailability availability =
         dg::video::queryPs4VideoBackendAvailability();
     std::printf(
-        "video-smoke: no software video decoder compiled in this build (%s; "
+        "video: no software video decoder compiled in this build (%s; "
         "%s)\n",
         availability.softwareDetail.c_str(),
         availability.softwareOpenH264Detail.c_str());
@@ -376,11 +376,13 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
   dg::video::VideoPlayer player;
   if (!player.open(std::move(source), opts.moviePath, playback, &presenter,
                    useAudioClock ? &clock : nullptr, &error)) {
-    std::printf("video-smoke: movie open failed: %s\n", error.c_str());
+    std::printf("video: movie open failed: %s\n", error.c_str());
+    std::printf("video: RESULT FAIL reason=movie-open\n");
     return 3;
   }
   if (!presenter.configureVideo(player.info(), &error)) {
-    std::printf("video-smoke: configureVideo failed: %s\n", error.c_str());
+    std::printf("video: configureVideo failed: %s\n", error.c_str());
+    std::printf("video: RESULT FAIL reason=configure-video\n");
     return 3;
   }
   const dg::video::VideoInfo info = player.info();
@@ -426,7 +428,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
 
     const bool seekNow = opts.seekTick >= 0 && tick == opts.seekTick;
     if (seekNow && !player.seek(opts.seekSeconds)) {
-      std::printf("video-smoke: movie seek(%d -> %.6f) failed: %s\n", tick,
+      std::printf("video: movie seek(%d -> %.6f) failed: %s\n", tick,
                   opts.seekSeconds, player.lastError().c_str());
       return 3;
     }
@@ -446,7 +448,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
 
     const dg::video::UpdateResult update = player.update(kDisplayDeltaSeconds);
     if (update.uploadFailed) {
-      std::printf("video-smoke: movie update(%d) failed: %s\n", tick,
+      std::printf("video: movie update(%d) failed: %s\n", tick,
                   player.lastError().c_str());
       return 3;
     }
@@ -513,7 +515,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
 
     std::string presentError;
     if (!presenter.present(request, overlay, &presentError)) {
-      std::printf("video-smoke: movie present(%d) failed: %s\n", tick,
+      std::printf("video: movie present(%d) failed: %s\n", tick,
                   presentError.c_str());
       return 3;
     }
@@ -531,14 +533,14 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
     if (!tickOk) {
       frameOk = false;
       std::printf(
-          "video-smoke: movie tick %d frame mismatch "
+          "video: movie tick %d frame mismatch "
           "(uploaded=%u update=%u ctx=%u pacer=%u new=%d rep=%d end=%d)\n",
           tick, uploaded, update.frameIndex, ctx.frameIndex,
           ctx.pacerFrameIndex, ctx.newFrame ? 1 : 0, ctx.repeated ? 1 : 0,
           ctx.ended ? 1 : 0);
     }
     std::printf(
-        "video-smoke: frame %d presented (frame_index=%u pacer_frame=%u "
+        "video: frame %d presented (frame_index=%u pacer_frame=%u "
         "media_time=%.4f lap=%lld new_frame=%d repeated=%d paused=%d ended=%d "
         "clock=%s overlay_draws=%d movie_visible=%d)\n",
         tick, ctx.frameIndex, ctx.pacerFrameIndex, ctx.mediaTimeSeconds,
@@ -634,7 +636,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
     }
   }
   std::printf(
-      "video-smoke: movie path=%s decode=%s size=%ux%u fps=%.4f "
+      "video: movie path=%s decode=%s size=%ux%u fps=%.4f "
       "movie_frames=%u duration=%.6f format=%s ticks=%d uploads=%llu "
       "frames_presented=%llu loops=%llu seeks=%llu audio_track=%d "
       "audio_clock=%s audio_clock_media_time=%.6f audio_clock_ticks=%llu "
@@ -662,11 +664,11 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
   std::string report = presenter.makeReport();
   std::printf("%s", report.c_str());
   if (!presenter.lastError().empty()) {
-    std::printf("video-smoke: last_error=%s\n",
+    std::printf("video: last_error=%s\n",
                 presenter.lastError().c_str());
   }
   std::printf(
-      "video-smoke: stats%s (presents=%llu movie_draws=%llu "
+      "video: stats%s (presents=%llu movie_draws=%llu "
       "overlay_calls=%llu overlay_draw_calls=%llu frame_index=%llu "
       "rejected=%llu)\n",
       statsOk ? " ok" : " FAILED",
@@ -681,7 +683,7 @@ int runMovieSmoke(Renderer& renderer, const SmokeOptions& opts) {
   bool pipelineOk =
       renderer.destroyPipeline(overlayPipeline, &destroyError);
   if (!pipelineOk) {
-    std::printf("video-smoke: destroy overlay pipeline failed: %s\n",
+    std::printf("video: destroy overlay pipeline failed: %s\n",
                 destroyError.c_str());
   }
   return statsOk && pipelineOk ? 0 : 3;
@@ -805,16 +807,17 @@ int main(int argc, char** argv) {
   Renderer renderer;
   std::string error;
   if (!renderer.initialize(rendererConfig, &error)) {
-    std::printf("video-smoke: Renderer::initialize(%s %ux%u) failed: %s\n",
+    std::printf("video: Renderer::initialize(%s %ux%u) failed: %s\n",
                 opts.backendSoftware ? "Software" : "Ps4Gcm",
                 opts.surfaceWidth, opts.surfaceHeight, error.c_str());
+    std::printf("video: RESULT FAIL reason=renderer-init\n");
     return 2;
   }
 
   int result = 0;
   if (!opts.moviePath.empty()) {
     std::printf(
-        "video-smoke: backend=%s %ux%u ticks=%d format=%s mode=movie "
+        "video: backend=%s %ux%u ticks=%d format=%s mode=movie "
         "movie=%s\n",
         renderer.backendName(), opts.surfaceWidth, opts.surfaceHeight,
         opts.frames, dg::video::pixelFormatName(opts.format),
@@ -822,7 +825,7 @@ int main(int argc, char** argv) {
     result = runMovieSmoke(renderer, opts);
   } else {
     std::printf(
-        "video-smoke: backend=%s %ux%u frames=%d format=%s movie=%ux%u "
+        "video: backend=%s %ux%u frames=%d format=%s movie=%ux%u "
         "fps=%.3f movie_frames=%u\n",
         renderer.backendName(), opts.surfaceWidth, opts.surfaceHeight,
         opts.frames, dg::video::pixelFormatName(opts.format), kMovieWidth,
@@ -843,7 +846,8 @@ int main(int argc, char** argv) {
       info.frameCount = opts.movieFrames;
       info.format = opts.format;
       if (!presenter.configureVideo(info, &error)) {
-        std::printf("video-smoke: configureVideo failed: %s\n", error.c_str());
+        std::printf("video: configureVideo failed: %s\n", error.c_str());
+        std::printf("video: RESULT FAIL reason=configure-video\n");
         renderer.shutdown();
         return 3;
       }
@@ -856,8 +860,9 @@ int main(int argc, char** argv) {
       const PipelineId overlayPipeline =
           renderer.createPipeline(overlayDesc, &error);
       if (overlayPipeline == dg::render::kInvalidPipeline) {
-        std::printf("video-smoke: overlay createPipeline failed: %s\n",
+        std::printf("video: overlay createPipeline failed: %s\n",
                     error.c_str());
+        std::printf("video: RESULT FAIL reason=overlay-pipeline\n");
         renderer.shutdown();
         return 3;
       }
@@ -877,8 +882,9 @@ int main(int argc, char** argv) {
             synthetic.view(movieFrame, mediaTime);
         std::string uploadError;
         if (!presenter.upload(view, &uploadError)) {
-          std::printf("video-smoke: upload(%u) failed: %s\n", movieFrame,
+          std::printf("video: upload(%u) failed: %s\n", movieFrame,
                       uploadError.c_str());
+          std::printf("video: RESULT FAIL reason=upload frame=%u\n", movieFrame);
           renderer.shutdown();
           return 3;
         }
@@ -936,8 +942,9 @@ int main(int argc, char** argv) {
 
         std::string presentError;
         if (!presenter.present(request, overlay, &presentError)) {
-          std::printf("video-smoke: present(%d) failed: %s\n", frame,
+          std::printf("video: present(%d) failed: %s\n", frame,
                       presentError.c_str());
+          std::printf("video: RESULT FAIL reason=present frame=%d\n", frame);
           renderer.shutdown();
           return 3;
         }
@@ -952,7 +959,7 @@ int main(int argc, char** argv) {
           stepOk = stepOk && pacerMatched;
         }
         std::printf(
-            "video-smoke: frame %d presented (frame_index=%u pacer_frame=%u "
+            "video: frame %d presented (frame_index=%u pacer_frame=%u "
             "overlay_draws=%d movie_visible=%d new_frame=%d)\n",
             frame, ctx.frameIndex, ctx.pacerFrameIndex, overlayDraws,
             ctx.movieVisible ? 1 : 0, ctx.newFrame ? 1 : 0);
@@ -1001,11 +1008,11 @@ int main(int argc, char** argv) {
       std::string report = presenter.makeReport();
       std::printf("%s", report.c_str());
       if (!presenter.lastError().empty()) {
-        std::printf("video-smoke: last_error=%s\n",
+        std::printf("video: last_error=%s\n",
                     presenter.lastError().c_str());
       }
       std::printf(
-          "video-smoke: stats%s (presents=%llu movie_draws=%llu "
+          "video: stats%s (presents=%llu movie_draws=%llu "
           "overlay_calls=%llu overlay_draw_calls=%llu frame_index=%llu "
           "rejected=%llu)\n",
           statsOk ? " ok" : " FAILED",
@@ -1018,7 +1025,7 @@ int main(int argc, char** argv) {
 
       std::string destroyError;
       if (!renderer.destroyPipeline(overlayPipeline, &destroyError)) {
-        std::printf("video-smoke: destroy overlay pipeline failed: %s\n",
+        std::printf("video: destroy overlay pipeline failed: %s\n",
                     destroyError.c_str());
         statsOk = false;
       }
@@ -1028,9 +1035,9 @@ int main(int argc, char** argv) {
 
   renderer.shutdown();
   if (result != 0) {
-    std::printf("video-smoke: RESULT FAIL\n");
+    std::printf("video: RESULT FAIL\n");
     return result;
   }
-  std::printf("video-smoke: RESULT PASS\n");
+  std::printf("video: RESULT PASS\n");
   return 0;
 }

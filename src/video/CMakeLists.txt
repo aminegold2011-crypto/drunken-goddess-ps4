@@ -57,7 +57,7 @@ set(DG_OPENH264_INCLUDE_DIR "" CACHE PATH
 set(DG_OPENH264_LIBRARY "" CACHE STRING
     "OpenH264 static library path(s) (semicolon-separated list allowed)")
 
-add_library(dg_video STATIC
+set(_dg_video_sources
   audio_clock.cpp
   host_sources.cpp
   mp4_demuxer.cpp
@@ -74,6 +74,12 @@ add_library(dg_video STATIC
   video_types.cpp
   video_uploader.cpp
 )
+if(NOT DG_TARGET_PS4)
+  # Host-only real MP4 decode source through the FFmpeg CLI (p74). PS4 builds
+  # use the Ps4VideoDecodeHook/OpenH264 path instead.
+  list(APPEND _dg_video_sources host_mp4_source.cpp)
+endif()
+add_library(dg_video STATIC ${_dg_video_sources})
 add_library(dg::video ALIAS dg_video)
 
 target_include_directories(dg_video PUBLIC

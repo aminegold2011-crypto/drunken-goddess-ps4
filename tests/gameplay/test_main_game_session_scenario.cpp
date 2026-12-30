@@ -81,11 +81,16 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(547));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(547));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(559));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(559));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
-    DG_CHECK_EQ(first.trace_hash, std::string("ae59211c19d6af4e"));
+    // p20 merged golden (p15 recovered bar rules/state machine + p16 recovered
+    // search/scoring/FAM + p71 refactor): 559 entries, 32 ticks. Refreshed
+    // from the integrated agent-44/p20 host trace; CLI file 33,232 bytes LF
+    // SHA-256 f4abcb962a96ecba974d50810266e755032118f7c9da77b0fe340e68dcfc5f87.
+    // (p15 alone hash 1b08c7f87df23b21; p16 alone 5ec7854c0be48da2.)
+    DG_CHECK_EQ(first.trace_hash, std::string("18ab32864d7c9869"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -96,7 +101,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "547|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=<empty>";
+        "559|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -134,7 +139,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "from_option", "MapEntry",
                           "From=NewGame branch=NewGame"));
     DG_CHECK(scenario_has(first, "start_game_phase", "MapEntry",
-                          "G09 -> Start (hypothesized native body)"));
+                          "BCS_MainGameSubsystem::StartGamePhase 0x144dd6b90 -> OnStartGamePhase"));
     DG_CHECK(scenario_has(first, "transition", "Start", "to=PlayDrinkToBoard T01"));
     DG_CHECK(scenario_has(first, "transition", "SelectGlassBartender",
                           "to=SelectedGlassBoth T07 "
@@ -150,20 +155,20 @@ DG_TEST(r15_full_round_scenario_golden) {
                           "to=PlayDrinkToBoard T12"));
     DG_CHECK(scenario_has(first, "transition", "SuggestChangeRules",
                           "to=PlayDrinkToBoard T13"));
+    // Recovered L1 deck (no unlocked drinks) selects rule 1 (MultiplyCostCoin
+    // x2); the old clean-room selector produced rule 15 here.
     DG_CHECK(scenario_has(first, "fam_rule_activated", "SuggestChangeRules",
-                          "rule=15 fam_intoxication=3"));
+                          "rule=1 fam_intoxication=3"));
     DG_CHECK(scenario_has(first, "transition", "Cheer",
                           "to=BustBartender T21 (K2Node_Select Busted)"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
-                          "base=100 coins=100 resolved=true"));
+                          "base=100 coins=200 resolved=true"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
-                          "to=ChoiseSkillItem T25 K[110] after Turn.End"));
+                          "to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
-                          "to=GameOver T23 "
-                          "GiveAbilityAndActivateOnceWithEventData("
-                          "GA_MainGameState_GameOver_C)"));
+                          "to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100"));
     DG_CHECK(scenario_has(first, "growth_transition", "GameOver",
                           "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 "
                           "finished=true"));
@@ -176,13 +181,15 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "set_b_start_new_game", "GameOver",
                           "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"));
     DG_CHECK(scenario_has(first, "transition", "GameOver",
-                          "to=LV_Sandbox_MainGame G10 options=<empty>"));
+                          "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
 
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(547));
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("5748aace2d90c674"));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(559));
+    // p20 merged golden seed 12345 (p15 alone 2e1c9e514393f1cd; p16 alone
+    // 7d6438dfb5e33dd7).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("54a8aa941ffbae8a"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

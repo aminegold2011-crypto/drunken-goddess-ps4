@@ -73,7 +73,11 @@ const char* fam_trick_category_name(FamTrickCategory category);
 enum class WeightScaling : std::uint8_t {
     None = 0,
     // WeightScaling enum value observed in game_levels 03-05 (skill 0014 and
-    // three combos per level).  The scaling formula itself is unresolved.
+    // three combos per level). Recovered formula (p08, native 0x144ded240):
+    // mode 1 scales weight by clamp(f32(fam_alcohol)/f32(fam_alcohol_max), 0, 1)
+    // (0 when max <= 0); see rules::fam_weight_scaling_multiplier. Other
+    // native modes (0 -> 1.0, 2 -> 2.0 when alcohol*2 >= max else 1.0) are not
+    // serialized by the shipped assets.
     FamAlcoholHalfDouble,
 };
 

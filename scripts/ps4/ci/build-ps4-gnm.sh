@@ -10,7 +10,7 @@
 #      (scripts/ps4/opengnm/build_opengnm_ps4.py) and the pinned OpenH264
 #      v2.6.0 decoder subset Orbis libdg_openh264.a (p25,
 #      scripts/ps4/ci/build_openh264.py --variant orbis) so the video smoke
-#      links the real software decoder instead of the diagnostic stub.
+#      links the real software decoder.
 #   4. Cross-compile + link dg_ps4_firstlight, dg_ps4_ui2d and
 #      dg_ps4_video_smoke through the repo CMake toolchain
 #      (cmake/toolchains/ps4.cmake) with the real GNM backend and OpenH264
@@ -469,11 +469,11 @@ for name in dg_ps4_firstlight dg_ps4_ui2d dg_ps4_video_smoke; do
         grep -aq "$marker" "$elf" || die "$name ELF is missing runtime shader name string: $marker"
     done
     if [[ "$name" == dg_ps4_ui2d ]]; then
-        grep -aq 'ui2d: RESULT PASS' "$elf" || die "$name ELF is missing UI2D driver marker"
+        grep -aq 'ui_2d: RESULT PASS' "$elf" || die "$name ELF is missing UI2D driver marker"
     elif [[ "$name" == dg_ps4_video_smoke ]]; then
-        grep -aq 'video-smoke: RESULT PASS' "$elf" || die "$name ELF is missing video smoke driver marker"
-        # p25: the smoke app must link the real software decoder, never the
-        # legacy diagnostic stub, and must accept --movie PATH.
+        grep -aq 'video: RESULT PASS' "$elf" || die "$name ELF is missing video smoke driver marker"
+        # p25: the smoke app must link the real software decoder, never a
+        # diagnostic fallback, and must accept --movie PATH.
         grep -aq 'ps4-openh264-software-decode' "$elf" \
             || die "$name ELF is missing the OpenH264 software decoder backend marker"
         grep -aq -- '--movie' "$elf" \

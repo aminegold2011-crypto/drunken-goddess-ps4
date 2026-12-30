@@ -1,5 +1,12 @@
 # PS4 packaging and launch path (unsigned homebrew)
 
+> **Scope note (wave 5).** `main` still carries the historical wave-4 packaging
+> pipeline described here. Wave-5 packaging tooling (`bundle_reference.py`,
+> `release_split.py`, versioned references) and bundle-v2 plan live only on
+> unmerged branches `agent-31/p66` and `agent-46/p84`; no v2 bundle/PKG exists
+> or is published. See [RELEASE_NOTES.md](../RELEASE_NOTES.md) for current
+> release status/commands and [project_status.md](../project_status.md).
+
 Status: research complete and host-verified (2026-12-29, agent-47, task `c04`).
 This document describes the current **unsigned / fake-PKG** PS4 path for our clean-room port:
 compiled OpenOrbis ELF -> fSELF/OELF -> `eboot.bin` -> GP4 project -> fake `.pkg` -> install and
@@ -736,3 +743,250 @@ Additional runs:
   `PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=<x12-bundle> bash scripts/ps4/ci/build-ps4-full-package.sh`
   (expected inner-PFS count 100 files, 2,633 manifest entries, 10 packs, 85 loose files; default metadata
   `DGOD00001` / `IV0000-DGOD00001_00-DRUNKENGODDESS00`).
+
+---
+
+## 9. Wave-5 packaging tooling: bundle-v2 reference, extra staging and split release (`p66`)
+
+Status: implemented and host-verified with a synthetic fixture and with local real v1 bundle payloads
+(2026-12-30, agent-31, task `p66`). **No real bundle-v2 / wave-5 runtime PKG release is produced or claimed
+here** - rebuilding the real bundle from the wave-5 tree and packaging the final runtime ELF is task `p30`
+(depends on `p28`/`p29`, bundle v2 planning `p84`). This section defines the exact pipeline `p30` runs.
+
+### 9.1 Extra staged files (GNM shaders, prepared movies, movies)
+
+`scripts/ps4/package_full.py` stages the x12 bundle under `<staging>/assets/`. Wave-5 packages additionally
+need compiled GNM `.sb` shaders and prepared-video files that are not part of the x12 bundle manifest:
+
+| Option | Staged at | Rules |
+| --- | --- | --- |
+| `--shader-dir HOST_DIR` | `assets/shaders/<name>` | top-level non-hidden non-empty `*.sb` files only; at least one required |
+| `--prepared-movies-manifest HOST` | `assets/prepared_movies_manifest.json` | single non-empty file, shorthand for `--extra-file` |
+| `--extra-file HOST STAGE_REL` | `STAGE_REL` | repeatable; `STAGE_REL` must start with `assets/` or `movies/`, no `..`/empty segments, `[A-Za-z0-9._/-]+`, no collision with app files, bundle entries or another extra |
+
+Extras are checksummed before staging, collision-checked against bundle asset paths (`assets/<rel>`), staged
+by hardlink/copy with size + SHA-256 verification, included in the `pkg_extract` comparison (every inner-PFS
+staged file, including extras, must extract and match 100%), and recorded in `package-report.json`:
+
+- top level: `extra_asset_file_count`, `extra_asset_total_bytes`;
+- `staging.extra_asset_file_count`, `staging.extra_asset_total_bytes`, `staging.extras[]` entries with
+  `path`, `kind` (`shader` or `extra`), `bytes`, `sha256` (host source paths are not written to the report).
+
+### 9.2 Versioned bundle-v2 reference (`scripts/ps4/bundle_reference.py`)
+
+The legacy full-mode reference `analysis/bundle/` has no `reference.json`; `package_full.py` therefore
+keeps its pinned x12 v1 hashes (`manifest.json 2e4720f6...`, `bundle_lock.json 21a572d8...`,
+`sha256_index.json 7a8e888e...`, `SHA256SUMS 25e61b00...`, 10 packs, 2633 entries, 85 loose,
+2,543,275,823 bytes; `reference_kind="pinned-x12-v1"`). Hand-editing those constants for bundle v2 is not
+supported. Instead:
+
+```bash
+# 1. Fully validate the candidate bundle and write versioned reference metadata (small text files).
+python scripts/ps4/bundle_reference.py create \
+  --bundle-dir build/assets/bundle_uniform720 \
+  --out analysis/bundle_v2 \
+  --label bundle-uniform720-v2 \
+  --generated-utc 2026-01-01T00:00:00Z
+
+# 2. Re-verify the reference directory on its own.
+python scripts/ps4/bundle_reference.py verify --reference-dir analysis/bundle_v2
+
+# 3. Package with that reference (no pinned-constant edit).
+python scripts/ps4/package_full.py --mode full \
+  --bundle-dir build/assets/bundle_uniform720 \
+  --reference-dir analysis/bundle_v2 \
+  --elf out/drunken_goddess.elf --out out \
+  --shader-dir build/assets/shaders \
+  --prepared-movies-manifest build/assets/prepared_movies_manifest.json
+```
+
+`bundle_reference.py create` runs the exact same full validation as `package_full.py` (manifest validator
+`--verify-payloads`, lock/index/SHA256SUMS consistency, 2.5 GiB budget, every loose payload SHA-256), copies
+`manifest.json`, `bundle_lock.json`, `sha256_index.json` and `SHA256SUMS` into `--out`, and writes
+`reference.json` (`schema=dg.ps4-bundle-reference/1`, `label`, `build_id`, per-file `bytes`/`sha256`,
+`counts`, `totals`, `reference_file_sha256`, `validator_line`). The reference contains metadata only, never
+payloads, so it is safe to commit as derived evidence.
+
+`package_full.py --reference-dir DIR` behaviour:
+
+- `DIR/reference.json` present -> schema `dg.ps4-bundle-reference/1`; the reference directory is self-verified
+  (sizes/SHA-256 of the four metadata files) and the candidate bundle must match `build_id`, all four
+  metadata SHA-256 hashes, counts (`packs`, `entries`, `loose_entries`) and totals
+  (`pack_bytes`, `loose_bytes`, `total_bytes`). Report records `reference_kind="versioned-reference-json"`,
+  `reference_label`, `reference_meta` (`schema`, `label`, `reference_file`, `reference_file_sha256`) and
+  `reference_verified=true`.
+- `DIR/reference.json` absent -> legacy pinned v1 path (`reference_kind="pinned-x12-v1"`); the four
+  metadata files in `DIR` must still match the pinned hashes. `analysis/bundle/` stays on this path.
+- Mismatch fails packaging (no PKG) unless `--allow-nonreference-bundle` is given; the error lists each
+  mismatching field. `--allow-nonreference-bundle` is only for dry-runs/tests with a different valid bundle.
+
+### 9.3 `reproduce.sh` generator (`scripts/ps4/ci/write_reproduce.py`)
+
+The wrapper calls `write_reproduce.py` after packaging and before `build-info.txt`/split-release. The
+generated `reproduce.sh` records mode/dry-run, metadata, repo commit, toolchain path/version/SHA-256,
+Python, reference dir, `PS4_BUNDLE_DIR`, shader dir, prepared-movies manifest, `PS4_EXTRA_FILES` mappings,
+split-release settings and observed provenance from `package-report.json` (status, bundle build_id/manifest
+SHA-256, counts/totals, reference verified/kind/label, PKG bytes/SHA-256, eboot, extra counts). Inputs use
+overridable `${VAR:-default}` expansion so a replay can redirect `PS4_OUT_DIR`/`PS4_BUILD_ROOT`; the
+fixture replay is directly runnable, while full replay requires `PS4_BUNDLE_DIR` to point at the validated
+bundle payloads and defaults `PS4_REFERENCE_DIR` to the committed reference dir. Because `create-gp4`/
+PkgTool embed timestamps, replay reproduces the deterministic checks (bundle metadata hashes, counts/totals,
+`pkg_validate` 28/28, extract 100%, split verify) but not byte-identical PKG bytes; the script records the
+observed original hash and invokes `release_split.py verify` when split output exists.
+
+### 9.4 Split-release harness (`scripts/ps4/release_split.py`)
+
+GitHub release assets must stay strictly `< 2 GiB` (`2,147,483,648` bytes), while a full PKG with the real
+bundle is larger. `release_split.py` is stdlib-only and has three subcommands:
+
+```bash
+# Split a verified built PKG into release/ with parts + manifests/checksums (auto-verifies).
+python scripts/ps4/release_split.py split \
+  --pkg out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg \
+  --report out/package-report.json --build-info out/build-info.txt \
+  --reproduce out/reproduce.sh --out out/release
+  # optional: --chunk-size BYTES (default 1992294400 = 1,900 MiB), --force,
+  #           --generated-utc TIMESTAMP
+
+# Verify every part/file/hash and report consistency (optionally compare a joined PKG).
+python scripts/ps4/release_split.py verify --release-dir out/release --json
+python scripts/ps4/release_split.py verify --release-dir out/release \
+  --full-pkg out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+
+# Verify then concatenate parts back into the exact original PKG.
+python scripts/ps4/release_split.py join --release-dir out/release \
+  --out /path/outside/release/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+```
+
+Split contract (`schema=dg.ps4-release-split/1`):
+
+- Parts are `<pkg>.part-aa`, `<pkg>.part-ab`, ..., `az`, `ba`, ..., `zz`, `aaa`... (v1-compatible naming);
+  every part is strictly `<= chunk_bytes` and `< 2 GiB`; default chunk 1,900 MiB. `--pkg` must be a valid
+  PKG (magic `7f434e54`) whose `package-report.json` (`schema=dg.ps4-package-report/1`, `status=ok`, same
+  name/size/SHA-256, magic) and `build-info.txt` (`pkg_name`/`pkg_bytes`/`pkg_sha256`) agree with it.
+- `release/` contains the parts plus `package-report.json`, `build-info.txt`, `reproduce.sh`,
+  `release-manifest.json` and `SHA256SUMS.txt`; the unsplit full PKG is NOT copied into `release/`.
+- `release-manifest.json` records full-PKG `name`/`bytes`/`sha256`/`magic`, `split` (`algorithm`,
+  `chunk_bytes`, `part_count`, `part_size_limit_bytes`, `max_part_bytes`, `naming`), ordered `parts[]`
+  (`name`, `bytes`, `sha256`), shipped `files[]` and `join` commands.
+- `SHA256SUMS.txt` (new in p66) has two comment lines - `# full_package=<pkg> bytes=<n> sha256=<hash>` and
+  `# split parts concatenate in listed order; verify with scripts/ps4/release_split.py verify` - followed by
+  `<sha256>  <name>` for every part, `package-report.json`, `build-info.txt`, `reproduce.sh` and
+  `release-manifest.json`. It is compatible with `sha256sum -c SHA256SUMS.txt` and also carries the full-PKG
+  hash for consumers that only download parts. The historical v1 release (`ps4-fake-pkg-v1.0`) predates
+  this tool: its `SHA256SUMS.txt` listed the standalone full `.pkg` plus `.part-aa`/`.part-ab` and only
+  `package-report.json` + `build-info.txt` (no `release-manifest.json`/`reproduce.sh`). Do not mix formats.
+- `verify` recomputes every part hash and the concatenated full-PKG hash/size, checks shipped file
+  sizes/hashes, rejects unexpected files in `release/`, checks SHA256SUMS coverage matches exactly, and
+  cross-checks the report/build-info; `join` verifies first, joins to a path outside `release/`, and checks
+  the final size/SHA-256 against the manifest.
+
+### 9.5 Wrapper and CI wiring
+
+`scripts/ps4/ci/build-ps4-full-package.sh` additions (all optional; defaults preserve prior behaviour):
+
+| Env | Default | Meaning |
+| --- | --- | --- |
+| `PS4_SPLIT_RELEASE` | `0` | `1` = run `release_split.py split` after `status=ok` and fail the wrapper if split fails; dry-run skips split |
+| `PS4_SPLIT_CHUNK_BYTES` | `1992294400` | passed as `--chunk-size` |
+| `PS4_SHADER_DIR` | unset | passed as `--shader-dir` |
+| `PS4_PREPARED_MOVIES_MANIFEST` | unset | passed as `--prepared-movies-manifest` |
+| `PS4_EXTRA_FILES` | unset | newline-separated `HOST<TAB>STAGE_REL` lines, passed as repeated `--extra-file` |
+| `PS4_REFERENCE_DIR` | `analysis/bundle` in full mode | passed as `--reference-dir`; relative paths are resolved against the repo root |
+
+The wrapper writes `reproduce.sh` before `build-info.txt` (which records `reproduce_script`,
+`split_release`, `split_chunk_bytes`, `shader_dir`, `prepared_movies_manifest`, `extra_file_count`,
+`extra_file_N`, `bundle_reference_*`, `extra_asset_*`, report status/counts and PKG hashes). The top-level
+`SHA256SUMS.txt` still covers only top-level files (it excludes `release/`, whose own `SHA256SUMS.txt` covers
+the split artifacts). `.github/workflows/build-ps4.yml` job `ps4-full-package` adds workflow-dispatch inputs
+`split_release` (default `true`; build events always split), `shader_dir`, `prepared_movies_manifest` and
+`reference_dir` (default `<workspace>/analysis/bundle`; use `analysis/bundle_v2` after committing the v2
+reference), maps them to the env above, and prints `release/SHA256SUMS.txt` in the job summary when present.
+
+### 9.6 Exact real bundle-v2 / PKG v2 pipeline for `p30`
+
+1. Build the complete wave-5 bundle (all original-asset converted payloads; out of scope here) and validate
+   it: `python tools/ps4/validate_asset_manifest.py <bundle>/manifest.json --verify-payloads` (plus the
+   `bundle_lock.json`/`sha256_index.json`/`SHA256SUMS` consistency checks) and confirm total bytes
+   `<= 2,684,354,560` (2.5 GiB).
+2. Generate and commit the versioned reference metadata (small text, no payloads):
+   `python scripts/ps4/bundle_reference.py create --bundle-dir <bundle> --out analysis/bundle_v2 --label bundle-uniform720-v2 --generated-utc <UTC>` then
+   `python scripts/ps4/bundle_reference.py verify --reference-dir analysis/bundle_v2`. Never hand-edit hashes
+   and never commit payloads under `analysis/`.
+3. Build the wave-5 runtime ELF (or have CI compile it) and stage the compiled GNM `.sb` shaders plus the
+   prepared-movies manifest produced by the video pipeline. If the bundle v2 payload tree lives outside the
+   repo (expected for ~2.5 GiB), configure the CI job inputs
+   `package_mode=full`, `bundle_dir=<runner-visible bundle path>`, `reference_dir=analysis/bundle_v2`,
+   `shader_dir=<runner-visible shader dir>`, `prepared_movies_manifest=<runner-visible manifest>`,
+   `split_release=true` (or run the wrapper locally with `PS4_PACKAGE_MODE=full`, `PS4_BUNDLE_DIR`,
+   `PS4_REFERENCE_DIR=analysis/bundle_v2`, `PS4_SHADER_DIR`, `PS4_PREPARED_MOVIES_MANIFEST`,
+   `PS4_SPLIT_RELEASE=1`).
+4. Verify `package-report.json`: `status=ok`, `reference_verified=true`,
+   `reference_kind="versioned-reference-json"`, `reference_label` matches the v2 label,
+   `pkg_validate.fail_checks=0`, `pkg_validate.ok_checks=28`,
+   `pkg_extract.matched_files == pkg_extract.checked_files`.
+5. Verify and join the split release independently:
+   `python scripts/ps4/release_split.py verify --release-dir <out>/release --full-pkg <out>/<CONTENT_ID>.pkg`
+   and `python scripts/ps4/release_split.py join --release-dir <out>/release --out <scratch>/<CONTENT_ID>.pkg`
+   (joined SHA-256 equals the report/`build-info.txt` PKG hash). Publish `release/` parts + `SHA256SUMS.txt`
+   + `release-manifest.json` + report/build-info/reproduce; record every size/SHA-256 and the timestamp in
+   the `p30` report.
+
+### 9.7 Recorded p66 verification (synthetic fixture only - not a release)
+
+Windows Git Bash on agent-31, OpenOrbis v0.5.4 toolchain (`C:\dgps4-cache\third_party\openorbis\v0.5.4\OpenOrbis\PS4Toolchain`,
+archive SHA-256 `3C7CD5BB...EABE4526`), Python 3.12.10. The automation used the committed fixture path of
+`scripts/ps4/ci/build-ps4-full-package.sh` with `PS4_PACKAGE_MODE=fixture`, `PS4_SPLIT_RELEASE=1`,
+`PS4_SPLIT_CHUNK_BYTES=3000000`, a synthetic 2-file shader dir (`dg_ui2d.frag.sb` 52 B, `dg_ui2d.vert.sb`
+59 B; plain text test fixtures, **not** real GNM shaders), a synthetic `prepared_movies_manifest.json`
+(78 B) and a synthetic `movies/extra_movie.bin` (34 B). Result: `status=ok`, 9 packs / 18 entries / 1 loose
+fixture bundle (`manifest.json` SHA-256 `0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca`),
+staging 21 files / 3,281,838 bytes including 4 extras / 223 bytes, `pkg_validate` 28 `[OK]`
+(`Limit 1, Hash 25, Signature 2`) / 0 `[FAIL]`, `pkg_listentries` 14 entries, `pkg_extract` 19/19 staged
+files verified, `app_fself=created-from-elf`. PKG 6,619,136 bytes SHA-256
+`30d893f9e16b561d8825440b5a971a600fc4842ba5167dc82efdc70dd764b53b`; split at 3,000,000-byte chunks into
+3 parts (`part-aa` 3,000,000 B `e6fa580c...`, `part-ab` 3,000,000 B `816a7dbd...`, `part-ac` 619,136 B),
+`release_split.py verify --full-pkg` and `join` both passed and the joined PKG SHA-256 matched. Extras in
+`package-report.json`: `assets/shaders/dg_ui2d.frag.sb` `4c64f5c7...`, `assets/shaders/dg_ui2d.vert.sb`
+`131d2783...`, `assets/prepared_movies_manifest.json` `3ad8fbaa...`, `movies/extra_movie.bin` `8ba82099...`.
+Re-running `reproduce.sh` with redirected `PS4_OUT_DIR`/`PS4_BUILD_ROOT` (fresh replay `generated_utc
+2026-12-30T01:41:01Z`) passed all checks (28/28 validate, 19/19 extract match, 3-part split verify) with a
+different PKG SHA-256 `449dcb8e6e2894a16bdacaefb9757dedab08e250d820b8df5114222c8015bd2f` (parts `a45e0833...`,
+`4fbaba00...`, `71c02864...`) because timestamps are embedded - the expected non-byte-reproducibility
+documented in 8.6; the unchanged trailing part `71c02864...` shows only the timestamp-bearing head differs.
+These fixture numbers are synthetic test evidence only and must not be published as a release.
+
+Unit tests: `python tests/ps4/test_release_split.py` (17 tests OK) and
+`python tests/ps4/test_bundle_reference.py` (15 tests OK), wired into `tools/ci/validate_repo.py` as
+`release-split-unittest` and `bundle-reference-unittest`.
+
+### 9.8 Additional full-mode pipeline validation with real v1 bundle payloads (tooling test, NOT a v2 release)
+
+On the same host, `scripts/ps4/bundle_reference.py create` was run against the locally present, ignored
+`build/assets/bundle_uniform720` payload tree (its four metadata files match the committed `analysis/bundle`
+v1 hashes exactly; 10 packs / 2633 entries / 85 loose / 2,543,275,823 bytes) with label
+`real-v1-bundle-reference-test`, producing a versioned reference directory (`reference.json` SHA-256
+`eadf69a6faf1b43c62313023405f6284270cfd190e1f5272cdab9f2930d4ccff`). `bundle_reference.py verify` exited 0.
+Running the full wrapper (`PS4_PACKAGE_MODE=full`, `PS4_BUNDLE_DIR` = that v1 payload tree,
+`PS4_REFERENCE_DIR` = the generated reference dir, `PS4_ELF` = fixture-build ELF, `PS4_SPLIT_RELEASE=1`,
+default chunk 1,900 MiB = 1,992,294,400 B) completed in 2m34.7s with exit 0:
+
+- `status=ok`, `reference_verified=true`, `reference_kind=versioned-reference-json`,
+  `reference_label=real-v1-bundle-reference-test`; budget headroom 141,078,737 bytes.
+- `pkg_validate` 28 `[OK]` / 0 `[FAIL]`, `pkg_listentries` 14 entries, `pkg_extract` verified **100/100**
+  staged inner-PFS files (bundle packs/loose files + app files).
+- PKG 2,554,134,528 bytes SHA-256 `a0ce314e32255980152813a228645da619176614c3a12f7070d8673d0b3e3dc7`
+  (cross-checked with `release_split.py verify --full-pkg`: exit 0, joined hash equal).
+- Split `release/`: `part-aa` 1,992,294,400 B SHA-256 `566cf77a...`, `part-ab` 561,840,128 B SHA-256
+  `1402f61f7eb8dcfdd8910d27bbd87dbea814f2a767b9197cb41149ce4c093ef1`; the part-ab hash happens to equal
+  the historical v1 release's published part-ab hash (tail of the same v1 payload data), which is a useful
+  compatibility check for the default 1,900 MiB chunk/naming. `release/SHA256SUMS.txt` has 6 entries
+  (2 parts + report + build-info + reproduce + release-manifest), `release-manifest.json` SHA-256
+  `0eb7b99e4f6473d6e9398e063e4a6a9fa49801282aec5b1753b2386271cc4eb7`; `verify` and `join` both exit 0 and the
+  joined PKG matched the original size/SHA-256 (joined temp copy removed afterwards).
+
+This validates the complete full-mode tool path at real payload scale, but it is **not** a release and not
+a bundle v2: the bundle is the historical v1 payload set and the ELF is the current tree's fixture-built
+binary, not the wave-5 real runtime. The real v2 bundle reference and final PKG belong to `p30`.
+CI/workflow static check: `python scripts/ps4/ci/validate-workflow.py` passes (51 steps, 4 pinned actions,
+toolchain v0.5.4, 0 errors).

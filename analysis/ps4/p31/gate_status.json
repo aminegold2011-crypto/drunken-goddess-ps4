@@ -1,0 +1,246 @@
+{
+  "schema": "dgps4.p31_gate_status.v1",
+  "task": "p31",
+  "title": "PS4 hardware validation run (12-gate evidence) - blocked attempt record",
+  "generated_at": "2026-12-30T13:48:00Z",
+  "run_id": "p31-20261230",
+  "run_dir_outside_git": "C:\\dgps4-cache\\device-evidence\\run-p31-20261230",
+  "release_ready": false,
+  "signed_off": false,
+  "blocker": "No jailbroken/GoldHEN PS4 test kit is reachable from the agent-7 Windows RDP workstation (or any fleet peer that responded). A bounded connect-only scan of the local IPv4 subnets for the runbook ports (2121 GoldHEN FTP, 9090 PayLoader, 3232 Klog, 744 ps4debug) found 0 open endpoints. Stock fpPS4 v0.0.1 on this GPU-less RDP with lavapipe is not a usable substitute: it cannot load a fake PKG directly and crashes per-ELF before any device marker/capture. No stock emulator run can produce hardware evidence in any case.",
+  "hardware_console_status": "NOT_AVAILABLE",
+  "emulator_attempt_status": "NOT_USABLE_HOST_ONLY",
+  "gates": [
+    {
+      "gate": 1,
+      "name": "Boot / startup milestones",
+      "subsystem": "boot",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no logs/telemetry.log or logs/klog.log from a console run. Host-only fpPS4 output (partial startup telemetry without frames/markers, kept outside the run dir) is not hardware evidence.",
+      "evaluator_reason": "no telemetry.log or klog.log evidence yet",
+      "unblock": "Capture console telemetry/Klog on a GoldHEN PS4 and run telemetry_check.py --full-startup + device_run.py evaluate --full-startup --strict-frames --require-manifest."
+    },
+    {
+      "gate": 2,
+      "name": "GNM first-light",
+      "subsystem": "gnm_firstlight",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no logs/firstlight.log with 'first-light: RESULT PASS'/'rejected=0' and no captures/gnm_firstlight.png. PSBC shaders are still absent per p82/p68 notes.",
+      "evaluator_reason": "no first-light log marker or capture yet (PSBC shaders + on-console run pending)",
+      "unblock": "Run dg_ps4_firstlight on the console with Klog capture and a screenshot; verify PSBC shader staging first."
+    },
+    {
+      "gate": 3,
+      "name": "2D UI first render",
+      "subsystem": "ui_2d",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no 'ui_2d: RESULT PASS' marker and no captures/ui_2d.png. p82 notes the current harness emits 'ui2d:' while the evaluator expects 'ui_2d:'.",
+      "evaluator_reason": "no UI 2D device evidence yet (harness wiring pending)",
+      "unblock": "Land p29/p82 marker alignment (ui2d: -> ui_2d:), run the UI 2D check on console, capture ui_2d.png."
+    },
+    {
+      "gate": 4,
+      "name": "Audio output",
+      "subsystem": "audio",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no audio telemetry keys (open=true running=true sampleRate=48000 channels=2 deviceErrors=0). Host fpPS4 reported Pa_GetErrorText:paDeviceUnavailable and is not evidence.",
+      "evaluator_reason": "no audio telemetry keys yet (device audio harness pending)",
+      "unblock": "Run the 9 audio checks in docs/ps4/device_testing.md section 5.3 on console and capture the telemetry keys."
+    },
+    {
+      "gate": 5,
+      "name": "Video playback",
+      "subsystem": "video",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no 'video: RESULT PASS' marker and no captures/video*. p82 notes the harness emits 'video-smoke:' while the evaluator expects 'video:'.",
+      "evaluator_reason": "no video device evidence yet (on-device decoder/VideoOut check pending)",
+      "unblock": "Land marker/emitter alignment, prepare the movie pack, run the 720p H.264/AAC playback check on console and capture video*."
+    },
+    {
+      "gate": 6,
+      "name": "DualShock 4 input",
+      "subsystem": "pad",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no 'pad: RESULT PASS' marker from a physical DS4 mapping/deadzone check.",
+      "evaluator_reason": "no DS4 mapping evidence yet (input wiring/on-console check pending)",
+      "unblock": "Run the physical DS4 mapping check on console and log 'pad: RESULT PASS'."
+    },
+    {
+      "gate": 7,
+      "name": "Saves",
+      "subsystem": "saves",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no 'saves: RESULT PASS' marker. p82 notes the saves emitter is missing and the save root changed to /data/DGR-PS4 versus older /data/DrunkenGoddessReflux docs.",
+      "evaluator_reason": "no save/load evidence yet (PS4 save path check pending)",
+      "unblock": "Wire the saves emitter, confirm the PS4 save root on console, run save/load round-trip and corrupt-save recovery."
+    },
+    {
+      "gate": 8,
+      "name": "Telemetry and fatal path",
+      "subsystem": "telemetry_fatal",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no console telemetry with 0 FATAL and no logs/fatal_injection.log containing '[FATAL] crash: FATAL message='. p82 notes fatal injection is host-only today and there is no scheduled MEMORY snapshot.",
+      "evaluator_reason": "no telemetry.log or klog.log evidence yet",
+      "unblock": "Add the on-device fatal injection path + MEMORY snapshot schedule, capture logs/fatal_injection.log and clean telemetry on console."
+    },
+    {
+      "gate": 9,
+      "name": "On-console CLI commands",
+      "subsystem": "console_commands",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no 'console_commands: RESULT PASS' marker. p82 notes the console_commands emitter is missing.",
+      "evaluator_reason": "no on-console CLI evidence yet (console run pending)",
+      "unblock": "Wire the console_commands emitter, run the documented console commands and capture logs/console_commands.log."
+    },
+    {
+      "gate": 10,
+      "name": "Console and workstation cleanup",
+      "subsystem": "cleanup",
+      "hardware_gate": true,
+      "status": "PENDING",
+      "evidence": [],
+      "reason": "No console reachable; no 'cleanup: RESULT PASS' marker, no /data/pkg staging removal or XMB restore performed.",
+      "evaluator_reason": "no cleanup record yet (run not executed on hardware)",
+      "unblock": "Run the cleanup phase on console (remove /data/pkg staging, restore XMB, log 'cleanup: RESULT PASS')."
+    },
+    {
+      "gate": 11,
+      "name": "Evidence manifest",
+      "subsystem": "manifest",
+      "hardware_gate": false,
+      "status": "PENDING",
+      "reason": "Release gate remains PENDING because the final on-console evidence tree does not exist yet. The manifest for the blocked-attempt run directory verifies OK on its own 3 host-only files (see attempt_tree_verification), which only proves the hashing/verification tooling works on this run layout.",
+      "attempt_tree_verification": {
+        "status": "PASS",
+        "scope": "blocked-attempt run p31-20261230 (3 root JSON files; no console logs/captures)",
+        "create_command": "python scripts/ps4/device/evidence_manifest.py <run-dir> --run-id p31-20261230 --note \"p31 2026-12-30 blocked attempt: no console reachable; console_reachability/plan/host_attempts_summary only; no on-console logs or captures\"",
+        "verify_command": "python scripts/ps4/device/evidence_manifest.py <run-dir> --verify --json",
+        "verify_exit_code": 0,
+        "checked": 3,
+        "total_bytes": 23845,
+        "missing": [],
+        "mismatched": [],
+        "extra": [],
+        "manifest_sha256": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776",
+        "files": [
+          {"path": "console_plan.json", "bytes": 11728, "sha256": "06c1f4f961716bfbc766d08b184864d77e08d80dd50582a386c51d7c090ed202"},
+          {"path": "console_reachability.json", "bytes": 671, "sha256": "9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2"},
+          {"path": "host_attempts_summary.json", "bytes": 11446, "sha256": "8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6"}
+        ]
+      },
+      "unblock": "On console: populate logs/captures, create evidence_manifest.json, run --verify --json and require exit 0 on the final tree."
+    },
+    {
+      "gate": 12,
+      "name": "Workflow evaluation",
+      "subsystem": "evaluate+signoff",
+      "hardware_gate": false,
+      "status": "PENDING",
+      "reason": "Evaluator and strict sign-off run on the blocked-attempt run; both exit 3 because all 10 hardware subsystems are PENDING. Not signed off.",
+      "attempt_tree_evaluation": {
+        "evaluate_command": "python scripts/ps4/device/device_run.py evaluate <run-dir> --full-startup --strict-frames --require-manifest --json",
+        "evaluate_exit_code": 3,
+        "overall": "pending",
+        "summary": {"pass": 0, "fail": 0, "pending": 10, "total": 10},
+        "manifest_status": "ok",
+        "signoff_command": "python scripts/ps4/device/device_run.py signoff <run-dir> --out <run-dir>/signoff.md --strict",
+        "signoff_strict_exit_code": 3,
+        "signoff_overall": "PENDING"
+      },
+      "unblock": "Re-run evaluate (--full-startup --strict-frames --require-manifest) and signoff --strict on the completed console run; require evaluate exit 0 and signoff exit 0 (10/10 subsystems PASS)."
+    }
+  ],
+  "gate_totals": {"PASS": 0, "PENDING": 12, "FAIL": 0},
+  "note_on_gate_totals": "All 12 release gates are PENDING. The blocked-attempt manifest verification (gate 11 tooling check) and evaluator/signoff execution (gate 12 tooling check, exit 3) are recorded separately above and do not count as release-gate passes.",
+  "host_attempts": {
+    "console_reachability": {
+      "tool": "tools/ps4/p31_console_reachability.py",
+      "method": "TCP connect-only; no bytes sent; no authentication attempted",
+      "cidrs": ["10.1.0.0/20", "172.20.0.0/20"],
+      "ports": [2121, 9090, 3232, 744],
+      "hosts_scanned": 8186,
+      "connect_attempts": 32744,
+      "open_endpoints": [],
+      "console_reachable": false,
+      "duration_s": 23.49,
+      "repeat_run_with_final_tool": {"open_endpoints": [], "console_reachable": false, "hosts_scanned": 8186, "connect_attempts": 32744, "duration_s": 23.86}
+    },
+    "emulator": "fpPS4 v0.0.1 + lavapipe (Mesa 26.3.3) on GPU-less Windows Server 2022 RDP - see host_attempts_summary.json; logs in C:\\dgps4-cache\\device-evidence\\p31-emulator\\; hardware_evidence=false"
+  },
+  "key_hashes": {
+    "run_record.json": "175af4c3a8a57d250d743d919647e23c633caa3d8f6e10201123a37cf0e295c1",
+    "signoff.md": "0f6e480c92887e447559537cbf8bbba2db76df69c7efd874c4f1afd9e8ae643b",
+    "checklist.md": "9b70a94de6fe39a150d6db6641d2cc59fe8cba62714e97672f4e1fab1083ab47",
+    "console_plan.json": "06c1f4f961716bfbc766d08b184864d77e08d80dd50582a386c51d7c090ed202",
+    "console_reachability.json": "9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2",
+    "host_attempts_summary.json": "8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6",
+    "evidence_manifest.json": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776",
+    "fpPS4.exe": "ba25f9b0b410037e9aa1d43ec25450b6ad7ec43582ddb8a45974c3b88b28d8a5",
+    "ci_runtime_eboot": "6c87d559044c25bc99a0ee08ecd9c04981b728c7f82e2a7782265fe80150d8d1",
+    "ci_runtime_elf": "9dcf76946daee925efc0b4ef94ecacc87b617d42ab53e34970b0d19351774bfa",
+    "ci_runtime_pkg": "0446fb1afe7c90780eea779f462004971e9dac8882f7ebabe8c9de27cfa2ec0a",
+    "ci_firstlight_eboot": "601153eb77d985a21157b46b1550a1d92d604f8a60685a89d0387cea1d54bc92",
+    "ci_ui2d_eboot": "7a1b83221f9878631c63f758e8c358aaefd1ebe6f59557986387cb7c50cb958c",
+    "ci_video_smoke_eboot": "56bc1200b2dd81cd46d26ee7a446cbae56eaba2be961afd5d2a62f2a62ed1c52"
+  },
+  "known_contract_gaps_from_p82": [
+    "harness emits 'ui2d:' but evaluator/tests expect 'ui_2d:'",
+    "harness emits 'video-smoke:' but evaluator expects 'video:'",
+    "no saves: RESULT PASS emitter yet",
+    "no console_commands: RESULT PASS emitter yet",
+    "no scheduled MEMORY snapshot lines",
+    "fatal injection path is host-only today",
+    "16 stale wave1-4 expectations in older docs/scripts",
+    "save root changed to /data/DGR-PS4 vs older /data/DrunkenGoddessReflux docs",
+    "PSBC shaders absent for GNM first-light"
+  ],
+  "console_runbook": {
+    "preconditions": [
+      "Jailbroken PS4 (firmware supported by your GoldHEN release) with GoldHEN loaded.",
+      "GoldHEN services enabled: FTP (2121), BinLoader/Payload (9090), Klog (3232), ps4debug (744, optional).",
+      "Workstation and PS4 on the same LAN; workstation has this repo and the wave-5 PKG/ELF/bundle artifacts built by p28/p29/p30 (+p21/p84/... as merged).",
+      "Shell command examples use bash-style <PLACEHOLDERS>; on Windows PowerShell substitute real paths."
+    ],
+    "steps": [
+      {"phase": "0-preflight", "command": "python scripts/ps4/device/selftest.py", "expect": "SELFTEST 90/90 checks passed"},
+      {"phase": "0-preflight", "command": "python scripts/ps4/device/ps4_probe.py <CONSOLE_IP> --ports 2121,9090,3232,744 --json", "expect": "ports 2121/9090/3232 (and 744 if ps4debug enabled) reachable"},
+      {"phase": "0-preflight", "command": "python scripts/ps4/device/device_run.py plan <CONSOLE_IP> --run-id <RUN_ID> --pkg <WAVE5_PKG> --elf <WAVE5_ELF> --full-startup --out <RUN_DIR>/plan.json", "expect": "plan written; artifact magic/SHA-256 validated"},
+      {"phase": "0-preflight", "command": "python scripts/ps4/device/device_run.py init-run <RUN_DIR> --run-id <RUN_ID> --host <CONSOLE_IP> --full-startup", "expect": "run_record.json + checklist.md created"},
+      {"phase": "1-stage", "command": "python scripts/ps4/device/ps4_ftp.py put <CONSOLE_IP> <WAVE5_PKG> /data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --anonymous --makedirs --json", "expect": "upload complete (or use hw_run.py stage-pkg from p68 branch)"},
+      {"phase": "2-install", "command": "On console: install the fake PKG via GoldHEN Package Installer and launch the app from XMB", "expect": "app starts (or app exit code 0 recorded)"},
+      {"phase": "3-capture", "command": "python scripts/ps4/device/ps4_log_capture.py <CONSOLE_IP> --port 3232 --out <RUN_DIR>/logs/klog.log --seconds 120 --json", "expect": "raw Klog bytes + sha256 summary"},
+      {"phase": "3-capture", "command": "python scripts/ps4/device/ps4debug_probe.py <CONSOLE_IP> --port 744 --notify \"dgps4 <RUN_ID> launch\" --json", "expect": "launch marker correlated with telemetry UTC lines"},
+      {"phase": "3-capture", "command": "python scripts/ps4/device/ps4_ftp.py pull-latest <CONSOLE_IP> --dest <RUN_DIR>/captures --kind photo --anonymous --json", "expect": "pull screenshot and rename to captures/gnm_firstlight.png / captures/ui_2d.png / captures/video*.png"},
+      {"phase": "3-capture", "command": "python scripts/ps4/device/ps4_ftp.py get <CONSOLE_IP> <logDir>/telemetry.log <RUN_DIR>/logs/telemetry.log --anonymous --json", "expect": "telemetry.log pulled (or telemetry lines inside klog.log)"},
+      {"phase": "4-verify", "command": "python scripts/ps4/device/telemetry_check.py <RUN_DIR>/logs/telemetry.log --full-startup --json", "expect": "all six startup milestones in order, 0 FATAL, budgets within caps"},
+      {"phase": "5-firstlight", "command": "Run dg_ps4_firstlight on console with Klog capture; log marker 'first-light: RESULT PASS' and capture captures/gnm_firstlight.png", "expect": "first-light: RESULT PASS, rejected=0"},
+      {"phase": "6-subsystems", "command": "Run UI 2D, audio (9 checks section 5.3), 720p H.264/AAC video, DS4 pad mapping, save/load + corrupt-save recovery, on-console CLI checks; record markers 'ui_2d: RESULT PASS', 'video: RESULT PASS', 'pad: RESULT PASS', 'saves: RESULT PASS', 'console_commands: RESULT PASS', audio keys open=true running=true sampleRate=48000 channels=2 deviceErrors=0", "expect": "markers present in logs; captures named per docs/ps4/device_markers_wave5.md"},
+      {"phase": "7-fatal", "command": "Inject the on-device fatal path; capture <RUN_DIR>/logs/fatal_injection.log containing '[FATAL] crash: FATAL message='", "expect": "fatal_injection.log matches; telemetry clean (0 FATAL) on the normal run"},
+      {"phase": "8-cleanup", "command": "Remove /data/pkg staging via ps4_ftp.py rm/rmdir, restore XMB, log 'cleanup: RESULT PASS' in logs/cleanup.log", "expect": "cleanup: RESULT PASS"},
+      {"phase": "9-evidence", "command": "python scripts/ps4/device/evidence_manifest.py <RUN_DIR> --run-id <RUN_ID> --note \"<operator notes>\" && python scripts/ps4/device/evidence_manifest.py <RUN_DIR> --verify --json", "expect": "manifest ok=true, exit 0; record manifest sha256"},
+      {"phase": "10-evaluate", "command": "python scripts/ps4/device/device_run.py evaluate <RUN_DIR> --full-startup --strict-frames --require-manifest --json", "expect": "exit 0, overall=pass, summary.pass=10, manifest=ok"},
+      {"phase": "10-signoff", "command": "python scripts/ps4/device/device_run.py signoff <RUN_DIR> --out <RUN_DIR>/signoff.md --strict", "expect": "exit 0, overall=PASS"},
+      {"phase": "11-archive", "command": "Archive <RUN_DIR> outside git, record console facts + hashes in docs/ps4/release_signoff.md, and hand the run dir to the integrator (p33) to flip gates 1-12.", "expect": "release_signoff.md gates updated with verified run + manifest SHA-256"}
+    ],
+    "p68_shortcut": "scripts/ps4/device/hw_run.py (preflight/stage-pkg/capture/finalize/goldhen) exists on origin/agent-57/p68 and docs/ps4/emulator_and_hw_harness.md section 4.3; it is not yet on main at 1a767a9. Either merge p68 first or use the manual steps above.",
+    "p82_contract_reference": "docs/ps4/device_markers_wave5.md and analysis/ps4/device_markers.json on origin/agent-32/p82 define the 48 markers / 12 gates / canonical captures."
+  }
+}

@@ -46,6 +46,14 @@ bool contains_string(const std::vector<std::string>& values, const std::string& 
   return std::find(values.begin(), values.end(), needle) != values.end();
 }
 
+bool valid_id_token_runtime(const std::string& value) {
+  if (value.empty() || value.size() > dg::save::kMaxIdLength) return false;
+  for (const unsigned char c : value) {
+    if (c < 0x20 || c == 0x7F) return false;
+  }
+  return true;
+}
+
 void add_unique_view(std::vector<std::string_view>& values, std::string_view value) {
   if (!contains_view(values, value)) values.push_back(value);
 }
@@ -292,9 +300,8 @@ SearchRuntime::SearchRuntime(const search::Catalog& catalog, RuntimeOptions opti
       options_(std::move(options)),
       runtime_hooks_(std::move(hooks)),
       draw_rng_(options_.draw_seed) {
-  if (options_.recent_soul_history_limit < 0) {
-    options_.recent_soul_history_limit = 0;
-  }
+  options_.recent_soul_history_limit =
+      clamp_int(options_.recent_soul_history_limit, 0, search::kNativeRecentSoulCap);
   // Fresh runtime equals importing a default (all-zero) ProfileSave: seeds
   // gameLevel 1, initial drinks and deterministic assignments.
   import_profile(dg::save::default_profile_save());
@@ -337,11 +344,17 @@ void SearchRuntime::set_alcohol(double player_alcohol, double fam_alcohol) {
 }
 
 void SearchRuntime::set_search_counts(int remaining, int max_count) {
+  // Native sm+0x74/sm+0x78 are plain int32s; ReduceSearchCount has no lower
+  // clamp (0 -> -1) and OnUpdateAlcohol owns max/current reconciliation. Keep
+  // only the defensive kMaxCounter guard; do not clamp remaining to >= 0 or
+  // clamp it down to max.
   max_search_count_ = clamp_int(max_count, 0, kMaxCounter);
-  remaining_search_count_ = clamp_int(remaining, 0, kMaxCounter);
-  if (max_search_count_ > 0 && remaining_search_count_ > max_search_count_) {
-    remaining_search_count_ = max_search_count_;
-  }
+  remaining_search_count_ = clamp_int(remaining, -kMaxCounter, kMaxCounter);
+  state_.search_available_count = remaining_search_count_;
+}
+
+void SearchRuntime::set_skip_next_search_cost_reduction(bool value) {
+  state_.skip_next_search_cost_reduction = value;  // native sm+0x159
 }
 
 void SearchRuntime::set_lock_drink(std::string value) {
@@ -353,6 +366,42 @@ void SearchRuntime::set_lock_drink(std::string value) {
 
 void SearchRuntime::set_reset_glass_location(bool value) {
   reset_glass_location_ = value;
+}
+
+search::NativeCounterOutcome SearchRuntime::update_alcohol_search_count(
+    bool drinker_ready, bool flag_1f2, bool flag_213) {
+  search::NativeAlcoholRule rule;
+  // Native drinkerStatus+0x124 is int32; r04 keeps alcohol as a double. C++
+  // truncation toward zero matches the signed idiv input assumption.
+  rule.alcohol_current = static_cast<int>(player_alcohol_);
+  rule.denominator = catalog_->main.search_available_count_denominator;
+  rule.max_search_count = catalog_->main.max_search_available_count;
+  auto out = search::native_on_update_alcohol(rule, max_search_count_,
+                                              remaining_search_count_, flag_1f2,
+                                              flag_213, drinker_ready);
+  state_.search_available_count = remaining_search_count_;
+  return out;
+}
+
+search::NativeCounterOutcome SearchRuntime::reduce_search_count() {
+  auto out = search::native_reduce_search_count(
+      remaining_search_count_, state_.skip_next_search_cost_reduction);
+  state_.search_available_count = remaining_search_count_;
+  return out;
+}
+
+search::NativeCounterOutcome SearchRuntime::clear_search_count() {
+  auto out = search::native_clear_search_count(remaining_search_count_);
+  state_.search_available_count = remaining_search_count_;
+  return out;
+}
+
+bool SearchRuntime::can_resume_from_save(int native_save_version) const {
+  // The runtime instance was created from / imported a save, so save_present is
+  // true here; callers validating a raw save before import use
+  // search::native_can_resume_from_save directly.
+  return search::native_can_resume_from_save(
+      true, native_save_version, state_.search_active || state_.suspended_search);
 }
 
 std::vector<std::string> SearchRuntime::assigned_souls_at(std::string_view spot_short) const {
@@ -402,8 +451,8 @@ ProgressSnapshot SearchRuntime::progress() const {
   out.wins_total = static_cast<int>(
       std::min<long long>(wins, static_cast<long long>(kMaxCounter)));
   long long acquisitions = 0;
-  for (const auto& kv : acquired_soul_counts_) {
-    if (kv.second > 0) acquisitions += kv.second;
+  for (const auto& entry : state_.acquired_soul_counts) {
+    if (entry.second > 0) acquisitions += entry.second;
   }
   out.soul_acquisitions_total = static_cast<int>(
       std::min<long long>(acquisitions, static_cast<long long>(kMaxCounter)));
@@ -412,6 +461,7 @@ ProgressSnapshot SearchRuntime::progress() const {
   out.rabbit_assignments = static_cast<int>(rabbit_assignments_.size());
   out.remaining_search_count = remaining_search_count_;
   out.max_search_count = max_search_count_;
+  out.skip_next_search_cost_reduction = state_.skip_next_search_cost_reduction;
   out.coins = state_.coins;
   out.search_in_progress = state_.search_active || state_.suspended_search;
   out.rabbit_found = rabbit_found_;
@@ -612,14 +662,22 @@ ImportReport SearchRuntime::import_profile(const dg::save::ProfileSave& profile)
   fam_alcohol_ = clamp_double(ps.fam_alcohol, 0.0, static_cast<double>(kMaxCounter));
   int seed_max = catalog_->main.max_search_available_count;
   if (seed_max < 0) seed_max = 0;
-  const bool fresh_counts = (ps.max_search_count == 0 && ps.remaining_search_count == 0);
+  seed_max = clamp_int(seed_max, 0, kMaxCounter);
+  // Raw profile values decide "fresh" so an in-memory negative remaining count
+  // (native signed int32) is not mistaken for a sanitized 0/default save.
+  const bool fresh_counts = (profile.search.max_search_count == 0 &&
+                             profile.search.remaining_search_count == 0);
   max_search_count_ = clamp_int(ps.max_search_count, 0, kMaxCounter);
   if (max_search_count_ == 0) max_search_count_ = seed_max;
-  remaining_search_count_ = clamp_int(ps.remaining_search_count, 0, kMaxCounter);
+  // Native sm+0x78 is a signed int32 (can be negative after ReduceSearchCount
+  // or larger than max if written externally); keep the raw value within the
+  // defensive counter bound. Read from the argument (not sanitized, which
+  // clamps < 0) so an in-memory caller can carry the recovered signed value.
+  remaining_search_count_ =
+      clamp_int(profile.search.remaining_search_count, -kMaxCounter, kMaxCounter);
   if (fresh_counts) remaining_search_count_ = max_search_count_;
-  if (max_search_count_ > 0 && remaining_search_count_ > max_search_count_) {
-    remaining_search_count_ = max_search_count_;
-  }
+  state_.search_available_count = remaining_search_count_;
+  state_.skip_next_search_cost_reduction = false;  // transient native sm+0x159
   lock_drink_ = ps.lock_drink;
   reset_glass_location_ = ps.reset_glass_location;
   fam_room_documents_read_ = ps.fam_room_documents_read;
@@ -672,30 +730,68 @@ ImportReport SearchRuntime::import_profile(const dg::save::ProfileSave& profile)
   }
 
   // ---- adapter-owned acquisition maps / lists ----
-  acquired_soul_counts_ = sanitized.acquired_soul_counts;
-  recent_acquired_soul_ids_ = sanitized.recent_acquired_soul_ids;
   each_round_win_counts_ = sanitized.each_round_win_counts;
   has_acquired_rabbit_memo_ = sanitized.has_acquired_rabbit_memo;
 
-  // ---- owned/ever souls derived from acquiredSoulCounts + recent list ----
-  // Native b20 reflection has no OwnedSouls/EverAcquiredSouls save token
-  // (host policy: counts > 0 or recent-acquired entry => owned + ever).
+  // ---- authoritative soul state on SearchState (p06 D06/D10) ----
+  // Native AcquiredSoulCounts is a sparse id -> int32 map; owned souls derive
+  // from count > 0 only. The recent list never confers ownership. Read the
+  // raw argument lists so native duplicate ids survive in-memory (r04's JSON
+  // sanitizer still normalizes persisted JSON lists) and enforce the native
+  // recent cap of 5, dropping the oldest entries (front of the old->new list).
+  state_.acquired_soul_counts.clear();
+  state_.owned_souls.clear();
+  state_.ever_acquired_souls.clear();
+  {
+    std::size_t kept = 0;
+    for (const auto& kv : profile.acquired_soul_counts) {
+      if (kept >= dg::save::kMaxIdEntries) break;
+      if (!valid_id_token_runtime(kv.first)) continue;
+      const int count = clamp_int(kv.second, -kMaxCounter, kMaxCounter);
+      state_.set_acquired_soul_count(intern(kv.first), count);
+      ++kept;
+    }
+  }
+  // owned_souls/ever_acquired_souls are catalog-derived views of count > 0.
+  // The sparse acquired_soul_counts map above keeps unknown/zero/negative ids
+  // verbatim for round-tripping, but only catalog souls enter the views.
   state_.owned_souls.clear();
   state_.ever_acquired_souls.clear();
   for (const auto& soul : catalog_->souls) {
-    const std::string id(soul.soul_id);
-    const auto it = acquired_soul_counts_.find(id);
-    const bool counted = it != acquired_soul_counts_.end() && it->second > 0;
-    const bool recent = contains_string(recent_acquired_soul_ids_, id);
-    if (counted || recent) {
-      state_.owned_souls.push_back(soul.soul_id);
-      state_.ever_acquired_souls.push_back(soul.soul_id);
+    if (state_.acquired_soul_count(soul.soul_id) <= 0) continue;
+    state_.owned_souls.push_back(soul.soul_id);
+    state_.ever_acquired_souls.push_back(soul.soul_id);
+  }
+  state_.pending_next_round_soul_ids.clear();
+  for (const auto& token : profile.pending_next_round_soul_ids) {
+    if (state_.pending_next_round_soul_ids.size() >= dg::save::kMaxIdEntries) break;
+    if (!valid_id_token_runtime(token)) continue;
+    state_.pending_next_round_soul_ids.push_back(intern(token));
+  }
+  state_.recent_acquired_soul_ids.clear();
+  {
+    std::vector<std::string> recent_valid;
+    for (const auto& token : profile.recent_acquired_soul_ids) {
+      if (!valid_id_token_runtime(token)) continue;
+      recent_valid.push_back(token);
+      if (recent_valid.size() > dg::save::kMaxIdEntries) {
+        recent_valid.erase(recent_valid.begin());
+      }
+    }
+    if (recent_valid.size() > static_cast<std::size_t>(search::kNativeRecentSoulCap)) {
+      const std::size_t drop =
+          recent_valid.size() - static_cast<std::size_t>(search::kNativeRecentSoulCap);
+      report.recent_soul_ids_truncated = static_cast<int>(drop);
+      recent_valid.erase(recent_valid.begin(), recent_valid.begin() + drop);
+      report.warnings.push_back("recentAcquiredSoulIDs truncated to native cap 5");
+    }
+    for (const auto& token : recent_valid) {
+      state_.recent_acquired_soul_ids.push_back(intern(token));
     }
   }
 
   // ---- visited rabbits rebuilt from face_down=false + rabbitSpotName ----
-  // Host policy: face_down == false means discovered/visited; native bool is
-  // bFound (r04/r28 keep bFaceDown) -> documented discrepancy.
+  // Native bFound == true (discovered) maps to r04 face_down == false.
   state_.visited_rabbits.clear();
   for (const auto& assignment : rabbit_assignments_) {
     if (assignment.face_down) continue;
@@ -751,9 +847,16 @@ void SearchRuntime::export_into(dg::save::ProfileSave& out) const {
     }
   }
 
+  // Native Save writes OwnedKeyItemIDs as owned keys minus the transient
+  // KeyItemsReturnedThisWin list (+0xe8, per-win, not persisted).
   out.owned_key_item_ids.clear();
   for (const auto key : state_.owned_key_items) {
     const std::string token(key);
+    if (std::find(state_.key_items_returned_this_win.begin(),
+                  state_.key_items_returned_this_win.end(),
+                  key) != state_.key_items_returned_this_win.end()) {
+      continue;
+    }
     if (!contains_string(out.owned_key_item_ids, token)) {
       out.owned_key_item_ids.push_back(token);
     }
@@ -766,8 +869,21 @@ void SearchRuntime::export_into(dg::save::ProfileSave& out) const {
     }
   }
 
-  out.recent_acquired_soul_ids = recent_acquired_soul_ids_;
-  out.acquired_soul_counts = acquired_soul_counts_;
+  // Soul acquisition state is authoritative on SearchState (p06 D06/D10).
+  out.pending_next_round_soul_ids.clear();
+  for (const auto id : state_.pending_next_round_soul_ids) {
+    out.pending_next_round_soul_ids.emplace_back(id);
+  }
+  out.recent_acquired_soul_ids.clear();
+  for (const auto id : state_.recent_acquired_soul_ids) {
+    out.recent_acquired_soul_ids.emplace_back(id);
+  }
+  out.acquired_soul_counts.clear();
+  for (const auto& entry : state_.acquired_soul_counts) {
+    const std::string key(entry.first);
+    if (!valid_id_token_runtime(key)) continue;
+    out.acquired_soul_counts[key] = clamp_int(entry.second, -kMaxCounter, kMaxCounter);
+  }
   out.each_round_win_counts = each_round_win_counts_;
 
   auto& s = out.search;
@@ -803,7 +919,7 @@ void SearchRuntime::export_into(dg::save::ProfileSave& out) const {
 
   // Pass-through fields (deliberately NOT touched here):
   //   last_saved_time, current_skill_item_ids, ending_ids_reached_this_run,
-  //   read_tip_ids, pending_next_round_soul_ids, has_seen_fam_rule_suggest,
+  //   read_tip_ids, has_seen_fam_rule_suggest,
   //   has_seen_drink_deck_help, has_seen_first_play_help, has_seen_level_help,
   //   has_seen_fam_trick_help, has_pressed_challenge_button, one_night_count,
   //   player_level, total_xp, run_alcohol_consumed, seen_skill_ranks,
@@ -833,18 +949,19 @@ void SearchRuntime::record(const std::vector<search::SearchEvent>& events) {
 }
 
 void SearchRuntime::note_soul_acquired(const std::string& soul_id) {
-  int& count = acquired_soul_counts_[soul_id];
-  if (count < kMaxCounter) ++count;
+  // The host acquire path (search::acquire_soul) already increments the
+  // authoritative SearchState acquired_soul_counts map (>0) and appends the
+  // id old->new to recent_acquired_soul_ids (duplicates kept, native cap 5).
+  // Do NOT double-count or reorder. The runtime option can only reduce the
+  // native cap [0, 5] (0 clears recent history after an acquisition).
   const int limit = options_.recent_soul_history_limit;
-  if (limit <= 0) return;
-  recent_acquired_soul_ids_.erase(
-      std::remove(recent_acquired_soul_ids_.begin(), recent_acquired_soul_ids_.end(),
-                  soul_id),
-      recent_acquired_soul_ids_.end());
-  recent_acquired_soul_ids_.insert(recent_acquired_soul_ids_.begin(), soul_id);
-  if (static_cast<int>(recent_acquired_soul_ids_.size()) > limit) {
-    recent_acquired_soul_ids_.resize(static_cast<std::size_t>(limit));
+  auto& recent = state_.recent_acquired_soul_ids;
+  if (static_cast<int>(recent.size()) > limit) {
+    recent.erase(recent.begin(),
+                 recent.begin() +
+                     (static_cast<int>(recent.size()) - limit));
   }
+  (void)soul_id;
 }
 
 void SearchRuntime::note_rabbit_found(const std::string& canonical_spot, bool memo_shown) {
@@ -852,7 +969,8 @@ void SearchRuntime::note_rabbit_found(const std::string& canonical_spot, bool me
   rabbit_found_ = true;
   for (auto& assignment : rabbit_assignments_) {
     if (assignment.spot_name == canonical_spot) {
-      assignment.face_down = false;  // host policy: discovered -> not face down
+      // Native bFound == true (discovered) maps to r04 face_down == false.
+      assignment.face_down = false;
       break;
     }
   }

@@ -1,0 +1,2745 @@
+{
+  "count_reconciliation": {
+    "animations": {
+      "bytecode_calls": 92,
+      "distinct_package_label_pairs": 61,
+      "entry_like_label_candidates": 36,
+      "named_animations": 77,
+      "note": "'12 enter anims' is not derivable from committed p10/p53 counts (77 named / 33 packages / 61 distinct called labels / 36 entry-like label candidates); needs owner list to reconcile.",
+      "owner_claim_enter_animations": 12,
+      "packages_with_animations": 33
+    },
+    "flows": {
+      "matches": true,
+      "owner_claim_flows": 37,
+      "p10_flows": 37,
+      "r13_registry_flows": 37
+    },
+    "navigation": {
+      "configuration_directions": 22,
+      "explicit_edges_runtime": 5,
+      "explicit_edges_serialized": 13,
+      "note": "22 serialized rule directions (13 Explicit incl. edges + 4 Custom + 4 Wrap + 1 Stop) plus 5 runtime SetNavigationRuleExplicit overrides = 27 binding calls / 26 distinct (package, owner, direction) keys (two Right overrides share the same WB_MainGame_BeforeStart_V2 CallFunc_Array_Get_Item_1 owner); the 5 runtime explicit_edges are the same 5 sites as runtime_overrides. The owner '33 nav' claim does not match any committed p44/p10 count and needs the owner file/schema to reconcile.",
+      "owner_claim_navigation": 33,
+      "raw_sum_rules_plus_edges_plus_overrides": 37,
+      "runtime_override_calls": 5,
+      "unique_bindings_rule_dirs_plus_runtime_overrides": 26
+    },
+    "timers": {
+      "handle_ops": 14,
+      "note": "originals expose 5 K2_SetTimerDelegate call sites (4 packages) and 14 timer handle ops (10 ClearAndInvalidate + 4 IsValid). No committed count equals the owner '16 timers'; reconcile with the owner file/schema when available.",
+      "owner_claim_timers": 16,
+      "sites": 5,
+      "sites_plus_ops": 19
+    }
+  },
+  "flows": {
+    "count": 37,
+    "event_trigger_count": 13,
+    "event_triggers": [
+      {
+        "event": "boot_finished",
+        "flows": [
+          "flow_01"
+        ]
+      },
+      {
+        "event": "challenge_choice_requested",
+        "flows": [
+          "flow_29"
+        ]
+      },
+      {
+        "event": "choice_requested",
+        "flows": [
+          "flow_27"
+        ]
+      },
+      {
+        "event": "comic_finished",
+        "flows": [
+          "flow_37"
+        ]
+      },
+      {
+        "event": "comic_requested",
+        "flows": [
+          "flow_36"
+        ]
+      },
+      {
+        "event": "ending_finished",
+        "flows": [
+          "flow_34"
+        ]
+      },
+      {
+        "event": "ending_kari_finished",
+        "flows": [
+          "flow_33"
+        ]
+      },
+      {
+        "event": "ending_kari_requested",
+        "flows": [
+          "flow_32"
+        ]
+      },
+      {
+        "event": "ending_requested",
+        "flows": [
+          "flow_32"
+        ]
+      },
+      {
+        "event": "game_over_choice_ready",
+        "flows": [
+          "flow_23"
+        ]
+      },
+      {
+        "event": "game_over_triggered",
+        "flows": [
+          "flow_22"
+        ]
+      },
+      {
+        "event": "language_select_requested",
+        "flows": [
+          "flow_02"
+        ]
+      },
+      {
+        "event": "tip_requested",
+        "flows": [
+          "flow_35"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "flow_01",
+        "resolved_controls": [],
+        "result": "replace_root title",
+        "status": "confirmed",
+        "target_screens": [
+          "title"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "boot_finished",
+        "trigger_events": [
+          "boot_finished"
+        ],
+        "trigger_screens": [
+          "boot",
+          "title"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_02",
+        "resolved_controls": [],
+        "result": "push language_select; Confirm sets language_confirmed=true and pops (or replaces root if root)",
+        "status": "partial",
+        "target_screens": [
+          "language_select"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "language_select_requested",
+        "trigger_events": [
+          "language_select_requested"
+        ],
+        "trigger_screens": [
+          "language_select"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_03",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.new_game"
+          }
+        ],
+        "result": "push difficulty_select",
+        "status": "partial",
+        "target_screens": [
+          "difficulty_select"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.new_game (no save)",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title",
+          "difficulty_select"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_04",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.new_game"
+          }
+        ],
+        "result": "push settings_confirm context new_game key SYS_05BTN_TTL_080; Yes -> difficulty_select, No -> title",
+        "status": "confirmed",
+        "target_screens": [
+          "difficulty_select",
+          "settings_confirm",
+          "title"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.new_game (has_save)",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title",
+          "settings_confirm",
+          "difficulty_select"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_05",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.continue"
+          }
+        ],
+        "result": "challenge save -> push choice_simple context challenge_continue; else replace_root main_hud From=Continue? entry=continue",
+        "status": "partial",
+        "target_screens": [
+          "choice_simple",
+          "main_hud"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.continue",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title",
+          "choice_simple",
+          "main_hud"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_06",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.challenge"
+          }
+        ],
+        "result": "replace_root main_hud with challenge_map_options (default empty), entry=challenge, event=challenge",
+        "status": "partial",
+        "target_screens": [
+          "main_hud"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.challenge",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title",
+          "main_hud"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_07",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.setting"
+          }
+        ],
+        "result": "push settings",
+        "status": "confirmed",
+        "target_screens": [
+          "settings"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.setting",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title",
+          "settings"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_08",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.exit"
+          }
+        ],
+        "result": "push confirm context exit key SYS_05BTN_TTL_090; Yes sets quit_requested=true, trace quit verb QuitGame, pops",
+        "status": "confirmed",
+        "target_screens": [
+          "settings_confirm"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.exit",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_09",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.delete_save"
+          }
+        ],
+        "result": "push confirm context delete_save key SYS_05BTN_TTL_071; Yes clears has_save/has_challenge_save and pops",
+        "status": "confirmed",
+        "target_screens": [
+          "settings_confirm"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.delete_save",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_10",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.discord"
+          },
+          {
+            "match": "control",
+            "token": "title.issue"
+          },
+          {
+            "match": "control",
+            "token": "title.stream_guide"
+          },
+          {
+            "match": "control",
+            "token": "title.twitter"
+          }
+        ],
+        "result": "LaunchURL external URL; r13 baseline traces external_url_unresolved (now resolution table provides all 4 URLs)",
+        "status": "resolved_by_p10",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.discord/twitter/issue/stream_guide",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_11",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "title.credits"
+          }
+        ],
+        "result": "push credits; Back pops; scroll state 0..N",
+        "status": "confirmed",
+        "target_screens": [
+          "credits"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "title.credits",
+        "trigger_events": [],
+        "trigger_screens": [
+          "title",
+          "credits"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_12",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "difficulty_select.card_hard"
+          },
+          {
+            "match": "control",
+            "token": "difficulty_select.card_normal"
+          }
+        ],
+        "result": "set difficulty, difficulty_selected=true; Yes -> main_hud From=NewGame? entry=new_game trace level_start; no pops",
+        "status": "confirmed",
+        "target_screens": [
+          "main_hud"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "difficulty.card_normal/card_hard",
+        "trigger_events": [],
+        "trigger_screens": [
+          "difficulty_select",
+          "main_hud"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_13",
+        "resolved_controls": [
+          {
+            "controls": [
+              "tab_basic",
+              "tab_language",
+              "tab_sound"
+            ],
+            "match": "control-family",
+            "token": "settings.tabs"
+          }
+        ],
+        "result": "set settings_page, switch runtime UINavSwitcher page, refresh focus",
+        "status": "confirmed",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "settings.tabs",
+        "trigger_events": [],
+        "trigger_screens": [
+          "settings"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_14",
+        "resolved_controls": [
+          {
+            "controls": [
+              "row_frame_rate",
+              "row_keyboard_layout",
+              "row_look_invert",
+              "row_look_sensitivity",
+              "row_quality",
+              "row_resolution",
+              "row_search_fov",
+              "row_search_move_speed",
+              "row_special_effect",
+              "row_text_speed",
+              "row_volume_bgm",
+              "row_volume_master",
+              "row_volume_se",
+              "row_volume_voice",
+              "row_window_mode"
+            ],
+            "match": "control-family",
+            "token": "settings.rows"
+          }
+        ],
+        "result": "cycle option index (r13 baseline toggled 0/1); value text from ViewModel",
+        "status": "resolved_by_p10",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "settings.rows",
+        "trigger_events": [],
+        "trigger_screens": [
+          "settings"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_15",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "settings.reset_defaults"
+          }
+        ],
+        "result": "ResetTabToDefaults on current tab (r13 baseline reset all 15 rows to 0)",
+        "status": "resolved_by_p10",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "settings.reset_defaults",
+        "trigger_events": [],
+        "trigger_screens": [
+          "settings"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_16",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "settings.decide"
+          }
+        ],
+        "result": "push confirm context settings key SYS_05BTN_SET_060; Yes calls Commit/apply and closes; No calls Discard",
+        "status": "resolved_by_p10",
+        "target_screens": [
+          "settings",
+          "settings_confirm"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "settings.decide",
+        "trigger_events": [],
+        "trigger_screens": [
+          "settings",
+          "settings_confirm"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_17",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "main_hud.open_game_menu"
+          }
+        ],
+        "result": "if blocks_game_menu reject game_menu_blocked; else push game_menu",
+        "status": "confirmed",
+        "target_screens": [
+          "game_menu"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "main_hud.open_game_menu",
+        "trigger_events": [],
+        "trigger_screens": [
+          "main_hud",
+          "game_menu"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_18",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "game_menu.setting"
+          },
+          {
+            "match": "control",
+            "token": "game_menu.trick_list"
+          }
+        ],
+        "result": "OpenTrickList -> WB_TrickList; setting -> OpenSettingMenu",
+        "status": "confirmed",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_menu.trick_list/setting",
+        "trigger_events": [],
+        "trigger_screens": [
+          "game_menu",
+          "trick_list",
+          "settings"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_19",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "game_menu.title_button"
+          }
+        ],
+        "result": "confirm game_menu_title key SYS_05BTN_MNU_040; Yes replaces root title",
+        "status": "partial",
+        "target_screens": [
+          "settings_confirm",
+          "title"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_menu.title_button",
+        "trigger_events": [],
+        "trigger_screens": [
+          "game_menu"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_20",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "game_menu.quit_button"
+          }
+        ],
+        "result": "confirm game_menu_quit key SYS_05BTN_MNU_041; Yes quit_requested=true, pops",
+        "status": "partial",
+        "target_screens": [
+          "game_menu_quit",
+          "settings_confirm"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_menu.quit_button",
+        "trigger_events": [],
+        "trigger_screens": [
+          "game_menu",
+          "game_menu_quit"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_21",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "game_menu.back"
+          }
+        ],
+        "result": "pop",
+        "status": "partial",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_menu.back",
+        "trigger_events": [],
+        "trigger_screens": [
+          "game_menu"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_22",
+        "resolved_controls": [],
+        "result": "push game_over, clear game_over_choice",
+        "status": "confirmed",
+        "target_screens": [
+          "game_over"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_over_triggered",
+        "trigger_events": [
+          "game_over_triggered"
+        ],
+        "trigger_screens": [
+          "game_over"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_23",
+        "resolved_controls": [],
+        "result": "set game_over_choice=true, focus title_screen in auxiliary WB_Choise",
+        "status": "confirmed",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_over_choice_ready",
+        "trigger_events": [
+          "game_over_choice_ready"
+        ],
+        "trigger_screens": [
+          "game_over",
+          "choice"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_24",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "game_over.skip"
+          }
+        ],
+        "result": "first reveals choice; later trace choice_already_revealed",
+        "status": "partial",
+        "target_screens": [
+          "choice"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_over.skip",
+        "trigger_events": [],
+        "trigger_screens": [
+          "game_over"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_25",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "game_over.retry"
+          }
+        ],
+        "result": "trace retry reset_progress=true; replace_root main_hud with retry_open_level_options entry=retry",
+        "status": "partial",
+        "target_screens": [
+          "main_hud"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_over.retry",
+        "trigger_events": [],
+        "trigger_screens": [
+          "game_over",
+          "main_hud"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_26",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "game_over.title_screen"
+          }
+        ],
+        "result": "trace OpenLevel Boot/From=Menu?; replace_root title",
+        "status": "confirmed",
+        "target_screens": [
+          "title"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "game_over.title_screen",
+        "trigger_events": [],
+        "trigger_screens": [
+          "game_over",
+          "title"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_27",
+        "resolved_controls": [],
+        "result": "push choice, reset choice_outcome",
+        "status": "confirmed",
+        "target_screens": [
+          "choice"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "choice_requested",
+        "trigger_events": [
+          "choice_requested"
+        ],
+        "trigger_screens": [
+          "choice"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_28",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "choice.left"
+          },
+          {
+            "match": "control",
+            "token": "choice.right"
+          }
+        ],
+        "result": "set choice_outcome, pop",
+        "status": "confirmed",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "choice.left/right",
+        "trigger_events": [],
+        "trigger_screens": [
+          "choice"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_29",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "qualifier": "challenge",
+            "token": "title.continue"
+          }
+        ],
+        "result": "push choice_simple, reset context/outcome",
+        "status": "confirmed",
+        "target_screens": [
+          "choice_simple"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "challenge_choice_requested / title.continue challenge",
+        "trigger_events": [
+          "challenge_choice_requested"
+        ],
+        "trigger_screens": [
+          "choice_simple"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_30",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "choice_simple.option"
+          }
+        ],
+        "result": "set choice_outcome=option, pop; challenge_continue -> main_hud From=Continue? entry=continue; challenge_choice -> main_hud challenge_map_options; trace level_start",
+        "status": "partial",
+        "target_screens": [
+          "main_hud"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "choice_simple.option",
+        "trigger_events": [],
+        "trigger_screens": [
+          "choice_simple",
+          "main_hud"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_31",
+        "resolved_controls": [
+          {
+            "match": "control",
+            "token": "choice_simple.new_game"
+          }
+        ],
+        "result": "set choice_outcome=new_game, pop, run Title New Game flow",
+        "status": "partial",
+        "target_screens": [],
+        "target_screens_missing_in_r13": [],
+        "trigger": "choice_simple.new_game",
+        "trigger_events": [],
+        "trigger_screens": [
+          "choice_simple",
+          "title"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_32",
+        "resolved_controls": [],
+        "result": "push ending (Ending_02) / ending_kari (Ending_01)",
+        "status": "partial",
+        "target_screens": [
+          "ending",
+          "ending_kari"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "ending_requested / ending_kari_requested",
+        "trigger_events": [
+          "ending_kari_requested",
+          "ending_requested"
+        ],
+        "trigger_screens": [
+          "ending",
+          "ending_kari"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_33",
+        "resolved_controls": [],
+        "result": "pop ending_kari, push game_over",
+        "status": "confirmed",
+        "target_screens": [
+          "ending_kari",
+          "game_over"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "ending_kari_finished",
+        "trigger_events": [
+          "ending_kari_finished"
+        ],
+        "trigger_screens": [
+          "ending_kari",
+          "game_over"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_34",
+        "resolved_controls": [],
+        "result": "replace_root title, clear in-game flags, trace policy=return_to_title",
+        "status": "partial",
+        "target_screens": [
+          "title"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "ending_finished",
+        "trigger_events": [
+          "ending_finished"
+        ],
+        "trigger_screens": [
+          "ending",
+          "title"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_35",
+        "resolved_controls": [],
+        "result": "push tips with tips_page=0; next/prev wrap; Back pops",
+        "status": "resolved_by_p10",
+        "target_screens": [
+          "tips"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "tip_requested",
+        "trigger_events": [
+          "tip_requested"
+        ],
+        "trigger_screens": [
+          "tips"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_36",
+        "resolved_controls": [],
+        "result": "push comic, comic_skip_armed=false; skip -> native skip subsystem",
+        "status": "partial",
+        "target_screens": [
+          "comic"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "comic_requested",
+        "trigger_events": [
+          "comic_requested"
+        ],
+        "trigger_screens": [
+          "comic"
+        ],
+        "unmatched_trigger_tokens": []
+      },
+      {
+        "id": "flow_37",
+        "resolved_controls": [],
+        "result": "pop comic (requires active comic)",
+        "status": "partial",
+        "target_screens": [
+          "comic"
+        ],
+        "target_screens_missing_in_r13": [],
+        "trigger": "comic_finished",
+        "trigger_events": [
+          "comic_finished"
+        ],
+        "trigger_screens": [
+          "comic"
+        ],
+        "unmatched_trigger_tokens": []
+      }
+    ],
+    "note": "r13 ui_bindings models only screens/controls/delegates; the 37 flow transitions, their events and targets are not modelled in r13 (p18 flow runtime must bind them).",
+    "target_screens_missing_in_r13": [],
+    "with_event_triggers": [
+      "flow_01",
+      "flow_02",
+      "flow_22",
+      "flow_23",
+      "flow_27",
+      "flow_29",
+      "flow_32",
+      "flow_33",
+      "flow_34",
+      "flow_35",
+      "flow_36",
+      "flow_37"
+    ],
+    "with_r13_control_triggers": [
+      "flow_03",
+      "flow_04",
+      "flow_05",
+      "flow_06",
+      "flow_07",
+      "flow_08",
+      "flow_09",
+      "flow_10",
+      "flow_11",
+      "flow_12",
+      "flow_13",
+      "flow_14",
+      "flow_15",
+      "flow_16",
+      "flow_17",
+      "flow_18",
+      "flow_19",
+      "flow_20",
+      "flow_21",
+      "flow_24",
+      "flow_25",
+      "flow_26",
+      "flow_28",
+      "flow_29",
+      "flow_30",
+      "flow_31"
+    ],
+    "with_unmatched_trigger_tokens": []
+  },
+  "generator": "tools/ui/p18_agent49_audit.py",
+  "inputs": [
+    {
+      "bytes": 77896,
+      "path": "src/ui/screens/ui_bindings.cpp",
+      "sha256": "8b0f6530ce0bd4f3b062eb9551de7a092384498b1defe7bede3f693ba380cf27"
+    },
+    {
+      "bytes": 17703,
+      "path": "analysis/ui/inputs/r13_registry.json",
+      "sha256": "e4f4185e95f8c41179d4bb2640dfc4e23c9822204c605cb16c582f03b573a446"
+    },
+    {
+      "bytes": 131293,
+      "path": "analysis/ui/runtime/p18_agent49_r13_bindings_report.json",
+      "sha256": "63f945a9cac22e65f448e7cf9fc59a024f65aa7bba0d5d7bf7453e77bef49caf"
+    }
+  ],
+  "missing_in_r13": {
+    "animations": {
+      "expected_bytecode_calls": 92,
+      "expected_named": 77,
+      "expected_packages": 33,
+      "named_animations": [
+        {
+          "binding_count": 2,
+          "display_label": "In",
+          "name": "In_INST",
+          "package": "WB_AutoSaveToast"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Out",
+          "name": "Out_INST",
+          "package": "WB_AutoSaveToast"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Start",
+          "name": "Start_INST",
+          "package": "WB_Boot"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_Choise"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_Choise"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Focus_HandLeft",
+          "name": "Focus_HandLeft_INST",
+          "package": "WB_Choise"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Focus_HandRight",
+          "name": "Focus_HandRight_INST",
+          "package": "WB_Choise"
+        },
+        {
+          "binding_count": 3,
+          "display_label": "No",
+          "name": "No_INST",
+          "package": "WB_Choise"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "No_Loop",
+          "name": "No_Loop_INST",
+          "package": "WB_Choise"
+        },
+        {
+          "binding_count": 3,
+          "display_label": "Yes",
+          "name": "Yes_INST",
+          "package": "WB_Choise"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_ChoiseHandItem_Right"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_ChoiseHandItem_Right"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Focus",
+          "name": "Focus_INST",
+          "package": "WB_ChoiseHandItem_Right"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Yes",
+          "name": "Yes_INST",
+          "package": "WB_ChoiseHandItem_Right"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "In",
+          "name": "In_INST",
+          "package": "WB_Coin"
+        },
+        {
+          "binding_count": 0,
+          "display_label": "Out",
+          "name": "Out_INST",
+          "package": "WB_Coin"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "ShowChangeValue",
+          "name": "ShowChangeValue_INST",
+          "package": "WB_Coin"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Update",
+          "name": "Update_INST",
+          "package": "WB_Coin"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Start",
+          "name": "Start_INST",
+          "package": "WB_CoinFlipResult"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "ChangeImage",
+          "name": "ChangeImage_INST",
+          "package": "WB_ComicEvent"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_ComicEvent"
+        },
+        {
+          "binding_count": 3,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_ComicEvent"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "In",
+          "name": "In_INST",
+          "package": "WB_CommonDialogue"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Out",
+          "name": "Out_INST",
+          "package": "WB_CommonDialogue"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_Common_Frame"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_Common_Frame"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Exit",
+          "name": "Exit_INST",
+          "package": "WB_GameMenu"
+        },
+        {
+          "binding_count": 20,
+          "display_label": "In",
+          "name": "In_INST",
+          "package": "WB_GameMenu"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Out",
+          "name": "Out_INST",
+          "package": "WB_GameMenu"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_GameOver"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_GameOver"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "LevelUp",
+          "name": "LevelUp_INST",
+          "package": "WB_GameOver_Gauge"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_GameOver_StatusUp"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_InteractInputButton"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_InteractInputButton"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Change",
+          "name": "Change_INST",
+          "package": "WB_MainGame_Board_Score"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Change_OLD",
+          "name": "Change_OLD_INST",
+          "package": "WB_MainGame_Board_Score"
+        },
+        {
+          "binding_count": 3,
+          "display_label": "In",
+          "name": "In_INST",
+          "package": "WB_MainGame_CurrentFamRule"
+        },
+        {
+          "binding_count": 3,
+          "display_label": "Out",
+          "name": "Out_INST",
+          "package": "WB_MainGame_CurrentFamRule"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "WaitLoop",
+          "name": "WaitLoop_INST",
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_MainGame_DrawCard"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_MainGame_DrawCard"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_MainGame_DrinkDeckBonus"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_MainGame_DrinkDeckBonus"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn_Fam",
+          "name": "FadeIn_Fam_INST",
+          "package": "WB_MainGame_DrinkResult"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_MainGame_DrinkResult"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn_Player",
+          "name": "FadeIn_Player_INST",
+          "package": "WB_MainGame_DrinkResult"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_MainGame_DrinkResult_Number"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Hide",
+          "name": "Hide_INST",
+          "package": "WB_MainGame_Rope"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Show",
+          "name": "Show_INST",
+          "package": "WB_MainGame_Rope"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Use",
+          "name": "Use_INST",
+          "package": "WB_MainGame_Rope"
+        },
+        {
+          "binding_count": 3,
+          "display_label": "In",
+          "name": "In_INST",
+          "package": "WB_MainGame_RountTurnCount"
+        },
+        {
+          "binding_count": 3,
+          "display_label": "Out",
+          "name": "Out_INST",
+          "package": "WB_MainGame_RountTurnCount"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "RoundUp",
+          "name": "RoundUp_INST",
+          "package": "WB_MainGame_RountTurnCount"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Fade",
+          "name": "Fade_INST",
+          "package": "WB_MainGame_RunSkill"
+        },
+        {
+          "binding_count": 3,
+          "display_label": "Finish",
+          "name": "Finish_INST",
+          "package": "WB_MainGame_RunSkill"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Start_Full",
+          "name": "Start_Full_INST",
+          "package": "WB_MainGame_RunSkill"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Start",
+          "name": "Start_INST",
+          "package": "WB_MainGame_RunSkill"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "In",
+          "name": "In_INST",
+          "package": "WB_MainGame_SelectGlassGuide"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Out",
+          "name": "Out_INST",
+          "package": "WB_MainGame_SelectGlassGuide"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Error",
+          "name": "Error_INST",
+          "package": "WB_MainGame_SkillCard"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Focus",
+          "name": "Focus_INST",
+          "package": "WB_MainGame_SkillCard"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Start",
+          "name": "Start_INST",
+          "package": "WB_MainGame_SkillCard"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "UnFocus",
+          "name": "UnFocus_INST",
+          "package": "WB_MainGame_SkillCard"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "ChangeToCard",
+          "name": "ChangeToCard_INST",
+          "package": "WB_MainGame_SkillCard_Draw"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Draw",
+          "name": "Draw_INST",
+          "package": "WB_MainGame_SkillCard_Draw"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "Start",
+          "name": "Start_INST",
+          "package": "WB_MessageBlackBelt"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_PlayerAnimation"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "In",
+          "name": "In_INST",
+          "package": "WB_SearchLevelRoundBanner"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "Out",
+          "name": "Out_INST",
+          "package": "WB_SearchLevelRoundBanner"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeInMessage",
+          "name": "FadeInMessage_INST",
+          "package": "WB_SearchMode"
+        },
+        {
+          "binding_count": 2,
+          "display_label": "FadeIn",
+          "name": "FadeIn_INST",
+          "package": "WB_Setting_Confirm"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "BlackIn",
+          "name": "BlackIn_INST",
+          "package": "WB_Title"
+        },
+        {
+          "binding_count": 14,
+          "display_label": "FadeInV2",
+          "name": "FadeInV2_INST",
+          "package": "WB_Title"
+        },
+        {
+          "binding_count": 1,
+          "display_label": "FadeOut",
+          "name": "FadeOut_INST",
+          "package": "WB_Title"
+        }
+      ],
+      "r13_has_animation_code": false
+    },
+    "flows": {
+      "expected": 37,
+      "with_event_triggers": [
+        "flow_01",
+        "flow_02",
+        "flow_22",
+        "flow_23",
+        "flow_27",
+        "flow_29",
+        "flow_32",
+        "flow_33",
+        "flow_34",
+        "flow_35",
+        "flow_36",
+        "flow_37"
+      ],
+      "with_unmatched_trigger_tokens": []
+    },
+    "navigation": {
+      "bindings": [
+        {
+          "direction": "Left",
+          "owner": "Card_11",
+          "package": "WB_MainGame_BeforeStart_V2",
+          "rule": "Custom",
+          "source": "serialized_rule",
+          "target_widget": "CustomNav_ToHand"
+        },
+        {
+          "direction": "Left",
+          "owner": "WB_ChoiseHandItem_Right",
+          "package": "WB_MainGame_BeforeStart_V2",
+          "rule": "Custom",
+          "source": "serialized_rule",
+          "target_widget": "CustomNav_ToCard"
+        },
+        {
+          "bytecode_offset": 3802,
+          "direction": "Left",
+          "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+          "owner": "local:CallFunc_Array_Get_Item_1",
+          "package": "WB_MainGame_BeforeStart_V2",
+          "rule": "Explicit",
+          "source": "runtime_override",
+          "target_expr": "local:CallFunc_Array_Get_Item_2",
+          "target_widget": null
+        },
+        {
+          "direction": "Right",
+          "owner": "Card_11",
+          "package": "WB_MainGame_BeforeStart_V2",
+          "rule": "Custom",
+          "source": "serialized_rule",
+          "target_widget": "CustomNav_ToHand"
+        },
+        {
+          "direction": "Right",
+          "owner": "WB_ChoiseHandItem_Right",
+          "package": "WB_MainGame_BeforeStart_V2",
+          "rule": "Custom",
+          "source": "serialized_rule",
+          "target_widget": "CustomNav_ToCard"
+        },
+        {
+          "bytecode_offset": 4217,
+          "direction": "Right",
+          "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+          "owner": "local:CallFunc_Array_Get_Item_1",
+          "package": "WB_MainGame_BeforeStart_V2",
+          "rule": "Explicit",
+          "source": "runtime_override",
+          "target_expr": "local:CallFunc_Array_Get_Item_3",
+          "target_widget": null
+        },
+        {
+          "bytecode_offset": 4370,
+          "direction": "Right",
+          "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+          "owner": "local:CallFunc_Array_Get_Item_1",
+          "package": "WB_MainGame_BeforeStart_V2",
+          "rule": "Explicit",
+          "source": "runtime_override",
+          "target_expr": "var:WB_ChoiseHandItem_Right",
+          "target_widget": "WB_ChoiseHandItem_Right"
+        },
+        {
+          "direction": "Up",
+          "owner": "DefaultButton",
+          "package": "WB_Setting",
+          "rule": "Stop",
+          "source": "serialized_rule",
+          "target_widget": null
+        },
+        {
+          "direction": "Up",
+          "owner": "Row_Quality",
+          "package": "WB_Setting",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "DefaultButton"
+        },
+        {
+          "direction": "Up",
+          "owner": "Row_VolumeMaster",
+          "package": "WB_Setting",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "DefaultButton"
+        },
+        {
+          "direction": "Down",
+          "owner": "Button_Credits",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_StreamGuide"
+        },
+        {
+          "direction": "Down",
+          "owner": "Button_Exit",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_NewGame"
+        },
+        {
+          "direction": "Down",
+          "owner": "Button_StreamGuide",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_Discord"
+        },
+        {
+          "direction": "Down",
+          "owner": "VerticalBox_0",
+          "package": "WB_Title",
+          "rule": "Wrap",
+          "source": "serialized_rule",
+          "target_widget": null
+        },
+        {
+          "direction": "Down",
+          "owner": "VerticalBox_1",
+          "package": "WB_Title",
+          "rule": "Wrap",
+          "source": "serialized_rule",
+          "target_widget": null
+        },
+        {
+          "bytecode_offset": 294,
+          "direction": "Down",
+          "function": "ExecuteUbergraph_WB_Title",
+          "owner": "var:Button_Credits",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "runtime_override",
+          "target_expr": "var:Button_Discord",
+          "target_widget": "Button_Discord"
+        },
+        {
+          "direction": "Left",
+          "owner": "Button_DeleteSaveGame",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_NewGame"
+        },
+        {
+          "direction": "Left",
+          "owner": "VerticalBox_0",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_Discord"
+        },
+        {
+          "direction": "Right",
+          "owner": "Button_StreamGuide",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_NewGame"
+        },
+        {
+          "direction": "Right",
+          "owner": "VerticalBox_0",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_DeleteSaveGame"
+        },
+        {
+          "direction": "Right",
+          "owner": "VerticalBox_1",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_NewGame"
+        },
+        {
+          "direction": "Up",
+          "owner": "Button_Discord",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_StreamGuide"
+        },
+        {
+          "direction": "Up",
+          "owner": "Button_NewGame",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_Exit"
+        },
+        {
+          "direction": "Up",
+          "owner": "Button_StreamGuide",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "serialized_rule",
+          "target_widget": "Button_Credits"
+        },
+        {
+          "direction": "Up",
+          "owner": "VerticalBox_0",
+          "package": "WB_Title",
+          "rule": "Wrap",
+          "source": "serialized_rule",
+          "target_widget": null
+        },
+        {
+          "direction": "Up",
+          "owner": "VerticalBox_1",
+          "package": "WB_Title",
+          "rule": "Wrap",
+          "source": "serialized_rule",
+          "target_widget": null
+        },
+        {
+          "bytecode_offset": 251,
+          "direction": "Up",
+          "function": "ExecuteUbergraph_WB_Title",
+          "owner": "var:Button_Discord",
+          "package": "WB_Title",
+          "rule": "Explicit",
+          "source": "runtime_override",
+          "target_expr": "var:Button_Credits",
+          "target_widget": "Button_Credits"
+        }
+      ],
+      "expected_explicit_edges": 18,
+      "expected_rule_directions": 22,
+      "expected_runtime_overrides": 5,
+      "expected_unique_bindings": 26,
+      "r13_rules_unknown_item": true
+    },
+    "timers": {
+      "expected_handle_ops": 14,
+      "expected_packages": 4,
+      "expected_sites": 5,
+      "handle_ops": [
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_Coin",
+          "handle_kind": "instance_variable",
+          "handle_var": "Count Timer",
+          "line_index": 40,
+          "offset": 1255,
+          "package": "WB_Coin"
+        },
+        {
+          "call": "K2_IsValidTimerHandle",
+          "call_full": "K2_IsValidTimerHandle",
+          "function": "ExecuteUbergraph_WB_Coin",
+          "handle_kind": "instance_variable",
+          "handle_var": "Count Timer",
+          "line_index": 79,
+          "offset": null,
+          "package": "WB_Coin"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_Coin",
+          "handle_kind": "instance_variable",
+          "handle_var": "Count Timer",
+          "line_index": 101,
+          "offset": 2819,
+          "package": "WB_Coin"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_GameOver_Gauge",
+          "handle_kind": "local_variable",
+          "handle_var": "CallFunc_K2_SetTimerDelegate_ReturnValue",
+          "line_index": 39,
+          "offset": 918,
+          "package": "WB_GameOver_Gauge"
+        },
+        {
+          "call": "K2_IsValidTimerHandle",
+          "call_full": "K2_IsValidTimerHandle",
+          "function": "CompleteTextReveal",
+          "handle_kind": "instance_variable",
+          "handle_var": "Update Text Timer",
+          "line_index": 0,
+          "offset": null,
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_MainGame_DialogueText",
+          "handle_kind": "instance_variable",
+          "handle_var": "Update Text Timer",
+          "line_index": 35,
+          "offset": 992,
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_MainGame_DialogueText",
+          "handle_kind": "instance_variable",
+          "handle_var": "Wait Auto FadeOut Timer",
+          "line_index": 36,
+          "offset": 1012,
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_MainGame_DialogueText",
+          "handle_kind": "instance_variable",
+          "handle_var": "Wait Finish Read Timer",
+          "line_index": 37,
+          "offset": 1032,
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "call": "K2_IsValidTimerHandle",
+          "call_full": "K2_IsValidTimerHandle",
+          "function": "ExecuteUbergraph_WB_MainGame_DialogueText",
+          "handle_kind": "instance_variable",
+          "handle_var": "Update Text Timer",
+          "line_index": 82,
+          "offset": null,
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_MainGame_DialogueText",
+          "handle_kind": "instance_variable",
+          "handle_var": "Update Text Timer",
+          "line_index": 84,
+          "offset": 2258,
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "call": "K2_IsValidTimerHandle",
+          "call_full": "K2_IsValidTimerHandle",
+          "function": "ExecuteUbergraph_WB_MainGame_DialogueText",
+          "handle_kind": "instance_variable",
+          "handle_var": "Update Text Timer",
+          "line_index": 174,
+          "offset": null,
+          "package": "WB_MainGame_DialogueText"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_PlayerAnimation",
+          "handle_kind": "instance_variable",
+          "handle_var": "Timer_UpdateTextureIndex",
+          "line_index": 16,
+          "offset": 414,
+          "package": "WB_PlayerAnimation"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_PlayerAnimation",
+          "handle_kind": "instance_variable",
+          "handle_var": "Timer_UpdateTextureIndex",
+          "line_index": 29,
+          "offset": 650,
+          "package": "WB_PlayerAnimation"
+        },
+        {
+          "call": "K2_ClearAndInvalidateTimerHandle",
+          "call_full": "K2_ClearAndInvalidateTimerHandle",
+          "function": "ExecuteUbergraph_WB_PlayerAnimation",
+          "handle_kind": "instance_variable",
+          "handle_var": "Timer_UpdateTextureIndex",
+          "line_index": 40,
+          "offset": 846,
+          "package": "WB_PlayerAnimation"
+        }
+      ],
+      "r13_has_timer_code": false,
+      "sites": [
+        {
+          "call": "Engine.KismetSystemLibrary:K2_SetTimerDelegate",
+          "delegate_function": "Update Coin Text",
+          "delegate_var": "K2Node_CreateDelegate_OutputDelegate_2",
+          "function": "ExecuteUbergraph_WB_Coin",
+          "initial_start_delay": 0.0,
+          "initial_start_delay_variance": 0.0,
+          "line_index": 44,
+          "looping": true,
+          "max_once_per_frame": false,
+          "package": "WB_Coin",
+          "time": 0.02
+        },
+        {
+          "call": "Engine.KismetSystemLibrary:K2_SetTimerDelegate",
+          "delegate_function": "Update",
+          "delegate_var": "K2Node_CreateDelegate_OutputDelegate",
+          "function": "ExecuteUbergraph_WB_GameOver_Gauge",
+          "initial_start_delay": 0.0,
+          "initial_start_delay_variance": 0.0,
+          "line_index": 15,
+          "looping": true,
+          "max_once_per_frame": false,
+          "package": "WB_GameOver_Gauge",
+          "time": 0.05
+        },
+        {
+          "call": "Engine.KismetSystemLibrary:K2_SetTimerDelegate",
+          "delegate_function": "Update Text",
+          "delegate_var": "K2Node_CreateDelegate_OutputDelegate_2",
+          "function": "ExecuteUbergraph_WB_MainGame_DialogueText",
+          "initial_start_delay": 0.0,
+          "initial_start_delay_variance": 0.0,
+          "line_index": 57,
+          "looping": true,
+          "max_once_per_frame": true,
+          "package": "WB_MainGame_DialogueText",
+          "time": "CallFunc_GetTextRevealIntervalSeconds_ReturnValue"
+        },
+        {
+          "call": "Engine.KismetSystemLibrary:K2_SetTimerDelegate",
+          "delegate_function": "On FinishRead",
+          "delegate_var": "K2Node_CreateDelegate_OutputDelegate_6",
+          "function": "ExecuteUbergraph_WB_MainGame_DialogueText",
+          "initial_start_delay": 0.0,
+          "initial_start_delay_variance": 0.0,
+          "line_index": 87,
+          "looping": false,
+          "max_once_per_frame": true,
+          "package": "WB_MainGame_DialogueText",
+          "time": 1.0
+        },
+        {
+          "call": "Engine.KismetSystemLibrary:K2_SetTimerDelegate",
+          "delegate_function": "Update Texture Index",
+          "delegate_var": "K2Node_CreateDelegate_OutputDelegate",
+          "function": "ExecuteUbergraph_WB_PlayerAnimation",
+          "initial_start_delay": 0.0,
+          "initial_start_delay_variance": 0.0,
+          "line_index": 36,
+          "looping": true,
+          "max_once_per_frame": true,
+          "package": "WB_PlayerAnimation",
+          "time": 0.041667
+        }
+      ]
+    }
+  },
+  "r13_registry": {
+    "flow_field_mismatches": [],
+    "flows": 37,
+    "functional_screens": 18,
+    "note": "analysis/ui/inputs/r13_registry.json is the r13 baseline registry (same 18 screens / 37 flows as p10 by trigger/result text); it has no navigation/timer/animation binding data.",
+    "screen_ids_equal_p10": true
+  },
+  "r13_runtime_report": {
+    "actions_total": 60,
+    "present": true,
+    "schema": "dgps4.ui_bindings_report/1",
+    "screens_with_actions": 14,
+    "summary": {
+      "by_kind": {
+        "delegate": {
+          "resolved": 16,
+          "total": 16
+        },
+        "focusable": {
+          "resolved": 55,
+          "total": 55
+        },
+        "screen_group": {
+          "resolved": 17,
+          "total": 17
+        },
+        "screen_package": {
+          "resolved": 153,
+          "total": 153
+        },
+        "text_key": {
+          "resolved": 82,
+          "total": 82
+        },
+        "widget": {
+          "resolved": 5,
+          "total": 5
+        }
+      },
+      "resolved": 328,
+      "runtime_only_resolved": 2,
+      "total": 328,
+      "unresolved": 0
+    }
+  },
+  "schema": "dgps4.p18_agent49_r13_gap_audit/1",
+  "screens": {
+    "controls": {
+      "extra_in_r13": [],
+      "matches": true,
+      "missing_in_r13": [],
+      "p10_exact_controls": 45,
+      "p10_row_wildcard_total": 15,
+      "r13_row_controls": 15,
+      "r13_static_controls": 45
+    },
+    "kind_layer_mismatches": [],
+    "p10_count": 18,
+    "p10_minus_r13": [],
+    "r13_count": 18,
+    "r13_minus_p10": [],
+    "rows": [
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "root",
+        "layer_r13": "root",
+        "p10_controls": [],
+        "p10_packages": [
+          "WB_Boot",
+          "WB_LanguageSelect"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [],
+        "r13_groups": [
+          "boot"
+        ],
+        "r13_layouts": [
+          "WB_Boot"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [],
+        "screen": "boot"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "modal",
+        "layer_r13": "modal",
+        "p10_controls": [
+          "left",
+          "right"
+        ],
+        "p10_packages": [
+          "WB_Choise",
+          "WB_ChoiseHandItem_Right",
+          "WB_ChoiseSimple",
+          "WB_ChoiseSimpleButton"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "left",
+          "right"
+        ],
+        "r13_groups": [
+          "choice"
+        ],
+        "r13_layouts": [
+          "WB_Choise"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "left",
+          "right"
+        ],
+        "screen": "choice"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "modal",
+        "layer_r13": "modal",
+        "p10_controls": [
+          "option",
+          "new_game"
+        ],
+        "p10_packages": [
+          "WB_Choise",
+          "WB_ChoiseHandItem_Right",
+          "WB_ChoiseSimple",
+          "WB_ChoiseSimpleButton"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "new_game",
+          "option"
+        ],
+        "r13_groups": [
+          "choice"
+        ],
+        "r13_layouts": [
+          "WB_ChoiseSimple",
+          "WB_ChoiseSimpleButton"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "new_game",
+          "option"
+        ],
+        "screen": "choice_simple"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "overlay",
+        "layer_r13": "overlay",
+        "p10_controls": [
+          "skip"
+        ],
+        "p10_packages": [
+          "WB_ComicEvent"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "skip"
+        ],
+        "r13_groups": [
+          "comic"
+        ],
+        "r13_layouts": [
+          "WB_ComicEvent"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "skip"
+        ],
+        "screen": "comic"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "modal",
+        "layer_r13": "modal",
+        "p10_controls": [
+          "back",
+          "scroll_up",
+          "scroll_down"
+        ],
+        "p10_packages": [
+          "WB_Credits",
+          "WB_DifficultyCard",
+          "WB_DifficultySelect",
+          "WB_Title",
+          "WB_Title_Logo"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "back",
+          "scroll_down",
+          "scroll_up"
+        ],
+        "r13_groups": [
+          "title"
+        ],
+        "r13_layouts": [
+          "WB_Credits"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "back",
+          "scroll_down",
+          "scroll_up"
+        ],
+        "screen": "credits"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "modal",
+        "layer_r13": "modal",
+        "p10_controls": [
+          "card_normal",
+          "card_hard",
+          "yes",
+          "no"
+        ],
+        "p10_packages": [
+          "WB_Credits",
+          "WB_DifficultyCard",
+          "WB_DifficultySelect",
+          "WB_Title",
+          "WB_Title_Logo"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "card_hard",
+          "card_normal",
+          "no",
+          "yes"
+        ],
+        "r13_groups": [
+          "title"
+        ],
+        "r13_layouts": [
+          "WB_DifficultySelect"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "card_hard",
+          "card_normal",
+          "no",
+          "yes"
+        ],
+        "screen": "difficulty_select"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "overlay",
+        "layer_r13": "overlay",
+        "p10_controls": [],
+        "p10_packages": [
+          "WB_Ending",
+          "WB_Ending_Kari"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [],
+        "r13_groups": [
+          "ending"
+        ],
+        "r13_layouts": [
+          "WB_Ending"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [],
+        "screen": "ending"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "overlay",
+        "layer_r13": "overlay",
+        "p10_controls": [],
+        "p10_packages": [
+          "WB_Ending",
+          "WB_Ending_Kari"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [],
+        "r13_groups": [
+          "ending"
+        ],
+        "r13_layouts": [
+          "WB_Ending_Kari"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [],
+        "screen": "ending_kari"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "overlay",
+        "layer_r13": "overlay",
+        "p10_controls": [
+          "trick_list",
+          "setting",
+          "title_button",
+          "quit_button",
+          "back"
+        ],
+        "p10_packages": [
+          "WB_GameMenu",
+          "WB_GameMenu_OpenButton",
+          "WB_GameMenu_QuitDialogue",
+          "WB_GameMenu_SoulButton",
+          "WB_Setting",
+          "WB_Setting_ChoiceButton",
+          "WB_Setting_ChoiceButtonLang",
+          "WB_Setting_Confirm",
+          "WB_Setting_OptionList",
+          "WB_Setting_OptionRow",
+          "WB_Setting_TabButton",
+          "WB_Setting_VolumeRow",
+          "WB_TrickList",
+          "WB_TrickList_Card",
+          "WB_TrickList_RankPanel"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "back",
+          "quit_button",
+          "setting",
+          "title_button",
+          "trick_list"
+        ],
+        "r13_groups": [
+          "game_menu"
+        ],
+        "r13_layouts": [
+          "WB_GameMenu"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "back",
+          "quit_button",
+          "setting",
+          "title_button",
+          "trick_list"
+        ],
+        "screen": "game_menu"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "overlay",
+        "layer_r13": "overlay",
+        "p10_controls": [],
+        "p10_packages": [
+          "WB_GameMenu",
+          "WB_GameMenu_OpenButton",
+          "WB_GameMenu_QuitDialogue",
+          "WB_GameMenu_SoulButton",
+          "WB_Setting",
+          "WB_Setting_ChoiceButton",
+          "WB_Setting_ChoiceButtonLang",
+          "WB_Setting_Confirm",
+          "WB_Setting_OptionList",
+          "WB_Setting_OptionRow",
+          "WB_Setting_TabButton",
+          "WB_Setting_VolumeRow",
+          "WB_TrickList",
+          "WB_TrickList_Card",
+          "WB_TrickList_RankPanel"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [],
+        "r13_groups": [
+          "game_menu"
+        ],
+        "r13_layouts": [
+          "WB_GameMenu_QuitDialogue"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [],
+        "screen": "game_menu_quit"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "overlay",
+        "layer_r13": "overlay",
+        "p10_controls": [
+          "skip",
+          "title_screen",
+          "retry"
+        ],
+        "p10_packages": [
+          "WB_Choise",
+          "WB_GameOver",
+          "WB_GameOver_Gauge",
+          "WB_GameOver_StatusUp",
+          "WB_LevelUpOk"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "retry",
+          "skip",
+          "title_screen"
+        ],
+        "r13_groups": [
+          "game_over",
+          "choice"
+        ],
+        "r13_layouts": [
+          "WB_GameOver",
+          "WB_Choise"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "retry",
+          "skip",
+          "title_screen"
+        ],
+        "screen": "game_over"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "modal",
+        "layer_r13": "modal",
+        "p10_controls": [
+          "confirm"
+        ],
+        "p10_packages": [
+          "WB_Boot",
+          "WB_LanguageSelect"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "confirm"
+        ],
+        "r13_groups": [
+          "boot"
+        ],
+        "r13_layouts": [
+          "WB_LanguageSelect"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "confirm"
+        ],
+        "screen": "language_select"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "root",
+        "layer_r13": "root",
+        "p10_controls": [
+          "open_game_menu"
+        ],
+        "p10_packages": [
+          "WB_CoinFlip",
+          "WB_CoinFlipResult",
+          "WB_GlassLabel",
+          "WB_MainGame",
+          "WB_MainGame_BeforeStart",
+          "WB_MainGame_BeforeStart_V2",
+          "WB_MainGame_Board",
+          "WB_MainGame_Board_Back",
+          "WB_MainGame_Board_Drink",
+          "WB_MainGame_Board_Score",
+          "WB_MainGame_CurrentFamRule",
+          "WB_MainGame_DialogueText",
+          "WB_MainGame_DrawCard",
+          "WB_MainGame_DrinkDeckBonus",
+          "WB_MainGame_FamTrickHelpDialog",
+          "WB_MainGame_HandCheck",
+          "WB_MainGame_HandCheckButton",
+          "WB_MainGame_Rope",
+          "WB_MainGame_RountTurnCount",
+          "WB_MainGame_RunSkill",
+          "WB_MainGame_SelectGlassGuide",
+          "WB_MainGame_SelectSkillCard",
+          "WB_MainGame_SelectSkillItem",
+          "WB_MainGame_SelectSkillItem_Hover",
+          "WB_MainGame_SkillCard",
+          "WB_MainGame_SkillCard_Draw",
+          "WB_MainGame_StatusCheck",
+          "WB_MainGame_StatusCheckButton",
+          "WB_MainGame_SuggestFamRule",
+          "WB_OverkillBonus"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "open_game_menu"
+        ],
+        "r13_groups": [
+          "main_hud"
+        ],
+        "r13_layouts": [
+          "WB_MainGame"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "open_game_menu"
+        ],
+        "screen": "main_hud"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "modal",
+        "layer_r13": "modal",
+        "p10_controls": [
+          "tab_basic",
+          "tab_sound",
+          "tab_language",
+          "reset_defaults",
+          "15",
+          "decide",
+          "back"
+        ],
+        "p10_packages": [
+          "WB_Setting",
+          "WB_Setting_ChoiceButton",
+          "WB_Setting_ChoiceButtonLang",
+          "WB_Setting_Confirm",
+          "WB_Setting_OptionList",
+          "WB_Setting_OptionRow",
+          "WB_Setting_TabButton",
+          "WB_Setting_VolumeRow"
+        ],
+        "p10_row_wildcard": 15,
+        "r13_controls": [
+          "back",
+          "decide",
+          "reset_defaults",
+          "row_frame_rate",
+          "row_keyboard_layout",
+          "row_look_invert",
+          "row_look_sensitivity",
+          "row_quality",
+          "row_resolution",
+          "row_search_fov",
+          "row_search_move_speed",
+          "row_special_effect",
+          "row_text_speed",
+          "row_volume_bgm",
+          "row_volume_master",
+          "row_volume_se",
+          "row_volume_voice",
+          "row_window_mode",
+          "tab_basic",
+          "tab_language",
+          "tab_sound"
+        ],
+        "r13_groups": [
+          "settings"
+        ],
+        "r13_layouts": [
+          "WB_Setting"
+        ],
+        "r13_row_controls": [
+          "row_frame_rate",
+          "row_keyboard_layout",
+          "row_look_invert",
+          "row_look_sensitivity",
+          "row_quality",
+          "row_resolution",
+          "row_search_fov",
+          "row_search_move_speed",
+          "row_special_effect",
+          "row_text_speed",
+          "row_volume_bgm",
+          "row_volume_master",
+          "row_volume_se",
+          "row_volume_voice",
+          "row_window_mode"
+        ],
+        "report_actions": [
+          "back",
+          "decide",
+          "reset_defaults",
+          "row_frame_rate",
+          "row_keyboard_layout",
+          "row_look_invert",
+          "row_look_sensitivity",
+          "row_quality",
+          "row_resolution",
+          "row_search_fov",
+          "row_search_move_speed",
+          "row_special_effect",
+          "row_text_speed",
+          "row_volume_bgm",
+          "row_volume_master",
+          "row_volume_se",
+          "row_volume_voice",
+          "row_window_mode",
+          "tab_basic",
+          "tab_language",
+          "tab_sound"
+        ],
+        "screen": "settings"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "modal",
+        "layer_r13": "modal",
+        "p10_controls": [
+          "yes",
+          "no"
+        ],
+        "p10_packages": [
+          "WB_Setting",
+          "WB_Setting_ChoiceButton",
+          "WB_Setting_ChoiceButtonLang",
+          "WB_Setting_Confirm",
+          "WB_Setting_OptionList",
+          "WB_Setting_OptionRow",
+          "WB_Setting_TabButton",
+          "WB_Setting_VolumeRow"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "no",
+          "yes"
+        ],
+        "r13_groups": [
+          "settings",
+          "game_menu"
+        ],
+        "r13_layouts": [
+          "WB_Setting_Confirm"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "no",
+          "yes"
+        ],
+        "screen": "settings_confirm"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "modal",
+        "layer_r13": "modal",
+        "p10_controls": [
+          "back",
+          "prev_page",
+          "next_page"
+        ],
+        "p10_packages": [
+          "WB_TipsList",
+          "WB_TipsList_Entry"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "back",
+          "next_page",
+          "prev_page"
+        ],
+        "r13_groups": [
+          "tips"
+        ],
+        "r13_layouts": [
+          "WB_TipsList"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "back",
+          "next_page",
+          "prev_page"
+        ],
+        "screen": "tips"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "root",
+        "layer_r13": "root",
+        "p10_controls": [
+          "new_game",
+          "continue",
+          "challenge",
+          "setting",
+          "exit",
+          "discord",
+          "twitter",
+          "issue",
+          "credits",
+          "stream_guide",
+          "delete_save"
+        ],
+        "p10_packages": [
+          "WB_Credits",
+          "WB_DifficultyCard",
+          "WB_DifficultySelect",
+          "WB_Title",
+          "WB_Title_Logo"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "challenge",
+          "continue",
+          "credits",
+          "delete_save",
+          "discord",
+          "exit",
+          "issue",
+          "new_game",
+          "setting",
+          "stream_guide",
+          "twitter"
+        ],
+        "r13_groups": [
+          "title"
+        ],
+        "r13_layouts": [
+          "WB_Title"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "challenge",
+          "continue",
+          "credits",
+          "delete_save",
+          "discord",
+          "exit",
+          "issue",
+          "new_game",
+          "setting",
+          "stream_guide",
+          "twitter"
+        ],
+        "screen": "title"
+      },
+      {
+        "controls_extra_in_r13": [],
+        "controls_missing_in_r13": [],
+        "kind_matches_layer": true,
+        "kind_p10": "overlay",
+        "layer_r13": "overlay",
+        "p10_controls": [
+          "back"
+        ],
+        "p10_packages": [
+          "WB_GameMenu",
+          "WB_GameMenu_OpenButton",
+          "WB_GameMenu_QuitDialogue",
+          "WB_GameMenu_SoulButton",
+          "WB_Setting",
+          "WB_Setting_ChoiceButton",
+          "WB_Setting_ChoiceButtonLang",
+          "WB_Setting_Confirm",
+          "WB_Setting_OptionList",
+          "WB_Setting_OptionRow",
+          "WB_Setting_TabButton",
+          "WB_Setting_VolumeRow",
+          "WB_TrickList",
+          "WB_TrickList_Card",
+          "WB_TrickList_RankPanel"
+        ],
+        "p10_row_wildcard": 0,
+        "r13_controls": [
+          "back"
+        ],
+        "r13_groups": [
+          "game_menu"
+        ],
+        "r13_layouts": [
+          "WB_TrickList"
+        ],
+        "r13_row_controls": [],
+        "report_actions": [
+          "back"
+        ],
+        "screen": "trick_list"
+      }
+    ]
+  },
+  "verdict": {
+    "controls_complete": true,
+    "r13_missing_flows": 37,
+    "r13_missing_named_animations": 77,
+    "r13_missing_nav_bindings": 26,
+    "r13_missing_timer_ops": 14,
+    "r13_missing_timer_sites": 5
+  }
+}

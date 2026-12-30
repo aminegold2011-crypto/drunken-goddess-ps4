@@ -40,6 +40,26 @@ on:
         required: false
         default: false
         type: boolean
+      split_release:
+        description: "ps4-full-package: split the built PKG into <2 GiB release parts + SHA256SUMS and verify (default true)"
+        required: false
+        default: true
+        type: boolean
+      shader_dir:
+        description: "ps4-full-package: optional host dir of compiled GNM .sb shaders staged at assets/shaders/"
+        required: false
+        default: ""
+        type: string
+      prepared_movies_manifest:
+        description: "ps4-full-package: optional prepared_movies_manifest.json staged at assets/prepared_movies_manifest.json"
+        required: false
+        default: ""
+        type: string
+      reference_dir:
+        description: "ps4-full-package: bundle reference metadata dir (default repo analysis/bundle; use analysis/bundle_v2 for bundle v2)"
+        required: false
+        default: ""
+        type: string
   pull_request:
     paths:
       - ".github/workflows/build-ps4.yml"
@@ -660,7 +680,10 @@ jobs:
           PS4_PACKAGE_MODE: ${{ inputs.package_mode || 'fixture' }}
           PS4_BUNDLE_DIR: ${{ inputs.bundle_dir }}
           PS4_PACKAGE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-          PS4_REFERENCE_DIR: ${{ github.workspace }}/analysis/bundle
+          PS4_SPLIT_RELEASE: ${{ (github.event_name != 'workflow_dispatch' || inputs.split_release) && '1' || '0' }}
+          PS4_SHADER_DIR: ${{ inputs.shader_dir }}
+          PS4_PREPARED_MOVIES_MANIFEST: ${{ inputs.prepared_movies_manifest }}
+          PS4_REFERENCE_DIR: ${{ inputs.reference_dir || format('{0}/analysis/bundle', github.workspace) }}
         run: bash scripts/ps4/ci/build-ps4-full-package.sh
 
       - name: Upload full PS4 package artifacts
@@ -704,6 +727,14 @@ jobs:
             else
               echo ""
               echo "Full package build did not produce checksums; see the build log above."
+            fi
+            if [ -f "${PS4_OUT_DIR}/release/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Split release checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/release/SHA256SUMS.txt"
+              echo '```'
             fi
             if [ -f "${PS4_OUT_DIR}/full-package.pkg-build.txt" ]; then
               echo ""

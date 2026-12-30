@@ -40,6 +40,10 @@ struct WidgetNode {
     // Text content + style.
     TextSpec text;
     std::string resolved_text;
+    // Name of the FText parameter on an embedded UserWidget instance (e.g.
+    // "HeadingText", "LabelText", "ComponentText") that supplied `text`; used
+    // by expansion to pick the matching inner TextBlock.
+    std::string promoted_text_property;
 
     // Brushes (Image brush, Border background, Button style states, ProgressBar).
     Brush brush;

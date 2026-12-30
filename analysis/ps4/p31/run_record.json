@@ -1,0 +1,98 @@
+{
+  "schema": "dgps4.device_run.v1",
+  "run_id": "p31-20261230",
+  "host": "",
+  "created_at": "2026-12-30T13:44:42Z",
+  "evaluated_at": "2026-12-30T13:45:58Z",
+  "full_startup": true,
+  "overall": "pending",
+  "summary": {
+    "pass": 0,
+    "fail": 0,
+    "pending": 10,
+    "total": 10
+  },
+  "manifest": {
+    "status": "ok",
+    "checked": 3,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0,
+    "reasons": [],
+    "sha256": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776"
+  },
+  "telemetry_file": "",
+  "subsystems": {
+    "boot": {
+      "status": "pending",
+      "reasons": [
+        "no telemetry.log or klog.log evidence yet"
+      ],
+      "evidence": []
+    },
+    "telemetry_fatal": {
+      "status": "pending",
+      "reasons": [
+        "no telemetry.log or klog.log evidence yet"
+      ],
+      "evidence": []
+    },
+    "gnm_firstlight": {
+      "status": "pending",
+      "reasons": [
+        "no first-light log marker or capture yet (PSBC shaders + on-console run pending)"
+      ],
+      "evidence": []
+    },
+    "ui_2d": {
+      "status": "pending",
+      "reasons": [
+        "no UI 2D device evidence yet (harness wiring pending)"
+      ],
+      "evidence": []
+    },
+    "audio": {
+      "status": "pending",
+      "reasons": [
+        "no audio telemetry keys yet (device audio harness pending)"
+      ],
+      "evidence": []
+    },
+    "video": {
+      "status": "pending",
+      "reasons": [
+        "no video device evidence yet (on-device decoder/VideoOut check pending)"
+      ],
+      "evidence": []
+    },
+    "pad": {
+      "status": "pending",
+      "reasons": [
+        "no DS4 mapping evidence yet (input wiring/on-console check pending)"
+      ],
+      "evidence": []
+    },
+    "saves": {
+      "status": "pending",
+      "reasons": [
+        "no save/load evidence yet (PS4 save path check pending)"
+      ],
+      "evidence": []
+    },
+    "console_commands": {
+      "status": "pending",
+      "reasons": [
+        "no on-console CLI evidence yet (console run pending)"
+      ],
+      "evidence": []
+    },
+    "cleanup": {
+      "status": "pending",
+      "reasons": [
+        "no cleanup record yet (run not executed on hardware)"
+      ],
+      "evidence": []
+    }
+  },
+  "notes": ""
+}

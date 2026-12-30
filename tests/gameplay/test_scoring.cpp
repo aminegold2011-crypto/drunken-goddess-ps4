@@ -282,7 +282,7 @@ DG_TEST(difficulty_selection_and_preview) {
   const ScoringCatalog& catalog = default_catalog();
   DifficultyPreview preview = preview_difficulty(catalog, Difficulty::Hard, ScoringHooks{});
   DG_CHECK(preview.difficulty == Difficulty::Hard);
-  DG_CHECK(!preview.resolved);
+  DG_CHECK(preview.resolved);
   DG_CHECK_EQ(preview.level, 1);
   DG_CHECK_EQ(preview.max_level, 20);
   DG_CHECK_EQ(preview.effective_total_xp, 0);
@@ -386,7 +386,7 @@ DG_TEST(xp_table_prefix_sums_and_level_lookup) {
   DG_CHECK_EQ(reference_max_total_xp(Difficulty::Hard), 1934);
 
   ScoringHooks hooks;
-  DG_CHECK(cumulative_xp_is_hypothesis(hooks));
+  DG_CHECK(!cumulative_xp_is_hypothesis(hooks));
   DG_CHECK(resolve_cumulative_xp_table(Difficulty::Normal) == cumulative_normal);
   DG_CHECK_EQ(max_player_level(catalog, Difficulty::Normal, hooks), 20);
   DG_CHECK_EQ(player_level_for_total_xp(Difficulty::Normal, -5, hooks), 1);
@@ -420,8 +420,8 @@ DG_TEST(battle_xp_and_level_param_rows) {
   DG_CHECK_EQ(basic.run_alcohol_consumed, 5);
   DG_CHECK(basic.difficulty == Difficulty::Normal);
   DG_CHECK_NEAR(basic.xp_multiplier, 1.0, 1e-12);
-  DG_CHECK(!basic.multiplier_resolved);
-  DG_CHECK(!basic.grant_resolved);
+  DG_CHECK(basic.multiplier_resolved);
+  DG_CHECK(basic.grant_resolved);
   DG_CHECK_EQ(basic.xp_granted, 5);
   DG_CHECK_EQ(basic.total_xp_before, 0);
   DG_CHECK_EQ(basic.total_xp_after, 5);
@@ -458,13 +458,15 @@ DG_TEST(battle_xp_and_level_param_rows) {
   DG_CHECK_EQ(custom.level_before, 1);
   DG_CHECK_EQ(custom.level_after, 2);
 
+  // Recovered GetLevelParams emits the four descriptor rows only.
   const std::vector<LevelStatRow> lv1_rows = level_stat_rows(catalog, 1, ScoringHooks{});
-  DG_CHECK_EQ(lv1_rows.size(), static_cast<std::size_t>(6));
-  if (lv1_rows.size() == 6) {
+  DG_CHECK_EQ(lv1_rows.size(), static_cast<std::size_t>(4));
+  if (lv1_rows.size() == 4) {
     DG_CHECK_EQ(lv1_rows[0].parameter_name, "AlcoholMax");
     DG_CHECK_EQ(lv1_rows[0].display_key, "SYS_05BTN_MNU_020");
     DG_CHECK_EQ(lv1_rows[0].value, 15);
     DG_CHECK_EQ(lv1_rows[1].parameter_name, "TrickCount");
+    DG_CHECK_EQ(lv1_rows[1].display_key, "SYS_05BTN_MNU_022");
     DG_CHECK_EQ(lv1_rows[1].value, 0);
     DG_CHECK_EQ(lv1_rows[2].parameter_name, "HandLimit");
     DG_CHECK_EQ(lv1_rows[2].display_key, "SYS_05BTN_MNU_023");
@@ -472,20 +474,14 @@ DG_TEST(battle_xp_and_level_param_rows) {
     DG_CHECK_EQ(lv1_rows[3].parameter_name, "LP");
     DG_CHECK_EQ(lv1_rows[3].display_key, "SYS_05BTN_MNU_021");
     DG_CHECK_EQ(lv1_rows[3].value, 0);
-    DG_CHECK_EQ(lv1_rows[4].parameter_name, "SoulCapacity");
-    DG_CHECK_EQ(lv1_rows[4].value, 3);
-    DG_CHECK_EQ(lv1_rows[5].parameter_name, "SoulVariety");
-    DG_CHECK_EQ(lv1_rows[5].value, 7);
   }
   const std::vector<LevelStatRow> lv6_rows = level_stat_rows(catalog, 6, ScoringHooks{});
-  DG_CHECK_EQ(lv6_rows.size(), static_cast<std::size_t>(6));
-  if (lv6_rows.size() == 6) {
+  DG_CHECK_EQ(lv6_rows.size(), static_cast<std::size_t>(4));
+  if (lv6_rows.size() == 4) {
     DG_CHECK_EQ(lv6_rows[0].value, 20);
     DG_CHECK_EQ(lv6_rows[1].value, 1);
     DG_CHECK_EQ(lv6_rows[2].value, 4);
     DG_CHECK_EQ(lv6_rows[3].value, 2);
-    DG_CHECK_EQ(lv6_rows[4].value, 4);
-    DG_CHECK_EQ(lv6_rows[5].value, 7);
   }
   DG_CHECK(level_stat_rows(catalog, 99, ScoringHooks{}).empty());
 
@@ -507,11 +503,11 @@ DG_TEST(battle_xp_and_level_param_rows) {
   LpResolution lp1 = resolve_level_lp(catalog, 1, ScoringHooks{});
   DG_CHECK_EQ(lp1.raw_lp, 0);
   DG_CHECK_EQ(lp1.value, 0);
-  DG_CHECK(!lp1.resolved);
+  DG_CHECK(lp1.resolved);  // recovered p07 U05: LP column is absolute
   LpResolution lp3 = resolve_level_lp(catalog, 3, ScoringHooks{});
   DG_CHECK_EQ(lp3.raw_lp, 1);
   DG_CHECK_EQ(lp3.value, 1);
-  DG_CHECK(!lp3.resolved);
+  DG_CHECK(lp3.resolved);
   LpResolution lp_missing = resolve_level_lp(catalog, 99, ScoringHooks{});
   DG_CHECK_EQ(lp_missing.value, 0);
   DG_CHECK(!lp_missing.resolved);
@@ -523,8 +519,8 @@ DG_TEST(battle_xp_and_level_param_rows) {
   DG_CHECK_EQ(lp_custom.raw_lp, 0);
   DG_CHECK_EQ(lp_custom.value, 5);
   const auto lp_rows = level_stat_rows(catalog, 1, lp_hooks);
-  DG_CHECK_EQ(lp_rows.size(), static_cast<std::size_t>(6));
-  if (lp_rows.size() == 6) {
+  DG_CHECK_EQ(lp_rows.size(), static_cast<std::size_t>(4));
+  if (lp_rows.size() == 4) {
     DG_CHECK_EQ(lp_rows[3].value, 5);
   }
   ScoringHooks key_hooks;
@@ -532,19 +528,18 @@ DG_TEST(battle_xp_and_level_param_rows) {
     return name == "TrickCount" ? "KEY_TRICK_COUNT" : "";
   };
   const auto key_rows = level_stat_rows(catalog, 1, key_hooks);
-  DG_CHECK_EQ(key_rows.size(), static_cast<std::size_t>(6));
-  if (key_rows.size() == 6) {
+  DG_CHECK_EQ(key_rows.size(), static_cast<std::size_t>(4));
+  if (key_rows.size() == 4) {
     DG_CHECK_EQ(key_rows[1].display_key, "KEY_TRICK_COUNT");
     DG_CHECK_EQ(key_rows[0].display_key, "");
   }
 
   const auto diff_1_6 = level_up_param_diff(catalog, 1, 6, ScoringHooks{});
-  DG_CHECK_EQ(diff_1_6.size(), static_cast<std::size_t>(5));
+  DG_CHECK_EQ(diff_1_6.size(), static_cast<std::size_t>(4));
   bool saw_alcohol = false;
   bool saw_trick = false;
   bool saw_hand = false;
   bool saw_lp = false;
-  bool saw_soul = false;
   for (const LevelParamDiff& diff : diff_1_6) {
     if (diff.parameter_name == "AlcoholMax") {
       saw_alcohol = true;
@@ -565,13 +560,9 @@ DG_TEST(battle_xp_and_level_param_rows) {
       DG_CHECK_EQ(diff.old_value, 0);
       DG_CHECK_EQ(diff.new_value, 2);
       DG_CHECK_EQ(diff.display_key, "SYS_05BTN_MNU_021");
-    } else if (diff.parameter_name == "SoulCapacity") {
-      saw_soul = true;
-      DG_CHECK_EQ(diff.old_value, 3);
-      DG_CHECK_EQ(diff.new_value, 4);
     }
   }
-  DG_CHECK(saw_alcohol && saw_trick && saw_hand && saw_lp && saw_soul);
+  DG_CHECK(saw_alcohol && saw_trick && saw_hand && saw_lp);
   DG_CHECK(level_up_param_diff(catalog, 6, 6, ScoringHooks{}).empty());
   ScoringHooks diff_hooks;
   diff_hooks.level_up_param_diff = [](int old_level, int new_level, const ScoringCatalog&) {
@@ -588,7 +579,7 @@ DG_TEST(battle_xp_and_level_param_rows) {
 DG_TEST(gauge_increment_finish_and_state) {
   const ScoringCatalog& catalog = default_catalog();
   GrowthGauge gauge(catalog, Difficulty::Normal, 0, 1, ScoringHooks{});
-  DG_CHECK(gauge.cumulative_table_hypothesis());
+  DG_CHECK(!gauge.cumulative_table_hypothesis());
   DG_CHECK_EQ(gauge.need_total_xp().size(), static_cast<std::size_t>(20));
   DG_CHECK_EQ(gauge.max_level(), 20);
   GaugeTextState s = gauge.state();
@@ -872,8 +863,11 @@ DG_TEST(growth_choice_dialog_layout_and_plan) {
   DG_CHECK_EQ(base.left_text_en, "Title Screen");
   DG_CHECK_EQ(base.right_text_key, "SYS_05BTN_TTL_000");
   DG_CHECK_EQ(base.right_text_en, "New Game");
-  DG_CHECK(base.use_money);
-  DG_CHECK(!base.retry_text_resolved);
+  // p07 U16: WB_GameOver sets WB_Choise UseMoney=false and resolves the retry
+  // label natively (empty override -> default key).
+  DG_CHECK(!base.use_money);
+  DG_CHECK(!base.hide_retry_button);
+  DG_CHECK(base.retry_text_resolved);
   DG_CHECK_EQ(base.events.size(), static_cast<std::size_t>(1));
   DG_CHECK(has_rule(base.events, "g02.growth.choice"));
   check_events_registered(base.events);
@@ -882,9 +876,18 @@ DG_TEST(growth_choice_dialog_layout_and_plan) {
       build_choice_dialog(catalog, "SYS_05BTN_END_020", ScoringHooks{});
   DG_CHECK_EQ(override_model.right_text_key, "SYS_05BTN_END_020");
   DG_CHECK_EQ(override_model.right_text_en, "Continue");
-  DG_CHECK(!override_model.retry_text_resolved);
+  DG_CHECK(override_model.retry_text_resolved);
   DG_CHECK(has_rule(override_model.events, "g02.growth.retry_text"));
   check_events_registered(override_model.events);
+
+  ChoiceDialogModel hidden =
+      build_choice_dialog(catalog, "SYS_05BTN_END_020", ScoringHooks{}, true);
+  DG_CHECK(hidden.hide_retry_button);
+  DG_CHECK(hidden.retry_text_resolved);
+  DG_CHECK(hidden.right_text_key.empty());
+  DG_CHECK(hidden.right_text_en.empty());
+  DG_CHECK(has_rule(hidden.events, "g02.growth.retry_text"));
+  check_events_registered(hidden.events);
 
   ChoiceDialogModel missing = build_choice_dialog(catalog, "SYS_UNKNOWN_KEY");
   DG_CHECK_EQ(missing.right_text_key, "SYS_UNKNOWN_KEY");
@@ -1090,7 +1093,7 @@ DG_TEST(coin_step_plan_and_animator) {
   DG_CHECK(zero.plays_gain_coins_se);
   DG_CHECK_EQ(zero.selected_se_name, "GainCoins");
   DG_CHECK_EQ(zero.label_diff, 0);
-  DG_CHECK_EQ(zero.change_label, "0");
+  DG_CHECK_EQ(zero.change_label, "+0");  // recovered MakeSignedNumberText
 
   CoinChangePlan hidden = plan_coin_change(50, 60, false);
   DG_CHECK(hidden.widget_visible == false);
@@ -1203,12 +1206,14 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   input.overkill_excess = 12;
   input.difficulty = Difficulty::Hard;
 
+  // Recovered p07 U08/U11: fallback level multiplier 2, overkill excess
+  // 42-30=12 >= margin 10 adds 5*12: 2*42 + 60 = 144.
   VictoryCoinReward unresolved = evaluate_victory_coin_reward(input);
-  DG_CHECK(!unresolved.resolved);
-  DG_CHECK_EQ(unresolved.coins_before_multipliers, 0);
-  DG_CHECK_EQ(unresolved.coins, 0);
+  DG_CHECK(unresolved.resolved);
+  DG_CHECK_EQ(unresolved.coins_before_multipliers, 144);
+  DG_CHECK_EQ(unresolved.coins, 144);
   DG_CHECK(!unresolved.multipliers_applied);
-  DG_CHECK_EQ(unresolved.unresolved_id, "U08");
+  DG_CHECK(unresolved.unresolved_id.empty());
   DG_CHECK(has_rule(unresolved.events, "g02.coin.victory_reward"));
   check_events_registered(unresolved.events);
   if (!unresolved.events.empty()) {
@@ -1370,9 +1375,10 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   DG_CHECK_EQ(plain.same_alcohol_line, "Type Bonus : 0");
   DG_CHECK_EQ(plain.heading_key, "SYS_05BTN_ING_010");
   DG_CHECK_EQ(plain.heading_en, "Challenge Bonus");
-  DG_CHECK(!plain.bonus_resolved);
-  DG_CHECK_EQ(plain.bonus_result, 0);
-  DG_CHECK(plain.bonus_text.empty());
+  // Recovered p07 U09: Base = 10 + 5*2 = 20, no type bonus (same=0).
+  DG_CHECK(plain.bonus_resolved);
+  DG_CHECK_EQ(plain.bonus_result, 20);
+  DG_CHECK_EQ(plain.bonus_text, "+20");
   DG_CHECK(!plain.plays_challenge_bonus_se);
   DG_CHECK(plain.plays_open_info_panel_se);
   DG_CHECK(plain.plays_fade_in);
@@ -1390,6 +1396,8 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   DG_CHECK_NEAR(triple.type_multiplier, 2.0, 1e-12);
   DG_CHECK(triple.type_multiplier_known);
   DG_CHECK_EQ(triple.same_alcohol_line, "Type Bonus : x 2");
+  DG_CHECK_EQ(triple.bonus_result, 14);  // recovered same==3 -> Base+Base
+  DG_CHECK_EQ(triple.bonus_text, "+14");
   DG_CHECK(triple.plays_challenge_bonus_se);
   DG_CHECK(triple.plays_open_info_panel_se);
   DG_CHECK(has_rule(triple.events, "g02.deck.base"));
@@ -1401,6 +1409,8 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   DG_CHECK_EQ(twice.special_count, 5);
   DG_CHECK_EQ(twice.type_bonus_text, "x 1.5");
   DG_CHECK_NEAR(twice.type_multiplier, 1.5, 1e-12);
+  DG_CHECK_EQ(twice.bonus_result, 15);  // (5 + 5*1) * 1.5
+  DG_CHECK_EQ(twice.bonus_text, "+15");
   DG_CHECK(!twice.plays_challenge_bonus_se);
 
   DeckBonusInputs invalid{1, 0, 4};
@@ -1432,7 +1442,7 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   DG_CHECK_EQ(below.excess, 9);
   DG_CHECK_EQ(below.reference_margin, 10);
   DG_CHECK(!below.overkill);
-  DG_CHECK(!below.resolved);
+  DG_CHECK(below.resolved);
   DG_CHECK_EQ(below.widget_text_key, "SYS_05BTN_ING_070");
   DG_CHECK(has_rule(below.events, "g02.overkill"));
   check_events_registered(below.events);
@@ -1440,7 +1450,7 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   OverkillEvaluation at = evaluate_overkill(24, 14);
   DG_CHECK_EQ(at.excess, 10);
   DG_CHECK(at.overkill);
-  DG_CHECK(!at.resolved);
+  DG_CHECK(at.resolved);
 
   bool predicate_seen = false;
   ScoringHooks overkill_hooks;
@@ -1468,7 +1478,7 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
     DG_CHECK_EQ(up.steps[2].value, 13);
   }
   DG_CHECK_NEAR(up.play_rate, 1.0, 1e-12);
-  DG_CHECK(!up.play_rate_resolved);
+  DG_CHECK(up.play_rate_resolved);
   DG_CHECK(has_rule(up.events, "g02.board.score"));
   check_events_registered(up.events);
 
@@ -1623,7 +1633,7 @@ DG_TEST(progression_unlocks_and_level_advance) {
   DG_CHECK(lv1_missing.missing_key_items);
   DG_CHECK(!lv1_missing.insufficient_level_wins);
   DG_CHECK(!lv1_missing.script_approval_missing);
-  DG_CHECK(!lv1_missing.resolved);
+  DG_CHECK(lv1_missing.resolved);
   DG_CHECK(lv1_missing.has_next_level);
   DG_CHECK_EQ(lv1_missing.missing_key_item_assets.size(), static_cast<std::size_t>(1));
   DG_CHECK_EQ(lv1_missing.missing_requirements.size(), static_cast<std::size_t>(1));
@@ -1647,7 +1657,9 @@ DG_TEST(progression_unlocks_and_level_advance) {
   DG_CHECK(lv3_none.missing_key_items);
   DG_CHECK(lv3_none.insufficient_level_wins);
   DG_CHECK(lv3_none.script_approval_missing);
-  DG_CHECK_EQ(lv3_none.missing_requirements.size(), static_cast<std::size_t>(3));
+  // Recovered p07 U15: with RequireScriptApproval=true the win counter does
+  // not gate the level, so only the key item and script approval are blocking.
+  DG_CHECK_EQ(lv3_none.missing_requirements.size(), static_cast<std::size_t>(2));
   DG_CHECK(!lv3_none.can_advance);
 
   LevelProgress lv3_progress;
@@ -1793,14 +1805,14 @@ DG_TEST(trick_ranks_and_required_text) {
   DG_CHECK_EQ(abs.skill_id, 1);
   DG_CHECK(ints_are(abs.thresholds, {1, 13, 25, 37}));
   DG_CHECK(!abs.offset_mode);
-  DG_CHECK(!abs.resolved);
+  DG_CHECK(abs.resolved);
   DG_CHECK(has_rule(abs.events, "g02.trick.rank_eval"));
   check_events_registered(abs.events);
 
   RankThresholdResult offset = trick_rank_thresholds(9, 20);
   DG_CHECK(ints_are(offset.thresholds, {16, 17, 18, 19}));
   DG_CHECK(offset.offset_mode);
-  DG_CHECK(!offset.resolved);
+  DG_CHECK(offset.resolved);
   RankThresholdResult offset_low = trick_rank_thresholds(9, 10);
   DG_CHECK(ints_are(offset_low.thresholds, {6, 7, 8, 9}));
 
@@ -1818,10 +1830,10 @@ DG_TEST(trick_ranks_and_required_text) {
   DG_CHECK(ints_are(custom_thresholds.thresholds, {3, 18}));
 
   TrickRankResult below = evaluate_trick_rank(1, 0, 20);
-  DG_CHECK_EQ(below.rank, -1);
+  DG_CHECK_EQ(below.rank, 0);  // recovered: 0 when below rank 0 threshold
   DG_CHECK_EQ(below.required_threshold, 1);
   DG_CHECK(ints_are(below.thresholds, {1, 13, 25, 37}));
-  DG_CHECK(!below.resolved);
+  DG_CHECK(below.resolved);
   DG_CHECK(has_rule(below.events, "g02.trick.rank_eval"));
   check_events_registered(below.events);
 
@@ -1840,10 +1852,12 @@ DG_TEST(trick_ranks_and_required_text) {
   DG_CHECK_EQ(r3.required_threshold, 37);
   DG_CHECK_EQ(evaluate_trick_rank(1, 999, 20).rank, 3);
 
-  DG_CHECK_EQ(evaluate_trick_rank(9, 15, 20).rank, -1);
+  DG_CHECK_EQ(evaluate_trick_rank(9, 15, 20).rank, 0);
   TrickRankResult o0 = evaluate_trick_rank(9, 16, 20);
   DG_CHECK_EQ(o0.rank, 0);
   DG_CHECK_EQ(o0.required_threshold, 16);
+  DG_CHECK_EQ(evaluate_trick_rank(9, 17, 20).rank, 1);
+  DG_CHECK_EQ(evaluate_trick_rank(9, 18, 20).rank, 2);
   DG_CHECK_EQ(evaluate_trick_rank(9, 19, 20).rank, 3);
   DG_CHECK_EQ(evaluate_trick_rank(9, 50, 20).rank, 3);
 
@@ -1895,7 +1909,7 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   DG_CHECK_EQ(plain.gauge_after.display_xp, 10);
   DG_CHECK_NEAR(plain.gauge_after.progress, 10.0 / 30.0, 1e-9);
   DG_CHECK(!plain.gauge_after.timer_active);
-  DG_CHECK_EQ(plain.status_items.size(), static_cast<std::size_t>(6));
+  DG_CHECK_EQ(plain.status_items.size(), static_cast<std::size_t>(4));
   DG_CHECK(plain.level_up_diffs.empty());
   DG_CHECK_EQ(plain.choice.left_text_key, "SYS_05BTN_END_000");
   DG_CHECK_EQ(plain.choice.right_text_key, "SYS_05BTN_TTL_000");
@@ -1970,8 +1984,8 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
     }
   }
   DG_CHECK(diff_alcohol && diff_hand);
-  // Map dedupe: the 6 initial rows are updated in place, not duplicated.
-  DG_CHECK_EQ(up.status_items.size(), static_cast<std::size_t>(6));
+  // Map dedupe: the 4 initial descriptor rows are updated in place.
+  DG_CHECK_EQ(up.status_items.size(), static_cast<std::size_t>(4));
   for (const StatusUpItem& item : up.status_items) {
     if (item.category == "SYS_05BTN_MNU_020") {
       DG_CHECK_EQ(item.old_value, 15);
@@ -1988,7 +2002,8 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   }
   DG_CHECK_EQ(up.choice.right_text_key, "SYS_05BTN_END_020");
   DG_CHECK_EQ(up.choice.right_text_en, "Continue");
-  DG_CHECK(!up.choice.retry_text_resolved);
+  DG_CHECK(up.choice.retry_text_resolved);
+  DG_CHECK(!up.choice.use_money);
 
   GrowthTransitionInput skip;
   skip.difficulty = Difficulty::Normal;
@@ -2016,7 +2031,7 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   DG_CHECK(has_type(skipped.events, EventType::GaugeFinished));
   check_events_registered(skipped.events);
   DG_CHECK_EQ(skipped.level_up_diffs.size(), static_cast<std::size_t>(3));
-  DG_CHECK_EQ(skipped.status_items.size(), static_cast<std::size_t>(6));
+  DG_CHECK_EQ(skipped.status_items.size(), static_cast<std::size_t>(4));
 
   GrowthTransitionInput hard;
   hard.difficulty = Difficulty::Hard;

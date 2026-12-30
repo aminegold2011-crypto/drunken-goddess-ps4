@@ -20,7 +20,7 @@ with the s06/s08 GNM renderer (`src/render`) through **one** uploader and
 | `src/runtime/ps4_video_presentation.h/.cpp` | `dg::runtime::Ps4VideoPresentation`: bridge from `VideoService` to `Ps4VideoPresenter` (`makePs4VideoServiceConfig()`, `syncVideo()`, `preload()`, `tick()`, `makeReport()`). |
 | `src/render/ps4/ps4_gnm_device.h` | `GnmFlipQueueState` (`buffer_count=3`, `max_pending_flips=2`, submitted/completed/current_buffer bookkeeping); `Ps4GnmDevice::endFrame` uses it. |
 | `src/render/ps4/ps4_gnm_device_ps4.cpp`, `gnm_videoout_ps4.cpp/.h` | Real PS4 GNM device: opens VideoOut once, registers 3 tiled `A8B8G8R8_SRGB` buffers, submits flips asynchronously, waits only when the next render target could still be pending (3 flips in flight / buffer wrap), drains flip events on wrap and teardown. |
-| `src/render/ps4/ps4_video_smoke_main.cpp` | `dg_ps4_video_smoke` console smoke driver (synthetic YUV420p/NV12/RGBA8 moving color bars + software UI overlay; prints `video-smoke: RESULT PASS`). |
+| `src/render/ps4/ps4_video_smoke_main.cpp` | `dg_ps4_video_smoke` console smoke driver (synthetic YUV420p/NV12/RGBA8 moving color bars + software UI overlay; prints `video: RESULT PASS`). |
 | `tests/video/video_convert_tests.cpp` | Shared converter/layout tests (inside `dg_video_ps4_tests`). |
 | `tests/render/test_ps4_video_presenter.cpp` | Host presenter tests (`ps4_video_presenter_host`): fitRect, validation, RGBA8/strided/YUV420p/NV12 uploads, YUV options, overlay success/rejection, explicit/audio/wall clock pacing, loops/seek/reset/ended, fade/draw controls, report/lifecycle. |
 | `tests/runtime/ps4_video_presentation_tests.cpp` | Host bridge tests (`dg_ps4_video_presentation_tests`): service config, preload/sync/auto-sync, inactive ticks, audio-driven ticks with `Ps4AudioOutClock` grain counts, seek observation, ended hold, play-from-ended reset, opacity fade, overlay callback, reports. |
@@ -125,12 +125,12 @@ counts completed `endFrame` calls.
   `/app0/assets/shaders`. Exit codes: 0 pass, 1 usage, 2 renderer init failure,
   3 configure/upload/present/stats verification failure. It verifies
   `overlay_draws == 2` and `renderStats.draw_calls == frames * 3` (movie +
-  two overlay bars) and prints `video-smoke: RESULT PASS` on success.
+  two overlay bars) and prints `video: RESULT PASS` on success.
 * `scripts/ps4/ci/build-ps4-gnm.sh` builds `dg_ps4_firstlight`,
   `dg_ps4_ui2d` and `dg_ps4_video_smoke`, checks ELF64/x86-64/DYN,
   `DT_NEEDED` (`libkernel.so`, `libSceGnmDriver.so`, `libSceVideoOut.so`),
   `sce*` imports, shader name strings and the driver marker
-  (`video-smoke: RESULT PASS`), then packages each as an unsigned fake PKG:
+  (`video: RESULT PASS`), then packages each as an unsigned fake PKG:
   `DGOD00002`, `DGOD00003`, and `DGOD00004` (`IV0000-DGOD00004_00-DRUNKENGODDESS00.pkg`)
   with the 5 validated `.sb` shaders under `/app0/assets/shaders`.
 * `scripts/ps4/ci/build-ps4-cross-compile.sh` + `ps4_cross_compile_audit.py`
@@ -138,7 +138,7 @@ counts completed `endFrame` calls.
   OpenGNM dependency as `dg_ps4_firstlight`) with a documented gap and unblock.
 * `.github/workflows/build-ps4.yml` (`ps4-gnm` job) runs the GNM script;
   `validate-workflow.py` asserts the script references `dg_ps4_video_smoke`,
-  `video-smoke: RESULT PASS` and `DGOD00004`.
+  `video: RESULT PASS` and `DGOD00004`.
 * Host CI runs `ps4_video_presenter_host` and
   `dg_ps4_video_presentation_tests` (both required in
   `tools/ci/host_test_inventory.py`).
@@ -163,7 +163,7 @@ counts completed `endFrame` calls.
    (`dg_ps4_video_smoke.elf/.oelf/eboot.bin`,
    `IV0000-DGOD00004_00-DRUNKENGODDESS00.pkg`, `build-info.txt`).
 2. Install/launch the `DGOD00004` package (or ELF payload) with Klog capture;
-   confirm exit code 0 and `video-smoke: RESULT PASS`, and capture the screen
+   confirm exit code 0 and `video: RESULT PASS`, and capture the screen
    for visible color bars, moving white band and the bottom overlay bars.
 3. Repeat with `--format nv12`, `--format rgba8`, and a 720p/1080p surface to
    confirm conversion, scaling/letterboxing and 24/30/60 fps pacing on hardware.
