@@ -1,0 +1,8 @@
+REPO GET status=200 permissions={'admin': False, 'maintain': False, 'push': False, 'triage': False, 'pull': True} default_branch=main
+MAIN GET status=200 sha=4fcdb108046176bd626e7ed0981ce727f546e13f
+BRANCHES GET status=200 count=100 has_tam07=[]
+WORKFLOW GET status=200 id=474306483 path=.github/workflows/taming-ios.yml state=active
+WORKFLOW RUNS GET status=200 total_count=0
+WORKFLOW_DISPATCH POST status=403 body={"message":"Must have admin rights to Repository.","documentation_url":"https://docs.github.com/rest/actions/workflows#create-a-workflow-dispatch-event","status":"403"}
+CREATE_REF POST status=404 body={"message":"Not Found","documentation_url":"https://docs.github.com/rest/git/refs#create-a-reference","status":"404"}
+CONTENTS_PUT status=404 body={"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#create-or-update-file-contents","status":"404"}

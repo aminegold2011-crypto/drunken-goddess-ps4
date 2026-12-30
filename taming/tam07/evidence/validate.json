@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "all_cs": 396,
+    "dummy_class_cs": 0,
+    "dummy_shader_files": [
+      "Assets/Shader/UI_HeartSaturation.shader",
+      "Assets/Shader/UI_Multiply.shader"
+    ],
+    "dummy_shaders": 2,
+    "firstpass_cs": 9,
+    "hard_marker_files": 4,
+    "hard_marker_occurrences": 5,
+    "hard_markers": {
+      "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs": [
+        {
+          "line": 469,
+          "text": "/*Error: End of method reached without returning.*/;"
+        }
+      ],
+      "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs": [
+        {
+          "line": 764,
+          "text": "/*Error: End of method reached without returning.*/;"
+        }
+      ],
+      "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs": [
+        {
+          "line": 10660,
+          "text": "/*Error: End of method reached without returning.*/;"
+        },
+        {
+          "line": 10675,
+          "text": "/*Error: End of method reached without returning.*/;"
+        }
+      ],
+      "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs": [
+        {
+          "line": 1650,
+          "text": "/*Error: End of method reached without returning.*/;"
+        }
+      ]
+    },
+    "manifest_dependencies": 34,
+    "missing_cs_meta": [],
+    "plugin_dlls": 24,
+    "plugin_metas": 24,
+    "scenes": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+    ],
+    "scripts_cs": 386,
+    "shaders": 56,
+    "unity_version": "6000.0.85f1",
+    "zero_byte_cs": []
+  },
+  "errors": [
+    "4 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+  ],
+  "project": "UnityProject",
+  "warnings": [
+    "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+  ]
+}

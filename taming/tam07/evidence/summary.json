@@ -1,0 +1,282 @@
+{
+  "task": "tam07",
+  "agent": 36,
+  "role": "helper",
+  "generated_at_utc": "2026-12-30T17:31:34Z",
+  "mdrg": {
+    "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+    "base_commit": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+    "workflow": ".github/workflows/taming-ios.yml",
+    "workflow_id": 474306483,
+    "workflow_runs_total": 0,
+    "token_permissions": {
+      "pull": true,
+      "push": false,
+      "maintain": false,
+      "admin": false,
+      "triage": false
+    },
+    "push_blocked": true,
+    "dispatch_blocked_http": 403,
+    "write_blocker": "PROJECT_TOKEN is pull-only on MDRG (push/dispatch 403); candidate tree delivered in DG repo branch agent-36/help-tam07 for a coordinator with a write path",
+    "mdrg_main_workflow_sha256": "227255d1b6cf938d636f6b47c5cc6465f7f5e18a9906f09e309cfac4d4a1bdda",
+    "patched_workflow_sha256": "5810de1b28a469a54d2d47a2823bb7d29930bc4cb41eab71680cb71a27159d0c",
+    "workflow_changes": [
+      "inputs.export_run_id default 52746669712 -> 52770793666",
+      "inputs.overlay_revision default 1 -> 2",
+      "env EXPORT_RUN_ID fallback 52746669712 -> 52770793666",
+      "env OVERLAY_REVISION fallback 1 -> 2"
+    ],
+    "patched_script": "scripts/taming/apply_taming_overlay.py (root deletions.json support; sha256 1ff547e3fe6aceec97c3c9b24765bcfc06b17881e948d1e8e55f0ff38c353fd0)",
+    "mdrg_base_script_sha256": "3e5e1fc9cef146b13a985145ce275fbeae3b0b38133c21d7f7efab2db42c4573"
+  },
+  "export_run": {
+    "run_id": 52770793666,
+    "artifacts": {
+      "taming-unity-export.zip": {
+        "bytes": 271249542,
+        "sha256": "27edb3c6cf84be5ab8ba8d9a3a7764df2e24d1062baeb7392e5ef108e06db2af"
+      },
+      "taming-scripts.zip": {
+        "bytes": 3030339,
+        "sha256": "051a125b51a5ed553469eebe1915bcb5443a8e55bbef1334272fea60cd2bbd34"
+      }
+    },
+    "prepare_project": "386 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1; extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False"
+  },
+  "candidate": {
+    "dir": "taming/tam07/candidate",
+    "files": 425,
+    "bytes": 2968742,
+    "overlay_files": 420,
+    "overlay_bytes": 2810463,
+    "overlay_add": 95,
+    "overlay_replace": 325,
+    "by_source": {
+      "tam02": 234,
+      "tam04": 94,
+      "tam05": 92
+    },
+    "deletions": [
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta"
+    ],
+    "manifest": "taming/tam07/candidate_manifest.json"
+  },
+  "shadow_apply": {
+    "project": "C:\\taming\\verify\\UnityProject (fresh prepare_project.py from run 52770793666 export)",
+    "command": "python candidate/scripts/taming/apply_taming_overlay.py candidate/taming-overrides UnityProject --manifest overlay-manifest.json",
+    "files": 420,
+    "total_bytes": 2810463,
+    "deletions": 6,
+    "deleted": [
+      {
+        "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+        "action": "delete",
+        "bytes": 3076,
+        "before_sha256": "83639a32575814448591c7bce5557988e9d3e1b2cb75dff6065a22ed2a767178"
+      },
+      {
+        "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+        "action": "delete",
+        "bytes": 243,
+        "before_sha256": "357d88d9b94c8167b1b6a4d9cc19972df5a73397221e6a676f1a04a066ad0654"
+      },
+      {
+        "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+        "action": "delete",
+        "bytes": 3077,
+        "before_sha256": "09e591ed98923c63f6da018248d2b2ba4c35317b1f8b1190245b70389817474d"
+      },
+      {
+        "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+        "action": "delete",
+        "bytes": 243,
+        "before_sha256": "42da0172a9223b552228cf4f39395a6aa181423120dadc31a11f59b403f74946"
+      },
+      {
+        "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+        "action": "delete",
+        "bytes": 3473,
+        "before_sha256": "303079f7727397f65a6dd9e4b4135244bd26b427686b4d678f2bcaec7fe43ef2"
+      },
+      {
+        "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta",
+        "action": "delete",
+        "bytes": 243,
+        "before_sha256": "e4a8e401529287468d16c7dfe0fe0a6a924f8b683fe95820d96ae63ba12871c2"
+      }
+    ],
+    "rerun": {
+      "files": 420,
+      "deletions": 6,
+      "deleted": [
+        {
+          "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+          "action": "already_missing"
+        },
+        {
+          "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+          "action": "already_missing"
+        },
+        {
+          "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+          "action": "already_missing"
+        },
+        {
+          "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+          "action": "already_missing"
+        },
+        {
+          "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+          "action": "already_missing"
+        },
+        {
+          "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta",
+          "action": "already_missing"
+        }
+      ]
+    },
+    "old_script_rejects_deletions_json": "ERROR: unexpected top-level overlay entry 'deletions.json' ... exit 1"
+  },
+  "validate_taming_project": {
+    "exit_code": 1,
+    "errors": [
+      "4 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+    ],
+    "warnings": [
+      "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+    ],
+    "counts": {
+      "unity_version": "6000.0.85f1",
+      "scripts_cs": 386,
+      "firstpass_cs": 9,
+      "plugin_dlls": 24,
+      "scenes": 9,
+      "hard_marker_files": 4,
+      "hard_marker_occurrences": 5,
+      "hard_markers": {
+        "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs": [
+          {
+            "line": 469,
+            "text": "/*Error: End of method reached without returning.*/;"
+          }
+        ],
+        "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs": [
+          {
+            "line": 764,
+            "text": "/*Error: End of method reached without returning.*/;"
+          }
+        ],
+        "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs": [
+          {
+            "line": 10660,
+            "text": "/*Error: End of method reached without returning.*/;"
+          },
+          {
+            "line": 10675,
+            "text": "/*Error: End of method reached without returning.*/;"
+          }
+        ],
+        "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs": [
+          {
+            "line": 1650,
+            "text": "/*Error: End of method reached without returning.*/;"
+          }
+        ]
+      },
+      "dummy_class_cs": 0,
+      "zero_byte_cs": [],
+      "missing_cs_meta": [],
+      "dummy_shaders": 2,
+      "dummy_shader_files": [
+        "Assets/Shader/UI_HeartSaturation.shader",
+        "Assets/Shader/UI_Multiply.shader"
+      ]
+    },
+    "interpretation": "Expected preflight FAIL until tam08-tam12 overrides land: 4 raw Assembly-CSharp files retain 5 hard markers. The dummy_shaders=2 warning is a comment-text false positive in tam05 UI shaders (verify_overlay dummy_markers=0)."
+  },
+  "tam05_verify_overlay": {
+    "ok": true,
+    "guid_mode": "reexport_project_guids_preserved",
+    "checks_total": 15,
+    "checks_passed": 15,
+    "checks": [
+      {
+        "name": "overlay_integrity",
+        "ok": true
+      },
+      {
+        "name": "dummy_shaders_replaced",
+        "ok": true
+      },
+      {
+        "name": "stub_guid_preservation",
+        "ok": true
+      },
+      {
+        "name": "shader_names_match_stubs",
+        "ok": true
+      },
+      {
+        "name": "tmp_shadergraphs_and_half",
+        "ok": true
+      },
+      {
+        "name": "graph_internal_guid_refs",
+        "ok": true
+      },
+      {
+        "name": "relative_include_closure",
+        "ok": true
+      },
+      {
+        "name": "material_shader_refs",
+        "ok": true
+      },
+      {
+        "name": "material_semantic_patches",
+        "ok": true
+      },
+      {
+        "name": "metalic_green_keywords",
+        "ok": true
+      },
+      {
+        "name": "material_texture_refs",
+        "ok": true
+      },
+      {
+        "name": "ui_material_contracts",
+        "ok": true
+      },
+      {
+        "name": "massage_room_scene_patch",
+        "ok": true
+      },
+      {
+        "name": "yaml_guid_refs",
+        "ok": true
+      },
+      {
+        "name": "ui_reconstructed_shader_contract",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "materials": 54,
+      "shader_assets_Assets_Shader": 59,
+      "overlay_files": 91
+    }
+  },
+  "unity_ci": {
+    "status": "BLOCKED",
+    "run_id": null,
+    "dispatch_http": 403,
+    "reason": "PROJECT_TOKEN pull-only (admin rights required for workflow dispatch); no write access to create candidate branch; no local Unity 6000.0.85f1 editor/license on this Windows host"
+  }
+}
