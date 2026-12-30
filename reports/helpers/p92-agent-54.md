@@ -8,8 +8,9 @@ collector, integrate the p28 GNM port + p91 real-flow entry into a single
 candidate tree, build the GNM-ON ELF and close agent-16's strict entry audit.
 
 Status: **DONE on candidate branch `agent-54/help-p92`** (built code commit
-`8e3c1545a4062c1fd4ebbf819eaec91cac8b5bfa`; the evidence/report commit follows
-it and changes no code).
+`8e3c1545a4062c1fd4ebbf819eaec91cac8b5bfa`; evidence/report commits
+`f6e4b55a` and `5b2d1ebf` follow it and change no code; branch head
+`5b2d1ebfba62d607349a9dfb366896edcaa98267`).
 
 Final GNM-ON PS4 ELF:
 
