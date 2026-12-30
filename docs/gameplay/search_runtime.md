@@ -9,41 +9,82 @@ controller (r15 owns input/UI/script dispatch) and performs no file I/O.
 
 ## Responsibilities
 
-- Deterministic host-policy generation and validation of
-  `BCS_SearchSavedSoulAssignment` / `BCS_SearchSavedRabbitAssignment` lists.
+- Assignment generation and validation for
+  `BCS_SearchSavedSoulAssignment` / `BCS_SearchSavedRabbitAssignment` lists:
+  soul placement runs the recovered native `DrawSearchAssignments` pipeline
+  through the `search_native_placement` bridge; rabbit assignment generation has
+  no recovered native builder (p06 U05 covers reward/memo gating only) and uses
+  an explicitly labelled host fallback builder.
 - `import_profile` / `export_profile` / `export_into` mapping between
   `ProfileSave` and the g03 `SearchState` + adapter-owned save fields.
 - Thin flow wrappers around every g03 command used by a session, appending
   emitted `SearchEvent`s to a replay log (FNV hash via `event_log_hash()`).
 - Synchronous `on_event` observer and an explicit `persist()` checkpoint hook.
 
-## Deterministic assignment policy (recovered NativeLcg32; host placement mapping)
+## Soul assignment placement (recovered native DrawSearchAssignments; B02 closed)
 
-The recovered native `NativeLcg32` (32-bit LCG `state = state * 0x0BB38435 +
-0x3619636B`, `index(bound)` from the low bits; p06 U02/D01) drives deterministic
-Fisher-Yates shuffles for assignment generation; only the low 32 bits of each
-seed are used. The native `DrawSearchAssignments`/`BuildSearchAssignments` rule
-bodies live in `src/gameplay/search_collection.{h,cpp}`
-(`native_draw_search_assignments` / `native_build_search_assignments`, 40/40
-shipping-exe vectors in `dg_search_p06_vectors_tests`) and are cross-checked by
-`tools/gameplay/p06_agent50_conformance.py`. Mapping cooked `GameLevelDef`
-placement fields (+0x58/+0x5c/+0x60/+0x68) onto catalog spot/soul ids remains
-blocker B02, so the adapter's catalog-to-spot placement below is an explicitly
-labelled host mapping:
+`build_soul_assignments(catalog, state[, policy])` builds a recovered
+`search_placement::CatalogDrawContext` via `make_recovered_draw_context` and
+calls `search_placement::place_catalog_souls`, which runs the recovered native
+`DrawSearchAssignments` body (`0x144e2c080`, p06 U02/U03) over the cooked
+catalog. Mapping cooked `BCS_GameLevelDataAsset` fields (+0x58 `SoulDropCount`,
++0x5c `UniqueSoulDrawRate`, +0x60/+0x68 `SoulSpotCandidates`) and the
+`EBCS_SearchModeInteractPointID` enum table onto catalog spot/soul ids is
+provided by `gameplay/search_native_placement.{h,cpp}` with the recovered exe
+enum map and cooked level CDO defaults (`3 / 80 / {8,7,3,9}` for all five
+shipped levels; p16 agent-2 / agent-39 evidence; B02 resolved).
+
+`make_recovered_draw_context` maps `SearchState` -> native context:
+
+| Context field | Source |
+| --- | --- |
+| `level` | `state.game_level` (clamped 1..5) |
+| `phase` | `state.level_win_count` (native `progress+0x274 CurrentLevelWinCount`) |
+| `final_level_flag` / `is_challenge_mode` | same-named `SearchState` flags |
+| `progress_present` | `true` (runtime state always carries progress context) |
+| `flag_satisfied` | `state.final_flag_satisfied` |
+| `unlocked_drinks` | catalog `DrinkDef` elements for ids in `state.unlocked_drinks` (catalog `enabled`/`is_special`/`draw_only_by_transform`; unknown ids skipped) |
+| `acquired_soul_counts` | `state.acquired_soul_count(soul_id)` for catalog souls with count != 0 |
+| `seed_state` | low 32 bits of `policy.soul_seed` (`AssignmentPolicy.soul_seed`, default `0x5245475231380001` -> `0x31380001`) |
+| `param3_byte` | `0` when `state.last_result == SearchResult::Lose`, else `1` (recovered mode matrix p06 U02: `0` = Lose pool/pass 1 only, nonzero = Win/normal pass 1+2; idle `None` uses the normal pool) |
+| `spot_by_enum` | recovered exe `EBCS_SearchModeInteractPointID` table (29 mapped actor bytes; unmapped bytes omitted, never invented) |
+| `level_data` | cooked `BCS_GameLevelDataAsset` CDO defaults `3 / 80 / {8,7,3,9}` |
+
+Resulting recovered placement behavior:
+
+- Guaranteed fixed-spot souls without explicit `AppearOn` (`SOULS_SPECIAL_GOLD01`
+  when level 2 + phase >= 3; `SOULS_SPECIAL_SILVER01` when level 1 + phase >= 3)
+  are emitted at their fixed spot `WallMirror` only when the recovered
+  eligibility predicate `0x144e2f600` accepts them; they consume no draw RNG and
+  are independent of the Win/Lose mode byte.
+- Native pass 1 emits `AppearOn=Lose` souls (`ICE01..03`, all fixed to
+  `ToiletMirror`) when `param3 == 0` (Lose).
+- Native pass 2 emits `SoulDropCount` (3) weighted Unique souls over the
+  cooked level candidate bytes `{8,7,3,9}` -> real spots `PaintingLeft`,
+  `PaintingRight`, `Gramophone`, `Armor` (recovered 32-bit `NativeLcg32` state
+  initialized from `seed_state`; no host spot policy).
+- Presentation order is recovered: guaranteed fixed assignments in catalog
+  order first, then native draw records in native record order; only resolved
+  assignments are returned, unmapped native records are dropped and never
+  guessed. `validate_soul_assignments` accepts the recovered output (default
+  state yields 3 drawn Unique assignments; `WallMirror`/`ToiletMirror` are
+  empty; level 1 phase 3 Win yields `SILVER01` + 3 draws; level 2 phase 3 Win
+  yields `GOLD01` + 3 draws; Lose yields `ICE01..03` at `ToiletMirror`).
+
+`AssignmentPolicy` seeds and fallbacks:
 
 | Item | Value |
 | --- | --- |
-| `soul_seed` | `0x5245475231380001` |
-| `rabbit_seed` | `0x5242425431380001` |
-| `draw_seed` | `0x4452415731380001` (reset on every `import_profile`) |
-| Fixed-spot souls | all catalog souls with `fixed_spots`, at their fixed spot, catalog order (default: `GOLD01`+`SILVER01` on `WallMirror`; `ICE01..03` on `ToiletMirror`) |
-| Plain placement spots | default catalog order: `Gramophone`, `GramophoneBox`, `PaintingRight`, `PaintingLeft`, `Armor`, `CounterShelf`, `FamWallet` (reward actors, enabled, outside the Fam room, no serialized interaction script, not fixed-spot targets) |
-| Non-fixed souls | `draw_weight > 0` non-fixed souls, `NativeLcg32` Fisher-Yates shuffle, one unique soul per plain spot in spot order (7 by default) |
-| Rabbits | 8 rabbit spots in catalog order, `Memo*` tips shuffled with `NativeLcg32` without replacement, fresh `face_down = true` (= native `bFound = false`) |
+| `soul_seed` | `0x5245475231380001` (native `DrawSearchAssignments` LCG state, low 32 bits) |
+| `rabbit_seed` | `0x5242425431380001` (host fallback rabbit builder only) |
+| `draw_seed` | `0x4452415731380001` (legacy host `draw_souls()` diagnostic only; reset on import; no runtime flow calls `draw_souls()`) |
+| Rabbits (host fallback) | 8 rabbit spots in catalog order, `Memo*` tips shuffled with `NativeLcg32` without replacement, fresh `face_down = true` (= native `bFound = false`); native rabbit assignment generation is not recovered (p06 U05 covers only reward/memo gating) |
 
-These fixed seeds give replayable host layout sequences; the original process
-seed comes from QPC/CRT `srand` (p06 D01), so replaying original saved layouts
-further depends on the FixedSeed source (blocker B03).
+These fixed seeds give replayable layout sequences. Native
+`BuildSearchAssignments` (`0x144e2a3f0`) seeds its LCG pair from one CRT
+`rand()` result; the process `srand` source / exact CRT call order is residual
+C09/B03, so the runtime passes `soul_seed` directly as the native LCG state and
+does not claim to reproduce original process seeding.
 
 `validate_soul_assignments` enforces: known reward spot (not rabbit), known
 soul, unique soul id, fixed-spot souls only at a listed fixed spot, unique
@@ -51,9 +92,13 @@ non-fixed spots, count <= `kMaxAssignments`. `validate_rabbit_assignments`
 enforces: known rabbit spot, unique spot, known `Memo*` tip, unique memo,
 count <= `kMaxAssignments`.
 
-On import, an empty or invalid assignment list is regenerated and reported via
+On import, assignment handling runs after state, acquired soul counts and
+unlocked drinks are populated, so regeneration uses the authoritative recovered
+placement context (level, phase, owned drinks, acquired counts, Win/Lose mode).
+An empty or invalid soul/rabbit assignment list is regenerated and reported via
 `ImportReport`; valid persisted lists are preserved untouched (including
-`face_down` / visited flags).
+`face_down` / visited flags). `regenerate_assignments()` likewise consumes the
+current state.
 
 ## Save-field mapping
 
@@ -78,12 +123,12 @@ sanitized profile as the pass-through base, then resets g03 state from
 | `famRoomMorningTalkPending` | `state.fam_room_morning_talk` | `state.fam_room_morning_talk` (cleared when morning exit event runs) |
 | `famInRoom` | `state.fam_in_room` | `state.fam_in_room` |
 | `search.inProgress` | `search_active` (`suspended_search=false`) | `search_active || suspended_search` |
-| `search.win` | `is_won`; `last_result` = Win if win; else Lose when `inProgress`; else `None` (host policy) | `state.is_won` |
+| `search.win` | `is_won`; `last_result` = Win if win; else Lose when `inProgress`; else `None` (adapter mapping; save schema has no None state) | `state.is_won` |
 | `search.playerAlcohol` / `famAlcohol` | finite clamped doubles 0..1e9 | adapter values |
 | `search.remainingSearchCount` / `maxSearchCount` | fresh decided on raw profile values (both 0 -> seed max from catalog, default 4); max 0 -> 4; remaining kept as raw signed int32 (native `sm+0x78` may be negative after reduce), defensive `kMaxCounter` bound only | adapter values (`remaining_search_count_`, `max_search_count_`) |
 | `search.lockDrink` | copied (sanitized) | adapter value |
 | `search.resetGlassLocation` | copied | adapter value |
-| `search.soulAssignments` | validated or regenerated | adapter list |
+| `search.soulAssignments` | validated or regenerated via recovered native placement from authoritative state | adapter list |
 | `search.rabbitSpotName` | validated rabbit spot else cleared+reported | last resolved rabbit spot |
 | `search.rabbitFound` | adapter flag; `rabbit_found && rabbitSpotName` also marks visited | set on any `resolve_rabbit` success |
 | `search.rabbitAssignments` | validated or regenerated; `face_down=false` marks visited (inverse of native `bFound=true`) | adapter list; `face_down=false` on resolved rabbit (native `bFound=true`) |
@@ -135,12 +180,19 @@ Every g03 flow wrapper appends events to `event_log()`; `event_log_hash()`
 equals `search::hash_event_log(event_log())` and
 `describe_event_log()` formats the trace. `tests/gameplay/test_search_runtime.cpp`
 (`dg_search_runtime_tests`, CTest `gameplay.search_runtime`) has 13 deterministic
-host tests covering the assignment policy/validators, default seeding, rich
-import/export + JSON roundtrip, clamping/regeneration, setters and soul history,
-recovered counter/alcohol/resume wrappers, session and soul flows,
+host tests covering the recovered assignment builders/validators, default
+seeding, rich import/export + JSON roundtrip, clamping/regeneration, setters and
+soul history, recovered counter/alcohol/resume wrappers, session and soul flows,
 interaction/rabbit/fam-room/bar flows, level progression, hooks/event log, and
 an r28 `PersistenceService` roundtrip/`update_profile` test (guarded by
-`DG_R18_HAVE_PERSISTENCE`).
+`DG_R18_HAVE_PERSISTENCE`). The additive parity suite
+`tests/gameplay/test_p16_agent28_search_runtime_rebind.cpp`
+(`dg_search_p16_agent28_rebind_tests`, CTest
+`gameplay.search_p16_agent28_rebind`) has 5 tests covering runtime vs direct
+recovered placement parity (pinned outputs, Win/Lose pools, seed low32),
+context field mapping and recovered enum/CDO defaults, Gold/Silver eligibility
+gates, authoritative-state regeneration of invalid saved assignments, and
+dropping unmapped native records without invention.
 
 ## Known discrepancies and unknowns
 
@@ -158,10 +210,15 @@ an r28 `PersistenceService` roundtrip/`update_profile` test (guarded by
   sanitization clamps negative counters to 0 on load.
 - `skipNextSearchCostReduction` (`sm+0x159`) is transient and cleared on import.
 - Native `BuildSearchAssignments`/`DrawSearchAssignments` bodies are recovered
-  and vector-verified in `search_collection.cpp`; catalog-to-spot placement
-  from cooked `GameLevelDef` fields is blocker B02, so the adapter keeps the
-  host mapping above with the recovered `NativeLcg32` RNG. `draw_souls()`
-  remains the legacy weighted soul-pool sampler, not the native spot draw.
+  and vector-verified in `search_collection.cpp`; soul assignment placement is
+  rebound to the recovered native pipeline via `search_native_placement`
+  (B02 closed by agent-2/agent-39). `draw_souls()` and `build_soul_draw_pool()`
+  remain legacy host-only diagnostics (explicitly labelled in the header/source);
+  no runtime assignment flow calls them. Rabbit assignment generation is an
+  explicitly labelled host fallback because p06 U05 recovered only reward/memo
+  gating, not native rabbit layout generation; the runtime passes `soul_seed`
+  directly as the native LCG state (C09/B03 process `srand`/CRT `rand()` call
+  order unresolved).
 - Challenge-eligible-souls gate (C02/B01, `0x144e2f600` + `0x144dcdac0`) and
   FixedSeed source (C09/B03, `0x1444679b0`/`0x14132d4e0`/`0x1411a4070`) are
   implemented by agent-46 in `search_collection.{h,cpp}` (`native_soul_eligibility`,
@@ -172,4 +229,6 @@ an r28 `PersistenceService` roundtrip/`update_profile` test (guarded by
   call order is not captured; callers pass the observed `crt_rand_value`.
 - `clearRoundIndex` clamp policy, `rabbit_has_memo` default `false`,
   search-count seeding (`{0,0} -> {4,4}`) and
-  `not in progress && win == false -> last_result = None` are host policies.
+  `not in progress && win == false -> last_result = None` are adapter
+  mappings/policies documented in the r18 handoff (the save schema has no
+  `None` state encoding).

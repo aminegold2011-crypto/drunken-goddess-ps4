@@ -8,10 +8,13 @@
 // intentionally still host-only (legacy weighted draw_souls sampler) are
 // labelled as such.
 //
-// Compiles standalone against the current host sources:
+// Compiles standalone against the current host sources (RuntimeOptions is
+// header-only, so search_runtime.cpp is not linked here; after the p16 agent-28
+// recovered-placement rebind, linking it also needs search_native_placement.cpp,
+// p16_agent39_level_data.cpp and dg_save):
 //   g++ -std=c++20 -O1 -I src -I src/save/include \
 //       tools/gameplay/p06_agent50_host_probe.cpp \
-//       src/gameplay/search_collection.cpp src/gameplay/search_runtime.cpp \
+//       src/gameplay/search_collection.cpp \
 //       -o p06_agent50_host_probe.exe
 //   ./p06_agent50_host_probe.exe > analysis/gameplay/p06_agent50_host_observations.json
 //
