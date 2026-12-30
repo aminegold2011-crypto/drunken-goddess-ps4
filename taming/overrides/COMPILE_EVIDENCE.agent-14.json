@@ -1,0 +1,95 @@
+{
+  "agent": 14,
+  "task": "tam02",
+  "branch": "agent-14/help-tam02",
+  "harness": {
+    "script": "C:\\taming\\compile_acs_37.py",
+    "compiler": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll via dotnet (Roslyn csc 10.0.405)",
+    "args": "-nologo -noconfig -nostdlib+ -target:library -langversion:9.0 -unsafe+ -nowarn:CS0618,CS0649,CS0414,CS0169,CS0219,CS0168,CS0162,CS1998,CS0108,CS0114 -define:UNITY_6000_0_OR_NEWER;UNITY_6000_85;UNITY_IOS;UNITY_IPHONE;ENABLE_IL2CPP;UNITY_64;UNITY_STANDALONE_OSX;PLATFORM_IOS",
+    "unity_refs": "C:\\Unity6000\\Editor\\Data\\Managed (Unity 6000.0.85f1) + C:\\Unity6000\\Editor\\Data\\NetStandard 2.1.0 refs/shims",
+    "plugins": "C:\\taming\\scripts_x\\Assets\\Plugins",
+    "aux_assemblies": "C:\\taming\\export_x\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "extra_refs": "C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll (real Unsafe; plugin stub skipped)",
+    "file_count": 388,
+    "ref_count": 168,
+    "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D"
+  },
+  "baseline": {
+    "label": "integrated latest tree (base_fixed + origin/agent-59/tam02 @ 720b2fe checkpoint 3 + 25 helper branches: 217 unique modified files, 233 overlays)",
+    "src": "C:\\taming\\work\\latest",
+    "command": "python C:\\taming\\compile_acs_37.py --src C:\\taming\\work\\latest --out C:\\taming\\work\\latest_compile.json --plugins C:\\taming\\scripts_x\\Assets\\Plugins --aux C:\\taming\\export_x\\taming\\AuxiliaryFiles\\GameAssemblies --log C:\\taming\\work\\latest_csc.log",
+    "exit_code": 1,
+    "errors": 15404,
+    "files_with_errors": 173,
+    "warnings_parsed": 10706,
+    "json_sha256": "BD3978B2F20F5B572F21427FF8532DA0A7F5A5E9D67A73EAA2039AAFEFD21D39",
+    "log_sha256": "C579255654E7E4E14CFA8C577A5745FE338FFC4865054D0EF00183643340D57C"
+  },
+  "with_agent14_overrides": {
+    "label": "copy of C:\\taming\\work\\latest with the 4 agent-14 override files copied over",
+    "src": "C:\\taming\\work\\verify14",
+    "command": "python C:\\taming\\compile_acs_37.py --src C:\\taming\\work\\verify14 --out C:\\taming\\work\\verify14.json --plugins C:\\taming\\scripts_x\\Assets\\Plugins --aux C:\\taming\\export_x\\taming\\AuxiliaryFiles\\GameAssemblies --log C:\\taming\\work\\verify14.log",
+    "exit_code": 1,
+    "errors": 15381,
+    "files_with_errors": 169,
+    "warnings_parsed": 10690,
+    "errors_removed": 23,
+    "files_fixed": 4,
+    "other_files_changed_diagnostics": 0,
+    "diagnostic_lines_for_agent14_files": 0,
+    "json_sha256": "A2C84CE393AC364E5D3B8DB5681DB35C5D4D2F50A6679D2833FD83F322031D5F",
+    "log_sha256": "79E46EC045B0C2F27E63252CABE9A5B1D03C81E2E60116A46F6DDE2191B7635C",
+    "stdout": [
+      "files=388 refs=168 exit=1 errors=15381 files_with_errors=169 secs=5.9",
+      "top codes: CS0030=8756, CS0019=2097, CS1061=1672, CS0266=927, CS0037=804, CS0029=369, CS0023=246, CS1510=87, CS1503=77, CS0122=51, CS1950=43, CS1678=33"
+    ]
+  },
+  "per_file": [
+    {
+      "file": "TMPro/Examples/TMP_TextEventCheck.cs",
+      "baseline_errors": 10,
+      "baseline_codes": {"CS0122": 10},
+      "after_errors": 0,
+      "markers_before": 4,
+      "markers_after": 0,
+      "diagnostics_after": 0,
+      "override_sha256": "b09d96251237bd853232b51706296145fb855685b08d117d13e21d2284f7c11f"
+    },
+    {
+      "file": "TMPro/Examples/TMP_FrameRateCounter.cs",
+      "baseline_errors": 6,
+      "baseline_codes": {"CS0019": 4, "CS1061": 1, "CS0030": 1},
+      "after_errors": 0,
+      "markers_before": 18,
+      "markers_after": 0,
+      "diagnostics_after": 0,
+      "override_sha256": "7bd7e99e12eddf9c2f30c0184cabe4c43284c811a4b717d4ae73bb6798cc6b0b"
+    },
+    {
+      "file": "Reception/UI/ExpFullPulse.cs",
+      "baseline_errors": 3,
+      "baseline_codes": {"CS0030": 3},
+      "after_errors": 0,
+      "markers_before": 4,
+      "markers_after": 0,
+      "diagnostics_after": 0,
+      "override_sha256": "bde8636b8fa4fe37e137df08f6f6deb2fddcc5ecbc1e6d6e1c5e45c93030daa9"
+    },
+    {
+      "file": "RoundedSprite.cs",
+      "baseline_errors": 4,
+      "baseline_codes": {"CS0030": 4},
+      "after_errors": 0,
+      "markers_before": 6,
+      "markers_after": 0,
+      "diagnostics_after": 0,
+      "override_sha256": "13c9f271a230daead2fb6343b8436863cb4ba3beca1363f51e097a3857d6fc20"
+    }
+  ],
+  "marker_regex": "NoteDecompilerIssue|//IL_|Method not found",
+  "notes": [
+    "Per-file diff of latest_compile.json vs verify14.json: exactly the 4 agent-14 files decreased to 0; no other of the 388 files changed error total (files_decreased=4, files_increased=0).",
+    "No diagnostics (errors or warnings) at all are emitted for the 4 agent-14 files in verify14.log.",
+    "IL reference dumps: C:\\taming\\work\\il_TMP_TextEventCheck.il, il_TMP_FrameRateCounter.il, il_ExpFullPulse.il, il_RoundedSprite.il (from C:\\taming\\tools\\ilspycmd.cmd -il -t <type> Assembly-CSharp.dll)."
+  ]
+}

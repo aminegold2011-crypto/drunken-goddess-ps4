@@ -1,0 +1,141 @@
+{
+  "agent": 14,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-14/help-tam02",
+  "status": "final",
+  "baseline": {
+    "export_run": "52768422933",
+    "artifact_id": "18248389564",
+    "recovered_dll": "Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "working_baseline": "C:\\taming\\work\\latest = base_fixed (388 scripts, 3 Spine alias fixes, FertilityCycle parse-line patch) + origin/agent-59/tam02 @ 720b2fe checkpoint 3 + taming/overrides from 25 helper branches (217 unique modified files, 233 overlays)",
+    "compile_harness": "C:\\taming\\compile_acs_37.py (Roslyn csc 10.0.405, -langversion:9.0 -unsafe+ -nostdlib+; 388 files, 168 refs)",
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 15404,
+    "files_with_errors": 173,
+    "warnings_parsed": 10706
+  },
+  "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "target_root": "Assets/Scripts/Assembly-CSharp",
+  "overrides": [
+    {
+      "file": "TMPro/Examples/TMP_TextEventCheck.cs",
+      "baseline_errors": 10,
+      "baseline_codes": {"CS0122": 10},
+      "markers_before": 4,
+      "after_errors": 0,
+      "markers_after": 0,
+      "confidence": "high",
+      "methods": ["OnEnable", "OnDisable", "OnCharacterSelection", "OnSpriteSelection", "OnWordSelection", "OnLineSelection", "OnLinkSelection"],
+      "summary": "Subscribe/unsubscribe via TMP_TextEventHandler public properties (onCharacterSelection/onSpriteSelection/onWordSelection/onLineSelection/onLinkSelection) instead of private m_On* backing fields; restored Debug.Log message formatting from IL ldstr fragments using the actual char/string/int arguments.",
+      "evidence_notes": [
+        "Baseline 10x CS0122: Cpp2IL inlined TMP_TextEventHandler property getters as direct reads of private m_On* fields. TMP_TextEventHandler.cs declares those fields private and exposes public get/set properties; using the properties keeps the event tables intact and compiles with 0 errors.",
+        "Exact message fragments in il_TMP_TextEventCheck.il: 'Character [' / '] at Index: ' / ' has been selected.'; 'Sprite [' ...; 'Word [' / '] with first character index of ' / ' and length of '; 'Line [' ...; 'Link Index: ' / ' with ID [' / '] and Text \\\"' / '\\\" has been selected.'; IL builds string[] and calls String.Concat(string[]).",
+        "OnWordSelection/OnLineSelection/OnLinkSelection IL calls Int32::ToString on uninitialized locals 5/6/9 (Cpp2IL lost argument copies); restored firstCharacterIndex, length and linkIndex from the method signatures (same as stock TMP example).",
+        "OnLinkSelection IL body is exactly: if (m_TextComponent != null) { TMP_TextInfo textInfo = m_TextComponent.textInfo; } then Debug.Log(...). There is no linkInfo[linkIndex] indexing in the recovered IL and none was added.",
+        "Missing helper marker 'Method not found @18124A430' in OnCharacterSelection/OnSpriteSelection is the lost boxing/concat helper for the char argument; using char c directly reproduces the fragment order in the IL."
+      ],
+      "hypotheses": [],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextEventCheck.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextEventCheck.cs",
+      "sha256": "b09d96251237bd853232b51706296145fb855685b08d117d13e21d2284f7c11f",
+      "bytes": 2245
+    },
+    {
+      "file": "TMPro/Examples/TMP_FrameRateCounter.cs",
+      "baseline_errors": 6,
+      "baseline_codes": {"CS0019": 4, "CS1061": 1, "CS0030": 1},
+      "markers_before": 18,
+      "after_errors": 0,
+      "markers_after": 0,
+      "confidence": "high (structure/API); medium for one lost constant threshold",
+      "methods": ["Awake", "Start", "Update", "Set_FrameCounter_Position"],
+      "summary": "Restored the stock TMPro example frame-rate counter: guarded Awake setup (Camera.main, targetFrameRate=9999, GameObject 'Frame Counter', Resources.Load font/material, parent under camera, Quaternion.identity, NoWrap, fontSize 24, initial position), Start/Update FPS computation, and Set_FrameCounter_Position switch with margin/pivots/ViewportToWorldPoint(...,100f); replaced internal Transform.parentInternal with SetParent and object* Quaternion casts with Quaternion.identity.",
+      "evidence_notes": [
+        "il_TMP_FrameRateCounter.il Awake confirms: Camera.main -> m_camera; Application.targetFrameRate=9999; new GameObject(\"Frame Counter\"); AddComponent<TextMeshPro>(); Resources.Load<TMP_FontAsset>(\"Fonts & Materials/LiberationSans SDF\"); Resources.Load<Material>(\"Fonts & Materials/LiberationSans SDF - Overlay\"); m_frameCounter_transform = gameObject.transform; parent set to camera.transform (IL call set_parentInternal, baseline CS1061; restored as SetParent(m_camera.transform) which is the public API equivalent); localRotation = Quaternion.identity; set_textWrappingMode(0 = NoWrap); set_fontSize(24); Set_FrameCounter_Position(AnchorPosition); last_AnchorPosition = AnchorPosition.",
+        "Update IL confirms: AnchorPosition != last_AnchorPosition -> Set_FrameCounter_Position; m_Frames++; last_AnchorPosition = AnchorPosition; timeNow > m_LastInterval + UpdateInterval; fps = m_Frames / (timeNow - m_LastInterval); ms = 1000f / Max(fps, epsilon); color selection; SetText(htmlColorTag + label, fps, ms); m_LastInterval = timeNow; m_Frames = 0.",
+        "Color branch structure from IL: cgt with lost constant -> <color=yellow>; else '10 > fps' (cgt at IL_010b) -> <color=red>; else <color=green>. The 30f threshold is NOT recoverable from the reconstructed IL (constant became 'ldc.i4.0 conv.i'); 30f is restored from the stock TMP example constant and is explicitly a hypothesis.",
+        "Mathf.Max epsilon in IL is also a lost constant ('ldc.i4.0 conv.i' after NoteDecompilerIssue \"Unmanaged memory load\"); restored as 0.00001f from the stock TMP source to keep the non-zero divisor guarantee.",
+        "Set_FrameCounter_Position IL: set_margin(Vector4(1,1,1,1)), switch on alignment enum constants 257 (TopLeft), 260 (TopRight), 1025 (BottomLeft), 1028 (BottomRight), rectTransform.pivot (0,1)/(1,1)/(0,0)/(1,0), position = m_camera.ViewportToWorldPoint(new Vector3(x, y, 100f)).",
+        "Only 6 baseline errors existed (CS1061 parentInternal; CS0030 object* -> Quaternion; 4x CS0019 object '-' int in the switch's Vector3 construction); all are Cpp2IL struct/local typing artifacts removed by restoring the stock code."
+      ],
+      "hypotheses": [
+        "Yellow threshold: IL encodes fps > X -> yellow; X is lost. Restored as 30f (stock TMP constant). Could be another constant (e.g. 60f) not recoverable from this assembly."
+      ],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_FrameRateCounter.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_FrameRateCounter.cs",
+      "sha256": "7bd7e99e12eddf9c2f30c0184cabe4c43284c811a4b717d4ae73bb6798cc6b0b",
+      "bytes": 3713
+    },
+    {
+      "file": "Reception/UI/ExpFullPulse.cs",
+      "baseline_errors": 3,
+      "baseline_codes": {"CS0030": 3},
+      "markers_before": 4,
+      "after_errors": 0,
+      "markers_after": 0,
+      "confidence": "medium (logic high; color constants extrapolated)",
+      "methods": ["StartPulse", "StopPulse", "OnDisable", ".ctor"],
+      "summary": "Restored StartPulse/StopPulse/OnDisable and serialized tooltips; StartPulse guards on !isPulsing && target != null, kills an existing tween, sets target.color = Color.white, then runs target.DOColor(new Color(minBrightness, minBrightness, minBrightness, 1f), pulseDuration).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo); StopPulse kills+nulls the tween and restores target.color = Color.white; OnDisable calls StopPulse.",
+      "evidence_notes": [
+        "il_ExpFullPulse.il confirms [Tooltip(\"Image to apply the brightness pulse to (usually Fill)\")] on target, [Tooltip(\"How dark it gets at the pulse's darkest point (0~1, 1 = no change)\")] + [Range(0f, 1f)] on minBrightness, defaults minBrightness=0.6f and pulseDuration=0.6f in .ctor.",
+        "StartPulse IL (RVA 0xd71b8): if (!isPulsing && target != null) { isPulsing = true; if (pulseTween != null) pulseTween.Kill(); target.color = <Color>; target.DOColor(<Color>, pulseDuration) -> SetEase(Ease 4 = InOutSine) -> SetLoops(-1, LoopType 1 = Yoyo); pulseTween = result; }.",
+        "StopPulse IL (RVA 0xd72bc): if (isPulsing) { isPulsing = false; if (pulseTween != null) pulseTween.Kill(); pulseTween = null; if (target != null) target.color = <Color>; }.",
+        "OnDisable IL (RVA 0xd7380) is a direct call to StopPulse. Markers were 4 Cpp2IL //IL_*. comments.",
+        "Color operands are lost in IL: both set_color and DOColor receive ldloca of an uninitialized object local (Expected VT, got Ref; 'Method ends with non empty stack (-38)'). Extrapolated target.color = Color.white because all three target Image components in Assets/Scenes/Reception.unity (fileIDs 2647, 2618, 2643) have m_Color (1,1,1,1); extrapolated tween end color = new Color(minBrightness, minBrightness, minBrightness, 1f) from the tooltip wording 'brightness'/'darkest point' and the minBrightness field name (RGB darkening, alpha unchanged)."
+      ],
+      "hypotheses": [
+        "Base/restore color is Color.white (supported by scene m_Color data, not by recovered IL operands).",
+        "Pulse target color is new Color(minBrightness, minBrightness, minBrightness, 1f) rather than an alpha-only or non-white-base variant; minBrightness is never loaded in the recovered IL, so the formula cannot be verified from the assembly alone."
+      ],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/ExpFullPulse.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ExpFullPulse.cs",
+      "sha256": "bde8636b8fa4fe37e137df08f6f6deb2fddcc5ecbc1e6d6e1c5e45c93030daa9",
+      "bytes": 1319
+    },
+    {
+      "file": "RoundedSprite.cs",
+      "baseline_errors": 4,
+      "baseline_codes": {"CS0030": 4},
+      "markers_before": 6,
+      "after_errors": 0,
+      "markers_after": 0,
+      "confidence": "medium-high (geometry high; AA combine formula and struct constructors inferred)",
+      "methods": ["get_Filled", "get_Ring", "Apply", "Create"],
+      "summary": "Reconstructed the 66x66 RGBA32 rounded-rectangle/ring sprite generator: Filled caches Create(0f), Ring caches Create(6f); Apply sets sprite (ring/filled), Image.Type.Sliced and pixelsPerUnitMultiplier = 32f/radius; Create fills pixels with anti-aliased rounded-corner SDF alpha clamp01(32 - dist + 0.5) and, for ringThickness > 0, removes the inner disc clamp01(dist - (32 - ringThickness) + 0.5), then Apply() and Sprite.Create(..., Rect(0,0,66,66), pivot (0.5,0.5), 100f, 0, FullRect, border (32,32,32,32)).",
+      "evidence_notes": [
+        "il_RoundedSprite.il confirms Filled -> Create(0f), Ring -> Create(6f), Apply: sprite selection, Image.Type value 1 (Sliced), pixelsPerUnitMultiplier = 32f / radius.",
+        "Create IL (RVA 0xb6f08) confirms: Texture2D(66, 66, TextureFormat.RGBA32, false); wrapMode=1 (Clamp); filterMode=1 (Bilinear); nested loops 0..65; per-pixel px=x+0.5, py=y+0.5; coordinate clamp bounds 32 and 34 (Radius=32, Size-Radius=34); outer alpha 32 - dist + 0.5 clamped to [0,1]; ring inner term dist - (32 - ringThickness) + 0.5 clamped to [0,1]; SetPixel(x, y, Color); Texture2D.Apply(); Sprite.Create with pixelsPerUnit=100 and extrude 0.",
+        "Missing call 'Method not found @1804A2640' inside the pixel loop is the lost Euclidean distance helper (Vector2.Distance semantics): the identical pattern appears in PlaybackSpeedButton.MakeRoundedTexture (64x64, clamp [24,40], alpha 24 - dist + 0.5) and EEPRoomTooltip.RoundedSprite (32x32, clamp [10,22], alpha 10 - dist + 0.5), confirming pixel-to-clamped-corner-center distance and the clamp01(Radius - dist + 0.5) AA formula.",
+        "Baseline 4x CS0030 came from Cpp2IL struct/local collapse: local 7 typed object holding 0x3F800000 (1.0f) passed via ldloca as Color to SetPixel; local 21 typed Vector2 used as float distance and as Sprite pivot; Rect local 34 uninitialized object. Color(1,1,1,alpha) is inferred from the repeated 1.0f constant and the white sprites used by callers; Rect(0,0,66,66)/(0.5,0.5)/border(32,32,32,32)/FullRect are inferred from the texture size, 9-slice center 2x2 and Apply's 32/radius scaling.",
+        "Not in IL (lost ops): exact ring combination formula and Vector4 border values. alpha *= 1f - innerAlpha is the natural anti-aliased band formula; border 32 matches the clamp bounds and pixelsPerUnitMultiplier = 32/radius."
+      ],
+      "hypotheses": [
+        "Ring alpha combination alpha *= 1f - innerAlpha (lost operation between inner clamp and SetPixel).",
+        "Sprite.Create Rect = (0,0,66,66), pivot = (0.5,0.5), SpriteMeshType.FullRect, border = (32,32,32,32): struct constructor operands were dropped by Cpp2IL; values inferred from 66=2*32+2, clamp [32,34], 9-slice scaling trick and stock FullRect usage.",
+        "Filled color is opaque white new Color(1f, 1f, 1f, alpha) from the repeated 1.0f bit pattern 1065353216 in the IL and white Sprite usage."
+      ],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/RoundedSprite.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/RoundedSprite.cs",
+      "sha256": "13c9f271a230daead2fb6343b8436863cb4ba3beca1363f51e097a3857d6fc20",
+      "bytes": 1857
+    }
+  ],
+  "unresolved_claimed": [],
+  "scope_exclusions": [
+    "GambleRoulette.cs — excluded from the delivered claim batch: Roll/<Roll>d__19::MoveNext (RVA 0x1c2ec8, code size 101) contains only a state bounds check plus an unresolved indirect jump (states 0..5 missing); Awake/Fade also carry the same Cpp2IL Color struct loss (independently reported by agent-37). Claim message listed only TMP_TextEventCheck, TMP_FrameRateCounter, ExpFullPulse, RoundedSprite."
+  ],
+  "totals": {
+    "resolved_overrides": 4,
+    "baseline_errors_removed": 23,
+    "baseline_errors": 15404,
+    "baseline_files_with_errors": 173,
+    "after_errors": 15381,
+    "after_files_with_errors": 169,
+    "files_decreased": 4,
+    "files_increased": 0,
+    "other_files_changed_diagnostics": 0
+  }
+}
