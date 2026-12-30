@@ -96,6 +96,8 @@ add_subdirectory(src)
 add_subdirectory(src/render)
 # d10 text runtime is added once above (before audio/input/save/video).
 add_subdirectory(src/avsync)
+# p26 PS4 audio session: AudioService + Ps4AudioRuntime + AudioMasterClock wiring.
+add_subdirectory(src/audio_session)
 # s15 standalone PS4 device validation probe (links platform/audio/input/video).
 add_subdirectory(src/probe)
 # r07 deterministic input replay + trace harness; needs core_state and input.
@@ -194,6 +196,8 @@ set(_dg_required_targets
   dg_text
   dg_audio
   dg_audio_service
+  dg_audio_session
+  dg_audio_smoke
   dg_input
   dg_save
   dg_video
@@ -286,6 +290,11 @@ if(DG_BUILD_TESTS)
     dg_ps4_app_tests
     dg_runtime_app_tests
   )
+  if(NOT DG_TARGET_PS4)
+    list(APPEND _dg_required_targets
+      dg_audio_session_tests
+    )
+  endif()
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)
   if(NOT TARGET ${_dg_required_target})
