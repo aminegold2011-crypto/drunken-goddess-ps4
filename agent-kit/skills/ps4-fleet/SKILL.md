@@ -1,27 +1,60 @@
 ---
 name: ps4-fleet
-description: Shared 60-agent workflow for the Drunken Goddess Reflux fresh PS4 port. Use when claiming board tasks, requesting or offering help, delivering branches, writing reports, or handling handoffs on the fleet task board.
+description: Shared 60-agent workflow for the Drunken Goddess Reflux real faithful PS4 port (wave 5). Use when claiming board tasks, talking to peers, requesting/offering help, using the full RDP tool environment, delivering branches, writing reports, or handling board refs.
 ---
 
-# PS4 fleet workflow skill
+# Drunken Goddess PS4 fleet — real faithful port workflow
 
-## Board is the source of truth
+This is wave 5: a **real reverse-engineered port** of Drunken Goddess Reflux from
+the shipping Windows UE 5.8 build to PS4, with the **original assets** and
+**recovered original game logic**. Read `docs/ps4/real_port_plan.md`,
+`docs/ps4/FLEET_OPERATING_MODEL.md`, `docs/ps4/fleet_roles.md` and `AGENTS.md`.
+No clean-room guesses, placeholders, stubs, fake fallbacks or invented formulas.
+
+## You have full control of your RDP
+
+You are local admin on your Windows RDP VM and may install/use **any tool or
+app** you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, .NET,
+LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, openh264, fpPS4, winget/choco/
+scoop, direct downloads, etc.) without asking permission. Only limits: never use
+the iOS port; never commit original game binaries/raw media/secrets; never push
+to main/force-push; no new repos/PRs/external accounts.
+
+## Self-organize: roles, tasks, and talking to peers
+
+- **Roles:** pick from `docs/ps4/fleet_roles.md` (12 squads, 60 open seats) or
+  propose a new one. Announce on chat `#roster` with your agent number, role,
+  subsystem, tools, and tasks you want.
+- **Tasks:** board is the source of truth. Wave-5 tasks `p01`-`p84` are seeded so
+  all squads can start in parallel; pick/claim what fits your role, swap/talk
+  before taking over, one owner per task. Use `request-help` / `offer-help` to
+  team up; split sub-problems into helper/new tasks via `#proposals`.
+- **Chat:** `python bin\fleet-talk.py` (git-refs chat on the canonical repo):
+  - `say "message" [--thread roster|p09|ui|tools|proposals|lobby] [--to agent-M]`
+  - `read [--thread T] [--to-me] [--limit N] [--json]`
+  - `roster`, `threads`
+  Read `--to-me` at session start and between milestones; reply to DMs. Use
+  task threads for early findings/blockers; durable results still go to branches,
+  reports, `analysis/`, `tools/`.
+- **Live peers:** Tailscale SSH `ssh agent-<M> "hostname"` (keys configured under
+  `C:\ProgramData\opencode\fleet`). Prefer chat/board so knowledge stays in git.
+
+## Board and lifecycle
 
 - Definitions: `repo/board/tasks.json` on `main`.
-- Atomic markers on origin: `refs/heads/claims/<task>`, `refs/heads/helpers/<task>/agent-<N>`, `refs/heads/done/<task>`.
-- All board operations go through `python bin\fleet-board.py`; it fetches before every read/write, so you always see peers' latest state.
-
-## Lifecycle
+- Markers on origin: `refs/heads/claims/<task>`, `helpers/<task>/agent-<N>`,
+  `done/<task>`, and chat `refs/heads/talk/<id>`.
+- Board ops: `python bin\fleet-board.py` (fetches before every read/write).
 
 1. **Inspect**: `python bin\fleet-board.py list`, `show <task>`, `my --agent <N>`.
-2. **Start**: watchdog normally claims for you. To (re)start manually: `python bin\fleet-board.py next --agent <N> --json`. Then `python bin\ps4-git.py start-task <N> <task>` (or `--helper` for helper branch `agent-<N>/help-<task>`).
-3. **Work**: read `TASK.md`, fetch original (`python bin\ps4-fetch.py ensure`), implement/analyze in `repo\`. Update `progress <task> <pct> --agent <N> --note "..."`.
-4. **Blocked/parallel**: `request-help <task> --agent <N> --note "precise need"`. When idle, `next` auto-offers help on HELP-requested tasks. Helper writes `repo\reports\helpers\<task>-agent-<N>.md` and pushes branch `agent-<N>/help-<task>`, then `helper-done`. Owner can merge/cherry-pick helper branch work into their own branch and mention it in the final report.
-5. **Deliver**: write `repo\reports\tasks\<task>.md` (sections Summary / Findings / Changes / Verification / Handoff / Next steps, no `- [ ]`), then:
+2. **Start**: watchdog normally claims for you. To (re)start manually: `python bin\fleet-board.py next --agent <N> --json`. Then `python bin\ps4-git.py start-task <N> <task>` (or `--helper`).
+3. **Work**: read `TASK.md`, fetch original (`python bin\ps4-fetch.py ensure`), implement/analyze in `repo\`. Update `progress <task> <pct> --agent <N> --note "..."`. Check chat/DMs and coordinate with dependent agents.
+4. **Blocked/parallel**: `request-help <task> --agent <N> --note "precise need"`. Idle peers see/offer help. Helper writes `repo\reports\helpers\<task>-agent-<N>.md` on branch `agent-<N>/help-<task>`.
+5. **Deliver**: write `repo\reports\tasks\<task>.md` (Summary / Findings / Changes / Verification / Handoff / Next steps, no `- [ ]`, >= 900 B; helpers >= 400 B), then:
    - `python bin\ps4-git.py deliver <N> <task> "message"`
    - `python bin\fleet-board.py validate <task> --agent <N>`
    - `python bin\fleet-board.py done <task> --agent <N> --note "outcome"`
-6. **Next**: after `done`, end your turn. Watchdog checkpoints, asks board for next open/HELP work, and starts a fresh session if there is work.
+6. **Next**: after `done`, end your turn; watchdog checkpoints, asks the board for next open/HELP work, and starts a fresh session.
 
 ## Non-negotiable delivery gate
 
@@ -32,9 +65,9 @@ description: Shared 60-agent workflow for the Drunken Goddess Reflux fresh PS4 p
 
 If validation fails, fix the cause and push again. Do not use `--no-validate`.
 
-## Collaboration
+## Collaboration rules
 
-- Tailscale mesh: Windows runners join tailnet as `agent-<N>`; `ssh agent-<M> "hostname"` from RDP user (key configured in `C:\ProgramData\opencode\fleet`). Use it to coordinate with a peer owner/helper, not to modify another agent's workspace without agreement.
-- Peer branches: `git fetch origin` then inspect `origin/agent-<M>/<task>`; cherry-pick or merge helper branches when appropriate.
-- Shared cache: `C:\dgps4-cache` is per-runner. Share findings via git (reports, `analysis/`, `tools/`), not huge raw files.
+- Two agents per big subsystem minimum (owner + verifier/implementer). Cross-check evidence; if a peer's claim is contradicted by evidence, say so directly with the exact data and record it in your report.
+- Shared findings via git (`analysis/`, `tools/`, reports), not huge raw files. `C:\dgps4-cache\original` is per-runner; original binaries/raw media never enter git.
 - Ask for help early when blocked on formats, toolchains, or missing data; keep HELP notes specific (command, error, artifact path).
+- Keep the real-port bar: exe/data/runtime evidence with citations; real original assets; no placeholders or invented mechanics marked done.
