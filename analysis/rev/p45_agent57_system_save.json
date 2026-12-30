@@ -1,0 +1,556 @@
+{
+  "schema": "p45_agent57_system_save_v1",
+  "task": "p45",
+  "agent": 57,
+  "role": "helper",
+  "date": "2026-12-30",
+  "title": "BCS_SystemSaveGame/SystemData.sav and BCS_UserSettingsSubsystem LastWindowTitle INI slice",
+  "confidence_labels": {
+    "CONFIRMED": "Observed in original shipping exe bytes/disassembly or a captured original file",
+    "HYPOTHESIS": "Consistent with observed call sites/bytes but not fully decompiled",
+    "HOST-POLICY": "Port-side validation/writer choice; not proven to match original loader/writer"
+  },
+  "source": {
+    "exe": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_size": 151393064,
+    "image_base": "0x140000000",
+    "exe_committed": false,
+    "probe": "tools/rev/p45_agent57_probe.py",
+    "tests": "tests/rev/test_p45_agent57_system_save.py",
+    "vectors": "tests/rev/p45_agent57_vectors/",
+    "anchor_check": "253 anchors + 14 code-range SHA-256 digests, all pass against the original exe on 2026-12-30"
+  },
+  "scope": [
+    "BCS_SystemSaveGame native class registration/ctor/reflected properties (SaveDataVersion, CultureName) and SystemData.sav GVAS layout",
+    "BCS_UserSettingsSubsystem native registration/ctor/vtable/18-entry function table and language/SystemData save flow",
+    "LastWindowTitle: config-only GameUserSettings.ini key under [/Script/Bacchus.BCS_UserSettingsSubsystem], read/written via GConfig+Flush; NOT a reflected save property",
+    "Config global mapping for Engine/Game/Input/DeviceProfiles/GameUserSettings, particularly Game.ini 0x148842fc0 vs GameUserSettings.ini 0x148842fd0",
+    "Deterministic parser/serializer/vectors for BCS_SystemSaveGame and lossless host INI section helper"
+  ],
+  "corrections_to_prior_artifacts": [
+    {
+      "confidence": "CONFIRMED",
+      "finding": "LastWindowTitle is not a reflected property of BCS_SystemSaveGame or any UObject property found in this slice; it is a GConfig-only key in GameUserSettings.ini under [/Script/Bacchus.BCS_UserSettingsSubsystem]. SystemData.sav contains only SaveDataVersion (IntProperty @+0x28) and CultureName (StrProperty @+0x30)."
+    },
+    {
+      "confidence": "CONFIRMED",
+      "finding": "Config globals: 0x148842fc0 = GGameIni ('Game', Game.ini) and 0x148842fd0 = GGameUserSettingsIni ('GameUserSettings', GameUserSettings.ini). ProjectDisplayedTitle reads/writes in the title delegate and startup restore use 0x148842fc0 (Game.ini); LastWindowTitle and Internationalization/Culture use 0x148842fd0 (GameUserSettings.ini). Any label treating 0x148842fc0 as GameUserSettings is wrong."
+    },
+    {
+      "confidence": "CONFIRMED",
+      "finding": "The property pointer array at 0x147927430 contains exactly two entries: 0x1479273c0 (SaveDataVersion) and 0x1479273f8 (CultureName). 0x147927440 is a separate adjacent descriptor whose name is ASCII 'EndingID' (neighboring class metadata), not a third property of BCS_SystemSaveGame."
+    },
+    {
+      "confidence": "CONFIRMED",
+      "finding": "BCS_UserSettingsSubsystem overrides vtable 0x147934410 slots +0x2a8=0x144dbf700 (Initialize) and +0x2b0=0x144dbd700 (Deinitialize); slot +0x2b8 is zero. The 18-entry function table at 0x1479346d0 lists native method names -> thunks 0x144d34230..0x144d36bc0."
+    },
+    {
+      "confidence": "CONFIRMED",
+      "finding": "In-exe writers set SaveDataVersion=1 (Initialize at 0x144dbf86a and SaveSystemData at 0x144dc1944), while real captured SystemData.sav show 3. No exe-side upper bound check on SaveDataVersion was located in this slice; the host validator gate 0..3 (refuse >3 as UNSUPPORTED_VERSION, <0 as VALIDATION_FAILED) is HOST-POLICY, not claimed original-loader behaviour."
+    },
+    {
+      "confidence": "CONFIRMED",
+      "finding": "New config helper addresses absent from prior owner JSON: GConfig read 0x141287c90 (title delegate ProjectDisplayedTitle), SetString 0x141295300 (LastWindowTitle), SetString 0x141291b50 (Internationalization/Culture), Flush 0x1412823b0, title delegate 0x144dbcc90, startup restore block 0x14446c670, SaveSystemData helper 0x144dc1920, DeleteSavedLanguage impl 0x144dbd7d0, NeedsFirstLanguageSelect impl 0x144dc0750, SaveCurrentLanguageIfNotSaved impl 0x144dc19c0, SetLanguageByIndex impl 0x144dc1ef0."
+    }
+  ],
+  "config_globals": {
+    "confidence": "CONFIRMED",
+    "init_function": {
+      "va": "0x141289590",
+      "end_va": "0x141289e66",
+      "size": 2262,
+      "sha256": "d7edb81268658c781c9e40431c83176800ec91433f512bebb203d4d1fe2b06a8"
+    },
+    "note": "FCachedConfigIni-style globals are FString objects initialized at runtime; string literals are ASCII char*, not UTF-16.",
+    "mapping": [
+      {"logical": "Engine", "literal_va": "0x146956128", "global_va": "0x148842f10", "literal_lea_va": "0x141289797", "global_lea_va": "0x1412897a8"},
+      {"logical": "Game", "literal_va": "0x146956130", "global_va": "0x148842fc0", "literal_lea_va": "0x1412897fa", "global_lea_va": "0x14128980e", "used_for": ["ProjectDisplayedTitle read in title delegate @0x144dbcdf5", "ProjectDisplayedTitle write in startup restore @0x14446c727"]},
+      {"logical": "Input", "literal_va": "0x146956138", "global_va": "0x148842fb0", "literal_lea_va": "0x14128985d", "global_lea_va": "0x141289871"},
+      {"logical": "DeviceProfiles", "literal_va": "0x146956140", "global_va": "0x148843000", "literal_lea_va": "0x1412898c0", "global_lea_va": "0x1412898d4"},
+      {"logical": "GameUserSettings", "literal_va": "0x146956150", "global_va": "0x148842fd0", "literal_lea_va": "0x141289923", "global_lea_va": "0x141289937", "used_for": ["LastWindowTitle GetString @0x144dbd143 and SetString @0x144dbd19f in title delegate", "LastWindowTitle GetString @0x14446c6f7 in startup restore", "Internationalization/Culture GetString @0x144dbf842 in Initialize", "Culture refresh in Initialize (lea @0x144dbf81c)"]}
+    ],
+    "config_context_global": {
+      "va": "0x148838da8",
+      "note": "Loaded into rcx as the first argument of GetString/SetString/Flush calls; role not decoded further."
+    }
+  },
+  "bcs_system_savegame": {
+    "confidence": "CONFIRMED",
+    "class": "BCS_SystemSaveGame",
+    "outer_class": "UBCS_SystemSaveGame",
+    "package": "/Script/Bacchus",
+    "registration": {
+      "va": "0x144d2d340",
+      "end_va": "0x144d2d41d",
+      "size": 221,
+      "sha256": "1ef4c94fbb18e45b58057441a1f3bb6b317e6eb0fe2958c179b96f20c995fe3c",
+      "slot_global": "0x148affe48",
+      "registration_path_global": "0x148affe50",
+      "wide_literals": {"BCS_SystemSaveGame": "0x147931d40", "/Script/Bacchus": "0x1478458c0", "Engine": "0x1469550c8"},
+      "stack_args": {"object_size": "0x40", "alignment": "8", "flags": "0x10000000"},
+      "helper_calls": {"register": "0x1413ec640", "static_register": "0x1414edc40"}
+    },
+    "class_record": {
+      "va": "0x1479276f8",
+      "fields": [
+        {"offset": "0x0", "qword": "0x144d2d340", "meaning": "registration function"},
+        {"offset": "0x8", "qword": "0x147927718", "meaning": "pointer to wide outer name"},
+        {"offset": "0x10", "qword": "0x148affe48", "meaning": "class slot global"},
+        {"offset": "0x18", "qword": "0x0"}
+      ],
+      "wide_outer_name": {"va": "0x147927718", "text": "UBCS_SystemSaveGame"}
+    },
+    "constructor": {
+      "va": "0x144d31700",
+      "end_va": "0x144d31736",
+      "size": 54,
+      "sha256": "ab98941338f85ff56a9e039f305fee0655e662eed53d8fffe78beb564a2e16f8",
+      "base_call_va": "0x144d31714",
+      "base_call_target": "0x1420f8210",
+      "vtable_lea_va": "0x144d31719",
+      "vtable_va": "0x147931aa0",
+      "vtable_first_qwords": ["0x144d32cb0", "0x141148e30", "0x1414c90b0"],
+      "initializes": [
+        {"offset": "0x28", "action": "dword = 0 (SaveDataVersion default)"},
+        {"offset": "0x30", "action": "qword = 0 (CultureName FString data pointer)"},
+        {"offset": "0x38", "action": "qword = 0 (CultureName FString length/capacity packed)"}
+      ]
+    },
+    "reflected_properties": [
+      {
+        "name": "SaveDataVersion",
+        "descriptor_va": "0x1479273c0",
+        "stride": "0x38",
+        "fields": {
+          "name_ptr": "0x1478e1480",
+          "name_ascii": "SaveDataVersion",
+          "flags_qword": "0x0010000001000014",
+          "type_id": "3 (IntProperty)",
+          "offset_dim_packed": "0x280001 (C++ offset 0x28, array dim 1)"
+        }
+      },
+      {
+        "name": "CultureName",
+        "descriptor_va": "0x1479273f8",
+        "stride": "0x38",
+        "fields": {
+          "name_ptr": "0x1478a07f0",
+          "name_ascii": "CultureName",
+          "flags_qword": "0x0010000001000014",
+          "type_id": "0x15 (StrProperty)",
+          "offset_dim_packed": "0x300001 (C++ offset 0x30, array dim 1)"
+        }
+      }
+    ],
+    "property_pointer_array": {
+      "va": "0x147927430",
+      "qwords": ["0x1479273c0", "0x1479273f8"],
+      "adjacent_note": "0x147927440 starts a different descriptor (name 0x14784d0f8 ASCII 'EndingID'); it is not a third BCS_SystemSaveGame property."
+    },
+    "metadata_payload": {
+      "range": "0x1479274b8..0x147927520",
+      "key_qwords": {
+        "0x1479274b8": "0x14447c650",
+        "0x1479274d0": "0x144d2d340",
+        "0x1479274e8": "0x14874d2a8",
+        "0x1479274f8": "0x147927430",
+        "0x147927510": "0x146963990 (ASCII 'Name')",
+        "0x147927518": "0x0"
+      }
+    },
+    "runtime_object_layout": {
+      "0x28": "SaveDataVersion int32 (default 0)",
+      "0x30": "CultureName FString (16-byte UE FString: data pointer, num/max packed qword as seen in ctor/destructor)",
+      "note": "Exact C++ FString layout observed via ctor zeroing qwords +0x30 and +0x38 and descriptor offset 0x30."
+    },
+    "object_factory": {
+      "helper_va": "0x144dbc590",
+      "end_va": "0x144dbc61e",
+      "size": 142,
+      "sha256": "cb164613c4cf3335ddcec6c61076b054dde690f7e15258c042e9a64c18ea5414",
+      "calls": [
+        {"va": "0x144dbc5b5", "target": "0x1414ec840"},
+        {"va": "0x144dbc5bc", "target": "0x144d2d340", "note": "class lookup"},
+        {"va": "0x144dbc5c9", "target": "0x1414e9aa0"},
+        {"va": "0x144dbc5d8", "target": "0x1414fdda0", "note": "object construction; returns new BCS_SystemSaveGame (HYPOTHESIS on exact helper names)"}
+      ]
+    }
+  },
+  "gvas_system_data_save": {
+    "confidence": "CONFIRMED (capture vectors and header bytes) / HOST-POLICY (validation gates noted)",
+    "slot": "SystemData",
+    "slot_wide_literal": "0x14793aa88",
+    "class_name_string": "/Script/Bacchus.BCS_SystemSaveGame",
+    "header_prefix": {
+      "length_before_class_fstring": 1716,
+      "hex_length": "0x6b4",
+      "sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "fields": [
+        {"name": "magic", "value": "GVAS"},
+        {"name": "FileVersion", "value": 3},
+        {"name": "UE4Version", "value": 522},
+        {"name": "UE5Version", "value": 1018},
+        {"name": "EngineVersion", "value": "5.8.4, changelist 58902052 (0x0382c624), branch ++UE5+Release-5.8"},
+        {"name": "CustomVersionFormat", "value": 3},
+        {"name": "CustomVersionCount", "value": 83},
+        {"name": "custom_versions", "value": "83 x (16-byte GUID + i32 version); copied verbatim in probe CUSTOM_VERSIONS"}
+      ]
+    },
+    "body_layout": [
+      "class FString '/Script/Bacchus.BCS_SystemSaveGame' (39 wire bytes: i32 length 35 = 34 ASCII chars + NUL, followed by 35 payload bytes)",
+      "one leading byte 0x00 after class FString (semantics not decoded; preserved; agent-11 bounded-static blocker: emitted from [UClass_vtable+0x2d0] at 0x14145f4cc)",
+      "tagged property list: FString name | FString type name + i32 child count + children | i32 payload size | u8 tag | payload",
+      "terminator FString 'None' (05 00 00 00 'None' 00)",
+      "4-byte trailer = i32 GUID presence flag (CONFIRMED by agent-11 GVAS core: writer emits only 0/1; serializing path rejects >1 at 0x1412fd4a4..0x1412fd4ac; flag=0 = EOF, flag=1 = 16-byte FGuid follows via 0x1412a1700 at 0x1414474ff/0x141447333). Real SystemData.sav captures end with 00 00 00 00. Host codec parses/serializes both flag 0 and flag 1+16B GUID."
+    ],
+    "property_wire": {
+      "SaveDataVersion": {"type": "IntProperty", "tag": 0, "payload": "i32 little-endian (4 bytes)", "default": 0, "omitted_when_default": true, "cxx_offset": "0x28"},
+      "CultureName": {"type": "StrProperty", "tag": 0, "payload": "UE FString (i32 length + bytes; ASCII positive incl NUL, UTF-16 negative unit count)", "default": "empty FString (i32 0)", "omitted_when_default": true, "cxx_offset": "0x30"},
+      "observed_property_order": ["SaveDataVersion", "CultureName"]
+    },
+    "sizes": {
+      "default_empty_0_props": 1769,
+      "culture_v3_enus": 1869,
+      "culture_v3_utf16_ja": 1871,
+      "exe_writer_shape_v1_enus": 1869,
+      "v1_no_culture": 1818
+    },
+    "validation": {
+      "exe_observed_gaps": {
+        "confidence": "CONFIRMED (bytes) / partial",
+        "findings": [
+          "In-exe Initialize and SaveSystemData helper write SaveDataVersion=1.",
+          "Real captured SystemData.sav files contain SaveDataVersion=3.",
+          "No exe-side upper-bound check on SaveDataVersion was located in this slice; class-within check at 0x144dbf7cf validates the loaded object is BCS_SystemSaveGame via 0x144d2d340."
+        ]
+      },
+      "host_policy": {
+        "confidence": "HOST-POLICY (matches p12 host policy)",
+        "SaveDataVersion": "0..3 accepted; >3 -> UNSUPPORTED_VERSION; <0 -> VALIDATION_FAILED",
+        "FileVersion": "strict policy requires ==3; tolerant policy accepts >=3 with max_file_version=None (observed p12 probe31 exe tolerance); <3 always UNSUPPORTED_VERSION",
+        "package_versions": "strict requires UE4>=522 and UE5>=1018; tolerant does not floor-check",
+        "unknown_properties": "preserved raw (name FString, full type tree, tag, payload) and re-emitted after known properties; arbitrary interleaving can be canonicalized to known-first",
+        "leading_byte": "preserved from parsed file; canonical writer uses 0x00",
+        "trailer": "GUID presence flag 0/1 (0x1412fd4a4..ac gate); flag=1 carries 16-byte FGuid; round-tripped; canonical writer emits flag 0"
+      }
+    },
+    "writer_flow_confirmed": {
+      "initialize_save_new": {
+        "function": "0x144dbf700",
+        "steps": [
+          "0x144dbf78d call 0x14287c260 DoesSaveGameExist('SystemData', user 0) - literal built via 0x14115ec10 from wide 0x14793aa88 at 0x144dbf777",
+          "0x144dbf7c0 call 0x1428905b0 LoadGameFromSlot",
+          "0x144dbf7cf call 0x144d2d340 class-within check; 0x144dbf810 call 0x14115f950 copies obj+0x30 CultureName to subsystem+0x68",
+          "0x144dbf842 call 0x141287620 GConfig GetString(config 0x148842fd0, section Internationalization, key Culture)",
+          "if config value found and saved culture len<=1 and config len>1: 0x144dbf862 call 0x144dbc590 new SystemSaveGame; 0x144dbf86a mov dword [rax+0x28],1; copy culture into obj+0x30; 0x144dbf8a6 call 0x14289af20 SaveGameToSlot('SystemData', user 0); on success copy culture into subsystem+0x68",
+          "if saved/runtime culture len>1: 0x144dbf8f9 call 0x141291b50 GConfig SetString(config 0x148842fd0, Internationalization, Culture) and 0x144dbf90a call 0x1412823b0 Flush(config 0x148842fd0, 0)",
+          "0x144dbf912 call 0x144dbcaf0 apply culture/localization; rest of Initialize does benchmark checks and delegate registration"
+        ],
+        "confidence": "CONFIRMED call/branch sequence; exact argument source of SetString value at 0x144dbf8ef not relied on"
+      },
+      "save_system_data_helper": {
+        "va": "0x144dc1920",
+        "end_va": "0x144dc19b7",
+        "size": 151,
+        "sha256": "a6a702e203658a37dd9f846c723f08aaa150c3058a8a5d8467838f796089f0c6",
+        "signature_hypothesis": "(this=BCS_UserSettingsSubsystem*, FString* culture)",
+        "steps": [
+          "0x144dc1935 call 0x144dbc590 -> new BCS_SystemSaveGame",
+          "0x144dc1944 mov dword [rax+0x28],1 -> SaveDataVersion=1",
+          "0x144dc194b call 0x14115f950 -> copy culture FString into obj+0x30",
+          "0x144dc1950 lea rdx, wide 'SystemData' (0x14793aa88); 0x144dc195c call 0x14115ec10 -> slot FString",
+          "0x144dc196c call 0x14289af20 SaveGameToSlot(obj, slot, user=0)",
+          "on success 0x144dc198e copy culture into subsystem+0x68 and return true; else return false"
+        ],
+        "confidence": "CONFIRMED"
+      },
+      "save_current_language_if_not_saved": {
+        "thunk_va": "0x144d36600",
+        "thunk_jmp_va": "0x144d36615",
+        "impl_va": "0x144dc19c0",
+        "end_va": "0x144dc1b19",
+        "size": 345,
+        "sha256": "ea1929b0d71844a561d8a03b8424ff7276790630e16e21799da343b8b0a2a384",
+        "steps": [
+          "0x144dc19c6 cmp dword [rcx+0x70],1; jg 0x144dc1b13 -> if saved culture FString length >1 return without saving",
+          "0x144dc1a00 call 0x144dbf460, 0x144dc1a70 call 0x14296fa50, 0x144dc1aaa call 0x144db3c30 to obtain current language candidate/index",
+          "if index < [languages+0x210] and >=0: entry = [languages+0x208] + index*0x30; 0x144dc1b04 call 0x144dc1920 SaveSystemData(this, entry)"
+        ],
+        "confidence": "CONFIRMED key calls/branches; intermediate helper semantics partly HYPOTHESIS"
+      },
+      "set_language_by_index": {
+        "thunk_va": "0x144d36bc0",
+        "thunk_call_va": "0x144d36c2e",
+        "impl_va": "0x144dc1ef0",
+        "end_va": "0x144dc1f68",
+        "size": 120,
+        "sha256": "3f495630e0a5b1d32f74868e7f2a679513dd85cd0a5b3b77ae846565176f8d76",
+        "steps": [
+          "0x144dc1f07 call 0x144cec630(0); world/subsystem +0x118 (initialize via 0x1413ee610 if null)",
+          "bounds check index >=0 and < [obj+0x210] at 0x144dc1f2c",
+          "entry = [obj+0x208] + index*0x30 (48-byte entries; imul pattern lea/shl at 0x144dc1f34..0x144dc1f3c)",
+          "0x144dc1f48 call 0x14297b170; 0x144dc1f53 call 0x144dc1920 SaveSystemData(this, entry)"
+        ],
+        "confidence": "CONFIRMED"
+      },
+      "delete_saved_language": {
+        "thunk_va": "0x144d347f0",
+        "thunk_jmp_va": "0x144d34805",
+        "impl_va": "0x144dbd7d0",
+        "end_va": "0x144dbd846",
+        "size": 118,
+        "sha256": "2841b7f4fc8cfe581589f25ccd155aedabd6dafb4e88fb6b26cdce1552c27054",
+        "steps": [
+          "0x144dbd7dc call 0x141178ab0 clears subsystem+0x68 culture FString",
+          "0x144dbd7e1 lea wide 'SystemData'; 0x144dbd7ed call 0x14115ec10; 0x144dbd7f9 call 0x14287c260 DoesSaveGameExist('SystemData',0)",
+          "if exists: 0x144dbd82c call 0x14287b720 DeleteGameInSlot('SystemData',0)"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    }
+  },
+  "bcs_user_settings_subsystem": {
+    "confidence": "CONFIRMED",
+    "class": "BCS_UserSettingsSubsystem",
+    "outer_class": "UBCS_UserSettingsSubsystem",
+    "package": "/Script/Bacchus",
+    "registration": {
+      "va": "0x144d2cbf0",
+      "end_va": "0x144d2ccd1",
+      "size": 225,
+      "sha256": "ed11c58513ae9d9615c02501bd3916951184ef24e21ef80ab292d6bc64f1024a",
+      "slot_global": "0x148afffe0",
+      "registration_path_global": "0x148afffe8",
+      "r9_arg_helper": "0x144d34070",
+      "helper_calls": {"lea_144d34070": "0x144d2cc1a", "lea_14297d260": "0x144d2cc21", "lea_142d953c0": "0x144d2cc33", "register_1413ec640": "0x144d2cc95", "static_register_1414edc40": "0x144d2ccc0"},
+      "stack_args": {"object_size": "0x1c8", "alignment": "8", "flags": "0x10000000"},
+      "wide_literals": {"BCS_UserSettingsSubsystem": "0x1479347f0", "/Script/Bacchus": "0x1478458c0", "Engine": "0x1469550c8"}
+    },
+    "class_record": {
+      "va": "0x14792b7e8",
+      "fields": [
+        {"offset": "0x0", "qword": "0x144d2cbf0"},
+        {"offset": "0x8", "qword": "0x14792b808", "meaning": "pointer to wide outer name"},
+        {"offset": "0x10", "qword": "0x148afffe0"},
+        {"offset": "0x18", "qword": "0x0"}
+      ],
+      "wide_outer_name": {"va": "0x14792b808", "text": "UBCS_UserSettingsSubsystem"}
+    },
+    "constructor": {
+      "va": "0x144d31b70",
+      "end_va": "0x144d31cfb",
+      "size": 395,
+      "sha256": "256f9f44b9c828acde02b5e3d486277f4e9ea079550541f7eb5fb10e712d4f6b",
+      "base_call_va": "0x144d31b88",
+      "base_call_target": "0x142ef0f70",
+      "vtable_lea_va": "0x144d31b8f",
+      "vtable_va": "0x147934410",
+      "initialized_fields_sample": [
+        "qwords +0x30..+0x50 = 0",
+        "dwords +0x58,+0x5c,+0x60,+0x64 = 0x64 (100; volume defaults copy target in Initialize)",
+        "qwords +0x68..+0x98 = 0 (culture FString at +0x68)",
+        "further zero/constant initialization through +0x1c0 (see doc/pseudocode; probe hashes whole ctor)"
+      ]
+    },
+    "vtable": {
+      "va": "0x147934410",
+      "overrides_checked": [
+        {"slot": "+0x280", "value": "0x141453580"},
+        {"slot": "+0x288", "value": "0x141148e30"},
+        {"slot": "+0x290", "value": "0x141148e30"},
+        {"slot": "+0x298", "value": "0x141199070"},
+        {"slot": "+0x2a0", "value": "0x14113cb30"},
+        {"slot": "+0x2a8", "value": "0x144dbf700", "meaning": "Initialize override"},
+        {"slot": "+0x2b0", "value": "0x144dbd700", "meaning": "Deinitialize override"},
+        {"slot": "+0x2b8", "value": "0x0", "meaning": "null terminator"}
+      ]
+    },
+    "function_table": {
+      "va": "0x1479346d0",
+      "entries": 18,
+      "stride": 16,
+      "layout": "qword ASCII name pointer + qword function/thunk pointer",
+      "entries_list": [
+        {"index": 0, "name": "AddGameMenuBlock", "name_va": "0x147929280", "thunk_va": "0x144d34230"},
+        {"index": 1, "name": "ApplySavedSoundVolumes", "name_va": "0x147929408", "thunk_va": "0x144d342c0"},
+        {"index": 2, "name": "ApplySoundVolumes", "name_va": "0x147929560", "thunk_va": "0x144d342e0"},
+        {"index": 3, "name": "CanOpenGameMenu", "name_va": "0x147929740", "thunk_va": "0x144d34560"},
+        {"index": 4, "name": "DeleteSavedLanguage", "name_va": "0x1479297d0", "thunk_va": "0x144d347f0"},
+        {"index": 5, "name": "GetCurrentLanguageIndex", "name_va": "0x147929950", "thunk_va": "0x144d34990"},
+        {"index": 6, "name": "GetDefaultCulture", "name_va": "0x147929a28", "thunk_va": "0x144d34b40"},
+        {"index": 7, "name": "GetSavedSoundVolumes", "name_va": "0x147929bc8", "thunk_va": "0x144d34fe0"},
+        {"index": 8, "name": "IsGameMenuOpen", "name_va": "0x147929d08", "thunk_va": "0x144d358f0"},
+        {"index": 9, "name": "IsSettingMenuOpen", "name_va": "0x147929e00", "thunk_va": "0x144d35a30"},
+        {"index": 10, "name": "NeedsFirstLanguageSelect", "name_va": "0x147929ed0", "thunk_va": "0x144d35a80"},
+        {"index": 11, "name": "OpenGameMenu", "name_va": "0x1478f5560", "thunk_va": "0x144d35ef0"},
+        {"index": 12, "name": "OpenSettingMenu", "name_va": "0x14792a1d8", "thunk_va": "0x144d36040"},
+        {"index": 13, "name": "RemoveGameMenuBlock", "name_va": "0x14792a250", "thunk_va": "0x144d36290"},
+        {"index": 14, "name": "RunGameMenuScript", "name_va": "0x14792a510", "thunk_va": "0x144d36460"},
+        {"index": 15, "name": "RunSettingMenuScript", "name_va": "0x14792a6b8", "thunk_va": "0x144d36530"},
+        {"index": 16, "name": "SaveCurrentLanguageIfNotSaved", "name_va": "0x14792a6f8", "thunk_va": "0x144d36600"},
+        {"index": 17, "name": "SetLanguageByIndex", "name_va": "0x14792a848", "thunk_va": "0x144d36bc0"}
+      ]
+    },
+    "methods": {
+      "initialize": {
+        "va": "0x144dbf700",
+        "end_va": "0x144dbfb4f",
+        "size": 1103,
+        "sha256": "ac5985be2a54df0e3301e77b909b096bbcee8624302b413fdea09d304086ffea",
+        "summary": "Caches subsystem refs (+0x30..+0x50) via 0x144dbff90; copies four dwords from settings object (+0x1c4..+0x1d0) into +0x58..+0x64 (HYPOTHESIS on exact source offsets from disassembly); clears +0x68; loads SystemData.sav if present and copies CultureName to +0x68; reconciles with GameUserSettings.ini [Internationalization] Culture (create SystemData with SaveDataVersion=1 if missing + config culture present, otherwise push runtime culture to config and Flush); applies culture (0x144dbcaf0); benchmark/delegate setup; ends with inlined -nullrhi command-line check block."
+      },
+      "deinitialize": {
+        "va": "0x144dbd700",
+        "end_va": "0x144dbd7c3",
+        "size": 195,
+        "sha256": "7a25a8b9bb3dbb0a91a2c897b2d61c21c36152c54447c2ff227e8ddc68826708",
+        "summary": "Unbinds five delegate/event handles: +0x198 via source 0x14869d9e8, +0x1a0 via engine +0x120 (0x1411fe4f0), +0x1a8 via source 0x1486cb840, +0x188 via source 0x1486cd070, +0x190 via source 0x148651ae8 using 0x1411a2ed0, zeroing each."
+      },
+      "needs_first_language_select": {
+        "thunk_va": "0x144d35a80",
+        "thunk_call_va": "0x144d35a9e",
+        "impl_va": "0x144dc0750",
+        "end_va": "0x144dc0786",
+        "size": 54,
+        "sha256": "9b24a56d1df90a337b5a86819598de2a83e4b97c1342880768df606c1063f9a4",
+        "logic": "GetCommandLineW 0x1412842c0 @0x144dc0759; FParse::Param('NoLanguageSelect', wide literal 0x14793abc0) 0x1412d38c0 @0x144dc0768; if -NoLanguageSelect present return false; else return (saved culture length [this+0x70] <= 1).",
+        "confidence": "CONFIRMED"
+      }
+    }
+  },
+  "last_window_title_ini_flow": {
+    "confidence": "CONFIRMED (config-only key, literals, read/write/flush calls) / HYPOTHESIS (full computed title formula and startup helper semantics)",
+    "is_reflected_property": false,
+    "save_file": "SystemData.sav (BCS_SystemSaveGame) does NOT contain LastWindowTitle; it contains only SaveDataVersion and CultureName.",
+    "ini_file": "GameUserSettings.ini",
+    "ini_relative_path_evidence": "%LOCALAPPDATA%\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\Windows\\GameUserSettings.ini (from prior p45/p12 captures; exe config global 0x148842fd0)",
+    "section": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+    "key": "LastWindowTitle",
+    "wide_literals": {
+      "LastWindowTitle_startup_read": "0x147555870",
+      "LastWindowTitle_runtime": "0x14793aa68",
+      "section_runtime": "0x14793aa10",
+      "section_startup": "0x1475557b0",
+      "ProjectDisplayedTitle": "0x146eebe50",
+      "GeneralProjectSettings_runtime": "0x1469e6950",
+      "GeneralProjectSettings_startup": "0x147555810",
+      "Internationalization": "0x146941860",
+      "Culture": "0x146944f38",
+      "BacchusBootWindowTitle": "0x1475558f0",
+      "NoEOS": "0x1475558d0"
+    },
+    "search_evidence": [
+      "LastWindowTitle appears nowhere as ASCII in the exe; only two UTF-16 literals exist (0x147555870, 0x14793aa68).",
+      "No property descriptor with that name exists; SystemSaveGame schema has 2 properties only.",
+      "Title delegate 0x144dbcc90 reads/writes the key via GConfig against config global 0x148842fd0 and calls Flush."
+    ],
+    "runtime_title_delegate": {
+      "va": "0x144dbcc90",
+      "end_va": "0x144dbd218",
+      "size": 1416,
+      "sha256": "bd5c010980d37445c9faac2ae85d137ab0394bce98fa80387346cf13c5045d8f",
+      "note": "pdata lists a chained 305-byte first fragment; probe hashes full code extent 0x144dbcc90..0x144dbd218 ending at ret before int3 padding.",
+      "cache_fields": {"title_fstring": "this+0x1b0", "title_initialized_byte": "this+0x1c0"},
+      "steps": [
+        "Early gate checks; if [this+0x1c0]==0: initialize local FString from empty literal 0x146922a20; GConfig GetString 0x141287c90 @0x144dbce13 for ProjectDisplayedTitle (key lea 0x144dbce05, section '/Script/EngineSettings.GeneralProjectSettings' lea 0x144dbce0c) using Game.ini global 0x148842fc0 (lea rax @0x144dbcdf5); combine with project fields (r15+0x308/+0x318/+0x320) and string helpers; store computed base title in cache [this+0x1b0] (lea @0x144dbcf2d); set [this+0x1c0]=1 @0x144dbcf93; clear cache if empty.",
+        "Build candidate title string from cached/current title plus suffix; optional virtual call through [r15+0x508]+0xe0.",
+        "GConfig GetString 0x141287620 @0x144dbd143(config 0x148842fd0 GameUserSettings.ini lea @0x144dbd11d; key 0x14793aa68; section 0x14793aa10) into local.",
+        "Compare configured value to candidate (handles missing/empty/length/content mismatch).",
+        "If missing/empty/different: GConfig SetString 0x141295300 @0x144dbd19f (key lea @0x144dbd189, section lea @0x144dbd195, config global on stack); then Flush 0x1412823b0 @0x144dbd1b0 (config 0x148842fd0, 0). If equal: no write.",
+        "Cleanup FString temporaries and return."
+      ],
+      "confidence": "CONFIRMED config calls/key/config-global and comparison/update branch; exact base-title formula (concatenation of ProjectDisplayedTitle and project fields/suffix) partially HYPOTHESIS"
+    },
+    "startup_restore_block": {
+      "function_start_va": "0x14446c670",
+      "anchors_through_va": "0x14446c87f",
+      "confidence": "CONFIRMED call/lea sequence; HYPOTHESIS on full semantics of helpers 0x141280120/0x14126fef0/0x141273f70",
+      "steps": [
+        "0x14446c690 GetCommandLineW 0x1412842c0; 0x14446c698 lea wide 'NoEOS' 0x1475558d0; 0x14446c69f FParse::Param 0x1412d38c0 (guards on -NoEOS; exact branch effect not fully traced).",
+        "0x14446c6f7 GConfig GetString 0x141287620 with config 0x148842fd0 (lea rax @0x14446c6d0), section 0x1475557b0 '/Script/Bacchus.BCS_UserSettingsSubsystem', key 0x147555870 'LastWindowTitle' (lea r8 @0x14446c6e9, lea rdx @0x14446c6f0). If missing (al==0) or length<=1 jump to cleanup 0x14446c884.",
+        "If present: 0x14446c70f lea wide 'Game' 0x146939a30; 0x14446c71b call 0x141304720; 0x14446c727 lea Game.ini global 0x148842fc0; 0x14446c731 call 0x141280120; 0x14446c74e call 0x14126fef0; 0x14446c782 call 0x1411ef900 builds FString from LastWindowTitle.",
+        "0x14446c79c GConfig SetString 0x141295500 with config 0x148842fc0 (Game.ini), section 0x147555810 '/Script/EngineSettings.GeneralProjectSettings', key 0x146eebe50 'ProjectDisplayedTitle' (lea r8 @0x14446c78a, lea rdx @0x14446c791).",
+        "0x14446c7e7 call 0x141299e50; 0x14446c816 call 0x141304720 with wide 'BacchusBootWindowTitle' 0x1475558f0 (lea @0x14446c80a); 0x14446c82a call 0x14115ec10; 0x14446c84b call 0x141273f70 (arg word 0x50=80); 0x14446c87f call 0x1412717a0 cleanup."
+      ],
+      "interpretation_hypothesis": "At boot, restores LastWindowTitle from GameUserSettings.ini into Game.ini ProjectDisplayedTitle and sets the initial boot window title ('BacchusBootWindowTitle')."
+    },
+    "observed_ini_capture": {
+      "source": "owner vector tests/rev/p45_vectors/ini/real_GameUserSettings_640x360.ini (agent-54/p45)",
+      "whole_file_size": 1932,
+      "whole_file_sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7",
+      "section_offset": 1845,
+      "section_size": 87,
+      "section_sha256": "b64347aad94ccb0e9e9aa08c3e6bfcfd4d81fdf0a3aa4fc67fb6adb73e893ba7",
+      "section_bytes_repr": "[/Script/Bacchus.BCS_UserSettingsSubsystem]\\r\\nLastWindowTitle=Drunken Goddess Reflux\\r\\n\\r\\n",
+      "encoding": "UTF-8 no BOM, CRLF line endings (observed capture)"
+    },
+    "host_ini_helper": {
+      "confidence": "HOST-POLICY",
+      "api": ["decode_ini", "encode_ini", "get_last_window_title", "set_last_window_title", "read_ini_title", "write_ini_title"],
+      "behaviour": [
+        "UTF-8 strict decode; BOM tolerated in section detection and preserved in untouched bytes; non-UTF-8 refused VALIDATION_FAILED",
+        "Section and key matching case-insensitive (UE GConfig convention); values returned with edge whitespace stripped",
+        "Replace existing key preserves line prefix through '=', line EOL, surrounding lines and trailing blank lines",
+        "Add missing key inserts directly after target section header preserving dominant EOL; missing section appends section+key with CRLF default and blank-line separator",
+        "Title containing CR or LF refused VALIDATION_FAILED (INI line injection guard)",
+        "No claims of full UE SaveConfig normalization/reordering; helper intentionally preserves unrelated text losslessly",
+        "Minimal fixed-slice helper only: agent-12's live-verified INI codec (docs/rev/p45_agent12_live_and_conformance.md) is authoritative for full GameUserSettings.ini parsing; known divergences vs live: this helper rejects non-UTF-8 input VALIDATION_FAILED while live drops invalid-UTF-8 lines, and this helper does not emulate UE SaveConfig key reordering/duplicate-key rewrite semantics"
+      ]
+    }
+  },
+  "vectors": {
+    "directory": "tests/rev/p45_agent57_vectors/",
+    "gitattributes": "*.sav -text -eol; *.ini -text -eol",
+    "files": {
+      "bcs_system_default.sav": {"size": 1769, "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a", "origin": "reproduces p12 capture-identical vector; 0 props"},
+      "bcs_system_culture_v3_enus.sav": {"size": 1869, "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071", "origin": "reproduces p12 capture-identical vector; SaveDataVersion=3, CultureName='en-US'"},
+      "bcs_system_v3_utf16_ja.sav": {"size": 1871, "sha256": "681964339fd55bec5e6384a3947780d6b4488f14259fd0cb9bcd98c8b47770a7", "origin": "reproduces p12 capture-identical vector; SaveDataVersion=3, CultureName='日本語' UTF-16LE (-4 units)"},
+      "agent57_system_v1_enus.sav": {"size": 1869, "sha256": "f0805f6774bda9a54a7b853774f8cffbd2d457ec023b80888c43976ca13e039b", "origin": "agent-57 exe-writer shape: SaveDataVersion=1, CultureName='en-US'"},
+      "agent57_system_v1_noculture.sav": {"size": 1818, "sha256": "de2b5d5a0be1e47abcc2fb97b9678be21ec293e7b77a8f7bf01f4ab8151d8e4e", "origin": "agent-57: SaveDataVersion=1 only, CultureName omitted default"},
+      "agent57_system_unknown_prop.sav": {"size": 1912, "sha256": "2edf704b02a9d1ce62f3df0ef4151a8a3858a41cb2afaa9309d31e79ec73d2fd", "origin": "agent-57: v1 en-US plus unknown ExtraFlag IntProperty=7, tests unknown preservation"},
+      "agent57_system_v4_newer.sav": {"size": 1869, "sha256": "ea38229a36f7a0632680d8fea54b466037b2c55866d159706d70933334d073b6", "origin": "agent-57: SaveDataVersion=4; raw parse allowed, host validate refuses UNSUPPORTED_VERSION"},
+      "agent57_system_guid_trailer.sav": {"size": 1885, "sha256": "3d53a5fbd7e817867a3ccf45ac62d193e73cc7f62a4da8f25e48d19fd4f91c74", "origin": "agent-57: v1 en-US with trailer GUID presence flag=1 + 16-byte FGuid (000102..0f), exercises agent-11 trailer rule"},
+      "agent57_ini_real_section.ini": {"size": 87, "sha256": "b64347aad94ccb0e9e9aa08c3e6bfcfd4d81fdf0a3aa4fc67fb6adb73e893ba7", "origin": "exact 87-byte section slice of captured GameUserSettings.ini (offset 1845)"},
+      "agent57_ini_section_no_key.ini": {"size": 63, "sha256": "c48b5fe372147fb9507ff906980773a78a31e36f2d648eda4d0af9ff300305b9", "origin": "synthetic: target section exists with SomeOtherKey=1 only (key-missing case)"},
+      "agent57_ini_no_section.ini": {"size": 100, "sha256": "e6b1ff1763cc7983222ec471bce8c0901f6ec64f31682bcc753e27d088b4d05e", "origin": "synthetic: other sections only (section-missing case)"},
+      "agent57_ini_lf_section.ini": {"size": 83, "sha256": "43b105d479f255ac865e97ce84014cdb48c717fb610acab3c7356bba4123a8ad", "origin": "synthetic: LF-only variant to test EOL preservation"}
+    }
+  },
+  "artifacts": {
+    "probe": "tools/rev/p45_agent57_probe.py",
+    "tests": "tests/rev/test_p45_agent57_system_save.py",
+    "vectors_dir": "tests/rev/p45_agent57_vectors/",
+    "analysis": "analysis/rev/p45_agent57_system_save.json",
+    "doc": "docs/rev/p45_agent57_system_save.md",
+    "report": "reports/helpers/p45-agent-57.md"
+  },
+  "verification": {
+    "probe_command": "python tools/rev/p45_agent57_probe.py --check --require-exe --emit-vectors tests/rev/p45_agent57_vectors",
+    "probe_result": "EXE CHECK OK: anchors=253 failed=0 code_digests=14 digest_failed=0 sha256=9c657b7870bdf0cb...",
+    "test_command": "python -m unittest tests.rev.test_p45_agent57_system_save -v",
+    "test_result": "Ran 21 tests ... OK (all pass on 2026-12-30 on agent-57 RDP with original exe present)"
+  },
+  "open_items": [
+    {
+      "item": "Exact base-title composition in 0x144dbcc90 (ProjectDisplayedTitle + project fields + suffix/optional virtual call) and semantics of startup helpers 0x141280120/0x14126fef0/0x141273f70",
+      "status": "not fully decompiled; config path/key/read/write/flush are confirmed",
+      "next_step": "Decompile 0x141280120, 0x14126fef0, 0x141273f70 and trace FString concatenation calls in 0x144dbcc90/0x14446c670 if exact window-title text formatting is needed"
+    },
+    {
+      "item": "Exe-side SaveDataVersion upper-bound refusal (if any)",
+      "status": "not located in this slice; host 0..3 gate is HOST-POLICY",
+      "next_step": "Check BCS_SystemSaveGame post-load validation/native serialize hooks if a newer-version refusal claim is required"
+    },
+    {
+      "item": "Full UE SaveConfig rewrite ordering/normalization when GConfig Flush rewrites GameUserSettings.ini",
+      "status": "host INI helper is intentionally line-preserving, not a byte clone of UE writer",
+      "next_step": "Compare UE SaveConfig file writer 0x1412823b0 against real captures if byte-identical INI rewriting is required"
+    },
+    {
+      "item": "p12/p73/owner host policy divergences (FileVersion strictness; leading byte preservation; trailer GUID flag=1)",
+      "status": "probe exposes strict/tolerant policies, preserves leading byte, and supports trailer flag 0/1+16B GUID; restated in doc",
+      "next_step": "Owner/integrator decision on shared host policy defaults; align p12/p73 with agent-11 GVAS trailer rule"
+    }
+  ]
+}
