@@ -1,0 +1,2903 @@
+{
+ "schema": "ps4.dgps4.p06_47_bytefacts.v1",
+ "tool": "p06_47_probe",
+ "version": "1.0.0",
+ "task": "p06",
+ "agent": 47,
+ "generated_utc": "2026-12-30T09:29:00Z",
+ "exe": {
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": 5368709120,
+  "image_base_hex": "0x140000000",
+  "text": {
+   "va": "0x140001000",
+   "raw_size": 110033920
+  },
+  "pdata_entries": 458625,
+  "pdata_unique_begins": 458625
+ },
+ "u19_native": {
+  "summary": {
+   "total": 77,
+   "passed": 77,
+   "failed": []
+  },
+  "all_checks_passed": true,
+  "wrapper": {
+   "va": 5449599904,
+   "true_extent": 5449600052,
+   "branches": [
+    {
+     "insn_va": 5449599940,
+     "mnemonic": "call",
+     "target": 5390328800,
+     "internal": false
+    },
+    {
+     "insn_va": 5449599963,
+     "mnemonic": "call",
+     "target": 5390554448,
+     "internal": false
+    },
+    {
+     "insn_va": 5449599968,
+     "mnemonic": "jmp",
+     "target": 5449599998,
+     "internal": true
+    },
+    {
+     "insn_va": 5449599993,
+     "mnemonic": "call",
+     "target": 5390554496,
+     "internal": false
+    },
+    {
+     "insn_va": 5449600024,
+     "mnemonic": "call",
+     "target": 5450690960,
+     "internal": false
+    }
+   ]
+  },
+  "impl": {
+   "va": 5450690960,
+   "true_extent": 5450691711,
+   "branches": [
+    {
+     "insn_va": 5450691040,
+     "mnemonic": "call",
+     "target": 5440538240,
+     "internal": false,
+     "hex_target": "0x144480680"
+    },
+    {
+     "insn_va": 5450691052,
+     "mnemonic": "call",
+     "target": 5450669472,
+     "internal": false,
+     "hex_target": "0x144e29da0"
+    },
+    {
+     "insn_va": 5450691466,
+     "mnemonic": "call",
+     "target": 5450443232,
+     "internal": false,
+     "hex_target": "0x144df29e0"
+    },
+    {
+     "insn_va": 5450691506,
+     "mnemonic": "call",
+     "target": 5386793824,
+     "internal": false,
+     "hex_target": "0x14113f360"
+    },
+    {
+     "insn_va": 5450691543,
+     "mnemonic": "call",
+     "target": 5386837888,
+     "internal": false,
+     "hex_target": "0x141149f80"
+    },
+    {
+     "insn_va": 5450691556,
+     "mnemonic": "jmp",
+     "target": 5450691408,
+     "internal": true,
+     "hex_target": "0x144e2f350"
+    },
+    {
+     "insn_va": 5450691606,
+     "mnemonic": "call",
+     "target": 5450687040,
+     "internal": false,
+     "hex_target": "0x144e2e240"
+    },
+    {
+     "insn_va": 5450691658,
+     "mnemonic": "call",
+     "target": 5387338800,
+     "internal": false,
+     "hex_target": "0x1411c4430"
+    }
+   ],
+   "semantics": {
+    "early_false": "item == null or dword[item+0x34] == 0",
+    "map_refresh": "if byte[this+0x3c0]==0 or byte[this+0x3c1]!=DemoBuild() then RefreshSourceMap(this)",
+    "source_map": "this+0x370 TSet; entry object at entry+8; skip null objects, null soft field obj+0x80, null resolver result, or resolved+0x34 != item+0x34",
+    "collect": "append entry key qword[entry] (8-byte element) for every match",
+    "aggregate": "result = OR over collected keys of GrantKeyItem(this, key); free temp array; return bool",
+    "confidence": "high (full linear disassembly 0x144e2f190-0x144e2f47e)"
+   }
+  },
+  "soft_resolver": {
+   "va": 5450443232,
+   "true_extent": 5450443355,
+   "branches": [
+    {
+     "insn_va": 5450443245,
+     "mnemonic": "call",
+     "target": 5390394800,
+     "internal": false
+    },
+    {
+     "insn_va": 5450443273,
+     "mnemonic": "call",
+     "target": 5390555792,
+     "internal": false
+    },
+    {
+     "insn_va": 5450443281,
+     "mnemonic": "call",
+     "target": 5390394800,
+     "internal": false
+    },
+    {
+     "insn_va": 5450443296,
+     "mnemonic": "call",
+     "target": 5449446432,
+     "internal": false
+    }
+   ],
+   "semantics": "resolve TSoftObjectPtr at rcx (asset+0x78): try 0x1414ae5b0; if null and rdi+8 non-null retry after 0x1414d5a90; verify returned object is-a BCS_SkillItemDataAsset (class reg 0x144cff420) via class cast check"
+  },
+  "refresh_source_map": {
+   "va": 5450669472,
+   "true_extent": 5450671083,
+   "sexagesimal_calls": [
+    {
+     "insn_va": 5450669521,
+     "mnemonic": "call",
+     "target": 5440538240,
+     "internal": false
+    },
+    {
+     "insn_va": 5450669878,
+     "mnemonic": "call",
+     "target": 5449475040,
+     "internal": false
+    },
+    {
+     "insn_va": 5450669971,
+     "mnemonic": "call",
+     "target": 5440538240,
+     "internal": false
+    },
+    {
+     "insn_va": 5450670100,
+     "mnemonic": "call",
+     "target": 5449475040,
+     "internal": false
+    },
+    {
+     "insn_va": 5450670334,
+     "mnemonic": "call",
+     "target": 5450660992,
+     "internal": false
+    },
+    {
+     "insn_va": 5450670482,
+     "mnemonic": "call",
+     "target": 5449470896,
+     "internal": false
+    },
+    {
+     "insn_va": 5450670565,
+     "mnemonic": "call",
+     "target": 5440538240,
+     "internal": false
+    },
+    {
+     "insn_va": 5450670686,
+     "mnemonic": "call",
+     "target": 5449470896,
+     "internal": false
+    },
+    {
+     "insn_va": 5450670924,
+     "mnemonic": "call",
+     "target": 5450660992,
+     "internal": false
+    }
+   ],
+   "semantics": "sets byte[this+0x3c0]=1, stores DemoBuild() result in byte[this+0x3c1], resets maps at this+0x320 and this+0x370, enumerates Soul classes (0x144d063e0) and KeyItem classes (0x144d053b0), and inserts entries through 0x144e27c80"
+  },
+  "find_key_item_def": {
+   "va": 5450682320,
+   "true_extent": 5450682427,
+   "branches": [
+    {
+     "insn_va": 5450682361,
+     "mnemonic": "call",
+     "target": 5440538240,
+     "internal": false
+    },
+    {
+     "insn_va": 5450682379,
+     "mnemonic": "call",
+     "target": 5450669472,
+     "internal": false
+    },
+    {
+     "insn_va": 5450682394,
+     "mnemonic": "call",
+     "target": 5448826848,
+     "internal": false
+    }
+   ],
+   "semantics": "if byte[this+0x3c0]==0 or byte[this+0x3c1]!=DemoBuild() then RefreshSourceMap(this); return qword[*(void**)0x144c67fe0(&this->map_370, key)] or null"
+  },
+  "grant_key_item": {
+   "va": 5450687040,
+   "true_extent": 5450687513,
+   "branches": [
+    {
+     "insn_va": 5450687055,
+     "mnemonic": "call",
+     "target": 5450685504,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687068,
+     "mnemonic": "call",
+     "target": 5450548544,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687083,
+     "mnemonic": "call",
+     "target": 5450682320,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687115,
+     "mnemonic": "call",
+     "target": 5418014640,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687128,
+     "mnemonic": "call",
+     "target": 5450407616,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687151,
+     "mnemonic": "call",
+     "target": 5388674784,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687170,
+     "mnemonic": "call",
+     "target": 5388674784,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687189,
+     "mnemonic": "call",
+     "target": 5388674784,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687210,
+     "mnemonic": "call",
+     "target": 5450341856,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687280,
+     "mnemonic": "call",
+     "target": 5386793824,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687369,
+     "mnemonic": "call",
+     "target": 5386793824,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687397,
+     "mnemonic": "call",
+     "target": 5450685504,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687441,
+     "mnemonic": "call",
+     "target": 5450549504,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687457,
+     "mnemonic": "call",
+     "target": 5450577600,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687485,
+     "mnemonic": "call",
+     "target": 5405421232,
+     "internal": false
+    },
+    {
+     "insn_va": 5450687511,
+     "mnemonic": "jmp",
+     "target": 5450687476,
+     "internal": true
+    }
+   ],
+   "semantics": {
+    "challenge_gate": "progress=0x144e2dc40(this); if progress!=null and 0x144e0c540(progress) true -> return false",
+    "def_lookup": "def=FindKeyItemDef(this,key); if null -> return false",
+    "special_key_notify": "if 0x142f057b0(this) non-null, rdi=0x144de9ec0(helper); if rdi non-null and key FName equals KEY_SILVER/KEY_GOLD/KEY_GODDESS_FRAGMENT -> 0x144dd9de0(rdi,key,1)",
+    "dedupe_append": "append key to current keys this+0xc8 unless already present (r10b=1 only if appended); then append key to ever keys this+0xd8 unless already present",
+    "callbacks": "re-get progress via 0x144e2dc40(this); if non-null iterate def->entries [def+0x68], count [def+0x70], stride 0x28; if entry+8 non-null, obj=0x144e0c900(entry), if obj non-null call 0x144e136c0(progress,obj)",
+    "broadcast": "broadcast at this+0x58 via 0x142302eb0 unless key was already present in BOTH current and ever arrays; then return true"
+   }
+  },
+  "key_item_class": {
+   "registration_va": 5449470896,
+   "class_size": 160,
+   "ctor_va": 5449510048,
+   "true_extent": 5449510182,
+   "field_layout_inferred": {
+    "+0x28": "enabled byte default 1",
+    "+0x2c": "KeyItemID qword (low dword ID; default 0)",
+    "+0x38": "FText #1",
+    "+0x48": "FText #2",
+    "+0x78": "GrantOnFamDefeatedBy TSoftObjectPtr (24 bytes, +0x78..+0x90; +0x80 checked non-null before resolve)"
+   }
+  },
+  "skill_item_class": {
+   "registration_va": 5449446432,
+   "class_size": 312,
+   "ctor_wrapper_va": 5449515584,
+   "ctor_va": 5449522800,
+   "true_extent": 5449523096,
+   "field_layout_inferred": {
+    "+0x28": "secondary vtable pointer",
+    "+0x30": "word default 1",
+    "+0x34": "dword item ID, default 0; compared by GrantOnFamDefeatedBy source matching; data extractor field item_id; property-name binding not present in stripped exe (high-confidence offset inference)"
+   }
+  },
+  "key_fname_strings": {
+   "KEY_SILVER": {
+    "va": 5495837344,
+    "utf16": "KEY_SILVER",
+    "utf16_count": 1
+   },
+   "KEY_GOLD": {
+    "va": 5495835992,
+    "utf16": "KEY_GOLD",
+    "utf16_count": 1
+   },
+   "KEY_GODDESS_FRAGMENT": {
+    "va": 5495822688,
+    "utf16": "KEY_GODDESS_FRAGMENT",
+    "utf16_count": 1
+   }
+  },
+  "failed_checks": []
+ },
+ "u14_demobuild": {
+  "demo_build_stub": {
+   "va": 5440538240,
+   "bytes_hex": "32c0c3cc",
+   "instructions": [
+    {
+     "va": 5440538240,
+     "mnemonic": "xor",
+     "op_str": "al, al",
+     "bytes": "32c0"
+    },
+    {
+     "va": 5440538242,
+     "mnemonic": "ret",
+     "op_str": "",
+     "bytes": "c3"
+    }
+   ],
+   "returns_constant": false,
+   "disasm_correct": "xor al, al; ret; int3",
+   "p41_artifact_disasm": "33 C0 = xor eax,eax; C3 = ret"
+  },
+  "cond_DemoBuild_wrapper": {
+   "va": 5450043264,
+   "has_pdata": false,
+   "true_extent": null,
+   "instructions": [
+    {
+     "va": 5450043264,
+     "mnemonic": "jmp",
+     "op_str": "0x144480680",
+     "bytes": "e9fbf66eff",
+     "rip_target": null,
+     "imm_target": 5440538240
+    }
+   ],
+   "is_jmp_thunk_to_stub": true
+  },
+  "genuine_direct_callers_of_stub": {
+   "count": 99,
+   "sites": [
+    5449416860,
+    5449419989,
+    5449676218,
+    5449676310,
+    5449920009,
+    5450043264,
+    5450211971,
+    5450227267,
+    5450235606,
+    5450341881,
+    5450343270,
+    5450343528,
+    5450345551,
+    5450345568,
+    5450346079,
+    5450346191,
+    5450347000,
+    5450348354,
+    5450349481,
+    5450349917,
+    5450432884,
+    5450443007,
+    5450513049,
+    5450525241,
+    5450525704,
+    5450526617,
+    5450530586,
+    5450530817,
+    5450531205,
+    5450536652,
+    5450537785,
+    5450538373,
+    5450539949,
+    5450540137,
+    5450540307,
+    5450540374,
+    5450541031,
+    5450541785,
+    5450541802,
+    5450541881,
+    5450541890,
+    5450542457,
+    5450542481,
+    5450542553,
+    5450542614,
+    5450545417,
+    5450545802,
+    5450545816,
+    5450546119,
+    5450546133,
+    5450547350,
+    5450547359,
+    5450547913,
+    5450548089,
+    5450548137,
+    5450548553,
+    5450553321,
+    5450556173,
+    5450557829,
+    5450563732,
+    5450565384,
+    5450568040,
+    5450568056,
+    5450569635,
+    5450572012,
+    5450573583,
+    5450576812,
+    5450577325,
+    5450596227,
+    5450611104,
+    5450613530,
+    5450668536,
+    5450669075,
+    5450669521,
+    5450669971,
+    5450670565,
+    5450671556,
+    5450674473,
+    5450674893,
+    5450678493,
+    5450682361,
+    5450683497,
+    5450683614,
+    5450684254,
+    5450685171,
+    5450685395,
+    5450685795,
+    5450687998,
+    5450688739,
+    5450691040,
+    5450704089,
+    5450704581,
+    5450705177,
+    5450712885,
+    5450717524,
+    5450740482,
+    5450902516,
+    5450991630,
+    5450998473
+   ],
+   "raw_scan_candidates_rejected": []
+  },
+  "cmd_ApproveLevelAdvance": {
+   "va": 5449918048,
+   "true_extent": 5449918219,
+   "branch_targets": [
+    5389787808,
+    5418021600,
+    5449447136,
+    5449918128,
+    5449918172,
+    5450668928
+   ],
+   "calls_demo_build_stub_directly": false,
+   "calls_advance_prereq_directly": false,
+   "returns_bool_from_callee": false,
+   "always_returns_false": true,
+   "checks": [
+    {
+     "name": "ApproveLevelAdvance calls 0x144e29b80",
+     "ok": true,
+     "va": 5449918206,
+     "mnemonic": "call",
+     "op_str": "0x144e29b80",
+     "normalized": "call 0x144e29b80",
+     "bytes": "e87d740b00",
+     "size": 5,
+     "rip_target": null,
+     "expected": "call 0x144e29b80"
+    },
+    {
+     "name": "ApproveLevelAdvance forces xor al, al",
+     "ok": true,
+     "va": 5449918211,
+     "mnemonic": "xor",
+     "op_str": "al, al",
+     "normalized": "xor al, al",
+     "bytes": "32c0",
+     "size": 2,
+     "rip_target": null,
+     "expected": "xor al, al"
+    }
+   ]
+  },
+  "cond_AdvanceConditionMetOnWin_chain": {
+   "va": 5450041376,
+   "direct_branches": [
+    {
+     "insn_va": 5450041423,
+     "mnemonic": "call",
+     "target": 5449447136,
+     "internal": false
+    },
+    {
+     "insn_va": 5450041448,
+     "mnemonic": "call",
+     "target": 5389787808,
+     "internal": false
+    },
+    {
+     "insn_va": 5450041453,
+     "mnemonic": "jmp",
+     "target": 5450041460,
+     "internal": true
+    },
+    {
+     "insn_va": 5450041462,
+     "mnemonic": "call",
+     "target": 5449447136,
+     "internal": false
+    },
+    {
+     "insn_va": 5450041500,
+     "mnemonic": "jmp",
+     "target": 5450041504,
+     "internal": true
+    },
+    {
+     "insn_va": 5450041520,
+     "mnemonic": "call",
+     "target": 5418021600,
+     "internal": false
+    },
+    {
+     "insn_va": 5450041543,
+     "mnemonic": "jmp",
+     "target": 5450718784,
+     "internal": false
+    }
+   ],
+   "direct_demo_build_call": false,
+   "indirect_via_0x144e35e40_to_0x144e2e820": true,
+   "prereq_demo_build_call_sites": [
+    5450688739
+   ],
+   "checks": [
+    {
+     "name": "AdvanceConditionMetOnWin tail-jumps 0x144e35e40",
+     "ok": true,
+     "insn_va": 5450041543,
+     "expected_mnemonic": "jmp",
+     "expected_target": 5450718784,
+     "actual": {
+      "insn_va": 5450041543,
+      "mnemonic": "jmp",
+      "target": 5450718784,
+      "internal": false
+     }
+    },
+    {
+     "name": "advance tail calls GetProgress 0x144e2dc40",
+     "ok": true,
+     "insn_va": 5450718797,
+     "expected_mnemonic": "call",
+     "expected_target": 5450685504,
+     "actual": {
+      "insn_va": 5450718797,
+      "mnemonic": "call",
+      "target": 5450685504,
+      "internal": false
+     }
+    },
+    {
+     "name": "advance tail jmps AdvancePrereq 0x144e2e820",
+     "ok": true,
+     "insn_va": 5450718858,
+     "expected_mnemonic": "jmp",
+     "expected_target": 5450688544,
+     "actual": {
+      "insn_va": 5450718858,
+      "mnemonic": "jmp",
+      "target": 5450688544,
+      "internal": false
+     }
+    },
+    {
+     "name": "AdvancePrereq calls DemoBuild stub",
+     "ok": true,
+     "insn_va": 5450688739,
+     "expected_mnemonic": "call",
+     "expected_target": 5440538240,
+     "actual": {
+      "insn_va": 5450688739,
+      "mnemonic": "call",
+      "target": 5440538240,
+      "internal": false
+     }
+    }
+   ]
+  },
+  "approve_flag_setter_0x144e29b80": {
+   "instructions": [
+    {
+     "va": 5450668928,
+     "mnemonic": "mov",
+     "op_str": "byte ptr [rcx + 0x31a], 1"
+    },
+    {
+     "va": 5450668935,
+     "mnemonic": "ret",
+     "op_str": ""
+    }
+   ]
+  }
+ },
+ "p41_dossier_check": {
+  "dossier_path": "C:\\dgps4-cache\\p06_refs\\a41\\analysis\\rev\\search_functions.json",
+  "dossier_sha256": "624930df431049a0a8c3ea97065ceb9d70ef12f93330c267e146f4ebd34e26f1",
+  "errors": [],
+  "warnings": [],
+  "check_counts": {
+   "exe": 3,
+   "functions": 219,
+   "slot84_vtables": 176,
+   "wrappers": 44,
+   "stubs": 1,
+   "strings": 12,
+   "features": 21,
+   "entry_bytes": 0
+  },
+  "slot84_tables": {
+   "conditions": 46,
+   "commands": 42,
+   "total": 88
+  },
+  "functions": {
+   "count": 219,
+   "slot84_table_counts": {
+    "conditions": 46,
+    "commands": 42
+   },
+   "functions_with_pdata_extent": 184,
+   "functions_without_pdata_start": [
+    "cond_DemoBuild",
+    "cond_FamDefeatSealedOnCheer",
+    "prog_144e06500",
+    "prog_144e0b640",
+    "prog_144e0bdb0",
+    "prog_144e0c520",
+    "search_144e200d0",
+    "searchmode_ActivateInteractPointsByLose_wrapper",
+    "searchmode_ActivateInteractPointsByWin_wrapper",
+    "searchmode_ForceEndSearch_wrapper",
+    "searchmode_GetActiveRabbitSpot_slot",
+    "searchmode_HandleCoinChanged_impl",
+    "searchmode_HandleEndingAchievedForPaintings_impl",
+    "searchmode_HandleKeyItemsChanged_impl",
+    "searchmode_HandleKeyItemsChanged_wrapper",
+    "searchmode_HandleProgressLoadedForPaintings_impl",
+    "searchmode_IsCanSearch_slot",
+    "searchmode_IsLoseSearch_slot",
+    "searchmode_IsRabbitFoundInSearch_slot",
+    "searchmode_IsResumedFromSave_slot",
+    "searchmode_IsSkippingNextSearchCostReduction_slot",
+    "searchmode_OnUpdateAlcohol_impl",
+    "searchmode_ReduceSearchCount_wrapper",
+    "searchmode_RefreshKeyItemDisplays_wrapper",
+    "searchmode_RefreshSoulInteractPoints_wrapper",
+    "searchmode_SkipNextSearchCostReduction_impl",
+    "searchmode_SkipNextSearchCostReduction_wrapper",
+    "soul_ClearSearchAssignments_impl",
+    "soul_ClearSearchAssignments_wrapper",
+    "soul_GetFreeChangeCount_impl",
+    "soul_GetSoulIconFlipbook_impl",
+    "soul_GetSpecialDrinkRateMultiplier_impl",
+    "soul_HasEverAcquiredKeyItem_impl",
+    "soul_HasKeyItem_impl",
+    "soul_ResetRunState_wrapper"
+   ],
+   "functions_with_chained_extent": 68
+  },
+  "wrapper_map": {
+   "count": 44,
+   "all_direct": true,
+   "wrappers": [
+    {
+     "key": "soul_BuildSearchAssignments_wrapper",
+     "wrapper_va": 5449566176,
+     "impl_key": "soul_BuildSearchAssignments_impl",
+     "impl_va": 5450671088,
+     "direct": true,
+     "true_extent": 5449566392,
+     "actual_branches": [
+      {
+       "insn_va": 5449566211,
+       "mnemonic": "call",
+       "target": 5390325456,
+       "internal": false
+      },
+      {
+       "insn_va": 5449566234,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449566239,
+       "mnemonic": "jmp",
+       "target": 5449566269,
+       "internal": true
+      },
+      {
+       "insn_va": 5449566264,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449566305,
+       "mnemonic": "call",
+       "target": 5450671088,
+       "internal": false
+      },
+      {
+       "insn_va": 5449566326,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449566366,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_CanAcquireSoul_wrapper",
+     "wrapper_va": 5449566928,
+     "impl_key": "soul_CanAcquireSoul_impl",
+     "impl_va": 5450671824,
+     "direct": true,
+     "true_extent": 5449567076,
+     "actual_branches": [
+      {
+       "insn_va": 5449566964,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449566987,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449566992,
+       "mnemonic": "jmp",
+       "target": 5449567022,
+       "internal": true
+      },
+      {
+       "insn_va": 5449567017,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449567048,
+       "mnemonic": "call",
+       "target": 5450671824,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_GetEffectiveRequiredCoin_wrapper",
+     "wrapper_va": 5449577648,
+     "impl_key": "soul_GetEffectiveRequiredCoin_impl",
+     "impl_va": 5450684896,
+     "direct": true,
+     "true_extent": 5449577796,
+     "actual_branches": [
+      {
+       "insn_va": 5449577684,
+       "mnemonic": "call",
+       "target": 5390328800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449577707,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449577712,
+       "mnemonic": "jmp",
+       "target": 5449577742,
+       "internal": true
+      },
+      {
+       "insn_va": 5449577737,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449577768,
+       "mnemonic": "call",
+       "target": 5450684896,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_GetSpecialDrinkRateMultiplier_wrapper",
+     "wrapper_va": 5449586848,
+     "impl_key": "soul_GetSpecialDrinkRateMultiplier_impl",
+     "impl_va": 5450686752,
+     "direct": true,
+     "true_extent": 5449586996,
+     "actual_branches": [
+      {
+       "insn_va": 5449586883,
+       "mnemonic": "call",
+       "target": 5390327040,
+       "internal": false
+      },
+      {
+       "insn_va": 5449586906,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449586911,
+       "mnemonic": "jmp",
+       "target": 5449586941,
+       "internal": true
+      },
+      {
+       "insn_va": 5449586936,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449586966,
+       "mnemonic": "call",
+       "target": 5450686752,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_GrantKeyItem_wrapper",
+     "wrapper_va": 5449588736,
+     "impl_key": "soul_GrantKeyItem_impl",
+     "impl_va": 5450687040,
+     "direct": true,
+     "true_extent": 5449588884,
+     "actual_branches": [
+      {
+       "insn_va": 5449588772,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449588795,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449588800,
+       "mnemonic": "jmp",
+       "target": 5449588830,
+       "internal": true
+      },
+      {
+       "insn_va": 5449588825,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449588856,
+       "mnemonic": "call",
+       "target": 5450687040,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_RemoveKeyItem_wrapper",
+     "wrapper_va": 5449608816,
+     "impl_key": "soul_RemoveKeyItem_impl",
+     "impl_va": 5450711712,
+     "direct": true,
+     "true_extent": 5449608964,
+     "actual_branches": [
+      {
+       "insn_va": 5449608852,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449608875,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449608880,
+       "mnemonic": "jmp",
+       "target": 5449608910,
+       "internal": true
+      },
+      {
+       "insn_va": 5449608905,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449608936,
+       "mnemonic": "call",
+       "target": 5450711712,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_ReturnKeyItemOnCurrentWin_wrapper",
+     "wrapper_va": 5449610848,
+     "impl_key": "soul_ReturnKeyItemOnCurrentWin_impl",
+     "impl_va": 5450717744,
+     "direct": true,
+     "true_extent": 5449610996,
+     "actual_branches": [
+      {
+       "insn_va": 5449610884,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449610907,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449610912,
+       "mnemonic": "jmp",
+       "target": 5449610942,
+       "internal": true
+      },
+      {
+       "insn_va": 5449610937,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449610968,
+       "mnemonic": "call",
+       "target": 5450717744,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_TryAdvanceGameLevelOnRoundStart_wrapper",
+     "wrapper_va": 5449624176,
+     "impl_key": "soul_TryAdvanceGameLevelOnRoundStart_impl",
+     "impl_va": 5450717984,
+     "direct": true,
+     "true_extent": 5449624219,
+     "actual_branches": [
+      {
+       "insn_va": 5449624206,
+       "mnemonic": "call",
+       "target": 5450717984,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_GetAssignedSoul_wrapper",
+     "wrapper_va": 5449573424,
+     "impl_key": "soul_GetAssignedSoul_impl",
+     "impl_va": 5450684848,
+     "direct": true,
+     "true_extent": 5449573563,
+     "actual_branches": [
+      {
+       "insn_va": 5449573453,
+       "mnemonic": "call",
+       "target": 5389881248,
+       "internal": false
+      },
+      {
+       "insn_va": 5449573477,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449573482,
+       "mnemonic": "jmp",
+       "target": 5449573512,
+       "internal": true
+      },
+      {
+       "insn_va": 5449573507,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449573539,
+       "mnemonic": "call",
+       "target": 5450684848,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_GetSearchAssignments_wrapper",
+     "wrapper_va": 5449583536,
+     "impl_key": "soul_GetSearchAssignments_impl",
+     "impl_va": 5450685952,
+     "direct": true,
+     "true_extent": 5449583658,
+     "actual_branches": [
+      {
+       "insn_va": 5449583573,
+       "mnemonic": "call",
+       "target": 5450685952,
+       "internal": false
+      },
+      {
+       "insn_va": 5449583594,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449583642,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_GetRecentAcquiredSouls_wrapper",
+     "wrapper_va": 5449582432,
+     "impl_key": "soul_GetRecentAcquiredSouls_impl",
+     "impl_va": 5450685648,
+     "direct": true,
+     "true_extent": 5449582554,
+     "actual_branches": [
+      {
+       "insn_va": 5449582469,
+       "mnemonic": "call",
+       "target": 5450685648,
+       "internal": false
+      },
+      {
+       "insn_va": 5449582490,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449582538,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_HandleSearchStarted_wrapper",
+     "wrapper_va": 5449590880,
+     "impl_key": "soul_HandleSearchStarted_impl",
+     "impl_va": 5450687712,
+     "direct": true,
+     "true_extent": 5449591015,
+     "actual_branches": [
+      {
+       "insn_va": 5449590907,
+       "mnemonic": "call",
+       "target": 5390325456,
+       "internal": false
+      },
+      {
+       "insn_va": 5449590930,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449590935,
+       "mnemonic": "jmp",
+       "target": 5449590965,
+       "internal": true
+      },
+      {
+       "insn_va": 5449590960,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449590994,
+       "mnemonic": "call",
+       "target": 5450687712,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_ResetRunState_wrapper",
+     "wrapper_va": 5449610256,
+     "impl_key": "soul_ResetRunState_impl",
+     "impl_va": 5450712240,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449610277,
+       "mnemonic": "jmp",
+       "target": 5450712240,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_IsSoulAcquired_wrapper",
+     "wrapper_va": 5449597200,
+     "impl_key": "soul_IsSoulAcquired_impl",
+     "impl_va": 5450689056,
+     "direct": true,
+     "true_extent": 5449597348,
+     "actual_branches": [
+      {
+       "insn_va": 5449597236,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449597259,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449597264,
+       "mnemonic": "jmp",
+       "target": 5449597294,
+       "internal": true
+      },
+      {
+       "insn_va": 5449597289,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449597320,
+       "mnemonic": "call",
+       "target": 5450689056,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_HasKeyItem_wrapper",
+     "wrapper_va": 5449592176,
+     "impl_key": "soul_HasKeyItem_impl",
+     "impl_va": 5450688480,
+     "direct": true,
+     "true_extent": 5449592324,
+     "actual_branches": [
+      {
+       "insn_va": 5449592212,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449592235,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449592240,
+       "mnemonic": "jmp",
+       "target": 5449592270,
+       "internal": true
+      },
+      {
+       "insn_va": 5449592265,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449592296,
+       "mnemonic": "call",
+       "target": 5450688480,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_HasEverAcquiredKeyItem_wrapper",
+     "wrapper_va": 5449591952,
+     "impl_key": "soul_HasEverAcquiredKeyItem_impl",
+     "impl_va": 5450688416,
+     "direct": true,
+     "true_extent": 5449592100,
+     "actual_branches": [
+      {
+       "insn_va": 5449591988,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449592011,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449592016,
+       "mnemonic": "jmp",
+       "target": 5449592046,
+       "internal": true
+      },
+      {
+       "insn_va": 5449592041,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449592072,
+       "mnemonic": "call",
+       "target": 5450688416,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_IsFinalLevelCleared_wrapper",
+     "wrapper_va": 5449595344,
+     "impl_key": "soul_IsFinalLevelCleared_impl",
+     "impl_va": 5450688944,
+     "direct": true,
+     "true_extent": 5449595387,
+     "actual_branches": [
+      {
+       "insn_va": 5449595374,
+       "mnemonic": "call",
+       "target": 5450688944,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_GetFreeChangeCount_wrapper",
+     "wrapper_va": 5449578544,
+     "impl_key": "soul_GetFreeChangeCount_impl",
+     "impl_va": 5450685056,
+     "direct": true,
+     "true_extent": 5449578587,
+     "actual_branches": [
+      {
+       "insn_va": 5449578574,
+       "mnemonic": "call",
+       "target": 5450685056,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_ClearSearchAssignments_wrapper",
+     "wrapper_va": 5449569744,
+     "impl_key": "soul_ClearSearchAssignments_impl",
+     "impl_va": 5450672560,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449569765,
+       "mnemonic": "jmp",
+       "target": 5450672560,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_ReadFromSaveData_wrapper",
+     "wrapper_va": 5449606240,
+     "impl_key": "soul_ReadFromSaveData_impl",
+     "impl_va": 5450702528,
+     "direct": true,
+     "true_extent": 5449606373,
+     "actual_branches": [
+      {
+       "insn_va": 5449606268,
+       "mnemonic": "call",
+       "target": 5390328800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449606291,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449606296,
+       "mnemonic": "jmp",
+       "target": 5449606326,
+       "internal": true
+      },
+      {
+       "insn_va": 5449606321,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449606352,
+       "mnemonic": "call",
+       "target": 5450702528,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_WriteToSaveData_wrapper",
+     "wrapper_va": 5449624864,
+     "impl_key": "soul_WriteToSaveData_impl",
+     "impl_va": 5450718864,
+     "direct": true,
+     "true_extent": 5449624997,
+     "actual_branches": [
+      {
+       "insn_va": 5449624892,
+       "mnemonic": "call",
+       "target": 5390328800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449624915,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449624920,
+       "mnemonic": "jmp",
+       "target": 5449624950,
+       "internal": true
+      },
+      {
+       "insn_va": 5449624945,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449624976,
+       "mnemonic": "call",
+       "target": 5450718864,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_MakeInteractPointData_wrapper",
+     "wrapper_va": 5449598128,
+     "impl_key": "soul_MakeInteractPointData_impl",
+     "impl_va": 5450690048,
+     "direct": true,
+     "true_extent": 5449598579,
+     "actual_branches": [
+      {
+       "insn_va": 5449598169,
+       "mnemonic": "call",
+       "target": 5390328800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598195,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598200,
+       "mnemonic": "jmp",
+       "target": 5449598233,
+       "internal": true
+      },
+      {
+       "insn_va": 5449598228,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598269,
+       "mnemonic": "call",
+       "target": 5450690048,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598283,
+       "mnemonic": "call",
+       "target": 5387486512,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598296,
+       "mnemonic": "call",
+       "target": 5387486512,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598309,
+       "mnemonic": "call",
+       "target": 5387486512,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598322,
+       "mnemonic": "call",
+       "target": 5387486512,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598335,
+       "mnemonic": "call",
+       "target": 5387486512,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598348,
+       "mnemonic": "call",
+       "target": 5387486512,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598361,
+       "mnemonic": "call",
+       "target": 5387486512,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598374,
+       "mnemonic": "call",
+       "target": 5387486512,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598432,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598489,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449598550,
+       "mnemonic": "call",
+       "target": 5449525856,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_NotifyFamDefeatedBySkillItem_wrapper",
+     "wrapper_va": 5449599904,
+     "impl_key": "soul_NotifyFamDefeatedBySkillItem_impl",
+     "impl_va": 5450690960,
+     "direct": true,
+     "true_extent": 5449600052,
+     "actual_branches": [
+      {
+       "insn_va": 5449599940,
+       "mnemonic": "call",
+       "target": 5390328800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449599963,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449599968,
+       "mnemonic": "jmp",
+       "target": 5449599998,
+       "internal": true
+      },
+      {
+       "insn_va": 5449599993,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449600024,
+       "mnemonic": "call",
+       "target": 5450690960,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_FindSoulByID_wrapper",
+     "wrapper_va": 5449572496,
+     "impl_key": "soul_FindSoulByID_impl",
+     "impl_va": 5450683456,
+     "direct": true,
+     "true_extent": 5449572645,
+     "actual_branches": [
+      {
+       "insn_va": 5449572532,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572555,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572560,
+       "mnemonic": "jmp",
+       "target": 5449572590,
+       "internal": true
+      },
+      {
+       "insn_va": 5449572585,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572616,
+       "mnemonic": "call",
+       "target": 5450683456,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_FindKeyItemByID_wrapper",
+     "wrapper_va": 5449572096,
+     "impl_key": "soul_FindKeyItemByID_impl",
+     "impl_va": 5450682320,
+     "direct": true,
+     "true_extent": 5449572245,
+     "actual_branches": [
+      {
+       "insn_va": 5449572132,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572155,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572160,
+       "mnemonic": "jmp",
+       "target": 5449572190,
+       "internal": true
+      },
+      {
+       "insn_va": 5449572185,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572216,
+       "mnemonic": "call",
+       "target": 5450682320,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "soul_AcquireSoul_wrapper",
+     "wrapper_va": 5449559328,
+     "impl_key": "soul_AcquireSoul_impl",
+     "impl_va": 5450666976,
+     "direct": true,
+     "true_extent": 5449559476,
+     "actual_branches": [
+      {
+       "insn_va": 5449559364,
+       "mnemonic": "call",
+       "target": 5390328272,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559387,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559392,
+       "mnemonic": "jmp",
+       "target": 5449559422,
+       "internal": true
+      },
+      {
+       "insn_va": 5449559417,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559448,
+       "mnemonic": "call",
+       "target": 5450666976,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_CanResumeFromSave_wrapper",
+     "wrapper_va": 5449567488,
+     "impl_key": "searchmode_CanResumeFromSave_impl",
+     "impl_va": 5450596768,
+     "direct": true,
+     "true_extent": 5449567531,
+     "actual_branches": [
+      {
+       "insn_va": 5449567518,
+       "mnemonic": "call",
+       "target": 5450596768,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_ResumeFromSave_wrapper",
+     "wrapper_va": 5449610800,
+     "impl_key": "searchmode_ResumeFromSave_impl",
+     "impl_va": 5450620992,
+     "direct": true,
+     "true_extent": 5449610843,
+     "actual_branches": [
+      {
+       "insn_va": 5449610830,
+       "mnemonic": "call",
+       "target": 5450620992,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_Start_wrapper",
+     "wrapper_va": 5449622864,
+     "impl_key": "searchmode_Start_impl",
+     "impl_va": 5450629360,
+     "direct": true,
+     "true_extent": 5449623068,
+     "actual_branches": [
+      {
+       "insn_va": 5449622888,
+       "mnemonic": "call",
+       "target": 5390325456,
+       "internal": false
+      },
+      {
+       "insn_va": 5449622911,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449622916,
+       "mnemonic": "jmp",
+       "target": 5449622946,
+       "internal": true
+      },
+      {
+       "insn_va": 5449622941,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449622958,
+       "mnemonic": "call",
+       "target": 5390325456,
+       "internal": false
+      },
+      {
+       "insn_va": 5449622981,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449622986,
+       "mnemonic": "jmp",
+       "target": 5449623016,
+       "internal": true
+      },
+      {
+       "insn_va": 5449623011,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449623050,
+       "mnemonic": "call",
+       "target": 5450629360,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_ActivateInteractPoints_wrapper",
+     "wrapper_va": 5449559520,
+     "impl_key": "searchmode_ActivateInteractPoints_impl",
+     "impl_va": 5450585216,
+     "direct": true,
+     "true_extent": 5449559908,
+     "actual_branches": [
+      {
+       "insn_va": 5449559601,
+       "mnemonic": "call",
+       "target": 5390327568,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559623,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559628,
+       "mnemonic": "jmp",
+       "target": 5449559657,
+       "internal": true
+      },
+      {
+       "insn_va": 5449559652,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559717,
+       "mnemonic": "call",
+       "target": 5449531248,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559729,
+       "mnemonic": "call",
+       "target": 5450585216,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559746,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559761,
+       "mnemonic": "call",
+       "target": 5449550784,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559804,
+       "mnemonic": "call",
+       "target": 5386797264,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559844,
+       "mnemonic": "call",
+       "target": 5386867040,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559858,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559872,
+       "mnemonic": "call",
+       "target": 5387338800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449559884,
+       "mnemonic": "call",
+       "target": 5477540944,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_ActivateInteractPointsByLose_wrapper",
+     "wrapper_va": 5449559920,
+     "impl_key": "searchmode_ActivateInteractPointsByLose_impl",
+     "impl_va": 5450587360,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449559941,
+       "mnemonic": "jmp",
+       "target": 5450587360,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_ActivateInteractPointsByWin_wrapper",
+     "wrapper_va": 5449559952,
+     "impl_key": "searchmode_ActivateInteractPointsByWin_impl",
+     "impl_va": 5450588560,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449559973,
+       "mnemonic": "jmp",
+       "target": 5450588560,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_FindInteractObject_wrapper",
+     "wrapper_va": 5449571952,
+     "impl_key": "searchmode_FindInteractObject_impl",
+     "impl_va": 5450603088,
+     "direct": true,
+     "true_extent": 5449572091,
+     "actual_branches": [
+      {
+       "insn_va": 5449571981,
+       "mnemonic": "call",
+       "target": 5389881248,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572005,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572010,
+       "mnemonic": "jmp",
+       "target": 5449572040,
+       "internal": true
+      },
+      {
+       "insn_va": 5449572035,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449572067,
+       "mnemonic": "call",
+       "target": 5450603088,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_ForceEndSearch_wrapper",
+     "wrapper_va": 5449572656,
+     "impl_key": "searchmode_ForceEndSearch_impl",
+     "impl_va": 5450604576,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449572677,
+       "mnemonic": "jmp",
+       "target": 5450604576,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_HandleCoinChanged_wrapper",
+     "wrapper_va": 5449589104,
+     "impl_key": "searchmode_HandleCoinChanged_impl",
+     "impl_va": 5450605664,
+     "direct": true,
+     "true_extent": 5449589302,
+     "actual_branches": [
+      {
+       "insn_va": 5449589131,
+       "mnemonic": "call",
+       "target": 5390327040,
+       "internal": false
+      },
+      {
+       "insn_va": 5449589154,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449589159,
+       "mnemonic": "jmp",
+       "target": 5449589189,
+       "internal": true
+      },
+      {
+       "insn_va": 5449589184,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449589193,
+       "mnemonic": "call",
+       "target": 5390327040,
+       "internal": false
+      },
+      {
+       "insn_va": 5449589216,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449589221,
+       "mnemonic": "jmp",
+       "target": 5449589251,
+       "internal": true
+      },
+      {
+       "insn_va": 5449589246,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449589281,
+       "mnemonic": "call",
+       "target": 5450605664,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_HandleInteractPointRewardRejected_wrapper",
+     "wrapper_va": 5449590144,
+     "impl_key": "searchmode_HandleInteractPointRewardRejected_impl",
+     "impl_va": 5450605696,
+     "direct": true,
+     "true_extent": 5449590277,
+     "actual_branches": [
+      {
+       "insn_va": 5449590172,
+       "mnemonic": "call",
+       "target": 5390328800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449590195,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449590200,
+       "mnemonic": "jmp",
+       "target": 5449590230,
+       "internal": true
+      },
+      {
+       "insn_va": 5449590225,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449590256,
+       "mnemonic": "call",
+       "target": 5450605696,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_HandleKeyItemsChanged_wrapper",
+     "wrapper_va": 5449590288,
+     "impl_key": "searchmode_HandleKeyItemsChanged_impl",
+     "impl_va": 5450606240,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449590309,
+       "mnemonic": "jmp",
+       "target": 5450606240,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_HandleSoulAcquired_wrapper",
+     "wrapper_va": 5449591120,
+     "impl_key": "searchmode_HandleSoulAcquired_impl",
+     "impl_va": 5450606336,
+     "direct": true,
+     "true_extent": 5449591253,
+     "actual_branches": [
+      {
+       "insn_va": 5449591148,
+       "mnemonic": "call",
+       "target": 5390328800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449591171,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449591176,
+       "mnemonic": "jmp",
+       "target": 5449591206,
+       "internal": true
+      },
+      {
+       "insn_va": 5449591201,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449591232,
+       "mnemonic": "call",
+       "target": 5450606336,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_OnUpdateAlcohol_wrapper",
+     "wrapper_va": 5449603584,
+     "impl_key": "searchmode_OnUpdateAlcohol_impl",
+     "impl_va": 5450609712,
+     "direct": true,
+     "true_extent": 5449603717,
+     "actual_branches": [
+      {
+       "insn_va": 5449603612,
+       "mnemonic": "call",
+       "target": 5390328800,
+       "internal": false
+      },
+      {
+       "insn_va": 5449603635,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449603640,
+       "mnemonic": "jmp",
+       "target": 5449603670,
+       "internal": true
+      },
+      {
+       "insn_va": 5449603665,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449603696,
+       "mnemonic": "call",
+       "target": 5450609712,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_ReduceSearchCount_wrapper",
+     "wrapper_va": 5449606384,
+     "impl_key": "searchmode_ReduceSearchCount_impl",
+     "impl_va": 5450610896,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449606405,
+       "mnemonic": "jmp",
+       "target": 5450610896,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_RefreshKeyItemDisplays_wrapper",
+     "wrapper_va": 5449606512,
+     "impl_key": "searchmode_RefreshKeyItemDisplays_impl",
+     "impl_va": 5450611008,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449606533,
+       "mnemonic": "jmp",
+       "target": 5450611008,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_RefreshSoulInteractPoints_wrapper",
+     "wrapper_va": 5449606544,
+     "impl_key": "searchmode_RefreshSoulInteractPoints_impl",
+     "impl_va": 5450616576,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449606565,
+       "mnemonic": "jmp",
+       "target": 5450616576,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_SetKeyItemDisplaysForceHidden_wrapper",
+     "wrapper_va": 5449616048,
+     "impl_key": "searchmode_SetKeyItemDisplaysForceHidden_impl",
+     "impl_va": 5450629248,
+     "direct": true,
+     "true_extent": 5449616183,
+     "actual_branches": [
+      {
+       "insn_va": 5449616075,
+       "mnemonic": "call",
+       "target": 5390325456,
+       "internal": false
+      },
+      {
+       "insn_va": 5449616098,
+       "mnemonic": "call",
+       "target": 5390554448,
+       "internal": false
+      },
+      {
+       "insn_va": 5449616103,
+       "mnemonic": "jmp",
+       "target": 5449616133,
+       "internal": true
+      },
+      {
+       "insn_va": 5449616128,
+       "mnemonic": "call",
+       "target": 5390554496,
+       "internal": false
+      },
+      {
+       "insn_va": 5449616162,
+       "mnemonic": "call",
+       "target": 5450629248,
+       "internal": false
+      }
+     ]
+    },
+    {
+     "key": "searchmode_SkipNextSearchCostReduction_wrapper",
+     "wrapper_va": 5449622640,
+     "impl_key": "searchmode_SkipNextSearchCostReduction_impl",
+     "impl_va": 5450629344,
+     "direct": true,
+     "true_extent": null,
+     "actual_branches": [
+      {
+       "insn_va": 5449622661,
+       "mnemonic": "jmp",
+       "target": 5450629344,
+       "internal": false
+      }
+     ]
+    }
+   ]
+  },
+  "calls": {
+   "recorded_total": 1152,
+   "verified_external_direct": 628,
+   "internal_continuation_targets": 2,
+   "not_found_in_decoded_function": 522,
+   "functions_with_not_found": [
+    "searchmode_OnUpdateAlcohol_impl",
+    "search_144e200d0",
+    "searchmode_HandleKeyItemsChanged_wrapper",
+    "searchmode_SkipNextSearchCostReduction_impl",
+    "searchmode_HandleEndingAchievedForPaintings_impl",
+    "soul_ClearSearchAssignments_wrapper",
+    "searchmode_HandleCoinChanged_impl",
+    "soul_ResetRunState_wrapper",
+    "cond_FamDefeatSealedOnCheer",
+    "searchmode_IsCanSearch_slot",
+    "searchmode_ReduceSearchCount_wrapper",
+    "soul_GetSpecialDrinkRateMultiplier_impl",
+    "prog_144e0b640",
+    "searchmode_GetActiveRabbitSpot_slot",
+    "searchmode_HandleKeyItemsChanged_impl",
+    "searchmode_HandleProgressLoadedForPaintings_impl",
+    "soul_GetSoulIconFlipbook_impl",
+    "searchmode_ForceEndSearch_wrapper",
+    "searchmode_RefreshKeyItemDisplays_wrapper",
+    "searchmode_SkipNextSearchCostReduction_wrapper",
+    "soul_HasEverAcquiredKeyItem_impl",
+    "soul_HasKeyItem_impl",
+    "searchmode_RefreshSoulInteractPoints_wrapper",
+    "prog_144e06500",
+    "prog_144e0bdb0",
+    "searchmode_ActivateInteractPointsByLose_wrapper",
+    "soul_ClearSearchAssignments_impl",
+    "cond_DemoBuild",
+    "searchmode_ActivateInteractPointsByWin_wrapper",
+    "prog_144e0c520",
+    "searchmode_IsLoseSearch_slot",
+    "soul_GetFreeChangeCount_impl",
+    "searchmode_IsRabbitFoundInSearch_slot",
+    "searchmode_IsResumedFromSave_slot",
+    "searchmode_IsSkippingNextSearchCostReduction_slot",
+    "prog_144e09d30"
+   ],
+   "not_found_count_by_function": {
+    "cond_DemoBuild": 11,
+    "cond_FamDefeatSealedOnCheer": 18,
+    "prog_144e06500": 12,
+    "prog_144e09d30": 1,
+    "prog_144e0b640": 15,
+    "prog_144e0bdb0": 12,
+    "prog_144e0c520": 10,
+    "search_144e200d0": 22,
+    "searchmode_ActivateInteractPointsByLose_wrapper": 12,
+    "searchmode_ActivateInteractPointsByWin_wrapper": 11,
+    "searchmode_ForceEndSearch_wrapper": 14,
+    "searchmode_GetActiveRabbitSpot_slot": 15,
+    "searchmode_HandleCoinChanged_impl": 19,
+    "searchmode_HandleEndingAchievedForPaintings_impl": 21,
+    "searchmode_HandleKeyItemsChanged_impl": 15,
+    "searchmode_HandleKeyItemsChanged_wrapper": 22,
+    "searchmode_HandleProgressLoadedForPaintings_impl": 15,
+    "searchmode_IsCanSearch_slot": 16,
+    "searchmode_IsLoseSearch_slot": 10,
+    "searchmode_IsRabbitFoundInSearch_slot": 9,
+    "searchmode_IsResumedFromSave_slot": 9,
+    "searchmode_IsSkippingNextSearchCostReduction_slot": 6,
+    "searchmode_OnUpdateAlcohol_impl": 28,
+    "searchmode_ReduceSearchCount_wrapper": 16,
+    "searchmode_RefreshKeyItemDisplays_wrapper": 14,
+    "searchmode_RefreshSoulInteractPoints_wrapper": 13,
+    "searchmode_SkipNextSearchCostReduction_impl": 22,
+    "searchmode_SkipNextSearchCostReduction_wrapper": 14,
+    "soul_ClearSearchAssignments_impl": 12,
+    "soul_ClearSearchAssignments_wrapper": 20,
+    "soul_GetFreeChangeCount_impl": 10,
+    "soul_GetSoulIconFlipbook_impl": 15,
+    "soul_GetSpecialDrinkRateMultiplier_impl": 16,
+    "soul_HasEverAcquiredKeyItem_impl": 14,
+    "soul_HasKeyItem_impl": 14,
+    "soul_ResetRunState_wrapper": 19
+   },
+   "internal_by_function": {
+    "soul_AcquireSoul_impl": [
+     "0x144e29502"
+    ],
+    "soul_build_helper_144e2c080": [
+     "0x144e2cc02"
+    ]
+   },
+   "diagnosis": "p41 direct_calls() uses .pdata entry[1] without following chained UNW_FLAG_CHAININFO fragments; and for .pdata-less thunks falls back to a raw E8/E9 scan over 0x400 bytes, picking up call bytes from neighbouring functions.  The genuine call edges still verify; halo entries do not."
+  },
+  "stubs": {
+   "DemoBuild_bool_stub": {
+    "va": 5440538240,
+    "doc_bytes_hex": "32c0c3cc",
+    "actual_bytes_hex": "32c0c3cc",
+    "doc_disasm": "33 C0 = xor eax,eax; C3 = ret",
+    "actual_disasm": "xor al, al; ret",
+    "actual_instructions": [
+     {
+      "va": 5440538240,
+      "mnemonic": "xor",
+      "op_str": "al, al",
+      "bytes": "32c0"
+     },
+     {
+      "va": 5440538242,
+      "mnemonic": "ret",
+      "op_str": "",
+      "bytes": "c3"
+     }
+    ],
+    "doc_called_by": [
+     "cond_DemoBuild",
+     "cmd_ApproveLevelAdvance",
+     "cond_AdvanceConditionMetOnWin"
+    ]
+   }
+  },
+  "strings": {
+   "CS_EVENT_060_00": {
+    "token": "CS_EVENT_060_00",
+    "ok": true,
+    "ascii_count": 0,
+    "utf16_count": 0,
+    "ascii_found": false,
+    "utf16_found": false
+   },
+   "CS_EVENT_060_01": {
+    "token": "CS_EVENT_060_01",
+    "ok": true,
+    "ascii_count": 0,
+    "utf16_count": 0,
+    "ascii_found": false,
+    "utf16_found": false
+   },
+   "CS_Serach_ConfirmFinishSearch": {
+    "token": "CS_Serach_ConfirmFinishSearch",
+    "ok": true,
+    "ascii_count": 0,
+    "utf16_count": 0,
+    "ascii_found": false,
+    "utf16_found": false
+   },
+   "T_SRS_G_NoGradient": {
+    "token": "T_SRS_G_NoGradient",
+    "ok": true,
+    "ascii_count": 0,
+    "utf16_count": 0,
+    "ascii_found": false,
+    "utf16_found": false
+   },
+   "SYS_01RUL_10_00": {
+    "token": "SYS_01RUL_10_00",
+    "ok": true,
+    "ascii_count": 0,
+    "utf16_count": 0,
+    "ascii_found": false,
+    "utf16_found": false
+   },
+   "SYS_01RUL_10_01": {
+    "token": "SYS_01RUL_10_01",
+    "ok": true,
+    "ascii_count": 0,
+    "utf16_count": 0,
+    "ascii_found": false,
+    "utf16_found": false
+   },
+   "CS_SERACH": {
+    "token": "CS_SERACH",
+    "ok": true,
+    "ascii_count": 0,
+    "utf16_count": 0,
+    "ascii_found": false,
+    "utf16_found": false
+   },
+   "KEY_GOLD": {
+    "token": "KEY_GOLD",
+    "ok": true,
+    "ascii_count": 0,
+    "utf16_count": 1,
+    "ascii_found": false,
+    "utf16_found": true
+   },
+   "DemoBuild": {
+    "token": "DemoBuild",
+    "ok": true,
+    "ascii_count": 1,
+    "utf16_count": 4,
+    "ascii_found": true,
+    "utf16_found": true
+   },
+   "SelfDestructTrick": {
+    "token": "SelfDestructTrick",
+    "ok": true,
+    "ascii_count": 1,
+    "utf16_count": 0,
+    "ascii_found": true,
+    "utf16_found": false
+   },
+   "EscapeSpecialSouls": {
+    "token": "EscapeSpecialSouls",
+    "ok": true,
+    "ascii_count": 1,
+    "utf16_count": 0,
+    "ascii_found": true,
+    "utf16_found": false
+   },
+   "CameraRotationSpeedRate": {
+    "token": "CameraRotationSpeedRate",
+    "ok": true,
+    "ascii_count": 1,
+    "utf16_count": 1,
+    "ascii_found": true,
+    "utf16_found": true
+   }
+  },
+  "features": {
+   "present": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U10",
+    "U11",
+    "U12",
+    "U13",
+    "U14",
+    "U15",
+    "U16",
+    "U17",
+    "U18",
+    "U19",
+    "U20",
+    "U21"
+   ],
+   "missing": [],
+   "status_tally_actual": {
+    "confirmed": 5,
+    "partial": 9,
+    "blocker": 5,
+    "confirmed_asset_side": 1,
+    "blocked_on_asset": 1
+   },
+   "status_tally_doc": {
+    "confirmed": 5,
+    "partial": 9,
+    "blocker": 5,
+    "confirmed_asset_side": 1,
+    "blocked_on_asset": 1
+   },
+   "tally_matches": true
+  },
+  "demo_build_stub_caller_claims": {
+   "cond_DemoBuild": {
+    "va": 5450043264,
+    "true_extent": null,
+    "has_pdata": false,
+    "direct_branch_to_stub": true,
+    "validated_sites_in_fn": [],
+    "actual_branch_targets": [
+     5440538240
+    ]
+   },
+   "cmd_ApproveLevelAdvance": {
+    "va": 5449918048,
+    "true_extent": 5449918219,
+    "has_pdata": true,
+    "direct_branch_to_stub": false,
+    "validated_sites_in_fn": [],
+    "actual_branch_targets": [
+     5389787808,
+     5418021600,
+     5449447136,
+     5449918128,
+     5449918172,
+     5450668928
+    ]
+   },
+   "cond_AdvanceConditionMetOnWin": {
+    "va": 5450041376,
+    "true_extent": 5450041556,
+    "has_pdata": true,
+    "direct_branch_to_stub": false,
+    "validated_sites_in_fn": [],
+    "actual_branch_targets": [
+     5389787808,
+     5418021600,
+     5449447136,
+     5450041460,
+     5450041504,
+     5450718784
+    ]
+   }
+  },
+  "demo_build_stub_validated_xref_count": 99,
+  "demo_build_stub_validated_xref_sites": [
+   5449416860,
+   5449419989,
+   5449676218,
+   5449676310,
+   5449920009,
+   5450043264,
+   5450211971,
+   5450227267,
+   5450235606,
+   5450341881,
+   5450343270,
+   5450343528,
+   5450345551,
+   5450345568,
+   5450346079,
+   5450346191,
+   5450347000,
+   5450348354,
+   5450349481,
+   5450349917,
+   5450432884,
+   5450443007,
+   5450513049,
+   5450525241,
+   5450525704,
+   5450526617,
+   5450530586,
+   5450530817,
+   5450531205,
+   5450536652,
+   5450537785,
+   5450538373,
+   5450539949,
+   5450540137,
+   5450540307,
+   5450540374,
+   5450541031,
+   5450541785,
+   5450541802,
+   5450541881,
+   5450541890,
+   5450542457,
+   5450542481,
+   5450542553,
+   5450542614,
+   5450545417,
+   5450545802,
+   5450545816,
+   5450546119,
+   5450546133,
+   5450547350,
+   5450547359,
+   5450547913,
+   5450548089,
+   5450548137,
+   5450548553,
+   5450553321,
+   5450556173,
+   5450557829,
+   5450563732,
+   5450565384,
+   5450568040,
+   5450568056,
+   5450569635,
+   5450572012,
+   5450573583,
+   5450576812,
+   5450577325,
+   5450596227,
+   5450611104,
+   5450613530,
+   5450668536,
+   5450669075,
+   5450669521,
+   5450669971,
+   5450670565,
+   5450671556,
+   5450674473,
+   5450674893,
+   5450678493,
+   5450682361,
+   5450683497,
+   5450683614,
+   5450684254,
+   5450685171,
+   5450685395,
+   5450685795,
+   5450687998,
+   5450688739,
+   5450691040,
+   5450704089,
+   5450704581,
+   5450705177,
+   5450712885,
+   5450717524,
+   5450740482,
+   5450902516,
+   5450991630,
+   5450998473
+  ],
+  "demo_build_stub_raw_scan_rejected": []
+ },
+ "p41_corrections": [
+  {
+   "field": "stubs.DemoBuild_bool_stub.disasm / features.U14.findings bytes",
+   "p41_says": "33 C0 = xor eax,eax; C3 = ret",
+   "actual": "32 c0 c3 cc = xor al, al; ret; int3",
+   "impact": "Semantic false predicate is unchanged; p41's `33 C0 = xor eax,eax` and feature prose `33 C0 C3` are wrong bytes/mnemonic."
+  },
+  {
+   "field": "stubs.DemoBuild_bool_stub.called_by",
+   "p41_says": [
+    "cond_DemoBuild",
+    "cmd_ApproveLevelAdvance",
+    "cond_AdvanceConditionMetOnWin"
+   ],
+   "actual": {
+    "cond_DemoBuild": {
+     "va": 5450043264,
+     "true_extent": null,
+     "has_pdata": false,
+     "direct_branch_to_stub": true,
+     "validated_sites_in_fn": [],
+     "actual_branch_targets": [
+      5440538240
+     ]
+    },
+    "cmd_ApproveLevelAdvance": {
+     "va": 5449918048,
+     "true_extent": 5449918219,
+     "has_pdata": true,
+     "direct_branch_to_stub": false,
+     "validated_sites_in_fn": [],
+     "actual_branch_targets": [
+      5389787808,
+      5418021600,
+      5449447136,
+      5449918128,
+      5449918172,
+      5450668928
+     ]
+    },
+    "cond_AdvanceConditionMetOnWin": {
+     "va": 5450041376,
+     "true_extent": 5450041556,
+     "has_pdata": true,
+     "direct_branch_to_stub": false,
+     "validated_sites_in_fn": [],
+     "actual_branch_targets": [
+      5389787808,
+      5418021600,
+      5449447136,
+      5450041460,
+      5450041504,
+      5450718784
+     ]
+    }
+   },
+   "impact": "cond_DemoBuild is a 5-byte jmp thunk at 0x144d90f80 -> 0x144480680 (direct). cmd_ApproveLevelAdvance does not branch to the stub or to 0x144e2e820; it calls 0x144e29b80 and then forces AL=0. cond_AdvanceConditionMetOnWin does not call the stub directly; it tail-jumps 0x144e35e40 -> 0x144e2e820, which calls the stub at 0x144e2e8e3 (indirect chain)."
+  },
+  {
+   "field": "functions.cmd_ApproveLevelAdvance.summary",
+   "p41_says": "Slot-84 command: resolves subsystem at GameInstance+0x228 path, finds object in map (FUN_142f072e0 at +0x100), calls 0x144e29b80(obj) returning bool. Does NOT directly call 0x144e2e820; that call is in cond_AdvanceConditionMetOnWin.",
+   "actual": "0x144d72660 calls 0x144e29b80 at 0x144d726fe (sets byte [rcx+0x31a]=1) and then executes xor al, al at 0x144d72703; it always returns false and ignores the callee result.",
+   "impact": "ApproveLevelAdvance is a flag-set command returning false, not a bool-returning predicate."
+  },
+  {
+   "field": "functions.*.calls (1152 entries)",
+   "p41_says": "1152 call edges (verified by p41_search_probe --check)",
+   "actual": {
+    "recorded_total": 1152,
+    "verified_external_direct": 628,
+    "internal_continuation_targets": 2,
+    "not_found_in_decoded_function": 522,
+    "functions_with_not_found": [
+     "searchmode_OnUpdateAlcohol_impl",
+     "search_144e200d0",
+     "searchmode_HandleKeyItemsChanged_wrapper",
+     "searchmode_SkipNextSearchCostReduction_impl",
+     "searchmode_HandleEndingAchievedForPaintings_impl",
+     "soul_ClearSearchAssignments_wrapper",
+     "searchmode_HandleCoinChanged_impl",
+     "soul_ResetRunState_wrapper",
+     "cond_FamDefeatSealedOnCheer",
+     "searchmode_IsCanSearch_slot",
+     "searchmode_ReduceSearchCount_wrapper",
+     "soul_GetSpecialDrinkRateMultiplier_impl",
+     "prog_144e0b640",
+     "searchmode_GetActiveRabbitSpot_slot",
+     "searchmode_HandleKeyItemsChanged_impl",
+     "searchmode_HandleProgressLoadedForPaintings_impl",
+     "soul_GetSoulIconFlipbook_impl",
+     "searchmode_ForceEndSearch_wrapper",
+     "searchmode_RefreshKeyItemDisplays_wrapper",
+     "searchmode_SkipNextSearchCostReduction_wrapper",
+     "soul_HasEverAcquiredKeyItem_impl",
+     "soul_HasKeyItem_impl",
+     "searchmode_RefreshSoulInteractPoints_wrapper",
+     "prog_144e06500",
+     "prog_144e0bdb0",
+     "searchmode_ActivateInteractPointsByLose_wrapper",
+     "soul_ClearSearchAssignments_impl",
+     "cond_DemoBuild",
+     "searchmode_ActivateInteractPointsByWin_wrapper",
+     "prog_144e0c520",
+     "searchmode_IsLoseSearch_slot",
+     "soul_GetFreeChangeCount_impl",
+     "searchmode_IsRabbitFoundInSearch_slot",
+     "searchmode_IsResumedFromSave_slot",
+     "searchmode_IsSkippingNextSearchCostReduction_slot",
+     "prog_144e09d30"
+    ],
+    "not_found_count_by_function": {
+     "cond_DemoBuild": 11,
+     "cond_FamDefeatSealedOnCheer": 18,
+     "prog_144e06500": 12,
+     "prog_144e09d30": 1,
+     "prog_144e0b640": 15,
+     "prog_144e0bdb0": 12,
+     "prog_144e0c520": 10,
+     "search_144e200d0": 22,
+     "searchmode_ActivateInteractPointsByLose_wrapper": 12,
+     "searchmode_ActivateInteractPointsByWin_wrapper": 11,
+     "searchmode_ForceEndSearch_wrapper": 14,
+     "searchmode_GetActiveRabbitSpot_slot": 15,
+     "searchmode_HandleCoinChanged_impl": 19,
+     "searchmode_HandleEndingAchievedForPaintings_impl": 21,
+     "searchmode_HandleKeyItemsChanged_impl": 15,
+     "searchmode_HandleKeyItemsChanged_wrapper": 22,
+     "searchmode_HandleProgressLoadedForPaintings_impl": 15,
+     "searchmode_IsCanSearch_slot": 16,
+     "searchmode_IsLoseSearch_slot": 10,
+     "searchmode_IsRabbitFoundInSearch_slot": 9,
+     "searchmode_IsResumedFromSave_slot": 9,
+     "searchmode_IsSkippingNextSearchCostReduction_slot": 6,
+     "searchmode_OnUpdateAlcohol_impl": 28,
+     "searchmode_ReduceSearchCount_wrapper": 16,
+     "searchmode_RefreshKeyItemDisplays_wrapper": 14,
+     "searchmode_RefreshSoulInteractPoints_wrapper": 13,
+     "searchmode_SkipNextSearchCostReduction_impl": 22,
+     "searchmode_SkipNextSearchCostReduction_wrapper": 14,
+     "soul_ClearSearchAssignments_impl": 12,
+     "soul_ClearSearchAssignments_wrapper": 20,
+     "soul_GetFreeChangeCount_impl": 10,
+     "soul_GetSoulIconFlipbook_impl": 15,
+     "soul_GetSpecialDrinkRateMultiplier_impl": 16,
+     "soul_HasEverAcquiredKeyItem_impl": 14,
+     "soul_HasKeyItem_impl": 14,
+     "soul_ResetRunState_wrapper": 19
+    },
+    "internal_by_function": {
+     "soul_AcquireSoul_impl": [
+      "0x144e29502"
+     ],
+     "soul_build_helper_144e2c080": [
+      "0x144e2cc02"
+     ]
+    },
+    "diagnosis": "p41 direct_calls() uses .pdata entry[1] without following chained UNW_FLAG_CHAININFO fragments; and for .pdata-less thunks falls back to a raw E8/E9 scan over 0x400 bytes, picking up call bytes from neighbouring functions.  The genuine call edges still verify; halo entries do not."
+   },
+   "impact": "Reasons: (1) 35 .pdata-less leaf/thunk functions are raw-scanned across 0x400 bytes, so many recorded 'calls' belong to following functions; (2) p41's probe ignores chained unwind continuation fragments; (3) 2 recorded targets are intra-function branches to continuation fragments. Recorded genuine edges still match; call edge counts in p41 must not be used as coverage metrics, and GrantKeyItem/U19 bodies require chained-fragment decoding."
+  }
+ ],
+ "result": {
+  "u19_native_checks_passed": true,
+  "u14_checks_passed": true,
+  "p41_hard_invariants_errors": 0,
+  "pass": true
+ }
+}
