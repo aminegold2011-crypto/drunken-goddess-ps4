@@ -9,7 +9,8 @@
     "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
     "compile_harness": "C:\\taming\\tools\\compile_acs.py (Roslyn csc 10.0.405, -langversion:9.0 -unsafe+ -nostdlib+)",
     "raw_tree": "newpass7 (388 files): errors=17031, files_with_errors=282",
-    "integrated_tree": "newpass7 + origin/agent-59/tam02 @720b2fe overrides + wip_partial (388 files): errors=16412, files_with_errors=265"
+    "integrated_tree": "newpass7 + origin/agent-59/tam02 @720b2fe overrides + wip_partial (388 files): errors=16412, files_with_errors=265",
+    "after_agent3_overrides": "same 388-file tree with the 5 overrides below applied: errors=16326, files_with_errors=260 (86 errors removed, 0 regressions; compile JSON C:\\taming\\out\\step5.json)"
   },
   "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
   "overrides": [
@@ -45,14 +46,80 @@
       "confidence": "high",
       "summary": "Reconstructed Add() with GetComponent/AddComponent fallback; OnPointerEnter shows UIText.Get(\"ero.hint.\" + id) tooltip via HintTooltip.Show when EroUnlocks.IsUnlocked(id) is false; OnPointerExit/OnDisable hide tooltip; Boot registers OnSceneLoaded after scene load; OnSceneLoaded filters loaded Lobby-scene Transforms with parent \"Icons\", matches the 5x2 Icons table and logs \"[LockedHint] Found X of Y locked PC icons.\" when any are missing. Replaced System.Int32Enum UnityAction delegate type with LoadSceneMode; restored gameObject.scene != scene filter lost at @181BBCFA0; replaced fake return-exception with throw.",
       "evidence": "IL LockedHint Add/OnPointerEnter/OnPointerExit/OnDisable/Boot/OnSceneLoaded/.cctor; ten surviving string literals in .cctor define the Icons entries."
+    },
+    {
+      "file": "CustomerManager.cs",
+      "source_path": "Assets/Scripts/Assembly-CSharp/CustomerManager.cs",
+      "baseline_errors_raw": 30,
+      "baseline_errors_integrated": 29,
+      "after_errors": 0,
+      "sha256": "d0d1670ebc6da96ea11111a4199893a969ba1771eccd765168cd70532fe96781",
+      "confidence": "high for control flow/strings/field writes; medium for the 4 labelled lost-operation hypotheses",
+      "summary": "Rebuilt the 8 methods of CustomerManager from IL: Start gate on nowPlayer._shopState == 0; InitializeCustomerSlots clears each slot (SetActive(false), lazy GetComponent<Image>, isActive=false, i!=3 -> canArinSit=true and capture customerObject.transform.position x/z, i==3 -> customerSlots[3].canArinSit=false, arinObject.SetActive(false)); SpawnCustomers clears all slots, rolls layout if !lobbyCustomersRolled, seats Arin when lobbyArinSlot>=0 (isActive/isArin from merged 0x101 store, hides customerObject), spawns customers for lobbyCustomerSlots[j] with bounds break, and hides arinObject unless opening; RollCustomerLayout rebuilds the two List<int> {0,1,2,3} and {0,1,2}, clears the bool array, picks lobbyArinSlot from {0,1,2}, removes it from the 4-list, draws count in [1, Count], picks/removes item per iteration and sets lobbyCustomerSlots[item]=true, then sets lobbyCustomersRolled=true; CreateArinInSlot/CreateCustomerInSlot/ClearAllCustomers reconstructed; removed fake exception-return stubs, NoteDecompilerIssue markers and the unsafe modifier on SpawnCustomers.",
+      "evidence": "IL Assembly-CSharp.il CustomerManager class lines 40668-42324: Start, InitializeCustomerSlots (40894 call GetComponent<Image>, 41001 get_position + 41004/41007 x/z loads, 40914/41020 canArinSit, 41308/42045 ldc.i4 257 + stfld isActive), SpawnCustomers (41239 RollCustomerLayout, 41244 lobbyArinSlot>=0, 41308 0x101 store, 41345 lobbyCustomerSlots, 41413 opening), RollCustomerLayout (41549-41776 List Add 0..3 / 0..2, 41802 Array.Clear, 41808/41834/41959 Random.Range, 41818 lobbyArinSlot, 41967 Remove, 41869 lobbyCustomersRolled=true), CreateArinInSlot (42045), CreateCustomerInSlot (42139/42159 set_color), ClearAllCustomers (42237), .ctor (42317)."
+    },
+    {
+      "file": "WRMY/Lobby/ArinChat.cs",
+      "source_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ArinChat.cs",
+      "baseline_errors_raw": 22,
+      "baseline_errors_integrated": 22,
+      "after_errors": 0,
+      "sha256": "012303b3f42f0219f94fbf5ac4eae0e6068bc0622efd57d4c68e866f6b348be1",
+      "confidence": "high for control flow/strings/CSV+fade logic; medium for the labelled lost-store hypotheses",
+      "summary": "Reconstructed Next(): p==null throws NullReferenceException; increments arinChatCountToday; level>1 -> Main(p, Lv2Mains) as Talk on first chat else Pick{Monologue, \"Arin/chat_enough\"}; level<=1 -> lowAffection = affection < 10 -> chat 1 uses Lv1LowMains/Lv1Mains, chat 2 uses \"Chat/Arin/2\"/\"Chat/Arin/lv1_again\", chat >=3 -> Pick{LimitChoice,\"Arin/chat_limit\"} when arinPesterDay != daysSinceArinArrived else Pick{WentHome,\"Chat/Arin/went_home\"}; Main() returns first unseen main-talk id or last entry; AffectionEvents() loads the Affection column and returns a callback that parses the delta, returns on 0/unparseable/out-of-range, scales with FertilityCycle.ScaleAffection, clamps affection to [0,100] and calls LobbyUIManager.OnBarChanged(); LoadColumn() loads Dialogue/<file> TextAsset, LanguageManager.ParseCsv, trims/matches the header case-sensitively, skips empty/all-whitespace rows, yields \"\" for short rows; ApplyWentHome() sets arinWentHomeDay, Random.Range(WentHomeVisitDays.x, WentHomeVisitDays.y+1), ScheduleNextArinVisit, lastMassageDay, affectionAtLastMassage, nextVisitScheduledByMassage, lastMassageResult=\"F\", visitDecayApplied=0, shopState=1. Removed NoteDecompilerIssue markers, List._size, fake return-exception stubs and unsafe modifiers.",
+      "evidence": "IL Assembly-CSharp.il ArinChat class lines 727241-728495: Next 727564-727824 (727640 chat_enough + pushed 1, 727711 chat_limit + pushed 2, 727722 went_home + pushed 3, 727646-727649 lost Pick stores, 727653-727681 10<affection/10-affection/ceq -> lowAffection, 727805-727811 Lv1LowMains/Lv1Mains, 727737-727746 lv1_again vs Chat/Arin/2, 727817 Main), Talk 727826-727848, Main 727850-728003, AffectionEvents 728005-728075, LoadColumn 728077-728342 (728177 _size==0 -> null, 728210 index<0 -> null, 728264-728283 short-row empty string, 728256 TrueForAll IsNullOrWhiteSpace), b__0 727292-727471 (727373-727376 result==0 return, 727382 ScaleAffection, 727399-727426 clamp, 727428 OnBarChanged), b__0 predicate 727501-727545, ApplyWentHome 728344-728420 (728414 ldsfld WentHomeVisitDays, 728407 static+1C +1 -> maxExclusive, 728416 Random.Range, 728394 set_shopState), .cctor 728422-728492 (728483 ldc.i4 80 -> stsfld WentHomeVisitDays)."
     }
   ],
   "unresolved": [
-    "CustomerManager.cs (30 raw -> 29 integrated errors; in progress)",
-    "WRMY/VersionLabel.cs (32 errors; in progress)",
-    "WRMY/Lobby/ArinChat.cs (22 errors; in progress)"
+    {
+      "file": "WRMY/VersionLabel.cs",
+      "errors_raw": 32,
+      "errors_integrated": 32,
+      "error_codes": {"CS0030": 19, "CS0266": 7, "CS0234": 2, "CS0123": 2, "CS0023": 1, "CS0029": 1},
+      "reason": "Control flow, scene filtering and label construction are recoverable from IL (OnSceneLoaded UnityAction<Scene,LoadSceneMode>; Find filters Resources.FindObjectsOfTypeAll<Transform>() by scene and name/parentName; AddStartMenu/AddDesktop create a VersionLabel under LicenseButton / PC/Desktop; Refresh sets Application.version text). However three Color constants are unrecoverable: cctor StartInk/StartShadow/TaskbarInk are emitted as lost unmanaged-memory loads ([181F44C90], [181F45310]) and a zero local; Color.r/a accesses are absent from the entire Cpp2IL dump. Refresh also has a lost check at [1829A6D04] (zero/zero compare) before composing the version string, and the \"Demo\" branch literal is orphaned. Scene/asset data is not in the export (C:\\taming\\scripts\\inner has only Assets/Plugins and Assets/Scripts), so the colors cannot be recovered from available evidence.",
+      "status": "omitted from overrides (not shipped with guessed colors); left to owner/agent-32 who also claimed this file at 16:04Z"
+    }
   ],
   "hypotheses": [
-    "LockedHint OnSceneLoaded uses gameObject.scene == scene as the lost Scene equality check (pattern identical to other scene-filtered resources scans; @181BBCFA0 is the Scene.op_Equality/op_Inequality helper address also seen in VersionLabel.Find)."
+    {
+      "file": "CustomerManager.cs",
+      "item": "InitializeCustomerSlots: if (customerImage == null) customerImage = customerObject.GetComponent<Image>();",
+      "basis": "IL 40894 calls GetComponent<Image>() then pops the result and stores nothing; raw source leaves an unused local. Treating it as the lazy cache assignment is inferred (the null check on customerImage otherwise has no effect)."
+    },
+    {
+      "file": "CustomerManager.cs",
+      "item": "InitializeCustomerSlots: customerSlots[i].arinPosition.x = position.x; customerSlots[i].arinPosition.z = position.z; (y untouched)",
+      "basis": "IL 41001-41008 loads transform.position then ldfld Vector3::x / pop and Vector3::z / pop with no y load; the construct/store instruction was lost. CustomerSlot.arinPosition is the only Vector3 field in the class and is used as Arin's sitting position elsewhere; y is left unchanged because IL shows no y access (original likely new Vector3(position.x, 0f, position.z))."
+    },
+    {
+      "file": "CustomerManager.cs",
+      "item": "SpawnCustomers and CreateArinInSlot: arinObject.transform.position = slot.arinPosition",
+      "basis": "IL 41293-41299 and 42029-42036 call Transform.set_position with a lost local (raw: object obj = default; transform.position = (Vector3)(&obj)). CustomerSlot.arinPosition is the only stored Arin position in CustomerSlot/CustomerManager; direct assignment is inferred."
+    },
+    {
+      "file": "CustomerManager.cs",
+      "item": "SpawnCustomers arin branch and CreateArinInSlot: customerSlot.isActive = true; customerSlot.isArin = true;",
+      "basis": "Both methods emit ldc.i4 257 (0x0101) + stfld bool CustomerSlot::isActive (IL 41307-41308, 42044-42045). CustomerSlot declares bool isActive immediately followed by bool isArin; 0x0101 matches two adjacent byte bool stores of true merged into one constant. isArin is never referenced elsewhere in the recovered IL (field declaration only). No isArin=false stores were added in clear paths because IL emits plain zero."
+    },
+    {
+      "file": "CustomerManager.cs",
+      "item": "CreateCustomerInSlot: customerSlot.customerImage.color = Color.white;",
+      "basis": "IL 42156-42159 calls Graphic.set_color with an uninitialized local (lost Color). Color values are not recoverable from the Cpp2IL dump; Color.white is assumed UI reset color. Runtime effect if wrong: customer portrait tint reset color differs."
+    },
+    {
+      "file": "CustomerManager.cs",
+      "item": "RollCustomerLayout: p.lobbyCustomerSlots[item] = true;",
+      "basis": "IL 41954-41968 computes item = list[Random.Range(0, list.Count)], removes it, then emits a leftover pushed constant 1 (IL 41858-41859) where the bool array element store was lost. Setting lobbyCustomerSlots[item]=true is the only meaningful use of the removed item; high confidence."
+    },
+    {
+      "file": "WRMY/Lobby/ArinChat.cs",
+      "item": "WentHomeVisitDays = new Vector2Int(80, 80)",
+      "basis": "cctor IL 728483-728484 preserves only ldc.i4 80 + stsfld Vector2Int WentHomeVisitDays; Cpp2IL drops the second component of every Vector2Int constant in this dump (same loss for MassageEnding.visitS/A/B/C/F). ApplyWentHome IL 728407-728416 shows Random.Range(WentHomeVisitDays.x, <static+0x1C> + 1), i.e. Random.Range(x, y+1); x=80 is recovered, y is unknown (must be >= x). y=80 chosen as the minimal valid hypothesis (deterministic 80-day return)."
+    },
+    {
+      "file": "WRMY/Lobby/ArinChat.cs",
+      "item": "Pick.kind for Monologue / LimitChoice / WentHome branches = 1 / 2 / 3 (and Talk = 0)",
+      "basis": "IL 727640-727648, 727711-727719, 727722-727730 push the file literal and enum immediate 1/2/3 then pop both and store only default 0 into kind (Pick field stores lost; raw shows NoteDecompilerIssue + kind=Kind.Talk). Enum Kind declares Talk=0, Monologue=1, LimitChoice=2, WentHome=3, so the pushed immediates map 1:1; high confidence."
+    }
   ]
 }

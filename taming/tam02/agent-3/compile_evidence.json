@@ -1,0 +1,217 @@
+{
+  "agent": 3,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-3/help-tam02",
+  "generated_utc": "2026-12-30T16:21:25Z",
+  "harness": "C:\\taming\\tools\\compile_acs.py (Roslyn csc 10.0.405, -langversion:9.0 -unsafe+ -nostdlib+); command: python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\integ --out C:\\taming\\out\\step5.json --log C:\\taming\\out\\step5.log --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\auxfiles",
+  "source_tree": "C:\\taming\\integ = newpass7 (raw export, 388 .cs) + origin/agent-59/tam02 overrides + wip_partial",
+  "recovered_il": {
+    "il_dump": "C:\\taming\\il\\Assembly-CSharp.il (27,209,023 bytes)",
+    "dummy_assembly": "C:\\taming\\auxfiles\\Assembly-CSharp.dll",
+    "dummy_assembly_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "native_source": "Cpp2IL ISIL recovery from ARM64 native code; lossy (lost stores, merged bool immediates, dropped Vector2Int/Color constants)"
+  },
+  "compile_runs": [
+    {
+      "run": "raw base.json",
+      "files": 388,
+      "errors": 17031,
+      "files_with_errors": 282
+    },
+    {
+      "run": "integ_base.json (newpass7 + owner overrides + wip_partial)",
+      "files": 388,
+      "errors": 16412,
+      "files_with_errors": 265
+    },
+    {
+      "run": "step3.json (after MeasureManager, PussyCutNarration, LockedHint overrides)",
+      "files": 388,
+      "errors": 16377,
+      "files_with_errors": 262
+    },
+    {
+      "run": "step5.json (after CustomerManager, ArinChat overrides; final)",
+      "files": 388,
+      "errors": 16326,
+      "files_with_errors": 260
+    }
+  ],
+  "delta_integrated_to_step5": {
+    "errors_removed": 86,
+    "files_fixed_to_zero_errors": 5,
+    "regressions": 0,
+    "files_with_errors_change": [
+      265,
+      260
+    ]
+  },
+  "per_file": [
+    {
+      "file": "MeasureManager.cs",
+      "per_file_key": "MeasureManager.cs",
+      "raw_errors": 1,
+      "raw_codes": {
+        "CS0030": 1
+      },
+      "integrated_errors": 1,
+      "integrated_codes": {
+        "CS0030": 1
+      },
+      "after_step3_errors": 0,
+      "after_step5_errors": 0,
+      "after_step5_codes": {},
+      "shipped_override": true,
+      "override_sha256": "b23f210f615e772b3685a836a9ff401bd05616531e024f44235e1b29d8e7089a"
+    },
+    {
+      "file": "PussyCutNarration.cs",
+      "per_file_key": "PussyCutNarration.cs",
+      "raw_errors": 18,
+      "raw_codes": {
+        "CS0030": 9,
+        "CS0122": 4,
+        "CS0029": 2,
+        "CS0019": 1,
+        "CS1510": 1,
+        "CS0266": 1
+      },
+      "integrated_errors": 14,
+      "integrated_codes": {
+        "CS0030": 9,
+        "CS0029": 2,
+        "CS0019": 1,
+        "CS1510": 1,
+        "CS0266": 1
+      },
+      "after_step3_errors": 0,
+      "after_step5_errors": 0,
+      "after_step5_codes": {},
+      "shipped_override": true,
+      "override_sha256": "948c38e1e65cfccb432a5dbb9393e585118f12f63d5d0de0db838e3cd473ebcb"
+    },
+    {
+      "file": "WRMY/Lobby/LockedHint.cs",
+      "per_file_key": "WRMY\\Lobby\\LockedHint.cs",
+      "raw_errors": 20,
+      "raw_codes": {
+        "CS0019": 7,
+        "CS0266": 6,
+        "CS0030": 3,
+        "CS0234": 2,
+        "CS0123": 2
+      },
+      "integrated_errors": 20,
+      "integrated_codes": {
+        "CS0019": 7,
+        "CS0266": 6,
+        "CS0030": 3,
+        "CS0234": 2,
+        "CS0123": 2
+      },
+      "after_step3_errors": 0,
+      "after_step5_errors": 0,
+      "after_step5_codes": {},
+      "shipped_override": true,
+      "override_sha256": "9449c6706264c5d51c8899bdd6c8b843a79cc79298082eb76205ee8eda80c38a"
+    },
+    {
+      "file": "CustomerManager.cs",
+      "per_file_key": "CustomerManager.cs",
+      "raw_errors": 30,
+      "raw_codes": {
+        "CS0266": 14,
+        "CS1061": 7,
+        "CS0030": 4,
+        "CS0023": 3,
+        "CS0122": 1,
+        "CS0037": 1
+      },
+      "integrated_errors": 29,
+      "integrated_codes": {
+        "CS0266": 14,
+        "CS1061": 7,
+        "CS0030": 4,
+        "CS0023": 3,
+        "CS0037": 1
+      },
+      "after_step3_errors": 29,
+      "after_step5_errors": 0,
+      "after_step5_codes": {},
+      "shipped_override": true,
+      "override_sha256": "d0d1670ebc6da96ea11111a4199893a969ba1771eccd765168cd70532fe96781"
+    },
+    {
+      "file": "WRMY/Lobby/ArinChat.cs",
+      "per_file_key": "WRMY\\Lobby\\ArinChat.cs",
+      "raw_errors": 22,
+      "raw_codes": {
+        "CS0030": 8,
+        "CS1061": 6,
+        "CS0266": 4,
+        "CS0023": 1,
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS0123": 1
+      },
+      "integrated_errors": 22,
+      "integrated_codes": {
+        "CS0030": 8,
+        "CS1061": 6,
+        "CS0266": 4,
+        "CS0023": 1,
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS0123": 1
+      },
+      "after_step3_errors": 22,
+      "after_step5_errors": 0,
+      "after_step5_codes": {},
+      "shipped_override": true,
+      "override_sha256": "012303b3f42f0219f94fbf5ac4eae0e6068bc0622efd57d4c68e866f6b348be1"
+    },
+    {
+      "file": "WRMY/VersionLabel.cs",
+      "per_file_key": "WRMY\\VersionLabel.cs",
+      "raw_errors": 32,
+      "raw_codes": {
+        "CS0030": 19,
+        "CS0266": 7,
+        "CS0234": 2,
+        "CS0123": 2,
+        "CS0023": 1,
+        "CS0029": 1
+      },
+      "integrated_errors": 32,
+      "integrated_codes": {
+        "CS0030": 19,
+        "CS0266": 7,
+        "CS0234": 2,
+        "CS0123": 2,
+        "CS0023": 1,
+        "CS0029": 1
+      },
+      "after_step3_errors": 32,
+      "after_step5_errors": 32,
+      "after_step5_codes": {
+        "CS0030": 19,
+        "CS0266": 7,
+        "CS0234": 2,
+        "CS0123": 2,
+        "CS0023": 1,
+        "CS0029": 1
+      },
+      "shipped_override": false,
+      "override_sha256": null
+    }
+  ],
+  "static_checks": {
+    "Cpp2ILHelpers_markers_or_unsafe_in_shipped_overrides": 0,
+    "method": "regex Cpp2ILHelpers\\.NoteDecompilerIssue|unsafe  over each of the 5 override files -> 0 matches",
+    "removed_ungrounded_code": "During review of CustomerManager.cs against IL, an initial `customerSlots[i].isArin = false;` in InitializeCustomerSlots was removed because IL 40912-40914 emits only ldc.i4 0 + stfld isActive; only the two ldc.i4 257 (0x0101) Arin-activation sites set isArin=true."
+  },
+  "unresolved": [
+    "WRMY/VersionLabel.cs (32 errors; Color constants StartInk/StartShadow/TaskbarInk and Refresh check [1829A6D04] lost in ISIL; no scene/asset data in export)"
+  ]
+}
