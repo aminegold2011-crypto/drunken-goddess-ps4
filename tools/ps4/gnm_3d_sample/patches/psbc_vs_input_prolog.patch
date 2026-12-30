@@ -1,0 +1,51 @@
+diff --git a/libpsbc/psbc_compile.c b/libpsbc/psbc_compile.c
+index 1b011b5..8623095 100644
+--- a/libpsbc/psbc_compile.c
++++ b/libpsbc/psbc_compile.c
+@@ -226,9 +226,11 @@ static PsbcResult buildshaderbinary(
+     const uint32_t* code, uint32_t code_dw,
+     uint8_t** out_data, size_t* out_size
+ ) {
++    const bool needs_fetch_prolog =
++        ctx->nir->info.stage == MESA_SHADER_VERTEX &&
++        ctx->rinfo->vs.has_prolog && ctx->rargs->prolog_inputs.used;
+     uint32_t codesize = code_dw * sizeof(uint32_t);
+-    if (ctx->nir->info.stage == MESA_SHADER_VERTEX &&
+-        ctx->rinfo->vs.has_prolog) {
++    if (needs_fetch_prolog) {
+         codesize += sizeof(uint32_t);
+     }
+ 
+@@ -239,10 +241,17 @@ static PsbcResult buildshaderbinary(
+ 
+     /* prepend vertex shaders that use vertex input with essentially a
+      * jump instruction to a fetch "shader" */
+-    if (ctx->nir->info.stage == MESA_SHADER_VERTEX &&
+-        ctx->rinfo->vs.has_prolog) {
+-        /* s_swappc_b64 s[0:1], s[0:1] */
+-        newcode[0] = 0xbe802100;
++    if (needs_fetch_prolog) {
++        /* s_swappc_b64 s[0:1], s[fetch_sgpr:fetch_sgpr+1]
++         * The fetch shader returns via s_setpc_b64 s[0:1], so the return
++         * address is stored in s[0:1] and the fetch shader entry point is
++         * read from the SGPR pair the compiled shader metadata reports as
++         * SUBPTR_FETCHSHADER (here s[2:3]). */
++        const uint32_t fetch_sgpr =
++            ctx->rargs->ac.args[ctx->rargs->prolog_inputs.arg_index].offset;
++        if (fetch_sgpr > 0x7e)
++            return PSBC_RESULT_INTERNAL_ERROR;
++        newcode[0] = 0xbe802100u | (fetch_sgpr & 0xffu);
+         nextcode += 1;
+     }
+ 
+@@ -1219,6 +1228,10 @@ PsbcResult psbc_compile_shader(
+     gfx_state.ps.epilog.spi_shader_col_format = V_028714_SPI_SHADER_FP16_ABGR;
+     gfx_state.ps.epilog.color_is_int8 = 0xff;
+     gfx_state.ps.has_epilog = false;
++    /* DIAGNOSTIC PATCH: compile VS vertex inputs through the fetch-shader
++     * (prolog) path so inputs are VGPR args filled by gnmCreateFetchShader. */
++    if (mesa_stage == MESA_SHADER_VERTEX)
++        gfx_state.vs.has_prolog = true;
+ 
+     radv_nir_shader_info_pass(
+         &compiler_info, nir, &stage.layout, &stage.key, &gfx_state,
