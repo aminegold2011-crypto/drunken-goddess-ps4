@@ -1,29 +1,30 @@
-// Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
-// mechanics (task g03).
+// Drunken Goddess Reflux PS4 port - recovered search-mode and collection rules
+// (p06 U01-U21; originally scaffolded as task g03).
 //
-// This module turns the evidence delivered by b10 (search mode and collection
-// research) and b02 (typed DataAsset census / extraction) into executable,
-// host-testable rules:
+// This module implements the recovered search/collection rules over the
+// extracted DataAssets:
 //   * catalog of the extracted search-relevant DataAssets (souls, interact
 //     points, map actors, key items, tips, game levels, search rules, drinks);
 //   * search-mode state model and completion tracking;
 //   * SearchControls evaluation from the IMC_Search mapping table and
 //     DT_TargetPreset_Interact targeting filters;
 //   * interact-object availability, contextual action text and script dispatch;
-//   * soul eligibility / offers / draw pool / acquisition effects / rejection;
-//   * reconstructed event-script flows (search entry, stool, fam talk, bar
+//   * soul eligibility (0x144e2f600) / native draw (0x144e2c080,
+//     0x144e2a3f0) / acquisition (0x144e293e0) / rejection;
+//   * recovered event-script flows (search entry, stool, fam talk, bar
 //     drink and talk-case selection, paintings, rabbits, fam room, door to bar,
 //     tips, key items, key-soul acquisition);
-//   * level progression (advance condition, key item loss/return, win counts).
+//   * level progression (advance condition 0x144e2e820, key item loss/return,
+//     win counts).
 //
 // Evidence conventions:
-//   * Confirmed  - typed field values from analysis/gameplay/extracted/data/*.json
-//                  (b02/e08) or serialized commands/actors reported verbatim by b10.
+//   * Confirmed  - recovered native rule/predicate (exe address and vectors in
+//                  docs/gameplay/search_rules_recovered.md) or typed field
+//                  values from analysis/gameplay/extracted/data/*.json.
 //   * High       - direct projection of verified fields/commands with a simple
 //                  derived mapping (for example fixed-spot soul -> mirror spot).
-//   * Medium     - reference semantics where a script predicate's internals are
-//                  Blueprint/native but its call sites are verified (documented in
-//                  unresolved_mechanics() and replaceable via RuleHooks).
+//   * Medium     - reference semantics bounded by a documented caveat/blocker
+//                  (unresolved_mechanics()) and replaceable via RuleHooks.
 //   * Low/Blocked- ambiguous mechanics isolated behind hooks or reported only.
 //
 // Every emitted SearchEvent carries a rule_id documented in evidence_table();
@@ -1090,11 +1091,14 @@ struct RuleHooks {
   std::function<bool(const InteractSpotDef& spot, const SearchState& state, bool reference)>
       rabbit_reward_allowed;
 
-  // U05: RabbitHasMemo() source is not exported; reference = false.
+  // U05: RabbitHasMemo() recovered at 0x144d92640 -> 0x144e1a340 (runtime
+  // entries sm+0x200); host hook supplies the entry lookup result, default
+  // false when no runtime entry is modeled.
   std::function<bool(const InteractSpotDef& spot, const SearchState& state, bool reference)>
       rabbit_has_memo;
 
-  // U01/U03: CanResumeSearch() reference = state.suspended_search || state.search_active.
+  // U01: CanResumeSearch() host projection = state.suspended_search ||
+  // state.search_active; the native save predicate is native_can_resume_from_save.
   std::function<bool(const SearchState& state, bool reference)> can_resume_search;
 
   // U10: AdvanceChallengeRounds policy override. rounds_requested is 0 for

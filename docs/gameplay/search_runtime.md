@@ -78,7 +78,7 @@ Resulting recovered placement behavior:
 | `soul_seed` | `0x5245475231380001` (native `DrawSearchAssignments` LCG state, low 32 bits) |
 | `rabbit_seed` | `0x5242425431380001` (host fallback rabbit builder only) |
 | `draw_seed` | `0x4452415731380001` (legacy host `draw_souls()` diagnostic only; reset on import; no runtime flow calls `draw_souls()`) |
-| Rabbits (host fallback) | 8 rabbit spots in catalog order, `Memo*` tips shuffled with `NativeLcg32` without replacement, fresh `face_down = true` (= native `bFound = false`); native rabbit assignment generation is not recovered (p06 U05 covers only reward/memo gating) |
+| Rabbits (explicit host builder) | 8 rabbit spots in catalog order, `Memo*` tips shuffled with `NativeLcg32` without replacement, fresh `face_down = true` (= native `bFound = false`); native rabbit assignment/layout generation is not recovered (p06 U05 recovers reward/memo gating + `RabbitHasMemo` lookup 0x144d92640 -> 0x144e1a340, not the placement generator) |
 
 These fixed seeds give replayable layout sequences. Native
 `BuildSearchAssignments` (`0x144e2a3f0`) seeds its LCG pair from one CRT

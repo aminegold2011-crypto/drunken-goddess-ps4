@@ -356,6 +356,9 @@ class SearchRuntime {
   // ---- interaction / soul / bar / painting / rabbit / fam room -----------
   search::InteractionOutcome execute_interaction(std::string_view spot_short);
   search::SoulSpotOffers souls_available_at_spot(std::string_view spot_short);
+  // Legacy diagnostic helpers (not part of recovered game logic and not
+  // called by any SearchRuntime flow; retained for regression/p06 agent-50
+  // observation tests). Recovered soul placement is build_soul_assignments().
   search::SoulPoolResult build_soul_draw_pool();
   search::SoulDrawResult draw_souls(int count);
   search::AcquireSoulResult acquire_soul(std::string_view soul_id);

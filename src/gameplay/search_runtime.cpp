@@ -1181,8 +1181,8 @@ search::LevelWinResult SearchRuntime::record_level_win() {
   auto result = search::record_level_win(*catalog_, state_);
   record(result.events);
   if (catalog_->find_level(result.level) != nullptr) {
-    // Host policy: g03 increments level_win_count only for known levels; mirror
-    // the win into eachRoundWinCounts keyed by decimal current round index.
+    // Adapter mapping: g03 increments level_win_count only for known levels;
+    // mirror the win into r04 eachRoundWinCounts keyed by decimal round index.
     int& count = each_round_win_counts_[std::to_string(round_key)];
     if (count < kMaxCounter) ++count;
   }

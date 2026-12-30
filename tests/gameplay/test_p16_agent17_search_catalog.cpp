@@ -282,7 +282,7 @@ DG_TEST(p16_agent17_catalog_and_resolution_state) {
     DG_CHECK_NEAR(catalog.player.camera_relative_z, 65.0, 1e-9);
 
     // The 21-slot table is retained for stable ids; resolved slices carry the
-    // p06 resolution text (U17 keeps its documented C03 ResultIndex caveat).
+    // p06 resolution text (U17 records C03 resolved via ctor 0x14448f6f0).
     for (const char* id : {"U06", "U10", "U13", "U16", "U17"}) {
         const UnresolvedMechanic* item = find_unresolved(id);
         DG_CHECK(item != nullptr);
