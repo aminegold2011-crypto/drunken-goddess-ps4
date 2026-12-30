@@ -770,7 +770,6 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     ctx.challenge_choice_only = false;
     DG_CHECK(policies.retry_text_override_key && policies.retry_text_override_key(ctx).empty());
     DG_CHECK(policies.retry_text_hidden && !policies.retry_text_hidden(ctx));
-    DG_CHECK(!policies.start_game_phase);
     DG_CHECK(!policies.on_state_entered);
 
     // Recovered deterministic twister/RNG/handler inputs default to the

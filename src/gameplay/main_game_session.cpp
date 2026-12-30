@@ -1292,11 +1292,11 @@ public:
                              ctx.policies.accept_fam_rule_suggestion(ctx, selection.rule_id));
         if (accept) {
             const int rule_id = selection.rule_id;
-            // p16 agent-12: recovered ApplyFamSkill activation (rule 0006
-            // halving; other effect bodies remain gap 1).
-            const fam_session::FamSessionActivationResult activation =
-                fam_session::apply_fam_session_rule_activation(
-                    rule_id, ctx.fam_intoxication, ctx.rule_hooks.divide_round);
+            // p15/p71 recovered ApplyFamSkill activation (rule 0006 halving via
+            // recovered bar::apply_fam_rule_activation; other effect bodies
+            // remain gap 1).
+            const bar::FamActivationResult activation = bar::apply_fam_rule_activation(
+                ctx.rules_catalog(), rule_id, ctx.fam_intoxication, ctx.rule_hooks);
             ctx.fam_intoxication = activation.fam_intoxication_after;
             ctx.active_fam_rule_id = rule_id;
             ctx.current_fam_skill = rule_id;
@@ -1563,13 +1563,11 @@ public:
         const bar::GlassResolution fam_res =
             bar::resolve_glass_intoxication(catalog, fin, rc, hooks);
 
-        // p16 agent-37: recovered 0x144dd55f0 comparator + 0x144deb260 max-down
-        // replace bar::evaluate_femme_blessing (hook preserved).
-        const fam_session_a37::FemmeBlessingOutcome blessing =
-            fam_session_a37::evaluate_fam_session_femme_blessing(
-                ctx.active_fam_rule_id, player_res.abv_after_multipliers,
-                fam_res.abv_after_multipliers, ctx.player_alcohol_max,
-                hooks.femme_blessing_triggers);
+        // p15/p71 recovered evaluate_femme_blessing: 0x144dd55f0 comparator
+        // (playerAcc <= famAcc) + 0x144deb260 max-down 10.
+        const bar::FemmeBlessingResult blessing = bar::evaluate_femme_blessing(
+            catalog, ctx.active_fam_rule_id, player_res.abv_after_multipliers,
+            fam_res.abv_after_multipliers, ctx.player_alcohol_max, hooks);
         if (blessing.triggered) {
             ctx.player_alcohol_max = blessing.player_alcohol_max_after;
             ctx.record("femme_blessing", name(), sm.tick_index(),
@@ -1603,26 +1601,11 @@ public:
                        " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
                        std::to_string(ctx.fam_alcohol_max));
 
-        // p16 agent-37: recovered FamRuleGauge add/clamp/overflow replaces
-        // bar::advance_fam_rule_gauge; RuleHooks::fam_rule_trigger is preserved.
-        fam_session_a37::FamGaugeHook gauge_hook;
-        if (hooks.fam_rule_trigger) {
-            gauge_hook = [&hooks](int progress_before, int glasses,
-                                  int active_fam_rule_id,
-                                  const fam_session_a37::FamGaugeReference& reference) {
-                bar::FamGaugeOutput reference_output;
-                reference_output.progress_after = reference.progress_after;
-                reference_output.trigger_due = reference.trigger_due;
-                const bar::FamGaugeOutput applied =
-                    hooks.fam_rule_trigger(progress_before, glasses,
-                                           active_fam_rule_id, reference_output);
-                return fam_session_a37::FamGaugeReference{
-                    applied.progress_after, applied.trigger_due};
-            };
-        }
-        const fam_session_a37::FamGaugeStepResult gauge =
-            fam_session_a37::advance_fam_session_gauge(
-                ctx.fam_rule_gauge, 1, ctx.active_fam_rule_id, gauge_hook);
+        // p15/p71 recovered bar::advance_fam_rule_gauge (AddFamRuleGauge
+        // 0x144deb110 / clamp 0x144df71f0 / max 3) preserves the
+        // RuleHooks::fam_rule_trigger hook.
+        const bar::FamGaugeResult gauge = bar::advance_fam_rule_gauge(
+            catalog, ctx.fam_rule_gauge, 1, ctx.active_fam_rule_id, hooks);
         ctx.fam_rule_gauge = gauge.progress_after;
         ctx.fam_rule_gauge_trigger_due = gauge.trigger_due;
         ctx.forced_next_turn = gauge.forced_next_turn;

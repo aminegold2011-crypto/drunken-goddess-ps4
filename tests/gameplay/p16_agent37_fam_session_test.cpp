@@ -535,48 +535,30 @@ DG_TEST(p16_agent37_session_femme_blessing_live) {
         DG_CHECK_EQ(ctx.player_alcohol_max, 4);
         DG_CHECK(trace_has(ctx, "femme_blessing", "Cheer", "player_alcohol_max=4"));
     }
-    // RuleHooks::femme_blessing_triggers override still wins.
+    // The p16_agent37 adapter still accepts a caller policy override for the
+    // comparator reference (the session no longer exposes the proven
+    // RuleHooks::femme_blessing_triggers hook after p15/p71 recovery).
     {
-        SessionDependencies deps;
-        deps.rule_hooks.femme_blessing_triggers =
-            [](int, int, bool reference) {
-                (void)reference;
-                return false;
-            };
-        Rig rig(std::move(deps));
-        rig.ctx().active_fam_rule_id = 17;
-        rig.ctx().player_alcohol_max = 14;
-        rig.ctx().fam_alcohol_max = 14;
-        rig.ctx().player_intoxication = 0;
-        rig.ctx().fam_intoxication = 0;
-        rig.ctx().player_drink_id = 10;
-        rig.ctx().fam_drink_id = 40;
-        rig.enter(StateIndex::Cheer);
-        const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(ctx.player_alcohol_max, 14);
-        DG_CHECK(!trace_has(ctx, "femme_blessing"));
+        const p16_agent37::FemmeBlessingOutcome outcome =
+            p16_agent37::evaluate_fam_session_femme_blessing(
+                17, 1, 9, 14, [](int, int, bool reference) {
+                    DG_CHECK(reference);
+                    return false;
+                });
+        DG_CHECK(!outcome.triggered);
+        DG_CHECK_EQ(outcome.player_alcohol_max_after, 14);
     }
     {
         bool seen_reference = true;
-        SessionDependencies deps;
-        deps.rule_hooks.femme_blessing_triggers =
-            [&](int, int, bool reference) {
-                seen_reference = reference;
-                return true;
-            };
-        Rig rig(std::move(deps));
-        rig.ctx().active_fam_rule_id = 17;
-        rig.ctx().player_alcohol_max = 20;
-        rig.ctx().fam_alcohol_max = 14;
-        rig.ctx().player_intoxication = 0;
-        rig.ctx().fam_intoxication = 0;
-        rig.ctx().player_drink_id = 40;
-        rig.ctx().fam_drink_id = 10;
-        rig.enter(StateIndex::Cheer);
-        const SessionContext& ctx = rig.ctx();
+        const p16_agent37::FemmeBlessingOutcome outcome =
+            p16_agent37::evaluate_fam_session_femme_blessing(
+                17, 9, 1, 20, [&](int, int, bool reference) {
+                    seen_reference = reference;
+                    return true;
+                });
         DG_CHECK(!seen_reference);  // reference 9 <= 1 is false; hook forces on
-        DG_CHECK_EQ(ctx.player_alcohol_max, 10);
-        DG_CHECK(trace_has(ctx, "femme_blessing", "Cheer", "player_alcohol_max=10"));
+        DG_CHECK(outcome.triggered);
+        DG_CHECK_EQ(outcome.player_alcohol_max_after, 10);
     }
     // Rule 0 never triggers blessing even when player ABV <= Fam ABV.
     {

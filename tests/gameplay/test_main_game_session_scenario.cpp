@@ -85,10 +85,12 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(559));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
-    // p16 agent-12: hash refreshed after the default FAM path moved from the
-    // clean-room bar:: selector/activation/describe to the recovered runtime
-    // (previous clean-room hash 5e94c23f6c5e4bbf).
-    DG_CHECK_EQ(first.trace_hash, std::string("5ec7854c0be48da2"));
+    // p20 merged golden (p15 recovered bar rules/state machine + p16 recovered
+    // search/scoring/FAM + p71 refactor): 559 entries, 32 ticks. Refreshed
+    // from the integrated agent-44/p20 host trace; CLI file 33,232 bytes LF
+    // SHA-256 f4abcb962a96ecba974d50810266e755032118f7c9da77b0fe340e68dcfc5f87.
+    // (p15 alone hash 1b08c7f87df23b21; p16 alone 5ec7854c0be48da2.)
+    DG_CHECK_EQ(first.trace_hash, std::string("18ab32864d7c9869"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -99,7 +101,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "547|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "559|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -184,9 +186,10 @@ DG_TEST(r15_full_round_scenario_golden) {
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(547));
-    // Previous clean-room seed-12345 hash 23d5f1879e5234cd.
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("7d6438dfb5e33dd7"));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(559));
+    // p20 merged golden seed 12345 (p15 alone 2e1c9e514393f1cd; p16 alone
+    // 7d6438dfb5e33dd7).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("54a8aa941ffbae8a"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);
