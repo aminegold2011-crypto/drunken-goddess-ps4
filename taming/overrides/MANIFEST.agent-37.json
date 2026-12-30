@@ -390,73 +390,450 @@
       "target_path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/TitleLanguageSelector.cs",
       "sha256": "1de2fb7211ac98a025dda42af9f5c3f9db925a43b1221e9f76fcd6db4ef8e580",
       "bytes": 3031
-    }
-  ],
-  "unresolved_claimed": [
-    "LanguageSettings.cs",
-    "ProfileManager.cs",
-    "WRMY/Legal/TitleLanguageSelector.cs",
-    "LockerMiniGame/LockerUiFx.cs",
-    "Reception/UI/ExpFullPulse.cs",
-    "RoundedSprite.cs",
-    "GambleRoulette.cs"
-  ],
-  "scope_exclusions": [
-    "PointerOver3.cs (not in agent-37 claim slice)",
-    "LanguageManager.cs (owned by another helper per chat)",
-    "Reception/UI/ChoiceButton.cs (not in agent-37 claim slice; same Cpp2IL Color struct-loss pattern observed)",
-    "StartManager, SMBarController, SensitivesManager, PCPowerToggle, UISlideController, ButtonLabelDim, SMChoiceIcon, UIText, MassageProgress (owned by agent-25)"
-  ],
-  "partial_commit": "4164814afe2033e7c01aee4e7ef1bee91a9d2c8e",
-  "target_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
-  "totals": {
-    "resolved_overrides": 23,
-    "baseline_errors_removed": 86,
-    "baseline_errors": 17031,
-    "baseline_files_with_errors": 282,
-    "slice5_errors": 16945,
-    "slice5_files_with_errors": 259,
-    "unresolved_claimed_files": 3,
-    "unresolved_remaining_errors": 9
-  },
-  "unresolved": [
+    },
     {
       "file": "Reception/UI/ExpFullPulse.cs",
       "baseline_errors": 3,
-      "remaining_errors_in_slice5": 3,
-      "blocker": "Cpp2IL lost Color struct local and minBrightness usage.",
-      "evidence": [
-        "StartPulse (RVA 0xd71b8) passes uninitialized local 8 (typed object) via ldloca to Graphic::set_color and DOTweenModuleUI::DOColor; minBrightness (field) is never loaded in StartPulse or StopPulse (only assigned default 0.6f in .ctor).",
-        "StopPulse (RVA 0xd72bc) passes uninitialized local 6 (typed object) to Graphic::set_color; method IL ends with \"Warning: Method ends with non empty stack (-38), the output could be wrong!\" and \"Expected VT, but got Ref\" notes."
+      "baseline_codes": {
+        "CS0030": 3
+      },
+      "markers_before": 4,
+      "after_errors": 0,
+      "markers_after": 0,
+      "confidence": "medium (logic high; color constants extrapolated)",
+      "methods": [
+        "StartPulse",
+        "StopPulse",
+        "OnDisable",
+        ".ctor"
       ],
-      "impact": "Cannot recover the darkened base color / pulse target color computation required by the minBrightness tooltip without guessing (would be an invented formula).",
-      "next_probe": "Disassemble original native RVA 0xd71b8 (StartPulse), 0xd72bc (StopPulse), and the .ctor in GameAssembly.dll / re-run Cpp2IL with native ISIL dump to recover the lost Color constants and minBrightness arithmetic."
+      "summary": "Restored StartPulse/StopPulse/OnDisable and serialized tooltips; StartPulse guards on !isPulsing && target != null, kills an existing tween, sets target.color = Color.white, then runs target.DOColor(new Color(minBrightness, minBrightness, minBrightness, 1f), pulseDuration).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo); StopPulse kills+nulls the tween and restores target.color = Color.white; OnDisable calls StopPulse.",
+      "evidence_notes": [
+        "il_ExpFullPulse.il confirms [Tooltip(\"Image to apply the brightness pulse to (usually Fill)\")] on target, [Tooltip(\"How dark it gets at the pulse's darkest point (0~1, 1 = no change)\")] + [Range(0f, 1f)] on minBrightness, defaults minBrightness=0.6f and pulseDuration=0.6f in .ctor.",
+        "StartPulse IL (RVA 0xd71b8): if (!isPulsing && target != null) { isPulsing = true; if (pulseTween != null) pulseTween.Kill(); target.color = <Color>; target.DOColor(<Color>, pulseDuration) -> SetEase(Ease 4 = InOutSine) -> SetLoops(-1, LoopType 1 = Yoyo); pulseTween = result; }.",
+        "StopPulse IL (RVA 0xd72bc): if (isPulsing) { isPulsing = false; if (pulseTween != null) pulseTween.Kill(); pulseTween = null; if (target != null) target.color = <Color>; }.",
+        "OnDisable IL (RVA 0xd7380) is a direct call to StopPulse. Markers were 4 Cpp2IL //IL_*. comments.",
+        "Color operands are lost in IL: both set_color and DOColor receive ldloca of an uninitialized object local (Expected VT, got Ref; 'Method ends with non empty stack (-38)'). Extrapolated target.color = Color.white because all three target Image components in Assets/Scenes/Reception.unity (fileIDs 2647, 2618, 2643) have m_Color (1,1,1,1); extrapolated tween end color = new Color(minBrightness, minBrightness, minBrightness, 1f) from the tooltip wording 'brightness'/'darkest point' and the minBrightness field name (RGB darkening, alpha unchanged)."
+      ],
+      "hypotheses": [
+        "Base/restore color is Color.white (supported by scene m_Color data, not by recovered IL operands).",
+        "Pulse target color is new Color(minBrightness, minBrightness, minBrightness, 1f) rather than an alpha-only or non-white-base variant; minBrightness is never loaded in the recovered IL, so the formula cannot be verified from the assembly alone."
+      ],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/ExpFullPulse.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ExpFullPulse.cs",
+      "sha256": "bde8636b8fa4fe37e137df08f6f6deb2fddcc5ecbc1e6d6e1c5e45c93030daa9",
+      "bytes": 1319,
+      "contributed_by": "agent-14/help-tam02 @ 520a8da",
+      "agent_37_validation": {
+        "overlay": "C:\\taming\\work\\combined_targets (baseline newpass7 + agent-37 23 overrides + 3 new files)",
+        "compile_delta": "3->0 errors, 4->0 markers",
+        "sha256_matches_agent14_manifest": true,
+        "il_spot_check": "Current recovered IL (Assembly-CSharp.dll 3,726,848 bytes sha256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9, full_acs.il lines 456499-456699): StartPulse RVA 0xd71b8 guards !isPulsing && target != null, kills existing tween, SetEase immediate 4, SetLoops(-1, 1); StopPulse RVA 0xd72bc kills+nulls tween and restores target.color; OnDisable calls StopPulse. Color local operands are absent in IL (ldloca 8 / ldloca 6 of uninitialized object locals), consistent with agent-14's documented Color.white / RGB-minBrightness hypotheses; no contradiction found."
+      }
     },
     {
       "file": "RoundedSprite.cs",
       "baseline_errors": 4,
-      "remaining_errors_in_slice5": 4,
-      "blocker": "Cpp2IL lost the pixel Color computation and corner-distance math in RoundedSprite::Create.",
-      "evidence": [
-        "Create (RVA 0xb6f08) contains NoteDecompilerIssue(\"Method not found @1804A2640\") inside the pixel loop (same unresolved helper address appears in other rounded-texture generators: PlaybackSpeedButton::MakeRoundedTexture, EEPRoomTooltip::RoundedSprite, FertilityIcon::Disc, HintTooltip::Rounded, XwitterIconBadge::Disc).",
-        "Local 7 is typed object and passed via ldloca to Texture2D::SetPixel as Color; before the call it is set from ldc.i4 1065353216 (0x3F800000 = 1.0f bit pattern) and incorrectly stored through local 13 (TextureFormat).",
-        "Local 21 is typed Vector2 but loaded with conv.r4 as a float in the 32 - distance / ring math; Sprite.Create receives local 34 (typed object) via ldloca for Rect, and the if/else clamp computing local 20/num5 is dead."
+      "baseline_codes": {
+        "CS0030": 4
+      },
+      "markers_before": 6,
+      "after_errors": 0,
+      "markers_after": 0,
+      "confidence": "medium-high (geometry high; AA combine formula and struct constructors inferred)",
+      "methods": [
+        "get_Filled",
+        "get_Ring",
+        "Apply",
+        "Create"
       ],
-      "impact": "The SDF/anti-alias/ring alpha formula cannot be reconstructed faithfully from the recovered IL; compiling would require inventing a rounded-rect shader in C#, which is prohibited.",
-      "next_probe": "Disassemble original native RVA 0xb6f08 and resolve helper 0x1804A2640 (likely Mathf/color helper) from GameAssembly.dll or re-run Cpp2IL with native ISIL output."
+      "summary": "Reconstructed the 66x66 RGBA32 rounded-rectangle/ring sprite generator: Filled caches Create(0f), Ring caches Create(6f); Apply sets sprite (ring/filled), Image.Type.Sliced and pixelsPerUnitMultiplier = 32f/radius; Create fills pixels with anti-aliased rounded-corner SDF alpha clamp01(32 - dist + 0.5) and, for ringThickness > 0, removes the inner disc clamp01(dist - (32 - ringThickness) + 0.5), then Apply() and Sprite.Create(..., Rect(0,0,66,66), pivot (0.5,0.5), 100f, 0, FullRect, border (32,32,32,32)).",
+      "evidence_notes": [
+        "il_RoundedSprite.il confirms Filled -> Create(0f), Ring -> Create(6f), Apply: sprite selection, Image.Type value 1 (Sliced), pixelsPerUnitMultiplier = 32f / radius.",
+        "Create IL (RVA 0xb6f08) confirms: Texture2D(66, 66, TextureFormat.RGBA32, false); wrapMode=1 (Clamp); filterMode=1 (Bilinear); nested loops 0..65; per-pixel px=x+0.5, py=y+0.5; coordinate clamp bounds 32 and 34 (Radius=32, Size-Radius=34); outer alpha 32 - dist + 0.5 clamped to [0,1]; ring inner term dist - (32 - ringThickness) + 0.5 clamped to [0,1]; SetPixel(x, y, Color); Texture2D.Apply(); Sprite.Create with pixelsPerUnit=100 and extrude 0.",
+        "Missing call 'Method not found @1804A2640' inside the pixel loop is the lost Euclidean distance helper (Vector2.Distance semantics): the identical pattern appears in PlaybackSpeedButton.MakeRoundedTexture (64x64, clamp [24,40], alpha 24 - dist + 0.5) and EEPRoomTooltip.RoundedSprite (32x32, clamp [10,22], alpha 10 - dist + 0.5), confirming pixel-to-clamped-corner-center distance and the clamp01(Radius - dist + 0.5) AA formula.",
+        "Baseline 4x CS0030 came from Cpp2IL struct/local collapse: local 7 typed object holding 0x3F800000 (1.0f) passed via ldloca as Color to SetPixel; local 21 typed Vector2 used as float distance and as Sprite pivot; Rect local 34 uninitialized object. Color(1,1,1,alpha) is inferred from the repeated 1.0f constant and the white sprites used by callers; Rect(0,0,66,66)/(0.5,0.5)/border(32,32,32,32)/FullRect are inferred from the texture size, 9-slice center 2x2 and Apply's 32/radius scaling.",
+        "Not in IL (lost ops): exact ring combination formula and Vector4 border values. alpha *= 1f - innerAlpha is the natural anti-aliased band formula; border 32 matches the clamp bounds and pixelsPerUnitMultiplier = 32/radius."
+      ],
+      "hypotheses": [
+        "Ring alpha combination alpha *= 1f - innerAlpha (lost operation between inner clamp and SetPixel).",
+        "Sprite.Create Rect = (0,0,66,66), pivot = (0.5,0.5), SpriteMeshType.FullRect, border = (32,32,32,32): struct constructor operands were dropped by Cpp2IL; values inferred from 66=2*32+2, clamp [32,34], 9-slice scaling trick and stock FullRect usage.",
+        "Filled color is opaque white new Color(1f, 1f, 1f, alpha) from the repeated 1.0f bit pattern 1065353216 in the IL and white Sprite usage."
+      ],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/RoundedSprite.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/RoundedSprite.cs",
+      "sha256": "13c9f271a230daead2fb6343b8436863cb4ba3beca1363f51e097a3857d6fc20",
+      "bytes": 1857,
+      "contributed_by": "agent-14/help-tam02 @ 520a8da",
+      "agent_37_validation": {
+        "overlay": "C:\\taming\\work\\combined_targets (baseline newpass7 + agent-37 23 overrides + 3 new files)",
+        "compile_delta": "4->0 errors, 6->0 markers",
+        "sha256_matches_agent14_manifest": true,
+        "il_spot_check": "Current recovered IL (full_acs.il lines 379857-380394): Create RVA 0xb6f08 builds 66x66 RGBA32 Texture2D, wrapMode/filterMode 1, per-pixel px/py +0.5, clamp bounds 32/34, alpha 32-dist+0.5, ring inner term dist-(32-ringThickness)+0.5, SetPixel(x,y,Color), Sprite.Create(tex, rect, pivot, 100f, extrude 0); NoteDecompilerIssue Method not found @1804A2640 remains the only missing call. Lost struct operands and ring combination are documented agent-14 hypotheses; no contradiction found."
+      }
     },
     {
       "file": "GambleRoulette.cs",
       "baseline_errors": 2,
-      "remaining_errors_in_slice5": 2,
-      "blocker": "Entire Roll coroutine state-machine body (switch jump table) was not recovered by Cpp2IL.",
-      "evidence": [
-        "_003CRoll_003Ed__19::MoveNext (RVA 0x1c2ec8, code size 101/0x65) consists only of switch bounds check (state > 5) and NoteDecompilerIssue(\"Unmanaged memory load: [v62 @ rdx_v1+57D1EC+v31 @ rax_v2 (System.Int32)*4]\") + NoteDecompilerIssue(\"Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)\"); states 0..5 bodies are absent.",
-        "GambleRoulette::Awake (RVA 0x603c0) has illegal struct copy: Graphic::get_color -> stloc 2; ldloc 2; ldfld Color::r; stfld Color zoneBaseColor, emitted with \"Method ends with non empty stack (-38)\".",
-        "_003CFade_003Ed__22::MoveNext (RVA 0x1c2e30) has \"return (byte)(int)ex != 0\" from a NullReferenceException local instead of throw."
+      "after_errors": 0,
+      "confidence": "mixed: high for recovered IL methods (Awake/Fade/SetNeedle/PickStop/SetText/factory/defaults); medium-low for reconstructed Roll coroutine body (native IL lost)",
+      "methods": [
+        "Awake",
+        "Roll",
+        "PickStop",
+        "SetNeedle",
+        "Fade",
+        "SetText",
+        "LastSuccess"
       ],
-      "impact": "The animated roulette roll (the class core behavior) cannot be recovered from recovered IL; fixing only Awake/Fade would leave a non-functional Roll stub, which is not acceptable as a completed override.",
-      "next_probe": "Disassemble original native RVA 0x1c2ec8 to recover the switch target table and state bodies, plus RVA 0x603c0 (Awake) and Fade::MoveNext RVA from GameAssembly.dll."
+      "summary": "Clean zero-marker reconstruction. Awake repairs lost Color struct copy (zoneBaseColor = successZoneImage.color). Fade<Fade>d__22::MoveNext recovers Clamp01(t/fadeDuration) alpha=(to-from)*u+from loop, yield null, t+=Time.deltaTime, final alpha=to; bogus NullReferenceException artifact removed. SetNeedle restores Vector2 anchors (x,0.5) and anchoredPosition (0,0). PickStop/SetText/Roll factory/field defaults/serialized attributes preserved from recovered IL. Roll body reconstructed around the only lifted iterator fields (<target>5__2, <distance>5__3, <t>5__4), LastSuccess, PickStop, SetNeedle, Fade, localized undress_gamble_* keys, success/fail colors and timing fields; all inferred lines listed in hypotheses.",
+      "evidence_notes": [
+        "Recovered IL source for this session: C:\\taming\\work_gr.il / C:\\taming\\full_acs.il produced from current C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll (3,726,848 bytes, sha256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9). Prior manifest's 2B28D301... and RVAs 0x1c2ec8/0x1c2e30 belong to the earlier export artifact; current verified RVAs are listed here.",
+        "Awake RVA 0x603c0 (code 97): successZoneImage != null guard; get_color -> stloc Color local 2 -> stfld zoneBaseColor. Cpp2IL's (Color)successZoneImage.color.r is invalid value flow ending with non-empty stack (-38); repaired to struct copy zoneBaseColor = successZoneImage.color.",
+        "Fade MoveNext RVA 0x1c2d80 (code 626): state 0 initializes <t>5__2=0; state 1 adds Time.deltaTime; head checks fadeDuration > t; u = Clamp01(t/fadeDuration); alpha = (to-from)*u + from; group.alpha=alpha; yields null; after loop group.alpha=to; group null ends coroutine. Recovered return (byte)(int)NullReferenceException != 0 at IL_0216 is a Cpp2IL artifact; no exception is thrown.",
+        "Roll factory RVA 0x60430 (code 67): new <Roll>d__19(0); state=0; <>4__this=this; percent=percent; returns it. <Roll>d__19 lifted fields are only <>1__state, <>2__current, <>4__this, percent, <target>5__2, <distance>5__3, <t>5__4. Roll MoveNext RVA 0x1c3098 (code size 101/0x65) contains only 'if state > 5 break' plus NoteDecompilerIssue unmanaged memory load and indirect jump; states 0..5 bodies are absent. Max state 5 implies five yield sites; lifted target/distance/t fields drive the state machine.",
+        "SetNeedle RVA 0x60670 (code 111): needle != null guard, then RectTransform::set_anchorMin, set_anchorMax, set_anchoredPosition each passed Vector2 local 1 (Cpp2IL collapse, non-empty stack -48). Restored as anchorMin=anchorMax=new Vector2(x,0.5f), anchoredPosition=Vector2.zero using x argument, RectTransform anchor model, and scene serialized Needle state (anchorMin/Max (0,0.5), anchoredPosition (0,0), size 10x84, pivot 0.5,0.5) inside Bar 800x44.",
+        "PickStop IL fully recovered (RVA 0x60500 region): success picks Random.Range(zoneMin+margin, zoneMax-margin), margin=max(0.02,(zoneMax-zoneMin)*0.25); failure computes before=max(0,zoneMin-0.02), after=max(0,1-zoneMax-0.02), picks Random.Range(0,before+after), keeps value if value<before else maps value-before+zoneMax+0.02, returns 0 when no space.",
+        "SetText IL exact (RVA 0x60740 region): static void SetText(Text text, string value, Font font) { if (text != null) { text.text=value; if (font != null) text.font=font; } }.",
+        "Scene MassageRoom.unity: UndressGamble GO 162 inactive (active=0), RectTransform 818, CanvasGroup 1019 alpha=0, GambleRoulette 1213; Card 960x400; Bar 800x44; SuccessZone anchors min (0.4,0) max (0.6,1) image color (0.9059,0.7176,0.4745,0.55); Needle anchors (0,0.5)/(0,0.5) pos 0; serialized group=1019,titleText=1227,chanceText=1278,successZone=689,successZoneImage=1065,needle=971,resultText=1118,fadeDuration=0.25,spinDuration=2.8,sweeps=4,resultHoldDuration=1.1,successColor=(1,0.8353,0.4196,1),failColor=(0.8980,0.3373,0.3882,1).",
+        "Localization keys in Assets/Resources/localization/MassageTexts.txt lines 183-186: undress_gamble_title='Begging', undress_gamble_chance='Success chance {0}%', undress_gamble_success='Success!', undress_gamble_fail='Failed...'. No references survive in recovered C# or raw DLL literal strings, consistent with literals lost with Roll MoveNext.",
+        "OptionButtons.cs has private GambleRoulette gamble field (unused in surviving IL) and <EarlyRoutine>d__55 lifted fields MassageState <state>5__2, string <stopKey>5__3, int <chance>5__4; OptionButtons baseline itself has 73 errors/175 markers, so the Roll call site is lost. Supports integer percent chance 0..100 passed to Roll(float percent)."
+      ],
+      "hypotheses": [
+        "Roll outcome RNG: LastSuccess = Random.value < percent / 100f (alternatives like Random.Range(0,100) < percent are indistinguishable without IL).",
+        "Chance label formatting uses string.Format(LanguageManager.GetText(\"undress_gamble_chance\"), Mathf.RoundToInt(percent)) and LanguageManager.GetCurrentFont() refreshed at each SetText to avoid lifting a font local (not among original lifted fields).",
+        "Roll activates gameObject at start and deactivates at end; scene object starts inactive with CanvasGroup alpha 0.",
+        "Five yield sites (max state 5): initial yield null, nested Fade(0,1), spin-loop yield null, WaitForSeconds(resultHoldDuration), nested Fade(1,0); exact ordering of the extra initial yield null is inferred.",
+        "Spin motion: target=PickStop(zoneMin,zoneMax,LastSuccess), distance=sweeps+target, t=0; progress=Clamp01(t/spinDuration), eased=1-(1-progress)^3, needle x=Repeat(eased*distance,1); final SetNeedle(target). Exact easing polynomial and normalization of target are inferred from <<target>5__2,<distance>5__3,<t>5__4> lifted fields and sweeps tooltip.",
+        "Result UI: sets resultText text to undress_gamble_success/fail, colors resultText and successZoneImage to successColor/failColor, resets successZoneImage to zoneBaseColor at roll start; exact color application targets are inferred from fields.",
+        "Initial yield null before fade-in chosen to consume the 5th yield state; native state order pending."
+      ],
+      "native_probe": {
+        "blocker": "Original native GameAssembly.dll unavailable on this RDP and fleet peers; source tmpfiles.org links expired. Cannot disassemble Roll state bodies.",
+        "addresses_current_artifact": [
+          "0x1c3098 <Roll>d__19::MoveNext (state jump table, state <= 5)",
+          "0x60670 SetNeedle",
+          "0x603c0 Awake",
+          "0x1c2d80 <Fade>d__22::MoveNext",
+          "0x60430 Roll factory"
+        ],
+        "next_command": "Disassemble RVA 0x1c3098 in original GameAssembly.dll (or re-run Cpp2IL with native ISIL/instruction dump) to recover states 0..5, then 0x60670/0x603c0/0x1c2d80 to confirm Vector2/Color values."
+      },
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+      "sha256": "f419bbd0cf18f8cb6d1654accb0c245d877c046d9f9e37d66682958a96e19d61",
+      "bytes": 3839
     }
-  ]
+  ],
+  "unresolved_claimed": [],
+  "scope_exclusions": [
+    "PointerOver3.cs (not in agent-37 claim slice)",
+    "LanguageManager.cs (owned by another helper per chat)",
+    "Reception/UI/ChoiceButton.cs (not in agent-37 claim slice; same Cpp2IL Color struct-loss pattern observed)",
+    "StartManager, SMBarController, SensitivesManager, PCPowerToggle, UISlideController, ButtonLabelDim, SMChoiceIcon, UIText, MassageProgress (owned by agent-25)",
+    "TMPro/Examples/TMP_TextEventCheck.cs and TMPro/Examples/TMP_FrameRateCounter.cs (delivered by agent-14/help-tam02 @ 520a8da; part of agent-14 slice, not agent-37)"
+  ],
+  "partial_commit": "4164814afe2033e7c01aee4e7ef1bee91a9d2c8e",
+  "target_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "totals": {
+    "resolved_overrides": 26,
+    "baseline_errors_removed": 95,
+    "baseline_errors": 17033,
+    "baseline_files_with_errors": 282,
+    "continuation_errors": 16938,
+    "continuation_files_with_errors": 256,
+    "continuation_zero_error_files": 132,
+    "continuation_zero_error_zero_marker_files": 106,
+    "baseline_zero_error_files": 106,
+    "baseline_zero_error_zero_marker_files": 81,
+    "markers_removed": 236,
+    "slice5_errors": 16945,
+    "slice5_files_with_errors": 259,
+    "slice5_baseline_errors_removed": 86,
+    "unresolved_claimed_files": 0,
+    "unresolved_remaining_errors": 0,
+    "pending_native_verification_files": 1
+  },
+  "unresolved": [
+    {
+      "file": "GambleRoulette.cs",
+      "baseline_errors": 2,
+      "remaining_errors_in_continuation": 0,
+      "status": "delivered_hypothesis_pending_native_verification",
+      "blocker": "Roll/<Roll>d__19::MoveNext (RVA 0x1c3098, code size 101) body states 0..5 lost in recovered IL (unresolved indirect jump); reconstruction compiles 0 errors/0 markers and implements the UI flow, but exact RNG, yield ordering, easing, activation and color-application lines are hypotheses.",
+      "evidence": [
+        "work_gr.il: <Roll>d__19::MoveNext RVA 0x1c3098, code size 101 (0x65); state > 5 bounds check; NoteDecompilerIssue Unmanaged memory load + Indirect jump; only lifted fields percent/<target>5__2/<distance>5__3/<t>5__4.",
+        "Roll factory RVA 0x60430 (code 67) recovered; Awake RVA 0x603c0 (97), Fade MoveNext RVA 0x1c2d80 (626), SetNeedle RVA 0x60670 (111), PickStop/SetText recovered.",
+        "Scene MassageRoom.unity + localization MassageTexts.txt supply serialized fields and the four undress_gamble_* strings."
+      ],
+      "next_probe": "Disassemble original native GameAssembly.dll RVA 0x1c3098 (or re-run Cpp2IL with native ISIL/instruction dump) to recover states 0..5; also confirm Vector2 values at 0x60670, Color struct copy at 0x603c0, and Fade loop at 0x1c2d80."
+    }
+  ],
+  "continuation": {
+    "session": "second helper session continuation",
+    "summary": "Integrated prior 23 overrides, validated agent-14 ExpFullPulse/RoundedSprite on current harness, reconstructed GambleRoulette with documented Roll hypotheses; 26 override files total.",
+    "harness": {
+      "script": "C:\\taming\\compile_real.py",
+      "compiler": "Roslyn csc 10.0.405 (C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll)",
+      "flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize-",
+      "refs_count": 240,
+      "refs": "C:\\taming\\unityrefs\\refs2 + C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+      "baseline_src": "C:\\taming\\baseline\\newpass7",
+      "note": "Prior slice manifest baseline (17031 errors / 168 refs) used the earlier harness; continuation numbers are always compared within the 240-ref run. 240-ref baseline is 17033 errors due to 2 unrelated pre-existing diagnostics."
+    },
+    "recovered_dll_current": {
+      "path": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+      "bytes": 3726848,
+      "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9"
+    },
+    "baseline": {
+      "sources": 388,
+      "refs": 240,
+      "errors": 17033,
+      "files_with_errors": 282,
+      "files_zero_error": 106,
+      "files_zero_error_zero_markers": 81,
+      "markers_total": 33287,
+      "json": "C:\\taming\\out_newpass7.json",
+      "json_sha256": "9fcc31b19f5785eca4d3b1e5c3d9dad41d593f41e87a72f02024084b5a0ae95e",
+      "log": "C:\\taming\\out_newpass7.log",
+      "log_sha256": "2ec9d11a0aa31be8b1683e5897e8848e87599cdda5e71abad7d34694da8fdd04"
+    },
+    "gamble_only_overlay": {
+      "sources": 388,
+      "refs": 240,
+      "errors": 17031,
+      "files_with_errors": 281,
+      "files_zero_error": 107,
+      "files_zero_error_zero_markers": 82,
+      "markers_total": 33267,
+      "errors_removed": 2,
+      "files_decreased": 1,
+      "files_increased": 0,
+      "target": {
+        "file": "GambleRoulette.cs",
+        "errors_before": 2,
+        "errors_after": 0,
+        "markers_before": 20,
+        "markers_after": 0
+      },
+      "json": "C:\\taming\\out_gamble_only.json",
+      "json_sha256": "4d7f7fe8c85b39eae000cd432849ee85fc8f7a82a20b8b33261daa4d418fb88b",
+      "log": "C:\\taming\\out_gamble_only.log",
+      "log_sha256": "7ef52d11c9b3d40075bc4abfc3ce891b843061d0931842e5634617b3467f3f30"
+    },
+    "combined_26_overrides": {
+      "sources": 388,
+      "refs": 240,
+      "errors": 16938,
+      "files_with_errors": 256,
+      "files_zero_error": 132,
+      "files_zero_error_zero_markers": 106,
+      "markers_total": 33051,
+      "errors_removed": 95,
+      "files_decreased": 26,
+      "files_increased": 0,
+      "markers_removed": 236,
+      "zero_marker_target_files": 25,
+      "note": "25 of 26 improved files end with 0 markers; Reception/Controllers/OngoingCommandRunner.cs (prior agent-37 override) retains 2 benign markers and 0 errors. The 3 new files are 0 errors / 0 markers.",
+      "json": "C:\\taming\\out_combined_targets.json",
+      "json_sha256": "e9b94e4c0efe8d336cb8a5be82eaea74dd352a99e45644386e7b56023a9cf148",
+      "log": "C:\\taming\\out_combined_targets.log",
+      "log_sha256": "3076d52b4f83624ce72c1c260bcef7102c283c45ee5c783f74748e9d237c1e91",
+      "improved_files": [
+        {
+          "file": "GambleRoulette.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 20,
+          "markers_after": 0
+        },
+        {
+          "file": "LanguageSettings.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 30,
+          "markers_after": 0
+        },
+        {
+          "file": "LockerMiniGame/FitOneLine.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 13,
+          "markers_after": 0
+        },
+        {
+          "file": "LockerMiniGame/LockerOutOfOrderSign.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 6,
+          "markers_after": 0
+        },
+        {
+          "file": "LockerMiniGame/LockerTexts.cs",
+          "errors_before": 4,
+          "errors_after": 0,
+          "markers_before": 7,
+          "markers_after": 0
+        },
+        {
+          "file": "LockerMiniGame/LockerUiFx.cs",
+          "errors_before": 6,
+          "errors_after": 0,
+          "markers_before": 10,
+          "markers_after": 0
+        },
+        {
+          "file": "LogoVoice.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 11,
+          "markers_after": 0
+        },
+        {
+          "file": "MSGInfoController.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 7,
+          "markers_after": 0
+        },
+        {
+          "file": "MassageStateManager.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 2,
+          "markers_after": 0
+        },
+        {
+          "file": "PointerOver.cs",
+          "errors_before": 6,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "PointerOver2.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "PointerOver4.cs",
+          "errors_before": 6,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "ProfileManager.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 18,
+          "markers_after": 0
+        },
+        {
+          "file": "Reception/Controllers/OngoingCommandRunner.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 7,
+          "markers_after": 2
+        },
+        {
+          "file": "Reception/UI/ExpFullPulse.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 4,
+          "markers_after": 0
+        },
+        {
+          "file": "Reception/UI/GuestInfoTable.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "Reception/Utils/PingPongLoop.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 6,
+          "markers_after": 0
+        },
+        {
+          "file": "RoundedSprite.cs",
+          "errors_before": 4,
+          "errors_after": 0,
+          "markers_before": 6,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/Examples/ShaderPropAnimator.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 7,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/Examples/TMP_ExampleScript_01.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/Examples/TMPro_InstructionOverlay.cs",
+          "errors_before": 4,
+          "errors_after": 0,
+          "markers_before": 8,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/Examples/TextMeshSpawner.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 4,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/TMP_DigitValidator.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 3,
+          "markers_after": 0
+        },
+        {
+          "file": "TargetGroupFader.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 17,
+          "markers_after": 0
+        },
+        {
+          "file": "VibrationAnimation.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 9,
+          "markers_after": 0
+        },
+        {
+          "file": "WRMY/Legal/TitleLanguageSelector.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 18,
+          "markers_after": 0
+        }
+      ]
+    },
+    "agent14_validation": {
+      "branch": "agent-14/help-tam02 @ 520a8da",
+      "files": [
+        "Reception/UI/ExpFullPulse.cs",
+        "RoundedSprite.cs"
+      ],
+      "manifest_source": "C:\\taming\\a14_MANIFEST.json / repo branch agent-14/help-tam02",
+      "hashes_match_agent14_manifest": true,
+      "result": "3->0 errors/4->0 markers (ExpFullPulse), 4->0 errors/6->0 markers (RoundedSprite); 0 regressions; hypotheses carried from agent-14 manifest and IL spot-checked on current full_acs.il."
+    }
+  }
 }

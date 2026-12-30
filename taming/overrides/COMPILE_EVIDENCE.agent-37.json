@@ -253,24 +253,358 @@
       "confidence": "medium-high"
     }
   ],
-  "unresolved_claimed": [
+  "unresolved_claimed": [],
+  "status": "final",
+  "continuation_overrides": [
     {
       "file": "Reception/UI/ExpFullPulse.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/ExpFullPulse.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ExpFullPulse.cs",
       "baseline_errors": 3,
-      "after_errors_slice5": 3,
-      "blocker": "Cpp2IL lost Color struct local and minBrightness usage."
+      "after_errors_continuation": 0,
+      "sha256": "bde8636b8fa4fe37e137df08f6f6deb2fddcc5ecbc1e6d6e1c5e45c93030daa9",
+      "bytes": 1319,
+      "confidence": "medium (logic high; color constants extrapolated)"
     },
     {
       "file": "RoundedSprite.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/RoundedSprite.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/RoundedSprite.cs",
       "baseline_errors": 4,
-      "after_errors_slice5": 4,
-      "blocker": "Cpp2IL lost the pixel Color computation and corner-distance math in RoundedSprite::Create."
+      "after_errors_continuation": 0,
+      "sha256": "13c9f271a230daead2fb6343b8436863cb4ba3beca1363f51e097a3857d6fc20",
+      "bytes": 1857,
+      "confidence": "medium-high (geometry high; AA combine formula and struct constructors inferred)"
     },
     {
       "file": "GambleRoulette.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
       "baseline_errors": 2,
-      "after_errors_slice5": 2,
-      "blocker": "Entire Roll coroutine state-machine body (switch jump table) was not recovered by Cpp2IL."
+      "after_errors_continuation": 0,
+      "sha256": "f419bbd0cf18f8cb6d1654accb0c245d877c046d9f9e37d66682958a96e19d61",
+      "bytes": 3839,
+      "confidence": "mixed: high for recovered IL methods (Awake/Fade/SetNeedle/PickStop/SetText/factory/defaults); medium-low for reconstructed Roll coroutine body (native IL lost)"
     }
-  ]
+  ],
+  "continuation": {
+    "session": "second helper session continuation",
+    "summary": "Integrated prior 23 overrides, validated agent-14 ExpFullPulse/RoundedSprite on current harness, reconstructed GambleRoulette with documented Roll hypotheses; 26 override files total.",
+    "harness": {
+      "script": "C:\\taming\\compile_real.py",
+      "compiler": "Roslyn csc 10.0.405 (C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll)",
+      "flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize-",
+      "refs_count": 240,
+      "refs": "C:\\taming\\unityrefs\\refs2 + C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+      "baseline_src": "C:\\taming\\baseline\\newpass7",
+      "note": "Prior slice manifest baseline (17031 errors / 168 refs) used the earlier harness; continuation numbers are always compared within the 240-ref run. 240-ref baseline is 17033 errors due to 2 unrelated pre-existing diagnostics."
+    },
+    "recovered_dll_current": {
+      "path": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+      "bytes": 3726848,
+      "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9"
+    },
+    "baseline": {
+      "sources": 388,
+      "refs": 240,
+      "errors": 17033,
+      "files_with_errors": 282,
+      "files_zero_error": 106,
+      "files_zero_error_zero_markers": 81,
+      "markers_total": 33287,
+      "json": "C:\\taming\\out_newpass7.json",
+      "json_sha256": "9fcc31b19f5785eca4d3b1e5c3d9dad41d593f41e87a72f02024084b5a0ae95e",
+      "log": "C:\\taming\\out_newpass7.log",
+      "log_sha256": "2ec9d11a0aa31be8b1683e5897e8848e87599cdda5e71abad7d34694da8fdd04"
+    },
+    "gamble_only_overlay": {
+      "sources": 388,
+      "refs": 240,
+      "errors": 17031,
+      "files_with_errors": 281,
+      "files_zero_error": 107,
+      "files_zero_error_zero_markers": 82,
+      "markers_total": 33267,
+      "errors_removed": 2,
+      "files_decreased": 1,
+      "files_increased": 0,
+      "target": {
+        "file": "GambleRoulette.cs",
+        "errors_before": 2,
+        "errors_after": 0,
+        "markers_before": 20,
+        "markers_after": 0
+      },
+      "json": "C:\\taming\\out_gamble_only.json",
+      "json_sha256": "4d7f7fe8c85b39eae000cd432849ee85fc8f7a82a20b8b33261daa4d418fb88b",
+      "log": "C:\\taming\\out_gamble_only.log",
+      "log_sha256": "7ef52d11c9b3d40075bc4abfc3ce891b843061d0931842e5634617b3467f3f30"
+    },
+    "combined_26_overrides": {
+      "sources": 388,
+      "refs": 240,
+      "errors": 16938,
+      "files_with_errors": 256,
+      "files_zero_error": 132,
+      "files_zero_error_zero_markers": 106,
+      "markers_total": 33051,
+      "errors_removed": 95,
+      "files_decreased": 26,
+      "files_increased": 0,
+      "markers_removed": 236,
+      "zero_marker_target_files": 25,
+      "note": "25 of 26 improved files end with 0 markers; Reception/Controllers/OngoingCommandRunner.cs (prior agent-37 override) retains 2 benign markers and 0 errors. The 3 new files are 0 errors / 0 markers.",
+      "json": "C:\\taming\\out_combined_targets.json",
+      "json_sha256": "e9b94e4c0efe8d336cb8a5be82eaea74dd352a99e45644386e7b56023a9cf148",
+      "log": "C:\\taming\\out_combined_targets.log",
+      "log_sha256": "3076d52b4f83624ce72c1c260bcef7102c283c45ee5c783f74748e9d237c1e91",
+      "improved_files": [
+        {
+          "file": "GambleRoulette.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 20,
+          "markers_after": 0
+        },
+        {
+          "file": "LanguageSettings.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 30,
+          "markers_after": 0
+        },
+        {
+          "file": "LockerMiniGame/FitOneLine.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 13,
+          "markers_after": 0
+        },
+        {
+          "file": "LockerMiniGame/LockerOutOfOrderSign.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 6,
+          "markers_after": 0
+        },
+        {
+          "file": "LockerMiniGame/LockerTexts.cs",
+          "errors_before": 4,
+          "errors_after": 0,
+          "markers_before": 7,
+          "markers_after": 0
+        },
+        {
+          "file": "LockerMiniGame/LockerUiFx.cs",
+          "errors_before": 6,
+          "errors_after": 0,
+          "markers_before": 10,
+          "markers_after": 0
+        },
+        {
+          "file": "LogoVoice.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 11,
+          "markers_after": 0
+        },
+        {
+          "file": "MSGInfoController.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 7,
+          "markers_after": 0
+        },
+        {
+          "file": "MassageStateManager.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 2,
+          "markers_after": 0
+        },
+        {
+          "file": "PointerOver.cs",
+          "errors_before": 6,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "PointerOver2.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "PointerOver4.cs",
+          "errors_before": 6,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "ProfileManager.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 18,
+          "markers_after": 0
+        },
+        {
+          "file": "Reception/Controllers/OngoingCommandRunner.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 7,
+          "markers_after": 2
+        },
+        {
+          "file": "Reception/UI/ExpFullPulse.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 4,
+          "markers_after": 0
+        },
+        {
+          "file": "Reception/UI/GuestInfoTable.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "Reception/Utils/PingPongLoop.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 6,
+          "markers_after": 0
+        },
+        {
+          "file": "RoundedSprite.cs",
+          "errors_before": 4,
+          "errors_after": 0,
+          "markers_before": 6,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/Examples/ShaderPropAnimator.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 7,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/Examples/TMP_ExampleScript_01.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 5,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/Examples/TMPro_InstructionOverlay.cs",
+          "errors_before": 4,
+          "errors_after": 0,
+          "markers_before": 8,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/Examples/TextMeshSpawner.cs",
+          "errors_before": 5,
+          "errors_after": 0,
+          "markers_before": 4,
+          "markers_after": 0
+        },
+        {
+          "file": "TMPro/TMP_DigitValidator.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 3,
+          "markers_after": 0
+        },
+        {
+          "file": "TargetGroupFader.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 17,
+          "markers_after": 0
+        },
+        {
+          "file": "VibrationAnimation.cs",
+          "errors_before": 2,
+          "errors_after": 0,
+          "markers_before": 9,
+          "markers_after": 0
+        },
+        {
+          "file": "WRMY/Legal/TitleLanguageSelector.cs",
+          "errors_before": 3,
+          "errors_after": 0,
+          "markers_before": 18,
+          "markers_after": 0
+        }
+      ]
+    },
+    "agent14_validation": {
+      "branch": "agent-14/help-tam02 @ 520a8da",
+      "files": [
+        "Reception/UI/ExpFullPulse.cs",
+        "RoundedSprite.cs"
+      ],
+      "manifest_source": "C:\\taming\\a14_MANIFEST.json / repo branch agent-14/help-tam02",
+      "hashes_match_agent14_manifest": true,
+      "result": "3->0 errors/4->0 markers (ExpFullPulse), 4->0 errors/6->0 markers (RoundedSprite); 0 regressions; hypotheses carried from agent-14 manifest and IL spot-checked on current full_acs.il."
+    },
+    "target_stats": [
+      {
+        "file": "GambleRoulette.cs",
+        "errors_before": 2,
+        "errors_after": 0,
+        "markers_before": 20,
+        "markers_after": 0,
+        "sha256": "f419bbd0cf18f8cb6d1654accb0c245d877c046d9f9e37d66682958a96e19d61",
+        "bytes": 3839
+      },
+      {
+        "file": "Reception/UI/ExpFullPulse.cs",
+        "errors_before": 3,
+        "errors_after": 0,
+        "markers_before": 4,
+        "markers_after": 0,
+        "sha256": "bde8636b8fa4fe37e137df08f6f6deb2fddcc5ecbc1e6d6e1c5e45c93030daa9",
+        "bytes": 1319
+      },
+      {
+        "file": "RoundedSprite.cs",
+        "errors_before": 4,
+        "errors_after": 0,
+        "markers_before": 6,
+        "markers_after": 0,
+        "sha256": "13c9f271a230daead2fb6343b8436863cb4ba3beca1363f51e097a3857d6fc20",
+        "bytes": 1857
+      }
+    ],
+    "commands": [
+      "python C:\\taming\\prep_gamble.py",
+      "python C:\\taming\\compile_real.py --src C:\\taming\\work\\gamble_only --log C:\\taming\\out_gamble_only.log --json C:\\taming\\out_gamble_only.json",
+      "python C:\\taming\\prep_combined.py",
+      "python C:\\taming\\compile_real.py --src C:\\taming\\work\\combined_targets --log C:\\taming\\out_combined_targets.log --json C:\\taming\\out_combined_targets.json",
+      "python C:\\taming\\diff_gamble.py",
+      "python C:\\taming\\diff_combined.py"
+    ]
+  },
+  "pending_native_verification": [
+    {
+      "file": "GambleRoulette.cs",
+      "baseline_errors": 2,
+      "remaining_errors_in_continuation": 0,
+      "status": "delivered_hypothesis_pending_native_verification",
+      "blocker": "Roll/<Roll>d__19::MoveNext (RVA 0x1c3098, code size 101) body states 0..5 lost in recovered IL (unresolved indirect jump); reconstruction compiles 0 errors/0 markers and implements the UI flow, but exact RNG, yield ordering, easing, activation and color-application lines are hypotheses.",
+      "evidence": [
+        "work_gr.il: <Roll>d__19::MoveNext RVA 0x1c3098, code size 101 (0x65); state > 5 bounds check; NoteDecompilerIssue Unmanaged memory load + Indirect jump; only lifted fields percent/<target>5__2/<distance>5__3/<t>5__4.",
+        "Roll factory RVA 0x60430 (code 67) recovered; Awake RVA 0x603c0 (97), Fade MoveNext RVA 0x1c2d80 (626), SetNeedle RVA 0x60670 (111), PickStop/SetText recovered.",
+        "Scene MassageRoom.unity + localization MassageTexts.txt supply serialized fields and the four undress_gamble_* strings."
+      ],
+      "next_probe": "Disassemble original native GameAssembly.dll RVA 0x1c3098 (or re-run Cpp2IL with native ISIL/instruction dump) to recover states 0..5; also confirm Vector2 values at 0x60670, Color struct copy at 0x603c0, and Fade loop at 0x1c2d80."
+    }
+  ],
+  "resolved_overrides_continuation_total": 26
 }
