@@ -1,0 +1,97 @@
+{
+  "agent": 41,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-41/help-tam02",
+  "target": "ConfirmWindowManager.cs",
+  "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+  "toolchain": {
+    "compiler": "Roslyn csc 5.9.0-1.26570.119 via C:\\taming\\tools\\compile_acs.py (Unity 6000.0.85f1 refs from agent-7, 168 refs)",
+    "decompiler": "ilspycmd 11.3.0.10298 (--il) on recovered Assembly-CSharp.dll",
+    "recovered_dll": "C:\\taming\\export-new\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+    "recovered_dll_sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+    "baseline_tree": "C:\\taming\\newpass7 (388 .cs, copied from agent-7; matches owner/agent-7 raw baseline 17031 errors/282 files)"
+  },
+  "target_metrics": {
+    "sha256_raw": "f8b8a3ce99106c30254fa3f84c46389ada6bfb348de099592007f2ef98ccbc23",
+    "bytes_raw": 5316,
+    "sha256_repaired": "8e523c3a6b3961f811de7ce5ca79ef184a495b62e4564f44c63d10979b39ea07",
+    "bytes_repaired": 3427,
+    "before_errors": 11,
+    "before_error_codes": {
+      "CS0122": 7,
+      "CS0149": 1,
+      "CS0103": 1,
+      "CS1061": 1,
+      "CS0030": 1
+    },
+    "before_markers": 6,
+    "after_errors": 0,
+    "after_markers": 0
+  },
+  "baseline_error_lines": [
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(75,25): error CS0122: 'PlayerData._shopState' is inaccessible due to its protection level",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(97,17): error CS0122: 'PlayerData._shopState' is inaccessible due to its protection level",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(100,47): error CS0149: Method name expected",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(106,38): error CS0103: The name '__ldftn' does not exist in the current context",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(106,16): error CS1061: 'UnityAction' does not contain a definition for '_002Ector' and no accessible extension method '_002Ector' accepting a first argument of type 'UnityAction' could be found (are you missing a using directive or an assembly reference?)",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(128,16): error CS0122: 'MapManager.SetLobbyForClosed()' is inaccessible due to its protection level",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(129,16): error CS0122: 'MapManager.RefreshAfterMassageButtons()' is inaccessible due to its protection level",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(131,36): error CS0122: 'MapManager.GetBGMByPosition(Vector2)' is inaccessible due to its protection level",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(132,43): error CS0122: 'MapManager.IsPlayingBGM(int)' is inaccessible due to its protection level",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(134,17): error CS0122: 'MapManager.soundManager' is inaccessible due to its protection level",
+    "C:\\taming\\newpass7\\ConfirmWindowManager.cs(143,5): error CS0030: Cannot convert type 'int' to 'FadeInOut'"
+  ],
+  "full_tree": {
+    "baseline": {
+      "sources": 388,
+      "refs": 168,
+      "errors": 17031,
+      "files_with_errors": 282,
+      "markers": 33287,
+      "files_with_markers": 306
+    },
+    "after_override": {
+      "sources": 388,
+      "refs": 168,
+      "errors": 17020,
+      "files_with_errors": 281,
+      "markers": 33281,
+      "files_with_markers": 305
+    },
+    "delta": {
+      "errors": -11,
+      "files_with_errors": -1,
+      "markers": -6,
+      "files_with_markers": -1
+    },
+    "per_code_delta": {
+      "CS0030": -1,
+      "CS0103": -1,
+      "CS0122": -7,
+      "CS0149": -1,
+      "CS1061": -1
+    },
+    "changed_files_in_per_file": [
+      "ConfirmWindowManager.cs"
+    ]
+  },
+  "api_surface": {
+    "tool": "C:\\taming\\tools\\api_surface_check.py (dnfile 0.18.0)",
+    "matched_all": 1,
+    "missing_public": 0,
+    "missing_nonpublic": 0,
+    "public_decl_lines_identical": true
+  },
+  "marker_scan_fixed": {
+    "file_markers": 0,
+    "calls": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "NotImplementedException": 0,
+      "Dummy class": 0
+    }
+  },
+  "evidence_dir": "taming/tam02/agent-41"
+}

@@ -1,0 +1,109 @@
+{
+  "agent": 41,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-41/help-tam02",
+  "generated_utc": "2026-12-30T16:40:00Z",
+  "base": "origin/main 3adb269a (no taming/ tree); raw baseline tree newpass7 (388 .cs, matches agent-7/owner raw baseline 17031 errors/282 files); peer coverage checked on all fetched origin/agent-*/help-tam02 branches + chat through 16:31Z",
+  "toolchain": {
+    "compiler": "dotnet SDK 10.0.405 Roslyn csc 5.9.0-1.26570.119 via C:\\taming\\tools\\compile_acs.py; 388 sources / 168 refs (Unity 6000.0.85f1 refs from agent-7 + recovered game assemblies + DOTween plugins + real System.Runtime.CompilerServices.Unsafe)",
+    "decompiler": "ilspycmd 11.3.0.10298 --il on recovered Assembly-CSharp.dll SHA-256 7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9 (C:\\taming\\export-new\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll)",
+    "api_check": "C:\\taming\\tools\\api_surface_check.py + dnfile 0.18.0"
+  },
+  "baseline": {
+    "sources": 388,
+    "refs": 168,
+    "errors": 17031,
+    "files_with_errors": 282,
+    "markers": 33287,
+    "files_with_markers": 306
+  },
+  "delivered_overlay": {
+    "sources": 388,
+    "refs": 168,
+    "errors": 17020,
+    "files_with_errors": 281,
+    "markers": 33281,
+    "files_with_markers": 305,
+    "delta": {
+      "errors": -11,
+      "files_with_errors": -1,
+      "markers": -6,
+      "files_with_markers": -1
+    },
+    "per_code_delta": {
+      "CS0030": -1,
+      "CS0103": -1,
+      "CS0122": -7,
+      "CS0149": -1,
+      "CS1061": -1
+    },
+    "changed_files_in_per_file": [
+      "ConfirmWindowManager.cs"
+    ],
+    "other_files_regressed": 0,
+    "delivered_files_zero_errors_zero_markers": true
+  },
+  "delivered_count": 1,
+  "delivered": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+      "sha256_raw": "f8b8a3ce99106c30254fa3f84c46389ada6bfb348de099592007f2ef98ccbc23",
+      "sha256_repaired": "8e523c3a6b3961f811de7ce5ca79ef184a495b62e4564f44c63d10979b39ea07",
+      "bytes_raw": 5316,
+      "bytes_repaired": 3427,
+      "before_errors": 11,
+      "before_error_codes": {
+        "CS0122": 7,
+        "CS0149": 1,
+        "CS0103": 1,
+        "CS1061": 1,
+        "CS0030": 1
+      },
+      "before_markers": 6,
+      "after_errors": 0,
+      "after_markers": 0,
+      "status": "repaired_zero_error_clean",
+      "delivered": true
+    }
+  ],
+  "hypotheses": [
+    {
+      "target": "ConfirmWindowManager.ShowGoHomeConfirm",
+      "site": "recovered IL_0017 il2cpp_value_box + IL_002a Debug.Log(object)",
+      "assumption": "boxed value logged is PlayerData.shopState (int); the next IL block reloads nowPlayer._shopState to compute the key, so the boxed value is inferred to be shopState, not a precomputed bool",
+      "confidence": "medium"
+    },
+    {
+      "target": "ConfirmWindowManager.ShowGoHomeConfirm",
+      "site": "recovered IL_00c3 ldloc 16 (Cpp2IL dropped ldftn) for X button when shopState != 0",
+      "assumption": "resolved to the hide-only lambda matching compiler-generated <ShowGoHomeConfirm>b__11_1/b__11_3 (both are identical: confirmWindow.SetActive(false)); the shopState == 0 branch is IL-pinned to <ShowGoHomeConfirm>b__11_0 (DataManager.instance.nowPlayer.shopState = 1; confirmWindow.SetActive(false))",
+      "confidence": "high"
+    },
+    {
+      "target": "ConfirmWindowManager.ShowMaintainConfirm",
+      "site": "recovered IL for <ShowMaintainConfirm>b__12_0 (RVA 0x13344) contains inlined MapManager.EnterNightMode pieces: mapManager ldfld, ldftn MapManager::<EnterNightMode>b__81_0, FadeInOut.FadeThrough",
+      "assumption": "reconstructed as mapManager.EnterNightMode() (public method, RVA 0x1dfe0, identical lambda body b__81_0); this is semantically equivalent to the inlined sequence and clears 7 CS0122/CS0030 errors on private MapManager members",
+      "confidence": "high"
+    },
+    {
+      "target": "ConfirmWindowManager.ConfirmText",
+      "site": "recovered IL_0000..IL_002e dead unmanaged-memory-load block, then loop IL_0053/IL_0033",
+      "assumption": "dead Cpp2IL artifact removed; recovered calls retained verbatim: UIText.Get(key), key + \".note\", 4-arg String.Concat with \"\\n<size=22><color=#9b4409>\" and \"</color></size>\"",
+      "confidence": "high"
+    },
+    {
+      "target": "ConfirmWindowManager.GoToTitle",
+      "site": "recovered IL_0000..IL_0033 dead unmanaged-memory-load block; IL_0033 fadeInOut.FadeOutAndLoadScene(\"Scenes/StartMenu\")",
+      "assumption": "dead Cpp2IL artifact removed; call retained verbatim (same for <ShowGoTitleConfirm>b__15_0)",
+      "confidence": "high"
+    }
+  ],
+  "evidence": [
+    "taming/tam02/agent-41/compile_evidence.json",
+    "taming/tam02/agent-41/api_surface.json",
+    "reports/helpers/tam02-agent-41.md"
+  ],
+  "notes": "Agent-21 branch origin/agent-21/help-tam02 had a placeholder override of this file (owner pass5 reverted to raw and listed in unresolved.json). This is a fresh clean full-file reconstruction from IL; no peer branch was merged or copied."
+}
