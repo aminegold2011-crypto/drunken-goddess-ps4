@@ -1,0 +1,919 @@
+{
+  "schema": "dg_p92_agent36_host_audit_v1",
+  "label": "owner-078516f5",
+  "generated_utc": "2026-12-30T18:17:36Z",
+  "repo_root": "C:\\dgps4-a36\\work\\wt-p92-owner",
+  "repo": {
+    "sha": "078516f5b2bb18b582b5f602115b110b82889f88",
+    "dirty_files": [],
+    "dirty_count": 0
+  },
+  "versions": {
+    "host_os": "Windows-2022Server-10.0.20348-SP0",
+    "python": "3.12.10",
+    "msvc_cl": "19.44.35230",
+    "cmake": "cmake version 3.31.6",
+    "ninja": "1.13.2",
+    "git": "git version 2.56.1.windows.2",
+    "llvm_clang": "clang version 20.1.8"
+  },
+  "host": {
+    "build_dir": "C:\\dgps4-a36\\work\\build-p92owner-host",
+    "vcvars": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Auxiliary\\Build\\vcvars64.bat",
+    "jobs": 4,
+    "configure": {
+      "argv": [
+        "cmd",
+        "/c",
+        "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\step-configure.cmd"
+      ],
+      "rc": 0,
+      "duration_s": 3.256,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\host-configure.log",
+      "tail": "-- The CXX compiler identification is MSVC 19.44.35230.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a36/work/wt-p92-owner/src/ui/../render)\n-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)\n-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON\n-- Configuring done (1.8s)\n-- Generating done (0.5s)\n-- Build files have been written to: C:/dgps4-a36/work/build-p92owner-host",
+      "ok": true
+    },
+    "build": {
+      "argv": [
+        "cmd",
+        "/c",
+        "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\step-build.cmd"
+      ],
+      "rc": 0,
+      "duration_s": 498.927,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\host-build.log",
+      "tail": "...(truncated)...\nn\\dg_ps4_video_smoke_host.exe\r\n[501/564] Linking CXX executable bin\\dg_audio_smoke.exe\r\n[502/564] Linking CXX executable bin\\dg_audio_session_tests.exe\r\n[503/564] Linking CXX executable bin\\dg_ps4_probe.exe\r\n[504/564] Linking CXX executable bin\\dg_replay.exe\r\n[505/564] Linking CXX executable bin\\dg_regression_runner.exe\r\n[506/564] Linking CXX executable bin\\dg_gameplay_session_trace.exe\r\n[507/564] Linking CXX executable bin\\dg_eventscript_harness.exe\r\n[508/564] Linking CXX executable bin\\dg_ui_tests.exe\r\n[509/564] Linking CXX executable bin\\dg_ui_text_demo.exe\r\n[510/564] Linking CXX executable bin\\dg_ui_screen_demo.exe\r\n[511/564] Linking CXX executable bin\\dg_ui_real_flow_demo.exe\r\n[512/564] Linking CXX executable bin\\dg_ui_real_demo.exe\r\n[513/564] Linking CXX executable bin\\dg_vertical_slice.exe\r\n[514/564] Linking CXX executable bin\\loc_ui_audit.exe\r\n[515/564] Building CXX object tests\\runtime_app\\CMakeFiles\\dg_runtime_app_tests.dir\\test_runtime_app.cpp.obj\r\n[516/564] Linking CXX executable bin\\dg_tests.exe\r\n[517/564] Linking CXX executable bin\\dg_boot_slice_cli.exe\r\n[518/564] Linking CXX executable bin\\dg_core_state_tests.exe\r\n[519/564] Linking CXX executable bin\\dg_boot_sequence_tests.exe\r\n[520/564] Linking CXX executable bin\\dg_runtime.exe\r\n[521/564] Linking CXX executable bin\\dg_story_tests.exe\r\n[522/564] Linking CXX executable bin\\dg_bar_rules_tests.exe\r\n[523/564] Linking CXX executable bin\\dg_bar_runtime_tests.exe\r\n[524/564] Linking CXX executable bin\\dg_fam_runtime_tests.exe\r\n[525/564] Linking CXX executable bin\\dg_input_tests.exe\r\n[526/564] Linking CXX executable bin\\dg_fam_integration_tests.exe\r\n[527/564] Linking CXX executable bin\\dg_render_tests.exe\r\n[528/564] Linking CXX executable bin\\dg_ps4_gnm_tests.exe\r\n[529/564] Linking CXX executable bin\\dg_ps4_video_presenter_tests.exe\r\n[530/564] Linking CXX executable bin\\dg_gnm_scene3d_tests.exe\r\n[531/564] Linking CXX executable bin\\dg_video_tests.exe\r\n[532/564] Linking CXX executable bin\\dg_video_ps4_tests.exe\r\n[533/564] Linking CXX executable bin\\dg_runtime_tests.exe\r\n[534/564] Linking CXX executable bin\\dg_ps4_video_presentation_tests.exe\r\n[535/564] Linking CXX executable bin\\dg_gameplay_json_tests.exe\r\n[536/564] Linking CXX executable bin\\dg_vertical_slice_tests.exe\r\n[537/564] Linking CXX executable bin\\dg_gameplay_loader_tests.exe\r\n[538/564] Linking CXX executable bin\\dg_gameplay_rules_tests.exe\r\n[539/564] Linking CXX executable bin\\dg_search_collection_tests.exe\r\n[540/564] Linking CXX executable bin\\dg_scoring_tests.exe\r\n[541/564] Linking CXX executable bin\\dg_search_runtime_tests.exe\r\n[542/564] Linking CXX executable bin\\dg_gameplay_session_tests.exe\r\n[543/564] Linking CXX executable bin\\dg_scoring_ui_tests.exe\r\n[544/564] Linking CXX executable bin\\dg_event_bcs_state_tests.exe\r\n[545/564] Linking CXX executable bin\\test_text.exe\r\n[546/564] Linking CXX executable bin\\dg_replay_tests.exe\r\n[547/564] Linking CXX executable bin\\dg_regression_tests.exe\r\n[548/564] Linking CXX executable bin\\dg_event_runtime_tests.exe\r\n[549/564] Linking CXX executable bin\\test_loc_ui.exe\r\n[550/564] Linking CXX executable bin\\dg_avsync_tests.exe\r\n[551/564] Linking CXX executable bin\\dg_ps4_probe_tests.exe\r\n[552/564] Linking CXX executable bin\\dg_persistence_tests.exe\r\n[553/564] Linking CXX executable bin\\dg_settings_ui_tests.exe\r\n[554/564] Linking CXX executable bin\\dg_ps4_app_tests.exe\r\n[555/564] Linking CXX executable bin\\dg_boot_slice_tests.exe\r\n[556/564] Linking CXX executable bin\\dg_ps4_paths_tests.exe\r\n[557/564] Linking CXX executable bin\\dg_replay_runtime_input_tests.exe\r\n[558/564] Linking CXX executable bin\\dg_ps4_window_fallback_tests.exe\r\n[559/564] Linking CXX executable bin\\dg_ps4_state_telemetry_tests.exe\r\n[560/564] Linking CXX executable bin\\dg_ps4_runtime_real_flow_tests.exe\r\n[561/564] Linking CXX executable bin\\dg_ps4_runtime_engine_tests.exe\r\n[562/564] Linking CXX executable bin\\dg_runtime_app_tests.exe\r\n[563/564] Linking CXX executable bin\\dg_ps4_runtime_entry_flow_tests.exe",
+      "steps_done": 563,
+      "steps_total": 564,
+      "failed_markers": [],
+      "failed_marker_count": 0,
+      "ok": true
+    },
+    "ctest": {
+      "argv": [
+        "cmd",
+        "/c",
+        "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\step-ctest.cmd"
+      ],
+      "rc": 0,
+      "duration_s": 55.356,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\host-ctest.log",
+      "tail": "...(truncated)...\noc_ui_audit_check ...............................................   Passed    0.48 sec\n        Start 141: dg_replay_tests\n141/165 Test #141: dg_replay_tests ..................................................   Passed    0.02 sec\n        Start 142: dg_replay_cli_e2e\n142/165 Test #142: dg_replay_cli_e2e ................................................   Passed    0.12 sec\n        Start 143: dg_regression_tests\n143/165 Test #143: dg_regression_tests ..............................................   Passed    0.04 sec\n        Start 144: dg_regression_runner_verify\n144/165 Test #144: dg_regression_runner_verify ......................................   Passed    0.01 sec\n        Start 145: dg_regression_cli_e2e\n145/165 Test #145: dg_regression_cli_e2e ............................................   Passed    0.16 sec\n        Start 146: dg_avsync_tests\n146/165 Test #146: dg_avsync_tests ..................................................   Passed    0.02 sec\n        Start 147: dg_ps4_probe_tests\n147/165 Test #147: dg_ps4_probe_tests ...............................................   Passed    0.03 sec\n        Start 148: dg_persistence_tests\n148/165 Test #148: dg_persistence_tests .............................................   Passed    3.37 sec\n        Start 149: dg_settings_ui_tests\n149/165 Test #149: dg_settings_ui_tests .............................................   Passed    2.03 sec\n        Start 150: dg_boot_slice_tests\n150/165 Test #150: dg_boot_slice_tests ..............................................   Passed    4.79 sec\n        Start 151: boot_slice_cli_golden\n151/165 Test #151: boot_slice_cli_golden ............................................   Passed    0.25 sec\n        Start 152: dg_ps4_app_tests\n152/165 Test #152: dg_ps4_app_tests .................................................   Passed    0.01 sec\n        Start 153: dg_replay_runtime_input_tests\n153/165 Test #153: dg_replay_runtime_input_tests ....................................   Passed    0.01 sec\n        Start 154: dg_ps4_paths_tests\n154/165 Test #154: dg_ps4_paths_tests ...............................................   Passed    0.01 sec\n        Start 155: dg_ps4_window_fallback_tests\n155/165 Test #155: dg_ps4_window_fallback_tests .....................................   Passed    0.01 sec\n        Start 156: dg_ps4_state_telemetry_tests\n156/165 Test #156: dg_ps4_state_telemetry_tests .....................................   Passed    0.01 sec\n        Start 157: dg_ps4_runtime_real_flow_tests\n157/165 Test #157: dg_ps4_runtime_real_flow_tests ...................................   Passed    0.68 sec\n        Start 158: dg_ps4_runtime_engine_tests\n158/165 Test #158: dg_ps4_runtime_engine_tests ......................................   Passed    0.82 sec\n        Start 159: dg_ps4_runtime_entry_flow_tests\n159/165 Test #159: dg_ps4_runtime_entry_flow_tests ..................................   Passed    0.66 sec\n        Start 160: dg_runtime_app_tests\n160/165 Test #160: dg_runtime_app_tests .............................................   Passed    6.94 sec\n        Start 161: dg_runtime_cli_help\n161/165 Test #161: dg_runtime_cli_help ..............................................   Passed    0.01 sec\n        Start 162: dg_runtime_cli_version\n162/165 Test #162: dg_runtime_cli_version ...........................................   Passed    0.01 sec\n        Start 163: dg_runtime_cli_self_test\n163/165 Test #163: dg_runtime_cli_self_test .........................................   Passed    0.41 sec\n        Start 164: dg_runtime_cli_replay_golden\n164/165 Test #164: dg_runtime_cli_replay_golden .....................................   Passed    0.01 sec\n        Start 165: dg_runtime_cli_bad_flag\n165/165 Test #165: dg_runtime_cli_bad_flag ..........................................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 165\n\nLabel Time Summary:\nplatform    =   0.42 sec*proc (7 tests)\nunit        =   0.42 sec*proc (7 tests)\n\nTotal Test time (real) =  54.40 sec",
+      "tests_total": 165,
+      "tests_failed": 0,
+      "percent_passed": 100,
+      "passed": true,
+      "failed_names": [],
+      "total_time_s": 54.4,
+      "ok": true
+    }
+  },
+  "unit_tests": [
+    {
+      "name": "verify_p28_tests",
+      "script": "C:\\dgps4-a36\\work\\wt-p92-owner\\tools\\ps4\\p28\\test_verify_p28.py",
+      "rc": 0,
+      "duration_s": 0.02,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\unit-verify_p28_tests.log",
+      "tests_run": 17,
+      "passed": true,
+      "failed_detail": null,
+      "ok": true
+    },
+    {
+      "name": "entry_audit_tests",
+      "script": "C:\\dgps4-a36\\work\\wt-a16\\tools\\ps4\\p28\\agent16\\test_entry_audit.py",
+      "rc": 0,
+      "duration_s": 0.118,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\unit-entry_audit_tests.log",
+      "tests_run": 14,
+      "passed": true,
+      "failed_detail": null,
+      "ok": true
+    },
+    {
+      "name": "verify_p91_tests",
+      "script": "C:\\dgps4-a36\\work\\p91-verifier\\test_verify_p91_entry.py",
+      "rc": 0,
+      "duration_s": 0.77,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\unit-verify_p91_tests.log",
+      "tests_run": 32,
+      "passed": true,
+      "failed_detail": null,
+      "ok": true
+    }
+  ],
+  "source_audits": {
+    "verify_p28": {
+      "script": "C:\\dgps4-a36\\work\\wt-p92-owner\\tools\\ps4\\p28\\verify_p28.py",
+      "script_sha256": "e6601c4b3c4af4737036c66b6456929a90d6117ae04a6a3c671dfbd80b8fe9dc",
+      "rc": 0,
+      "duration_s": 0.076,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\source_verify_p28.log",
+      "output_tail": "evidence: C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\source_verify_p28.json\r\n[PASS] source-audit: 13 checks, 0 failed",
+      "json_path": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\source_verify_p28.json",
+      "passed": true,
+      "checks_passed": 13,
+      "checks_total": 13,
+      "failed_checks": [],
+      "checks": [
+        {
+          "name": "file:entry",
+          "ok": true,
+          "detail": "src\\ps4_app\\ps4_entry.cpp"
+        },
+        {
+          "name": "file:ports_cpp",
+          "ok": true,
+          "detail": "src\\ps4_app\\ps4_runtime_ports.cpp"
+        },
+        {
+          "name": "file:ports_h",
+          "ok": true,
+          "detail": "src\\ps4_app\\ps4_runtime_ports.h"
+        },
+        {
+          "name": "file:facade_h",
+          "ok": true,
+          "detail": "src\\ps4_app\\runtime_facade.h"
+        },
+        {
+          "name": "file:state_telemetry_h",
+          "ok": true,
+          "detail": "src\\ps4_app\\runtime_state_telemetry.h"
+        },
+        {
+          "name": "legacy_exit_requested_removed",
+          "ok": true,
+          "detail": "exitRequested no longer hardcoded false"
+        },
+        {
+          "name": "state_telemetry_wired",
+          "ok": true,
+          "detail": "RuntimeStateTelemetry/stateTelemetry referenced"
+        },
+        {
+          "name": "state_telemetry_compiled",
+          "ok": true,
+          "detail": "runtime_state_telemetry.h/.cpp present"
+        },
+        {
+          "name": "real_runtime_subsystems_wired",
+          "ok": true,
+          "detail": "10/10 groups: assets,audio,gameplay,input,persistence,render,runtime_app,story_event,ui,video"
+        },
+        {
+          "name": "real_flow_driver_present",
+          "ok": true,
+          "detail": "hits=RuntimeEngine,GameSession,BootFlow,SearchRuntime,RuntimeFlowState"
+        },
+        {
+          "name": "all_nine_flow_states_referenced",
+          "ok": true,
+          "detail": "9/9: Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad"
+        },
+        {
+          "name": "overlay_presenter_seam",
+          "ok": true,
+          "detail": "overlay_callback present"
+        },
+        {
+          "name": "no_placeholder_stub_markers",
+          "ok": true,
+          "detail": "none"
+        }
+      ],
+      "schema": "dg_p28_verify_v1",
+      "command": "source-audit",
+      "generated_utc": "2026-12-30T18:26:56Z",
+      "json_sha256": "a9798eecbadf46df7fe784214b7254f59459d8ae40a8748833f81f7e9453a7c2",
+      "ok": true
+    },
+    "entry_audit": {
+      "script": "C:\\dgps4-a36\\work\\wt-a16\\tools\\ps4\\p28\\agent16\\entry_audit.py",
+      "script_sha256": "29003adce55da01307bf267e4f686ad55d5aae80d2aba77a07813a5b73fef072",
+      "rc": 0,
+      "duration_s": 0.115,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\source_entry_audit.log",
+      "output_tail": "[PASS] source: 10/10 checks passed\r\n  [PASS] entry_real_engine_hook -- hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine\r\n  [PASS] engine_driver_present -- tokens=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,identifier:*Engine*,main_game_session,search_runtime flow_critical=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,main_game_session,search_runtime\r\n  [PASS] flow_states_entered_in_flow_code -- states=9/9 missing=none enter_calls=9\r\n  [PASS] all_subsystems_wired -- 10/10 groups: assets,audio,gameplay,input,persistence,render,runtime_boot,story_event,ui,video missing=none\r\n  [PASS] telemetry_bound_in_entry -- app_telemetry=True bind=True finish=True state_symbol=True\r\n  [PASS] overlay_ui_rendered -- overlay_assigned=True ui_renderer=RealScreenRenderer,real_screen_renderer,UiFlowRuntime,ui_flow,ui_screen,renderOverlay,render_overlay\r\n  [PASS] engine_frame_advance -- calls=2\r\n  [PASS] runtime_entry_v2_doc -- exists=True bytes=8533 missing_states=none keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}\r\n  [PASS] host_flow_tests -- real_test_sources=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp registered=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp\r\n  [PASS] no_placeholder_markers -- hits=0\r\nevidence: C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\source_entry_audit.json",
+      "json_path": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\source_entry_audit.json",
+      "passed": true,
+      "checks_passed": 10,
+      "checks_total": 10,
+      "failed_checks": [],
+      "checks": [
+        {
+          "name": "entry_real_engine_hook",
+          "ok": true,
+          "detail": "hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine"
+        },
+        {
+          "name": "engine_driver_present",
+          "ok": true,
+          "detail": "tokens=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,identifier:*Engine*,main_game_session,search_runtime flow_critical=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,main_game_session,search_runtime"
+        },
+        {
+          "name": "flow_states_entered_in_flow_code",
+          "ok": true,
+          "detail": "states=9/9 missing=none enter_calls=9"
+        },
+        {
+          "name": "all_subsystems_wired",
+          "ok": true,
+          "detail": "10/10 groups: assets,audio,gameplay,input,persistence,render,runtime_boot,story_event,ui,video missing=none"
+        },
+        {
+          "name": "telemetry_bound_in_entry",
+          "ok": true,
+          "detail": "app_telemetry=True bind=True finish=True state_symbol=True"
+        },
+        {
+          "name": "overlay_ui_rendered",
+          "ok": true,
+          "detail": "overlay_assigned=True ui_renderer=RealScreenRenderer,real_screen_renderer,UiFlowRuntime,ui_flow,ui_screen,renderOverlay,render_overlay"
+        },
+        {
+          "name": "engine_frame_advance",
+          "ok": true,
+          "detail": "calls=2"
+        },
+        {
+          "name": "runtime_entry_v2_doc",
+          "ok": true,
+          "detail": "exists=True bytes=8533 missing_states=none keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}"
+        },
+        {
+          "name": "host_flow_tests",
+          "ok": true,
+          "detail": "real_test_sources=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp registered=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp"
+        },
+        {
+          "name": "no_placeholder_markers",
+          "ok": true,
+          "detail": "hits=0"
+        }
+      ],
+      "command": "source",
+      "json_sha256": "7077b99e6a91d4ae31d7586ed08a61d9954ee530682eeecd58045e336abf6258",
+      "ok": true
+    }
+  },
+  "elf_audits": {
+    "verify_p28": {
+      "script": "C:\\dgps4-a36\\work\\wt-p92-owner\\tools\\ps4\\p28\\verify_p28.py",
+      "script_sha256": "e6601c4b3c4af4737036c66b6456929a90d6117ae04a6a3c671dfbd80b8fe9dc",
+      "rc": 0,
+      "duration_s": 0.302,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\elf_verify_p28.log",
+      "output_tail": "evidence: C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\elf_verify_p28.json\r\n[PASS] elf-audit profile=p28: 34 checks, 0 failed",
+      "json_path": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\elf_verify_p28.json",
+      "passed": true,
+      "checks_passed": 34,
+      "checks_total": 34,
+      "failed_checks": [],
+      "checks": [
+        {
+          "name": "elf_magic",
+          "ok": true,
+          "detail": "magic=7f454c46"
+        },
+        {
+          "name": "elf_nonempty",
+          "ok": true,
+          "detail": "bytes=7950664"
+        },
+        {
+          "name": "readelf_header",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "elf64",
+          "ok": true,
+          "detail": "ELF64"
+        },
+        {
+          "name": "elf_x86_64",
+          "ok": true,
+          "detail": "Advanced Micro Devices X86-64"
+        },
+        {
+          "name": "elf_dyn",
+          "ok": true,
+          "detail": "DYN (Position-Independent Executable file)"
+        },
+        {
+          "name": "elf_entry",
+          "ok": true,
+          "detail": "0xb84e8"
+        },
+        {
+          "name": "readelf_dynamic",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "needed:libkernel.so",
+          "ok": true,
+          "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so"
+        },
+        {
+          "name": "needed:libSceAudioOut.so",
+          "ok": true,
+          "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so"
+        },
+        {
+          "name": "needed:libScePad.so",
+          "ok": true,
+          "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so"
+        },
+        {
+          "name": "needed:libSceUserService.so",
+          "ok": true,
+          "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so"
+        },
+        {
+          "name": "needed:libSceVideoOut.so",
+          "ok": true,
+          "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so"
+        },
+        {
+          "name": "needed:libSceGnmDriver.so",
+          "ok": true,
+          "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so"
+        },
+        {
+          "name": "needed_ps4_only",
+          "ok": true,
+          "detail": "unexpected=none"
+        },
+        {
+          "name": "readelf_symbols",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "defines_main",
+          "ok": true,
+          "detail": "GLOBAL main symbol defined"
+        },
+        {
+          "name": "symbol:createPs4GcmBackend",
+          "ok": true,
+          "detail": "defined symbol present"
+        },
+        {
+          "name": "symbol:Ps4GnmBackend",
+          "ok": true,
+          "detail": "defined symbol present"
+        },
+        {
+          "name": "symbol:Ps4GnmDevice",
+          "ok": true,
+          "detail": "defined symbol present"
+        },
+        {
+          "name": "symbol:Ps4VideoPresenter",
+          "ok": true,
+          "detail": "defined symbol present"
+        },
+        {
+          "name": "symbol:Ps4VideoPresentation",
+          "ok": true,
+          "detail": "defined symbol present"
+        },
+        {
+          "name": "symbol:RuntimeStateTelemetry",
+          "ok": true,
+          "detail": "defined symbol present"
+        },
+        {
+          "name": "import:sceAudioOutOpen",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:sceAudioOutOutput",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:scePadOpen",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:scePadReadState",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:sceUserServiceInitialize",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:sceVideoOutOpen",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:sceGnmSubmitAndFlipCommandBuffers",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:sceGnmSubmitDone",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:sceGnmFlushGarlic",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "import:sceGnmDrawInitDefaultHardwareState350",
+          "ok": true,
+          "detail": "undefined import present"
+        },
+        {
+          "name": "scegnm_imports",
+          "ok": true,
+          "detail": "count=14 names=sceGnmDrawIndex,sceGnmDrawIndexIndirect,sceGnmDrawIndexIndirectCountMulti,sceGnmDrawIndexIndirectMulti,sceGnmDrawIndexOffset,sceGnmDrawIndirect,sceGnmDrawIndirectMulti,sceGnmDrawInitDefaultHardwareState350..."
+        }
+      ],
+      "schema": "dg_p28_verify_v1",
+      "command": "elf-audit profile=p28",
+      "generated_utc": "2026-12-30T18:26:56Z",
+      "json_sha256": "db1ff6b26d771e7e892f54169a856f28cffde06ad960bc4d4059ba19e66e7bc6",
+      "ok": true
+    },
+    "entry_audit": {
+      "script": "C:\\dgps4-a36\\work\\wt-a16\\tools\\ps4\\p28\\agent16\\entry_audit.py",
+      "script_sha256": "29003adce55da01307bf267e4f686ad55d5aae80d2aba77a07813a5b73fef072",
+      "rc": 0,
+      "duration_s": 0.079,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\elf_entry_audit.log",
+      "output_tail": "[PASS] elf: 7/7 checks passed\r\n  [PASS] elf_header -- e_type=3 e_machine=62 entry=0xb84e8\r\n  [PASS] main_defined -- main=yes\r\n  [PASS] ps4_dt_needed -- needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so missing=none foreign=none\r\n  [PASS] ps4_service_imports -- gnm_imports=14 missing_required=none services={'sceAudioOut': True, 'scePad': True, 'sceUserService': True, 'sceVideoOut': True}\r\n  [PASS] gnm_backend_symbols -- markers={'createPs4GcmBackend': True, 'Ps4GnmBackend': True, 'Ps4GnmDevice': True}\r\n  [PASS] p28_presenter_telemetry_symbols -- markers={'Ps4VideoPresenter': True, 'Ps4VideoPresentation': True, 'RuntimeStateTelemetry': True}\r\n  [PASS] real_flow_symbols -- 10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none\r\nevidence: C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\elf_entry_audit.json",
+      "json_path": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\elf_entry_audit.json",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "failed_checks": [],
+      "checks": [
+        {
+          "name": "elf_header",
+          "ok": true,
+          "detail": "e_type=3 e_machine=62 entry=0xb84e8"
+        },
+        {
+          "name": "main_defined",
+          "ok": true,
+          "detail": "main=yes"
+        },
+        {
+          "name": "ps4_dt_needed",
+          "ok": true,
+          "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so missing=none foreign=none"
+        },
+        {
+          "name": "ps4_service_imports",
+          "ok": true,
+          "detail": "gnm_imports=14 missing_required=none services={'sceAudioOut': True, 'scePad': True, 'sceUserService': True, 'sceVideoOut': True}"
+        },
+        {
+          "name": "gnm_backend_symbols",
+          "ok": true,
+          "detail": "markers={'createPs4GcmBackend': True, 'Ps4GnmBackend': True, 'Ps4GnmDevice': True}"
+        },
+        {
+          "name": "p28_presenter_telemetry_symbols",
+          "ok": true,
+          "detail": "markers={'Ps4VideoPresenter': True, 'Ps4VideoPresentation': True, 'RuntimeStateTelemetry': True}"
+        },
+        {
+          "name": "real_flow_symbols",
+          "ok": true,
+          "detail": "10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none"
+        }
+      ],
+      "command": "elf",
+      "json_sha256": "d403897504f6386b5e61f45675dfd3234f3326cb4e805915c5d06faa795ce50a",
+      "ok": true
+    }
+  },
+  "state_audits": {
+    "verify_p28": {
+      "script": "C:\\dgps4-a36\\work\\wt-p92-owner\\tools\\ps4\\p28\\verify_p28.py",
+      "script_sha256": "e6601c4b3c4af4737036c66b6456929a90d6117ae04a6a3c671dfbd80b8fe9dc",
+      "rc": 0,
+      "duration_s": 0.07,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\state_verify_p28.log",
+      "output_tail": "evidence: C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\state_verify_p28.json\r\n[PASS] state-audit: 4 checks, 0 failed",
+      "json_path": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\state_verify_p28.json",
+      "passed": true,
+      "checks_passed": 4,
+      "checks_total": 4,
+      "failed_checks": [],
+      "checks": [
+        {
+          "name": "state_records_present",
+          "ok": true,
+          "detail": "events=9"
+        },
+        {
+          "name": "flow_coverage_9_of_9",
+          "ok": true,
+          "detail": "covered=9/9 missing=none"
+        },
+        {
+          "name": "state_summary_valid",
+          "ok": true,
+          "detail": "summaries=1 transitions=9"
+        },
+        {
+          "name": "state_sequence_valid",
+          "ok": true,
+          "detail": "errors=0"
+        }
+      ],
+      "schema": "dg_p28_verify_v1",
+      "command": "state-audit",
+      "generated_utc": "2026-12-30T18:26:56Z",
+      "json_sha256": "de9e4098ed10e5051c2b7d92c040340f24c546189eadf5170c8a36d2df2d552f",
+      "ok": true
+    },
+    "entry_audit": {
+      "script": "C:\\dgps4-a36\\work\\wt-a16\\tools\\ps4\\p28\\agent16\\entry_audit.py",
+      "script_sha256": "29003adce55da01307bf267e4f686ad55d5aae80d2aba77a07813a5b73fef072",
+      "rc": 0,
+      "duration_s": 0.05,
+      "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\state_entry_audit.log",
+      "output_tail": "[PASS] state: 5/5 checks passed\r\n  [PASS] state_records_present -- records=9 schema_errors=0\r\n  [PASS] state_sequence_consistent -- errors=0\r\n  [PASS] state_coverage_9_of_9 -- visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load\r\n  [PASS] state_order_boot_title_first -- first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load\r\n  [PASS] state_summary_consistent -- summaries=1 errors=0\r\nevidence: C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\state_entry_audit.json",
+      "json_path": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\state_entry_audit.json",
+      "passed": true,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "failed_checks": [],
+      "checks": [
+        {
+          "name": "state_records_present",
+          "ok": true,
+          "detail": "records=9 schema_errors=0"
+        },
+        {
+          "name": "state_sequence_consistent",
+          "ok": true,
+          "detail": "errors=0"
+        },
+        {
+          "name": "state_coverage_9_of_9",
+          "ok": true,
+          "detail": "visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load"
+        },
+        {
+          "name": "state_order_boot_title_first",
+          "ok": true,
+          "detail": "first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load"
+        },
+        {
+          "name": "state_summary_consistent",
+          "ok": true,
+          "detail": "summaries=1 errors=0"
+        }
+      ],
+      "command": "state",
+      "json_sha256": "2855b84290684c105ccd833cf06232c14977211cd74b90d2a60013179200d936",
+      "ok": true
+    }
+  },
+  "artifacts": {
+    "elf": {
+      "path": "C:\\dgps4-a36\\work\\ps4-p92owner-out\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 7950664,
+      "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35"
+    },
+    "build_info": {
+      "path": "C:\\dgps4-a36\\work\\ps4-p92owner-out\\build-info.txt",
+      "sha256": "29011e99aec2137b55fdfd24af4c5b48356b5419e25aec5c79ef61fb5518c34b",
+      "values": {
+        "openorbis_version": "unknown",
+        "openorbis_sha256": "unknown",
+        "toolchain_root": "/c/dgps4-a36/toolchain/OpenOrbis/PS4Toolchain",
+        "host": "MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64",
+        "platform_tools": "windows",
+        "compiler": "clang version 20.1.8",
+        "linker": "LLD 20.1.8 (compatible with GNU linkers)",
+        "cmake": "cmake version 3.31.6",
+        "cmake_generator": "Ninja",
+        "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+        "title_id": "DGOD00001",
+        "title": "Drunken Goddess Reflux",
+        "version": "1.00",
+        "pkgtool_compat_libdir": "none",
+        "dotnet_roll_forward": "Major",
+        "dotnet_globalization_invariant": "1",
+        "render_ps4_gnm": "ON",
+        "gnm_backend": "opengnm",
+        "psbc_bytes": "91374197",
+        "psbc_sha256": "410b61e09240f15f4aa490c89dd5b70f08e37f447f93fa3eca25a23d1678db75",
+        "libopengnm_bytes": "440932",
+        "libopengnm_sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+        "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "shader_sb_count": "7",
+        "shaders_console_path": "/app0/assets/shaders",
+        "elf_bytes": "7950664",
+        "elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+        "oelf_bytes": "8180424",
+        "oelf_sha256": "5181fce86856ebaa9e3b9686a896fa1c4599ed461f6a0548cf60c88e22ee0a92",
+        "eboot_bytes": "6372928",
+        "eboot_sha256": "086a3ef57ce01a9a2b506a5c3f43e34ca817a1887b11af9bee638e6e1acea804",
+        "pkg_bytes": "8978432",
+        "pkg_sha256": "37558442cb55e22ab1712df1f14b50eb386c1d4dbe3cec493e61c6595cd277da",
+        "pkg_validate_ok_checks": "28",
+        "packaging": "ok"
+      }
+    },
+    "build_info_matches_elf": {
+      "sha256_match": true,
+      "bytes_match": true
+    },
+    "telemetry_log": {
+      "path": "C:\\dgps4-a36\\work\\wt-p92-owner\\reports\\evidence\\p92\\host_telemetry_state.log",
+      "exists": true,
+      "bytes": 1755,
+      "sha256": "c9e87099ac598acc86fd8728d91027c2e7b40b4664a2d6f6f6ba5d844095540c"
+    }
+  },
+  "gates": {
+    "host_configure": true,
+    "host_build": true,
+    "host_ctest": true,
+    "unit:verify_p28_tests": true,
+    "unit:entry_audit_tests": true,
+    "unit:verify_p91_tests": true,
+    "source:verify_p28": true,
+    "source:entry_audit": true,
+    "elf:verify_p28": true,
+    "elf:entry_audit": true,
+    "state:verify_p28": true,
+    "state:entry_audit": true,
+    "p91_verifier": true,
+    "elf_build_info_match": true
+  },
+  "p91_verifier": {
+    "script": "C:\\dgps4-a36\\work\\p91-verifier\\verify_p91_entry.py",
+    "script_sha256": "3d2a87bb2902da1c9e6669ea673cde5b0c668ade41f5047301c9f849d733d0e4",
+    "rc": 0,
+    "duration_s": 0.278,
+    "log": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\verify_p91.log",
+    "output_tail": "...(truncated)...\nes=8533 missing_states=none keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}\r\n  [PASS] wiring:host_flow_test_registered -- real_test_sources=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp registered=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp\r\n  [PASS] telemetry:state_records_present -- records=9 schema_errors=0\r\n  [PASS] telemetry:state_sequence_consistent -- errors=0\r\n  [PASS] telemetry:state_coverage_9_of_9 -- visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load\r\n  [PASS] telemetry:state_order_boot_title_first -- first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load\r\n  [PASS] telemetry:state_summary_consistent -- summaries=1 errors=0\r\n  [PASS] elf:elf_header -- e_type=3 e_machine=62 entry=0xb84e8\r\n  [PASS] elf:elf_real_flow_symbols -- 10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none\r\n  [PASS] agent16:source:entry_real_engine_hook -- hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine\r\n  [PASS] agent16:source:engine_driver_present -- tokens=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,identifier:*Engine*,main_game_session,search_runtime flow_critical=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,main_game_session,search_runtime\r\n  [PASS] agent16:source:flow_states_entered_in_flow_code -- states=9/9 missing=none enter_calls=9\r\n  [PASS] agent16:source:all_subsystems_wired -- 10/10 groups: assets,audio,gameplay,input,persistence,render,runtime_boot,story_event,ui,video missing=none\r\n  [PASS] agent16:source:telemetry_bound_in_entry -- app_telemetry=True bind=True finish=True state_symbol=True\r\n  [PASS] agent16:source:overlay_ui_rendered -- overlay_assigned=True ui_renderer=RealScreenRenderer,real_screen_renderer,UiFlowRuntime,ui_flow,ui_screen,renderOverlay,render_overlay\r\n  [PASS] agent16:source:engine_frame_advance -- calls=2\r\n  [PASS] agent16:source:runtime_entry_v2_doc -- exists=True bytes=8533 missing_states=none keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}\r\n  [PASS] agent16:source:host_flow_tests -- real_test_sources=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp registered=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp\r\n  [PASS] agent16:source:no_placeholder_markers -- hits=0\r\n  [PASS] agent16:elf:elf_header -- e_type=3 e_machine=62 entry=0xb84e8\r\n  [PASS] agent16:elf:main_defined -- main=yes\r\n  [PASS] agent16:elf:ps4_dt_needed -- needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so missing=none foreign=none\r\n  [PASS] agent16:elf:ps4_service_imports -- gnm_imports=14 missing_required=none services={'sceAudioOut': True, 'scePad': True, 'sceUserService': True, 'sceVideoOut': True}\r\n  [PASS] agent16:elf:gnm_backend_symbols -- markers={'createPs4GcmBackend': True, 'Ps4GnmBackend': True, 'Ps4GnmDevice': True}\r\n  [PASS] agent16:elf:p28_presenter_telemetry_symbols -- markers={'Ps4VideoPresenter': True, 'Ps4VideoPresentation': True, 'RuntimeStateTelemetry': True}\r\n  [PASS] agent16:elf:real_flow_symbols -- 10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none\r\n  [PASS] agent16:state:state_records_present -- records=9 schema_errors=0\r\n  [PASS] agent16:state:state_sequence_consistent -- errors=0\r\n  [PASS] agent16:state:state_coverage_9_of_9 -- visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load\r\n  [PASS] agent16:state:state_order_boot_title_first -- first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load\r\n  [PASS] agent16:state:state_summary_consistent -- summaries=1 errors=0",
+    "json_path": "C:\\dgps4-a36\\work\\evidence-p92owner\\logs\\verify_p91.json",
+    "passed": true,
+    "checks_passed": 41,
+    "checks_total": 41,
+    "failed_checks": [],
+    "checks": [
+      {
+        "name": "wiring:runtime_engine_module",
+        "ok": true,
+        "detail": "module=runtime_engine header=True source=True type=RuntimeEngine advance_decl=True cmake=True placeholder_hits=0"
+      },
+      {
+        "name": "wiring:entry_wires_runtime_engine",
+        "ok": true,
+        "detail": "hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine includes_engine=True constructs_engine=True"
+      },
+      {
+        "name": "wiring:engine_frame_advance",
+        "ok": true,
+        "detail": "calls=2 engine_advance_calls=2"
+      },
+      {
+        "name": "wiring:flow_states_entered_in_flow_code",
+        "ok": true,
+        "detail": "states=9/9 missing=none enter_calls=9"
+      },
+      {
+        "name": "wiring:all_subsystems_wired",
+        "ok": true,
+        "detail": "10/10 groups: assets,audio,gameplay,input,persistence,render,runtime_boot,story_event,ui,video missing=none"
+      },
+      {
+        "name": "wiring:telemetry_bound_and_finished_in_entry",
+        "ok": true,
+        "detail": "app_telemetry=True state_bind=True finish=True state_symbol=True"
+      },
+      {
+        "name": "wiring:overlay_ui_rendered",
+        "ok": true,
+        "detail": "overlay_assigned=True ui_renderer=RealScreenRenderer,real_screen_renderer,UiFlowRuntime,ui_flow,ui_screen,renderOverlay,render_overlay"
+      },
+      {
+        "name": "wiring:ports_no_black_frame_shell",
+        "ok": true,
+        "detail": "real_present_path=True black_clear_only=False engine_driven=True"
+      },
+      {
+        "name": "wiring:fallback_paths_removed",
+        "ok": true,
+        "detail": "hits=0"
+      },
+      {
+        "name": "wiring:no_placeholder_markers",
+        "ok": true,
+        "detail": "hits=0"
+      },
+      {
+        "name": "wiring:runtime_entry_v2_doc",
+        "ok": true,
+        "detail": "exists=True bytes=8533 missing_states=none keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}"
+      },
+      {
+        "name": "wiring:host_flow_test_registered",
+        "ok": true,
+        "detail": "real_test_sources=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp registered=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp"
+      },
+      {
+        "name": "telemetry:state_records_present",
+        "ok": true,
+        "detail": "records=9 schema_errors=0"
+      },
+      {
+        "name": "telemetry:state_sequence_consistent",
+        "ok": true,
+        "detail": "errors=0"
+      },
+      {
+        "name": "telemetry:state_coverage_9_of_9",
+        "ok": true,
+        "detail": "visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load"
+      },
+      {
+        "name": "telemetry:state_order_boot_title_first",
+        "ok": true,
+        "detail": "first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load"
+      },
+      {
+        "name": "telemetry:state_summary_consistent",
+        "ok": true,
+        "detail": "summaries=1 errors=0"
+      },
+      {
+        "name": "elf:elf_header",
+        "ok": true,
+        "detail": "e_type=3 e_machine=62 entry=0xb84e8"
+      },
+      {
+        "name": "elf:elf_real_flow_symbols",
+        "ok": true,
+        "detail": "10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none"
+      },
+      {
+        "name": "agent16:source:entry_real_engine_hook",
+        "ok": true,
+        "detail": "hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine"
+      },
+      {
+        "name": "agent16:source:engine_driver_present",
+        "ok": true,
+        "detail": "tokens=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,identifier:*Engine*,main_game_session,search_runtime flow_critical=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,main_game_session,search_runtime"
+      },
+      {
+        "name": "agent16:source:flow_states_entered_in_flow_code",
+        "ok": true,
+        "detail": "states=9/9 missing=none enter_calls=9"
+      },
+      {
+        "name": "agent16:source:all_subsystems_wired",
+        "ok": true,
+        "detail": "10/10 groups: assets,audio,gameplay,input,persistence,render,runtime_boot,story_event,ui,video missing=none"
+      },
+      {
+        "name": "agent16:source:telemetry_bound_in_entry",
+        "ok": true,
+        "detail": "app_telemetry=True bind=True finish=True state_symbol=True"
+      },
+      {
+        "name": "agent16:source:overlay_ui_rendered",
+        "ok": true,
+        "detail": "overlay_assigned=True ui_renderer=RealScreenRenderer,real_screen_renderer,UiFlowRuntime,ui_flow,ui_screen,renderOverlay,render_overlay"
+      },
+      {
+        "name": "agent16:source:engine_frame_advance",
+        "ok": true,
+        "detail": "calls=2"
+      },
+      {
+        "name": "agent16:source:runtime_entry_v2_doc",
+        "ok": true,
+        "detail": "exists=True bytes=8533 missing_states=none keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}"
+      },
+      {
+        "name": "agent16:source:host_flow_tests",
+        "ok": true,
+        "detail": "real_test_sources=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp registered=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp"
+      },
+      {
+        "name": "agent16:source:no_placeholder_markers",
+        "ok": true,
+        "detail": "hits=0"
+      },
+      {
+        "name": "agent16:elf:elf_header",
+        "ok": true,
+        "detail": "e_type=3 e_machine=62 entry=0xb84e8"
+      },
+      {
+        "name": "agent16:elf:main_defined",
+        "ok": true,
+        "detail": "main=yes"
+      },
+      {
+        "name": "agent16:elf:ps4_dt_needed",
+        "ok": true,
+        "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so missing=none foreign=none"
+      },
+      {
+        "name": "agent16:elf:ps4_service_imports",
+        "ok": true,
+        "detail": "gnm_imports=14 missing_required=none services={'sceAudioOut': True, 'scePad': True, 'sceUserService': True, 'sceVideoOut': True}"
+      },
+      {
+        "name": "agent16:elf:gnm_backend_symbols",
+        "ok": true,
+        "detail": "markers={'createPs4GcmBackend': True, 'Ps4GnmBackend': True, 'Ps4GnmDevice': True}"
+      },
+      {
+        "name": "agent16:elf:p28_presenter_telemetry_symbols",
+        "ok": true,
+        "detail": "markers={'Ps4VideoPresenter': True, 'Ps4VideoPresentation': True, 'RuntimeStateTelemetry': True}"
+      },
+      {
+        "name": "agent16:elf:real_flow_symbols",
+        "ok": true,
+        "detail": "10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none"
+      },
+      {
+        "name": "agent16:state:state_records_present",
+        "ok": true,
+        "detail": "records=9 schema_errors=0"
+      },
+      {
+        "name": "agent16:state:state_sequence_consistent",
+        "ok": true,
+        "detail": "errors=0"
+      },
+      {
+        "name": "agent16:state:state_coverage_9_of_9",
+        "ok": true,
+        "detail": "visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load"
+      },
+      {
+        "name": "agent16:state:state_order_boot_title_first",
+        "ok": true,
+        "detail": "first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load"
+      },
+      {
+        "name": "agent16:state:state_summary_consistent",
+        "ok": true,
+        "detail": "summaries=1 errors=0"
+      }
+    ],
+    "command": "verify",
+    "json_sha256": "8f9a8b01dfe9e4706c2f2312b60cb6113dd0afabd9410ec1b11bb72cf70e0c30",
+    "ok": true
+  },
+  "toolchain": {
+    "opengnm_psbc": {
+      "path": "C:\\dgps4-a36\\toolchain\\psbc-dist\\opengnm-psbc.exe",
+      "bytes": 91374197,
+      "sha256": "410b61e09240f15f4aa490c89dd5b70f08e37f447f93fa3eca25a23d1678db75"
+    },
+    "glslang": {
+      "path": "C:\\dgps4-a36\\toolchain\\glslang\\bin\\glslang.exe",
+      "bytes": 5184512,
+      "sha256": "df70126aa068f81fcd6e09103465e558d440756d9aeddf7195c57ad077685d66"
+    },
+    "ps4_link_x": {
+      "path": "C:\\dgps4-a36\\toolchain\\OpenOrbis\\PS4Toolchain\\link.x",
+      "bytes": 1736,
+      "sha256": "e52b4bf39ecf6db66c861d130fe89a67aec6e34c5af394faf60331a1655769c1"
+    },
+    "ps4_crt1": {
+      "path": "C:\\dgps4-a36\\toolchain\\OpenOrbis\\PS4Toolchain\\lib\\crt1.o",
+      "bytes": 3624,
+      "sha256": "4173c4401c0b5d0a72c2641f712982bb38a78e346515278a32fa99d4bbf9dd86"
+    },
+    "psbc_openorbis_compat": {
+      "path": "C:\\dgps4-a36\\toolchain\\psbc-work\\opengnm\\include\\gnmdriver.h",
+      "bytes": 26380,
+      "sha256": "c73e416aff0c7f6547cafc8be79f0b9f6f860c45b33fb5eee018f6fa3b2daa58"
+    },
+    "psbc_build_info_sha256": "4138c63543c4d30db07d41bbbcfe73ba50e74587ac237db9b87b4ac1338a7b17"
+  },
+  "overall_pass": true,
+  "failed_gates": []
+}

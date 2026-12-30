@@ -1,0 +1,219 @@
+{
+  "checks": [
+    {
+      "detail": "magic=7f454c46",
+      "name": "elf_magic",
+      "ok": true
+    },
+    {
+      "detail": "bytes=7950664",
+      "name": "elf_nonempty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "readelf_header",
+      "ok": true
+    },
+    {
+      "detail": "ELF64",
+      "name": "elf64",
+      "ok": true
+    },
+    {
+      "detail": "Advanced Micro Devices X86-64",
+      "name": "elf_x86_64",
+      "ok": true
+    },
+    {
+      "detail": "DYN (Position-Independent Executable file)",
+      "name": "elf_dyn",
+      "ok": true
+    },
+    {
+      "detail": "0xb84e8",
+      "name": "elf_entry",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "readelf_dynamic",
+      "ok": true
+    },
+    {
+      "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so",
+      "name": "needed:libkernel.so",
+      "ok": true
+    },
+    {
+      "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so",
+      "name": "needed:libSceAudioOut.so",
+      "ok": true
+    },
+    {
+      "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so",
+      "name": "needed:libScePad.so",
+      "ok": true
+    },
+    {
+      "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so",
+      "name": "needed:libSceUserService.so",
+      "ok": true
+    },
+    {
+      "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so",
+      "name": "needed:libSceVideoOut.so",
+      "ok": true
+    },
+    {
+      "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so",
+      "name": "needed:libSceGnmDriver.so",
+      "ok": true
+    },
+    {
+      "detail": "unexpected=none",
+      "name": "needed_ps4_only",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "readelf_symbols",
+      "ok": true
+    },
+    {
+      "detail": "GLOBAL main symbol defined",
+      "name": "defines_main",
+      "ok": true
+    },
+    {
+      "detail": "defined symbol present",
+      "name": "symbol:createPs4GcmBackend",
+      "ok": true
+    },
+    {
+      "detail": "defined symbol present",
+      "name": "symbol:Ps4GnmBackend",
+      "ok": true
+    },
+    {
+      "detail": "defined symbol present",
+      "name": "symbol:Ps4GnmDevice",
+      "ok": true
+    },
+    {
+      "detail": "defined symbol present",
+      "name": "symbol:Ps4VideoPresenter",
+      "ok": true
+    },
+    {
+      "detail": "defined symbol present",
+      "name": "symbol:Ps4VideoPresentation",
+      "ok": true
+    },
+    {
+      "detail": "defined symbol present",
+      "name": "symbol:RuntimeStateTelemetry",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:sceAudioOutOpen",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:sceAudioOutOutput",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:scePadOpen",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:scePadReadState",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:sceUserServiceInitialize",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:sceVideoOutOpen",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:sceGnmSubmitAndFlipCommandBuffers",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:sceGnmSubmitDone",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:sceGnmFlushGarlic",
+      "ok": true
+    },
+    {
+      "detail": "undefined import present",
+      "name": "import:sceGnmDrawInitDefaultHardwareState350",
+      "ok": true
+    },
+    {
+      "detail": "count=14 names=sceGnmDrawIndex,sceGnmDrawIndexIndirect,sceGnmDrawIndexIndirectCountMulti,sceGnmDrawIndexIndirectMulti,sceGnmDrawIndexOffset,sceGnmDrawIndirect,sceGnmDrawIndirectMulti,sceGnmDrawInitDefaultHardwareState350...",
+      "name": "scegnm_imports",
+      "ok": true
+    }
+  ],
+  "command": "elf-audit profile=p28",
+  "details": {
+    "bytes": 7950664,
+    "defined_symbol_count": 17900,
+    "elf_path": "C:\\dgps4-a36\\work\\ps4-p92owner-out\\drunken_goddess.elf",
+    "markers_found": {
+      "defined": [
+        "createPs4GcmBackend",
+        "Ps4GnmBackend",
+        "Ps4GnmDevice",
+        "Ps4VideoPresenter",
+        "Ps4VideoPresentation",
+        "RuntimeStateTelemetry"
+      ],
+      "undefined": [
+        "sceAudioOutOpen",
+        "sceAudioOutOutput",
+        "scePadOpen",
+        "scePadReadState",
+        "sceUserServiceInitialize",
+        "sceVideoOutOpen",
+        "sceGnmSubmitAndFlipCommandBuffers",
+        "sceGnmSubmitDone",
+        "sceGnmFlushGarlic",
+        "sceGnmDrawInitDefaultHardwareState350"
+      ]
+    },
+    "needed": [
+      "libSceAudioOut.so",
+      "libSceGnmDriver.so",
+      "libScePad.so",
+      "libSceUserService.so",
+      "libSceVideoOut.so",
+      "libkernel.so"
+    ],
+    "nm_demangled_symbol_count": 17322,
+    "profile": "p28",
+    "sce_gnm_import_count": 14,
+    "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+    "undefined_symbol_count": 146
+  },
+  "failed_checks": [],
+  "generated_utc": "2026-12-30T18:26:56Z",
+  "passed": true,
+  "schema": "dg_p28_verify_v1"
+}

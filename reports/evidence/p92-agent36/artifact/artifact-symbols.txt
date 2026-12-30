@@ -1,0 +1,41 @@
+ELF: drunken_goddess.elf sha256=d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35 bytes=7950664
+llvm-nm -C lines: 17468
+RuntimeEngine:: = 83
+MainGameSession:: = 11
+BootFlow:: = 6
+UiFlowRuntime:: = 62
+event_runtime:: = 197
+D04RenderSink:: = 20
+RuntimeStateTelemetry:: = 12
+Ps4GnmBackend = 24
+Ps4GnmDevice = 24
+createPs4GcmBackend = 1
+dispatchEntryFlowInput = 1
+RuntimeEntryBridge = 1
+
+llvm-nm selected symbols:
+00000000000030d0 t (anonymous namespace)::RuntimeEntryBridge::~RuntimeEntryBridge()
+00000000000c05d0 T dg::ps4app::RuntimeEngine::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c0700 T dg::ps4app::RuntimeEngine::openSearch(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c06c0 T dg::ps4app::RuntimeEngine::beginNewGame(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c0780 T dg::ps4app::RuntimeEngine::openSaveLoad(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c0760 T dg::ps4app::RuntimeEngine::openSettings(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c07e0 T dg::ps4app::RuntimeEngine::renderOverlay(dg::ui::RenderSink&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c0720 T dg::ps4app::RuntimeEngine::completeSearch(bool, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c06e0 T dg::ps4app::RuntimeEngine::launchGameplay(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c0610 T dg::ps4app::RuntimeEngine::tick(double)
+00000000000c05f0 T dg::ps4app::RuntimeEngine::start(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c0630 T dg::ps4app::RuntimeEngine::shutdown()
+00000000000c0740 T dg::ps4app::RuntimeEngine::pauseGame(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c8e60 T dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bool*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000c8d90 T dg::ps4app::selectEntryFlowCommand(dg::ps4app::RuntimeFlowState, dg::input::FrameState const&)
+
+llvm-readobj --needed-libs:
+NeededLibraries [
+  libSceAudioOut.so
+  libSceGnmDriver.so
+  libScePad.so
+  libSceUserService.so
+  libSceVideoOut.so
+  libkernel.so
+]

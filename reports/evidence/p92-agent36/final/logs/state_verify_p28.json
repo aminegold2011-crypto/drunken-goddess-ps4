@@ -1,0 +1,183 @@
+{
+  "checks": [
+    {
+      "detail": "events=9",
+      "name": "state_records_present",
+      "ok": true
+    },
+    {
+      "detail": "covered=9/9 missing=none",
+      "name": "flow_coverage_9_of_9",
+      "ok": true
+    },
+    {
+      "detail": "summaries=1 transitions=9",
+      "name": "state_summary_valid",
+      "ok": true
+    },
+    {
+      "detail": "errors=0",
+      "name": "state_sequence_valid",
+      "ok": true
+    }
+  ],
+  "command": "state-audit",
+  "details": {
+    "errors": [],
+    "events": [
+      {
+        "coverage": 1,
+        "detail": "start",
+        "dwell_ms": 0,
+        "elapsed_ms": 141,
+        "frame": 0,
+        "line": 1,
+        "name": "boot",
+        "prev": "none",
+        "seq": 1,
+        "trigger": "boot_flow",
+        "visits": 1
+      },
+      {
+        "coverage": 2,
+        "detail": "WB_Title",
+        "dwell_ms": 133,
+        "elapsed_ms": 274,
+        "frame": 0,
+        "line": 2,
+        "name": "title",
+        "prev": "boot",
+        "seq": 2,
+        "trigger": "boot_title_reached",
+        "visits": 1
+      },
+      {
+        "coverage": 3,
+        "detail": "title",
+        "dwell_ms": 0,
+        "elapsed_ms": 274,
+        "frame": 1,
+        "line": 3,
+        "name": "menu",
+        "prev": "title",
+        "seq": 3,
+        "trigger": "title_new_game",
+        "visits": 1
+      },
+      {
+        "coverage": 4,
+        "detail": "main_game",
+        "dwell_ms": 25,
+        "elapsed_ms": 299,
+        "frame": 2,
+        "line": 4,
+        "name": "bar",
+        "prev": "menu",
+        "seq": 4,
+        "trigger": "launch_gameplay",
+        "visits": 1
+      },
+      {
+        "coverage": 5,
+        "detail": "search_mode",
+        "dwell_ms": 7,
+        "elapsed_ms": 306,
+        "frame": 3,
+        "line": 5,
+        "name": "search",
+        "prev": "bar",
+        "seq": 5,
+        "trigger": "open_search",
+        "visits": 1
+      },
+      {
+        "coverage": 6,
+        "detail": "win",
+        "dwell_ms": 2,
+        "elapsed_ms": 308,
+        "frame": 4,
+        "line": 6,
+        "name": "result",
+        "prev": "search",
+        "seq": 6,
+        "trigger": "search_result_win",
+        "visits": 1
+      },
+      {
+        "coverage": 7,
+        "detail": "game_menu",
+        "dwell_ms": 25,
+        "elapsed_ms": 334,
+        "frame": 5,
+        "line": 7,
+        "name": "pause",
+        "prev": "result",
+        "seq": 7,
+        "trigger": "pause_game",
+        "visits": 1
+      },
+      {
+        "coverage": 8,
+        "detail": "settings_basic",
+        "dwell_ms": 11,
+        "elapsed_ms": 346,
+        "frame": 6,
+        "line": 8,
+        "name": "settings",
+        "prev": "pause",
+        "seq": 8,
+        "trigger": "open_settings",
+        "visits": 1
+      },
+      {
+        "coverage": 9,
+        "detail": "profile_roundtrip",
+        "dwell_ms": 15,
+        "elapsed_ms": 361,
+        "frame": 7,
+        "line": 9,
+        "name": "save_load",
+        "prev": "settings",
+        "seq": 9,
+        "trigger": "open_save_load",
+        "visits": 1
+      }
+    ],
+    "missing_states": [],
+    "state_counts": {
+      "bar": 1,
+      "boot": 1,
+      "menu": 1,
+      "pause": 1,
+      "result": 1,
+      "save_load": 1,
+      "search": 1,
+      "settings": 1,
+      "title": 1
+    },
+    "state_order": [
+      "boot",
+      "title",
+      "menu",
+      "bar",
+      "search",
+      "result",
+      "pause",
+      "settings",
+      "save_load"
+    ],
+    "summary": {
+      "coverage": "9/9",
+      "current": "save_load",
+      "elapsed_ms": "389",
+      "frame": "9",
+      "missing": "none",
+      "transitions": "9",
+      "visits": "boot:1,title:1,menu:1,bar:1,search:1,result:1,pause:1,settings:1,save_load:1"
+    }
+  },
+  "failed_checks": [],
+  "generated_utc": "2026-12-30T18:26:56Z",
+  "passed": true,
+  "schema": "dg_p28_verify_v1"
+}
