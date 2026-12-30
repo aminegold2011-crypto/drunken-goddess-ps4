@@ -354,6 +354,12 @@ if(NOT DG_TARGET_PS4)
       WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
     set_tests_properties(gameplay.p16_agent45_signed_number PROPERTIES
       ENVIRONMENT "PYTHONUTF8=1")
+    add_test(NAME gameplay.p16_agent20_p89_search_trace
+      COMMAND "${Python3_EXECUTABLE}" -m unittest
+        tests.gameplay.test_p16_agent20_p89_search_trace
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+    set_tests_properties(gameplay.p16_agent20_p89_search_trace PROPERTIES
+      ENVIRONMENT "PYTHONUTF8=1")
   endif()
   if(TARGET dg_p16_agent32_fam_conformance)
     add_test(NAME gameplay.p16_agent32_fam_exe_conformance
