@@ -28,6 +28,7 @@ import io
 import json
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -318,10 +319,19 @@ class P89SearchTraceCliTests(unittest.TestCase):
         self.assertEqual(payload["localization_observations"], 4)
         self.assertEqual(payload["observations"], 4)
         self.assertEqual(payload["fixture_sha256"], FIXTURE_SHA256)
-        self.assertFalse(payload["source_regenerated"])
+        # The tool auto-detects committed p89 original goldens when present
+        # (merged p89 slice); without them --check must not claim regeneration.
+        default_goldens = REPO_ROOT / "tools" / "parity" / "goldens" / "originals"
+        has_default_goldens = (default_goldens / "p02" / "p02.full_flow.jsonl").is_file() and (
+            default_goldens / "p49" / "p49.late_flow.jsonl"
+        ).is_file()
+        self.assertEqual(payload["source_regenerated"], has_default_goldens)
 
     def test_emit_requires_goldens(self):
-        code, out, err = self.run_main(["--emit"])
+        # Exercise the no-goldens error path on a root that has no committed
+        # p89 originals, independent of whether the p89 slice is merged.
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out, err = self.run_main(["--emit", "--root", tmp])
         self.assertEqual(code, 1)
         self.assertIn("--emit requires --goldens", err)
 

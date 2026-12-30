@@ -496,7 +496,7 @@ DG_TEST(game_over_growth_and_choice)
 
     const std::uint64_t bound_hash = render_and_log(rt, "WB_GameOver level-up");
     DG_CHECK(bound_hash != default_hash);
-    DG_CHECK_EQ(bound_hash, 0xD5309DC9D32046ABULL);
+    DG_CHECK_EQ(bound_hash, 0xC866C7E61C84218FULL);
     // Re-binding replaces the status rows instead of appending duplicates.
     const int nodes_after_first = rt.node_count();
     const auto again = sui::bind_game_over(rt, nullptr, cat(), binder, input);

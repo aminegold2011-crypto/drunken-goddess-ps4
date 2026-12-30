@@ -478,7 +478,8 @@ SessionPolicies default_session_policies() {
     // T12/T13: the recovered Kismet predicate is
     // BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) (agent-36 decode);
     // the exact native helper bodies / ForceSuggest writer remain a documented
-    // partial guard, so the host seam is retained. Default false.    policies.suggest_rules_fast_path = [](const SessionContext&) { return false; };
+    // partial guard, so the host seam is retained. Default false.
+    policies.suggest_rules_fast_path = [](const SessionContext&) { return false; };
     // T13 main path accepts the randomly selected rule when one is eligible.
     policies.accept_fam_rule_suggestion = [](const SessionContext&, int suggested_rule_id) {
         return suggested_rule_id > 0;
