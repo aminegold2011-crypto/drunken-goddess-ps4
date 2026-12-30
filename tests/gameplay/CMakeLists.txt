@@ -76,6 +76,17 @@ target_link_libraries(dg_scoring_recovered_tests PRIVATE
   dg_gameplay_data
   dg_warnings)
 
+# p16 agent-5 independent scoring conformance harness: thin JSONL adapter over
+# the public scoring_vector_runner API; differential comparison is performed by
+# tools/gameplay/p16_agent5_scoring_conformance.py (new files only).
+add_executable(dg_p16_agent5_scoring_conformance
+  p16_agent5_scoring_conformance.cpp)
+target_include_directories(dg_p16_agent5_scoring_conformance PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_p16_agent5_scoring_conformance PRIVATE
+  dg_scoring
+  dg_gameplay_data
+  dg_warnings)
+
 # r15 main-game session controller tests (b05 evidence tables, state flows,
 # bust/game-over/ending branches, deterministic full-round scenario).
 if(TARGET dg_gameplay_session)
@@ -103,6 +114,15 @@ if(NOT DG_TARGET_PS4)
   endif()
   add_test(NAME gameplay.scoring COMMAND dg_scoring_tests)
   add_test(NAME gameplay.scoring_recovered COMMAND dg_scoring_recovered_tests)
+  find_package(Python3 COMPONENTS Interpreter QUIET)
+  if(Python3_Interpreter_FOUND)
+    add_test(NAME gameplay.p16_agent5_scoring_conformance
+      COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent5_scoring_conformance.py"
+        --harness "$<TARGET_FILE:dg_p16_agent5_scoring_conformance>"
+        --extra-vectors "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p16_agent5_extra_vectors.json"
+        --quiet)
+  endif()
   if(TARGET dg_gameplay_session_tests)
     add_test(NAME gameplay.session_controller COMMAND dg_gameplay_session_tests)
   endif()
