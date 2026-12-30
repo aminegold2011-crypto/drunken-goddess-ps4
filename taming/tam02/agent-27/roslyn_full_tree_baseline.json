@@ -1,0 +1,3048 @@
+{
+  "src": "C:\\taming\\newpass7",
+  "file_count": 388,
+  "ref_count": 168,
+  "exit_code": 1,
+  "seconds": 7.16,
+  "errors": 17031,
+  "warnings_parsed": 11455,
+  "error_codes": {
+    "CS0030": 9238,
+    "CS0019": 2276,
+    "CS1061": 1904,
+    "CS0266": 1049,
+    "CS0037": 826,
+    "CS0122": 555,
+    "CS0029": 378,
+    "CS0023": 280,
+    "CS1510": 93,
+    "CS1503": 77,
+    "CS0234": 48,
+    "CS1950": 43,
+    "CS0165": 34,
+    "CS1678": 33,
+    "CS0191": 32,
+    "CS1661": 30,
+    "CS0177": 22,
+    "CS0123": 19,
+    "CS0079": 16,
+    "CS0269": 15,
+    "CS0272": 14,
+    "CS0103": 13,
+    "CS0716": 11,
+    "CS0426": 4,
+    "CS0149": 3,
+    "CS8172": 3,
+    "CS0161": 3,
+    "CS0200": 2,
+    "CS0020": 2,
+    "CS0246": 2,
+    "CS0117": 2,
+    "CS0128": 2,
+    "CS8174": 1,
+    "CS1686": 1
+  },
+  "files_with_errors": 282,
+  "per_file": {
+    "DemoShowcase.cs": {
+      "total": 576,
+      "codes": {
+        "CS0030": 398,
+        "CS1061": 84,
+        "CS0037": 40,
+        "CS0029": 18,
+        "CS0266": 17,
+        "CS0019": 13,
+        "CS0023": 3,
+        "CS0122": 1,
+        "CS0161": 1,
+        "CS1510": 1
+      }
+    },
+    "FacePartTransitions.cs": {
+      "total": 423,
+      "codes": {
+        "CS0030": 169,
+        "CS1061": 168,
+        "CS0037": 34,
+        "CS0266": 25,
+        "CS0029": 13,
+        "CS0019": 10,
+        "CS0023": 2,
+        "CS1661": 1,
+        "CS1678": 1
+      }
+    },
+    "LockerMiniGame\\ChangingRoomManager.cs": {
+      "total": 422,
+      "codes": {
+        "CS0030": 161,
+        "CS0266": 78,
+        "CS0037": 71,
+        "CS0019": 54,
+        "CS0029": 30,
+        "CS0023": 14,
+        "CS1061": 12,
+        "CS0269": 2
+      }
+    },
+    "Reception\\Controllers\\CommandExecutor.cs": {
+      "total": 420,
+      "codes": {
+        "CS0030": 227,
+        "CS0019": 131,
+        "CS0266": 21,
+        "CS1061": 18,
+        "CS0122": 12,
+        "CS0023": 8,
+        "CS1510": 3
+      }
+    },
+    "WRMY\\Lobby\\MeasureDetailPage.cs": {
+      "total": 394,
+      "codes": {
+        "CS0030": 253,
+        "CS0019": 40,
+        "CS0266": 25,
+        "CS0037": 19,
+        "CS1061": 16,
+        "CS0029": 15,
+        "CS0177": 11,
+        "CS0716": 7,
+        "CS0234": 3,
+        "CS0165": 2,
+        "CS0023": 2,
+        "CS1510": 1
+      }
+    },
+    "TargetManager.cs": {
+      "total": 386,
+      "codes": {
+        "CS0030": 310,
+        "CS1061": 17,
+        "CS0019": 17,
+        "CS0266": 15,
+        "CS0029": 15,
+        "CS1510": 5,
+        "CS0037": 5,
+        "CS0023": 2
+      }
+    },
+    "ArinRequest.cs": {
+      "total": 378,
+      "codes": {
+        "CS0030": 229,
+        "CS1061": 50,
+        "CS0037": 39,
+        "CS0019": 21,
+        "CS0029": 12,
+        "CS1678": 6,
+        "CS1510": 5,
+        "CS1661": 5,
+        "CS0122": 4,
+        "CS0079": 2,
+        "CS0266": 2,
+        "CS0023": 2,
+        "CS0165": 1
+      }
+    },
+    "MassageTutorial.cs": {
+      "total": 360,
+      "codes": {
+        "CS0030": 215,
+        "CS1061": 38,
+        "CS0122": 31,
+        "CS0019": 24,
+        "CS0266": 20,
+        "CS0029": 13,
+        "CS1510": 4,
+        "CS1661": 3,
+        "CS1678": 3,
+        "CS0023": 3,
+        "CS0037": 3,
+        "CS0165": 1,
+        "CS0246": 1,
+        "CS0103": 1
+      }
+    },
+    "ActionListPanel.cs": {
+      "total": 331,
+      "codes": {
+        "CS0030": 245,
+        "CS0037": 26,
+        "CS1061": 21,
+        "CS0029": 21,
+        "CS0266": 9,
+        "CS0019": 6,
+        "CS0122": 2,
+        "CS0023": 1
+      }
+    },
+    "Reception\\Controllers\\ExpressionResolver.cs": {
+      "total": 288,
+      "codes": {
+        "CS0030": 220,
+        "CS0019": 41,
+        "CS0266": 10,
+        "CS1061": 8,
+        "CS0023": 5,
+        "CS1510": 4
+      }
+    },
+    "Lobby\\DateSkip\\CalendarGridUI.cs": {
+      "total": 287,
+      "codes": {
+        "CS0030": 205,
+        "CS0037": 32,
+        "CS0019": 14,
+        "CS1061": 13,
+        "CS0266": 12,
+        "CS0029": 8,
+        "CS0023": 2,
+        "CS0165": 1
+      }
+    },
+    "ActionOrderManager.cs": {
+      "total": 279,
+      "codes": {
+        "CS0030": 112,
+        "CS1061": 97,
+        "CS0037": 23,
+        "CS0122": 17,
+        "CS0266": 13,
+        "CS0019": 10,
+        "CS0426": 2,
+        "CS0029": 2,
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS0023": 1
+      }
+    },
+    "MTimingBar.cs": {
+      "total": 278,
+      "codes": {
+        "CS0030": 223,
+        "CS1061": 21,
+        "CS0037": 17,
+        "CS0029": 9,
+        "CS0019": 4,
+        "CS0266": 2,
+        "CS1510": 1,
+        "CS0165": 1
+      }
+    },
+    "WRMY\\Lobby\\OpeningStageScript.cs": {
+      "total": 263,
+      "codes": {
+        "CS0030": 154,
+        "CS0019": 32,
+        "CS1061": 27,
+        "CS0266": 18,
+        "CS0023": 18,
+        "CS0037": 10,
+        "CS1678": 2,
+        "CS1661": 1,
+        "CS0029": 1
+      }
+    },
+    "TMPro\\Examples\\TMP_TextSelector_B.cs": {
+      "total": 252,
+      "codes": {
+        "CS0019": 203,
+        "CS0030": 49
+      }
+    },
+    "WRMY\\Legal\\BuyFullVersionMenu.cs": {
+      "total": 252,
+      "codes": {
+        "CS0030": 176,
+        "CS0037": 44,
+        "CS0266": 15,
+        "CS0029": 9,
+        "CS0234": 2,
+        "CS0123": 2,
+        "CS0019": 2,
+        "CS1061": 1,
+        "CS0023": 1
+      }
+    },
+    "WRMY\\Opening\\PlayerNameEntry.cs": {
+      "total": 252,
+      "codes": {
+        "CS0030": 182,
+        "CS1061": 35,
+        "CS0037": 22,
+        "CS0266": 4,
+        "CS0122": 4,
+        "CS0019": 3,
+        "CS0029": 2
+      }
+    },
+    "TooltipPanel.cs": {
+      "total": 248,
+      "codes": {
+        "CS0030": 198,
+        "CS0037": 28,
+        "CS0029": 15,
+        "CS0266": 7
+      }
+    },
+    "SleepCutController.cs": {
+      "total": 212,
+      "codes": {
+        "CS0030": 140,
+        "CS0019": 22,
+        "CS0266": 14,
+        "CS0037": 11,
+        "CS1061": 11,
+        "CS0122": 5,
+        "CS0023": 5,
+        "CS0029": 3,
+        "CS0165": 1
+      }
+    },
+    "ResultPanel.cs": {
+      "total": 211,
+      "codes": {
+        "CS0030": 133,
+        "CS1061": 54,
+        "CS0029": 9,
+        "CS0019": 8,
+        "CS0266": 5,
+        "CS0037": 2
+      }
+    },
+    "VoiceReferenceReel.cs": {
+      "total": 202,
+      "codes": {
+        "CS0030": 78,
+        "CS1503": 64,
+        "CS1950": 32,
+        "CS0019": 14,
+        "CS1061": 5,
+        "CS0023": 4,
+        "CS0266": 4,
+        "CS0246": 1
+      }
+    },
+    "WRMY\\Lobby\\HStatusPage.cs": {
+      "total": 198,
+      "codes": {
+        "CS0030": 113,
+        "CS0266": 26,
+        "CS0037": 23,
+        "CS0019": 10,
+        "CS0023": 4,
+        "CS0079": 4,
+        "CS0029": 4,
+        "CS1061": 4,
+        "CS0122": 3,
+        "CS1510": 3,
+        "CS0234": 2,
+        "CS0123": 2
+      }
+    },
+    "LockerMiniGame\\LockerGameManager.cs": {
+      "total": 197,
+      "codes": {
+        "CS0030": 95,
+        "CS0266": 50,
+        "CS0037": 16,
+        "CS0029": 14,
+        "CS0023": 9,
+        "CS0019": 7,
+        "CS1510": 3,
+        "CS0020": 2,
+        "CS0149": 1
+      }
+    },
+    "WRMY\\Lobby\\TimeSlotCard.cs": {
+      "total": 197,
+      "codes": {
+        "CS0030": 172,
+        "CS0019": 7,
+        "CS0029": 6,
+        "CS0037": 5,
+        "CS0266": 5,
+        "CS1061": 1,
+        "CS0122": 1
+      }
+    },
+    "ArinMood.cs": {
+      "total": 178,
+      "codes": {
+        "CS0030": 136,
+        "CS1061": 11,
+        "CS0266": 10,
+        "CS0019": 9,
+        "CS0029": 9,
+        "CS0122": 1,
+        "CS0037": 1,
+        "CS0023": 1
+      }
+    },
+    "WRMY\\Lobby\\ProfileArinLook.cs": {
+      "total": 178,
+      "codes": {
+        "CS0030": 102,
+        "CS0037": 29,
+        "CS0019": 24,
+        "CS0023": 5,
+        "CS1061": 5,
+        "CS0266": 4,
+        "CS1510": 2,
+        "CS1503": 2,
+        "CS0128": 2,
+        "CS0103": 1,
+        "CS1686": 1,
+        "CS0029": 1
+      }
+    },
+    "WRMY\\Lobby\\ChoiceOverlay.cs": {
+      "total": 174,
+      "codes": {
+        "CS0030": 156,
+        "CS0029": 10,
+        "CS0019": 5,
+        "CS0266": 2,
+        "CS0165": 1
+      }
+    },
+    "S1Massage.cs": {
+      "total": 162,
+      "codes": {
+        "CS1061": 75,
+        "CS0030": 66,
+        "CS0037": 8,
+        "CS0029": 6,
+        "CS0019": 4,
+        "CS0122": 3
+      }
+    },
+    "WRMY\\Lobby\\FertilityPage.cs": {
+      "total": 157,
+      "codes": {
+        "CS0030": 72,
+        "CS0019": 38,
+        "CS0266": 27,
+        "CS0029": 6,
+        "CS0079": 4,
+        "CS0122": 4,
+        "CS0023": 3,
+        "CS0037": 2,
+        "CS1510": 1
+      }
+    },
+    "WRMY\\Opening\\OpeningCuts.cs": {
+      "total": 151,
+      "codes": {
+        "CS0030": 125,
+        "CS0019": 15,
+        "CS1061": 7,
+        "CS0023": 2,
+        "CS0266": 1,
+        "CS0165": 1
+      }
+    },
+    "BodyPoseController.cs": {
+      "total": 150,
+      "codes": {
+        "CS0122": 67,
+        "CS1061": 34,
+        "CS0030": 32,
+        "CS0266": 8,
+        "CS0019": 7,
+        "CS0023": 1,
+        "CS0272": 1
+      }
+    },
+    "PlaybackSpeedButton.cs": {
+      "total": 149,
+      "codes": {
+        "CS0030": 89,
+        "CS0037": 26,
+        "CS0019": 12,
+        "CS0029": 9,
+        "CS0266": 6,
+        "CS0023": 6,
+        "CS1510": 1
+      }
+    },
+    "SelfActions.cs": {
+      "total": 149,
+      "codes": {
+        "CS0030": 80,
+        "CS1061": 35,
+        "CS0266": 14,
+        "CS0019": 10,
+        "CS0023": 5,
+        "CS1510": 2,
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS0029": 1
+      }
+    },
+    "RageReaction.cs": {
+      "total": 148,
+      "codes": {
+        "CS0030": 74,
+        "CS0019": 19,
+        "CS0037": 18,
+        "CS0266": 11,
+        "CS0122": 9,
+        "CS1061": 8,
+        "CS0165": 3,
+        "CS0029": 2,
+        "CS1510": 2,
+        "CS0023": 2
+      }
+    },
+    "WRMY\\Legal\\CreditsMenu.cs": {
+      "total": 145,
+      "codes": {
+        "CS0030": 89,
+        "CS0037": 22,
+        "CS0266": 13,
+        "CS0019": 6,
+        "CS0029": 3,
+        "CS0023": 3,
+        "CS1061": 3,
+        "CS0234": 2,
+        "CS0123": 2,
+        "CS0122": 2
+      }
+    },
+    "Reception\\Controllers\\GuestController.cs": {
+      "total": 144,
+      "codes": {
+        "CS0266": 49,
+        "CS0030": 35,
+        "CS0019": 24,
+        "CS1061": 16,
+        "CS0272": 10,
+        "CS0023": 5,
+        "CS0234": 4,
+        "CS0165": 1
+      }
+    },
+    "DialogueManager.cs": {
+      "total": 143,
+      "codes": {
+        "CS1061": 55,
+        "CS0030": 46,
+        "CS0037": 14,
+        "CS0019": 13,
+        "CS0122": 12,
+        "CS0029": 2,
+        "CS0266": 1
+      }
+    },
+    "WRMY\\Lobby\\SecretCodeWindow.cs": {
+      "total": 143,
+      "codes": {
+        "CS0030": 126,
+        "CS0266": 4,
+        "CS0037": 4,
+        "CS0029": 3,
+        "CS1061": 3,
+        "CS0122": 2,
+        "CS0103": 1
+      }
+    },
+    "WRMY\\Lobby\\LobbyToast.cs": {
+      "total": 135,
+      "codes": {
+        "CS0030": 93,
+        "CS0037": 21,
+        "CS0029": 9,
+        "CS0019": 5,
+        "CS0266": 3,
+        "CS0023": 2,
+        "CS1061": 1,
+        "CS0122": 1
+      }
+    },
+    "WRMY\\Lobby\\FertilityCycle.cs": {
+      "total": 133,
+      "codes": {
+        "CS0019": 89,
+        "CS1061": 15,
+        "CS0030": 9,
+        "CS0266": 9,
+        "CS0122": 4,
+        "CS0103": 4,
+        "CS0269": 3
+      }
+    },
+    "MassageEnding.cs": {
+      "total": 131,
+      "codes": {
+        "CS0030": 64,
+        "CS0019": 22,
+        "CS1061": 20,
+        "CS0266": 10,
+        "CS0122": 6,
+        "CS0023": 5,
+        "CS0029": 2,
+        "CS0037": 1,
+        "CS0269": 1
+      }
+    },
+    "WRMY\\Lobby\\XwitterFeed.cs": {
+      "total": 130,
+      "codes": {
+        "CS0019": 36,
+        "CS1061": 30,
+        "CS0030": 29,
+        "CS1950": 11,
+        "CS1503": 11,
+        "CS1661": 4,
+        "CS1678": 4,
+        "CS0023": 2,
+        "CS0269": 2,
+        "CS0266": 1
+      }
+    },
+    "SRouteMassage.cs": {
+      "total": 126,
+      "codes": {
+        "CS0030": 78,
+        "CS1061": 29,
+        "CS0019": 8,
+        "CS0023": 3,
+        "CS0266": 3,
+        "CS0122": 2,
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS0029": 1
+      }
+    },
+    "WRMY\\Lobby\\MeasureDatabasePage.cs": {
+      "total": 126,
+      "codes": {
+        "CS0030": 94,
+        "CS0266": 14,
+        "CS0037": 8,
+        "CS0019": 5,
+        "CS0023": 2,
+        "CS0029": 1,
+        "CS1061": 1,
+        "CS0165": 1
+      }
+    },
+    "WRMY\\Lobby\\SensitivityPage.cs": {
+      "total": 126,
+      "codes": {
+        "CS0030": 91,
+        "CS0037": 14,
+        "CS0019": 8,
+        "CS0266": 7,
+        "CS0029": 3,
+        "CS1061": 2,
+        "CS1510": 1
+      }
+    },
+    "TMPro\\Examples\\VertexZoom.cs": {
+      "total": 125,
+      "codes": {
+        "CS0019": 82,
+        "CS0030": 43
+      }
+    },
+    "TMPro\\Examples\\SkewTextExample.cs": {
+      "total": 123,
+      "codes": {
+        "CS0019": 72,
+        "CS0030": 26,
+        "CS1061": 21,
+        "CS0122": 3,
+        "CS0023": 1
+      }
+    },
+    "WRMY\\Lobby\\EEPRoomTooltip.cs": {
+      "total": 123,
+      "codes": {
+        "CS0030": 76,
+        "CS0019": 22,
+        "CS0266": 7,
+        "CS0029": 5,
+        "CS0023": 4,
+        "CS1510": 3,
+        "CS0234": 2,
+        "CS0123": 2,
+        "CS1061": 2
+      }
+    },
+    "ActionEntryButton.cs": {
+      "total": 121,
+      "codes": {
+        "CS0030": 82,
+        "CS1061": 17,
+        "CS0037": 14,
+        "CS0029": 5,
+        "CS0266": 2,
+        "CS0019": 1
+      }
+    },
+    "TMPro\\Examples\\WarpTextExample.cs": {
+      "total": 117,
+      "codes": {
+        "CS0019": 58,
+        "CS0030": 38,
+        "CS1061": 17,
+        "CS0122": 3,
+        "CS0023": 1
+      }
+    },
+    "PartCondition.cs": {
+      "total": 115,
+      "codes": {
+        "CS0030": 37,
+        "CS0122": 21,
+        "CS1061": 17,
+        "CS0266": 16,
+        "CS0019": 13,
+        "CS1678": 4,
+        "CS1661": 3,
+        "CS0023": 2,
+        "CS1510": 1,
+        "CS0037": 1
+      }
+    },
+    "DialogueTrigger.cs": {
+      "total": 114,
+      "codes": {
+        "CS0030": 44,
+        "CS1061": 28,
+        "CS0122": 19,
+        "CS0019": 8,
+        "CS0037": 7,
+        "CS0266": 5,
+        "CS0023": 1,
+        "CS0165": 1,
+        "CS0029": 1
+      }
+    },
+    "FaceController.cs": {
+      "total": 111,
+      "codes": {
+        "CS1061": 50,
+        "CS0030": 46,
+        "CS0019": 4,
+        "CS0029": 4,
+        "CS0122": 3,
+        "CS1510": 2,
+        "CS0266": 1,
+        "CS0023": 1
+      }
+    },
+    "TMPro\\Examples\\VertexShakeB.cs": {
+      "total": 109,
+      "codes": {
+        "CS0019": 71,
+        "CS0030": 36,
+        "CS0266": 1,
+        "CS0023": 1
+      }
+    },
+    "Letterbox16x9.cs": {
+      "total": 106,
+      "codes": {
+        "CS0030": 58,
+        "CS0266": 12,
+        "CS0019": 7,
+        "CS1061": 6,
+        "CS0037": 6,
+        "CS0029": 5,
+        "CS0023": 3,
+        "CS1661": 2,
+        "CS1678": 2,
+        "CS1510": 2,
+        "CS0234": 1,
+        "CS0165": 1,
+        "CS0122": 1
+      }
+    },
+    "Lobby\\DateSkip\\DateSkipController.cs": {
+      "total": 104,
+      "codes": {
+        "CS0030": 44,
+        "CS0019": 38,
+        "CS0122": 11,
+        "CS0266": 7,
+        "CS0023": 3,
+        "CS0029": 1
+      }
+    },
+    "ModeRuleHint.cs": {
+      "total": 103,
+      "codes": {
+        "CS0030": 86,
+        "CS0029": 8,
+        "CS0266": 5,
+        "CS0023": 2,
+        "CS0019": 1,
+        "CS1510": 1
+      }
+    },
+    "SubPoseTogglePill.cs": {
+      "total": 101,
+      "codes": {
+        "CS0030": 47,
+        "CS0037": 33,
+        "CS0019": 12,
+        "CS1061": 7,
+        "CS0266": 1,
+        "CS1510": 1
+      }
+    },
+    "UIManager.cs": {
+      "total": 101,
+      "codes": {
+        "CS0030": 76,
+        "CS0019": 11,
+        "CS0266": 4,
+        "CS0122": 4,
+        "CS0165": 4,
+        "CS0029": 1,
+        "CS1061": 1
+      }
+    },
+    "WRMY\\Lobby\\LobbyCuts.cs": {
+      "total": 100,
+      "codes": {
+        "CS0030": 51,
+        "CS1061": 16,
+        "CS0266": 11,
+        "CS0037": 9,
+        "CS0019": 7,
+        "CS0023": 5,
+        "CS1510": 1
+      }
+    },
+    "WRMY\\Lobby\\SpeakerFocus.cs": {
+      "total": 100,
+      "codes": {
+        "CS0030": 39,
+        "CS0019": 23,
+        "CS0037": 13,
+        "CS0266": 10,
+        "CS0023": 9,
+        "CS1510": 2,
+        "CS0234": 2,
+        "CS0123": 2
+      }
+    },
+    "MapManager.cs": {
+      "total": 95,
+      "codes": {
+        "CS0019": 52,
+        "CS0030": 19,
+        "CS1510": 12,
+        "CS0122": 8,
+        "CS0103": 4
+      }
+    },
+    "LockerMiniGame\\ArinLobbyFlow.cs": {
+      "total": 94,
+      "codes": {
+        "CS0030": 36,
+        "CS0122": 33,
+        "CS0019": 13,
+        "CS0266": 4,
+        "CS0023": 3,
+        "CS1061": 2,
+        "CS0037": 2,
+        "CS0272": 1
+      }
+    },
+    "SMMassage.cs": {
+      "total": 93,
+      "codes": {
+        "CS0030": 31,
+        "CS0266": 20,
+        "CS0122": 16,
+        "CS1061": 15,
+        "CS0023": 8,
+        "CS0019": 2,
+        "CS0029": 1
+      }
+    },
+    "WRMY\\Opening\\OpeningIntro.cs": {
+      "total": 93,
+      "codes": {
+        "CS0030": 70,
+        "CS1061": 9,
+        "CS0019": 6,
+        "CS0266": 4,
+        "CS0191": 1,
+        "CS0023": 1,
+        "CS1510": 1,
+        "CS0165": 1
+      }
+    },
+    "ArinNextPanel.cs": {
+      "total": 90,
+      "codes": {
+        "CS0030": 58,
+        "CS1061": 20,
+        "CS0029": 4,
+        "CS0266": 3,
+        "CS0037": 2,
+        "CS0019": 2,
+        "CS0023": 1
+      }
+    },
+    "Lobby\\DateSkip\\DateSkipSidePanel.cs": {
+      "total": 90,
+      "codes": {
+        "CS0030": 56,
+        "CS0019": 14,
+        "CS1061": 12,
+        "CS0266": 3,
+        "CS0177": 2,
+        "CS0023": 1,
+        "CS8172": 1,
+        "CS1510": 1
+      }
+    },
+    "WRMY\\Lobby\\StandingFace.cs": {
+      "total": 90,
+      "codes": {
+        "CS0030": 55,
+        "CS0037": 21,
+        "CS0266": 9,
+        "CS0019": 4,
+        "CS0023": 1
+      }
+    },
+    "StatusPageBuilder.cs": {
+      "total": 89,
+      "codes": {
+        "CS0030": 67,
+        "CS0019": 6,
+        "CS0037": 5,
+        "CS0177": 4,
+        "CS1061": 4,
+        "CS8172": 1,
+        "CS1510": 1,
+        "CS0266": 1
+      }
+    },
+    "TMPro\\Examples\\VertexShakeA.cs": {
+      "total": 88,
+      "codes": {
+        "CS0019": 44,
+        "CS0030": 29,
+        "CS0266": 14,
+        "CS0023": 1
+      }
+    },
+    "CharacterInteractionMenu.cs": {
+      "total": 86,
+      "codes": {
+        "CS1061": 39,
+        "CS0030": 17,
+        "CS0122": 15,
+        "CS0019": 9,
+        "CS0266": 2,
+        "CS0023": 2,
+        "CS0426": 2
+      }
+    },
+    "Reception\\Controllers\\PlayerController.cs": {
+      "total": 83,
+      "codes": {
+        "CS0030": 45,
+        "CS1061": 28,
+        "CS0037": 9,
+        "CS0165": 1
+      }
+    },
+    "Reception\\UI\\ObedienceLevelHint.cs": {
+      "total": 83,
+      "codes": {
+        "CS0030": 66,
+        "CS0029": 7,
+        "CS0266": 7,
+        "CS0019": 2,
+        "CS0023": 1
+      }
+    },
+    "Reception\\UI\\CommandBox.cs": {
+      "total": 82,
+      "codes": {
+        "CS1061": 47,
+        "CS0122": 12,
+        "CS0030": 9,
+        "CS0019": 6,
+        "CS0037": 5,
+        "CS1510": 1,
+        "CS1661": 1,
+        "CS1678": 1
+      }
+    },
+    "WRMY\\Lobby\\ChatTable.cs": {
+      "total": 81,
+      "codes": {
+        "CS0030": 28,
+        "CS1061": 27,
+        "CS0191": 8,
+        "CS0122": 5,
+        "CS0266": 4,
+        "CS0029": 3,
+        "CS0023": 2,
+        "CS0019": 2,
+        "CS1661": 1,
+        "CS1678": 1
+      }
+    },
+    "Reception\\Controllers\\MenuRegistry.cs": {
+      "total": 80,
+      "codes": {
+        "CS1061": 80
+      }
+    },
+    "TMPro\\Examples\\VertexJitter.cs": {
+      "total": 80,
+      "codes": {
+        "CS0019": 64,
+        "CS0030": 16
+      }
+    },
+    "M1Massage.cs": {
+      "total": 79,
+      "codes": {
+        "CS0030": 42,
+        "CS1061": 13,
+        "CS0037": 9,
+        "CS0266": 8,
+        "CS0019": 3,
+        "CS0103": 1,
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS0029": 1
+      }
+    },
+    "MRouteMassage.cs": {
+      "total": 76,
+      "codes": {
+        "CS0030": 41,
+        "CS0019": 17,
+        "CS1061": 12,
+        "CS0266": 5,
+        "CS0165": 1
+      }
+    },
+    "WRMY\\Lobby\\HintTooltip.cs": {
+      "total": 76,
+      "codes": {
+        "CS0030": 51,
+        "CS0019": 12,
+        "CS0029": 5,
+        "CS1510": 3,
+        "CS0023": 2,
+        "CS1061": 1,
+        "CS0122": 1,
+        "CS0266": 1
+      }
+    },
+    "OptionButtons.cs": {
+      "total": 73,
+      "codes": {
+        "CS0122": 29,
+        "CS0030": 23,
+        "CS0266": 7,
+        "CS0019": 7,
+        "CS0029": 3,
+        "CS0023": 1,
+        "CS1510": 1,
+        "CS0272": 1,
+        "CS0165": 1
+      }
+    },
+    "WRMY\\Lobby\\StartButtonGlow.cs": {
+      "total": 61,
+      "codes": {
+        "CS0030": 40,
+        "CS1061": 11,
+        "CS0037": 4,
+        "CS0019": 2,
+        "CS0165": 1,
+        "CS0029": 1,
+        "CS0266": 1,
+        "CS0023": 1
+      }
+    },
+    "OrderSlotDrag.cs": {
+      "total": 60,
+      "codes": {
+        "CS0030": 47,
+        "CS0037": 8,
+        "CS0029": 4,
+        "CS0266": 1
+      }
+    },
+    "IntensityBadge.cs": {
+      "total": 59,
+      "codes": {
+        "CS0030": 41,
+        "CS0037": 13,
+        "CS0029": 4,
+        "CS0266": 1
+      }
+    },
+    "TMPro\\Examples\\CameraController.cs": {
+      "total": 59,
+      "codes": {
+        "CS0030": 26,
+        "CS0122": 16,
+        "CS0019": 15,
+        "CS1510": 2
+      }
+    },
+    "WRMY\\Lobby\\HStatus.cs": {
+      "total": 58,
+      "codes": {
+        "CS0030": 34,
+        "CS0266": 6,
+        "CS0019": 5,
+        "CS0029": 4,
+        "CS1061": 3,
+        "CS0023": 3,
+        "CS0122": 2,
+        "CS0037": 1
+      }
+    },
+    "WRMY\\Lobby\\ChatStageBox.cs": {
+      "total": 57,
+      "codes": {
+        "CS0019": 19,
+        "CS0030": 17,
+        "CS0266": 11,
+        "CS0023": 3,
+        "CS0037": 3,
+        "CS1510": 3,
+        "CS0165": 1
+      }
+    },
+    "WRMY\\Lobby\\XwitterPage.cs": {
+      "total": 57,
+      "codes": {
+        "CS0030": 46,
+        "CS1061": 6,
+        "CS0019": 2,
+        "CS0023": 2,
+        "CS0266": 1
+      }
+    },
+    "WRMY\\Lobby\\LobbyEasterEggs.cs": {
+      "total": 55,
+      "codes": {
+        "CS0030": 41,
+        "CS0019": 7,
+        "CS0122": 3,
+        "CS1061": 3,
+        "CS0266": 1
+      }
+    },
+    "MassageModeUI.cs": {
+      "total": 53,
+      "codes": {
+        "CS0030": 23,
+        "CS0266": 12,
+        "CS1061": 8,
+        "CS0023": 6,
+        "CS0019": 2,
+        "CS1661": 1,
+        "CS1678": 1
+      }
+    },
+    "LockerMiniGame\\TimerGauge.cs": {
+      "total": 51,
+      "codes": {
+        "CS0030": 38,
+        "CS1061": 5,
+        "CS0019": 3,
+        "CS0029": 2,
+        "CS0266": 2,
+        "CS0023": 1
+      }
+    },
+    "Reception\\Controllers\\CommandRegistry.cs": {
+      "total": 46,
+      "codes": {
+        "CS0030": 40,
+        "CS0019": 6
+      }
+    },
+    "Reception\\Controllers\\DanaController.cs": {
+      "total": 45,
+      "codes": {
+        "CS0030": 22,
+        "CS1061": 16,
+        "CS0266": 3,
+        "CS0023": 2,
+        "CS0019": 2
+      }
+    },
+    "LockerMiniGame\\WomenRoomGate.cs": {
+      "total": 44,
+      "codes": {
+        "CS0030": 22,
+        "CS0266": 13,
+        "CS0019": 5,
+        "CS0122": 2,
+        "CS0023": 2
+      }
+    },
+    "Reception\\Utils\\Sequence.cs": {
+      "total": 44,
+      "codes": {
+        "CS1061": 41,
+        "CS0030": 3
+      }
+    },
+    "WRMY\\Lobby\\AnalPulse.cs": {
+      "total": 44,
+      "codes": {
+        "CS0030": 26,
+        "CS0019": 14,
+        "CS0023": 2,
+        "CS1510": 2
+      }
+    },
+    "WRMY\\Lobby\\FertilityIcon.cs": {
+      "total": 44,
+      "codes": {
+        "CS0030": 36,
+        "CS0037": 3,
+        "CS0079": 2,
+        "CS0029": 2,
+        "CS0266": 1
+      }
+    },
+    "SpineClipRaycastFilter.cs": {
+      "total": 42,
+      "codes": {
+        "CS0266": 20,
+        "CS0019": 7,
+        "CS0030": 5,
+        "CS0122": 4,
+        "CS1061": 3,
+        "CS1510": 3
+      }
+    },
+    "WRMY\\Lobby\\DanaLaundryDay.cs": {
+      "total": 42,
+      "codes": {
+        "CS0019": 19,
+        "CS0030": 12,
+        "CS0122": 8,
+        "CS0266": 2,
+        "CS1510": 1
+      }
+    },
+    "WRMY\\Lobby\\EroUnlocks.cs": {
+      "total": 42,
+      "codes": {
+        "CS1061": 17,
+        "CS0030": 8,
+        "CS0079": 4,
+        "CS0269": 4,
+        "CS0037": 2,
+        "CS0019": 2,
+        "CS0234": 2,
+        "CS0123": 2,
+        "CS0023": 1
+      }
+    },
+    "LogSystem.cs": {
+      "total": 41,
+      "codes": {
+        "CS1061": 23,
+        "CS0030": 13,
+        "CS0019": 4,
+        "CS0266": 1
+      }
+    },
+    "TMPro\\Examples\\TextMeshProFloatingText.cs": {
+      "total": 38,
+      "codes": {
+        "CS0019": 22,
+        "CS0030": 14,
+        "CS1061": 1,
+        "CS0122": 1
+      }
+    },
+    "LockerMiniGame\\MazePath.cs": {
+      "total": 37,
+      "codes": {
+        "CS0019": 14,
+        "CS0266": 11,
+        "CS0030": 7,
+        "CS0023": 4,
+        "CS0165": 1
+      }
+    },
+    "LanguageManager.cs": {
+      "total": 36,
+      "codes": {
+        "CS1061": 20,
+        "CS0030": 8,
+        "CS0266": 4,
+        "CS0023": 3,
+        "CS0019": 1
+      }
+    },
+    "Reception\\Controllers\\PlayerActionSequencer.cs": {
+      "total": 36,
+      "codes": {
+        "CS0030": 26,
+        "CS0019": 5,
+        "CS1061": 4,
+        "CS0037": 1
+      }
+    },
+    "Reception\\UI\\ChoiceUI.cs": {
+      "total": 33,
+      "codes": {
+        "CS1061": 13,
+        "CS0122": 12,
+        "CS0030": 6,
+        "CS0019": 1,
+        "CS0023": 1
+      }
+    },
+    "Reception\\UI\\CommandButton.cs": {
+      "total": 33,
+      "codes": {
+        "CS0030": 22,
+        "CS0266": 6,
+        "CS1061": 3,
+        "CS0029": 2
+      }
+    },
+    "LockerMiniGame\\LockerCutscene.cs": {
+      "total": 32,
+      "codes": {
+        "CS0030": 28,
+        "CS0266": 2,
+        "CS0023": 1,
+        "CS0037": 1
+      }
+    },
+    "PainFlash.cs": {
+      "total": 32,
+      "codes": {
+        "CS0030": 22,
+        "CS0266": 6,
+        "CS0019": 2,
+        "CS0029": 2
+      }
+    },
+    "WRMY\\VersionLabel.cs": {
+      "total": 32,
+      "codes": {
+        "CS0030": 19,
+        "CS0266": 7,
+        "CS0234": 2,
+        "CS0123": 2,
+        "CS0023": 1,
+        "CS0029": 1
+      }
+    },
+    "WRMY\\Lobby\\FertilityPulse.cs": {
+      "total": 31,
+      "codes": {
+        "CS0019": 14,
+        "CS0030": 13,
+        "CS0023": 2,
+        "CS1510": 2
+      }
+    },
+    "WRMY\\Lobby\\LaundryBasketTalk.cs": {
+      "total": 31,
+      "codes": {
+        "CS0030": 11,
+        "CS0019": 6,
+        "CS0266": 6,
+        "CS0029": 5,
+        "CS0122": 2,
+        "CS1061": 1
+      }
+    },
+    "CustomerManager.cs": {
+      "total": 30,
+      "codes": {
+        "CS0266": 14,
+        "CS1061": 7,
+        "CS0030": 4,
+        "CS0023": 3,
+        "CS0122": 1,
+        "CS0037": 1
+      }
+    },
+    "LockerMiniGame\\ArinFaceScript.cs": {
+      "total": 30,
+      "codes": {
+        "CS1061": 12,
+        "CS0023": 5,
+        "CS0266": 4,
+        "CS0019": 4,
+        "CS0122": 4,
+        "CS0030": 1
+      }
+    },
+    "WRMY\\Achievements.cs": {
+      "total": 29,
+      "codes": {
+        "CS0191": 21,
+        "CS0266": 3,
+        "CS0023": 3,
+        "CS0030": 2
+      }
+    },
+    "WRMY\\Lobby\\XwitterIconBadge.cs": {
+      "total": 29,
+      "codes": {
+        "CS0030": 22,
+        "CS0029": 2,
+        "CS0019": 2,
+        "CS0023": 2,
+        "CS0266": 1
+      }
+    },
+    "LockerMiniGame\\LobbyLockerDoors.cs": {
+      "total": 28,
+      "codes": {
+        "CS0030": 10,
+        "CS0019": 6,
+        "CS1061": 6,
+        "CS0122": 4,
+        "CS1661": 1,
+        "CS1678": 1
+      }
+    },
+    "Reception\\Controllers\\DanaExpressionRotator.cs": {
+      "total": 28,
+      "codes": {
+        "CS0019": 13,
+        "CS0030": 11,
+        "CS0122": 4
+      }
+    },
+    "Reception\\UI\\SystemLog.cs": {
+      "total": 28,
+      "codes": {
+        "CS1061": 12,
+        "CS0030": 9,
+        "CS0122": 4,
+        "CS0019": 3
+      }
+    },
+    "TMPro\\Examples\\Benchmark01.cs": {
+      "total": 28,
+      "codes": {
+        "CS0030": 20,
+        "CS0019": 7,
+        "CS1061": 1
+      }
+    },
+    "DialogueMarkup.cs": {
+      "total": 27,
+      "codes": {
+        "CS0019": 8,
+        "CS1061": 5,
+        "CS0030": 5,
+        "CS0177": 3,
+        "CS0269": 2,
+        "CS0191": 1,
+        "CS0122": 1,
+        "CS8172": 1,
+        "CS1510": 1
+      }
+    },
+    "SMPointsBox.cs": {
+      "total": 27,
+      "codes": {
+        "CS0030": 25,
+        "CS0029": 1,
+        "CS0266": 1
+      }
+    },
+    "GaugeBar.cs": {
+      "total": 26,
+      "codes": {
+        "CS0019": 13,
+        "CS0030": 12,
+        "CS1061": 1
+      }
+    },
+    "Reception\\Utils\\DanaDebugUI.cs": {
+      "total": 26,
+      "codes": {
+        "CS0030": 12,
+        "CS0234": 10,
+        "CS0019": 2,
+        "CS0122": 2
+      }
+    },
+    "PoseChangeTalk.cs": {
+      "total": 25,
+      "codes": {
+        "CS0122": 15,
+        "CS0030": 5,
+        "CS0019": 3,
+        "CS0023": 1,
+        "CS0272": 1
+      }
+    },
+    "LobbyUIManager.cs": {
+      "total": 24,
+      "codes": {
+        "CS0030": 14,
+        "CS0019": 5,
+        "CS1061": 4,
+        "CS0266": 1
+      }
+    },
+    "Reception\\Controllers\\GameStateManager.cs": {
+      "total": 24,
+      "codes": {
+        "CS0266": 13,
+        "CS0030": 5,
+        "CS0023": 5,
+        "CS0019": 1
+      }
+    },
+    "Reception\\Utils\\ReceptionBgmManager.cs": {
+      "total": 24,
+      "codes": {
+        "CS0266": 15,
+        "CS0023": 7,
+        "CS0019": 2
+      }
+    },
+    "WRMY\\Lobby\\BlockedSpot.cs": {
+      "total": 24,
+      "codes": {
+        "CS0030": 14,
+        "CS0019": 9,
+        "CS0122": 1
+      }
+    },
+    "MassageGaugeUI.cs": {
+      "total": 23,
+      "codes": {
+        "CS0030": 14,
+        "CS0019": 5,
+        "CS0716": 2,
+        "CS0165": 1,
+        "CS1061": 1
+      }
+    },
+    "TMPro\\Examples\\TMP_TextSelector_A.cs": {
+      "total": 23,
+      "codes": {
+        "CS0030": 14,
+        "CS0019": 9
+      }
+    },
+    "MassageRejection.cs": {
+      "total": 22,
+      "codes": {
+        "CS1061": 11,
+        "CS0030": 6,
+        "CS1510": 2,
+        "CS0019": 2,
+        "CS0269": 1
+      }
+    },
+    "PointerOver3.cs": {
+      "total": 22,
+      "codes": {
+        "CS0266": 10,
+        "CS0030": 4,
+        "CS0019": 4,
+        "CS0023": 4
+      }
+    },
+    "WRMY\\Lobby\\ArinChat.cs": {
+      "total": 22,
+      "codes": {
+        "CS0030": 8,
+        "CS1061": 6,
+        "CS0266": 4,
+        "CS0023": 1,
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS0123": 1
+      }
+    },
+    "LineFormat.cs": {
+      "total": 21,
+      "codes": {
+        "CS0030": 10,
+        "CS0019": 7,
+        "CS0037": 4
+      }
+    },
+    "MassageActionTable.cs": {
+      "total": 21,
+      "codes": {
+        "CS0030": 12,
+        "CS1061": 5,
+        "CS0200": 2,
+        "CS1661": 1,
+        "CS1678": 1
+      }
+    },
+    "SaveSlot.cs": {
+      "total": 21,
+      "codes": {
+        "CS0030": 15,
+        "CS0122": 3,
+        "CS0019": 2,
+        "CS0266": 1
+      }
+    },
+    "FaceZoom.cs": {
+      "total": 20,
+      "codes": {
+        "CS0030": 13,
+        "CS0266": 5,
+        "CS0023": 2
+      }
+    },
+    "WRMY\\Lobby\\LockedHint.cs": {
+      "total": 20,
+      "codes": {
+        "CS0019": 7,
+        "CS0266": 6,
+        "CS0030": 3,
+        "CS0234": 2,
+        "CS0123": 2
+      }
+    },
+    "PlayerManager.cs": {
+      "total": 19,
+      "codes": {
+        "CS0030": 15,
+        "CS0019": 2,
+        "CS1061": 2
+      }
+    },
+    "SaveLoadPanel.cs": {
+      "total": 19,
+      "codes": {
+        "CS0030": 6,
+        "CS0019": 4,
+        "CS1061": 3,
+        "CS0122": 2,
+        "CS0029": 1,
+        "CS0266": 1,
+        "CS0023": 1,
+        "CS0149": 1
+      }
+    },
+    "PussyCutNarration.cs": {
+      "total": 18,
+      "codes": {
+        "CS0030": 9,
+        "CS0122": 4,
+        "CS0029": 2,
+        "CS0019": 1,
+        "CS1510": 1,
+        "CS0266": 1
+      }
+    },
+    "TMPro\\Examples\\Benchmark01_UGUI.cs": {
+      "total": 18,
+      "codes": {
+        "CS0030": 13,
+        "CS0019": 5
+      }
+    },
+    "WRMY\\Lobby\\BreathingMesh.cs": {
+      "total": 18,
+      "codes": {
+        "CS0030": 18
+      }
+    },
+    "WRMY\\Lobby\\ChatStage.cs": {
+      "total": 18,
+      "codes": {
+        "CS0266": 5,
+        "CS0030": 3,
+        "CS0234": 3,
+        "CS0177": 2,
+        "CS0123": 2,
+        "CS8174": 1,
+        "CS1061": 1,
+        "CS0023": 1
+      }
+    },
+    "BubbleLine.cs": {
+      "total": 17,
+      "codes": {
+        "CS0030": 6,
+        "CS0234": 5,
+        "CS0019": 3,
+        "CS0037": 2,
+        "CS1061": 1
+      }
+    },
+    "Reception\\Controllers\\ReceptionInitializer.cs": {
+      "total": 17,
+      "codes": {
+        "CS0030": 9,
+        "CS0019": 3,
+        "CS0266": 3,
+        "CS0029": 1,
+        "CS0023": 1
+      }
+    },
+    "Reception\\Data\\GameState.cs": {
+      "total": 17,
+      "codes": {
+        "CS0266": 6,
+        "CS0019": 6,
+        "CS0030": 3,
+        "CS0023": 2
+      }
+    },
+    "TMPro\\TMP_TextEventHandler.cs": {
+      "total": 17,
+      "codes": {
+        "CS0030": 7,
+        "CS0019": 7,
+        "CS0266": 2,
+        "CS1061": 1
+      }
+    },
+    "TutorialPopup.cs": {
+      "total": 17,
+      "codes": {
+        "CS1061": 16,
+        "CS0030": 1
+      }
+    },
+    "ButtonHoverScale.cs": {
+      "total": 16,
+      "codes": {
+        "CS0030": 9,
+        "CS0019": 4,
+        "CS1061": 2,
+        "CS0165": 1
+      }
+    },
+    "InteractionOptionButton.cs": {
+      "total": 16,
+      "codes": {
+        "CS0030": 11,
+        "CS1061": 3,
+        "CS0037": 2
+      }
+    },
+    "MassageLevelEffects.cs": {
+      "total": 16,
+      "codes": {
+        "CS0030": 7,
+        "CS0019": 7,
+        "CS1061": 2
+      }
+    },
+    "MassageProgress.cs": {
+      "total": 16,
+      "codes": {
+        "CS1061": 8,
+        "CS0266": 4,
+        "CS0030": 3,
+        "CS0019": 1
+      }
+    },
+    "MassageState.cs": {
+      "total": 15,
+      "codes": {
+        "CS0030": 7,
+        "CS0019": 3,
+        "CS0266": 2,
+        "CS0122": 2,
+        "CS0037": 1
+      }
+    },
+    "Reception\\Controllers\\GuestRoutineController.cs": {
+      "total": 15,
+      "codes": {
+        "CS0019": 7,
+        "CS0030": 7,
+        "CS0122": 1
+      }
+    },
+    "Reception\\Utils\\PlayerDebugUI.cs": {
+      "total": 15,
+      "codes": {
+        "CS0030": 6,
+        "CS0037": 5,
+        "CS0234": 3,
+        "CS1061": 1
+      }
+    },
+    "TipToast.cs": {
+      "total": 15,
+      "codes": {
+        "CS0030": 14,
+        "CS0019": 1
+      }
+    },
+    "UIText.cs": {
+      "total": 15,
+      "codes": {
+        "CS0030": 13,
+        "CS1061": 2
+      }
+    },
+    "WRMY\\Legal\\LicenseMenu.cs": {
+      "total": 15,
+      "codes": {
+        "CS0030": 12,
+        "CS0234": 2,
+        "CS0165": 1
+      }
+    },
+    "ArinHonorific.cs": {
+      "total": 14,
+      "codes": {
+        "CS0019": 12,
+        "CS0030": 2
+      }
+    },
+    "DataManager.cs": {
+      "total": 14,
+      "codes": {
+        "CS1061": 4,
+        "CS0030": 3,
+        "CS0019": 2,
+        "CS0122": 2,
+        "CS0266": 2,
+        "CS0023": 1
+      }
+    },
+    "GameCalendar.cs": {
+      "total": 14,
+      "codes": {
+        "CS0019": 9,
+        "CS0030": 3,
+        "CS0266": 1,
+        "CS0023": 1
+      }
+    },
+    "Reception\\Controllers\\ReceptionDebugInitializer.cs": {
+      "total": 14,
+      "codes": {
+        "CS0030": 6,
+        "CS0266": 4,
+        "CS0019": 3,
+        "CS0029": 1
+      }
+    },
+    "Reception\\UI\\GuestInfoRow.cs": {
+      "total": 14,
+      "codes": {
+        "CS0030": 8,
+        "CS0019": 6
+      }
+    },
+    "Reception\\Utils\\GameObjectUtils.cs": {
+      "total": 14,
+      "codes": {
+        "CS1061": 8,
+        "CS0266": 3,
+        "CS0030": 2,
+        "CS0023": 1
+      }
+    },
+    "Reception\\Utils\\SequenceDemo.cs": {
+      "total": 14,
+      "codes": {
+        "CS0122": 13,
+        "CS0030": 1
+      }
+    },
+    "BraPeekSlider.cs": {
+      "total": 13,
+      "codes": {
+        "CS0030": 7,
+        "CS0019": 3,
+        "CS1061": 1,
+        "CS0122": 1,
+        "CS0165": 1
+      }
+    },
+    "FadeInOut.cs": {
+      "total": 13,
+      "codes": {
+        "CS0030": 12,
+        "CS0019": 1
+      }
+    },
+    "LockerMiniGame\\LockerEntryDoor.cs": {
+      "total": 13,
+      "codes": {
+        "CS0122": 6,
+        "CS1061": 3,
+        "CS0019": 3,
+        "CS0030": 1
+      }
+    },
+    "Reception\\UI\\TopInfoUI.cs": {
+      "total": 13,
+      "codes": {
+        "CS0030": 11,
+        "CS0019": 2
+      }
+    },
+    "Reception\\Utils\\SingleSlot.cs": {
+      "total": 13,
+      "codes": {
+        "CS1061": 8,
+        "CS0030": 4,
+        "CS0023": 1
+      }
+    },
+    "TMPro\\Examples\\Benchmark02.cs": {
+      "total": 13,
+      "codes": {
+        "CS0030": 10,
+        "CS0019": 2,
+        "CS1061": 1
+      }
+    },
+    "WRMY\\Lobby\\DialogueSideLayout.cs": {
+      "total": 13,
+      "codes": {
+        "CS0266": 8,
+        "CS0030": 2,
+        "CS0023": 2,
+        "CS0019": 1
+      }
+    },
+    "WRMY\\Lobby\\MapClickGuard.cs": {
+      "total": 13,
+      "codes": {
+        "CS0030": 10,
+        "CS0029": 2,
+        "CS0266": 1
+      }
+    },
+    "LockerMiniGame\\ArinStandingLook.cs": {
+      "total": 12,
+      "codes": {
+        "CS0019": 8,
+        "CS0030": 2,
+        "CS0266": 2
+      }
+    },
+    "LockerMiniGame\\LockerHotspot.cs": {
+      "total": 12,
+      "codes": {
+        "CS0122": 12
+      }
+    },
+    "TMPro\\Examples\\Benchmark03.cs": {
+      "total": 12,
+      "codes": {
+        "CS0030": 7,
+        "CS1061": 3,
+        "CS0019": 2
+      }
+    },
+    "ArinController.cs": {
+      "total": 11,
+      "codes": {
+        "CS0266": 9,
+        "CS0019": 2
+      }
+    },
+    "ButtonLabelDim.cs": {
+      "total": 11,
+      "codes": {
+        "CS0030": 5,
+        "CS0716": 2,
+        "CS0019": 1,
+        "CS0266": 1,
+        "CS0037": 1,
+        "CS0023": 1
+      }
+    },
+    "ConfirmWindowManager.cs": {
+      "total": 11,
+      "codes": {
+        "CS0122": 7,
+        "CS0149": 1,
+        "CS0103": 1,
+        "CS1061": 1,
+        "CS0030": 1
+      }
+    },
+    "MenuButton.cs": {
+      "total": 11,
+      "codes": {
+        "CS0122": 9,
+        "CS0019": 2
+      }
+    },
+    "Reception\\Controllers\\StrainResolver.cs": {
+      "total": 11,
+      "codes": {
+        "CS0030": 5,
+        "CS0266": 4,
+        "CS0019": 2
+      }
+    },
+    "Reception\\Controllers\\TurnManager.cs": {
+      "total": 11,
+      "codes": {
+        "CS0019": 8,
+        "CS0030": 2,
+        "CS0122": 1
+      }
+    },
+    "Reception\\Data\\ExpressionTokens.cs": {
+      "total": 11,
+      "codes": {
+        "CS0030": 11
+      }
+    },
+    "Reception\\Data\\OutfitHelper.cs": {
+      "total": 11,
+      "codes": {
+        "CS0019": 9,
+        "CS0030": 2
+      }
+    },
+    "Reception\\Utils\\ReceptionSfxManager.cs": {
+      "total": 11,
+      "codes": {
+        "CS0266": 6,
+        "CS0030": 3,
+        "CS0019": 2
+      }
+    },
+    "SMChoiceIcon.cs": {
+      "total": 11,
+      "codes": {
+        "CS0030": 10,
+        "CS0019": 1
+      }
+    },
+    "TMPro\\Examples\\ObjectSpin.cs": {
+      "total": 11,
+      "codes": {
+        "CS0030": 9,
+        "CS0117": 2
+      }
+    },
+    "Reception\\Controllers\\DanaAssShakeVisual.cs": {
+      "total": 10,
+      "codes": {
+        "CS0030": 7,
+        "CS0019": 3
+      }
+    },
+    "Reception\\Controllers\\GuestStep3FaceOverlay.cs": {
+      "total": 10,
+      "codes": {
+        "CS0266": 4,
+        "CS0023": 4,
+        "CS0030": 2
+      }
+    },
+    "Reception\\UI\\ChoiceButton.cs": {
+      "total": 10,
+      "codes": {
+        "CS0030": 7,
+        "CS1061": 3
+      }
+    },
+    "TMPro\\Examples\\TMP_TextEventCheck.cs": {
+      "total": 10,
+      "codes": {
+        "CS0122": 10
+      }
+    },
+    "TMPro\\Examples\\VertexColorCycler.cs": {
+      "total": 10,
+      "codes": {
+        "CS0019": 6,
+        "CS0030": 4
+      }
+    },
+    "WRMY\\Lobby\\LobbyPhaseDisplay.cs": {
+      "total": 10,
+      "codes": {
+        "CS0030": 5,
+        "CS0019": 3,
+        "CS0122": 2
+      }
+    },
+    "WRMY\\Lobby\\MapBreathing.cs": {
+      "total": 10,
+      "codes": {
+        "CS0266": 3,
+        "CS0165": 3,
+        "CS1061": 2,
+        "CS0030": 1,
+        "CS0019": 1
+      }
+    },
+    "WRMY\\Lobby\\MapHitArea.cs": {
+      "total": 10,
+      "codes": {
+        "CS0019": 7,
+        "CS0023": 2,
+        "CS0030": 1
+      }
+    },
+    "ArinSlapManager.cs": {
+      "total": 9,
+      "codes": {
+        "CS0030": 8,
+        "CS0266": 1
+      }
+    },
+    "EnvMapAnimator.cs": {
+      "total": 9,
+      "codes": {
+        "CS0030": 8,
+        "CS0019": 1
+      }
+    },
+    "Reception\\Controllers\\DanaWorkVibrate.cs": {
+      "total": 9,
+      "codes": {
+        "CS0030": 7,
+        "CS0019": 2
+      }
+    },
+    "Reception\\Controllers\\OutfitCoverRules.cs": {
+      "total": 9,
+      "codes": {
+        "CS0019": 7,
+        "CS1061": 1,
+        "CS0030": 1
+      }
+    },
+    "Reception\\UI\\TransparencyToggle.cs": {
+      "total": 9,
+      "codes": {
+        "CS0266": 5,
+        "CS0030": 2,
+        "CS0023": 2
+      }
+    },
+    "Reception\\Utils\\MultiToggle.cs": {
+      "total": 9,
+      "codes": {
+        "CS1061": 8,
+        "CS0030": 1
+      }
+    },
+    "Reception\\Utils\\PoseGroupParser.cs": {
+      "total": 9,
+      "codes": {
+        "CS1061": 7,
+        "CS0030": 2
+      }
+    },
+    "Reception\\Controllers\\SuspicionCalc.cs": {
+      "total": 8,
+      "codes": {
+        "CS0019": 7,
+        "CS0030": 1
+      }
+    },
+    "Reception\\Utils\\DanaVoiceManager.cs": {
+      "total": 8,
+      "codes": {
+        "CS0030": 6,
+        "CS1061": 2
+      }
+    },
+    "Reception\\Utils\\TurnManagerDebugUI.cs": {
+      "total": 8,
+      "codes": {
+        "CS0030": 7,
+        "CS0234": 1
+      }
+    },
+    "TimeGaugeUI.cs": {
+      "total": 8,
+      "codes": {
+        "CS0030": 5,
+        "CS0019": 2,
+        "CS1061": 1
+      }
+    },
+    "SensitivesManager.cs": {
+      "total": 7,
+      "codes": {
+        "CS0030": 7
+      }
+    },
+    "LockerMiniGame\\LockerLobbyReturn.cs": {
+      "total": 6,
+      "codes": {
+        "CS0030": 5,
+        "CS0122": 1
+      }
+    },
+    "LockerMiniGame\\LockerUiFx.cs": {
+      "total": 6,
+      "codes": {
+        "CS0030": 4,
+        "CS0122": 2
+      }
+    },
+    "PointerOver.cs": {
+      "total": 6,
+      "codes": {
+        "CS0030": 5,
+        "CS1061": 1
+      }
+    },
+    "PointerOver4.cs": {
+      "total": 6,
+      "codes": {
+        "CS0030": 5,
+        "CS1061": 1
+      }
+    },
+    "TMPro\\Examples\\Benchmark04.cs": {
+      "total": 6,
+      "codes": {
+        "CS0030": 3,
+        "CS0019": 2,
+        "CS1510": 1
+      }
+    },
+    "TMPro\\Examples\\TMP_FrameRateCounter.cs": {
+      "total": 6,
+      "codes": {
+        "CS0019": 4,
+        "CS1061": 1,
+        "CS0030": 1
+      }
+    },
+    "LockerMiniGame\\FitOneLine.cs": {
+      "total": 5,
+      "codes": {
+        "CS0019": 4,
+        "CS1510": 1
+      }
+    },
+    "MSGInfoController.cs": {
+      "total": 5,
+      "codes": {
+        "CS0019": 2,
+        "CS0122": 2,
+        "CS0030": 1
+      }
+    },
+    "MassageStateManager.cs": {
+      "total": 5,
+      "codes": {
+        "CS0122": 3,
+        "CS0191": 1,
+        "CS1061": 1
+      }
+    },
+    "OpeningManager.cs": {
+      "total": 5,
+      "codes": {
+        "CS0030": 5
+      }
+    },
+    "PointerOver2.cs": {
+      "total": 5,
+      "codes": {
+        "CS0030": 5
+      }
+    },
+    "Reception\\UI\\GuestInfoTable.cs": {
+      "total": 5,
+      "codes": {
+        "CS0266": 3,
+        "CS0019": 1,
+        "CS0023": 1
+      }
+    },
+    "Reception\\UI\\HoverHintIcon.cs": {
+      "total": 5,
+      "codes": {
+        "CS0030": 5
+      }
+    },
+    "Reception\\Utils\\GuestDebugUI.cs": {
+      "total": 5,
+      "codes": {
+        "CS0030": 4,
+        "CS0023": 1
+      }
+    },
+    "TMPro\\Examples\\TeleType.cs": {
+      "total": 5,
+      "codes": {
+        "CS0019": 4,
+        "CS0030": 1
+      }
+    },
+    "TMPro\\Examples\\TextConsoleSimulator.cs": {
+      "total": 5,
+      "codes": {
+        "CS0019": 3,
+        "CS0030": 2
+      }
+    },
+    "TMPro\\Examples\\TextMeshSpawner.cs": {
+      "total": 5,
+      "codes": {
+        "CS0030": 4,
+        "CS1061": 1
+      }
+    },
+    "WRMY\\Lobby\\BlockedSpotLink.cs": {
+      "total": 5,
+      "codes": {
+        "CS0122": 4,
+        "CS0030": 1
+      }
+    },
+    "Hstatus1Manager.cs": {
+      "total": 4,
+      "codes": {
+        "CS0030": 3,
+        "CS0161": 1
+      }
+    },
+    "LobbyLanguageManager.cs": {
+      "total": 4,
+      "codes": {
+        "CS0019": 2,
+        "CS0030": 2
+      }
+    },
+    "LockerMiniGame\\HintBubble.cs": {
+      "total": 4,
+      "codes": {
+        "CS0030": 2,
+        "CS0019": 1,
+        "CS1510": 1
+      }
+    },
+    "LockerMiniGame\\LockerTexts.cs": {
+      "total": 4,
+      "codes": {
+        "CS1061": 2,
+        "CS0030": 2
+      }
+    },
+    "PCPowerToggle.cs": {
+      "total": 4,
+      "codes": {
+        "CS0030": 4
+      }
+    },
+    "Reception\\Controllers\\DanaArmSelector.cs": {
+      "total": 4,
+      "codes": {
+        "CS0019": 4
+      }
+    },
+    "Reception\\Controllers\\OutfitTransitionRules.cs": {
+      "total": 4,
+      "codes": {
+        "CS0019": 2,
+        "CS0030": 2
+      }
+    },
+    "Reception\\Data\\LanguageData.cs": {
+      "total": 4,
+      "codes": {
+        "CS0030": 3,
+        "CS1061": 1
+      }
+    },
+    "Reception\\Utils\\BlinkLoop.cs": {
+      "total": 4,
+      "codes": {
+        "CS0030": 4
+      }
+    },
+    "RoundedSprite.cs": {
+      "total": 4,
+      "codes": {
+        "CS0030": 4
+      }
+    },
+    "SMBarController.cs": {
+      "total": 4,
+      "codes": {
+        "CS0030": 3,
+        "CS0019": 1
+      }
+    },
+    "SleepCutActionTable.cs": {
+      "total": 4,
+      "codes": {
+        "CS1061": 2,
+        "CS0019": 1,
+        "CS0030": 1
+      }
+    },
+    "TMPro\\Examples\\TMPro_InstructionOverlay.cs": {
+      "total": 4,
+      "codes": {
+        "CS0019": 3,
+        "CS0030": 1
+      }
+    },
+    "UISlideController.cs": {
+      "total": 4,
+      "codes": {
+        "CS0030": 4
+      }
+    },
+    "WRMY\\Lobby\\MeasureBody.cs": {
+      "total": 4,
+      "codes": {
+        "CS0019": 3,
+        "CS0030": 1
+      }
+    },
+    "ChapterTitle.cs": {
+      "total": 3,
+      "codes": {
+        "CS0122": 2,
+        "CS0030": 1
+      }
+    },
+    "LanguageSettings.cs": {
+      "total": 3,
+      "codes": {
+        "CS0019": 2,
+        "CS0030": 1
+      }
+    },
+    "ProfileManager.cs": {
+      "total": 3,
+      "codes": {
+        "CS0266": 2,
+        "CS0019": 1
+      }
+    },
+    "Reception\\Controllers\\OngoingCommandRunner.cs": {
+      "total": 3,
+      "codes": {
+        "CS0030": 3
+      }
+    },
+    "Reception\\Controllers\\OrderMenuBuilder.cs": {
+      "total": 3,
+      "codes": {
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS0030": 1
+      }
+    },
+    "Reception\\Controllers\\OutfitTurnEffects.cs": {
+      "total": 3,
+      "codes": {
+        "CS0019": 3
+      }
+    },
+    "Reception\\UI\\ExpFullPulse.cs": {
+      "total": 3,
+      "codes": {
+        "CS0030": 3
+      }
+    },
+    "SoundManager.cs": {
+      "total": 3,
+      "codes": {
+        "CS0019": 1,
+        "CS1510": 1,
+        "CS0122": 1
+      }
+    },
+    "TMPro\\Examples\\TMP_ExampleScript_01.cs": {
+      "total": 3,
+      "codes": {
+        "CS0019": 3
+      }
+    },
+    "TMPro\\TMP_DigitValidator.cs": {
+      "total": 3,
+      "codes": {
+        "CS1061": 2,
+        "CS0030": 1
+      }
+    },
+    "WRMY\\Legal\\TitleLanguageSelector.cs": {
+      "total": 3,
+      "codes": {
+        "CS0019": 3
+      }
+    },
+    "ArinIdleTalk.cs": {
+      "total": 2,
+      "codes": {
+        "CS0030": 2
+      }
+    },
+    "ChatController.cs": {
+      "total": 2,
+      "codes": {
+        "CS1061": 2
+      }
+    },
+    "GambleRoulette.cs": {
+      "total": 2,
+      "codes": {
+        "CS0030": 2
+      }
+    },
+    "LockerMiniGame\\LockerFlow.cs": {
+      "total": 2,
+      "codes": {
+        "CS0019": 2
+      }
+    },
+    "LockerMiniGame\\LockerOutOfOrderSign.cs": {
+      "total": 2,
+      "codes": {
+        "CS0019": 2
+      }
+    },
+    "LockerMiniGame\\PointerInput.cs": {
+      "total": 2,
+      "codes": {
+        "CS0030": 2
+      }
+    },
+    "LogoVoice.cs": {
+      "total": 2,
+      "codes": {
+        "CS0030": 2
+      }
+    },
+    "Reception\\Controllers\\LangManager.cs": {
+      "total": 2,
+      "codes": {
+        "CS0019": 2
+      }
+    },
+    "Reception\\Controllers\\TouchMenuBuilder.cs": {
+      "total": 2,
+      "codes": {
+        "CS0030": 2
+      }
+    },
+    "Reception\\Controllers\\TouchRefuseCoverRules.cs": {
+      "total": 2,
+      "codes": {
+        "CS0019": 2
+      }
+    },
+    "Reception\\UI\\LocalizedImage.cs": {
+      "total": 2,
+      "codes": {
+        "CS0266": 2
+      }
+    },
+    "Reception\\UI\\LocalizedText.cs": {
+      "total": 2,
+      "codes": {
+        "CS0030": 2
+      }
+    },
+    "Reception\\UI\\StatusHeartsUI.cs": {
+      "total": 2,
+      "codes": {
+        "CS0122": 2
+      }
+    },
+    "Reception\\Utils\\PingPongLoop.cs": {
+      "total": 2,
+      "codes": {
+        "CS0030": 2
+      }
+    },
+    "StatusText.cs": {
+      "total": 2,
+      "codes": {
+        "CS1061": 2
+      }
+    },
+    "TMPro\\Examples\\ShaderPropAnimator.cs": {
+      "total": 2,
+      "codes": {
+        "CS1061": 1,
+        "CS0030": 1
+      }
+    },
+    "TargetGroupFader.cs": {
+      "total": 2,
+      "codes": {
+        "CS0030": 2
+      }
+    },
+    "VibrationAnimation.cs": {
+      "total": 2,
+      "codes": {
+        "CS0019": 1,
+        "CS0030": 1
+      }
+    },
+    "Hstatus2Manager.cs": {
+      "total": 1,
+      "codes": {
+        "CS0161": 1
+      }
+    },
+    "LobbyMenuButton.cs": {
+      "total": 1,
+      "codes": {
+        "CS0019": 1
+      }
+    },
+    "LockerMiniGame\\ComicCutPopup.cs": {
+      "total": 1,
+      "codes": {
+        "CS0030": 1
+      }
+    },
+    "MeasureManager.cs": {
+      "total": 1,
+      "codes": {
+        "CS0030": 1
+      }
+    },
+    "Reception\\Data\\WeltsCalculator.cs": {
+      "total": 1,
+      "codes": {
+        "CS1061": 1
+      }
+    },
+    "Reception\\UI\\HeartGauge.cs": {
+      "total": 1,
+      "codes": {
+        "CS0019": 1
+      }
+    },
+    "Reception\\UI\\SystemLogEntry.cs": {
+      "total": 1,
+      "codes": {
+        "CS0030": 1
+      }
+    },
+    "Reception\\Utils\\LangTester.cs": {
+      "total": 1,
+      "codes": {
+        "CS0030": 1
+      }
+    },
+    "Reception\\Utils\\SystemLogTester.cs": {
+      "total": 1,
+      "codes": {
+        "CS0030": 1
+      }
+    },
+    "TMPro\\Examples\\TMP_UiFrameRateCounter.cs": {
+      "total": 1,
+      "codes": {
+        "CS0019": 1
+      }
+    },
+    "WRMY\\Lobby\\ChoiceRowHover.cs": {
+      "total": 1,
+      "codes": {
+        "CS0030": 1
+      }
+    }
+  },
+  "sample_messages": {
+    "CS0030": [
+      "ActionEntryButton.cs:262: Cannot convert type 'System.Action' to 'nint' [CS0030]",
+      "ActionListPanel.cs:148: Cannot convert type 'System.NullReferenceException' to 'int' [CS0030]",
+      "ActionOrderManager.cs:1243: Cannot convert type 'System.NullReferenceException' to 'int' [CS0030]",
+      "ActionOrderManager.cs:1266: Cannot convert type 'System.NullReferenceException' to 'int' [CS0030]",
+      "ActionEntryButton.cs:284: Cannot convert type 'System.Action' to 'nint' [CS0030]",
+      "ActionOrderManager.cs:1290: Cannot convert type 'System.NullReferenceException' to 'int' [CS0030]",
+      "ActionOrderManager.cs:1347: Cannot convert type 'System.NullReferenceException' to 'int' [CS0030]",
+      "ActionOrderManager.cs:1378: Cannot convert type 'System.Type' to 'nint' [CS0030]",
+      "ActionOrderManager.cs:1416: Cannot convert type 'System.Type' to 'nint' [CS0030]",
+      "ActionEntryButton.cs:428: Cannot convert type 'UnityEngine.UI.ColorBlock*' to 'UnityEngine.UI.ColorBlock' [CS0030]",
+      "ActionEntryButton.cs:430: Cannot convert type 'UnityEngine.UI.ColorBlock*' to 'UnityEngine.UI.ColorBlock' [CS0030]",
+      "ActionEntryButton.cs:486: Cannot convert type 'System.Action' to 'nint' [CS0030]"
+    ],
+    "CS1061": [
+      "ActionOrderManager.cs:1240: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionEntryButton.cs:303: 'Delegate' does not contain a definition for 'invoke_impl' and no accessible extension method 'invoke_impl' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionEntryButton.cs:304: 'Delegate' does not contain a definition for 'method' and no accessible extension method 'method' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionEntryButton.cs:305: 'Delegate' does not contain a definition for 'method_code' and no accessible extension method 'method_code' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionOrderManager.cs:1281: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionOrderManager.cs:1282: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionOrderManager.cs:1283: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionEntryButton.cs:465: 'Delegate' does not contain a definition for 'invoke_impl' and no accessible extension method 'invoke_impl' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionEntryButton.cs:466: 'Delegate' does not contain a definition for 'method' and no accessible extension method 'method' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionEntryButton.cs:467: 'Delegate' does not contain a definition for 'method_code' and no accessible extension method 'method_code' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionEntryButton.cs:483: 'Selectable' does not contain a definition for 'm_Interactable' and no accessible extension method 'm_Interactable' accepting a first argument of type 'Selectable' could be found (are you missing a using directive or an assembly reference?) [CS1061]",
+      "ActionEntryButton.cs:506: 'Selectable' does not contain a definition for 'm_Interactable' and no accessible extension method 'm_Interactable' accepting a first argument of type 'Selectable' could be found (are you missing a using directive or an assembly reference?) [CS1061]"
+    ],
+    "CS0019": [
+      "ArinController.cs:90: Operator '-' cannot be applied to operands of type 'object' and 'int' [CS0019]",
+      "ActionOrderManager.cs:1467: Operator '+' cannot be applied to operands of type 'Transform' and 'int' [CS0019]",
+      "ActionListPanel.cs:300: Operator '^' cannot be applied to operands of type 'int' and 'object' [CS0019]",
+      "ActionListPanel.cs:342: Operator '&' cannot be applied to operands of type 'bool' and 'object' [CS0019]",
+      "ActionListPanel.cs:353: Operator '==' cannot be applied to operands of type 'List<MassageActionInfo>.Enumerator' and 'List<MassageActionInfo>.Enumerator' [CS0019]",
+      "ArinController.cs:304: Operator '-' cannot be applied to operands of type 'object' and 'int' [CS0019]",
+      "ActionOrderManager.cs:1852: Operator '+' cannot be applied to operands of type 'ActionOrderManager' and 'int' [CS0019]",
+      "ActionOrderManager.cs:1953: Operator '+' cannot be applied to operands of type 'object' and 'object' [CS0019]",
+      "ActionEntryButton.cs:989: Operator '^' cannot be applied to operands of type 'float' and 'int' [CS0019]",
+      "ArinMood.cs:615: Operator '+=' cannot be applied to operands of type 'int' and 'object' [CS0019]",
+      "ArinMood.cs:635: Operator '-' cannot be applied to operands of type 'object' and 'int' [CS0019]",
+      "ArinMood.cs:674: Operator '-' cannot be applied to operands of type 'object' and 'int' [CS0019]"
+    ],
+    "CS0266": [
+      "ArinController.cs:91: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ArinController.cs:118: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ArinController.cs:134: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ArinController.cs:150: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ArinController.cs:165: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ArinController.cs:192: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ArinController.cs:202: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ArinController.cs:212: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ActionOrderManager.cs:1474: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ActionOrderManager.cs:1482: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ActionOrderManager.cs:1484: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]",
+      "ActionOrderManager.cs:1487: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?) [CS0266]"
+    ],
+    "CS0037": [
+      "ActionOrderManager.cs:1476: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1477: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1483: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1489: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1496: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1497: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1504: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1510: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1525: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1550: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1556: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]",
+      "ActionOrderManager.cs:1565: Cannot convert null to 'nint' because it is a non-nullable value type [CS0037]"
+    ],
+    "CS0122": [
+      "ActionOrderManager.cs:2025: 'OrderSlotDrag.index' is inaccessible due to its protection level [CS0122]",
+      "ActionListPanel.cs:806: 'ButtonHoverScale.selectable' is inaccessible due to its protection level [CS0122]",
+      "ArinMood.cs:1473: 'SelfActions.suspicionAnchor' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2890: 'ArinMood.window' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2898: 'ArinMood.Refresh()' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2908: 'ArinRequest.inCombo' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2911: 'ArinRequest.comboRejected' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2913: 'ArinRequest.inCombo' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2921: 'ArinRequest.Entry' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2921: 'ArinRequest.Entry' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2931: 'ArinRequest.Entry' is inaccessible due to its protection level [CS0122]",
+      "ActionOrderManager.cs:2931: 'ArinRequest.entries' is inaccessible due to its protection level [CS0122]"
+    ],
+    "CS0029": [
+      "ActionEntryButton.cs:726: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ActionEntryButton.cs:753: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ActionEntryButton.cs:780: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ActionEntryButton.cs:1195: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ActionEntryButton.cs:1213: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ActionListPanel.cs:615: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ActionListPanel.cs:634: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ActionListPanel.cs:653: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ArinNextPanel.cs:330: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ArinNextPanel.cs:366: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ArinNextPanel.cs:479: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]",
+      "ArinMood.cs:1032: Cannot implicitly convert type 'System.Type' to 'System.Exception' [CS0029]"
+    ],
+    "CS0023": [
+      "ActionListPanel.cs:1038: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "ArinNextPanel.cs:734: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "ArinMood.cs:1893: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "ActionOrderManager.cs:3479: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "ButtonLabelDim.cs:125: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "CharacterInteractionMenu.cs:312: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "CharacterInteractionMenu.cs:455: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "CustomerManager.cs:96: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "CustomerManager.cs:338: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "CustomerManager.cs:402: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "DemoShowcase.cs:1354: Operator '++' cannot be applied to operand of type 'object' [CS0023]",
+      "DemoShowcase.cs:1364: Operator '++' cannot be applied to operand of type 'object' [CS0023]"
+    ],
+    "CS0079": [
+      "ArinRequest.cs:3665: The event 'ActionOrderManager.SelectionChanged' can only appear on the left hand side of += or -= [CS0079]",
+      "ArinRequest.cs:3706: The event 'ActionOrderManager.SelectionChanged' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\EroUnlocks.cs:361: The event 'FertilityCycle.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\EroUnlocks.cs:362: The event 'FertilityCycle.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\EroUnlocks.cs:516: The event 'HStatus.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\EroUnlocks.cs:517: The event 'HStatus.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\HStatusPage.cs:162: The event 'HStatus.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\HStatusPage.cs:198: The event 'EroUnlocks.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\HStatusPage.cs:247: The event 'HStatus.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\HStatusPage.cs:283: The event 'EroUnlocks.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\FertilityPage.cs:530: The event 'FertilityCycle.Changed' can only appear on the left hand side of += or -= [CS0079]",
+      "WRMY\\Lobby\\FertilityPage.cs:531: The event 'FertilityCycle.Changed' can only appear on the left hand side of += or -= [CS0079]"
+    ],
+    "CS0426": [
+      "ActionOrderManager.cs:2906: The type name '_003C_003Ec__DisplayClass102_0' does not exist in the type 'ArinRequest' [CS0426]",
+      "ActionOrderManager.cs:2906: The type name '_003C_003Ec__DisplayClass102_0' does not exist in the type 'ArinRequest' [CS0426]",
+      "CharacterInteractionMenu.cs:757: The type name '_003C_003Ec__DisplayClass34_0' does not exist in the type 'DialogueTrigger' [CS0426]",
+      "CharacterInteractionMenu.cs:757: The type name '_003C_003Ec__DisplayClass34_0' does not exist in the type 'DialogueTrigger' [CS0426]"
+    ],
+    "CS1661": [
+      "ActionOrderManager.cs:3163: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "ArinRequest.cs:4299: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "ArinRequest.cs:4448: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "ArinRequest.cs:6430: Cannot convert lambda expression to type 'Comparison<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "ArinRequest.cs:6502: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "ArinRequest.cs:6967: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "FacePartTransitions.cs:1082: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "Letterbox16x9.cs:76: Cannot convert lambda expression to type 'UnityAction<Scene, Int32Enum>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "Letterbox16x9.cs:277: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "M1Massage.cs:1847: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "MassageActionTable.cs:233: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]",
+      "MassageModeUI.cs:323: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types [CS1661]"
+    ],
+    "CS1678": [
+      "ActionOrderManager.cs:3163: Parameter 1 is declared as type 'MassageActionInfo' but should be 'object' [CS1678]",
+      "ArinRequest.cs:4299: Parameter 1 is declared as type 'ArinRequest.Entry' but should be 'object' [CS1678]",
+      "ArinRequest.cs:4448: Parameter 1 is declared as type 'ArinRequest.Entry' but should be 'object' [CS1678]",
+      "ArinRequest.cs:6430: Parameter 1 is declared as type 'string' but should be 'object' [CS1678]",
+      "ArinRequest.cs:6430: Parameter 2 is declared as type 'string' but should be 'object' [CS1678]",
+      "ArinRequest.cs:6502: Parameter 1 is declared as type 'ArinRequest.Entry' but should be 'object' [CS1678]",
+      "ArinRequest.cs:6967: Parameter 1 is declared as type 'string' but should be 'object' [CS1678]",
+      "FacePartTransitions.cs:1082: Parameter 1 is declared as type 'FacePartTransitions.Part' but should be 'object' [CS1678]",
+      "Letterbox16x9.cs:76: Parameter 2 is declared as type 'UnityEngine.SceneManagement.LoadSceneMode' but should be 'System.Int32Enum' [CS1678]",
+      "Letterbox16x9.cs:277: Parameter 1 is declared as type 'UnityEngine.Camera' but should be 'object' [CS1678]",
+      "M1Massage.cs:1847: Parameter 1 is declared as type 'ArinTolerance' but should be 'object' [CS1678]",
+      "MassageActionTable.cs:233: Parameter 1 is declared as type 'MassageActionInfo' but should be 'object' [CS1678]"
+    ],
+    "CS0165": [
+      "BraPeekSlider.cs:690: Use of unassigned local variable 'vector2' [CS0165]",
+      "ButtonHoverScale.cs:210: Use of unassigned local variable 'vector' [CS0165]",
+      "ArinRequest.cs:5927: Use of unassigned local variable 'vector' [CS0165]",
+      "DialogueTrigger.cs:1001: Use of unassigned local variable 'arinStandingLook3' [CS0165]",
+      "Letterbox16x9.cs:214: Use of unassigned local variable 'obj' [CS0165]",
+      "LockerMiniGame\\MazePath.cs:416: Use of unassigned local variable 'z' [CS0165]",
+      "MassageGaugeUI.cs:1268: Use of unassigned local variable 'duration2' [CS0165]",
+      "MRouteMassage.cs:262: Use of unassigned local variable 'flag6' [CS0165]",
+      "MassageTutorial.cs:4617: Use of unassigned local variable 'obj13' [CS0165]",
+      "OptionButtons.cs:1168: Use of unassigned local variable 'vector3' [CS0165]",
+      "MTimingBar.cs:282: Use of unassigned local variable 'obj4' [CS0165]",
+      "RageReaction.cs:1522: Use of unassigned local variable 'next' [CS0165]"
+    ],
+    "CS0234": [
+      "BubbleLine.cs:35: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "BubbleLine.cs:39: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "BubbleLine.cs:43: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "BubbleLine.cs:47: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "BubbleLine.cs:51: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "Letterbox16x9.cs:76: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "Reception\\Utils\\TurnManagerDebugUI.cs:163: The type or namespace name 'EmptyArray' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "Reception\\Utils\\PlayerDebugUI.cs:65: The type or namespace name 'EmptyArray' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "Reception\\Utils\\PlayerDebugUI.cs:104: The type or namespace name 'EmptyArray' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "Reception\\Utils\\PlayerDebugUI.cs:165: The type or namespace name 'EmptyArray' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "Reception\\Utils\\DanaDebugUI.cs:80: The type or namespace name 'EmptyArray' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]",
+      "Reception\\Utils\\DanaDebugUI.cs:125: The type or namespace name 'EmptyArray' does not exist in the namespace 'System' (are you missing an assembly reference?) [CS0234]"
+    ],
+    "CS1510": [
+      "ArinRequest.cs:4048: A ref or out value must be an assignable variable [CS1510]",
+      "ArinRequest.cs:4054: A ref or out value must be an assignable variable [CS1510]",
+      "ArinRequest.cs:4067: A ref or out value must be an assignable variable [CS1510]",
+      "ArinRequest.cs:5175: A ref or out value must be an assignable variable [CS1510]",
+      "ArinRequest.cs:5233: A ref or out value must be an assignable variable [CS1510]",
+      "DialogueMarkup.cs:296: A ref or out value must be an assignable variable [CS1510]",
+      "FaceController.cs:459: A ref or out value must be an assignable variable [CS1510]",
+      "FaceController.cs:599: A ref or out value must be an assignable variable [CS1510]",
+      "DemoShowcase.cs:180: A ref or out value must be an assignable variable [CS1510]",
+      "Lobby\\DateSkip\\DateSkipSidePanel.cs:944: A ref or out value must be an assignable variable [CS1510]",
+      "Letterbox16x9.cs:749: A ref or out value must be an assignable variable [CS1510]",
+      "Letterbox16x9.cs:749: A ref or out value must be an assignable variable [CS1510]"
+    ],
+    "CS0716": [
+      "ButtonLabelDim.cs:46: Cannot convert to static type 'Nullable' [CS0716]",
+      "ButtonLabelDim.cs:49: Cannot convert to static type 'Nullable' [CS0716]",
+      "MassageGaugeUI.cs:1563: Cannot convert to static type 'Nullable' [CS0716]",
+      "MassageGaugeUI.cs:1566: Cannot convert to static type 'Nullable' [CS0716]",
+      "WRMY\\Lobby\\MeasureDetailPage.cs:608: Cannot convert to static type 'Nullable' [CS0716]",
+      "WRMY\\Lobby\\MeasureDetailPage.cs:681: Cannot convert to static type 'Nullable' [CS0716]",
+      "WRMY\\Lobby\\MeasureDetailPage.cs:684: Cannot convert to static type 'Nullable' [CS0716]",
+      "WRMY\\Lobby\\MeasureDetailPage.cs:3135: Cannot convert to static type 'Nullable' [CS0716]",
+      "WRMY\\Lobby\\MeasureDetailPage.cs:3138: Cannot convert to static type 'Nullable' [CS0716]",
+      "WRMY\\Lobby\\MeasureDetailPage.cs:63: Cannot convert to static type 'Nullable' [CS0716]",
+      "WRMY\\Lobby\\MeasureDetailPage.cs:66: Cannot convert to static type 'Nullable' [CS0716]"
+    ],
+    "CS0149": [
+      "ConfirmWindowManager.cs:100: Method name expected [CS0149]",
+      "LockerMiniGame\\LockerGameManager.cs:3385: Method name expected [CS0149]",
+      "SaveLoadPanel.cs:494: Method name expected [CS0149]"
+    ],
+    "CS0103": [
+      "ConfirmWindowManager.cs:106: The name '__ldftn' does not exist in the current context [CS0103]",
+      "M1Massage.cs:1342: The name '__ldftn' does not exist in the current context [CS0103]",
+      "MapManager.cs:1285: The name '__ldtoken' does not exist in the current context [CS0103]",
+      "MapManager.cs:1285: The name '_003CPrivateImplementationDetails_003E' does not exist in the current context [CS0103]",
+      "MapManager.cs:1290: The name '__ldtoken' does not exist in the current context [CS0103]",
+      "MapManager.cs:1290: The name '_003CPrivateImplementationDetails_003E' does not exist in the current context [CS0103]",
+      "MassageTutorial.cs:5522: The name 'Add' does not exist in the current context [CS0103]",
+      "WRMY\\Lobby\\FertilityCycle.cs:1236: The name '__ldtoken' does not exist in the current context [CS0103]",
+      "WRMY\\Lobby\\FertilityCycle.cs:1236: The name '_003CPrivateImplementationDetails_003E' does not exist in the current context [CS0103]",
+      "WRMY\\Lobby\\FertilityCycle.cs:1240: The name '__ldtoken' does not exist in the current context [CS0103]",
+      "WRMY\\Lobby\\FertilityCycle.cs:1240: The name '_003CPrivateImplementationDetails_003E' does not exist in the current context [CS0103]",
+      "WRMY\\Lobby\\SecretCodeWindow.cs:1176: The name '__ldftn' does not exist in the current context [CS0103]"
+    ],
+    "CS0272": [
+      "BodyPoseController.cs:2425: The property or indexer 'FaceController.AnnoyedOverlayOn' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "OptionButtons.cs:1616: The property or indexer 'RageReaction.IsPlaying' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "PoseChangeTalk.cs:304: The property or indexer 'RageReaction.IsPlaying' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "LockerMiniGame\\ArinLobbyFlow.cs:1717: The property or indexer 'ComicCutPopup.IsShown' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "Reception\\Controllers\\GuestController.cs:226: The property or indexer 'PlayerActionSequencer.IsBusy' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "Reception\\Controllers\\GuestController.cs:479: The property or indexer 'PlayerActionSequencer.IsBusy' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "Reception\\Controllers\\GuestController.cs:284: The property or indexer 'PlayerActionSequencer.IsBusy' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "Reception\\Controllers\\GuestController.cs:363: The property or indexer 'PlayerActionSequencer.IsBusy' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "Reception\\Controllers\\GuestController.cs:371: The property or indexer 'PlayerActionSequencer.IsBusy' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "Reception\\Controllers\\GuestController.cs:408: The property or indexer 'PlayerActionSequencer.IsBusy' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "Reception\\Controllers\\GuestController.cs:537: The property or indexer 'PlayerActionSequencer.IsBusy' cannot be used in this context because the set accessor is inaccessible [CS0272]",
+      "Reception\\Controllers\\GuestController.cs:616: The property or indexer 'PlayerActionSequencer.IsBusy' cannot be used in this context because the set accessor is inaccessible [CS0272]"
+    ],
+    "CS0191": [
+      "DialogueMarkup.cs:281: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "MassageStateManager.cs:19: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Opening\\OpeningIntro.cs:1917: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:299: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:300: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:301: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:304: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:305: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:306: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:309: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:310: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]",
+      "WRMY\\Achievements.cs:311: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer) [CS0191]"
+    ],
+    "CS8172": [
+      "DialogueMarkup.cs:296: Cannot initialize a by-reference variable with a value [CS8172]",
+      "Lobby\\DateSkip\\DateSkipSidePanel.cs:944: Cannot initialize a by-reference variable with a value [CS8172]",
+      "StatusPageBuilder.cs:329: Cannot initialize a by-reference variable with a value [CS8172]"
+    ],
+    "CS0269": [
+      "DialogueMarkup.cs:369: Use of unassigned out parameter 'bit' [CS0269]",
+      "DialogueMarkup.cs:370: Use of unassigned out parameter 'closing' [CS0269]",
+      "MassageEnding.cs:1330: Use of unassigned out parameter 'mood' [CS0269]",
+      "MassageRejection.cs:158: Use of unassigned out parameter 'awakeIndex' [CS0269]",
+      "LockerMiniGame\\ChangingRoomManager.cs:3529: Use of unassigned out parameter 'startPhase' [CS0269]",
+      "LockerMiniGame\\ChangingRoomManager.cs:3609: Use of unassigned out parameter 'pantySeed' [CS0269]",
+      "WRMY\\Lobby\\XwitterFeed.cs:1418: Use of unassigned out parameter 'nextMonth' [CS0269]",
+      "WRMY\\Lobby\\XwitterFeed.cs:1419: Use of unassigned out parameter 'nextDay' [CS0269]",
+      "WRMY\\Lobby\\EroUnlocks.cs:557: Use of unassigned out parameter 'month' [CS0269]",
+      "WRMY\\Lobby\\EroUnlocks.cs:558: Use of unassigned out parameter 'day' [CS0269]",
+      "WRMY\\Lobby\\EroUnlocks.cs:559: Use of unassigned out parameter 'boobs' [CS0269]",
+      "WRMY\\Lobby\\EroUnlocks.cs:560: Use of unassigned out parameter 'nipples' [CS0269]"
+    ],
+    "CS0177": [
+      "DialogueMarkup.cs:414: The out parameter 'length' must be assigned to before control leaves the current method [CS0177]",
+      "DialogueMarkup.cs:418: The out parameter 'length' must be assigned to before control leaves the current method [CS0177]",
+      "DialogueMarkup.cs:421: The out parameter 'length' must be assigned to before control leaves the current method [CS0177]",
+      "Lobby\\DateSkip\\DateSkipSidePanel.cs:1309: The out parameter 'text' must be assigned to before control leaves the current method [CS0177]",
+      "Lobby\\DateSkip\\DateSkipSidePanel.cs:1320: The out parameter 'text' must be assigned to before control leaves the current method [CS0177]",
+      "StatusPageBuilder.cs:495: The out parameter 'rowParent' must be assigned to before control leaves the current method [CS0177]",
+      "StatusPageBuilder.cs:506: The out parameter 'rowParent' must be assigned to before control leaves the current method [CS0177]",
+      "StatusPageBuilder.cs:890: The out parameter 'rowParent' must be assigned to before control leaves the current method [CS0177]",
+      "StatusPageBuilder.cs:928: The out parameter 'rowParent' must be assigned to before control leaves the current method [CS0177]",
+      "WRMY\\Lobby\\ChatStage.cs:117: The out parameter 'layout' must be assigned to before control leaves the current method [CS0177]",
+      "WRMY\\Lobby\\ChatStage.cs:123: The out parameter 'layout' must be assigned to before control leaves the current method [CS0177]",
+      "WRMY\\Lobby\\MeasureDetailPage.cs:225: The out parameter 'unit' must be assigned to before control leaves the current method [CS0177]"
+    ],
+    "CS0161": [
+      "DemoShowcase.cs:3887: 'DemoShowcase.NewTextButton(Transform, string, int, Color, Color, Action)': not all code paths return a value [CS0161]",
+      "Hstatus1Manager.cs:241: 'Hstatus1Manager.CollectRows(int)': not all code paths return a value [CS0161]",
+      "Hstatus2Manager.cs:201: 'Hstatus2Manager.CollectRows(int)': not all code paths return a value [CS0161]"
+    ],
+    "CS0200": [
+      "MassageActionTable.cs:78: Property or indexer 'string.Length' cannot be assigned to -- it is read only [CS0200]",
+      "MassageActionTable.cs:116: Property or indexer 'string.Length' cannot be assigned to -- it is read only [CS0200]"
+    ],
+    "CS0020": [
+      "LockerMiniGame\\LockerGameManager.cs:2701: Division by constant zero [CS0020]",
+      "LockerMiniGame\\LockerGameManager.cs:4195: Division by constant zero [CS0020]"
+    ],
+    "CS0246": [
+      "MassageTutorial.cs:5378: The type or namespace name '_003C_003Ec__DisplayClass126_0' could not be found (are you missing a using directive or an assembly reference?) [CS0246]",
+      "VoiceReferenceReel.cs:1344: The type or namespace name '_003C_003Ec__DisplayClass24_0' could not be found (are you missing a using directive or an assembly reference?) [CS0246]"
+    ],
+    "CS0123": [
+      "WRMY\\VersionLabel.cs:23: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\VersionLabel.cs:25: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Legal\\CreditsMenu.cs:408: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Legal\\CreditsMenu.cs:410: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Lobby\\ArinChat.cs:353: No overload for 'IsNullOrWhiteSpace' matches delegate 'Predicate<object>' [CS0123]",
+      "WRMY\\Lobby\\ChatStage.cs:150: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Lobby\\ChatStage.cs:153: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Legal\\BuyFullVersionMenu.cs:73: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Legal\\BuyFullVersionMenu.cs:75: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Lobby\\EEPRoomTooltip.cs:68: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Lobby\\EEPRoomTooltip.cs:70: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]",
+      "WRMY\\Lobby\\EroUnlocks.cs:636: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>' [CS0123]"
+    ],
+    "CS1950": [
+      "VoiceReferenceReel.cs:2226: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2230: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2234: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2238: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2242: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2246: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2250: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2254: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2258: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2262: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2266: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]",
+      "VoiceReferenceReel.cs:2270: The best overloaded Add method 'Dictionary<string, string[]>.Add(string, string[])' for the collection initializer has some invalid arguments [CS1950]"
+    ],
+    "CS1503": [
+      "VoiceReferenceReel.cs:2227: Argument 1: cannot convert from 'object' to 'string' [CS1503]",
+      "VoiceReferenceReel.cs:2228: Argument 2: cannot convert from 'object' to 'string[]' [CS1503]",
+      "VoiceReferenceReel.cs:2231: Argument 1: cannot convert from 'object' to 'string' [CS1503]",
+      "VoiceReferenceReel.cs:2232: Argument 2: cannot convert from 'object' to 'string[]' [CS1503]",
+      "VoiceReferenceReel.cs:2235: Argument 1: cannot convert from 'object' to 'string' [CS1503]",
+      "VoiceReferenceReel.cs:2236: Argument 2: cannot convert from 'object' to 'string[]' [CS1503]",
+      "VoiceReferenceReel.cs:2239: Argument 1: cannot convert from 'object' to 'string' [CS1503]",
+      "VoiceReferenceReel.cs:2240: Argument 2: cannot convert from 'object' to 'string[]' [CS1503]",
+      "VoiceReferenceReel.cs:2243: Argument 1: cannot convert from 'object' to 'string' [CS1503]",
+      "VoiceReferenceReel.cs:2244: Argument 2: cannot convert from 'object' to 'string[]' [CS1503]",
+      "VoiceReferenceReel.cs:2247: Argument 1: cannot convert from 'object' to 'string' [CS1503]",
+      "VoiceReferenceReel.cs:2248: Argument 2: cannot convert from 'object' to 'string[]' [CS1503]"
+    ],
+    "CS8174": [
+      "WRMY\\Lobby\\ChatStage.cs:107: A declaration of a by-reference variable must have an initializer [CS8174]"
+    ],
+    "CS0117": [
+      "TMPro\\Examples\\ObjectSpin.cs:48: 'Quaternion' does not contain a definition for 'Internal_ToEulerRad' [CS0117]",
+      "TMPro\\Examples\\ObjectSpin.cs:50: 'Quaternion' does not contain a definition for 'Internal_MakePositive' [CS0117]"
+    ],
+    "CS0128": [
+      "WRMY\\Lobby\\ProfileArinLook.cs:1421: A local variable or function named 'Flush' is already defined in this scope [CS0128]",
+      "WRMY\\Lobby\\ProfileArinLook.cs:1431: A local variable or function named 'W' is already defined in this scope [CS0128]"
+    ],
+    "CS1686": [
+      "WRMY\\Lobby\\ProfileArinLook.cs:1341: Local 'obj8' or its members cannot have their address taken and be used inside an anonymous method or lambda expression [CS1686]"
+    ]
+  },
+  "unparsed": [
+    "warning CS2023: Ignoring /noconfig option because it was specified in a response file"
+  ]
+}

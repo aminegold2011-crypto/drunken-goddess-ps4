@@ -1,0 +1,84 @@
+{
+  "agent": 27,
+  "slice": "tam02",
+  "role": "helper",
+  "branch": "agent-27/help-tam02",
+  "baseline": {
+    "recovered_cs_files": 388,
+    "tree": "newpass7 (owner checkpoint 3 pre-merge 388-file Assembly-CSharp source tree, C:\\taming\\newpass7)",
+    "roslyn_errors_before": 17031,
+    "roslyn_files_with_errors_before": 282,
+    "assemble_csharp_dll": "C:\\taming\\export_x\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+    "assemble_csharp_dll_bytes": 3724800,
+    "assemble_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564,
+      "run": "52768422933"
+    }
+  },
+  "compile": {
+    "harness": "Roslyn csc 10.0.405 (C# 9) against real Unity 6000.0.85f1 Engine/NetStandard refs + Plugins + AuxiliaryFiles/GameAssemblies + real System.Runtime.CompilerServices.Unsafe.dll",
+    "command": "python C:\\taming\\harness\\compile_acs.py --src C:\\taming\\work\\tree --out C:\\taming\\work\\check.json --log C:\\taming\\work\\check.log",
+    "before": {
+      "sources": 388,
+      "errors": 17031,
+      "files_with_errors": 282
+    },
+    "after_2_overrides": {
+      "sources": 388,
+      "errors": 17000,
+      "files_with_errors": 280,
+      "delta_errors": -31,
+      "delta_error_files": -2,
+      "new_diagnostics_in_other_files": 0
+    },
+    "note": "exit=1 is expected while the remaining 280 raw files still fail; both overrides compile with 0 errors and 0 warnings and contain 0 decompiler markers."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionInitializer.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionInitializer.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 17,
+      "errors_after": 0,
+      "markers_before": 45,
+      "markers_after": 0,
+      "lines_before": 553,
+      "lines_after": 249,
+      "sha256_raw": "d12500aeeb09b3a81783419b9aae75a8907c3de4e11b7decef2d32da247129f5",
+      "sha256_repaired": "624635468d6535fadd4b413d6b05eb38b6de8df3e028ed52a5c5d507e7945f7a",
+      "evidence": "ILSpy 11.3.0.10298 IL dump of Reception.Controllers.ReceptionInitializer (RVA 0x11a998-0x11ba58) cross-checked against recovered source."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 14,
+      "errors_after": 0,
+      "markers_before": 31,
+      "markers_after": 0,
+      "lines_before": 260,
+      "lines_after": 84,
+      "sha256_raw": "27375c89c009b19ff04825a3ccb25aa1fb61f4bfed2163e278ed67b8eac15dfe",
+      "sha256_repaired": "332da3dba9238cc7be9af4dffd3da97de44f2c19c49790ea64e7827ffbc43179",
+      "evidence": "ILSpy 11.3.0.10298 IL dump of Reception.Controllers.ReceptionDebugInitializer (RVA 0x11a304-0x11a928) cross-checked against recovered source."
+    }
+  ],
+  "reconstruction_notes": {
+    "confirmed_from_il": [
+      "ReceptionInitializer.Start: calls LoadAndInitMiniGame(), then initializes dana (SetPoseClean(\"Dana_A\"), SetOutfit(\"1-2\"), SetArm(\"Work1\"), optional EnableAutoBlinking) and player (SetPose(\"Player_stand\"), SetBodyIndex(4), SetArm(\"Arm1\"), SetStandB4OffsetPixels(300f)). The two blocks duplicate private InitDana()/InitPlayer(); Start now calls those methods (identical IL behavior).",
+      "ReceptionInitializer.OptionForSeconds / MasturbateSeconds / WaitSeconds thresholds >7.5 min and >12.5 min, UnlockPlays (1->5, 2->10, else 0), MinutesFor (0->5, 2->15, else 10), JitterSeconds (0->15, 2->45, else 30) are exact constants from IL.",
+      "ReceptionInitializer.BuildGuestsFromLobby reads PlayerData.lobbyCustomerSlots (bool[]) with bounds/null check, PlayerData.lobbyArinSlot, LockerFlow.IsAloneDay(currentDay), ArinLobbyFlow.IsCalledToday; arin slot = isCalledToday ? None : F; alone-day occupied customer = M; non-alone occupied customer = Random.value<0.5 ? M : F (IL boolean AND of !(0.5<v) and !(0.5-v==0)).",
+      "ReceptionInitializer.LoadAndInitMiniGame: GameStateManager.Instance null -> Debug.LogError(\"[ReceptionInitializer] GameStateManager not found\") and return; DataManager.instance path uses nowPlayer.receptionTimeOption + receptionObedienceLevel; else ReceptionDebugInitializer path uses testTimeOption/testInitialObedienceLevel/BuildDebugGuestInfos; else 4x GuestSpawnInfo{None}, level 1, 15f minutes; then GuestController.SpawnGuest(j+1, gender) + SetStep1Face(j+1, \"1\") for each non-None slot; finally GameStateManager.Instance.InitializeMiniGame(totalMinutes, guestInfos, initialObedienceLevel).",
+      "ReceptionDebugInitializer.BuildDebugGuestInfos: array of 4; randomGuests -> Random.Range(0,4) maps 2->F, 3->M, else None; non-random -> forcedGuests[i] when in range (null/out-of-range -> None); if randomGuests and every slot is None, picks Random.Range(0,4) and sets gender = Random.value>=0.5 ? M : F.",
+      "ReceptionDebugInitializer defaults from ctor IL: testTimeOption=Medium(1), testInitialObedienceLevel=1, testHasDildo=true, testHasVibe=false, randomGuests=true, forcedGuests=[M,F,M,None]."
+    ],
+    "hypotheses": [
+      "ReceptionInitializer.RollMinutes: recovered IL loads an unresolvable static memory operand (NoteDecompilerIssue \"Unmanaged memory load: [181F44D70]\") as the lower bound of UnityEngine.Random.Range(lower, num2). Reconstructed as Random.Range(0f, num2) because OptionForSeconds thresholds 7.5/12.5 min are midpoints of the resulting 5..5.25 / 10..10.5 / 15..15.75 minute ranges for options 0/1/2.",
+      "ReceptionInitializer.InitDana / Start EnableAutoBlinking call: IL builds new string[]{\"4\"} and loads an uninitialized float local (recovered as 0f) for blinkDuration. Reconstructed with the declared default 0.12f and the built suppressOn array, matching DanaController.EnableAutoBlinking(string blinkName=\"Close\", float minInterval=3f, float maxInterval=5f, float blinkDuration=0.12f, params string[] suppressOn).",
+      "ReceptionInitializer.LoadAndInitMiniGame loads nowPlayer.receptionObedienceExp into a local that is only popped after InitializeMiniGame (no consuming call present in IL); no invented call was added."
+    ],
+    "unresolved": []
+  }
+}
