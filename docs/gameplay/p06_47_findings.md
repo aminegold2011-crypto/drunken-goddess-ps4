@@ -15,7 +15,7 @@ console, or debugger execution was performed in this slice.
 | File | Purpose |
 |---|---|
 | `tools/rev/p06_47_probe.py` | Self-contained `pefile`+`capstone` raw-PE probe: budget of independent checks for p41 dossier, U14 native bytes, and the full U19 native chain (77/77 checks). Does not import `tools/rev/p41_search_probe.py`. |
-| `analysis/rev/p06_47_bytefacts.json` | Emitted machine evidence (72,866 B, sha256 `b9469690e7faa9e1c44a79ae512d0412e714cefc278b14a3cea7572ca271e12f`, re-emitted 2026-12-30T09:29:00Z after workspace recovery; contains hashes, addresses, instruction bytes/mnemonics, check lists, p41 correction list). |
+| `analysis/rev/p06_47_bytefacts.json` | Emitted machine evidence (69,963 B LF, sha256 `4ef30c0fad44bbaa2d8b8ac5f8566d9dd3699a746265eeca06519afe04b3c7d8`, re-emitted 2026-12-30T09:30:50Z after workspace recovery with LF newline to match the committed blob; contains hashes, addresses, instruction bytes/mnemonics, check lists, p41 correction list). |
 | `tools/gameplay/p06_47_oracle.py` | Deterministic recovered-rule oracle / evidence validator. Pins 8 committed repo evidence files by sha256, validates U14/U19/U21/U06 data, and emits 40 rule vectors. |
 | `tests/gameplay/test_p06_47_oracle.py` | Stdlib `unittest` suite (34 tests) covering oracle models, negative cases, U19 data-chain mutation check, U21 switch priority/default, localization coverage, native bytefacts cross-checks, CLI. |
 | `docs/gameplay/p06_47_findings.md` | This document. |

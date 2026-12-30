@@ -23,10 +23,10 @@ All files are new, agent-47-prefixed, and disjoint from owner/other helper files
 | File | Size | Purpose |
 |---|---:|---|
 | `tools/rev/p06_47_probe.py` | 55,646 B | Self-contained `pefile`+`capstone` raw-PE probe: verifies the p41 dossier, DemoBuild/U14 native bytes, and full U19 native chain; optional `--emit` JSON. Does not import peer probes. |
-| `analysis/rev/p06_47_bytefacts.json` | 72,866 B | Emitted bytefacts: exe sha256/size, stub bytes/disasm, 99 valid direct xrefs, p41 checks/corrections, U19 77-check detail. sha256 `b9469690e7faa9e1c44a79ae512d0412e714cefc278b14a3cea7572ca271e12f` (re-emitted 2026-12-30T09:29:00Z; only `generated_utc` differs from the earlier emit). |
+| `analysis/rev/p06_47_bytefacts.json` | 69,963 B | Emitted bytefacts: exe sha256/size, stub bytes/disasm, 99 valid direct xrefs, p41 checks/corrections, U19 77-check detail. sha256 `4ef30c0fad44bbaa2d8b8ac5f8566d9dd3699a746265eeca06519afe04b3c7d8` (re-emitted 2026-12-30T09:30:50Z with LF newlines via `newline="\n"` so the hashed bytes equal the committed blob under `analysis/**/*.json eol=lf`; only `generated_utc` differs between emits). |
 | `tools/gameplay/p06_47_oracle.py` | 68,402 B | Deterministic state-machine oracle for recovered rules, evidence-integrity validator, and vector emitter. |
 | `tests/gameplay/test_p06_47_oracle.py` | 25,922 B | Stdlib `unittest` suite: oracle models, negative cases, forged-payload rejection, data-chain mutation check, localization coverage, bytefacts cross-check, CLI. |
-| `docs/gameplay/p06_47_findings.md` | 24,746 B | Full findings dossier: p41 corrections, U19 chain, U21 switch table, U14 asset proof, oracle coverage, caveats for owner. |
+| `docs/gameplay/p06_47_findings.md` | 24,793 B | Full findings dossier: p41 corrections, U19 chain, U21 switch table, U14 asset proof, oracle coverage, caveats for owner. |
 | `reports/helpers/p06-agent-47.md` | this file | Helper report. |
 
 No original game binaries, media, or extracted asset payloads were committed. No `main` or other agents' files were modified.
@@ -52,7 +52,7 @@ Commands and observed results (run from `C:\dgps4-a47\repo`):
 3. `python tests\gameplay\test_p06_47_oracle.py -v`
    - `Ran 34 tests in 0.552s` — `OK`.
 
-Failures/resolution: initial probe invocation failed with `No module named 'pefile'` after the environment restore; fixed by `python -m pip install pefile capstone` (verified versions above). Initial dossier path on `origin/helpers/p41/agent-41` did not exist; resolved by fetching `origin/agent-41/help-p41` and checking the blob sha256 matches the dossier recorded in the findings (`624930df…`).
+Failures/resolution: initial probe invocation failed with `No module named 'pefile'` after the environment restore; fixed by `python -m pip install pefile capstone` (verified versions above). Initial dossier path on `origin/helpers/p41/agent-41` did not exist; resolved by fetching `origin/agent-41/help-p41` and checking the blob sha256 matches the dossier recorded in the findings (`624930df…`). Also, the probe originally emitted `bytefacts.json` with Windows CRLF (72,866 B), which the repository's `analysis/**/*.json eol=lf` attribute normalized on commit; the probe now writes `newline="\n"` so emitted, committed and hashed bytes are identical (69,963 B, sha256 `4ef30c0f…`).
 
 ## Handoff / Next steps (for owner agent-1)
 

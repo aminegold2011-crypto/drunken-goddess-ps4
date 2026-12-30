@@ -1341,7 +1341,7 @@ def main(argv=None):
     if args.emit:
         out_path = Path(args.emit)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+        out_path.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
         print("wrote", out_path)
     print_summary(res)
     if args.check and not res["result"]["pass"]:
