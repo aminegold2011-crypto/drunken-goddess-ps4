@@ -1,0 +1,1068 @@
+{
+ "errors": [],
+ "generator": "tools/ui/p88_capture_harness.py",
+ "mapping": {
+  "path": "analysis/ui/runtime/p88_shot_mapping.json",
+  "sha256": "b3ff1b05278313bef94f14f29c7513e60c85d322106e8f2370640508eb20ed16"
+ },
+ "ok": true,
+ "originals": {
+  "errors": [],
+  "expected_shipping_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "generator": "tools/ui/p88_capture_harness.py",
+  "mapping": {
+   "path": "analysis/ui/runtime/p88_shot_mapping.json",
+   "sha256": "b3ff1b05278313bef94f14f29c7513e60c85d322106e8f2370640508eb20ed16"
+  },
+  "mapping_validation": {
+   "entries": 66,
+   "errors": [],
+   "no_port_scenario": 9,
+   "warnings": [],
+   "with_port_scenario": 57
+  },
+  "materialized": {
+   "decoded_png_bytes": 16278951,
+   "files": 34,
+   "subdirs": [
+    "p49_boot_title",
+    "p49_late_flow"
+   ]
+  },
+  "ok": true,
+  "reference_sets": {
+   "p02_golden": {
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_sha256_matches_shipping": true,
+    "kind": "p02_shots",
+    "manifest": "analysis/rev/captures/golden_manifest.json",
+    "manifest_sha256": "83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f",
+    "originals_subdir": null,
+    "shot_count": 32,
+    "shots": [
+     {
+      "height": 540,
+      "manifest_tag": "probe_01",
+      "png_bytes": 1586,
+      "png_sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+      "reference_file": "001_probe_01.png",
+      "shot_tag": "001_probe_01",
+      "source": "analysis/rev/captures/shots/001_probe_01.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "probe_02",
+      "png_bytes": 58166,
+      "png_sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95",
+      "reference_file": "002_probe_02.png",
+      "shot_tag": "002_probe_02",
+      "source": "analysis/rev/captures/shots/002_probe_02.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "after_lang_confirm",
+      "png_bytes": 69415,
+      "png_sha256": "ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829",
+      "reference_file": "003_after_lang_confirm.png",
+      "shot_tag": "003_after_lang_confirm",
+      "source": "analysis/rev/captures/shots/003_after_lang_confirm.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "after_splash_wait",
+      "png_bytes": 700732,
+      "png_sha256": "79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f",
+      "reference_file": "004_after_splash_wait.png",
+      "shot_tag": "004_after_splash_wait",
+      "source": "analysis/rev/captures/shots/004_after_splash_wait.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "after_splash_wait2",
+      "png_bytes": 478457,
+      "png_sha256": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6",
+      "reference_file": "005_after_splash_wait2.png",
+      "shot_tag": "005_after_splash_wait2",
+      "source": "analysis/rev/captures/shots/005_after_splash_wait2.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "video_05",
+      "png_bytes": 543313,
+      "png_sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
+      "reference_file": "006_video_05.png",
+      "shot_tag": "006_video_05",
+      "source": "analysis/rev/captures/shots/006_video_05.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "settings_from_title",
+      "png_bytes": 351579,
+      "png_sha256": "2caae3dc1d0bef80d9aecdc765f21937298de64fcb4a63acd78dc487a1662faa",
+      "reference_file": "010_settings_from_title.png",
+      "shot_tag": "010_settings_from_title",
+      "source": "analysis/rev/captures/shots/010_settings_from_title.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "settings_language",
+      "png_bytes": 406912,
+      "png_sha256": "1912b7ed80a5b3efde27ce688624f2d8d336dc62682977e78137651858e7f980",
+      "reference_file": "012_settings_language.png",
+      "shot_tag": "012_settings_language",
+      "source": "analysis/rev/captures/shots/012_settings_language.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "after_newgame_click",
+      "png_bytes": 415002,
+      "png_sha256": "053695d08f28d139df418db50fa69cf38f1473631b04df27884a2d6a876a8d4a",
+      "reference_file": "014_after_newgame_click.png",
+      "shot_tag": "014_after_newgame_click",
+      "source": "analysis/rev/captures/shots/014_after_newgame_click.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "story_a1",
+      "png_bytes": 321842,
+      "png_sha256": "1cb2d76348315f49d6b2b80952f3c1638a94e16d7402e462238441730f6a715d",
+      "reference_file": "018_story_a1.png",
+      "shot_tag": "018_story_a1",
+      "source": "analysis/rev/captures/shots/018_story_a1.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "after_skip_story",
+      "png_bytes": 112072,
+      "png_sha256": "1409dc1080bab05096595f5fe9875fd01422dd5e5a42ff1e969f7ef565d629d5",
+      "reference_file": "021_after_skip_story.png",
+      "shot_tag": "021_after_skip_story",
+      "source": "analysis/rev/captures/shots/021_after_skip_story.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "walk_03",
+      "png_bytes": 841169,
+      "png_sha256": "6c702838fbdf4a4164d6dc038a7a7805c448271bfa8a4ecae3a4ff7fa2d93800",
+      "reference_file": "030_walk_03.png",
+      "shot_tag": "030_walk_03",
+      "source": "analysis/rev/captures/shots/030_walk_03.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "event_drink_a",
+      "png_bytes": 526346,
+      "png_sha256": "8410e2b4c3460919061a0c158262c29be58717d1de050b763d7e2710e75bf012",
+      "reference_file": "043_event_drink_a.png",
+      "shot_tag": "043_event_drink_a",
+      "source": "analysis/rev/captures/shots/043_event_drink_a.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "bar_idle_1",
+      "png_bytes": 718784,
+      "png_sha256": "d60cbdb9dd69fc0286256bc49845b799efe33178846e99170f217855d34e3b10",
+      "reference_file": "057_bar_idle_1.png",
+      "shot_tag": "057_bar_idle_1",
+      "source": "analysis/rev/captures/shots/057_bar_idle_1.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "bar_viewhand",
+      "png_bytes": 713353,
+      "png_sha256": "df1e5abd02bf3abda99a76abdb6ad4e79abddeadaa540ab7b49995939f2d72cb",
+      "reference_file": "058_bar_viewhand.png",
+      "shot_tag": "058_bar_viewhand",
+      "source": "analysis/rev/captures/shots/058_bar_viewhand.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "drink_viewstatus",
+      "png_bytes": 779416,
+      "png_sha256": "6fc106f78f80f074877ed34dac6503cc4838bd0081e1d1e408c777848b019492",
+      "reference_file": "082_drink_viewstatus.png",
+      "shot_tag": "082_drink_viewstatus",
+      "source": "analysis/rev/captures/shots/082_drink_viewstatus.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "drink_choose_mid",
+      "png_bytes": 748877,
+      "png_sha256": "1a74a2e13eff49accaedfaea8c9bad9752813c5d0bb935cdf531d42ac77849f0",
+      "reference_file": "086_drink_choose_mid.png",
+      "shot_tag": "086_drink_choose_mid",
+      "source": "analysis/rev/captures/shots/086_drink_choose_mid.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "turn2_viewhand",
+      "png_bytes": 844983,
+      "png_sha256": "51e97806681f2e8f8a065d2b3ec989f4929eeb75e7efde64e178a4b4642a9afa",
+      "reference_file": "094_turn2_viewhand.png",
+      "shot_tag": "094_turn2_viewhand",
+      "source": "analysis/rev/captures/shots/094_turn2_viewhand.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "puke_wait1",
+      "png_bytes": 783336,
+      "png_sha256": "ce90a552471d99bae05f7d343055614f1224e33a62021180d744289dc9c8642e",
+      "reference_file": "107_puke_wait1.png",
+      "shot_tag": "107_puke_wait1",
+      "source": "analysis/rev/captures/shots/107_puke_wait1.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "after_fade",
+      "png_bytes": 174067,
+      "png_sha256": "61ec609e7319d26db5d8e887beb1929e22680f3003d2b9635d33dc169eae6d98",
+      "reference_file": "118_after_fade.png",
+      "shot_tag": "118_after_fade",
+      "source": "analysis/rev/captures/shots/118_after_fade.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "after_level_ok2",
+      "png_bytes": 225631,
+      "png_sha256": "f3c64c477abfc2ab846bb71a0a3d648e80fc32e6096da4e188a20f1c04c69683",
+      "reference_file": "121_after_level_ok2.png",
+      "shot_tag": "121_after_level_ok2",
+      "source": "analysis/rev/captures/shots/121_after_level_ok2.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "ingame_pause4",
+      "png_bytes": 424939,
+      "png_sha256": "adb42c5c3869806f4c76e5765707fc5c0858ab899732843c238d25637a4e47d3",
+      "reference_file": "127_ingame_pause4.png",
+      "shot_tag": "127_ingame_pause4",
+      "source": "analysis/rev/captures/shots/127_ingame_pause4.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "ingame_settings2",
+      "png_bytes": 364141,
+      "png_sha256": "ce47b5be797a127ad1a9c89e902e170f1002c1b3198f4d02a4c167b02e58b612",
+      "reference_file": "129_ingame_settings2.png",
+      "shot_tag": "129_ingame_settings2",
+      "source": "analysis/rev/captures/shots/129_ingame_settings2.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "to_title_dlg_b",
+      "png_bytes": 175469,
+      "png_sha256": "7ebafdd1e276025ddfc72ec6758be4091b0d61db326500f1bc184e67d8099adf",
+      "reference_file": "137_to_title_dlg_b.png",
+      "shot_tag": "137_to_title_dlg_b",
+      "source": "analysis/rev/captures/shots/137_to_title_dlg_b.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "title_after_save_b",
+      "png_bytes": 498047,
+      "png_sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002",
+      "reference_file": "139_title_after_save_b.png",
+      "shot_tag": "139_title_after_save_b",
+      "source": "analysis/rev/captures/shots/139_title_after_save_b.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "continue_load2",
+      "png_bytes": 5862,
+      "png_sha256": "e07308bca93fe7edb5ec59814675e66d8343700358f96c4294f2916c85ea97ed",
+      "reference_file": "141_continue_load2.png",
+      "shot_tag": "141_continue_load2",
+      "source": "analysis/rev/captures/shots/141_continue_load2.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "continue_load3",
+      "png_bytes": 701637,
+      "png_sha256": "a162abb702c35f38d84456f1f3679c37f9583977f811c29939c574e01937f9e5",
+      "reference_file": "142_continue_load3.png",
+      "shot_tag": "142_continue_load3",
+      "source": "analysis/rev/captures/shots/142_continue_load3.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "deception_click_b",
+      "png_bytes": 492066,
+      "png_sha256": "7b8e3eb13266dc648f7966478ba82f72214cc039d31f8273c376469b32775772",
+      "reference_file": "144_deception_click_b.png",
+      "shot_tag": "144_deception_click_b",
+      "source": "analysis/rev/captures/shots/144_deception_click_b.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "explore_w3",
+      "png_bytes": 756566,
+      "png_sha256": "51cd61fa9f645a4b5809169d844e2462ad2e2beabedc05d5d56a06f570f383c5",
+      "reference_file": "149_explore_w3.png",
+      "shot_tag": "149_explore_w3",
+      "source": "analysis/rev/captures/shots/149_explore_w3.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "search_talk_d1",
+      "png_bytes": 739768,
+      "png_sha256": "c10788a53cbc3f99aa0bf9a9e8c1cb028ce0299b0d2fdabaef466249e640a15d",
+      "reference_file": "152_search_talk_d1.png",
+      "shot_tag": "152_search_talk_d1",
+      "source": "analysis/rev/captures/shots/152_search_talk_d1.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "search_talk_c4",
+      "png_bytes": 697084,
+      "png_sha256": "249d2e67f5604632f76e0ce4c082c9f7ccfec5e184792c665fb1dc3bd7f3811d",
+      "reference_file": "157_search_talk_c4.png",
+      "shot_tag": "157_search_talk_c4",
+      "source": "analysis/rev/captures/shots/157_search_talk_c4.png",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "manifest_tag": "search_bar_choose5",
+      "png_bytes": 696379,
+      "png_sha256": "4140f374801b0ec8597f3480eb01399f93b814d49066efb86e42db2b56d8f3cb",
+      "reference_file": "162_search_bar_choose5.png",
+      "shot_tag": "162_search_bar_choose5",
+      "source": "analysis/rev/captures/shots/162_search_bar_choose5.png",
+      "width": 960
+     }
+    ],
+    "shots_dir": null,
+    "total_png_bytes": 15366996
+   },
+   "p49_boot_title": {
+    "bundle": "analysis/rev/captures/p49/boot_title",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_sha256_matches_shipping": true,
+    "kind": "p49_bundle",
+    "manifest": "analysis/rev/captures/p49/boot_title/manifest.json",
+    "manifest_sha256": "7147fe45330b004f1e183b6712f6272a5707ed22140d5ac18825bad3bc00242f",
+    "originals_subdir": "p49_boot_title",
+    "shot_count": 13,
+    "shots": [
+     {
+      "height": 540,
+      "png_bytes": 49269,
+      "png_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+      "reference_file": "001_01_lang_select.png",
+      "shot_tag": "01_lang_select",
+      "source": "analysis/rev/captures/p49/boot_title/shots/001_01_lang_select.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 51572,
+      "png_sha256": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+      "reference_file": "002_02_lang_select_confirm_hover.png",
+      "shot_tag": "02_lang_select_confirm_hover",
+      "source": "analysis/rev/captures/p49/boot_title/shots/002_02_lang_select_confirm_hover.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 31778,
+      "png_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+      "reference_file": "003_03_legal_notice.png",
+      "shot_tag": "03_legal_notice",
+      "source": "analysis/rev/captures/p49/boot_title/shots/003_03_legal_notice.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 64242,
+      "png_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+      "reference_file": "004_04_splash_alliance.png",
+      "shot_tag": "04_splash_alliance",
+      "source": "analysis/rev/captures/p49/boot_title/shots/004_04_splash_alliance.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 432754,
+      "png_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+      "reference_file": "005_04b_boot_video_card.png",
+      "shot_tag": "04b_boot_video_card",
+      "source": "analysis/rev/captures/p49/boot_title/shots/005_04b_boot_video_card.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 564499,
+      "png_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+      "reference_file": "006_05_title.png",
+      "shot_tag": "05_title",
+      "source": "analysis/rev/captures/p49/boot_title/shots/006_05_title.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 351459,
+      "png_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+      "reference_file": "007_06_settings_general.png",
+      "shot_tag": "06_settings_general",
+      "source": "analysis/rev/captures/p49/boot_title/shots/007_06_settings_general.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 364474,
+      "png_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+      "reference_file": "008_07_settings_sound.png",
+      "shot_tag": "07_settings_sound",
+      "source": "analysis/rev/captures/p49/boot_title/shots/008_07_settings_sound.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 407796,
+      "png_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+      "reference_file": "009_08_settings_language.png",
+      "shot_tag": "08_settings_language",
+      "source": "analysis/rev/captures/p49/boot_title/shots/009_08_settings_language.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 566782,
+      "png_sha256": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+      "reference_file": "010_09_title_after_settings.png",
+      "shot_tag": "09_title_after_settings",
+      "source": "analysis/rev/captures/p49/boot_title/shots/010_09_title_after_settings.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 416749,
+      "png_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+      "reference_file": "011_10_difficulty.png",
+      "shot_tag": "10_difficulty",
+      "source": "analysis/rev/captures/p49/boot_title/shots/011_10_difficulty.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 315313,
+      "png_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+      "reference_file": "012_11_opening_quote.png",
+      "shot_tag": "11_opening_quote",
+      "source": "analysis/rev/captures/p49/boot_title/shots/012_11_opening_quote.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 321853,
+      "png_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+      "reference_file": "013_12_opening_cutscene.png",
+      "shot_tag": "12_opening_cutscene",
+      "source": "analysis/rev/captures/p49/boot_title/shots/013_12_opening_cutscene.png.b64",
+      "width": 960
+     }
+    ],
+    "total_png_bytes": 3938540
+   },
+   "p49_late_flow": {
+    "bundle": "analysis/rev/captures/p49/late_flow",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_sha256_matches_shipping": true,
+    "kind": "p49_bundle",
+    "manifest": "analysis/rev/captures/p49/late_flow/manifest.json",
+    "manifest_sha256": "71092bca5c2506691edbf6677065d3a78b3eee386b0babcb4d58e971dafe4d85",
+    "originals_subdir": "p49_late_flow",
+    "shot_count": 21,
+    "shots": [
+     {
+      "height": 540,
+      "png_bytes": 534456,
+      "png_sha256": "029c142171efa7ab978c8145675d977dc2def0753363442fff64cc14b88affdc",
+      "reference_file": "003_probe_title2.png",
+      "shot_tag": "probe_title2",
+      "source": "analysis/rev/captures/p49/late_flow/shots/003_probe_title2.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 769809,
+      "png_sha256": "e51691e1db76f964ef31236cfa01a86dbfff8602501e2b4a463250c38011d07d",
+      "reference_file": "004_probe_continue.png",
+      "shot_tag": "probe_continue",
+      "source": "analysis/rev/captures/p49/late_flow/shots/004_probe_continue.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 700470,
+      "png_sha256": "4dc7eb8cb4b3a1f8866096e3c416b6ed3d906f2ac8b24ea02f0c855867b8e4a1",
+      "reference_file": "007_search_talk_menu.png",
+      "shot_tag": "search_talk_menu",
+      "source": "analysis/rev/captures/p49/late_flow/shots/007_search_talk_menu.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 707482,
+      "png_sha256": "98bb78089b080592b28019e575801acaee00fe8c58668eb16d2c09b576127425",
+      "reference_file": "008_search_talk_options.png",
+      "shot_tag": "search_talk_options",
+      "source": "analysis/rev/captures/p49/late_flow/shots/008_search_talk_options.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 695697,
+      "png_sha256": "e3d78834e6d783715adcd39d223e6640d07d94c677894f6704b486bce81d28b6",
+      "reference_file": "009_search_talk_c1.png",
+      "shot_tag": "search_talk_c1",
+      "source": "analysis/rev/captures/p49/late_flow/shots/009_search_talk_c1.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 641629,
+      "png_sha256": "00c588c72edc34c0917c0594f9ef566fdd0365cd13d14e6dde1bf02ce5638da0",
+      "reference_file": "010_search_challenge.png",
+      "shot_tag": "search_challenge",
+      "source": "analysis/rev/captures/p49/late_flow/shots/010_search_challenge.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 737492,
+      "png_sha256": "02394d76b02ad1d259ae74504defb3a9007214c3f115cfd6095e286595cb46be",
+      "reference_file": "011_challenge_start.png",
+      "shot_tag": "challenge_start",
+      "source": "analysis/rev/captures/p49/late_flow/shots/011_challenge_start.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 731853,
+      "png_sha256": "c15616228d0218bd3140e2aa9be0e7372b8af54cc8f690e8349f4b24f0e0947d",
+      "reference_file": "027_c_drank.png",
+      "shot_tag": "c_drank",
+      "source": "analysis/rev/captures/p49/late_flow/shots/027_c_drank.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 732510,
+      "png_sha256": "6addb3fcca1c8ba7d9dffcf9afd7f35f8fd03989d6d4ba3d753bb69783f87a62",
+      "reference_file": "033_skill_glass_hl.png",
+      "shot_tag": "skill_glass_hl",
+      "source": "analysis/rev/captures/p49/late_flow/shots/033_skill_glass_hl.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 692781,
+      "png_sha256": "8851d884b6f7a8698997048fca0296010bc2542089100b6c586d6e238a233683",
+      "reference_file": "038_c2_sel.png",
+      "shot_tag": "c2_sel",
+      "source": "analysis/rev/captures/p49/late_flow/shots/038_c2_sel.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 499317,
+      "png_sha256": "379b68bb8a9e781f20b82ec9d6516f34cb69fd2c8413bf73a21856fbfcaf1e60",
+      "reference_file": "050_discard_card_sel.png",
+      "shot_tag": "discard_card_sel",
+      "source": "analysis/rev/captures/p49/late_flow/shots/050_discard_card_sel.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 563763,
+      "png_sha256": "37bab772924205aad054911a00b9b53d2955ab45c3fab2f63f335c595b5f53b7",
+      "reference_file": "056_after_rule_accept_b.png",
+      "shot_tag": "after_rule_accept_b",
+      "source": "analysis/rev/captures/p49/late_flow/shots/056_after_rule_accept_b.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 700595,
+      "png_sha256": "a971618d0620faf64abe499d380e54b6a6f5ed1b3d7b8c146c58d1f47fc2ec79",
+      "reference_file": "058_r2_t4_sel.png",
+      "shot_tag": "r2_t4_sel",
+      "source": "analysis/rev/captures/p49/late_flow/shots/058_r2_t4_sel.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 635744,
+      "png_sha256": "ca3bda338b2cbe0894de4cbc3013ae9a21f24de5a59774ad44e6bdf6b064996f",
+      "reference_file": "068_r2_t4_grab2.png",
+      "shot_tag": "r2_t4_grab2",
+      "source": "analysis/rev/captures/p49/late_flow/shots/068_r2_t4_grab2.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 769951,
+      "png_sha256": "09fe7a80ae706e96052fbfc6f7a2e813c4798b3a64f8d00a5e36629c8cda344c",
+      "reference_file": "072_end_dlg1.png",
+      "shot_tag": "end_dlg1",
+      "source": "analysis/rev/captures/p49/late_flow/shots/072_end_dlg1.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 225089,
+      "png_sha256": "108c20286eda0d8400e2a21aa01d71d9b5de97bad99ccef34bd1892de2cbd29f",
+      "reference_file": "074_end_dlg3.png",
+      "shot_tag": "end_dlg3",
+      "source": "analysis/rev/captures/p49/late_flow/shots/074_end_dlg3.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 411409,
+      "png_sha256": "e7f93ca5bb2f3064d28228cbae8830ca48989d1984a7a91807fac7607553e837",
+      "reference_file": "079_post_d1.png",
+      "shot_tag": "post_d1",
+      "source": "analysis/rev/captures/p49/late_flow/shots/079_post_d1.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 355081,
+      "png_sha256": "64ba41c156f56b62dfc0d1ba9f57790a08d9087ca6adbbcfc25372de1777334d",
+      "reference_file": "082_settings_general.png",
+      "shot_tag": "settings_general",
+      "source": "analysis/rev/captures/p49/late_flow/shots/082_settings_general.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 374949,
+      "png_sha256": "a164cc6a2811db8adfca244496a8ebf2237f85a2cf1fdb76bcd76103d526ba73",
+      "reference_file": "084_settings_language.png",
+      "shot_tag": "settings_language",
+      "source": "analysis/rev/captures/p49/late_flow/shots/084_settings_language.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 421941,
+      "png_sha256": "2d360690b5cdf2262370a24e53fbc564fa78a9c6e354a4f2977197e4ec304c07",
+      "reference_file": "085_settings_language_b.png",
+      "shot_tag": "settings_language_b",
+      "source": "analysis/rev/captures/p49/late_flow/shots/085_settings_language_b.png.b64",
+      "width": 960
+     },
+     {
+      "height": 540,
+      "png_bytes": 438393,
+      "png_sha256": "f56d9f9e57b4abf21988833f202d18f3003409e7f81474369eaa7d461000f170",
+      "reference_file": "093_drunken_deception_1.png",
+      "shot_tag": "drunken_deception_1",
+      "source": "analysis/rev/captures/p49/late_flow/shots/093_drunken_deception_1.png.b64",
+      "width": 960
+     }
+    ],
+    "total_png_bytes": 12340411
+   }
+  },
+  "schema": "dgps4.p88_capture_originals/1",
+  "totals": {
+   "mapping_entries": 66,
+   "mapping_entries_no_port_scenario": 9,
+   "mapping_entries_with_port_scenario": 57,
+   "mapping_references_resolved": 66,
+   "mapping_unmapped_shots": 0,
+   "reference_sets": 3,
+   "shots": 66,
+   "shots_verified_against_manifest": 66,
+   "total_png_bytes": 31645947
+  }
+ },
+ "parity": {
+  "entries_compared": 57,
+  "entries_missing_port_frame": 0,
+  "entries_no_port_scenario": 9,
+  "entries_total": 66,
+  "entries_with_port_scenario": 57,
+  "evidence": "analysis/ui/runtime/p88_parity.json",
+  "evidence_schema": "dgps4.p88_parity/1",
+  "evidence_sha256": "fc1f104ecd57c8538f8af892617685e87633e8560dd8fcbd2ef89d66a860b874",
+  "full_frame_fail_count": 57,
+  "full_frame_pass_entries": [],
+  "manifest_sha_mismatches": [],
+  "matte_mode_counts": {
+   "clear_diff_region_fallback": 0,
+   "three_clear_matte": 57
+  },
+  "port_run": {
+   "clear_color_override": null,
+   "exe": {
+    "filename": "dg_ui_real_flow_demo.exe",
+    "sha256": "4be3bf6771733ad3da9f984cc1b0854de68f1cbd08c404bcdda1cf34dd4300f5"
+   },
+   "label": "agent-19-p88-a22+a56-merged"
+  },
+  "port_scenarios_referenced": [
+   "language_select",
+   "boot",
+   "title_default",
+   "settings_basic",
+   "settings_sound",
+   "settings_language",
+   "difficulty_select",
+   "comic",
+   "title_has_save",
+   "search_level_round_banner",
+   "search_mode",
+   "choice_simple",
+   "bar_hud",
+   "trick_list",
+   "game_over",
+   "game_menu",
+   "choice",
+   "game_menu_title_confirm",
+   "drink_result"
+  ],
+  "port_scenarios_rendered_in_dir": [
+   "boot",
+   "language_select",
+   "title_default",
+   "title_has_save",
+   "title_exit_confirm",
+   "title_delete_confirm",
+   "credits",
+   "difficulty_select",
+   "settings_basic",
+   "settings_sound",
+   "settings_language",
+   "settings_confirm",
+   "main_hud",
+   "bar_hud",
+   "game_menu",
+   "game_menu_title_confirm",
+   "game_menu_quit",
+   "trick_list",
+   "game_over",
+   "choice",
+   "choice_simple",
+   "ending",
+   "ending_kari",
+   "tips",
+   "comic",
+   "search_mode",
+   "search_level_round_banner",
+   "drink_result"
+  ],
+  "sidecar_fnv1a64_mismatches": [],
+  "ui_near_match_entries": [
+   "p49_boot_05_title",
+   "p49_late_03_probe_title2",
+   "p02_006_video_05",
+   "p02_139_title_after_save_b"
+  ],
+  "ui_residual_count": 53
+ },
+ "render": {
+  "backend": "quad",
+  "bindings": {
+   "path": "analysis/ui/runtime/p18_flow_bindings.json",
+   "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+  },
+  "clear_variants": [
+   {
+    "clear_rgba": "0x101018FF",
+    "name": "default",
+    "png_suffix": "",
+    "writes_sidecar": true
+   },
+   {
+    "clear_rgba": "0x000000FF",
+    "name": "black",
+    "png_suffix": "_black",
+    "writes_sidecar": false
+   },
+   {
+    "clear_rgba": "0xFFFFFFFF",
+    "name": "white",
+    "png_suffix": "_white",
+    "writes_sidecar": false
+   }
+  ],
+  "clears": {
+   "black": "0x000000FF",
+   "default": "0x101018FF",
+   "white": "0xFFFFFFFF"
+  },
+  "demo": {
+   "bytes": 1826429,
+   "filename": "dg_ui_real_flow_demo.exe",
+   "sha256": "4be3bf6771733ad3da9f984cc1b0854de68f1cbd08c404bcdda1cf34dd4300f5"
+  },
+  "failures": [],
+  "frames_expected": 84,
+  "scenarios": [
+   {
+    "black_fnv1a64": "0x0A3C3402444A4290",
+    "default_fnv1a64": "0x0A3C3402444A4290",
+    "draw_calls": 306,
+    "scenario": "boot",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x0A3C3402444A4290"
+   },
+   {
+    "black_fnv1a64": "0xFD49106CA8BAF339",
+    "default_fnv1a64": "0xFD49106CA8BAF339",
+    "draw_calls": 265,
+    "scenario": "language_select",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xFD49106CA8BAF339"
+   },
+   {
+    "black_fnv1a64": "0xEA87B54CBA9C1C31",
+    "default_fnv1a64": "0xCBEC7AA0624A2798",
+    "draw_calls": 131,
+    "scenario": "title_default",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x96268DEB6D965204"
+   },
+   {
+    "black_fnv1a64": "0xEA87B54CBA9C1C31",
+    "default_fnv1a64": "0xCBEC7AA0624A2798",
+    "draw_calls": 131,
+    "scenario": "title_has_save",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x96268DEB6D965204"
+   },
+   {
+    "black_fnv1a64": "0x2519A0F5CECD6FC5",
+    "default_fnv1a64": "0xE819BCEBAFFF8C95",
+    "draw_calls": 152,
+    "scenario": "title_exit_confirm",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xFEEA625F3768F46A"
+   },
+   {
+    "black_fnv1a64": "0xDDA293314F8D60C4",
+    "default_fnv1a64": "0xFBC27985F3281614",
+    "draw_calls": 159,
+    "scenario": "title_delete_confirm",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x6D06884EF7252DC7"
+   },
+   {
+    "black_fnv1a64": "0x78507CC00A7C454A",
+    "default_fnv1a64": "0x78507CC00A7C454A",
+    "draw_calls": 150,
+    "scenario": "credits",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x78507CC00A7C454A"
+   },
+   {
+    "black_fnv1a64": "0x57FC059E40BD2716",
+    "default_fnv1a64": "0xE6ACC20C2F520FD7",
+    "draw_calls": 153,
+    "scenario": "difficulty_select",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xFC44EEE44035E15A"
+   },
+   {
+    "black_fnv1a64": "0x6F115A464754D46A",
+    "default_fnv1a64": "0xEF1D4AE386A6A538",
+    "draw_calls": 452,
+    "scenario": "settings_basic",
+    "text_missing_glyphs": 1,
+    "white_fnv1a64": "0x7DC736134C430538"
+   },
+   {
+    "black_fnv1a64": "0x81F2F21DEBBB0885",
+    "default_fnv1a64": "0xEE6679A636E51F60",
+    "draw_calls": 299,
+    "scenario": "settings_sound",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xBA0E58979C839E2E"
+   },
+   {
+    "black_fnv1a64": "0xA1A9EC99EE08D97C",
+    "default_fnv1a64": "0x4851542C66038118",
+    "draw_calls": 492,
+    "scenario": "settings_language",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xBA4B61A60B71676B"
+   },
+   {
+    "black_fnv1a64": "0xBA15251EEDEAA7C8",
+    "default_fnv1a64": "0xD638DF3F3152833A",
+    "draw_calls": 475,
+    "scenario": "settings_confirm",
+    "text_missing_glyphs": 1,
+    "white_fnv1a64": "0x0575D824F98917F2"
+   },
+   {
+    "black_fnv1a64": "0x29A0F4F7D5719792",
+    "default_fnv1a64": "0xF6244F9A7F376A7F",
+    "draw_calls": 57,
+    "scenario": "main_hud",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xBD0199BB968D8B9C"
+   },
+   {
+    "black_fnv1a64": "0x4B197295DEC7500D",
+    "default_fnv1a64": "0xF7B3440E7CF59328",
+    "draw_calls": 72,
+    "scenario": "bar_hud",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xFE5EAAE004249396"
+   },
+   {
+    "black_fnv1a64": "0xC1FE001AF9C12AA5",
+    "default_fnv1a64": "0x1C3414C6DC7A1EB9",
+    "draw_calls": 468,
+    "scenario": "game_menu",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x21B1D91FF1A2DADF"
+   },
+   {
+    "black_fnv1a64": "0x1098E07D902AC4A4",
+    "default_fnv1a64": "0xCA7F403E775D94BC",
+    "draw_calls": 549,
+    "scenario": "game_menu_title_confirm",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xE5165A0E99FC3A4D"
+   },
+   {
+    "black_fnv1a64": "0xEA4E8E00052091DF",
+    "default_fnv1a64": "0xF29D9CD43340DE44",
+    "draw_calls": 487,
+    "scenario": "game_menu_quit",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xC30FB3F55769A97E"
+   },
+   {
+    "black_fnv1a64": "0xB39940A0B478B1BC",
+    "default_fnv1a64": "0x16D4BD097CB1999D",
+    "draw_calls": 84,
+    "scenario": "trick_list",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x881D3EAC0EFBFF26"
+   },
+   {
+    "black_fnv1a64": "0xDF740DAFE2F9E376",
+    "default_fnv1a64": "0xDF740DAFE2F9E376",
+    "draw_calls": 84,
+    "scenario": "game_over",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xDF740DAFE2F9E376"
+   },
+   {
+    "black_fnv1a64": "0x1628319E1FC86A22",
+    "default_fnv1a64": "0x0FB33EEA84F1363B",
+    "draw_calls": 85,
+    "scenario": "choice",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xC48E045A890BB03F"
+   },
+   {
+    "black_fnv1a64": "0xF87A35331658F6CF",
+    "default_fnv1a64": "0x5CC7750E9E32DE0C",
+    "draw_calls": 146,
+    "scenario": "choice_simple",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x07AC8388A555824C"
+   },
+   {
+    "black_fnv1a64": "0xB76E2CB6E3850D08",
+    "default_fnv1a64": "0xB76E2CB6E3850D08",
+    "draw_calls": 18,
+    "scenario": "ending",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xB76E2CB6E3850D08"
+   },
+   {
+    "black_fnv1a64": "0x0F5DA1B8FCE5C255",
+    "default_fnv1a64": "0xBBEE73D7256CDABB",
+    "draw_calls": 9,
+    "scenario": "ending_kari",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x838D59759D150F65"
+   },
+   {
+    "black_fnv1a64": "0xA3AD5B20CD5525C7",
+    "default_fnv1a64": "0x7345FA0D680EFA5D",
+    "draw_calls": 79,
+    "scenario": "tips",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0xD176E817E112124C"
+   },
+   {
+    "black_fnv1a64": "0x30B3C6478ACFC1C1",
+    "default_fnv1a64": "0x30B3C6478ACFC1C1",
+    "draw_calls": 23,
+    "scenario": "comic",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x30B3C6478ACFC1C1"
+   },
+   {
+    "black_fnv1a64": "0x0D22F343A55AAF49",
+    "default_fnv1a64": "0x7A9D910705832F5B",
+    "draw_calls": 61,
+    "scenario": "search_mode",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x632ABC43AA1E0109"
+   },
+   {
+    "black_fnv1a64": "0x0523B271460F0EC4",
+    "default_fnv1a64": "0xDE7986F64E347C5B",
+    "draw_calls": 13,
+    "scenario": "search_level_round_banner",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x530D57B9922957A8"
+   },
+   {
+    "black_fnv1a64": "0x0D4064C7FE8C3229",
+    "default_fnv1a64": "0xEAEBEF272A92B10D",
+    "draw_calls": 58,
+    "scenario": "drink_result",
+    "text_missing_glyphs": 0,
+    "white_fnv1a64": "0x68B61DF9C5E56979"
+   }
+  ],
+  "scenarios_total": 28,
+  "viewport": [
+   960,
+   540
+  ]
+ },
+ "schema": "dgps4.p88_capture_harness/1"
+}
