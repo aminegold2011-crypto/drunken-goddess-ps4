@@ -1,0 +1,357 @@
+{
+  "anchors": {
+    "README.md": {
+      "bytes": 9598,
+      "exists": true,
+      "sha256": "2c19033cb2f77738cf043755cb6a8475b753f431fa6c3e186e6ae0d4ce8fc364"
+    },
+    "analysis/release_gate/final/bundle_release_verification_agent56.json": {
+      "bytes": 26935,
+      "exists": true,
+      "sha256": "362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+    },
+    "analysis/release_gate/final/components.json": {
+      "bytes": 26192,
+      "exists": true,
+      "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+    },
+    "analysis/release_gate/final/doc_audit_agent8.json": {
+      "bytes": 40259,
+      "exists": true,
+      "sha256": "d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786"
+    },
+    "analysis/release_gate/final/evidence_manifest.json": {
+      "bytes": 5933,
+      "exists": true,
+      "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+    },
+    "analysis/release_gate/final/host_build_ctest.json": {
+      "bytes": 1869,
+      "exists": true,
+      "sha256": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+    },
+    "analysis/release_gate/final/live_release_verification_agent51.json": {
+      "bytes": 80110,
+      "exists": true,
+      "sha256": "46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe"
+    },
+    "analysis/release_gate/final/p28_runtime_audit.json": {
+      "bytes": 1940,
+      "exists": true,
+      "sha256": "36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb"
+    },
+    "analysis/release_gate/final/p30_reference_verify.json": {
+      "bytes": 7887,
+      "exists": true,
+      "sha256": "92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284"
+    },
+    "analysis/release_gate/final/truth_gate.json": {
+      "bytes": 12111,
+      "exists": true,
+      "sha256": "ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e"
+    },
+    "analysis/release_gate/final/wave5_no_placeholders.json": {
+      "bytes": 25627,
+      "exists": true,
+      "sha256": "0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a"
+    },
+    "analysis/release_gate/final_verdict.json": {
+      "bytes": 25856,
+      "exists": true,
+      "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+    },
+    "analysis/release_gate/p94_p85_snapshot/analysis/release_gaps_wave5.json": {
+      "bytes": 621220,
+      "exists": true,
+      "sha256": "e6d4163e9ccdefe18fde299e6e8a5111cec1c9c355407c96b4651e2ca8e1d226"
+    },
+    "docs/RELEASE_GAPS.md": {
+      "bytes": 83018,
+      "exists": true,
+      "sha256": "3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a"
+    },
+    "docs/RELEASE_NOTES.md": {
+      "bytes": 24118,
+      "exists": true,
+      "sha256": "9210c37402c2a47c42360c554322ce5dda054e4fcbfadd572545dd378a09cfdf"
+    },
+    "docs/project_status.md": {
+      "bytes": 43118,
+      "exists": true,
+      "sha256": "9f881e2f0b29725cb47a330642f069ee89c9d831b0b2d4a6392403b815905e4b"
+    },
+    "docs/ps4/device_testing.md": {
+      "bytes": 71049,
+      "exists": true,
+      "sha256": "a3afd99f569b39646bbcfca14f33cd2c1c37c0fd9793358f967f728b217aa06f"
+    },
+    "docs/ps4/packaging.md": {
+      "bytes": 52762,
+      "exists": true,
+      "sha256": "8cb4c24cb9e291a256cfe7626d3b9d53ef830ea1bcfba44c38e47647423b4ffc"
+    },
+    "docs/ps4/real_port_plan.md": {
+      "bytes": 23138,
+      "exists": true,
+      "sha256": "624ee22436762ab31fbd8b50467e8c30c1dce978bdce6e51ae84401cc3bcdd21"
+    },
+    "docs/ps4/release_signoff.md": {
+      "bytes": 12125,
+      "exists": true,
+      "sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666"
+    }
+  },
+  "audit_scope_note": "Exit 0 / DOCS_CONSISTENT_WITH_EVIDENCE means the docs match committed evidence; it does NOT mean release-ready or hardware-signed-off.",
+  "audit_verdict": "DOCS_CONSISTENT_WITH_EVIDENCE",
+  "checks": [
+    {
+      "detail": "36 manifest entries checked, 0 mismatch(es), 1 unlisted file(s)",
+      "files_checked": 36,
+      "id": "evidence_manifest_integrity",
+      "mismatches": [],
+      "ok": true,
+      "unlisted_files": [
+        "evidence_manifest.json"
+      ]
+    },
+    {
+      "detail": "13 declared components + evidence_integrity; 15 prefixed blockers; 0 mismatch(es)",
+      "id": "verdict_components_match_components_json",
+      "mismatches": [],
+      "ok": true
+    },
+    {
+      "detail": "12 rows; pass=0 pending=12 fail=0",
+      "errors": [],
+      "id": "verdict_console_gates_consistent",
+      "ok": true
+    },
+    {
+      "detail": "truth status=pending doc_counts={'pass': 0, 'pending': 12, 'fail': 0, 'unknown': 0} truth_errors=0",
+      "errors": [],
+      "id": "truth_gate_matches_verdict",
+      "ok": true
+    },
+    {
+      "detail": "strict scan status=FAIL findings=85 files=213",
+      "errors": [],
+      "id": "placeholder_evidence_matches_component",
+      "ok": true
+    },
+    {
+      "detail": "ctest 144/144 passed, 0 failed (committed evidence)",
+      "errors": [],
+      "id": "host_build_evidence_matches_component",
+      "ok": true
+    },
+    {
+      "detail": "live=ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING repack_required=True pkg_elf=796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "errors": [],
+      "id": "release_evidence_consistent",
+      "ok": true
+    },
+    {
+      "detail": "p28 audit status=BLOCKED blockers=4",
+      "errors": [],
+      "id": "p28_audit_matches_component",
+      "ok": true
+    }
+  ],
+  "exit_code": 0,
+  "facts": {
+    "components_bundle": {
+      "blocker_total": 15,
+      "by_status": {
+        "BLOCKED": 5,
+        "FAIL": 1,
+        "PASS": 7
+      },
+      "count": 13,
+      "evidence_file_entries": 35,
+      "generated_utc": "2026-12-30T15:41:38Z",
+      "schema": "dgps4.p85.release-gate-components.v1",
+      "tree_label": "agent-2/p85 candidate: 21941ba + integrated p29/p30/p31/p34/p36/p32/p33/p85-helper files (uncommitted WIP snapshot)"
+    },
+    "evidence_manifest": {
+      "declared_file_count": 36,
+      "entry_count": 36,
+      "generated_utc": "2026-12-30T15:41:38Z",
+      "schema": "dgps4.p85.evidence-manifest.v1"
+    },
+    "historical_doc_audit_evidence": {
+      "audited_tree": {
+        "date": "2026-12-30T14:37:37Z",
+        "sha": "9de56b1db128fccc2e9b2020662b859221da45b5",
+        "subject": "p85: integrate p34/p36, harden helper fixtures for p36, reconcile release gaps/signoff"
+      },
+      "generated_utc": null,
+      "note": "historical p85 snapshot evidence; not a live audit of the target tree",
+      "stale_claim_hits": 9
+    },
+    "host_build_evidence": {
+      "exit_code": 0,
+      "generated_utc": "2026-12-30T15:31:58Z",
+      "host_build_note": "Clean build+ctest on the p85 candidate tree (uncommitted WIP snapshot on agent-2/p85@21941ba + integrated p29/p30/p31/p34/p36/helper files); 144 tests (new vs earlier 143: dg_perf_tests + p31-related additions).",
+      "tests_failed": 0,
+      "tests_passed": 144,
+      "tests_total": 144
+    },
+    "no_placeholder_evidence": {
+      "summary": {
+        "blockers": 44,
+        "files_scanned": 213,
+        "findings": 85,
+        "rules": 10,
+        "rules_triggered": 10,
+        "status": "FAIL",
+        "warnings": 41
+      }
+    },
+    "p28_runtime_audit": {
+      "blocker_count": 4,
+      "branch": "agent-13/p28",
+      "candidate_tree_has_p28_modules": false,
+      "report_present": false,
+      "status": "BLOCKED",
+      "tip": "20ad5406c69a530dd7d48cb55086854796d623eb"
+    },
+    "release_artifacts": {
+      "bundle_release_verification": {
+        "assets_verified": 102,
+        "checks_passed": 24,
+        "checks_total": 24,
+        "status": "PASS"
+      },
+      "bundle_release_verified": true,
+      "live_assets_verified": true,
+      "live_exit_code": 3,
+      "live_status": "ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING",
+      "p30_reference_verify": {
+        "counts": {
+          "failed": 0,
+          "passed": 37,
+          "total": 37
+        },
+        "verdict": "PASS"
+      },
+      "pkg_release_verified": true,
+      "published_eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+      "published_elf_bytes": "4212768",
+      "published_elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "published_pkg_bytes": "2574843904",
+      "published_pkg_contains_final_runtime": false,
+      "published_pkg_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "repack_required": true,
+      "runtime_gap_elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c"
+    },
+    "truth_gate": {
+      "doc_counts": {
+        "fail": 0,
+        "pass": 0,
+        "pending": 12,
+        "unknown": 0
+      },
+      "exit_code": 3,
+      "generated_utc": "2026-12-30T15:29:13Z",
+      "pending_rows": 12,
+      "schema": "dg.release_truth_gate/1",
+      "status": "pending",
+      "truth_error_count": 0,
+      "verified_passes": 0
+    },
+    "verdict": {
+      "blocker_count": 15,
+      "blockers_by_component": {
+        "docs_claims": 4,
+        "no_placeholder": 1,
+        "p28_runtime": 4,
+        "p30_release": 2,
+        "parity_original": 2,
+        "release_artifacts": 2
+      },
+      "components": {
+        "by_status": {
+          "BLOCKED": 5,
+          "FAIL": 1,
+          "PASS": 8
+        },
+        "count": 14
+      },
+      "console_gates": {
+        "console_pending_keys": 12,
+        "fail": 0,
+        "pass": 0,
+        "pending": 12,
+        "row_count": 12,
+        "status": "PENDING"
+      },
+      "exit_code": 2,
+      "generated_utc": "2026-12-30T15:41:38Z",
+      "host_checks_passed": false,
+      "path": "analysis/release_gate/final_verdict.json",
+      "release_ready": false,
+      "schema": "dgps4.p85.release-gate-verdict.v1",
+      "status": "BLOCKED",
+      "tree": {
+        "branch": "agent-2/p85",
+        "dirty": false,
+        "error": "",
+        "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+        "label": "agent-2/p85 final candidate"
+      }
+    },
+    "wave5_register": {
+      "branch_report_gaps_total": 79,
+      "generated_utc": "2026-12-30T14:53:08Z",
+      "hardware_gates_fail": 0,
+      "hardware_gates_pass": 0,
+      "hardware_gates_pending": 12,
+      "path": "analysis/release_gate/p94_p85_snapshot/analysis/release_gaps_wave5.json",
+      "rejected_inflated_claims_total": 17,
+      "release_ready": false,
+      "remaining_items_total": 927,
+      "schema": "dgps4.release-gaps-wave5/1",
+      "subsystems_total": 15
+    }
+  },
+  "findings": [],
+  "helper": "agent-11",
+  "release_evidence": {
+    "blocker_count": 15,
+    "console_gates": {
+      "fail": 0,
+      "pass": 0,
+      "pending": 12,
+      "status": "PENDING"
+    },
+    "exit_code": 2,
+    "host_checks_passed": false,
+    "release_ready": false,
+    "status": "BLOCKED"
+  },
+  "schema": "dgps4.p94.candidate-truth-audit.v1",
+  "slice": "candidate docs/claims truth + p85 evidence reconciliation audit",
+  "summary": {
+    "anchored_files": 20,
+    "checks_failed": 0,
+    "checks_passed": 8,
+    "checks_total": 8,
+    "failed_checks": [],
+    "findings_by_doc": {},
+    "findings_by_rule": {},
+    "findings_total": 0
+  },
+  "target": {
+    "components_tree_label": "agent-2/p85 candidate: 21941ba + integrated p29/p30/p31/p34/p36/p32/p33/p85-helper files (uncommitted WIP snapshot)",
+    "evidence_bundle_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+    "git": {
+      "branch": "HEAD",
+      "commit_utc": "2026-12-30T17:26:19Z",
+      "dirty": false,
+      "head": "b4b9ec5624387b9de6a8acc46826305d808022c2"
+    },
+    "verdict_generated_utc": "2026-12-30T15:41:38Z"
+  },
+  "task": "p94",
+  "tool": "tools/ps4/release_gate/audit_p94_candidate_agent11.py"
+}

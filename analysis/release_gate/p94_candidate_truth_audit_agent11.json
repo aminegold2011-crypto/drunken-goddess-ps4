@@ -1,0 +1,933 @@
+{
+  "anchors": {
+    "README.md": {
+      "bytes": 10401,
+      "exists": true,
+      "sha256": "2571223c434737dc0110b67c372ec1c8565e908f609e27999bb8c3680e8c1c89"
+    },
+    "analysis/release_gaps_wave5.json": {
+      "bytes": 621220,
+      "exists": true,
+      "sha256": "e6d4163e9ccdefe18fde299e6e8a5111cec1c9c355407c96b4651e2ca8e1d226"
+    },
+    "analysis/release_gate/final/bundle_release_verification_agent56.json": {
+      "bytes": 26935,
+      "exists": true,
+      "sha256": "362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+    },
+    "analysis/release_gate/final/components.json": {
+      "bytes": 26192,
+      "exists": true,
+      "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+    },
+    "analysis/release_gate/final/doc_audit_agent8.json": {
+      "bytes": 40259,
+      "exists": true,
+      "sha256": "d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786"
+    },
+    "analysis/release_gate/final/evidence_manifest.json": {
+      "bytes": 5933,
+      "exists": true,
+      "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+    },
+    "analysis/release_gate/final/host_build_ctest.json": {
+      "bytes": 1869,
+      "exists": true,
+      "sha256": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+    },
+    "analysis/release_gate/final/live_release_verification_agent51.json": {
+      "bytes": 80110,
+      "exists": true,
+      "sha256": "46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe"
+    },
+    "analysis/release_gate/final/p28_runtime_audit.json": {
+      "bytes": 1940,
+      "exists": true,
+      "sha256": "36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb"
+    },
+    "analysis/release_gate/final/p30_reference_verify.json": {
+      "bytes": 7887,
+      "exists": true,
+      "sha256": "92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284"
+    },
+    "analysis/release_gate/final/truth_gate.json": {
+      "bytes": 12111,
+      "exists": true,
+      "sha256": "ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e"
+    },
+    "analysis/release_gate/final/wave5_no_placeholders.json": {
+      "bytes": 25627,
+      "exists": true,
+      "sha256": "0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a"
+    },
+    "analysis/release_gate/final_verdict.json": {
+      "bytes": 25856,
+      "exists": true,
+      "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+    },
+    "docs/RELEASE_GAPS.md": {
+      "bytes": 150047,
+      "exists": true,
+      "sha256": "8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06"
+    },
+    "docs/RELEASE_NOTES.md": {
+      "bytes": 20385,
+      "exists": true,
+      "sha256": "da1649b7f0bb3c8e3f308acb8f26129649072bbe876591c6d5c6eafb147afbd3"
+    },
+    "docs/project_status.md": {
+      "bytes": 49123,
+      "exists": true,
+      "sha256": "cee15335c04c0747b1251836cd37e7a647f9b994eb6b5214ece3442bd04f8154"
+    },
+    "docs/ps4/device_testing.md": {
+      "bytes": 71049,
+      "exists": true,
+      "sha256": "a3afd99f569b39646bbcfca14f33cd2c1c37c0fd9793358f967f728b217aa06f"
+    },
+    "docs/ps4/packaging.md": {
+      "bytes": 69080,
+      "exists": true,
+      "sha256": "d4cf355db8d0a5286c5915eb6ed0ec4615e81fb5cd55c0686731d85d150becbd"
+    },
+    "docs/ps4/real_port_plan.md": {
+      "bytes": 20640,
+      "exists": true,
+      "sha256": "6a3daf847fd2fade5a0eb6e132d3315ac884d455fc8b0bd75bbb9567a8a45661"
+    },
+    "docs/ps4/release_signoff.md": {
+      "bytes": 16466,
+      "exists": true,
+      "sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b"
+    }
+  },
+  "audit_scope_note": "Exit 0 / DOCS_CONSISTENT_WITH_EVIDENCE means the docs match committed evidence; it does NOT mean release-ready or hardware-signed-off.",
+  "audit_verdict": "DOCS_DRIFT_DETECTED",
+  "checks": [
+    {
+      "detail": "36 manifest entries checked, 0 mismatch(es), 1 unlisted file(s)",
+      "files_checked": 36,
+      "id": "evidence_manifest_integrity",
+      "mismatches": [],
+      "ok": true,
+      "unlisted_files": [
+        "evidence_manifest.json"
+      ]
+    },
+    {
+      "detail": "13 declared components + evidence_integrity; 15 prefixed blockers; 0 mismatch(es)",
+      "id": "verdict_components_match_components_json",
+      "mismatches": [],
+      "ok": true
+    },
+    {
+      "detail": "12 rows; pass=0 pending=12 fail=0",
+      "errors": [],
+      "id": "verdict_console_gates_consistent",
+      "ok": true
+    },
+    {
+      "detail": "truth status=pending doc_counts={'pass': 0, 'pending': 12, 'fail': 0, 'unknown': 0} truth_errors=0",
+      "errors": [],
+      "id": "truth_gate_matches_verdict",
+      "ok": true
+    },
+    {
+      "detail": "strict scan status=FAIL findings=85 files=213",
+      "errors": [],
+      "id": "placeholder_evidence_matches_component",
+      "ok": true
+    },
+    {
+      "detail": "ctest 144/144 passed, 0 failed (committed evidence)",
+      "errors": [],
+      "id": "host_build_evidence_matches_component",
+      "ok": true
+    },
+    {
+      "detail": "live=ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING repack_required=True pkg_elf=796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "errors": [],
+      "id": "release_evidence_consistent",
+      "ok": true
+    },
+    {
+      "detail": "p28 audit status=BLOCKED blockers=4",
+      "errors": [],
+      "id": "p28_audit_matches_component",
+      "ok": true
+    }
+  ],
+  "exit_code": 1,
+  "facts": {
+    "components_bundle": {
+      "blocker_total": 15,
+      "by_status": {
+        "BLOCKED": 5,
+        "FAIL": 1,
+        "PASS": 7
+      },
+      "count": 13,
+      "evidence_file_entries": 35,
+      "generated_utc": "2026-12-30T15:41:38Z",
+      "schema": "dgps4.p85.release-gate-components.v1",
+      "tree_label": "agent-2/p85 candidate: 21941ba + integrated p29/p30/p31/p34/p36/p32/p33/p85-helper files (uncommitted WIP snapshot)"
+    },
+    "evidence_manifest": {
+      "declared_file_count": 36,
+      "entry_count": 36,
+      "generated_utc": "2026-12-30T15:41:38Z",
+      "schema": "dgps4.p85.evidence-manifest.v1"
+    },
+    "historical_doc_audit_evidence": {
+      "audited_tree": {
+        "date": "2026-12-30T14:37:37Z",
+        "sha": "9de56b1db128fccc2e9b2020662b859221da45b5",
+        "subject": "p85: integrate p34/p36, harden helper fixtures for p36, reconcile release gaps/signoff"
+      },
+      "generated_utc": null,
+      "note": "historical p85 snapshot evidence; not a live audit of the target tree",
+      "stale_claim_hits": 9
+    },
+    "host_build_evidence": {
+      "exit_code": 0,
+      "generated_utc": "2026-12-30T15:31:58Z",
+      "host_build_note": "Clean build+ctest on the p85 candidate tree (uncommitted WIP snapshot on agent-2/p85@21941ba + integrated p29/p30/p31/p34/p36/helper files); 144 tests (new vs earlier 143: dg_perf_tests + p31-related additions).",
+      "tests_failed": 0,
+      "tests_passed": 144,
+      "tests_total": 144
+    },
+    "no_placeholder_evidence": {
+      "summary": {
+        "blockers": 44,
+        "files_scanned": 213,
+        "findings": 85,
+        "rules": 10,
+        "rules_triggered": 10,
+        "status": "FAIL",
+        "warnings": 41
+      }
+    },
+    "p28_runtime_audit": {
+      "blocker_count": 4,
+      "branch": "agent-13/p28",
+      "candidate_tree_has_p28_modules": false,
+      "report_present": false,
+      "status": "BLOCKED",
+      "tip": "20ad5406c69a530dd7d48cb55086854796d623eb"
+    },
+    "release_artifacts": {
+      "bundle_release_verification": {
+        "assets_verified": 102,
+        "checks_passed": 24,
+        "checks_total": 24,
+        "status": "PASS"
+      },
+      "bundle_release_verified": true,
+      "live_assets_verified": true,
+      "live_exit_code": 3,
+      "live_status": "ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING",
+      "p30_reference_verify": {
+        "counts": {
+          "failed": 0,
+          "passed": 37,
+          "total": 37
+        },
+        "verdict": "PASS"
+      },
+      "pkg_release_verified": true,
+      "published_eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+      "published_elf_bytes": "4212768",
+      "published_elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "published_pkg_bytes": "2574843904",
+      "published_pkg_contains_final_runtime": false,
+      "published_pkg_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "repack_required": true,
+      "runtime_gap_elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c"
+    },
+    "truth_gate": {
+      "doc_counts": {
+        "fail": 0,
+        "pass": 0,
+        "pending": 12,
+        "unknown": 0
+      },
+      "exit_code": 3,
+      "generated_utc": "2026-12-30T15:29:13Z",
+      "pending_rows": 12,
+      "schema": "dg.release_truth_gate/1",
+      "status": "pending",
+      "truth_error_count": 0,
+      "verified_passes": 0
+    },
+    "verdict": {
+      "blocker_count": 15,
+      "blockers_by_component": {
+        "docs_claims": 4,
+        "no_placeholder": 1,
+        "p28_runtime": 4,
+        "p30_release": 2,
+        "parity_original": 2,
+        "release_artifacts": 2
+      },
+      "components": {
+        "by_status": {
+          "BLOCKED": 5,
+          "FAIL": 1,
+          "PASS": 8
+        },
+        "count": 14
+      },
+      "console_gates": {
+        "console_pending_keys": 12,
+        "fail": 0,
+        "pass": 0,
+        "pending": 12,
+        "row_count": 12,
+        "status": "PENDING"
+      },
+      "exit_code": 2,
+      "generated_utc": "2026-12-30T15:41:38Z",
+      "host_checks_passed": false,
+      "path": "analysis/release_gate/final_verdict.json",
+      "release_ready": false,
+      "schema": "dgps4.p85.release-gate-verdict.v1",
+      "status": "BLOCKED",
+      "tree": {
+        "branch": "agent-2/p85",
+        "dirty": false,
+        "error": "",
+        "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+        "label": "agent-2/p85 final candidate"
+      }
+    },
+    "wave5_register": {
+      "branch_report_gaps_total": 79,
+      "generated_utc": "2026-12-30T14:53:08Z",
+      "hardware_gates_fail": 0,
+      "hardware_gates_pass": 0,
+      "hardware_gates_pending": 12,
+      "path": "analysis/release_gaps_wave5.json",
+      "rejected_inflated_claims_total": 17,
+      "release_ready": false,
+      "remaining_items_total": 927,
+      "schema": "dgps4.release-gaps-wave5/1",
+      "subsystems_total": 15
+    }
+  },
+  "findings": [
+    {
+      "correction": "replace the path with analysis/release_gate/final_verdict.json",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "> `analysis/release_gate/final/release_gate_verdict.json` (schema",
+      "id": "DOC_VERDICT_PATH_WRONG",
+      "line": 13,
+      "message": "references nonexistent analysis/release_gate/final/release_gate_verdict.json; the committed verdict is at analysis/release_gate/final_verdict.json",
+      "severity": "error"
+    },
+    {
+      "correction": "replace the path with analysis/release_gate/final_verdict.json",
+      "doc": "docs/ps4/release_signoff.md",
+      "excerpt": "`analysis/release_gate/final/release_gate_verdict.json`, schema",
+      "id": "DOC_VERDICT_PATH_WRONG",
+      "line": 31,
+      "message": "references nonexistent analysis/release_gate/final/release_gate_verdict.json; the committed verdict is at analysis/release_gate/final_verdict.json",
+      "severity": "error"
+    },
+    {
+      "correction": "replace the path with analysis/release_gate/final_verdict.json",
+      "doc": "docs/ps4/release_signoff.md",
+      "excerpt": "| 2026-12-30 | `p85` | Final gate run (`release_gate.py` hardened against agent-35/41 fail-open probes): verdict BLOCKED (exit 2), host_checks_passed=false; 0 PASS / 12 PENDING / 0 FAIL unchanged; integrated p29/p30/p32/p33/p34/p36 + agent-11 S4 + helper evidence; documented rema",
+      "id": "DOC_VERDICT_PATH_WRONG",
+      "line": 145,
+      "message": "references nonexistent analysis/release_gate/final/release_gate_verdict.json; the committed verdict is at analysis/release_gate/final_verdict.json",
+      "severity": "error"
+    },
+    {
+      "correction": "cite analysis/release_gate/final_verdict.json (the file is absent from final/)",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "",
+      "id": "DOC_VERDICT_PATH_MISSING",
+      "line": null,
+      "message": "does not cite the actual committed verdict path analysis/release_gate/final_verdict.json",
+      "severity": "error"
+    },
+    {
+      "correction": "cite analysis/release_gate/final_verdict.json (the file is absent from final/)",
+      "doc": "docs/ps4/release_signoff.md",
+      "excerpt": "",
+      "id": "DOC_VERDICT_PATH_MISSING",
+      "line": null,
+      "message": "does not cite the actual committed verdict path analysis/release_gate/final_verdict.json",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "README.md",
+      "excerpt": "| Not delivered | No wave-5 runtime wired into the PS4 entry (`p28`), no v2 bundle or PKG release (`p30`), no successful hardware run (`p31` has only a blocked attempt: no console reachable, 0 PASS / 12 PENDING), no completed independent wave-5 audit (`p32`), no final gate (`p85`",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 30,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "README.md",
+      "excerpt": "| Not delivered | No wave-5 runtime wired into the PS4 entry (`p28`), no v2 bundle or PKG release (`p30`), no successful hardware run (`p31` has only a blocked attempt: no console reachable, 0 PASS / 12 PENDING), no completed independent wave-5 audit (`p32`), no final gate (`p85`",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 30,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "README.md",
+      "excerpt": "| Published releases | Historical only: `originals` (original UE5 core), `bundle-uniform720-v1` (historical converted bundle), `ps4-fake-pkg-v1.0` (historical unsigned fake PKG whose packaged ELF is the old clean-room service shell). **No `bundle-uniform720-v2` or `ps4-fake-pkg-v",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 31,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/project_status.md",
+      "excerpt": "| Is the wave-5 runtime playable on PS4? | **NO / NOT DEMONSTRATED.** No wave-5 runtime is wired into the PS4 entry (`p28`, claimed, no pushed branch), no wave-5 release exists (`p30`, claimed, no pushed branch), and no hardware run exists (`p31` pushed only a blocked validation ",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 37,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/project_status.md",
+      "excerpt": "| Has a final wave-5 release been published? | **NO.** GitHub Releases has only `originals`, `bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, and internal `agent-state`. **No `bundle-uniform720-v2` or `ps4-fake-pkg-v2.0` tag/asset exists.** v1 is historical and not the final delivera",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 39,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "docs/project_status.md",
+      "excerpt": "| Is the final release complete? | **NO - BLOCKED.** p16, p20, p28, p29, p30, p31, p32, p34, p36, p85 and this docs task p33 were claimed/in progress at snapshot; `p31`'s pushed branch is a blocked attempt (no console), and the final gate `p85` and independent audit `p32` had no ",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 41,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/project_status.md",
+      "excerpt": "| p30 | Rebuild real bundle + full-mode fake PKG v2 + split release | 4 | 0 | - | No pushed owner branch; no v2 release |",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 131,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/project_status.md",
+      "excerpt": "| p30 | Rebuild real bundle + full-mode fake PKG v2 + split release | 4 | 0 | - | No pushed owner branch; no v2 release |",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 131,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "docs/project_status.md",
+      "excerpt": "| p85 | Final wave-5 release gate/signoff verifier | 2 | 0 | - | No pushed owner branch; no final signoff |",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 137,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/project_status.md",
+      "excerpt": "passed. **No v2 release was built or published.**",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 311,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/project_status.md",
+      "excerpt": "**projections, not built artifacts**; no v2 pack/PKG hashes or part count",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 321,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/project_status.md",
+      "excerpt": "| `bundle-uniform720-v2` | - | - | - | **NOT PUBLISHED** (planned name from p30/p84; no tag/assets) |",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 379,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/project_status.md",
+      "excerpt": "| `ps4-fake-pkg-v2.0` (or equivalent) | - | - | - | **NOT PUBLISHED** (planned name only; no tag/assets/PKG/part count) |",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 380,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "docs/project_status.md",
+      "excerpt": "used as evidence. p85 (final gate) has not delivered an owner branch. Never",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 395,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/project_status.md",
+      "excerpt": "| GitHub Releases API query via `PROJECT_TOKEN` at 2026-12-30T13:51:50Z (token not persisted/logged) | 4 releases observed (`originals`, `bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, `agent-state` 617 assets); no v2 release; saved to `analysis/release/release_snapshot.json` |",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 411,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/project_status.md",
+      "excerpt": "| No v2 bundle/PKG/split release | `p30` (agent-4, claimed 0%, no pushed branch) | On cache VM run p84 plan commands + p66 packaging (section 3.3 and RELEASE_NOTES 2.3); verify determinism, `pkg_validate` 28/0, `pkg_extract`, split/join hashes; publish verified `<2 GiB` parts and",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 433,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/project_status.md",
+      "excerpt": "| No v2 bundle/PKG/split release | `p30` (agent-4, claimed 0%, no pushed branch) | On cache VM run p84 plan commands + p66 packaging (section 3.3 and RELEASE_NOTES 2.3); verify determinism, `pkg_validate` 28/0, `pkg_extract`, split/join hashes; publish verified `<2 GiB` parts and",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 433,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **Packaging/release is not real yet.** p84 is `PLAN_ONLY`; p30 pushed bundle-v2 metadata/manifest only (no owner report, no payload/PKG); p66 validates a synthetic fixture only; no v2 release exists (p33).",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 61,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **Packaging/release is not real yet.** p84 is `PLAN_ONLY`; p30 pushed bundle-v2 metadata/manifest only (no owner report, no payload/PKG); p66 validates a synthetic fixture only; no v2 release exists (p33).",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 61,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "Packaging is not release-ready: main PS4 scripts keep DG_RENDER_PS4_GNM default OFF and nullptr GCM hook; p84 is plan-only; p66 validates a synthetic fixture only and explicitly claims no real bundle-v2/wave-5 PKG; p30 branch pushed late with bundle-v2 metadata/manifest only and ",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 360,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "Packaging is not release-ready: main PS4 scripts keep DG_RENDER_PS4_GNM default OFF and nullptr GCM hook; p84 is plan-only; p66 validates a synthetic fixture only and explicitly claims no real bundle-v2/wave-5 PKG; p30 branch pushed late with bundle-v2 metadata/manifest only and ",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 360,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "Packaging is not release-ready: main PS4 scripts keep DG_RENDER_PS4_GNM default OFF and nullptr GCM hook; p84 is plan-only; p66 validates a synthetic fixture only and explicitly claims no real bundle-v2/wave-5 PKG; p30 branch pushed late with bundle-v2 metadata/manifest only and ",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 360,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- p30 branch pushed late with analysis/bundle_v2 metadata (2,681 entries, 10 packs, total 2,563,189,791 B, manifest sha e74af7a2...) and no reports/tasks/p30.md; no payload/release evidenced.",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 364,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- p31 signoff BLOCKED 0 PASS/12 PENDING/0 FAIL; reachability 8,186 hosts/32,744 attempts/0 endpoints; p33 confirms no v2 release, no wave-5 merge, report sha 0fdf631c...; p36 host hardening only.",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 366,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- p30 has no owner report and no payload evidence; p85 has no owner report; p31 remains BLOCKED with 0 console gates PASS.",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 370,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- p30 has no owner report and no payload evidence; p85 has no owner report; p31 remains BLOCKED with 0 console gates PASS.",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 370,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **W5-PROVEN-09** \u2014 p84 bundle-v2 plan is PLAN_ONLY and p30 pushed metadata only (2,681 entries/10 packs/2,563,189,791 B; manifest sha e74af7a2...); p66 synthetic fixture explicitly is not a real bundle-v2/PKG; no v2 release exists (p33).",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 457,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **W5-PROVEN-09** \u2014 p84 bundle-v2 plan is PLAN_ONLY and p30 pushed metadata only (2,681 entries/10 packs/2,563,189,791 B; manifest sha e74af7a2...); p66 synthetic fixture explicitly is not a real bundle-v2/PKG; no v2 release exists (p33).",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 457,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| `W5-PAR-14` | `metadata_plan_only` | p84 bundle-v2 plan is PLAN_ONLY (anchors 2,563,189,791 B; delta 19,913,968; headroom 121,164,769; overlay 509,100 B); p30 late branch adds bundle-v2 metadata only (2,681 entries, 10 packs, total 2,563,189,791 B, manifest sha e74af7a2...); no",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 477,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| `W5-REJECT-01` | Wave-5 real port is merged to main and release-ready. | origin/main b4cdd43 contains no wave-5 integration merge; gate finds 44 blockers/85 findings, p77 716 findings, no v2 release, no console evidence. |",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 502,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| `W5-REJECT-06` | p84/p30 means v2 bundle and wave-5 PKG are released. | p84 is PLAN_ONLY; p30 branch has metadata only, no report, no payload/release evidence; p33 confirms no v2 release. |",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 507,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| `W5-REJECT-06` | p84/p30 means v2 bundle and wave-5 PKG are released. | p84 is PLAN_ONLY; p30 branch has metadata only, no report, no payload/release evidence; p33 confirms no v2 release. |",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 507,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_NOTES.md",
+      "excerpt": "fleet-checkpoint release `agent-state`. **There is no `bundle-uniform720-v2`",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 15,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_NOTES.md",
+      "excerpt": "and no `ps4-fake-pkg-v2.0` (or equivalent wave-5 final release).** No v2",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 16,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_NOTES.md",
+      "excerpt": "## 2. Wave-5 final release: NOT PUBLISHED",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 133,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/RELEASE_NOTES.md",
+      "excerpt": "`ps4-fake-pkg-v2.0` are planning names only; **no such tag, asset, size, hash,",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 140,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/RELEASE_NOTES.md",
+      "excerpt": "| p30 | agent-4 | Claimed, progress 0; no pushed owner branch | Build validated real bundle v2 + full-mode PKG v2 + split release and publish exact hashes; depends on p28/p29. |",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 289,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "docs/RELEASE_NOTES.md",
+      "excerpt": "| p85 | agent-2 | Claimed, progress 0; no pushed owner branch | Final wave-5 release gate/signoff verifier; no hardware => hardware gates must stay PENDING, never faked. |",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 294,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "tasks are branch-only/unmerged, 11 tasks are still claimed, no v2 bundle/PKG is",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 6,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "`agent-state`. **No `bundle-uniform720-v2` or `ps4-fake-pkg-v2.0` exists.**",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 31,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "tuning (`p34`), bugfixes (`p36`) and final gate (`p85`) are not delivered.",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 259,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "| 5 | Updated full-mode fake PKG published (split <2 GiB) with verified reference bundle + join hashes | **NOT MET** | No v2 bundle/PKG release exists. p84 has a plan-only projection (2,681 entries, anchored 2,563,189,791 B); p66 validated packaging/split tooling on the historica",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 313,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "update p30 to merged/integrated with v2.0 published verified artifacts and v2.1 runtime repack still pending",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "| 5 | Updated full-mode fake PKG published (split <2 GiB) with verified reference bundle + join hashes | **NOT MET** | No v2 bundle/PKG release exists. p84 has a plan-only projection (2,681 entries, anchored 2,563,189,791 B); p66 validated packaging/split tooling on the historica",
+      "id": "DOC_STALE_P30_INCOMPLETE",
+      "line": 313,
+      "message": "describes p30 as metadata-only / no report / no pushed branch while p30 is integrated in the candidate and its v2.0 releases are live-verified",
+      "severity": "error"
+    },
+    {
+      "correction": "update p85 status to delivered gate evidence: verdict BLOCKED (exit 2), 15 blockers, console gates 12 PENDING",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "| 6 | 12/12 hardware sign-off gates PASS on console (or explicit PENDING with documented blocker if no console exists; never faked) | **PENDING: 0/12 PASS** | No physical PS4 console/GoldHEN run; p31 branch pushed a blocked attempt (0 PASS / 12 PENDING / 0 FAIL, no console reacha",
+      "id": "DOC_STALE_P85_INCOMPLETE",
+      "line": 314,
+      "message": "claims p85 has no branch/report/final gate, but final_verdict.json and reports/tasks/p85.md are present on the candidate",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "disposition is 12/12 hardware gates PENDING, no v2 release, and no claim that",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 318,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "record published ps4-fake-pkg-v2.0 / bundle-uniform720-v2 v2.0 artifacts as verified (published package embeds p21 ELF 796913c1..., v2.1 repack pending)",
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "> unmerged branches `agent-31/p66` and `agent-46/p84`; no v2 bundle/PKG exists",
+      "id": "DOC_STALE_NO_V2_RELEASE",
+      "line": 6,
+      "message": "claims there is no v2 release/published v2 artifact, but committed live release evidence verifies published v2.0 artifacts (ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING)",
+      "severity": "error"
+    },
+    {
+      "correction": "match committed wave5_no_placeholders.json or regenerate the evidence bundle and update all counts together",
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": ">   (44 blockers / 41 warnings / 85 findings across 211 files, 10/10 rules); original parity",
+      "id": "DOC_PLACEHOLDER_COUNT_MISMATCH",
+      "line": 40,
+      "message": "wave-5 no-placeholder gate counts disagree with committed wave5_no_placeholders.json (files_scanned doc=211 evidence=213)",
+      "severity": "error"
+    },
+    {
+      "correction": "match committed wave5_no_placeholders.json or regenerate the evidence bundle and update all counts together",
+      "doc": "docs/ps4/release_signoff.md",
+      "excerpt": "gate FAIL (44 blockers / 41 warnings / 85 findings across 211 files, 10/10 rules); parity",
+      "id": "DOC_PLACEHOLDER_COUNT_MISMATCH",
+      "line": 50,
+      "message": "wave-5 no-placeholder gate counts disagree with committed wave5_no_placeholders.json (files_scanned doc=211 evidence=213)",
+      "severity": "error"
+    },
+    {
+      "correction": "state 15 explicit blockers from analysis/release_gate/final_verdict.json",
+      "doc": "README.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_BLOCKER_COUNT_MISSING",
+      "line": null,
+      "message": "does not state the current 15 release-gate blocker(s)",
+      "severity": "error"
+    },
+    {
+      "correction": "state v2.0 published/verified but v2.1 runtime repack pending",
+      "doc": "README.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_REPACK_STATUS_MISSING",
+      "line": null,
+      "message": "does not state that published v2.0 artifacts still require a v2.1 runtime repack (packaged ELF 796913c1...)",
+      "severity": "error"
+    },
+    {
+      "correction": "state 15 explicit blockers from analysis/release_gate/final_verdict.json",
+      "doc": "docs/project_status.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_BLOCKER_COUNT_MISSING",
+      "line": null,
+      "message": "does not state the current 15 release-gate blocker(s)",
+      "severity": "error"
+    },
+    {
+      "correction": "state v2.0 published/verified but v2.1 runtime repack pending",
+      "doc": "docs/project_status.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_REPACK_STATUS_MISSING",
+      "line": null,
+      "message": "does not state that published v2.0 artifacts still require a v2.1 runtime repack (packaged ELF 796913c1...)",
+      "severity": "error"
+    },
+    {
+      "correction": "state 15 explicit blockers from analysis/release_gate/final_verdict.json",
+      "doc": "docs/RELEASE_NOTES.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_BLOCKER_COUNT_MISSING",
+      "line": null,
+      "message": "does not state the current 15 release-gate blocker(s)",
+      "severity": "error"
+    },
+    {
+      "correction": "state v2.0 published/verified but v2.1 runtime repack pending",
+      "doc": "docs/RELEASE_NOTES.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_REPACK_STATUS_MISSING",
+      "line": null,
+      "message": "does not state that published v2.0 artifacts still require a v2.1 runtime repack (packaged ELF 796913c1...)",
+      "severity": "error"
+    },
+    {
+      "correction": "state 15 explicit blockers from analysis/release_gate/final_verdict.json",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_BLOCKER_COUNT_MISSING",
+      "line": null,
+      "message": "does not state the current 15 release-gate blocker(s)",
+      "severity": "error"
+    },
+    {
+      "correction": "state v2.0 published/verified but v2.1 runtime repack pending",
+      "doc": "docs/ps4/real_port_plan.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_REPACK_STATUS_MISSING",
+      "line": null,
+      "message": "does not state that published v2.0 artifacts still require a v2.1 runtime repack (packaged ELF 796913c1...)",
+      "severity": "error"
+    },
+    {
+      "correction": "state 15 explicit blockers from analysis/release_gate/final_verdict.json",
+      "doc": "docs/ps4/release_signoff.md",
+      "excerpt": "",
+      "id": "DOC_CANONICAL_BLOCKER_COUNT_MISSING",
+      "line": null,
+      "message": "does not state the current 15 release-gate blocker(s)",
+      "severity": "error"
+    }
+  ],
+  "helper": "agent-11",
+  "release_evidence": {
+    "blocker_count": 15,
+    "console_gates": {
+      "fail": 0,
+      "pass": 0,
+      "pending": 12,
+      "status": "PENDING"
+    },
+    "exit_code": 2,
+    "host_checks_passed": false,
+    "release_ready": false,
+    "status": "BLOCKED"
+  },
+  "schema": "dgps4.p94.candidate-truth-audit.v1",
+  "slice": "candidate docs/claims truth + p85 evidence reconciliation audit",
+  "summary": {
+    "anchored_files": 20,
+    "checks_failed": 0,
+    "checks_passed": 8,
+    "checks_total": 8,
+    "failed_checks": [],
+    "findings_by_doc": {
+      "README.md": 5,
+      "docs/RELEASE_GAPS.md": 18,
+      "docs/RELEASE_NOTES.md": 8,
+      "docs/project_status.md": 16,
+      "docs/ps4/packaging.md": 1,
+      "docs/ps4/real_port_plan.md": 9,
+      "docs/ps4/release_signoff.md": 5
+    },
+    "findings_by_rule": {
+      "DOC_CANONICAL_BLOCKER_COUNT_MISSING": 5,
+      "DOC_CANONICAL_REPACK_STATUS_MISSING": 4,
+      "DOC_PLACEHOLDER_COUNT_MISMATCH": 2,
+      "DOC_STALE_NO_V2_RELEASE": 25,
+      "DOC_STALE_P30_INCOMPLETE": 12,
+      "DOC_STALE_P85_INCOMPLETE": 9,
+      "DOC_VERDICT_PATH_MISSING": 2,
+      "DOC_VERDICT_PATH_WRONG": 3
+    },
+    "findings_total": 62
+  },
+  "target": {
+    "components_tree_label": "agent-2/p85 candidate: 21941ba + integrated p29/p30/p31/p34/p36/p32/p33/p85-helper files (uncommitted WIP snapshot)",
+    "evidence_bundle_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+    "git": {
+      "branch": "HEAD",
+      "commit_utc": "2026-12-30T17:05:44Z",
+      "dirty": false,
+      "head": "4440179280568a1768b338911d043c0b0d7c4d22"
+    },
+    "verdict_generated_utc": "2026-12-30T15:41:38Z"
+  },
+  "task": "p94",
+  "tool": "tools/ps4/release_gate/audit_p94_candidate_agent11.py"
+}
