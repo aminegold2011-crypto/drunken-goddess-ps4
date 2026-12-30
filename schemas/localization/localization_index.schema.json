@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/schemas/localization/localization_index.schema.json",
+  "title": "Drunken Goddess localization index (data/localization/index.json, task x04)",
+  "description": "Strict metrics, fallback, UI language order and provenance index for the compiled runtime localization bundle. This file is build metadata and is not packed as a runtime asset. Validated by the keyword subset in tools/assets/compile_config_data.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task",
+    "producer",
+    "format",
+    "artifact",
+    "source_note",
+    "default_language",
+    "languages",
+    "language_aliases",
+    "ui_languages",
+    "fallback",
+    "coverage",
+    "totals",
+    "languages_stats",
+    "tables",
+    "namespaces",
+    "placeholders",
+    "anomalies",
+    "locres_excluded",
+    "sources",
+    "validation"
+  ],
+  "properties": {
+    "schema": {"const": "dg.localization.index/1"},
+    "task": {"const": "x04"},
+    "producer": {"const": "x04-localization/1.0"},
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "encoding", "serialization", "top_level_order", "runtime_parser"],
+      "properties": {
+        "name": {"const": "dg-loc"},
+        "version": {"const": 1},
+        "encoding": {"const": "utf-8"},
+        "serialization": {"const": "compact-fixed-order-json"},
+        "top_level_order": {"const": ["format", "version", "default_language", "languages", "fallback", "entries"]},
+        "runtime_parser": {"const": "src/text/loc_table.cpp"}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "keys", "languages", "values", "characters", "fallback_entries"],
+      "properties": {
+        "path": {"const": "data/localization/localization.json"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "keys": {"const": 1447},
+        "languages": {"const": 15},
+        "values": {"const": 21705},
+        "characters": {"const": 863185},
+        "fallback_entries": {"const": 14}
+      }
+    },
+    "source_note": {
+      "type": "string",
+      "minLength": 40,
+      "description": "Explains the brief vs. actual e07 artifact directory and the locres exclusion."
+    },
+    "default_language": {"const": "en"},
+    "languages": {
+      "const": [
+        "de", "en", "es", "es-419", "fr", "it", "ja", "ko",
+        "pl", "pt-BR", "ru", "th", "tr", "zh-Hans", "zh-Hant"
+      ]
+    },
+    "language_aliases": {
+      "description": "UI culture to payload column mapping. Runtime normalisation/truncation resolves es-ES to es; the index records it for UI consumers.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["es-ES"],
+      "properties": {
+        "es-ES": {"const": "es"}
+      }
+    },
+    "ui_languages": {
+      "description": "UI language menu order and label keys from analysis/text/localization_map.json (b13). id is the payload column tag; analysis_id is b13's lowercase id.",
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "id", "analysis_id", "supported_language_culture", "key", "ui_label"],
+        "properties": {
+          "order": {"type": "integer", "minimum": 0, "maximum": 14},
+          "id": {
+            "enum": [
+              "de", "en", "es", "es-419", "fr", "it", "ja", "ko",
+              "pl", "pt-BR", "ru", "th", "tr", "zh-Hans", "zh-Hant"
+            ]
+          },
+          "analysis_id": {
+            "enum": [
+              "de", "en", "es", "es-419", "fr", "it", "ja", "ko",
+              "pl", "pt-br", "ru", "th", "tr", "zh-hans", "zh-hant"
+            ]
+          },
+          "supported_language_culture": {
+            "enum": [
+              "de", "en", "es-ES", "es-419", "fr", "it", "ja", "ko",
+              "pl", "pt-BR", "ru", "th", "tr", "zh-Hans", "zh-Hant"
+            ]
+          },
+          "key": {"type": "string", "pattern": "^SYS_05BTN_LNG\\.SYS_05BTN_LNG_[0-9]{3}$"},
+          "ui_label": {"type": "string", "minLength": 3, "maxLength": 32}
+        }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default", "map", "lookup_chains"],
+      "properties": {
+        "default": {"const": "en"},
+        "map": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "de", "es", "es-419", "fr", "it", "ja", "ko",
+            "pl", "pt-BR", "ru", "th", "tr", "zh-Hans", "zh-Hant"
+          ],
+          "properties": {
+            "de": {"const": ["en"]},
+            "es": {"const": ["en"]},
+            "es-419": {"const": ["es", "en"]},
+            "fr": {"const": ["en"]},
+            "it": {"const": ["en"]},
+            "ja": {"const": ["en"]},
+            "ko": {"const": ["en"]},
+            "pl": {"const": ["en"]},
+            "pt-BR": {"const": ["en"]},
+            "ru": {"const": ["en"]},
+            "th": {"const": ["en"]},
+            "tr": {"const": ["en"]},
+            "zh-Hans": {"const": ["en"]},
+            "zh-Hant": {"const": ["en"]}
+          }
+        },
+        "lookup_chains": {
+          "description": "Exact ordered candidates produced by Localizer::lookup_chain (src/text/loc_runtime.cpp): language truncation chain, each tag's explicit fallback depth-first, then the default chain, de-duplicated. Synthetic truncation tags (zh, pt) are retained for fidelity and simply miss in the table.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "de", "en", "es", "es-419", "fr", "it", "ja", "ko",
+            "pl", "pt-BR", "ru", "th", "tr", "zh-Hans", "zh-Hant"
+          ],
+          "properties": {
+            "de": {"const": ["de", "en"]},
+            "en": {"const": ["en"]},
+            "es": {"const": ["es", "en"]},
+            "es-419": {"const": ["es-419", "es", "en"]},
+            "fr": {"const": ["fr", "en"]},
+            "it": {"const": ["it", "en"]},
+            "ja": {"const": ["ja", "en"]},
+            "ko": {"const": ["ko", "en"]},
+            "pl": {"const": ["pl", "en"]},
+            "pt-BR": {"const": ["pt-BR", "en", "pt"]},
+            "ru": {"const": ["ru", "en"]},
+            "th": {"const": ["th", "en"]},
+            "tr": {"const": ["tr", "en"]},
+            "zh-Hans": {"const": ["zh-Hans", "en", "zh"]},
+            "zh-Hant": {"const": ["zh-Hant", "en", "zh"]}
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keys", "languages", "slots", "present", "missing", "empty", "complete",
+        "unique_values", "duplicate_value_occurrences",
+        "missing_by_language", "empty_by_language"
+      ],
+      "properties": {
+        "keys": {"const": 1447},
+        "languages": {"const": 15},
+        "slots": {"const": 21705},
+        "present": {"const": 21705},
+        "missing": {"const": 0},
+        "empty": {"const": 0},
+        "complete": {"const": true},
+        "unique_values": {"const": 18664},
+        "duplicate_value_occurrences": {"const": 3041},
+        "missing_by_language": {"$ref": "#/$defs/zeroByLanguage"},
+        "empty_by_language": {"$ref": "#/$defs/zeroByLanguage"}
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tables", "keys", "languages", "namespaces", "values",
+        "non_empty_values", "empty_values", "characters",
+        "newline_occurrences", "newline_values", "unique_glyph_codepoints"
+      ],
+      "properties": {
+        "tables": {"const": 17},
+        "keys": {"const": 1447},
+        "languages": {"const": 15},
+        "namespaces": {"const": 105},
+        "values": {"const": 21705},
+        "non_empty_values": {"const": 21705},
+        "empty_values": {"const": 0},
+        "characters": {"const": 863185},
+        "newline_occurrences": {"const": 7078},
+        "newline_values": {"const": 6219},
+        "unique_glyph_codepoints": {"const": 3023}
+      }
+    },
+    "languages_stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de", "en", "es", "es-419", "fr", "it", "ja", "ko",
+        "pl", "pt-BR", "ru", "th", "tr", "zh-Hans", "zh-Hant"
+      ],
+      "properties": {
+        "de": {"$ref": "#/$defs/languageStats"},
+        "en": {"$ref": "#/$defs/languageStats"},
+        "es": {"$ref": "#/$defs/languageStats"},
+        "es-419": {"$ref": "#/$defs/languageStats"},
+        "fr": {"$ref": "#/$defs/languageStats"},
+        "it": {"$ref": "#/$defs/languageStats"},
+        "ja": {"$ref": "#/$defs/languageStats"},
+        "ko": {"$ref": "#/$defs/languageStats"},
+        "pl": {"$ref": "#/$defs/languageStats"},
+        "pt-BR": {"$ref": "#/$defs/languageStats"},
+        "ru": {"$ref": "#/$defs/languageStats"},
+        "th": {"$ref": "#/$defs/languageStats"},
+        "tr": {"$ref": "#/$defs/languageStats"},
+        "zh-Hans": {"$ref": "#/$defs/languageStats"},
+        "zh-Hant": {"$ref": "#/$defs/languageStats"}
+      }
+    },
+    "tables": {
+      "description": "Per-table counts in ASCII table-name order; namespaces are table-qualified raw namespace strings used by that table.",
+      "type": "array",
+      "minItems": 17,
+      "maxItems": 17,
+      "items": {"$ref": "#/$defs/tableStats"}
+    },
+    "namespaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table_qualified", "unique_raw", "raw_reused_across_tables"],
+      "properties": {
+        "table_qualified": {"const": 105},
+        "unique_raw": {"const": 101},
+        "raw_reused_across_tables": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["namespace", "tables"],
+            "properties": {
+              "namespace": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+              "tables": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": {"type": "string", "pattern": "^[A-Za-z0-9_]+$"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "placeholders": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "value_count", "keys", "percent_sign_values", "printf_style_format_values", "html_xml_tag_like_values"],
+      "properties": {
+        "tokens": {"const": ["{0}"]},
+        "value_count": {"const": 45},
+        "keys": {
+          "const": [
+            "SYS_05BTN_MNU.SYS_05BTN_MNU_051",
+            "SYS_05BTN_TURN.SYS_05BTN_TURN_000",
+            "SYS_05BTN_TURN.SYS_05BTN_TURN_010"
+          ]
+        },
+        "percent_sign_values": {"const": 225},
+        "printf_style_format_values": {"const": 0},
+        "html_xml_tag_like_values": {"const": 0}
+      }
+    },
+    "anomalies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "leading_whitespace_values", "trailing_whitespace_values", "trailing_whitespace",
+        "control_chars", "non_bmp_char_occurrences", "replacement_char_occurrences",
+        "nfc_violations", "all_values_nfc"
+      ],
+      "properties": {
+        "leading_whitespace_values": {"const": 0},
+        "trailing_whitespace_values": {"const": 4},
+        "trailing_whitespace": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "language", "first_codepoint", "last_codepoint", "leading", "trailing"],
+            "properties": {
+              "key": {"type": "string", "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"},
+              "language": {"const": "ja"},
+              "first_codepoint": {"type": "string", "pattern": "^U\\+[0-9A-F]{4,6}$"},
+              "last_codepoint": {"enum": ["U+000A", "U+0020"]},
+              "leading": {"const": false},
+              "trailing": {"const": true}
+            }
+          }
+        },
+        "control_chars": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["U+000A"],
+          "properties": {
+            "U+000A": {"const": 7078}
+          }
+        },
+        "non_bmp_char_occurrences": {"const": 0},
+        "replacement_char_occurrences": {"const": 0},
+        "nfc_violations": {"const": 0},
+        "all_values_nfc": {"const": true}
+      }
+    },
+    "locres_excluded": {
+      "description": "Engine/plugin .locres resources are excluded from the runtime bundle: they are separate boilerplate with zero key/namespace overlap with game text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason", "values_committed", "locres_file_count", "locres_entry_count",
+        "locres_total_characters", "overlap_key_count", "overlap_namespace_count",
+        "missing_game_languages_in_locres"
+      ],
+      "properties": {
+        "reason": {"type": "string", "minLength": 40},
+        "values_committed": {"const": false},
+        "locres_file_count": {"const": 49},
+        "locres_entry_count": {"const": 863621},
+        "locres_total_characters": {"const": 30827650},
+        "overlap_key_count": {"const": 0},
+        "overlap_namespace_count": {"const": 0},
+        "missing_game_languages_in_locres": {"const": ["th", "zh-Hant"]}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "path", "bytes", "sha256"],
+        "properties": {
+          "role": {
+            "enum": [
+              "primary_records", "canonical_dg_loc_json", "canonical_wide_csv",
+              "aggregates", "unicode_audit", "locres_comparison",
+              "e07_manifest", "language_map"
+            ]
+          },
+          "path": {"type": "string", "minLength": 12, "maxLength": 96, "pattern": "^analysis/text/"},
+          "bytes": {"type": "integer", "minimum": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_path", "schema_valid", "roundtrip_long_json", "crosscheck_dgloc_json",
+        "crosscheck_wide_csv", "entries_in_canonical_key_order", "languages_per_entry",
+        "fallback_valid", "match_e07_aggregates", "match_unicode_audit",
+        "no_missing_entries", "no_empty_entries"
+      ],
+      "properties": {
+        "schema_path": {"const": "schemas/localization/dg_loc_runtime.schema.json"},
+        "schema_valid": {"const": true},
+        "roundtrip_long_json": {"const": true},
+        "crosscheck_dgloc_json": {"const": true},
+        "crosscheck_wide_csv": {"const": true},
+        "entries_in_canonical_key_order": {"const": true},
+        "languages_per_entry": {"const": 15},
+        "fallback_valid": {"const": true},
+        "match_e07_aggregates": {"const": true},
+        "match_unicode_audit": {"const": true},
+        "no_missing_entries": {"const": true},
+        "no_empty_entries": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "zeroByLanguage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de", "en", "es", "es-419", "fr", "it", "ja", "ko",
+        "pl", "pt-BR", "ru", "th", "tr", "zh-Hans", "zh-Hant"
+      ],
+      "properties": {
+        "de": {"const": 0},
+        "en": {"const": 0},
+        "es": {"const": 0},
+        "es-419": {"const": 0},
+        "fr": {"const": 0},
+        "it": {"const": 0},
+        "ja": {"const": 0},
+        "ko": {"const": 0},
+        "pl": {"const": 0},
+        "pt-BR": {"const": 0},
+        "ru": {"const": 0},
+        "th": {"const": 0},
+        "tr": {"const": 0},
+        "zh-Hans": {"const": 0},
+        "zh-Hant": {"const": 0}
+      }
+    },
+    "languageStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "values", "characters", "max_chars", "max_value_key",
+        "newline_occurrences", "newline_values", "leading_whitespace_values",
+        "trailing_whitespace_values", "ascii_chars", "non_ascii_chars",
+        "distinct_glyph_codepoints", "non_bmp_char_occurrences",
+        "replacement_char_occurrences", "nfc_violations"
+      ],
+      "properties": {
+        "values": {"type": "integer", "minimum": 1},
+        "characters": {"type": "integer", "minimum": 1},
+        "max_chars": {"type": "integer", "minimum": 1},
+        "max_value_key": {"type": "string", "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"},
+        "newline_occurrences": {"type": "integer", "minimum": 0},
+        "newline_values": {"type": "integer", "minimum": 0},
+        "leading_whitespace_values": {"type": "integer", "minimum": 0},
+        "trailing_whitespace_values": {"type": "integer", "minimum": 0},
+        "ascii_chars": {"type": "integer", "minimum": 0},
+        "non_ascii_chars": {"type": "integer", "minimum": 0},
+        "distinct_glyph_codepoints": {"type": "integer", "minimum": 1},
+        "non_bmp_char_occurrences": {"type": "integer", "minimum": 0},
+        "replacement_char_occurrences": {"type": "integer", "minimum": 0},
+        "nfc_violations": {"type": "integer", "minimum": 0}
+      }
+    },
+    "tableStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table", "keys", "values", "characters", "namespace_count", "namespaces"],
+      "properties": {
+        "table": {"type": "string", "pattern": "^[A-Za-z0-9_]+$"},
+        "keys": {"type": "integer", "minimum": 1},
+        "values": {"type": "integer", "minimum": 1},
+        "characters": {"type": "integer", "minimum": 1},
+        "namespace_count": {"type": "integer", "minimum": 1},
+        "namespaces": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}
+        }
+      }
+    }
+  }
+}
