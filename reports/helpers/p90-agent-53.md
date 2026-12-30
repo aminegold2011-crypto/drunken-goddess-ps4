@@ -1,5 +1,19 @@
 # p90 — Strict wave-5 no-placeholder cleanup (agent-53 helper: video + render slice)
 
+> **FINAL CANDIDATE ADDENDUM (2026-12-30 19:10 UTC):** independent verification
+> of owner candidate `origin/agent-12/p90` @ **`9837ec6a`** (tree
+> `ef7c8eae`) in clean detached worktree `C:/dgps4-wt-a53/p90-9837` passed:
+> strict scan **PASS exit 0 (0 blockers / 0 warnings / 0 findings / 273
+> files)**, p77 gate **PASS (554 current = 554 baseline, new=0, stale=0,
+> config matched)**, MSVC Release 605/605 targets, **ctest 184/184 PASS**,
+> p46 dossier verifier **1062/0** standalone and **1104/0** with rebuilt
+> `dg_replay.exe` CLI. Evidence:
+> `analysis/ps4/p90/agent53_final_verification_9837ec6a.json`. Open items:
+> `reports/tasks/p90.md` is still missing on `9837ec6a`; p86 (`3249452b`) and
+> p91 (`6d4211a6`) do not merge cleanly (5 and 3 conflicts respectively) and
+> `9837ec6a` does not carry p91's `frame_step` hook — see
+> "Final candidate verification" below.
+
 ## Summary
 
 Claimed the video/render slice of p90: 11 strict scanner findings in `src/video/**`
@@ -361,6 +375,109 @@ CI/device scripts grep `video:`. Both places now state `video-smoke:` is the
 historical p25 marker, direct the operator to rebuild and confirm the canonical
 `video: RESULT PASS`, and flag the p25 ELF/pkg sizes/hashes for refresh on the
 next console/CI build.
+
+## Final candidate verification (`9837ec6a`, 2026-12-30 19:10 UTC)
+
+Independent clean-tree verification of `origin/agent-12/p90` @
+`9837ec6aebc9847e5bef7eec8932bd9e929dd85a` (tree
+`ef7c8eaedaf44307dfd75dcf0faad6577a57ef1a`, commit timestamp
+`2026-12-30 19:07:56 +0000`) in fresh detached worktree
+`C:/dgps4-wt-a53/p90-9837` and fresh build dir
+`C:/dgps4-wt-a53/build-p90-9837`. Structured evidence:
+`analysis/ps4/p90/agent53_final_verification_9837ec6a.json`.
+
+### Strict scan (before/after evidence reproduced)
+
+- Final tree: `python -X utf8 tools\ci\check_wave5_no_placeholders.py --root . --strict --json-out <tmp>`
+  -> **exit 0**, `Summary: status=PASS blockers=0 warnings=0 findings=0
+  rules_triggered=0/10 files_scanned=273 strict=True`; the generated JSON is
+  byte-identical (sha256 `f632b22f...`) to committed
+  `analysis/ps4/p90/strict_after.json`.
+- Before evidence independently reproduced by rerunning `--strict` on the
+  actual base commits:
+  - `df88f5dd` (p85 base, worktree `C:/dgps4-wt-a53/p85-base`) -> exit 1,
+    44 blockers / 41 warnings / **85 findings**, 10/10 rules, 213 files;
+    `findings` array equals committed
+    `analysis/ps4/p90/strict_before_p85_df88f5dd.json` exactly.
+  - `44401792` (p95 candidate, worktree `C:/dgps4-wt-a53/base`) -> exit 1,
+    45 blockers / 36 warnings / **81 findings**, 10/10 rules, 273 files;
+    `findings` array equals committed
+    `analysis/ps4/p90/strict_before_p95_44401792.json` exactly.
+- Remaining per-rule findings: none (all 10 rules 0/OK; UI placeholder blocks
+  17->0, UI 5x7 fallback 24->0, replay placeholder demo 21->0, PS4 black-frame
+  shell 2->0, PS4 GNM wired 1->0, gameplay unresolved hooks 1->0, video/render
+  rules 0 since the video+render slice; see
+  `analysis/ps4/p90/p77_ratchet_audit.json` `per_rule` for exact deltas).
+
+### p77 ratchet gate
+
+- `python -X utf8 tools\qa\placeholder_scan.py --root . --gate --strict-stale --json-out <tmp>`
+  -> **exit 0**, `placeholder gate: PASS`, baseline `analysis/placeholder_scan.json`
+  sha256 `1be35d7b...` = 554 findings, current 554 findings across 627 files,
+  new=0, stale=0, config matched (`117014065a...` both sides), 136 suppressed
+  benign. Generated findings equal committed
+  `analysis/ps4/p90/p77_gate_after.json` exactly.
+- Ratchet audit committed at `analysis/ps4/p90/p77_ratchet_audit.json`:
+  `audit_ok=true`, total delta `-162` (716 -> 554), new=74 all classified
+  (56 `same_path_rule_changed_line` + 18 `rule_exists_other_path`), 0
+  unexplained new rules, stale=236. These 74 are pre-existing p95-candidate
+  changes absorbed into the refreshed baseline; 0 new from p90 slices.
+
+### Build and ctest (MSVC Release, clean tree)
+
+- Configure/build: `vcvars64.bat` (MSVC cl 14.44.35207 x64) + CMake 3.31.6 +
+  Ninja 1.13.2, `-DCMAKE_BUILD_TYPE=Release` -> 605/605 targets, **exit 0**.
+- `ctest --test-dir C:/dgps4-wt-a53/build-p90-9837 --output-on-failure -j 4`
+  -> **184/184 tests passed, 0 failed, exit 0** (28.94 s), including
+  `gameplay.scoring_ui`, `dg_ui_tests`, r06 golden checks,
+  `dg_runtime_app_tests` (26/26 incl. replay golden + AppScene real fonts), all
+  video/render/ps4_app suites. This closes all 5 ctest regressions seen at
+  `15c9459a` (180/185 -> 184/184).
+- I also verified the owner scoring_ui adaptation before it was committed:
+  on `99324526` + the then-uncommitted `tests/scoring_ui/test_scoring_ui.cpp`
+  diff, `dg_scoring_ui_tests` went from 4/11 (34 failed checks, empty FontStack
+  frame hashes identical) to **11/11 (0 failed checks)** with real
+  `discover_system_fonts()` faces and structural/determinism checks. The same
+  file is committed in `1c4aa91d` and passes in the clean 184/184 run above.
+
+### Input dossier verifier (p46 sync)
+
+- Standalone: `python tools\rev\verify_input_dossier.py` -> `checks:
+  passed=1062 failed=0 skipped=4 total=1066`, **exit 0** (the 12 stale pins
+  present at `15c9459a` are gone).
+- With real host CLI: `python tools\rev\verify_input_dossier.py --cli
+  C:/dgps4-wt-a53/build-p90-9837/bin/dg_replay.exe --require-cli` -> `checks:
+  passed=1104 failed=0 skipped=3 total=1107`, **exit 0** (CLI sha256
+  `e2941b50...`).
+
+### Merge-integration checks (scratch worktrees, read-only wrt owner/peers)
+
+- **p90 `9837ec6a` + p86 `3249452b`** (`git merge --no-commit --no-ff`):
+  **exit 1, 5 conflicts** — `docs/gameplay/session_controller.md`,
+  `src/gameplay/main_game_session.cpp`,
+  `tests/gameplay/test_main_game_session_scenario.cpp`,
+  `tests/gameplay/test_p16_agent45_signed_number.py`,
+  `tests/scoring_ui/test_scoring_ui.cpp`. Needs explicit conflict resolution
+  (keep recovered p86 semantics + p90 real-font scoring_ui structural checks;
+  drop synthetic victory_coin hook), then rebuild/rerun trace/scoring tests.
+- **p90 `9837ec6a` + p91 `6d4211a6`** (`git merge --no-commit --no-ff`):
+  **exit 1, 3 conflicts** — `src/ps4_app/ps4_runtime_ports.cpp`,
+  `src/ps4_app/ps4_runtime_ports.h`, `tests/ps4_app/CMakeLists.txt`.
+  Additionally **p90 `9837ec6a` does not carry p91's `frame_step` hook**:
+  p91's `src/ps4_app/ps4_entry.cpp:433` assigns
+  `runtime_config.frame_step = [&engine,&flow](...) { engine.tick(delta); }` and
+  p91's `stepFrame()` calls `impl_->config.frame_step(frames_stepped,
+  deltaSeconds)`; p90's `Ps4RuntimeConfig` has no `frame_step` member and p90's
+  `stepFrame()` has no call. Taking p90's side of the conflict without porting
+  the hook leaves p91's `ps4_entry.cpp` uncompilable (or, if patched out,
+  auto-flow-only with the RuntimeEngine never ticked). Integrator must merge
+  p91's real-flow/telemetry/presenter code with p90's fail-fast GNM ports and
+  preserve `frame_step`.
+- **Minor:** `reports/tasks/p90.md` was absent on `9837ec6a` at verification
+  time (acceptance requires the owner task report; owner must add it before
+  `done`).
+- All video/render/ps4_app findings remain 0 on `9837ec6a`; the merge blockers
+  above are gameplay/PS4-app integration conflicts, not placeholder markers.
 
 ## Handoff / Next steps
 

@@ -1,0 +1,116 @@
+{
+  "schema": "dgps4.p90.agent53-final-verification.v1",
+  "agent": "agent-53",
+  "role": "helper",
+  "helper_branch": "agent-53/help-p90",
+  "verified_candidate": "9837ec6aebc9847e5bef7eec8932bd9e929dd85a",
+  "verified_candidate_tree": "ef7c8eaedaf44307dfd75dcf0faad6577a57ef1a",
+  "candidate_ref": "origin/agent-12/p90",
+  "candidate_commit_utc": "2026-12-30 19:07:56 +0000",
+  "verified_by_clean_worktree": "C:/dgps4-wt-a53/p90-9837 (detached at 9837ec6a)",
+  "strict_scan": {
+    "tool": "tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out <tmp>",
+    "exit_code": 0,
+    "status": "PASS",
+    "blockers": 0,
+    "warnings": 0,
+    "findings": 0,
+    "rules_triggered": 0,
+    "rules_total": 10,
+    "files_scanned": 273,
+    "committed_after_json_sha256": "f632b22f842539f7aad0e7f10fd0f0c01cabc72cc023147067113dea22122b5c",
+    "independent_run_json_sha256": "f632b22f842539f7aad0e7f10fd0f0c01cabc72cc023147067113dea22122b5c",
+    "before_p85_df88f5dd": {
+      "findings": 85,
+      "blockers": 44,
+      "warnings": 41,
+      "rules_triggered": 10,
+      "files_scanned": 213,
+      "exit_code": 1,
+      "findings_equal_to_committed_before_json": true
+    },
+    "before_p95_44401792": {
+      "findings": 81,
+      "blockers": 45,
+      "warnings": 36,
+      "rules_triggered": 10,
+      "files_scanned": 273,
+      "exit_code": 1,
+      "findings_equal_to_committed_before_json": true
+    }
+  },
+  "p77_ratchet_gate": {
+    "tool": "tools/qa/placeholder_scan.py --root . --gate --strict-stale --json-out <tmp>",
+    "exit_code": 0,
+    "passed": true,
+    "baseline_findings": 554,
+    "current_findings": 554,
+    "new_count": 0,
+    "stale_count": 0,
+    "config_match": true,
+    "baseline_sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a",
+    "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+    "findings_equal_to_committed_gate_after_json": true
+  },
+  "host_build": {
+    "compiler": "MSVC cl 14.44.35207 x64",
+    "generator": "Ninja 1.13.2",
+    "cmake": "3.31.6",
+    "build_type": "Release",
+    "targets": 605,
+    "exit_code": 0
+  },
+  "ctest": {
+    "command": "ctest --test-dir C:/dgps4-wt-a53/build-p90-9837 --output-on-failure -j 4",
+    "total": 184,
+    "passed": 184,
+    "failed": 0,
+    "exit_code": 0,
+    "wall_seconds": 28.94
+  },
+  "input_dossier_verifier": {
+    "standalone": {
+      "passed": 1062,
+      "failed": 0,
+      "skipped": 4,
+      "total": 1066,
+      "exit_code": 0
+    },
+    "with_host_cli": {
+      "cli": "build-p90-9837/bin/dg_replay.exe",
+      "cli_sha256": "e2941b5068f15171ffe809488a1a682f931811c0f0a3985f6a805f05c9597416",
+      "passed": 1104,
+      "failed": 0,
+      "skipped": 3,
+      "total": 1107,
+      "exit_code": 0
+    }
+  },
+  "merge_simulations": {
+    "p90_9837_plus_p86_3249452b": {
+      "merge_exit_code": 1,
+      "conflicts": [
+        "docs/gameplay/session_controller.md",
+        "src/gameplay/main_game_session.cpp",
+        "tests/gameplay/test_main_game_session_scenario.cpp",
+        "tests/gameplay/test_p16_agent45_signed_number.py",
+        "tests/scoring_ui/test_scoring_ui.cpp"
+      ]
+    },
+    "p90_9837_plus_p91_6d4211a6": {
+      "merge_exit_code": 1,
+      "conflicts": [
+        "src/ps4_app/ps4_runtime_ports.cpp",
+        "src/ps4_app/ps4_runtime_ports.h",
+        "tests/ps4_app/CMakeLists.txt"
+      ],
+      "p91_frame_step_hook_present_in_p90": false,
+      "detail": "p91 src/ps4_app/ps4_entry.cpp:433 assigns runtime_config.frame_step and p91 ps4_runtime_ports.cpp invokes impl_->config.frame_step(frames_stepped, deltaSeconds) at stepFrame(); p90 9837ec6a Ps4RuntimeConfig has no frame_step member and p90 stepFrame() has no invocation. Blind p90-side conflict resolution drops the hook, leaving p91 ps4_entry uncompilable or the RuntimeEngine unticked."
+    }
+  },
+  "caveats": [
+    "reports/tasks/p90.md is absent on 9837ec6a (owner task report still pending).",
+    "p86 and p91 do not merge cleanly into 9837ec6a; conflict resolution/regression verification is required at integration time (see merge_simulations).",
+    "OpenH264/MP4 real-decode path remains unexercised in default host build (DG_VIDEO_ENABLE_OPENH264=OFF); console GNM/video presentation remains console-PENDING."
+  ]
+}
