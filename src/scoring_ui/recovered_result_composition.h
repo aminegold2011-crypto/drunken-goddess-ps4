@@ -138,12 +138,15 @@ struct OverkillWidgetSnapshot {
     std::uint32_t state_word = 0;
     float elapsed = 0.0f;
     float opacity = 0.0f;
-    float translation_x = 0.0f;
-    float translation_y = 0.0f;
+    // Native render-transform translation is FVector2D (double). The slide
+    // branch computes float32 SSE then widens (cvtps2pd); the fade branch
+    // interpolates in double precision (cvtss2sd + subsd/mulsd/addsd).
+    double translation_x = 0.0;
+    double translation_y = 0.0;
     bool removed = false;
     float saved_opacity = 0.0f;
-    float saved_x = 0.0f;
-    float saved_y = 0.0f;
+    double saved_x = 0.0;
+    double saved_y = 0.0;
     bool has_bonus_text = false;
     std::string bonus_text;
 };
@@ -174,7 +177,9 @@ public:
     void show_start();
     // Hide 0x144e76320: start fade-out; zero fade duration removes immediately.
     void hide();
-    // Tick 0x144e76130: slide-in has priority over fade-out.
+    // Tick 0x144e76130: slide-in has priority over fade-out. Mirrors the
+    // native SSE order (mulss/subss opacity and slide x; double-precision fade
+    // translation; MINSS/MAXSS clamp semantics so NaN dt completes the branch).
     void tick(float dt);
     // SetText 0x144e76380: no-op returning false when +0x480 is null.
     bool set_text(const std::string& text);
@@ -187,12 +192,12 @@ private:
     float fade_duration_ = kOverkillFadeOutDuration;
     float elapsed_ = 0.0f;
     float saved_opacity_ = 0.0f;
-    float saved_x_ = 0.0f;
-    float saved_y_ = 0.0f;
+    double saved_x_ = 0.0;
+    double saved_y_ = 0.0;
     std::uint32_t state_word_ = 0;
     float opacity_ = 0.0f;
-    float x_ = 0.0f;
-    float y_ = 0.0f;
+    double x_ = 0.0;
+    double y_ = 0.0;
     bool removed_ = false;
     bool has_bonus_text_ = false;
     std::string bonus_text_;
@@ -304,8 +309,10 @@ struct CoinAnimationConstants {
 const CoinAnimationConstants& coin_animation_constants();
 
 // ---- U13: WB_MainGame_Board_Score CountUpPlayRate -------------------------
-// CountUpPlayRate = CountUpLength * EndTime / Duration, fallback 1.0 when
-// Duration is not positive (B_BOARD_DURATION: Duration source unresolved).
+// CountUpPlayRate = CountUpLength * EndTime / Duration in native float32
+// (mulss/divss) with 1.0 fallback when Duration <= 0; NaN Duration is not the
+// fallback (comparison is false) and produces NaN. B_BOARD_DURATION: Duration
+// source unresolved.
 double board_count_up_play_rate(double count_up_length, double end_time, double duration);
 
 // ---- Result-screen EventScript composition --------------------------------
