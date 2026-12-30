@@ -450,9 +450,16 @@ function Get-SessionLatestLimitMessage {
 function Remove-LimitedRestoredSessions {
   param($Svc, $State)
   $removed = 0
+  # Never remove the session belonging to the current owned task (it may be
+  # inside a free-limit wait window); only clean legacy restored sessions.
+  $curTask = Get-CurrentTask
+  $taskSid = ""
+  if ($curTask) { $taskSid = [string]$curTask.sessionId }
   foreach ($s in @(Get-OpenCodeSessions -Svc $Svc -Limit 30)) {
     if (-not $s -or -not $s.id) { continue }
     $sid = [string]$s.id
+    if ($sid -eq $taskSid) { continue }
+    if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits -and $State.sessionWaits.ContainsKey($sid)) { continue }
     $lim = Get-SessionLatestLimitMessage -Svc $Svc -SessionId $sid
     if (-not $lim) { continue }
     $fp = [string]$lim.Fingerprint
