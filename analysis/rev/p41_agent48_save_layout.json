@@ -1,0 +1,3298 @@
+{
+ "schema": "p41_agent48_save_layout_v1",
+ "generated_by": "tools/rev/p41_agent48_save_layout.py",
+ "exe": {
+  "path_basename": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000"
+ },
+ "confidence": {
+  "descriptors": "confirmed (decoded from shipping exe property descriptor arrays; bool offsets from setter thunks)",
+  "function_semantics": "confirmed static decode + pure-Python model vectors; cross-checked against peer Unicorn vectors where noted",
+  "writer_candidates": "hypothesis where kind=candidate"
+ },
+ "layout": {
+  "BCS_SaveGame": {
+   "param_array_va": "0x1478e05b0",
+   "entry_count": 66,
+   "real_field_count": 46,
+   "metadata_entry_count": 20,
+   "owner_struct_size": "0x2d0",
+   "fields": [
+    {
+     "name": "SaveDataVersion",
+     "offset": 40,
+     "offset_hex": "0x28",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000004",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478de9e0"
+    },
+    {
+     "name": "ClearRoundIndex",
+     "offset": 44,
+     "offset_hex": "0x2c",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dea60"
+    },
+    {
+     "name": "GameLevel",
+     "offset": 48,
+     "offset_hex": "0x30",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000004",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478deb28"
+    },
+    {
+     "name": "LevelWinCount",
+     "offset": 52,
+     "offset_hex": "0x34",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000004",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478deba0"
+    },
+    {
+     "name": "ChallengeMaxStartedInternalLevel",
+     "offset": 56,
+     "offset_hex": "0x38",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dec20"
+    },
+    {
+     "name": "ChallengeBattleRound",
+     "offset": 60,
+     "offset_hex": "0x3c",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dec58"
+    },
+    {
+     "name": "bChallengeBattleUsesLevel4",
+     "offset": 64,
+     "offset_hex": "0x40",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000000",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144b11e90",
+     "descriptor_va": "0x1478ded10"
+    },
+    {
+     "name": "ChallengeBGMGameLevel",
+     "offset": 68,
+     "offset_hex": "0x44",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478ded90"
+    },
+    {
+     "name": "EachRoundWinCounts",
+     "offset": 72,
+     "offset_hex": "0x48",
+     "type": "0x17",
+     "type_name": "0x17",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478deef0"
+    },
+    {
+     "name": "UnlockedDrinkIDs",
+     "offset": 152,
+     "offset_hex": "0x98",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478def98"
+    },
+    {
+     "name": "CurrentSkillItemIDs",
+     "offset": 168,
+     "offset_hex": "0xa8",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478df050"
+    },
+    {
+     "name": "SkillItemRanks",
+     "offset": 184,
+     "offset_hex": "0xb8",
+     "type": "0x17",
+     "type_name": "0x17",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478df140"
+    },
+    {
+     "name": "SeenSkillRanks",
+     "offset": 264,
+     "offset_hex": "0x108",
+     "type": "0x17",
+     "type_name": "0x17",
+     "flags": "0x10000001000004",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478df220"
+    },
+    {
+     "name": "AchievedEndingIDs",
+     "offset": 344,
+     "offset_hex": "0x158",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478df2b0"
+    },
+    {
+     "name": "EndingIDsReachedThisRun",
+     "offset": 360,
+     "offset_hex": "0x168",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478df358"
+    },
+    {
+     "name": "bHasSeenFamRuleSuggest",
+     "offset": 376,
+     "offset_hex": "0x178",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000000",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03160",
+     "descriptor_va": "0x1478df3a0"
+    },
+    {
+     "name": "bHasSeenDrinkDeckHelp",
+     "offset": 377,
+     "offset_hex": "0x179",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000000",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03170",
+     "descriptor_va": "0x1478df420"
+    },
+    {
+     "name": "bHasSeenFirstPlayHelp",
+     "offset": 378,
+     "offset_hex": "0x17a",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000000",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03180",
+     "descriptor_va": "0x1478df520"
+    },
+    {
+     "name": "bHasSeenLevelHelp",
+     "offset": 379,
+     "offset_hex": "0x17b",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000000",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03190",
+     "descriptor_va": "0x1478df600"
+    },
+    {
+     "name": "bHasSeenFamTrickHelp",
+     "offset": 380,
+     "offset_hex": "0x17c",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000000",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d031a0",
+     "descriptor_va": "0x1478df6f0"
+    },
+    {
+     "name": "bHasAcquiredRabbitMemo",
+     "offset": 381,
+     "offset_hex": "0x17d",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d031b0",
+     "descriptor_va": "0x1478df800"
+    },
+    {
+     "name": "AcquiredTipIDs",
+     "offset": 384,
+     "offset_hex": "0x180",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478df8f0"
+    },
+    {
+     "name": "ReadTipIDs",
+     "offset": 400,
+     "offset_hex": "0x190",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478df978"
+    },
+    {
+     "name": "SeenPaintingIDs",
+     "offset": 416,
+     "offset_hex": "0x1a0",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfa08"
+    },
+    {
+     "name": "bHasPressedChallengeButton",
+     "offset": 432,
+     "offset_hex": "0x1b0",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03310",
+     "descriptor_va": "0x1478dfaa0"
+    },
+    {
+     "name": "bFamInRoom",
+     "offset": 433,
+     "offset_hex": "0x1b1",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03320",
+     "descriptor_va": "0x1478dfb00"
+    },
+    {
+     "name": "bFamRoomMorningTalkPending",
+     "offset": 434,
+     "offset_hex": "0x1b2",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03330",
+     "descriptor_va": "0x1478dfc10"
+    },
+    {
+     "name": "OneNightCount",
+     "offset": 436,
+     "offset_hex": "0x1b4",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfc50"
+    },
+    {
+     "name": "bHasWonAgainstFam",
+     "offset": 440,
+     "offset_hex": "0x1b8",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000000",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03340",
+     "descriptor_va": "0x1478dfcd0"
+    },
+    {
+     "name": "AlcoholMax",
+     "offset": 444,
+     "offset_hex": "0x1bc",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfd28"
+    },
+    {
+     "name": "PersistentAlcoholMaxBonus",
+     "offset": 448,
+     "offset_hex": "0x1c0",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfd60"
+    },
+    {
+     "name": "Coins",
+     "offset": 452,
+     "offset_hex": "0x1c4",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfd98"
+    },
+    {
+     "name": "LP",
+     "offset": 456,
+     "offset_hex": "0x1c8",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfdd0"
+    },
+    {
+     "name": "InitialActiveTrickCount",
+     "offset": 460,
+     "offset_hex": "0x1cc",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfe08"
+    },
+    {
+     "name": "PlayerLevel",
+     "offset": 464,
+     "offset_hex": "0x1d0",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfe50"
+    },
+    {
+     "name": "TotalXP",
+     "offset": 468,
+     "offset_hex": "0x1d4",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfed0"
+    },
+    {
+     "name": "Difficulty",
+     "offset": 472,
+     "offset_hex": "0x1d8",
+     "type": "0x1e",
+     "type_name": "0x1e",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dffb0"
+    },
+    {
+     "name": "RunAlcoholConsumed",
+     "offset": 476,
+     "offset_hex": "0x1dc",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dfff0"
+    },
+    {
+     "name": "bBarDrinkBonusPending",
+     "offset": 480,
+     "offset_hex": "0x1e0",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000000",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144d03440",
+     "descriptor_va": "0x1478e00c0"
+    },
+    {
+     "name": "LastSavedTime",
+     "offset": 488,
+     "offset_hex": "0x1e8",
+     "type": "0x19",
+     "type_name": "0x19",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478e0110"
+    },
+    {
+     "name": "AcquiredSoulCounts",
+     "offset": 496,
+     "offset_hex": "0x1f0",
+     "type": "0x17",
+     "type_name": "0x17",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478e01c0"
+    },
+    {
+     "name": "OwnedKeyItemIDs",
+     "offset": 576,
+     "offset_hex": "0x240",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478e02c0"
+    },
+    {
+     "name": "EverAcquiredKeyItemIDs",
+     "offset": 592,
+     "offset_hex": "0x250",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478e0340"
+    },
+    {
+     "name": "PendingNextRoundSoulIDs",
+     "offset": 608,
+     "offset_hex": "0x260",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000000",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478e03f0"
+    },
+    {
+     "name": "RecentAcquiredSoulIDs",
+     "offset": 624,
+     "offset_hex": "0x270",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000004",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478e04e0"
+    },
+    {
+     "name": "SearchState",
+     "offset": 640,
+     "offset_hex": "0x280",
+     "type": "0x19",
+     "type_name": "0x19",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478e0560"
+    }
+   ],
+   "metadata_entries": [
+    {
+     "index": 8,
+     "name": "EachRoundWinCounts",
+     "descriptor_va": "0x1478dee00"
+    },
+    {
+     "index": 9,
+     "name": "EachRoundWinCounts_Key",
+     "descriptor_va": "0x1478deea0"
+    },
+    {
+     "index": 11,
+     "name": "UnlockedDrinkIDs",
+     "descriptor_va": "0x1478def28"
+    },
+    {
+     "index": 13,
+     "name": "CurrentSkillItemIDs",
+     "descriptor_va": "0x1478df008"
+    },
+    {
+     "index": 15,
+     "name": "SkillItemRanks",
+     "descriptor_va": "0x1478df088"
+    },
+    {
+     "index": 16,
+     "name": "SkillItemRanks_Key",
+     "descriptor_va": "0x1478df100"
+    },
+    {
+     "index": 18,
+     "name": "SeenSkillRanks",
+     "descriptor_va": "0x1478df178"
+    },
+    {
+     "index": 19,
+     "name": "SeenSkillRanks_Key",
+     "descriptor_va": "0x1478df1c8"
+    },
+    {
+     "index": 21,
+     "name": "AchievedEndingIDs",
+     "descriptor_va": "0x1478df278"
+    },
+    {
+     "index": 23,
+     "name": "EndingIDsReachedThisRun",
+     "descriptor_va": "0x1478df320"
+    },
+    {
+     "index": 31,
+     "name": "AcquiredTipIDs",
+     "descriptor_va": "0x1478df880"
+    },
+    {
+     "index": 33,
+     "name": "ReadTipIDs",
+     "descriptor_va": "0x1478df940"
+    },
+    {
+     "index": 35,
+     "name": "SeenPaintingIDs",
+     "descriptor_va": "0x1478df9d0"
+    },
+    {
+     "index": 49,
+     "name": "UnderlyingType",
+     "descriptor_va": "0x1478dff60"
+    },
+    {
+     "index": 54,
+     "name": "AcquiredSoulCounts",
+     "descriptor_va": "0x1478e0150"
+    },
+    {
+     "index": 55,
+     "name": "AcquiredSoulCounts_Key",
+     "descriptor_va": "0x1478e0188"
+    },
+    {
+     "index": 57,
+     "name": "OwnedKeyItemIDs",
+     "descriptor_va": "0x1478e0278"
+    },
+    {
+     "index": 59,
+     "name": "EverAcquiredKeyItemIDs",
+     "descriptor_va": "0x1478e02f8"
+    },
+    {
+     "index": 61,
+     "name": "PendingNextRoundSoulIDs",
+     "descriptor_va": "0x1478e0378"
+    },
+    {
+     "index": 63,
+     "name": "RecentAcquiredSoulIDs",
+     "descriptor_va": "0x1478e0428"
+    }
+   ]
+  },
+  "BCS_SearchSaveState": {
+   "param_array_va": "0x1478dd960",
+   "entry_count": 14,
+   "real_field_count": 12,
+   "metadata_entry_count": 2,
+   "owner_struct_size": "0x50",
+   "fields": [
+    {
+     "name": "bInProgress",
+     "offset": 0,
+     "offset_hex": "0x0",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144479ea0",
+     "descriptor_va": "0x1478dd3f0",
+     "save_abs_hex": "0x280"
+    },
+    {
+     "name": "bWin",
+     "offset": 1,
+     "offset_hex": "0x1",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144b6d5d0",
+     "descriptor_va": "0x1478dd530",
+     "save_abs_hex": "0x281"
+    },
+    {
+     "name": "PlayerAlcohol",
+     "offset": 4,
+     "offset_hex": "0x4",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dd580",
+     "save_abs_hex": "0x284"
+    },
+    {
+     "name": "FamAlcohol",
+     "offset": 8,
+     "offset_hex": "0x8",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dd5c8",
+     "save_abs_hex": "0x288"
+    },
+    {
+     "name": "RemainingSearchCount",
+     "offset": 12,
+     "offset_hex": "0xc",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dd600",
+     "save_abs_hex": "0x28c"
+    },
+    {
+     "name": "MaxSearchCount",
+     "offset": 16,
+     "offset_hex": "0x10",
+     "type": "0x03",
+     "type_name": "0x03",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dd650",
+     "save_abs_hex": "0x290"
+    },
+    {
+     "name": "SoulAssignments",
+     "offset": 24,
+     "offset_hex": "0x18",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dd6d0",
+     "save_abs_hex": "0x298"
+    },
+    {
+     "name": "RabbitSpotName",
+     "offset": 40,
+     "offset_hex": "0x28",
+     "type": "0x14",
+     "type_name": "0x14",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dd708",
+     "save_abs_hex": "0x2a8"
+    },
+    {
+     "name": "bRabbitFound",
+     "offset": 48,
+     "offset_hex": "0x30",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144afe130",
+     "descriptor_va": "0x1478dd740",
+     "save_abs_hex": "0x2b0"
+    },
+    {
+     "name": "RabbitAssignments",
+     "offset": 56,
+     "offset_hex": "0x38",
+     "type": "0x16",
+     "type_name": "0x16",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dd7c0",
+     "save_abs_hex": "0x2b8"
+    },
+    {
+     "name": "bFamRoomDocumentsRead",
+     "offset": 72,
+     "offset_hex": "0x48",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144cebea0",
+     "descriptor_va": "0x1478dd860",
+     "save_abs_hex": "0x2c8"
+    },
+    {
+     "name": "bBarDrinkUsed",
+     "offset": 73,
+     "offset_hex": "0x49",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144cecb10",
+     "descriptor_va": "0x1478dd8e0",
+     "save_abs_hex": "0x2c9"
+    }
+   ],
+   "metadata_entries": [
+    {
+     "index": 6,
+     "name": "SoulAssignments",
+     "descriptor_va": "0x1478dd690"
+    },
+    {
+     "index": 10,
+     "name": "RabbitAssignments",
+     "descriptor_va": "0x1478dd780"
+    }
+   ]
+  },
+  "BCS_SearchSavedSoulAssignment": {
+   "param_array_va": "0x1478dc3a0",
+   "entry_count": 2,
+   "real_field_count": 2,
+   "metadata_entry_count": 0,
+   "owner_struct_size": null,
+   "fields": [
+    {
+     "name": "SpotName",
+     "offset": 0,
+     "offset_hex": "0x0",
+     "type": "0x14",
+     "type_name": "0x14",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dc2f0"
+    },
+    {
+     "name": "SoulID",
+     "offset": 8,
+     "offset_hex": "0x8",
+     "type": "0x14",
+     "type_name": "0x14",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478dc368"
+    }
+   ],
+   "metadata_entries": []
+  },
+  "BCS_SearchSavedRabbitAssignment": {
+   "param_array_va": "0x1478db520",
+   "entry_count": 3,
+   "real_field_count": 3,
+   "metadata_entry_count": 0,
+   "owner_struct_size": null,
+   "fields": [
+    {
+     "name": "SpotName",
+     "offset": 0,
+     "offset_hex": "0x0",
+     "type": "0x14",
+     "type_name": "0x14",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478db370"
+    },
+    {
+     "name": "MemoID",
+     "offset": 8,
+     "offset_hex": "0x8",
+     "type": "0x14",
+     "type_name": "0x14",
+     "flags": "0x10000001000014",
+     "offset_source": "descriptor_+0x32",
+     "setter": null,
+     "descriptor_va": "0x1478db3f0"
+    },
+    {
+     "name": "bFound",
+     "offset": 16,
+     "offset_hex": "0x10",
+     "type": "0x4c",
+     "type_name": "bool",
+     "flags": "0x10000001000014",
+     "offset_source": "bool_setter_thunk",
+     "setter": "0x144479a70",
+     "descriptor_va": "0x1478db480"
+    }
+   ],
+   "metadata_entries": []
+  }
+ },
+ "functions": {
+  "BCS_SoulSubsystem::ReadFromSaveData": {
+   "va": "0x144e31ec0",
+   "end": "0x144e32482",
+   "size": 1474,
+   "anchor_hex": "48895c2418488954241055565741544155415641",
+   "kind": "decoded",
+   "note": "resets transient soul state, loads save+0x1f0/0x240/0x250/0x260/0x270, caps RecentAcquiredSoulIDs to last 5, calls 0x144e2a9c0"
+  },
+  "BCS_SoulSubsystem::WriteToSaveData": {
+   "va": "0x144e35e90",
+   "end": "0x144e36135",
+   "size": 677,
+   "anchor_hex": "4885d20f849b020000488bc44889501055415548",
+   "kind": "decoded",
+   "note": "null save returns; save+0x1f0..0x270 written from soul +0x78/+0xc8(filtered by +0xe8)/+0xd8/+0x108/+0x118"
+  },
+  "BCS_SearchModeSubsystem::CanResumeFromSave": {
+   "va": "0x144e181a0",
+   "end": "0x144e181d7",
+   "size": 55,
+   "anchor_hex": "4883ec28e8f72000004885c07422488b80d80300",
+   "kind": "decoded",
+   "note": "save!=0 && int32[save+0x28]>=7 && byte[save+0x280]!=0"
+  },
+  "BCS_SearchModeSubsystem::ResumeFromSave": {
+   "va": "0x144e1e040",
+   "end": "0x144e1e48f",
+   "size": 1103,
+   "anchor_hex": "405557488d6c24b14881eca8000000488bf9e849",
+   "kind": "decoded",
+   "note": "copies BCS_SearchSaveState into transient SearchMode; sm+0x74<-save+0x290, sm+0x78<-save+0x28c; rollback on 2nd vt+0x2e8==0"
+  },
+  "BCS_SearchModeSubsystem::ReduceSearchCount": {
+   "va": "0x144e1b8d0",
+   "end": "0x144e1b935",
+   "size": 101,
+   "anchor_hex": "40534883ec2080b95901000000488bd9740dc681",
+   "kind": "decoded",
+   "note": "if byte[this+0x159]: clear it and return; else --[this+0x78] (no lower clamp), broadcast +0x80 {old,new}, tail 0x144e06500(progress)"
+  },
+  "BCS_SearchModeSubsystem::ForceEndSearch": {
+   "va": "0x144e1a020",
+   "end": "0x144e1a07f",
+   "size": 95,
+   "anchor_hex": "40534883ec208b4178488bd985c07e4933c98944",
+   "kind": "decoded",
+   "note": "if [this+0x78]<=0 return; [this+0x78]=0; broadcast +0x80 and +0xa0 {old,0}; tail 0x144e06500(progress)"
+  },
+  "SearchMode::ResolveProgressSave": {
+   "va": "0x144e1a2a0",
+   "end": "0x144e1a33f",
+   "size": 159,
+   "anchor_hex": "40574883ec20e8e5d30efe4885c00f8483000000",
+   "kind": "decoded",
+   "note": "weak subsystem holder -> BCS_PlayerProgressSubsystem (save at +0x3d8)"
+  },
+  "SearchMode::SnapshotStateToSave": {
+   "va": "0x144e20ec0",
+   "end": "0x144e21238",
+   "size": 888,
+   "anchor_hex": "488bc4488950105357415641574883ec684533ff",
+   "kind": "decoded",
+   "note": "void(sm rcx, BCS_SearchSaveState* rdx): if byte[sm+0x1f1] return; fills search state (write path)"
+  },
+  "PlayerProgress::SaveProfile": {
+   "va": "0x144e06510",
+   "end": "0x144e06a1e",
+   "size": 1294,
+   "anchor_hex": "48895c2420555741574883ec30488b81d8030000",
+   "kind": "decoded",
+   "note": "fills save fields from transient, SnapshotStateToSave -> local, CopySearchSaveState 0x144e04cb0 -> save+0x280, save+0x28=19, SoulSubsystem::WriteToSaveData"
+  },
+  "SearchSaveState::CopyAssign": {
+   "va": "0x144e04cb0",
+   "end": "0x144e04df4",
+   "size": 324,
+   "anchor_hex": "48895c240848896c2410488974241848897c2420",
+   "kind": "decoded",
+   "note": "deep-copies 0x50-byte BCS_SearchSaveState incl. arrays stride 0x10 and 0x14"
+  },
+  "SearchSaveState::MoveAssign": {
+   "va": "0x144e04bc0",
+   "end": "0x144e04cab",
+   "size": 235,
+   "anchor_hex": "48895c240848896c2410488974241848897c2420",
+   "kind": "decoded",
+   "note": "moves 0x50-byte BCS_SearchSaveState, zeroes source arrays"
+  },
+  "PlayerProgress::ApplyLoadedProfileCandidate": {
+   "va": "0x144e0f912",
+   "end": "0x144e0fcfd",
+   "size": 1003,
+   "anchor_hex": "33c9488974244848896c2440e8fdb8efff4c8bcd",
+   "kind": "candidate",
+   "note": "copies +0x280 via 0x144e04cb0, sets +0x1d0/+0x1d4/+0x1d8/+0x1b4 from progress+0x24c/0x250/0x254/0x260; caller chain not yet named (hypothesis: apply loaded save payload)"
+  },
+  "PlayerProgress::CopyFromSourceCandidate": {
+   "va": "0x144e0608a",
+   "end": "0x144e062df",
+   "size": 597,
+   "anchor_hex": "8b8b58020000eb068b8fdc010000488b83d80300",
+   "kind": "candidate",
+   "note": "copies byte +0x1b1/+0x1b2/+0x1e0 and +0x280 struct (0x144e04cb0) from rdi-shaped source into save; hypothesis: save-payload apply/copy helper"
+  },
+  "BCS_SaveGame::GetSaveData": {
+   "va": "0x144e09c70",
+   "end": "0x144e09d2f",
+   "size": 191,
+   "anchor_hex": "40534883ec204883b9e003000000488bd90f859b",
+   "kind": "decoded",
+   "note": "[progress+0x3e0] override, else cached [progress+0x3d8] unless byte[progress+0x3f0]!=0"
+  },
+  "Progress::HasTipOrMemoImpl": {
+   "va": "0x144e0bdb0",
+   "end": null,
+   "size": null,
+   "anchor_hex": "4c8b91e00300004d85d27515443891f003000075",
+   "kind": "decoded",
+   "note": "leaf; not in .pdata chunk starts (extent from disasm 0x144e0be4a). true iff key in AcquiredTipIDs, or key in {Memo000,RabbitMemo} and (legacy bool +0x17d or either alias in list)"
+  },
+  "Progress::HasAcquiredRabbitMemoThunk": {
+   "va": "0x144e0bda0",
+   "end": null,
+   "size": null,
+   "anchor_hex": "488b156146cf03e904000000cccccccc4c8b91e0",
+   "kind": "decoded",
+   "note": "mov rdx,[0x148b00408] ('Memo000'); jmp 0x144e0bdb0"
+  },
+  "Progress::MarkRabbitMemoAcquiredImpl": {
+   "va": "0x144e0d9c0",
+   "end": "0x144e0dae1",
+   "size": 289,
+   "anchor_hex": "48895c24084889742418574883ec20488b1d322a",
+   "kind": "decoded",
+   "note": "if HasTip(Memo000) return false; append Memo000 to [save+0x180]; notify 0x144e0d290; return true"
+  },
+  "Progress::MarkTipAcquiredImpl": {
+   "va": "0x144e0dc30",
+   "end": "0x144e0dd54",
+   "size": 292,
+   "anchor_hex": "48895c24084889742418574883ec20488bda488b",
+   "kind": "decoded",
+   "note": "if key=='RabbitMemo' key='Memo000'; if HasTip(key) return false; append; notify 0x144e0d290; return true"
+  },
+  "Progress::NotifyTipAcquiredOnce": {
+   "va": "0x144e0d290",
+   "end": "0x144e0d2bf",
+   "size": 47,
+   "anchor_hex": "4883ec2880b91a04000000751dc6811a04000001",
+   "kind": "decoded",
+   "note": "if byte[progress+0x41a]==0: set 1 and broadcast 0x142302eb0(progress+0xb0, {1})"
+  },
+  "Progress::HasReadTipCandidate": {
+   "va": "0x144e0dd60",
+   "end": "0x144e0def5",
+   "size": 405,
+   "anchor_hex": "48895c24084889742418574883ec20488bda488b",
+   "kind": "candidate",
+   "note": "calls 0x144e09c70, 0x144e0bdb0 then scans save+0x190 ReadTipIDs; hypothesis: HasReadTip(save-side reader)"
+  },
+  "Progress::ReadSaveSearchFlagsCandidate": {
+   "va": "0x144e0fd00",
+   "end": "0x144e0fdf8",
+   "size": 248,
+   "anchor_hex": "48895c2410574883ec20488bb9d8030000488bd9",
+   "kind": "candidate",
+   "note": "reads byte[rax+0x280] on save; hypothesis: resume/active flag reader"
+  },
+  "Progress::BigSyncCandidate": {
+   "va": "0x144e10780",
+   "end": "0x144e1153a",
+   "size": 3514,
+   "anchor_hex": "48899c24500100004038b7b60100000f84af0000",
+   "kind": "candidate",
+   "note": "contains call chain into 0x144e05f80 (which writes save fields from another source); not fully named"
+  },
+  "Progress::SyncFromSourceCandidate": {
+   "va": "0x144e05f80",
+   "end": "0x144e062df",
+   "size": 863,
+   "anchor_hex": "4885d2",
+   "kind": "candidate",
+   "note": "called only from 0x144e10813; writes save+0x30/+0x34... from rdi; not fully decoded, see doc"
+  },
+  "Progress::ScanRabbitRecordsCandidate": {
+   "va": "0x144e16ae0",
+   "end": "0x144e175a6",
+   "size": 2758,
+   "anchor_hex": "4c8bdc554155498dab58ffffff4881ec98010000",
+   "kind": "candidate",
+   "note": "touches +0x2a8..+0x2c0 on its object; not decoded"
+  },
+  "Condition::RabbitMemoAcquired::Evaluate": {
+   "va": "0x144d92700",
+   "end": "0x144d9273c",
+   "size": 60,
+   "anchor_hex": "4883ec28e87740fcff4885c07427488bc8e81a46",
+   "kind": "decoded",
+   "note": "progress=weak(+0x1f8) from world ctx; calls 0x144e0bdb0(progress, [0x148b00408]='Memo000')"
+  },
+  "Condition::RabbitHasMemo::Evaluate": {
+   "va": "0x144d92640",
+   "end": "0x144d926cf",
+   "size": 143,
+   "anchor_hex": "48895c2408574883ec20e83141fcff488bf84885",
+   "kind": "decoded",
+   "note": "separate live spot/rabbit memo check: scans sm+0x200 records stride 0x20, weakptr rec+0x14==rabbit, byte[rec+0x1c]==0, returns qword[rec+4] (MemoID); not a profile flag"
+  },
+  "Command::MarkRabbitMemoAcquired": {
+   "va": "0x144d73100",
+   "end": "0x144d7312a",
+   "size": 42,
+   "anchor_hex": "4883ec28e83736feff4885c07415488bc8e81a3c",
+   "kind": "decoded",
+   "note": "world ctx -> progress(+0x1f8) -> 0x144e0d9c0; returns false"
+  },
+  "Command::MarkTipAcquired": {
+   "va": "0x144d73160",
+   "end": "0x144d73197",
+   "size": 55,
+   "anchor_hex": "40534883ec20488bd9e8d235feff4885c0741c48",
+   "kind": "decoded",
+   "note": "world ctx -> progress(+0x1f8); key=[cmd+0x98]; 0x144e0dc30; returns false"
+  },
+  "Condition::DemoBuild::EvaluateStub": {
+   "va": "0x144d90f80",
+   "end": null,
+   "size": null,
+   "anchor_hex": "e9fbf66effcccccc",
+   "kind": "decoded",
+   "note": "jmp rel32 -> 0x144480680"
+  },
+  "Condition::DemoBuild::StubBody": {
+   "va": "0x144480680",
+   "end": null,
+   "size": null,
+   "anchor_hex": "32c0c3cccccccccc",
+   "kind": "decoded",
+   "note": "xor al,al; ret (returns false); no .pdata entry"
+  }
+ },
+ "globals": {
+  "Memo000": {
+   "fname": "Memo000",
+   "fname_global": "0x148b00408",
+   "init_fn": "0x1411062d0",
+   "literal_va": "0x14792c3b8",
+   "literal_utf16le": "Memo000",
+   "init_fn_jmp_target": "0x141304720",
+   "init_prefix20": "488d15e1608206488d0d2aa19f07e93de41f00cc"
+  },
+  "RabbitMemo": {
+   "fname": "RabbitMemo",
+   "fname_global": "0x148b00400",
+   "init_fn": "0x1411064f0",
+   "literal_va": "0x14792c340",
+   "literal_utf16le": "RabbitMemo",
+   "init_fn_jmp_target": "0x141304720",
+   "init_prefix20": "488d15495e8206488d0d029f9f07e91de21f00cc"
+  },
+  "HasAcquiredRabbitMemoThunk": {
+   "thunk_va": "0x144e0bda0",
+   "loads_global": "0x148b00408",
+   "jmp_target": "0x144e0bdb0",
+   "bytes12": "488b156146cf03e904000000"
+  }
+ },
+ "scans": {
+  "strings": {
+   "Memo000": {
+    "ascii": 0,
+    "utf16le": 1
+   },
+   "RabbitMemo": {
+    "ascii": 3,
+    "utf16le": 7
+   },
+   "CS_EVENT_060_00": {
+    "ascii": 0,
+    "utf16le": 0
+   },
+   "CS_EVENT_060_01": {
+    "ascii": 0,
+    "utf16le": 0
+   }
+  },
+  "fallback_fname_literal_candidate_va": "0x146922a20",
+  "fallback_fname_literal_utf16": ""
+ },
+ "demobuild": {
+  "wrapper_va": "0x144d90f80",
+  "wrapper_bytes": "e9fbf66effcccccc",
+  "target_va": "0x144480680",
+  "stub_bytes": "32c0c3cccccccccc",
+  "decoded": "xor al,al; ret -> always false",
+  "condition_result": false
+ },
+ "u03_blockers": [
+  {
+   "id": "u03_enum_numeric_values",
+   "status": "blocker",
+   "detail": "Cooked JSON encodes EBCS_SearchModeInteractPointID / EBCS_SoulCategory / EBCS_SoulSearchResult as enum names only; numeric values were not located in analysis/gameplay/*.json. Name-level mapping is verified; numeric mapping needs enum metadata from the exe or a runtime capture."
+  },
+  {
+   "id": "u03_spot_da_vs_searchmode_enum",
+   "status": "note",
+   "detail": "interact_points.json has 14 BCS_InteractPointDataAsset spot ids; search_mode.md spot table additionally lists search-mode spot ids (WallMirror, ToiletMirror, PaintingLeft, PaintingRight, ...) used only by soul FixedSpotCandidates and the SearchMode spot table (SnapshotStateToSave 0x144e20ec0 maps byte indexes through a 0x144d10460 table), not by DA assets."
+  }
+ ],
+ "vectors": {
+  "summary": {
+   "groups": [
+    "can_resume",
+    "cs_event_060",
+    "force_end",
+    "layout",
+    "reduce",
+    "resume",
+    "save_flow",
+    "snapshot",
+    "soul_read",
+    "soul_write",
+    "tips",
+    "u03_assets",
+    "u05_rabbit"
+   ],
+   "vectors": 53,
+   "assertions": 225,
+   "failed": 0
+  },
+  "items": [
+   {
+    "id": "layout_savegame_counts",
+    "group": "layout",
+    "desc": "BCS_SaveGame 66 descriptor entries: 46 real + 20 metadata",
+    "asserts": [
+     {
+      "what": "entry_count",
+      "expected": 66,
+      "got": 66,
+      "pass": true
+     },
+     {
+      "what": "real",
+      "expected": 46,
+      "got": 46,
+      "pass": true
+     },
+     {
+      "what": "meta",
+      "expected": 20,
+      "got": 20,
+      "pass": true
+     },
+     {
+      "what": "owner_size",
+      "expected": "0x2d0",
+      "got": "0x2d0",
+      "pass": true
+     },
+     {
+      "what": "SearchState offset",
+      "expected": 640,
+      "got": 640,
+      "pass": true
+     },
+     {
+      "what": "bHasAcquiredRabbitMemo offset",
+      "expected": 381,
+      "got": 381,
+      "pass": true
+     },
+     {
+      "what": "AcquiredTipIDs offset",
+      "expected": 384,
+      "got": 384,
+      "pass": true
+     },
+     {
+      "what": "Coins offset",
+      "expected": 452,
+      "got": 452,
+      "pass": true
+     },
+     {
+      "what": "RecentAcquiredSoulIDs offset",
+      "expected": 624,
+      "got": 624,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "layout_searchstate",
+    "group": "layout",
+    "desc": "BCS_SearchSaveState 14 entries (12 fields + 2 struct metadata), size 0x50, embedded at save+0x280",
+    "asserts": [
+     {
+      "what": "entry_count",
+      "expected": 14,
+      "got": 14,
+      "pass": true
+     },
+     {
+      "what": "real",
+      "expected": 12,
+      "got": 12,
+      "pass": true
+     },
+     {
+      "what": "meta",
+      "expected": 2,
+      "got": 2,
+      "pass": true
+     },
+     {
+      "what": "size",
+      "expected": "0x50",
+      "got": "0x50",
+      "pass": true
+     },
+     {
+      "what": "bInProgress",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "bWin",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     },
+     {
+      "what": "PlayerAlcohol",
+      "expected": 4,
+      "got": 4,
+      "pass": true
+     },
+     {
+      "what": "FamAlcohol",
+      "expected": 8,
+      "got": 8,
+      "pass": true
+     },
+     {
+      "what": "RemainingSearchCount",
+      "expected": 12,
+      "got": 12,
+      "pass": true
+     },
+     {
+      "what": "MaxSearchCount",
+      "expected": 16,
+      "got": 16,
+      "pass": true
+     },
+     {
+      "what": "SoulAssignments",
+      "expected": 24,
+      "got": 24,
+      "pass": true
+     },
+     {
+      "what": "RabbitSpotName",
+      "expected": 40,
+      "got": 40,
+      "pass": true
+     },
+     {
+      "what": "bRabbitFound",
+      "expected": 48,
+      "got": 48,
+      "pass": true
+     },
+     {
+      "what": "RabbitAssignments",
+      "expected": 56,
+      "got": 56,
+      "pass": true
+     },
+     {
+      "what": "bFamRoomDocumentsRead",
+      "expected": 72,
+      "got": 72,
+      "pass": true
+     },
+     {
+      "what": "bBarDrinkUsed",
+      "expected": 73,
+      "got": 73,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "layout_assignment_structs",
+    "group": "layout",
+    "desc": "Saved soul assignment size 0x10 / rabbit assignment size 0x14",
+    "asserts": [
+     {
+      "what": "soul fields",
+      "expected": {
+       "SpotName": 0,
+       "SoulID": 8
+      },
+      "got": {
+       "SpotName": 0,
+       "SoulID": 8
+      },
+      "pass": true
+     },
+     {
+      "what": "rabbit fields",
+      "expected": {
+       "SpotName": 0,
+       "MemoID": 8,
+       "bFound": 16
+      },
+      "got": {
+       "SpotName": 0,
+       "MemoID": 8,
+       "bFound": 16
+      },
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "layout_bool_offsets_from_setter_thunks",
+    "group": "layout",
+    "desc": "all 12 SaveGame bool offsets derived from setter thunks",
+    "asserts": [
+     {
+      "what": "bool field count",
+      "expected": 12,
+      "got": 12,
+      "pass": true
+     },
+     {
+      "what": "all from setter",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "all SaveGame bools d34==0x2d0",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "can_resume_none",
+    "group": "can_resume",
+    "desc": "null save -> false",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "can_resume_old_version",
+    "group": "can_resume",
+    "desc": "version 6 with bInProgress -> false",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "can_resume_v7_true",
+    "group": "can_resume",
+    "desc": "version 7 + bInProgress -> true",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "can_resume_not_in_progress",
+    "group": "can_resume",
+    "desc": "version 19 but bInProgress false -> false",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "can_resume_v19_true",
+    "group": "can_resume",
+    "desc": "version 19 true",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "resume_success_mapping",
+    "group": "resume",
+    "desc": "ResumeFromSave copies counts/state and restores sm+0x74/+0x78",
+    "asserts": [
+     {
+      "what": "ok",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "rollback",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "sm+0x74 <- save+0x290 MaxSearchCount",
+      "expected": 6,
+      "got": 6,
+      "pass": true
+     },
+     {
+      "what": "sm+0x78 <- save+0x28c RemainingSearchCount",
+      "expected": 4,
+      "got": 4,
+      "pass": true
+     },
+     {
+      "what": "word sm+0x1f0 == 0x0101",
+      "expected": 257,
+      "got": 257,
+      "pass": true
+     },
+     {
+      "what": "sm+0x1f1 cleared",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "sm+0x1f2 set",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     },
+     {
+      "what": "current round incremented",
+      "expected": 3,
+      "got": 3,
+      "pass": true
+     },
+     {
+      "what": "sm+0x211 <- save+0x2c8 bFamRoomDocumentsRead",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     },
+     {
+      "what": "sm+0x212 <- save+0x2c9 bBarDrinkUsed",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "progress+0x41c cleared",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "progress+0x1b7 cleared",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "resume_second_virtual_fail_rollback",
+    "group": "resume",
+    "desc": "2nd vt+0x2e8 returning 0 rolls back counts and flags",
+    "asserts": [
+     {
+      "what": "ok",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "rollback",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "restored sm+0x74",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     },
+     {
+      "what": "restored sm+0x78",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     },
+     {
+      "what": "word sm+0x1f0 cleared",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "sm+0x1f2 cleared",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "sm+0x211 untouched",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "resume_first_virtual_nonzero_abort",
+    "group": "resume",
+    "desc": "1st vt+0x2e8 nonzero aborts before copying",
+    "asserts": [
+     {
+      "what": "ok",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "sm unchanged 74",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     },
+     {
+      "what": "sm unchanged 78",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     },
+     {
+      "what": "no rollback path",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "resume_guard_version",
+    "group": "resume",
+    "desc": "version<7 returns false without touching sm",
+    "asserts": [
+     {
+      "what": "ok",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "sm 74 unchanged",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     },
+     {
+      "what": "sm 78 unchanged",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "reduce_normal",
+    "group": "reduce",
+    "desc": "3 -> 2 with broadcast {old:3,new:2}",
+    "asserts": [
+     {
+      "what": "count",
+      "expected": 2,
+      "got": 2,
+      "pass": true
+     },
+     {
+      "what": "skipped",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "broadcast",
+      "expected": {
+       "channel": "0x80",
+       "old": 3,
+       "new": 2
+      },
+      "got": {
+       "channel": "0x80",
+       "old": 3,
+       "new": 2
+      },
+      "pass": true
+     },
+     {
+      "what": "tail progress",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "reduce_skip_flag",
+    "group": "reduce",
+    "desc": "byte[this+0x159]!=0 clears flag and does not decrement",
+    "asserts": [
+     {
+      "what": "count",
+      "expected": 3,
+      "got": 3,
+      "pass": true
+     },
+     {
+      "what": "flag cleared",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "skipped",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "broadcast",
+      "expected": null,
+      "got": null,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "reduce_no_lower_clamp",
+    "group": "reduce",
+    "desc": "0 -> -1 (signed decrement, no clamp), broadcast",
+    "asserts": [
+     {
+      "what": "count",
+      "expected": -1,
+      "got": -1,
+      "pass": true
+     },
+     {
+      "what": "broadcast",
+      "expected": {
+       "channel": "0x80",
+       "old": 0,
+       "new": -1
+      },
+      "got": {
+       "channel": "0x80",
+       "old": 0,
+       "new": -1
+      },
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "reduce_one_to_zero",
+    "group": "reduce",
+    "desc": "1 -> 0 broadcast",
+    "asserts": [
+     {
+      "what": "count",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "broadcast",
+      "expected": {
+       "channel": "0x80",
+       "old": 1,
+       "new": 0
+      },
+      "got": {
+       "channel": "0x80",
+       "old": 1,
+       "new": 0
+      },
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "force_end_positive",
+    "group": "force_end",
+    "desc": "3 -> 0 with broadcasts on +0x80 and +0xa0 (no +0x90)",
+    "asserts": [
+     {
+      "what": "count",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "broadcast count",
+      "expected": 2,
+      "got": 2,
+      "pass": true
+     },
+     {
+      "what": "broadcast 0",
+      "expected": {
+       "channel": "0x80",
+       "old": 3,
+       "new": 0
+      },
+      "got": {
+       "channel": "0x80",
+       "old": 3,
+       "new": 0
+      },
+      "pass": true
+     },
+     {
+      "what": "broadcast 1",
+      "expected": {
+       "channel": "0xa0",
+       "old": 3,
+       "new": 0
+      },
+      "got": {
+       "channel": "0xa0",
+       "old": 3,
+       "new": 0
+      },
+      "pass": true
+     },
+     {
+      "what": "tail progress",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "force_end_zero_noop",
+    "group": "force_end",
+    "desc": "0 -> no-op, no broadcast",
+    "asserts": [
+     {
+      "what": "count",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "broadcasts",
+      "expected": [],
+      "got": [],
+      "pass": true
+     },
+     {
+      "what": "tail",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "force_end_negative_noop",
+    "group": "force_end",
+    "desc": "negative -> no-op, no broadcast",
+    "asserts": [
+     {
+      "what": "count",
+      "expected": -2,
+      "got": -2,
+      "pass": true
+     },
+     {
+      "what": "broadcasts",
+      "expected": [],
+      "got": [],
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "snapshot_full_mapping",
+    "group": "snapshot",
+    "desc": "0x144e20ec0 maps transient SearchMode fields into SearchSaveState",
+    "asserts": [
+     {
+      "what": "bInProgress",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "bWin",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "RemainingSearchCount",
+      "expected": 3,
+      "got": 3,
+      "pass": true
+     },
+     {
+      "what": "MaxSearchCount",
+      "expected": 6,
+      "got": 6,
+      "pass": true
+     },
+     {
+      "what": "RabbitSpotName",
+      "expected": "BackRoom",
+      "got": "BackRoom",
+      "pass": true
+     },
+     {
+      "what": "bRabbitFound",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "RabbitAssignments",
+      "expected": [
+       {
+        "SpotName": "ToiletMirror",
+        "MemoID": "Memo000",
+        "bFound": true
+       },
+       {
+        "SpotName": null,
+        "MemoID": "MemoX",
+        "bFound": false
+       }
+      ],
+      "got": [
+       {
+        "SpotName": "ToiletMirror",
+        "MemoID": "Memo000",
+        "bFound": true
+       },
+       {
+        "SpotName": null,
+        "MemoID": "MemoX",
+        "bFound": false
+       }
+      ],
+      "pass": true
+     },
+     {
+      "what": "bFamRoomDocumentsRead",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "bBarDrinkUsed",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "PlayerAlcohol from mgr player status +0x124",
+      "expected": 4,
+      "got": 4,
+      "pass": true
+     },
+     {
+      "what": "FamAlcohol from mgr bartender status +0x124",
+      "expected": 2,
+      "got": 2,
+      "pass": true
+     },
+     {
+      "what": "SoulAssignments",
+      "expected": [
+       {
+        "SpotName": "WallMirror",
+        "SoulID": "SOUL_A"
+       }
+      ],
+      "got": [
+       {
+        "SpotName": "WallMirror",
+        "SoulID": "SOUL_A"
+       }
+      ],
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "snapshot_guard_1f1",
+    "group": "snapshot",
+    "desc": "byte[sm+0x1f1]!=0 -> early return, out stays default",
+    "asserts": [
+     {
+      "what": "bInProgress",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "RemainingSearchCount",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "RabbitSpotName",
+      "expected": null,
+      "got": null,
+      "pass": true
+     },
+     {
+      "what": "RabbitAssignments",
+      "expected": [],
+      "got": [],
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "snapshot_alcohol_override",
+    "group": "snapshot",
+    "desc": "byte[sm+0x213]!=0 uses i32[sm+0x218]/[sm+0x21c]",
+    "asserts": [
+     {
+      "what": "PlayerAlcohol",
+      "expected": 7,
+      "got": 7,
+      "pass": true
+     },
+     {
+      "what": "FamAlcohol",
+      "expected": 5,
+      "got": 5,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "snapshot_no_manager_zero_alcohol",
+    "group": "snapshot",
+    "desc": "no manager and no override leaves alcohol at 0",
+    "asserts": [
+     {
+      "what": "PlayerAlcohol",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "FamAlcohol",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "snapshot_null_player_status",
+    "group": "snapshot",
+    "desc": "null player status leaves PlayerAlcohol 0, bartender still read",
+    "asserts": [
+     {
+      "what": "PlayerAlcohol",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "FamAlcohol",
+      "expected": 9,
+      "got": 9,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "snapshot_table_miss_none",
+    "group": "snapshot",
+    "desc": "table miss / index 0 maps to NAME_None (None)",
+    "asserts": [
+     {
+      "what": "RabbitSpotName",
+      "expected": null,
+      "got": null,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "save_profile_pipeline",
+    "group": "save_flow",
+    "desc": "0x144e06510: version 19, progress fields, snapshot->save+0x280, soul WriteToSaveData",
+    "asserts": [
+     {
+      "what": "SaveDataVersion",
+      "expected": 19,
+      "got": 19,
+      "pass": true
+     },
+     {
+      "what": "AlcoholMax = +0x23c + +0x240",
+      "expected": 12,
+      "got": 12,
+      "pass": true
+     },
+     {
+      "what": "PersistentAlcoholMaxBonus",
+      "expected": 2,
+      "got": 2,
+      "pass": true
+     },
+     {
+      "what": "Coins",
+      "expected": 77,
+      "got": 77,
+      "pass": true
+     },
+     {
+      "what": "LP",
+      "expected": 55,
+      "got": 55,
+      "pass": true
+     },
+     {
+      "what": "ClearRoundIndex",
+      "expected": 4,
+      "got": 4,
+      "pass": true
+     },
+     {
+      "what": "GameLevel",
+      "expected": 3,
+      "got": 3,
+      "pass": true
+     },
+     {
+      "what": "SearchState.bInProgress",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "SearchState.MaxSearchCount",
+      "expected": 6,
+      "got": 6,
+      "pass": true
+     },
+     {
+      "what": "SearchState.RemainingSearchCount",
+      "expected": 3,
+      "got": 3,
+      "pass": true
+     },
+     {
+      "what": "SoulWriteCalled",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "AcquiredSoulCounts written",
+      "expected": {
+       "SOUL_A": 2
+      },
+      "got": {
+       "SOUL_A": 2
+      },
+      "pass": true
+     },
+     {
+      "what": "OwnedKeyItemIDs filtered by soul+0xe8",
+      "expected": [
+       "KEY_SILVER"
+      ],
+      "got": [
+       "KEY_SILVER"
+      ],
+      "pass": true
+     },
+     {
+      "what": "RecentAcquiredSoulIDs",
+      "expected": [
+       "SOUL_A"
+      ],
+      "got": [
+       "SOUL_A"
+      ],
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "copy_assign_deep",
+    "group": "save_flow",
+    "desc": "0x144e04cb0 deep copies arrays (mutating dst leaves src)",
+    "asserts": [
+     {
+      "what": "src soul intact",
+      "expected": "SOUL_A",
+      "got": "SOUL_A",
+      "pass": true
+     },
+     {
+      "what": "src rabbit intact",
+      "expected": "Memo000",
+      "got": "Memo000",
+      "pass": true
+     },
+     {
+      "what": "dst scalar copied",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "dst 0x49 copied",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "move_assign_clears_source",
+    "group": "save_flow",
+    "desc": "0x144e04bc0 moves arrays and zeroes source",
+    "asserts": [
+     {
+      "what": "dst list",
+      "expected": [
+       {
+        "SpotName": "WallMirror",
+        "SoulID": "SOUL_A"
+       }
+      ],
+      "got": [
+       {
+        "SpotName": "WallMirror",
+        "SoulID": "SOUL_A"
+       }
+      ],
+      "pass": true
+     },
+     {
+      "what": "dst rabbit list",
+      "expected": [
+       {
+        "SpotName": "BackRoom",
+        "MemoID": "Memo000",
+        "bFound": true
+       }
+      ],
+      "got": [
+       {
+        "SpotName": "BackRoom",
+        "MemoID": "Memo000",
+        "bFound": true
+       }
+      ],
+      "pass": true
+     },
+     {
+      "what": "src soul list empty",
+      "expected": [],
+      "got": [],
+      "pass": true
+     },
+     {
+      "what": "src bInProgress false",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "src RabbitSpotName none",
+      "expected": null,
+      "got": null,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "function_anchors_and_extents",
+    "group": "save_flow",
+    "desc": "function anchors/extents decoded from shipping exe",
+    "asserts": [
+     {
+      "what": "ReadFromSaveData size",
+      "expected": 1474,
+      "got": 1474,
+      "pass": true
+     },
+     {
+      "what": "WriteToSaveData size",
+      "expected": 677,
+      "got": 677,
+      "pass": true
+     },
+     {
+      "what": "CanResumeFromSave size",
+      "expected": 55,
+      "got": 55,
+      "pass": true
+     },
+     {
+      "what": "ResumeFromSave size",
+      "expected": 1103,
+      "got": 1103,
+      "pass": true
+     },
+     {
+      "what": "ReduceSearchCount size",
+      "expected": 101,
+      "got": 101,
+      "pass": true
+     },
+     {
+      "what": "ForceEndSearch size",
+      "expected": 95,
+      "got": 95,
+      "pass": true
+     },
+     {
+      "what": "SnapshotStateToSave size",
+      "expected": 888,
+      "got": 888,
+      "pass": true
+     },
+     {
+      "what": "SaveProfile size",
+      "expected": 1294,
+      "got": 1294,
+      "pass": true
+     },
+     {
+      "what": "CopyAssign size",
+      "expected": 324,
+      "got": 324,
+      "pass": true
+     },
+     {
+      "what": "MoveAssign size",
+      "expected": 235,
+      "got": 235,
+      "pass": true
+     },
+     {
+      "what": "MarkRabbitMemoAcquiredImpl size",
+      "expected": 289,
+      "got": 289,
+      "pass": true
+     },
+     {
+      "what": "MarkTipAcquiredImpl size",
+      "expected": 292,
+      "got": 292,
+      "pass": true
+     },
+     {
+      "what": "NotifyTipAcquiredOnce size",
+      "expected": 47,
+      "got": 47,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "soul_read_full_and_recent_cap",
+    "group": "soul_read",
+    "desc": "0x144e31ec0 maps 0x1f0/0x240/0x250/0x260/0x270 and caps recent to last 5",
+    "asserts": [
+     {
+      "what": "map",
+      "expected": {
+       "A": 1,
+       "B": 3
+      },
+      "got": {
+       "A": 1,
+       "B": 3
+      },
+      "pass": true
+     },
+     {
+      "what": "owned",
+      "expected": [
+       "K1",
+       "K2"
+      ],
+      "got": [
+       "K1",
+       "K2"
+      ],
+      "pass": true
+     },
+     {
+      "what": "ever",
+      "expected": [
+       "K1"
+      ],
+      "got": [
+       "K1"
+      ],
+      "pass": true
+     },
+     {
+      "what": "pending",
+      "expected": [
+       "P1"
+      ],
+      "got": [
+       "P1"
+      ],
+      "pass": true
+     },
+     {
+      "what": "recent capped",
+      "expected": [
+       "R3",
+       "R4",
+       "R5",
+       "R6",
+       "R7"
+      ],
+      "got": [
+       "R3",
+       "R4",
+       "R5",
+       "R6",
+       "R7"
+      ],
+      "pass": true
+     },
+     {
+      "what": "recent count",
+      "expected": 5,
+      "got": 5,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "soul_read_recent_exactly_five",
+    "group": "soul_read",
+    "desc": "exactly 5 recent entries untouched",
+    "asserts": [
+     {
+      "what": "recent",
+      "expected": [
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5"
+      ],
+      "got": [
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5"
+      ],
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "soul_read_defaults",
+    "group": "soul_read",
+    "desc": "missing arrays -> empty transient defaults",
+    "asserts": [
+     {
+      "what": "map",
+      "expected": {},
+      "got": {},
+      "pass": true
+     },
+     {
+      "what": "owned",
+      "expected": [],
+      "got": [],
+      "pass": true
+     },
+     {
+      "what": "ever",
+      "expected": [],
+      "got": [],
+      "pass": true
+     },
+     {
+      "what": "pending",
+      "expected": [],
+      "got": [],
+      "pass": true
+     },
+     {
+      "what": "recent",
+      "expected": [],
+      "got": [],
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "soul_write_mapping",
+    "group": "soul_write",
+    "desc": "0x144e35e90 writes 0x1f0/0x240(filtered)/0x250/0x260/0x270",
+    "asserts": [
+     {
+      "what": "AcquiredSoulCounts",
+      "expected": {
+       "A": 4
+      },
+      "got": {
+       "A": 4
+      },
+      "pass": true
+     },
+     {
+      "what": "OwnedKeyItemIDs keeps keys absent from soul+0xe8",
+      "expected": [
+       "KEEP"
+      ],
+      "got": [
+       "KEEP"
+      ],
+      "pass": true
+     },
+     {
+      "what": "EverAcquiredKeyItemIDs",
+      "expected": [
+       "KEEP",
+       "DROP"
+      ],
+      "got": [
+       "KEEP",
+       "DROP"
+      ],
+      "pass": true
+     },
+     {
+      "what": "PendingNextRoundSoulIDs",
+      "expected": [
+       "P2"
+      ],
+      "got": [
+       "P2"
+      ],
+      "pass": true
+     },
+     {
+      "what": "RecentAcquiredSoulIDs",
+      "expected": [
+       "R9"
+      ],
+      "got": [
+       "R9"
+      ],
+      "pass": true
+     },
+     {
+      "what": "other save fields kept",
+      "expected": 1,
+      "got": 1,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "soul_write_null_save",
+    "group": "soul_write",
+    "desc": "null save -> no-op, returns None",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": null,
+      "got": null,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "soul_write_copies_independent",
+    "group": "soul_write",
+    "desc": "written save arrays/maps are copies, not aliases",
+    "asserts": [
+     {
+      "what": "owned unchanged",
+      "expected": [
+       "KEEP"
+      ],
+      "got": [
+       "KEEP"
+      ],
+      "pass": true
+     },
+     {
+      "what": "map unchanged",
+      "expected": {
+       "A": 4
+      },
+      "got": {
+       "A": 4
+      },
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "has_tip_direct",
+    "group": "tips",
+    "desc": "HasTip true if key present in AcquiredTipIDs",
+    "asserts": [
+     {
+      "what": "direct",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "absent unrelated",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "has_tip_memo_aliases",
+    "group": "tips",
+    "desc": "Memo000/RabbitMemo equivalence via either alias or legacy bool",
+    "asserts": [
+     {
+      "what": "Memo000 by Memo000",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "Memo000 by RabbitMemo",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "Memo000 by legacy bool",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "RabbitMemo by Memo000",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "RabbitMemo by legacy bool",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "Memo000 absent",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "None key",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "mark_tip_alias_canonicalizes",
+    "group": "tips",
+    "desc": "MarkTipAcquired('RabbitMemo') appends 'Memo000' and notifies once",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "appended canonical key",
+      "expected": "Memo000",
+      "got": "Memo000",
+      "pass": true
+     },
+     {
+      "what": "list",
+      "expected": [
+       "Memo000"
+      ],
+      "got": [
+       "Memo000"
+      ],
+      "pass": true
+     },
+     {
+      "what": "broadcast first time",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "notify flag set",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "mark_tip_idempotent",
+    "group": "tips",
+    "desc": "second MarkTipAcquired/MarkRabbitMemo returns false, no append/broadcast",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "list",
+      "expected": [
+       "Memo000"
+      ],
+      "got": [
+       "Memo000"
+      ],
+      "pass": true
+     },
+     {
+      "what": "no broadcast",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "appended none",
+      "expected": null,
+      "got": null,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "mark_tip_legacy_bool_blocks_append",
+    "group": "tips",
+    "desc": "legacy bool already satisfies HasTip -> Mark returns false",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "list empty",
+      "expected": [],
+      "got": [],
+      "pass": true
+     },
+     {
+      "what": "no broadcast",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "mark_rabbit_memo_uses_memo000",
+    "group": "tips",
+    "desc": "MarkRabbitMemoAcquired appends Memo000 (0x148b00408) and notifies",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "list",
+      "expected": [
+       "Memo000"
+      ],
+      "got": [
+       "Memo000"
+      ],
+      "pass": true
+     },
+     {
+      "what": "broadcast",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "mark_tip_none",
+    "group": "tips",
+    "desc": "null key -> false, nothing appended",
+    "asserts": [
+     {
+      "what": "result",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "list",
+      "expected": [],
+      "got": [],
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "has_memo_thunk_global",
+    "group": "tips",
+    "desc": "0x144e0bda0 loads Memo000 FName global 0x148b00408 and jumps 0x144e0bdb0",
+    "asserts": [
+     {
+      "what": "loads global",
+      "expected": "0x148b00408",
+      "got": "0x148b00408",
+      "pass": true
+     },
+     {
+      "what": "jmp target",
+      "expected": "0x144e0bdb0",
+      "got": "0x144e0bdb0",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "rabbit_has_memo_live_records",
+    "group": "tips",
+    "desc": "RabbitHasMemo condition 0x144d92640 is a live record scan, not the profile flag",
+    "asserts": [
+     {
+      "what": "found rabbit R_A (already bFound=1) -> None",
+      "expected": null,
+      "got": null,
+      "pass": true
+     },
+     {
+      "what": "unfound rabbit R_B -> memo id",
+      "expected": "Memo777",
+      "got": "Memo777",
+      "pass": true
+     },
+     {
+      "what": "null rabbit -> None",
+      "expected": null,
+      "got": null,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "rabbit_memo_global_literals",
+    "group": "tips",
+    "desc": "FName globals Memo000 / RabbitMemo verified from init functions and UTF-16 literals",
+    "asserts": [
+     {
+      "what": "Memo000 global",
+      "expected": "0x148b00408",
+      "got": "0x148b00408",
+      "pass": true
+     },
+     {
+      "what": "Memo000 literal_va",
+      "expected": "0x14792c3b8",
+      "got": "0x14792c3b8",
+      "pass": true
+     },
+     {
+      "what": "RabbitMemo global",
+      "expected": "0x148b00400",
+      "got": "0x148b00400",
+      "pass": true
+     },
+     {
+      "what": "RabbitMemo literal_va",
+      "expected": "0x14792c340",
+      "got": "0x14792c340",
+      "pass": true
+     },
+     {
+      "what": "distinct globals",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "demobuild_stub_bytes",
+    "group": "cs_event_060",
+    "desc": "DemoBuild condition wrapper jumps to xor al,al; ret (false)",
+    "asserts": [
+     {
+      "what": "wrapper bytes",
+      "expected": "e9fbf66effcccccc",
+      "got": "e9fbf66effcccccc",
+      "pass": true
+     },
+     {
+      "what": "target",
+      "expected": "0x144480680",
+      "got": "0x144480680",
+      "pass": true
+     },
+     {
+      "what": "stub bytes",
+      "expected": "32c0c3cccccccccc",
+      "got": "32c0c3cccccccccc",
+      "pass": true
+     },
+     {
+      "what": "result",
+      "expected": false,
+      "got": false,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "confirm_finish_case0_unreachable",
+    "group": "cs_event_060",
+    "desc": "case 0 gate DemoBuild AND HasKey(KEY_GOLD) is always false since DemoBuild stub returns false",
+    "asserts": [
+     {
+      "what": "no key",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "key gold present",
+      "expected": false,
+      "got": false,
+      "pass": true
+     },
+     {
+      "what": "hypothetical demobuild true+key",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "cs_event_strings_absent_from_exe",
+    "group": "cs_event_060",
+    "desc": "CS_EVENT_060_00 and CS_EVENT_060_01 absent from exe (ASCII and UTF-16LE)",
+    "asserts": [
+     {
+      "what": "CS_EVENT_060_00 ascii",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "CS_EVENT_060_00 utf16",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "CS_EVENT_060_01 ascii",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     },
+     {
+      "what": "CS_EVENT_060_01 utf16",
+      "expected": 0,
+      "got": 0,
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "cs_search_rabbit_no_once_gate",
+    "group": "u05_rabbit",
+    "desc": "CS_Search_Rabbit adds +50 coin per execution; memo popup only NOT ChallengeMode AND RabbitHasMemo",
+    "asserts": [
+     {
+      "what": "3 execs, normal, has memo",
+      "expected": {
+       "coin": 150,
+       "memo_popups": 3
+      },
+      "got": {
+       "coin": 150,
+       "memo_popups": 3
+      },
+      "pass": true
+     },
+     {
+      "what": "2 execs, challenge, has memo",
+      "expected": {
+       "coin": 100,
+       "memo_popups": 0
+      },
+      "got": {
+       "coin": 100,
+       "memo_popups": 0
+      },
+      "pass": true
+     },
+     {
+      "what": "1 exec, normal, no memo",
+      "expected": {
+       "coin": 50,
+       "memo_popups": 0
+      },
+      "got": {
+       "coin": 50,
+       "memo_popups": 0
+      },
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "u03_interact_points",
+    "group": "u03_assets",
+    "desc": "14 BCS_InteractPointDataAsset spot ids; explicit AppearOn only BookPile=Win",
+    "asserts": [
+     {
+      "what": "asset count",
+      "expected": 14,
+      "got": 14,
+      "pass": true
+     },
+     {
+      "what": "spot count",
+      "expected": 14,
+      "got": 14,
+      "pass": true
+     },
+     {
+      "what": "spot ids",
+      "expected": [
+       "BackRoomDoor",
+       "BarPainting",
+       "BookPile",
+       "DoorToBar",
+       "DoorToToilet",
+       "FamRoomDocuments",
+       "FamRoomDoorInside",
+       "FamRoomMemo",
+       "FamRoomPainting",
+       "KeyItemSpot00",
+       "KeyItemSpot01",
+       "SpecialPoint00",
+       "Stool",
+       "ToiletPainting"
+      ],
+      "got": [
+       "BackRoomDoor",
+       "BarPainting",
+       "BookPile",
+       "DoorToBar",
+       "DoorToToilet",
+       "FamRoomDocuments",
+       "FamRoomDoorInside",
+       "FamRoomMemo",
+       "FamRoomPainting",
+       "KeyItemSpot00",
+       "KeyItemSpot01",
+       "SpecialPoint00",
+       "Stool",
+       "ToiletPainting"
+      ],
+      "pass": true
+     },
+     {
+      "what": "AppearOn map",
+      "expected": {
+       "DA_InteractPoint_BookPile": "EBCS_SoulSearchResult::Win"
+      },
+      "got": {
+       "DA_InteractPoint_BookPile": "EBCS_SoulSearchResult::Win"
+      },
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "u03_souls_guaranteed_and_scripts",
+    "group": "u03_assets",
+    "desc": "54 soul assets; Ice01-03 appear on Lose; guaranteed set and fixed spots/acquire scripts",
+    "asserts": [
+     {
+      "what": "asset count",
+      "expected": 54,
+      "got": 54,
+      "pass": true
+     },
+     {
+      "what": "AppearOn == Lose only Ice01-03",
+      "expected": [
+       "DA_Soul_Unique_Ice01",
+       "DA_Soul_Unique_Ice02",
+       "DA_Soul_Unique_Ice03"
+      ],
+      "got": [
+       "DA_Soul_Unique_Ice01",
+       "DA_Soul_Unique_Ice02",
+       "DA_Soul_Unique_Ice03"
+      ],
+      "pass": true
+     },
+     {
+      "what": "all AppearOn are Lose",
+      "expected": true,
+      "got": true,
+      "pass": true
+     },
+     {
+      "what": "guaranteed set",
+      "expected": [
+       "DA_Soul_Special_Gold01",
+       "DA_Soul_Special_Silver01",
+       "DA_Soul_Unique_Ice01",
+       "DA_Soul_Unique_Ice02",
+       "DA_Soul_Unique_Ice03"
+      ],
+      "got": [
+       "DA_Soul_Special_Gold01",
+       "DA_Soul_Special_Silver01",
+       "DA_Soul_Unique_Ice01",
+       "DA_Soul_Unique_Ice02",
+       "DA_Soul_Unique_Ice03"
+      ],
+      "pass": true
+     },
+     {
+      "what": "fixed spots map",
+      "expected": {
+       "DA_Soul_Special_Gold01": [
+        "EBCS_SearchModeInteractPointID::WallMirror"
+       ],
+       "DA_Soul_Special_Silver01": [
+        "EBCS_SearchModeInteractPointID::WallMirror"
+       ],
+       "DA_Soul_Unique_Ice01": [
+        "EBCS_SearchModeInteractPointID::ToiletMirror"
+       ],
+       "DA_Soul_Unique_Ice02": [
+        "EBCS_SearchModeInteractPointID::ToiletMirror"
+       ],
+       "DA_Soul_Unique_Ice03": [
+        "EBCS_SearchModeInteractPointID::ToiletMirror"
+       ]
+      },
+      "got": {
+       "DA_Soul_Special_Gold01": [
+        "EBCS_SearchModeInteractPointID::WallMirror"
+       ],
+       "DA_Soul_Special_Silver01": [
+        "EBCS_SearchModeInteractPointID::WallMirror"
+       ],
+       "DA_Soul_Unique_Ice01": [
+        "EBCS_SearchModeInteractPointID::ToiletMirror"
+       ],
+       "DA_Soul_Unique_Ice02": [
+        "EBCS_SearchModeInteractPointID::ToiletMirror"
+       ],
+       "DA_Soul_Unique_Ice03": [
+        "EBCS_SearchModeInteractPointID::ToiletMirror"
+       ]
+      },
+      "pass": true
+     },
+     {
+      "what": "acquire scripts",
+      "expected": {
+       "DA_Soul_Special_Gold01": "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Gold",
+       "DA_Soul_Special_Silver01": "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Silver"
+      },
+      "got": {
+       "DA_Soul_Special_Gold01": "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Gold",
+       "DA_Soul_Special_Silver01": "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Silver"
+      },
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   {
+    "id": "u03_souls_categories",
+    "group": "u03_assets",
+    "desc": "Category enum strings present on 43 assets; numeric enum values not present in cooked JSON (blocker)",
+    "asserts": [
+     {
+      "what": "assets with Category",
+      "expected": 43,
+      "got": 43,
+      "pass": true
+     },
+     {
+      "what": "categories are enum names only",
+      "expected": true,
+      "got": true,
+      "pass": true
+     }
+    ],
+    "pass": true
+   }
+  ]
+ }
+}
