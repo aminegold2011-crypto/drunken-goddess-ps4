@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "task": "tam05",
+  "agent": "agent-36",
+  "role": "helper",
+  "slice": "tam04 + tam05 cross-overlay composition gate (both apply orders)",
+  "branch": "agent-36/help-tam05",
+  "base_commit": "b4cdd43",
+  "tool": "agent36_composition_gate",
+  "profile_default": "composed",
+  "tests": {
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  },
+  "files": [
+    {
+      "path": "compose_gate.py",
+      "bytes": 29925,
+      "sha256": "c0aec07b22bd9c509642fdbf7c45dbf07caaa55bb162349191e883ceeef5af7a"
+    },
+    {
+      "path": "compose_runner.py",
+      "bytes": 18226,
+      "sha256": "661a1fc9abfb14e6739cb46dfb52cfb89191f36b7da757df44d891599b4654db"
+    },
+    {
+      "path": "evidence/composition_evidence.json",
+      "bytes": 63194,
+      "sha256": "b5e4d9c38ea4ddb6a666610d4293e210d77e6fc7ef63b3e257f56b092a16f65b"
+    },
+    {
+      "path": "evidence/gate_composed_95.json",
+      "bytes": 11949,
+      "sha256": "3bba43f64d3b2de789feae976d1f38d9bd71817a1c422f168f264438ebe848fd"
+    },
+    {
+      "path": "evidence/gate_composed_95_renamed.json",
+      "bytes": 7477,
+      "sha256": "00360b331ef772427979ffb9aa5e89bbb188301433cf8c3d9f4c21c60402af7f"
+    },
+    {
+      "path": "evidence/gate_composed_96.json",
+      "bytes": 12293,
+      "sha256": "103e24122007798161541144e2f0093364fd5c6867ba718207984e49eb4f5a21"
+    },
+    {
+      "path": "evidence/gate_tam05_only.json",
+      "bytes": 16271,
+      "sha256": "4e94e8e1732ec3ff609321c4d9a7215a3b57cef74b1c7a0e6dea417583c517f5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13203,
+      "sha256": "d8692db790a892a8f64d3b5d9c45173cf6a71f3f6c26b44cd1a9d30f5f59a8f2"
+    },
+    {
+      "path": "test_compose_gate.py",
+      "bytes": 14112,
+      "sha256": "8d2207604a6c2d7fcff44933b573ddd17e2b184d3cee6a561bb67e3bde8c8b88"
+    }
+  ],
+  "evidence_summary": {
+    "export_run_id": 52768422933,
+    "ci_commit": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+    "tam04_manifest_sha256": "3f2f7f9e0eea67b5f9ddee9295ea2f20599c7bc375d4b9fa34f5a14b3847b0be",
+    "tam05_manifest_sha256": "00e90ce7b2564c8c5f4a77f89dcd26ba22080ec54a56ac7854901e67bd6356ff",
+    "overlay_disjoint": true,
+    "order_independent": true,
+    "composed_95_tree_digest": "fbbc587d9746802e4b99f33827c8507eb52cbdc0e6f218e519358665d5872b6d",
+    "composed_96_tree_digest": "e44b11ca42cb5f3b00a1e5320e5208e84f69a8a92e994a364f35ad13b1ee8481",
+    "composed_95_renamed_tree_digest": "7dd22361c5b71bee4e2ff426a27c6dcc41baf27cf9b0df0ea6c7a3489c51b28c",
+    "composed_scene_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+    "conflicts": [
+      "C1_zero_byte_orphan_meta",
+      "C2_massage_room_scene_ownership",
+      "C3_srp_shadergraph_flattened_names",
+      "C4_owner_verifiers_not_composition_aware",
+      "C5_ci_dummy_substring_false_positive",
+      "C6_upstream_il_markers_and_font_guid_warnings"
+    ],
+    "unity_editor": "PENDING (no Unity 6000.0.85f1 editor/license on host; static verification only)"
+  }
+}

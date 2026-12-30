@@ -1,0 +1,1584 @@
+{
+  "schema": 1,
+  "task": "tam05",
+  "agent": "agent-36",
+  "slice": "cross-overlay composition: tam04 overlay + tam05 applier in both orders on fresh new export",
+  "generated_on": "2026-12-30",
+  "inputs": {
+    "export": {
+      "run_id": 52768422933,
+      "artifact_id": 18249570915,
+      "outer_zip": {
+        "name": "taming-unity-export-new.zip",
+        "bytes": 271248264,
+        "sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30"
+      },
+      "inner_export_zip": {
+        "name": "taming-unity-export.zip",
+        "bytes": 268010617,
+        "sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02"
+      },
+      "inner_scripts_zip": {
+        "name": "taming-scripts.zip",
+        "bytes": 3191666,
+        "sha256": "b2536758e2dcf5a2e826b4d3a6f317dec7e0390e0d133d87a7101c3402235063"
+      },
+      "scripts_artifact_18248389564": {
+        "name": "taming-scripts-new.zip",
+        "bytes": 3028375,
+        "sha256": "51494c8e7be4640d99f81264885f781b2661785f9d38e405707f6d1b28493b8b"
+      }
+    },
+    "ci": {
+      "prepare_project_commit": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+      "prepare_summary": {
+        "extracted": 7194,
+        "dropped": 5,
+        "plugin_metas_patched": 24
+      },
+      "prepared_tree": {
+        "files": 7190,
+        "bytes": 406082140,
+        "digest": "ed6fb5a644b4f298bd846b081d2b25530a78791b39cfc7f755152b864d5cc8a6"
+      },
+      "prepare_dropped_files": [
+        "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs",
+        "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+        "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+        "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
+        "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs"
+      ],
+      "note_zero_byte_meta": "The raw export has no _PrivateImplementationDetails_.cs.meta; tam04's 68 generated .cs.meta additions include one for this dropped zero-byte script."
+    },
+    "tam04": {
+      "branch": "agent-56/tam04",
+      "head": "a794459a0000219a6783af2b0c034406849584d4",
+      "overlay_commit": "259a48ce01d2cfa73524de773b8608fd1b8e482e",
+      "manifest_sha256": "3f2f7f9e0eea67b5f9ddee9295ea2f20599c7bc375d4b9fa34f5a14b3847b0be",
+      "files_96": 96,
+      "overlay_bytes_96": 927819,
+      "files_95": 95,
+      "overlay_bytes_95": 927541,
+      "file_removed_for_ci_4fcdb10": "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+      "owner_verifier_sha256": "89e6710a2bc8b8671e205f477ece11b029e525dbaf72a6b70ddaebdb21ea42e6",
+      "agent15_fixed_verifier_sha256": "367559516f41d77d6bd368f37e3f7e10a537b90385e392814e17d0af2c9f8811",
+      "agent15_fix_patch_sha256": "ce0f967c888d03499d6d7f8603fcc365da02a17b5072480b339fcde1e78c7ad3"
+    },
+    "tam05": {
+      "branch": "agent-52/tam05",
+      "head": "b4bf4545065f7d8910b25e5b69d5a713ef04d051",
+      "manifest_sha256": "00e90ce7b2564c8c5f4a77f89dcd26ba22080ec54a56ac7854901e67bd6356ff",
+      "apply_tam05_sha256": "52fbd3f98c6f20d3698e681346eaa74f357b9d95911d62ce647839e5a85b3e6a",
+      "verify_overlay_sha256": "99cc5bcc88367117646020254db5c8ff6da2b4349fdb3ea5cb8009c3ead9c1cf",
+      "tam05_lib_sha256": "ea109554bc5285dedbb0fbfa6605b818b303d45e8aa7f76fc26d039adb7bc5fa",
+      "overlay_files": 91,
+      "removed_files": 6
+    },
+    "agent45_gate": {
+      "branch": "agent-45/help-tam05",
+      "head": "e841e7914c86e0e1474938069b76b7932410d578",
+      "verify_overlay_gate_sha256": "6a2ae8e6e34601bc1966df70bb8ae97aa1043a75b493692815a9e899a3b89791"
+    }
+  },
+  "overlay_disjointness": {
+    "tam04_files": 96,
+    "tam05_files": 91,
+    "tam05_removed": 6,
+    "overlap_files": [],
+    "overlap_with_tam05_removals": [],
+    "tam05_target_top_level_dirs": [
+      "CGIncludes",
+      "Resources",
+      "Shader"
+    ],
+    "verdict": "disjoint"
+  },
+  "trees": {
+    "tam04_96": {
+      "files": 7258,
+      "bytes": 406099791,
+      "digest": "b885030501985e8f12fb95ca5cb952b9815de8c0e9bb0e7568de9cf844d9f8e5",
+      "added": 68,
+      "removed": 0,
+      "changed": 4
+    },
+    "tam04_95": {
+      "files": 7257,
+      "bytes": 406099513,
+      "digest": "d04e36f0ad9a54809c110f08b09201f66cc16d837083ce1581adb1ecafe5ca32",
+      "added": 67,
+      "removed": 0,
+      "changed": 4
+    },
+    "tam05": {
+      "files": 7212,
+      "bytes": 407175992,
+      "digest": "96004af389b248fe373b2a98ba12d2b36ff62e5e2d2af25a2776f88f50149a30",
+      "added": 28,
+      "removed": 6,
+      "changed": 64
+    },
+    "compA_96": {
+      "files": 7280,
+      "bytes": 407194390,
+      "digest": "e44b11ca42cb5f3b00a1e5320e5208e84f69a8a92e994a364f35ad13b1ee8481",
+      "added": 96,
+      "removed": 6,
+      "changed": 67
+    },
+    "compB_96": {
+      "files": 7280,
+      "bytes": 407194390,
+      "digest": "e44b11ca42cb5f3b00a1e5320e5208e84f69a8a92e994a364f35ad13b1ee8481",
+      "added": 96,
+      "removed": 6,
+      "changed": 67
+    },
+    "compA_95": {
+      "files": 7279,
+      "bytes": 407194112,
+      "digest": "fbbc587d9746802e4b99f33827c8507eb52cbdc0e6f218e519358665d5872b6d",
+      "added": 95,
+      "removed": 6,
+      "changed": 67
+    },
+    "compB_95": {
+      "files": 7279,
+      "bytes": 407194112,
+      "digest": "fbbc587d9746802e4b99f33827c8507eb52cbdc0e6f218e519358665d5872b6d",
+      "added": 95,
+      "removed": 6,
+      "changed": 67
+    },
+    "compA_95_renamed": {
+      "files": 7279,
+      "bytes": 407194112,
+      "digest": "7dd22361c5b71bee4e2ff426a27c6dcc41baf27cf9b0df0ea6c7a3489c51b28c",
+      "added": 95,
+      "removed": 6,
+      "changed": 67,
+      "note": "compA_95 with 3 TMP .shadergraph + .meta renamed to original stems; bytes identical"
+    }
+  },
+  "scene": {
+    "pristine": {
+      "sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+      "normalized_sha256": "d60ce61d153bf6e91fbaffb357efad6ad633f4802fb25d385de996a78d800259",
+      "bytes": 875343,
+      "docs": 1506,
+      "monobehaviours": 483,
+      "scriptless_docs": [
+        "1209",
+        "1333",
+        "1412"
+      ],
+      "unresolved_script_guid_docs": [
+        {
+          "doc": "1108",
+          "guid": "dbbf95a7d8276e45c738f588a71798c2"
+        },
+        {
+          "doc": "1388",
+          "guid": "b59dea4edaf6998877c99268e575505e"
+        }
+      ],
+      "pruned_ids_confirmed_absent": [],
+      "pruned_ids_still_present": [
+        "1108",
+        "1388",
+        "1209",
+        "1333",
+        "1412"
+      ]
+    },
+    "tam05_only": {
+      "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+      "normalized_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+      "bytes": 874596,
+      "docs": 1504,
+      "monobehaviours": 481,
+      "scriptless_docs": [
+        "1209",
+        "1333",
+        "1412"
+      ],
+      "unresolved_script_guid_docs": [],
+      "pruned_ids_confirmed_absent": [
+        "1108",
+        "1388"
+      ],
+      "pruned_ids_still_present": [
+        "1209",
+        "1333",
+        "1412"
+      ]
+    },
+    "tam04_only_95": {
+      "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+      "normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+      "bytes": 873642,
+      "docs": 1501,
+      "monobehaviours": 478,
+      "scriptless_docs": [],
+      "unresolved_script_guid_docs": [],
+      "pruned_ids_confirmed_absent": [
+        "1108",
+        "1388",
+        "1209",
+        "1333",
+        "1412"
+      ],
+      "pruned_ids_still_present": []
+    },
+    "composed_95": {
+      "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+      "normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+      "bytes": 873642,
+      "docs": 1501,
+      "monobehaviours": 478,
+      "scriptless_docs": [],
+      "unresolved_script_guid_docs": [],
+      "pruned_ids_confirmed_absent": [
+        "1108",
+        "1388",
+        "1209",
+        "1333",
+        "1412"
+      ],
+      "pruned_ids_still_present": []
+    },
+    "composed_95_renamed": {
+      "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+      "normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+      "bytes": 873642,
+      "docs": 1501,
+      "monobehaviours": 478,
+      "scriptless_docs": [],
+      "unresolved_script_guid_docs": [],
+      "pruned_ids_confirmed_absent": [
+        "1108",
+        "1388",
+        "1209",
+        "1333",
+        "1412"
+      ],
+      "pruned_ids_still_present": []
+    },
+    "composed_96": {
+      "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+      "normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+      "bytes": 873642,
+      "docs": 1501,
+      "monobehaviours": 478,
+      "scriptless_docs": [],
+      "unresolved_script_guid_docs": [],
+      "pruned_ids_confirmed_absent": [
+        "1108",
+        "1388",
+        "1209",
+        "1333",
+        "1412"
+      ],
+      "pruned_ids_still_present": []
+    }
+  },
+  "apply_orders": {
+    "order_a_tam04_then_tam05": {
+      "tam04": {
+        "exit_code": 0,
+        "json": {
+          "applied": {
+            "entries": 95,
+            "actions": {
+              "add": 67,
+              "replace": 28
+            }
+          },
+          "dry_run": false,
+          "files": 95,
+          "total_bytes": 927541,
+          "overlay": "tam04_95"
+        }
+      },
+      "tam05": {
+        "exit_code": 0,
+        "json": {
+          "mode": "apply",
+          "conflicts": [],
+          "planned": {
+            "create": 28,
+            "remove": 6,
+            "replace": 63
+          },
+          "scene_action": {
+            "kind": "scene_unchanged",
+            "target": "Assets/Scenes/MassageRoom.unity",
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "before_sha256": null,
+            "after_sha256": null,
+            "after_normalized_sha256": null,
+            "unresolved_components": 0,
+            "removed_components": null
+          },
+          "result": {
+            "removed": 6,
+            "written": 91,
+            "created": 28,
+            "semantic_materials": 7,
+            "scene_written": false
+          }
+        }
+      }
+    },
+    "order_b_tam05_then_tam04": {
+      "tam05": {
+        "exit_code": 0,
+        "json": {
+          "mode": "apply",
+          "conflicts": [],
+          "planned": {
+            "create": 28,
+            "remove": 6,
+            "replace": 63,
+            "scene_prune": 1
+          },
+          "scene_action": {
+            "kind": "scene_prune",
+            "target": "Assets/Scenes/MassageRoom.unity",
+            "sha256": null,
+            "before_sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+            "after_sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+            "after_normalized_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+            "unresolved_components": null,
+            "removed_components": [
+              {
+                "doc_fileID": "1108",
+                "script_guid": "dbbf95a7d8276e45c738f588a71798c2",
+                "game_object_fileID": "71",
+                "game_object_name": "ActionOrder",
+                "removal_safe": true
+              },
+              {
+                "doc_fileID": "1388",
+                "script_guid": "b59dea4edaf6998877c99268e575505e",
+                "game_object_fileID": "308",
+                "game_object_name": "Debug",
+                "removal_safe": true
+              }
+            ]
+          },
+          "result": {
+            "removed": 6,
+            "written": 91,
+            "created": 28,
+            "semantic_materials": 7,
+            "scene_written": true
+          }
+        }
+      },
+      "tam04": {
+        "exit_code": 0,
+        "json": {
+          "applied": {
+            "entries": 95,
+            "actions": {
+              "add": 67,
+              "replace": 28
+            }
+          },
+          "dry_run": false,
+          "files": 95,
+          "total_bytes": 927541,
+          "overlay": "tam04_95"
+        }
+      }
+    }
+  },
+  "verifier_matrix": {
+    "composed_95": {
+      "tam04_owner_verify": {
+        "ok": false,
+        "checks": 94,
+        "failed_checks": 2,
+        "failures": [
+          "scripts.zero_byte_has_meta",
+          "scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta"
+        ],
+        "cs_files": 396,
+        "plugin_dlls": 24,
+        "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "meta_files": 3630,
+        "manifest_dependencies": 34
+      },
+      "tam04_agent15_fixed_verify": {
+        "ok": true,
+        "checks": 95,
+        "failed_checks": 0,
+        "failures": [],
+        "cs_files": 396,
+        "plugin_dlls": 24,
+        "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "meta_files": 3630,
+        "manifest_dependencies": 34
+      },
+      "tam05_owner_verify": {
+        "ok": false,
+        "checks_total": 15,
+        "guid_mode": "reexport_project_guids_preserved",
+        "failures": [
+          "massage_room_scene_patch"
+        ],
+        "scene_check": {
+          "ok": false,
+          "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+          "bytes": 873642,
+          "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+          "matches_expected_after_sha256": false,
+          "matches_expected_after_normalized_sha256": false,
+          "unresolved_monobehaviours": 0,
+          "removed_component_docs_gone": true
+        }
+      },
+      "tam05_owner_verify_with_baseline": {
+        "ok": false,
+        "checks_total": 16,
+        "guid_mode": "reexport_project_guids_preserved",
+        "failures": [
+          "massage_room_scene_patch",
+          "baseline_tree_diff"
+        ],
+        "scene_check": {
+          "ok": false,
+          "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+          "bytes": 873642,
+          "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+          "matches_expected_after_sha256": false,
+          "matches_expected_after_normalized_sha256": false,
+          "unresolved_monobehaviours": 0,
+          "removed_component_docs_gone": true
+        },
+        "baseline_tree_diff": {
+          "ok": false,
+          "added": 95,
+          "removed": 6,
+          "changed": 67,
+          "unexpected_added_reported": 20,
+          "unexpected_added_list_truncated_to_20": true,
+          "unexpected_removed": [],
+          "unexpected_changed": [
+            "Packages/manifest.json",
+            "ProjectSettings/ProjectSettings.asset",
+            "ProjectSettings/ProjectVersion.txt"
+          ],
+          "unexpected_added_all_from_tam04": true,
+          "missing_planned_added": [],
+          "missing_planned_removed": []
+        }
+      },
+      "ci_validate_preflight": {
+        "errors": [
+          "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+        ],
+        "warnings": [
+          "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+        ],
+        "warning_count": 1,
+        "counts": {
+          "unity_version": "6000.0.85f1",
+          "all_cs": 396,
+          "scripts_cs": 386,
+          "firstpass_cs": 9,
+          "plugin_dlls": 24,
+          "manifest_dependencies": 34,
+          "hard_marker_files": 6,
+          "hard_marker_occurrences": 18,
+          "dummy_shaders": 2,
+          "shaders": 56,
+          "dummy_class_cs": 0,
+          "zero_byte_cs": [],
+          "missing_cs_meta": 0
+        }
+      },
+      "agent45_gate_full": {
+        "passed": false,
+        "mode": "full",
+        "checks_total": 26,
+        "failures": [
+          "audit.no_unexpected_warnings",
+          "audit.shadergraphs_valid_and_named",
+          "audit.no_shadergraph_name_mismatch"
+        ],
+        "audit_errors": 0,
+        "audit_error_codes": {},
+        "audit_warning_codes": {
+          "WARN_SHADERGRAPH_SHADER_NAME_MISMATCH": 3,
+          "WARN_TMP_STORED_FONT_GUID_UNRESOLVED": 3
+        }
+      },
+      "compose_gate": {
+        "ok": false,
+        "profile": "composed",
+        "checks_total": 13,
+        "failures": [
+          "shadergraph.canonical_names"
+        ],
+        "warnings": [
+          "CI_DUMMY_SUBSTRING_FALSE_POSITIVE"
+        ],
+        "tree": {
+          "files": 7279,
+          "bytes": 407194112,
+          "digest": "fbbc587d9746802e4b99f33827c8507eb52cbdc0e6f218e519358665d5872b6d"
+        }
+      },
+      "same_for_order_b": {
+        "tam04_owner_verify": {
+          "ok": false,
+          "checks": 94,
+          "failed_checks": 2,
+          "failures": [
+            "scripts.zero_byte_has_meta",
+            "scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta"
+          ],
+          "cs_files": 396,
+          "plugin_dlls": 24,
+          "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+          "meta_files": 3630,
+          "manifest_dependencies": 34
+        },
+        "tam04_agent15_fixed_verify": {
+          "ok": true,
+          "checks": 95,
+          "failed_checks": 0,
+          "failures": [],
+          "cs_files": 396,
+          "plugin_dlls": 24,
+          "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+          "meta_files": 3630,
+          "manifest_dependencies": 34
+        },
+        "tam05_owner_verify": {
+          "ok": false,
+          "checks_total": 15,
+          "guid_mode": "reexport_project_guids_preserved",
+          "failures": [
+            "massage_room_scene_patch"
+          ],
+          "scene_check": {
+            "ok": false,
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "bytes": 873642,
+            "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+            "matches_expected_after_sha256": false,
+            "matches_expected_after_normalized_sha256": false,
+            "unresolved_monobehaviours": 0,
+            "removed_component_docs_gone": true
+          }
+        },
+        "tam05_owner_verify_with_baseline": {
+          "ok": false,
+          "checks_total": 16,
+          "guid_mode": "reexport_project_guids_preserved",
+          "failures": [
+            "massage_room_scene_patch",
+            "baseline_tree_diff"
+          ],
+          "scene_check": {
+            "ok": false,
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "bytes": 873642,
+            "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+            "matches_expected_after_sha256": false,
+            "matches_expected_after_normalized_sha256": false,
+            "unresolved_monobehaviours": 0,
+            "removed_component_docs_gone": true
+          },
+          "baseline_tree_diff": {
+            "ok": false,
+            "added": 95,
+            "removed": 6,
+            "changed": 67,
+            "unexpected_added_reported": 20,
+            "unexpected_added_list_truncated_to_20": true,
+            "unexpected_removed": [],
+            "unexpected_changed": [
+              "Packages/manifest.json",
+              "ProjectSettings/ProjectSettings.asset",
+              "ProjectSettings/ProjectVersion.txt"
+            ],
+            "unexpected_added_all_from_tam04": true,
+            "missing_planned_added": [],
+            "missing_planned_removed": []
+          }
+        }
+      }
+    },
+    "composed_95_renamed": {
+      "tam05_owner_verify": {
+        "ok": false,
+        "checks_total": 15,
+        "guid_mode": "invalid",
+        "failures": [
+          "stub_guid_preservation",
+          "shader_names_match_stubs",
+          "tmp_shadergraphs_and_half",
+          "massage_room_scene_patch"
+        ],
+        "scene_check": {
+          "ok": false,
+          "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+          "bytes": 873642,
+          "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+          "matches_expected_after_sha256": false,
+          "matches_expected_after_normalized_sha256": false,
+          "unresolved_monobehaviours": 0,
+          "removed_component_docs_gone": true
+        }
+      },
+      "agent45_gate_full": {
+        "passed": true,
+        "mode": "full",
+        "checks_total": 26,
+        "failures": [],
+        "audit_errors": 0,
+        "audit_error_codes": {},
+        "audit_warning_codes": {
+          "WARN_TMP_STORED_FONT_GUID_UNRESOLVED": 3
+        }
+      },
+      "compose_gate": {
+        "ok": true,
+        "profile": "composed",
+        "checks_total": 12,
+        "failures": [],
+        "warnings": [
+          "CI_DUMMY_SUBSTRING_FALSE_POSITIVE"
+        ],
+        "tree": {
+          "files": 7279,
+          "bytes": 407194112,
+          "digest": "7dd22361c5b71bee4e2ff426a27c6dcc41baf27cf9b0df0ea6c7a3489c51b28c"
+        }
+      }
+    },
+    "composed_96": {
+      "tam04_owner_verify": {
+        "ok": false,
+        "checks": 94,
+        "failed_checks": 1,
+        "failures": [
+          "scripts.zero_byte_has_meta"
+        ],
+        "cs_files": 396,
+        "plugin_dlls": 24,
+        "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "meta_files": 3631,
+        "manifest_dependencies": 34
+      },
+      "tam04_agent15_fixed_verify": {
+        "ok": false,
+        "checks": 95,
+        "failed_checks": 2,
+        "failures": [
+          "scripts.no_orphan_cs_meta",
+          "scripts.zero_byte_absent_dropped_by_prepare"
+        ],
+        "cs_files": 396,
+        "plugin_dlls": 24,
+        "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "meta_files": 3631,
+        "manifest_dependencies": 34
+      },
+      "tam05_owner_verify": {
+        "ok": false,
+        "checks_total": 15,
+        "guid_mode": "reexport_project_guids_preserved",
+        "failures": [
+          "massage_room_scene_patch"
+        ],
+        "scene_check": {
+          "ok": false,
+          "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+          "bytes": 873642,
+          "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+          "matches_expected_after_sha256": false,
+          "matches_expected_after_normalized_sha256": false,
+          "unresolved_monobehaviours": 0,
+          "removed_component_docs_gone": true
+        }
+      },
+      "tam05_owner_verify_with_baseline": {
+        "ok": false,
+        "checks_total": 16,
+        "guid_mode": "reexport_project_guids_preserved",
+        "failures": [
+          "massage_room_scene_patch",
+          "baseline_tree_diff"
+        ],
+        "scene_check": {
+          "ok": false,
+          "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+          "bytes": 873642,
+          "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+          "matches_expected_after_sha256": false,
+          "matches_expected_after_normalized_sha256": false,
+          "unresolved_monobehaviours": 0,
+          "removed_component_docs_gone": true
+        },
+        "baseline_tree_diff": {
+          "ok": false,
+          "added": 96,
+          "removed": 6,
+          "changed": 67,
+          "unexpected_added_reported": 20,
+          "unexpected_added_list_truncated_to_20": true,
+          "unexpected_removed": [],
+          "unexpected_changed": [
+            "Packages/manifest.json",
+            "ProjectSettings/ProjectSettings.asset",
+            "ProjectSettings/ProjectVersion.txt"
+          ],
+          "unexpected_added_all_from_tam04": true,
+          "missing_planned_added": [],
+          "missing_planned_removed": []
+        }
+      },
+      "ci_validate_preflight": {
+        "errors": [
+          "duplicate exported file must be dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+          "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+        ],
+        "warnings": [
+          "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+        ],
+        "warning_count": 1,
+        "counts": {
+          "unity_version": "6000.0.85f1",
+          "all_cs": 396,
+          "scripts_cs": 386,
+          "firstpass_cs": 9,
+          "plugin_dlls": 24,
+          "manifest_dependencies": 34,
+          "hard_marker_files": 6,
+          "hard_marker_occurrences": 18,
+          "dummy_shaders": 2,
+          "shaders": 56,
+          "dummy_class_cs": 0,
+          "zero_byte_cs": [],
+          "missing_cs_meta": 0
+        }
+      },
+      "agent45_gate_full": {
+        "passed": false,
+        "mode": "full",
+        "checks_total": 26,
+        "failures": [
+          "audit.no_unexpected_errors",
+          "audit.no_unexpected_warnings",
+          "audit.shadergraphs_valid_and_named",
+          "audit.no_shadergraph_name_mismatch"
+        ],
+        "audit_errors": 1,
+        "audit_error_codes": {
+          "ERR_ORPHAN_META": 1
+        },
+        "audit_warning_codes": {
+          "WARN_SHADERGRAPH_SHADER_NAME_MISMATCH": 3,
+          "WARN_TMP_STORED_FONT_GUID_UNRESOLVED": 3
+        }
+      },
+      "compose_gate": {
+        "ok": false,
+        "profile": "composed",
+        "checks_total": 12,
+        "failures": [
+          "files.dropped_absent",
+          "shadergraph.canonical_names",
+          "metas.unique_and_no_orphans"
+        ],
+        "warnings": [
+          "CI_DUMMY_SUBSTRING_FALSE_POSITIVE"
+        ],
+        "tree": {
+          "files": 7280,
+          "bytes": 407194390,
+          "digest": "e44b11ca42cb5f3b00a1e5320e5208e84f69a8a92e994a364f35ad13b1ee8481"
+        }
+      }
+    },
+    "tam05_only": {
+      "tam05_owner_verify": {
+        "ok": true,
+        "checks_total": 15,
+        "guid_mode": "reexport_project_guids_preserved",
+        "failures": [],
+        "scene_check": {
+          "ok": true,
+          "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+          "bytes": 874596,
+          "normalized_after_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+          "matches_expected_after_sha256": false,
+          "matches_expected_after_normalized_sha256": true,
+          "unresolved_monobehaviours": 0,
+          "removed_component_docs_gone": true
+        }
+      },
+      "tam05_owner_verify_with_baseline": {
+        "ok": true,
+        "checks_total": 16,
+        "guid_mode": "reexport_project_guids_preserved",
+        "failures": [],
+        "scene_check": {
+          "ok": true,
+          "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+          "bytes": 874596,
+          "normalized_after_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+          "matches_expected_after_sha256": false,
+          "matches_expected_after_normalized_sha256": true,
+          "unresolved_monobehaviours": 0,
+          "removed_component_docs_gone": true
+        },
+        "baseline_tree_diff": {
+          "ok": true,
+          "added": 28,
+          "removed": 6,
+          "changed": 64,
+          "unexpected_added_reported": 0,
+          "unexpected_added_list_truncated_to_20": true,
+          "unexpected_removed": [],
+          "unexpected_changed": [],
+          "unexpected_added_all_from_tam04": true,
+          "missing_planned_added": [],
+          "missing_planned_removed": []
+        }
+      },
+      "ci_validate_preflight": {
+        "errors": [
+          "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+        ],
+        "warnings": [
+          "67 C# file(s) have no .cs.meta: Assets/Editor/iOSBuild.cs, Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs, Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs, Assets/Sc... [+3772 chars]",
+          "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+        ],
+        "warning_count": 2,
+        "counts": {
+          "unity_version": "6000.0.85f1",
+          "all_cs": 396,
+          "scripts_cs": 386,
+          "firstpass_cs": 9,
+          "plugin_dlls": 24,
+          "manifest_dependencies": 31,
+          "hard_marker_files": 6,
+          "hard_marker_occurrences": 18,
+          "dummy_shaders": 2,
+          "shaders": 56,
+          "dummy_class_cs": 0,
+          "zero_byte_cs": [],
+          "missing_cs_meta": 67
+        }
+      },
+      "agent45_gate_full": {
+        "passed": false,
+        "mode": "full",
+        "checks_total": 26,
+        "failures": [
+          "audit.no_unexpected_warnings",
+          "audit.shadergraphs_valid_and_named",
+          "audit.no_shadergraph_name_mismatch",
+          "full.no_scriptless_monobehaviours"
+        ],
+        "audit_errors": 0,
+        "audit_error_codes": {},
+        "audit_warning_codes": {
+          "WARN_SCRIPTLESS_MONOBEHAVIOUR": 3,
+          "WARN_SCRIPT_WITHOUT_META": 67,
+          "WARN_SHADERGRAPH_SHADER_NAME_MISMATCH": 3,
+          "WARN_TMP_STORED_FONT_GUID_UNRESOLVED": 3
+        }
+      },
+      "compose_gate": {
+        "ok": false,
+        "profile": "composed",
+        "checks_total": 11,
+        "failures": [
+          "scene.tam04_orphans_pruned",
+          "scene.no_unresolved_monobehaviours",
+          "scene.composed_canonical",
+          "shadergraph.canonical_names",
+          "scripts.cs_meta_complete",
+          "tam04.settings"
+        ],
+        "warnings": [
+          "CI_DUMMY_SUBSTRING_FALSE_POSITIVE"
+        ],
+        "tree": {
+          "files": 7212,
+          "bytes": 407175992,
+          "digest": "96004af389b248fe373b2a98ba12d2b36ff62e5e2d2af25a2776f88f50149a30"
+        }
+      }
+    },
+    "tam04_only_95": {
+      "tam04_owner_verify": {
+        "ok": false,
+        "checks": 94,
+        "failed_checks": 2,
+        "failures": [
+          "scripts.zero_byte_has_meta",
+          "scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta"
+        ],
+        "cs_files": 396,
+        "plugin_dlls": 24,
+        "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "meta_files": 3619,
+        "manifest_dependencies": 34
+      },
+      "tam04_agent15_fixed_verify": {
+        "ok": true,
+        "checks": 95,
+        "failed_checks": 0,
+        "failures": [],
+        "cs_files": 396,
+        "plugin_dlls": 24,
+        "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "meta_files": 3619,
+        "manifest_dependencies": 34
+      },
+      "ci_validate_preflight": {
+        "errors": [
+          "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+        ],
+        "warnings": [
+          "59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+        ],
+        "warning_count": 1,
+        "counts": {
+          "unity_version": "6000.0.85f1",
+          "all_cs": 396,
+          "scripts_cs": 386,
+          "firstpass_cs": 9,
+          "plugin_dlls": 24,
+          "manifest_dependencies": 34,
+          "hard_marker_files": 6,
+          "hard_marker_occurrences": 18,
+          "dummy_shaders": 59,
+          "shaders": 59,
+          "dummy_class_cs": 0,
+          "zero_byte_cs": [],
+          "missing_cs_meta": 0
+        }
+      }
+    },
+    "tam04_only_96": {
+      "tam04_owner_verify": {
+        "ok": false,
+        "checks": 94,
+        "failed_checks": 1,
+        "failures": [
+          "scripts.zero_byte_has_meta"
+        ],
+        "cs_files": 396,
+        "plugin_dlls": 24,
+        "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "meta_files": 3620,
+        "manifest_dependencies": 34
+      },
+      "tam04_agent15_fixed_verify": {
+        "ok": false,
+        "checks": 95,
+        "failed_checks": 2,
+        "failures": [
+          "scripts.no_orphan_cs_meta",
+          "scripts.zero_byte_absent_dropped_by_prepare"
+        ],
+        "cs_files": 396,
+        "plugin_dlls": 24,
+        "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "meta_files": 3620,
+        "manifest_dependencies": 34
+      },
+      "ci_validate_preflight": {
+        "errors": [
+          "duplicate exported file must be dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+          "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+        ],
+        "warnings": [
+          "59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+        ],
+        "warning_count": 1,
+        "counts": {
+          "unity_version": "6000.0.85f1",
+          "all_cs": 396,
+          "scripts_cs": 386,
+          "firstpass_cs": 9,
+          "plugin_dlls": 24,
+          "manifest_dependencies": 34,
+          "hard_marker_files": 6,
+          "hard_marker_occurrences": 18,
+          "dummy_shaders": 59,
+          "shaders": 59,
+          "dummy_class_cs": 0,
+          "zero_byte_cs": [],
+          "missing_cs_meta": 0
+        }
+      }
+    },
+    "pristine_new_export": {
+      "ci_validate_preflight": {
+        "errors": [
+          "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+        ],
+        "warnings": [
+          "67 C# file(s) have no .cs.meta: Assets/Editor/iOSBuild.cs, Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs, Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs, Assets/Sc... [+3772 chars]",
+          "59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+        ],
+        "warning_count": 2,
+        "counts": {
+          "unity_version": "6000.0.85f1",
+          "all_cs": 396,
+          "scripts_cs": 386,
+          "firstpass_cs": 9,
+          "plugin_dlls": 24,
+          "manifest_dependencies": 31,
+          "hard_marker_files": 6,
+          "hard_marker_occurrences": 18,
+          "dummy_shaders": 59,
+          "shaders": 59,
+          "dummy_class_cs": 0,
+          "zero_byte_cs": [],
+          "missing_cs_meta": 67
+        }
+      }
+    }
+  },
+  "composition_conflicts": [
+    {
+      "id": "C1_zero_byte_orphan_meta",
+      "severity": "hard_ci_error_on_96_file_tam04_overlay",
+      "summary": "CI prepare_project.py@4fcdb10 drops the zero-byte _PrivateImplementationDetails_.cs AND its .cs.meta (dropped=5). The 96-file tam04 overlay still adds the .cs.meta; composed_96 contains an orphan meta, fails CI validate_taming_project.py with an extra hard error 'duplicate exported file must be dropped', fails agent-45 gate with ERR_ORPHAN_META, and fails compose_gate (files.dropped_absent, metas.unique_and_no_orphans). The 95-file overlay (meta excluded) has none of these.",
+      "evidence": {
+        "composed_96": {
+          "tree_digest": "e44b11ca42cb5f3b00a1e5320e5208e84f69a8a92e994a364f35ad13b1ee8481",
+          "ci_errors": 2,
+          "compose_gate_failures": [
+            "files.dropped_absent",
+            "shadergraph.canonical_names",
+            "metas.unique_and_no_orphans"
+          ],
+          "agent45_gate_failures": [
+            "audit.no_unexpected_errors",
+            "audit.no_unexpected_warnings",
+            "audit.shadergraphs_valid_and_named",
+            "audit.no_shadergraph_name_mismatch"
+          ]
+        },
+        "composed_95": {
+          "tree_digest": "fbbc587d9746802e4b99f33827c8507eb52cbdc0e6f218e519358665d5872b6d",
+          "ci_errors": 1,
+          "compose_gate_failures": [
+            "shadergraph.canonical_names"
+          ],
+          "agent45_gate_failures": [
+            "audit.no_unexpected_warnings",
+            "audit.shadergraphs_valid_and_named",
+            "audit.no_shadergraph_name_mismatch"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C2_massage_room_scene_ownership",
+      "severity": "verifier_incompatibility_not_a_tree_conflict",
+      "summary": "Both overlays prune unresolved MassageRoom.unity MonoBehaviours: tam05 prunes 2 (1108, 1388 unresolved script GUIDs) conditionally, tam04 replaces the scene with a 5-orphan prune (1108, 1388, 1209, 1333, 1412; 0 unresolved/scriptless). Final tree is identical in both orders because tam04's scene replacement wins: tam04->tam05 leaves the scene unchanged (scene_unchanged, sha 21fa84cb...), tam05->tam04 has tam05 prune to 0d956730... then tam04 overwrite it with 21fa84cb.... tam05's owner verifier expects only its own 2-prune scene (1aff2de2... / normalized 0f3d295e...) and fails massage_room_scene_patch on the composed tree; with --baseline-project it also fails baseline_tree_diff because 67 tam04-added files and 3 tam04-changed files (Packages/manifest.json, ProjectSettings/ProjectSettings.asset, ProjectSettings/ProjectVersion.txt) are not in tam05's allow-list (verifier JSON truncates the unexpected_added list to 20 entries).",
+      "evidence": {
+        "scene_summary": {
+          "pristine": {
+            "sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+            "normalized_sha256": "d60ce61d153bf6e91fbaffb357efad6ad633f4802fb25d385de996a78d800259",
+            "bytes": 875343,
+            "docs": 1506,
+            "scriptless_docs": [
+              "1209",
+              "1333",
+              "1412"
+            ],
+            "pruned_ids_still_present": [
+              "1108",
+              "1388",
+              "1209",
+              "1333",
+              "1412"
+            ]
+          },
+          "tam05_only": {
+            "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+            "normalized_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+            "bytes": 874596,
+            "docs": 1504,
+            "scriptless_docs": [
+              "1209",
+              "1333",
+              "1412"
+            ],
+            "pruned_ids_still_present": [
+              "1209",
+              "1333",
+              "1412"
+            ]
+          },
+          "tam04_only_95": {
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+            "bytes": 873642,
+            "docs": 1501,
+            "scriptless_docs": [],
+            "pruned_ids_still_present": []
+          },
+          "composed_95": {
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+            "bytes": 873642,
+            "docs": 1501,
+            "scriptless_docs": [],
+            "pruned_ids_still_present": []
+          }
+        },
+        "tam05_verify_on_composed": {
+          "ok": false,
+          "checks_total": 15,
+          "guid_mode": "reexport_project_guids_preserved",
+          "failures": [
+            "massage_room_scene_patch"
+          ],
+          "scene_check": {
+            "ok": false,
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "bytes": 873642,
+            "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+            "matches_expected_after_sha256": false,
+            "matches_expected_after_normalized_sha256": false,
+            "unresolved_monobehaviours": 0,
+            "removed_component_docs_gone": true
+          }
+        },
+        "tam05_verify_on_composed_with_baseline": {
+          "ok": false,
+          "checks_total": 16,
+          "guid_mode": "reexport_project_guids_preserved",
+          "failures": [
+            "massage_room_scene_patch",
+            "baseline_tree_diff"
+          ],
+          "scene_check": {
+            "ok": false,
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "bytes": 873642,
+            "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+            "matches_expected_after_sha256": false,
+            "matches_expected_after_normalized_sha256": false,
+            "unresolved_monobehaviours": 0,
+            "removed_component_docs_gone": true
+          },
+          "baseline_tree_diff": {
+            "ok": false,
+            "added": 95,
+            "removed": 6,
+            "changed": 67,
+            "unexpected_added_reported": 20,
+            "unexpected_added_list_truncated_to_20": true,
+            "unexpected_removed": [],
+            "unexpected_changed": [
+              "Packages/manifest.json",
+              "ProjectSettings/ProjectSettings.asset",
+              "ProjectSettings/ProjectVersion.txt"
+            ],
+            "unexpected_added_all_from_tam04": true,
+            "missing_planned_added": [],
+            "missing_planned_removed": []
+          }
+        }
+      }
+    },
+    {
+      "id": "C3_srp_shadergraph_flattened_names",
+      "severity": "rendering_contract_gap_inherited_from_tam05_overlay",
+      "summary": "tam05 stores the 3 TMP SRP .shadergraph assets under AssetRipper's flattened stub basenames (TextMeshPro_SRP_TMP_SDF-*.shadergraph) while GraphData.m_Path is 'TextMeshPro/SRP'. Unity's ShaderGraphImporter generates m_Path + '/' + filename stem, so the generated shader name repeats the path instead of matching the exported stub names TextMeshPro/SRP/TMP_SDF-*. Renaming the 3 graphs + metas to the original stems (GUIDs/bytes unchanged, tree digest 7dd22361...) makes agent-45's full gate PASS (26/26) and compose_gate PASS (12/12); tam05's own verify_overlay.py then fails 4 checks because it hard-codes the flattened manifest paths.",
+      "evidence": {
+        "composed_95_gate": {
+          "ok": false,
+          "profile": "composed",
+          "checks_total": 13,
+          "failures": [
+            "shadergraph.canonical_names"
+          ],
+          "warnings": [
+            "CI_DUMMY_SUBSTRING_FALSE_POSITIVE"
+          ],
+          "tree": {
+            "files": 7279,
+            "bytes": 407194112,
+            "digest": "fbbc587d9746802e4b99f33827c8507eb52cbdc0e6f218e519358665d5872b6d"
+          }
+        },
+        "composed_95_agent45": {
+          "passed": false,
+          "mode": "full",
+          "checks_total": 26,
+          "failures": [
+            "audit.no_unexpected_warnings",
+            "audit.shadergraphs_valid_and_named",
+            "audit.no_shadergraph_name_mismatch"
+          ],
+          "audit_errors": 0,
+          "audit_error_codes": {},
+          "audit_warning_codes": {
+            "WARN_SHADERGRAPH_SHADER_NAME_MISMATCH": 3,
+            "WARN_TMP_STORED_FONT_GUID_UNRESOLVED": 3
+          }
+        },
+        "composed_95_renamed_gate": {
+          "ok": true,
+          "profile": "composed",
+          "checks_total": 12,
+          "failures": [],
+          "warnings": [
+            "CI_DUMMY_SUBSTRING_FALSE_POSITIVE"
+          ],
+          "tree": {
+            "files": 7279,
+            "bytes": 407194112,
+            "digest": "7dd22361c5b71bee4e2ff426a27c6dcc41baf27cf9b0df0ea6c7a3489c51b28c"
+          }
+        },
+        "composed_95_renamed_agent45": {
+          "passed": true,
+          "mode": "full",
+          "checks_total": 26,
+          "failures": [],
+          "audit_errors": 0,
+          "audit_error_codes": {},
+          "audit_warning_codes": {
+            "WARN_TMP_STORED_FONT_GUID_UNRESOLVED": 3
+          }
+        },
+        "composed_95_renamed_tam05_verify": {
+          "ok": false,
+          "checks_total": 15,
+          "guid_mode": "invalid",
+          "failures": [
+            "stub_guid_preservation",
+            "shader_names_match_stubs",
+            "tmp_shadergraphs_and_half",
+            "massage_room_scene_patch"
+          ],
+          "scene_check": {
+            "ok": false,
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "bytes": 873642,
+            "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+            "matches_expected_after_sha256": false,
+            "matches_expected_after_normalized_sha256": false,
+            "unresolved_monobehaviours": 0,
+            "removed_component_docs_gone": true
+          }
+        }
+      }
+    },
+    {
+      "id": "C4_owner_verifiers_not_composition_aware",
+      "severity": "verifier_false_failures_on_composed_tree",
+      "summary": "tam04 owner verify_project.py@259a48c fails on any project prepared with CI 4fcdb10 (hard-requires the dropped zero-byte script + meta). agent-15's proposed fix (owner-fix-proposal.patch) makes tam04 verify PASS 95/0 on tam04_95 and on both composed 95 trees, and fails only the orphan-meta checks on 96-file trees. tam05 verify_overlay.py fails massage_room_scene_patch (and baseline_tree_diff with --baseline-project: 67 tam04-added + 3 tam04-changed files unexpected) on any tam04-composed tree and fails 4 checks on the renamed graph tree. Neither verifier is wrong about its own slice; they are not composition-aware.",
+      "evidence": {
+        "tam04_owner_vs_fixed": {
+          "tam04_95_owner": {
+            "ok": false,
+            "checks": 94,
+            "failed_checks": 2,
+            "failures": [
+              "scripts.zero_byte_has_meta",
+              "scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta"
+            ],
+            "cs_files": 396,
+            "plugin_dlls": 24,
+            "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "meta_files": 3619,
+            "manifest_dependencies": 34
+          },
+          "tam04_95_fixed": {
+            "ok": true,
+            "checks": 95,
+            "failed_checks": 0,
+            "failures": [],
+            "cs_files": 396,
+            "plugin_dlls": 24,
+            "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "meta_files": 3619,
+            "manifest_dependencies": 34
+          },
+          "composed_95_owner": {
+            "ok": false,
+            "checks": 94,
+            "failed_checks": 2,
+            "failures": [
+              "scripts.zero_byte_has_meta",
+              "scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta"
+            ],
+            "cs_files": 396,
+            "plugin_dlls": 24,
+            "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "meta_files": 3630,
+            "manifest_dependencies": 34
+          },
+          "composed_95_fixed": {
+            "ok": true,
+            "checks": 95,
+            "failed_checks": 0,
+            "failures": [],
+            "cs_files": 396,
+            "plugin_dlls": 24,
+            "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "meta_files": 3630,
+            "manifest_dependencies": 34
+          },
+          "composed_96_fixed": {
+            "ok": false,
+            "checks": 95,
+            "failed_checks": 2,
+            "failures": [
+              "scripts.no_orphan_cs_meta",
+              "scripts.zero_byte_absent_dropped_by_prepare"
+            ],
+            "cs_files": 396,
+            "plugin_dlls": 24,
+            "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "meta_files": 3631,
+            "manifest_dependencies": 34
+          }
+        },
+        "tam05_verify": {
+          "tam05_only": {
+            "ok": true,
+            "checks_total": 15,
+            "guid_mode": "reexport_project_guids_preserved",
+            "failures": [],
+            "scene_check": {
+              "ok": true,
+              "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+              "bytes": 874596,
+              "normalized_after_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+              "matches_expected_after_sha256": false,
+              "matches_expected_after_normalized_sha256": true,
+              "unresolved_monobehaviours": 0,
+              "removed_component_docs_gone": true
+            }
+          },
+          "tam05_only_baseline": {
+            "ok": true,
+            "checks_total": 16,
+            "guid_mode": "reexport_project_guids_preserved",
+            "failures": [],
+            "scene_check": {
+              "ok": true,
+              "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+              "bytes": 874596,
+              "normalized_after_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+              "matches_expected_after_sha256": false,
+              "matches_expected_after_normalized_sha256": true,
+              "unresolved_monobehaviours": 0,
+              "removed_component_docs_gone": true
+            },
+            "baseline_tree_diff": {
+              "ok": true,
+              "added": 28,
+              "removed": 6,
+              "changed": 64,
+              "unexpected_added_reported": 0,
+              "unexpected_added_list_truncated_to_20": true,
+              "unexpected_removed": [],
+              "unexpected_changed": [],
+              "unexpected_added_all_from_tam04": true,
+              "missing_planned_added": [],
+              "missing_planned_removed": []
+            }
+          },
+          "composed_95": {
+            "ok": false,
+            "checks_total": 15,
+            "guid_mode": "reexport_project_guids_preserved",
+            "failures": [
+              "massage_room_scene_patch"
+            ],
+            "scene_check": {
+              "ok": false,
+              "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+              "bytes": 873642,
+              "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+              "matches_expected_after_sha256": false,
+              "matches_expected_after_normalized_sha256": false,
+              "unresolved_monobehaviours": 0,
+              "removed_component_docs_gone": true
+            }
+          },
+          "composed_95_baseline": {
+            "ok": false,
+            "checks_total": 16,
+            "guid_mode": "reexport_project_guids_preserved",
+            "failures": [
+              "massage_room_scene_patch",
+              "baseline_tree_diff"
+            ],
+            "scene_check": {
+              "ok": false,
+              "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+              "bytes": 873642,
+              "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+              "matches_expected_after_sha256": false,
+              "matches_expected_after_normalized_sha256": false,
+              "unresolved_monobehaviours": 0,
+              "removed_component_docs_gone": true
+            },
+            "baseline_tree_diff": {
+              "ok": false,
+              "added": 95,
+              "removed": 6,
+              "changed": 67,
+              "unexpected_added_reported": 20,
+              "unexpected_added_list_truncated_to_20": true,
+              "unexpected_removed": [],
+              "unexpected_changed": [
+                "Packages/manifest.json",
+                "ProjectSettings/ProjectSettings.asset",
+                "ProjectSettings/ProjectVersion.txt"
+              ],
+              "unexpected_added_all_from_tam04": true,
+              "missing_planned_added": [],
+              "missing_planned_removed": []
+            }
+          },
+          "renamed": {
+            "ok": false,
+            "checks_total": 15,
+            "guid_mode": "invalid",
+            "failures": [
+              "stub_guid_preservation",
+              "shader_names_match_stubs",
+              "tmp_shadergraphs_and_half",
+              "massage_room_scene_patch"
+            ],
+            "scene_check": {
+              "ok": false,
+              "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+              "bytes": 873642,
+              "normalized_after_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+              "matches_expected_after_sha256": false,
+              "matches_expected_after_normalized_sha256": false,
+              "unresolved_monobehaviours": 0,
+              "removed_component_docs_gone": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C5_ci_dummy_substring_false_positive",
+      "severity": "ci_warning_only",
+      "summary": "CI validate_taming_project.py counts .shader files containing the substring 'DummyShaderTextExporter' as dummy stubs. The 2 reconstructed UI shaders (UI_HeartSaturation.shader, UI_Multiply.shader) mention the exporter in a line-2 prose comment; there are 0 exact '//DummyShaderTextExporter' marker lines in the composed tree. CI reports warning '2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs' (previously 59/59 before tam05). compose_gate and agent-45 ref_audit report dummy_shaders=0 and emit CI_DUMMY_SUBSTRING_FALSE_POSITIVE.",
+      "evidence": {
+        "composed_95_ci_warnings": [
+          "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+        ],
+        "composed_95_ci_counts_dummy_shaders": 2,
+        "agent45_audit_stats": 0
+      }
+    },
+    {
+      "id": "C6_upstream_il_markers_and_font_guid_warnings",
+      "severity": "pre_existing_not_composition",
+      "summary": "CI validate_taming_project.py still reports 1 hard error on the composed tree: 6 C# files (18 occurrences) with unrecovered IL markers (upstream tam02 decompile defect; also present on pristine). agent-45's gate tolerates the 3 WARN_TMP_STORED_FONT_GUID_UNRESOLVED warnings in full mode. Neither is caused by or fixed by tam04/tam05 composition.",
+      "evidence": {
+        "pristine_ci": {
+          "errors": [
+            "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+          ],
+          "hard_marker_files": 6,
+          "hard_marker_occurrences": 18
+        },
+        "composed_95_ci": {
+          "errors": [
+            "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+          ]
+        }
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "conflict": "C1",
+      "action": "Ship tam04 as a 95-file overlay (omit Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta) on CI >= 4fcdb10, or land agent-15's owner-fix-proposal.patch (build_patch/verify_project) so the overlay adapts to the prepared tree.",
+      "verified_by": "compose_gate dropped_absent/metas PASS on compA_95; CI errors 2->1; fixed tam04 verifier PASS 95/0 on composed 95."
+    },
+    {
+      "conflict": "C2",
+      "action": "Declare tam04 the sole owner of MassageRoom.unity in the composed project; make tam05 verify_overlay.py accept the tam04 5-prune scene (sha 21fa84cb... / normalized 94b2556c..., 1501 docs, 0 unresolved) and ignore tam04 paths in baseline_tree_diff (or pass tam04's overlay paths as allowed extras).",
+      "verified_by": "compose_gate scene checks PASS on compA_95/compB_95; both orders byte-identical fbbc587d...."
+    },
+    {
+      "conflict": "C3",
+      "action": "Rename the 3 TMP SRP .shadergraph assets + .meta to TMP_SDF-HDRP LIT / TMP_SDF-HDRP UNLIT / TMP_SDF-URP Lit (or run agent-45 fix_srp_shadergraph.py --apply), and update tam05 manifest/verify_overlay.py to expect the original stems instead of provenance.graph_stem.",
+      "verified_by": "compA_95_renamed: agent-45 full gate PASS 26/26, compose_gate PASS 12/12, tree digest 7dd22361..., bytes identical to compA_95."
+    },
+    {
+      "conflict": "C4",
+      "action": "Integrators should run the composition gate (and agent-45 gate) instead of expecting owner verifiers to pass unmodified on the composed tree; optionally adopt agent-15's patch for tam04.",
+      "verified_by": "verifier_matrix above."
+    },
+    {
+      "conflict": "C5",
+      "action": "Either reword the line-2 comment in UI_HeartSaturation.shader / UI_Multiply.shader to avoid the literal 'DummyShaderTextExporter' substring, or change CI validate_taming_project.py to match the exact marker line only (warning only; not a hard error).",
+      "verified_by": "compose_gate warning CI_DUMMY_SUBSTRING_FALSE_POSITIVE; exact marker count 0."
+    }
+  ],
+  "order_independence": {
+    "order_a_tam04_then_tam05": {
+      "files": 7279,
+      "bytes": 407194112,
+      "digest": "fbbc587d9746802e4b99f33827c8507eb52cbdc0e6f218e519358665d5872b6d"
+    },
+    "order_b_tam05_then_tam04": {
+      "files": 7279,
+      "bytes": 407194112,
+      "digest": "fbbc587d9746802e4b99f33827c8507eb52cbdc0e6f218e519358665d5872b6d"
+    },
+    "byte_identical": true,
+    "diff_order_a_vs_order_b": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "diff_order_a_vs_pristine": {
+      "added": 95,
+      "removed": 6,
+      "changed": 67
+    },
+    "second_apply": {
+      "tam05_reapply": {
+        "exit_code": 0,
+        "written": 0,
+        "digest_unchanged": true,
+        "output_tail": [
+          "scene: {\"kind\": \"scene_unchanged\", \"note\": \"no unresolved MonoBehaviour docs (scripts resolved or already pruned); scene left unchanged\", \"sha256\": \"21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c\", \"target\": \"Assets/Scenes/MassageRoom.unity\", \"unresolved_components\": 0}",
+          "applied: {\"created\": 0, \"removed\": 0, \"scene_written\": false, \"semantic_materials\": 0, \"written\": 0}"
+        ]
+      },
+      "tam04_reapply": {
+        "exit_code": 0,
+        "digest_unchanged": true,
+        "output_tail": [
+          "overlay: replace ProjectSettings/ProjectVersion.txt (85 bytes, sha256 5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77)",
+          "overlay OK: files=95 bytes=927541 dry_run=False manifest=(not written)"
+        ]
+      }
+    },
+    "runner_evidence_sha256": "d473b8d40603f4e30940f32ab62d1340d5a1c9c0ac6dd90f7969e8c19aa447e2"
+  }
+}

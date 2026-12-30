@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "tool": "agent36_compose_gate",
+  "profile": "composed",
+  "project": "C:\\taming\\work\\tam05",
+  "ok": false,
+  "checks": [
+    {
+      "id": "files.dropped_absent",
+      "ok": true,
+      "details": {
+        "must_be_absent": [
+          "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+          "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+        ],
+        "present": []
+      }
+    },
+    {
+      "id": "overlay.targets_disjoint",
+      "ok": true,
+      "details": {
+        "tam04_files": 96,
+        "tam05_files": 91,
+        "tam05_removed": 6,
+        "overlap_files": [],
+        "overlap_with_tam05_removals": []
+      }
+    },
+    {
+      "id": "scene.tam04_orphans_pruned",
+      "ok": false,
+      "details": {
+        "pruned_ids": [
+          "1108",
+          "1388",
+          "1209",
+          "1333",
+          "1412"
+        ],
+        "still_present": [
+          "1209",
+          "1333",
+          "1412"
+        ],
+        "docs": 1504
+      }
+    },
+    {
+      "id": "scene.no_unresolved_monobehaviours",
+      "ok": false,
+      "details": {
+        "monobehaviours": 481,
+        "scriptless": [
+          "1209",
+          "1333",
+          "1412"
+        ],
+        "scriptless_count": 3,
+        "unresolved_script_guids": [],
+        "unresolved_count": 0
+      }
+    },
+    {
+      "id": "scene.composed_canonical",
+      "ok": false,
+      "details": {
+        "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+        "normalized_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+        "bytes": 874596,
+        "docs": 1504,
+        "matches_expected_sha256": false,
+        "matches_expected_normalized_sha256": false,
+        "expected_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "expected_normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e"
+      }
+    },
+    {
+      "id": "shadergraph.canonical_names",
+      "ok": false,
+      "details": {
+        "graphs": [
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
+        ],
+        "stems": [
+          "TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+          "TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+          "TextMeshPro_SRP_TMP_SDF-URP Lit"
+        ],
+        "missing_expected_stems": [
+          "TMP_SDF-HDRP LIT",
+          "TMP_SDF-HDRP UNLIT",
+          "TMP_SDF-URP Lit"
+        ],
+        "flattened_graphs": [
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
+        ],
+        "name_mismatches": [
+          {
+            "graph": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+            "m_Path": "TextMeshPro/SRP",
+            "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+            "recovered_contract_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+            "suggested_stem": "TMP_SDF-HDRP LIT"
+          },
+          {
+            "graph": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+            "m_Path": "TextMeshPro/SRP",
+            "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+            "recovered_contract_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+            "suggested_stem": "TMP_SDF-HDRP UNLIT"
+          },
+          {
+            "graph": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+            "m_Path": "TextMeshPro/SRP",
+            "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+            "recovered_contract_name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+            "suggested_stem": "TMP_SDF-URP Lit"
+          }
+        ],
+        "missing_meta": [],
+        "graph_guids": [
+          "e6420ccd8abdbd5498350958c47228b1",
+          "c377a3cab4227c34895ddd22676675b1",
+          "6fcdda86371d5994b91e1bd378aca5a5"
+        ]
+      }
+    },
+    {
+      "id": "shaders.no_dummy_markers",
+      "ok": true,
+      "details": {
+        "shader_files": 56,
+        "expected_shader_files": 56,
+        "exact_marker_hits": [],
+        "substring_mentions": [
+          {
+            "file": "Assets/Shader/UI_HeartSaturation.shader",
+            "line": 2,
+            "text": "// Property block is verbatim from the DummyShaderTextExporter stub exported by"
+          },
+          {
+            "file": "Assets/Shader/UI_Multiply.shader",
+            "line": 2,
+            "text": "// Property block is verbatim from the DummyShaderTextExporter stub exported by"
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials.shader_contract",
+      "ok": true,
+      "details": {
+        "materials": 54,
+        "graph_bound_materials": 6,
+        "expected_graph_bound_materials": 6,
+        "graph_bound_files": [
+          "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+          "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+          "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+          "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+          "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+          "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat"
+        ],
+        "problems": [],
+        "problem_count": 0
+      }
+    },
+    {
+      "id": "metas.unique_and_no_orphans",
+      "ok": true,
+      "details": {
+        "duplicate_guids": {},
+        "duplicate_count": 0,
+        "orphan_metas": [],
+        "orphan_count": 0
+      }
+    },
+    {
+      "id": "scripts.cs_meta_complete",
+      "ok": false,
+      "details": {
+        "cs_files": 396,
+        "expected_cs_files": 396,
+        "missing_meta": [
+          "Assets/Editor/iOSBuild.cs",
+          "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+          "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+          "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+          "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs",
+          "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+          "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+          "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+          "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+          "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+          "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs",
+          "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs",
+          "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs"
+        ],
+        "missing_meta_count": 67
+      }
+    },
+    {
+      "id": "tam04.settings",
+      "ok": false,
+      "details": {
+        "unity_version_ok": false,
+        "manifest_dependencies": 31,
+        "plugin_dlls": 24,
+        "plugin_meta_problems": [],
+        "problems": [
+          {
+            "problem": "ProjectVersion mismatch",
+            "text": "m_EditorVersion: 6000.0.85f1"
+          },
+          {
+            "problem": "manifest dependency count",
+            "dependencies": 31
+          }
+        ]
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "scene.tam04_orphans_pruned",
+      "ok": false,
+      "details": {
+        "pruned_ids": [
+          "1108",
+          "1388",
+          "1209",
+          "1333",
+          "1412"
+        ],
+        "still_present": [
+          "1209",
+          "1333",
+          "1412"
+        ],
+        "docs": 1504
+      }
+    },
+    {
+      "id": "scene.no_unresolved_monobehaviours",
+      "ok": false,
+      "details": {
+        "monobehaviours": 481,
+        "scriptless": [
+          "1209",
+          "1333",
+          "1412"
+        ],
+        "scriptless_count": 3,
+        "unresolved_script_guids": [],
+        "unresolved_count": 0
+      }
+    },
+    {
+      "id": "scene.composed_canonical",
+      "ok": false,
+      "details": {
+        "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+        "normalized_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+        "bytes": 874596,
+        "docs": 1504,
+        "matches_expected_sha256": false,
+        "matches_expected_normalized_sha256": false,
+        "expected_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+        "expected_normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e"
+      }
+    },
+    {
+      "id": "shadergraph.canonical_names",
+      "ok": false,
+      "details": {
+        "graphs": [
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
+        ],
+        "stems": [
+          "TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+          "TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+          "TextMeshPro_SRP_TMP_SDF-URP Lit"
+        ],
+        "missing_expected_stems": [
+          "TMP_SDF-HDRP LIT",
+          "TMP_SDF-HDRP UNLIT",
+          "TMP_SDF-URP Lit"
+        ],
+        "flattened_graphs": [
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
+        ],
+        "name_mismatches": [
+          {
+            "graph": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+            "m_Path": "TextMeshPro/SRP",
+            "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+            "recovered_contract_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+            "suggested_stem": "TMP_SDF-HDRP LIT"
+          },
+          {
+            "graph": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+            "m_Path": "TextMeshPro/SRP",
+            "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+            "recovered_contract_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+            "suggested_stem": "TMP_SDF-HDRP UNLIT"
+          },
+          {
+            "graph": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+            "m_Path": "TextMeshPro/SRP",
+            "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+            "recovered_contract_name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+            "suggested_stem": "TMP_SDF-URP Lit"
+          }
+        ],
+        "missing_meta": [],
+        "graph_guids": [
+          "e6420ccd8abdbd5498350958c47228b1",
+          "c377a3cab4227c34895ddd22676675b1",
+          "6fcdda86371d5994b91e1bd378aca5a5"
+        ]
+      }
+    },
+    {
+      "id": "scripts.cs_meta_complete",
+      "ok": false,
+      "details": {
+        "cs_files": 396,
+        "expected_cs_files": 396,
+        "missing_meta": [
+          "Assets/Editor/iOSBuild.cs",
+          "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+          "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+          "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+          "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs",
+          "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+          "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+          "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+          "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+          "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+          "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs",
+          "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs",
+          "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs"
+        ],
+        "missing_meta_count": 67
+      }
+    },
+    {
+      "id": "tam04.settings",
+      "ok": false,
+      "details": {
+        "unity_version_ok": false,
+        "manifest_dependencies": 31,
+        "plugin_dlls": 24,
+        "plugin_meta_problems": [],
+        "problems": [
+          {
+            "problem": "ProjectVersion mismatch",
+            "text": "m_EditorVersion: 6000.0.85f1"
+          },
+          {
+            "problem": "manifest dependency count",
+            "dependencies": 31
+          }
+        ]
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "CI_DUMMY_SUBSTRING_FALSE_POSITIVE",
+      "message": "validate_taming_project.py counts .shader files containing the substring 'DummyShaderTextExporter' as dummy stubs; these are prose comments only (0 exact marker lines).",
+      "files": [
+        "Assets/Shader/UI_HeartSaturation.shader",
+        "Assets/Shader/UI_Multiply.shader"
+      ]
+    }
+  ],
+  "stats": {
+    "scene": {
+      "bytes": 874596,
+      "sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+      "normalized_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+      "docs": 1504,
+      "monobehaviours": 481,
+      "scriptless": [
+        "1209",
+        "1333",
+        "1412"
+      ],
+      "unresolved_script_guids": []
+    },
+    "shadergraphs": {
+      "count": 3,
+      "stems": [
+        "TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+        "TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+        "TextMeshPro_SRP_TMP_SDF-URP Lit"
+      ],
+      "graph_guids": [
+        "e6420ccd8abdbd5498350958c47228b1",
+        "c377a3cab4227c34895ddd22676675b1",
+        "6fcdda86371d5994b91e1bd378aca5a5"
+      ]
+    },
+    "shaders": {
+      "shader_files": 56,
+      "exact_marker_files": [],
+      "substring_mention_files": [
+        "Assets/Shader/UI_HeartSaturation.shader",
+        "Assets/Shader/UI_Multiply.shader"
+      ]
+    },
+    "materials": {
+      "total": 54,
+      "graph_bound": 6
+    },
+    "scripts": {
+      "cs_files": 396,
+      "missing_cs_meta": 67
+    },
+    "tam04_settings": {
+      "manifest_dependencies": 31,
+      "plugin_dlls": 24,
+      "plugin_meta_problems": 0
+    },
+    "tree": {
+      "files": 7212,
+      "bytes": 407175992,
+      "digest": "96004af389b248fe373b2a98ba12d2b36ff62e5e2d2af25a2776f88f50149a30"
+    }
+  },
+  "expected": {
+    "unity_version": "6000.0.85f1",
+    "unity_revision": "ee7790f1426a",
+    "manifest_dependencies": 34,
+    "plugin_dlls": 24,
+    "all_cs": 396,
+    "shaders": 56,
+    "shadergraphs": 3,
+    "graph_bound_materials": 6,
+    "scene_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+    "scene_normalized_sha256": "94b2556c261cdf524d3f16cbac814d8f78208732ca3571c9bed6400f2232ec3e",
+    "scene_bytes": 873642,
+    "scene_docs": 1501
+  }
+}
