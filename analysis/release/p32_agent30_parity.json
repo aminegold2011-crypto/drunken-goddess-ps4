@@ -1,0 +1,852 @@
+{
+  "original_exe": {
+    "bytes": 151393064,
+    "exists": true,
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "p02": {
+    "capture_utc": "2026-12-30T01:03:13.615Z",
+    "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_bytes": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+    "host": "runnervm4wwbs",
+    "input_mode": "auto",
+    "present": true,
+    "ref": "origin/agent-6/p02",
+    "req_head": "cd65c4ac595ba5c4a741fbc042bd1a9d554f4f44",
+    "schema": "dgps4.golden_manifest/1",
+    "screen": [
+      1024,
+      768
+    ],
+    "screenshots": {
+      "curated_list_len": 32,
+      "curated_shot_count": 32,
+      "curated_total_bytes_actual": 15366996,
+      "curated_total_bytes_claimed": 15366996,
+      "not_committed_note": "117 of the 162 raw screenshots are not committed to keep the branch compact; the full raw session remains on the capture runner and every committed record keeps its original trace seq/file.",
+      "problems": [],
+      "raw_shot_count": 162,
+      "verified": 32
+    },
+    "segments": [
+      {
+        "count": 6,
+        "files": 6,
+        "id": "boot_title"
+      },
+      {
+        "count": 2,
+        "files": 2,
+        "id": "title_settings"
+      },
+      {
+        "count": 5,
+        "files": 5,
+        "id": "newgame_intro"
+      },
+      {
+        "count": 6,
+        "files": 6,
+        "id": "bar_round"
+      },
+      {
+        "count": 2,
+        "files": 2,
+        "id": "result_screen"
+      },
+      {
+        "count": 3,
+        "files": 3,
+        "id": "pause_settings"
+      },
+      {
+        "count": 4,
+        "files": 4,
+        "id": "save_load"
+      },
+      {
+        "count": 4,
+        "files": 4,
+        "id": "search_mode"
+      }
+    ],
+    "trace": {
+      "actual_bytes": 304001,
+      "actual_record_count": 1292,
+      "actual_record_type_counts": {
+        "ctl_step": 339,
+        "input": 122,
+        "process_launch": 1,
+        "process_terminated": 1,
+        "screenshot": 162,
+        "session_start": 2,
+        "step_begin": 331,
+        "step_end": 331,
+        "step_result": 1,
+        "window_found": 1,
+        "window_positioned": 1
+      },
+      "actual_sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620",
+      "bytes_match": false,
+      "claimed_bytes": 305293,
+      "claimed_record_count": 1292,
+      "claimed_record_type_counts": {
+        "ctl_step": 339,
+        "input": 122,
+        "process_launch": 1,
+        "process_terminated": 1,
+        "screenshot": 162,
+        "session_start": 2,
+        "step_begin": 331,
+        "step_end": 331,
+        "step_result": 1,
+        "window_found": 1,
+        "window_positioned": 1
+      },
+      "claimed_sha256": "7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9",
+      "crlf_normalized_bytes": 305293,
+      "crlf_normalized_matches_claimed": true,
+      "crlf_normalized_sha256": "7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9",
+      "file": "trace.jsonl",
+      "lf_blob_bytes": 304001,
+      "lf_blob_sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620",
+      "line_ending_note": "Claimed trace bytes/sha256 match the CRLF working-copy form (one extra byte per line); the committed blob is LF-normalised, so its raw hash differs while records/type counts match.",
+      "record_count_match": true,
+      "record_type_counts_match": true,
+      "sha256_match": false
+    }
+  },
+  "p14": {
+    "added_by": {
+      "agent-17/p14": 6
+    },
+    "description": "p14 golden parity corpus index: synthetic unit vectors (clearly labelled harness fixtures) plus original captures added via tools/parity/run_parity.py add-golden/import-p02.",
+    "entries": 6,
+    "gate_entries": 6,
+    "head": "99ff3779f67166f948140ed3be3b3d2b92ff76f5",
+    "ids": [
+      "synthetic.bar_round",
+      "synthetic.boot_title_menu",
+      "synthetic.result",
+      "synthetic.save_load",
+      "synthetic.search",
+      "synthetic.settings"
+    ],
+    "manifest_sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637",
+    "present": true,
+    "problems": [],
+    "provenance": {
+      "synthetic-unit-vector": 6
+    },
+    "ref": "origin/agent-17/p14",
+    "sources": {
+      "synthetic": 6
+    },
+    "verified_golden_blobs": 6
+  },
+  "p18": {
+    "capture_evidence": {
+      "full_frame_fail": 15,
+      "full_frame_pass": 0,
+      "golden_frames": 28,
+      "golden_frames_provenance": "Host golden frames (28 scenario PNGs + 5 flow-sequence PNGs + 6 d04 cross-check PNGs + black/white matte renders) stay in the external workspace capture directory; their sha256/fnv1a64/counters are recorded here and reproduced by 'run'/'check'.",
+      "method_demo": "dg_ui_real_flow_demo (host quad software sink, backend=quad, 960x540)",
+      "pairs": 15,
+      "reference_check": {
+        "matched_p02_manifest_sha256": 15,
+        "pairs": 15,
+        "unmatched": []
+      },
+      "schema": "dgps4.p18_capture_evidence/1",
+      "summary": {
+        "aligned_pairs": [
+          "title_default",
+          "title_has_save",
+          "language_select",
+          "difficulty_select",
+          "settings_basic",
+          "settings_ingame",
+          "settings_language",
+          "pause_menu",
+          "pause_title_confirm",
+          "main_hud",
+          "bar_hud",
+          "drink_result",
+          "search_banner"
+        ],
+        "bindings_summary": {
+          "animation_packages": 33,
+          "dispatch_rules": 72,
+          "flows": 37,
+          "flows_by_status": {
+            "confirmed": 17,
+            "partial": 15,
+            "resolved_by_p10": 5
+          },
+          "flows_with_rules": 37,
+          "named_animations": 77,
+          "navigation_directions_configured": 22,
+          "navigation_explicit_edges": 18,
+          "navigation_rules": 14,
+          "navigation_runtime_overrides": 5,
+          "navigation_unified_bindings": 27,
+          "navigation_unique_keys": 26,
+          "runtime_text_keys": 35,
+          "scenarios": 28,
+          "screens": 18,
+          "timer_handle_ops": 14,
+          "timer_sites": 5,
+          "urls": 4
+        },
+        "clean_scenarios": [
+          "boot",
+          "language_select",
+          "title_default",
+          "title_has_save",
+          "title_exit_confirm",
+          "title_delete_confirm",
+          "credits",
+          "difficulty_select",
+          "settings_basic",
+          "settings_sound",
+          "settings_language",
+          "settings_confirm",
+          "main_hud",
+          "bar_hud",
+          "game_menu",
+          "game_menu_title_confirm",
+          "game_menu_quit",
+          "trick_list",
+          "game_over",
+          "choice",
+          "choice_simple",
+          "ending",
+          "ending_kari",
+          "tips",
+          "comic",
+          "search_mode",
+          "search_level_round_banner",
+          "drink_result"
+        ],
+        "flow_sequences_failed": [],
+        "flow_sequences_ok": [
+          "seq_title_settings_back",
+          "seq_title_save_newgame_cancel",
+          "seq_title_newgame_difficulty_confirm",
+          "seq_pause_tricklist",
+          "seq_game_over_skip_choice"
+        ],
+        "flow_sequences_total": 5,
+        "full_frame_fail": [
+          "title_default",
+          "title_has_save",
+          "language_select",
+          "difficulty_select",
+          "settings_basic",
+          "settings_ingame",
+          "settings_language",
+          "pause_menu",
+          "pause_title_confirm",
+          "main_hud",
+          "bar_hud",
+          "drink_result",
+          "search_mode",
+          "search_banner",
+          "game_over"
+        ],
+        "full_frame_pass": [],
+        "mapping_counts": {
+          "aligned": 9,
+          "aligned_partial": 4,
+          "mismatch": 2
+        },
+        "pairs_total": 15,
+        "quad_vs_d04_fail": [],
+        "quad_vs_d04_pass": [
+          "title_default",
+          "settings_basic",
+          "game_menu",
+          "main_hud",
+          "search_mode",
+          "game_over"
+        ],
+        "quad_vs_d04_total": 6,
+        "replacement_glyph_scenarios": [],
+        "residual_scenarios": [],
+        "scenarios_rendered": 28,
+        "scenarios_total": 28,
+        "screens_seen_in_scenarios": [
+          "boot",
+          "language_select",
+          "title",
+          "settings_confirm",
+          "credits",
+          "difficulty_select",
+          "settings",
+          "main_hud",
+          "WB_MainGame_Board",
+          "game_menu",
+          "game_menu_quit",
+          "trick_list",
+          "game_over",
+          "choice",
+          "choice_simple",
+          "ending",
+          "ending_kari",
+          "tips",
+          "comic",
+          "WB_SearchMode",
+          "WB_SearchLevelRoundBanner",
+          "WB_MainGame_DrinkResult"
+        ],
+        "screens_total_in_bindings": 18,
+        "totals": {
+          "glyph_page_failures": 0,
+          "glyph_quads": 4230,
+          "lookup_misses": 0,
+          "material_brushes": 4,
+          "page_failures": 0,
+          "placeholders": 0,
+          "solid_quads": 61,
+          "sprite_brushes": 7,
+          "sprite_quads": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 426,
+          "unresolved": 0,
+          "unresolved_sprite_brushes": 0,
+          "upload_failures": 0,
+          "video_brushes": 10
+        },
+        "ui_near_match_aligned": [
+          "title_default",
+          "title_has_save"
+        ],
+        "ui_near_match_pairs": [
+          "title_default",
+          "title_has_save"
+        ],
+        "ui_residual_aligned": [
+          "language_select",
+          "difficulty_select",
+          "settings_basic",
+          "settings_ingame",
+          "settings_language",
+          "pause_menu",
+          "pause_title_confirm",
+          "main_hud",
+          "bar_hud",
+          "drink_result",
+          "search_banner"
+        ],
+        "ui_residual_pairs": [
+          "language_select",
+          "difficulty_select",
+          "settings_basic",
+          "settings_ingame",
+          "settings_language",
+          "pause_menu",
+          "pause_title_confirm",
+          "main_hud",
+          "bar_hud",
+          "drink_result",
+          "search_mode",
+          "search_banner",
+          "game_over"
+        ]
+      },
+      "ui_verdicts": {
+        "UI_NEAR_MATCH": 2,
+        "UI_RESIDUAL": 13
+      }
+    },
+    "head": "afb9a2426c072a0dc68d722a1c22726fbf1fdd14",
+    "parity_agent29": {
+      "full_frame_fail": 13,
+      "full_frame_pass": 0,
+      "pairs": 13,
+      "reference_check": {
+        "matched_p02_manifest_sha256": 13,
+        "pairs": 13,
+        "unmatched": []
+      },
+      "schema": "dgps4.p18_agent29_parity/1",
+      "summary": {
+        "full_frame_fail": 13,
+        "full_frame_pass": 0,
+        "owner_baseline_pairs": 10,
+        "p22_cross_check": {
+          "capture_sha256_matched": 10,
+          "capture_sha256_mismatches": [],
+          "capture_sha256_total": 10,
+          "full_frame_metrics_matched": 10,
+          "full_frame_metrics_total": 10
+        },
+        "pairs_total": 13,
+        "screen_mapping": {
+          "aligned": 7,
+          "aligned_partial": 3,
+          "mismatch": 3
+        },
+        "supplementary_pairs": 3,
+        "ui_near_match_aligned": [
+          "title",
+          "result_level",
+          "title_default"
+        ],
+        "ui_near_match_pairs": [
+          "title",
+          "result_level",
+          "title_default"
+        ],
+        "ui_residual_aligned": [
+          "settings",
+          "pause_menu",
+          "bar_idle",
+          "search_bar",
+          "drink_choose",
+          "language_select",
+          "settings_ingame"
+        ],
+        "ui_residual_pairs": [
+          "settings",
+          "settings_language",
+          "pause_menu",
+          "result_gauge",
+          "bar_idle",
+          "search_bar",
+          "search_talk",
+          "drink_choose",
+          "language_select",
+          "settings_ingame"
+        ]
+      },
+      "ui_verdicts": {
+        "UI_NEAR_MATCH": 3,
+        "UI_RESIDUAL": 10
+      }
+    },
+    "present": true,
+    "ref": "origin/agent-32/p18"
+  },
+  "p49": {
+    "boot_title": {
+      "dir": "analysis/rev/captures/p49/boot_title/",
+      "exe_bytes": 151393064,
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "fresh_userdata": true,
+      "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+      "host": "runnervm4wwbs",
+      "kind": "plan",
+      "name": "p49_boot_title_960x540",
+      "present": true,
+      "problems": [],
+      "schema": "dgps4.p49_bundle/1",
+      "shot_count_claimed": 13,
+      "shots_list_len": 13,
+      "shots_verified": 13,
+      "trace": {
+        "actual_bytes": 65469,
+        "actual_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+        "bytes_match": true,
+        "claimed_bytes": 65469,
+        "claimed_records": 216,
+        "claimed_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+        "line_count": 216,
+        "sha256_match": true
+      }
+    },
+    "late_flow": {
+      "dir": "analysis/rev/captures/p49/late_flow/",
+      "exe_bytes": 151393064,
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "fresh_userdata": null,
+      "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+      "host": "runnervm4wwbs",
+      "kind": "interactive",
+      "name": "p49_owner_late_flow_960x540",
+      "present": true,
+      "problems": [],
+      "schema": "dgps4.p49_bundle/1",
+      "shot_count_claimed": 21,
+      "shots_list_len": 21,
+      "shots_verified": 21,
+      "trace": {
+        "actual_bytes": 181032,
+        "actual_sha256": "92387401903dbedbfc3a157a86bbe92174c1e4886049969fa8b2fa004df9c067",
+        "bytes_match": true,
+        "claimed_bytes": 181032,
+        "claimed_records": 771,
+        "claimed_sha256": "92387401903dbedbfc3a157a86bbe92174c1e4886049969fa8b2fa004df9c067",
+        "line_count": 771,
+        "sha256_match": true
+      }
+    }
+  },
+  "p51": {
+    "head": "72a234d92114b8fa9a31c7be6281f78e22ab44f8",
+    "manifest_sha256": "584b3ac50e6c8ef4eb095d83f2952682404abb4f5e1e2949366ed9bccd395708",
+    "present": true,
+    "problems": [],
+    "provenance": "Synthetic host-runtime samples emitted by tools/parity/replay.py emit-samples; NOT original-game captures and NOT parity-qualified.",
+    "ref": "origin/agent-35/p51",
+    "samples": 3,
+    "scenarios": [
+      "ds4_boot_to_settings",
+      "keyboard_fast_flow",
+      "rng_probe_seed42"
+    ],
+    "sources": {
+      "host": 3
+    },
+    "synthetic_false": 0,
+    "synthetic_true": 3,
+    "verified_trace_blobs": 3
+  },
+  "p52": {
+    "expectation_met_pairs": 19,
+    "expectation_mismatches": 0,
+    "expected_distribution": {
+      "FAIL": 12,
+      "PASS": 7
+    },
+    "failed": 12,
+    "head": "6095b02fd751be827c0d37f005ff0caf634fa07f",
+    "note": "PASS is the calibration expectation of the fixture matrix (7 expected-equal pairs PASS, 12 expected-different pairs FAIL); not a pass rate on original game frames.",
+    "pair_ids": [
+      "identical",
+      "noise_small",
+      "blur_soft",
+      "blur_strong",
+      "brightness_plus6",
+      "brightness_plus24",
+      "missing_text",
+      "small_label_missing",
+      "wrong_text",
+      "wrong_digit_single",
+      "layout_shift_1px",
+      "layout_shift",
+      "missing_element",
+      "background_changed",
+      "different_screen",
+      "strict_identical",
+      "strict_blur_soft",
+      "resolution_1080p",
+      "resolution_720p_to_1080p_canvas"
+    ],
+    "pairs_len": 19,
+    "passed": 7,
+    "present": true,
+    "ref": "origin/agent-29/p52",
+    "report_sha256": "c389f52751fd564c1295981a484267a2eeee87c47e9334938cf10b47939ebea7",
+    "schema": "dgps4.screenshot_batch/1",
+    "tool": {
+      "name": "tools/parity/imgdiff.py",
+      "version": "1.0.0"
+    },
+    "total": 19,
+    "verdict": "PASS"
+  },
+  "p85_cross_check": {
+    "head": "21941ba2f35aac351bf7cf1c9632696402fa1878",
+    "p14_sources": {
+      "original": 0,
+      "synthetic": 6
+    },
+    "p52_note": "Pure-stdlib capture + perceptual/layout comparator calibrated on synthetic 1280x720 fixtures only; no real original-vs-port frame pairs exist on main, so screenshot parity vs the original is NOT demonstrated.",
+    "p77_scan_of_main": {
+      "by_category": {
+        "clean-room-reimplementation": 25,
+        "clean-room-rulehook": 245,
+        "decode-stub": 17,
+        "diagnostic-continue": 40,
+        "fallback-glyph": 44,
+        "hashed-placeholder-block": 20,
+        "hypothesis": 102,
+        "placeholder": 31,
+        "placeholder-flow": 119,
+        "renderer-stub": 47,
+        "runtime-shell-stub": 3,
+        "todo-placeholder": 5,
+        "unchecked-claim": 18
+      },
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 525,
+        "medium": 54
+      },
+      "command": "python %TEMP%\\wt_p77\\tools\\qa\\placeholder_scan.py --root C:\\dgps4-a21\\repo --json-out %TEMP%\\p85_main_placeholder_scan.json",
+      "files_scanned": 520,
+      "files_with_findings": 104,
+      "gate_against_p77_baseline": {
+        "command": "python %TEMP%\\wt_p77\\tools\\qa\\placeholder_scan.py --root C:\\dgps4-a21\\repo --gate --strict-stale --baseline %TEMP%\\wt_p77\\analysis\\placeholder_scan.json",
+        "config_matched": true,
+        "exit_code": 0,
+        "new": 0,
+        "result": "placeholder gate: PASS",
+        "stale": 0
+      },
+      "genuine_findings": 716,
+      "representative_rule_samples": [
+        {
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "SEARCH-01",
+            "SCORE-01",
+            "SEARCH-03"
+          ],
+          "location": "src/gameplay/bar_rules.cpp:7",
+          "rule": "GAME-RULEHOOK",
+          "severity": "high",
+          "text": "// * Every ambiguous or untraced formula is isolated behind RuleHooks and/or"
+        },
+        {
+          "gaps": [
+            "BOOT-01",
+            "INPUT-01",
+            "UI-01"
+          ],
+          "location": "src/core/placeholder_states.h:1",
+          "rule": "PH-PLACEHOLDER-STATE",
+          "severity": "blocker",
+          "text": "// Drunken Goddess Reflux PS4 port - minimal placeholder state sequence"
+        },
+        {
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "SCORE-01",
+            "EVT-03"
+          ],
+          "location": "src/gameplay/bar_rules.cpp:154",
+          "rule": "GAME-HYPOTHESIS",
+          "severity": "high",
+          "text": "case Confidence::Low:"
+        },
+        {
+          "gaps": [
+            "LOC-04",
+            "UI-01"
+          ],
+          "location": "src/ui/bitmap_fallback_font.h:1",
+          "rule": "PH-5X7-FALLBACK-GLYPH",
+          "severity": "high",
+          "text": "// Built-in generated 5x7 bitmap fallback font (ASCII 0x20..0x7E)."
+        },
+        {
+          "gaps": [
+            "EVT-01",
+            "EVT-02",
+            "EVT-03"
+          ],
+          "location": "src/story/src/vm.cpp:365",
+          "rule": "GAME-DIAGNOSTIC-CONTINUE",
+          "severity": "high",
+          "text": "add_diagnostic(\"missing export reference \" + std::to_string(command_id));"
+        },
+        {
+          "gaps": [
+            "REND-01",
+            "REND-02",
+            "REND-03",
+            "INPUT-03"
+          ],
+          "location": "src/render/ps4/gnm_backend.cpp:4",
+          "rule": "STUB-RENDER-BACKEND",
+          "severity": "high",
+          "text": "// * Host build (DG_PS4_GNM undefined): compiles a stub whose init() fails"
+        },
+        {
+          "gaps": [
+            "LOC-04",
+            "UI-01"
+          ],
+          "location": "src/ui/runtime/ui_screen_renderer.cpp:12",
+          "rule": "PH-HASHED-BLOCK",
+          "severity": "high",
+          "text": "uint64_t fnv1a64(const std::string& text)"
+        },
+        {
+          "gaps": [
+            "VID-01"
+          ],
+          "location": "src/video/ps4_decode_hook.cpp:17",
+          "rule": "STUB-DECODE-HOOK",
+          "severity": "blocker",
+          "text": "// Host-build stub. Replace / extend under DGPS4_PLATFORM_PS4:"
+        },
+        {
+          "gaps": [
+            "REND-02",
+            "PKG-05"
+          ],
+          "location": "scripts/ps4/ci/build-ps4-runtime.sh:214",
+          "rule": "STUB-PS4-BUILD-GNM-OFF",
+          "severity": "high",
+          "text": "# headers/libopengnm.a (not part of OpenOrbis), so keep the nullptr GCM hook"
+        },
+        {
+          "gaps": [
+            "BOOT-01"
+          ],
+          "location": "src/ps4_app/ps4_runtime_ports.cpp:181",
+          "rule": "STUB-BLACK-FRAME-SHELL",
+          "severity": "blocker",
+          "text": "// default PS4 shell backend and Null is available for minimal bring-up."
+        },
+        {
+          "gaps": [
+            "VID-01"
+          ],
+          "location": "src/video/CMakeLists.txt:31",
+          "rule": "STUB-VIDEO-FFMPEG-DEFAULT-OFF",
+          "severity": "high",
+          "text": "option(DG_VIDEO_ENABLE_FFMPEG"
+        },
+        {
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "GAME-03"
+          ],
+          "location": "src/gameplay/bar_rules.cpp:1",
+          "rule": "GAME-CLEANROOM-MARKER",
+          "severity": "high",
+          "text": "// Drunken Goddess Reflux PS4 port - clean-room bar, drink and skill-item rules (task g01)."
+        }
+      ],
+      "scan_roots": [
+        "src",
+        "scripts/ps4"
+      ],
+      "suppressed_benign": 136,
+      "suppressed_by_allowlist": {
+        "AL-01": 115,
+        "AL-02": 1,
+        "AL-03": 6,
+        "AL-04": 6,
+        "AL-05": 1,
+        "AL-06": 1,
+        "AL-07": 1,
+        "AL-08": 3,
+        "AL-09": 1,
+        "AL-10": 1
+      },
+      "suppressed_by_rule": {
+        "PH-GENERIC-PLACEHOLDER": 133,
+        "PH-PLACEHOLDER-STATE": 1,
+        "STUB-DECODE-HOOK": 1,
+        "STUB-RENDER-BACKEND": 1
+      },
+      "top_finding_files": [
+        {
+          "findings": 81,
+          "path": "src/gameplay/scoring.cpp"
+        },
+        {
+          "findings": 61,
+          "path": "src/gameplay/bar_rules.cpp"
+        },
+        {
+          "findings": 41,
+          "path": "src/gameplay/scoring.h"
+        },
+        {
+          "findings": 33,
+          "path": "src/gameplay/main_game_session.cpp"
+        },
+        {
+          "findings": 31,
+          "path": "src/gameplay/search_collection.cpp"
+        },
+        {
+          "findings": 23,
+          "path": "src/gameplay/bar_rules.h"
+        },
+        {
+          "findings": 22,
+          "path": "src/ui/runtime/ui_screen_renderer.cpp"
+        },
+        {
+          "findings": 21,
+          "path": "src/gameplay/scoring_data.inc"
+        },
+        {
+          "findings": 21,
+          "path": "src/gameplay/search_collection.h"
+        },
+        {
+          "findings": 19,
+          "path": "src/slice/vertical_slice.cpp"
+        },
+        {
+          "findings": 18,
+          "path": "src/core/placeholder_states.cpp"
+        },
+        {
+          "findings": 18,
+          "path": "src/gameplay/main_game_session.h"
+        }
+      ]
+    },
+    "ref": "origin/agent-2/p85",
+    "sha256": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05",
+    "truth_verdict": {
+      "blockers": [
+        "BLK-P85-PARITY-01: original-vs-port golden trace parity has 0 original goldens ingested; only 6 synthetic fixtures pass.",
+        "BLK-P85-SCREEN-01: screenshot comparator has no real original-vs-port frame pairs; only synthetic fixture matrix.",
+        "BLK-P85-PLACEHOLDER-01: main b4cdd43 retains 716 genuine placeholder/stub/hypothesis findings (137 blocker) — wave-5 no-placeholder gate not met until wave-5 branches are integrated and baseline ratcheted to zero.",
+        "BLK-P85-HW-01: 0/12 hardware sign-off gates PASS; no console available; p29 emitter gaps block device_run gates even with console.",
+        "BLK-P85-MERGE-01: wave-5 deliverables p18/p20/p22/p23/p25/p28/p29/p30 not merged into main at audit time."
+      ],
+      "device_hardware_gates": "0/12 PASS, 12 PENDING (no console evidence); p82 emitter mismatches/missing markers remain on main.",
+      "next_steps": [
+        "After p28-p34 and p18-p25 are merged to main, re-run p77 scanner with --root on the integrated tree and require the wave-5 no-placeholder baseline to reach 0 genuine findings (or an explicitly owner-approved, documented allowlist).",
+        "Ingest original capture goldens (p02/p49/p50) into the p14 manifest and re-run `run_parity.py gate --require-original`; require original>0 and 100% replay match.",
+        "Capture real original and port frames and compare with p52 imgdiff default profile; record per-screen report.",
+        "Re-run p82 validate-spec + marker_selftest after p29 fixes ui2d/video namespaces and adds saves/console_commands emitters; run console validation per release_signoff.md (hardware required; keep PENDING without it)."
+      ],
+      "no_placeholder_wave5": "NOT_MET on main b4cdd43 — 716 genuine findings (137 blocker / 525 high / 54 medium) across 104 files; p77 ratchet gate PASS means 0 new vs baseline only.",
+      "p51_trace_coverage": "HOST_SUBSET_ONLY — deterministic 3 synthetic scenarios pass; normal gameplay RNG/audio/video/save events not wired.",
+      "parity_vs_original": "NOT_DEMONSTRATED — 0 original goldens (p14 sources original:0 synthetic:6), 0 real screenshot pairs (p52 synthetic fixtures only); only harness/self-tests pass.",
+      "slice_status": "BASELINE_COMPLETE_BLOCKED_NOT_RELEASE_READY",
+      "wave5_p28_p34_on_main": "NOT_MERGED at audit time; S2b results are the wave-4 main baseline. Re-run after p18/p20/p22/p23/p25/p28/p29 land."
+    }
+  },
+  "schema": "dgps4.p32-agent30.parity/1",
+  "tool": "tools/ci/p32_parity_audit.py",
+  "verdict": {
+    "original_captures_present_and_hash_verified": true,
+    "original_exe_matches_cache": {
+      "p02": true,
+      "p49_boot_title": true,
+      "p49_late_flow": true
+    },
+    "p14_golden_trace_parity_vs_original": "NOT_DEMONSTRATED (0 original, 6 synthetic; all labelled synthetic)",
+    "p18_host_ui_vs_p02_original": "PARTIAL UI-LAYER ONLY: full-frame parity 0 pass (capture 15 pairs: 0 pass/15 fail; agent29 13 pairs: 0 pass/13 fail); UI-only near-match 2/15 capture pairs and 3/13 agent29 pairs; residual alignment list present; references all match p02 manifest hashes",
+    "p51_host_trace_parity_vs_original": "NOT_DEMONSTRATED (3 synthetic host samples; provenance says NOT parity-qualified)",
+    "p52_screenshot_parity_vs_original": "NOT_DEMONSTRATED (synthetic calibration matrix only; PASS=expectation match)"
+  }
+}

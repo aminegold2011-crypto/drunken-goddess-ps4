@@ -1,0 +1,364 @@
+{
+  "baseline_sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+  "branches": {
+    "origin/agent-11/p25": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 21,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 525,
+        "medium": 57
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": 3,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": 0,
+        "medium": 3
+      },
+      "files_scanned": 527,
+      "findings": 719,
+      "head": "661f7b8c8f0e22b21da21c4190b26cf52dcc1035",
+      "suppressed_benign": 136,
+      "task": "p25"
+    },
+    "origin/agent-12/p19": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 32,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 525,
+        "medium": 55
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": 1,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": 0,
+        "medium": 1
+      },
+      "files_scanned": 530,
+      "findings": 717,
+      "head": "0c0719e0f1e9b30a403265d6ffa33ecd7b80dac4",
+      "suppressed_benign": 136,
+      "task": "p19"
+    },
+    "origin/agent-20/p15": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 24,
+        "GAME-CLEANROOM-MARKER": 24,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 85,
+        "GAME-RULEHOOK": 256,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 518,
+        "medium": 60
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": -1,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": -7,
+        "medium": 6
+      },
+      "files_scanned": 525,
+      "findings": 715,
+      "head": "8deae2f60de15b85e1628ba08687b407762c0c8a",
+      "suppressed_benign": 136,
+      "task": "p15"
+    },
+    "origin/agent-3/p17": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 41,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 526,
+        "medium": 54
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": 1,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": 1,
+        "medium": 0
+      },
+      "files_scanned": 536,
+      "findings": 717,
+      "head": "620561e21642b55c5167a31a0f83ba8268030353",
+      "suppressed_benign": 136,
+      "task": "p17"
+    },
+    "origin/agent-32/p18": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 46,
+        "PH-GENERIC-PLACEHOLDER": 52,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 527,
+        "medium": 75
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": 23,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": 2,
+        "medium": 21
+      },
+      "files_scanned": 544,
+      "findings": 739,
+      "head": "afb9a2426c072a0dc68d722a1c22726fbf1fdd14",
+      "suppressed_benign": 136,
+      "task": "p18"
+    },
+    "origin/agent-39/p64": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 9,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 526,
+        "medium": 54
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": 1,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": 1,
+        "medium": 0
+      },
+      "files_scanned": 530,
+      "findings": 717,
+      "head": "99974f3d35e15ca26bb6972773be81eceacfac61",
+      "suppressed_benign": 136,
+      "task": "p64"
+    },
+    "origin/agent-4/p21": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 6,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 523,
+        "medium": 54
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": -2,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": -2,
+        "medium": 0
+      },
+      "files_scanned": 521,
+      "findings": 714,
+      "head": "b86008d68224a806292880d153fd77a9ef7798f4",
+      "suppressed_benign": 136,
+      "task": "p21"
+    },
+    "origin/agent-49/p27": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 32,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 36,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 522,
+        "medium": 50
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": -7,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": -3,
+        "medium": -4
+      },
+      "files_scanned": 523,
+      "findings": 709,
+      "head": "24aa9d0dd16b9839735e772e21cbe4d40cf55403",
+      "suppressed_benign": 136,
+      "task": "p27"
+    },
+    "origin/agent-57/p35": {
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 3,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 484,
+        "medium": 54
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "delta_findings_vs_main": -41,
+      "delta_severity_vs_main": {
+        "blocker": 0,
+        "high": -41,
+        "medium": 0
+      },
+      "files_scanned": 520,
+      "findings": 675,
+      "head": "42561c05be7b5ec77bc179f01f70313192d04540",
+      "suppressed_benign": 136,
+      "task": "p35"
+    }
+  },
+  "main": {
+    "by_rule": {
+      "CLAIM-UNVERIFIED": 18,
+      "GAME-CLEANROOM-MARKER": 25,
+      "GAME-DIAGNOSTIC-CONTINUE": 40,
+      "GAME-HYPOTHESIS": 102,
+      "GAME-RULEHOOK": 245,
+      "PH-5X7-FALLBACK-GLYPH": 44,
+      "PH-GENERIC-PLACEHOLDER": 31,
+      "PH-HASHED-BLOCK": 20,
+      "PH-PLACEHOLDER-STATE": 119,
+      "STUB-BLACK-FRAME-SHELL": 3,
+      "STUB-DECODE-HOOK": 15,
+      "STUB-PS4-BUILD-GNM-OFF": 8,
+      "STUB-RENDER-BACKEND": 39,
+      "STUB-TODO-MARKER": 5,
+      "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+    },
+    "by_severity": {
+      "blocker": 137,
+      "high": 525,
+      "medium": 54
+    },
+    "files_scanned": 520,
+    "findings": 716,
+    "suppressed_benign": 136
+  },
+  "method": "git archive <ref> src scripts/ps4 | tar -x into temp dir; python placeholder_scan.py --root <dir> --json-out <json> (isolated branch archive, not merged tree)",
+  "note": "All sampled branches keep blocker=137 (delta 0); p35 removes 41 PH-5X7-FALLBACK-GLYPH (44->3) only; no sampled branch lowers blockers. Values are per isolated branch archive, not integrated on main.",
+  "origin_main": "b4cdd43c996259a14821763893b747446bc8d85f",
+  "scanner_head": "19a454afdb91c10483fef2ee384a68323d0e431e",
+  "scanner_path": "tools/qa/placeholder_scan.py",
+  "scanner_ref": "origin/agent-9/p77",
+  "scanner_sha256": "ef735d88b310ffc385987327076b24016321238b465d5dbb959ef270cb6ee012",
+  "schema": "dgps4.p32-agent30.p77-branches/1",
+  "tool": "tools/ci/p32_parity_audit.py (orchestration of tools/qa/placeholder_scan.py from origin/agent-9/p77)"
+}

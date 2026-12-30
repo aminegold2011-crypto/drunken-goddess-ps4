@@ -1,0 +1,519 @@
+{
+  "bundle_v2_p30": {
+    "budget_bytes": null,
+    "budget_compliant": null,
+    "by_type": {
+      "audio": 890,
+      "data": 375,
+      "font": 17,
+      "raw": 89,
+      "texture": 1225,
+      "video": 85
+    },
+    "claimed_entries": 2681,
+    "claimed_packs": 10,
+    "claimed_total_bytes": 2563189791,
+    "claims_match": true,
+    "entries": 2681,
+    "head": "744040a64907f18900d57cb252c30f858677607b",
+    "lock_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "lock_manifest_sha256_matches_manifest": true,
+    "loose_bytes": 118386369,
+    "manifest_bytes": 1131680,
+    "manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "pack_bytes_sum": 2444803422,
+    "packs": 10,
+    "ref": "origin/agent-4/p30",
+    "schema": "dg.asset-manifest/1",
+    "total_bytes": 2563189791
+  },
+  "fresh_p77_scan_of_main": {
+    "by_rule": {
+      "CLAIM-UNVERIFIED": 18,
+      "GAME-CLEANROOM-MARKER": 25,
+      "GAME-DIAGNOSTIC-CONTINUE": 40,
+      "GAME-HYPOTHESIS": 102,
+      "GAME-RULEHOOK": 245,
+      "PH-5X7-FALLBACK-GLYPH": 44,
+      "PH-GENERIC-PLACEHOLDER": 31,
+      "PH-HASHED-BLOCK": 20,
+      "PH-PLACEHOLDER-STATE": 119,
+      "STUB-BLACK-FRAME-SHELL": 3,
+      "STUB-DECODE-HOOK": 15,
+      "STUB-PS4-BUILD-GNM-OFF": 8,
+      "STUB-RENDER-BACKEND": 39,
+      "STUB-TODO-MARKER": 5,
+      "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+    },
+    "by_severity": {
+      "blocker": 137,
+      "high": 525,
+      "medium": 54
+    },
+    "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+    "files_scanned": 520,
+    "files_with_findings": 104,
+    "findings": 716,
+    "identical_to_baseline_findings": true,
+    "identical_to_baseline_suppressed": true,
+    "matches_p77_claims": true,
+    "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p32\\wt\\main_scan.json",
+    "scanner_version": "1.0.0",
+    "schema": "dgps4.placeholder-scan.v1",
+    "sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+    "summary_matches_recount": true,
+    "suppressed_benign": 136
+  },
+  "p77": {
+    "baseline_bytes": 364089,
+    "baseline_sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+    "expected_claims": {
+      "baseline_sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+      "blocker": 137,
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "files_scanned": 520,
+      "findings": 716,
+      "high": 525,
+      "medium": 54,
+      "rules": 15,
+      "suppressed_benign": 136
+    },
+    "expected_claims_match": {
+      "baseline_sha256": true,
+      "blocker": true,
+      "config_sha256": true,
+      "files_scanned": true,
+      "findings": true,
+      "high": true,
+      "medium": true,
+      "rules": true,
+      "suppressed": true
+    },
+    "head": "19a454afdb91c10483fef2ee384a68323d0e431e",
+    "present": true,
+    "recount": {
+      "allowlist_entries": 10,
+      "by_category": {
+        "clean-room-reimplementation": 25,
+        "clean-room-rulehook": 245,
+        "decode-stub": 17,
+        "diagnostic-continue": 40,
+        "fallback-glyph": 44,
+        "hashed-placeholder-block": 20,
+        "hypothesis": 102,
+        "placeholder": 31,
+        "placeholder-flow": 119,
+        "renderer-stub": 47,
+        "runtime-shell-stub": 3,
+        "todo-placeholder": 5,
+        "unchecked-claim": 18
+      },
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 525,
+        "medium": 54
+      },
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "files_scanned": 520,
+      "files_with_findings": 104,
+      "findings": 716,
+      "findings_summary": 716,
+      "rules": 15,
+      "scanner_version": "1.0.0",
+      "schema": "dgps4.placeholder-scan.v1",
+      "summary_by_category_match": true,
+      "summary_by_rule_match": true,
+      "summary_by_severity_match": true,
+      "summary_findings_match": true,
+      "summary_suppressed_match": true,
+      "suppressed_benign": 136,
+      "suppressed_summary": 136,
+      "tool": "tools/qa/placeholder_scan.py"
+    },
+    "ref": "origin/agent-9/p77",
+    "scanner_bytes": 47852,
+    "scanner_sha256": "ef735d88b310ffc385987327076b24016321238b465d5dbb959ef270cb6ee012"
+  },
+  "p85_cross_check": {
+    "agrees_with_fresh_scan": true,
+    "claim_no_placeholder": "NOT_MET on main b4cdd43 — 716 genuine findings (137 blocker / 525 high / 54 medium) across 104 files; p77 ratchet gate PASS means 0 new vs baseline only.",
+    "claim_scan_of_main": {
+      "by_category": {
+        "clean-room-reimplementation": 25,
+        "clean-room-rulehook": 245,
+        "decode-stub": 17,
+        "diagnostic-continue": 40,
+        "fallback-glyph": 44,
+        "hashed-placeholder-block": 20,
+        "hypothesis": 102,
+        "placeholder": 31,
+        "placeholder-flow": 119,
+        "renderer-stub": 47,
+        "runtime-shell-stub": 3,
+        "todo-placeholder": 5,
+        "unchecked-claim": 18
+      },
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_severity": {
+        "blocker": 137,
+        "high": 525,
+        "medium": 54
+      },
+      "command": "python %TEMP%\\wt_p77\\tools\\qa\\placeholder_scan.py --root C:\\dgps4-a21\\repo --json-out %TEMP%\\p85_main_placeholder_scan.json",
+      "files_scanned": 520,
+      "files_with_findings": 104,
+      "gate_against_p77_baseline": {
+        "command": "python %TEMP%\\wt_p77\\tools\\qa\\placeholder_scan.py --root C:\\dgps4-a21\\repo --gate --strict-stale --baseline %TEMP%\\wt_p77\\analysis\\placeholder_scan.json",
+        "config_matched": true,
+        "exit_code": 0,
+        "new": 0,
+        "result": "placeholder gate: PASS",
+        "stale": 0
+      },
+      "genuine_findings": 716,
+      "representative_rule_samples": [
+        {
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "SEARCH-01",
+            "SCORE-01",
+            "SEARCH-03"
+          ],
+          "location": "src/gameplay/bar_rules.cpp:7",
+          "rule": "GAME-RULEHOOK",
+          "severity": "high",
+          "text": "// * Every ambiguous or untraced formula is isolated behind RuleHooks and/or"
+        },
+        {
+          "gaps": [
+            "BOOT-01",
+            "INPUT-01",
+            "UI-01"
+          ],
+          "location": "src/core/placeholder_states.h:1",
+          "rule": "PH-PLACEHOLDER-STATE",
+          "severity": "blocker",
+          "text": "// Drunken Goddess Reflux PS4 port - minimal placeholder state sequence"
+        },
+        {
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "SCORE-01",
+            "EVT-03"
+          ],
+          "location": "src/gameplay/bar_rules.cpp:154",
+          "rule": "GAME-HYPOTHESIS",
+          "severity": "high",
+          "text": "case Confidence::Low:"
+        },
+        {
+          "gaps": [
+            "LOC-04",
+            "UI-01"
+          ],
+          "location": "src/ui/bitmap_fallback_font.h:1",
+          "rule": "PH-5X7-FALLBACK-GLYPH",
+          "severity": "high",
+          "text": "// Built-in generated 5x7 bitmap fallback font (ASCII 0x20..0x7E)."
+        },
+        {
+          "gaps": [
+            "EVT-01",
+            "EVT-02",
+            "EVT-03"
+          ],
+          "location": "src/story/src/vm.cpp:365",
+          "rule": "GAME-DIAGNOSTIC-CONTINUE",
+          "severity": "high",
+          "text": "add_diagnostic(\"missing export reference \" + std::to_string(command_id));"
+        },
+        {
+          "gaps": [
+            "REND-01",
+            "REND-02",
+            "REND-03",
+            "INPUT-03"
+          ],
+          "location": "src/render/ps4/gnm_backend.cpp:4",
+          "rule": "STUB-RENDER-BACKEND",
+          "severity": "high",
+          "text": "// * Host build (DG_PS4_GNM undefined): compiles a stub whose init() fails"
+        },
+        {
+          "gaps": [
+            "LOC-04",
+            "UI-01"
+          ],
+          "location": "src/ui/runtime/ui_screen_renderer.cpp:12",
+          "rule": "PH-HASHED-BLOCK",
+          "severity": "high",
+          "text": "uint64_t fnv1a64(const std::string& text)"
+        },
+        {
+          "gaps": [
+            "VID-01"
+          ],
+          "location": "src/video/ps4_decode_hook.cpp:17",
+          "rule": "STUB-DECODE-HOOK",
+          "severity": "blocker",
+          "text": "// Host-build stub. Replace / extend under DGPS4_PLATFORM_PS4:"
+        },
+        {
+          "gaps": [
+            "REND-02",
+            "PKG-05"
+          ],
+          "location": "scripts/ps4/ci/build-ps4-runtime.sh:214",
+          "rule": "STUB-PS4-BUILD-GNM-OFF",
+          "severity": "high",
+          "text": "# headers/libopengnm.a (not part of OpenOrbis), so keep the nullptr GCM hook"
+        },
+        {
+          "gaps": [
+            "BOOT-01"
+          ],
+          "location": "src/ps4_app/ps4_runtime_ports.cpp:181",
+          "rule": "STUB-BLACK-FRAME-SHELL",
+          "severity": "blocker",
+          "text": "// default PS4 shell backend and Null is available for minimal bring-up."
+        },
+        {
+          "gaps": [
+            "VID-01"
+          ],
+          "location": "src/video/CMakeLists.txt:31",
+          "rule": "STUB-VIDEO-FFMPEG-DEFAULT-OFF",
+          "severity": "high",
+          "text": "option(DG_VIDEO_ENABLE_FFMPEG"
+        },
+        {
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "GAME-03"
+          ],
+          "location": "src/gameplay/bar_rules.cpp:1",
+          "rule": "GAME-CLEANROOM-MARKER",
+          "severity": "high",
+          "text": "// Drunken Goddess Reflux PS4 port - clean-room bar, drink and skill-item rules (task g01)."
+        }
+      ],
+      "scan_roots": [
+        "src",
+        "scripts/ps4"
+      ],
+      "suppressed_benign": 136,
+      "suppressed_by_allowlist": {
+        "AL-01": 115,
+        "AL-02": 1,
+        "AL-03": 6,
+        "AL-04": 6,
+        "AL-05": 1,
+        "AL-06": 1,
+        "AL-07": 1,
+        "AL-08": 3,
+        "AL-09": 1,
+        "AL-10": 1
+      },
+      "suppressed_by_rule": {
+        "PH-GENERIC-PLACEHOLDER": 133,
+        "PH-PLACEHOLDER-STATE": 1,
+        "STUB-DECODE-HOOK": 1,
+        "STUB-RENDER-BACKEND": 1
+      },
+      "top_finding_files": [
+        {
+          "findings": 81,
+          "path": "src/gameplay/scoring.cpp"
+        },
+        {
+          "findings": 61,
+          "path": "src/gameplay/bar_rules.cpp"
+        },
+        {
+          "findings": 41,
+          "path": "src/gameplay/scoring.h"
+        },
+        {
+          "findings": 33,
+          "path": "src/gameplay/main_game_session.cpp"
+        },
+        {
+          "findings": 31,
+          "path": "src/gameplay/search_collection.cpp"
+        },
+        {
+          "findings": 23,
+          "path": "src/gameplay/bar_rules.h"
+        },
+        {
+          "findings": 22,
+          "path": "src/ui/runtime/ui_screen_renderer.cpp"
+        },
+        {
+          "findings": 21,
+          "path": "src/gameplay/scoring_data.inc"
+        },
+        {
+          "findings": 21,
+          "path": "src/gameplay/search_collection.h"
+        },
+        {
+          "findings": 19,
+          "path": "src/slice/vertical_slice.cpp"
+        },
+        {
+          "findings": 18,
+          "path": "src/core/placeholder_states.cpp"
+        },
+        {
+          "findings": 18,
+          "path": "src/gameplay/main_game_session.h"
+        }
+      ]
+    },
+    "claim_truth_verdict": "NOT_DEMONSTRATED — 0 original goldens (p14 sources original:0 synthetic:6), 0 real screenshot pairs (p52 synthetic fixtures only); only harness/self-tests pass.",
+    "claim_unit_gate": {
+      "command": "python tools/qa/placeholder_scan.py --gate --strict-stale --baseline analysis/placeholder_scan.json",
+      "config_matched": true,
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "current_findings": 716,
+      "exit_code": 0,
+      "files_scanned": 520,
+      "new": 0,
+      "result": "placeholder gate: PASS",
+      "stale": 0,
+      "suppressed_benign": 136
+    },
+    "head": "21941ba2f35aac351bf7cf1c9632696402fa1878",
+    "ref": "origin/agent-2/p85",
+    "sha256": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05"
+  },
+  "release_gaps_q08": {
+    "actual": {
+      "by_status": {
+        "implemented+host-tested": 0,
+        "implemented+pending hardware": 4,
+        "missing": 0,
+        "partial": 11
+      },
+      "hardware_preconditions_total": 4,
+      "hardware_signoff_gates_pass": 0,
+      "hardware_signoff_gates_pending": 12,
+      "hardware_signoff_gates_total": 12,
+      "placeholder_unknowns_by_kind": {
+        "assumption": 5,
+        "drift": 4,
+        "limitation": 5,
+        "missing": 4,
+        "placeholder": 13,
+        "unknown": 26,
+        "unwired": 9
+      },
+      "placeholder_unknowns_total": 66,
+      "subsystems_total": 15,
+      "top_blockers": 8
+    },
+    "artifacts": {
+      "problems": [],
+      "total": 15,
+      "verified": 15
+    },
+    "claimed_counts": {
+      "by_status": {
+        "implemented+host-tested": 0,
+        "implemented+pending hardware": 4,
+        "missing": 0,
+        "partial": 11
+      },
+      "device_evaluator_subsystems_pass": 0,
+      "device_evaluator_subsystems_pending": 10,
+      "device_evaluator_subsystems_total": 10,
+      "hardware_preconditions_total": 4,
+      "hardware_signoff_gates_pass": 0,
+      "hardware_signoff_gates_pending": 12,
+      "hardware_signoff_gates_total": 12,
+      "placeholder_unknowns_by_kind": {
+        "assumption": 5,
+        "drift": 4,
+        "limitation": 5,
+        "missing": 4,
+        "placeholder": 13,
+        "unknown": 26,
+        "unwired": 9
+      },
+      "placeholder_unknowns_total": 66,
+      "subsystems_total": 15
+    },
+    "counts_match": true,
+    "gate_ids": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence_manifest",
+      "workflow_evaluation"
+    ],
+    "generated_utc": "2026-12-29T19:15:10Z",
+    "hardware_gate_statuses": {
+      "PENDING": 12
+    },
+    "mismatches": [],
+    "precondition_statuses": {
+      "PENDING": 4
+    },
+    "ref": "origin/main",
+    "route": "tools/ci/check_release_gaps.py (separate validator run)",
+    "schema": "dgps4.release-gaps/1",
+    "status_vocabulary_keys": [
+      "implemented+host-tested",
+      "implemented+pending hardware",
+      "missing",
+      "partial"
+    ],
+    "task": "q08"
+  },
+  "schema": "dgps4.p32-agent30.claims/1",
+  "tool": "tools/ci/p32_parity_audit.py"
+}

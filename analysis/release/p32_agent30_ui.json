@@ -1,0 +1,688 @@
+{
+  "external_datasets": {
+    "canonical_sha256_matched": 9,
+    "details": [
+      {
+        "canonical_json_sha256": "db3cde63657f6c786737e792a1a9bdce970ec901c6dd37402885e2fd4fc29e59",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/event_scripts/menu.json",
+        "declared_dataset_sha256": "db3cde63657f6c786737e792a1a9bdce970ec901c6dd37402885e2fd4fc29e59",
+        "file_present": true,
+        "key": "CS_Menu_Exit",
+        "raw_file_sha256": "74ca08cba18feebc24bb59f0b89b3e5cf2ddf9b910aed40251b7d9dc015617c3"
+      },
+      {
+        "canonical_json_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/data/drinks.json",
+        "declared_dataset_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+        "file_present": true,
+        "key": "DA_Drink_0010",
+        "raw_file_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+      },
+      {
+        "canonical_json_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/data/drinks.json",
+        "declared_dataset_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+        "file_present": true,
+        "key": "DA_Drink_0020",
+        "raw_file_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+      },
+      {
+        "canonical_json_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/data/drinks.json",
+        "declared_dataset_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+        "file_present": true,
+        "key": "DA_Drink_0040",
+        "raw_file_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+      },
+      {
+        "canonical_json_sha256": "3713c0e65aa9212f7dec08ba9742ed7b4d22d32fd6f3e8e6a3057305b97a4eb5",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/data/skill_items.json",
+        "declared_dataset_sha256": "3713c0e65aa9212f7dec08ba9742ed7b4d22d32fd6f3e8e6a3057305b97a4eb5",
+        "file_present": true,
+        "key": "DA_SkillItemV2_0001",
+        "raw_file_sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215"
+      },
+      {
+        "canonical_json_sha256": "3713c0e65aa9212f7dec08ba9742ed7b4d22d32fd6f3e8e6a3057305b97a4eb5",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/data/skill_items.json",
+        "declared_dataset_sha256": "3713c0e65aa9212f7dec08ba9742ed7b4d22d32fd6f3e8e6a3057305b97a4eb5",
+        "file_present": true,
+        "key": "DA_SkillItemV2_0003",
+        "raw_file_sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215"
+      },
+      {
+        "canonical_json_sha256": "ad427c61e5ae5613754b41c3264c60cb2f6fb60c099ad0dc7e2378ac90988b11",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/ui/staff_rolls.json",
+        "declared_dataset_sha256": "ad427c61e5ae5613754b41c3264c60cb2f6fb60c099ad0dc7e2378ac90988b11",
+        "file_present": true,
+        "key": "DA_StaffRoll",
+        "raw_file_sha256": "4f485ab9e2680c9533863df9bad2578411715d0b8ea6368607478ddc0e5895a4"
+      },
+      {
+        "canonical_json_sha256": "6fa8e591934a416a4c90f5c6d72465df383d305e0cee90cd90d1c3ffa425b88a",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/data/tips.json",
+        "declared_dataset_sha256": "6fa8e591934a416a4c90f5c6d72465df383d305e0cee90cd90d1c3ffa425b88a",
+        "file_present": true,
+        "key": "DA_Tips",
+        "raw_file_sha256": "f3e56059e246b74bfac816b1fbcb8c00d9526eb40d5b595ea6a214eeb1e7a97c"
+      },
+      {
+        "canonical_json_sha256": "0c5ffddc1fc0fa14910f1ef192d9f33a275dea45b46d94f5bc3e11ceaac3dce7",
+        "canonical_match": true,
+        "dataset_path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+        "declared_dataset_sha256": "0c5ffddc1fc0fa14910f1ef192d9f33a275dea45b46d94f5bc3e11ceaac3dce7",
+        "file_present": true,
+        "key": "DT_PlayerLevelStatus",
+        "raw_file_sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf"
+      }
+    ],
+    "entries": 9,
+    "files_present": 9,
+    "note": "dataset_sha256 is sha256 of canonical dump_json_bytes(doc) (compile_ui_layouts.py), not raw file bytes.",
+    "raw_file_sha256_equals_declared": 0
+  },
+  "fonts": {
+    "details": [
+      {
+        "asset_path": "fonts/amarante_regular",
+        "glyph_count": 411,
+        "id": "amarante_regular",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/mi_sans_demibold",
+        "glyph_count": 29758,
+        "id": "mi_sans_demibold",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/mi_sans_tc_demibold",
+        "glyph_count": 15254,
+        "id": "mi_sans_tc_demibold",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/mi_sans_thai_demibold",
+        "glyph_count": 152,
+        "id": "mi_sans_thai_demibold",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/min_sans_semibold",
+        "glyph_count": 23158,
+        "id": "min_sans_semibold",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_emoji",
+        "glyph_count": 1891,
+        "id": "noto_emoji",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_sans_symbols",
+        "glyph_count": 1115,
+        "id": "noto_sans_symbols",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_serif_black",
+        "glyph_count": 3784,
+        "id": "noto_serif_black",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_serif_jp_black",
+        "glyph_count": 17082,
+        "id": "noto_serif_jp_black",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_serif_kr_black",
+        "glyph_count": 24825,
+        "id": "noto_serif_kr_black",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_serif_sc_black",
+        "glyph_count": 30916,
+        "id": "noto_serif_sc_black",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_serif_tc_black",
+        "glyph_count": 20803,
+        "id": "noto_serif_tc_black",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_serif_thai_black",
+        "glyph_count": 459,
+        "id": "noto_serif_thai_black",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/noto_serif_tibetan",
+        "glyph_count": 1895,
+        "id": "noto_serif_tibetan",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/oswald_medium",
+        "glyph_count": 869,
+        "id": "oswald_medium",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/promptfont",
+        "glyph_count": 1342,
+        "id": "promptfont",
+        "present": true,
+        "sha256_match": true
+      },
+      {
+        "asset_path": "fonts/shippori_antique_b1_regular",
+        "glyph_count": 16166,
+        "id": "shippori_antique_b1_regular",
+        "present": true,
+        "sha256_match": true
+      }
+    ],
+    "faces": 17,
+    "present_in_manifest": 17,
+    "sha256_matched": 17
+  },
+  "layout_textures": {
+    "index_entries": 91,
+    "index_pack_path_missing": [],
+    "index_ref": "origin/agent-32/p18",
+    "index_resolved_by": {
+      "exact": 60,
+      "inventory_fragment": 10,
+      "trailing_underscore": 6,
+      "ui_art_to_art": 15
+    },
+    "index_sha_mismatches": [],
+    "index_summary": {
+      "entries": 91,
+      "layout_textures": 93,
+      "resolved": 93,
+      "resolved_by": {
+        "exact": 62,
+        "inventory_fragment": 10,
+        "trailing_underscore": 6,
+        "ui_art_to_art": 15
+      },
+      "unresolved": 0
+    },
+    "missing_verbatim_in_v1": 31,
+    "note": "ui_layouts_bundle texture sha256 hashes converted PNG bytes; bundle manifest sha256 hashes the packed runtime texture, so a direct hash comparison is not expected to match. Resolution is by exact manifest path or p18 ui_texture_index pack_path (whose sha256 is checked against the manifest).",
+    "resolved_exact_in_manifest": 62,
+    "resolved_via_index": 31,
+    "total": 93,
+    "unresolved": 0,
+    "unresolved_list": [],
+    "v2_coverage_of_v1_missing": {
+      "resolved_alt": 17,
+      "resolved_direct": 0,
+      "resolved_via_index_pack_path": 14,
+      "total_missing_v1": 31,
+      "unresolved": []
+    }
+  },
+  "manifest_v1": {
+    "by_type": {
+      "audio": 890,
+      "data": 374,
+      "font": 17,
+      "raw": 89,
+      "texture": 1178,
+      "video": 85
+    },
+    "entries": 2633
+  },
+  "manifest_v2": {
+    "by_type": {
+      "audio": 890,
+      "data": 375,
+      "font": 17,
+      "raw": 89,
+      "texture": 1225,
+      "video": 85
+    },
+    "entries": 2681,
+    "pack_bytes_sum": 2444803422,
+    "packs": 10,
+    "ref": "origin/agent-4/p30"
+  },
+  "ref": "origin/main",
+  "ref_head": "b4cdd43c996259a14821763893b747446bc8d85f",
+  "reference_integrity": {
+    "claimed": {
+      "engine_internal_refs": 1,
+      "explained_unresolved_refs": 21,
+      "external_dataset_refs": 9,
+      "not_converted_refs": 16,
+      "reason_code_counts": {
+        "engine_script_enum": 1,
+        "material_instance_not_converted": 3,
+        "material_not_converted": 9,
+        "media_player_runtime_object": 4,
+        "niagara_not_converted": 1,
+        "paper_sprite_not_converted": 1,
+        "texture_array_not_converted": 2
+      },
+      "reference_occurrences": 583,
+      "resolved_or_external_refs": 133,
+      "resolved_refs": 124,
+      "runtime_owned_refs": 4,
+      "status_counts": {
+        "engine_internal": 1,
+        "external_dataset": 9,
+        "not_converted": 16,
+        "resolved": 124,
+        "runtime_owned": 4
+      }
+    },
+    "consistency": {
+      "explained_unresolved_match": true,
+      "occurrences_match": true,
+      "reason_counts_match": true,
+      "resolved_plus_external_match": true,
+      "status_counts_match": true
+    },
+    "missing": {
+      "localization_keys": 0,
+      "runtime_assets": 0,
+      "sounds_without_extracted_wav": 0,
+      "text_bindings": 0
+    },
+    "recount": {
+      "declared_class_counts": {
+        "BCS_DrinkDataAsset": 3,
+        "BCS_SkillItemDataAsset": 2,
+        "BCS_StaffRollDataAsset": 1,
+        "BCS_TipsDataAsset": 1,
+        "CBS_ScriptAsset": 1,
+        "Class": 1,
+        "DataTable": 1,
+        "FileMediaSource": 4,
+        "Font": 5,
+        "Material": 9,
+        "MaterialInstanceConstant": 3,
+        "MediaPlayer": 4,
+        "NiagaraSystem": 1,
+        "None": 3,
+        "PaperSprite": 1,
+        "SoundWave": 10,
+        "Texture2D": 81,
+        "Texture2DArray": 2,
+        "WidgetBlueprintGeneratedClass": 21
+      },
+      "occurrences_sum": 583,
+      "reason_code_counts": {
+        "engine_script_enum": 1,
+        "material_instance_not_converted": 3,
+        "material_not_converted": 9,
+        "media_player_runtime_object": 4,
+        "niagara_not_converted": 1,
+        "paper_sprite_not_converted": 1,
+        "texture_array_not_converted": 2
+      },
+      "refs_total": 154,
+      "status_counts": {
+        "engine_internal": 1,
+        "external_dataset": 9,
+        "not_converted": 16,
+        "resolved": 124,
+        "runtime_owned": 4
+      }
+    }
+  },
+  "schema": "dgps4.p32-agent30.ui/1",
+  "sounds": {
+    "details": [
+      {
+        "key": "audio/se/cancelselected",
+        "present": true,
+        "runtime_path": "audio/se/cancelselected"
+      },
+      {
+        "key": "audio/se/clickbutton",
+        "present": true,
+        "runtime_path": "audio/se/clickbutton"
+      },
+      {
+        "key": "audio/se/doorbell",
+        "present": true,
+        "runtime_path": "audio/se/doorbell"
+      },
+      {
+        "key": "audio/se/error",
+        "present": true,
+        "runtime_path": "audio/se/error"
+      },
+      {
+        "key": "audio/se/focusbutton",
+        "present": true,
+        "runtime_path": "audio/se/focusbutton"
+      },
+      {
+        "key": "audio/se/memo_open",
+        "present": true,
+        "runtime_path": "audio/se/memo_open"
+      },
+      {
+        "key": "audio/se/moveslider",
+        "present": true,
+        "runtime_path": "audio/se/moveslider"
+      },
+      {
+        "key": "audio/se/opendialog",
+        "present": true,
+        "runtime_path": "audio/se/opendialog"
+      },
+      {
+        "key": "audio/se/switchtab",
+        "present": true,
+        "runtime_path": "audio/se/switchtab"
+      },
+      {
+        "key": "audio/se/trickcard_lost",
+        "present": true,
+        "runtime_path": "audio/se/trickcard_lost"
+      }
+    ],
+    "entries": 10,
+    "present_in_manifest": 10
+  },
+  "summary": {
+    "external_datasets_canonical_match": 9,
+    "external_datasets_present": 9,
+    "fonts_present": 17,
+    "fonts_total": 17,
+    "layout_textures_resolved": 93,
+    "layout_textures_total": 93,
+    "layout_textures_unresolved": 0,
+    "reference_integrity_consistent": true,
+    "sounds_present": 10,
+    "sounds_total": 10,
+    "videos_resolved": 4,
+    "videos_total": 4,
+    "widgets_total": 23
+  },
+  "tool": "tools/ci/p32_parity_audit.py",
+  "videos": {
+    "details": [
+      {
+        "alias_path": "video/movie_60.mp4",
+        "key": "video/fam/t_fam_standby_a_typec_07.mp4",
+        "present_v1_alias": true,
+        "present_v1_exact": false,
+        "present_v2_alias": true,
+        "present_v2_exact": false,
+        "resolved": true,
+        "runtime_path": "video/fam/t_fam_standby_a_typec_07.mp4"
+      },
+      {
+        "alias_path": "video/movie_68.mp4",
+        "key": "video/logo/t_prerender_op_en.mp4",
+        "present_v1_alias": true,
+        "present_v1_exact": false,
+        "present_v2_alias": true,
+        "present_v2_exact": false,
+        "resolved": true,
+        "runtime_path": "video/logo/t_prerender_op_en.mp4"
+      },
+      {
+        "alias_path": "video/movie_69.mp4",
+        "key": "video/logo/t_prerender_op_jp.mp4",
+        "present_v1_alias": true,
+        "present_v1_exact": false,
+        "present_v2_alias": true,
+        "present_v2_exact": false,
+        "resolved": true,
+        "runtime_path": "video/logo/t_prerender_op_jp.mp4"
+      },
+      {
+        "alias_path": "video/movie_70.mp4",
+        "key": "video/logo/t_prerender_op_sc.mp4",
+        "present_v1_alias": true,
+        "present_v1_exact": false,
+        "present_v2_alias": true,
+        "present_v2_exact": false,
+        "resolved": true,
+        "runtime_path": "video/logo/t_prerender_op_sc.mp4"
+      }
+    ],
+    "entries": 4,
+    "prepared_alias_entries": 85,
+    "resolved": 4,
+    "unresolved": []
+  },
+  "widgets": {
+    "details": [
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_cardburnfx",
+        "runtime_path": "ui/widgets/wb_cardburnfx",
+        "widget_inventory_name": "WB_CardBurnFX"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_choisesimplebutton",
+        "runtime_path": "ui/widgets/wb_choisesimplebutton",
+        "widget_inventory_name": "WB_ChoiseSimpleButton"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_commondialogue",
+        "runtime_path": "ui/widgets/wb_commondialogue",
+        "widget_inventory_name": "WB_CommonDialogue"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_gamemenu_quitdialogue",
+        "runtime_path": "ui/widgets/wb_gamemenu_quitdialogue",
+        "widget_inventory_name": "WB_GameMenu_QuitDialogue"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_gamemenu_soulbutton",
+        "runtime_path": "ui/widgets/wb_gamemenu_soulbutton",
+        "widget_inventory_name": "WB_GameMenu_SoulButton"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_guide_button",
+        "runtime_path": "ui/widgets/wb_guide_button",
+        "widget_inventory_name": "WB_Guide_Button"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_levelupok",
+        "runtime_path": "ui/widgets/wb_levelupok",
+        "widget_inventory_name": "WB_LevelUpOk"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_maingame_beforestart_v2",
+        "runtime_path": "ui/widgets/wb_maingame_beforestart_v2",
+        "widget_inventory_name": "WB_MainGame_BeforeStart_V2"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_maingame_dialoguetext",
+        "runtime_path": "ui/widgets/wb_maingame_dialoguetext",
+        "widget_inventory_name": "WB_MainGame_DialogueText"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_maingame_famtrickhelpdialog",
+        "runtime_path": "ui/widgets/wb_maingame_famtrickhelpdialog",
+        "widget_inventory_name": "WB_MainGame_FamTrickHelpDialog"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_maingame_handcheck",
+        "runtime_path": "ui/widgets/wb_maingame_handcheck",
+        "widget_inventory_name": "WB_MainGame_HandCheck"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_maingame_skillcard",
+        "runtime_path": "ui/widgets/wb_maingame_skillcard",
+        "widget_inventory_name": "WB_MainGame_SkillCard"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_maingame_statuscheck",
+        "runtime_path": "ui/widgets/wb_maingame_statuscheck",
+        "widget_inventory_name": "WB_MainGame_StatusCheck"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_setting_choicebutton",
+        "runtime_path": "ui/widgets/wb_setting_choicebutton",
+        "widget_inventory_name": "WB_Setting_ChoiceButton"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_setting_choicebuttonlang",
+        "runtime_path": "ui/widgets/wb_setting_choicebuttonlang",
+        "widget_inventory_name": "WB_Setting_ChoiceButtonLang"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_setting_confirm",
+        "runtime_path": "ui/widgets/wb_setting_confirm",
+        "widget_inventory_name": "WB_Setting_Confirm"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_setting_optionlist",
+        "runtime_path": "ui/widgets/wb_setting_optionlist",
+        "widget_inventory_name": "WB_Setting_OptionList"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_soulresult_soulicon",
+        "runtime_path": "ui/widgets/wb_soulresult_soulicon",
+        "widget_inventory_name": "WB_SoulResult_SoulIcon"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_soultrickhelpdialog",
+        "runtime_path": "ui/widgets/wb_soultrickhelpdialog",
+        "widget_inventory_name": "WB_SoulTrickHelpDialog"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_tipslist_entry",
+        "runtime_path": "ui/widgets/wb_tipslist_entry",
+        "widget_inventory_name": "WB_TipsList_Entry"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_tricklist",
+        "runtime_path": "ui/widgets/wb_tricklist",
+        "widget_inventory_name": "WB_TrickList"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_tricklist_card",
+        "runtime_path": "ui/widgets/wb_tricklist_card",
+        "widget_inventory_name": "WB_TrickList_Card"
+      },
+      {
+        "has_widget_tree": true,
+        "in_bundle_manifest": false,
+        "in_widget_inventory": true,
+        "key": "ui/widgets/wb_tricklist_rankpanel",
+        "runtime_path": "ui/widgets/wb_tricklist_rankpanel",
+        "widget_inventory_name": "WB_TrickList_RankPanel"
+      }
+    ],
+    "entries": 23,
+    "in_bundle_manifest": 0,
+    "in_widget_inventory": 23,
+    "note": "Widget blueprints are class definitions kept in widget_inventory + layout JSON, not bundle payload entries.",
+    "widget_inventory_summary": {
+      "packages_scanned_by_probe": 4201,
+      "widget_blueprints_total": 101,
+      "widget_tree_nodes_total": 1028,
+      "widget_trees_reconstructed": 100,
+      "widgets_without_widget_tree": [
+        "WB_OverkillBonus"
+      ]
+    },
+    "with_widget_tree": 23
+  }
+}

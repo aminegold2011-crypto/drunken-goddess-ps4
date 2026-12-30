@@ -1,0 +1,41 @@
+{
+  "schema": "dgps4.p32-agent30.host/1",
+  "tool": "tools/ci/p32_parity_audit.py (companion host verification by agent-30)",
+  "origin_main": "b4cdd43c996259a14821763893b747446bc8d85f",
+  "toolchain": {
+    "cmake": "3.31.6",
+    "compiler": "g++ (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+    "generator": "Ninja 1.13.2",
+    "python": "3.12.10"
+  },
+  "host_build": {
+    "configure_command": "cmake -S . -B <temp>/p32/host_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_CXX_STANDARD=20 -DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=g++",
+    "build_command": "cmake --build <temp>/p32/host_build --parallel",
+    "build_result": "success (456/456 steps; 69 .exe files in bin)",
+    "ctest_command": "ctest --test-dir <temp>/p32/host_build --output-on-failure --no-tests=error",
+    "ctest_result": "100% tests passed, 0 tests failed out of 141",
+    "ctest_seconds": 42.62,
+    "inventory_command": "python tools/ci/host_test_inventory.py --build-dir <temp>/p32/host_build --cxx-standard 20",
+    "inventory_result": "host-test-inventory: OK 22 modules, 131 required, 141 registered, C++20",
+    "note": "Local host build of origin/main b4cdd43 source; not a PS4 ELF and not console evidence."
+  },
+  "validate_repo_quick": {
+    "command": "python tools/ci/validate_repo.py --quick",
+    "summary": "23 passed, 2 failed, 10 skipped (35 checks, 666.7s)",
+    "result": "FAIL",
+    "observed_failure": {
+      "check": "repo-hygiene-audit",
+      "detail": "board/tasks.json: tasks[231]: report path 'reports/taming/tam06.md' != 'reports/tasks/index-231.md' (audit_repo.py --json: board_tasks=232, passed=false)"
+    },
+    "second_failure": {
+      "check": "repo-hygiene-tests",
+      "command": "python tools/ci/test_audit_repo.py -v",
+      "result": "Ran 19 tests in 65.151s; FAILED (failures=1): RepoIntegrationTests.test_cli_working_tree_clean (AssertionError: 1 != 0; 18 other tests ok)",
+      "note": "test_cli_working_tree_clean runs tools/ci/audit_repo.py --root <repo> --skip-history --json and asserts exit code 0 / passed=true / violations=[] / board_tasks==140. On main, audit_repo exits 1 with board_tasks=232 and board/tasks.json tasks[231] messages: invalid task id 'tam06' and report path 'reports/taming/tam06.md' != 'reports/tasks/index-231.md'. The test stops at the exit-code assertion; the board_tasks == 140 pin would also be stale (232). Pre-existing main repo-hygiene issues in files this audit did not touch."
+    }
+  },
+  "check_release_gaps": {
+    "command": "python tools/ci/check_release_gaps.py",
+    "result": "PASS (6 passed, 0 failed; subsystems=15, gates=12, placeholders_unknowns=66, artifacts=15, blockers=8, docs_links_checked=296, report_bytes=12889)"
+  }
+}
