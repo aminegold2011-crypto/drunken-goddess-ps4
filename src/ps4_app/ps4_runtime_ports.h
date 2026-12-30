@@ -87,6 +87,13 @@ struct Ps4RuntimeConfig {
       present_observer;
   // Called after every stepped frame (frame index, observed frame duration).
   std::function<void(std::uint64_t, std::uint64_t)> frame_observer;
+  // Called at the start of stepFrame() with the running frame index (1-based)
+  // and delta seconds, before input polling and frame presentation. The PS4
+  // entry advances RuntimeEngine::tick() here so per-frame recovered module
+  // updates happen before the frame's overlay_callback draws the active UI
+  // state through the real renderer; post-present flow transitions are driven
+  // from frame_observer.
+  std::function<void(std::uint64_t, double)> frame_step;
 };
 
 class Ps4RuntimePorts final : public RuntimePorts {
