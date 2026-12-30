@@ -1,0 +1,2449 @@
+{
+  "schema": "dgps4.p07_agent24.live_evidence/1",
+  "task": "p07",
+  "agent": 24,
+  "role": "helper",
+  "scope": "live runtime capture of the shipping Windows build under WARP D3D11: UI values, Challenge Bonus panels, coin timeline, LEVEL screen, and four GVAS save snapshots",
+  "capture": {
+    "started_utc": "2026-12-30T07:35:51.286Z",
+    "ended_utc": "2026-12-30T08:52:03.365Z",
+    "trace_schema": "dgps4.capture_trace/1",
+    "trace_records": 1199,
+    "shot_count": 133,
+    "host": "runnervm4wwbs",
+    "windows": "Windows-2022Server-10.0.20348-SP0",
+    "user": "runneradmin",
+    "session_id": "2",
+    "screen": [
+      1024,
+      768
+    ],
+    "client": [
+      960,
+      540
+    ],
+    "exe_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_bytes": 151393064,
+    "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+    "renderer_note": "D3D11 with -AllowSoftwareRendering (WARP); screenshots 960x540 client PNG via the p02 capture driver",
+    "driver_note": "analysis/rev/captures dg_capture_interactive.py snapshot from origin/agent-6/p02; SendInput clicks; trace.jsonl records 1199 events",
+    "new_game": true,
+    "title_screen": {
+      "shot": 2,
+      "version_text": "Ver.1.0.2",
+      "new_game_highlighted": true,
+      "continue_disabled": true
+    },
+    "run_summary": "New Game -> Difficulty [Straight] -> story skip -> Level 1 Round 1 battle (turns 1-4, round reset dialogue, second run of TURN 1-2) -> battle-end LEVEL screen (1/20, 26/30) -> hub with Autosave Complete -> pause menu (Level 1 Round 2, 26/30, coins 304). Session ended in hub/search state; no final W/L result/rank screen was reached in this capture.",
+    "capture_file_hashes": {
+      "trace.jsonl": {
+        "bytes": 295215,
+        "sha256": "e32c0036383fd2bbc36991edbfb2f9ae2780642b701ebe3dbe574e9ac18b9bb4",
+        "lines": 1199
+      },
+      "env.json": {
+        "bytes": 1337,
+        "sha256": "dc48baf8dc4943a4b9bc59a171cae0f54eb156bf34dfa5cf8cf85001474a7404"
+      },
+      "run_config.json": {
+        "bytes": 569,
+        "sha256": "a45225737ac92592ba5c350459bf83f63136d4ac97d0bd927f45e261ac13b304"
+      },
+      "evidence/challenge_bonus_live.png": {
+        "bytes": 718386,
+        "sha256": "150c812f3d95e16c3636f7e7fdd7581b43de46fc79e6f161065f157723cf449f",
+        "byte_identical_to": "shots/031_p07_now.png"
+      }
+    },
+    "artifacts_not_committed": "Raw PNG screenshots (133), raw .sav files (4) and the raw trace stay outside git under C:\\dgps4-a24\\work\\p07rt; only hashes, parsed values and observations are committed."
+  },
+  "shot_index": [
+    {
+      "n": 1,
+      "file": "001_p07_boot1.png",
+      "ts_utc": "2026-12-30T07:38:04.904Z",
+      "bytes": 56102,
+      "sha256": "796546772d242f336581f81f7991c6cb1cb82c6b6e68c34894f5c6873b43598c",
+      "tag": "p07_boot1",
+      "note": "after 95s"
+    },
+    {
+      "n": 2,
+      "file": "002_p07_title1.png",
+      "ts_utc": "2026-12-30T07:39:17.923Z",
+      "bytes": 543348,
+      "sha256": "c8bc4c17f28b86deb299c0ba394a48123e9081c8094dfa8e5f49fa100c9d7c44",
+      "tag": "p07_title1",
+      "note": "after skipping boot videos"
+    },
+    {
+      "n": 3,
+      "file": "003_p07_difficulty.png",
+      "ts_utc": "2026-12-30T07:40:11.019Z",
+      "bytes": 418115,
+      "sha256": "9b4f8ecff61cb028b9a996bb9be209094e76ccbd7b93a8b9c34f3691942bc247",
+      "tag": "p07_difficulty",
+      "note": "difficulty select"
+    },
+    {
+      "n": 4,
+      "file": "004_p07_after_confirm.png",
+      "ts_utc": "2026-12-30T07:40:16.418Z",
+      "bytes": 4414,
+      "sha256": "c42af838e63b684f6dea9a95c9cb7cefae282a793769eea9294fcd07f88f8dbc",
+      "tag": "p07_after_confirm",
+      "note": "after difficulty confirm"
+    },
+    {
+      "n": 5,
+      "file": "005_p07_skipdlg.png",
+      "ts_utc": "2026-12-30T07:40:37.365Z",
+      "bytes": 109427,
+      "sha256": "15bfdf181fd853ec8c5865f7bea9953cde9fe91547b026b9429357d6b98dc6e6",
+      "tag": "p07_skipdlg",
+      "note": "after clicking Skip"
+    },
+    {
+      "n": 6,
+      "file": "006_p07_after_skip_yes.png",
+      "ts_utc": "2026-12-30T07:40:41.419Z",
+      "bytes": 243519,
+      "sha256": "20fe9f2ea6705cdafca7f1af5b56092c3e7a7400ad3a9deea137ba54940eb952",
+      "tag": "p07_after_skip_yes",
+      "note": "after YES skip"
+    },
+    {
+      "n": 7,
+      "file": "007_p07_story_a.png",
+      "ts_utc": "2026-12-30T07:41:15.566Z",
+      "bytes": 381313,
+      "sha256": "60316268fa3f849514be4431fa1d6e5b825bd9d53002e71ac6afb2c156afe0a7",
+      "tag": "p07_story_a",
+      "note": "after 6 clicks"
+    },
+    {
+      "n": 8,
+      "file": "008_p07_story_b.png",
+      "ts_utc": "2026-12-30T07:41:29.600Z",
+      "bytes": 380758,
+      "sha256": "6751fe4e45cf7abb0dda49cc9a79274e0c34744fee67f0b8af3a520d82578d96",
+      "tag": "p07_story_b",
+      "note": "after 12 clicks"
+    },
+    {
+      "n": 9,
+      "file": "009_p07_walk1.png",
+      "ts_utc": "2026-12-30T07:42:14.662Z",
+      "bytes": 1586,
+      "sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+      "tag": "p07_walk1",
+      "note": "after walking"
+    },
+    {
+      "n": 10,
+      "file": "010_p07_fam1.png",
+      "ts_utc": "2026-12-30T07:42:25.295Z",
+      "bytes": 857395,
+      "sha256": "38135540a39efc0a9550da0ebfc75cae398811adbc768985df755dc54879de2c",
+      "tag": "p07_fam1",
+      "note": "after 4 dialogue clicks"
+    },
+    {
+      "n": 11,
+      "file": "011_p07_choose1.png",
+      "ts_utc": "2026-12-30T07:43:48.630Z",
+      "bytes": 751918,
+      "sha256": "a5ba655130299799e961455d7a7d02cfa9ef2cde9b5effbd2a8bc7a79f73eb32",
+      "tag": "p07_choose1",
+      "note": "after fam dialogue + choose"
+    },
+    {
+      "n": 12,
+      "file": "012_p07_clickglass.png",
+      "ts_utc": "2026-12-30T07:43:53.021Z",
+      "bytes": 755317,
+      "sha256": "fa120687732048e48fd39385baf0c1b90252d2734d740d2110ea7b51c2fa91f9",
+      "tag": "p07_clickglass",
+      "note": "after clicking glass"
+    },
+    {
+      "n": 13,
+      "file": "013_p07_clickq.png",
+      "ts_utc": "2026-12-30T07:43:57.213Z",
+      "bytes": 740446,
+      "sha256": "2cb6438c34626b7e9b9e9f284fc6971cf9ba5f4d019496d9a2bc3758e2604d4a",
+      "tag": "p07_clickq",
+      "note": "after clicking q"
+    },
+    {
+      "n": 14,
+      "file": "014_p07_drink_anim_end.png",
+      "ts_utc": "2026-12-30T07:44:32.641Z",
+      "bytes": 201871,
+      "sha256": "4315ea78773b1383af8c8390bd9bde3b1fed2585f0fdfd1e06cf3dd72a996dab",
+      "tag": "p07_drink_anim_end",
+      "note": "after drink clicks"
+    },
+    {
+      "n": 15,
+      "file": "015_p07_story_c.png",
+      "ts_utc": "2026-12-30T07:44:46.252Z",
+      "bytes": 530188,
+      "sha256": "a22570ac6b44acfc0040c051756e80e78caaece43a1aa02bdf01f702812e41b9",
+      "tag": "p07_story_c",
+      "note": "after 6 clicks"
+    },
+    {
+      "n": 16,
+      "file": "016_p07_skip2_dlg.png",
+      "ts_utc": "2026-12-30T07:44:50.787Z",
+      "bytes": 144645,
+      "sha256": "0cbf82ce9ccc73ae742e1893c7945cbeba336beee3c449178afbadc1602f7f21",
+      "tag": "p07_skip2_dlg",
+      "note": "after skip click"
+    },
+    {
+      "n": 17,
+      "file": "017_p07_skip2_yes.png",
+      "ts_utc": "2026-12-30T07:44:56.069Z",
+      "bytes": 298797,
+      "sha256": "babcbae0a7841b9ab563516d405557ed459d4699ed2224cf0658e4f4a00dd4b3",
+      "tag": "p07_skip2_yes",
+      "note": "after skip YES"
+    },
+    {
+      "n": 18,
+      "file": "018_p07_refuse.png",
+      "ts_utc": "2026-12-30T07:45:00.370Z",
+      "bytes": 293393,
+      "sha256": "cb05513bd2a4978c59f86ddf49c4dacc5b47ecae82d08b3fc8d2a1aae9a2995d",
+      "tag": "p07_refuse",
+      "note": "after choosing left option"
+    },
+    {
+      "n": 19,
+      "file": "019_p07_story_d.png",
+      "ts_utc": "2026-12-30T07:45:12.276Z",
+      "bytes": 300090,
+      "sha256": "05ef86480467e4e256851c02e09dd49cbf20ed72baed97a3586288057d9b4c0c",
+      "tag": "p07_story_d",
+      "note": "after story d clicks"
+    },
+    {
+      "n": 20,
+      "file": "020_p07_bar_tut1.png",
+      "ts_utc": "2026-12-30T07:45:16.649Z",
+      "bytes": 750905,
+      "sha256": "6dd51456a7ad6a88f564758512ff6436042545ab8e23adcba27be6b9b0156fb4",
+      "tag": "p07_bar_tut1",
+      "note": "after OK"
+    },
+    {
+      "n": 21,
+      "file": "021_p07_story_e.png",
+      "ts_utc": "2026-12-30T07:46:12.468Z",
+      "bytes": 286072,
+      "sha256": "7732506caf327d26bf911d52787b6c6a4d93601b09c80d2636dede8bd7efaf80",
+      "tag": "p07_story_e",
+      "note": "after 5 more clicks"
+    },
+    {
+      "n": 22,
+      "file": "022_p07_bar_idle.png",
+      "ts_utc": "2026-12-30T07:46:41.835Z",
+      "bytes": 715333,
+      "sha256": "874d32fa6f1392aeff35c03e4f1819ab553ccc1e27ed54429f1c87edf51e47f3",
+      "tag": "p07_bar_idle",
+      "note": "bar round after tutorial OK"
+    },
+    {
+      "n": 23,
+      "file": "023_p07_bar_idle2.png",
+      "ts_utc": "2026-12-30T07:46:46.361Z",
+      "bytes": 701929,
+      "sha256": "5d0c27a77b852f57297a3bfe51050977627235d8a815e303d936fcc896597469",
+      "tag": "p07_bar_idle2",
+      "note": "after second OK if any"
+    },
+    {
+      "n": 24,
+      "file": "024_p07_lockin1.png",
+      "ts_utc": "2026-12-30T07:49:05.997Z",
+      "bytes": 754354,
+      "sha256": "9bd0854144b787b1ce348140d482d2b448da8e615dbb1754e393bc1e4d11bdf2",
+      "tag": "p07_lockin1",
+      "note": "after Lock In"
+    },
+    {
+      "n": 25,
+      "file": "025_p07_viewstatus.png",
+      "ts_utc": "2026-12-30T07:49:10.109Z",
+      "bytes": 765261,
+      "sha256": "09a6c7bf9123b005b2414f439c4d8e59e4b869b4d798e13c856a2e95a385e7af",
+      "tag": "p07_viewstatus",
+      "note": "after View Status"
+    },
+    {
+      "n": 26,
+      "file": "026_p07_lockin2.png",
+      "ts_utc": "2026-12-30T07:49:38.512Z",
+      "bytes": 714074,
+      "sha256": "5bebff2161c5344e8b9de4998aaa7c9201bd780abda6edc6aae3bbe6a339d0df",
+      "tag": "p07_lockin2",
+      "note": "after Lock In again"
+    },
+    {
+      "n": 27,
+      "file": "027_p07_glass_click.png",
+      "ts_utc": "2026-12-30T07:50:12.736Z",
+      "bytes": 733595,
+      "sha256": "1a35a924ccf30d8d91e977da62c4cbc1db2e73a168af3d3a25181a13e4dbf50f",
+      "tag": "p07_glass_click",
+      "note": "after clicking middle glass"
+    },
+    {
+      "n": 28,
+      "file": "028_p07_glass_q.png",
+      "ts_utc": "2026-12-30T07:50:16.825Z",
+      "bytes": 691060,
+      "sha256": "6b129032210da3fd33a947f3ef4c6f530ba58f410fdc35a60ab31b73772255e5",
+      "tag": "p07_glass_q",
+      "note": "after clicking q"
+    },
+    {
+      "n": 29,
+      "file": "029_p07_glass_choose.png",
+      "ts_utc": "2026-12-30T07:50:20.724Z",
+      "bytes": 775884,
+      "sha256": "71e9cc419eab3b9c44f7fe5a923ddcd9571070072618fdb7aaa69b8ccdcc61a1",
+      "tag": "p07_glass_choose",
+      "note": "after choose"
+    },
+    {
+      "n": 30,
+      "file": "030_p07_glass_chosen.png",
+      "ts_utc": "2026-12-30T07:50:24.892Z",
+      "bytes": 747264,
+      "sha256": "8bc215a91b052966af78088147b03db9d7a122f22ece8e073576bfe0c492e329",
+      "tag": "p07_glass_chosen",
+      "note": "after confirm"
+    },
+    {
+      "n": 31,
+      "file": "031_p07_now.png",
+      "ts_utc": "2026-12-30T07:51:00.642Z",
+      "bytes": 718386,
+      "sha256": "150c812f3d95e16c3636f7e7fdd7581b43de46fc79e6f161065f157723cf449f",
+      "tag": "p07_now",
+      "note": "current state"
+    },
+    {
+      "n": 32,
+      "file": "032_p07_after_lockin_t2.png",
+      "ts_utc": "2026-12-30T07:53:34.922Z",
+      "bytes": 763038,
+      "sha256": "9455a97e73dd0eaa1c5bf3711944f42cb985b10b6f4e86ee50c012a0e8d8e39e",
+      "tag": "p07_after_lockin_t2",
+      "note": "after Lock In turn2"
+    },
+    {
+      "n": 33,
+      "file": "033_p07_after_lockin_t2_b.png",
+      "ts_utc": "2026-12-30T07:54:23.273Z",
+      "bytes": 694887,
+      "sha256": "34b6fcaccc008990247703873b564e790a01eb4099b7f5b7dbac678da99bdf8c",
+      "tag": "p07_after_lockin_t2_b",
+      "note": "3s later"
+    },
+    {
+      "n": 34,
+      "file": "034_p07_pickshot1.png",
+      "ts_utc": "2026-12-30T07:54:49.498Z",
+      "bytes": 696512,
+      "sha256": "c92da1ff260fe8ff2ca301a737ca2372f2169632c9787936a2ce5e877b56422d",
+      "tag": "p07_pickshot1",
+      "note": "after picking middle shot"
+    },
+    {
+      "n": 35,
+      "file": "035_p07_pickconfirm1.png",
+      "ts_utc": "2026-12-30T07:55:20.507Z",
+      "bytes": 716010,
+      "sha256": "52494913a72278e63aa7d251a7d47997c47f873873760a4652d6292c9784091f",
+      "tag": "p07_pickconfirm1",
+      "note": "after confirm pick"
+    },
+    {
+      "n": 36,
+      "file": "036_p07_pickconfirm1_b.png",
+      "ts_utc": "2026-12-30T07:55:49.643Z",
+      "bytes": 716439,
+      "sha256": "0a762ca53bba5d47248f4e62c2c4de3017ed525fb855abdb840c7dea0ecd4b36",
+      "tag": "p07_pickconfirm1_b",
+      "note": "4s later"
+    },
+    {
+      "n": 37,
+      "file": "037_p07_choose_glass.png",
+      "ts_utc": "2026-12-30T07:56:24.145Z",
+      "bytes": 722872,
+      "sha256": "eedde4fd76436154fc67d0314a9b38bf708e6fb418fd1f6744b8c0188336c8ef",
+      "tag": "p07_choose_glass",
+      "note": "after selecting center glass"
+    },
+    {
+      "n": 38,
+      "file": "038_p07_choose_done.png",
+      "ts_utc": "2026-12-30T07:56:29.222Z",
+      "bytes": 732477,
+      "sha256": "225665355151e266ad958a4c402f478d5ce44d3b2e9306fd9a68600eb38704ee",
+      "tag": "p07_choose_done",
+      "note": "after Choose"
+    },
+    {
+      "n": 39,
+      "file": "039_p07_choose_try2.png",
+      "ts_utc": "2026-12-30T07:57:26.213Z",
+      "bytes": 728593,
+      "sha256": "3c7511858bc1102b7e0e082e2d72e6b1f06dd5ed1a09eb218c13db37764f37a7",
+      "tag": "p07_choose_try2",
+      "note": "after choose try2"
+    },
+    {
+      "n": 40,
+      "file": "040_p07_choose_try3a.png",
+      "ts_utc": "2026-12-30T07:58:46.119Z",
+      "bytes": 762826,
+      "sha256": "08e9f05da46ac6743fbf8ab26369ef0e911e5210d8d9755fba68b756f7500d89",
+      "tag": "p07_choose_try3a",
+      "note": "after glass click y365"
+    },
+    {
+      "n": 41,
+      "file": "041_p07_choose_try3b.png",
+      "ts_utc": "2026-12-30T07:58:52.069Z",
+      "bytes": 785258,
+      "sha256": "eaaba2b1ca7683a1b7a81d7d4f5ab764c0172a0627c3a73b2f9a0af0133b331f",
+      "tag": "p07_choose_try3b",
+      "note": "after Choose click y478"
+    },
+    {
+      "n": 42,
+      "file": "042_p07_after_choose3.png",
+      "ts_utc": "2026-12-30T07:59:23.183Z",
+      "bytes": 819432,
+      "sha256": "a4d3ec37b2e5a697029e9796c5b0493b0e4c313d059d097a33213735ad2730c2",
+      "tag": "p07_after_choose3",
+      "note": "3s after choose"
+    },
+    {
+      "n": 43,
+      "file": "043_p07_after_choose4.png",
+      "ts_utc": "2026-12-30T07:59:27.854Z",
+      "bytes": 421254,
+      "sha256": "fb8e0f1b1f055c46ab1f2948f6ccfa6d45524ee8806ce8be288ce4087fa2ec65",
+      "tag": "p07_after_choose4",
+      "note": "after click 480,430"
+    },
+    {
+      "n": 44,
+      "file": "044_p07_back_after_choose.png",
+      "ts_utc": "2026-12-30T07:59:54.515Z",
+      "bytes": 731106,
+      "sha256": "0c2c550fea8ce87c8df29ff39bc96d799351149f87cc3a0047a815e6b645362d",
+      "tag": "p07_back_after_choose",
+      "note": "4s after transition"
+    },
+    {
+      "n": 45,
+      "file": "045_p07_t3_after_lockin.png",
+      "ts_utc": "2026-12-30T08:00:32.447Z",
+      "bytes": 725718,
+      "sha256": "16f657355e806a633863ca8f6b95ce5692326fecb0e3af3eb84da91462b47eb6",
+      "tag": "p07_t3_after_lockin",
+      "note": "turn3 after lock in"
+    },
+    {
+      "n": 46,
+      "file": "046_p07_t3_phase2.png",
+      "ts_utc": "2026-12-30T08:01:51.776Z",
+      "bytes": 738756,
+      "sha256": "f3aafeb407db6bbf6bab6553475442240937680ec0dad194497286d6fa5fe14f",
+      "tag": "p07_t3_phase2",
+      "note": "4s after lockin"
+    },
+    {
+      "n": 47,
+      "file": "047_p07_t3_after_pick.png",
+      "ts_utc": "2026-12-30T08:03:15.749Z",
+      "bytes": 847899,
+      "sha256": "c79d8959b13099ba108b75cb8944bddd4f627a062b56e175a58a099e224f89e7",
+      "tag": "p07_t3_after_pick",
+      "note": "after pick card+button"
+    },
+    {
+      "n": 48,
+      "file": "048_p07_t3_glassclick.png",
+      "ts_utc": "2026-12-30T08:03:48.367Z",
+      "bytes": 852294,
+      "sha256": "fcfab81df7f02a3bc8d32e8fd0ff248ebf7dc88fed551a505f96c0c9ab2235e9",
+      "tag": "p07_t3_glassclick",
+      "note": "after glass click"
+    },
+    {
+      "n": 49,
+      "file": "049_p07_t3_glassclick2.png",
+      "ts_utc": "2026-12-30T08:04:15.861Z",
+      "bytes": 812535,
+      "sha256": "5375160785a6e6863cd6f747e9ee9aeed737c2afacd703678ff7831fef416c16",
+      "tag": "p07_t3_glassclick2",
+      "note": "after second glass click"
+    },
+    {
+      "n": 50,
+      "file": "050_p07_t3_after_skip.png",
+      "ts_utc": "2026-12-30T08:05:09.956Z",
+      "bytes": 321382,
+      "sha256": "81da0268701a1c6eb000354891c21fcaf8141947fc03f1b730a1975a916d2863",
+      "tag": "p07_t3_after_skip",
+      "note": "after Skip"
+    },
+    {
+      "n": 51,
+      "file": "051_p07_t3_after_ok.png",
+      "ts_utc": "2026-12-30T08:05:51.069Z",
+      "bytes": 698432,
+      "sha256": "4f8f6f639ddcaefbd75c931078887fb25f1b4fc67e6a36efeb654f4315d6aca1",
+      "tag": "p07_t3_after_ok",
+      "note": "after Deception tutorial OK"
+    },
+    {
+      "n": 52,
+      "file": "052_p07_t3_cardclick.png",
+      "ts_utc": "2026-12-30T08:06:31.172Z",
+      "bytes": 693099,
+      "sha256": "596d3719f6024a5cefab8eff7ed40de5ce2a1e8f3a77e726da26c9a1d7846ff6",
+      "tag": "p07_t3_cardclick",
+      "note": "after clicking card"
+    },
+    {
+      "n": 53,
+      "file": "053_p07_t3_after_pick2.png",
+      "ts_utc": "2026-12-30T08:07:25.878Z",
+      "bytes": 702862,
+      "sha256": "2804846f62adb1b4f9c60eaba2a366ce22a6c85bb53566d9ffa0361328d8c169",
+      "tag": "p07_t3_after_pick2",
+      "note": "after Pick a Shot"
+    },
+    {
+      "n": 54,
+      "file": "054_p07_t3_choose2.png",
+      "ts_utc": "2026-12-30T08:08:14.636Z",
+      "bytes": 737907,
+      "sha256": "fcf52746f0feb1f238e31fde145b10d58369d6cb2813ae8a86ff2dc13c6a3ca8",
+      "tag": "p07_t3_choose2",
+      "note": "4s after card picked"
+    },
+    {
+      "n": 55,
+      "file": "055_p07_t3_two_sel.png",
+      "ts_utc": "2026-12-30T08:08:58.293Z",
+      "bytes": 713551,
+      "sha256": "9e7ccf745b82910dfbee47e95b61bd10510228cdf820cb2742ac4bfc142f1bd5",
+      "tag": "p07_t3_two_sel",
+      "note": "after selecting two glasses"
+    },
+    {
+      "n": 56,
+      "file": "056_p07_t3_two_drank.png",
+      "ts_utc": "2026-12-30T08:09:05.034Z",
+      "bytes": 745561,
+      "sha256": "db5db3575fd69b35ff03b24ae227e8403647e69153103b7c45cff062c49a6adc",
+      "tag": "p07_t3_two_drank",
+      "note": "after Choose with two"
+    },
+    {
+      "n": 57,
+      "file": "057_p07_t3_after_drink.png",
+      "ts_utc": "2026-12-30T08:09:36.992Z",
+      "bytes": 838307,
+      "sha256": "92e04a9ba10fdc4a98fe31825b183e94f03cb4cefbae9b970806b84b6d7163fd",
+      "tag": "p07_t3_after_drink",
+      "note": "4s after double drink"
+    },
+    {
+      "n": 58,
+      "file": "058_p07_t3_after_drink2.png",
+      "ts_utc": "2026-12-30T08:10:00.929Z",
+      "bytes": 692635,
+      "sha256": "37b4dab5def1fb734b03376d635121c58b5096916e5ff75cb630fe3149b597ca",
+      "tag": "p07_t3_after_drink2",
+      "note": "4s more"
+    },
+    {
+      "n": 59,
+      "file": "059_p07_t3_after_accept.png",
+      "ts_utc": "2026-12-30T08:10:24.308Z",
+      "bytes": 717920,
+      "sha256": "f197e02b2d864fda2e7bf040c6273b141511822f9fe7bd3ca84d02a3d0f7cec0",
+      "tag": "p07_t3_after_accept",
+      "note": "after Accept rule change"
+    },
+    {
+      "n": 60,
+      "file": "060_p07_t4_state.png",
+      "ts_utc": "2026-12-30T08:10:57.200Z",
+      "bytes": 724088,
+      "sha256": "0e2d7769814df51f951d334b1b2474a38ab1d8e0013c03b659251a9b4d3a69fa",
+      "tag": "p07_t4_state",
+      "note": "after rule change animation"
+    },
+    {
+      "n": 61,
+      "file": "061_p07_t4_after_lockin.png",
+      "ts_utc": "2026-12-30T08:11:39.235Z",
+      "bytes": 733840,
+      "sha256": "b04a13e00a865ba41a78765a1880e129a4011d842abf46a8019512b8a6d3e101",
+      "tag": "p07_t4_after_lockin",
+      "note": "turn4 after lock in"
+    },
+    {
+      "n": 62,
+      "file": "062_p07_t4_phase.png",
+      "ts_utc": "2026-12-30T08:12:22.729Z",
+      "bytes": 717349,
+      "sha256": "c22632e8297fdc14940d8bb40dfa586feefa8d44f380f2997cb2a06aef512936",
+      "tag": "p07_t4_phase",
+      "note": "turn4 phase"
+    },
+    {
+      "n": 63,
+      "file": "063_p07_t4_after_pick.png",
+      "ts_utc": "2026-12-30T08:13:28.169Z",
+      "bytes": 779504,
+      "sha256": "9a48f251ae2d59f7c18e56293202d7f753c4da2e152e75d8186e53d06fed1d39",
+      "tag": "p07_t4_after_pick",
+      "note": "turn4 after picking right card"
+    },
+    {
+      "n": 64,
+      "file": "064_p07_t4_back.png",
+      "ts_utc": "2026-12-30T08:14:00.628Z",
+      "bytes": 724207,
+      "sha256": "6601a72df1a65e46cd5073506f5b424e13897bbc45f3731fdfe409b1eb4f15a9",
+      "tag": "p07_t4_back",
+      "note": "after Back"
+    },
+    {
+      "n": 65,
+      "file": "065_p07_t4_pick_plain.png",
+      "ts_utc": "2026-12-30T08:14:45.330Z",
+      "bytes": 740044,
+      "sha256": "4b4d2d5c8d358dfa3eb712898b48376b54bdf9c93724c4d708c3698198be83a3",
+      "tag": "p07_t4_pick_plain",
+      "note": "after Pick a Shot plain"
+    },
+    {
+      "n": 66,
+      "file": "066_p07_t4_plain_choose.png",
+      "ts_utc": "2026-12-30T08:15:47.769Z",
+      "bytes": 735610,
+      "sha256": "094a64c3300ac5b27cc7fe4424c4f1e277ce56fa5e817e417a62e252f58a6e1f",
+      "tag": "p07_t4_plain_choose",
+      "note": "4s later"
+    },
+    {
+      "n": 67,
+      "file": "067_p07_t4_sel.png",
+      "ts_utc": "2026-12-30T08:16:47.911Z",
+      "bytes": 710450,
+      "sha256": "c9cd6469472d61b4b1948151553bb96bbe461c853c4a4289a2f8c9a85c97c771",
+      "tag": "p07_t4_sel",
+      "note": "after selecting center glass"
+    },
+    {
+      "n": 68,
+      "file": "068_p07_t4_after_choose.png",
+      "ts_utc": "2026-12-30T08:16:55.514Z",
+      "bytes": 725283,
+      "sha256": "e44287ca8e1a64b4fbb2eb5609802e2bec83dc5f9fa4c35a3f01eafc5f92d17f",
+      "tag": "p07_t4_after_choose",
+      "note": "after Choose"
+    },
+    {
+      "n": 69,
+      "file": "069_p07_t4_sel_left.png",
+      "ts_utc": "2026-12-30T08:18:08.996Z",
+      "bytes": 662223,
+      "sha256": "f96ef5ecf157adfb1ed395414cfca8db01487988a7068015ca1ad2866016e396",
+      "tag": "p07_t4_sel_left",
+      "note": "after selecting left glass top"
+    },
+    {
+      "n": 70,
+      "file": "070_p07_t4_enter.png",
+      "ts_utc": "2026-12-30T08:18:14.010Z",
+      "bytes": 693315,
+      "sha256": "bbd9dd7902de3f391ce267b19dd4ecd48f83ec85cba0fc94a1a01ba04e09f5d5",
+      "tag": "p07_t4_enter",
+      "note": "after ENTER"
+    },
+    {
+      "n": 71,
+      "file": "071_p07_t4_after_drink.png",
+      "ts_utc": "2026-12-30T08:19:02.897Z",
+      "bytes": 768268,
+      "sha256": "146531f603d26e681bb572aa8b155e85254668fdea4e26d4affd9b827f36c050",
+      "tag": "p07_t4_after_drink",
+      "note": "5s after drink"
+    },
+    {
+      "n": 72,
+      "file": "072_p07_t4_after_click430.png",
+      "ts_utc": "2026-12-30T08:19:08.294Z",
+      "bytes": 754646,
+      "sha256": "c1500542a97ee7cdb54fe8cca8d3f009a44a7856caf45326683169013a532c04",
+      "tag": "p07_t4_after_click430",
+      "note": "after click 480,430"
+    },
+    {
+      "n": 73,
+      "file": "073_p07_t4_dlg1.png",
+      "ts_utc": "2026-12-30T08:19:46.225Z",
+      "bytes": 587331,
+      "sha256": "0a80c67cc386479719d1d072bf1e05f6d9fdb017b15de32c4ec2b022badddc1e",
+      "tag": "p07_t4_dlg1",
+      "note": "click1"
+    },
+    {
+      "n": 74,
+      "file": "074_p07_t4_dlg2.png",
+      "ts_utc": "2026-12-30T08:19:50.123Z",
+      "bytes": 78648,
+      "sha256": "ef7d94abcd34f3aed502785de69b4f49f93271a081cc3b2719c5178ba5f14d5f",
+      "tag": "p07_t4_dlg2",
+      "note": "click2"
+    },
+    {
+      "n": 75,
+      "file": "075_p07_t4_dlg3.png",
+      "ts_utc": "2026-12-30T08:19:55.173Z",
+      "bytes": 680443,
+      "sha256": "c030f323f82df2535aeb84e2c8c83db5b686d1909ed4ec019b89cc274396b059",
+      "tag": "p07_t4_dlg3",
+      "note": "click3"
+    },
+    {
+      "n": 76,
+      "file": "076_p07_r2_t1_phase.png",
+      "ts_utc": "2026-12-30T08:20:38.341Z",
+      "bytes": 707910,
+      "sha256": "f698003423277e8ac20d265a78fe7dfc867929387921bb23c8a705cc9279b394",
+      "tag": "p07_r2_t1_phase",
+      "note": "new round t1 after lockin"
+    },
+    {
+      "n": 77,
+      "file": "077_p07_r2_t1_phase2.png",
+      "ts_utc": "2026-12-30T08:21:24.957Z",
+      "bytes": 704185,
+      "sha256": "0bd8566f5b5e92c4938ee7bb0fe13afc71aeb7f38c279b6644e91e252f428228",
+      "tag": "p07_r2_t1_phase2",
+      "note": "4s later"
+    },
+    {
+      "n": 78,
+      "file": "078_p07_r2_t1_choose.png",
+      "ts_utc": "2026-12-30T08:22:17.760Z",
+      "bytes": 722398,
+      "sha256": "1485a154d74ae720cd28ced4817b80d9434857040385e4e1adea1d8a3d47ab70",
+      "tag": "p07_r2_t1_choose",
+      "note": "after pick a shot"
+    },
+    {
+      "n": 79,
+      "file": "079_p07_r2_t1_drank.png",
+      "ts_utc": "2026-12-30T08:22:23.663Z",
+      "bytes": 689041,
+      "sha256": "963507cc74a47b72de36fe4c883064bcd646a4f51507dfd22fb8f63d976de0e9",
+      "tag": "p07_r2_t1_drank",
+      "note": "after clicking left glass top"
+    },
+    {
+      "n": 80,
+      "file": "080_p07_r2_t1_res.png",
+      "ts_utc": "2026-12-30T08:23:32.829Z",
+      "bytes": 538108,
+      "sha256": "711af811efa93ac37830510db27f971c591ec8df41fd21625b1ac12107600adb",
+      "tag": "p07_r2_t1_res",
+      "note": "6s after drink"
+    },
+    {
+      "n": 81,
+      "file": "081_p07_r2_t1_res2.png",
+      "ts_utc": "2026-12-30T08:23:37.927Z",
+      "bytes": 498184,
+      "sha256": "50052628c3ca023ba33fb6543e4ce5bb9596c03068a7a5866fc05b96310b5830",
+      "tag": "p07_r2_t1_res2",
+      "note": "after click"
+    },
+    {
+      "n": 82,
+      "file": "082_p07_r2_after_discard.png",
+      "ts_utc": "2026-12-30T08:24:29.101Z",
+      "bytes": 528250,
+      "sha256": "03bad93bd0e56a4275fca4c27160552c34e5e6a669fce484d068015d3b477dfb",
+      "tag": "p07_r2_after_discard",
+      "note": "after Discard"
+    },
+    {
+      "n": 83,
+      "file": "083_p07_r2_after_discard2.png",
+      "ts_utc": "2026-12-30T08:25:15.541Z",
+      "bytes": 541468,
+      "sha256": "99a2cfde7082182d87ed502bf7f925e2f2d301d62201ccc6019365cfa75fd922",
+      "tag": "p07_r2_after_discard2",
+      "note": "after Discard confirm"
+    },
+    {
+      "n": 84,
+      "file": "084_p07_r2_after_discard3.png",
+      "ts_utc": "2026-12-30T08:25:57.833Z",
+      "bytes": 678115,
+      "sha256": "9b25ad3725f53759a11a86a975e734f608513f7f84ddea361c628736346005b7",
+      "tag": "p07_r2_after_discard3",
+      "note": "3s after discard anim"
+    },
+    {
+      "n": 85,
+      "file": "085_p07_r2_t2_after_lockin.png",
+      "ts_utc": "2026-12-30T08:26:42.951Z",
+      "bytes": 709735,
+      "sha256": "599cd83fc723689e75d9aca77e8f33849a30f3d786f67bbf08a72244401f4e1f",
+      "tag": "p07_r2_t2_after_lockin",
+      "note": "11s after Lock In t2"
+    },
+    {
+      "n": 86,
+      "file": "086_p07_r2_t2_b.png",
+      "ts_utc": "2026-12-30T08:27:57.618Z",
+      "bytes": 709853,
+      "sha256": "808b75d0988f683fe1400fb178bad74ae72245c403b4776bcb4b901520fe4da8",
+      "tag": "p07_r2_t2_b",
+      "note": "3s later"
+    },
+    {
+      "n": 87,
+      "file": "087_p07_r2_t2_drank.png",
+      "ts_utc": "2026-12-30T08:29:18.497Z",
+      "bytes": 710850,
+      "sha256": "9f9d099fc8211b36c216a8ed37b97d58b54ad2b207ff3279a40f3df295b18a61",
+      "tag": "p07_r2_t2_drank",
+      "note": "9s after glass"
+    },
+    {
+      "n": 88,
+      "file": "088_p07_r2_t2_picked.png",
+      "ts_utc": "2026-12-30T08:30:05.988Z",
+      "bytes": 739788,
+      "sha256": "6a729f4cc2303cdccac8ffc3629ae65a3f8a34ecce9a5dd197cbd7410bff8954",
+      "tag": "p07_r2_t2_picked",
+      "note": "after Pick a Shot"
+    },
+    {
+      "n": 89,
+      "file": "089_p07_r2_t2_drank2.png",
+      "ts_utc": "2026-12-30T08:30:16.857Z",
+      "bytes": 721511,
+      "sha256": "2a90e1d454303ae7a699221e12e0e0312bcba5b8ead7817393c1400014f8013b",
+      "tag": "p07_r2_t2_drank2",
+      "note": "8s after glass"
+    },
+    {
+      "n": 90,
+      "file": "090_p07_r2_t2_choose.png",
+      "ts_utc": "2026-12-30T08:31:13.785Z",
+      "bytes": 693285,
+      "sha256": "0c066d8c004bd2cd25f0752851ad9b4de07b75f7bf3c6b738d9ba489b534457e",
+      "tag": "p07_r2_t2_choose",
+      "note": "after Choose"
+    },
+    {
+      "n": 91,
+      "file": "091_p07_r2_t2_glassagain.png",
+      "ts_utc": "2026-12-30T08:31:20.914Z",
+      "bytes": 719389,
+      "sha256": "c09d30276bb3efc7027002c0a8ac5fa65011ef5b5776d796cf1758bf05df2b4a",
+      "tag": "p07_r2_t2_glassagain",
+      "note": "after clicking left glass again"
+    },
+    {
+      "n": 92,
+      "file": "092_p07_r2_t2_pick3.png",
+      "ts_utc": "2026-12-30T08:32:23.843Z",
+      "bytes": 698059,
+      "sha256": "a6afda2bed9d4cb97c3f5edf6f4ed1147633c5b53d3d32164af100c51080c578",
+      "tag": "p07_r2_t2_pick3",
+      "note": "active choose: click left glass"
+    },
+    {
+      "n": 93,
+      "file": "093_p07_r2_t2_pick4.png",
+      "ts_utc": "2026-12-30T08:32:30.043Z",
+      "bytes": 701571,
+      "sha256": "e481d11b27421111f72d554d8ac049965096b1e1a25ed5a50fdb385d586568b0",
+      "tag": "p07_r2_t2_pick4",
+      "note": "then Choose"
+    },
+    {
+      "n": 94,
+      "file": "094_p07_r2_t2_res.png",
+      "ts_utc": "2026-12-30T08:33:30.530Z",
+      "bytes": 723781,
+      "sha256": "59a9b5eec08747ef9d5fb1b3d2bdcb75c55b7bcba2335c8f4ba64191411ae714",
+      "tag": "p07_r2_t2_res",
+      "note": "6s later"
+    },
+    {
+      "n": 95,
+      "file": "095_p07_r2_t2_res2.png",
+      "ts_utc": "2026-12-30T08:33:34.873Z",
+      "bytes": 745119,
+      "sha256": "67e2f7d8cdc4406cfb92f636491f5102f0a39a0e3ce3fd7c7d833690c2aa2f04",
+      "tag": "p07_r2_t2_res2",
+      "note": "after click"
+    },
+    {
+      "n": 96,
+      "file": "096_p07_r2_t2_d1.png",
+      "ts_utc": "2026-12-30T08:34:13.156Z",
+      "bytes": 747959,
+      "sha256": "6f331a9f37713b85713eb8c88fa711cb8ac0b9ec7164beb4726adfbc7c1ef0a1",
+      "tag": "p07_r2_t2_d1",
+      "note": "d1"
+    },
+    {
+      "n": 97,
+      "file": "097_p07_r2_t2_d2.png",
+      "ts_utc": "2026-12-30T08:34:17.213Z",
+      "bytes": 745500,
+      "sha256": "c5fea49a6c0b6662467ee4c1246510674148ae8b9fcea4e940eb5f3198a9837a",
+      "tag": "p07_r2_t2_d2",
+      "note": "d2"
+    },
+    {
+      "n": 98,
+      "file": "098_p07_r2_t2_d3.png",
+      "ts_utc": "2026-12-30T08:34:21.056Z",
+      "bytes": 80667,
+      "sha256": "676f6dfbea3ca5c3f1aaeb0a333e239c20cc5e8f3fb60f2526e4e72c3fb21868",
+      "tag": "p07_r2_t2_d3",
+      "note": "d3"
+    },
+    {
+      "n": 99,
+      "file": "099_p07_r2_t2_d4.png",
+      "ts_utc": "2026-12-30T08:34:25.781Z",
+      "bytes": 753617,
+      "sha256": "3ef061171e1d2a16f71c90694bef3eaa38ad7a575f2fb8b015dcfa36ae39e6fb",
+      "tag": "p07_r2_t2_d4",
+      "note": "d4"
+    },
+    {
+      "n": 100,
+      "file": "100_p07_r2_t2_e1.png",
+      "ts_utc": "2026-12-30T08:35:11.686Z",
+      "bytes": 749742,
+      "sha256": "1eda0a25913a667388215210ee04a129fec606f68e2f37ce41d63ad6afc251cd",
+      "tag": "p07_r2_t2_e1",
+      "note": "e1"
+    },
+    {
+      "n": 101,
+      "file": "101_p07_r2_t2_e2.png",
+      "ts_utc": "2026-12-30T08:35:17.041Z",
+      "bytes": 721832,
+      "sha256": "3e47e5482645667779b9eda7d89593d81352e382c60444ec50311a89df9e82ce",
+      "tag": "p07_r2_t2_e2",
+      "note": "e2"
+    },
+    {
+      "n": 102,
+      "file": "102_p07_r2_t2_e3.png",
+      "ts_utc": "2026-12-30T08:35:22.359Z",
+      "bytes": 749846,
+      "sha256": "ac612a5cd50ef177569710ff19fe85d655c4352092ab7808d5dd4f91cfa00235",
+      "tag": "p07_r2_t2_e3",
+      "note": "e3"
+    },
+    {
+      "n": 103,
+      "file": "103_p07_r2_t2_e4.png",
+      "ts_utc": "2026-12-30T08:35:28.117Z",
+      "bytes": 749320,
+      "sha256": "982b1b99475e6d6e8afe3c5a061989c6480aa47981e7addce6b8d2f6adfb4374",
+      "tag": "p07_r2_t2_e4",
+      "note": "e4"
+    },
+    {
+      "n": 104,
+      "file": "104_p07_r2_t2_f1.png",
+      "ts_utc": "2026-12-30T08:36:10.905Z",
+      "bytes": 717731,
+      "sha256": "b32a557139f87fcf63365c7bca6cc22be763233d7acb3b94e3872efacf462c63",
+      "tag": "p07_r2_t2_f1",
+      "note": "f1"
+    },
+    {
+      "n": 105,
+      "file": "105_p07_r2_t2_f2.png",
+      "ts_utc": "2026-12-30T08:36:15.636Z",
+      "bytes": 750866,
+      "sha256": "d4a110546883e1487c2d8d85c0fe5c6a505a5c9ff83fad1e68c2a4ab21a12e5c",
+      "tag": "p07_r2_t2_f2",
+      "note": "f2"
+    },
+    {
+      "n": 106,
+      "file": "106_p07_r2_t2_f3.png",
+      "ts_utc": "2026-12-30T08:36:20.742Z",
+      "bytes": 529294,
+      "sha256": "023b40f1c745cd0395a5b65fbd341f82881c8a0c9535215bdcac02ba571c1cd7",
+      "tag": "p07_r2_t2_f3",
+      "note": "f3"
+    },
+    {
+      "n": 107,
+      "file": "107_p07_r2_t2_f4.png",
+      "ts_utc": "2026-12-30T08:36:24.519Z",
+      "bytes": 220966,
+      "sha256": "2c9a9738c3292ea860fe037a4ae3e843c50c7856cdbe98c60bac3ddffed099fe",
+      "tag": "p07_r2_t2_f4",
+      "note": "f4"
+    },
+    {
+      "n": 108,
+      "file": "108_p07_r2_t2_f5.png",
+      "ts_utc": "2026-12-30T08:36:29.525Z",
+      "bytes": 174149,
+      "sha256": "4d2a19a62fb6af3629edfa7ea5f86cb8077287cf0f60b85451f086eb561c98a2",
+      "tag": "p07_r2_t2_f5",
+      "note": "f5"
+    },
+    {
+      "n": 109,
+      "file": "109_p07_r2_t2_level.png",
+      "ts_utc": "2026-12-30T08:37:29.897Z",
+      "bytes": 225810,
+      "sha256": "a7be97cfc0487d839023dcd41539f0b3bb45a11a669602305c49c92356d3bd4b",
+      "tag": "p07_r2_t2_level",
+      "note": "after LEVEL popup OK"
+    },
+    {
+      "n": 110,
+      "file": "110_p07_r2_t2_level_b.png",
+      "ts_utc": "2026-12-30T08:37:32.291Z",
+      "bytes": 225810,
+      "sha256": "a7be97cfc0487d839023dcd41539f0b3bb45a11a669602305c49c92356d3bd4b",
+      "tag": "p07_r2_t2_level_b",
+      "note": "1s later"
+    },
+    {
+      "n": 111,
+      "file": "111_p07_r2_after_level_ok.png",
+      "ts_utc": "2026-12-30T08:38:38.598Z",
+      "bytes": 386179,
+      "sha256": "aeb17115b349d1a41cd14693ba207d7f5e8b5363be2420e28885fa1016db8afa",
+      "tag": "p07_r2_after_level_ok",
+      "note": "after level screen OK"
+    },
+    {
+      "n": 112,
+      "file": "112_p07_now2.png",
+      "ts_utc": "2026-12-30T08:39:31.068Z",
+      "bytes": 729377,
+      "sha256": "6188172c85c460c178055dceb50bd75464e1573e1100aa153ac4c860ad75f907",
+      "tag": "p07_now2",
+      "note": "state after OK+autosave"
+    },
+    {
+      "n": 113,
+      "file": "113_p07_g1.png",
+      "ts_utc": "2026-12-30T08:39:59.321Z",
+      "bytes": 756833,
+      "sha256": "d16ae7db121765dc90af7b4ef66d5e3c14edb0ecf5d03998801e3723028f293d",
+      "tag": "p07_g1",
+      "note": "g1"
+    },
+    {
+      "n": 114,
+      "file": "114_p07_g2.png",
+      "ts_utc": "2026-12-30T08:40:03.784Z",
+      "bytes": 756904,
+      "sha256": "9ddd1006fe413fb6047772f9ae190b6de05c633ae9888fbc0aff5f4d80e176f4",
+      "tag": "p07_g2",
+      "note": "g2"
+    },
+    {
+      "n": 115,
+      "file": "115_p07_g3.png",
+      "ts_utc": "2026-12-30T08:40:08.854Z",
+      "bytes": 757339,
+      "sha256": "517773e683c53c27d0f933a7fa22d3041be873d9aa7b2fbccc4ba64bde1ded15",
+      "tag": "p07_g3",
+      "note": "g3"
+    },
+    {
+      "n": 116,
+      "file": "116_p07_g4.png",
+      "ts_utc": "2026-12-30T08:40:43.412Z",
+      "bytes": 753850,
+      "sha256": "0a8bae22930fb41286d10ba7b036acc93a42c6b4f569e4856ec4748d9c73c4cf",
+      "tag": "p07_g4",
+      "note": "after SPACE"
+    },
+    {
+      "n": 117,
+      "file": "117_p07_g5.png",
+      "ts_utc": "2026-12-30T08:40:47.388Z",
+      "bytes": 480472,
+      "sha256": "fc0b7d3543687a11ee30579dc6143784afcf3fb61dc86c1dc4bc59e080866686",
+      "tag": "p07_g5",
+      "note": "after click arrow"
+    },
+    {
+      "n": 118,
+      "file": "118_p07_g6.png",
+      "ts_utc": "2026-12-30T08:41:19.040Z",
+      "bytes": 479600,
+      "sha256": "67fe944e0fdc02bf77f10ea280db1960d8cd107bb5bdf1a04e574e9f527f8cae",
+      "tag": "p07_g6",
+      "note": "3s after arrow"
+    },
+    {
+      "n": 119,
+      "file": "119_p07_g7.png",
+      "ts_utc": "2026-12-30T08:41:23.207Z",
+      "bytes": 477891,
+      "sha256": "772ade307b7a2b69992103dd4b7700feb3d2c178c676957368ad18ba86ab10de",
+      "tag": "p07_g7",
+      "note": "after another arrow click"
+    },
+    {
+      "n": 120,
+      "file": "120_p07_g8.png",
+      "ts_utc": "2026-12-30T08:42:00.117Z",
+      "bytes": 479808,
+      "sha256": "9609bef86bb47e82c2febd22bd6bc9aaf1459d441e8a65808b55afacf0d97e35",
+      "tag": "p07_g8",
+      "note": "5s later"
+    },
+    {
+      "n": 121,
+      "file": "121_p07_g9.png",
+      "ts_utc": "2026-12-30T08:42:04.111Z",
+      "bytes": 374700,
+      "sha256": "2fa7e0b3955080fbb6ba286699189f35a92641393d8055fe033f1cb8c2cafbe7",
+      "tag": "p07_g9",
+      "note": "after ESC"
+    },
+    {
+      "n": 122,
+      "file": "122_p07_h1.png",
+      "ts_utc": "2026-12-30T08:42:38.371Z",
+      "bytes": 476981,
+      "sha256": "9de91b599eaf1321d4cacb6ed01e998c408d2884ee7c2adbc74a296344f72eb4",
+      "tag": "p07_h1",
+      "note": "after Back"
+    },
+    {
+      "n": 123,
+      "file": "123_p07_h2.png",
+      "ts_utc": "2026-12-30T08:42:46.195Z",
+      "bytes": 477604,
+      "sha256": "914fe26e18fab63f2d33aa230a94601a2545ce9f739efab7435a0ba63a2a72c7",
+      "tag": "p07_h2",
+      "note": "6s later"
+    },
+    {
+      "n": 124,
+      "file": "124_p07_h3.png",
+      "ts_utc": "2026-12-30T08:43:24.636Z",
+      "bytes": 560891,
+      "sha256": "fce93baa09a066aa441083c25045e7b4ba32805e86c4730e626a4c49fa0bf318",
+      "tag": "p07_h3",
+      "note": "after W"
+    },
+    {
+      "n": 125,
+      "file": "125_p07_h4.png",
+      "ts_utc": "2026-12-30T08:43:28.558Z",
+      "bytes": 382345,
+      "sha256": "7f4e74de08e1d6d0638bfb0c23e348b5f50e9e5334cdb46b27f0c2669385b623",
+      "tag": "p07_h4",
+      "note": "after S"
+    },
+    {
+      "n": 126,
+      "file": "126_p07_h5.png",
+      "ts_utc": "2026-12-30T08:43:33.074Z",
+      "bytes": 373221,
+      "sha256": "eeef43cfbafb9e6383a24c9424b7270deb71ced565db69c384f065e1d5a192fc",
+      "tag": "p07_h5",
+      "note": "after ENTER"
+    },
+    {
+      "n": 127,
+      "file": "127_p07_i1.png",
+      "ts_utc": "2026-12-30T08:48:42.055Z",
+      "bytes": 381369,
+      "sha256": "28ac8540cf2c5c38e43332f1be05dea25501f050f577aedbf702cc64dcf0e4c5",
+      "tag": "p07_i1",
+      "note": "i1"
+    },
+    {
+      "n": 128,
+      "file": "128_p07_i2.png",
+      "ts_utc": "2026-12-30T08:48:47.133Z",
+      "bytes": 382831,
+      "sha256": "62c8e062299f9baee4b2ba0e695eda38bb4d50ca3706115710a562f9b604b98e",
+      "tag": "p07_i2",
+      "note": "i2"
+    },
+    {
+      "n": 129,
+      "file": "129_p07_i3.png",
+      "ts_utc": "2026-12-30T08:48:51.903Z",
+      "bytes": 378457,
+      "sha256": "1facf959520366b8b4659e143b837dd8bdfaa7433720d491b830c9c97f7e1af2",
+      "tag": "p07_i3",
+      "note": "i3"
+    },
+    {
+      "n": 130,
+      "file": "130_p07_j1.png",
+      "ts_utc": "2026-12-30T08:51:50.381Z",
+      "bytes": 366334,
+      "sha256": "d34c21c224b731b60a1bbb593c3e4b65a1781001c1a47b9f76d1e53dbf585c95",
+      "tag": "p07_j1",
+      "note": "j1"
+    },
+    {
+      "n": 131,
+      "file": "131_p07_j2.png",
+      "ts_utc": "2026-12-30T08:51:54.507Z",
+      "bytes": 364026,
+      "sha256": "6c36737a1fc8909397a108f4914e0fa664fc67e0c20f5090723d19541312d23f",
+      "tag": "p07_j2",
+      "note": "j2 space"
+    },
+    {
+      "n": 132,
+      "file": "132_p07_j3.png",
+      "ts_utc": "2026-12-30T08:51:58.666Z",
+      "bytes": 366674,
+      "sha256": "8fa18aa19ade381e72e94dd719fa5a91fec87a47da603d9fa2c9c15df89309d1",
+      "tag": "p07_j3",
+      "note": "j3 enter"
+    },
+    {
+      "n": 133,
+      "file": "133_p07_j4.png",
+      "ts_utc": "2026-12-30T08:52:03.323Z",
+      "bytes": 363046,
+      "sha256": "fdc55c3c827ad9e0f19a4d1b306000ac754a1810afea397302a2667b76172641",
+      "tag": "p07_j4",
+      "note": "j4"
+    }
+  ],
+  "saves": [
+    {
+      "file": "GameData_0740.sav",
+      "sha256": "ad93e2e292b4d6a5c7aaa6b46e449e71ba916a12f038ce05eee19cd794d450a7",
+      "bytes": 2190,
+      "save_class": "/Script/Bacchus.BCS_SaveGame",
+      "gvas_file_version": 3,
+      "header_bytes": 1716,
+      "header_sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "property_order": [
+        "SaveDataVersion",
+        "UnlockedDrinkIDs",
+        "SeenSkillRanks",
+        "AlcoholMax",
+        "Coins",
+        "LastSavedTime"
+      ],
+      "properties": {
+        "SaveDataVersion": 19,
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "SeenSkillRanks": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "AlcoholMax": 15,
+        "Coins": 100,
+        "LastSavedTime": {
+          "ticks": 639342132115460000,
+          "utc": "2026-12-30T07:40:11.546000Z"
+        }
+      },
+      "label": "new-game initial autosave",
+      "role": "written 0.178 s after the Difficulty Confirm click (input log 07:40:11.368Z, client 461,425); value snapshot right after New Game + [Straight] confirm",
+      "evidence_links": [
+        "title shot 002 (07:39:17.923Z): Continue disabled, New Game highlighted",
+        "difficulty shot 003 (trace 2026-12-30T07:40:11.019Z; agent.log 2026-12-30T07:40:11.045Z): coins 100, LEVEL 1/20, 0/30, Max Intoxication 15, Lives 0, Starting Hand 0, Max Hand 2, [Straight] checked",
+        "input log click 07:40:11.368Z (461,425) on Confirm; shot 004 follows at trace 2026-12-30T07:40:16.418Z"
+      ]
+    },
+    {
+      "file": "GameData_after_level.sav",
+      "sha256": "d747a4af4967db7fe2af80f0482a42634cc8f9a28c08835c504f6458990ca658",
+      "bytes": 2467,
+      "save_class": "/Script/Bacchus.BCS_SaveGame",
+      "gvas_file_version": 3,
+      "header_bytes": 1716,
+      "header_sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "property_order": [
+        "SaveDataVersion",
+        "UnlockedDrinkIDs",
+        "CurrentSkillItemIDs",
+        "SeenSkillRanks",
+        "bHasSeenFamRuleSuggest",
+        "bHasSeenFirstPlayHelp",
+        "bHasWonAgainstFam",
+        "AlcoholMax",
+        "Coins",
+        "TotalXP",
+        "LastSavedTime"
+      ],
+      "properties": {
+        "SaveDataVersion": 19,
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "CurrentSkillItemIDs": [
+          2,
+          1
+        ],
+        "SeenSkillRanks": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "bHasSeenFamRuleSuggest": true,
+        "bHasSeenFirstPlayHelp": true,
+        "bHasWonAgainstFam": true,
+        "AlcoholMax": 15,
+        "Coins": 304,
+        "TotalXP": 26,
+        "LastSavedTime": {
+          "ticks": 639342165810650000,
+          "utc": "2026-12-30T08:36:21.065000Z"
+        }
+      },
+      "label": "battle-end autosave before/at LEVEL screen",
+      "role": "written 08:36:21.065Z, between shot 106 (trace 2026-12-30T08:36:20.742Z, last defeat dialogue) and shot 107 (trace 2026-12-30T08:36:24.519Z, LEVEL screen with Autosave Complete toast); shot 107 shows bar mid-fill at 15/30 and settled shots 109/110 show 26/30; input log click at 08:36:21.098Z (480,430) is 33 ms after LastSavedTime, so exact trigger is not established",
+      "evidence_links": [
+        "shot 106 (trace 2026-12-30T08:36:20.742Z): final defeat dialogue, TURN state; input log click 08:36:21.098Z (480,430)",
+        "shot 107 (trace 2026-12-30T08:36:24.519Z): LEVEL 1/20, bar 15/30, Autosave Complete, Skip",
+        "shots 109/110 (trace 2026-12-30T08:37:29.897Z / 2026-12-30T08:37:32.291Z): LEVEL 1/20, bar 26/30"
+      ]
+    },
+    {
+      "file": "GameData_current.sav",
+      "sha256": "b2fee589a0e5b5e9a79fcb0ce44fda071a7da5a0f0ee0820a99b679c83b6314f",
+      "bytes": 4042,
+      "save_class": "/Script/Bacchus.BCS_SaveGame",
+      "gvas_file_version": 3,
+      "header_bytes": 1716,
+      "header_sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "property_order": [
+        "SaveDataVersion",
+        "ClearRoundIndex",
+        "LevelWinCount",
+        "EachRoundWinCounts",
+        "UnlockedDrinkIDs",
+        "CurrentSkillItemIDs",
+        "SeenSkillRanks",
+        "bHasSeenFamRuleSuggest",
+        "bHasSeenFirstPlayHelp",
+        "bHasSeenLevelHelp",
+        "bHasWonAgainstFam",
+        "AlcoholMax",
+        "Coins",
+        "TotalXP",
+        "LastSavedTime",
+        "SearchState"
+      ],
+      "properties": {
+        "SaveDataVersion": 19,
+        "ClearRoundIndex": 1,
+        "LevelWinCount": 1,
+        "EachRoundWinCounts": {
+          "1": 1
+        },
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "CurrentSkillItemIDs": [
+          2,
+          1
+        ],
+        "SeenSkillRanks": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "bHasSeenFamRuleSuggest": true,
+        "bHasSeenFirstPlayHelp": true,
+        "bHasSeenLevelHelp": true,
+        "bHasWonAgainstFam": true,
+        "AlcoholMax": 15,
+        "Coins": 304,
+        "TotalXP": 26,
+        "LastSavedTime": {
+          "ticks": 639342167161860000,
+          "utc": "2026-12-30T08:38:36.186000Z"
+        },
+        "SearchState": {
+          "bInProgress": true,
+          "PlayerAlcohol": 6,
+          "RemainingSearchCount": 2,
+          "MaxSearchCount": 2,
+          "SoulAssignments": [
+            {
+              "SpotName": "PaintingLeft",
+              "SoulID": "SOULS_COMMON_DRUNKARD01"
+            },
+            {
+              "SpotName": "Gramophone",
+              "SoulID": "SOULS_UNIQUE_WRATH01"
+            },
+            {
+              "SpotName": "Armor",
+              "SoulID": "SOULS_UNIQUE_CHARITY01"
+            }
+          ],
+          "RabbitSpotName": "RabbitArmorStool",
+          "RabbitAssignments": [
+            {
+              "SpotName": "RabbitArmorStool",
+              "MemoID": "Memo000",
+              "bFound": false
+            },
+            {
+              "SpotName": "RabbitFamRoomChair",
+              "MemoID": "Memo140",
+              "bFound": false
+            }
+          ]
+        }
+      },
+      "label": "post-LEVEL-OK autosave (hub/search state)",
+      "role": "written 08:38:36.186Z, 1.19 s after LEVEL OK click (input log 08:38:34.997Z, client 480,368) and 2.42 s before shot 111 (trace 2026-12-30T08:38:38.598Z, hub with Autosave Complete toast)",
+      "evidence_links": [
+        "shots 109/110 LEVEL screen OK; log click 08:38:34.997Z (480,368)",
+        "shot 111 (trace 2026-12-30T08:38:38.598Z): hub, Autosave Complete toast",
+        "shot 121 (08:42:04Z): pause menu Level 1 Round 2, coins 304, bar 26/30"
+      ]
+    },
+    {
+      "file": "SystemData_0738.sav",
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "bytes": 1866,
+      "save_class": "/Script/Bacchus.BCS_SystemSaveGame",
+      "gvas_file_version": 3,
+      "header_bytes": 1716,
+      "header_sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "property_order": [
+        "SaveDataVersion",
+        "CultureName"
+      ],
+      "properties": {
+        "SaveDataVersion": 1,
+        "CultureName": "en"
+      },
+      "label": "system settings save",
+      "role": "BCS_SystemSaveGame with CultureName 'en'; no LastSavedTime property",
+      "evidence_links": [
+        "same 1716-byte GVAS header sha256 as the three GameData saves"
+      ]
+    }
+  ],
+  "observations": {
+    "difficulty_screen": {
+      "shot": 3,
+      "ts_utc": "2026-12-30T07:40:11.019Z",
+      "sha256": "9b4f8ecff61cb028b9a996bb9be209094e76ccbd7b93a8b9c34f3691942bc247",
+      "title": "Difficulty",
+      "coins": 100,
+      "level": 1,
+      "max_level": 20,
+      "level_text": "LEVEL 1 /20",
+      "xp_progress": {
+        "current": 0,
+        "next_threshold": 30,
+        "text": "0 /30"
+      },
+      "stats": {
+        "Max Intoxication": 15,
+        "Lives (number of candles)": 0,
+        "Starting Hand Size": 0,
+        "Max Hand Size": 2
+      },
+      "options": [
+        {
+          "label": "[Straight]",
+          "checked": true,
+          "description": "Straightforward difficulty. Recommended for humans who want to savor Hell's liquor."
+        },
+        {
+          "label": "[Strong]",
+          "checked": false,
+          "description": "A stronger dose of difficulty. Recommended for humans who want to puke their guts out on Hell's liquor."
+        }
+      ],
+      "buttons": [
+        "Confirm",
+        "Back"
+      ],
+      "confirm_click": {
+        "ts_utc": "2026-12-30T07:40:11.368Z",
+        "client": [
+          461,
+          425
+        ]
+      },
+      "save_written": "GameData_0740.sav"
+    },
+    "challenge_bonus_panels": [
+      {
+        "id": "P1",
+        "shot": 25,
+        "ts_utc": "2026-12-30T07:49:10.109Z",
+        "sha256": "09a6c7bf9123b005b2414f439c4d8e59e4b869b4d798e13c856a2e95a385e7af",
+        "header": "Level1 Round1 TURN 1",
+        "dialogue": "Think you'll like it?",
+        "hand": [
+          5,
+          1,
+          1
+        ],
+        "femme": {
+          "current": 0,
+          "max": 6
+        },
+        "you": {
+          "current": 0,
+          "max": 15
+        },
+        "coins": 100,
+        "base_score": 7,
+        "type_bonus": 1.5,
+        "type_bonus_label": "x1.5",
+        "house_special": 0,
+        "displayed_bonus": 10,
+        "displayed_text": "+10",
+        "change": null,
+        "screen_note": "View Status opened after first Lock In (shot 024); full Challenge Bonus panel visible"
+      },
+      {
+        "id": "P2",
+        "shot": 31,
+        "ts_utc": "2026-12-30T07:51:00.642Z",
+        "sha256": "150c812f3d95e16c3636f7e7fdd7581b43de46fc79e6f161065f157723cf449f",
+        "header": "Level1 Round1 TURN 2",
+        "dialogue": "Thi (dialogue typing in progress)",
+        "hand": [
+          5,
+          1,
+          1
+        ],
+        "femme": null,
+        "you": null,
+        "coins": null,
+        "base_score": 7,
+        "type_bonus": 1.5,
+        "type_bonus_label": "x1.5",
+        "house_special": 0,
+        "displayed_bonus": 10,
+        "displayed_text": "+10",
+        "change": 0,
+        "right_card": "Hellspirytus+5",
+        "screen_note": "hand-selection view: coin number not rendered, coin icon only; Change 0; middle 1 highlighted red"
+      },
+      {
+        "id": "P3",
+        "shot": 61,
+        "ts_utc": "2026-12-30T08:11:39.235Z",
+        "sha256": "b04a13e00a865ba41a78765a1880e129a4011d842abf46a8019512b8a6d3e101",
+        "header": "Level1 Round1 TURN 4",
+        "dialogue": "Think you'll like it?",
+        "banner": "Femme's Deception Hellspirytus",
+        "hand": [
+          9,
+          9,
+          5
+        ],
+        "femme": {
+          "current": 3,
+          "max": 6
+        },
+        "you": {
+          "current": 7,
+          "max": 15
+        },
+        "coins": 130,
+        "base_score": 23,
+        "type_bonus": 1.5,
+        "type_bonus_label": "x1.5",
+        "house_special": 0,
+        "displayed_bonus": 34,
+        "displayed_text": "+34",
+        "change": null
+      },
+      {
+        "id": "P4",
+        "shot": 76,
+        "ts_utc": "2026-12-30T08:20:38.341Z",
+        "sha256": "f698003423277e8ac20d265a78fe7dfc867929387921bb23c8a705cc9279b394",
+        "header": "Level1 Round1 TURN 1",
+        "dialogue": "How about a combo like this?",
+        "hand": [
+          5,
+          5,
+          1
+        ],
+        "femme": {
+          "current": 0,
+          "max": 6
+        },
+        "you": {
+          "current": 0,
+          "max": 15
+        },
+        "coins": 228,
+        "base_score": 11,
+        "type_bonus": 1.5,
+        "type_bonus_label": "x1.5",
+        "house_special": 0,
+        "displayed_bonus": 16,
+        "displayed_text": "+16",
+        "change": null
+      },
+      {
+        "id": "P5",
+        "shot": 84,
+        "ts_utc": "2026-12-30T08:25:57.833Z",
+        "sha256": "9b25ad3725f53759a11a86a975e734f608513f7f84ddea361c628736346005b7",
+        "header": "Level1 Round1 TURN 2",
+        "dialogue": "So, which one do you want to finish you off?",
+        "hand": [
+          5,
+          5,
+          1
+        ],
+        "femme": {
+          "current": 0,
+          "max": 6
+        },
+        "you": {
+          "current": 0,
+          "max": 15
+        },
+        "coins": 264,
+        "base_score": 11,
+        "type_bonus": 1.5,
+        "type_bonus_label": "x1.5",
+        "house_special": 0,
+        "displayed_bonus": 16,
+        "displayed_text": "+16",
+        "change": 0
+      }
+    ],
+    "challenge_bonus_live_vectors": [
+      {
+        "panel_id": "P1",
+        "shot": 25,
+        "hand": [
+          5,
+          1,
+          1
+        ],
+        "sum_alcohol": 7,
+        "special_count": 0,
+        "max_multiplicity": 2,
+        "formula_type_bonus": 1.5,
+        "observed_type_bonus": 1.5,
+        "formula_bonus": 10,
+        "observed_displayed_bonus": 10,
+        "truncated_fractional_half": true,
+        "cdo_placeholder_28_overwritten": true
+      },
+      {
+        "panel_id": "P2",
+        "shot": 31,
+        "hand": [
+          5,
+          1,
+          1
+        ],
+        "sum_alcohol": 7,
+        "special_count": 0,
+        "max_multiplicity": 2,
+        "formula_type_bonus": 1.5,
+        "observed_type_bonus": 1.5,
+        "formula_bonus": 10,
+        "observed_displayed_bonus": 10,
+        "truncated_fractional_half": true,
+        "cdo_placeholder_28_overwritten": true
+      },
+      {
+        "panel_id": "P3",
+        "shot": 61,
+        "hand": [
+          9,
+          9,
+          5
+        ],
+        "sum_alcohol": 23,
+        "special_count": 0,
+        "max_multiplicity": 2,
+        "formula_type_bonus": 1.5,
+        "observed_type_bonus": 1.5,
+        "formula_bonus": 34,
+        "observed_displayed_bonus": 34,
+        "truncated_fractional_half": true,
+        "cdo_placeholder_28_overwritten": true
+      },
+      {
+        "panel_id": "P4",
+        "shot": 76,
+        "hand": [
+          5,
+          5,
+          1
+        ],
+        "sum_alcohol": 11,
+        "special_count": 0,
+        "max_multiplicity": 2,
+        "formula_type_bonus": 1.5,
+        "observed_type_bonus": 1.5,
+        "formula_bonus": 16,
+        "observed_displayed_bonus": 16,
+        "truncated_fractional_half": true,
+        "cdo_placeholder_28_overwritten": true
+      },
+      {
+        "panel_id": "P5",
+        "shot": 84,
+        "hand": [
+          5,
+          5,
+          1
+        ],
+        "sum_alcohol": 11,
+        "special_count": 0,
+        "max_multiplicity": 2,
+        "formula_type_bonus": 1.5,
+        "observed_type_bonus": 1.5,
+        "formula_bonus": 16,
+        "observed_displayed_bonus": 16,
+        "truncated_fractional_half": true,
+        "cdo_placeholder_28_overwritten": true
+      }
+    ],
+    "coin_timeline": [
+      {
+        "shot": 3,
+        "ts_utc": "2026-12-30T07:40:11.019Z",
+        "sha256": "9b4f8ecff61cb028b9a996bb9be209094e76ccbd7b93a8b9c34f3691942bc247",
+        "coins": 100,
+        "note": "Difficulty screen after New Game (Continue was disabled on title shot 002)",
+        "delta_to_next": 0,
+        "next_shot": 25,
+        "delta_class": "zero"
+      },
+      {
+        "shot": 25,
+        "ts_utc": "2026-12-30T07:49:10.109Z",
+        "sha256": "09a6c7bf9123b005b2414f439c4d8e59e4b869b4d798e13c856a2e95a385e7af",
+        "coins": 100,
+        "note": "battle Turn 1, Challenge Bonus panel P1",
+        "delta_to_next": 10,
+        "next_shot": 32,
+        "delta_class": "matches_panel",
+        "delta_note": "matches Challenge Bonus panel P1/P2 (+10) observed before the increase; exact AddCoin call not instrumented"
+      },
+      {
+        "shot": 32,
+        "ts_utc": "2026-12-30T07:53:34.922Z",
+        "sha256": "9455a97e73dd0eaa1c5bf3711944f42cb985b10b6f4e86ee50c012a0e8d8e39e",
+        "coins": 110,
+        "note": "after Lock In turn 2; header TURN 2",
+        "delta_to_next": 10,
+        "next_shot": 44,
+        "delta_class": "consistent_with_panel",
+        "delta_note": "step +10; panel at shot 45 (and partly obscured at 44) shows Base 7 x1.5 -> +10, consistent but not event-instrumented"
+      },
+      {
+        "shot": 44,
+        "ts_utc": "2026-12-30T07:59:54.515Z",
+        "sha256": "0c2c550fea8ce87c8df29ff39bc96d799351149f87cc3a0047a815e6b645362d",
+        "coins": 120,
+        "note": "battle TURN 3; Challenge Bonus Base 7 x1.5 -> +10 visible",
+        "delta_to_next": 0,
+        "next_shot": 45,
+        "delta_class": "zero"
+      },
+      {
+        "shot": 45,
+        "ts_utc": "2026-12-30T08:00:32.447Z",
+        "sha256": "16f657355e806a633863ca8f6b95ce5692326fecb0e3af3eb84da91462b47eb6",
+        "coins": 120,
+        "note": "battle TURN 3",
+        "delta_to_next": 10,
+        "next_shot": 61,
+        "delta_class": "consistent_with_panel",
+        "delta_note": "step +10 at the TURN 4 board (shot 61); panel at shot 45 shows Base 7 x1.5 -> +10, consistent but not event-instrumented"
+      },
+      {
+        "shot": 61,
+        "ts_utc": "2026-12-30T08:11:39.235Z",
+        "sha256": "b04a13e00a865ba41a78765a1880e129a4011d842abf46a8019512b8a6d3e101",
+        "coins": 130,
+        "note": "battle TURN 4; Challenge Bonus panel P3 (Base 23 x1.5 -> +34)",
+        "delta_to_next": 98,
+        "next_shot": 75,
+        "delta_class": "unresolved",
+        "delta_note": "unresolved decomposition: includes TURN 4 Challenge Bonus (+34 panel P3) plus other unseen reward(s)"
+      },
+      {
+        "shot": 75,
+        "ts_utc": "2026-12-30T08:19:55.173Z",
+        "sha256": "c030f323f82df2535aeb84e2c8c83db5b686d1909ed4ec019b89cc274396b059",
+        "coins": 228,
+        "note": "dialogue/rule-change transition after TURN 4 drinks",
+        "delta_to_next": 0,
+        "next_shot": 76,
+        "delta_class": "zero"
+      },
+      {
+        "shot": 76,
+        "ts_utc": "2026-12-30T08:20:38.341Z",
+        "sha256": "f698003423277e8ac20d265a78fe7dfc867929387921bb23c8a705cc9279b394",
+        "coins": 228,
+        "note": "new battle TURN 1; Challenge Bonus panel P4 (Base 11 x1.5 -> +16)",
+        "delta_to_next": 16,
+        "next_shot": 80,
+        "delta_class": "matches_panel",
+        "delta_note": "matches Challenge Bonus panel P4 (+16) observed at 228 before the increase at shot 80; exact AddCoin call not instrumented"
+      },
+      {
+        "shot": 80,
+        "ts_utc": "2026-12-30T08:23:32.829Z",
+        "sha256": "711af811efa93ac37830510db27f971c591ec8df41fd21625b1ac12107600adb",
+        "coins": 244,
+        "note": "Hand Size Limit Exceeded card-selection screen after TURN 1 drink",
+        "delta_to_next": 0,
+        "next_shot": 82,
+        "delta_class": "zero"
+      },
+      {
+        "shot": 82,
+        "ts_utc": "2026-12-30T08:24:29.101Z",
+        "sha256": "03bad93bd0e56a4275fca4c27160552c34e5e6a669fce484d068015d3b477dfb",
+        "coins": 244,
+        "note": "Hand Size Limit Exceeded, one card selected (Discard 1/1)",
+        "delta_to_next": 20,
+        "next_shot": 84,
+        "delta_class": "unresolved",
+        "delta_note": "unresolved: +20 occurs between 08:25:15 (discard confirm) and 08:25:57 (TURN 2 board)"
+      },
+      {
+        "shot": 84,
+        "ts_utc": "2026-12-30T08:25:57.833Z",
+        "sha256": "9b25ad3725f53759a11a86a975e734f608513f7f84ddea361c628736346005b7",
+        "coins": 264,
+        "note": "TURN 2 battle board; Challenge Bonus panel P5 (Base 11 x1.5 -> +16)",
+        "delta_to_next": 40,
+        "next_shot": 94,
+        "delta_class": "unresolved",
+        "delta_note": "unresolved decomposition: includes TURN 2 Challenge Bonus (+16 panel P5) plus other unseen reward(s)"
+      },
+      {
+        "shot": 94,
+        "ts_utc": "2026-12-30T08:33:30.530Z",
+        "sha256": "59a9b5eec08747ef9d5fb1b3d2bdcb75c55b7bcba2335c8f4ba64191411ae714",
+        "coins": 304,
+        "note": "after TURN 2 drinks: FEMME 3/6, YOU 6/15, defeat dialogue",
+        "delta_to_next": 0,
+        "next_shot": 95,
+        "delta_class": "zero"
+      },
+      {
+        "shot": 95,
+        "ts_utc": "2026-12-30T08:33:34.873Z",
+        "sha256": "67e2f7d8cdc4406cfb92f636491f5102f0a39a0e3ce3fd7c7d833690c2aa2f04",
+        "coins": 304,
+        "note": "dialogue advance",
+        "delta_to_next": 0,
+        "next_shot": 96,
+        "delta_class": "zero"
+      },
+      {
+        "shot": 96,
+        "ts_utc": "2026-12-30T08:34:13.156Z",
+        "sha256": "6f331a9f37713b85713eb8c88fa711cb8ac0b9ec7164beb4726adfbc7c1ef0a1",
+        "coins": 304,
+        "note": "dialogue",
+        "delta_to_next": 0,
+        "next_shot": 97,
+        "delta_class": "zero"
+      },
+      {
+        "shot": 97,
+        "ts_utc": "2026-12-30T08:34:17.213Z",
+        "sha256": "c5fea49a6c0b6662467ee4c1246510674148ae8b9fcea4e940eb5f3198a9837a",
+        "coins": 304,
+        "note": "dialogue",
+        "delta_to_next": 0,
+        "next_shot": 121,
+        "delta_class": "zero"
+      },
+      {
+        "shot": 121,
+        "ts_utc": "2026-12-30T08:42:04.111Z",
+        "sha256": "2fa7e0b3955080fbb6ba286699189f35a92641393d8055fe033f1cb8c2cafbe7",
+        "coins": 304,
+        "note": "pause menu (MENU): Level 1 Round 2, LEVEL 1/20, 26/30"
+      }
+    ],
+    "matched_coin_deltas": [
+      {
+        "panel_shot": 25,
+        "panel_id": "P1",
+        "panel_bonus": 10,
+        "coin_before": {
+          "shot": 25,
+          "value": 100
+        },
+        "coin_after": {
+          "shot": 32,
+          "value": 110
+        },
+        "delta": 10,
+        "matches": true
+      },
+      {
+        "panel_shot": 76,
+        "panel_id": "P4",
+        "panel_bonus": 16,
+        "coin_before": {
+          "shot": 76,
+          "value": 228
+        },
+        "coin_after": {
+          "shot": 80,
+          "value": 244
+        },
+        "delta": 16,
+        "matches": true
+      }
+    ],
+    "battle_meters": [
+      {
+        "shot": 25,
+        "ts_utc": "2026-12-30T07:49:10.109Z",
+        "sha256": "09a6c7bf9123b005b2414f439c4d8e59e4b869b4d798e13c856a2e95a385e7af",
+        "header": "Level1 Round1 TURN 1",
+        "femme": {
+          "current": 0,
+          "max": 6
+        },
+        "you": {
+          "current": 0,
+          "max": 15
+        },
+        "hand": [
+          5,
+          1,
+          1
+        ],
+        "dialogue": "Think you'll like it?"
+      },
+      {
+        "shot": 32,
+        "ts_utc": "2026-12-30T07:53:34.922Z",
+        "sha256": "9455a97e73dd0eaa1c5bf3711944f42cb985b10b6f4e86ee50c012a0e8d8e39e",
+        "header": "Level1 Round1 TURN 2",
+        "femme": {
+          "current": 1,
+          "max": 6
+        },
+        "you": {
+          "current": 1,
+          "max": 15
+        },
+        "hand": [
+          5,
+          1,
+          1
+        ]
+      },
+      {
+        "shot": 44,
+        "ts_utc": "2026-12-30T07:59:54.515Z",
+        "sha256": "0c2c550fea8ce87c8df29ff39bc96d799351149f87cc3a0047a815e6b645362d",
+        "header": "Level1 Round1 TURN 3",
+        "femme": {
+          "current": 2,
+          "max": 6
+        },
+        "you": {
+          "current": 6,
+          "max": 15
+        },
+        "hand": [
+          5,
+          1,
+          1
+        ],
+        "change": 0
+      },
+      {
+        "shot": 61,
+        "ts_utc": "2026-12-30T08:11:39.235Z",
+        "sha256": "b04a13e00a865ba41a78765a1880e129a4011d842abf46a8019512b8a6d3e101",
+        "header": "Level1 Round1 TURN 4",
+        "femme": {
+          "current": 3,
+          "max": 6
+        },
+        "you": {
+          "current": 7,
+          "max": 15
+        },
+        "hand": [
+          9,
+          9,
+          5
+        ]
+      },
+      {
+        "shot": 70,
+        "ts_utc": "2026-12-30T08:18:14.010Z",
+        "sha256": "bbd9dd7902de3f391ce267b19dd4ecd48f83ec85cba0fc94a1a01ba04e09f5d5",
+        "header": "Rule Change panel",
+        "femme": {
+          "current": 3,
+          "max": 6
+        },
+        "you": {
+          "current": 11,
+          "max": 15
+        },
+        "panel_text": "\"Hellspirytus\" will be added to the bottle options. Its default ABV is 9."
+      },
+      {
+        "shot": 71,
+        "ts_utc": "2026-12-30T08:19:02.897Z",
+        "sha256": "146531f603d26e681bb572aa8b155e85254668fdea4e26d4affd9b827f36c050",
+        "header": "post-drink",
+        "femme": {
+          "current": 6,
+          "max": 6
+        },
+        "you": {
+          "current": 14,
+          "max": 15
+        },
+        "dialogue": "No. No."
+      },
+      {
+        "shot": 76,
+        "ts_utc": "2026-12-30T08:20:38.341Z",
+        "sha256": "f698003423277e8ac20d265a78fe7dfc867929387921bb23c8a705cc9279b394",
+        "header": "Level1 Round1 TURN 1",
+        "femme": {
+          "current": 0,
+          "max": 6
+        },
+        "you": {
+          "current": 0,
+          "max": 15
+        },
+        "hand": [
+          5,
+          5,
+          1
+        ],
+        "dialogue": "How about a combo like this?"
+      },
+      {
+        "shot": 84,
+        "ts_utc": "2026-12-30T08:25:57.833Z",
+        "sha256": "9b25ad3725f53759a11a86a975e734f608513f7f84ddea361c628736346005b7",
+        "header": "Level1 Round1 TURN 2",
+        "femme": {
+          "current": 0,
+          "max": 6
+        },
+        "you": {
+          "current": 0,
+          "max": 15
+        },
+        "hand": [
+          5,
+          5,
+          1
+        ],
+        "dialogue": "So, which one do you want to finish you off?"
+      },
+      {
+        "shot": 94,
+        "ts_utc": "2026-12-30T08:33:30.530Z",
+        "sha256": "59a9b5eec08747ef9d5fb1b3d2bdcb75c55b7bcba2335c8f4ba64191411ae714",
+        "header": "post-drink defeat dialogue",
+        "femme": {
+          "current": 3,
+          "max": 6
+        },
+        "you": {
+          "current": 6,
+          "max": 15
+        },
+        "dialogue": "Nngh... No... I can't... I'm..."
+      },
+      {
+        "shot": 95,
+        "ts_utc": "2026-12-30T08:33:34.873Z",
+        "sha256": "67e2f7d8cdc4406cfb92f636491f5102f0a39a0e3ce3fd7c7d833690c2aa2f04",
+        "header": "dialogue",
+        "dialogue": "Uuur"
+      },
+      {
+        "shot": 106,
+        "ts_utc": "2026-12-30T08:36:20.742Z",
+        "sha256": "023b40f1c745cd0395a5b65fbd341f82881c8a0c9535215bdcac02ba571c1cd7",
+        "header": "final defeat dialogue",
+        "femme": {
+          "current": 4,
+          "max": 6
+        },
+        "you": {
+          "current": 6,
+          "max": 15
+        },
+        "dialogue": "So next time, let's make it a thrilling round, okay?"
+      }
+    ],
+    "level_screen": {
+      "mid_animation": {
+        "shot": 107,
+        "ts_utc": "2026-12-30T08:36:24.519Z",
+        "sha256": "2c9a9738c3292ea860fe037a4ae3e843c50c7856cdbe98c60bac3ddffed099fe",
+        "level": 1,
+        "max_level": 20,
+        "level_text": "LEVEL 1 /20",
+        "bar_text": "15/30",
+        "bar_current": 15,
+        "bar_next": 30,
+        "stats": {
+          "Max Intoxication": 15,
+          "Starting Hand Size": 0,
+          "Max Hand Size": 2,
+          "Lives (number of candles)": 0
+        },
+        "button": "Skip",
+        "toast": "Autosave Complete",
+        "note": "captured 3.45 s after GameData_after_level.sav LastSavedTime (TotalXP=26); bar animation is in progress"
+      },
+      "tutorial_overlay": {
+        "shot": 108,
+        "ts_utc": "2026-12-30T08:36:29.525Z",
+        "sha256": "4d2a19a62fb6af3629edfa7ea5f86cb8077287cf0f60b85451f086eb561c98a2",
+        "text": "The \"Intoxication\" you build up from drinking is your experience! The more you drink, the higher your LEVEL climbs! Your liver evolves!!!",
+        "button": "OK"
+      },
+      "settled": {
+        "shot": 109,
+        "ts_utc": "2026-12-30T08:37:29.897Z",
+        "sha256": "a7be97cfc0487d839023dcd41539f0b3bb45a11a669602305c49c92356d3bd4b",
+        "identical_shots": [
+          110
+        ],
+        "identical_sha256": "a7be97cfc0487d839023dcd41539f0b3bb45a11a669602305c49c92356d3bd4b",
+        "level": 1,
+        "max_level": 20,
+        "level_text": "LEVEL 1 /20",
+        "bar_text": "26/30",
+        "bar_current": 26,
+        "bar_next": 30,
+        "stats": {
+          "Max Intoxication": 15,
+          "Starting Hand Size": 0,
+          "Max Hand Size": 2,
+          "Lives (number of candles)": 0
+        },
+        "buttons": [
+          "OK",
+          "?"
+        ],
+        "note": "shots 109 and 110 are byte-identical; captured after tutorial OK click at 08:37:26.158Z (480,360); trace ts 2026-12-30T08:37:29.897Z / 2026-12-30T08:37:32.291Z"
+      },
+      "after_ok": {
+        "shot": 111,
+        "ts_utc": "2026-12-30T08:38:38.598Z",
+        "sha256": "aeb17115b349d1a41cd14693ba207d7f5e8b5363be2420e28885fa1016db8afa",
+        "toast": "Autosave Complete",
+        "click": {
+          "ts_utc": "2026-12-30T08:38:34.997Z",
+          "client": [
+            480,
+            368
+          ]
+        }
+      },
+      "derived": {
+        "saved_total_xp": 26,
+        "normal_cumulative_xp_reference": [
+          0,
+          30,
+          63,
+          100,
+          141,
+          186,
+          236,
+          290,
+          349,
+          413,
+          482,
+          557,
+          637,
+          723,
+          815,
+          913,
+          1018,
+          1129,
+          1247,
+          1372
+        ],
+        "level_from_reference_table": 1,
+        "progress_text_from_save": "26/30",
+        "mid_animation_value": 15,
+        "note": "bar value 15/30 at shot 107 is an animation intermediate; the pre-battle TotalXP is not directly observable from this capture, so no per-battle XP increment is inferred here."
+      }
+    },
+    "pause_menu": {
+      "shot": 121,
+      "ts_utc": "2026-12-30T08:42:04.111Z",
+      "sha256": "2fa7e0b3955080fbb6ba286699189f35a92641393d8055fe033f1cb8c2cafbe7",
+      "title": "MENU",
+      "coins": 304,
+      "header": "Level 1 Round 2",
+      "level": 1,
+      "max_level": 20,
+      "level_text": "LEVEL 1 /20",
+      "bar_text": "26/30",
+      "bar_current": 26,
+      "bar_next": 30,
+      "stats": {
+        "Max Intoxication": 15,
+        "Lives (number of candles)": 0,
+        "Starting Hand Size": 0,
+        "Max Hand Size": 2
+      },
+      "buttons": [
+        "Drunken Deception",
+        "Settings",
+        "Title Screen",
+        "Quit Game",
+        "Back"
+      ],
+      "subtitle_fragment": "Hm? Wh",
+      "note": "ClearRoundIndex=1 in GameData_current.sav corresponds to the pause-menu 'Level 1 Round 2' header (1 cleared round); hypothesis: displayed round = ClearRoundIndex + 1."
+    }
+  },
+  "owner_cross_check": {
+    "cited_owner_branch": "origin/agent-25/p07 @ ec3fbeb (report reports/tasks/p07.md, doc docs/gameplay/scoring_recovered.md)",
+    "confirmed_by_live": [
+      {
+        "item": "H8/U09 CalcDrinkDeckBonus 0x144decde0",
+        "detail": "hand [5,1,1] Base 7 x1.5 -> +10; hand [9,9,5] Base 23 x1.5 -> +34; hand [5,5,1] Base 11 x1.5 -> +16 (5 panels, 3 distinct hands). All match sum + 5*special, same==2 -> trunc_toward_zero(double(base)*1.5). Not round-half-up (would be 11/35/17)."
+      },
+      {
+        "item": "H8/U09 '+28' CDO placeholder",
+        "detail": "Live panels display +10/+34/+16 (MakeSignedNumberText(OutBonusResult)); +28 never appears."
+      },
+      {
+        "item": "H2/H1 CalcLevelForXP / Normal XP table",
+        "detail": "TotalXP=26 with [Straight] selected shows LEVEL 1/20 and 26/30 progress; threshold 30 matches Normal (Hard first boundary would be 33). GameData_after_level.sav stores TotalXP=26; no PlayerLevel property exists in any save."
+      },
+      {
+        "item": "H3/U03 AddBattleXP saves TotalXP",
+        "detail": "after_level and current saves both carry TotalXP=26 and Coins=304; LEVEL screen (109/110) and pause menu (121) show 26/30."
+      },
+      {
+        "item": "U14/H10 coin persistence",
+        "detail": "Challenge Bonus panel values +10 and +16 match the next observed coin HUD increases (100->110 and 228->244); Coins saved as 304 after level screen and shown 304 at pause menu 121."
+      },
+      {
+        "item": "U11 new-game defaults (DISCREPANCY, see below)",
+        "detail": "live New Game showed 100 coins and Max Intoxication 15; owner CDO states InitialCoins 300 and InitialAlcoholMax 14."
+      }
+    ],
+    "discrepancies": [
+      {
+        "field": "InitialCoins / starting Coins",
+        "owner_claim": "Rule CDO InitialCoins +0xe0 = 300 (MainGameRule ctor 0x144de7ff0)",
+        "live_observation": "New Game (title shot 002: Continue disabled, New Game selected) -> Difficulty screen shot 003 shows 100; GameData_0740.sav written immediately after Confirm has Coins=100; first play coins stay 100 until the first Challenge Bonus (+10 -> 110 at shot 032).",
+        "evidence": [
+          "shot 2",
+          "shot 3",
+          "shot 25",
+          "shot 32",
+          "GameData_0740.sav"
+        ]
+      },
+      {
+        "field": "InitialAlcoholMax / Max Intoxication",
+        "owner_claim": "Rule CDO InitialAlcoholMax +0xf4 = 14",
+        "live_observation": "Difficulty screen shot 003 shows Max Intoxication 15; GameData_0740.sav has AlcoholMax=15; board meter caps read 15 (YOU x/15) and LEVEL/pause screens show Max Intoxication 15 throughout.",
+        "evidence": [
+          "shot 3",
+          "shot 25",
+          "shot 109",
+          "shot 121",
+          "GameData_0740.sav"
+        ]
+      }
+    ],
+    "not_covered_or_still_open": [
+      "B_RUNTIME_CAPTURE final W/L/rank result screen and AddCoinBattleWin per-event timing: not reached; coin deltas +98 (130->228), +20 (244->264), +40 (264->304) include panel values but are not decomposed.",
+      "B_DIFFICULTY_SAVE: no Difficulty property exists in any of the four GVAS saves; [Straight] selection is visible only on the Difficulty UI.",
+      "LP / Starting Hand Size / Max Hand Size / Lives: shown in UI (0/0/2/0) but no matching property in the GameData saves; no LP property observed.",
+      "B_SIGNED_ASNUMBER culture grouping for |N| >= 1000: live values were 10, 34, 16 (all < 1000); not tested.",
+      "B_OVERKILL_RUNTIME: no Overkill bonus widget/banner was observed in this capture; overkill condition not triggered or not reached.",
+      "B_COIN_END_SEMANTIC: WB_Coin tick/End PingPong behavior could not be observed from sparse screenshots.",
+      "RunAlcoholConsumed (+0x258): not serialized in any save; runtime value not instrumented."
+    ]
+  },
+  "exe_anchors": {
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_bytes": 151393064,
+    "image_base": "0x140000000",
+    "note": "First 24 bytes at each owner-cited VA read from the shipping exe; byte match verified locally by tools/rev/p07_agent24_live_validate.py --exe (skipped if exe absent). Owner deliverable remains the source of the deep disassembly/pseudocode.",
+    "anchors": [
+      {
+        "name": "MakeSignedNumberText",
+        "va": "0x144e57270",
+        "rva": "0x4e57270",
+        "section": ".text",
+        "role": "BCS_NumberDisplayLibrary::MakeSignedNumberText (sign/prefix/AsNumber composition; H8 panel consumes OutBonusResult)",
+        "entry24_hex": "48895c240848896c2410565741564881ec900000004863ea"
+      },
+      {
+        "name": "CalcDrinkDeckBonus",
+        "va": "0x144decde0",
+        "rva": "0x4decde0",
+        "section": ".text",
+        "role": "BCS_*::CalcDrinkDeckBonus (H8/U09: sum + 5*special, x1.5/x2 by max multiplicity, trunc toward zero, multiplier floor)",
+        "entry24_hex": "4c8bdc55498d6b884881ec70010000488b050a20a0034833"
+      },
+      {
+        "name": "CalcVictoryCoinReward",
+        "va": "0x144ded2b0",
+        "rva": "0x4ded2b0",
+        "section": ".text",
+        "role": "CalcVictoryCoinReward (H7/U08: mult*alc_sum + overkill per-alcohol, ApplyCoinGainedMultiplier)",
+        "entry24_hex": "48895c240848896c2410488974241848897c242041564883"
+      },
+      {
+        "name": "ApplyCoinGainedMultiplier",
+        "va": "0x144deb5f0",
+        "rva": "0x4deb5f0",
+        "section": ".text",
+        "role": "ApplyCoinGainedMultiplier (H7/U08 float32 multipliers, floor)",
+        "entry24_hex": "48895c2408574883ec508bda488bf985d27f0d8bc2488b5c"
+      },
+      {
+        "name": "AddBattleXP",
+        "va": "0x144e05570",
+        "rva": "0x4e05570",
+        "section": ".text",
+        "role": "AddBattleXP (H3/U03: RunAlcoholConsumed +0x258, total_xp += amount, CalcLevelForXP)",
+        "entry24_hex": "4c8bdc5556574883ec608b815802000033ed4585c089a958"
+      },
+      {
+        "name": "GetEffectiveTotalXP_impl",
+        "va": "0x144e07f00",
+        "rva": "0x4e07f00",
+        "section": ".text",
+        "role": "GetEffectiveTotalXP impl (H3/U03; Normal max(0,total_xp))",
+        "entry24_hex": "48895c24084889742410574883ec300f29742420488bf90f"
+      },
+      {
+        "name": "CalcLevelForXP",
+        "va": "0x144e07fb0",
+        "rva": "0x4e07fb0",
+        "section": ".text",
+        "role": "CalcLevelForXP (H2: sums per-row XP column; Normal boundaries 0/30/63/100)",
+        "entry24_hex": "8954241053415541574883ec604883b9d8020000004c8bf9"
+      },
+      {
+        "name": "GetCumulativeXPTable",
+        "va": "0x144e0a7b0",
+        "rva": "0x4e0a7b0",
+        "section": ".text",
+        "role": "GetCumulativeXPTable (H1: prefix sums; Normal [0,30,63,100,...])",
+        "entry24_hex": "48895c241848896c2420565741564883ec2033ff410fb6f0"
+      },
+      {
+        "name": "GetMaxPlayerLevel",
+        "va": "0x144e0b670",
+        "rva": "0x4e0b670",
+        "section": ".text",
+        "role": "GetMaxPlayerLevel (H2: row count 20)",
+        "entry24_hex": "48895c24104889742418574883ec3033c0488bf9488b89d8"
+      },
+      {
+        "name": "AddCoinHelper",
+        "va": "0x144e12820",
+        "rva": "0x4e12820",
+        "section": ".text",
+        "role": "AddCoinHelper (H10/U14: clamps coin, broadcasts +0x40 {old,new})",
+        "entry24_hex": "48895c2420565741564883ec20488b81d0020000450fb6f0"
+      },
+      {
+        "name": "MainGameRule_ctor",
+        "va": "0x144de7ff0",
+        "rva": "0x4de7ff0",
+        "section": ".text",
+        "role": "BCS_MainGameRule ctor (U11 CDO defaults; live new game differs - see discrepancies)",
+        "entry24_hex": "488bc4488958104889701848897820554154415541564157"
+      },
+      {
+        "name": "IsFamOverkill",
+        "va": "0x144df26b0",
+        "rva": "0x4df26b0",
+        "section": ".text",
+        "role": "IsFamOverkill predicate (H7/H9)",
+        "entry24_hex": "48895c24084889742410574883ec20488b99b800000033f6"
+      }
+    ]
+  },
+  "open_questions": [
+    "Which serializer/runtime writer actually sets initial Coins=100 and AlcoholMax=15 at New Game despite the CDO values 300/14? Next probe: watchpoint on the save write / MainGameRule fields during New Game.",
+    "What produces the extra coin movement in 130->228 (+98 vs +34 panel), 244->264 (+20), 264->304 (+40 vs +16 panel)? Next probe: per-frame coin HUD capture or AddCoinHelper 0x144e12820 breakpoint/hook during a turn resolution.",
+    "Does ClearRoundIndex=1 always render as 'Round 2'? Correlate save snapshots across more rounds.",
+    "Rank/rank-adjustment and final result-screen UI remain uncaptured in this session; a run that reaches a level-clear/result screen is needed."
+  ]
+}

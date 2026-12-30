@@ -1,0 +1,205 @@
+{
+  "schema": "dgps4.p07_agent24.gvas_parsed/1",
+  "files": {
+    "GameData_0740.sav": {
+      "sha256": "ad93e2e292b4d6a5c7aaa6b46e449e71ba916a12f038ce05eee19cd794d450a7",
+      "bytes": 2190,
+      "gvas_file_version": 3,
+      "header_bytes": 1716,
+      "header_sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "save_class": "/Script/Bacchus.BCS_SaveGame",
+      "class_offset": 1716,
+      "post_class_byte": 0,
+      "property_order": [
+        "SaveDataVersion",
+        "UnlockedDrinkIDs",
+        "SeenSkillRanks",
+        "AlcoholMax",
+        "Coins",
+        "LastSavedTime"
+      ],
+      "properties": {
+        "SaveDataVersion": 19,
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "SeenSkillRanks": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "AlcoholMax": 15,
+        "Coins": 100,
+        "LastSavedTime": {
+          "ticks": 639342132115460000,
+          "utc": "2026-12-30T07:40:11.546000Z"
+        }
+      },
+      "footer_hex": "00000000"
+    },
+    "GameData_after_level.sav": {
+      "sha256": "d747a4af4967db7fe2af80f0482a42634cc8f9a28c08835c504f6458990ca658",
+      "bytes": 2467,
+      "gvas_file_version": 3,
+      "header_bytes": 1716,
+      "header_sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "save_class": "/Script/Bacchus.BCS_SaveGame",
+      "class_offset": 1716,
+      "post_class_byte": 0,
+      "property_order": [
+        "SaveDataVersion",
+        "UnlockedDrinkIDs",
+        "CurrentSkillItemIDs",
+        "SeenSkillRanks",
+        "bHasSeenFamRuleSuggest",
+        "bHasSeenFirstPlayHelp",
+        "bHasWonAgainstFam",
+        "AlcoholMax",
+        "Coins",
+        "TotalXP",
+        "LastSavedTime"
+      ],
+      "properties": {
+        "SaveDataVersion": 19,
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "CurrentSkillItemIDs": [
+          2,
+          1
+        ],
+        "SeenSkillRanks": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "bHasSeenFamRuleSuggest": true,
+        "bHasSeenFirstPlayHelp": true,
+        "bHasWonAgainstFam": true,
+        "AlcoholMax": 15,
+        "Coins": 304,
+        "TotalXP": 26,
+        "LastSavedTime": {
+          "ticks": 639342165810650000,
+          "utc": "2026-12-30T08:36:21.065000Z"
+        }
+      },
+      "footer_hex": "00000000"
+    },
+    "GameData_current.sav": {
+      "sha256": "b2fee589a0e5b5e9a79fcb0ce44fda071a7da5a0f0ee0820a99b679c83b6314f",
+      "bytes": 4042,
+      "gvas_file_version": 3,
+      "header_bytes": 1716,
+      "header_sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "save_class": "/Script/Bacchus.BCS_SaveGame",
+      "class_offset": 1716,
+      "post_class_byte": 0,
+      "property_order": [
+        "SaveDataVersion",
+        "ClearRoundIndex",
+        "LevelWinCount",
+        "EachRoundWinCounts",
+        "UnlockedDrinkIDs",
+        "CurrentSkillItemIDs",
+        "SeenSkillRanks",
+        "bHasSeenFamRuleSuggest",
+        "bHasSeenFirstPlayHelp",
+        "bHasSeenLevelHelp",
+        "bHasWonAgainstFam",
+        "AlcoholMax",
+        "Coins",
+        "TotalXP",
+        "LastSavedTime",
+        "SearchState"
+      ],
+      "properties": {
+        "SaveDataVersion": 19,
+        "ClearRoundIndex": 1,
+        "LevelWinCount": 1,
+        "EachRoundWinCounts": {
+          "1": 1
+        },
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "CurrentSkillItemIDs": [
+          2,
+          1
+        ],
+        "SeenSkillRanks": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "bHasSeenFamRuleSuggest": true,
+        "bHasSeenFirstPlayHelp": true,
+        "bHasSeenLevelHelp": true,
+        "bHasWonAgainstFam": true,
+        "AlcoholMax": 15,
+        "Coins": 304,
+        "TotalXP": 26,
+        "LastSavedTime": {
+          "ticks": 639342167161860000,
+          "utc": "2026-12-30T08:38:36.186000Z"
+        },
+        "SearchState": {
+          "bInProgress": true,
+          "PlayerAlcohol": 6,
+          "RemainingSearchCount": 2,
+          "MaxSearchCount": 2,
+          "SoulAssignments": [
+            {
+              "SpotName": "PaintingLeft",
+              "SoulID": "SOULS_COMMON_DRUNKARD01"
+            },
+            {
+              "SpotName": "Gramophone",
+              "SoulID": "SOULS_UNIQUE_WRATH01"
+            },
+            {
+              "SpotName": "Armor",
+              "SoulID": "SOULS_UNIQUE_CHARITY01"
+            }
+          ],
+          "RabbitSpotName": "RabbitArmorStool",
+          "RabbitAssignments": [
+            {
+              "SpotName": "RabbitArmorStool",
+              "MemoID": "Memo000",
+              "bFound": false
+            },
+            {
+              "SpotName": "RabbitFamRoomChair",
+              "MemoID": "Memo140",
+              "bFound": false
+            }
+          ]
+        }
+      },
+      "footer_hex": "00000000"
+    },
+    "SystemData_0738.sav": {
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "bytes": 1866,
+      "gvas_file_version": 3,
+      "header_bytes": 1716,
+      "header_sha256": "d057fa717d33f47a61b79986ac35d2c57cc83fd13c383cebf8af0686bfe60510",
+      "save_class": "/Script/Bacchus.BCS_SystemSaveGame",
+      "class_offset": 1716,
+      "post_class_byte": 0,
+      "property_order": [
+        "SaveDataVersion",
+        "CultureName"
+      ],
+      "properties": {
+        "SaveDataVersion": 1,
+        "CultureName": "en"
+      },
+      "footer_hex": "00000000"
+    }
+  }
+}
