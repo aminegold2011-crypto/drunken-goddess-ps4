@@ -10,6 +10,7 @@ add_library(dg_video_runtime STATIC
   ps4_video_presentation.cpp
   av_runtime.cpp
   av_loop_adapter.cpp
+  av_cue_sequence.cpp
 )
 add_library(dg::runtime ALIAS dg_video_runtime)
 

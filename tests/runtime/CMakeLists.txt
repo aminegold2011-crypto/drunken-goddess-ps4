@@ -103,3 +103,30 @@ endif()
 
 add_test(NAME dg_ps4_video_presentation_tests
   COMMAND dg_ps4_video_presentation_tests)
+
+# Task p19 helper slice (agent-33): recovered AV cue sequence runtime tests
+# over the committed compact table (126 scripts / 1782 events / 42 commands).
+add_executable(dg_av_cue_sequence_tests
+  test_av_cue_sequence_tests.cpp
+)
+target_include_directories(dg_av_cue_sequence_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/.."
+)
+target_link_libraries(dg_av_cue_sequence_tests PRIVATE
+  dg_video_runtime dg_text
+)
+target_compile_features(dg_av_cue_sequence_tests PRIVATE cxx_std_17)
+set_target_properties(dg_av_cue_sequence_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_av_cue_sequence_tests PRIVATE
+  DG_AV_CUE_TABLE_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../data/av/av_cue_table.json"
+)
+if(MSVC)
+  target_compile_options(dg_av_cue_sequence_tests PRIVATE
+    /W4 /permissive- /utf-8 /Zc:__cplusplus)
+else()
+  target_compile_options(dg_av_cue_sequence_tests PRIVATE
+    -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(NAME dg_av_cue_sequence_tests
+  COMMAND dg_av_cue_sequence_tests)
