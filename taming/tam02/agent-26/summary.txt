@@ -1,0 +1,46 @@
+tam02 helper agent-26 — verification summary (run 2026-12-30, RDP C:\dgps4-a26)
+
+Baseline: new export run 52768422933 (taming-unity-export 18249570915, taming-scripts 18248389564)
+Original Assembly-CSharp.dll: 3,724,800 B sha256 2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d
+Harness: Roslyn csc .NET SDK 10.0.405; refs Unity 6000.0.85f1 managed + NetStandard 2.1 + new-export Plugins + Assembly-CSharp-firstpass.dll
+
+1) Baseline full-tree compile (raw new-export scripts, 2 harness parse patches: FertilityCycle.cs invalid Cpp2IL ref expr, Spine.Animation/AnimationState qualification in FacePartTransitions.cs/SelfActions.cs/BodyPoseController.cs):
+   files=387 errors=18376 error_files=299 zero_error=88
+   slice errors=50 (ArinBlinkController 2, ArinBlinkControllerSC 3, ArinController 11, ChapterTitle 3, DataManager 15, GameCalendar 14, LobbyMenuButton 1, PlayerData 1)
+
+2) Same tree + 8 agent-26 override files:
+   files=387 errors=18260 error_files=290 zero_error=97
+   delta: errors -116, error_files -9, zero_error_files +9
+   slice errors=0 (all 8 files: 0 errors, 0 warnings, zero diagnostics lines)
+   diagnostics present in verify run but not in baseline: 0
+   other files: 18 files lost 66 CS0122 errors (DataManager.fonts / PlayerData._shopState accessibility fix); WRMY/Lobby/ShopStateVisibility.cs became zero-error
+   full delta list: 26 files with changed counts (see verification.json)
+
+3) Per-file before->after:
+   ArinBlinkController.cs     2 -> 0  (raw 4763 B 168b8f137d158328 -> ov 2270 B 5cc635d0e9524a99)
+   ArinBlinkControllerSC.cs   3 -> 0  (raw 3625 B 42ae505f35aab4c2 -> ov 1341 B f9235c5697fd5cf4)
+   ArinController.cs         11 -> 0  (raw 7062 B 5bb01726cfa76b95 -> ov 3031 B 9bc77178b3bc90c2)
+   ChapterTitle.cs            3 -> 0  (raw 4251 B b94968a470b030b6 -> ov 1644 B 16d47c82dbabf801)
+   DataManager.cs            15 -> 0  (raw 10452 B 21ec08dbf074ced7 -> ov 3915 B 46bdfd0cac9e8f80)
+   GameCalendar.cs           14 -> 0  (raw 2404 B 7de415103c060c6b -> ov 437 B 30ca85b3dec7d103)
+   LobbyMenuButton.cs         1 -> 0  (raw 1515 B 386fa5988571dcd6 -> ov 962 B 447364e463e98125)
+   PlayerData.cs              1 -> 0  (raw 9632 B e40ef5720983a23e -> ov 9116 B 2a426485af2f65de)
+
+4) API surface check (subset compile of 8 overrides + external stubs -> agent26-subset.dll 22016 B, ilspycmd -il field/method compare vs original new Assembly-CSharp.dll):
+   ArinBlinkController     fields 11/11 methods 8/8   missing 0 extra 0
+   ArinBlinkControllerSC   fields  5/5  methods 7/7   missing 0 extra 0
+   ArinController          fields 11/11 methods 14/14 missing 0 extra 0
+   ChapterTitle            fields  3/3  methods 9/9   missing 0 extra 0
+   DataManager             fields  9/9  methods 16/16 missing 0 extra 0
+   GameCalendar            fields  1/1  methods 3/3   missing 0 extra 0
+   LobbyMenuButton         fields  4/4  methods 5/5   missing 0 extra 0
+   PlayerData              fields 172/172 methods 7/7 missing 0 extra 0
+   Deliberate differences: DataManager.fonts private->internal, PlayerData._shopState private->internal; event backing field OnLanguageChanged re-emitted by field-like event; iterator state machines re-emitted by Roslyn.
+
+5) GameCalendar standalone .NET console test (dotnet run --project caltest -c Release):
+   1/1/1=0, 1/1/2=1, 1/6/12=1, month days 31 28 31 30 31 30 31 31 30 31 30 31, bad=0 (all 365 days of year 1 increment weekday by +1 mod 7; 1/12/31=0 -> 2/1/1=1)
+
+Known hypotheses / unresolved (no native binary available):
+   - DataManager.AdvanceGameDate trailing call lost at native offset 423 -> implemented AutoSave() (medium-high confidence)
+   - ArinController.SetHappy/SetSad/SetAngry/SetShy blushing/contempt bool args lost -> (false,false)/(false,false)/(false,true)/(true,false)
+   - ArinBlinkController.OnEnable body, SetSeasonalClothes month->sprite mapping, BlinkLoop yield body; ArinBlinkControllerSC.BlinkLoop yield body (missing jump targets / indirect jump in lifted IL)
