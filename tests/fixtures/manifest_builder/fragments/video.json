@@ -1,0 +1,25 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "e04-video/1.0",
+  "notes": "synthetic fixture video payload (not game content)",
+  "entries": [
+    {
+      "path": "video/intro.mp4",
+      "type": "video",
+      "format": "mp4",
+      "source": "../source/video/intro_synthetic.bin",
+      "storage": "loose",
+      "residency": "ondemand",
+      "priority": 30,
+      "meta": {
+        "container": "mp4",
+        "video_codec": "h264",
+        "width": 320,
+        "height": 240,
+        "duration_ms": 1000,
+        "fps": 30,
+        "has_audio": false
+      }
+    }
+  ]
+}
