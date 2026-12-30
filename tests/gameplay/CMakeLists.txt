@@ -104,6 +104,52 @@ if(TARGET dg_gameplay_session)
     dg_warnings)
 endif()
 
+# p16 agent-51 independent search/collection conformance harness (new files
+# only). The target auto-enables once the recovered native_* search API exists
+# in gameplay/search_collection.h; it is a safe no-op on branches without it.
+include(CheckCXXSourceCompiles)
+set(_dg_p16_agent51_saved_try_type "${CMAKE_TRY_COMPILE_TARGET_TYPE}")
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+set(CMAKE_REQUIRED_INCLUDES "${CMAKE_CURRENT_SOURCE_DIR}/../../src")
+check_cxx_source_compiles([[
+#include <cstdint>
+#include <map>
+#include "gameplay/search_collection.h"
+int main() {
+  using namespace dg::gameplay::search;
+  NativeAlcoholRule rule;
+  int mx = 0;
+  int cur = 0;
+  bool skip = false;
+  (void)native_required_coin(1, 1.0);
+  (void)native_acquire_soul(NativeAcquireInput{});
+  (void)native_soul_eligibility(NativeEligibilityObject{}, NativeEligibilityInput{});
+  (void)native_draw_search_assignments(NativeDrawInput{});
+  (void)native_build_search_assignments(NativeDrawInput{},
+                                        std::map<std::uint64_t, std::uint64_t>{});
+  (void)native_on_update_alcohol(rule, mx, cur);
+  (void)native_reduce_search_count(cur, skip);
+  (void)native_clear_search_count(cur);
+  (void)native_can_resume_from_save(true, 7, true);
+  return 0;
+}
+]] DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API)
+if("${_dg_p16_agent51_saved_try_type}" STREQUAL "")
+  unset(CMAKE_TRY_COMPILE_TARGET_TYPE)
+else()
+  set(CMAKE_TRY_COMPILE_TARGET_TYPE "${_dg_p16_agent51_saved_try_type}")
+endif()
+unset(CMAKE_REQUIRED_INCLUDES)
+unset(_dg_p16_agent51_saved_try_type)
+if(DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API AND TARGET dg_search_collection)
+  add_executable(dg_p16_agent51_search_conformance
+    p16_agent51_search_conformance.cpp)
+  target_include_directories(dg_p16_agent51_search_conformance PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_p16_agent51_search_conformance PRIVATE
+    dg_search_collection dg_gameplay_data dg_warnings)
+endif()
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
@@ -122,6 +168,14 @@ if(NOT DG_TARGET_PS4)
         --harness "$<TARGET_FILE:dg_p16_agent5_scoring_conformance>"
         --extra-vectors "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p16_agent5_extra_vectors.json"
         --quiet)
+    if(TARGET dg_p16_agent51_search_conformance)
+      add_test(NAME gameplay.p16_agent51_search_conformance
+        COMMAND "${Python3_EXECUTABLE}"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent51_search_conformance.py"
+          --harness "$<TARGET_FILE:dg_p16_agent51_search_conformance>"
+          --extra-vectors "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p16_agent51_extra_vectors.json"
+          --quiet)
+    endif()
   endif()
   if(TARGET dg_gameplay_session_tests)
     add_test(NAME gameplay.session_controller COMMAND dg_gameplay_session_tests)
