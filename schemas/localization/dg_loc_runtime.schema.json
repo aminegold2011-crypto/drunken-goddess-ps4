@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/schemas/localization/dg_loc_runtime.schema.json",
+  "title": "Drunken Goddess runtime localization bundle (dg-loc v1, task x04)",
+  "description": "Strict shape of data/localization/localization.json. The payload is a canonical compact dg-loc v1 table accepted by src/text/loc_table.cpp and compiled from the 17 e07 tables (1,447 keys x 15 languages). The JSON Schema validator used by tools/assets/compile_localization.py intentionally supports only the keyword subset listed in tools/assets/compile_config_data.py (local $ref, type, const, enum, required, properties, additionalProperties, propertyNames, min/maxProperties, items, min/maxItems, uniqueItems, min/maxLength, pattern, minimum, maximum, allOf, anyOf, oneOf, not).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "default_language",
+    "languages",
+    "fallback",
+    "entries"
+  ],
+  "properties": {
+    "format": {
+      "const": "dg-loc"
+    },
+    "version": {
+      "const": 1
+    },
+    "default_language": {
+      "const": "en"
+    },
+    "languages": {
+      "description": "Canonical ASCII-sorted language tags; index order is fixed by the compiler.",
+      "const": [
+        "de",
+        "en",
+        "es",
+        "es-419",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "ru",
+        "th",
+        "tr",
+        "zh-Hans",
+        "zh-Hant"
+      ]
+    },
+    "fallback": {
+      "description": "Explicit per-language fallback chains. English is the default and has no entry.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "es",
+        "es-419",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "ru",
+        "th",
+        "tr",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "properties": {
+        "de": {"const": ["en"]},
+        "es": {"const": ["en"]},
+        "es-419": {"const": ["es", "en"]},
+        "fr": {"const": ["en"]},
+        "it": {"const": ["en"]},
+        "ja": {"const": ["en"]},
+        "ko": {"const": ["en"]},
+        "pl": {"const": ["en"]},
+        "pt-BR": {"const": ["en"]},
+        "ru": {"const": ["en"]},
+        "th": {"const": ["en"]},
+        "tr": {"const": ["en"]},
+        "zh-Hans": {"const": ["en"]},
+        "zh-Hant": {"const": ["en"]}
+      }
+    },
+    "entries": {
+      "description": "Canonical namespace.key -> {language: non-empty text}; all 15 languages are required for every entry (zero missing, zero empty).",
+      "type": "object",
+      "minProperties": 1447,
+      "maxProperties": 1447,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 15,
+        "maxProperties": 15,
+        "propertyNames": {
+          "enum": [
+            "de",
+            "en",
+            "es",
+            "es-419",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-Hans",
+            "zh-Hant"
+          ]
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
