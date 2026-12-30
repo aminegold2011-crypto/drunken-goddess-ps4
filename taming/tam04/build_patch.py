@@ -586,7 +586,18 @@ def build(project, out_dir):
             {
                 "issue_id": "TAM04-23",
                 "paths": list(dropped_must_be_absent),
-                "handling": "scripts/taming/prepare_project.py DROP_FILES removes AssemblyInfo.cs (both assemblies) and UnityEngine.UnityConsentModule.dll plus their .meta files before overlay application; apply_taming_overlay.py cannot delete files and validate_taming_project.py hard-fails if any remain.",
+                "raw_export_present": [
+                    "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs",
+                    "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+                    "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+                    "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
+                ],
+                "raw_export_absent": [
+                    "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs.meta",
+                    "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
+                ],
+                "dropped_count": 4,
+                "handling": "scripts/taming/prepare_project.py DROP_FILES removed the 4 existing files (AssemblyInfo.cs in both assemblies, UnityEngine.UnityConsentModule.dll + .meta) before overlay application; the AssemblyInfo .meta paths were never in the export. apply_taming_overlay.py cannot delete files and validate_taming_project.py hard-fails if any of the 6 potential paths exist.",
             },
             {
                 "issue_id": "TAM04-24",
@@ -687,8 +698,8 @@ def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_met
          "after": "%d plugin .dll.meta files pinned in overlay with Any enabled: 1 and Editor enabled: 1 (GUIDs verified = Guid(md5(assemblyName)))" % plugin_meta_count,
          "status": "fixed"},
         {"id": "TAM04-23", "file": "Assets/Plugins + Assets/Scripts", "issue": "Duplicate AssemblyInfo and bundled UnityConsentModule DLL",
-         "before": "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs (+meta) and Assets/Plugins/UnityEngine.UnityConsentModule.dll (+meta) present in raw export",
-         "after": "Dropped by scripts/taming/prepare_project.py DROP_FILES before overlay; verified absent; validate_taming_project.py hard-fails if present",
+         "before": "Raw export (398 .cs, 69 missing .cs.meta) has Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs, Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs (no .meta files exported), and Assets/Plugins/UnityEngine.UnityConsentModule.dll (+.meta)",
+         "after": "prepare_project.py DROP_FILES removed all 4 files in prepared project (397 .cs, 68 missing .cs.meta); verified absent; validate_taming_project.py hard-fails if any of the 6 potential paths exist",
          "status": "fixed-by-prepare"},
         {"id": "TAM04-24", "file": "ProjectSettings/EditorBuildSettings.asset", "issue": "Scene build list must contain the 9 game scenes in order with matching GUIDs",
          "before": "9 scenes listed in order; GUIDs re-randomized by the new export",
