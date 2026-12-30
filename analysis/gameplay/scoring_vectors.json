@@ -13,7 +13,7 @@
  },
  "generated_by": "tools/gameplay/p07_validate.py --emit-vectors",
  "model": "tools/gameplay/p07_scoring_model.py",
- "model_sha256": "4af31556870ef9a284312de75486df9ad4cab3416f4dfceb7fef5aafd680fc71",
+ "model_sha256": "2f9c18624a89443afad63684df814ef6ee0cef807494567befc3b00fad1a5caa",
  "schema": "dgps4.p07.scoring-vectors.v1",
  "summary": {
   "by_unit": {
@@ -26,7 +26,7 @@
    "H6": 13,
    "H7": 21,
    "H8": 14,
-   "H9": 26,
+   "H9": 31,
    "U01": 8,
    "U02": 26,
    "U03": 28,
@@ -36,7 +36,7 @@
    "U07": 2,
    "U08": 21,
    "U09": 13,
-   "U10": 26,
+   "U10": 31,
    "U11": 3,
    "U12": 10,
    "U13": 1,
@@ -48,7 +48,7 @@
    "U19": 70,
    "U20": 1
   },
-  "total": 408
+  "total": 413
  },
  "task": "p07",
  "vectors": [
@@ -1250,7 +1250,7 @@
        "new_value": 1,
        "old_value": 0,
        "parameter_name": "残機（ロウソクの数）",
-       "parameter_name_va": 5495835360,
+       "parameter_name_va": 5495835376,
        "row_offset": 28
       }
      ],
@@ -1358,7 +1358,7 @@
        "new_value": 1,
        "old_value": 0,
        "parameter_name": "残機（ロウソクの数）",
-       "parameter_name_va": 5495835360,
+       "parameter_name_va": 5495835376,
        "row_offset": 28
       }
      ],
@@ -1774,7 +1774,7 @@
        "new_value": 3,
        "old_value": 2,
        "parameter_name": "残機（ロウソクの数）",
-       "parameter_name_va": 5495835360,
+       "parameter_name_va": 5495835376,
        "row_offset": 28
       }
      ],
@@ -1925,7 +1925,7 @@
        "new_value": 5,
        "old_value": 2,
        "parameter_name": "残機（ロウソクの数）",
-       "parameter_name_va": 5495835360,
+       "parameter_name_va": 5495835376,
        "row_offset": 28
       }
      ],
@@ -2076,7 +2076,7 @@
        "new_value": 5,
        "old_value": 2,
        "parameter_name": "残機（ロウソクの数）",
-       "parameter_name_va": 5495835360,
+       "parameter_name_va": 5495835376,
        "row_offset": 28
       }
      ],
@@ -2227,7 +2227,7 @@
        "new_value": 3,
        "old_value": 0,
        "parameter_name": "残機（ロウソクの数）",
-       "parameter_name_va": 5495835360,
+       "parameter_name_va": 5495835376,
        "row_offset": 28
       }
      ],
@@ -2571,7 +2571,7 @@
        "new_value": 5,
        "old_value": 2,
        "parameter_name": "残機（ロウソクの数）",
-       "parameter_name_va": 5495835360,
+       "parameter_name_va": 5495835376,
        "row_offset": 28
       }
      ],
@@ -2691,7 +2691,7 @@
      "new_value": 0,
      "old_value": 0,
      "parameter_name": "残機（ロウソクの数）",
-     "parameter_name_va": 5495835360,
+     "parameter_name_va": 5495835376,
      "row_offset": 28
     }
    ],
@@ -2748,7 +2748,7 @@
      "new_value": 2,
      "old_value": 2,
      "parameter_name": "残機（ロウソクの数）",
-     "parameter_name_va": 5495835360,
+     "parameter_name_va": 5495835376,
      "row_offset": 28
     }
    ],
@@ -2794,7 +2794,7 @@
      "new_value": 1,
      "old_value": 0,
      "parameter_name": "残機（ロウソクの数）",
-     "parameter_name_va": 5495835360,
+     "parameter_name_va": 5495835376,
      "row_offset": 28
     }
    ],
@@ -2852,7 +2852,7 @@
      "new_value": 2,
      "old_value": 0,
      "parameter_name": "残機（ロウソクの数）",
-     "parameter_name_va": 5495835360,
+     "parameter_name_va": 5495835376,
      "row_offset": 28
     }
    ],
@@ -2924,7 +2924,7 @@
      "new_value": 3,
      "old_value": 0,
      "parameter_name": "残機（ロウソクの数）",
-     "parameter_name_va": 5495835360,
+     "parameter_name_va": 5495835376,
      "row_offset": 28
     }
    ],
@@ -2978,7 +2978,7 @@
      },
      {
       "fallback": "残機（ロウソクの数）",
-      "fallback_va": 5495835360,
+      "fallback_va": 5495835376,
       "field": "LP",
       "key": "SYS_05BTN_MNU_021",
       "key_va": 5495835400,
@@ -3027,7 +3027,7 @@
       "new_value": 0,
       "old_value": 0,
       "parameter_name": "残機（ロウソクの数）",
-      "parameter_name_va": 5495835360,
+      "parameter_name_va": 5495835376,
       "row_offset": 28
      }
     ],
@@ -3062,7 +3062,7 @@
       "new_value": 1,
       "old_value": 0,
       "parameter_name": "残機（ロウソクの数）",
-      "parameter_name_va": 5495835360,
+      "parameter_name_va": 5495835376,
       "row_offset": 28
      }
     ]
@@ -8451,7 +8451,7 @@
      "saved_y": 0.0,
      "slide_active": false,
      "state_word": 0,
-     "translation_x": -0.0,
+     "translation_x": 0.0,
      "translation_y": 0.0
     },
     "steps": [
@@ -8501,7 +8501,7 @@
        "saved_y": 0.0,
        "slide_active": true,
        "state_word": 1,
-       "translation_x": -40.000003814697266,
+       "translation_x": -40.00000762939453,
        "translation_y": 0.0
       }
      },
@@ -8518,7 +8518,7 @@
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 0,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      }
@@ -8562,7 +8562,7 @@
      "saved_y": 0.0,
      "slide_active": false,
      "state_word": 0,
-     "translation_x": -0.0,
+     "translation_x": 0.0,
      "translation_y": 0.0
     },
     "steps": [
@@ -8595,7 +8595,7 @@
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 0,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      }
@@ -8627,7 +8627,7 @@
      "opacity": 0.5,
      "removed": false,
      "saved_opacity": 1.0,
-     "saved_x": -0.0,
+     "saved_x": 0.0,
      "saved_y": 0.0,
      "slide_active": false,
      "state_word": 256,
@@ -8664,7 +8664,7 @@
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 0,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      },
@@ -8676,11 +8676,11 @@
        "opacity": 1.0,
        "removed": false,
        "saved_opacity": 1.0,
-       "saved_x": -0.0,
+       "saved_x": 0.0,
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 256,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      },
@@ -8693,7 +8693,7 @@
        "opacity": 0.5,
        "removed": false,
        "saved_opacity": 1.0,
-       "saved_x": -0.0,
+       "saved_x": 0.0,
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 256,
@@ -8736,7 +8736,7 @@
      "opacity": 0.0,
      "removed": true,
      "saved_opacity": 1.0,
-     "saved_x": -0.0,
+     "saved_x": 0.0,
      "saved_y": 0.0,
      "slide_active": false,
      "state_word": 0,
@@ -8773,7 +8773,7 @@
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 0,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      },
@@ -8785,11 +8785,11 @@
        "opacity": 1.0,
        "removed": false,
        "saved_opacity": 1.0,
-       "saved_x": -0.0,
+       "saved_x": 0.0,
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 256,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      },
@@ -8802,7 +8802,7 @@
        "opacity": 0.0,
        "removed": true,
        "saved_opacity": 1.0,
-       "saved_x": -0.0,
+       "saved_x": 0.0,
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 0,
@@ -8975,7 +8975,7 @@
      "opacity": 0.5,
      "removed": false,
      "saved_opacity": 1.0,
-     "saved_x": -0.0,
+     "saved_x": 0.0,
      "saved_y": 0.0,
      "slide_active": true,
      "state_word": 1,
@@ -9012,7 +9012,7 @@
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 0,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      },
@@ -9024,11 +9024,11 @@
        "opacity": 1.0,
        "removed": false,
        "saved_opacity": 1.0,
-       "saved_x": -0.0,
+       "saved_x": 0.0,
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 256,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      },
@@ -9040,7 +9040,7 @@
        "opacity": 0.0,
        "removed": false,
        "saved_opacity": 1.0,
-       "saved_x": -0.0,
+       "saved_x": 0.0,
        "saved_y": 0.0,
        "slide_active": true,
        "state_word": 1,
@@ -9057,7 +9057,7 @@
        "opacity": 0.5,
        "removed": false,
        "saved_opacity": 1.0,
-       "saved_x": -0.0,
+       "saved_x": 0.0,
        "saved_y": 0.0,
        "slide_active": true,
        "state_word": 1,
@@ -9103,11 +9103,11 @@
      "opacity": 1.0,
      "removed": true,
      "saved_opacity": 1.0,
-     "saved_x": -0.0,
+     "saved_x": 0.0,
      "saved_y": 0.0,
      "slide_active": false,
      "state_word": 0,
-     "translation_x": -0.0,
+     "translation_x": 0.0,
      "translation_y": 0.0
     },
     "steps": [
@@ -9140,7 +9140,7 @@
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 0,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      },
@@ -9152,11 +9152,11 @@
        "opacity": 1.0,
        "removed": true,
        "saved_opacity": 1.0,
-       "saved_x": -0.0,
+       "saved_x": 0.0,
        "saved_y": 0.0,
        "slide_active": false,
        "state_word": 0,
-       "translation_x": -0.0,
+       "translation_x": 0.0,
        "translation_y": 0.0
       }
      }
@@ -9408,6 +9408,438 @@
     ]
    },
    "runner": "result_flow_snapshot",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": false,
+     "opacity": 0.6666666269302368,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": true,
+     "state_word": 1,
+     "translation_x": -40.00000762939453,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 0.6666666269302368,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -40.00000762939453,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "H9_U10_115_overkill_slide_non_dyadic_sse_x",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.07000000029802322,
+     "fade_active": true,
+     "opacity": 0.6499999761581421,
+     "removed": false,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 256,
+     "translation_x": -41.99999928474426,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.15,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.15000000596046448,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.07,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.07000000029802322,
+       "fade_active": true,
+       "opacity": 0.6499999761581421,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -41.99999928474426,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "H9_U10_116_overkill_fade_non_dyadic_after_slide",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.15
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.07
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.07000000029802322,
+     "fade_active": true,
+     "opacity": 0.21666665375232697,
+     "removed": false,
+     "saved_opacity": 0.3333333134651184,
+     "saved_x": -80.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 256,
+     "translation_x": -93.99999976158142,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.05,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.07,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.07000000029802322,
+       "fade_active": true,
+       "opacity": 0.21666665375232697,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -93.99999976158142,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "H9_U10_117_overkill_fade_non_dyadic_hide_mid_slide",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.05
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.07
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": false,
+     "opacity": 0.3333333134651184,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": true,
+     "state_word": 1,
+     "translation_x": -66.66667175292969,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -100.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -66.66667175292969,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "H9_U10_118_overkill_slide_custom_offset_non_dyadic",
+   "inputs": {
+    "defaults": {
+     "slide_duration": 0.3,
+     "slide_offset_x": -100.0
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "H9_U10_119_overkill_negative_slide_duration_immediate",
+   "inputs": {
+    "defaults": {
+     "slide_duration": -1.0
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
    "units": [
     "H9",
     "U10"

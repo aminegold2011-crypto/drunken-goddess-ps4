@@ -137,9 +137,18 @@ const std::map<std::string, int>& modifier_rule_offsets_map() {
 }
 
 double clamp01(double v) {
-  if (v < 0.0) return 0.0;
-  if (v > 1.0) return 1.0;
-  return v;
+  // Native MINSS(v, 1.0) then MAXSS(..., 0.0): NaN maps to 1.0 (second
+  // source operand of minss) and -0.0 maps to +0.0.
+  const double t = (v < 1.0) ? v : 1.0;
+  return (t > 0.0) ? t : 0.0;
+}
+
+double sse_div_f32(double a, double b) {
+  // divss on two single-precision fields: IEEE binary32 divide including
+  // zero/NaN divisors (hardware returns +/-inf or NaN, never traps).
+  const float fa = static_cast<float>(a);
+  const float fb = static_cast<float>(b);
+  return static_cast<double>(fa / fb);
 }
 
 }  // namespace
@@ -1724,26 +1733,26 @@ void OverkillWidgetState::hide() {
 }
 
 void OverkillWidgetState::tick(double dt_in) {
+  // Literal SSE order of BCS_OverkillBonusWidget::Tick 0x144E76130 (see
+  // p16 agent-4 audit): slide uses mulss/subss in float32 for x; fade uses
+  // mulss/subss float32 for opacity and double subsd/mulsd/addsd for x/y.
   const double dt = f32(dt_in);
   if (slide_active()) {
     elapsed = f32(elapsed + dt);
     double alpha = 1.0;
     if (slide_duration > 0.0) {
-      alpha = clamp01(f32(elapsed / slide_duration));
+      alpha = clamp01(sse_div_f32(elapsed, slide_duration));
     }
     opacity = alpha;
-    x = f32(slide_offset_x * f32(1.0 - alpha));
+    x = f32(slide_offset_x - f32(slide_offset_x * alpha));
     y = 0.0;
     if (alpha >= 1.0) state_word = 0;
   } else if (fade_active()) {
     elapsed = f32(elapsed + dt);
-    double progress = 1.0;
-    if (fade_duration > 0.0) {
-      progress = clamp01(f32(elapsed / fade_duration));
-    }
-    opacity = f32(saved_opacity * f32(1.0 - progress));
-    x = f32(f32(f32(slide_offset_x - saved_x) * progress) + saved_x);
-    y = f32(saved_y * f32(1.0 - progress));
+    const double progress = clamp01(sse_div_f32(elapsed, fade_duration));
+    opacity = f32(saved_opacity - f32(saved_opacity * progress));
+    x = (slide_offset_x - saved_x) * progress + saved_x;
+    y = saved_y - saved_y * progress;
     if (progress >= 1.0) {
       state_word = 0;
       removed = true;

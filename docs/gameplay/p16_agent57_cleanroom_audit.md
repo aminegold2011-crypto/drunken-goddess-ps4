@@ -11,7 +11,7 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `a04c9f7f131f2e59741b66d8b413ea358aabc2731679b9904cd0d8c42461d8dd`),
+(sha256 `0d37e095c465e229059f9e5c8b254785306ca905e161968d63b079e523b417ff`),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -58,7 +58,7 @@ committed source files and the three committed recovered JSON dossiers.
   - `analysis/gameplay/search_rules_recovered.json`
     `00c27d5b6a7bb44ac7fb0a3acb575313924e042fb6a78c9d1bb71878550e2d03` (71,379 B)
   - `analysis/gameplay/scoring_recovered.json`
-    `989bdba912864d7930c3c97dbc3b60b5082dd653ef261ac233dc8b43b78b29ec` (76,058 B)
+    `935659d0ddd780cad7907e03053ae4f10e2132d5f15ba2060c87178f951b9f08` (76,622 B)
   - `analysis/gameplay/fam_runtime_recovered.json`
     `5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a` (135,823 B)
 - Every target file's full sha256, byte size and line count is recorded under
@@ -366,7 +366,7 @@ merged into `agent-60/p16`:
 Commands run at baseline `0b1f537`:
 
 - `python tools\gameplay\p16_agent57_cleanroom_audit.py --write-inventory` ->
-  `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=a04c9f7f131f2e59741b66d8b413ea358aabc2731679b9904cd0d8c42461d8dd)`.
+  `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=0d37e095c465e229059f9e5c8b254785306ca905e161968d63b079e523b417ff)`.
 - `python tools\gameplay\p16_agent57_cleanroom_audit.py --check` ->
   `OK: analysis/gameplay/p16_agent57_cleanroom_inventory.json matches current scan (findings=231, unclassified=0)`.
 - `python tools\gameplay\p16_agent57_cleanroom_audit.py --diff` ->
