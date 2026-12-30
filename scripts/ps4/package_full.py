@@ -15,6 +15,7 @@ runtime layout expected by the port:
       assets/manifest.json            # x12 dg.asset-manifest/1
       assets/packs/*.dgpack           # every manifest pack
       assets/video/*.mp4              # every manifest loose entry
+      assets/shaders/*.sb             # validated GNM shaders (--shader-dir, optional)
       pkg.gp4                         # GP4 project (copied to --out for evidence)
 
 Modes
@@ -849,6 +850,36 @@ def stage_app_files(
         }
     )
 
+    # Optional validated GNM shader binaries (--shader-dir -> assets/shaders,
+    # console path /app0/assets/shaders).
+    shader_dir_arg = getattr(args, "shader_dir", None)
+    if shader_dir_arg:
+        shader_dir = Path(shader_dir_arg).expanduser().resolve()
+        if not shader_dir.is_dir():
+            raise PackageError(f"--shader-dir is not a directory: {shader_dir}")
+        shader_files = sorted(
+            p for p in shader_dir.iterdir() if p.is_file() and p.suffix == ".sb"
+        )
+        if not shader_files:
+            raise PackageError(f"--shader-dir contains no .sb shader binaries: {shader_dir}")
+        shader_dst_dir = staging / "assets" / "shaders"
+        shader_dst_dir.mkdir(parents=True, exist_ok=True)
+        for shader_src in shader_files:
+            shader_dst = shader_dst_dir / shader_src.name
+            shutil.copyfile(shader_src, shader_dst)
+            shader_bytes = shader_dst.stat().st_size
+            if shader_bytes == 0:
+                raise PackageError(f"staged shader is empty: {shader_src}")
+            staged.append(
+                {
+                    "path": f"assets/shaders/{shader_src.name}",
+                    "kind": "gnm-shader",
+                    "bytes": shader_bytes,
+                    "sha256": sha256_file(shader_dst),
+                    "source": str(shader_src),
+                }
+            )
+
     return staged
 
 
@@ -1299,6 +1330,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="report label for a supplied --eboot (created-from-elf when a wrapper ran create-fself)",
     )
     parser.add_argument("--icon", default=None, help="optional custom 512x512 RGB PNG icon0.png")
+    parser.add_argument(
+        "--shader-dir",
+        default=None,
+        help="optional directory of validated GNM .sb shaders staged under assets/shaders",
+    )
     parser.add_argument("--out", required=True, help="artifact output dir (PKG, report, logs, GP4)")
     parser.add_argument(
         "--work-dir", default=None,
@@ -1359,6 +1395,14 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.icon:
             build_pkg.check_icon(Path(args.icon).expanduser().resolve())
+        if args.shader_dir:
+            shader_dir = Path(args.shader_dir).expanduser().resolve()
+            if not shader_dir.is_dir():
+                raise PackageError(f"--shader-dir is not a directory: {shader_dir}")
+            if not any(p.is_file() and p.suffix == ".sb" for p in shader_dir.iterdir()):
+                raise PackageError(
+                    f"--shader-dir contains no .sb shader binaries: {shader_dir}"
+                )
 
         need_fself = not args.eboot
         tools, env = discover_tools(args, need_fself=need_fself)

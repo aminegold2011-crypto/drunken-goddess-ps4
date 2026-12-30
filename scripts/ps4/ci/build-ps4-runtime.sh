@@ -2,19 +2,27 @@
 # Build the clean-room Drunken Goddess Reflux PS4 runtime and fake PKG.
 #
 # Pipeline (matches docs/ps4/packaging.md and cmake/toolchains/ps4.cmake):
+#   0. When DG_RENDER_PS4_GNM=ON (default): build opengnm-psbc, compile and
+#      validate the five GNM .sb shaders (clear.frag, dg_2d.vert/frag,
+#      tri_static.vert/frag) and build OpenGNM's Orbis libopengnm.a
+#      (scripts/ps4/ci/gnm_prepare.sh).
 #   1. CMake configure/build of target `drunken_goddess` (s12
 #      src/ps4_app/ps4_entry.cpp + dg_ps4_app + dg_core + PS4 runtime services)
 #      with the verified OpenOrbis v0.5.4 headers/libs/link.x and host LLVM
 #      clang/clang++/ld.lld -> $BUILD_ROOT/cmake-build/bin/drunken_goddess.
+#      DG_RENDER_PS4_GNM=ON selects the real OpenGNM/OpenOrbis GNM backend and
+#      links libopengnm.a + libSceGnmDriver + libSceVideoOut.
 #   2. readelf checks -> drunken_goddess.elf + readelf-header.txt +
 #      drunken_goddess.imports.txt (DT_NEEDED + undefined imports; asserts the
 #      s12 entry `main` and PS4 service imports are present).
 #   3. create-fself -> drunken_goddess.oelf + drunken_goddess.eboot.bin
 #      (fSELF magic 4f 15 3d 1d) with readoelf header capture.
 #   4. Stage eboot.bin + sce_sys/param.sfo + clean-room icon0.png +
-#      OpenOrbis right.sprx/libc.prx/libSceFios2.prx, then run the tested
-#      scripts/ps4/build_pkg.py wrapper (sfo_new -> create-gp4 -> pkg_build ->
-#      pkg_validate) to produce IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.
+#      OpenOrbis right.sprx/libc.prx/libSceFios2.prx (+ assets/shaders/*.sb
+#      for the console path /app0/assets/shaders when GNM is ON), then run the
+#      tested scripts/ps4/build_pkg.py wrapper (sfo_new -> create-gp4 ->
+#      pkg_build -> pkg_validate) to produce
+#      IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.
 #   5. Emit build-info.txt + SHA256SUMS.txt in $PS4_OUT_DIR for upload.
 #
 # Works on ubuntu-latest CI (Linux bin/ tools + clang-18/lld-18) and under
@@ -30,6 +38,9 @@
 #   PS4_AR / PS4_RANLIB                host archiver (default llvm-ar-18/llvm-ar/ar)
 #   PS4_CMAKE_GENERATOR                optional CMake generator override
 #   PS4_JOBS                           parallel build jobs (default nproc)
+#   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default ON)
+#   GLSLANG_VALIDATOR / GLSLANG_ROOT   glslang CLI or install prefix (GNM ON)
+#   PS4_PSBC_WORK / PS4_PSBC_DIST      optional persistent opengnm-psbc caches
 #   PS4_CONTENT_ID / PS4_TITLE_ID / PS4_TITLE / PS4_VERSION
 #                                      package metadata (defaults below)
 #   PS4_COMPAT_LIBDIR                  optional directory containing libssl.so.1.1
@@ -62,6 +73,11 @@ TITLE_ID="${PS4_TITLE_ID:-DGOD00001}"
 CONTENT_ID="${PS4_CONTENT_ID:-IV0000-${TITLE_ID}_00-DRUNKENGODDESS00}"
 TITLE="${PS4_TITLE:-Drunken Goddess Reflux}"
 VERSION="${PS4_VERSION:-1.00}"
+RENDER_GNM="${PS4_RENDER_PS4_GNM:-ON}"
+case "$RENDER_GNM" in
+    ON | OFF) ;;
+    *) die "PS4_RENDER_PS4_GNM must be 'ON' or 'OFF' (got '$RENDER_GNM')" ;;
+esac
 
 case "$(uname -s)" in
     MINGW* | MSYS* | CYGWIN*) PLATFORM=windows; CDIR=windows; EXE=.exe ;;
@@ -132,6 +148,9 @@ READELF_BIN="$(choose_tool "${PS4_READELF:-}" readelf)"
 pick_tool sha256sum >/dev/null || die "required host tool not found on PATH: sha256sum"
 pick_tool od >/dev/null || die "required host tool not found on PATH: od"
 
+# shellcheck source=gnm_prepare.sh
+source "$SCRIPT_DIR/gnm_prepare.sh"
+
 [[ -d "$TOOLCHAIN" ]] \
     || die "OpenOrbis toolchain not found at '$TOOLCHAIN'. Run scripts/ps4/ci/install-openorbis-ci.sh first or set OO_PS4_TOOLCHAIN/OPENORBIS_ROOT."
 for rel in \
@@ -174,6 +193,14 @@ export DOTNET_ROLL_FORWARD="${DOTNET_ROLL_FORWARD:-Major}"
 # globalization avoids failures against newer ICU sonames on ubuntu-latest.
 export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="${DOTNET_SYSTEM_GLOBALIZATION_INVARIANT:-1}"
 
+GNM_CMAKE_ARGS=()
+if [[ "$RENDER_GNM" == ON ]]; then
+    log "GNM renderer enabled (DG_RENDER_PS4_GNM=ON): preparing opengnm-psbc, .sb shaders and libopengnm.a"
+    prepare_gnm_toolchain
+else
+    log "GNM renderer disabled (DG_RENDER_PS4_GNM=OFF): using nullptr GCM hook stub"
+fi
+
 COMPAT_LIBDIR="${PS4_COMPAT_LIBDIR:-}"
 if [[ -z "$COMPAT_LIBDIR" && "$PLATFORM" == linux ]]; then
     default_compat=/opt/pacbrew/ps4/libssl1.1/usr/lib/x86_64-linux-gnu
@@ -209,17 +236,18 @@ log "compiler: $CXX_BIN ($("$CXX_BIN" --version | sed -n '1p'))"
 log "linker:   $LD_BIN ($("$LD_BIN" --version | sed -n '1p'))"
 log "CMake:    $("$CMAKE_BIN" --version | sed -n '1p') [generator: $GENERATOR_LABEL]"
 
-log "configuring runtime target (cmake/toolchains/ps4.cmake)"
-# DG_RENDER_PS4_GNM defaults ON for PS4 targets and requires OpenGNM
-# headers/libopengnm.a (not part of OpenOrbis), so keep the nullptr GCM hook
-# stub for this runtime ELF/OELF/PKG build.
+log "configuring runtime target (cmake/toolchains/ps4.cmake, DG_RENDER_PS4_GNM=$RENDER_GNM)"
+# GNM ON (default) links the real OpenGNM/OpenOrbis backend and libopengnm.a
+# and stages the validated .sb shaders at /app0/assets/shaders; GNM OFF keeps
+# the nullptr GCM hook stub for diagnostics.
 set +e
 "$CMAKE_BIN" -S "$REPO_NATIVE" -B "$(native "$CMAKE_BUILD_DIR")" "${GEN_ARGS[@]}" \
     "-DCMAKE_TOOLCHAIN_FILE=$REPO_NATIVE/cmake/toolchains/ps4.cmake" \
     "-DPS4_TOOLCHAIN=$TOOLCHAIN_NATIVE" \
     "-DCMAKE_BUILD_TYPE=Release" \
     "-DDG_BUILD_TESTS=OFF" \
-    "-DDG_RENDER_PS4_GNM=OFF" \
+    "-DDG_RENDER_PS4_GNM=$RENDER_GNM" \
+    "${GNM_CMAKE_ARGS[@]}" \
     "-DPS4_CLANG=$(native "$CLANG_BIN")" \
     "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
     "-DPS4_LD=$(native "$LD_BIN")" \
@@ -280,6 +308,16 @@ if ! "$READELF_BIN" -sW "$(native "$elf")" | tr -d '\r' \
            END { exit found ? 0 : 1 }'; then
     die "$elf does not define main (s12 PS4 entry point missing)"
 fi
+if [[ "$RENDER_GNM" == ON ]]; then
+    # The OpenGNM backend object must be linked into the runtime ELF, carrying
+    # the runtime .sb shader names and GNM/VoiceOut driver imports.
+    for marker in clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb; do
+        grep -aq "$marker" "$elf" \
+            || die "$elf is missing $marker (GNM backend was not linked despite DG_RENDER_PS4_GNM=ON)"
+    done
+    grep -qx 'sceGnmSubmitAndFlipCommandBuffers' "$imports_file" \
+        || die "$elf does not import sceGnmSubmitAndFlipCommandBuffers (GNM backend missing)"
+fi
 
 oelf_tmp="$BUILD_ROOT/drunken_goddess.oelf"
 eboot_tmp="$BUILD_ROOT/eboot.bin"
@@ -321,6 +359,11 @@ cp "$TOOLCHAIN/samples/hello_world/sce_module/libc.prx" "$STAGE_DIR/sce_module/l
 cp "$TOOLCHAIN/samples/hello_world/sce_module/libSceFios2.prx" "$STAGE_DIR/sce_module/libSceFios2.prx"
 "$PYTHON_BIN" "$(native "$REPO_ROOT/scripts/ps4/ci/make_ps4_icon.py")" \
     --out "$(native "$STAGE_DIR/sce_sys/icon0.png")" > "$OUT_DIR/icon.log"
+if [[ "$RENDER_GNM" == ON ]]; then
+    mkdir -p "$STAGE_DIR/assets/shaders"
+    cp "$GNM_SHADER_SB_DIR"/*.sb "$STAGE_DIR/assets/shaders/"
+    log "staged $(ls "$STAGE_DIR/assets/shaders" | wc -l | tr -d ' \r\n') .sb shaders under assets/shaders (console /app0/assets/shaders)"
+fi
 
 pkg_log="$OUT_DIR/drunken_goddess.pkg-build.txt"
 log "packaging fake PKG with scripts/ps4/build_pkg.py"
@@ -385,6 +428,10 @@ size_of() {
 compiler_line="$("$CXX_BIN" --version | sed -n '1p')"
 linker_line="$("$LD_BIN" --version | sed -n '1p')"
 cmake_line="$("$CMAKE_BIN" --version | sed -n '1p')"
+gnm_backend="nullptr-hook"
+if [[ "$RENDER_GNM" == ON ]]; then
+    gnm_backend="opengnm"
+fi
 {
     if [[ -f "$TOOLCHAIN/.dgps4-openorbis-ci" ]]; then
         cat "$TOOLCHAIN/.dgps4-openorbis-ci"
@@ -406,10 +453,27 @@ cmake_line="$("$CMAKE_BIN" --version | sed -n '1p')"
     printf 'pkgtool_compat_libdir=%s\n' "${COMPAT_LIBDIR:-none}"
     printf 'dotnet_roll_forward=%s\n' "$DOTNET_ROLL_FORWARD"
     printf 'dotnet_globalization_invariant=%s\n' "$DOTNET_SYSTEM_GLOBALIZATION_INVARIANT"
+    printf 'render_ps4_gnm=%s\n' "$RENDER_GNM"
+    printf 'gnm_backend=%s\n' "$gnm_backend"
+    if [[ "$RENDER_GNM" == ON ]]; then
+        printf 'psbc_bytes=%s\n' "$(size_of "$GNM_PSBC_BIN")"
+        printf 'psbc_sha256=%s\n' "$(sha256sum "$GNM_PSBC_BIN" | awk '{print $1}')"
+        printf 'libopengnm_bytes=%s\n' "$(size_of "$GNM_LIBOPENGNM")"
+        printf 'libopengnm_sha256=%s\n' "$(sha256sum "$GNM_LIBOPENGNM" | awk '{print $1}')"
+        printf 'shader_manifest_sha256=%s\n' "$(sha256sum "$OUT_DIR/shader-manifest.json" | awk '{print $1}')"
+        printf 'shader_sb_count=%s\n' "$(ls "$GNM_SHADER_SB_DIR"/*.sb | wc -l | tr -d ' \r\n')"
+        printf 'shaders_console_path=/app0/assets/shaders\n'
+    fi
     printf 'elf_bytes=%s\n' "$(size_of "$OUT_DIR/drunken_goddess.elf")"
+    printf 'elf_sha256=%s\n' "$(sha256sum "$OUT_DIR/drunken_goddess.elf" | awk '{print $1}')"
     printf 'oelf_bytes=%s\n' "$(size_of "$OUT_DIR/drunken_goddess.oelf")"
+    printf 'oelf_sha256=%s\n' "$(sha256sum "$OUT_DIR/drunken_goddess.oelf" | awk '{print $1}')"
     printf 'eboot_bytes=%s\n' "$(size_of "$OUT_DIR/drunken_goddess.eboot.bin")"
+    printf 'eboot_sha256=%s\n' "$(sha256sum "$OUT_DIR/drunken_goddess.eboot.bin" | awk '{print $1}')"
     printf 'pkg_bytes=%s\n' "$(size_of "$OUT_DIR/$PKG_NAME")"
+    if [[ -f "$OUT_DIR/$PKG_NAME" ]]; then
+        printf 'pkg_sha256=%s\n' "$(sha256sum "$OUT_DIR/$PKG_NAME" | awk '{print $1}')"
+    fi
     printf 'pkg_validate_ok_checks=%s\n' "$ok_count"
     printf 'packaging=%s\n' "$packaging_status"
 } > "$OUT_DIR/build-info.txt"
@@ -438,6 +502,12 @@ if [[ -f "$OUT_DIR/cmake-configure.log" ]]; then
 fi
 if [[ -f "$OUT_DIR/cmake-build.log" ]]; then
     checksum_files+=(cmake-build.log)
+fi
+if [[ "$RENDER_GNM" == ON ]]; then
+    checksum_files+=(shader-manifest.json psbc-build-info.txt opengnm-ps4-build-info.txt)
+    for sb in "${GNM_SHADER_SET[@]}"; do
+        checksum_files+=("app0/assets/shaders/$sb")
+    done
 fi
 (
     cd "$OUT_DIR"

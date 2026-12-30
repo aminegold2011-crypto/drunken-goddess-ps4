@@ -8,6 +8,14 @@ job **`PSBC + GNM shader .sb build + PS4 GNM test ELF/PKG build`**, script
 task**; section 6 documents the exact expected on-console output and the
 hardware steps, which remain pending.
 
+**Task p21 update:** the real runtime and full-package build scripts now
+default to `DG_RENDER_PS4_GNM=ON`, share `scripts/ps4/ci/gnm_prepare.sh` to
+build PSBC, compile/validate the five `.sb` shaders and build `libopengnm.a`,
+link the OpenGNM backend into the runtime ELF, and stage the `.sb` files under
+`assets/shaders/` (`/app0/assets/shaders`). See `docs/ps4/gnm_activation.md`
+for the local Windows evidence, artifact hashes and remaining CI/hardware
+steps.
+
 ## 1. Toolchain inputs
 
 | Component | Pin / version | Where |
@@ -25,7 +33,12 @@ each HEAD equals the pin, applies the minimal host portability edits (binary
 file I/O, missing Mesa codegen outputs, MinGW compatibility on Windows), and
 builds the `opengnm-psbc` CLI with `make`. It writes `psbc-build-info.txt`
 (pins, binary size, sha256). Linux CI binary: `48,018,040` bytes, sha256
-`4a7eeb845425afd288f4a27debd1725d13d72504a55d0aa487e2d6869a833c04`.
+`4a7eeb845425afd288f4a27debd1725d13d72504a55d0aa487e2d6869a833c04`. Windows
+MinGW binary (p21, deterministic after adding `-Wl,--no-insert-timestamp`):
+`91,384,437` bytes, sha256
+`2f4bd85a6daee572ce91558842abbcddd79db151629e8213e5b7c26c453217ed`; two
+consecutive rebuilds produced the identical hash with PE `Time/Date` set to
+`Thu Jan 1 00:00:00 1970`. Both hosts emit identical `.sb` shaders.
 
 ## 2. Shader compile and validation flow
 
@@ -312,3 +325,50 @@ palette; both are presented for one frame each):
   listed in `docs/ps4/renderer_plan.md` section 11.
 * Flipped triangle or upside-down text: viewport Y sign / NDC convention;
   document the observed orientation before changing the transform.
+
+## 7. Runtime and full-package GNM activation (task p21)
+
+Task `p21` wired the pipeline into the real build scripts and verified it
+locally on Windows (Git Bash, MinGW gcc 14.2.0, clang/LLD 20.1.8, OpenOrbis
+v0.5.4, glslang 16.7.0, PyYAML 6.0.5, Mako 1.4.3):
+
+* `scripts/ps4/ci/gnm_prepare.sh` (new shared helper) builds `opengnm-psbc`,
+  runs `compile_shaders.py --require-psbc --ps4-target base`, runs
+  `validate_sb.py --target base` (writing `shader-manifest.json`), copies the
+  five `.sb` files to `$OUT_DIR/app0/assets/shaders/`, builds `libopengnm.a`,
+  and exports the OpenGNM/OpenOrbis/shader CMake variables.
+* `scripts/ps4/ci/build-ps4-runtime.sh` and
+  `scripts/ps4/ci/build-ps4-full-package.sh` default `PS4_RENDER_PS4_GNM` to
+  `ON`, call `prepare_gnm_toolchain`, pass `-DDG_RENDER_PS4_GNM=ON` plus the
+  GNM CMake args, stage the `.sb` shaders into the PKG (`assets/shaders/` ->
+  `/app0/assets/shaders`), and record PSBC/`libopengnm.a`/manifest/ELF/OELF/
+  eboot/PKG hashes in `build-info.txt` and `SHA256SUMS.txt`. The runtime script
+  asserts the embedded shader names (`clear.frag.sb`, `dg_2d.vert.sb`,
+  `dg_2d.frag.sb`) and the `sceGnmSubmitAndFlipCommandBuffers` import.
+* `scripts/ps4/package_full.py` gained `--shader-dir DIR`, staging `.sb` files
+  with `kind: "gnm-shader"` and rejecting empty shader directories in real and
+  `--dry-run` modes.
+* `.github/workflows/build-ps4.yml`: `ps4-runtime` timeout 45 min and
+  `ps4-full-package` 60 min; both install `python3-yaml python3-mako` and run
+  `scripts/ps4/ci/install-glslang-ci.sh`.
+* `scripts/ps4/ci/build-ps4-gnm.sh` honors `PS4_PSBC_WORK`/`PS4_PSBC_DIST`
+  caches and finds Windows glslang binaries (`glslang.exe`).
+
+Local results (2026-12-30; full tables, commands and logs in
+`docs/ps4/gnm_activation.md`):
+
+| Run | Result | Key artifacts |
+| --- | --- | --- |
+| `build-ps4-gnm.sh` | exit 0, 84/84 `pkg_validate` `[OK]` (3 packages) | `dg_ps4_firstlight.elf` 2,005,240 B `fffcbc02…`; `dg_ps4_ui2d.elf` 2,139,784 B `3777c151…`; `dg_ps4_video_smoke.elf` 2,049,624 B `3794cd7f…`; three 6,619,136 B fake PKGs (hashes in doc) |
+| `build-ps4-runtime.sh` (GNM ON default) | exit 0, 28/28 `[OK]`, 5 `.sb` staged/extracted | `drunken_goddess.elf` 4,212,768 B `796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c`; OELF 4,330,960 B `9c62a36c…`; eboot 3,142,032 B `b2272b1c…`; PKG 6,619,136 B `b43aafb6…` |
+| `build-ps4-full-package.sh` fixture (GNM ON default) | exit 0, `status=ok`, 28/28 `[OK]`, 14 listentries, 20/20 extract matched, 0 mismatch | same ELF; PKG 6,619,136 B `89b34c682342d52dffeb4a9cf62ae266ca5f4049eeb5a23ca1a8504201de9948`; staging 22 files / 3,416,863 B incl. 5 `gnm-shader` |
+| Regression `PS4_RENDER_PS4_GNM=OFF` runtime | exit 0, 28/28 `[OK]`, 118 named imports (54 `sce*`) | ELF 4,051,960 B `71471b85…`, `gnm_backend=nullptr-hook` |
+| Prebuilt `PS4_ELF` + `PS4_SHADER_DIR` fixture | exit 0, 5 shaders staged, 28/28 `[OK]`, 20/20 matched | no local GNM metadata block (expected) |
+| Empty `--shader-dir` dry-run | exit 1 | `error: --shader-dir contains no .sb shader binaries` |
+
+Hosted Linux CI (`ps4-runtime`, `ps4-gnm`, `ps4-full-package`) was updated and
+statically checked (`validate-workflow.py`, 0 errors) but not re-run from this
+Windows agent; console launch/rendering (p31) remains unverified. Real full
+mode still awaits the ~2.5 GiB x12 bundle payloads. The q08 gap register
+(`docs/RELEASE_GAPS.md` `REND-02`/`PKG-05`) is a frozen snapshot and still
+describes the pre-p21 GNM-OFF defaults; refresh it with the q08 successor.

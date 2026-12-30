@@ -37,6 +37,9 @@
 #                                      ld.lld-18, llvm-ar-18, llvm-ranlib-18)
 #   PS4_COMPAT_LIBDIR                  optional libssl1.1 compat dir for
 #                                      PkgTool.Core (same as build-ps4-runtime.sh)
+#   PS4_PSBC_WORK / PS4_PSBC_DIST      optional persistent opengnm-psbc build
+#                                      cache dirs (default $PS4_BUILD_ROOT/...)
+#                                      so local/CI reruns reuse compiled objects
 #   PS4_GNM_SKIP_PKG=1                 skip fake-PKG packaging (debug only)
 set -euo pipefail
 
@@ -134,10 +137,10 @@ pick_tool tee >/dev/null || die "required host tool not found on PATH: tee"
 if [[ -n "${GLSLANG_VALIDATOR:-}" ]]; then
     GLSLANG_BIN="$(resolve_tool "$GLSLANG_VALIDATOR")" \
         || die "GLSLANG_VALIDATOR not found: $GLSLANG_VALIDATOR"
-elif [[ -n "${GLSLANG_ROOT:-}" && -x "${GLSLANG_ROOT%/}/bin/glslang" ]]; then
-    GLSLANG_BIN="${GLSLANG_ROOT%/}/bin/glslang"
-elif [[ -x "/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang" ]]; then
-    GLSLANG_BIN="/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang"
+elif [[ -n "${GLSLANG_ROOT:-}" && -f "${GLSLANG_ROOT%/}/bin/glslang${EXE}" ]]; then
+    GLSLANG_BIN="${GLSLANG_ROOT%/}/bin/glslang${EXE}"
+elif [[ -f "/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang${EXE}" ]]; then
+    GLSLANG_BIN="/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang${EXE}"
 elif GLSLANG_BIN="$(pick_tool glslang glslangValidator glslang.exe glslangValidator.exe)"; then
     :
 else
@@ -243,9 +246,9 @@ log "shader target: $SHADER_TARGET"
 # ---------------------------------------------------------------------------
 # 1. Build opengnm-psbc (pinned upstream repositories)
 # ---------------------------------------------------------------------------
-PSBC_WORK="$BUILD_ROOT/psbc-work"
-PSBC_DIST="$BUILD_ROOT/psbc-dist"
-mkdir -p "$PSBC_DIST"
+PSBC_WORK="${PS4_PSBC_WORK:-$BUILD_ROOT/psbc-work}"
+PSBC_DIST="${PS4_PSBC_DIST:-$BUILD_ROOT/psbc-dist}"
+mkdir -p "$PSBC_WORK" "$PSBC_DIST"
 log "building opengnm-psbc from pinned upstream sources (scripts/ps4/opengnm/build_psbc.py)"
 PSBC_ARGS=(
     "$REPO_ROOT/scripts/ps4/opengnm/build_psbc.py"
