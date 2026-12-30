@@ -1,0 +1,1172 @@
+{
+  "schema": "dgps4.p06.agent55.u13/1",
+  "generator": "tools/rev/p06_agent55_probe.py",
+  "scope": "p06 U13: Data_PlayerSearch PropertyBag decode + exe/BP consumer proof (MoveSpeed vs CameraRotationSpeedRate)",
+  "image_base": "0x140000000",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size_ok": true,
+    "sha256_ok": true,
+    "functions": [
+      {
+        "name": "BCS_SearchModeCharacter::ctor",
+        "va": 5450243952,
+        "size": 330,
+        "sha256": "f251374c4f058b35bbd1c28af4972bfe61fa872bb38341c614edfb0f643df361",
+        "expected": "f251374c4f058b35bbd1c28af4972bfe61fa872bb38341c614edfb0f643df361",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacter::BeginPlay(slot111)",
+        "va": 5450244432,
+        "size": 592,
+        "sha256": "ff7d4c12d77d0f1ac143925811082f197dd0fa3e90df2d58d01f4421f0a8da8b",
+        "expected": "ff7d4c12d77d0f1ac143925811082f197dd0fa3e90df2d58d01f4421f0a8da8b",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacter::Recalc",
+        "va": 5450244288,
+        "size": 131,
+        "sha256": "e80e9323bd5ab57ffe9ac6208791f474b3695d041aad23bcf794ca9256d4accb",
+        "expected": "e80e9323bd5ab57ffe9ac6208791f474b3695d041aad23bcf794ca9256d4accb",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacter::EndPlay(slot112)",
+        "va": 5450245024,
+        "size": 85,
+        "sha256": "027ed9776c8845d172f5e95457d9cb86c5c7b1d08edaf77d9bdc4080ac05d74d",
+        "expected": "027ed9776c8845d172f5e95457d9cb86c5c7b1d08edaf77d9bdc4080ac05d74d",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacter::OnSettingsChanged",
+        "va": 5450245120,
+        "size": 66,
+        "sha256": "cc375d93818d82ca163c27f6b8a706bf1449c7291e1310cc2baee4f604d0d371",
+        "expected": "cc375d93818d82ca163c27f6b8a706bf1449c7291e1310cc2baee4f604d0d371",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacterDataAsset::ctor",
+        "va": 5450245200,
+        "size": 601,
+        "sha256": "e5675c4de43bde7b67a8081cb916cfe21d7c7a4137c84e61fe4fc21f86fc9704",
+        "expected": "e5675c4de43bde7b67a8081cb916cfe21d7c7a4137c84e61fe4fc21f86fc9704",
+        "ok": true
+      },
+      {
+        "name": "GetGameUserSettings",
+        "va": 5450199680,
+        "size": 79,
+        "sha256": "29a7f07ce458c16a5a621592837af88d538ed95743897f0474ed75c6013d81ba",
+        "expected": "29a7f07ce458c16a5a621592837af88d538ed95743897f0474ed75c6013d81ba",
+        "ok": true
+      },
+      {
+        "name": "QuantizeSearchMoveSpeedPercent",
+        "va": 5450202400,
+        "size": 213,
+        "sha256": "eab98d9cc4c3de8978b0c0162e350bf86a088c1d330d6a25c27b071d1487902a",
+        "expected": "eab98d9cc4c3de8978b0c0162e350bf86a088c1d330d6a25c27b071d1487902a",
+        "ok": true
+      },
+      {
+        "name": "SetSearchMoveSpeedPercent",
+        "va": 5450206512,
+        "size": 230,
+        "sha256": "e57117d54a51bc01f11c7a53cfd62a467786c768b24f137e4ef008e7fdc7d124",
+        "expected": "e57117d54a51bc01f11c7a53cfd62a467786c768b24f137e4ef008e7fdc7d124",
+        "ok": true
+      },
+      {
+        "name": "BCS_GameUserSettings::ctor",
+        "va": 5449507824,
+        "size": 224,
+        "sha256": "92520563543be2460bb56edf1ee625fda2d34446751262f9ac6294df16fc63de",
+        "expected": "92520563543be2460bb56edf1ee625fda2d34446751262f9ac6294df16fc63de",
+        "ok": true
+      }
+    ],
+    "prefixes": [
+      {
+        "name": "BCS_SearchModeCharacter::StaticClass",
+        "va": 5449471744,
+        "hex": "4c8bdc4883ec7884c90f85a300000048",
+        "expected": "4c8bdc4883ec7884c90f85a300000048",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacterDataAsset::StaticClass",
+        "va": 5449481712,
+        "hex": "4c8bdc4883ec7884c90f85a300000048",
+        "expected": "4c8bdc4883ec7884c90f85a300000048",
+        "ok": true
+      },
+      {
+        "name": "BCS_GameUserSettings::StaticClass",
+        "va": 5449486464,
+        "hex": "4c8bdc4883ec7884c90f85a700000048",
+        "expected": "4c8bdc4883ec7884c90f85a700000048",
+        "ok": true
+      },
+      {
+        "name": "BCS_DeveloperSettings_UserSettings::StaticClass",
+        "va": 5449369136,
+        "hex": "4c8bdc4883ec7884c90f85a300000048",
+        "expected": "4c8bdc4883ec7884c90f85a300000048",
+        "ok": true
+      },
+      {
+        "name": "BCS_AbilitySystemComponent::StaticClass",
+        "va": 5449210832,
+        "hex": "4c8bdc4883ec7884c90f85a700000048",
+        "expected": "4c8bdc4883ec7884c90f85a700000048",
+        "ok": true
+      },
+      {
+        "name": "SIB_SteamNativeInputBridge::StaticClass",
+        "va": 5448816416,
+        "hex": "4c8bdc4883ec7884c90f85a700000048",
+        "expected": "4c8bdc4883ec7884c90f85a700000048",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeSubsystem::StaticClass",
+        "va": 5449474496,
+        "hex": "4c8bdc4883ec7884c90f85a700000048",
+        "expected": "4c8bdc4883ec7884c90f85a700000048",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacter::ctor_thunk",
+        "va": 5449506656,
+        "hex": "488b014885c0740b488bd1488bc8e9fd",
+        "expected": "488b014885c0740b488bd1488bc8e9fd",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacterDataAsset::ctor_thunk",
+        "va": 5449513984,
+        "hex": "488b094885c90f8544280b00c3cccccc",
+        "expected": "488b094885c90f8544280b00c3cccccc",
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacter::deleting_dtor",
+        "va": 5449535280,
+        "hex": "48895c2408574883ec20488d054f6abf",
+        "expected": "48895c2408574883ec20488d054f6abf",
+        "ok": true
+      },
+      {
+        "name": "T_IsDemoBuild_FalseStub",
+        "va": 5440538240,
+        "hex": "32c0c3cccccccccccccccccccccccccc",
+        "expected": "32c0c3cccccccccccccccccccccccccc",
+        "ok": true
+      },
+      {
+        "name": "DemoBuild_JumpToFalseStub",
+        "va": 5450043264,
+        "hex": "e9fbf66effcccccccccccccccccccccc",
+        "expected": "e9fbf66effcccccccccccccccccccccc",
+        "ok": true
+      }
+    ],
+    "vtables": [
+      {
+        "name": "BCS_SearchModeCharacter vtable[111] (BeginPlay)",
+        "slot": 5495635208,
+        "target": 5450244432,
+        "expected": 5450244432,
+        "ok": true
+      },
+      {
+        "name": "BCS_SearchModeCharacter vtable[112] (EndPlay)",
+        "slot": 5495635216,
+        "target": 5450245024,
+        "expected": 5450245024,
+        "ok": true
+      }
+    ],
+    "utf16_strings": [
+      {
+        "name": "class BCS_SearchModeCharacter",
+        "va": 5495697368,
+        "text": "BCS_SearchModeCharacter",
+        "expected": "BCS_SearchModeCharacter",
+        "ok": true
+      },
+      {
+        "name": "class BCS_SearchModeSubsystem",
+        "va": 5495698592,
+        "text": "BCS_SearchModeSubsystem",
+        "expected": "BCS_SearchModeSubsystem",
+        "ok": true
+      },
+      {
+        "name": "class BCS_GameUserSettings",
+        "va": 5495613408,
+        "text": "BCS_GameUserSettings",
+        "expected": "BCS_GameUserSettings",
+        "ok": true
+      },
+      {
+        "name": "class BCS_DeveloperSettings_UserSettings",
+        "va": 5495308544,
+        "text": "BCS_DeveloperSettings_UserSettings",
+        "expected": "BCS_DeveloperSettings_UserSettings",
+        "ok": true
+      },
+      {
+        "name": "class BCS_AbilitySystemComponent",
+        "va": 5494874552,
+        "text": "BCS_AbilitySystemComponent",
+        "expected": "BCS_AbilitySystemComponent",
+        "ok": true
+      },
+      {
+        "name": "class SIB_SteamNativeInputBridge",
+        "va": 5494635168,
+        "text": "SIB_SteamNativeInputBridge",
+        "expected": "SIB_SteamNativeInputBridge",
+        "ok": true
+      },
+      {
+        "name": "FName MoveSpeed",
+        "va": 5495827872,
+        "text": "MoveSpeed",
+        "expected": "MoveSpeed",
+        "ok": true
+      },
+      {
+        "name": "FName CameraRotationSpeedRate",
+        "va": 5495827896,
+        "text": "CameraRotationSpeedRate",
+        "expected": "CameraRotationSpeedRate",
+        "ok": true
+      }
+    ],
+    "reflect_slots": [
+      {
+        "name": "SearchModeCharacterDataAsset",
+        "slot": 5495518208,
+        "name_ptr": 5495519536,
+        "prop_name": "SearchModeCharacterDataAsset",
+        "packed": 109051905,
+        "offset": 1664,
+        "expected_offset": 1664,
+        "ok": true
+      },
+      {
+        "name": "CameraRotationSpeedRate",
+        "slot": 5495518296,
+        "name_ptr": 5495519568,
+        "prop_name": "CameraRotationSpeedRate",
+        "packed": 109576193,
+        "offset": 1672,
+        "expected_offset": 1672,
+        "ok": true
+      },
+      {
+        "name": "SteamNativeBridge",
+        "slot": 5495518384,
+        "name_ptr": 5495279536,
+        "prop_name": "SteamNativeBridge",
+        "packed": 110100481,
+        "offset": 1680,
+        "expected_offset": 1680,
+        "ok": true
+      },
+      {
+        "name": "AbilitySystem",
+        "slot": 5495518128,
+        "name_ptr": 5492991936,
+        "prop_name": "AbilitySystem",
+        "packed": 108527617,
+        "offset": 1656,
+        "expected_offset": 1656,
+        "ok": true
+      },
+      {
+        "name": "SearchFieldOfView",
+        "slot": 5495395552,
+        "name_ptr": 5495401016,
+        "prop_name": "SearchFieldOfView",
+        "packed": 31457281,
+        "offset": 480,
+        "expected_offset": 480,
+        "ok": true
+      },
+      {
+        "name": "SearchMoveSpeedPercent",
+        "slot": 5495395712,
+        "name_ptr": 5495401040,
+        "prop_name": "SearchMoveSpeedPercent",
+        "packed": 31719425,
+        "offset": 484,
+        "expected_offset": 484,
+        "ok": true
+      },
+      {
+        "name": "MinSearchMoveSpeedPercent",
+        "slot": 5495206304,
+        "name_ptr": 5495216448,
+        "prop_name": "MinSearchMoveSpeedPercent",
+        "packed": 18087937,
+        "offset": 276,
+        "expected_offset": 276,
+        "ok": true
+      },
+      {
+        "name": "MaxSearchMoveSpeedPercent",
+        "slot": 5495206464,
+        "name_ptr": 5495216640,
+        "prop_name": "MaxSearchMoveSpeedPercent",
+        "packed": 18350081,
+        "offset": 280,
+        "expected_offset": 280,
+        "ok": true
+      },
+      {
+        "name": "SearchMoveSpeedPercentInterval",
+        "slot": 5495206552,
+        "name_ptr": 5495216816,
+        "prop_name": "SearchMoveSpeedPercentInterval",
+        "packed": 18612225,
+        "offset": 284,
+        "expected_offset": 284,
+        "ok": true
+      },
+      {
+        "name": "DefaultSearchMoveSpeedPercent",
+        "slot": 5495206632,
+        "name_ptr": 5495216928,
+        "prop_name": "DefaultSearchMoveSpeedPercent",
+        "packed": 18874369,
+        "offset": 288,
+        "expected_offset": 288,
+        "ok": true
+      }
+    ],
+    "f32_constants": [
+      {
+        "name": "150.0f DataAsset MoveSpeed default",
+        "va": 5479986576,
+        "bytes": "00001643",
+        "expected_bytes": "00001643",
+        "value": 150.0,
+        "expected_value": 150.0,
+        "ok": true
+      },
+      {
+        "name": "1.0f DataAsset CameraRate default / actor+0x69c",
+        "va": 5478966072,
+        "bytes": "0000803f",
+        "expected_bytes": "0000803f",
+        "value": 1.0,
+        "expected_value": 1.0,
+        "ok": true
+      },
+      {
+        "name": "0.01f percent scale",
+        "va": 5478965960,
+        "bytes": "0ad7233c",
+        "expected_bytes": "0ad7233c",
+        "value": 0.009999999776482582,
+        "expected_value": 0.009999999776482582,
+        "ok": true
+      },
+      {
+        "name": "1e-8f MaxWalkSpeed write epsilon",
+        "va": 5479063044,
+        "bytes": "77cc2b32",
+        "expected_bytes": "77cc2b32",
+        "value": 9.99999993922529e-09,
+        "expected_value": 9.99999993922529e-09,
+        "ok": true
+      }
+    ],
+    "f64_constants": [
+      {
+        "name": "0.5 quantizer tie/rounding bias",
+        "va": 5478966144,
+        "bytes": "000000000000e03f",
+        "expected_bytes": "000000000000e03f",
+        "value": 0.5,
+        "expected_value": 0.5,
+        "ok": true
+      }
+    ],
+    "code_windows": [
+      {
+        "name": "BeginPlay speed formula @0x144dc229d",
+        "va": 5450244765,
+        "size": 80,
+        "expected_sha256": "d336b799b7e075922a468b465b9812a2b1d1c11f75e6d9547257ab2061e1a7dc",
+        "ok": true
+      },
+      {
+        "name": "Recalc speed formula @0x144dc20e4",
+        "va": 5450244324,
+        "size": 96,
+        "expected_sha256": "242daf00bd18e43afcd4c021cf8e53841f928bb9951e0c072f2b6335b35ca974",
+        "ok": true
+      },
+      {
+        "name": "OnSettingsChanged full body @0x144dc2400",
+        "va": 5450245120,
+        "size": 66,
+        "expected_sha256": "cc375d93818d82ca163c27f6b8a706bf1449c7291e1310cc2baee4f604d0d371",
+        "ok": true
+      },
+      {
+        "name": "EndPlay full body @0x144dc23a0",
+        "va": 5450245024,
+        "size": 85,
+        "expected_sha256": "027ed9776c8845d172f5e95457d9cb86c5c7b1d08edaf77d9bdc4080ac05d74d",
+        "ok": true
+      },
+      {
+        "name": "Setter store+quantize head @0x144db8d3d",
+        "va": 5450206525,
+        "size": 45,
+        "expected_sha256": "6dfa4fcde1fa843249a06e88d28eed92fa3c16b4c0501272068daf2a1696a309",
+        "ok": true
+      },
+      {
+        "name": "Quantizer rounding @0x144db7dbc",
+        "va": 5450202556,
+        "size": 32,
+        "expected_sha256": "2de592e759cd9ee53595bc04445faef08d9934103808b4d9f5ace1926fc52a16",
+        "ok": true
+      }
+    ],
+    "init_patterns": [
+      {
+        "name": "GameUserSettings SearchFieldOfView=80",
+        "va": 5449507824,
+        "size": 224,
+        "pattern": "c783e001000050000000",
+        "offset": 5449507985,
+        "ok": true
+      },
+      {
+        "name": "GameUserSettings SearchMoveSpeedPercent=100",
+        "va": 5449507824,
+        "size": 224,
+        "pattern": "c783e401000064000000",
+        "offset": 5449507995,
+        "ok": true
+      },
+      {
+        "name": "Character CameraRotationSpeedRate=1.0f",
+        "va": 5450243952,
+        "size": 330,
+        "pattern": "c787880600000000803f",
+        "offset": 5450244006,
+        "ok": true
+      },
+      {
+        "name": "Character speed multiplier=1.0f",
+        "va": 5450243952,
+        "size": 330,
+        "pattern": "c7879c0600000000803f",
+        "offset": 5450244035,
+        "ok": true
+      },
+      {
+        "name": "DevSettings Min=50",
+        "va": 5450178352,
+        "size": 5381,
+        "pattern": "c7821401000032000000",
+        "offset": 5450178772,
+        "ok": true
+      },
+      {
+        "name": "DevSettings Max=130",
+        "va": 5450178352,
+        "size": 5381,
+        "pattern": "c7821801000082000000",
+        "offset": 5450178782,
+        "ok": true
+      },
+      {
+        "name": "DevSettings Interval=10",
+        "va": 5450178352,
+        "size": 5381,
+        "pattern": "c7821c0100000a000000",
+        "offset": 5450178792,
+        "ok": true
+      },
+      {
+        "name": "DevSettings Default=100",
+        "va": 5450178352,
+        "size": 5381,
+        "pattern": "c7822001000064000000",
+        "offset": 5450178802,
+        "ok": true
+      }
+    ],
+    "direct_calls": [
+      {
+        "name": "quantize <- 0x144d20c7e",
+        "site": 5449583742,
+        "target": 5450202400,
+        "actual": 5450202400,
+        "ok": true
+      },
+      {
+        "name": "quantize <- Recalc 0x144dc20d6",
+        "site": 5450244310,
+        "target": 5450202400,
+        "actual": 5450202400,
+        "ok": true
+      },
+      {
+        "name": "quantize <- BeginPlay 0x144dc227d",
+        "site": 5450244733,
+        "target": 5450202400,
+        "actual": 5450202400,
+        "ok": true
+      },
+      {
+        "name": "quantize <- callback 0x144dc2421",
+        "site": 5450245153,
+        "target": 5450202400,
+        "actual": 5450202400,
+        "ok": true
+      },
+      {
+        "name": "quantize <- 0x144e979e9",
+        "site": 5451119081,
+        "target": 5450202400,
+        "actual": 5450202400,
+        "ok": true
+      },
+      {
+        "name": "setter <- 0x144d294be",
+        "site": 5449618622,
+        "target": 5450206512,
+        "actual": 5450206512,
+        "ok": true
+      },
+      {
+        "name": "setter <- 0x144e95b8d",
+        "site": 5451111309,
+        "target": 5450206512,
+        "actual": 5450206512,
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "optional": {
+    "manifest": {
+      "skipped": false,
+      "path": "C:\\dgps4-a55\\repo\\analysis\\extraction\\manifest.part-001.jsonl",
+      "manifest_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Search/Player/Data_PlayerSearch.uasset",
+      "sha256": "ff275bf960173879b232c58ffa893a9a8c462cb43449885429619b7e0b4861eb",
+      "size": 502,
+      "blake3_160": "b14cd4d362d0a3e1ede10b3fbcc27c5e8a3c1f1ec3de48ed6b34d63097d25357",
+      "verification_ok": true,
+      "ok": true
+    },
+    "raw_package": {
+      "skipped": false,
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p06a55\\rawdump\\Data_PlayerSearch.uasset",
+      "size": 502,
+      "sha256": "ff275bf960173879b232c58ffa893a9a8c462cb43449885429619b7e0b4861eb",
+      "payload_offset": 484,
+      "payload_hex": "000500008c430000c03f",
+      "move_speed": 280.0,
+      "move_speed_f32_hex": "0x438c0000",
+      "camera_rate": 1.5,
+      "camera_rate_f32_hex": "0x3fc00000",
+      "checks": {
+        "size_ok": true,
+        "sha256_ok": true,
+        "header_ok": true,
+        "payload_ok": true,
+        "tail_ok": true,
+        "move_speed_280_ok": true,
+        "camera_rate_1_5_ok": true,
+        "strings_ok": true
+      },
+      "ok": true
+    },
+    "data_json": {
+      "skipped": false,
+      "path": "C:\\dgps4-cache\\extracted\\p06a55_json\\Bacchus\\Gameplay\\Search\\Player\\Data_PlayerSearch.uasset.json",
+      "asset_path": "/Game/Bacchus/Gameplay/Search/Player/Data_PlayerSearch.uasset",
+      "cooked_class": "BCS_SearchModeCharacterDataAsset",
+      "descriptions": [
+        {
+          "name": "MoveSpeed",
+          "value_type": "Float",
+          "property_flags": "Edit",
+          "id": {
+            "A": 968267513,
+            "B": 1173918594,
+            "C": 773116080,
+            "D": 3586413942
+          }
+        },
+        {
+          "name": "CameraRotationSpeedRate",
+          "value_type": "Float",
+          "property_flags": "Edit",
+          "id": {
+            "A": 2657351939,
+            "B": 1221003982,
+            "C": 1335037374,
+            "D": 1191538278
+          }
+        }
+      ],
+      "serial_size": 10,
+      "checks": {
+        "class_ok": true,
+        "export_name_ok": true,
+        "bag_present": true,
+        "bag_is_instanced_propertybag": true,
+        "desc_count_2": true,
+        "names_order_ok": true,
+        "types_float_ok": true,
+        "flags_edit_ok": true,
+        "ids_ok": true,
+        "serial_size_10": true
+      },
+      "ok": true
+    },
+    "bp_json": {
+      "skipped": false,
+      "path": "C:\\dgps4-cache\\extracted\\p06a55_bp\\Bacchus\\Gameplay\\Search\\Player\\BP_Player_Search.uasset.json",
+      "cooked_class": "BlueprintGeneratedClass",
+      "values": {
+        "cdo_SearchModeCharacterDataAsset": "BCS_SearchModeCharacterDataAsset'/Game/Bacchus/Gameplay/Search/Player/Data_PlayerSearch.Data_PlayerSearch'",
+        "cdo_SearchModeUI_Class": "/Game/Bacchus/Art/UI/SeachMode/WB_SearchMode.WB_SearchMode_C",
+        "cdo_IsWon": true,
+        "CharMoveComp_MaxWalkSpeed": 105.0,
+        "CharMoveComp_MaxWalkSpeedCrouched": 105.0,
+        "CharMoveComp_bApplyGravityWhileJumping": false,
+        "CharMoveComp_bUseControllerDesiredRotation": true,
+        "CapsuleHalfHeight": 90.0,
+        "GameplayCamera_RelativeLocation": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 65.0
+        },
+        "EnhancedInputActionDelegateBindings": [
+          {
+            "input_action": "IA_Interact",
+            "trigger_event": "ETriggerEvent::Started",
+            "function": "InpActEvt_IA_Interact_K2Node_EnhancedInputActionEvent_0"
+          },
+          {
+            "input_action": "IA_Move",
+            "trigger_event": "ETriggerEvent::Triggered",
+            "function": "InpActEvt_IA_Move_K2Node_EnhancedInputActionEvent_2"
+          },
+          {
+            "input_action": "IA_Look",
+            "trigger_event": "ETriggerEvent::Triggered",
+            "function": "InpActEvt_IA_Look_K2Node_EnhancedInputActionEvent_1"
+          }
+        ]
+      },
+      "checks": {
+        "data_asset_ref_ok": true,
+        "ui_class_ok": true,
+        "is_won_true": true,
+        "max_walk_105": true,
+        "max_walk_crouched_105": true,
+        "gravity_false": true,
+        "desired_rotation_true": true,
+        "capsule_half_height_90": true,
+        "camera_relative_location_0_0_65": true,
+        "three_enhanced_input_bindings": true
+      },
+      "ok": true
+    }
+  },
+  "model": {
+    "quantizer_defaults": {
+      "min": 50,
+      "max": 130,
+      "interval": 10,
+      "default": 100
+    },
+    "quantizer_vectors": [
+      {
+        "input": -100,
+        "output": 50
+      },
+      {
+        "input": 0,
+        "output": 50
+      },
+      {
+        "input": 49,
+        "output": 50
+      },
+      {
+        "input": 50,
+        "output": 50
+      },
+      {
+        "input": 54,
+        "output": 50
+      },
+      {
+        "input": 55,
+        "output": 60
+      },
+      {
+        "input": 56,
+        "output": 60
+      },
+      {
+        "input": 57,
+        "output": 60
+      },
+      {
+        "input": 58,
+        "output": 60
+      },
+      {
+        "input": 59,
+        "output": 60
+      },
+      {
+        "input": 60,
+        "output": 60
+      },
+      {
+        "input": 64,
+        "output": 60
+      },
+      {
+        "input": 65,
+        "output": 70
+      },
+      {
+        "input": 74,
+        "output": 70
+      },
+      {
+        "input": 75,
+        "output": 80
+      },
+      {
+        "input": 84,
+        "output": 80
+      },
+      {
+        "input": 85,
+        "output": 90
+      },
+      {
+        "input": 94,
+        "output": 90
+      },
+      {
+        "input": 95,
+        "output": 100
+      },
+      {
+        "input": 99,
+        "output": 100
+      },
+      {
+        "input": 100,
+        "output": 100
+      },
+      {
+        "input": 104,
+        "output": 100
+      },
+      {
+        "input": 105,
+        "output": 110
+      },
+      {
+        "input": 106,
+        "output": 110
+      },
+      {
+        "input": 109,
+        "output": 110
+      },
+      {
+        "input": 110,
+        "output": 110
+      },
+      {
+        "input": 114,
+        "output": 110
+      },
+      {
+        "input": 115,
+        "output": 120
+      },
+      {
+        "input": 116,
+        "output": 120
+      },
+      {
+        "input": 124,
+        "output": 120
+      },
+      {
+        "input": 125,
+        "output": 130
+      },
+      {
+        "input": 126,
+        "output": 130
+      },
+      {
+        "input": 129,
+        "output": 130
+      },
+      {
+        "input": 130,
+        "output": 130
+      },
+      {
+        "input": 131,
+        "output": 130
+      },
+      {
+        "input": 200,
+        "output": 130
+      },
+      {
+        "input": 999,
+        "output": 130
+      }
+    ],
+    "quantizer_alt_config_vectors": [
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": -5,
+        "output": 0
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 0,
+        "output": 0
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 12,
+        "output": 0
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 13,
+        "output": 25
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 37,
+        "output": 25
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 50,
+        "output": 50
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 62,
+        "output": 50
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 63,
+        "output": 75
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 87,
+        "output": 75
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 88,
+        "output": 100
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 100,
+        "output": 100
+      },
+      {
+        "config": {
+          "min": 0,
+          "max": 100,
+          "interval": 25
+        },
+        "input": 150,
+        "output": 100
+      }
+    ],
+    "walk_speed_vectors": [
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 50,
+        "max_walk_speed": 140.0,
+        "max_walk_speed_f32_hex": "0x430c0000"
+      },
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 60,
+        "max_walk_speed": 167.99998474121094,
+        "max_walk_speed_f32_hex": "0x4327ffff"
+      },
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 70,
+        "max_walk_speed": 196.0,
+        "max_walk_speed_f32_hex": "0x43440000"
+      },
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 80,
+        "max_walk_speed": 223.99998474121094,
+        "max_walk_speed_f32_hex": "0x435fffff"
+      },
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 90,
+        "max_walk_speed": 252.0,
+        "max_walk_speed_f32_hex": "0x437c0000"
+      },
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 100,
+        "max_walk_speed": 280.0,
+        "max_walk_speed_f32_hex": "0x438c0000"
+      },
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 110,
+        "max_walk_speed": 308.0,
+        "max_walk_speed_f32_hex": "0x439a0000"
+      },
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 120,
+        "max_walk_speed": 335.9999694824219,
+        "max_walk_speed_f32_hex": "0x43a7ffff"
+      },
+      {
+        "profile": "asset_Data_PlayerSearch_280",
+        "base_move_speed": 280.0,
+        "percent": 130,
+        "max_walk_speed": 364.0,
+        "max_walk_speed_f32_hex": "0x43b60000"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 50,
+        "max_walk_speed": 75.0,
+        "max_walk_speed_f32_hex": "0x42960000"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 60,
+        "max_walk_speed": 89.99999237060547,
+        "max_walk_speed_f32_hex": "0x42b3ffff"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 70,
+        "max_walk_speed": 105.0,
+        "max_walk_speed_f32_hex": "0x42d20000"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 80,
+        "max_walk_speed": 119.99999237060547,
+        "max_walk_speed_f32_hex": "0x42efffff"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 90,
+        "max_walk_speed": 135.0,
+        "max_walk_speed_f32_hex": "0x43070000"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 100,
+        "max_walk_speed": 150.0,
+        "max_walk_speed_f32_hex": "0x43160000"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 110,
+        "max_walk_speed": 165.0,
+        "max_walk_speed_f32_hex": "0x43250000"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 120,
+        "max_walk_speed": 179.99998474121094,
+        "max_walk_speed_f32_hex": "0x4333ffff"
+      },
+      {
+        "profile": "class_default_150",
+        "base_move_speed": 150.0,
+        "percent": 130,
+        "max_walk_speed": 195.0,
+        "max_walk_speed_f32_hex": "0x43430000"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 50,
+        "max_walk_speed": 52.5,
+        "max_walk_speed_f32_hex": "0x42520000"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 60,
+        "max_walk_speed": 62.999996185302734,
+        "max_walk_speed_f32_hex": "0x427bffff"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 70,
+        "max_walk_speed": 73.5,
+        "max_walk_speed_f32_hex": "0x42930000"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 80,
+        "max_walk_speed": 83.99999237060547,
+        "max_walk_speed_f32_hex": "0x42a7ffff"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 90,
+        "max_walk_speed": 94.5,
+        "max_walk_speed_f32_hex": "0x42bd0000"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 100,
+        "max_walk_speed": 105.0,
+        "max_walk_speed_f32_hex": "0x42d20000"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 110,
+        "max_walk_speed": 115.5,
+        "max_walk_speed_f32_hex": "0x42e70000"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 120,
+        "max_walk_speed": 125.99999237060547,
+        "max_walk_speed_f32_hex": "0x42fbffff"
+      },
+      {
+        "profile": "bp_cdo_105",
+        "base_move_speed": 105.0,
+        "percent": 130,
+        "max_walk_speed": 136.5,
+        "max_walk_speed_f32_hex": "0x43088000"
+      }
+    ]
+  },
+  "confirmed_findings": [
+    "Data_PlayerSearch is BCS_SearchModeCharacterDataAsset with a 2-entry InstancedPropertyBag: MoveSpeed(Float)=280.0f then CameraRotationSpeedRate(Float)=1.5f (SerialSize 10, payload 000500008c430000c03f).",
+    "BCS_SearchModeCharacterDataAsset native defaults are MoveSpeed=150.0f and CameraRotationSpeedRate=1.0f (ctor 0x144dc2450).",
+    "BCS_SearchModeCharacter slot 111 (BeginPlay 0x144dc2150) writes MoveSpeed to CharacterMovement(+0x330)->MaxWalkSpeed(+0x288), snapshots it at actor+0x698, and writes CameraRotationSpeedRate to actor+0x688.",
+    "MaxWalkSpeed = actor+0x69c (1.0f) * actor+0x698 (base MoveSpeed) * (float(quantized_percent) * 0.01f), guarded by |current - target| > 1e-8f; identical in Recalc 0x144dc20c0.",
+    "Quantized percent comes from BCS_GameUserSettings.SearchMoveSpeedPercent (+0x1e4, default 100) through quantizer 0x144db7d20 using BCS_DeveloperSettings_UserSettings (+0x114 Min=50, +0x118 Max=130, +0x11c Interval=10, +0x120 Default=100); null settings fall back to 100.",
+    "BeginPlay binds callback 0x144dc2400 on GameUserSettings(+0x1a8) and stores the handle at actor+0x6a0; callback recomputes when quantized percent changes; slot 112 EndPlay 0x144dc23a0 removes the binding.",
+    "BP_Player_Search CDO references Data_PlayerSearch, Is Won=true, Search Mode UI Class=WB_SearchMode, CharMoveComp MaxWalkSpeed=105 (pre-BeginPlay default), CapsuleHalfHeight=90; IA_Look consumes actor+0x688 via agent-2 K2 graph (CameraRotationSpeedRate).",
+    "The prototype's 'camera Z 65' is not in Data_PlayerSearch: it is BP_Player_Search GameplayCamera_GEN_VARIABLE RelativeLocation=(0,0,65) on a GameplayCameraComponent; Data_PlayerSearch only has MoveSpeed and CameraRotationSpeedRate.",
+    "Independent U14 cross-check: 0x144480680 is xor al,al; ret (32 c0 c3 cc) and 0x144d90f80 is a 5-byte jmp to it (DemoBuild condition always false)."
+  ],
+  "hypotheses_and_limits": [
+    "The exact GameUserSettings +0x1a8 delegate property/event name is not symbol-resolved in the stripped exe; registration (0x144d43090), callback (0x144dc2400) and removal (0x141176cc0) behavior is proven from instructions.",
+    "For exceptional dev-settings values where (max-min) is negative or interval <= 0, the quantizer was only verified for the shipping defaults (50/130/10); gameplay behavior for non-positive intervals follows the disassembled clamping but is untested on console.",
+    "U13 is a host-side static/byte-level proof; no PS4/Orbis hardware run was performed by this helper slice."
+  ]
+}
