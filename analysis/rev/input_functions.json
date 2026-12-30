@@ -99,18 +99,18 @@
    },
    {
     "path": "docs/replay_format.md",
-    "bytes": 19193,
-    "sha256": "32476d499848705015b530cf3dfc82a342a9b1765c2190d1918331daa043108f"
+    "bytes": 19859,
+    "sha256": "b3cbc22135d7608e7985657016d43a519f254e1efdc21fa452bd5306dc59697c"
    },
    {
-    "path": "tests/replay/golden/placeholder_demo.replay.json",
-    "bytes": 10403,
-    "sha256": "b593f2fb79657a225bcc97bdaa403087f1f88730645ed54bfd4e946d64c75870"
+    "path": "tests/replay/golden/boot_flow.replay.json",
+    "bytes": 19977,
+    "sha256": "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1"
    },
    {
     "path": "tests/replay/golden/manifest.json",
-    "bytes": 1223,
-    "sha256": "8850dafd01dcabcc16a609c3ac4ff6f1534a53d4864dedec637b11140c0b3060"
+    "bytes": 1197,
+    "sha256": "d7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1"
    },
    {
     "path": "src/input/actions.hpp",
@@ -119,18 +119,18 @@
    },
    {
     "path": "src/input/mappings.hpp",
-    "bytes": 3694,
-    "sha256": "6a08247f437e11eef22707fdaf53f8e0b8951e077a095ce16f8ddcd8b9601538"
+    "bytes": 4396,
+    "sha256": "c8afbb410efdc30229c324bc1172a0c95d3523292e807922c57774bfa1374195"
    },
    {
     "path": "src/input/input_manager.hpp",
-    "bytes": 2647,
-    "sha256": "4e492cfec5d226f049f61936738a01f1c61ddc1e929ba6eba3203f252b3fe1af"
+    "bytes": 3756,
+    "sha256": "ba73d56cae366eda0349b65e2947e6753a87e00a29bd5e6e2020af2a6ebfeade"
    },
    {
     "path": "src/input/input_manager.cpp",
-    "bytes": 3348,
-    "sha256": "f4b7486f99ddd7c2fd1fd4dd7c88963931b58cc84e4aea260ea87e3eae9e7c14"
+    "bytes": 5705,
+    "sha256": "cd4efd8e5ac47bae20f31ec2972729ecbbbbc4da0e8e3af783ae69bb27296653"
    },
    {
     "path": "src/input/deadzone.cpp",
@@ -2621,18 +2621,18 @@
    },
    "validation": "ReplayPlayer/simulation validates derived logical events against raw input timeline; hash_match=no is reported only for expected_trace_hash mismatch (still exit 1 in CLI). Paused frames sample input/freeze simulation. Binary decoder checks magic/version/reserved/CRC/end marker/trailing bytes; JSON parser enforces exact root keys and validation rules.",
    "golden_vector": {
-    "json": "tests/replay/golden/placeholder_demo.replay.json",
-    "binary_sha256": "c91fa4070610b75b6edc635a732c5094eb8c00f1de1ba9d8e05b9da0f49d11ad",
-    "binary_bytes": 2114,
-    "expected_trace_hash": "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
-    "frames": 33,
-    "events": 54,
+    "json": "tests/replay/golden/boot_flow.replay.json",
+    "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+    "binary_bytes": 4067,
+    "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+    "frames": 69,
+    "events": 109,
     "paused_frames": 2,
     "cli_metrics": {
-     "ticks": 45,
-     "events_dispatched": 5,
+     "ticks": 94,
+     "events_dispatched": 19,
      "transitions": 7,
-     "renders": 27,
+     "renders": 62,
      "quit": 1,
      "stack_empty": 1
     }
@@ -2642,18 +2642,18 @@
     "scenario": "p46_pause_frames",
     "frames": 4,
     "events": 0,
-    "expected_trace_hash": "a3479e9f770d3dbfe8415c8a538deafe85261a139446f0bfc256e7db85dad54c",
-    "binary_sha256": "8db53bfb48c89055d7dbf41eeca61691ca56fd85045cdde8932468af048869d1",
+    "expected_trace_hash": "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33",
+    "binary_sha256": "ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
     "binary_bytes": 233,
     "cli_metrics": {
      "ticks": 2,
      "events": 0,
-     "transitions": 1,
+     "transitions": 2,
      "renders": 1,
      "quit": 0,
      "stack_empty": 0
     },
-    "assertion": "paused frames 0 and 2 do not advance simulation; only unpaused frames 1 and 3 advance ticks (total 2 ticks, 1 transition, 1 render)."
+    "assertion": "paused frames 0 and 2 do not advance simulation; only unpaused frames 1 and 3 advance ticks (total 2 ticks, 2 transitions, 1 render)."
    }
   }
  },
@@ -3472,16 +3472,16 @@
   "manifest_path": "analysis/rev/input_vectors.json",
   "verifier_path": "tools/rev/verify_input_dossier.py",
   "golden": {
-   "json_path": "tests/replay/golden/placeholder_demo.replay.json",
-   "binary_sha256": "c91fa4070610b75b6edc635a732c5094eb8c00f1de1ba9d8e05b9da0f49d11ad",
-   "binary_bytes": 2114,
-   "expected_trace_hash": "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93"
+   "json_path": "tests/replay/golden/boot_flow.replay.json",
+   "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+   "binary_bytes": 4067,
+   "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a"
   },
   "pause_vector": {
    "json_path": "analysis/rev/vectors/p46_pause_frames.replay.json",
-   "binary_sha256": "8db53bfb48c89055d7dbf41eeca61691ca56fd85045cdde8932468af048869d1",
+   "binary_sha256": "ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
    "binary_bytes": 233,
-   "expected_trace_hash": "a3479e9f770d3dbfe8415c8a538deafe85261a139446f0bfc256e7db85dad54c"
+   "expected_trace_hash": "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33"
   },
   "repeat_fixture_count": 7,
   "negative_codec_case_count": 14

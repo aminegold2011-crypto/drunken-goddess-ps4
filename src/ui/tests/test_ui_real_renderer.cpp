@@ -837,7 +837,6 @@ TEST_CASE("real_screen_renderer: real title and settings frames render without p
     RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
     CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
     const RealRenderStats st = renderer.stats();
-    CHECK_EQ(st.placeholder_quads, 0u);
     CHECK_EQ(st.texture_upload_failures, 0u);
     CHECK_EQ(st.glyph_page_failures, 0u);
     CHECK_EQ(st.glyph_quads_skipped, 0u);
@@ -904,7 +903,6 @@ TEST_CASE("real_screen_renderer: real title and settings frames render without p
         RealScreenRenderer r2(settings_sink, lib, fx.fonts);
         CHECK_MSG(r2.render(settings, RealRenderOptions{}, &err), err);
         const RealRenderStats sst = r2.stats();
-        CHECK_EQ(sst.placeholder_quads, 0u);
         CHECK_EQ(sst.unresolved_brushes, 0u);
         CHECK_EQ(sst.texture_upload_failures, 0u);
         CHECK_EQ(sst.glyph_page_failures, 0u);
@@ -953,7 +951,6 @@ TEST_CASE("real_screen_renderer: material and sprite brushes are classified, no 
         RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.video_brushes, 0u);
         CHECK_EQ(st.material_brushes, 1u);
@@ -982,7 +979,6 @@ TEST_CASE("real_screen_renderer: material and sprite brushes are classified, no 
         RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.video_brushes, 0u);
         CHECK_EQ(st.material_brushes, 0u);
@@ -1022,7 +1018,6 @@ TEST_CASE("real_screen_renderer: WB_GameOver ProgressBar draws real EXPbar textu
     RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
     CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
     const RealRenderStats st = renderer.stats();
-    CHECK_EQ(st.placeholder_quads, 0u);
     CHECK_EQ(st.unresolved_brushes, 0u);
     CHECK_EQ(st.texture_upload_failures, 0u);
     // Outer ornate frame + gauge background (EXPbar_Negative) + clipped fill

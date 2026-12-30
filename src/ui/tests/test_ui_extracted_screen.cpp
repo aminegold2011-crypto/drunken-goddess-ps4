@@ -3,10 +3,12 @@
 // derived JSON (analysis/ui, analysis/gameplay/extracted/text) — no game
 // binaries or assets are read.
 #include <cstdint>
+#include <cstdio>
 #include <string>
 #include <vector>
 
 #include "test_framework.h"
+#include "test_helpers.h"
 #include "ui/runtime/ui_catalog.h"
 #include "ui/runtime/ui_screen_renderer.h"
 #include "ui/runtime/ui_screen_runtime.h"
@@ -282,7 +284,18 @@ TEST_CASE("r06_extracted_wb_title_renders_deterministic_golden")
     std::string err;
     CHECK_MSG(load_repo_catalog(catalog, &err), err);
 
+    // Text requires a real host sfnt face: the runtime has no embedded fallback
+    // font. Glyph metrics and pixels differ between host fonts, so this test
+    // checks structural stats + in-process determinism instead of pinning an
+    // absolute cross-host pixel hash.
+    const std::shared_ptr<FontFace> face = testhelpers::load_primary();
+    if (!face) {
+        std::printf("         [note] no system Latin font; WB_Title render test skipped\n");
+        return;
+    }
+
     ScreenRuntime rt;
+    rt.fonts().add_face(face, "primary");
     CHECK_MSG(rt.load_extracted(catalog, "WB_Title", InstantiateOptions{}, &err), err);
     rt.set_viewport(960.0f, 540.0f);
     rt.set_scale_mode(ScaleMode::Fit);
@@ -299,27 +312,41 @@ TEST_CASE("r06_extracted_wb_title_renders_deterministic_golden")
     const RenderStats stats_first = renderer.stats();
     const uint64_t hash_first = sink.fnv1a64();
     CHECK_EQ(stats_first.nodes_visited, static_cast<uint32_t>(54));
-    CHECK_EQ(stats_first.solid_quads, static_cast<uint32_t>(17));
+    CHECK_EQ(stats_first.solid_quads, static_cast<uint32_t>(4));
+    CHECK_EQ(stats_first.texture_quads, static_cast<uint32_t>(0));
+    CHECK_EQ(stats_first.unresolved_brushes, static_cast<uint32_t>(13));
     CHECK_EQ(stats_first.text_blocks, static_cast<uint32_t>(12));
-    CHECK_EQ(stats_first.text_quads, static_cast<uint32_t>(119));
-    CHECK_EQ(stats_first.placeholder_quads, static_cast<uint32_t>(14));
+    CHECK_GT(stats_first.text_quads, static_cast<uint32_t>(0));
     CHECK_EQ(stats_first.focus_outlines, static_cast<uint32_t>(1));
-    CHECK_EQ(hash_first, static_cast<uint64_t>(0x03101A30719504E2ULL));
+    std::printf("         [note] WB_Title host-font frame text_quads=%u fnv1a64=0x%016llX\n",
+                stats_first.text_quads, static_cast<unsigned long long>(hash_first));
 
     // Re-rendering the same runtime produces byte-identical pixels.
     sink.clear(0x101018FFu);
     CHECK(renderer.render(rt, options));
+    CHECK_EQ(renderer.stats().text_quads, stats_first.text_quads);
     CHECK_EQ(sink.fnv1a64(), hash_first);
 
-    // A second independently loaded runtime/catalog-free render also matches.
+    // A second independently loaded runtime with the same font and options
+    // draws the identical frame.
     {
         ScreenRuntime rt2;
+        rt2.fonts().add_face(face, "primary");
         CHECK_MSG(rt2.load_extracted(catalog, "WB_Title", InstantiateOptions{}, &err), err);
         rt2.set_viewport(960.0f, 540.0f);
+        rt2.set_scale_mode(ScaleMode::Fit);
         CHECK(rt2.focus_first());
         SoftwareQuadSink sink2(960, 540, 0x101018FFu);
         ScreenRenderer renderer2(sink2);
         CHECK(renderer2.render(rt2, options));
+        const RenderStats stats_second = renderer2.stats();
+        CHECK_EQ(stats_second.nodes_visited, stats_first.nodes_visited);
+        CHECK_EQ(stats_second.solid_quads, stats_first.solid_quads);
+        CHECK_EQ(stats_second.texture_quads, stats_first.texture_quads);
+        CHECK_EQ(stats_second.unresolved_brushes, stats_first.unresolved_brushes);
+        CHECK_EQ(stats_second.text_blocks, stats_first.text_blocks);
+        CHECK_EQ(stats_second.text_quads, stats_first.text_quads);
+        CHECK_EQ(stats_second.focus_outlines, stats_first.focus_outlines);
         CHECK_EQ(sink2.fnv1a64(), hash_first);
         rt2.release_textures(sink2);
     }
@@ -348,6 +375,8 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
     WidgetCatalog catalog;
     std::string err;
     CHECK_MSG(load_repo_catalog(catalog, &err), err);
+    const std::shared_ptr<FontFace> face = testhelpers::load_primary();
+    CHECK(face != nullptr);
 
     struct Case {
         const char* asset;
@@ -363,6 +392,9 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
     };
     for (const Case& c : cases) {
         ScreenRuntime rt;
+        if (face) {
+            rt.fonts().add_face(face, "primary");
+        }
         std::string load_err;
         CHECK_MSG(rt.load_extracted(catalog, c.asset, InstantiateOptions{}, &load_err),
                   std::string(c.asset) + ": " + load_err);
@@ -381,7 +413,9 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
         const RenderStats first = renderer.stats();
         const uint64_t hash1 = sink.fnv1a64();
         CHECK_GT(first.nodes_visited, static_cast<uint32_t>(0));
-        CHECK_GT(first.text_blocks + first.solid_quads, static_cast<uint32_t>(0));
+        CHECK_GT(first.text_blocks + first.solid_quads + first.texture_quads +
+                     first.unresolved_brushes,
+                 static_cast<uint32_t>(0));
 
         sink.clear(0x101018FFu);
         CHECK(renderer.render(rt, options));

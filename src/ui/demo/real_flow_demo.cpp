@@ -9,8 +9,8 @@
 // textures + prebaked font atlas. Optional `--events` replays flow events
 // (e.g. `title.setting@0.0,settings.back@0.5`) before rendering.
 //
-// Never falls back to placeholder blocks or legacy bitmap fonts: unresolved
-// resources are counted and reported explicitly.
+// Never falls back to synthetic colour blocks or legacy bitmap fonts:
+// unresolved resources are counted and reported explicitly.
 #include <cstddef>
 #include <cstdio>
 #include <cstdlib>
@@ -157,7 +157,6 @@ void add_stats(RealRenderStats* total, const RealRenderStats& s)
     total->text_blocks += s.text_blocks;
     total->default_texts_skipped += s.default_texts_skipped;
     total->focus_outlines += s.focus_outlines;
-    total->placeholder_quads += s.placeholder_quads;
     total->unresolved_brushes += s.unresolved_brushes;
     total->video_brushes += s.video_brushes;
     total->material_brushes += s.material_brushes;
@@ -189,7 +188,7 @@ void print_stats_fields(std::FILE* f, const RealRenderStats& st)
                  "{\"visited\": %u, \"texture_quads\": %u, \"solid_quads\": %u, "
                  "\"glyph_quads\": %u, \"shadow_glyph_quads\": %u, \"text_blocks\": %u, "
                  "\"default_texts_skipped\": %u, \"focus_outlines\": %u, "
-                 "\"placeholders\": %u, \"unresolved\": %u, \"video_brushes\": %u, "
+                 "\"unresolved\": %u, \"video_brushes\": %u, "
                  "\"material_brushes\": %u, \"sprite_brushes\": %u, "
                  "\"sprite_quads\": %u, \"unresolved_sprite_brushes\": %u, "
                  "\"upload_failures\": %u, \"texture_lookups\": %u, "
@@ -200,7 +199,7 @@ void print_stats_fields(std::FILE* f, const RealRenderStats& st)
                  "\"fit_text_shrinks\": %u, \"texture_paths\": %zu, \"font_stacks\": %zu}",
                  st.nodes_visited, st.texture_quads, st.solid_quads, st.glyph_quads,
                  st.shadow_glyph_quads, st.text_blocks, st.default_texts_skipped,
-                 st.focus_outlines, st.placeholder_quads, st.unresolved_brushes,
+                 st.focus_outlines, st.unresolved_brushes,
                  st.video_brushes, st.material_brushes, st.sprite_brushes,
                  st.sprite_quads, st.unresolved_sprite_brushes,
                  st.texture_upload_failures, st.texture_lookups, st.glyph_page_failures,
@@ -517,14 +516,14 @@ int main(int argc, char** argv)
         "scenario=%s layers=%d stack=%zu viewport=%dx%d\n"
         "render visited=%u texture_quads=%u solid_quads=%u glyph_quads=%u "
         "shadow_glyph_quads=%u text_blocks=%u focus_outlines=%u\n"
-        "resources placeholders=%u unresolved=%u video_brushes=%u material_brushes=%u "
+        "resources unresolved=%u video_brushes=%u material_brushes=%u "
         "sprite_brushes=%u upload_failures=%u glyph_page_failures=%u "
         "glyph_quads_skipped=%u text_missing_glyphs=%u\n"
         "sink draw_calls=%llu live_textures=%u fnv1a64=0x%016llX backend=%s\n",
         scenario.c_str(), flow.stack_size(), flow.stack_screens().size(), width, height,
         total.nodes_visited, total.texture_quads, total.solid_quads, total.glyph_quads,
         total.shadow_glyph_quads, total.text_blocks, total.focus_outlines,
-        total.placeholder_quads, total.unresolved_brushes, total.video_brushes,
+        total.unresolved_brushes, total.video_brushes,
         total.material_brushes, total.sprite_brushes, total.texture_upload_failures,
         total.glyph_page_failures, total.glyph_quads_skipped, total.text_missing_glyphs,
         static_cast<unsigned long long>(draw_calls), live_textures,

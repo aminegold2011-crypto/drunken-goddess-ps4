@@ -23,12 +23,10 @@
 #include "platform/platform.h"
 #include "platform/timer.h"
 #include "ps4_app/device_markers.h"
+#include "render/ps4/ps4_video_presenter.h"
 #include "render/renderer.h"
+#include "runtime/ps4_video_presentation.h"
 #include "runtime/video_service.h"
-#include "video/ps4_videoout.h"
-#if defined(DG_PS4_APP_HAVE_VIDEOOUT_ORBIS) && DG_PS4_APP_HAVE_VIDEOOUT_ORBIS
-#include "video/ps4_videoout_orbis.h"
-#endif
 
 namespace dg::ps4app {
 namespace {
@@ -43,6 +41,12 @@ constexpr std::uint16_t kAudioChannels = 2;
 constexpr std::size_t kMixerMaxVoices = 64;
 constexpr std::uint64_t kFramePeriodNanos = 1000000000ULL / 60ULL;
 
+#if defined(DG_PS4_GNM) && DG_PS4_GNM
+constexpr bool kGnmCompiledIn = true;
+#else
+constexpr bool kGnmCompiledIn = false;
+#endif
+
 }  // namespace
 
 struct Ps4RuntimePorts::Impl {
@@ -54,11 +58,12 @@ struct Ps4RuntimePorts::Impl {
   bool persistence_prepared = false;
   bool assets_mounted = false;
   bool renderer_initialized = false;
+  bool gnm_backend_active = false;
+  bool uses_presenter = false;
   bool audio_running = false;
   bool input_created = false;
   bool input_start_ready = false;
   bool video_created = false;
-  bool render_error_logged = false;
 
   // Device marker bookkeeping (task p29). Each canonical marker is emitted
   // once from the real subsystem path; no marker is synthesized without an
@@ -72,6 +77,13 @@ struct Ps4RuntimePorts::Impl {
   std::uint64_t input_polls = 0;
   std::uint64_t input_fresh_frames = 0;
 
+  // First fatal runtime error observed after startup (e.g. a failed frame
+  // submit). Once set, exitRequested() returns true so the pump stops.
+  std::string fatal_error;
+  // Latest frame presentation result/error (cleared when a frame succeeds).
+  bool last_frame_ok = true;
+  std::string last_error;
+
   std::uint64_t frames_stepped = 0;
   std::uint64_t frame_begin_nanos = 0;
   dg::platform::FrameTimer frame_timer{60.0, 0.25};
@@ -82,13 +94,12 @@ struct Ps4RuntimePorts::Impl {
   std::unique_ptr<dg::audio::Mixer> mixer;
   std::unique_ptr<dg::audio::Ps4AudioRuntime> audio;
   std::unique_ptr<dg::input::RuntimeInput> input;
-#if defined(DG_PS4_APP_HAVE_VIDEOOUT_ORBIS) && DG_PS4_APP_HAVE_VIDEOOUT_ORBIS
-  dg::video::Ps4OrbisVideoClock video_clock;
-  dg::video::Ps4OrbisVideoOutDevice video_device;
-  dg::video::Ps4OrbisDirectMemoryAllocator video_allocator;
-  std::unique_ptr<dg::video::Ps4VideoOutUploader> video_uploader;
-#endif
+  // Unified presenter path (PS4 GNM backend): the presenter is the sole
+  // frame uploader + presenter; the GNM device owns the single VideoOut
+  // handle and clears/presents/ends the frame.
+  std::unique_ptr<dg::render::ps4::Ps4VideoPresenter> presenter;
   std::unique_ptr<dg::runtime::VideoService> video;
+  std::unique_ptr<dg::runtime::Ps4VideoPresentation> presentation;
 };
 
 Ps4RuntimePorts::Ps4RuntimePorts(Ps4RuntimeConfig config)
@@ -193,28 +204,78 @@ bool Ps4RuntimePorts::preparePackage(std::string* error) {
 
 bool Ps4RuntimePorts::prepareTitle(std::string* error) {
   impl_->title_started = true;
-  // Renderer: GNM is skipped when DG_RENDER_PS4_GNM=OFF; Software is the
-  // default PS4 shell backend and Null is available for minimal bring-up.
+  // Renderer selection (p28/p91 fail-fast): the PS4 runtime requires the real
+  // GNM renderer. Auto/Gnm map to Ps4Gcm only when this build has
+  // DG_PS4_GNM=1; there is no silent GNM -> Software/Null fallback, and
+  // explicit Software or Null preferences are rejected.
+  if (impl_->config.renderer == Ps4RendererPreference::Software ||
+      impl_->config.renderer == Ps4RendererPreference::Null) {
+    const std::string message =
+        std::string("PS4 runtime requires the real GNM renderer; ") +
+        (impl_->config.renderer == Ps4RendererPreference::Software
+             ? "Software"
+             : "Null") +
+        " backend is not allowed";
+    dg::core::log_error("render", message);
+    if (error != nullptr) *error = message;
+    return false;
+  }
+  if (!kGnmCompiledIn) {
+    const std::string message =
+        "PS4 GNM renderer required but this build was configured with "
+        "DG_RENDER_PS4_GNM=OFF (no Software/Null fallback)";
+    dg::core::log_error("render", message);
+    if (error != nullptr) *error = message;
+    return false;
+  }
+  const dg::render::BackendKind backend = dg::render::BackendKind::Ps4Gcm;
+
   dg::render::RendererConfig renderer_config;
-  renderer_config.backend = impl_->config.software_renderer
-                                ? dg::render::BackendKind::Software
-                                : dg::render::BackendKind::Null;
+  renderer_config.backend = backend;
   renderer_config.width = impl_->config.render_width;
   renderer_config.height = impl_->config.render_height;
   renderer_config.title = "Drunken Goddess Reflux";
   std::string detail;
   if (!impl_->renderer.initialize(renderer_config, &detail)) {
     if (error != nullptr) {
-      *error = detail.empty() ? "renderer initialize failed" : detail;
+      *error = detail.empty()
+                   ? std::string("renderer initialize failed (backend=") +
+                         dg::render::to_string(backend) + ")"
+                   : detail;
     }
     return false;
   }
   impl_->renderer_initialized = true;
+  impl_->gnm_backend_active =
+      impl_->renderer.backendKind() == dg::render::BackendKind::Ps4Gcm;
+  if (!impl_->gnm_backend_active) {
+    const std::string message =
+        std::string("renderer initialized wrong backend=") +
+        dg::render::to_string(impl_->renderer.backendKind()) +
+        " (real PS4 GNM required)";
+    dg::core::log_error("render", message);
+    impl_->renderer.shutdown();
+    impl_->renderer_initialized = false;
+    if (error != nullptr) *error = message;
+    return false;
+  }
   dg::core::log_info(
       "render",
       std::string("renderer backend=") + impl_->renderer.backendName() +
+          " kind=" + dg::render::to_string(impl_->renderer.backendKind()) +
           " size=" + std::to_string(impl_->renderer.width()) + "x" +
           std::to_string(impl_->renderer.height()));
+
+  // Unified GNM presentation path: Ps4VideoPresenter owns clear -> optional
+  // movie quad -> overlay -> endFrame, and the GNM device owns the sole
+  // VideoOut handle. It is created even when video is disabled so the UI/3D
+  // overlay callback is still presented every frame.
+  impl_->presenter =
+      std::make_unique<dg::render::ps4::Ps4VideoPresenter>(impl_->renderer);
+  impl_->uses_presenter = true;
+  dg::core::log_info(
+      "video_service",
+      "unified PS4 presenter active (single VideoOut owner = GNM device)");
 
   if (impl_->config.enable_audio) {
     impl_->mixer = std::make_unique<dg::audio::Mixer>(
@@ -289,22 +350,19 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
   }
 
   if (impl_->config.enable_video) {
-    dg::runtime::VideoServiceConfig video_config;
+    // Real PS4 video path: Ps4Decode backend, presenter uploader (decoded
+    // frame -> Renderer RGBA8 texture), Ps4AudioOutClock A/V sync.
+    dg::runtime::Ps4VideoPresentationConfig presentation_config;
+    dg::runtime::VideoServiceConfig video_config =
+        dg::runtime::makePs4VideoServiceConfig(*impl_->presenter,
+                                               presentation_config);
     video_config.paths.app0Root = kApp0Root;
     video_config.paths.app0Mount = kApp0Root;
-    video_config.backend = dg::runtime::VideoBackendKind::Auto;
-    video_config.audioSync = dg::runtime::AudioSyncMode::AudioMaster;
-#if defined(DG_PS4_APP_HAVE_VIDEOOUT_ORBIS) && DG_PS4_APP_HAVE_VIDEOOUT_ORBIS
-    impl_->video_uploader = std::make_unique<dg::video::Ps4VideoOutUploader>(
-        &impl_->video_device, &impl_->video_clock, &impl_->video_allocator);
-    video_config.uploader = impl_->video_uploader.get();
-    video_config.renderer = &impl_->renderer;
-#else
-    video_config.renderer = &impl_->renderer;
-#endif
     impl_->video =
         std::make_unique<dg::runtime::VideoService>(video_config);
     impl_->video_created = true;
+    impl_->presentation = std::make_unique<dg::runtime::Ps4VideoPresentation>(
+        *impl_->video, *impl_->presenter);
 
     std::vector<std::string> candidates;
     if (!impl_->config.movies_manifest_path.empty()) {
@@ -422,70 +480,100 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
       }
     }
   }
-  if (impl_->video) {
-    (void)impl_->video->update(deltaSeconds);
-    if (!impl_->video_marker_emitted) {
-      const dg::runtime::VideoServiceStats& stats = impl_->video->stats();
-      const dg::runtime::VideoServiceState state = impl_->video->state();
-      const dg::runtime::PreparedMovieInfo* movie =
-          impl_->video->currentMovie();
-      VideoMarkerObservation video_obs;
-      bool have_marker = false;
-      if (state == dg::runtime::VideoServiceState::Error) {
-        video_obs.fail_reason =
-            stats.preloadFailures > 0 ? "preload-failed" : "video-error";
-        if (movie != nullptr) {
-          video_obs.width = movie->output.width;
-          video_obs.height = movie->output.height;
-        }
-        video_obs.uploads = stats.framesPresented;
-        video_obs.uploaded_frames = stats.framesPresented;
-        video_obs.upload_failures = stats.uploadFailures;
-        have_marker = true;
-      } else if (movie != nullptr && stats.playCalls > 0) {
-        video_obs.width = movie->output.width != 0 ? movie->output.width
-                                                   : movie->input.width;
-        video_obs.height = movie->output.height != 0 ? movie->output.height
-                                                     : movie->input.height;
-        video_obs.uploads = stats.framesPresented;
-        video_obs.uploaded_frames = stats.framesPresented;
-        video_obs.upload_failures = stats.uploadFailures;
-        if (stats.uploadFailures > 0) {
-          video_obs.fail_reason = "upload-failures";
-          have_marker = true;
-        } else if (stats.framesPresented > 0 &&
-                   (impl_->video->isPlaying() || stats.framesPresented > 1 ||
-                    stats.ends > 0 || stats.pauseCalls > 0)) {
-          // Real playback: play() was requested and the VideoService is
-          // playing or has presented playback frames through the configured
-          // uploader (renderer/VideoOut), not just the preload frame 0.
-          video_obs.playing = true;
-          if (video_obs.width == 0 || video_obs.height == 0) {
-            video_obs.playing = false;
-            video_obs.fail_reason = "invalid-frame-size";
-          }
-          have_marker = true;
-        }
-      }
-      if (have_marker) {
-        dg::core::log_info(kVideoMarkerCategory,
-                           format_video_marker(video_obs));
-        impl_->video_marker_emitted = true;
-      }
-    }
-  }
+
   if (impl_->renderer_initialized) {
     std::string render_error;
-    if (!impl_->renderer.beginFrame(dg::render::Color::black(),
-                                    &render_error) ||
-        !impl_->renderer.endFrame(&render_error)) {
-      if (!impl_->render_error_logged) {
-        impl_->render_error_logged = true;
-        dg::core::log_warn(
-            "render",
-            "frame submit failed (further errors suppressed): " +
-                render_error);
+    bool frame_ok = true;
+    dg::render::ps4::Ps4VideoPresentContext context{};
+    if (impl_->presentation) {
+      const dg::runtime::Ps4VideoPresentationTick tick =
+          impl_->presentation->tick(deltaSeconds,
+                                    impl_->config.overlay_callback);
+      frame_ok = tick.ok;
+      context = tick.context;
+      render_error = tick.error;
+    } else if (impl_->presenter) {
+      // GNM active without a video service (enable_video=false): still
+      // present clear + overlay through the unified presenter.
+      dg::render::ps4::Ps4VideoPresenterRequest request;
+      request.deltaSeconds = deltaSeconds;
+      frame_ok = impl_->presenter->present(
+          request, impl_->config.overlay_callback, &render_error);
+      context = impl_->presenter->lastContext();
+    } else {
+      frame_ok = false;
+      render_error = "GNM presenter is not initialized";
+    }
+    if (impl_->config.present_observer) {
+      impl_->config.present_observer(context);
+    }
+    impl_->last_frame_ok = frame_ok;
+    if (frame_ok) {
+      impl_->last_error.clear();
+    } else {
+      impl_->last_error =
+          render_error.empty() ? "frame submit failed" : render_error;
+      if (impl_->fatal_error.empty()) {
+        impl_->fatal_error = impl_->last_error;
+        dg::core::log_error("render",
+                            "frame submit failed: " + impl_->fatal_error);
       }
+    }
+  } else if (impl_->video) {
+    (void)impl_->video->update(deltaSeconds);
+  }
+
+  if (impl_->video && !impl_->video_marker_emitted) {
+    // The unified presenter path updated VideoService inside
+    // presentation->tick(); the non-presenter path updated it above. Emit the
+    // canonical video marker once real playback state is observed (never
+    // synthesized from startup/config alone).
+    const dg::runtime::VideoServiceStats& stats = impl_->video->stats();
+    const dg::runtime::VideoServiceState state = impl_->video->state();
+    const dg::runtime::PreparedMovieInfo* movie =
+        impl_->video->currentMovie();
+    VideoMarkerObservation video_obs;
+    bool have_marker = false;
+    if (state == dg::runtime::VideoServiceState::Error) {
+      video_obs.fail_reason =
+          stats.preloadFailures > 0 ? "preload-failed" : "video-error";
+      if (movie != nullptr) {
+        video_obs.width = movie->output.width;
+        video_obs.height = movie->output.height;
+      }
+      video_obs.uploads = stats.framesPresented;
+      video_obs.uploaded_frames = stats.framesPresented;
+      video_obs.upload_failures = stats.uploadFailures;
+      have_marker = true;
+    } else if (movie != nullptr && stats.playCalls > 0) {
+      video_obs.width = movie->output.width != 0 ? movie->output.width
+                                                 : movie->input.width;
+      video_obs.height = movie->output.height != 0 ? movie->output.height
+                                                   : movie->input.height;
+      video_obs.uploads = stats.framesPresented;
+      video_obs.uploaded_frames = stats.framesPresented;
+      video_obs.upload_failures = stats.uploadFailures;
+      if (stats.uploadFailures > 0) {
+        video_obs.fail_reason = "upload-failures";
+        have_marker = true;
+      } else if (stats.framesPresented > 0 &&
+                 (impl_->video->isPlaying() || stats.framesPresented > 1 ||
+                  stats.ends > 0 || stats.pauseCalls > 0)) {
+        // Real playback: play() was requested and the VideoService is
+        // playing or has presented playback frames through the configured
+        // uploader (renderer/VideoOut), not just the preload frame 0.
+        video_obs.playing = true;
+        if (video_obs.width == 0 || video_obs.height == 0) {
+          video_obs.playing = false;
+          video_obs.fail_reason = "invalid-frame-size";
+        }
+        have_marker = true;
+      }
+    }
+    if (have_marker) {
+      dg::core::log_info(kVideoMarkerCategory,
+                         format_video_marker(video_obs));
+      impl_->video_marker_emitted = true;
     }
   }
 
@@ -505,7 +593,13 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
   }
 }
 
-bool Ps4RuntimePorts::exitRequested() const { return false; }
+bool Ps4RuntimePorts::exitRequested() const {
+  if (!impl_->fatal_error.empty()) return true;
+  if (impl_->config.exit_requested && impl_->config.exit_requested()) {
+    return true;
+  }
+  return false;
+}
 
 void Ps4RuntimePorts::shutdownTitle() {
   // Gate 6 fail path: input was started/polled but never produced a fresh
@@ -533,6 +627,8 @@ void Ps4RuntimePorts::shutdownTitle() {
   bool audio_closed = true;
   bool renderer_closed = true;
 
+  // Destroy the presentation bridge before the service/presenter it references.
+  impl_->presentation.reset();
   if (impl_->video) {
     (void)impl_->video->stop();
     video_closed = !impl_->video->isPlaying();
@@ -540,13 +636,10 @@ void Ps4RuntimePorts::shutdownTitle() {
   }
   video_closed = video_closed && impl_->video == nullptr;
   impl_->video_created = false;
-#if defined(DG_PS4_APP_HAVE_VIDEOOUT_ORBIS) && DG_PS4_APP_HAVE_VIDEOOUT_ORBIS
-  if (impl_->video_uploader) {
-    impl_->video_uploader->closeSurface();
-    impl_->video_uploader.reset();
+  if (impl_->presenter) {
+    impl_->presenter.reset();
   }
-  video_closed = video_closed && impl_->video_uploader == nullptr;
-#endif
+  impl_->uses_presenter = false;
 
   if (impl_->input) {
     impl_->input->stop();
@@ -576,6 +669,7 @@ void Ps4RuntimePorts::shutdownTitle() {
     impl_->renderer_initialized = false;
   }
   renderer_closed = !impl_->renderer.isInitialized() && !impl_->renderer_initialized;
+  impl_->gnm_backend_active = false;
 
   // Gate 10: verify teardown of every owned title resource and emit the
   // canonical cleanup marker once.
@@ -611,6 +705,26 @@ const Ps4RuntimeConfig& Ps4RuntimePorts::config() const noexcept {
 
 std::uint64_t Ps4RuntimePorts::framesStepped() const noexcept {
   return impl_->frames_stepped;
+}
+
+bool Ps4RuntimePorts::gnmBackendActive() const noexcept {
+  return impl_->gnm_backend_active;
+}
+
+bool Ps4RuntimePorts::usesPresenter() const noexcept {
+  return impl_->uses_presenter;
+}
+
+const std::string& Ps4RuntimePorts::fatalError() const noexcept {
+  return impl_->fatal_error;
+}
+
+bool Ps4RuntimePorts::lastFrameOk() const noexcept {
+  return impl_->last_frame_ok;
+}
+
+const std::string& Ps4RuntimePorts::lastError() const noexcept {
+  return impl_->last_error;
 }
 
 }  // namespace dg::ps4app

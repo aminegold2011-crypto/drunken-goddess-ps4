@@ -265,13 +265,14 @@ int main(int argc, char** argv)
     const uint64_t hash = sink.fnv1a64();
     std::printf(
         "screen=%s nodes=%d drawn=%d focus=%d view_scale=%.4f view_offset=%.2f,%.2f\n"
-        "render %dx%d visited=%u solid_quads=%u text_blocks=%u text_quads=%u "
-        "placeholders=%u focus_outlines=%u draw_calls=%llu\n"
+        "render %dx%d visited=%u solid_quads=%u texture_quads=%u unresolved_brushes=%u "
+        "text_blocks=%u text_quads=%u focus_outlines=%u draw_calls=%llu\n"
         "fnv1a64=0x%016llX\n",
         asset.c_str(), node_count, static_cast<int>(runtime.paint_order().size()), focus,
         runtime.view().scale, runtime.view().offset_x, runtime.view().offset_y, width, height,
-        st.nodes_visited, st.solid_quads, st.text_blocks, st.text_quads, st.placeholder_quads,
-        st.focus_outlines, static_cast<unsigned long long>(sink.draw_calls()),
+        st.nodes_visited, st.solid_quads, st.texture_quads, st.unresolved_brushes,
+        st.text_blocks, st.text_quads, st.focus_outlines,
+        static_cast<unsigned long long>(sink.draw_calls()),
         static_cast<unsigned long long>(hash));
 
     if (!out_path.empty()) {

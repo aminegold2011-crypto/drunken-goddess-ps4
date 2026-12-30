@@ -155,9 +155,10 @@ console-command checks before logger/telemetry init and prints/appends the canon
 `console_commands:` marker; exit 0/1), `--simulate-fatal` (calls the installed fatal handler with
 `simulated fatal: --simulate-fatal`; use a dedicated `--telemetry-file` so the FATAL record never
 contaminates the normal session log) and `--max-frames N` (bounds the PS4 frame loop; 0/unset =
-run until system termination; conflicts with `--console-commands-check`). The host skeleton
-binary (`src/main.cpp`) emits three milestones (`process_start`, `platform_ready`,
-`startup_complete`) and supports the device harness flags for offline verification only; the PS4
+run until system termination; conflicts with `--console-commands-check`). The host core CLI
+binary (`src/main.cpp`) runs the recovered host runtime session (`dg::app::run_runtime_session`),
+emits three host-path milestones (`process_start`, `platform_ready`, `startup_complete`) and
+supports the device harness flags for offline verification only; the PS4
 ELF (`src/ps4_app/ps4_entry.cpp` via `RuntimeFacade`/`RuntimePorts`) emits all six built-in
 milestones on normal startup (`process_start`, `platform_ready`, `package_ready`, `title_ready`,
 `interactive_ready`, `startup_complete`), `FRAME_STATS` every 300 frames, and one `MEMORY_TOTAL`
@@ -176,7 +177,7 @@ requires `process_start`, `platform_ready`, `startup_complete`.
 
 | Area | Repo status (offline) | On-console status |
 | --- | --- | --- |
-| Boot/telemetry | PS4 ELF (`ps4_entry.cpp` + `RuntimeFacade`) emits all six milestones, `FRAME_STATS` every 300 frames, measured executable `MEMORY` snapshots at startup and every 300 frames, and `--simulate-fatal` fatal-handler injection; host `src/main.cpp` skeleton emits 3; `dg_telemetry_demo` emits 6 + fatal demo; host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log (`--full-startup` for release) |
+| Boot/telemetry | PS4 ELF (`ps4_entry.cpp` + `RuntimeFacade`) emits all six milestones, `FRAME_STATS` every 300 frames, measured executable `MEMORY` snapshots at startup and every 300 frames, and `--simulate-fatal` fatal-handler injection; host `src/main.cpp` emits its 3 host-path milestones around the recovered runtime session; `dg_telemetry_demo` emits 6 + fatal demo; host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log (`--full-startup` for release) |
 | GNM first-light | `dg_ps4_firstlight` host-built/linked (`reports/tasks/s06.md`); SPIR-V compile passes; PSBC `.sb` binaries not generated; exit 0/2/3; prints canonical `first-light: RESULT PASS` / `FAIL` | **PENDING**: build PSBC shaders, run `dg_ps4_firstlight` on console, capture frame |
 | UI 2D render/text | `dg_ps4_ui2d` (PS4 GNM smoke driver, `src/ui/ps4/ps4_ui2d_main.cpp`) prints canonical `ui_2d: RESULT PASS` / `RESULT FAIL` / `ui_2d: ... failed`; host implementations/tests (`docs/architecture/ui_text.md`, d04/d05) | **PENDING**: run `dg_ps4_ui2d` (or runtime UI path) on console and capture `captures/ui_2d.png` |
 | Audio (PS4 `sceAudioOut`) | `Ps4RuntimePorts::prepareTitle` opens/starts `Ps4AudioRuntime` 48 kHz stereo and emits the canonical `audio:` key line (or `audio: RESULT FAIL reason=...`) from real `isOpen()/isRunning()/deviceSpec()/telemetry()` state; `Ps4AudioOutBackend` host smoke (`reports/tasks/s11.md`); `dg_ps4_probe --mode device` also emits the canonical keys | **PENDING**: install PKG, capture the runtime `audio:` line, run the 48 kHz stereo tone checks (section 5.3) |
@@ -523,10 +524,10 @@ missing manifest).
 
 ### 5.1 Boot and startup criteria detail
 
-* Host skeleton (`src/main.cpp`, host CTests only, not the PS4 ELF) emits `process_start`,
+* Host core CLI (`src/main.cpp`, host CTests only, not the PS4 ELF) emits `process_start`,
   `platform_ready` (after platform init), app log lines (`drunken_goddess <ver> starting`,
-  `runtime skeleton ready (no game content loaded)`, `startup complete`), then
-  `startup_complete`; that is the `skeleton` profile (bring-up only).
+  `runtime session ticks=120 final_state=...`, `startup complete`) after running the recovered
+  host runtime session, then `startup_complete`; that is the `skeleton` profile (bring-up only).
 * The PS4 ELF (`src/ps4_app/ps4_entry.cpp` + `RuntimeFacade`/`Ps4RuntimePorts`) emits all six
   built-in milestones: `process_start`, `platform_ready`, `package_ready`, `title_ready`,
   `interactive_ready`, `startup_complete` on a normal startup. Release sign-off requires
