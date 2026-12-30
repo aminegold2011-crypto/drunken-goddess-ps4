@@ -6,30 +6,34 @@ pipeline was run locally in full. PS4 hardware install/launch is **Unverified**
 application shell) had not landed when s12 was delivered; section 6 documents
 the binding seam that keeps this entry point ready for r11.
 
-Wave-5 note (p28/p29): this document records the **s12 runtime baseline**. The
-wave-5 real faithful port replaces the s12 service shell/Software renderer with
-the real recovered game flow and GNM rendering (p28) and wires the device
-markers/telemetry/fatal path into the same PS4 ELF entry (p29); until those
-land, the s12 shell behaviour below is the current code and all console results
+Wave-5 note (p28/p29): this document records the **s12 runtime baseline** plus
+the p29 device-marker/telemetry wiring in the same PS4 ELF entry. The wave-5
+real faithful port replaces the s12 service shell/Software renderer with the
+real recovered game flow and GNM rendering (p28, still **PENDING** on this
+branch); p29 is **implemented and host-tested** (`device_markers.{h,cpp}`,
+canonical markers, `--console-commands-check`, `--simulate-fatal`,
+`--max-frames`, measured executable memory snapshots). All console results
 remain **PENDING**.
 
 ## 1. Components and CMake wiring
 
 | File | Target | Notes |
 |---|---|---|
-| `src/ps4_app/ps4_entry.cpp` | `drunken_goddess` (PS4 only) | PS4 `main()`; replaces `src/main.cpp` when `DG_TARGET_PS4=1`. Host builds never compile it. |
+| `src/ps4_app/ps4_entry.cpp` | `drunken_goddess` (PS4 only) | PS4 `main()`; replaces `src/main.cpp` when `DG_TARGET_PS4=1`. Host builds never compile it. Handles `--console-commands-check`, `--simulate-fatal`, `--max-frames`, measured executable memory snapshots. |
+| `src/ps4_app/device_markers.{h,cpp}` | `dg_ps4_app` (all targets) | Host-testable canonical device marker formatters/predicates (`audio:`, `pad:`, `video:`, `saves:`, `console_commands:`, `cleanup:`), reason sanitizer, console-command checks, real `PersistenceService` save round-trip/recovery self-check, file-size measurement. No PS4 SDK headers. |
 | `src/ps4_app/runtime_facade.{h,cpp}` | `dg_ps4_app` (all targets) | Host-testable lifecycle state machine and narrow `RuntimePorts` contract; no PS4/OpenOrbis headers. |
-| `src/ps4_app/ps4_runtime_ports.{h,cpp}` | `dg_ps4_app` (PS4 only) | Concrete ports wiring platform, persistence, assets, renderer, audio, input, video and 60 Hz pacing. |
-| `src/ps4_app/CMakeLists.txt` | — | Builds `dg_ps4_app`; on PS4 also compiles the ports and links `dg_platform`, `dg_audio`, `dg_input`, `dg_video`, `dg_render`, `dg_runtime`, `dg_persistence`, `dgpack`. Sets `DG_PS4_APP_HAVE_VIDEOOUT_ORBIS=1` when `DG_VIDEO_PS4_ORBIS` is on. |
+| `src/ps4_app/ps4_runtime_ports.{h,cpp}` | `dg_ps4_app` (PS4 only) | Concrete ports wiring platform, persistence, assets, renderer, audio, input, video and 60 Hz pacing; emits the runtime `audio:`, `pad:`, `video:`, `saves:` and `cleanup:` markers from live subsystem state. |
+| `src/ps4_app/CMakeLists.txt` | - | Builds `dg_ps4_app` (`runtime_facade.cpp`, `device_markers.cpp`, links `dg_core` + `dg_persistence` on all targets); on PS4 also compiles the ports and links `dg_platform`, `dg_audio`, `dg_input`, `dg_video`, `dg_render`, `dg_runtime`, `dg_persistence`, `dgpack`. Sets `DG_PS4_APP_HAVE_VIDEOOUT_ORBIS=1` when `DG_VIDEO_PS4_ORBIS` is on. |
 | `tests/ps4_app/test_runtime_facade.cpp` | `dg_ps4_app_tests` (host only) | 12 test functions covering lifecycle, rollback, restart, pump limits, milestone sink. |
+| `tests/ps4_app/test_device_markers.cpp` | `dg_device_markers_tests` (host only) | Canonical marker payloads/predicates, reason sanitizer, console-command helper, real scratch save round-trip/recovery, file-size helper. |
 | `scripts/ps4/ci/build-ps4-runtime.sh` | CI/local build | CMake cross-build, ELF/import/entry audit, `create-fself`, fake PKG packaging and checksums. |
 
 `CMakeLists.txt` adds `src/ps4_app` (and `tests/ps4_app` when tests are enabled)
-and registers both targets in the required-target lists. `src/CMakeLists.txt`
-keeps the host `drunken_goddess` executable on `src/main.cpp` + `dg_core`; for
-`DG_TARGET_PS4` it compiles `ps4_app/ps4_entry.cpp` and links `dg_ps4_app` +
-`dg_core`. `tools/ci/host_test_inventory.py` registers the `ps4_app` module test
-`dg_ps4_app_tests`.
+and registers the targets in the required-target lists. `src/CMakeLists.txt`
+keeps the host `drunken_goddess` executable on `src/main.cpp` + `dg_core` +
+`dg_ps4_app` (the p29 `--console-commands-check` / `--simulate-fatal` helpers);
+for `DG_TARGET_PS4` it compiles `ps4_app/ps4_entry.cpp` and links `dg_ps4_app` +
+`dg_core`. Host CTests register `dg_ps4_app_tests` and `dg_device_markers_tests`.
 
 `.github/workflows/build-ps4.yml` already has the `ps4-runtime` job ("OpenOrbis
 drunken_goddess runtime ELF + fake PKG build"). It runs
@@ -46,19 +50,41 @@ records and asserts the ELF's dynamic dependencies, undefined imports and the
 
 1. Parses CLI arguments with `dg::core::parse_cli`; `--help`, `--version` and
    `--self-test` return before any runtime service is touched.
+   `--console-commands-check [--log-file PATH]` (gate 9) runs the six
+   console-command checks before logger/telemetry/services init via
+   `run_console_commands_check_cli()` (scratch dir
+   `<tempDirectory>/dg_console_commands_check`), prints and optionally appends
+   the canonical `console_commands: RESULT PASS ...` / `RESULT FAIL reason=...`
+   line, and returns 0/1. `--max-frames N` bounds the frame loop (0 = run until
+   system termination) and conflicts with `--console-commands-check`.
 2. Creates the `dg::core::Logger` (`--log-file` appends to a file, otherwise a
    stderr sink), initializes `dg::core::AppTelemetry` (enabled by default,
    `--telemetry-file` overrides the path, `--no-telemetry` disables the file),
    installs the default logger and emits `StartupMilestone::ProcessStart`.
-3. Builds `Ps4RuntimePorts` with a `frame_observer` that calls
-   `telemetry.record_frame(step_nanos)` for every frame and
-   `telemetry.log_frame_stats()` every 300 frames.
-4. Runs `RuntimeFacade::run()` (start phases, frame pump, shutdown) with a
-   milestone sink forwarding `PlatformReady`, `PackageReady`, `TitleReady`,
-   `InteractiveReady`, `StartupComplete` to telemetry.
+   `--simulate-fatal` (gate 8) then flushes telemetry and calls
+   `dg::platform::fatalError("simulated fatal: --simulate-fatal")` through the
+   installed fatal handler: telemetry writes `<UTC> [FATAL] crash: FATAL
+   message=simulated fatal: --simulate-fatal`, stderr/Klog mirrors `[FATAL]
+   simulated fatal: --simulate-fatal`, and the process aborts. Run it with a
+   dedicated `--telemetry-file` so the FATAL record never contaminates the
+   normal session log.
+3. Measures the executable size via `measure_file_bytes(executablePath())`
+   (`/app0/eboot.bin` on PS4) and sets only the `executable` memory category
+   when non-zero and telemetry is enabled (no invented categories). Builds
+   `Ps4RuntimePorts` with a `frame_observer` that calls
+   `telemetry.record_frame(step_nanos)` every frame and
+   `telemetry.log_frame_stats()` + `telemetry.log_memory_snapshot()` every 300
+   frames.
+4. Starts `RuntimeFacade` with a milestone sink forwarding `PlatformReady`,
+   `PackageReady`, `TitleReady`, `InteractiveReady`, `StartupComplete` to
+   telemetry; immediately after a successful `start()` logs the first
+   `MEMORY_TOTAL`/`MEMORY` snapshot, then runs `facade.pump(ports,
+   options.max_frames)` followed by `facade.shutdown(ports)`.
 5. On startup failure logs `startup failed: <phase>: <detail>`, flushes/shuts
    down telemetry and returns 1. On clean shutdown logs
    `runtime shutdown complete`, flushes/shuts down telemetry and returns 0.
+   The host binary `src/main.cpp` supports `--console-commands-check` and
+   `--simulate-fatal` with the same semantics for offline verification only.
 
 `RuntimeFacade` phase/rollback contract:
 
@@ -66,22 +92,31 @@ records and asserts the ELF's dynamic dependencies, undefined imports and the
 |---|---|---|
 | `initializePlatform` | `dg::platform::initialize()`, `resolveAppPaths({appName="DrunkenGoddessReflux"})`, `ensureAppDirectories()`, logs save/cache/log paths (directory failure is a warning). Failure aborts startup. | `PlatformReady` |
 | `preparePackage` | Creates `PersistenceService::for_platform({app_name})`, calls `ensure_directories()` and `bootstrap()` (warnings on failure); creates `AssetRegistry` and `mount({asset_root="/app0/assets"})` (warning and continue if manifest missing/rejected). | `PackageReady` |
-| `prepareTitle` | Initializes `Renderer`: the s12 baseline selects `Software` 1280x720 by default (`Null` when `software_renderer=false`; failure aborts) — the wave-5 real GNM renderer flow is **PENDING (p28)**. Opens PS4 audio (`Ps4AudioRuntime::openWithMixer`, 48000 Hz stereo, `Mixer` 48000/64 voices) and starts it (warning on failure). Creates `make_ps4_runtime_input()` and starts it (warning/null tolerated). Creates `VideoService` (`app0Root=/app0`, `app0Mount=/app0`, backend `Auto`, audio sync `AudioMaster`, optional `Ps4VideoOutUploader` + renderer when `DG_VIDEO_PS4_ORBIS`) and probes movie manifests (warning/idle if none). | `TitleReady` |
-| `enterInteractive` | Logs `has_game_save` from persistence and `interactive ready`. | `InteractiveReady`, `StartupComplete` |
+| `prepareTitle` | Initializes `Renderer`: the s12 baseline selects `Software` 1280x720 by default (`Null` when `software_renderer=false`; failure aborts) - the wave-5 real GNM renderer flow is **PENDING (p28)**. Opens PS4 audio (`Ps4AudioRuntime::openWithMixer`, 48000 Hz stereo, `Mixer` 48000/64 voices) and starts it (warning on failure), then emits the gate-4 `audio:` key line (or `audio: RESULT FAIL reason=...`) from real `isOpen()/isRunning()/deviceSpec()/telemetry()` state. Creates `make_ps4_runtime_input()` and starts it (warning/null tolerated; null emits `pad: RESULT FAIL reason=input-unavailable`, otherwise the gate-6 `pad:` marker is emitted in `stepFrame`/`shutdownTitle`). Creates `VideoService` (`app0Root=/app0`, `app0Mount=/app0`, backend `Auto`, audio sync `AudioMaster`, optional `Ps4VideoOutUploader` + renderer when `DG_VIDEO_PS4_ORBIS`) and probes movie manifests (warning/idle if none; diagnostics log under `video_service`, not `video:`). | `TitleReady` |
+| `enterInteractive` | Logs `has_game_save` from persistence; runs `run_saves_self_check()` (real `PersistenceService` slot 0 round-trip + `.bak` rotation + corrupt-primary backup recovery in isolated scratch root `<tempDirectory>/DrunkenGoddessReflux/p29_saves_check`, user `/data` slots untouched) and emits the gate-7 `saves:` marker; logs `interactive ready`. | `InteractiveReady`, `StartupComplete` |
 
 Frame loop (`RuntimeFacade::pump`):
 
 * `beginFrame()` records `monotonicNanos()` and returns `FrameTimer{60, 0.25}.tick()`.
-* `stepFrame(dt)` polls input, calls `VideoService::update(dt)`, submits one
-  renderer `beginFrame(black)`/`endFrame()` pair (errors logged once), invokes
-  the frame observer, then sleeps the remaining time toward a 60 Hz period
-  (`1e9 / 60` ns) when `pace_frames` is enabled.
+* `stepFrame(dt)` polls input (`Ps4InputIntegration::stats()` counters; emits
+  gate-6 `pad: RESULT PASS` on the first real fresh hardware sample), calls
+  `VideoService::update(dt)` and emits gate-5 `video: RESULT PASS` / `RESULT
+  FAIL reason=...` once real playback/upload state (or a real error) is
+  observed, submits one renderer `beginFrame(black)`/`endFrame()` pair (errors
+  logged once), invokes the frame observer, then sleeps the remaining time
+  toward a 60 Hz period (`1e9 / 60` ns) when `pace_frames` is enabled.
 * `exitRequested()` currently always returns `false`: on a console the shell is
   expected to run until the system terminates the process. A bounded run is
-  available through `RuntimeFacadeOptions::maxFrames` (used by host tests).
+  available through `RuntimeFacadeOptions::maxFrames` (host tests) and the PS4
+  ELF `--max-frames N` flag (0/unset = run forever).
 * Shutdown always runs for every attempted phase in reverse order
   (`shutdownTitle` -> `shutdownPackage` -> `shutdownPlatform`) and is
-  idempotent.
+  idempotent. At the end of an attempted `shutdownTitle`, `Ps4RuntimePorts`
+  verifies video/input/audio/mixer/renderer release and emits gate-10
+  `cleanup: RESULT PASS audio_closed=1 pad_closed=1 video_closed=1
+  renderer_closed=1` (or `RESULT FAIL reason=teardown-incomplete ...`); if
+  input never produced a fresh sample it first emits `pad: RESULT FAIL
+  reason=...`.
 
 ## 3. Runtime asset, save and log paths
 
@@ -94,6 +129,7 @@ Frame loop (`RuntimeFacade::pump`):
 | root-relative persistence files | `PersistencePaths` | `PersistencePaths` joins `save/profile.sav`, `save/challenge.sav`, `save/system.sav`, `save/slots/slot_0..15.sav`, `config/settings.sav`, `config/achievements.sav`, `config/benchmark_in_progress.txt` under the resolved root. With the default PS4 root, the `save/...` entries therefore resolve one level deeper (`/data/DrunkenGoddessReflux/save/save/...`) and config entries under `/data/DrunkenGoddessReflux/save/config/...`. **Unresolved**: inherited from the existing persistence/platform path composition; p27/p28 settle the canonical root and `save/save` composition, then verify on hardware. |
 | `/data/drunken-goddess-reflux` | persistence | Default read-only legacy d09 migration source on PS4 (`legacy_root`); skipped if empty. |
 | `/temp0/DrunkenGoddessReflux/cache` | platform | Regenerable cache root; log directory is `<cacheDir>/logs`, so default telemetry is `/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log`. |
+| `/temp0/DrunkenGoddessReflux/p29_saves_check` | `run_saves_self_check` | Isolated scratch root for the gate-7 `saves:` self-check (`PersistencePathOptions{app_name="DrunkenGoddessRefluxP29Check", root_override=<tempDirectory>/DrunkenGoddessReflux/p29_saves_check}`); slot 0 artifacts are removed after the check and `/data` user slots are never touched. |
 
 The `ps4-runtime` job packages only `eboot.bin`, `sce_sys/param.sfo`,
 `sce_sys/icon0.png` and the `sce_module` stubs; it does **not** stage
@@ -198,9 +234,15 @@ Follow `docs/ps4/packaging.md` sections 4.1-4.2 (hardware steps are
    emits all six built-in milestones through `RuntimeFacade` (`process_start`,
    `platform_ready`, `package_ready`, `title_ready`, `interactive_ready`,
    `startup_complete`), writes subsequent telemetry, and enters the 60 Hz loop
-   (it does not exit on its own; terminate from the system UI or debugger).
-   Device marker wiring (`ui_2d`, audio keys, `video`, `pad`, `saves`,
-   `console_commands`, PS4-ELF fatal path) is PENDING p29.
+   (it does not exit on its own unless `--max-frames N` is supplied; terminate
+   from the system UI or debugger). Runtime markers wired by p29: `audio:`
+   (`prepareTitle`), `pad:` (`stepFrame`/`shutdownTitle`), `video:`
+   (`stepFrame`), `saves:` (`enterInteractive`), `cleanup:` (`shutdownTitle`),
+   `console_commands:` (`--console-commands-check`), fatal path
+   (`--simulate-fatal --telemetry-file <dedicated file>`), and `MEMORY`
+   snapshots (startup + every 300 frames). `first-light:` is emitted by
+   `dg_ps4_firstlight` and `ui_2d:` by `dg_ps4_ui2d` (dedicated PS4 drivers);
+   real GNM game flow remains PENDING p28. No console run has been executed.
 5. Inspect GoldHEN Klog (TCP 3232) or FTP (2121), or pull
    `/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log` if writable, and run
    `telemetry_check.py --full-startup` to verify the six milestones and frame

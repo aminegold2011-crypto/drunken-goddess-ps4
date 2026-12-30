@@ -88,19 +88,19 @@ tokens into this file before committing it anywhere. Keep raw evidence and scree
 - [ ] Screenshot shows dark blue `#102040` clear and the RGB triangle; saved as `captures/gnm_firstlight.png|jpg`.
 - [ ] `device_run.py evaluate <run-dir>` shows `gnm_firstlight` PASS.
 
-## Phase 5 - Subsystem checks (runtime-ELF marker wiring PENDING, p29)
+## Phase 5 - Subsystem checks (runtime-ELF marker wiring in p29; console execution PENDING)
 
 - [ ] UI 2D: `dg_ps4_ui2d` (or runtime UI path) run; `ui_2d: RESULT PASS` logged; `captures/ui_2d.png` valid.
-- [ ] Audio: `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 checks in runbook section 5.3 executed; no `audio: RESULT FAIL`.
-- [ ] Video: 720p H.264/AAC + VideoOut checks from `docs/ps4/video_backend.md` section 7 executed; run via `dg_ps4_video_smoke`/probe/runtime; `video: RESULT PASS`; `captures/video*` valid.
-- [ ] Pad: DS4 mapping (Cross=Confirm, Circle=Cancel, D-pad, L1/R1, OPTIONS, sticks) verified; `pad: RESULT PASS`.
-- [ ] Saves: save -> exit -> relaunch -> load round-trip and corrupt-save recovery on `/data/DrunkenGoddessReflux/save` (settle inherited `save/save` composition; legacy `/data/drunken-goddess-reflux` is read-only migration source); `saves: RESULT PASS` (or `save: RESULT PASS`).
+- [ ] Audio: runtime `prepareTitle` emits `audio: ...` (or use `dg_ps4_probe --mode device`); `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 checks in runbook section 5.3 executed; no `audio: RESULT FAIL`.
+- [ ] Video: 720p H.264/AAC + VideoOut checks from `docs/ps4/video_backend.md` section 7 executed; run via `dg_ps4_video_smoke`/probe/runtime (`VideoService` marker in `stepFrame`); `video: RESULT PASS`; `captures/video*` valid.
+- [ ] Pad: DS4 mapping (Cross=Confirm, Circle=Cancel, D-pad, L1/R1, OPTIONS, sticks) verified; `pad: RESULT PASS` (runtime emits on first real fresh sample; fail at shutdown if none).
+- [ ] Saves: runtime `enterInteractive` emits `saves: RESULT PASS` from the isolated scratch-root round-trip/recovery self-check; additionally verify save -> exit -> relaunch -> load round-trip and corrupt-save recovery on `/data/DrunkenGoddessReflux/save` (settle inherited `save/save` composition; legacy `/data/drunken-goddess-reflux` is read-only migration source).
 
 ## Phase 6 - Fatal path, console commands, cleanup
 
-- [ ] PS4 ELF fatal-injection path exercised (host `dg_telemetry_demo --fatal` is not console evidence); `logs/fatal_injection.log` contains `[FATAL] crash: FATAL message=`.
-- [ ] Normal `logs/telemetry.log` contains zero FATAL records.
-- [ ] On-console CLI commands checked: `--version`, `--help`, `--self-test`, `--telemetry-file PATH`, `--no-telemetry`, `--log-file PATH`; `console_commands: RESULT PASS` logged.
+- [ ] PS4 ELF fatal-injection path exercised: `drunken_goddess --simulate-fatal --telemetry-file <dedicated file>` (host `dg_telemetry_demo --fatal` is not console evidence); `logs/fatal_injection.log` contains `[FATAL] crash: FATAL message=`.
+- [ ] Normal `logs/telemetry.log` contains zero FATAL records and measured `MEMORY` snapshots (startup + every 300 frames; `executable` category present).
+- [ ] On-console CLI commands checked: `drunken_goddess --console-commands-check --log-file <path>` (runs `--version`, `--help`, `--self-test`, `--telemetry-file`, `--no-telemetry`, `--log-file` probes) and/or individually; `console_commands: RESULT PASS` logged.
 - [ ] `ps4_ftp.py rm <ip> /data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --anonymous` and `rmdir` staging cleanup done.
 - [ ] Klog/telnet captures stopped; app exited or console recovered; XMB visible; no background upload.
 - [ ] `cleanup: RESULT PASS` logged in `logs/cleanup.log`.

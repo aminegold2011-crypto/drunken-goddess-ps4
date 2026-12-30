@@ -422,23 +422,23 @@ def build_plan(host: str, run_id: str, pkg: dict | None, elf: dict | None, full_
         {
             "phase": "7-fatal-cli-cleanup",
             "id": "7.1",
-            "title": "Fatal path check (dg_telemetry_demo --fatal or injected fatal); save logs/fatal_injection.log",
+            "title": "Fatal path check: PS4 ELF drunken_goddess --simulate-fatal --telemetry-file <dedicated file> (host dg_telemetry_demo --fatal is not console evidence); save logs/fatal_injection.log",
             "hardware": True,
             "commands": [],
-            "expected_evidence": f"{run_dir}/logs/fatal_injection.log containing '[FATAL] crash: FATAL message='",
+            "expected_evidence": f"{run_dir}/logs/fatal_injection.log containing '[FATAL] crash: FATAL message=' (from the ELF fatal handler, never mixed into normal telemetry.log)",
         },
         {
             "phase": "7-fatal-cli-cleanup",
             "id": "7.2",
-            "title": "Run console CLI commands (--version, --help, --self-test, --telemetry-file, --no-telemetry, --log-file); record 'console_commands: RESULT PASS'",
+            "title": "Run console CLI commands via drunken_goddess --console-commands-check --log-file <path> (checks --version, --help, --self-test, --telemetry-file, --no-telemetry, --log-file before services); record 'console_commands: RESULT PASS'",
             "hardware": True,
             "commands": [],
-            "expected_evidence": f"{run_dir}/logs/console_commands.log",
+            "expected_evidence": f"{run_dir}/logs/console_commands.log containing the canonical 'console_commands: RESULT PASS' line",
         },
         {
             "phase": "7-fatal-cli-cleanup",
             "id": "7.3",
-            "title": "Cleanup console/workstation: remove /data/pkg/<pkg> and staging files, close captures; record 'cleanup: RESULT PASS'",
+            "title": "Cleanup console/workstation: remove /data/pkg/<pkg> and staging files, close captures; runtime shutdownTitle emits 'cleanup: RESULT PASS audio_closed=1 pad_closed=1 video_closed=1 renderer_closed=1' (or record operator cleanup evidence)",
             "hardware": True,
             "commands": [
                 f"python scripts/ps4/device/ps4_ftp.py rm {host} /data/pkg/{DEFAULT_PKG_NAME} --anonymous --json",
@@ -583,13 +583,13 @@ def render_checklist(record: dict) -> str:
             "- [ ] Artifact hashes (PKG/ELF/build-info) match CI output.",
             "- [ ] Fake PKG installed and launched; Klog capture and ps4debug launch marker correlated.",
             "- [ ] Screenshot captured and pulled via `ps4_ftp.py pull-latest`.",
-            "- [ ] `telemetry_check.py` passes for the selected startup profile.",
+            "- [ ] `telemetry_check.py` passes for the selected startup profile; measured `MEMORY` snapshots present (startup + every 300 frames).",
             "- [ ] GNM first-light run produces `first-light: RESULT PASS` and a valid capture.",
             "- [ ] Canonical markers recorded: `ui_2d: RESULT PASS` + `captures/ui_2d.png`; "
             "audio keys `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; "
             "`video: RESULT PASS` + `captures/video*`; `pad: RESULT PASS`; "
-            "`saves: RESULT PASS` (or `save: RESULT PASS`).",
-            "- [ ] Fatal injection, console CLI commands and cleanup recorded.",
+            "`saves: RESULT PASS` (or `save: RESULT PASS`); `cleanup: RESULT PASS`.",
+            "- [ ] Fatal injection via ELF `--simulate-fatal` (dedicated `--telemetry-file`), console CLI `--console-commands-check` and cleanup recorded.",
             "- [ ] `evidence_manifest.py` created and `--verify` passes.",
             "- [ ] `device_run.py evaluate` reports pass and `signoff` rendered.",
             "",
