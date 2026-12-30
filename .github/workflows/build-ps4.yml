@@ -12,7 +12,9 @@ run-name: "ps4-ci ${{ github.ref_name }} run ${{ github.run_number }}"
 # (dg_ps4_firstlight, dg_ps4_ui2d, dg_ps4_video_smoke ELF/OELF/fake PKG with
 # /app0/assets/shaders),
 # builds and validates the full app + asset-bundle fake PKG (fixture mode by
-# default, full mode with a supplied x12 bundle dir), and uploads all artifact
+# default, full mode with a supplied x12 bundle dir), cross-builds FFmpeg 6.1.6
+# for Orbis and the real H.264/AAC -> sceVideoOut decode smoke ELF/OELF/fake
+# PKG (ps4-video, with host-side decode verification), and uploads all artifact
 # sets. No secrets are used.
 on:
   workflow_dispatch:
@@ -84,6 +86,10 @@ env:
   GLSLANG_SHA256: "d0b5b4e5c49555481787cbe609dc1852e5b3c2c077d2ff2c1c1286f2d8697b9c"
   GLSLANG_URL: "https://github.com/KhronosGroup/glslang/releases/download/16.7.0/glslang-16.7.0-linux-x86_64-release.tar.gz"
   GLSLANG_ROOT: "/opt/pacbrew/ps4/glslang-16.7.0"
+  # Pinned FFmpeg source cross-built for Orbis (x86_64-pc-freebsd12-elf) and
+  # host-built for the p63 video decode verification.
+  FFMPEG_VERSION: "6.1.6"
+  FFMPEG_SHA256: "d4fcb164028dd3beee5d92c0ac72e46aac6973c75ea12dc14de07bf8f407370a"
   PS4_OUT_DIR: "${{ github.workspace }}/artifacts"
 
 jobs:
@@ -701,6 +707,169 @@ jobs:
               echo ""
               echo '```text'
               tail -n 45 "${PS4_OUT_DIR}/full-package.pkg-build.txt"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  ps4-video:
+    name: PS4 software H.264/AAC decode + VideoOut smoke (FFmpeg 6.1.6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+          printf 'FFmpeg %s sha256=%s\n' "$FFMPEG_VERSION" "$FFMPEG_SHA256"
+          printf 'PkgTool.Core libssl1.1 compat deb sha256=%s\n' "$LIBSSL11_DEB_SHA256"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18, lld 18, binutils, ninja, nasm, ffmpeg and PkgTool.Core libssl1.1 compat
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends \
+            clang-18 lld-18 binutils ninja-build nasm ffmpeg
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+          readelf --version | sed -n '1p'
+          nasm -v
+          ninja --version
+          ffmpeg -hide_banner -version | sed -n '1p'
+          bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Generate synthetic 1280x720 H.264/AAC smoke sample (CI only)
+        env:
+          CI_SMOKE_SAMPLE: ${{ runner.temp }}/ci-video-smoke-sample.mp4
+        run: |
+          set -euo pipefail
+          # Original game movies must never be committed to git; the CI fake PKG
+          # stages this short synthetic 1280x720 sample purely so the packaged
+          # ELF can be launch-tested on a PS4. Original-movie evidence is
+          # produced host-side (test-video-decode-host.sh with a samples dir).
+          ffmpeg -hide_banner -loglevel error -y \
+            -f lavfi -i "testsrc2=size=1280x720:rate=24:duration=2" \
+            -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=2" \
+            -c:v libx264 -preset veryfast -pix_fmt yuv420p -profile:v high -g 24 -bf 2 \
+            -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart "$CI_SMOKE_SAMPLE"
+          ls -l "$CI_SMOKE_SAMPLE"
+          sha256sum "$CI_SMOKE_SAMPLE"
+
+      - name: Build PS4 video decode smoke ELF/OELF/eboot and fake PKG
+        id: video
+        env:
+          PS4_COMPAT_LIBDIR: ${{ env.LIBSSL11_ROOT }}/usr/lib/x86_64-linux-gnu
+          PS4_VIDEO_SMOKE_SAMPLE: ${{ runner.temp }}/ci-video-smoke-sample.mp4
+        run: bash scripts/ps4/ci/build-ps4-video-decode-smoke.sh
+
+      - name: Host real H.264/AAC decode verification (pinned FFmpeg 6.1.6 subset)
+        env:
+          PS4_VIDEO_SMOKE_OUT_DIR: ${{ env.PS4_OUT_DIR }}/host-decode
+        run: bash scripts/ps4/ci/test-video-decode-host.sh
+
+      - name: Upload PS4 video decode smoke artifacts and host decode logs
+        if: ${{ (success() || steps.video.outcome == 'failure') && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-video-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 video decode smoke build (${EVENT_NAME})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- FFmpeg: \`${FFMPEG_VERSION}\` (sha256 \`${FFMPEG_SHA256}\`)"
+            echo "- PkgTool.Core libssl1.1 compat deb: \`${LIBSSL11_DEB_SHA256}\`"
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/host-decode/host-test-summary.txt" ]; then
+              echo ""
+              echo "### Host H.264/AAC decode verification"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/host-decode/host-test-summary.txt"
+              echo '```'
+            else
+              echo ""
+              echo "Host decode verification did not produce a summary (see job log)."
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### PS4 artifact checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo '```'
+            else
+              echo ""
+              echo "PS4 video decode smoke build did not produce checksums; see the job log above."
+            fi
+            if [ -f "${PS4_OUT_DIR}/dg_ps4_video_decode_smoke.pkg-build.txt" ]; then
+              echo ""
+              echo "### PKG build/validate log (tail)"
+              echo ""
+              echo '```text'
+              tail -n 35 "${PS4_OUT_DIR}/dg_ps4_video_decode_smoke.pkg-build.txt"
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

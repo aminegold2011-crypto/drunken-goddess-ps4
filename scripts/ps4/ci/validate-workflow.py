@@ -46,7 +46,13 @@ ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
 FULL_PACKAGE_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-full-package.sh")
 PACKAGE_FULL_SCRIPT_REL = Path("scripts/ps4/package_full.py")
 FIXTURE_BUNDLE_SCRIPT_REL = Path("scripts/ps4/ci/make_fixture_bundle.py")
-EXPECTED_JOBS = ("ps4-samples", "ps4-runtime", "ps4-cross-compile", "ps4-gnm", "ps4-full-package")
+FFMPEG_ORBIS_BUILDER_REL = Path("scripts/ps4/ci/build-ffmpeg-orbis.sh")
+VIDEO_DECODE_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-video-decode-smoke.sh")
+VIDEO_HOST_TEST_REL = Path("scripts/ps4/ci/test-video-decode-host.sh")
+EXPECTED_JOBS = (
+    "ps4-samples", "ps4-runtime", "ps4-cross-compile", "ps4-gnm",
+    "ps4-full-package", "ps4-video",
+)
 EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/install-openorbis-ci.sh",
     "scripts/ps4/ci/build-ps4-samples.sh",
@@ -56,10 +62,16 @@ EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/build-ps4-gnm.sh",
     "scripts/ps4/ci/install-pkgtool-compat-ci.sh",
     "scripts/ps4/ci/build-ps4-full-package.sh",
+    "scripts/ps4/ci/build-ps4-video-decode-smoke.sh",
+    "scripts/ps4/ci/test-video-decode-host.sh",
 )
 EXPECTED_ARTIFACT_PREFIXES = (
-    "ps4-samples-", "ps4-runtime-", "ps4-cross-", "ps4-gnm-", "ps4-full-package-",
+    "ps4-samples-", "ps4-runtime-", "ps4-cross-", "ps4-gnm-",
+    "ps4-full-package-", "ps4-video-",
 )
+FFMPEG_VERSION = "6.1.6"
+FFMPEG_SHA256 = "d4fcb164028dd3beee5d92c0ac72e46aac6973c75ea12dc14de07bf8f407370a"
+FFMPEG_URL = "https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.xz"
 GLSLANG_VERSION = "16.7.0"
 GLSLANG_SHA256 = "d0b5b4e5c49555481787cbe609dc1852e5b3c2c077d2ff2c1c1286f2d8697b9c"
 GLSLANG_URL = (
@@ -156,6 +168,14 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"{INSTALLER_REL} default {var} does not match workflow ({val})")
         if root_dir not in inst:
             errors.append(f"{INSTALLER_REL} default OPENORBIS_ROOT does not match workflow")
+    # Pinned FFmpeg source used by the PS4 video decode smoke job (task p63).
+    ffmpeg_version = str(env.get("FFMPEG_VERSION", ""))
+    ffmpeg_sha = str(env.get("FFMPEG_SHA256", ""))
+    if ffmpeg_version != FFMPEG_VERSION:
+        errors.append(f"FFMPEG_VERSION must be {FFMPEG_VERSION}, got {ffmpeg_version!r}")
+    if ffmpeg_sha != FFMPEG_SHA256:
+        errors.append(f"FFMPEG_SHA256 must be {FFMPEG_SHA256}, got {ffmpeg_sha!r}")
+
     for script_rel in (
         BUILDER_REL,
         RUNTIME_BUILDER_REL,
@@ -166,9 +186,71 @@ def validate(root: Path) -> list[str]:
         FULL_PACKAGE_BUILDER_REL,
         PACKAGE_FULL_SCRIPT_REL,
         FIXTURE_BUNDLE_SCRIPT_REL,
+        FFMPEG_ORBIS_BUILDER_REL,
+        VIDEO_DECODE_BUILDER_REL,
+        VIDEO_HOST_TEST_REL,
     ):
         if not (root / script_rel).is_file():
             errors.append(f"missing builder script: {script_rel}")
+
+    ffmpeg_builder = root / FFMPEG_ORBIS_BUILDER_REL
+    if ffmpeg_builder.is_file():
+        ffmpeg_text = ffmpeg_builder.read_text(encoding="utf-8")
+        if f"FFMPEG_VERSION:-{ffmpeg_version}" not in ffmpeg_text:
+            errors.append(f"{FFMPEG_ORBIS_BUILDER_REL} default FFMPEG_VERSION does not match workflow")
+        if f"FFMPEG_SHA256:-{ffmpeg_sha}" not in ffmpeg_text:
+            errors.append(f"{FFMPEG_ORBIS_BUILDER_REL} default FFMPEG_SHA256 does not match workflow")
+        if "ffmpeg-${FFMPEG_VERSION}.tar.xz" not in ffmpeg_text:
+            errors.append(f"{FFMPEG_ORBIS_BUILDER_REL} does not build the pinned FFmpeg tarball URL")
+        for needle in (
+            "x86_64-pc-freebsd12-elf",
+            "--enable-decoder=h264,aac",
+            "--enable-parser=h264,aac",
+            "--enable-demuxer=mov",
+            "--enable-bsf=h264_mp4toannexb",
+            "ff_h264_decoder",
+            "ff_mov_demuxer",
+            "CONFIG_H264_DECODER 1",
+        ):
+            if needle not in ffmpeg_text:
+                errors.append(f"{FFMPEG_ORBIS_BUILDER_REL} does not reference {needle}")
+
+    video_builder = root / VIDEO_DECODE_BUILDER_REL
+    if video_builder.is_file():
+        video_text = video_builder.read_text(encoding="utf-8")
+        for needle in (
+            "scripts/ps4/ci/build-ffmpeg-orbis.sh",
+            "cmake/toolchains/ps4.cmake",
+            "dg_ps4_video_decode_smoke",
+            "create-fself",
+            "scripts/ps4/build_pkg.py",
+            "make_ps4_icon.py",
+            "DGOD00005",
+            "DG_VIDEO_SMOKE_PASS",
+            "hardware_run=pending",
+        ):
+            if needle not in video_text:
+                errors.append(f"{VIDEO_DECODE_BUILDER_REL} does not reference {needle}")
+        if f"FFMPEG_VERSION:-{ffmpeg_version}" not in video_text:
+            errors.append(f"{VIDEO_DECODE_BUILDER_REL} default FFMPEG_VERSION does not match workflow")
+        if f"FFMPEG_SHA256:-{ffmpeg_sha}" not in video_text:
+            errors.append(f"{VIDEO_DECODE_BUILDER_REL} default FFMPEG_SHA256 does not match workflow")
+
+    host_test = root / VIDEO_HOST_TEST_REL
+    if host_test.is_file():
+        host_text = host_test.read_text(encoding="utf-8")
+        if f"FFMPEG_VERSION:-{ffmpeg_version}" not in host_text:
+            errors.append(f"{VIDEO_HOST_TEST_REL} default FFMPEG_VERSION does not match workflow")
+        if f"FFMPEG_SHA256:-{ffmpeg_sha}" not in host_text:
+            errors.append(f"{VIDEO_HOST_TEST_REL} default FFMPEG_SHA256 does not match workflow")
+        for needle in (
+            "video_smoke_host_test",
+            "video_smoke_decode.cpp",
+            "PS4_VIDEO_SMOKE_SAMPLES_DIR",
+            "DG_VIDEO_HOST_DECODE_PASS",
+        ):
+            if needle not in host_text:
+                errors.append(f"{VIDEO_HOST_TEST_REL} does not reference {needle}")
 
     # PkgTool.Core on Ubuntu 22.04+/libssl3 needs a private libssl1.1. The
     # workflow env and install script defaults must stay pinned together.
@@ -425,6 +507,45 @@ def validate(root: Path) -> list[str]:
         ):
             if needle not in package_text:
                 errors.append(f"{PACKAGE_FULL_SCRIPT_REL} does not reference {needle}")
+
+    # Task p63: PS4 software H.264/AAC decode + VideoOut smoke job.
+    video_job = jobs.get("ps4-video")
+    if isinstance(video_job, dict):
+        video_steps = [step for step in (video_job.get("steps") or []) if isinstance(step, dict)]
+        video_runs = [str(step.get("run", "")) for step in video_steps]
+        if not any("build-ps4-video-decode-smoke.sh" in run for run in video_runs):
+            errors.append("ps4-video job does not run build-ps4-video-decode-smoke.sh")
+        if not any("test-video-decode-host.sh" in run for run in video_runs):
+            errors.append("ps4-video job does not run test-video-decode-host.sh")
+        if not any("nasm" in run and "apt-get install" in run for run in video_runs):
+            errors.append("ps4-video job does not install nasm for the FFmpeg x86asm build")
+        host_steps = [
+            step for step in video_steps
+            if "scripts/ps4/ci/test-video-decode-host.sh" in str(step.get("run", ""))
+        ]
+        if host_steps:
+            if not any(
+                str((step.get("env") or {}).get("PS4_VIDEO_SMOKE_OUT_DIR", "")).startswith(
+                    "${{ env.PS4_OUT_DIR }}"
+                )
+                for step in host_steps
+            ):
+                errors.append(
+                    "ps4-video host decode step must write logs under env.PS4_OUT_DIR"
+                )
+        build_steps = [
+            step for step in video_steps
+            if "scripts/ps4/ci/build-ps4-video-decode-smoke.sh" in str(step.get("run", ""))
+        ]
+        if build_steps:
+            if not any(
+                "PS4_VIDEO_SMOKE_SAMPLE" in (step.get("env") or {})
+                for step in build_steps
+            ):
+                errors.append(
+                    "ps4-video build step must stage a synthetic sample in CI "
+                    "(PS4_VIDEO_SMOKE_SAMPLE; original movies are never committed)"
+                )
 
     print(
         f"validate-workflow: checked {WORKFLOW_REL} "
