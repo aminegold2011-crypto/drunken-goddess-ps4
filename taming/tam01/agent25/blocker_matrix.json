@@ -1,0 +1,2958 @@
+{
+  "blockers": [
+    {
+      "category": "compile_csharp",
+      "count": 70,
+      "evidence": {
+        "il_warn_files": [
+          "Assets/Scripts/Assembly-CSharp/VoiceReferenceReel.cs",
+          "Assets/Scripts/Assembly-CSharp/DialogueTrigger.cs",
+          "Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+          "Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs",
+          "Assets/Scripts/Assembly-CSharp/MapManager.cs",
+          "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+          "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs",
+          "Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs",
+          "Assets/Scripts/Assembly-CSharp/CustomerManager.cs",
+          "Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+          "Assets/Scripts/Assembly-CSharp/FadeInOut.cs",
+          "Assets/Scripts/Assembly-CSharp/ArinController.cs",
+          "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+          "Assets/Scripts/Assembly-CSharp/GameCalendar.cs",
+          "Assets/Scripts/Assembly-CSharp/LobbyLanguageManager.cs",
+          "Assets/Scripts/Assembly-CSharp/DataManager.cs",
+          "Assets/Scripts/Assembly-CSharp/AlphaFade.cs",
+          "Assets/Scripts/Assembly-CSharp/ArinBlinkController.cs",
+          "Assets/Scripts/Assembly-CSharp/ArinBlinkControllerSC.cs",
+          "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+          "Assets/Scripts/Assembly-CSharp/ChapterTitle.cs",
+          "Assets/Scripts/Assembly-CSharp/DateSkipDebug.cs",
+          "Assets/Scripts/Assembly-CSharp/LobbyMenuButton.cs",
+          "Assets/Scripts/Assembly-CSharp/DoorOpen.cs"
+        ],
+        "marker_totals": {
+          "constructor_not_found": 17,
+          "displayclass": 89,
+          "error_near_il": 72,
+          "expected_o_but_got": 527,
+          "il_diagnostic_comment": 946,
+          "indirect_call": 23,
+          "method_not_found": 215,
+          "stack_underflow": 72,
+          "unknown_result_type": 98,
+          "unmanaged_memory_load": 512
+        },
+        "syntax_error_files": [
+          {
+            "count": 18,
+            "file": "Assets/Scripts/Assembly-CSharp/VoiceReferenceReel.cs"
+          },
+          {
+            "count": 11,
+            "file": "Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs"
+          },
+          {
+            "count": 7,
+            "file": "Assets/Scripts/Assembly-CSharp/FadeInOut.cs"
+          },
+          {
+            "count": 6,
+            "file": "Assets/Scripts/Assembly-CSharp/DialogueManager.cs"
+          },
+          {
+            "count": 6,
+            "file": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs"
+          },
+          {
+            "count": 4,
+            "file": "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs"
+          },
+          {
+            "count": 3,
+            "file": "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs"
+          },
+          {
+            "count": 3,
+            "file": "Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs"
+          },
+          {
+            "count": 3,
+            "file": "Assets/Scripts/Assembly-CSharp/LobbyLanguageManager.cs"
+          },
+          {
+            "count": 2,
+            "file": "Assets/Scripts/Assembly-CSharp/AlphaFade.cs"
+          },
+          {
+            "count": 2,
+            "file": "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs"
+          },
+          {
+            "count": 2,
+            "file": "Assets/Scripts/Assembly-CSharp/MapManager.cs"
+          },
+          {
+            "count": 1,
+            "file": "Assets/Scripts/Assembly-CSharp/CustomerManager.cs"
+          },
+          {
+            "count": 1,
+            "file": "Assets/Scripts/Assembly-CSharp/DialogueTrigger.cs"
+          },
+          {
+            "count": 1,
+            "file": "Assets/Scripts/Assembly-CSharp/DoorOpen.cs"
+          }
+        ]
+      },
+      "handoff": "tam02/tam03 (decompiler quality / ILSpy whole-project), verified by tam06 Roslyn",
+      "id": "B01",
+      "priority": "P0",
+      "summary": "Assembly-CSharp: 72 `/*Error near IL_` markers across 15 files (of which 70 are `void obj = /*Error near IL_*/` syntax-error lines), 24 real scripts carry Cpp2IL/ILSpy diagnostic markers, 10 clean real, 295 dummy, 2 empty; peer Roslyn reports 142 errors (CS1547 x70 + CS1525 x72) on 15 files."
+    },
+    {
+      "category": "compile_csharp",
+      "count": 8,
+      "evidence": {
+        "files": [
+          {
+            "bytes": 43161,
+            "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs",
+            "markers": {
+              "displayclass": 186,
+              "error_near_il": 1,
+              "expected_o_but_got": 27,
+              "il_diagnostic_comment": 38,
+              "method_not_found": 142,
+              "stack_underflow": 1,
+              "unknown_result_type": 4,
+              "unmanaged_memory_load": 12
+            },
+            "void_obj_syntax_errors": 1
+          },
+          {
+            "bytes": 29609,
+            "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUnityVersion.cs",
+            "markers": {
+              "displayclass": 14,
+              "expected_o_but_got": 34,
+              "il_diagnostic_comment": 57,
+              "method_not_found": 36,
+              "unknown_result_type": 8,
+              "unmanaged_memory_load": 14
+            },
+            "void_obj_syntax_errors": 0
+          },
+          {
+            "bytes": 17971,
+            "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics.cs",
+            "markers": {
+              "displayclass": 47,
+              "expected_o_but_got": 12,
+              "il_diagnostic_comment": 29,
+              "method_not_found": 37,
+              "unknown_result_type": 1,
+              "unmanaged_memory_load": 6
+            },
+            "void_obj_syntax_errors": 0
+          },
+          {
+            "bytes": 14373,
+            "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics2D.cs",
+            "markers": {
+              "displayclass": 39,
+              "expected_o_but_got": 6,
+              "il_diagnostic_comment": 12,
+              "method_not_found": 34,
+              "unknown_result_type": 1,
+              "unmanaged_memory_load": 6
+            },
+            "void_obj_syntax_errors": 0
+          },
+          {
+            "bytes": 10070,
+            "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUtils.cs",
+            "markers": {
+              "displayclass": 20,
+              "expected_o_but_got": 11,
+              "getCurDomain": 1,
+              "il_diagnostic_comment": 15,
+              "method_not_found": 14,
+              "unknown_result_type": 2,
+              "unmanaged_memory_load": 10
+            },
+            "void_obj_syntax_errors": 0
+          },
+          {
+            "bytes": 5544,
+            "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleSprite.cs",
+            "markers": {
+              "displayclass": 14,
+              "expected_o_but_got": 13,
+              "il_diagnostic_comment": 17,
+              "method_not_found": 9,
+              "unknown_result_type": 3,
+              "unmanaged_memory_load": 7
+            },
+            "void_obj_syntax_errors": 0
+          },
+          {
+            "bytes": 4355,
+            "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleAudio.cs",
+            "markers": {
+              "displayclass": 13,
+              "il_diagnostic_comment": 5,
+              "method_not_found": 9,
+              "unmanaged_memory_load": 3
+            },
+            "void_obj_syntax_errors": 0
+          },
+          {
+            "bytes": 3115,
+            "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+            "markers": {
+              "il_diagnostic_comment": 3,
+              "unmanaged_memory_load": 1
+            },
+            "void_obj_syntax_errors": 0
+          }
+        ],
+        "marker_totals": {
+          "displayclass": 333,
+          "error_near_il": 1,
+          "expected_o_but_got": 103,
+          "getCurDomain": 1,
+          "il_diagnostic_comment": 176,
+          "method_not_found": 281,
+          "stack_underflow": 1,
+          "unknown_result_type": 19,
+          "unmanaged_memory_load": 59
+        }
+      },
+      "handoff": "tam02/tam06 (replace with clean DOTween module overrides or regenerate from DOTween.dll)",
+      "id": "B02",
+      "priority": "P0",
+      "summary": "Assembly-CSharp-firstpass DOTween module scripts: 8 .cs files, 974 IL markers, 1 syntax-error line(s); peer Roslyn reports 236 errors (chat cites 9 files; disk has 8 .cs)."
+    },
+    {
+      "category": "missing_script_bodies",
+      "count": 295,
+      "evidence": {
+        "scene_cs_states": {
+          "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity": {
+            "dummy": 7
+          },
+          "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity": {
+            "dummy": 15
+          },
+          "Assets/Scenes/DateSkip.unity": {
+            "dummy": 3,
+            "il_warn_real": 3
+          },
+          "Assets/Scenes/Lobby.unity": {
+            "clean_real": 1,
+            "dummy": 160,
+            "empty": 2,
+            "il_warn_real": 33
+          },
+          "Assets/Scenes/MassageRoom.unity": {
+            "dummy": 128,
+            "il_warn_real": 5
+          },
+          "Assets/Scenes/Opening.unity": {
+            "dummy": 5,
+            "il_warn_real": 3
+          },
+          "Assets/Scenes/OpeningTitle.unity": {
+            "clean_real": 1,
+            "dummy": 1,
+            "il_warn_real": 1
+          },
+          "Assets/Scenes/Reception.unity": {
+            "dummy": 90,
+            "il_warn_real": 1
+          },
+          "Assets/Scenes/StartMenu.unity": {
+            "dummy": 43,
+            "il_warn_real": 2
+          }
+        },
+        "scene_dummy_refs": 454,
+        "unique_dummy_or_empty_cs_in_scenes": 150
+      },
+      "handoff": "tam02/tam03 (AssetRipper fallback -> whole-project ILSpy real bodies)",
+      "id": "B03",
+      "priority": "P0",
+      "summary": "295 of 331 Assembly-CSharp scripts are 'Dummy class' stubs (89.1%); scenes reference 454 dummy/empty script slots across 150 unique scripts (prefabs add 9 dummy refs across 7 unique scripts)."
+    },
+    {
+      "category": "missing_script_bodies",
+      "count": 2,
+      "evidence": {
+        "files": [
+          "Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+          "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs"
+        ]
+      },
+      "handoff": "tam02/tam03",
+      "id": "B04",
+      "priority": "P1",
+      "summary": "Zero-byte Assembly-CSharp scripts: Assets/Scripts/Assembly-CSharp/DemoShowcase.cs, Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs; both are referenced by Lobby.unity."
+    },
+    {
+      "category": "scene_wiring",
+      "count": 2,
+      "evidence": {
+        "unresolved": [
+          {
+            "guid": "b59dea4edaf6998877c99268e575505e",
+            "owners": [
+              {
+                "components": [
+                  {
+                    "component_file_id": 1388,
+                    "game_object_file_id": 308,
+                    "game_object_name": "Debug"
+                  }
+                ],
+                "count": 1,
+                "file": "Assets/Scenes/MassageRoom.unity"
+              }
+            ],
+            "total_refs": 1
+          },
+          {
+            "guid": "dbbf95a7d8276e45c738f588a71798c2",
+            "owners": [
+              {
+                "components": [
+                  {
+                    "component_file_id": 1108,
+                    "game_object_file_id": 71,
+                    "game_object_name": "ActionOrder"
+                  }
+                ],
+                "count": 1,
+                "file": "Assets/Scenes/MassageRoom.unity"
+              }
+            ],
+            "total_refs": 1
+          }
+        ]
+      },
+      "handoff": "tam05 (script GUID recovery/decision) + tam04 (scene repair)",
+      "id": "B05",
+      "priority": "P1",
+      "summary": "Unresolved external GUID references: 2 (only in scenes/prefabs/materials/assets text scan of 9277 refs): b59dea4edaf6998877c99268e575505e (1), dbbf95a7d8276e45c738f588a71798c2 (1)"
+    },
+    {
+      "category": "asset_meta",
+      "count": 11,
+      "evidence": {
+        "missing_meta": [
+          "Assets/Editor/iOSBuild.cs",
+          "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+          "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+          "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+          "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+          "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+          "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+          "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+          "Assets/Scripts/Assembly-CSharp/PlayerData.cs"
+        ]
+      },
+      "handoff": "tam04 (meta generation/patch) + tam01 bootstrap post-condition",
+      "id": "B06",
+      "priority": "P1",
+      "summary": "11 .cs files lack .meta files (Unity will mint new GUIDs): Assets/Editor/iOSBuild.cs, Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs, Assets/Scripts/Assembly-CSharp/ArinTolerance.cs, Assets/Scripts/Assembly-CSharp/CustomerSlot.cs, Assets/Scripts/Assembly-CSharp/Dialogue.cs, Assets/Scripts/Assembly-CSharp/LoadingType.cs, Assets/Scripts/Assembly-CSharp/LockerData.cs, Assets/Scripts/Assembly-CSharp/LockerType.cs, Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs, Assets/Scripts/Assembly-CSharp/PartNeglect.cs, Assets/Scripts/Assembly-CSharp/PlayerData.cs"
+    },
+    {
+      "category": "shaders",
+      "count": 59,
+      "evidence": {
+        "groups": {
+          "Custom UI": 2,
+          "Spine": 6,
+          "TextMeshPro": 11,
+          "URP visible": 1,
+          "URP/2D/Terrain/ShaderGraph hidden": 37,
+          "URP/Core hidden": 2
+        },
+        "materials_by_shader": {
+          "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader": 2,
+          "Assets/Shader/Spine_Skeleton.shader": 13,
+          "Assets/Shader/Spine_SkeletonGraphic Additive.shader": 1,
+          "Assets/Shader/Spine_SkeletonGraphic Multiply.shader": 1,
+          "Assets/Shader/Spine_SkeletonGraphic Screen.shader": 1,
+          "Assets/Shader/Spine_SkeletonGraphic.shader": 1,
+          "Assets/Shader/TextMeshPro_Distance Field (Surface).shader": 1,
+          "Assets/Shader/TextMeshPro_Distance Field.shader": 6,
+          "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader": 1,
+          "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader": 1,
+          "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader": 1,
+          "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader": 1,
+          "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": 12,
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader": 2,
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader": 2,
+          "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader": 2,
+          "Assets/Shader/TextMeshPro_Sprite.shader": 3,
+          "Assets/Shader/UI_HeartSaturation.shader": 1,
+          "Assets/Shader/UI_Multiply.shader": 1,
+          "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader": 1
+        },
+        "unresolved_material_shader_refs": []
+      },
+      "handoff": "tam05 (restore real URP/Core/TMP/Spine sources + reconstruct UI/HeartSaturation, UI/Multiply)",
+      "id": "B07",
+      "priority": "P1",
+      "summary": "59/59 shaders are DummyShaderTextExporter stubs (all=True); 54 materials reference 20 shaders (39 unused), including 2 custom UI shaders UI_HeartSaturation.shader, UI_Multiply.shader."
+    },
+    {
+      "category": "packages",
+      "count": 36,
+      "evidence": {
+        "missing": [
+          {
+            "package": "com.esotericsoftware.spine.spine-csharp",
+            "version": "4.2.37"
+          },
+          {
+            "package": "com.esotericsoftware.spine.spine-unity",
+            "version": "4.2.118"
+          },
+          {
+            "package": "com.unity.2d.animation",
+            "version": "10.2.3"
+          },
+          {
+            "package": "com.unity.2d.aseprite",
+            "version": "1.1.11"
+          },
+          {
+            "package": "com.unity.2d.common",
+            "version": "9.1.2"
+          },
+          {
+            "package": "com.unity.2d.pixel-perfect",
+            "version": "5.0.3"
+          },
+          {
+            "package": "com.unity.2d.psdimporter",
+            "version": "9.1.2"
+          },
+          {
+            "package": "com.unity.2d.sprite",
+            "version": "1.0.0"
+          },
+          {
+            "package": "com.unity.2d.spriteshape",
+            "version": "10.1.1"
+          },
+          {
+            "package": "com.unity.2d.tilemap",
+            "version": "1.0.0"
+          },
+          {
+            "package": "com.unity.2d.tilemap.extras",
+            "version": "4.1.1"
+          },
+          {
+            "package": "com.unity.burst",
+            "version": "1.8.30"
+          },
+          {
+            "package": "com.unity.collab-proxy",
+            "version": "2.13.6"
+          },
+          {
+            "package": "com.unity.collections",
+            "version": "2.7.1"
+          },
+          {
+            "package": "com.unity.ext.nunit",
+            "version": "2.0.5"
+          },
+          {
+            "package": "com.unity.feature.2d",
+            "version": "2.0.1"
+          },
+          {
+            "package": "com.unity.ide.rider",
+            "version": "3.0.39"
+          },
+          {
+            "package": "com.unity.ide.visualstudio",
+            "version": "2.0.27"
+          },
+          {
+            "package": "com.unity.inputsystem",
+            "version": "1.20.0"
+          },
+          {
+            "package": "com.unity.mathematics",
+            "version": "1.3.2"
+          },
+          {
+            "package": "com.unity.modules.accessibility",
+            "version": "1.0.0"
+          },
+          {
+            "package": "com.unity.modules.hierarchycore",
+            "version": "1.0.0"
+          },
+          {
+            "package": "com.unity.modules.subsystems",
+            "version": "1.0.0"
+          },
+          {
+            "package": "com.unity.multiplayer.center",
+            "version": "1.0.0"
+          },
+          {
+            "package": "com.unity.nuget.mono-cecil",
+            "version": "1.11.6"
+          },
+          {
+            "package": "com.unity.render-pipelines.core",
+            "version": "17.0.4"
+          },
+          {
+            "package": "com.unity.render-pipelines.universal",
+            "version": "17.0.4"
+          },
+          {
+            "package": "com.unity.render-pipelines.universal-config",
+            "version": "17.0.3"
+          },
+          {
+            "package": "com.unity.rendering.light-transport",
+            "version": "1.0.1"
+          },
+          {
+            "package": "com.unity.searcher",
+            "version": "4.9.3"
+          },
+          {
+            "package": "com.unity.shadergraph",
+            "version": "17.0.4"
+          },
+          {
+            "package": "com.unity.test-framework",
+            "version": "1.6.0"
+          },
+          {
+            "package": "com.unity.test-framework.performance",
+            "version": "3.5.0"
+          },
+          {
+            "package": "com.unity.timeline",
+            "version": "1.8.13"
+          },
+          {
+            "package": "com.unity.ugui",
+            "version": "2.0.0"
+          },
+          {
+            "package": "com.unity.visualscripting",
+            "version": "1.9.12"
+          }
+        ]
+      },
+      "handoff": "tam04 (manifest restore) + tam06 (CI import/build)",
+      "id": "B08",
+      "priority": "P1",
+      "summary": "Packages/manifest.json lists 31 deps (modules only) vs 67 in original PerformanceTestRunInfo.json; 36 missing (spine-csharp/spine-unity, URP/Core 17.0.4, ugui 2.0.0, inputsystem 1.20.0, burst/collections/mathematics, 2D packages, timeline, test-framework, ...); packages-lock.json present=False."
+    },
+    {
+      "category": "bootstrap_bug",
+      "count": 20,
+      "evidence": {
+        "mojibake": [
+          {
+            "actual": "Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset",
+            "original_utf8_name": "\ube44\ud65c\uc131\ud654_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta",
+            "original_utf8_name": "\ube44\ud65c\uc131\ud654_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset",
+            "original_utf8_name": "\ud65c\uc131\ud654_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta",
+            "original_utf8_name": "\ud65c\uc131\ud654_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset",
+            "original_utf8_name": "\ud328\ud2b8\ub9ac\uc6282_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset.meta",
+            "original_utf8_name": "\ud328\ud2b8\ub9ac\uc6282_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset",
+            "original_utf8_name": "\ud328\ud2b8\ub9ac\uc628_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset.meta",
+            "original_utf8_name": "\ud328\ud2b8\ub9ac\uc628_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset",
+            "original_utf8_name": "\uc774\uc5b4\ud558\uae302_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset.meta",
+            "original_utf8_name": "\uc774\uc5b4\ud558\uae302_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u2591_0.asset",
+            "original_utf8_name": "\uc774\uc5b4\ud558\uae30_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u2591_0.asset.meta",
+            "original_utf8_name": "\uc774\uc5b4\ud558\uae30_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f22_0.asset",
+            "original_utf8_name": "\uc124\uc8152_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f22_0.asset.meta",
+            "original_utf8_name": "\uc124\uc8152_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f2_0.asset",
+            "original_utf8_name": "\uc124\uc815_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f2_0.asset.meta",
+            "original_utf8_name": "\uc124\uc815_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee2_0.asset",
+            "original_utf8_name": "\uc885\ub8cc2_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee2_0.asset.meta",
+            "original_utf8_name": "\uc885\ub8cc2_0.asset.meta"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee_0.asset",
+            "original_utf8_name": "\uc885\ub8cc_0.asset"
+          },
+          {
+            "actual": "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee_0.asset.meta",
+            "original_utf8_name": "\uc885\ub8cc_0.asset.meta"
+          }
+        ],
+        "zip_flags": {
+          "non_ascii_entries": 20,
+          "non_ascii_without_utf8_flag": 20,
+          "samples": [
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ube44\ud65c\uc131\ud654_0.asset",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ube44\ud65c\uc131\ud654_0.asset.meta",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud65c\uc131\ud654_0.asset",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud65c\uc131\ud654_0.asset.meta",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud328\ud2b8\ub9ac\uc6282_0.asset",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud328\ud2b8\ub9ac\uc6282_0.asset.meta",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset.meta"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud328\ud2b8\ub9ac\uc628_0.asset",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud328\ud2b8\ub9ac\uc628_0.asset.meta",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset.meta"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\uc774\uc5b4\ud558\uae302_0.asset",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset"
+            },
+            {
+              "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\uc774\uc5b4\ud558\uae302_0.asset.meta",
+              "utf8_flag": false,
+              "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset.meta"
+            }
+          ],
+          "total_entries": 7395
+        }
+      },
+      "handoff": "tam01 bootstrap owner (agent-33/agent-45) + tam06 prepare_project.py patch",
+      "id": "B09",
+      "priority": "P1",
+      "summary": "prepare_project.py writes mojibake filenames for 20 non-ASCII zip entries lacking the UTF-8 flag (cp437 fallback): Korean-named Assets/Sprite/*.asset + .meta; GUIDs preserved. Zip: 20 non-ASCII zip entries, 20 without UTF-8 flag."
+    },
+    {
+      "category": "plugins",
+      "count": 24,
+      "evidence": {
+        "dll_count": 24,
+        "generated_stubs": [
+          "Assets/Plugins/__Generated.dll"
+        ]
+      },
+      "handoff": "tam04/tam06 (plugin audit; keep Editor=1; consider dropping __Generated.dll stub)",
+      "id": "B10",
+      "priority": "P2",
+      "summary": "Assets/Plugins has 24 DLLs (Any=True, Editor=True after prepare; export pre-prepare Editor flags={'0': 25}); engine-module DLLs=[]; UnityEngine.UI.dll is the UGUI package assembly (com.unity.ugui 2.0.0); IL2CPP metadata stub=['Assets/Plugins/__Generated.dll']; dropped by prepare: UnityEngine.UnityConsentModule.dll."
+    },
+    {
+      "category": "bootstrap_bug",
+      "count": 1,
+      "evidence": {
+        "command": "python prepare_project.py --selftest",
+        "expected": "selftest OK"
+      },
+      "handoff": "tam06 (CI script fix) + tam01 bootstrap",
+      "id": "B11",
+      "priority": "P2",
+      "summary": "prepare_project.py --selftest fails on Windows: AssertionError ['Assets\\\\Plugins\\\\Test.dll.meta'] because os.path.relpath returns backslashes; main prepare path works."
+    },
+    {
+      "category": "settings",
+      "count": 0,
+      "evidence": {
+        "expectations": {
+          "activeInputHandler_both": true,
+          "all_scene_guids_match_paths": true,
+          "all_scenes_enabled": true,
+          "all_scenes_exist_with_meta": true,
+          "allowUnsafeCode": true,
+          "apiCompatibilityLevel_net4x": true,
+          "bundleVersion": true,
+          "colorSpace_gamma": true,
+          "companyName": true,
+          "custom_render_pipeline_resolves": true,
+          "defaultScreenOrientation_autoRotation": true,
+          "iPhoneStrippingLevel_disabled": true,
+          "productName": true,
+          "projectsettings_guid_refs_resolve": true,
+          "scene_count_9": true,
+          "scene_order_matches_expected": true,
+          "splash_logo_enabled": true,
+          "splash_screen_enabled": true,
+          "stripEngineCode_disabled": true,
+          "unity_version": true
+        }
+      },
+      "handoff": "tam06 (validation) / no blocker",
+      "id": "B12",
+      "priority": "INFO",
+      "summary": "ProjectSettings matches iOSBuild expectations: True; 9/9 scenes exist with matching GUID metas; custom render pipeline -> Assets/MonoBehaviour/UniversalRP.asset; Unity 6000.0.85f1."
+    }
+  ],
+  "guid_graph": {
+    "duplicate_guids": {},
+    "external_guid_refs": 9277,
+    "meta_count": 3552,
+    "prefab_monobehaviour_targets": {
+      "dll": 643,
+      "dummy": 9
+    },
+    "scenes": [
+      {
+        "bytes": 379814,
+        "cs_script_states": {
+          "dummy": 7
+        },
+        "dummy_or_empty_cs_refs": 7,
+        "file": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+        "guid_refs": 364,
+        "m_script_targets": {
+          "cs": 7,
+          "dll": 187
+        },
+        "monobehaviours": 194,
+        "objects": 700,
+        "unique_dummy_or_empty_cs": 2
+      },
+      {
+        "bytes": 180681,
+        "cs_script_states": {
+          "dummy": 15
+        },
+        "dummy_or_empty_cs_refs": 15,
+        "file": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "guid_refs": 202,
+        "m_script_targets": {
+          "cs": 15,
+          "dll": 83
+        },
+        "monobehaviours": 98,
+        "objects": 331,
+        "unique_dummy_or_empty_cs": 5
+      },
+      {
+        "bytes": 280674,
+        "cs_script_states": {
+          "dummy": 3,
+          "il_warn_real": 3
+        },
+        "dummy_or_empty_cs_refs": 3,
+        "file": "Assets/Scenes/DateSkip.unity",
+        "guid_refs": 239,
+        "m_script_targets": {
+          "cs": 6,
+          "dll": 138
+        },
+        "monobehaviours": 144,
+        "objects": 525,
+        "unique_dummy_or_empty_cs": 3
+      },
+      {
+        "bytes": 2586918,
+        "cs_script_states": {
+          "clean_real": 1,
+          "dummy": 160,
+          "empty": 2,
+          "il_warn_real": 33
+        },
+        "dummy_or_empty_cs_refs": 162,
+        "file": "Assets/Scenes/Lobby.unity",
+        "guid_refs": 2484,
+        "m_script_targets": {
+          "cs": 196,
+          "dll": 1102
+        },
+        "monobehaviours": 1298,
+        "objects": 4530,
+        "unique_dummy_or_empty_cs": 49
+      },
+      {
+        "bytes": 875343,
+        "cs_script_states": {
+          "dummy": 128,
+          "il_warn_real": 5
+        },
+        "dummy_or_empty_cs_refs": 128,
+        "file": "Assets/Scenes/MassageRoom.unity",
+        "guid_refs": 833,
+        "m_script_targets": {
+          "cs": 133,
+          "dll": 345,
+          "no_mscript": 3,
+          "unresolved": 2
+        },
+        "monobehaviours": 483,
+        "objects": 1506,
+        "unique_dummy_or_empty_cs": 40
+      },
+      {
+        "bytes": 59920,
+        "cs_script_states": {
+          "dummy": 5,
+          "il_warn_real": 3
+        },
+        "dummy_or_empty_cs_refs": 5,
+        "file": "Assets/Scenes/Opening.unity",
+        "guid_refs": 62,
+        "m_script_targets": {
+          "cs": 8,
+          "dll": 18
+        },
+        "monobehaviours": 26,
+        "objects": 98,
+        "unique_dummy_or_empty_cs": 4
+      },
+      {
+        "bytes": 19740,
+        "cs_script_states": {
+          "clean_real": 1,
+          "dummy": 1,
+          "il_warn_real": 1
+        },
+        "dummy_or_empty_cs_refs": 1,
+        "file": "Assets/Scenes/OpeningTitle.unity",
+        "guid_refs": 26,
+        "m_script_targets": {
+          "cs": 3,
+          "dll": 8
+        },
+        "monobehaviours": 11,
+        "objects": 31,
+        "unique_dummy_or_empty_cs": 1
+      },
+      {
+        "bytes": 1984365,
+        "cs_script_states": {
+          "dummy": 90,
+          "il_warn_real": 1
+        },
+        "dummy_or_empty_cs_refs": 90,
+        "file": "Assets/Scenes/Reception.unity",
+        "guid_refs": 1762,
+        "m_script_targets": {
+          "cs": 91,
+          "dll": 96
+        },
+        "monobehaviours": 187,
+        "objects": 2795,
+        "unique_dummy_or_empty_cs": 45
+      },
+      {
+        "bytes": 456945,
+        "cs_script_states": {
+          "dummy": 43,
+          "il_warn_real": 2
+        },
+        "dummy_or_empty_cs_refs": 43,
+        "file": "Assets/Scenes/StartMenu.unity",
+        "guid_refs": 410,
+        "m_script_targets": {
+          "cs": 45,
+          "dll": 201
+        },
+        "monobehaviours": 246,
+        "objects": 753,
+        "unique_dummy_or_empty_cs": 12
+      }
+    ],
+    "text_files_scanned": 2236,
+    "unique_dummy_or_empty_cs_in_prefabs": 7,
+    "unique_dummy_or_empty_cs_in_scenes": 150,
+    "unresolved": [
+      {
+        "guid": "b59dea4edaf6998877c99268e575505e",
+        "owners": [
+          {
+            "components": [
+              {
+                "component_file_id": 1388,
+                "game_object_file_id": 308,
+                "game_object_name": "Debug"
+              }
+            ],
+            "count": 1,
+            "file": "Assets/Scenes/MassageRoom.unity"
+          }
+        ],
+        "total_refs": 1
+      },
+      {
+        "guid": "dbbf95a7d8276e45c738f588a71798c2",
+        "owners": [
+          {
+            "components": [
+              {
+                "component_file_id": 1108,
+                "game_object_file_id": 71,
+                "game_object_name": "ActionOrder"
+              }
+            ],
+            "count": 1,
+            "file": "Assets/Scenes/MassageRoom.unity"
+          }
+        ],
+        "total_refs": 1
+      }
+    ],
+    "unresolved_unique_guids": 2
+  },
+  "overlay": {
+    "export_vs_project": {
+      "added": [
+        "Assets/Editor/iOSBuild.cs",
+        "Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset",
+        "Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta",
+        "Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset",
+        "Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta",
+        "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset",
+        "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset.meta",
+        "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset",
+        "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset.meta",
+        "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset",
+        "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset.meta",
+        "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u2591_0.asset",
+        "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u2591_0.asset.meta",
+        "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f22_0.asset",
+        "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f22_0.asset.meta",
+        "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f2_0.asset",
+        "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f2_0.asset.meta",
+        "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee2_0.asset",
+        "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee2_0.asset.meta",
+        "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee_0.asset",
+        "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee_0.asset.meta"
+      ],
+      "added_other": [
+        "Assets/Editor/iOSBuild.cs"
+      ],
+      "dropped": [
+        "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+        "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+        "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
+        "Assets/Sprite/\ube44\ud65c\uc131\ud654_0.asset",
+        "Assets/Sprite/\ube44\ud65c\uc131\ud654_0.asset.meta",
+        "Assets/Sprite/\uc124\uc8152_0.asset",
+        "Assets/Sprite/\uc124\uc8152_0.asset.meta",
+        "Assets/Sprite/\uc124\uc815_0.asset",
+        "Assets/Sprite/\uc124\uc815_0.asset.meta",
+        "Assets/Sprite/\uc774\uc5b4\ud558\uae302_0.asset",
+        "Assets/Sprite/\uc774\uc5b4\ud558\uae302_0.asset.meta",
+        "Assets/Sprite/\uc774\uc5b4\ud558\uae30_0.asset",
+        "Assets/Sprite/\uc774\uc5b4\ud558\uae30_0.asset.meta",
+        "Assets/Sprite/\uc885\ub8cc2_0.asset",
+        "Assets/Sprite/\uc885\ub8cc2_0.asset.meta",
+        "Assets/Sprite/\uc885\ub8cc_0.asset",
+        "Assets/Sprite/\uc885\ub8cc_0.asset.meta",
+        "Assets/Sprite/\ud328\ud2b8\ub9ac\uc6282_0.asset",
+        "Assets/Sprite/\ud328\ud2b8\ub9ac\uc6282_0.asset.meta",
+        "Assets/Sprite/\ud328\ud2b8\ub9ac\uc628_0.asset",
+        "Assets/Sprite/\ud328\ud2b8\ub9ac\uc628_0.asset.meta",
+        "Assets/Sprite/\ud65c\uc131\ud654_0.asset",
+        "Assets/Sprite/\ud65c\uc131\ud654_0.asset.meta"
+      ],
+      "export_files": 7136,
+      "mojibake": [
+        {
+          "actual": "Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset",
+          "original_utf8_name": "\ube44\ud65c\uc131\ud654_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta",
+          "original_utf8_name": "\ube44\ud65c\uc131\ud654_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset",
+          "original_utf8_name": "\ud65c\uc131\ud654_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta",
+          "original_utf8_name": "\ud65c\uc131\ud654_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset",
+          "original_utf8_name": "\ud328\ud2b8\ub9ac\uc6282_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset.meta",
+          "original_utf8_name": "\ud328\ud2b8\ub9ac\uc6282_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset",
+          "original_utf8_name": "\ud328\ud2b8\ub9ac\uc628_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset.meta",
+          "original_utf8_name": "\ud328\ud2b8\ub9ac\uc628_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset",
+          "original_utf8_name": "\uc774\uc5b4\ud558\uae302_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset.meta",
+          "original_utf8_name": "\uc774\uc5b4\ud558\uae302_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u2591_0.asset",
+          "original_utf8_name": "\uc774\uc5b4\ud558\uae30_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u2591_0.asset.meta",
+          "original_utf8_name": "\uc774\uc5b4\ud558\uae30_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f22_0.asset",
+          "original_utf8_name": "\uc124\uc8152_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f22_0.asset.meta",
+          "original_utf8_name": "\uc124\uc8152_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f2_0.asset",
+          "original_utf8_name": "\uc124\uc815_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00e4\u00f1\u221e\u00e1\u00f2_0.asset.meta",
+          "original_utf8_name": "\uc124\uc815_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee2_0.asset",
+          "original_utf8_name": "\uc885\ub8cc2_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee2_0.asset.meta",
+          "original_utf8_name": "\uc885\ub8cc2_0.asset.meta"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee_0.asset",
+          "original_utf8_name": "\uc885\ub8cc_0.asset"
+        },
+        {
+          "actual": "Assets/Sprite/\u221e\u00f3\u00e0\u03b4\u00fa\u00ee_0.asset.meta",
+          "original_utf8_name": "\uc885\ub8cc_0.asset.meta"
+        }
+      ],
+      "mojibake_count": 20,
+      "project_files": 7134
+    },
+    "scripts_zip_vs_project": {
+      "cs_entries": 340,
+      "cs_missing_meta_in_zip": [
+        "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+        "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+        "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+        "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+        "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+        "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+        "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+        "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+        "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+        "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+        "Assets/Scripts/Assembly-CSharp/PlayerData.cs"
+      ],
+      "different_sha256": [
+        "Assets/Plugins/DOTween.dll.meta",
+        "Assets/Plugins/System.Runtime.CompilerServices.Unsafe.dll.meta",
+        "Assets/Plugins/Unity.2D.Animation.Runtime.dll.meta",
+        "Assets/Plugins/Unity.2D.Common.Runtime.dll.meta",
+        "Assets/Plugins/Unity.2D.SpriteShape.Runtime.dll.meta",
+        "Assets/Plugins/Unity.Burst.Unsafe.dll.meta",
+        "Assets/Plugins/Unity.Burst.dll.meta",
+        "Assets/Plugins/Unity.Collections.LowLevel.ILSupport.dll.meta",
+        "Assets/Plugins/Unity.Collections.dll.meta",
+        "Assets/Plugins/Unity.InputSystem.ForUI.dll.meta",
+        "Assets/Plugins/Unity.InputSystem.dll.meta",
+        "Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll.meta",
+        "Assets/Plugins/Unity.Mathematics.dll.meta",
+        "Assets/Plugins/Unity.RenderPipeline.Universal.ShaderLibrary.dll.meta",
+        "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.Shared.dll.meta",
+        "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.dll.meta",
+        "Assets/Plugins/Unity.RenderPipelines.GPUDriven.Runtime.dll.meta",
+        "Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll.meta",
+        "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll.meta",
+        "Assets/Plugins/Unity.TextMeshPro.dll.meta",
+        "Assets/Plugins/UnityEngine.UI.dll.meta",
+        "Assets/Plugins/__Generated.dll.meta",
+        "Assets/Plugins/spine-csharp.dll.meta",
+        "Assets/Plugins/spine-unity.dll.meta"
+      ],
+      "file_entries": 738,
+      "missing_in_project": [
+        "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+        "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+        "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta"
+      ],
+      "same_sha256": 711
+    }
+  },
+  "packages": {
+    "manifest_dependencies": {
+      "com.unity.modules.ai": "1.0.0",
+      "com.unity.modules.androidjni": "1.0.0",
+      "com.unity.modules.animation": "1.0.0",
+      "com.unity.modules.assetbundle": "1.0.0",
+      "com.unity.modules.audio": "1.0.0",
+      "com.unity.modules.cloth": "1.0.0",
+      "com.unity.modules.director": "1.0.0",
+      "com.unity.modules.imageconversion": "1.0.0",
+      "com.unity.modules.imgui": "1.0.0",
+      "com.unity.modules.jsonserialize": "1.0.0",
+      "com.unity.modules.particlesystem": "1.0.0",
+      "com.unity.modules.physics": "1.0.0",
+      "com.unity.modules.physics2d": "1.0.0",
+      "com.unity.modules.screencapture": "1.0.0",
+      "com.unity.modules.terrain": "1.0.0",
+      "com.unity.modules.terrainphysics": "1.0.0",
+      "com.unity.modules.tilemap": "1.0.0",
+      "com.unity.modules.ui": "1.0.0",
+      "com.unity.modules.uielements": "1.0.0",
+      "com.unity.modules.umbra": "1.0.0",
+      "com.unity.modules.unityanalytics": "1.0.0",
+      "com.unity.modules.unitywebrequest": "1.0.0",
+      "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+      "com.unity.modules.unitywebrequestaudio": "1.0.0",
+      "com.unity.modules.unitywebrequesttexture": "1.0.0",
+      "com.unity.modules.unitywebrequestwww": "1.0.0",
+      "com.unity.modules.vehicles": "1.0.0",
+      "com.unity.modules.video": "1.0.0",
+      "com.unity.modules.vr": "1.0.0",
+      "com.unity.modules.wind": "1.0.0",
+      "com.unity.modules.xr": "1.0.0"
+    },
+    "manifest_dependency_count": 31,
+    "manifest_extra": [],
+    "manifest_present": true,
+    "missing_from_manifest": [
+      {
+        "package": "com.esotericsoftware.spine.spine-csharp",
+        "version": "4.2.37"
+      },
+      {
+        "package": "com.esotericsoftware.spine.spine-unity",
+        "version": "4.2.118"
+      },
+      {
+        "package": "com.unity.2d.animation",
+        "version": "10.2.3"
+      },
+      {
+        "package": "com.unity.2d.aseprite",
+        "version": "1.1.11"
+      },
+      {
+        "package": "com.unity.2d.common",
+        "version": "9.1.2"
+      },
+      {
+        "package": "com.unity.2d.pixel-perfect",
+        "version": "5.0.3"
+      },
+      {
+        "package": "com.unity.2d.psdimporter",
+        "version": "9.1.2"
+      },
+      {
+        "package": "com.unity.2d.sprite",
+        "version": "1.0.0"
+      },
+      {
+        "package": "com.unity.2d.spriteshape",
+        "version": "10.1.1"
+      },
+      {
+        "package": "com.unity.2d.tilemap",
+        "version": "1.0.0"
+      },
+      {
+        "package": "com.unity.2d.tilemap.extras",
+        "version": "4.1.1"
+      },
+      {
+        "package": "com.unity.burst",
+        "version": "1.8.30"
+      },
+      {
+        "package": "com.unity.collab-proxy",
+        "version": "2.13.6"
+      },
+      {
+        "package": "com.unity.collections",
+        "version": "2.7.1"
+      },
+      {
+        "package": "com.unity.ext.nunit",
+        "version": "2.0.5"
+      },
+      {
+        "package": "com.unity.feature.2d",
+        "version": "2.0.1"
+      },
+      {
+        "package": "com.unity.ide.rider",
+        "version": "3.0.39"
+      },
+      {
+        "package": "com.unity.ide.visualstudio",
+        "version": "2.0.27"
+      },
+      {
+        "package": "com.unity.inputsystem",
+        "version": "1.20.0"
+      },
+      {
+        "package": "com.unity.mathematics",
+        "version": "1.3.2"
+      },
+      {
+        "package": "com.unity.modules.accessibility",
+        "version": "1.0.0"
+      },
+      {
+        "package": "com.unity.modules.hierarchycore",
+        "version": "1.0.0"
+      },
+      {
+        "package": "com.unity.modules.subsystems",
+        "version": "1.0.0"
+      },
+      {
+        "package": "com.unity.multiplayer.center",
+        "version": "1.0.0"
+      },
+      {
+        "package": "com.unity.nuget.mono-cecil",
+        "version": "1.11.6"
+      },
+      {
+        "package": "com.unity.render-pipelines.core",
+        "version": "17.0.4"
+      },
+      {
+        "package": "com.unity.render-pipelines.universal",
+        "version": "17.0.4"
+      },
+      {
+        "package": "com.unity.render-pipelines.universal-config",
+        "version": "17.0.3"
+      },
+      {
+        "package": "com.unity.rendering.light-transport",
+        "version": "1.0.1"
+      },
+      {
+        "package": "com.unity.searcher",
+        "version": "4.9.3"
+      },
+      {
+        "package": "com.unity.shadergraph",
+        "version": "17.0.4"
+      },
+      {
+        "package": "com.unity.test-framework",
+        "version": "1.6.0"
+      },
+      {
+        "package": "com.unity.test-framework.performance",
+        "version": "3.5.0"
+      },
+      {
+        "package": "com.unity.timeline",
+        "version": "1.8.13"
+      },
+      {
+        "package": "com.unity.ugui",
+        "version": "2.0.0"
+      },
+      {
+        "package": "com.unity.visualscripting",
+        "version": "1.9.12"
+      }
+    ],
+    "missing_from_manifest_count": 36,
+    "original_dependency_count": 67,
+    "original_dependency_source": "Assets/Resources/PerformanceTestRunInfo.json",
+    "packages_lock_present": false,
+    "version_diffs": []
+  },
+  "plugins": {
+    "all_any_enabled": true,
+    "all_editor_enabled": true,
+    "dll_count": 24,
+    "dlls": [
+      {
+        "any": 1,
+        "bytes": 724480,
+        "editor": 1,
+        "file": "Assets/Plugins/DOTween.dll",
+        "guid": "9684ab7ac98f2cc8be57bb5146ddf8ea",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "30b772655c01e5659273f2b32efac57913da64fbd89ad1e6375e1396f5600626"
+      },
+      {
+        "any": 1,
+        "bytes": 1536,
+        "editor": 1,
+        "file": "Assets/Plugins/System.Runtime.CompilerServices.Unsafe.dll",
+        "guid": "8f5abbffcf2903ce2a87297afbb7b1fc",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "eac4d9bf423b035e2936b89fde48c51122afcad44bbc398c33f746550d430e7b"
+      },
+      {
+        "any": 1,
+        "bytes": 38400,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.2D.Animation.Runtime.dll",
+        "guid": "f68e4d9210748575b7313c5ba1460876",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "51dcbb4438db9eb20361504a69af8fa408127fff4df2acab4b8f0f9d346d0d6e"
+      },
+      {
+        "any": 1,
+        "bytes": 17408,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.2D.Common.Runtime.dll",
+        "guid": "d462138d8923d273fcf1412cc352d456",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "2b555364e45c4d155b01beea68b9531e9a1841ed28622c2189575ba09a9b995b"
+      },
+      {
+        "any": 1,
+        "bytes": 39424,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.2D.SpriteShape.Runtime.dll",
+        "guid": "12831dbd5a9e24fd92fe9a125c26ccae",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "8a1681945417ac0451ec2f28deddd2b7cd3aacccefa0fd66f4e1387681b2e828"
+      },
+      {
+        "any": 1,
+        "bytes": 5120,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.Burst.Unsafe.dll",
+        "guid": "f3e57126236932925e5621371b4cd0c2",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "ae41b57edd39353a15e38781ef25e1530f9063dcb1d98ab40a55a6fada485051"
+      },
+      {
+        "any": 1,
+        "bytes": 317440,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.Burst.dll",
+        "guid": "f9e6ab31de7e28f8ee6d8bccbf68c30b",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "9e0a6a55bf100333087220c77c33455d78658a6b5d81de7e829aa44ac6822bb6"
+      },
+      {
+        "any": 1,
+        "bytes": 3584,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.Collections.LowLevel.ILSupport.dll",
+        "guid": "c88e9feb8b93381fbd709693297e0021",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "dd71fb7317f86e5d0ca181ef3c8882f99f882f1c5b804529a4011ce65e84a799"
+      },
+      {
+        "any": 1,
+        "bytes": 251904,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.Collections.dll",
+        "guid": "1e2cd6865d5432b3da74f10a8513ff92",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "4e62eebc0b6b01cef19f4f410ff3557846eb60f90a30882158fafa3ea3bb959d"
+      },
+      {
+        "any": 1,
+        "bytes": 6144,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.InputSystem.ForUI.dll",
+        "guid": "c445df69fc7778a003d6dd4a335bd0d4",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "e58788fe7e746c8d0ba629496b3faaffb8bdce8dc4135c4dc45e4296b05955d3"
+      },
+      {
+        "any": 1,
+        "bytes": 531456,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.InputSystem.dll",
+        "guid": "a7c8ed169960a6d09f38393641221f85",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "cabf777e6b2e6704d3fbba06329cc0f0c0deb962ed5e00172ef9cd586f36449b"
+      },
+      {
+        "any": 1,
+        "bytes": 3584,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll",
+        "guid": "2f92b61a7e05d70dfa91c2dffdda434e",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "be62ac51d7f1229fe37aae85ed95b519c5f6f9fa6c89bd2fec501446c1af566e"
+      },
+      {
+        "any": 1,
+        "bytes": 520704,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.Mathematics.dll",
+        "guid": "602fd9348eb91a11ff8b03dba11afd47",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "6a8e722b1b882feaf81169d1b550790bfaf9dca5267e1dbf682df4ed88d4b8ca"
+      },
+      {
+        "any": 1,
+        "bytes": 6144,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+        "guid": "63b56368cfda4a6094baf9123f30bd22",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "20302137012447df121ddfa5bd4a6bca1b060aebdb7bc311b27b029ac501e84f"
+      },
+      {
+        "any": 1,
+        "bytes": 2560,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.Shared.dll",
+        "guid": "c30d19b0196f9d14d49f7f9ec4cc25a0",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "6e346e4116ab269e83e1b60eb396b6073359855a7c39312a724c847c99772a17"
+      },
+      {
+        "any": 1,
+        "bytes": 413184,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.dll",
+        "guid": "57c9a3e5193e26c4b968cc86e528416d",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "e20eb63968f938a0060a645ed8aa81a1016406c43e638e4442c00bfc78f87eeb"
+      },
+      {
+        "any": 1,
+        "bytes": 100352,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.RenderPipelines.GPUDriven.Runtime.dll",
+        "guid": "ccf74b6c97a7d75659a966dc3e4add10",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "b6bd330f5b2dc5495dec28fdeb11063852172c93f11311a887f79422e64ce838"
+      },
+      {
+        "any": 1,
+        "bytes": 93184,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll",
+        "guid": "841024f847a9ee126ccc5cbf660ee0d4",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "f5fe6562a73808303bf935973cb4dbb02e0d9b082c6db979b16b6164db91d73f"
+      },
+      {
+        "any": 1,
+        "bytes": 335360,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+        "guid": "c88ab7b37c4f350242674d2efd621c19",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "a35401540e79922020330aefd98f5861f0487e3c179f0a94eda4a5289b07f075"
+      },
+      {
+        "any": 1,
+        "bytes": 135680,
+        "editor": 1,
+        "file": "Assets/Plugins/Unity.TextMeshPro.dll",
+        "guid": "67dfb1fdfb2b407222eda8e23ac8b724",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "b4d9cffa5d00a02ac087b6eaca9185fa6785f5b1f2b14f65e550ab93de2e8e1a"
+      },
+      {
+        "any": 1,
+        "bytes": 118272,
+        "editor": 1,
+        "file": "Assets/Plugins/UnityEngine.UI.dll",
+        "guid": "d3e719b59ab71ba3f6b398058c866280",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "231178ff6896f87c7e25526d88ddf30f8130885dda0ebccfa4a758366c13052b"
+      },
+      {
+        "any": 1,
+        "bytes": 2048,
+        "editor": 1,
+        "file": "Assets/Plugins/__Generated.dll",
+        "guid": "cc7e543252cb63203527c9e973a2c818",
+        "il2cpp_generated_stub": true,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "7b2b095200926dac66b383b6634742f6a76855bbe00558dff4a97b9165d1dca9"
+      },
+      {
+        "any": 1,
+        "bytes": 656896,
+        "editor": 1,
+        "file": "Assets/Plugins/spine-csharp.dll",
+        "guid": "64d63b0eb7497faf6b2257eeb6a1a632",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "211fbcc551798b9aca9298818786ccbfc10c0a11cdbe1bdf02331781ee080c71"
+      },
+      {
+        "any": 1,
+        "bytes": 704512,
+        "editor": 1,
+        "file": "Assets/Plugins/spine-unity.dll",
+        "guid": "ebe353a9e51fc6708625f16edcb81e06",
+        "il2cpp_generated_stub": false,
+        "platform_keys": [
+          "Any",
+          "Editor"
+        ],
+        "sha256": "19856ce3165fff1bfa25574107dda8076c6bb95e8dedf796afb8311f9c67a0af"
+      }
+    ],
+    "engine_module_dlls": [],
+    "export_prepare_state": {
+      "dll_meta_count": 25,
+      "editor_flag_counts": {
+        "0": 25
+      },
+      "export_dll_count": 25
+    },
+    "game_assemblies": {
+      "dll_count": 72,
+      "not_in_assets_plugins": [
+        "Assembly-CSharp-firstpass.dll",
+        "Assembly-CSharp.dll",
+        "Mono.Security.dll",
+        "System.Configuration.dll",
+        "System.Core.dll",
+        "System.Runtime.InteropServices.dll",
+        "System.Xml.dll",
+        "System.dll",
+        "UnityEngine.AIModule.dll",
+        "UnityEngine.AccessibilityModule.dll",
+        "UnityEngine.AndroidJNIModule.dll",
+        "UnityEngine.AnimationModule.dll",
+        "UnityEngine.AssetBundleModule.dll",
+        "UnityEngine.AudioModule.dll",
+        "UnityEngine.CoreModule.dll",
+        "UnityEngine.DirectorModule.dll",
+        "UnityEngine.GridModule.dll",
+        "UnityEngine.HierarchyCoreModule.dll",
+        "UnityEngine.IMGUIModule.dll",
+        "UnityEngine.InputForUIModule.dll",
+        "UnityEngine.InputLegacyModule.dll",
+        "UnityEngine.InputModule.dll",
+        "UnityEngine.JSONSerializeModule.dll",
+        "UnityEngine.ParticleSystemModule.dll",
+        "UnityEngine.Physics2DModule.dll",
+        "UnityEngine.PhysicsModule.dll",
+        "UnityEngine.PropertiesModule.dll",
+        "UnityEngine.SharedInternalsModule.dll",
+        "UnityEngine.SpriteMaskModule.dll",
+        "UnityEngine.SpriteShapeModule.dll",
+        "UnityEngine.SubsystemsModule.dll",
+        "UnityEngine.TerrainModule.dll",
+        "UnityEngine.TextCoreFontEngineModule.dll",
+        "UnityEngine.TextCoreTextEngineModule.dll",
+        "UnityEngine.TextRenderingModule.dll",
+        "UnityEngine.TilemapModule.dll",
+        "UnityEngine.UIElementsModule.dll",
+        "UnityEngine.UIModule.dll",
+        "UnityEngine.UnityAnalyticsCommonModule.dll",
+        "UnityEngine.UnityAnalyticsModule.dll",
+        "UnityEngine.UnityConsentModule.dll",
+        "UnityEngine.UnityWebRequestModule.dll",
+        "UnityEngine.VFXModule.dll",
+        "UnityEngine.VRModule.dll",
+        "UnityEngine.VideoModule.dll",
+        "UnityEngine.XRModule.dll",
+        "UnityEngine.dll",
+        "mscorlib.dll"
+      ],
+      "plugins_not_in_game_assemblies": []
+    },
+    "generated_stubs": [
+      "Assets/Plugins/__Generated.dll"
+    ],
+    "package_ui_dlls": [
+      "Assets/Plugins/UnityEngine.UI.dll"
+    ]
+  },
+  "project": {
+    "assets_files": 3563,
+    "extension_histogram": {
+      ".asset": 1593,
+      ".cs": 340,
+      ".cs.meta": 329,
+      ".dll": 24,
+      ".dll.meta": 24,
+      ".json": 16,
+      ".mat": 54,
+      ".meta(other)": 3140,
+      ".ogg": 391,
+      ".otf": 3,
+      ".png": 898,
+      ".prefab": 34,
+      ".shader": 59,
+      ".shader.meta": 59,
+      ".ttf": 9,
+      ".txt": 133,
+      ".unity": 9
+    },
+    "missing_meta": [
+      "Assets/Editor/iOSBuild.cs",
+      "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+      "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+      "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+      "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+      "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+      "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+      "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+      "Assets/Scripts/Assembly-CSharp/PlayerData.cs"
+    ],
+    "missing_meta_count": 11,
+    "orphan_metas": [],
+    "total_project_files": 7134
+  },
+  "project_root_basename": "UnityProject",
+  "schema": "dg.taming.tam01.agent25_audit.v1",
+  "scripts": {
+    "all_assets_cs": 340,
+    "assembly_csharp": {
+      "clean_real_files": [
+        {
+          "bytes": 121,
+          "file": "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs"
+        },
+        {
+          "bytes": 385,
+          "file": "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs"
+        },
+        {
+          "bytes": 205,
+          "file": "Assets/Scripts/Assembly-CSharp/Dialogue.cs"
+        },
+        {
+          "bytes": 205,
+          "file": "Assets/Scripts/Assembly-CSharp/LanguageSetting.cs"
+        },
+        {
+          "bytes": 1118,
+          "file": "Assets/Scripts/Assembly-CSharp/LanguageSprite.cs"
+        },
+        {
+          "bytes": 141,
+          "file": "Assets/Scripts/Assembly-CSharp/LoadingType.cs"
+        },
+        {
+          "bytes": 295,
+          "file": "Assets/Scripts/Assembly-CSharp/LockerData.cs"
+        },
+        {
+          "bytes": 49,
+          "file": "Assets/Scripts/Assembly-CSharp/LockerType.cs"
+        },
+        {
+          "bytes": 130,
+          "file": "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs"
+        },
+        {
+          "bytes": 103,
+          "file": "Assets/Scripts/Assembly-CSharp/PartNeglect.cs"
+        }
+      ],
+      "dummy_count": 295,
+      "empty_files": [
+        "Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+        "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs"
+      ],
+      "il_warn_files": [
+        {
+          "bytes": 75901,
+          "file": "Assets/Scripts/Assembly-CSharp/VoiceReferenceReel.cs",
+          "markers": {
+            "constructor_not_found": 1,
+            "displayclass": 33,
+            "error_near_il": 20,
+            "expected_o_but_got": 76,
+            "il_diagnostic_comment": 134,
+            "indirect_call": 2,
+            "method_not_found": 33,
+            "stack_underflow": 20,
+            "unknown_result_type": 13,
+            "unmanaged_memory_load": 140
+          },
+          "void_obj_syntax_errors": 18
+        },
+        {
+          "bytes": 63330,
+          "file": "Assets/Scripts/Assembly-CSharp/DialogueTrigger.cs",
+          "markers": {
+            "constructor_not_found": 5,
+            "displayclass": 44,
+            "error_near_il": 1,
+            "expected_o_but_got": 60,
+            "il_diagnostic_comment": 126,
+            "indirect_call": 3,
+            "method_not_found": 37,
+            "stack_underflow": 1,
+            "unknown_result_type": 11,
+            "unmanaged_memory_load": 32
+          },
+          "void_obj_syntax_errors": 1
+        },
+        {
+          "bytes": 57871,
+          "file": "Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+          "markers": {
+            "constructor_not_found": 1,
+            "error_near_il": 6,
+            "expected_o_but_got": 47,
+            "il_diagnostic_comment": 103,
+            "indirect_call": 8,
+            "method_not_found": 37,
+            "stack_underflow": 6,
+            "unknown_result_type": 9,
+            "unmanaged_memory_load": 68
+          },
+          "void_obj_syntax_errors": 6
+        },
+        {
+          "bytes": 37537,
+          "file": "Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs",
+          "markers": {
+            "constructor_not_found": 5,
+            "error_near_il": 3,
+            "expected_o_but_got": 71,
+            "il_diagnostic_comment": 113,
+            "indirect_call": 1,
+            "method_not_found": 26,
+            "stack_underflow": 3,
+            "unknown_result_type": 6,
+            "unmanaged_memory_load": 31
+          },
+          "void_obj_syntax_errors": 3
+        },
+        {
+          "bytes": 37509,
+          "file": "Assets/Scripts/Assembly-CSharp/MapManager.cs",
+          "markers": {
+            "constructor_not_found": 2,
+            "error_near_il": 2,
+            "expected_o_but_got": 53,
+            "il_diagnostic_comment": 95,
+            "indirect_call": 2,
+            "method_not_found": 10,
+            "stack_underflow": 2,
+            "unknown_result_type": 20,
+            "unmanaged_memory_load": 64
+          },
+          "void_obj_syntax_errors": 2
+        },
+        {
+          "bytes": 29594,
+          "file": "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+          "markers": {
+            "constructor_not_found": 3,
+            "displayclass": 12,
+            "error_near_il": 4,
+            "expected_o_but_got": 31,
+            "il_diagnostic_comment": 45,
+            "indirect_call": 1,
+            "method_not_found": 15,
+            "stack_underflow": 4,
+            "unknown_result_type": 5,
+            "unmanaged_memory_load": 31
+          },
+          "void_obj_syntax_errors": 4
+        },
+        {
+          "bytes": 12032,
+          "file": "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs",
+          "markers": {
+            "error_near_il": 2,
+            "expected_o_but_got": 44,
+            "il_diagnostic_comment": 62,
+            "method_not_found": 5,
+            "stack_underflow": 2,
+            "unknown_result_type": 12,
+            "unmanaged_memory_load": 8
+          },
+          "void_obj_syntax_errors": 2
+        },
+        {
+          "bytes": 15982,
+          "file": "Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs",
+          "markers": {
+            "error_near_il": 11,
+            "expected_o_but_got": 21,
+            "il_diagnostic_comment": 53,
+            "indirect_call": 1,
+            "method_not_found": 7,
+            "stack_underflow": 11,
+            "unknown_result_type": 2,
+            "unmanaged_memory_load": 23
+          },
+          "void_obj_syntax_errors": 11
+        },
+        {
+          "bytes": 15850,
+          "file": "Assets/Scripts/Assembly-CSharp/CustomerManager.cs",
+          "markers": {
+            "error_near_il": 1,
+            "expected_o_but_got": 25,
+            "il_diagnostic_comment": 28,
+            "method_not_found": 7,
+            "stack_underflow": 1,
+            "unknown_result_type": 3,
+            "unmanaged_memory_load": 60
+          },
+          "void_obj_syntax_errors": 1
+        },
+        {
+          "bytes": 18172,
+          "file": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+          "markers": {
+            "error_near_il": 6,
+            "expected_o_but_got": 27,
+            "il_diagnostic_comment": 49,
+            "indirect_call": 4,
+            "method_not_found": 7,
+            "stack_underflow": 6,
+            "unknown_result_type": 4,
+            "unmanaged_memory_load": 11
+          },
+          "void_obj_syntax_errors": 6
+        },
+        {
+          "bytes": 18286,
+          "file": "Assets/Scripts/Assembly-CSharp/FadeInOut.cs",
+          "markers": {
+            "error_near_il": 7,
+            "expected_o_but_got": 10,
+            "il_diagnostic_comment": 30,
+            "indirect_call": 1,
+            "method_not_found": 15,
+            "stack_underflow": 7,
+            "unknown_result_type": 1
+          },
+          "void_obj_syntax_errors": 7
+        },
+        {
+          "bytes": 6975,
+          "file": "Assets/Scripts/Assembly-CSharp/ArinController.cs",
+          "markers": {
+            "expected_o_but_got": 19,
+            "il_diagnostic_comment": 21,
+            "unknown_result_type": 2,
+            "unmanaged_memory_load": 9
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 11556,
+          "file": "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+          "markers": {
+            "expected_o_but_got": 4,
+            "il_diagnostic_comment": 25,
+            "method_not_found": 1,
+            "unmanaged_memory_load": 14
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 2168,
+          "file": "Assets/Scripts/Assembly-CSharp/GameCalendar.cs",
+          "markers": {
+            "expected_o_but_got": 10,
+            "il_diagnostic_comment": 17,
+            "unknown_result_type": 5,
+            "unmanaged_memory_load": 3
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 7729,
+          "file": "Assets/Scripts/Assembly-CSharp/LobbyLanguageManager.cs",
+          "markers": {
+            "error_near_il": 3,
+            "expected_o_but_got": 7,
+            "il_diagnostic_comment": 11,
+            "method_not_found": 5,
+            "stack_underflow": 3,
+            "unknown_result_type": 2,
+            "unmanaged_memory_load": 4
+          },
+          "void_obj_syntax_errors": 3
+        },
+        {
+          "bytes": 10015,
+          "file": "Assets/Scripts/Assembly-CSharp/DataManager.cs",
+          "markers": {
+            "expected_o_but_got": 7,
+            "il_diagnostic_comment": 13,
+            "method_not_found": 4,
+            "unknown_result_type": 1,
+            "unmanaged_memory_load": 4
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 1488,
+          "file": "Assets/Scripts/Assembly-CSharp/AlphaFade.cs",
+          "markers": {
+            "error_near_il": 2,
+            "expected_o_but_got": 4,
+            "il_diagnostic_comment": 6,
+            "stack_underflow": 2
+          },
+          "void_obj_syntax_errors": 2
+        },
+        {
+          "bytes": 5066,
+          "file": "Assets/Scripts/Assembly-CSharp/ArinBlinkController.cs",
+          "markers": {
+            "expected_o_but_got": 2,
+            "il_diagnostic_comment": 2,
+            "method_not_found": 3,
+            "unmanaged_memory_load": 3
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 4169,
+          "file": "Assets/Scripts/Assembly-CSharp/ArinBlinkControllerSC.cs",
+          "markers": {
+            "expected_o_but_got": 2,
+            "il_diagnostic_comment": 2,
+            "method_not_found": 3,
+            "unmanaged_memory_load": 3
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 5419,
+          "file": "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+          "markers": {
+            "error_near_il": 3,
+            "expected_o_but_got": 1,
+            "il_diagnostic_comment": 1,
+            "stack_underflow": 3,
+            "unmanaged_memory_load": 1
+          },
+          "void_obj_syntax_errors": 3
+        },
+        {
+          "bytes": 4179,
+          "file": "Assets/Scripts/Assembly-CSharp/ChapterTitle.cs",
+          "markers": {
+            "expected_o_but_got": 2,
+            "il_diagnostic_comment": 3,
+            "unmanaged_memory_load": 2
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 1570,
+          "file": "Assets/Scripts/Assembly-CSharp/DateSkipDebug.cs",
+          "markers": {
+            "expected_o_but_got": 2,
+            "il_diagnostic_comment": 3,
+            "unknown_result_type": 1
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 1376,
+          "file": "Assets/Scripts/Assembly-CSharp/LobbyMenuButton.cs",
+          "markers": {
+            "expected_o_but_got": 2,
+            "il_diagnostic_comment": 3,
+            "unknown_result_type": 1
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 1751,
+          "file": "Assets/Scripts/Assembly-CSharp/DoorOpen.cs",
+          "markers": {
+            "error_near_il": 1,
+            "il_diagnostic_comment": 1,
+            "stack_underflow": 1,
+            "unmanaged_memory_load": 1
+          },
+          "void_obj_syntax_errors": 1
+        }
+      ],
+      "marker_totals": {
+        "constructor_not_found": 17,
+        "displayclass": 89,
+        "error_near_il": 72,
+        "expected_o_but_got": 527,
+        "il_diagnostic_comment": 946,
+        "indirect_call": 23,
+        "method_not_found": 215,
+        "stack_underflow": 72,
+        "unknown_result_type": 98,
+        "unmanaged_memory_load": 512
+      },
+      "states": {
+        "clean_real": 10,
+        "dummy": 295,
+        "empty": 2,
+        "il_warn_real": 24
+      },
+      "syntax_error_void_obj_files": [
+        {
+          "count": 18,
+          "file": "Assets/Scripts/Assembly-CSharp/VoiceReferenceReel.cs"
+        },
+        {
+          "count": 11,
+          "file": "Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs"
+        },
+        {
+          "count": 7,
+          "file": "Assets/Scripts/Assembly-CSharp/FadeInOut.cs"
+        },
+        {
+          "count": 6,
+          "file": "Assets/Scripts/Assembly-CSharp/DialogueManager.cs"
+        },
+        {
+          "count": 6,
+          "file": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs"
+        },
+        {
+          "count": 4,
+          "file": "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs"
+        },
+        {
+          "count": 3,
+          "file": "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs"
+        },
+        {
+          "count": 3,
+          "file": "Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs"
+        },
+        {
+          "count": 3,
+          "file": "Assets/Scripts/Assembly-CSharp/LobbyLanguageManager.cs"
+        },
+        {
+          "count": 2,
+          "file": "Assets/Scripts/Assembly-CSharp/AlphaFade.cs"
+        },
+        {
+          "count": 2,
+          "file": "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs"
+        },
+        {
+          "count": 2,
+          "file": "Assets/Scripts/Assembly-CSharp/MapManager.cs"
+        },
+        {
+          "count": 1,
+          "file": "Assets/Scripts/Assembly-CSharp/CustomerManager.cs"
+        },
+        {
+          "count": 1,
+          "file": "Assets/Scripts/Assembly-CSharp/DialogueTrigger.cs"
+        },
+        {
+          "count": 1,
+          "file": "Assets/Scripts/Assembly-CSharp/DoorOpen.cs"
+        }
+      ],
+      "syntax_error_void_obj_total": 70,
+      "total": 331
+    },
+    "assembly_csharp_firstpass": {
+      "clean_real_files": [],
+      "dummy_count": 0,
+      "empty_files": [],
+      "il_warn_files": [
+        {
+          "bytes": 43161,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs",
+          "markers": {
+            "displayclass": 186,
+            "error_near_il": 1,
+            "expected_o_but_got": 27,
+            "il_diagnostic_comment": 38,
+            "method_not_found": 142,
+            "stack_underflow": 1,
+            "unknown_result_type": 4,
+            "unmanaged_memory_load": 12
+          },
+          "void_obj_syntax_errors": 1
+        },
+        {
+          "bytes": 29609,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUnityVersion.cs",
+          "markers": {
+            "displayclass": 14,
+            "expected_o_but_got": 34,
+            "il_diagnostic_comment": 57,
+            "method_not_found": 36,
+            "unknown_result_type": 8,
+            "unmanaged_memory_load": 14
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 17971,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics.cs",
+          "markers": {
+            "displayclass": 47,
+            "expected_o_but_got": 12,
+            "il_diagnostic_comment": 29,
+            "method_not_found": 37,
+            "unknown_result_type": 1,
+            "unmanaged_memory_load": 6
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 14373,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics2D.cs",
+          "markers": {
+            "displayclass": 39,
+            "expected_o_but_got": 6,
+            "il_diagnostic_comment": 12,
+            "method_not_found": 34,
+            "unknown_result_type": 1,
+            "unmanaged_memory_load": 6
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 10070,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUtils.cs",
+          "markers": {
+            "displayclass": 20,
+            "expected_o_but_got": 11,
+            "getCurDomain": 1,
+            "il_diagnostic_comment": 15,
+            "method_not_found": 14,
+            "unknown_result_type": 2,
+            "unmanaged_memory_load": 10
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 5544,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleSprite.cs",
+          "markers": {
+            "displayclass": 14,
+            "expected_o_but_got": 13,
+            "il_diagnostic_comment": 17,
+            "method_not_found": 9,
+            "unknown_result_type": 3,
+            "unmanaged_memory_load": 7
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 4355,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleAudio.cs",
+          "markers": {
+            "displayclass": 13,
+            "il_diagnostic_comment": 5,
+            "method_not_found": 9,
+            "unmanaged_memory_load": 3
+          },
+          "void_obj_syntax_errors": 0
+        },
+        {
+          "bytes": 3115,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+          "markers": {
+            "il_diagnostic_comment": 3,
+            "unmanaged_memory_load": 1
+          },
+          "void_obj_syntax_errors": 0
+        }
+      ],
+      "marker_totals": {
+        "displayclass": 333,
+        "error_near_il": 1,
+        "expected_o_but_got": 103,
+        "getCurDomain": 1,
+        "il_diagnostic_comment": 176,
+        "method_not_found": 281,
+        "stack_underflow": 1,
+        "unknown_result_type": 19,
+        "unmanaged_memory_load": 59
+      },
+      "states": {
+        "il_warn_real": 8
+      },
+      "syntax_error_void_obj_files": [
+        {
+          "count": 1,
+          "file": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs"
+        }
+      ],
+      "syntax_error_void_obj_total": 1,
+      "total": 8
+    },
+    "editor": {
+      "clean_real_files": [
+        {
+          "bytes": 11539,
+          "file": "Assets/Editor/iOSBuild.cs"
+        }
+      ],
+      "dummy_count": 0,
+      "empty_files": [],
+      "il_warn_files": [],
+      "marker_totals": {},
+      "states": {
+        "clean_real": 1
+      },
+      "syntax_error_void_obj_files": [],
+      "syntax_error_void_obj_total": 0,
+      "total": 1
+    },
+    "other_cs": []
+  },
+  "settings": {
+    "custom_render_pipeline": {
+      "file_id": "11400000",
+      "guid": "c99836e9fce3ef5428273e27abd4efb4",
+      "resolves_to": "Assets/MonoBehaviour/UniversalRP.asset"
+    },
+    "editor_build_scenes": [
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "d9b15371df2f2f54995c67710d190a89",
+        "guid_resolves_to": "Assets/Scenes/OpeningTitle.unity",
+        "meta_exists": true,
+        "path": "Assets/Scenes/OpeningTitle.unity"
+      },
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "9386d107655eab24d9e075ebbf32ae47",
+        "guid_resolves_to": "Assets/Scenes/StartMenu.unity",
+        "meta_exists": true,
+        "path": "Assets/Scenes/StartMenu.unity"
+      },
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "99bed115b8b5dca47b1420ff946f6223",
+        "guid_resolves_to": "Assets/Scenes/Opening.unity",
+        "meta_exists": true,
+        "path": "Assets/Scenes/Opening.unity"
+      },
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "a22dcdef18c0bbe47bef7f82199cae07",
+        "guid_resolves_to": "Assets/Scenes/Lobby.unity",
+        "meta_exists": true,
+        "path": "Assets/Scenes/Lobby.unity"
+      },
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "d4df2639a328d494aad3936ff55ae6bd",
+        "guid_resolves_to": "Assets/Scenes/MassageRoom.unity",
+        "meta_exists": true,
+        "path": "Assets/Scenes/MassageRoom.unity"
+      },
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "2eaf52467ed5fa045a7bd9b7f435e269",
+        "guid_resolves_to": "Assets/Scenes/Reception.unity",
+        "meta_exists": true,
+        "path": "Assets/Scenes/Reception.unity"
+      },
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "420c0e25abd928c49b77e80ecebc5275",
+        "guid_resolves_to": "Assets/Scenes/DateSkip.unity",
+        "meta_exists": true,
+        "path": "Assets/Scenes/DateSkip.unity"
+      },
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "8d3d1d149a2dc1d429595eafaafe1ad0",
+        "guid_resolves_to": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "meta_exists": true,
+        "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity"
+      },
+      {
+        "enabled": true,
+        "exists_on_disk": true,
+        "guid": "87a7155c21be0524096976f0aa0c1b98",
+        "guid_resolves_to": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+        "meta_exists": true,
+        "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      }
+    ],
+    "iosbuild_expectations": {
+      "activeInputHandler_both": true,
+      "all_scene_guids_match_paths": true,
+      "all_scenes_enabled": true,
+      "all_scenes_exist_with_meta": true,
+      "allowUnsafeCode": true,
+      "apiCompatibilityLevel_net4x": true,
+      "bundleVersion": true,
+      "colorSpace_gamma": true,
+      "companyName": true,
+      "custom_render_pipeline_resolves": true,
+      "defaultScreenOrientation_autoRotation": true,
+      "iPhoneStrippingLevel_disabled": true,
+      "productName": true,
+      "projectsettings_guid_refs_resolve": true,
+      "scene_count_9": true,
+      "scene_order_matches_expected": true,
+      "splash_logo_enabled": true,
+      "splash_screen_enabled": true,
+      "stripEngineCode_disabled": true,
+      "unity_version": true
+    },
+    "note_orientation": "original ProjectSettings allows portrait+landscape; iOSBuild.cs overrides to landscape-only on iOS",
+    "note_validate_scenes": "iOSBuild.ValidateBuildScenes uses File.Exists(scene) relative to process cwd (agent-9 finding)",
+    "project_settings_guid_refs": [
+      {
+        "guid": "7a95fec95bcfc07438bb34ed71c04b93",
+        "resolves_to": "Assets/MonoBehaviour/InputSystem_Actions.asset"
+      }
+    ],
+    "project_settings_keys": {
+      "activeInputHandler": "2",
+      "allowUnsafeCode": "1",
+      "allowedAutorotateToLandscapeLeft": "1",
+      "allowedAutorotateToLandscapeRight": "1",
+      "allowedAutorotateToPortrait": "1",
+      "allowedAutorotateToPortraitUpsideDown": "1",
+      "apiCompatibilityLevel": "3",
+      "applicationIdentifier": "{}",
+      "bundleVersion": "1.0.0",
+      "companyName": "Warumiyo",
+      "defaultScreenOrientation": "4",
+      "iPhoneStrippingLevel": "0",
+      "m_ActiveColorSpace": "0",
+      "m_ShowUnitySplashLogo": "1",
+      "m_ShowUnitySplashScreen": "1",
+      "productName": "The Taming Massage Parlor - Arin Demo",
+      "stripEngineCode": "0"
+    },
+    "unity_version": "6000.0.85f1"
+  },
+  "shaders": {
+    "all_dummy": true,
+    "custom_ui_shaders": [
+      "UI_HeartSaturation.shader",
+      "UI_Multiply.shader"
+    ],
+    "dummy_count": 59,
+    "groups": {
+      "Custom UI": 2,
+      "Spine": 6,
+      "TextMeshPro": 11,
+      "URP visible": 1,
+      "URP/2D/Terrain/ShaderGraph hidden": 37,
+      "URP/Core hidden": 2
+    },
+    "material_count": 54,
+    "materials_by_shader": {
+      "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader": 2,
+      "Assets/Shader/Spine_Skeleton.shader": 13,
+      "Assets/Shader/Spine_SkeletonGraphic Additive.shader": 1,
+      "Assets/Shader/Spine_SkeletonGraphic Multiply.shader": 1,
+      "Assets/Shader/Spine_SkeletonGraphic Screen.shader": 1,
+      "Assets/Shader/Spine_SkeletonGraphic.shader": 1,
+      "Assets/Shader/TextMeshPro_Distance Field (Surface).shader": 1,
+      "Assets/Shader/TextMeshPro_Distance Field.shader": 6,
+      "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader": 1,
+      "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader": 1,
+      "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader": 1,
+      "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader": 1,
+      "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": 12,
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader": 2,
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader": 2,
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader": 2,
+      "Assets/Shader/TextMeshPro_Sprite.shader": 3,
+      "Assets/Shader/UI_HeartSaturation.shader": 1,
+      "Assets/Shader/UI_Multiply.shader": 1,
+      "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader": 1
+    },
+    "shader_count": 59,
+    "shaders": {
+      "Hidden_CoreSRP_CoreCopy.shader": {
+        "bytes": 736,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/CoreSRP/CoreCopy"
+      },
+      "Hidden_Core_FallbackError.shader": {
+        "bytes": 738,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Core/FallbackError"
+      },
+      "Hidden_Light2D.shader": {
+        "bytes": 829,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Light2D"
+      },
+      "Hidden_Shader Graph_FallbackError.shader": {
+        "bytes": 746,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Shader Graph/FallbackError"
+      },
+      "Hidden_Shadow2DShadowGeometry.shader": {
+        "bytes": 812,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Shadow2DShadowGeometry"
+      },
+      "Hidden_Shadow2DShadowSprite.shader": {
+        "bytes": 1202,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Shadow2DShadowSprite"
+      },
+      "Hidden_Shadow2DUnshadowGeometry.shader": {
+        "bytes": 814,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Shadow2DUnshadowGeometry"
+      },
+      "Hidden_Shadow2DUnshadowSprite.shader": {
+        "bytes": 1204,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Shadow2DUnshadowSprite"
+      },
+      "Hidden_ShadowProjected2D.shader": {
+        "bytes": 807,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/ShadowProjected2D"
+      },
+      "Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader": {
+        "bytes": 1278,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass"
+      },
+      "Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader": {
+        "bytes": 1101,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit"
+      },
+      "Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader": {
+        "bytes": 1269,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass"
+      },
+      "Hidden_Universal Render Pipeline_Bloom.shader": {
+        "bytes": 751,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/Bloom"
+      },
+      "Hidden_Universal Render Pipeline_BokehDepthOfField.shader": {
+        "bytes": 763,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/BokehDepthOfField"
+      },
+      "Hidden_Universal Render Pipeline_CameraMotionBlur.shader": {
+        "bytes": 762,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/CameraMotionBlur"
+      },
+      "Hidden_Universal Render Pipeline_CopyDepth.shader": {
+        "bytes": 755,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/CopyDepth"
+      },
+      "Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader": {
+        "bytes": 768,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/Debug/DebugReplacement"
+      },
+      "Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader": {
+        "bytes": 778,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling"
+      },
+      "Hidden_Universal Render Pipeline_FallbackError.shader": {
+        "bytes": 797,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/FallbackError"
+      },
+      "Hidden_Universal Render Pipeline_FinalPost.shader": {
+        "bytes": 755,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/FinalPost"
+      },
+      "Hidden_Universal Render Pipeline_GaussianDepthOfField.shader": {
+        "bytes": 766,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/GaussianDepthOfField"
+      },
+      "Hidden_Universal Render Pipeline_LensFlareDataDriven.shader": {
+        "bytes": 765,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/LensFlareDataDriven"
+      },
+      "Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader": {
+        "bytes": 766,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/LensFlareScreenSpace"
+      },
+      "Hidden_Universal Render Pipeline_LutBuilderHdr.shader": {
+        "bytes": 759,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/LutBuilderHdr"
+      },
+      "Hidden_Universal Render Pipeline_LutBuilderLdr.shader": {
+        "bytes": 759,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/LutBuilderLdr"
+      },
+      "Hidden_Universal Render Pipeline_PaniniProjection.shader": {
+        "bytes": 762,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/PaniniProjection"
+      },
+      "Hidden_Universal Render Pipeline_Sampling.shader": {
+        "bytes": 754,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/Sampling"
+      },
+      "Hidden_Universal Render Pipeline_Scaling Setup.shader": {
+        "bytes": 759,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/Scaling Setup"
+      },
+      "Hidden_Universal Render Pipeline_Stop NaN.shader": {
+        "bytes": 754,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/Stop NaN"
+      },
+      "Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader": {
+        "bytes": 901,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing"
+      },
+      "Hidden_Universal Render Pipeline_TemporalAA.shader": {
+        "bytes": 756,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/TemporalAA"
+      },
+      "Hidden_Universal Render Pipeline_UberPost.shader": {
+        "bytes": 754,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/UberPost"
+      },
+      "Hidden_Universal Render Pipeline_XR_XRMirrorView.shader": {
+        "bytes": 761,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/XR/XRMirrorView"
+      },
+      "Hidden_Universal Render Pipeline_XR_XRMotionVector.shader": {
+        "bytes": 763,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/XR/XRMotionVector"
+      },
+      "Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader": {
+        "bytes": 764,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal Render Pipeline/XR/XROcclusionMesh"
+      },
+      "Hidden_Universal_BlitHDROverlay.shader": {
+        "bytes": 744,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal/BlitHDROverlay"
+      },
+      "Hidden_Universal_CoreBlit.shader": {
+        "bytes": 738,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal/CoreBlit"
+      },
+      "Hidden_Universal_CoreBlitColorAndDepth.shader": {
+        "bytes": 751,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal/CoreBlitColorAndDepth"
+      },
+      "Hidden_Universal_HDRDebugView.shader": {
+        "bytes": 742,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Hidden/Universal/HDRDebugView"
+      },
+      "Spine_Blend Modes_Skeleton PMA Multiply.shader": {
+        "bytes": 2400,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Spine/Blend Modes/Skeleton PMA Multiply"
+      },
+      "Spine_Skeleton.shader": {
+        "bytes": 2309,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Spine/Skeleton"
+      },
+      "Spine_SkeletonGraphic Additive.shader": {
+        "bytes": 2814,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Spine/SkeletonGraphic Additive"
+      },
+      "Spine_SkeletonGraphic Multiply.shader": {
+        "bytes": 2814,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Spine/SkeletonGraphic Multiply"
+      },
+      "Spine_SkeletonGraphic Screen.shader": {
+        "bytes": 2812,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Spine/SkeletonGraphic Screen"
+      },
+      "Spine_SkeletonGraphic.shader": {
+        "bytes": 2805,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Spine/SkeletonGraphic"
+      },
+      "TextMeshPro_Distance Field (Surface).shader": {
+        "bytes": 3423,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/Distance Field (Surface)"
+      },
+      "TextMeshPro_Distance Field.shader": {
+        "bytes": 4375,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/Distance Field"
+      },
+      "TextMeshPro_Mobile_Distance Field (Surface).shader": {
+        "bytes": 2427,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/Mobile/Distance Field (Surface)"
+      },
+      "TextMeshPro_Mobile_Distance Field - 2 Pass.shader": {
+        "bytes": 2830,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/Mobile/Distance Field - 2 Pass"
+      },
+      "TextMeshPro_Mobile_Distance Field - Masking.shader": {
+        "bytes": 3080,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/Mobile/Distance Field - Masking"
+      },
+      "TextMeshPro_Mobile_Distance Field Overlay.shader": {
+        "bytes": 2829,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/Mobile/Distance Field Overlay"
+      },
+      "TextMeshPro_Mobile_Distance Field.shader": {
+        "bytes": 2821,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/Mobile/Distance Field"
+      },
+      "TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader": {
+        "bytes": 3076,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT"
+      },
+      "TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader": {
+        "bytes": 3077,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT"
+      },
+      "TextMeshPro_SRP_TMP_SDF-URP Lit.shader": {
+        "bytes": 3473,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/SRP/TMP_SDF-URP Lit"
+      },
+      "TextMeshPro_Sprite.shader": {
+        "bytes": 1590,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "TextMeshPro/Sprite"
+      },
+      "UI_HeartSaturation.shader": {
+        "bytes": 1476,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "UI/HeartSaturation"
+      },
+      "UI_Multiply.shader": {
+        "bytes": 1423,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "UI/Multiply"
+      },
+      "Universal Render Pipeline_2D_Sprite-Lit-Default.shader": {
+        "bytes": 1517,
+        "dummy_shader_text_exporter": true,
+        "shader_name": "Universal Render Pipeline/2D/Sprite-Lit-Default"
+      }
+    },
+    "shaders_unused_by_materials": 39,
+    "shaders_used_by_materials": 20,
+    "unresolved_material_shader_refs": [],
+    "unused_shaders": [
+      "Hidden_CoreSRP_CoreCopy.shader",
+      "Hidden_Core_FallbackError.shader",
+      "Hidden_Light2D.shader",
+      "Hidden_Shader Graph_FallbackError.shader",
+      "Hidden_Shadow2DShadowGeometry.shader",
+      "Hidden_Shadow2DShadowSprite.shader",
+      "Hidden_Shadow2DUnshadowGeometry.shader",
+      "Hidden_Shadow2DUnshadowSprite.shader",
+      "Hidden_ShadowProjected2D.shader",
+      "Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader",
+      "Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader",
+      "Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader",
+      "Hidden_Universal Render Pipeline_Bloom.shader",
+      "Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+      "Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+      "Hidden_Universal Render Pipeline_CopyDepth.shader",
+      "Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+      "Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+      "Hidden_Universal Render Pipeline_FallbackError.shader",
+      "Hidden_Universal Render Pipeline_FinalPost.shader",
+      "Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+      "Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+      "Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+      "Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+      "Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+      "Hidden_Universal Render Pipeline_PaniniProjection.shader",
+      "Hidden_Universal Render Pipeline_Sampling.shader",
+      "Hidden_Universal Render Pipeline_Scaling Setup.shader",
+      "Hidden_Universal Render Pipeline_Stop NaN.shader",
+      "Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+      "Hidden_Universal Render Pipeline_TemporalAA.shader",
+      "Hidden_Universal Render Pipeline_UberPost.shader",
+      "Hidden_Universal Render Pipeline_XR_XRMirrorView.shader",
+      "Hidden_Universal Render Pipeline_XR_XRMotionVector.shader",
+      "Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader",
+      "Hidden_Universal_BlitHDROverlay.shader",
+      "Hidden_Universal_CoreBlit.shader",
+      "Hidden_Universal_CoreBlitColorAndDepth.shader",
+      "Hidden_Universal_HDRDebugView.shader"
+    ]
+  },
+  "zip_flags": {
+    "non_ascii_entries": 20,
+    "non_ascii_without_utf8_flag": 20,
+    "samples": [
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ube44\ud65c\uc131\ud654_0.asset",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ube44\ud65c\uc131\ud654_0.asset.meta",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03b4\u2563\u00e4\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud65c\uc131\ud654_0.asset",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud65c\uc131\ud654_0.asset.meta",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00d6\u00a3\u221e\u00e4\u2592\u03c6\u00d6\u00f6_0.asset.meta"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud328\ud2b8\ub9ac\uc6282_0.asset",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud328\ud2b8\ub9ac\uc6282_0.asset.meta",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf2_0.asset.meta"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud328\ud2b8\ub9ac\uc628_0.asset",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\ud328\ud2b8\ub9ac\uc628_0.asset.meta",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u03c6\u00ee\u00bf\u03c6\u00e8\u2555\u03b4\u00aa\u00bc\u221e\u00ff\u00bf_0.asset.meta"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\uc774\uc5b4\ud558\uae302_0.asset",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset"
+      },
+      {
+        "raw_utf8_decoded": "taming/ExportedProject/Assets/Sprite/\uc774\uc5b4\ud558\uae302_0.asset.meta",
+        "utf8_flag": false,
+        "zip_decoded_name": "taming/ExportedProject/Assets/Sprite/\u221e\u00a5\u2524\u221e\u00fb\u2524\u03c6\u00f2\u00ff\u03a9\u2555\u25912_0.asset.meta"
+      }
+    ],
+    "total_entries": 7395
+  }
+}
