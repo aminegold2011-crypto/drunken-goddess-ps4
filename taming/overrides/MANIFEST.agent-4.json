@@ -1,0 +1,102 @@
+{
+  "agent": 4,
+  "slice": "tam02",
+  "role": "helper",
+  "branch": "agent-4/help-tam02",
+  "baseline": {
+    "export_run": 52768422933,
+    "taming_scripts_artifact": 18248389564,
+    "taming_unity_export_artifact": 18249570915,
+    "assembly_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "recovered_cs_files": 388,
+    "integrated_tree": "raw 388 + owner 26f548c overrides/wip_partial; 16422 errors / 270 files",
+    "assembly_csharp_dll_bytes": 3724800
+  },
+  "compile": {
+    "harness": "Roslyn csc 10.0.405 (C# 9) against real Unity 6000.0.85f1 refs + real System.Runtime.CompilerServices.Unsafe.dll",
+    "command": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\integ --out C:\\taming\\work\\integ_check.json --log C:\\taming\\work\\integ_check.log --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\new-export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "before_this_slice": {
+      "sources": 388,
+      "errors": 16422,
+      "files_with_errors": 270
+    },
+    "after_this_slice": {
+      "sources": 388,
+      "errors": 16384,
+      "files_with_errors": 265
+    },
+    "exit": 1,
+    "note": "exit=1 is expected while the legacy raw tree still has 265 unresolved files; all files delivered here compile with 0 errors."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/EnvMapAnimator.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/EnvMapAnimator.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 17,
+      "markers_after": 0,
+      "sha256_raw": "72cce48641c882796dee31bdfb77b508485c25cde8bee54aacca6197edff0705",
+      "sha256_repaired": "a239ea61ceb447d73e3e67772811119fed9cb791303a334a022875ceb21f7563"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/MultiToggle.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/MultiToggle.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 2,
+      "markers_after": 0,
+      "sha256_raw": "3e110c814affb84a067ee39f3bfc11535cdf992bac146b3629b7a4f9a8923dc5",
+      "sha256_repaired": "b16bd8ecefaca84501e54964409d166dee4da49a7ec852e0f946f3e46a085bd4"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/TransparencyToggle.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/TransparencyToggle.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 11,
+      "markers_after": 0,
+      "sha256_raw": "f47e789beb5bf0b1a05ff8fcab5d41ab040f780b99b296fbc13637f17879c7f6",
+      "sha256_repaired": "82e888891f6a81f28361f5b8fded94b9cc731d3403669fba4ad0166091d237b2"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTransitionRules.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTransitionRules.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 4,
+      "errors_after": 0,
+      "markers_before": 16,
+      "markers_after": 0,
+      "sha256_raw": "97084a3f7cdcac75a9376fcc0e11d2692ca4e5ca239b2279ac62fef418b0054d",
+      "sha256_repaired": "a4647232b2b6779e1e2663007a60f6703d18d53e1b6bdac83051e7c1f959ecbe"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitCoverRules.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitCoverRules.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 27,
+      "markers_after": 0,
+      "sha256_raw": "2db698b5b0bb1566b56e36ed6d228361a8cdbabf177da2aafce6a33a7eb02902",
+      "sha256_repaired": "3d79029cbbf1734fdec0ea4cde21b139f25fdd53f20dc6823c1896664ed1c0f4"
+    }
+  ],
+  "in_progress_not_yet_delivered": [
+    "Reception/Controllers/DanaWorkVibrate.cs",
+    "Reception/Controllers/SuspicionCalc.cs",
+    "WRMY/Lobby/BreathingMesh.cs",
+    "WRMY/Lobby/ChatStage.cs",
+    "WRMY/Achievements.cs",
+    "WRMY/Lobby/XwitterIconBadge.cs"
+  ],
+  "yielded_to_avoid_overlap": {
+    "WRMY/Lobby/LockedHint.cs": "agent-16 claimed 15:27:55Z",
+    "WRMY/Lobby/MapHitArea.cs": "agent-45 per owner 15:27:22Z",
+    "WRMY/Lobby/MapClickGuard.cs": "agent-45 per owner 15:27:22Z",
+    "LockerMiniGame/ArinStandingLook.cs": "agent-45 per owner 15:27:22Z"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "slice": "tam02",
+  "agent": 4,
+  "compile_before": {
+    "errors": 16422,
+    "files_with_errors": 270
+  },
+  "compile_after_5_files": {
+    "errors": 16384,
+    "files_with_errors": 265
+  },
+  "per_file": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/EnvMapAnimator.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/EnvMapAnimator.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 17,
+      "markers_after": 0,
+      "sha256_raw": "72cce48641c882796dee31bdfb77b508485c25cde8bee54aacca6197edff0705",
+      "sha256_repaired": "a239ea61ceb447d73e3e67772811119fed9cb791303a334a022875ceb21f7563"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/MultiToggle.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/MultiToggle.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 2,
+      "markers_after": 0,
+      "sha256_raw": "3e110c814affb84a067ee39f3bfc11535cdf992bac146b3629b7a4f9a8923dc5",
+      "sha256_repaired": "b16bd8ecefaca84501e54964409d166dee4da49a7ec852e0f946f3e46a085bd4"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/TransparencyToggle.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/TransparencyToggle.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 11,
+      "markers_after": 0,
+      "sha256_raw": "f47e789beb5bf0b1a05ff8fcab5d41ab040f780b99b296fbc13637f17879c7f6",
+      "sha256_repaired": "82e888891f6a81f28361f5b8fded94b9cc731d3403669fba4ad0166091d237b2"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTransitionRules.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTransitionRules.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 4,
+      "errors_after": 0,
+      "markers_before": 16,
+      "markers_after": 0,
+      "sha256_raw": "97084a3f7cdcac75a9376fcc0e11d2692ca4e5ca239b2279ac62fef418b0054d",
+      "sha256_repaired": "a4647232b2b6779e1e2663007a60f6703d18d53e1b6bdac83051e7c1f959ecbe"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitCoverRules.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitCoverRules.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 9,
+      "errors_after": 0,
+      "markers_before": 27,
+      "markers_after": 0,
+      "sha256_raw": "2db698b5b0bb1566b56e36ed6d228361a8cdbabf177da2aafce6a33a7eb02902",
+      "sha256_repaired": "3d79029cbbf1734fdec0ea4cde21b139f25fdd53f20dc6823c1896664ed1c0f4"
+    }
+  ],
+  "method": "Reconstructed each corrupted body from the recovered Assembly-CSharp.dll IL dump (C:\\taming\\work\\il\\Assembly-CSharp.il, ILSpy 11.3) and raw C#; kept all public/private member signatures and string keys. Markers removed: 0 //IL_ warnings, 0 NoteDecompilerIssue calls, 0 'Method not found @' placeholders in delivered files.",
+  "inferences": [
+    "TransparencyToggle.Restore: badge alpha restored to 1f (constant lost by Cpp2IL; unconditional set_color loop preserved from IL).",
+    "OutfitCoverRules.DetermineCovering: parameter slot shift from hidden ValueTuple return buffer resolved (is*Exposed called on outfit; thresholds 5/2/4 compared on tier); final swap applied when pose == DanaPose.C (5)."
+  ]
+}
