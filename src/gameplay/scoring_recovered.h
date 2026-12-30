@@ -292,6 +292,9 @@ struct DrinkDeckBonus {
 DrinkDeckBonus calc_drink_deck_bonus(const JsonValue& components,
                                      double mult_a = 1.0,
                                      double mult_b = 1.0);
+// U18: sign ('+'/'-') + optional ' ' + FText::AsNumber(abs(value)) under the
+// default culture's FNumberFormattingOptions::Default (UseGrouping=1), i.e.
+// ',' inserted every 3 digits for |value| >= 1000 (e.g. 1234 -> "+1,234").
 std::string make_signed_number_text(long long value, bool leading_space);
 
 // ---------------------------------------------------------------------------

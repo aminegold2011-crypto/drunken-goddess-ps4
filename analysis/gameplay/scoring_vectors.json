@@ -13,7 +13,7 @@
  },
  "generated_by": "tools/gameplay/p07_validate.py --emit-vectors",
  "model": "tools/gameplay/p07_scoring_model.py",
- "model_sha256": "eed14217a84ba0fe3af3f4d820c77a4f86a7a82421f262a4833c06aed5b53ab8",
+ "model_sha256": "fb344e4036d07efdcc3969d879e79306602289896fbe3e1f15b161c5263c6b27",
  "schema": "dgps4.p07.scoring-vectors.v1",
  "summary": {
   "by_unit": {
@@ -5584,7 +5584,7 @@
    ]
   },
   {
-   "expected": "+1234",
+   "expected": "+1,234",
    "id": "U18_007_signed_1234",
    "inputs": {
     "leading_space": false,
@@ -5596,7 +5596,7 @@
    ]
   },
   {
-   "expected": "-2147483648",
+   "expected": "-2,147,483,648",
    "id": "U18_008_signed_intmin",
    "inputs": {
     "leading_space": false,
@@ -5608,7 +5608,7 @@
    ]
   },
   {
-   "expected": "+ 2147483647",
+   "expected": "+ 2,147,483,647",
    "id": "U18_009_signed_intmax_space",
    "inputs": {
     "leading_space": true,

@@ -541,13 +541,25 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
 
 DG_TEST(recovered_result_edge_cases_and_visuals)
 {
-    // Signed text INT_MIN and leading spaces.
+    // Signed text: default culture grouping (UseGrouping=1, comma every 3
+    // digits for |N| >= 1000), 999/1000 boundary, INT_MIN/INT_MAX, spaces.
     DG_CHECK_EQ(rec::make_signed_number_text(-2147483647 - 1, false),
-                std::string("-2147483648"));
+                std::string("-2,147,483,648"));
     DG_CHECK_EQ(rec::make_signed_number_text(-2147483647 - 1, true),
-                std::string("- 2147483648"));
+                std::string("- 2,147,483,648"));
+    DG_CHECK_EQ(rec::make_signed_number_text(2147483647, true),
+                std::string("+ 2,147,483,647"));
     DG_CHECK_EQ(rec::make_signed_number_text(0, false), std::string("+0"));
     DG_CHECK_EQ(rec::make_signed_number_text(0, true), std::string("+ 0"));
+    DG_CHECK_EQ(rec::make_signed_number_text(999, false), std::string("+999"));
+    DG_CHECK_EQ(rec::make_signed_number_text(999, true), std::string("+ 999"));
+    DG_CHECK_EQ(rec::make_signed_number_text(1000, false), std::string("+1,000"));
+    DG_CHECK_EQ(rec::make_signed_number_text(1000, true), std::string("+ 1,000"));
+    DG_CHECK_EQ(rec::make_signed_number_text(-999, false), std::string("-999"));
+    DG_CHECK_EQ(rec::make_signed_number_text(-1000, true), std::string("- 1,000"));
+    DG_CHECK_EQ(rec::make_signed_number_text(1234, false), std::string("+1,234"));
+    DG_CHECK_EQ(rec::make_signed_number_text(-1234, true), std::string("- 1,234"));
+    DG_CHECK_EQ(rec::make_signed_number_text(999999, true), std::string("+ 999,999"));
 
     // Deck formula edge cases: pair 3,3 -> trunc(6*1.5)=9; triple -> 18; quad -> 12.
     {

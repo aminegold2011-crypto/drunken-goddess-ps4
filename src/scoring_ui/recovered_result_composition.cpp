@@ -220,13 +220,28 @@ std::string make_signed_number_text(int32_t value, bool leading_space)
         const int32_t magnitude = value < 0 ? -value : value;
         digits = std::to_string(magnitude);
     }
+    // FText::AsNumber(abs(value), Options=nullptr, TargetCulture=empty) at
+    // 0x1411f23c0 selects the default-culture formatter's options at +0x8c,
+    // initialized by 0x1411b7960 -> 0x1411e52f0 (FNumberFormattingOptions::
+    // Default, UseGrouping=1). The number builder 0x1411cc9f0/0x1411ccb50
+    // therefore inserts the en/invariant group separator ',' every 3 digits
+    // (probe: tools/rev/p16_agent45_signed_number_exe_probe.py).
+    std::string grouped;
+    grouped.reserve(digits.size() + digits.size() / 3);
+    const std::size_t n = digits.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        if (i != 0 && (n - i) % 3 == 0) {
+            grouped.push_back(',');
+        }
+        grouped.push_back(digits[i]);
+    }
     std::string out;
-    out.reserve(12);
+    out.reserve(14);
     out.push_back(value >= 0 ? '+' : '-');
     if (leading_space) {
         out.push_back(' ');
     }
-    out += digits;
+    out += grouped;
     return out;
 }
 

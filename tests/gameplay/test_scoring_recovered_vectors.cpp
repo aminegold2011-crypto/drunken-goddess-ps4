@@ -200,6 +200,31 @@ int main() {
     wt.bonus_text_present = false;
     check(!wt.set_text("ignored") && wt.bonus_text == "+28", "overkill set_text absent");
   }
+  {
+    // U18 MakeSignedNumberText default-culture grouping (agent-45): ',' every
+    // 3 digits for |N| >= 1000, no separator for |N| <= 999.
+    using dg::gameplay::scoring::recovered::make_signed_number_text;
+    check(make_signed_number_text(999, false) == "+999",
+          "signed text 999 ungrouped");
+    check(make_signed_number_text(-999, true) == "- 999",
+          "signed text -999 ungrouped");
+    check(make_signed_number_text(1000, false) == "+1,000",
+          "signed text 1000 comma group");
+    check(make_signed_number_text(-1000, true) == "- 1,000",
+          "signed text -1000 space comma group");
+    check(make_signed_number_text(1234, false) == "+1,234",
+          "signed text 1234 comma group");
+    check(make_signed_number_text(-2147483647LL - 1, false) == "-2,147,483,648",
+          "signed text int32 min comma group");
+    check(make_signed_number_text(2147483647LL, true) == "+ 2,147,483,647",
+          "signed text int32 max space comma group");
+    check(make_signed_number_text(std::numeric_limits<long long>::min(), false) ==
+              "-9,223,372,036,854,775,808",
+          "signed text int64 min comma group");
+    check(make_signed_number_text(std::numeric_limits<long long>::max(), false) ==
+              "+9,223,372,036,854,775,807",
+          "signed text int64 max comma group");
+  }
 
   std::printf("scoring recovered conformance vectors: %llu/%llu matched (%llu failed)\n",
               static_cast<unsigned long long>(passed),

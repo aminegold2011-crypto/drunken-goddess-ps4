@@ -323,6 +323,12 @@ if(NOT DG_TARGET_PS4)
           "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent53_count_drinks_conformance.py"
           --harness "$<TARGET_FILE:dg_p16_agent53_count_drinks_conformance>")
     endif()
+    add_test(NAME gameplay.p16_agent45_signed_number
+      COMMAND "${Python3_EXECUTABLE}" -m unittest
+        tests.gameplay.test_p16_agent45_signed_number
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+    set_tests_properties(gameplay.p16_agent45_signed_number PROPERTIES
+      ENVIRONMENT "PYTHONUTF8=1")
   endif()
   if(TARGET dg_p16_agent32_fam_conformance)
     add_test(NAME gameplay.p16_agent32_fam_exe_conformance

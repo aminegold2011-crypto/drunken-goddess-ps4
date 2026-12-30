@@ -162,6 +162,9 @@ class CommittedInventoryTests(unittest.TestCase):
                          "recovered_missing_asset_resolved")
         self.assertEqual(by_id["SRCH-UNRES-U02"]["action"], "replace_with_recovered")
         self.assertEqual(by_id["SCOR-UNRES-U01"]["recovered_status"], "resolved")
+        self.assertEqual(by_id["SCOR-UNRES-U18"]["recovered_status"], "resolved")
+        self.assertEqual(by_id["SCOR-UNRES-U18"]["action"], "replace_with_recovered")
+        self.assertEqual(by_id["SCOR-EV-NUMBER"]["recovered_status"], "resolved")
         self.assertEqual(by_id["SCOR-HYPO-H5"]["recovered_status"], "partial")
         self.assertEqual(by_id["SCOR-HYPO-H5"]["action"], "keep_explicit_blocker")
         for f in inv["findings"]:

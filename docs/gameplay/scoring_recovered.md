@@ -36,8 +36,12 @@ Helper evidence folded into this deliverable (all on origin, done):
   modifiers, victory coin reward/multipliers, rank functions, 18 skill assets, 5 levels.
 * `origin/agent-36/help-p07` (`f05b704`, `reports/helpers/p07-agent-36.md`) — level advance,
   key-item grant/return, challenge skip, Chobi game-level condition.
-* `origin/agent-56/help-p07` (`306dd40`, `reports/helpers/p07-agent-56.md`) — level-param
+* `origin/agent-56/help-p07` (`306dd40`, `reports/helpers/p07-agent-56.md`) - level-param
   descriptor table, `MakeSignedNumberText`, retry/growth helpers, Overkill widget.
+* `agent-45/help-p16` (`reports/helpers/p16-agent-45.md`) - resolved `B_SIGNED_ASNUMBER`:
+  traced `MakeSignedNumberText -> FText::AsNumber -> FNumberFormattingOptions::Default ->
+  culture formatter -> NumberBuilder` and verified comma grouping for `|N| >= 1000`
+  with `tools/rev/p16_agent45_signed_number_exe_probe.py` (static + Unicorn emulation).
 
 ## Validation
 
@@ -53,8 +57,8 @@ Latest run result (observed):
 ```text
 [data]     hashes 5/5 PASS
 [vectors]  414/414 PASS units=30
-[dossier]  items 30/30 resolved=15 partial=15 blocked=0 referenced_vectors=414 PASS
-[constants] 106/106 PASS
+[dossier]  items 30/30 resolved=16 partial=14 blocked=0 referenced_vectors=414 PASS
+[constants] 111/111 PASS
 [exe]      sha256/size + image_base + fingerprints 81/81 + data_checks 14/14 PASS
 OVERALL PASS
 
@@ -63,6 +67,11 @@ python tools/rev/p16_agent47_scoring_exe_probe.py --emulate
 # [static] descriptor table + 9 fingerprints + 46 tick byte anchors: PASS
 # [capstone] 84 insns, anchors 37/37, ret@0x144e762ba=True
 # [unicorn] 11 scenarios / 33 ops, failed_ops=0: PASS
+
+# U18 MakeSignedNumberText grouping probe (agent-45, static + Unicorn)
+python tools/rev/p16_agent45_signed_number_exe_probe.py --emulate --require-unicorn
+# [static] fingerprints 7/7 + byte anchors 54/54 + literals 5/5 + call targets 7/7: PASS
+# [unicorn] options_default + formatter_ctor + 13 builder scenarios / 15 ops, failed_ops=0: PASS
 ```
 
 ## H1–H10 hypotheses — recovered resolutions
@@ -330,13 +339,27 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | U15 | resolved | AdvanceCondition, TryAdvance/SetCurrentGameLevel, key-item loss/return, challenge skip, Chobi ops, round data | 109 | — |
 | U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options, setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body and option-byte writers unresolved | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
 | U17 | partial | `GetDifficulty` reads state `+0x254`, final level forces Hard, demo forces Normal; save writer unresolved | 8 | `B_DIFFICULTY_SAVE`, `B_DIFFICULTY_FINAL_LEVEL` |
-| U18 | partial | `MakeSignedNumberText` format `{0}{1}{2}` + sign/prefix/`AsNumber(abs)`; culture grouping for ≥1000 unverified | 10 | `B_SIGNED_ASNUMBER` |
+| U18 | resolved | `MakeSignedNumberText` format `{0}{1}{2}` + sign/prefix/`AsNumber(abs)`; default `FNumberFormattingOptions::Default` (`UseGrouping=1`) groups with `,` every 3 digits for `|N| >= 1000` (`+1,234`, `-2,147,483,648`) | 10 | - |
 | U19 | partial | Rank thresholds/effective rank/required alcohol/skill-map ops; `RankAdjustmentHelper` soul writer and percent branch unresolved | 70 | `B_RANK_HELPER`, `B_RANK_PERCENT_BRANCH` |
 | U20 | partial | Gauge audio bytecode order and delegates; live playback order untested | 1 | `B_AUDIO_ORDER`, `B_RUNTIME_CAPTURE` |
 
 Additional recovered detail:
 
-* **U15** — `EvaluateAdvanceCondition` `0x144e2e820` requires `bEnabled`, script
+* **U18** - `MakeSignedNumberText` `0x144e57270` calls `FText::AsNumber` `0x1411f23c0`
+  with `Options=nullptr` (`r8d=0` at `0x144e572ae`) and an empty `TargetCulture`.
+  AsNumber copies the formatter's default `FNumberFormattingOptions` from `+0x8c`
+  (`FNumberFormattingOptions::Default` `0x1411e52f0`: `UseGrouping=1`,
+  `MinIntegralDigits=1`, `MaxIntegralDigits=324`, `MaxFractionalDigits=3`;
+  formatter ctor `0x1411b7960`). The default en/invariant culture formatter init
+  (`0x1411c10f0`) falls back to group separator `','` (`0x2c` at `0x1411c14ad`)
+  with primary/secondary group size 3 (`0x1411c1554`/`0x1411c1571`), and
+  `NumberFormatter` `0x1411cc9f0` forwards grouping to `NumberBuilder`
+  `0x1411ccb50`, which inserts the separator every 3 digits (`999` -> `999`,
+  `1000` -> `1,000`, `1234` -> `1,234`, `-2147483648` -> `-2,147,483,648`).
+  Verified by static anchors/call targets and Unicorn emulation of the real
+  options/formatter/builder bodies with `tools/rev/p16_agent45_signed_number_exe_probe.py`;
+  evidence JSON `analysis/gameplay/p16_agent45_signed_number_probe.json`.
+* **U15** - `EvaluateAdvanceCondition` `0x144e2e820` requires `bEnabled`, script
   approval when `bRequireScriptApproval`, `winCount + (clearedRoundIndex < roundIndex ? 1 : 0)
   + extraWins >= RequiredLevelWinCount`, and all `RequiredKeyItems` owned. Real levels:
   L1 `KEY_SILVER` win 0; L2 `KEY_GOLD`; L3 approval + `KEY_GODDESS_FRAGMENT` + 3 wins
@@ -397,7 +420,7 @@ Additional recovered detail:
   `+0x338 == 3` → `OpenHandCheck` `0x144e8d6a0`, else `OpenStatusCheck` `0x144e8e1b0`;
   `IsHandCheckAvailable` `0x144e8d380`.
 
-## Open blockers (17) and next probes
+## Open blockers (16) and next probes
 
 The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 `p07_scoring_model.BLOCKERS`. Summary:
@@ -410,7 +433,6 @@ The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 | `B_BOARD_DURATION` | U13 | Locate `AlcoholUpdateEffectDuration` getter/CDO and break `CountUpPlayRate` write |
 | `B_RANK_HELPER` | U19 | Watchpoint `SoulSubsystem+0x2bc` during rank check; find writer |
 | `B_RANK_PERCENT_BRANCH` | U19 | Load synthetic skill with empty array + percent=1 and compare live rank |
-| `B_SIGNED_ASNUMBER` | U18 | Call `MakeSignedNumberText(1234,false)` live / hook `0x1411f23c0` |
 | `B_SHOW_GROWTH_LEFT` | U16 | Resolve slot-84 exec thunk for `ShowGrowthScreenLeftOnly` and decompile |
 | `B_BP_BYTECODE` | H10/U14 | Cross-check K2 bytecode with agent-4 extraction when pushed |
 | `B_RUNTIME_CAPTURE` | cross-cutting | Integrate agent-24 live before/after save + result capture |

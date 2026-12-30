@@ -357,14 +357,6 @@ BLOCKERS: Dict[str, Dict[str, str]] = {
         "next_probe": "Load a synthetic skill data asset with empty RankRequiredAlcohol and percent=1 and "
                       "compare a live GetEffectiveTrickRank against the synthetic vectors here.",
     },
-    "B_SIGNED_ASNUMBER": {
-        "title": "MakeSignedNumberText FText::AsNumber culture/grouping for |N| >= 1000 unverified",
-        "detail": "0x144e57270 builds sign ('+'/'-') + optional space + FText::AsNumber(0x1411f23c0, "
-                  "abs64(value)) into Format '{0}{1}{2}'. Our model emits plain ASCII decimal; UE's "
-                  "FText::AsNumber may insert culture grouping separators for large magnitudes.",
-        "next_probe": "Call MakeSignedNumberText(1234, false) in a live session (or hook 0x1411f23c0) and "
-                      "read the resulting FText string.",
-    },
     "B_SHOW_GROWTH_LEFT": {
         "title": "ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded",
         "detail": "CS_EVENT_CHALLENGE_100_00 and CS_EVENT_END10_00 execute ShowGrowthScreenLeftOnly; its exec "
@@ -1346,14 +1338,29 @@ def calc_drink_deck_bonus(
 def make_signed_number_text(value: int, leading_space: bool) -> str:
     """MakeSignedNumberText 0x144e57270.
 
-    digits = decimal(abs(value)); sign = '+' if value>=0 else '-';
-    prefix = ' ' if leadingSpace else ''; returns Format("{0}{1}{2}", sign,
-    prefix, digits).  Disassembly register order at 0x144e572da..0x144e57330:
-    r8 = sign (+/-), r9 = prefix (space/empty), stack arg = digits.
-    Observed: (5,false)="+5", (5,true)="+ 5", (-5,false)="-5", (0,true)="+ 0".
+    digits = FText::AsNumber(abs64(value)) with Options=nullptr and an empty
+    TargetCulture. 0x1411f23c0 resolves the default culture, calls vtable+0x80
+    for its number formatter and, because Options==nullptr, copies the
+    FNumberFormattingOptions at formatter+0x8c. The formatter constructor
+    0x1411b7960 calls 0x1411e52f0, which writes FNumberFormattingOptions::
+    Default (UseGrouping=1, MinIntegralDigits=1, MaxIntegralDigits=324,
+    MinFractionalDigits=0, MaxFractionalDigits=3). The number builder
+    0x1411cc9f0 tests options+1 and 0x1411ccb50 inserts the culture group
+    separator [formatter+0x70] every 3 digits; for the en/invariant default
+    culture that separator is ',' (fallback constants 0x2c/0x2e at
+    0x1411c14ad/0x1411c150f). sign = '+' if value>=0 else '-'; prefix = ' '
+    if leadingSpace else ''; returns Format("{0}{1}{2}", sign, prefix, digits).
+    Verified by tools/rev/p16_agent45_signed_number_exe_probe.py (static +
+    Unicorn number-builder scenarios).
     """
-    # abs(value) as int32 (int32 min stays INT_MIN -> IntToText handles unsigned abs)
-    digits = str(abs(int(value)))
+    value = int(value)
+    raw_digits = str(abs(value))
+    groups = []
+    for index, ch in enumerate(raw_digits):
+        if index and (len(raw_digits) - index) % 3 == 0:
+            groups.append(",")
+        groups.append(ch)
+    digits = "".join(groups)
     sign = "+" if value >= 0 else "-"
     prefix = " " if leading_space else ""
     return f"{sign}{prefix}{digits}"

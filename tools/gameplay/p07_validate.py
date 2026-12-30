@@ -301,7 +301,7 @@ def check_known_constants() -> Tuple[List[str], int]:
     eq("signed -28", m.make_signed_number_text(-28, False), "-28")
     eq("signed - 28", m.make_signed_number_text(-28, True), "- 28")
     eq("signed 0", m.make_signed_number_text(0, False), "+0")
-    eq("signed intmin", m.make_signed_number_text(-2147483648, False), "-2147483648")
+    eq("signed intmin", m.make_signed_number_text(-2147483648, False), "-2,147,483,648")
 
     sk = m.load_skill_items()
     eq("skill item count", len(sk), 18)
@@ -421,7 +421,14 @@ def check_known_constants() -> Tuple[List[str], int]:
     eq("CS_Battle_Win exec order", rf["event_scripts"]["CS_Battle_Win"]["exec_order"], [26, 53, 54, 60])
     eq("CS_Battle_Lose commands", rf["event_scripts"]["CS_Battle_Lose"]["commands"], [])
     eq("gauge audio first", rf["gauge_audio_bytecode_order"][0], "ExpGauge_Loop SE @378")
-    eq("blocker count", len(m.BLOCKERS), 17)
+    eq("blocker count", len(m.BLOCKERS), 16)
+    eq("signed number 999 ungrouped", m.make_signed_number_text(999, False), "+999")
+    eq("signed number 1000 grouped", m.make_signed_number_text(1000, False), "+1,000")
+    eq("signed number 1234 grouped", m.make_signed_number_text(1234, False), "+1,234")
+    eq("signed number intmax space grouped", m.make_signed_number_text(2147483647, True),
+       "+ 2,147,483,647")
+    eq("signed number intmin grouped", m.make_signed_number_text(-2147483648, False),
+       "-2,147,483,648")
     return errors, checks
 
 
