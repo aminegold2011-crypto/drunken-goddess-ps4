@@ -1,0 +1,1312 @@
+{
+  "agent": "agent-39",
+  "bindings_audit": {
+    "challenge_new_state_present": false,
+    "findings": [
+      "title_default and title_has_save differ only in the has_save state value; both set challenge_unlocked=false and focus Button_NewGame.",
+      "No scenario sets challenge_unlocked=true, so the unlocked branch of RefreshChallengeButton is never exercised by the committed bindings.",
+      "No challenge_new state exists in initial_state or scenarios; RefreshChallengeButton's IsChallengeNew() result (badge HitTestInvisible vs Collapsed) cannot be driven by the current bindings.",
+      "Scenario steps contain no set_enabled/visibility/brush/color op targeting Button_Continue, Button_Challenge or ChallengeNewBadge; setting has_save only stores state, so the title widgets render identically unless runtime state application is added."
+    ],
+    "initial_state_watch_values": {
+      "challenge_unlocked": false,
+      "has_challenge_save": false,
+      "has_save": false
+    },
+    "scenario_count": 28,
+    "scenario_op_kinds": [
+      "focus",
+      "mount_child",
+      "push",
+      "push_asset",
+      "replace_root",
+      "sample_animation",
+      "set_state",
+      "set_switcher_index",
+      "set_text",
+      "set_visibility"
+    ],
+    "scenarios_setting_challenge_unlocked_true": [],
+    "state_names_set_by_scenarios": [
+      "challenge_unlocked",
+      "difficulty_selected",
+      "has_save"
+    ],
+    "title_state_scenarios": [
+      {
+        "expected_ops": [
+          {
+            "enabled": false,
+            "op": "set_enabled",
+            "path": "Root/VerticalBox_0/Button_Continue",
+            "source": "DoesSaveDataExist()",
+            "widget": "Button_Continue"
+          },
+          {
+            "op": "set_visibility",
+            "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+            "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+            "value": 1,
+            "value_enum": "Collapsed",
+            "widget": "Button_Challenge"
+          },
+          {
+            "op": "set_visibility",
+            "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+            "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+            "value": 1,
+            "value_enum": "Collapsed",
+            "widget": "ChallengeNewBadge"
+          }
+        ],
+        "id": "title_default",
+        "p02_description": "Title screen main menu (Ver.1.0.2): New Game, Continue (disabled), Settings, Quit Game, Delete Save Data (disabled)",
+        "p02_shot": "analysis/rev/captures/shots/006_video_05.png",
+        "state": {
+          "challenge_new": false,
+          "challenge_unlocked": false,
+          "has_save": false
+        },
+        "state_changes": [
+          {
+            "name": "has_save",
+            "phase": "steps",
+            "value": false
+          },
+          {
+            "name": "challenge_unlocked",
+            "phase": "steps",
+            "value": false
+          }
+        ],
+        "state_effect_ops_in_bindings": [],
+        "watch_fields": [
+          "has_save",
+          "challenge_unlocked",
+          "has_challenge_save"
+        ]
+      },
+      {
+        "expected_ops": [
+          {
+            "enabled": true,
+            "op": "set_enabled",
+            "path": "Root/VerticalBox_0/Button_Continue",
+            "source": "DoesSaveDataExist()",
+            "widget": "Button_Continue"
+          },
+          {
+            "op": "set_visibility",
+            "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+            "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+            "value": 1,
+            "value_enum": "Collapsed",
+            "widget": "Button_Challenge"
+          },
+          {
+            "op": "set_visibility",
+            "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+            "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+            "value": 1,
+            "value_enum": "Collapsed",
+            "widget": "ChallengeNewBadge"
+          }
+        ],
+        "id": "title_has_save",
+        "p02_description": "Title screen after autosave: Continue button now enabled (magenta) and Delete Save Data enabled",
+        "p02_shot": "analysis/rev/captures/shots/139_title_after_save_b.png",
+        "state": {
+          "challenge_new": false,
+          "challenge_unlocked": false,
+          "has_save": true
+        },
+        "state_changes": [
+          {
+            "name": "has_save",
+            "phase": "steps",
+            "value": true
+          },
+          {
+            "name": "challenge_unlocked",
+            "phase": "steps",
+            "value": false
+          }
+        ],
+        "state_effect_ops_in_bindings": [],
+        "watch_fields": [
+          "has_save",
+          "challenge_unlocked",
+          "has_challenge_save"
+        ]
+      }
+    ]
+  },
+  "bindings_clear_state_rules": [
+    {
+      "actions": [
+        {
+          "op": "clear_state",
+          "target": "has_save"
+        },
+        {
+          "op": "clear_state",
+          "target": "has_challenge_save"
+        },
+        {
+          "op": "pop"
+        }
+      ],
+      "events": [
+        "settings_confirm.yes"
+      ],
+      "guard": "top == settings_confirm and confirm_context == delete_save",
+      "id": "flow_09.yes"
+    }
+  ],
+  "bindings_delete_save_flow": {
+    "actions": [
+      {
+        "context": "delete_save",
+        "message_key": "SYS_05BTN_TTL_071",
+        "op": "push",
+        "target": "settings_confirm"
+      }
+    ],
+    "events": [
+      "title.delete_save"
+    ],
+    "guard": "top == title and has_save",
+    "id": "flow_09.delete_save"
+  },
+  "checks": [
+    {
+      "detail": "2 Button_Continue.SetIsEnabled sites: ExecuteUbergraph_WB_Title[555], Clear SaveData[4]",
+      "id": "continue_has_two_set_enabled_sites",
+      "ok": true
+    },
+    {
+      "detail": "both SetIsEnabled arguments come from BCS_PlayerProgressSubsystem.DoesSaveDataExist()",
+      "id": "continue_predicate_is_does_save_data_exist",
+      "ok": true
+    },
+    {
+      "detail": "Construct dispatches ExecuteUbergraph_WB_Title(7348); SetIsEnabled at L7583 follows L7511 merge",
+      "id": "construct_block_reaches_set_enabled",
+      "ok": true
+    },
+    {
+      "detail": "visibility ops: [('Button_Challenge', 4, 'SelfHitTestInvisible'), ('ChallengeNewBadge', 3, 'HitTestInvisible'), ('Button_Challenge', 1, 'Collapsed'), ('ChallengeNewBadge', 1, 'Collapsed')]",
+      "id": "refresh_challenge_visibility_mapping",
+      "ok": true
+    },
+    {
+      "detail": "RefreshChallengeButton called from title construct ubergraph and Clear SaveData",
+      "id": "refresh_challenge_callers",
+      "ok": true
+    },
+    {
+      "detail": "no SetIsEnabled targeting Button_DeleteSaveGame in lifted WB_Title pseudocode",
+      "id": "delete_save_enabled_not_recovered",
+      "ok": true
+    },
+    {
+      "detail": "Button_DeleteSaveGame Button Style only defines Normal/Hovered/Pressed",
+      "id": "delete_save_layout_has_no_disabled_brush",
+      "ok": true
+    },
+    {
+      "detail": "Button_Continue has Disabled brush (Base_Button_Normal_ tint linear 0.1/0.1/0.1 a=0.8) and DisabledForeground",
+      "id": "continue_layout_has_disabled_visuals",
+      "ok": true
+    },
+    {
+      "detail": "SpecifiedColor linear (1.0, 0.0, 0.1022) encodes to sRGB8 (255, 0, 90), matching p02 139 enabled peak",
+      "id": "continue_default_color_srgb_matches_p02_enabled_peak",
+      "ok": true
+    },
+    {
+      "detail": "no scenario exercises the unlocked RefreshChallengeButton branch",
+      "id": "bindings_never_set_challenge_unlocked_true",
+      "ok": true
+    },
+    {
+      "detail": "challenge_new is absent from initial_state and scenario set_state ops",
+      "id": "bindings_have_no_challenge_new_state",
+      "ok": true
+    },
+    {
+      "detail": "2 title has_save scenarios audited: title_default, title_has_save",
+      "id": "bindings_title_scenarios_present",
+      "ok": true
+    },
+    {
+      "detail": "title_default implies set_enabled(Button_Continue, false)",
+      "id": "bindings_title_default_continue_disabled",
+      "ok": true
+    },
+    {
+      "detail": "title_has_save implies set_enabled(Button_Continue, true)",
+      "id": "bindings_title_has_save_continue_enabled",
+      "ok": true
+    },
+    {
+      "detail": "no scenario ops apply Continue/Challenge enabled/visibility state to widgets",
+      "id": "bindings_title_scenarios_lack_state_effect_ops",
+      "ok": true
+    },
+    {
+      "detail": "no-save peak [141, 24, 67] vs has-save peak [255, 0, 90]",
+      "id": "p02_continue_disabled_dimmer_than_enabled",
+      "ok": true
+    },
+    {
+      "detail": "has-save Continue peak [255, 0, 90] == linear(1,0,0.1022) encoded to sRGB8",
+      "id": "p02_enabled_peak_matches_srgb_text_color",
+      "ok": true
+    },
+    {
+      "detail": "p02 capture hashes and Continue label peaks match the recorded external captures",
+      "id": "p02_measurements_pinned",
+      "ok": true
+    }
+  ],
+  "layout_facts": {
+    "Button_Challenge": {
+      "button_style_states": {
+        "Disabled": {
+          "brush": "Base_Button_Normal_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Normal_.Base_Button_Normal_",
+          "tint": {
+            "linear_to_srgb8": [
+              89,
+              89,
+              89
+            ],
+            "stored_hex": "CC595959",
+            "stored_rgba": [
+              0.1,
+              0.1,
+              0.1,
+              0.8
+            ]
+          }
+        },
+        "Hovered": {
+          "brush": "Base_Button_Hovered_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Hovered_.Base_Button_Hovered_",
+          "tint": null
+        },
+        "Normal": {
+          "brush": "Base_Button_Normal_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Normal_.Base_Button_Normal_",
+          "tint": {
+            "linear_to_srgb8": [
+              0,
+              0,
+              0
+            ],
+            "stored_hex": "000000",
+            "stored_rgba": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "Pressed": {
+          "brush": "Base_Button_Pressed_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Pressed_.Base_Button_Pressed_",
+          "tint": null
+        }
+      },
+      "class": "WB_UINavButton_UseImage_C",
+      "default_render_opacity": 1.0,
+      "default_visibility": "ESlateVisibility::Collapsed",
+      "foreground_states": {
+        "DisabledForeground": {
+          "linear_to_srgb8": [
+            192,
+            192,
+            192
+          ],
+          "stored_hex": "C0C0C0",
+          "stored_rgba": [
+            0.5271,
+            0.5271,
+            0.5271,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "HoveredForeground": {
+          "linear_to_srgb8": [
+            255,
+            255,
+            255
+          ],
+          "stored_hex": "FFFFFF",
+          "stored_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "NormalForeground": {
+          "linear_to_srgb8": [
+            255,
+            255,
+            255
+          ],
+          "stored_hex": "FFFFFF",
+          "stored_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "PressedForeground": {
+          "linear_to_srgb8": [
+            255,
+            255,
+            255
+          ],
+          "stored_hex": "FFFFFF",
+          "stored_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        }
+      },
+      "has_disabled_brush": true,
+      "height_override": 70.0,
+      "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+      "text_default_color": {
+        "linear_to_srgb8": [
+          255,
+          0,
+          90
+        ],
+        "stored_hex": "FF005A",
+        "stored_rgba": [
+          1.0,
+          0.0,
+          0.1022,
+          1.0
+        ]
+      },
+      "text_key": "SYS_05BTN_TTL_005",
+      "text_navigated_color": {
+        "linear_to_srgb8": [
+          255,
+          255,
+          255
+        ],
+        "stored_hex": "FFFFFF",
+        "stored_rgba": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "text_table": "DA_LocalizeTextData_UI",
+      "use_text_color": true,
+      "width_override": 400.0
+    },
+    "Button_Continue": {
+      "button_style_states": {
+        "Disabled": {
+          "brush": "Base_Button_Normal_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Normal_.Base_Button_Normal_",
+          "tint": {
+            "linear_to_srgb8": [
+              89,
+              89,
+              89
+            ],
+            "stored_hex": "CC595959",
+            "stored_rgba": [
+              0.1,
+              0.1,
+              0.1,
+              0.8
+            ]
+          }
+        },
+        "Hovered": {
+          "brush": "Base_Button_Hovered_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Hovered_.Base_Button_Hovered_",
+          "tint": null
+        },
+        "Normal": {
+          "brush": "Base_Button_Normal_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Normal_.Base_Button_Normal_",
+          "tint": {
+            "linear_to_srgb8": [
+              0,
+              0,
+              0
+            ],
+            "stored_hex": "000000",
+            "stored_rgba": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "Pressed": {
+          "brush": "Base_Button_Pressed_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Pressed_.Base_Button_Pressed_",
+          "tint": null
+        }
+      },
+      "class": "WB_UINavButton_UseImage_C",
+      "default_render_opacity": 1.0,
+      "default_visibility": "ESlateVisibility::Visible",
+      "foreground_states": {
+        "DisabledForeground": {
+          "linear_to_srgb8": [
+            192,
+            192,
+            192
+          ],
+          "stored_hex": "C0C0C0",
+          "stored_rgba": [
+            0.5271,
+            0.5271,
+            0.5271,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "HoveredForeground": {
+          "linear_to_srgb8": [
+            255,
+            255,
+            255
+          ],
+          "stored_hex": "FFFFFF",
+          "stored_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "NormalForeground": {
+          "linear_to_srgb8": [
+            255,
+            255,
+            255
+          ],
+          "stored_hex": "FFFFFF",
+          "stored_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "PressedForeground": {
+          "linear_to_srgb8": [
+            255,
+            255,
+            255
+          ],
+          "stored_hex": "FFFFFF",
+          "stored_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        }
+      },
+      "has_disabled_brush": true,
+      "height_override": 70.0,
+      "path": "Root/VerticalBox_0/Button_Continue",
+      "text_default_color": {
+        "linear_to_srgb8": [
+          255,
+          0,
+          90
+        ],
+        "stored_hex": "FF005A",
+        "stored_rgba": [
+          1.0,
+          0.0,
+          0.1022,
+          1.0
+        ]
+      },
+      "text_key": "SYS_05BTN_TTL_010",
+      "text_navigated_color": {
+        "linear_to_srgb8": [
+          255,
+          255,
+          255
+        ],
+        "stored_hex": "FFFFFF",
+        "stored_rgba": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "text_table": "DA_LocalizeTextData_UI",
+      "use_text_color": true,
+      "width_override": 400.0
+    },
+    "Button_DeleteSaveGame": {
+      "button_style_states": {
+        "Hovered": {
+          "brush": "title03_Button_Hovered_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Hovered_.title03_Button_Hovered_",
+          "tint": null
+        },
+        "Normal": {
+          "brush": "title03_Button_Normal_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Normal_.title03_Button_Normal_",
+          "tint": null
+        },
+        "Pressed": {
+          "brush": "title03_Button_Pressed_",
+          "brush_path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Pressed_.title03_Button_Pressed_",
+          "tint": null
+        }
+      },
+      "class": "WB_UINavButton_UseImage_C",
+      "default_render_opacity": 1.0,
+      "default_visibility": "ESlateVisibility::Visible",
+      "foreground_states": {
+        "DisabledForeground": {
+          "linear_to_srgb8": [
+            192,
+            192,
+            192
+          ],
+          "stored_hex": "C0C0C0",
+          "stored_rgba": [
+            0.5271,
+            0.5271,
+            0.5271,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "HoveredForeground": {
+          "linear_to_srgb8": [
+            0,
+            255,
+            255
+          ],
+          "stored_hex": "00FFFF",
+          "stored_rgba": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "NormalForeground": {
+          "linear_to_srgb8": [
+            0,
+            255,
+            255
+          ],
+          "stored_hex": "00FFFF",
+          "stored_rgba": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "PressedForeground": {
+          "linear_to_srgb8": [
+            0,
+            255,
+            255
+          ],
+          "stored_hex": "00FFFF",
+          "stored_rgba": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_rule": "ESlateColorStylingMode::UseColor_Specified"
+        }
+      },
+      "has_disabled_brush": false,
+      "height_override": 60.0,
+      "path": "Root/Button_DeleteSaveGame",
+      "text_default_color": {
+        "linear_to_srgb8": [
+          89,
+          89,
+          89
+        ],
+        "stored_hex": "595959",
+        "stored_rgba": [
+          0.1,
+          0.1,
+          0.1,
+          1.0
+        ]
+      },
+      "text_key": "SYS_05BTN_TTL_070",
+      "text_navigated_color": {
+        "linear_to_srgb8": [
+          0,
+          0,
+          0
+        ],
+        "stored_hex": "000000",
+        "stored_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "text_table": "DA_LocalizeTextData_UI",
+      "use_text_color": true,
+      "width_override": 300.0
+    },
+    "ChallengeNewBadge": {
+      "class": "TextBlock",
+      "default_render_opacity": 1.0,
+      "default_visibility": "ESlateVisibility::Collapsed",
+      "font_name": "Font_Main",
+      "font_size": 18.0,
+      "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+      "text_key": "SYS_05BTN_MNU_030",
+      "text_table": "DA_LocalizeTextData_UI"
+    }
+  },
+  "p02_evidence": {
+    "criteria": "r > g + 25 and r > 70",
+    "measurements": {
+      "title_has_save": {
+        "file": "139_title_after_save_b.png",
+        "label_region": {
+          "x0": 440,
+          "x1": 525,
+          "y0": 344,
+          "y1": 367
+        },
+        "peak_rgb": [
+          255,
+          0,
+          90
+        ],
+        "peak_xy": [
+          501,
+          359
+        ],
+        "red_pixel_count": 275,
+        "red_pixel_criteria": "r > g + 25 and r > 70",
+        "resolution": [
+          960,
+          540
+        ],
+        "sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002"
+      },
+      "title_no_save": {
+        "file": "006_video_05.png",
+        "label_region": {
+          "x0": 440,
+          "x1": 525,
+          "y0": 344,
+          "y1": 367
+        },
+        "peak_rgb": [
+          141,
+          24,
+          67
+        ],
+        "peak_xy": [
+          477,
+          351
+        ],
+        "red_pixel_count": 274,
+        "red_pixel_criteria": "r > g + 25 and r > 70",
+        "resolution": [
+          960,
+          540
+        ],
+        "sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3"
+      }
+    },
+    "region": {
+      "x0": 440,
+      "x1": 525,
+      "y0": 344,
+      "y1": 367
+    },
+    "source": "external p02 original captures (not committed; derived metrics only)"
+  },
+  "provenance": {
+    "bindings": {
+      "path": "analysis/ui/runtime/p18_flow_bindings.json",
+      "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+    },
+    "bytecode_lift": {
+      "path": "analysis/ui/umg_bytecode_lift.json",
+      "sha256": "24034d0b6b10f59b1dc5c3571c5178451036dae5863787b73d56c9185a06db66"
+    },
+    "layout": {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json",
+      "sha256": "1be7cd65857598857e65604dfafd5c12827d7dfa3561320131900a834c16f646"
+    }
+  },
+  "rules": {
+    "clear_save_data": {
+      "confidence": "confirmed from lifted Blueprint pseudocode",
+      "evidence": {
+        "caller": {
+          "code": "Clear SaveData()",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L2563",
+          "pseudocode_index": 187
+        },
+        "delete_dialog": {
+          "code": "BCS_MenuRootWidget.OpenConfirmDialog(WidgetBlueprintGeneratedClass'WB_Setting_Confirm_C', DeleteSaveConfirmMessage, Name(\"DeleteSaveData\"), 120)",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L6912",
+          "pseudocode_index": 515
+        },
+        "function_body": [
+          "CallFunc_GetGameInstanceSubsystem_ReturnValue = SubsystemBlueprintLibrary.GetGameInstanceSubsystem(self, Class'BCS_PlayerProgressSubsystem')",
+          "CallFunc_DeleteSaveData_ReturnValue = CallFunc_GetGameInstanceSubsystem_ReturnValue->BCS_PlayerProgressSubsystem.DeleteSaveData()",
+          "CallFunc_GetGameInstanceSubsystem_ReturnValue_1 = SubsystemBlueprintLibrary.GetGameInstanceSubsystem(self, Class'BCS_PlayerProgressSubsystem')",
+          "CallFunc_DoesSaveDataExist_ReturnValue = CallFunc_GetGameInstanceSubsystem_ReturnValue_1->BCS_PlayerProgressSubsystem.DoesSaveDataExist()",
+          "Button_Continue.SetIsEnabled(CallFunc_DoesSaveDataExist_ReturnValue)",
+          "RefreshChallengeButton()",
+          "return ()"
+        ],
+        "function_indices": {
+          "delete_save_data": 1,
+          "does_save_exist": 3,
+          "refresh_challenge": 5,
+          "set_enabled": 4
+        }
+      },
+      "name": "clear_save_data",
+      "post_conditions": [
+        "BCS_PlayerProgressSubsystem.DeleteSaveData()",
+        "Button_Continue.SetIsEnabled(DoesSaveDataExist())",
+        "RefreshChallengeButton()"
+      ],
+      "status": "confirmed",
+      "trigger": "Title Delete Save Data button opens WB_Setting_Confirm with request id DeleteSaveData; confirmed DeleteSaveData branch calls Clear SaveData"
+    },
+    "continue_enabled": {
+      "calls": [
+        {
+          "code": "Button_Continue.SetIsEnabled(CallFunc_DoesSaveDataExist_ReturnValue_1)",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L7583",
+          "predicate_assignment": {
+            "code": "CallFunc_DoesSaveDataExist_ReturnValue_1 = CallFunc_GetGameInstanceSubsystem_ReturnValue_17->BCS_PlayerProgressSubsystem.DoesSaveDataExist()",
+            "function": "ExecuteUbergraph_WB_Title",
+            "line_label": "L7541",
+            "pseudocode_index": 553
+          },
+          "predicate_variable": "CallFunc_DoesSaveDataExist_ReturnValue_1",
+          "pseudocode_index": 555,
+          "reached_from": [
+            "Construct -> WB_Title_C.ExecuteUbergraph_WB_Title(7348)",
+            "block L7348 -> L7511 -> SetIsEnabled site (every path; FadeInV2 validity branch rejoins at L7511)"
+          ]
+        },
+        {
+          "code": "Button_Continue.SetIsEnabled(CallFunc_DoesSaveDataExist_ReturnValue)",
+          "function": "Clear SaveData",
+          "line_label": null,
+          "predicate_assignment": {
+            "code": "CallFunc_DoesSaveDataExist_ReturnValue = CallFunc_GetGameInstanceSubsystem_ReturnValue_1->BCS_PlayerProgressSubsystem.DoesSaveDataExist()",
+            "function": "Clear SaveData",
+            "line_label": null,
+            "pseudocode_index": 3
+          },
+          "predicate_variable": "CallFunc_DoesSaveDataExist_ReturnValue",
+          "pseudocode_index": 4,
+          "reached_from": [
+            "Clear SaveData (defined as calling subclass of WB_Title)",
+            "ExecuteUbergraph_WB_Title OnConfirmDialogResult DeleteSaveData branch -> Clear SaveData"
+          ]
+        }
+      ],
+      "confidence": "confirmed from lifted Blueprint pseudocode",
+      "evidence_block": [
+        {
+          "code": "L7348:",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L7348",
+          "pseudocode_index": 540
+        },
+        {
+          "code": "L7511:",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L7511",
+          "pseudocode_index": 550
+        },
+        {
+          "code": "Button_Continue.SetIsEnabled(CallFunc_DoesSaveDataExist_ReturnValue_1)",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L7583",
+          "pseudocode_index": 555
+        }
+      ],
+      "name": "continue_enabled",
+      "operation": "SetIsEnabled(DoesSaveDataExist())",
+      "path": "Root/VerticalBox_0/Button_Continue",
+      "predicate": "BCS_PlayerProgressSubsystem.DoesSaveDataExist()",
+      "state_mapping": "has_save=true -> enabled; has_save=false -> disabled",
+      "status": "confirmed",
+      "widget": "Button_Continue"
+    },
+    "delete_save_button_enabled": {
+      "confidence": "negative evidence: absent from lifted WB_Title pseudocode",
+      "name": "delete_save_button_enabled",
+      "observed": "All 2 SetIsEnabled calls in WB_Title target Button_Continue (ExecuteUbergraph_WB_Title and Clear SaveData). No lifted WB_Title function calls SetIsEnabled on Button_DeleteSaveGame. Its layout Button Style defines Normal/Hovered/Pressed brushes (no Disabled brush) while DisabledForeground is specified (C0C0C0). Its IsEnabled state cannot be claimed from the lifted pseudocode alone.",
+      "path": "Root/Button_DeleteSaveGame",
+      "set_is_enabled_sites_in_wb_title": 2,
+      "sites_targeting_button_delete_save_game": 0,
+      "status": "not_recovered",
+      "widget": "Button_DeleteSaveGame"
+    },
+    "new_game_confirm_guard": {
+      "confidence": "confirmed from lifted Blueprint pseudocode",
+      "evidence": [
+        {
+          "code": "CallFunc_DoesSaveDataExist_ReturnValue = CallFunc_GetGameInstanceSubsystem_ReturnValue_2->BCS_PlayerProgressSubsystem.DoesSaveDataExist()",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L2372",
+          "pseudocode_index": 169
+        },
+        {
+          "code": "if (!CallFunc_DoesSaveDataExist_ReturnValue) goto L2475",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L2414",
+          "pseudocode_index": 171
+        },
+        {
+          "code": "BCS_MenuRootWidget.OpenConfirmDialog(WidgetBlueprintGeneratedClass'WB_Setting_Confirm_C', NewGameConfirmMessage, Name(\"NewGame\"), 120)",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L2428",
+          "pseudocode_index": 173
+        },
+        {
+          "code": "BCS_MenuRootWidget.OpenDifficultySelect(WidgetBlueprintGeneratedClass'WB_DifficultySelect_C', 120)",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L2475",
+          "pseudocode_index": 177
+        }
+      ],
+      "name": "new_game_confirm_guard",
+      "predicate": "BCS_PlayerProgressSubsystem.DoesSaveDataExist()",
+      "status": "confirmed",
+      "when_false": "OpenDifficultySelect(WB_DifficultySelect_C, 120)",
+      "when_true": "OpenConfirmDialog(WB_Setting_Confirm_C, NewGameConfirmMessage, Name(\"NewGame\"), 120) -> return"
+    },
+    "refresh_challenge_button": {
+      "branches": [
+        {
+          "ops": [
+            {
+              "code": "Button_Challenge.SetVisibility(4)",
+              "op": "SetVisibility",
+              "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+              "pseudocode_index": 3,
+              "value": 4,
+              "value_enum": "SelfHitTestInvisible",
+              "widget": "Button_Challenge"
+            },
+            {
+              "ops": [
+                {
+                  "code": "ChallengeNewBadge.SetVisibility(3)",
+                  "op": "SetVisibility",
+                  "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+                  "pseudocode_index": 7,
+                  "value": 3,
+                  "value_enum": "HitTestInvisible",
+                  "widget": "ChallengeNewBadge"
+                }
+              ],
+              "when": {
+                "predicate": "IsChallengeNew()",
+                "value": true
+              }
+            },
+            {
+              "ops": [
+                {
+                  "code": "ChallengeNewBadge.SetVisibility(1)",
+                  "op": "SetVisibility",
+                  "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+                  "pseudocode_index": 11,
+                  "value": 1,
+                  "value_enum": "Collapsed",
+                  "widget": "ChallengeNewBadge"
+                }
+              ],
+              "when": {
+                "predicate": "IsChallengeNew()",
+                "value": false
+              }
+            }
+          ],
+          "when": {
+            "predicate": "IsChallengeUnlocked()",
+            "value": true
+          }
+        },
+        {
+          "ops": [
+            {
+              "code": "Button_Challenge.SetVisibility(1)",
+              "op": "SetVisibility",
+              "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+              "pseudocode_index": 9,
+              "value": 1,
+              "value_enum": "Collapsed",
+              "widget": "Button_Challenge"
+            },
+            {
+              "code": "ChallengeNewBadge.SetVisibility(1)",
+              "op": "SetVisibility",
+              "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+              "pseudocode_index": 11,
+              "value": 1,
+              "value_enum": "Collapsed",
+              "widget": "ChallengeNewBadge"
+            }
+          ],
+          "when": {
+            "predicate": "IsChallengeUnlocked()",
+            "value": false
+          }
+        }
+      ],
+      "callers": [
+        {
+          "code": "RefreshChallengeButton()",
+          "function": "Clear SaveData",
+          "line_label": null,
+          "pseudocode_index": 5
+        },
+        {
+          "code": "RefreshChallengeButton()",
+          "function": "ExecuteUbergraph_WB_Title",
+          "line_label": "L7711",
+          "pseudocode_index": 561
+        }
+      ],
+      "confidence": "confirmed from lifted Blueprint pseudocode",
+      "function": "RefreshChallengeButton",
+      "name": "refresh_challenge_button",
+      "predicates": [
+        "BCS_PlayerProgressSubsystem.IsChallengeUnlocked()",
+        "BCS_PlayerProgressSubsystem.IsChallengeNew()"
+      ],
+      "pseudocode": [
+        "CallFunc_GetGameInstanceSubsystem_ReturnValue = SubsystemBlueprintLibrary.GetGameInstanceSubsystem(self, Class'BCS_PlayerProgressSubsystem')",
+        "CallFunc_IsChallengeUnlocked_ReturnValue = CallFunc_GetGameInstanceSubsystem_ReturnValue->BCS_PlayerProgressSubsystem.IsChallengeUnlocked()",
+        "if (!CallFunc_IsChallengeUnlocked_ReturnValue) goto L253",
+        "Button_Challenge.SetVisibility(4)",
+        "CallFunc_GetGameInstanceSubsystem_ReturnValue_1 = SubsystemBlueprintLibrary.GetGameInstanceSubsystem(self, Class'BCS_PlayerProgressSubsystem')",
+        "CallFunc_IsChallengeNew_ReturnValue = CallFunc_GetGameInstanceSubsystem_ReturnValue_1->BCS_PlayerProgressSubsystem.IsChallengeNew()",
+        "if (!CallFunc_IsChallengeNew_ReturnValue) goto L296",
+        "ChallengeNewBadge.SetVisibility(3)",
+        "goto L334",
+        "Button_Challenge.SetVisibility(1)",
+        "goto L124",
+        "ChallengeNewBadge.SetVisibility(1)",
+        "return ()"
+      ],
+      "status": "confirmed",
+      "visibility_ops": [
+        {
+          "code": "Button_Challenge.SetVisibility(4)",
+          "op": "SetVisibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "pseudocode_index": 3,
+          "value": 4,
+          "value_enum": "SelfHitTestInvisible",
+          "widget": "Button_Challenge"
+        },
+        {
+          "code": "ChallengeNewBadge.SetVisibility(3)",
+          "op": "SetVisibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "pseudocode_index": 7,
+          "value": 3,
+          "value_enum": "HitTestInvisible",
+          "widget": "ChallengeNewBadge"
+        },
+        {
+          "code": "Button_Challenge.SetVisibility(1)",
+          "op": "SetVisibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "pseudocode_index": 9,
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "Button_Challenge"
+        },
+        {
+          "code": "ChallengeNewBadge.SetVisibility(1)",
+          "op": "SetVisibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "pseudocode_index": 11,
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "ChallengeNewBadge"
+        }
+      ]
+    }
+  },
+  "schema": "dgps4.ui_title_state_spec/1",
+  "state_to_widget_projection": {
+    "note": "Widget ops implied by recovered WB_Title rules; not yet applied by the committed p18 bindings/runtime.",
+    "ops_by_state": {
+      "has_save=false,challenge_unlocked=false,challenge_new=false": [
+        {
+          "enabled": false,
+          "op": "set_enabled",
+          "path": "Root/VerticalBox_0/Button_Continue",
+          "source": "DoesSaveDataExist()",
+          "widget": "Button_Continue"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "Button_Challenge"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "ChallengeNewBadge"
+        }
+      ],
+      "has_save=false,challenge_unlocked=false,challenge_new=true": [
+        {
+          "enabled": false,
+          "op": "set_enabled",
+          "path": "Root/VerticalBox_0/Button_Continue",
+          "source": "DoesSaveDataExist()",
+          "widget": "Button_Continue"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "Button_Challenge"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "ChallengeNewBadge"
+        }
+      ],
+      "has_save=false,challenge_unlocked=true,challenge_new=false": [
+        {
+          "enabled": false,
+          "op": "set_enabled",
+          "path": "Root/VerticalBox_0/Button_Continue",
+          "source": "DoesSaveDataExist()",
+          "widget": "Button_Continue"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==true",
+          "value": 4,
+          "value_enum": "SelfHitTestInvisible",
+          "widget": "Button_Challenge"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "source": "RefreshChallengeButton IsChallengeNew()",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "ChallengeNewBadge"
+        }
+      ],
+      "has_save=false,challenge_unlocked=true,challenge_new=true": [
+        {
+          "enabled": false,
+          "op": "set_enabled",
+          "path": "Root/VerticalBox_0/Button_Continue",
+          "source": "DoesSaveDataExist()",
+          "widget": "Button_Continue"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==true",
+          "value": 4,
+          "value_enum": "SelfHitTestInvisible",
+          "widget": "Button_Challenge"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "source": "RefreshChallengeButton IsChallengeNew()",
+          "value": 3,
+          "value_enum": "HitTestInvisible",
+          "widget": "ChallengeNewBadge"
+        }
+      ],
+      "has_save=true,challenge_unlocked=false,challenge_new=false": [
+        {
+          "enabled": true,
+          "op": "set_enabled",
+          "path": "Root/VerticalBox_0/Button_Continue",
+          "source": "DoesSaveDataExist()",
+          "widget": "Button_Continue"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "Button_Challenge"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "ChallengeNewBadge"
+        }
+      ],
+      "has_save=true,challenge_unlocked=false,challenge_new=true": [
+        {
+          "enabled": true,
+          "op": "set_enabled",
+          "path": "Root/VerticalBox_0/Button_Continue",
+          "source": "DoesSaveDataExist()",
+          "widget": "Button_Continue"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "Button_Challenge"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==false",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "ChallengeNewBadge"
+        }
+      ],
+      "has_save=true,challenge_unlocked=true,challenge_new=false": [
+        {
+          "enabled": true,
+          "op": "set_enabled",
+          "path": "Root/VerticalBox_0/Button_Continue",
+          "source": "DoesSaveDataExist()",
+          "widget": "Button_Continue"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==true",
+          "value": 4,
+          "value_enum": "SelfHitTestInvisible",
+          "widget": "Button_Challenge"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "source": "RefreshChallengeButton IsChallengeNew()",
+          "value": 1,
+          "value_enum": "Collapsed",
+          "widget": "ChallengeNewBadge"
+        }
+      ],
+      "has_save=true,challenge_unlocked=true,challenge_new=true": [
+        {
+          "enabled": true,
+          "op": "set_enabled",
+          "path": "Root/VerticalBox_0/Button_Continue",
+          "source": "DoesSaveDataExist()",
+          "widget": "Button_Continue"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge",
+          "source": "RefreshChallengeButton IsChallengeUnlocked()==true",
+          "value": 4,
+          "value_enum": "SelfHitTestInvisible",
+          "widget": "Button_Challenge"
+        },
+        {
+          "op": "set_visibility",
+          "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+          "source": "RefreshChallengeButton IsChallengeNew()",
+          "value": 3,
+          "value_enum": "HitTestInvisible",
+          "widget": "ChallengeNewBadge"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "all_checks_ok": true,
+    "check_count": 18,
+    "checks_passed": 18,
+    "projection_state_count": 8,
+    "rule_count": 5
+  },
+  "task": "p18",
+  "visibility_enum": {
+    "confidence": "UE ESlateVisibility order; 1=Collapsed corroborated by layout defaults and collapsible branches, 4/3=visible states corroborated by the unlocked branch showing a Collapsed-by-default button/badge",
+    "values": {
+      "Collapsed": 1,
+      "Hidden": 2,
+      "HitTestInvisible": 3,
+      "SelfHitTestInvisible": 4,
+      "Visible": 0
+    }
+  }
+}
