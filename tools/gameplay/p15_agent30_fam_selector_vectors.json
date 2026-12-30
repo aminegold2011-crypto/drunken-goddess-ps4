@@ -1,0 +1,5733 @@
+{
+ "schema": "p15-agent30-fam-selector-vectors-v1",
+ "task": "p15",
+ "agent": 30,
+ "description": "Helper vectors for the decoded p04 U09 Fam-skill selector chain: SelectRandomFamSkillItem 0x144df6270, WeightedPicker 0x144df35a0, UniformPicker 0x144df3e30, FamWeightScale 0x144ded240 and helper routines. Expected values are derived from the shipping-exe instructions.",
+ "float32_notes": "Float outputs pass through IEEE-754 binary32 at the exe's mulss/divss instructions; expected JSON floats are stored rounded/approx and the probe/test compares float results with rel_tol=1e-6, abs_tol=1e-6.",
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "count": 221,
+ "worlds": {
+  "requirements": {
+   "items": {
+    "plain": {
+     "key": "Item/Plain",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec1": {
+     "key": "Item/Spec1",
+     "enabled": true,
+     "required_special_drink_count": 1,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec2": {
+     "key": "Item/Spec2",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "drinkx": {
+     "key": "Item/DrinkX",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "drinkx_y": {
+     "key": "Item/DrinkXY",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx",
+      "dy"
+     ]
+    },
+    "drinky_missing": {
+     "key": "Item/DrinkYMissing",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy",
+      "missing"
+     ]
+    },
+    "unresolved_drink": {
+     "key": "Item/UnresolvedDrink",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    },
+    "both": {
+     "key": "Item/Both",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "fam50": {
+     "key": "Item/Fam50",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 50,
+     "tags": []
+    },
+    "fam100": {
+     "key": "Item/Fam100",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 100,
+     "tags": []
+    },
+    "famneg": {
+     "key": "Item/FamNeg",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": -10,
+     "tags": []
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": []
+  },
+  "context": {
+   "items": {
+    "a": {
+     "key": "Item/A",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "b": {
+     "key": "Item/B",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    },
+    "c": {
+     "key": "Item/C",
+     "enabled": false,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "d": {
+     "key": "Item/D",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [
+      "fire",
+      "ice"
+     ],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "e": {
+     "key": "Item/E",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy"
+     ]
+    },
+    "f": {
+     "key": "Item/F",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "g": {
+     "key": "Item/G",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    },
+    "h": {
+     "key": "Item/H",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 30,
+     "tags": []
+    },
+    "j": {
+     "key": "Item/J",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 20,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 30,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    }
+   ],
+   "modifiers": {
+    "item": [
+     {
+      "item": "a",
+      "weight": 0.5
+     },
+     {
+      "item": "a",
+      "weight": 0.25
+     },
+     {
+      "key": "Item/B",
+      "weight": 0.0
+     },
+     {
+      "key": "Item/D",
+      "weight": 2.0
+     },
+     {
+      "key": "Item/H",
+      "weight": -1.0
+     },
+     {
+      "ref_item": "f",
+      "weight": 0.75
+     }
+    ],
+    "pair": [
+     {
+      "item": "a",
+      "weight": 0.5
+     },
+     {
+      "key": "Item/B",
+      "weight": 0.25
+     },
+     {
+      "key": "Item/F",
+      "weight": 2.0
+     },
+     {
+      "key": "Item/G",
+      "weight": -2.0
+     }
+    ],
+    "waivers": [
+     {
+      "item": "a"
+     },
+     {
+      "key": "Item/D"
+     },
+     {
+      "ref_item": "e"
+     }
+    ]
+   },
+   "game_levels": {
+    "lv_basic": {
+     "rounds": [
+      {
+       "word_0": 1,
+       "fam_table_level": 0,
+       "word_8": 2,
+       "word_12": 3
+      },
+      {
+       "word_0": 4,
+       "fam_table_level": 2,
+       "word_8": 5,
+       "word_12": 6
+      }
+     ],
+     "items": [
+      {
+       "item": "a",
+       "weight": 2.0,
+       "scaling_mode": 0,
+       "change_cost": 100
+      },
+      {
+       "item": "b",
+       "weight": 0.5,
+       "scaling_mode": 1,
+       "change_cost": 50
+      },
+      {
+       "item": "c",
+       "weight": 10.0,
+       "scaling_mode": 0,
+       "change_cost": 1
+      },
+      {
+       "item": "d",
+       "weight": 1.5,
+       "scaling_mode": 2,
+       "change_cost": 200
+      },
+      {
+       "item": "h",
+       "weight": -1.0,
+       "scaling_mode": 0,
+       "change_cost": 5
+      },
+      {
+       "item": "e",
+       "weight": 0.0,
+       "scaling_mode": 0,
+       "change_cost": 6
+      },
+      {
+       "item": null,
+       "path": "Missing/Thing",
+       "weight": 4.0,
+       "scaling_mode": 0,
+       "change_cost": 7
+      },
+      {
+       "item": "g",
+       "weight": 1.0,
+       "scaling_mode": 1,
+       "change_cost": 77
+      }
+     ],
+     "combo_base_chance": 0.4,
+     "combo_cost_percent": 100,
+     "combos": []
+    },
+    "lv_keyonly": {
+     "rounds": [],
+     "items": [
+      {
+       "item": null,
+       "path": "Item/A",
+       "weight": 1.0,
+       "scaling_mode": 0,
+       "change_cost": 321
+      }
+     ]
+    },
+    "lv_noitems": {
+     "rounds": [],
+     "items": [],
+     "combos": []
+    },
+    "lv_last": {
+     "rounds": [
+      {
+       "word_0": 7,
+       "fam_table_level": 2,
+       "word_8": 8,
+       "word_12": 9
+      },
+      {
+       "word_0": 10,
+       "fam_table_level": 3,
+       "word_8": 11,
+       "word_12": 12
+      }
+     ],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "scaling_mode": 0,
+       "change_cost": 5
+      }
+     ],
+     "combos": []
+    }
+   },
+   "rules": {
+    "rule3": {
+     "game_levels": [
+      "lv_basic",
+      "lv_combos",
+      "lv_last"
+     ]
+    },
+    "rule1": {
+     "game_levels": [
+      "lv_basic"
+     ]
+    },
+    "rule_unresolved": {
+     "game_levels": [
+      "missing_level"
+     ]
+    }
+   },
+   "progresses": {
+    "p_mid": {
+     "current_level_index": 1,
+     "current_round_index": 0,
+     "rule_data": "rule3",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_byte254": {
+     "current_level_index": 1,
+     "byte_254": 1,
+     "rule_data": "rule3",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_last": {
+     "current_level_index": 3,
+     "current_round_index": 0,
+     "rule_data": "rule3",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_rule1": {
+     "current_level_index": 1,
+     "rule_data": "rule1",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_norule": {
+     "current_level_index": 1,
+     "rule_data": null,
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_unresolved": {
+     "current_level_index": 1,
+     "rule_data": "rule_unresolved",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_override": {
+     "current_level_index": 3,
+     "current_round_index": 1,
+     "field_1dc": 2,
+     "flag_1e0": true,
+     "rule_data": "rule3",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_override_noflag": {
+     "current_level_index": 3,
+     "current_round_index": 1,
+     "field_1dc": 2,
+     "flag_1e0": false,
+     "rule_data": "rule3",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_round0": {
+     "current_level_index": 3,
+     "current_round_index": 0,
+     "rule_data": "rule3",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_round5": {
+     "current_level_index": 3,
+     "current_round_index": 5,
+     "rule_data": "rule3",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_idx2": {
+     "current_level_index": 2,
+     "current_round_index": 0,
+     "rule_data": "rule3",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_norule_idx5": {
+     "current_level_index": 5,
+     "rule_data": null,
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    }
+   }
+  },
+  "uniform_raw": {
+   "items": {
+    "a": {
+     "key": "Item/A",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "b": {
+     "key": "Item/B",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    }
+   },
+   "owned": [],
+   "modifiers": {
+    "item": [
+     {
+      "item": "a",
+      "weight": 0.0
+     },
+     {
+      "item": "b",
+      "weight": 0.0
+     }
+    ],
+    "pair": [],
+    "waivers": []
+   }
+  },
+  "weighted": {
+   "items": {
+    "a": {
+     "key": "Item/A",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "b": {
+     "key": "Item/B",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    },
+    "c": {
+     "key": "Item/C",
+     "enabled": false,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "d": {
+     "key": "Item/D",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [
+      "fire",
+      "ice"
+     ],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "e": {
+     "key": "Item/E",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy"
+     ]
+    },
+    "f": {
+     "key": "Item/F",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "g": {
+     "key": "Item/G",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    },
+    "j": {
+     "key": "Item/J",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 20,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 30,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    }
+   ],
+   "game_levels": {
+    "lv_basiccombos": {
+     "rounds": [],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "change_cost": 100
+      },
+      {
+       "item": "b",
+       "weight": 1.0,
+       "change_cost": 150
+      },
+      {
+       "item": "d",
+       "weight": 1.0,
+       "change_cost": 200
+      },
+      {
+       "item": "f",
+       "weight": 1.0,
+       "change_cost": 300
+      },
+      {
+       "item": "g",
+       "weight": 1.0,
+       "change_cost": 75
+      }
+     ],
+     "combo_base_chance": 0.4,
+     "combo_cost_percent": 100,
+     "combos": [
+      {
+       "primary": "a",
+       "partner": "b",
+       "weight": 4.0,
+       "scaling_mode": 0,
+       "change_cost": 111
+      },
+      {
+       "primary": "d",
+       "partner": null,
+       "weight": 3.0,
+       "scaling_mode": 1,
+       "change_cost": 222
+      },
+      {
+       "random_pair": true,
+       "weight": 2.0,
+       "scaling_mode": 0
+      },
+      {
+       "primary": "c",
+       "partner": null,
+       "weight": 100.0,
+       "scaling_mode": 0,
+       "change_cost": 9
+      },
+      {
+       "primary": "a",
+       "partner": null,
+       "weight": 0.0,
+       "scaling_mode": 0,
+       "change_cost": 9
+      },
+      {
+       "primary": "f",
+       "partner": "g",
+       "weight": 5.0,
+       "scaling_mode": 2,
+       "change_cost": 333
+      }
+     ]
+    },
+    "lv_edgecombos": {
+     "rounds": [],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "change_cost": 10
+      },
+      {
+       "item": "b",
+       "weight": 1.0,
+       "change_cost": 20
+      },
+      {
+       "item": "f",
+       "weight": 1.0,
+       "change_cost": 30
+      },
+      {
+       "item": "g",
+       "weight": 1.0,
+       "change_cost": 40
+      }
+     ],
+     "combo_base_chance": 0.5,
+     "combos": [
+      {
+       "primary": "a",
+       "partner": {
+        "item": null,
+        "path": "Missing/Partner"
+       },
+       "weight": 50.0,
+       "change_cost": 900
+      },
+      {
+       "primary": "a",
+       "partner": "a",
+       "weight": 50.0,
+       "change_cost": 901
+      },
+      {
+       "primary": "a",
+       "partner": "c",
+       "weight": 50.0,
+       "change_cost": 902
+      },
+      {
+       "primary": "a",
+       "partner": "j",
+       "weight": 50.0,
+       "change_cost": 903
+      },
+      {
+       "primary": "a",
+       "partner": {
+        "item": "f",
+        "path": null
+       },
+       "weight": 3.0,
+       "change_cost": 444
+      },
+      {
+       "primary": "a",
+       "partner": "b",
+       "weight": 2.0,
+       "change_cost": 555
+      },
+      {
+       "primary": "a",
+       "partner": null,
+       "weight": 0.0,
+       "change_cost": 904
+      },
+      {
+       "primary": "f",
+       "partner": "g",
+       "weight": 2.0,
+       "scaling_mode": 3,
+       "change_cost": 666
+      }
+     ]
+    }
+   },
+   "candidate_sets": {
+    "cand_basic": [
+     {
+      "item": "a",
+      "weight": 1.0
+     },
+     {
+      "item": "b",
+      "weight": 2.0
+     },
+     {
+      "item": "d",
+      "weight": 1.5
+     },
+     {
+      "item": "f",
+      "weight": 3.0
+     },
+     {
+      "item": "g",
+      "weight": 1.0
+     }
+    ],
+    "cand_only_a": [
+     {
+      "item": "a",
+      "weight": 1.0
+     }
+    ],
+    "cand_edge": [
+     {
+      "item": "a",
+      "weight": 1.0
+     },
+     {
+      "item": "b",
+      "weight": 2.0
+     },
+     {
+      "item": "f",
+      "weight": 3.0
+     },
+     {
+      "item": "g",
+      "weight": 1.0
+     }
+    ]
+   }
+  },
+  "weighted_mod": {
+   "items": {
+    "a": {
+     "key": "Item/A",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "b": {
+     "key": "Item/B",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    },
+    "c": {
+     "key": "Item/C",
+     "enabled": false,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "d": {
+     "key": "Item/D",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [
+      "fire",
+      "ice"
+     ],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "e": {
+     "key": "Item/E",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy"
+     ]
+    },
+    "f": {
+     "key": "Item/F",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "g": {
+     "key": "Item/G",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    },
+    "j": {
+     "key": "Item/J",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 20,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 30,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    }
+   ],
+   "modifiers": {
+    "item": [
+     {
+      "item": "a",
+      "weight": 0.5
+     },
+     {
+      "item": "b",
+      "weight": 0.0
+     },
+     {
+      "key": "Item/D",
+      "weight": 2.0
+     }
+    ],
+    "pair": [
+     {
+      "item": "a",
+      "weight": 0.5
+     },
+     {
+      "key": "Item/F",
+      "weight": 2.0
+     }
+    ],
+    "waivers": []
+   },
+   "game_levels": {
+    "lv_mods": {
+     "rounds": [],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "change_cost": 1
+      },
+      {
+       "item": "b",
+       "weight": 1.0,
+       "change_cost": 2
+      },
+      {
+       "item": "d",
+       "weight": 1.0,
+       "change_cost": 3
+      },
+      {
+       "item": "e",
+       "weight": 1.0,
+       "change_cost": 4
+      },
+      {
+       "item": "f",
+       "weight": 1.0,
+       "change_cost": 5
+      },
+      {
+       "item": "g",
+       "weight": 1.0,
+       "change_cost": 6
+      }
+     ],
+     "combos": [
+      {
+       "primary": "f",
+       "partner": "g",
+       "weight": 2.0,
+       "change_cost": 10
+      },
+      {
+       "primary": "a",
+       "partner": "f",
+       "weight": 2.0,
+       "change_cost": 20
+      },
+      {
+       "primary": "d",
+       "partner": "e",
+       "weight": 3.0,
+       "change_cost": 30
+      },
+      {
+       "primary": "b",
+       "partner": "g",
+       "weight": 2.0,
+       "change_cost": 40
+      }
+     ]
+    },
+    "lv_zeroweight": {
+     "rounds": [],
+     "items": [
+      {
+       "item": "b",
+       "weight": 1.0,
+       "change_cost": 1
+      }
+     ],
+     "combos": [
+      {
+       "primary": "b",
+       "partner": "g",
+       "weight": 2.0,
+       "change_cost": 77
+      }
+     ]
+    }
+   },
+   "candidate_sets": {
+    "cand_mods": [
+     {
+      "item": "a",
+      "weight": 1.0
+     },
+     {
+      "item": "b",
+      "weight": 1.0
+     },
+     {
+      "item": "d",
+      "weight": 1.0
+     },
+     {
+      "item": "e",
+      "weight": 1.0
+     },
+     {
+      "item": "f",
+      "weight": 1.0
+     },
+     {
+      "item": "g",
+      "weight": 1.0
+     }
+    ]
+   }
+  },
+  "select": {
+   "items": {
+    "a": {
+     "key": "Item/A",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "b": {
+     "key": "Item/B",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    },
+    "c": {
+     "key": "Item/C",
+     "enabled": false,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "d": {
+     "key": "Item/D",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [
+      "fire",
+      "ice"
+     ],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "e": {
+     "key": "Item/E",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy"
+     ]
+    },
+    "f": {
+     "key": "Item/F",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "fire"
+     ]
+    },
+    "g": {
+     "key": "Item/G",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [
+      "ice"
+     ]
+    },
+    "j": {
+     "key": "Item/J",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 20,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 30,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    }
+   ],
+   "game_levels": {
+    "lv_selector": {
+     "rounds": [
+      {
+       "word_0": 1,
+       "fam_table_level": 0,
+       "word_8": 9,
+       "word_12": 9
+      }
+     ],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "change_cost": 100
+      },
+      {
+       "item": "b",
+       "weight": 2.0,
+       "change_cost": 150
+      },
+      {
+       "item": "c",
+       "weight": 100.0,
+       "change_cost": 1
+      },
+      {
+       "item": "f",
+       "weight": 3.0,
+       "change_cost": 200
+      }
+     ],
+     "combo_base_chance": 0.5,
+     "combo_cost_percent": 100,
+     "combos": [
+      {
+       "primary": "a",
+       "partner": "b",
+       "weight": 4.0,
+       "change_cost": 111
+      },
+      {
+       "primary": "f",
+       "partner": null,
+       "weight": 3.0,
+       "change_cost": 222
+      }
+     ]
+    },
+    "lv_no_combos": {
+     "rounds": [],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "change_cost": 10
+      },
+      {
+       "item": "b",
+       "weight": 3.0,
+       "change_cost": 20
+      }
+     ],
+     "combos": [],
+     "combo_base_chance": 0.8
+    },
+    "lv_zero_items": {
+     "rounds": [],
+     "items": [],
+     "combos": []
+    },
+    "lv_badcombo": {
+     "rounds": [],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "change_cost": 10
+      }
+     ],
+     "combo_base_chance": 1.0,
+     "combos": [
+      {
+       "primary": "c",
+       "partner": "b",
+       "weight": 5.0,
+       "change_cost": 9
+      }
+     ]
+    },
+    "lv_emptyitems_combo": {
+     "rounds": [],
+     "items": [],
+     "combo_base_chance": 1.0,
+     "combos": [
+      {
+       "primary": "a",
+       "partner": "b",
+       "weight": 1.0,
+       "change_cost": 88
+      }
+     ]
+    },
+    "lv_last": {
+     "rounds": [
+      {
+       "word_0": 7,
+       "fam_table_level": 2,
+       "word_8": 8,
+       "word_12": 9
+      },
+      {
+       "word_0": 10,
+       "fam_table_level": 3,
+       "word_8": 11,
+       "word_12": 12
+      }
+     ],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "scaling_mode": 0,
+       "change_cost": 5
+      }
+     ],
+     "combos": []
+    }
+   },
+   "rules": {
+    "rule_main": {
+     "game_levels": [
+      "lv_selector"
+     ]
+    },
+    "rule_nocombos": {
+     "game_levels": [
+      "lv_no_combos"
+     ]
+    },
+    "rule_zero": {
+     "game_levels": [
+      "lv_zero_items"
+     ],
+     "fallback_items": [
+      "e",
+      "c",
+      "missing"
+     ]
+    },
+    "rule_zero_multi": {
+     "game_levels": [
+      "lv_zero_items"
+     ],
+     "fallback_items": [
+      "e",
+      "a",
+      "b"
+     ]
+    },
+    "rule_zero_empty": {
+     "game_levels": [
+      "lv_zero_items"
+     ],
+     "fallback_items": []
+    },
+    "rule_zero_missing": {
+     "game_levels": [
+      "lv_zero_items"
+     ],
+     "fallback_items": [
+      "missing",
+      "c"
+     ]
+    },
+    "rule_badcombo": {
+     "game_levels": [
+      "lv_badcombo"
+     ]
+    },
+    "rule_multi": {
+     "game_levels": [
+      "lv_selector",
+      "lv_no_combos",
+      "lv_last"
+     ]
+    }
+   },
+   "progresses": {
+    "p_sel": {
+     "current_level_index": 1,
+     "rule_data": "rule_main",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_nocombos": {
+     "current_level_index": 1,
+     "rule_data": "rule_nocombos",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_badcombo": {
+     "current_level_index": 1,
+     "rule_data": "rule_badcombo",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_zero": {
+     "current_level_index": 1,
+     "rule_data": "rule_zero",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_zero_multi": {
+     "current_level_index": 1,
+     "rule_data": "rule_zero_multi",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_zero_empty": {
+     "current_level_index": 1,
+     "rule_data": "rule_zero_empty",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_zero_missing": {
+     "current_level_index": 1,
+     "rule_data": "rule_zero_missing",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    },
+    "p_emptycombo": {
+     "current_level_index": 1,
+     "rule_data": "rule_multi",
+     "owned": [
+      {
+       "drink_id": 10,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 20,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      },
+      {
+       "drink_id": 30,
+       "byte_30": true,
+       "byte_48": true,
+       "byte_49": false
+      }
+     ]
+    }
+   },
+   "actors": {
+    "a_sel": {
+     "progress": "p_sel",
+     "rule_data": "rule_main",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_sel_cur0": {
+     "progress": "p_sel",
+     "rule_data": "rule_main",
+     "cur_fam_alcohol": 0,
+     "max_fam_alcohol": 14
+    },
+    "a_nocombos": {
+     "progress": "p_nocombos",
+     "rule_data": "rule_nocombos",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_badcombo": {
+     "progress": "p_badcombo",
+     "rule_data": "rule_badcombo",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_zero": {
+     "progress": "p_zero",
+     "rule_data": "rule_zero",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_zero_multi": {
+     "progress": "p_zero_multi",
+     "rule_data": "rule_zero_multi",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_zero_empty": {
+     "progress": "p_zero_empty",
+     "rule_data": "rule_zero_empty",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_zero_missing": {
+     "progress": "p_zero_missing",
+     "rule_data": "rule_zero_missing",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_zero_no_rd": {
+     "progress": "p_zero",
+     "rule_data": null,
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_noprogress": {
+     "progress": null,
+     "rule_data": "rule_zero",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    }
+   }
+  },
+  "ctx_select": {
+   "items": {
+    "a": {
+     "key": "Item/A",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "b": {
+     "key": "Item/B",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    }
+   },
+   "owned": [],
+   "modifiers": {
+    "item": [
+     {
+      "item": "a",
+      "weight": 0.5
+     },
+     {
+      "item": "b",
+      "weight": 0.0
+     }
+    ],
+    "pair": [],
+    "waivers": []
+   },
+   "game_levels": {
+    "lv": {
+     "rounds": [],
+     "items": [
+      {
+       "item": "a",
+       "weight": 1.0,
+       "change_cost": 1
+      },
+      {
+       "item": "b",
+       "weight": 3.0,
+       "change_cost": 2
+      }
+     ],
+     "combos": []
+    }
+   },
+   "rules": {
+    "rule": {
+     "game_levels": [
+      "lv"
+     ]
+    }
+   },
+   "progresses": {
+    "p_rule_ctx": {
+     "current_level_index": 1,
+     "byte_254": 1,
+     "rule_data": "rule",
+     "owned": []
+    },
+    "p_default_ctx": {
+     "current_level_index": 1,
+     "byte_254": 0,
+     "rule_data": "rule",
+     "owned": []
+    }
+   },
+   "actors": {
+    "a_rule_ctx": {
+     "progress": "p_rule_ctx",
+     "rule_data": "rule",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    },
+    "a_default_ctx": {
+     "progress": "p_default_ctx",
+     "rule_data": "rule",
+     "cur_fam_alcohol": 7,
+     "max_fam_alcohol": 14
+    }
+   }
+  },
+  "req_empty": {
+   "items": {
+    "plain": {
+     "key": "Item/Plain",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec1": {
+     "key": "Item/Spec1",
+     "enabled": true,
+     "required_special_drink_count": 1,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec2": {
+     "key": "Item/Spec2",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "drinkx": {
+     "key": "Item/DrinkX",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "drinkx_y": {
+     "key": "Item/DrinkXY",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx",
+      "dy"
+     ]
+    },
+    "drinky_missing": {
+     "key": "Item/DrinkYMissing",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy",
+      "missing"
+     ]
+    },
+    "unresolved_drink": {
+     "key": "Item/UnresolvedDrink",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    },
+    "both": {
+     "key": "Item/Both",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "fam50": {
+     "key": "Item/Fam50",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 50,
+     "tags": []
+    },
+    "fam100": {
+     "key": "Item/Fam100",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 100,
+     "tags": []
+    },
+    "famneg": {
+     "key": "Item/FamNeg",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": -10,
+     "tags": []
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": []
+  },
+  "req_one": {
+   "items": {
+    "plain": {
+     "key": "Item/Plain",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec1": {
+     "key": "Item/Spec1",
+     "enabled": true,
+     "required_special_drink_count": 1,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec2": {
+     "key": "Item/Spec2",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "drinkx": {
+     "key": "Item/DrinkX",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "drinkx_y": {
+     "key": "Item/DrinkXY",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx",
+      "dy"
+     ]
+    },
+    "drinky_missing": {
+     "key": "Item/DrinkYMissing",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy",
+      "missing"
+     ]
+    },
+    "unresolved_drink": {
+     "key": "Item/UnresolvedDrink",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    },
+    "both": {
+     "key": "Item/Both",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "fam50": {
+     "key": "Item/Fam50",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 50,
+     "tags": []
+    },
+    "fam100": {
+     "key": "Item/Fam100",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 100,
+     "tags": []
+    },
+    "famneg": {
+     "key": "Item/FamNeg",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": -10,
+     "tags": []
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    }
+   ]
+  },
+  "req_two": {
+   "items": {
+    "plain": {
+     "key": "Item/Plain",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec1": {
+     "key": "Item/Spec1",
+     "enabled": true,
+     "required_special_drink_count": 1,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec2": {
+     "key": "Item/Spec2",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "drinkx": {
+     "key": "Item/DrinkX",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "drinkx_y": {
+     "key": "Item/DrinkXY",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx",
+      "dy"
+     ]
+    },
+    "drinky_missing": {
+     "key": "Item/DrinkYMissing",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy",
+      "missing"
+     ]
+    },
+    "unresolved_drink": {
+     "key": "Item/UnresolvedDrink",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    },
+    "both": {
+     "key": "Item/Both",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "fam50": {
+     "key": "Item/Fam50",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 50,
+     "tags": []
+    },
+    "fam100": {
+     "key": "Item/Fam100",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 100,
+     "tags": []
+    },
+    "famneg": {
+     "key": "Item/FamNeg",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": -10,
+     "tags": []
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 20,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    }
+   ]
+  },
+  "req_two_same": {
+   "items": {
+    "plain": {
+     "key": "Item/Plain",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec1": {
+     "key": "Item/Spec1",
+     "enabled": true,
+     "required_special_drink_count": 1,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec2": {
+     "key": "Item/Spec2",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "drinkx": {
+     "key": "Item/DrinkX",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "drinkx_y": {
+     "key": "Item/DrinkXY",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx",
+      "dy"
+     ]
+    },
+    "drinky_missing": {
+     "key": "Item/DrinkYMissing",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy",
+      "missing"
+     ]
+    },
+    "unresolved_drink": {
+     "key": "Item/UnresolvedDrink",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    },
+    "both": {
+     "key": "Item/Both",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "fam50": {
+     "key": "Item/Fam50",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 50,
+     "tags": []
+    },
+    "fam100": {
+     "key": "Item/Fam100",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 100,
+     "tags": []
+    },
+    "famneg": {
+     "key": "Item/FamNeg",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": -10,
+     "tags": []
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 20,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": true
+    },
+    null
+   ]
+  },
+  "req_invalid": {
+   "items": {
+    "plain": {
+     "key": "Item/Plain",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec1": {
+     "key": "Item/Spec1",
+     "enabled": true,
+     "required_special_drink_count": 1,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec2": {
+     "key": "Item/Spec2",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "drinkx": {
+     "key": "Item/DrinkX",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "drinkx_y": {
+     "key": "Item/DrinkXY",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx",
+      "dy"
+     ]
+    },
+    "drinky_missing": {
+     "key": "Item/DrinkYMissing",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy",
+      "missing"
+     ]
+    },
+    "unresolved_drink": {
+     "key": "Item/UnresolvedDrink",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    },
+    "both": {
+     "key": "Item/Both",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "fam50": {
+     "key": "Item/Fam50",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 50,
+     "tags": []
+    },
+    "fam100": {
+     "key": "Item/Fam100",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 100,
+     "tags": []
+    },
+    "famneg": {
+     "key": "Item/FamNeg",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": -10,
+     "tags": []
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": false,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 20,
+     "byte_30": true,
+     "byte_48": false,
+     "byte_49": false
+    },
+    {
+     "drink_id": 30,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": true
+    }
+   ]
+  },
+  "req_three": {
+   "items": {
+    "plain": {
+     "key": "Item/Plain",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec1": {
+     "key": "Item/Spec1",
+     "enabled": true,
+     "required_special_drink_count": 1,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "spec2": {
+     "key": "Item/Spec2",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 0,
+     "tags": []
+    },
+    "drinkx": {
+     "key": "Item/DrinkX",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "drinkx_y": {
+     "key": "Item/DrinkXY",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dx",
+      "dy"
+     ]
+    },
+    "drinky_missing": {
+     "key": "Item/DrinkYMissing",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "dy",
+      "missing"
+     ]
+    },
+    "unresolved_drink": {
+     "key": "Item/UnresolvedDrink",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 0,
+     "tags": [],
+     "required_drinks": [
+      "missing"
+     ]
+    },
+    "both": {
+     "key": "Item/Both",
+     "enabled": true,
+     "required_special_drink_count": 2,
+     "required_fam_alcohol_percent": 50,
+     "tags": [],
+     "required_drinks": [
+      "dx"
+     ]
+    },
+    "fam50": {
+     "key": "Item/Fam50",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 50,
+     "tags": []
+    },
+    "fam100": {
+     "key": "Item/Fam100",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": 100,
+     "tags": []
+    },
+    "famneg": {
+     "key": "Item/FamNeg",
+     "enabled": true,
+     "required_special_drink_count": 0,
+     "required_fam_alcohol_percent": -10,
+     "tags": []
+    }
+   },
+   "drinks": {
+    "dx": {
+     "drink_id": 10,
+     "name": "DrinkX"
+    },
+    "dy": {
+     "drink_id": 20,
+     "name": "DrinkY"
+    }
+   },
+   "owned": [
+    {
+     "drink_id": 10,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 20,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    },
+    {
+     "drink_id": 30,
+     "byte_30": true,
+     "byte_48": true,
+     "byte_49": false
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "H001",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 0,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "mode 0 None returns 1.0f (0x144ded2a2)"
+  },
+  {
+   "id": "H002",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 1,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.5,
+   "note": "mode 1 ratio cur/max = 0.5 (0x144ded270..29a)"
+  },
+  {
+   "id": "H003",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 1,
+    "cur": 0,
+    "maxv": 14
+   },
+   "expect": 0.0,
+   "note": "mode 1 ratio 0"
+  },
+  {
+   "id": "H004",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 1,
+    "cur": -2,
+    "maxv": 14
+   },
+   "expect": 0.0,
+   "note": "mode 1 negative ratio clamped by maxss 0"
+  },
+  {
+   "id": "H005",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 1,
+    "cur": 20,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "mode 1 ratio >1 clamped by minss 1.0f"
+  },
+  {
+   "id": "H006",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 1,
+    "cur": 5,
+    "maxv": 0
+   },
+   "expect": 0.0,
+   "note": "mode 1 max<=0 returns 0 (0x144ded29b)"
+  },
+  {
+   "id": "H007",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 1,
+    "cur": 5,
+    "maxv": -4
+   },
+   "expect": 0.0,
+   "note": "mode 1 negative max<=0 returns 0"
+  },
+  {
+   "id": "H008",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 2,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 2.0,
+   "note": "mode 2 2*cur==max -> 2.0f (0x144ded259..26f)"
+  },
+  {
+   "id": "H009",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 2,
+    "cur": 8,
+    "maxv": 14
+   },
+   "expect": 2.0,
+   "note": "mode 2 2*cur>max -> 2.0f"
+  },
+  {
+   "id": "H010",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 2,
+    "cur": 6,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "mode 2 2*cur<max -> 1.0f"
+  },
+  {
+   "id": "H011",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 2,
+    "cur": -1,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "mode 2 negative cur -> 1.0f"
+  },
+  {
+   "id": "H012",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 2,
+    "cur": 5,
+    "maxv": 0
+   },
+   "expect": 1.0,
+   "note": "mode 2 max<=0 -> falls to default 1.0f"
+  },
+  {
+   "id": "H013",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 3,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "mode 3 EBCS_MAX/unhandled -> 1.0f"
+  },
+  {
+   "id": "H014",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 255,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "mode 255 unhandled -> 1.0f"
+  },
+  {
+   "id": "H015",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 257,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.5,
+   "note": "mode read from cl: 257 & 0xff == 1 -> ratio 0.5"
+  },
+  {
+   "id": "H016",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": -1,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "mode read from cl: -1 & 0xff == 255 -> 1.0f"
+  },
+  {
+   "id": "H017",
+   "fn": "fam_weight_scale",
+   "args": {
+    "mode": 1,
+    "cur": 1,
+    "maxv": 3
+   },
+   "expect": 0.3333333333333333,
+   "note": "mode 1 f32(1/3)"
+  },
+  {
+   "id": "H018",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 0,
+    "cur": 7,
+    "maxv": 14,
+    "weight": 3.5
+   },
+   "expect": 3.5,
+   "note": "mode 0 scale 1.0 -> weight unchanged 3.5"
+  },
+  {
+   "id": "H019",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 1,
+    "cur": 7,
+    "maxv": 14,
+    "weight": 3.5
+   },
+   "expect": 1.75,
+   "note": "mode 1 scale 0.5 * 3.5 = 1.75"
+  },
+  {
+   "id": "H020",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 2,
+    "cur": 7,
+    "maxv": 14,
+    "weight": 3.5
+   },
+   "expect": 7.0,
+   "note": "mode 2 scale 2.0 * 3.5 = 7.0"
+  },
+  {
+   "id": "H021",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 1,
+    "cur": 7,
+    "maxv": 14,
+    "weight": -2.0
+   },
+   "expect": 0.0,
+   "note": "negative scaled weight sanitised to 0 (comiss jae)"
+  },
+  {
+   "id": "H022",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 1,
+    "cur": 7,
+    "maxv": 14,
+    "weight": 0.0
+   },
+   "expect": 0.0,
+   "note": "zero scaled weight -> 0"
+  },
+  {
+   "id": "H023",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 0,
+    "cur": 7,
+    "maxv": 14,
+    "weight": 1e-30
+   },
+   "expect": 1e-30,
+   "note": "tiny positive unchanged"
+  },
+  {
+   "id": "H024",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 2,
+    "cur": 7,
+    "maxv": 14,
+    "weight": 3e+38
+   },
+   "expect": 0.0,
+   "note": "f32 overflow to +inf -> non-finite sanitised to 0"
+  },
+  {
+   "id": "H025",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 1,
+    "cur": 20,
+    "maxv": 14,
+    "weight": 2.0
+   },
+   "expect": 2.0,
+   "note": "mode 1 clamped scale 1.0 * 2.0 = 2.0"
+  },
+  {
+   "id": "H026",
+   "fn": "effective_weight",
+   "args": {
+    "mode": 2,
+    "cur": 6,
+    "maxv": 14,
+    "weight": -1.0
+   },
+   "expect": 0.0,
+   "note": "mode 2 scale 1.0 * -1.0 -> negative sanitised 0"
+  },
+  {
+   "id": "H027",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.25,
+   "note": "chance=clamp(0.5)*clamp(7/14)=0.25"
+  },
+  {
+   "id": "H028",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 1.5,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.5,
+   "note": "chance clamp minss 1.0 -> 1.0 * 0.5 = 0.5"
+  },
+  {
+   "id": "H029",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": -0.2,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.0,
+   "note": "negative chance maxss 0 -> 0"
+  },
+  {
+   "id": "H030",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 0.5,
+    "cur": 28,
+    "maxv": 14
+   },
+   "expect": 0.5,
+   "note": "cur/max ratio clamped to 1 -> 0.5"
+  },
+  {
+   "id": "H031",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 0
+   },
+   "expect": 0.0,
+   "note": "max<=0 -> ratio 0"
+  },
+  {
+   "id": "H032",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": -4
+   },
+   "expect": 0.0,
+   "note": "negative max<=0 -> ratio 0"
+  },
+  {
+   "id": "H033",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 0.4,
+    "cur": 21,
+    "maxv": 28
+   },
+   "expect": 0.3,
+   "note": "f32(0.4)*f32(0.75) = 0.3000000119 (owner W061 stored 0.3)"
+  },
+  {
+   "id": "H034",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 0.0,
+    "cur": 14,
+    "maxv": 14
+   },
+   "expect": 0.0,
+   "note": "zero chance"
+  },
+  {
+   "id": "H035",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 1.0,
+    "cur": 14,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "chance 1.0 and ratio 1.0"
+  },
+  {
+   "id": "H036",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": -5.0,
+    "cur": -3,
+    "maxv": 14
+   },
+   "expect": 0.0,
+   "note": "both negative clamps -> 0"
+  },
+  {
+   "id": "H037",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 2.0,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.5,
+   "note": "chance clamped 1 * 0.5 = 0.5"
+  },
+  {
+   "id": "H038",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 2.0,
+    "cur": 20,
+    "maxv": 14
+   },
+   "expect": 1.0,
+   "note": "both clamp to 1 -> 1.0"
+  },
+  {
+   "id": "H039",
+   "fn": "chance_probability",
+   "args": {
+    "chance_raw": 1.0,
+    "cur": 1,
+    "maxv": 3
+   },
+   "expect": 0.3333333333333333,
+   "note": "ratio f32(1/3)"
+  },
+  {
+   "id": "H040",
+   "fn": "selector_chance",
+   "args": {
+    "gate": 0,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.0,
+   "note": "gate 0 (combo count==0) -> selector chance 0"
+  },
+  {
+   "id": "H041",
+   "fn": "selector_chance",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.25,
+   "note": "gate 1 -> chance_probability 0.25"
+  },
+  {
+   "id": "H042",
+   "fn": "selector_chance",
+   "args": {
+    "gate": 2,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.25,
+   "note": "non-zero gate is truthy -> 0.25"
+  },
+  {
+   "id": "H043",
+   "fn": "selector_chance",
+   "args": {
+    "gate": -1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.25,
+   "note": "negative gate is truthy -> 0.25"
+  },
+  {
+   "id": "H044",
+   "fn": "selector_chance",
+   "args": {
+    "gate": 1,
+    "chance_raw": 1.5,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.5,
+   "note": "clamped chance 1 * ratio 0.5"
+  },
+  {
+   "id": "H045",
+   "fn": "selector_chance",
+   "args": {
+    "gate": 1,
+    "chance_raw": -0.2,
+    "cur": 7,
+    "maxv": 14
+   },
+   "expect": 0.0,
+   "note": "negative chance -> 0"
+  },
+  {
+   "id": "H046",
+   "fn": "selector_chance",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 28,
+    "maxv": 14
+   },
+   "expect": 0.5,
+   "note": "ratio clamp 1 -> 0.5"
+  },
+  {
+   "id": "H047",
+   "fn": "selector_chance",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 0
+   },
+   "expect": 0.0,
+   "note": "max<=0 -> 0"
+  },
+  {
+   "id": "H048",
+   "fn": "selector_chance",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.4,
+    "cur": 21,
+    "maxv": 28
+   },
+   "expect": 0.3,
+   "note": "f32 product 0.3000000119"
+  },
+  {
+   "id": "H049",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 0
+   },
+   "expect": 0.0,
+   "note": "rand&0x7fff=0 -> 0.0f"
+  },
+  {
+   "id": "H050",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 1
+   },
+   "expect": 3.0518509447574615e-05,
+   "note": "f32(1)*0x38000100f"
+  },
+  {
+   "id": "H051",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 8191
+   },
+   "expect": 0.24997711181640625,
+   "note": "threshold just below 0.25"
+  },
+  {
+   "id": "H052",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 8192
+   },
+   "expect": 0.25000762939453125,
+   "note": "threshold just above 0.25"
+  },
+  {
+   "id": "H053",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 16383
+   },
+   "expect": 0.4999847412109375,
+   "note": "threshold just below 0.5"
+  },
+  {
+   "id": "H054",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 16384
+   },
+   "expect": 0.5000152587890625,
+   "note": "threshold just above 0.5"
+  },
+  {
+   "id": "H055",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 32767
+   },
+   "expect": 1.0,
+   "note": "32767*0x38000100f rounds in f32 to exactly 1.0"
+  },
+  {
+   "id": "H056",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 32768
+   },
+   "expect": 0.0,
+   "note": "mask 0x7fff -> 0"
+  },
+  {
+   "id": "H057",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": -1
+   },
+   "expect": 1.0,
+   "note": "mask 0x7fff -> 32767 -> 1.0"
+  },
+  {
+   "id": "H058",
+   "fn": "selector_rand_threshold",
+   "args": {
+    "rand15": 70000
+   },
+   "expect": 0.13623462617397308,
+   "note": "70000 & 0x7fff = 4464"
+  },
+  {
+   "id": "H059",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 0,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14,
+    "rand15": 0
+   },
+   "expect": false,
+   "note": "gate 0 -> never weighted"
+  },
+  {
+   "id": "H060",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.0,
+    "cur": 7,
+    "maxv": 14,
+    "rand15": 0
+   },
+   "expect": false,
+   "note": "chance 0 -> not weighted (jbe skips rand)"
+  },
+  {
+   "id": "H061",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14,
+    "rand15": 0
+   },
+   "expect": true,
+   "note": "chance .25 > threshold 0 -> weighted"
+  },
+  {
+   "id": "H062",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14,
+    "rand15": 8191
+   },
+   "expect": true,
+   "note": "chance .25 > .249977 -> weighted"
+  },
+  {
+   "id": "H063",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14,
+    "rand15": 8192
+   },
+   "expect": false,
+   "note": "chance .25 <= .250008 -> not weighted"
+  },
+  {
+   "id": "H064",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14,
+    "rand15": 16383
+   },
+   "expect": false,
+   "note": "chance .25 <= .499985"
+  },
+  {
+   "id": "H065",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 1.0,
+    "cur": 14,
+    "maxv": 14,
+    "rand15": 32767
+   },
+   "expect": false,
+   "note": "threshold rounds to 1.0; strict > fails"
+  },
+  {
+   "id": "H066",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14,
+    "rand15": 32767
+   },
+   "expect": false,
+   "note": "Wait: .25 > 1.0 false -> corrected below"
+  },
+  {
+   "id": "H067",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 14,
+    "maxv": 14,
+    "rand15": 16383
+   },
+   "expect": true,
+   "note": "chance .5 > .499985 -> weighted"
+  },
+  {
+   "id": "H068",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 14,
+    "maxv": 14,
+    "rand15": 16384
+   },
+   "expect": false,
+   "note": "chance .5 <= .500015 -> not weighted"
+  },
+  {
+   "id": "H069",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 7,
+    "maxv": 14,
+    "rand15": 70000
+   },
+   "expect": true,
+   "note": "raw 70000 masked to 4464; threshold .13623 < .25"
+  },
+  {
+   "id": "H070",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 28,
+    "maxv": 14,
+    "rand15": 16384
+   },
+   "expect": false,
+   "note": "ratio clamp 1 -> chance .5 <= threshold .50001526 -> not weighted"
+  },
+  {
+   "id": "H071",
+   "fn": "selector_uses_weighted",
+   "args": {
+    "gate": 1,
+    "chance_raw": 0.5,
+    "cur": 28,
+    "maxv": 14,
+    "rand15": 16383
+   },
+   "expect": true,
+   "note": "ratio clamp 1 -> chance .5 > .499985 -> weighted"
+  },
+  {
+   "id": "H072",
+   "fn": "requirements_met",
+   "args": {
+    "item": "plain"
+   },
+   "world": "req_empty",
+   "expect": true,
+   "note": "no requirements -> true immediately"
+  },
+  {
+   "id": "H073",
+   "fn": "requirements_met",
+   "args": {
+    "item": "spec1"
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "spec1 needs >=1 valid distinct drink; empty -> false"
+  },
+  {
+   "id": "H074",
+   "fn": "requirements_met",
+   "args": {
+    "item": "spec1"
+   },
+   "world": "req_one",
+   "expect": true,
+   "note": "spec1 one valid id10 -> true"
+  },
+  {
+   "id": "H075",
+   "fn": "requirements_met",
+   "args": {
+    "item": "spec2"
+   },
+   "world": "req_one",
+   "expect": false,
+   "note": "spec2 one valid distinct -> false"
+  },
+  {
+   "id": "H076",
+   "fn": "requirements_met",
+   "args": {
+    "item": "spec2"
+   },
+   "world": "req_two",
+   "expect": true,
+   "note": "spec2 two valid distinct ids -> true"
+  },
+  {
+   "id": "H077",
+   "fn": "requirements_met",
+   "args": {
+    "item": "spec2"
+   },
+   "world": "req_two_same",
+   "expect": false,
+   "note": "spec2 duplicate id10 + invalid 20 + null -> distinct=1 -> false"
+  },
+  {
+   "id": "H078",
+   "fn": "requirements_met",
+   "args": {
+    "item": "spec2"
+   },
+   "world": "req_invalid",
+   "expect": false,
+   "note": "spec2 byte30/48/49 filter all entries -> distinct=0 -> false"
+  },
+  {
+   "id": "H079",
+   "fn": "requirements_met",
+   "args": {
+    "item": "spec2"
+   },
+   "world": "req_three",
+   "expect": true,
+   "note": "spec2 three valid distinct -> true"
+  },
+  {
+   "id": "H080",
+   "fn": "requirements_met",
+   "args": {
+    "item": "drinkx"
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "required drink dx absent -> false"
+  },
+  {
+   "id": "H081",
+   "fn": "requirements_met",
+   "args": {
+    "item": "drinkx"
+   },
+   "world": "req_one",
+   "expect": true,
+   "note": "required drink dx id10 present -> true"
+  },
+  {
+   "id": "H082",
+   "fn": "requirements_met",
+   "args": {
+    "item": "drinkx"
+   },
+   "world": "req_invalid",
+   "expect": true,
+   "note": "required-drink membership ignores owned flags (id10 present)"
+  },
+  {
+   "id": "H083",
+   "fn": "requirements_met",
+   "args": {
+    "item": "drinkx_y"
+   },
+   "world": "req_one",
+   "expect": false,
+   "note": "required dx+dy, only dx -> false"
+  },
+  {
+   "id": "H084",
+   "fn": "requirements_met",
+   "args": {
+    "item": "drinkx_y"
+   },
+   "world": "req_two",
+   "expect": true,
+   "note": "required dx+dy both present -> true"
+  },
+  {
+   "id": "H085",
+   "fn": "requirements_met",
+   "args": {
+    "item": "drinkx_y"
+   },
+   "world": "req_invalid",
+   "expect": true,
+   "note": "membership ignores owned validity flags (ids 10,20 present)"
+  },
+  {
+   "id": "H086",
+   "fn": "requirements_met",
+   "args": {
+    "item": "drinky_missing"
+   },
+   "world": "req_two",
+   "expect": false,
+   "note": "second required soft ref unresolved -> false"
+  },
+  {
+   "id": "H087",
+   "fn": "requirements_met",
+   "args": {
+    "item": "unresolved_drink"
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "unresolved required drink -> false"
+  },
+  {
+   "id": "H088",
+   "fn": "requirements_met",
+   "args": {
+    "item": "both"
+   },
+   "world": "req_two",
+   "expect": true,
+   "note": "spec2 (ids10,20) + dx present -> requirements true"
+  },
+  {
+   "id": "H089",
+   "fn": "requirements_met",
+   "args": {
+    "item": null
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "null item -> false"
+  },
+  {
+   "id": "H090",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "plain",
+    "cur": -5,
+    "maxv": -1,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": true,
+   "note": "req<=0 -> true regardless of cur/max/waiver"
+  },
+  {
+   "id": "H091",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam50",
+    "cur": 7,
+    "maxv": 14,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": true,
+   "note": "7*100 == 50*14 boundary -> true (jge)"
+  },
+  {
+   "id": "H092",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam50",
+    "cur": 6,
+    "maxv": 14,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "6*100 < 50*14 -> false"
+  },
+  {
+   "id": "H093",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam50",
+    "cur": 25,
+    "maxv": 50,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": true,
+   "note": "25*100 == 50*50 -> true"
+  },
+  {
+   "id": "H094",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam50",
+    "cur": 0,
+    "maxv": 0,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "req>0 and max<=0 -> false"
+  },
+  {
+   "id": "H095",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam50",
+    "cur": 100,
+    "maxv": 0,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "max==0 -> false even cur>0"
+  },
+  {
+   "id": "H096",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam50",
+    "cur": 14,
+    "maxv": 14,
+    "waiver": true
+   },
+   "world": "req_empty",
+   "expect": true,
+   "note": "waiver true bypasses alcohol check"
+  },
+  {
+   "id": "H097",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam50",
+    "cur": -1,
+    "maxv": 14,
+    "waiver": true
+   },
+   "world": "req_empty",
+   "expect": true,
+   "note": "waiver true bypasses negative cur"
+  },
+  {
+   "id": "H098",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "both",
+    "cur": 14,
+    "maxv": 14,
+    "waiver": true
+   },
+   "world": "req_one",
+   "expect": false,
+   "note": "requirements_met false (spec2) not bypassed by waiver"
+  },
+  {
+   "id": "H099",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "both",
+    "cur": 7,
+    "maxv": 14,
+    "waiver": false
+   },
+   "world": "req_two",
+   "expect": true,
+   "note": "both: spec2+dx met and cur 50% boundary -> true"
+  },
+  {
+   "id": "H100",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "both",
+    "cur": 6,
+    "maxv": 14,
+    "waiver": false
+   },
+   "world": "req_two",
+   "expect": false,
+   "note": "both: requirements met but fam 50% fails"
+  },
+  {
+   "id": "H101",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "both",
+    "cur": 0,
+    "maxv": 14,
+    "waiver": true
+   },
+   "world": "req_two",
+   "expect": true,
+   "note": "both: waiver bypasses fam check (requirements still met)"
+  },
+  {
+   "id": "H102",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "famneg",
+    "cur": -100,
+    "maxv": 0,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": true,
+   "note": "req=-10 <=0 -> true before max check"
+  },
+  {
+   "id": "H103",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam100",
+    "cur": 99,
+    "maxv": 100,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "99*100 < 100*100 -> false"
+  },
+  {
+   "id": "H104",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": "fam100",
+    "cur": 100,
+    "maxv": 100,
+    "waiver": false
+   },
+   "world": "req_empty",
+   "expect": true,
+   "note": "100*100 >= 100*100 -> true"
+  },
+  {
+   "id": "H105",
+   "fn": "fam_alcohol_gate",
+   "args": {
+    "item": null,
+    "cur": 10,
+    "maxv": 20,
+    "waiver": true
+   },
+   "world": "req_empty",
+   "expect": false,
+   "note": "null item -> requirements_met false"
+  },
+  {
+   "id": "H106",
+   "fn": "item_modifier",
+   "args": {
+    "item": "a"
+   },
+   "world": "context",
+   "expect": 0.5,
+   "note": "first matching item entry (key/ref) for a -> 0.5; duplicate 0.25 ignored"
+  },
+  {
+   "id": "H107",
+   "fn": "item_modifier",
+   "args": {
+    "item": "b"
+   },
+   "world": "context",
+   "expect": 0.0,
+   "note": "explicit 0.0 modifier is finite and >=0 -> returned"
+  },
+  {
+   "id": "H108",
+   "fn": "item_modifier",
+   "args": {
+    "item": "c"
+   },
+   "world": "context",
+   "expect": 1.0,
+   "note": "no entry -> default 1.0"
+  },
+  {
+   "id": "H109",
+   "fn": "item_modifier",
+   "args": {
+    "item": "d"
+   },
+   "world": "context",
+   "expect": 2.0,
+   "note": "key-only entry matches d by key -> 2.0"
+  },
+  {
+   "id": "H110",
+   "fn": "item_modifier",
+   "args": {
+    "item": "h"
+   },
+   "world": "context",
+   "expect": 1.0,
+   "note": "matching entry weight -1 fails finite/>=0 -> default 1.0"
+  },
+  {
+   "id": "H111",
+   "fn": "item_modifier",
+   "args": {
+    "item": "f"
+   },
+   "world": "context",
+   "expect": 0.75,
+   "note": "ref-only matching entry for f -> 0.75 (object identity fallback)"
+  },
+  {
+   "id": "H112",
+   "fn": "item_modifier",
+   "args": {
+    "item": "e"
+   },
+   "world": "context",
+   "expect": 1.0,
+   "note": "no item entry -> 1.0"
+  },
+  {
+   "id": "H113",
+   "fn": "item_modifier",
+   "args": {
+    "item": null
+   },
+   "world": "context",
+   "expect": 1.0,
+   "note": "null item returns 1.0 before dereferencing context"
+  },
+  {
+   "id": "H114",
+   "fn": "pair_modifier",
+   "args": {
+    "a": "a",
+    "b": "b"
+   },
+   "world": "context",
+   "expect": 0.125,
+   "note": "lookup(a)=0.5 * lookup(b)=0.25 = 0.125"
+  },
+  {
+   "id": "H115",
+   "fn": "pair_modifier",
+   "args": {
+    "a": "a",
+    "b": null
+   },
+   "world": "context",
+   "expect": 0.5,
+   "note": "pair_modifier multiplies a by null->1.0 = 0.5"
+  },
+  {
+   "id": "H116",
+   "fn": "pair_modifier",
+   "args": {
+    "a": null,
+    "b": null
+   },
+   "world": "context",
+   "expect": 1.0,
+   "note": "both null -> 1.0 * 1.0"
+  },
+  {
+   "id": "H117",
+   "fn": "pair_modifier",
+   "args": {
+    "a": "f",
+    "b": "g"
+   },
+   "world": "context",
+   "expect": 2.0,
+   "note": "f=2.0, g entry -2 invalid -> default1 -> 2.0"
+  },
+  {
+   "id": "H118",
+   "fn": "pair_modifier",
+   "args": {
+    "a": "g",
+    "b": "f"
+   },
+   "world": "context",
+   "expect": 2.0,
+   "note": "symmetric lookup order"
+  },
+  {
+   "id": "H119",
+   "fn": "pair_modifier",
+   "args": {
+    "a": "b",
+    "b": "b"
+   },
+   "world": "context",
+   "expect": 0.0625,
+   "note": "0.25*0.25 (no same-item exclusion in pair modifier)"
+  },
+  {
+   "id": "H120",
+   "fn": "pair_modifier",
+   "args": {
+    "a": "d",
+    "b": "e"
+   },
+   "world": "context",
+   "expect": 1.0,
+   "note": "neither in pair table -> 1.0"
+  },
+  {
+   "id": "H121",
+   "fn": "is_waived",
+   "args": {
+    "item": "a"
+   },
+   "world": "context",
+   "expect": true,
+   "note": "waiver by item pointer/key for a"
+  },
+  {
+   "id": "H122",
+   "fn": "is_waived",
+   "args": {
+    "item": "d"
+   },
+   "world": "context",
+   "expect": true,
+   "note": "waiver by key-only entry for d"
+  },
+  {
+   "id": "H123",
+   "fn": "is_waived",
+   "args": {
+    "item": "e"
+   },
+   "world": "context",
+   "expect": true,
+   "note": "waiver by ref-only entry for e"
+  },
+  {
+   "id": "H124",
+   "fn": "is_waived",
+   "args": {
+    "item": "b"
+   },
+   "world": "context",
+   "expect": false,
+   "note": "b not in waiver list"
+  },
+  {
+   "id": "H125",
+   "fn": "is_waived",
+   "args": {
+    "item": null
+   },
+   "world": "context",
+   "expect": false,
+   "note": "null item -> false"
+  },
+  {
+   "id": "H126",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "a",
+    "b": "b"
+   },
+   "world": "context",
+   "expect": true,
+   "note": "fire vs ice disjoint -> true"
+  },
+  {
+   "id": "H127",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "a",
+    "b": "a"
+   },
+   "world": "context",
+   "expect": false,
+   "note": "same pointer (also same tags) -> false"
+  },
+  {
+   "id": "H128",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "a",
+    "b": null
+   },
+   "world": "context",
+   "expect": false,
+   "note": "null b -> false"
+  },
+  {
+   "id": "H129",
+   "fn": "disjoint_items",
+   "args": {
+    "a": null,
+    "b": "b"
+   },
+   "world": "context",
+   "expect": false,
+   "note": "null a -> false"
+  },
+  {
+   "id": "H130",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "a",
+    "b": "f"
+   },
+   "world": "context",
+   "expect": false,
+   "note": "both tag fire -> not disjoint"
+  },
+  {
+   "id": "H131",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "a",
+    "b": "d"
+   },
+   "world": "context",
+   "expect": false,
+   "note": "fire vs {fire,ice} share fire -> false"
+  },
+  {
+   "id": "H132",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "e",
+    "b": "a"
+   },
+   "world": "context",
+   "expect": true,
+   "note": "empty tag set disjoint with fire -> true"
+  },
+  {
+   "id": "H133",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "e",
+    "b": "e"
+   },
+   "world": "context",
+   "expect": false,
+   "note": "same pointer e -> false before empty-tag shortcut"
+  },
+  {
+   "id": "H134",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "e",
+    "b": "b"
+   },
+   "world": "context",
+   "expect": true,
+   "note": "empty tag set disjoint with ice -> true"
+  },
+  {
+   "id": "H135",
+   "fn": "disjoint_items",
+   "args": {
+    "a": "c",
+    "b": "e"
+   },
+   "world": "context",
+   "expect": true,
+   "note": "distinct pointers, empty tags -> true"
+  },
+  {
+   "id": "H136",
+   "fn": "get_selector_context",
+   "args": {
+    "progress": null
+   },
+   "world": "context",
+   "expect": "default",
+   "note": "null progress -> default context 0x14874f600"
+  },
+  {
+   "id": "H137",
+   "fn": "get_selector_context",
+   "args": {
+    "progress": "p_norule"
+   },
+   "world": "context",
+   "expect": "default",
+   "note": "progress without rule data -> default"
+  },
+  {
+   "id": "H138",
+   "fn": "get_selector_context",
+   "args": {
+    "progress": "p_mid"
+   },
+   "world": "context",
+   "expect": "default",
+   "note": "count>1 but idx 1 != count3, byte254=0 -> default"
+  },
+  {
+   "id": "H139",
+   "fn": "get_selector_context",
+   "args": {
+    "progress": "p_byte254"
+   },
+   "world": "context",
+   "expect": "rule",
+   "note": "byte[+0x254]==1 -> rule data context +0x40"
+  },
+  {
+   "id": "H140",
+   "fn": "get_selector_context",
+   "args": {
+    "progress": "p_last"
+   },
+   "world": "context",
+   "expect": "rule",
+   "note": "count>1 and idx==count(3) -> rule context"
+  },
+  {
+   "id": "H141",
+   "fn": "get_selector_context",
+   "args": {
+    "progress": "p_rule1"
+   },
+   "world": "context",
+   "expect": "default",
+   "note": "count==1 and byte254=0 -> default even if idx==count"
+  },
+  {
+   "id": "H142",
+   "fn": "get_game_selector",
+   "args": {
+    "progress": "p_mid",
+    "one_based_index": 1
+   },
+   "world": "context",
+   "expect": "lv_basic",
+   "note": "1-based index 1 -> game_levels[0]"
+  },
+  {
+   "id": "H143",
+   "fn": "get_game_selector",
+   "args": {
+    "progress": "p_mid",
+    "one_based_index": 2
+   },
+   "world": "context",
+   "expect": null,
+   "note": "1-based index 2 -> game_levels[1] name lv_combos is not among defined game_levels (unresolved soft ref) -> None"
+  },
+  {
+   "id": "H144",
+   "fn": "get_game_selector",
+   "args": {
+    "progress": "p_mid",
+    "one_based_index": 3
+   },
+   "world": "context",
+   "expect": "lv_last",
+   "note": "1-based index 3 -> game_levels[2]"
+  },
+  {
+   "id": "H145",
+   "fn": "get_game_selector",
+   "args": {
+    "progress": "p_mid",
+    "one_based_index": 0
+   },
+   "world": "context",
+   "expect": null,
+   "note": "index 0 -> idx-1=-1 <0 -> None"
+  },
+  {
+   "id": "H146",
+   "fn": "get_game_selector",
+   "args": {
+    "progress": "p_mid",
+    "one_based_index": 4
+   },
+   "world": "context",
+   "expect": null,
+   "note": "index 4 -> idx3 >= count3 -> None"
+  },
+  {
+   "id": "H147",
+   "fn": "get_game_selector",
+   "args": {
+    "progress": "p_mid",
+    "one_based_index": -1
+   },
+   "world": "context",
+   "expect": null,
+   "note": "negative index -> None"
+  },
+  {
+   "id": "H148",
+   "fn": "get_game_selector",
+   "args": {
+    "progress": "p_norule",
+    "one_based_index": 1
+   },
+   "world": "context",
+   "expect": null,
+   "note": "null rule data -> None"
+  },
+  {
+   "id": "H149",
+   "fn": "get_game_selector",
+   "args": {
+    "progress": "p_unresolved",
+    "one_based_index": 1
+   },
+   "world": "context",
+   "expect": null,
+   "note": "level soft ref unresolved -> None"
+  },
+  {
+   "id": "H150",
+   "fn": "round_entry_clamped",
+   "args": {
+    "selector": "lv_basic",
+    "one_based_index": 1
+   },
+   "world": "context",
+   "expect": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "note": "index1 -> rounds[0]"
+  },
+  {
+   "id": "H151",
+   "fn": "round_entry_clamped",
+   "args": {
+    "selector": "lv_basic",
+    "one_based_index": 2
+   },
+   "world": "context",
+   "expect": [
+    4,
+    2,
+    5,
+    6
+   ],
+   "note": "index2 -> rounds[1]"
+  },
+  {
+   "id": "H152",
+   "fn": "round_entry_clamped",
+   "args": {
+    "selector": "lv_basic",
+    "one_based_index": 3
+   },
+   "world": "context",
+   "expect": [
+    4,
+    2,
+    5,
+    6
+   ],
+   "note": "index3 clamps to rounds[1]"
+  },
+  {
+   "id": "H153",
+   "fn": "round_entry_clamped",
+   "args": {
+    "selector": "lv_basic",
+    "one_based_index": 0
+   },
+   "world": "context",
+   "expect": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "note": "index0 -> idx clamp 0 -> rounds[0]"
+  },
+  {
+   "id": "H154",
+   "fn": "round_entry_clamped",
+   "args": {
+    "selector": "lv_basic",
+    "one_based_index": -5
+   },
+   "world": "context",
+   "expect": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "note": "negative index clamps to rounds[0]"
+  },
+  {
+   "id": "H155",
+   "fn": "round_entry_clamped",
+   "args": {
+    "selector": "lv_noitems",
+    "one_based_index": 1
+   },
+   "world": "context",
+   "expect": [
+    0,
+    0,
+    10,
+    0
+   ],
+   "note": "empty rounds -> static default record 0x14793b880"
+  },
+  {
+   "id": "H156",
+   "fn": "round_entry_clamped",
+   "args": {
+    "selector": "lv_noitems",
+    "one_based_index": 99
+   },
+   "world": "context",
+   "expect": [
+    0,
+    0,
+    10,
+    0
+   ],
+   "note": "empty rounds regardless index -> default record"
+  },
+  {
+   "id": "H157",
+   "fn": "effective_selector_index",
+   "args": {
+    "progress": "p_override"
+   },
+   "world": "context",
+   "expect": 4,
+   "note": "last table (idx==count), round+1==[+0x1dc], byte+0x1e0!=0 -> forced 4"
+  },
+  {
+   "id": "H158",
+   "fn": "effective_selector_index",
+   "args": {
+    "progress": "p_override_noflag"
+   },
+   "world": "context",
+   "expect": 3,
+   "note": "override match but flag false -> falls to lv_last clamped round2 fam=3"
+  },
+  {
+   "id": "H159",
+   "fn": "effective_selector_index",
+   "args": {
+    "progress": "p_round0"
+   },
+   "world": "context",
+   "expect": 2,
+   "note": "idx==count, round index0 -> one-based1 -> rounds[0] fam=2"
+  },
+  {
+   "id": "H160",
+   "fn": "effective_selector_index",
+   "args": {
+    "progress": "p_round5"
+   },
+   "world": "context",
+   "expect": 3,
+   "note": "out-of-range round clamps to last round[1] fam=3"
+  },
+  {
+   "id": "H161",
+   "fn": "effective_selector_index",
+   "args": {
+    "progress": "p_mid"
+   },
+   "world": "context",
+   "expect": 1,
+   "note": "idx1 != count -> returns current idx unchanged"
+  },
+  {
+   "id": "H162",
+   "fn": "effective_selector_index",
+   "args": {
+    "progress": "p_idx2"
+   },
+   "world": "context",
+   "expect": 2,
+   "note": "idx2 != count3 -> returns 2 unchanged"
+  },
+  {
+   "id": "H163",
+   "fn": "effective_selector_index",
+   "args": {
+    "progress": "p_rule1"
+   },
+   "world": "context",
+   "expect": 1,
+   "note": "count<=1 -> returns current idx"
+  },
+  {
+   "id": "H164",
+   "fn": "effective_selector_index",
+   "args": {
+    "progress": "p_norule_idx5"
+   },
+   "world": "context",
+   "expect": 5,
+   "note": "rule data null -> returns current idx 5"
+  },
+  {
+   "id": "H165",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_basic",
+    "item": "a"
+   },
+   "world": "context",
+   "expect": 100,
+   "note": "entry a ChangeCost +0x30 = 100"
+  },
+  {
+   "id": "H166",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_basic",
+    "item": "b"
+   },
+   "world": "context",
+   "expect": 50,
+   "note": "entry b = 50"
+  },
+  {
+   "id": "H167",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_basic",
+    "item": "c"
+   },
+   "world": "context",
+   "expect": 1,
+   "note": "entry c = 1 even though disabled"
+  },
+  {
+   "id": "H168",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_basic",
+    "item": "d"
+   },
+   "world": "context",
+   "expect": 200,
+   "note": "entry d = 200"
+  },
+  {
+   "id": "H169",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_basic",
+    "item": "g"
+   },
+   "world": "context",
+   "expect": 77,
+   "note": "entry g = 77"
+  },
+  {
+   "id": "H170",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_basic",
+    "item": "f"
+   },
+   "world": "context",
+   "expect": -1,
+   "note": "f not in lv_basic -> -1"
+  },
+  {
+   "id": "H171",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_basic",
+    "item": null
+   },
+   "world": "context",
+   "expect": -1,
+   "note": "null item -> -1"
+  },
+  {
+   "id": "H172",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_keyonly",
+    "item": "a"
+   },
+   "world": "context",
+   "expect": 321,
+   "note": "fast-path soft-ref key/path compare matches Item/A -> 321"
+  },
+  {
+   "id": "H173",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": "lv_basic",
+    "item": "a"
+   },
+   "world": "context",
+   "expect": 100,
+   "note": "object identity fallback also matches when path equal"
+  },
+  {
+   "id": "H174",
+   "fn": "change_cost_for_item",
+   "args": {
+    "selector": null,
+    "item": "a"
+   },
+   "world": "context",
+   "expect": -1,
+   "note": "null selector -> -1"
+  },
+  {
+   "id": "H175",
+   "fn": "build_candidates",
+   "args": {
+    "selector": "lv_basic",
+    "cur": 7,
+    "maxv": 14
+   },
+   "world": "context",
+   "expect": [
+    {
+     "item": "a",
+     "weight": 2.0
+    },
+    {
+     "item": "b",
+     "weight": 0.25
+    },
+    {
+     "item": "d",
+     "weight": 3.0
+    },
+    {
+     "item": "g",
+     "weight": 0.5
+    }
+   ],
+   "note": "cur7/max14: a mode0 2; b mode1 .5*.5=.25; c disabled skip; d gate+waiver mode2*1.5=3; h raw<0 skip; e raw0 skip; missing unresolved skip; g mode1 1*.5=.5"
+  },
+  {
+   "id": "H176",
+   "fn": "build_candidates",
+   "args": {
+    "selector": "lv_basic",
+    "cur": 0,
+    "maxv": 14
+   },
+   "world": "context",
+   "expect": [
+    {
+     "item": "a",
+     "weight": 2.0
+    },
+    {
+     "item": "b",
+     "weight": 0.0
+    },
+    {
+     "item": "d",
+     "weight": 1.5
+    },
+    {
+     "item": "g",
+     "weight": 0.0
+    }
+   ],
+   "note": "cur0: a=2; b mode1=0; d waived bypasses 50% check, mode2 2*0<14 ->1*1.5=1.5; g=0"
+  },
+  {
+   "id": "H177",
+   "fn": "build_candidates",
+   "args": {
+    "selector": "lv_basic",
+    "cur": 13,
+    "maxv": 0
+   },
+   "world": "context",
+   "expect": [
+    {
+     "item": "a",
+     "weight": 2.0
+    },
+    {
+     "item": "b",
+     "weight": 0.0
+    },
+    {
+     "item": "d",
+     "weight": 1.5
+    },
+    {
+     "item": "g",
+     "weight": 0.0
+    }
+   ],
+   "note": "max0: a=2; b mode1 max<=0 ->0; d waived, mode2 max<=0 ->1.0*1.5=1.5; g=0"
+  },
+  {
+   "id": "H178",
+   "fn": "build_candidates",
+   "args": {
+    "selector": "lv_noitems",
+    "cur": 7,
+    "maxv": 14
+   },
+   "world": "context",
+   "expect": [],
+   "note": "no items -> empty candidate array"
+  },
+  {
+   "id": "H179",
+   "fn": "uniform_picker",
+   "args": {
+    "candidates": [
+     {
+      "item": "a",
+      "weight": 2.0
+     },
+     {
+      "item": "b",
+      "weight": 1.0
+     },
+     {
+      "item": "f",
+      "weight": 1.0
+     }
+    ],
+    "rng": [
+     0
+    ]
+   },
+   "world": "context",
+   "expect": "a",
+   "note": "rng0 target0; a adjusted weight1.0 (0.5*2), b0, f0.75; modSum1.75>0 -> picks a first"
+  },
+  {
+   "id": "H180",
+   "fn": "uniform_picker",
+   "args": {
+    "candidates": [
+     {
+      "item": "a",
+      "weight": 2.0
+     },
+     {
+      "item": "b",
+      "weight": 10.0
+     },
+     {
+      "item": "f",
+      "weight": 1.0
+     }
+    ],
+    "rng": [
+     16384
+    ]
+   },
+   "world": "context",
+   "expect": "a",
+   "note": "target .875; a accum1.0 -> picks a (b zero, f .75 would be second)"
+  },
+  {
+   "id": "H181",
+   "fn": "uniform_picker",
+   "args": {
+    "candidates": [
+     {
+      "item": "a",
+      "weight": 2.0
+     },
+     {
+      "item": "b",
+      "weight": 10.0
+     },
+     {
+      "item": "f",
+      "weight": 1.0
+     }
+    ],
+    "rng": [
+     32767
+    ]
+   },
+   "world": "context",
+   "expect": "f",
+   "note": "pseudo-random max target 1.0*1.75=1.75; a accum1.0 target>1, f accum1.75 target<=1.75 -> f"
+  },
+  {
+   "id": "H182",
+   "fn": "uniform_picker",
+   "args": {
+    "candidates": [
+     {
+      "item": "a",
+      "weight": 2.0
+     },
+     {
+      "item": "f",
+      "weight": 1.0
+     }
+    ],
+    "rng_state": 0
+   },
+   "world": "context",
+   "expect": "a",
+   "note": "xorshift unit 0x3f9b0cb1-1 = .21132481; target f32(.21132481 * 1.75)=.3698 <= a accum1 -> a"
+  },
+  {
+   "id": "H183",
+   "fn": "uniform_picker",
+   "args": {
+    "candidates": [],
+    "rng": []
+   },
+   "world": "context",
+   "expect": null,
+   "note": "empty candidate array -> None; note exe negative count error path not hit"
+  },
+  {
+   "id": "H184",
+   "fn": "uniform_picker",
+   "args": {
+    "candidates": [
+     {
+      "item": "a",
+      "weight": 1.0
+     },
+     {
+      "item": "b",
+      "weight": 3.0
+     }
+    ],
+    "rng": [
+     0
+    ]
+   },
+   "world": "uniform_raw",
+   "expect": "a",
+   "note": "adjusted sum 0 -> raw weights used; rng0 target0 -> a"
+  },
+  {
+   "id": "H185",
+   "fn": "uniform_picker",
+   "args": {
+    "candidates": [
+     {
+      "item": "a",
+      "weight": 1.0
+     },
+     {
+      "item": "b",
+      "weight": 3.0
+     }
+    ],
+    "rng": [
+     16384
+    ]
+   },
+   "world": "uniform_raw",
+   "expect": "b",
+   "note": "raw total4, target .50001526*4=2.000061 > a1 -> b accum4 -> b"
+  },
+  {
+   "id": "H186",
+   "fn": "uniform_picker",
+   "args": {
+    "candidates": [
+     {
+      "item": "a",
+      "weight": 0.0
+     },
+     {
+      "item": "b",
+      "weight": -1.0
+     }
+    ],
+    "rng": [
+     0
+    ]
+   },
+   "world": "uniform_raw",
+   "expect": null,
+   "note": "modSum 0 and rawSum<=0 -> returns None before RNG draw"
+  },
+  {
+   "id": "H187",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_basiccombos",
+    "candidates": "cand_basic",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "a",
+    "secondary": "b",
+    "out_int": 111
+   },
+   "note": "records: g0 w4 s4 (a+b cost111), g1 w1.5 s1.5 (d no partner), g2 random pair w2 s2, g5 w10 s10 (f+g mode2); rng0 target0 -> g0"
+  },
+  {
+   "id": "H188",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_basiccombos",
+    "candidates": "cand_basic",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     16384
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "f",
+    "secondary": "g",
+    "out_int": 333
+   },
+   "note": "total17.5; target .50001526*17.5=8.75027; accum 4,5.5,7.5,17.5 -> g5 f+g cost333"
+  },
+  {
+   "id": "H189",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_basiccombos",
+    "candidates": "cand_basic",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     32767
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "f",
+    "secondary": "g",
+    "out_int": 333
+   },
+   "note": "target factor rounds to 1.0 -> total17.5 -> last positive g5"
+  },
+  {
+   "id": "H190",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_basiccombos",
+    "candidates": "cand_basic",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 1,
+    "rng": [
+     0
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "a",
+    "secondary": "b",
+    "out_int": 111
+   },
+   "note": "flag1 rejects g1 (partner absent); keeps g0,g2,g5; target0 hits first accepted g0 a+b cost111"
+  },
+  {
+   "id": "H191",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_basiccombos",
+    "candidates": "cand_basic",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 1,
+    "rng": [
+     16384
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "f",
+    "secondary": "g",
+    "out_int": 333
+   },
+   "note": "same filtered records total16; target8.00024 > g0 4 + g2 2 + ... wait g2 random pair interval 4..6, target 8>6 -> g5"
+  },
+  {
+   "id": "H192",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_basiccombos",
+    "candidates": "cand_basic",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     12000,
+     0,
+     0,
+     0,
+     8192
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "a",
+    "secondary": "b",
+    "out_int": 250
+   },
+   "note": "target6.40889 hits random-pair g2 (cum4..7.5); attempt1 zeroes pair (a,a) disjoint false; attempt2 (0->a,8192->b); cost(c1=b150 + c2=a100)*100% =250"
+  },
+  {
+   "id": "H193",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_basiccombos",
+    "candidates": "cand_basic",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     12000,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": false,
+    "primary": null,
+    "secondary": null,
+    "out_int": -1
+   },
+   "note": "target hits g2; each of 32 attempts draws uniform 0 twice -> (a,a) same item not disjoint; flag0 returns failure (random-pair group requires >=2 candidates; cand_basic has 5)"
+  },
+  {
+   "id": "H194",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": null,
+    "candidates": "cand_basic",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": []
+   },
+   "world": "weighted",
+   "expect": {
+    "success": false,
+    "primary": null,
+    "secondary": null,
+    "out_int": -1
+   },
+   "note": "null selector -> false before RNG"
+  },
+  {
+   "id": "H195",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_edgecombos",
+    "candidates": "cand_edge",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "a",
+    "secondary": null,
+    "out_int": 444
+   },
+   "note": "edge: e0 missing partner skip, e1 same skip, e2 disabled skip, e3 gate fail skip, e4 partner obj present but path qword 0 -> partner absent (secondary None) accepted weight3; e5 a+b w2; e7 f+g scaling3->1*2 w2; rng0 hits e4 cost444"
+  },
+  {
+   "id": "H196",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_edgecombos",
+    "candidates": "cand_edge",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 1,
+    "rng": [
+     0
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "a",
+    "secondary": "b",
+    "out_int": 555
+   },
+   "note": "flag1 rejects e4 because partner path qword zero; accepted e5 (a,b cost555) and e7 (f,g cost666); target0 hits e5"
+  },
+  {
+   "id": "H197",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_edgecombos",
+    "candidates": "cand_edge",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 1,
+    "rng": [
+     32767
+    ]
+   },
+   "world": "weighted",
+   "expect": {
+    "success": true,
+    "primary": "f",
+    "secondary": "g",
+    "out_int": 666
+   },
+   "note": "flag1 accepted total e5 w2 + e7 w2 =4; target factor1.0*total4 -> second record e7 f+g cost666"
+  },
+  {
+   "id": "H198",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_mods",
+    "candidates": "cand_mods",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "weighted_mod",
+   "expect": {
+    "success": true,
+    "primary": "f",
+    "secondary": "g",
+    "out_int": 10
+   },
+   "note": "m0 f+g: pair(f,g)=2*1=2, secMod g=1, group2*primMod f=1 -> (2*1)*(2*1)=4; sum weights11 -> rng0 hits m0"
+  },
+  {
+   "id": "H199",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_mods",
+    "candidates": "cand_mods",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     16000
+    ]
+   },
+   "world": "weighted_mod",
+   "expect": {
+    "success": true,
+    "primary": "d",
+    "secondary": "e",
+    "out_int": 30
+   },
+   "note": "target .488296*11=5.371; m0 w4, m1 w1 -> cum5, m2 d+e w6 -> cum11; hits m2 cost30"
+  },
+  {
+   "id": "H200",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_mods",
+    "candidates": "cand_mods",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     16384
+    ]
+   },
+   "world": "weighted_mod",
+   "expect": {
+    "success": true,
+    "primary": "d",
+    "secondary": "e",
+    "out_int": 30
+   },
+   "note": "target .50001526*11=5.500168; cum m0 4, m1 5, m2 11 -> m2 d+e cost30"
+  },
+  {
+   "id": "H201",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_mods",
+    "candidates": "cand_mods",
+    "cur": 0,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "weighted_mod",
+   "expect": {
+    "success": true,
+    "primary": "f",
+    "secondary": "g",
+    "out_int": 10
+   },
+   "note": "cur0/max14: m0 f+g mode0 unchanged; m1 a gate req none; pair/weights same -> m0"
+  },
+  {
+   "id": "H202",
+   "fn": "weighted_picker",
+   "args": {
+    "selector": "lv_zeroweight",
+    "candidates": "cand_mods",
+    "cur": 7,
+    "maxv": 14,
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "weighted_mod",
+   "expect": {
+    "success": true,
+    "primary": "b",
+    "secondary": "g",
+    "out_int": 77
+   },
+   "note": "single record primary b has itemModifier 0 -> weight0 scale2; sum weights<=0 -> scales used; target0 picks record; cost77"
+  },
+  {
+   "id": "H203",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_sel",
+    "flag": 1,
+    "rng": [
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": "b",
+    "out_bool": true,
+    "out_int": 111,
+    "path": "weighted"
+   },
+   "note": "arg5 flag=1 bypasses chance; weighted: flag1 rejects c1 partnerless, only c0 remains; rng0 picks c0 -> a,b out_bool1 cost111"
+  },
+  {
+   "id": "H204",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_sel",
+    "flag": 0,
+    "rng": [
+     0,
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": "b",
+    "out_bool": true,
+    "out_int": 111,
+    "path": "weighted"
+   },
+   "note": "combos!=0, chance=.5*7/14=.25; first rand0 threshold0 -> weighted; second rand0 picks c0 a,b cost111"
+  },
+  {
+   "id": "H205",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_sel",
+    "flag": 0,
+    "rng": [
+     8191,
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": "b",
+    "out_bool": true,
+    "out_int": 111,
+    "path": "weighted"
+   },
+   "note": "first rand8191 threshold .249977 < .25 -> weighted; second rand0 picks c0"
+  },
+  {
+   "id": "H206",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_sel",
+    "flag": 0,
+    "rng": [
+     8192,
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "first rand8192 threshold .250008 <= chance .25 false -> skip weighted; uniform candidates weights 1,2,3 sum6; second rand0 -> a"
+  },
+  {
+   "id": "H207",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_sel_cur0",
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "cur0 -> chance0 -> jbe skips weighted without consuming rand; uniform draw0 -> a"
+  },
+  {
+   "id": "H208",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_sel_cur0",
+    "flag": 0,
+    "rng": [
+     8192
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "b",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "cur0 -> uniform only; rand8192 target .2500076*6=1.500046 > a1 <= b accum3 -> b"
+  },
+  {
+   "id": "H209",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_sel_cur0",
+    "flag": 0,
+    "rng": [
+     16384
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "f",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "cur0 -> uniform only; rand16384 target .50001526*6=3.000092 > b accum3 <= f accum6 -> f"
+  },
+  {
+   "id": "H210",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_nocombos",
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "selector+0x158==0 skips chance straight to uniform (NOT weighted): no chance draw, first rand0 -> a"
+  },
+  {
+   "id": "H211",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_nocombos",
+    "flag": 0,
+    "rng": [
+     16384
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "b",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "no combos: uniform weights a1,b3 sum4; rand16384 target2.000061 > a1 -> b"
+  },
+  {
+   "id": "H212",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_nocombos",
+    "flag": 1,
+    "rng": [
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "flag1 tries weighted but no combos -> weighted fails without RNG; uniform draw0 -> a"
+  },
+  {
+   "id": "H213",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_badcombo",
+    "flag": 0,
+    "rng": [
+     0,
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "chance=1.0; rand0 threshold0 -> weighted attempt; bad combo skipped -> weighted false (no RNG); uniform rand0 picks a"
+  },
+  {
+   "id": "H214",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_zero",
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "e",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "fallback"
+   },
+   "note": "selector has no candidates -> fallback actor+0x2d0 list [e,c,missing]; only e enabled/gate -> e"
+  },
+  {
+   "id": "H215",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_zero_multi",
+    "flag": 0,
+    "rng": [
+     16384
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": "a",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "fallback"
+   },
+   "note": "fallback e,a,b each fixed weight1.0 sum3; rand16384 target1.500046 > e1 <= a accum2 -> a"
+  },
+  {
+   "id": "H216",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_zero_empty",
+    "flag": 0,
+    "rng": []
+   },
+   "world": "select",
+   "expect": {
+    "primary": null,
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "fallback"
+   },
+   "note": "empty fallback list -> returns None without RNG"
+  },
+  {
+   "id": "H217",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_zero_missing",
+    "flag": 0,
+    "rng": []
+   },
+   "world": "select",
+   "expect": {
+    "primary": null,
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "fallback"
+   },
+   "note": "all fallback entries unresolved/disabled -> empty candidates -> None without RNG"
+  },
+  {
+   "id": "H218",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_zero_no_rd",
+    "flag": 0,
+    "rng": []
+   },
+   "world": "select",
+   "expect": {
+    "primary": null,
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "fallback"
+   },
+   "note": "actor rule_data null -> fallback returns None"
+  },
+  {
+   "id": "H219",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_noprogress",
+    "flag": 0,
+    "rng": [
+     0
+    ]
+   },
+   "world": "select",
+   "expect": {
+    "primary": null,
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "fallback"
+   },
+   "note": "progress null -> default context/owned empty, no selector; actor.rule_data fallback scanned but e fails required drink dy with empty owned, c disabled, missing unresolved -> None"
+  },
+  {
+   "id": "H220",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_rule_ctx",
+    "flag": 0,
+    "rng": [
+     16384
+    ]
+   },
+   "world": "ctx_select",
+   "expect": {
+    "primary": "a",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "byte254=1 uses rule context: itemModifier a=.5,b=0 -> adjusted sum .5; target .50001526*.5=.250008 -> a"
+  },
+  {
+   "id": "H221",
+   "fn": "select_random_fam_skill_item",
+   "args": {
+    "actor": "a_default_ctx",
+    "flag": 0,
+    "rng": [
+     16384
+    ]
+   },
+   "world": "ctx_select",
+   "expect": {
+    "primary": "b",
+    "out_item": null,
+    "out_bool": false,
+    "out_int": -1,
+    "path": "uniform_candidates"
+   },
+   "note": "byte254=0 uses default context (empty modifiers): raw weights a1,b3; target2.000061 >1 -> b"
+  }
+ ]
+}

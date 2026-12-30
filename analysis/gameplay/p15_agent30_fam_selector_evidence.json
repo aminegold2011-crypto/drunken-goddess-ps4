@@ -1,0 +1,3579 @@
+{
+ "schema": "p15-agent30-fam-selector-evidence-v1",
+ "task": "p15",
+ "agent": 30,
+ "slice": "p04 U09 residual: Fam-skill item selection chain (SelectRandomFamSkillItem, WeightedPicker, UniformPicker, FamWeightScale, gate/requirements, modifiers, selector helpers, EBCS_FamSkillWeightScaling)",
+ "exe": {
+  "relative_path": "Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000",
+  "pe_sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "vsize": 110033836,
+    "rptr": "0x600",
+    "rsize": 110033920
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x68f1000",
+    "vsize": 30649836,
+    "rptr": "0x68f0200",
+    "rsize": 30649856
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x862c000",
+    "vsize": 5535976,
+    "rptr": "0x862b000",
+    "rsize": 1881600
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x8b74000",
+    "vsize": 5503500,
+    "rptr": "0x87f6600",
+    "rsize": 5504000
+   },
+   {
+    "name": ".msvcjmc",
+    "vaddr": "0x90b4000",
+    "vsize": 8,
+    "rptr": "0x8d36200",
+    "rsize": 512
+   },
+   {
+    "name": "_RDATA",
+    "vaddr": "0x90b5000",
+    "vsize": 381968,
+    "rptr": "0x8d36400",
+    "rsize": 382464
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0x9113000",
+    "vsize": 575212,
+    "rptr": "0x8d93a00",
+    "rsize": 575488
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x91a0000",
+    "vsize": 2347544,
+    "rptr": "0x8e20200",
+    "rsize": 2348032
+   }
+  ]
+ },
+ "confidence_legend": {
+  "confirmed": "instruction bytes decoded from the shipping exe and verified by --exe",
+  "inferred": "semantic/role conclusion from data flow or surrounding usage, not line-by-line decoded",
+  "model_abstraction": "host representation choice for the exact exe mechanics (listed in abstractions)"
+ },
+ "counts": {
+  "functions": 21,
+  "instructions": 354,
+  "instructions_with_rip_target": 30,
+  "constants": 5,
+  "strings": 13,
+  "static_objects": 4,
+  "imports": 2,
+  "enum_values": 4
+ },
+ "functions": [
+  {
+   "name": "EnumRegistration",
+   "va": "0x144d052d0",
+   "end": "0x144d05337",
+   "size": 103,
+   "n_insns": 23,
+   "last_insn": "0x144d05336",
+   "last_mnemonic": "ret",
+   "fill_len": 0,
+   "first16": "4883ec2880f9017533488b05d88cdf03",
+   "sha256": "b08f538a22d1068dd1db9f1f762d1841eec2584c7d09014784e0eeb5cb316feb",
+   "note": "EBCS_FamSkillWeightScaling reflection registration 0x144d052d0 (cl==1 class path stores enum record at 0x148afdfb0/+8; other path allocates class slot through 0x1414ede00)"
+  },
+  {
+   "name": "FamAlcoholGate",
+   "va": "0x144dcda50",
+   "end": "0x144dcdac0",
+   "size": 112,
+   "n_insns": 34,
+   "last_insn": "0x144dcdaba",
+   "last_mnemonic": "ret",
+   "fill_len": 5,
+   "first16": "48895c24084889742410574883ec2049",
+   "sha256": "7fbc8ee6c334ca17e8ca3f37b831f5b18300f4624281798258f2003d091de5b6",
+   "note": "RequirementsMet && (waiver || required_fam_alcohol_percent<=0 || max>0 && cur*100 >= percent*max)"
+  },
+  {
+   "name": "RequirementsMet",
+   "va": "0x144dce0f0",
+   "end": "0x144dce340",
+   "size": 592,
+   "n_insns": 160,
+   "last_insn": "0x144dce33e",
+   "last_mnemonic": "ret",
+   "fill_len": 1,
+   "first16": "48895c241855565741564157488d6c24",
+   "sha256": "5d4687263df291d6860a2407ad54c5760c84c05fcaeee6f4b51a1b7df2517863",
+   "note": "item eligibility: distinct special-drink count from owned entries (+0x30!=0,+0x48!=0,+0x49==0) and required DrinkDataAsset ids present in owned list"
+  },
+  {
+   "name": "PairModifierEntryLookup",
+   "va": "0x144de5f80",
+   "end": "0x144de6070",
+   "size": 240,
+   "n_insns": 63,
+   "last_insn": "0x144de6062",
+   "last_mnemonic": "ret",
+   "fill_len": 13,
+   "first16": "48895c2410564883ec50488bf2488bd9",
+   "sha256": "9dd6659be6bc6675e9cf0341e4b93f8ff146657042a9582012f74dd750d586e2",
+   "note": "ctx pair-modifier lookup for one item; default 1.0f; invalid weight -> 1.0f"
+  },
+  {
+   "name": "ModifierEntryResolveHelper",
+   "va": "0x144de6070",
+   "end": "0x144de61c0",
+   "size": 336,
+   "n_insns": 97,
+   "last_insn": "0x144de61bf",
+   "last_mnemonic": "ret",
+   "fill_len": 0,
+   "first16": "40574883ec204889742440488bf1e81d",
+   "sha256": "f80698e1bb61a0717914da66c5b179aad83fad395c7ae47bf7c677a9ba39c690",
+   "note": "delayed entry soft-ref resolver + BCS_FamSkillItemDataAsset class check (shared by ItemModifier/PairEntryLookup/HasWaiver)"
+  },
+  {
+   "name": "DefaultFamModifierContext",
+   "va": "0x144de61c0",
+   "end": "0x144de6230",
+   "size": 112,
+   "n_insns": 20,
+   "last_insn": "0x144de6220",
+   "last_mnemonic": "jmp",
+   "fill_len": 14,
+   "first16": "4883ec288b0d26d1d80365488b042558",
+   "sha256": "7782b00a1bd336d83d19ab38ab88fda97554e86d6e705ca2bf7eac6190861d37",
+   "note": "TLS-guarded static default context getter; normal path returns 0x14874f600 (all table/count qwords zero in image)"
+  },
+  {
+   "name": "PairModifier",
+   "va": "0x144de6230",
+   "end": "0x144de6270",
+   "size": 64,
+   "n_insns": 17,
+   "last_insn": "0x144de626e",
+   "last_mnemonic": "ret",
+   "fill_len": 1,
+   "first16": "40534883ec3048894c2440498bd8488d",
+   "sha256": "89a875bfa5bda58fcb1e277d8e7c9b032969080c63dcba6f8794a3b3c4673bbd",
+   "note": "PairModifierEntryLookup(ctx,a) * PairModifierEntryLookup(ctx,b) in binary32"
+  },
+  {
+   "name": "ItemModifier",
+   "va": "0x144de6270",
+   "end": "0x144de6360",
+   "size": 240,
+   "n_insns": 62,
+   "last_insn": "0x144de6352",
+   "last_mnemonic": "ret",
+   "fill_len": 13,
+   "first16": "4889742410574883ec50488bf2488bf9",
+   "sha256": "a3cdf02782202adc9d502b33d1658b0139ea06814a130b929173a9360796688d",
+   "note": "ctx item-modifier table lookup; default/missing/negative-or-nonfinite weight -> 1.0f"
+  },
+  {
+   "name": "HasWaiver",
+   "va": "0x144de6360",
+   "end": "0x144de6440",
+   "size": 224,
+   "n_insns": 61,
+   "last_insn": "0x144de6432",
+   "last_mnemonic": "ret",
+   "fill_len": 13,
+   "first16": "4889742410574883ec40488bfa488bf1",
+   "sha256": "90f7663b63fece622f582d7407e422949abb0b73f8929540676f2b2f588924fe",
+   "note": "waiver list membership for item: fast key compare then resolved-object identity"
+  },
+  {
+   "name": "ClampedRoundEntry",
+   "va": "0x144de6b00",
+   "end": "0x144de6b40",
+   "size": 64,
+   "n_insns": 18,
+   "last_insn": "0x144de6b36",
+   "last_mnemonic": "ret",
+   "fill_len": 9,
+   "first16": "448b41384c8bc94585c07508488d056d",
+   "sha256": "25a1becbd5155ea9dd84b3046f32a49a1c1b9b02331384756ee7a9b892e2347d",
+   "note": "round record lookup with signed clamp; empty round array returns static record 0x14793b880 {0,0,10,0}"
+  },
+  {
+   "name": "FamWeightScale",
+   "va": "0x144ded240",
+   "end": "0x144ded2b0",
+   "size": 112,
+   "n_insns": 33,
+   "last_insn": "0x144ded2aa",
+   "last_mnemonic": "ret",
+   "fill_len": 5,
+   "first16": "440fb6c984c9745a4183e90174224183",
+   "sha256": "b1a8bf65dbbe0be9659575dd46b859ab66dad128ae432c2b43636899d0e5e64f",
+   "note": "mode 0/unknown->1.0f; mode1 max>0 -> clamp01(f32(cur)/f32(max)) else 0; mode2 max>0 && 2*cur>=max ->2.0f else 1.0f"
+  },
+  {
+   "name": "AbilityTagsDisjoint",
+   "va": "0x144ded3f0",
+   "end": "0x144ded680",
+   "size": 656,
+   "n_insns": 172,
+   "last_insn": "0x144ded678",
+   "last_mnemonic": "ret",
+   "fill_len": 7,
+   "first16": "4c8bdc5553498d6bc84881ec28010000",
+   "sha256": "9afdb60ffeb48f232e2c5d63fa9578c0f58651c9758c407be24456638d5d444b",
+   "note": "non-null, distinct pointer, disjoint ability-tag sets (0x144dcdc30 builds the serialized sets)"
+  },
+  {
+   "name": "ChangeCostForItem",
+   "va": "0x144df0840",
+   "end": "0x144df0940",
+   "size": 256,
+   "n_insns": 71,
+   "last_insn": "0x144df093a",
+   "last_mnemonic": "ret",
+   "fill_len": 5,
+   "first16": "4c8bdc49895b1049897318574883ec40",
+   "sha256": "b149865c29695fe67d0270dd3d5c8cb448110d34e00ff75abf615e8b829acb24",
+   "note": "selector entry ChangeCost (+0x30) by key compare or resolved-object identity; default -1"
+  },
+  {
+   "name": "FindPlayerProgress",
+   "va": "0x144df17e0",
+   "end": "0x144df1890",
+   "size": 176,
+   "n_insns": 53,
+   "last_insn": "0x144df188d",
+   "last_mnemonic": "ret",
+   "fill_len": 2,
+   "first16": "48895c2408574883ec20488bd9e89e5e",
+   "sha256": "12f2edbe28393b56a4813b7717628a37e376a5b985130362f9fa40931d593e36",
+   "note": "GetWorld -> GameInstance -> PlayerProgressSubsystem lookup (actor.progress abstraction)"
+  },
+  {
+   "name": "ResolveFamSkillItemSoftRef",
+   "va": "0x144df2960",
+   "end": "0x144df29e0",
+   "size": 128,
+   "n_insns": 39,
+   "last_insn": "0x144df29da",
+   "last_mnemonic": "ret",
+   "fill_len": 5,
+   "first16": "48895c2408574883ec20488bf9e83ebc",
+   "sha256": "ba18c6feb04fe0417876b748310016577aaf3600a6032f033058cf12874550ea",
+   "note": "soft-ref resolve/lazy-load + exact class check BCS_FamSkillItemDataAsset (0x144cfc2d0)"
+  },
+  {
+   "name": "WeightedPicker",
+   "va": "0x144df35a0",
+   "end": "0x144df3c80",
+   "size": 1760,
+   "n_insns": 433,
+   "last_insn": "0x144df3c77",
+   "last_mnemonic": "jmp",
+   "fill_len": 4,
+   "first16": "4c89442418488954241048894c240855",
+   "sha256": "e1ec40c0122746242025838f3156aa25967439e3f20e9b66a1056cd26ede976c",
+   "note": "combo-group selection: per-group eligibility/weight, weighted or scale fallback sum, random_pair uniform pair loop (<=32) + disjoint/cost; returns success/primary/secondary/outInt"
+  },
+  {
+   "name": "UniformPicker",
+   "va": "0x144df3e30",
+   "end": "0x144df40b0",
+   "size": 640,
+   "n_insns": 159,
+   "last_insn": "0x144df409e",
+   "last_mnemonic": "call",
+   "fill_len": 13,
+   "first16": "4c8bdc49895b1857415641574881ec90",
+   "sha256": "a9e1f1961cde94e6d5289b1564bed3e2677ad59cfc7c975b003eda8b485574e1",
+   "note": "uniform pick over candidates: itemModifier*weight sums f32, target from xorshift-state or rand()*0x38000100f, accumulate until target<=accum"
+  },
+  {
+   "name": "SelectRandomFamSkillItem",
+   "va": "0x144df6270",
+   "end": "0x144df6850",
+   "size": 1504,
+   "n_insns": 359,
+   "last_insn": "0x144df6846",
+   "last_mnemonic": "ret",
+   "fill_len": 9,
+   "first16": "488bc44c8948204c8940184889501048",
+   "sha256": "bb58651fd43745005cbd14d031991eb404356e16280360f001345725fc1e287e",
+   "note": "entry actor rcx, outItem rdx, outBool r8, outInt r9, stack arg5 flag; selects weighted/uniform/fallback and returns primary item"
+  },
+  {
+   "name": "GetFamModifierContext",
+   "va": "0x144e0ab30",
+   "end": "0x144e0abb0",
+   "size": 128,
+   "n_insns": 34,
+   "last_insn": "0x144e0ab9f",
+   "last_mnemonic": "jmp",
+   "fill_len": 12,
+   "first16": "40534883ec20488bd9e8425b67ff84c0",
+   "sha256": "a214e4fd2bbde61226701efde309de80203a63090ed1179fda4b041464545783",
+   "note": "returns rule+0x40 modifier context iff (game_levels count>1 and current_level_idx==count) or byte+0x254==1, else tail-jmps DefaultFamModifierContext; 0x144480680 stub returns false so early dead branches omitted"
+  },
+  {
+   "name": "SelectEffectiveLevelIndex",
+   "va": "0x144e0add0",
+   "end": "0x144e0aec0",
+   "size": 240,
+   "n_insns": 61,
+   "last_insn": "0x144e0aeb5",
+   "last_mnemonic": "ret",
+   "fill_len": 10,
+   "first16": "40534883ec20488bd9e8a25867ff84c0",
+   "sha256": "397a6da96839ec92f9a1f2cdb989d1f4d86af3b7c954a6ddc9a7e16ecc53c67b",
+   "note": "1-based selector index: normal current_level_index; at last level table applies round override (4 or clamped round entry FamTableLevel>0)"
+  },
+  {
+   "name": "ResolveGameLevelDataAsset",
+   "va": "0x144e0aec0",
+   "end": "0x144e0af80",
+   "size": 192,
+   "n_insns": 51,
+   "last_insn": "0x144e0af7a",
+   "last_mnemonic": "ret",
+   "fill_len": 5,
+   "first16": "4883ec284c8b81d00200004d85c00f84",
+   "sha256": "62407a8d6f60a280f9c0b2962e5b0f57c89bd9cc4dc290a3d67b129b7ba83235",
+   "note": "GetGameSelector: 1-based index into rule+0x118 game-level soft refs (stride 0x28), class-checked BCS_GameLevelDataAsset"
+  }
+ ],
+ "instructions": [
+  {
+   "group": "change_cost",
+   "va": "0x144df0856",
+   "n_insns": 1,
+   "bytes": "4885c9",
+   "insn": "test rcx, rcx",
+   "note": "ChangeCostForItem: selector null test"
+  },
+  {
+   "group": "change_cost",
+   "va": "0x144df085f",
+   "n_insns": 1,
+   "bytes": "4885d2",
+   "insn": "test rdx, rdx",
+   "note": "item null test"
+  },
+  {
+   "group": "change_cost",
+   "va": "0x144df0895",
+   "n_insns": 1,
+   "bytes": "486be838",
+   "insn": "imul rbp, rax, 0x38",
+   "note": "imul rbp,rax,0x38 (item entry stride 0x38)"
+  },
+  {
+   "group": "change_cost",
+   "va": "0x144df08aa",
+   "n_insns": 1,
+   "bytes": "e821496dfc",
+   "insn": "call 0x1414c51d0",
+   "note": "call 0x1414c51d0 (key compare entry+8 vs item key)"
+  },
+  {
+   "group": "change_cost",
+   "va": "0x144df08b6",
+   "n_insns": 1,
+   "bytes": "e8f5dc6bfc",
+   "insn": "call 0x1414ae5b0",
+   "note": "call 0x1414ae5b0 soft ref resolve"
+  },
+  {
+   "group": "change_cost",
+   "va": "0x144df08c5",
+   "n_insns": 1,
+   "bytes": "e806baf0ff",
+   "insn": "call 0x144cfc2d0",
+   "note": "call 0x144cfc2d0 BCS_FamSkillItemDataAsset::StaticClass"
+  },
+  {
+   "group": "change_cost",
+   "va": "0x144df08e2",
+   "n_insns": 1,
+   "bytes": "4c3904c8",
+   "insn": "cmp qword ptr [rax + rcx*8], r8",
+   "note": "class chain compare contains FamSkillItem class"
+  },
+  {
+   "group": "change_cost",
+   "va": "0x144df0920",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret -1 (default)"
+  },
+  {
+   "group": "change_cost",
+   "va": "0x144df093a",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61c0",
+   "n_insns": 1,
+   "bytes": "4883ec28",
+   "insn": "sub rsp, 0x28",
+   "note": "DefaultFamModifierContext prologue"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61c4",
+   "n_insns": 1,
+   "bytes": "8b0d26d1d803",
+   "insn": "mov ecx, dword ptr [rip + 0x3d8d126]",
+   "note": "TLS index load",
+   "target_va": "0x148b732f0"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61df",
+   "n_insns": 1,
+   "bytes": "390533abd103",
+   "insn": "cmp dword ptr [rip + 0x3d1ab33], eax",
+   "note": "TLS init guard compare",
+   "target_va": "0x148b00d18"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61e5",
+   "n_insns": 1,
+   "bytes": "7f0c",
+   "insn": "jg 0x144de61f3",
+   "note": "jg 0x144de61f3 TLS init path"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61e7",
+   "n_insns": 1,
+   "bytes": "488d0512949603",
+   "insn": "lea rax, [rip + 0x3969412]",
+   "note": "lea rax,[rip+...] -> static default context 0x14874f600",
+   "target_va": "0x14874f600"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61ee",
+   "n_insns": 1,
+   "bytes": "4883c428",
+   "insn": "add rsp, 0x28",
+   "note": "epilogue of static-default return"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61f2",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret static default context"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61f3",
+   "n_insns": 1,
+   "bytes": "488d0d1eabd103",
+   "insn": "lea rcx, [rip + 0x3d1ab1e]",
+   "note": "TLS init helper path (only if guard greater)",
+   "target_va": "0x148b00d18"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de61fa",
+   "n_insns": 1,
+   "bytes": "e869489e01",
+   "insn": "call 0x1467caa68",
+   "note": ""
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de6206",
+   "n_insns": 1,
+   "bytes": "75df",
+   "insn": "jne 0x144de61e7",
+   "note": ""
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de6208",
+   "n_insns": 1,
+   "bytes": "488d0da1a2af01",
+   "insn": "lea rcx, [rip + 0x1afa2a1]",
+   "note": "",
+   "target_va": "0x1468e04b0"
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de621b",
+   "n_insns": 1,
+   "bytes": "e8dc479e01",
+   "insn": "call 0x1467ca9fc",
+   "note": ""
+  },
+  {
+   "group": "default_context",
+   "va": "0x144de6220",
+   "n_insns": 1,
+   "bytes": "ebc5",
+   "insn": "jmp 0x144de61e7",
+   "note": "jmp back to return static default context"
+  },
+  {
+   "group": "disjoint_items",
+   "va": "0x144ded411",
+   "n_insns": 1,
+   "bytes": "4885c9",
+   "insn": "test rcx, rcx",
+   "note": "AbilityTagsDisjoint: a null test"
+  },
+  {
+   "group": "disjoint_items",
+   "va": "0x144ded41a",
+   "n_insns": 1,
+   "bytes": "4885d2",
+   "insn": "test rdx, rdx",
+   "note": "b null test"
+  },
+  {
+   "group": "disjoint_items",
+   "va": "0x144ded423",
+   "n_insns": 1,
+   "bytes": "483bca",
+   "insn": "cmp rcx, rdx",
+   "note": "a == b pointer test"
+  },
+  {
+   "group": "disjoint_items",
+   "va": "0x144ded438",
+   "n_insns": 1,
+   "bytes": "e8f307feff",
+   "insn": "call 0x144dcdc30",
+   "note": "call 0x144dcdc30 (ability tag set build) for a"
+  },
+  {
+   "group": "disjoint_items",
+   "va": "0x144ded445",
+   "n_insns": 1,
+   "bytes": "e8e607feff",
+   "insn": "call 0x144dcdc30",
+   "note": "call 0x144dcdc30 for b"
+  },
+  {
+   "group": "disjoint_items",
+   "va": "0x144ded5e7",
+   "n_insns": 1,
+   "bytes": "e894c935fc",
+   "insn": "call 0x141149f80",
+   "note": "call 0x141149f80 (set disjoint test)"
+  },
+  {
+   "group": "disjoint_items",
+   "va": "0x144ded661",
+   "n_insns": 1,
+   "bytes": "32c0",
+   "insn": "xor al, al",
+   "note": "return false (xor al,al)"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0add9",
+   "n_insns": 1,
+   "bytes": "e8a25867ff",
+   "insn": "call 0x144480680",
+   "note": "call 0x144480680 stub (always false)"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0adde",
+   "n_insns": 1,
+   "bytes": "84c0",
+   "insn": "test al, al",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ade0",
+   "n_insns": 1,
+   "bytes": "0f85c4000000",
+   "insn": "jne 0x144e0aeaa",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ade6",
+   "n_insns": 1,
+   "bytes": "488b83d0020000",
+   "insn": "mov rax, qword ptr [rbx + 0x2d0]",
+   "note": "progress+0x2d0 rule_data"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0aded",
+   "n_insns": 1,
+   "bytes": "4885c0",
+   "insn": "test rax, rax",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0adf0",
+   "n_insns": 1,
+   "bytes": "0f84b4000000",
+   "insn": "je 0x144e0aeaa",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0adf6",
+   "n_insns": 1,
+   "bytes": "8b8820010000",
+   "insn": "mov ecx, dword ptr [rax + 0x120]",
+   "note": "rule+0x120 game_levels count"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0adfc",
+   "n_insns": 1,
+   "bytes": "83f901",
+   "insn": "cmp ecx, 1",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0adff",
+   "n_insns": 1,
+   "bytes": "0f8ea5000000",
+   "insn": "jle 0x144e0aeaa",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae05",
+   "n_insns": 1,
+   "bytes": "398b9c010000",
+   "insn": "cmp dword ptr [rbx + 0x19c], ecx",
+   "note": "progress+0x19c current_level_index == count?"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae0b",
+   "n_insns": 1,
+   "bytes": "0f8599000000",
+   "insn": "jne 0x144e0aeaa",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae31",
+   "n_insns": 1,
+   "bytes": "83f901",
+   "insn": "cmp ecx, 1",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae36",
+   "n_insns": 1,
+   "bytes": "8b939c010000",
+   "insn": "mov edx, dword ptr [rbx + 0x19c]",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae3e",
+   "n_insns": 1,
+   "bytes": "752c",
+   "insn": "jne 0x144e0ae6c",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae40",
+   "n_insns": 1,
+   "bytes": "488dbb74020000",
+   "insn": "lea rdi, [rbx + 0x274]",
+   "note": "progress+0x274 round index pointer"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae49",
+   "n_insns": 1,
+   "bytes": "ffc0",
+   "insn": "inc eax",
+   "note": "inc eax (round index+1)"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae4b",
+   "n_insns": 1,
+   "bytes": "3983dc010000",
+   "insn": "cmp dword ptr [rbx + 0x1dc], eax",
+   "note": "progress+0x1dc override round index compare"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae53",
+   "n_insns": 1,
+   "bytes": "80bbe001000000",
+   "insn": "cmp byte ptr [rbx + 0x1e0], 0",
+   "note": "progress+0x1e0 flag byte"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae5c",
+   "n_insns": 1,
+   "bytes": "b804000000",
+   "insn": "mov eax, 4",
+   "note": "return 4 override level index"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae79",
+   "n_insns": 1,
+   "bytes": "488bcb",
+   "insn": "mov rcx, rbx",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae7c",
+   "n_insns": 1,
+   "bytes": "e83f000000",
+   "insn": "call 0x144e0aec0",
+   "note": "call 0x144e0aec0 ResolveGameLevelDataAsset"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae86",
+   "n_insns": 1,
+   "bytes": "8b17",
+   "insn": "mov edx, dword ptr [rdi]",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae88",
+   "n_insns": 1,
+   "bytes": "488bc8",
+   "insn": "mov rcx, rax",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae8b",
+   "n_insns": 1,
+   "bytes": "ffc2",
+   "insn": "inc edx",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae8d",
+   "n_insns": 1,
+   "bytes": "e86ebcfdff",
+   "insn": "call 0x144de6b00",
+   "note": "call 0x144de6b00 ClampedRoundEntry"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae92",
+   "n_insns": 1,
+   "bytes": "8b4004",
+   "insn": "mov eax, dword ptr [rax + 4]",
+   "note": "load round entry +4 fam_table_level"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae95",
+   "n_insns": 1,
+   "bytes": "85c0",
+   "insn": "test eax, eax",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae97",
+   "n_insns": 1,
+   "bytes": "7fc8",
+   "insn": "jg 0x144e0ae61",
+   "note": "jg return override level when >0"
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0ae99",
+   "n_insns": 1,
+   "bytes": "8b839c010000",
+   "insn": "mov eax, dword ptr [rbx + 0x19c]",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0aea9",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": ""
+  },
+  {
+   "group": "effective_selector_index",
+   "va": "0x144e0aeb5",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "return current_level_index"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052d0",
+   "n_insns": 1,
+   "bytes": "4883ec28",
+   "insn": "sub rsp, 0x28",
+   "note": "EnumRegistration prologue"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052d4",
+   "n_insns": 1,
+   "bytes": "80f901",
+   "insn": "cmp cl, 1",
+   "note": "cl == 1 (UClass static-class path vs enum display-name path)"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052d7",
+   "n_insns": 1,
+   "bytes": "7533",
+   "insn": "jne 0x144d0530c",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052d9",
+   "n_insns": 1,
+   "bytes": "488b05d88cdf03",
+   "insn": "mov rax, qword ptr [rip + 0x3df8cd8]",
+   "note": "",
+   "target_va": "0x148afdfb8"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052e0",
+   "n_insns": 1,
+   "bytes": "4885c0",
+   "insn": "test rax, rax",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052e3",
+   "n_insns": 1,
+   "bytes": "754d",
+   "insn": "jne 0x144d05332",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052e5",
+   "n_insns": 1,
+   "bytes": "e8b6d2fbff",
+   "insn": "call 0x144cc25a0",
+   "note": "call 0x144cc25a0 (enum helper; also pointer at default ctx+0x108)"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052ea",
+   "n_insns": 1,
+   "bytes": "488bd0",
+   "insn": "mov rdx, rax",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052ed",
+   "n_insns": 1,
+   "bytes": "4c8d05a451be02",
+   "insn": "lea r8, [rip + 0x2be51a4]",
+   "note": "lea r8,[rip+...] -> wide enum name 0x1478ea498",
+   "target_va": "0x1478ea498"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052f4",
+   "n_insns": 1,
+   "bytes": "488d0dd5ffffff",
+   "insn": "lea rcx, [rip - 0x2b]",
+   "note": "lea rcx,[rip-0x2b] -> own function 0x144d052d0",
+   "target_va": "0x144d052d0"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d052fb",
+   "n_insns": 1,
+   "bytes": "e8d06a7cfc",
+   "insn": "call 0x1414cbdd0",
+   "note": "call 0x1414cbdd0 register/allocate enum reflection object"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d05300",
+   "n_insns": 1,
+   "bytes": "488905b18cdf03",
+   "insn": "mov qword ptr [rip + 0x3df8cb1], rax",
+   "note": "store result in enum class slot +8 (0x148afdfb8)",
+   "target_va": "0x148afdfb8"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d05307",
+   "n_insns": 1,
+   "bytes": "4883c428",
+   "insn": "add rsp, 0x28",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d0530b",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d0530c",
+   "n_insns": 1,
+   "bytes": "488b059d8cdf03",
+   "insn": "mov rax, qword ptr [rip + 0x3df8c9d]",
+   "note": "",
+   "target_va": "0x148afdfb0"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d05313",
+   "n_insns": 1,
+   "bytes": "4885c0",
+   "insn": "test rax, rax",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d05316",
+   "n_insns": 1,
+   "bytes": "751a",
+   "insn": "jne 0x144d05332",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d05318",
+   "n_insns": 1,
+   "bytes": "488d1549fca303",
+   "insn": "lea rdx, [rip + 0x3a3fc49]",
+   "note": "lea rdx,[rip+...] -> 0x148744f68 (registration record name pool?)",
+   "target_va": "0x148744f68"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d0531f",
+   "n_insns": 1,
+   "bytes": "488d0d8a8cdf03",
+   "insn": "lea rcx, [rip + 0x3df8c8a]",
+   "note": "lea rcx,[rip+...] -> enum class slot 0x148afdfb0",
+   "target_va": "0x148afdfb0"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d05326",
+   "n_insns": 1,
+   "bytes": "e8d58a7efc",
+   "insn": "call 0x1414ede00",
+   "note": "call 0x1414ede00 init static class slot 0x148afdfb0"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d0532b",
+   "n_insns": 1,
+   "bytes": "488b057e8cdf03",
+   "insn": "mov rax, qword ptr [rip + 0x3df8c7e]",
+   "note": "load class slot 0x148afdfb0",
+   "target_va": "0x148afdfb0"
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d05332",
+   "n_insns": 1,
+   "bytes": "4883c428",
+   "insn": "add rsp, 0x28",
+   "note": ""
+  },
+  {
+   "group": "enum_registration",
+   "va": "0x144d05336",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret"
+  },
+  {
+   "group": "fam_alcohol_gate",
+   "va": "0x144dcda68",
+   "n_insns": 1,
+   "bytes": "e883060000",
+   "insn": "call 0x144dce0f0",
+   "note": "call 0x144dce0f0 RequirementsMet(item,owned)"
+  },
+  {
+   "group": "fam_alcohol_gate",
+   "va": "0x144dcda71",
+   "n_insns": 1,
+   "bytes": "807c245000",
+   "insn": "cmp byte ptr [rsp + 0x50], 0",
+   "note": "check stack waiver byte arg5"
+  },
+  {
+   "group": "fam_alcohol_gate",
+   "va": "0x144dcda78",
+   "n_insns": 1,
+   "bytes": "48638750010000",
+   "insn": "movsxd rax, dword ptr [rdi + 0x150]",
+   "note": "item+0x150 required fam-alcohol percent (s32)"
+  },
+  {
+   "group": "fam_alcohol_gate",
+   "va": "0x144dcda87",
+   "n_insns": 1,
+   "bytes": "486bce64",
+   "insn": "imul rcx, rsi, 0x64",
+   "note": "rcx = cur * 100 (s64)"
+  },
+  {
+   "group": "fam_alcohol_gate",
+   "va": "0x144dcda8e",
+   "n_insns": 1,
+   "bytes": "480fafd3",
+   "insn": "imul rdx, rbx",
+   "note": "rdx = required_percent * max (s64)"
+  },
+  {
+   "group": "fam_alcohol_gate",
+   "va": "0x144dcda92",
+   "n_insns": 1,
+   "bytes": "483bca",
+   "insn": "cmp rcx, rdx",
+   "note": "cmp cur*100 vs req*max (gate iff >=)"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded240",
+   "n_insns": 1,
+   "bytes": "440fb6c9",
+   "insn": "movzx r9d, cl",
+   "note": "FamWeightScale: mode = cl (u8)"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded244",
+   "n_insns": 1,
+   "bytes": "84c9",
+   "insn": "test cl, cl",
+   "note": "test mode==0 -> return 1.0f"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded248",
+   "n_insns": 1,
+   "bytes": "4183e901",
+   "insn": "sub r9d, 1",
+   "note": "mode-1"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded24e",
+   "n_insns": 1,
+   "bytes": "4183f901",
+   "insn": "cmp r9d, 1",
+   "note": "mode==2 path"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded254",
+   "n_insns": 1,
+   "bytes": "4585c0",
+   "insn": "test r8d, r8d",
+   "note": "mode 2: test max>0 else 1.0f"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded259",
+   "n_insns": 1,
+   "bytes": "4863ca",
+   "insn": "movsxd rcx, edx",
+   "note": "mode 2: movsxd cur"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded25c",
+   "n_insns": 1,
+   "bytes": "4803c9",
+   "insn": "add rcx, rcx",
+   "note": "2*cur"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded262",
+   "n_insns": 1,
+   "bytes": "483bc8",
+   "insn": "cmp rcx, rax",
+   "note": "signed 64-bit compare 2*cur vs max"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded267",
+   "n_insns": 1,
+   "bytes": "f30f1005895bb601",
+   "insn": "movss xmm0, dword ptr [rip + 0x1b65b89]",
+   "note": "mode 2: return 2.0f ([0x146952df8])",
+   "target_va": "0x146952df8"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded270",
+   "n_insns": 1,
+   "bytes": "4585c0",
+   "insn": "test r8d, r8d",
+   "note": "mode 1: test max>0 else 0.0f"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded284",
+   "n_insns": 1,
+   "bytes": "f30f5ec8",
+   "insn": "divss xmm1, xmm0",
+   "note": "mode 1: divss f32(cur)/f32(max)"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded28b",
+   "n_insns": 1,
+   "bytes": "f30f5d0da590b301",
+   "insn": "minss xmm1, dword ptr [rip + 0x1b390a5]",
+   "note": "mode 1: minss ratio,1.0f",
+   "target_va": "0x146926338"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded293",
+   "n_insns": 1,
+   "bytes": "f30f5fc8",
+   "insn": "maxss xmm1, xmm0",
+   "note": "mode 1: maxss ratio,0.0f"
+  },
+  {
+   "group": "fam_weight_scale",
+   "va": "0x144ded2a2",
+   "n_insns": 1,
+   "bytes": "f30f10058e90b301",
+   "insn": "movss xmm0, dword ptr [rip + 0x1b3908e]",
+   "note": "default/out-of-range mode -> 1.0f ([0x146926338])",
+   "target_va": "0x146926338"
+  },
+  {
+   "group": "find_player_progress",
+   "va": "0x144df17e0",
+   "n_insns": 1,
+   "bytes": "48895c2408",
+   "insn": "mov qword ptr [rsp + 8], rbx",
+   "note": "FindPlayerProgress prologue"
+  },
+  {
+   "group": "find_player_progress",
+   "va": "0x144df17ed",
+   "n_insns": 1,
+   "bytes": "e89e5e11fe",
+   "insn": "call 0x142f07690",
+   "note": "call 0x142f07690 GetWorld(MS)"
+  },
+  {
+   "group": "find_player_progress",
+   "va": "0x144df1803",
+   "n_insns": 1,
+   "bytes": "488bb828020000",
+   "insn": "mov rdi, qword ptr [rax + 0x228]",
+   "note": "world+0x228 GameInstance pointer"
+  },
+  {
+   "group": "find_player_progress",
+   "va": "0x144df1842",
+   "n_insns": 1,
+   "bytes": "488d5030",
+   "insn": "lea rdx, [rax + 0x30]",
+   "note": "lea rdx,[rax+0x30] (class chain of subsystem class)"
+  },
+  {
+   "group": "find_player_progress",
+   "va": "0x144df1846",
+   "n_insns": 1,
+   "bytes": "48634038",
+   "insn": "movsxd rax, dword ptr [rax + 0x38]",
+   "note": "class depth"
+  },
+  {
+   "group": "find_player_progress",
+   "va": "0x144df184a",
+   "n_insns": 1,
+   "bytes": "3b4338",
+   "insn": "cmp eax, dword ptr [rbx + 0x38]",
+   "note": "compare depth"
+  },
+  {
+   "group": "find_player_progress",
+   "va": "0x144df1856",
+   "n_insns": 1,
+   "bytes": "483914c8",
+   "insn": "cmp qword ptr [rax + rcx*8], rdx",
+   "note": "compare class ptr in chain"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aec0",
+   "n_insns": 1,
+   "bytes": "4883ec28",
+   "insn": "sub rsp, 0x28",
+   "note": "ResolveGameLevelDataAsset prologue"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aec4",
+   "n_insns": 1,
+   "bytes": "4c8b81d0020000",
+   "insn": "mov r8, qword ptr [rcx + 0x2d0]",
+   "note": "progress+0x2d0 rule_data"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aecb",
+   "n_insns": 1,
+   "bytes": "4d85c0",
+   "insn": "test r8, r8",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aece",
+   "n_insns": 1,
+   "bytes": "0f84a0000000",
+   "insn": "je 0x144e0af74",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aed4",
+   "n_insns": 1,
+   "bytes": "8d42ff",
+   "insn": "lea eax, [rdx - 1]",
+   "note": "eax = edx - 1 (one-based -> zero-based)"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aedf",
+   "n_insns": 1,
+   "bytes": "413b8020010000",
+   "insn": "cmp eax, dword ptr [r8 + 0x120]",
+   "note": "bounds check index vs rule+0x120 count"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aee6",
+   "n_insns": 1,
+   "bytes": "0f8d88000000",
+   "insn": "jge 0x144e0af74",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aef3",
+   "n_insns": 1,
+   "bytes": "48897c2420",
+   "insn": "mov qword ptr [rsp + 0x20], rdi",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aef8",
+   "n_insns": 1,
+   "bytes": "488d0c80",
+   "insn": "lea rcx, [rax + rax*4]",
+   "note": "entry index*5*8 = 0x28 stride (soft ref 0x28 bytes)"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0aefc",
+   "n_insns": 1,
+   "bytes": "498b8018010000",
+   "insn": "mov rax, qword ptr [r8 + 0x118]",
+   "note": "rule+0x118 game_levels soft refs array"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af03",
+   "n_insns": 1,
+   "bytes": "488d3cc8",
+   "insn": "lea rdi, [rax + rcx*8]",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af0a",
+   "n_insns": 1,
+   "bytes": "e8a1366afc",
+   "insn": "call 0x1414ae5b0",
+   "note": "call 0x1414ae5b0 (soft ref resolve)"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af12",
+   "n_insns": 1,
+   "bytes": "4885c0",
+   "insn": "test rax, rax",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af17",
+   "n_insns": 1,
+   "bytes": "48394708",
+   "insn": "cmp qword ptr [rdi + 8], rax",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af1f",
+   "n_insns": 1,
+   "bytes": "743f",
+   "insn": "je 0x144e0af60",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af36",
+   "n_insns": 1,
+   "bytes": "4885db",
+   "insn": "test rbx, rbx",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af39",
+   "n_insns": 1,
+   "bytes": "7425",
+   "insn": "je 0x144e0af60",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af3d",
+   "n_insns": 1,
+   "bytes": "e8ae11f0ff",
+   "insn": "call 0x144d0c0f0",
+   "note": "call 0x144d0c0f0 BCS_GameLevelDataAsset::StaticClass"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af42",
+   "n_insns": 1,
+   "bytes": "488b5310",
+   "insn": "mov rdx, qword ptr [rbx + 0x10]",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af4a",
+   "n_insns": 1,
+   "bytes": "48634038",
+   "insn": "movsxd rax, dword ptr [rax + 0x38]",
+   "note": "class chain depth"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af4e",
+   "n_insns": 1,
+   "bytes": "3b4238",
+   "insn": "cmp eax, dword ptr [rdx + 0x38]",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af51",
+   "n_insns": 1,
+   "bytes": "7f0d",
+   "insn": "jg 0x144e0af60",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af5a",
+   "n_insns": 1,
+   "bytes": "4c3904c8",
+   "insn": "cmp qword ptr [rax + rcx*8], r8",
+   "note": "class chain contains BCS_GameLevelDataAsset"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af5e",
+   "n_insns": 1,
+   "bytes": "7402",
+   "insn": "je 0x144e0af62",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af60",
+   "n_insns": 1,
+   "bytes": "33db",
+   "insn": "xor ebx, ebx",
+   "note": ""
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af74",
+   "n_insns": 1,
+   "bytes": "33c0",
+   "insn": "xor eax, eax",
+   "note": "return null (xor eax,eax)"
+  },
+  {
+   "group": "get_game_selector",
+   "va": "0x144e0af7a",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": ""
+  },
+  {
+   "group": "has_waiver",
+   "va": "0x144de6370",
+   "n_insns": 1,
+   "bytes": "4885d2",
+   "insn": "test rdx, rdx",
+   "note": "HasWaiver: item null test"
+  },
+  {
+   "group": "has_waiver",
+   "va": "0x144de63a2",
+   "n_insns": 1,
+   "bytes": "e869d56efc",
+   "insn": "call 0x1414d3910",
+   "note": "call 0x1414d3910 (find waiver entry in ctx+0x10/+0x18)"
+  },
+  {
+   "group": "has_waiver",
+   "va": "0x144de63c9",
+   "n_insns": 1,
+   "bytes": "e802ee6dfc",
+   "insn": "call 0x1414c51d0",
+   "note": "call 0x1414c51d0 (key compare)"
+  },
+  {
+   "group": "has_waiver",
+   "va": "0x144de63ce",
+   "n_insns": 1,
+   "bytes": "84c0",
+   "insn": "test al, al",
+   "note": "test al,al (match result)"
+  },
+  {
+   "group": "has_waiver",
+   "va": "0x144de63d5",
+   "n_insns": 1,
+   "bytes": "e896fcffff",
+   "insn": "call 0x144de6070",
+   "note": "call 0x144de6070 ModifierEntryResolveHelper"
+  },
+  {
+   "group": "has_waiver",
+   "va": "0x144de640b",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de6270",
+   "n_insns": 1,
+   "bytes": "4889742410",
+   "insn": "mov qword ptr [rsp + 0x10], rsi",
+   "note": "ItemModifier prologue"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de6280",
+   "n_insns": 1,
+   "bytes": "4885d2",
+   "insn": "test rdx, rdx",
+   "note": "item null test -> default 1.0f"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de6285",
+   "n_insns": 1,
+   "bytes": "f30f1005ab00b401",
+   "insn": "movss xmm0, dword ptr [rip + 0x1b400ab]",
+   "note": "movss default 1.0f ([0x146926338])",
+   "target_va": "0x146926338"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de62bd",
+   "n_insns": 1,
+   "bytes": "e84ed66efc",
+   "insn": "call 0x1414d3910",
+   "note": "call 0x1414d3910 (TSet/TSortedMap find ctx+0x20 item entries)"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de62cd",
+   "n_insns": 1,
+   "bytes": "48c1e704",
+   "insn": "shl rdi, 4",
+   "note": "shl rdi,4 (entry stride 0x10)"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de62e9",
+   "n_insns": 1,
+   "bytes": "e8e2ee6dfc",
+   "insn": "call 0x1414c51d0",
+   "note": "call 0x1414c51d0 (key compare entry+8 vs item key)"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de62f5",
+   "n_insns": 1,
+   "bytes": "e876fdffff",
+   "insn": "call 0x144de6070",
+   "note": "call 0x144de6070 ModifierEntryResolveHelper"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de6312",
+   "n_insns": 1,
+   "bytes": "ff15f8c5b001",
+   "insn": "call qword ptr [rip + 0x1b0c5f8]",
+   "note": "call [IAT _finite] (vcruntime/api-ms hero _finite)",
+   "target_va": "0x1468f2910"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de631f",
+   "n_insns": 1,
+   "bytes": "0f2ff0",
+   "insn": "comiss xmm6, xmm0",
+   "note": "comiss weight,0.0f (keep iff finite and >=0)"
+  },
+  {
+   "group": "item_modifier",
+   "va": "0x144de6352",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret"
+  },
+  {
+   "group": "modifier_entry_helper",
+   "va": "0x144de607e",
+   "n_insns": 1,
+   "bytes": "e81dea71fc",
+   "insn": "call 0x141504aa0",
+   "note": "call 0x141504aa0 (weak object ptr get on soft ref)"
+  },
+  {
+   "group": "modifier_entry_helper",
+   "va": "0x144de608f",
+   "n_insns": 1,
+   "bytes": "48394608",
+   "insn": "cmp qword ptr [rsi + 8], rax",
+   "note": "cmp qword [rsi+8],rax (present/equal check)"
+  },
+  {
+   "group": "modifier_entry_helper",
+   "va": "0x144de60ca",
+   "n_insns": 1,
+   "bytes": "4885db",
+   "insn": "test rbx, rbx",
+   "note": "test rbx,rbx (resolved object null)"
+  },
+  {
+   "group": "modifier_entry_helper",
+   "va": "0x144de6102",
+   "n_insns": 1,
+   "bytes": "a900004008",
+   "insn": "test eax, 0x8400000",
+   "note": "test eax,0x8400000 (UObject flags filter)"
+  },
+  {
+   "group": "modifier_entry_helper",
+   "va": "0x144de6109",
+   "n_insns": 1,
+   "bytes": "803db028b30300",
+   "insn": "cmp byte ptr [rip + 0x3b328b0], 0",
+   "note": "cmp byte [rip+...],0 (static guard)",
+   "target_va": "0x1489189c0"
+  },
+  {
+   "group": "modifier_entry_helper",
+   "va": "0x144de618f",
+   "n_insns": 1,
+   "bytes": "e83c61f1ff",
+   "insn": "call 0x144cfc2d0",
+   "note": "call 0x144cfc2d0 BCS_FamSkillItemDataAsset::StaticClass"
+  },
+  {
+   "group": "modifier_entry_helper",
+   "va": "0x144de61b7",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret (helper alternative exit)"
+  },
+  {
+   "group": "modifier_entry_helper",
+   "va": "0x144de61bf",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret (helper exit)"
+  },
+  {
+   "group": "pair_entry_lookup",
+   "va": "0x144de5f90",
+   "n_insns": 1,
+   "bytes": "4885d2",
+   "insn": "test rdx, rdx",
+   "note": "PairModifierEntryLookup: item null test"
+  },
+  {
+   "group": "pair_entry_lookup",
+   "va": "0x144de5fcd",
+   "n_insns": 1,
+   "bytes": "e83ed96efc",
+   "insn": "call 0x1414d3910",
+   "note": "call 0x1414d3910 (find pair entries ctx+0x20/+0x28)"
+  },
+  {
+   "group": "pair_entry_lookup",
+   "va": "0x144de5fe1",
+   "n_insns": 1,
+   "bytes": "48c1e704",
+   "insn": "shl rdi, 4",
+   "note": "shl rdi,4 entry stride"
+  },
+  {
+   "group": "pair_entry_lookup",
+   "va": "0x144de5ff9",
+   "n_insns": 1,
+   "bytes": "e8d2f16dfc",
+   "insn": "call 0x1414c51d0",
+   "note": "call 0x1414c51d0 (key compare)"
+  },
+  {
+   "group": "pair_entry_lookup",
+   "va": "0x144de6005",
+   "n_insns": 1,
+   "bytes": "e866000000",
+   "insn": "call 0x144de6070",
+   "note": "call 0x144de6070 ModifierEntryResolveHelper"
+  },
+  {
+   "group": "pair_entry_lookup",
+   "va": "0x144de6022",
+   "n_insns": 1,
+   "bytes": "ff15e8c8b001",
+   "insn": "call qword ptr [rip + 0x1b0c8e8]",
+   "note": "call [IAT _finite]",
+   "target_va": "0x1468f2910"
+  },
+  {
+   "group": "pair_entry_lookup",
+   "va": "0x144de602f",
+   "n_insns": 1,
+   "bytes": "0f2ff0",
+   "insn": "comiss xmm6, xmm0",
+   "note": "comiss weight,0.0f"
+  },
+  {
+   "group": "pair_entry_lookup",
+   "va": "0x144de6062",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret"
+  },
+  {
+   "group": "pair_modifier",
+   "va": "0x144de6248",
+   "n_insns": 1,
+   "bytes": "e833fdffff",
+   "insn": "call 0x144de5f80",
+   "note": "call 0x144de5f80 PairModifierEntryLookup(ctx,a)"
+  },
+  {
+   "group": "pair_modifier",
+   "va": "0x144de6258",
+   "n_insns": 1,
+   "bytes": "e823fdffff",
+   "insn": "call 0x144de5f80",
+   "note": "call 0x144de5f80 PairModifierEntryLookup(ctx,b)"
+  },
+  {
+   "group": "pair_modifier",
+   "va": "0x144de625d",
+   "n_insns": 1,
+   "bytes": "f30f59f0",
+   "insn": "mulss xmm6, xmm0",
+   "note": "mulss result = lookup(a) * lookup(b)"
+  },
+  {
+   "group": "pair_modifier",
+   "va": "0x144de626e",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "ret"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce116",
+   "n_insns": 1,
+   "bytes": "8b8138010000",
+   "insn": "mov eax, dword ptr [rcx + 0x138]",
+   "note": "RequirementsMet: item+0x138 required special drink count"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce122",
+   "n_insns": 1,
+   "bytes": "85c0",
+   "insn": "test eax, eax",
+   "note": "test required special drink count"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce124",
+   "n_insns": 1,
+   "bytes": "7f15",
+   "insn": "jg 0x144dce13b",
+   "note": "jg 0x144dce13b (required special drinks > 0 -> owned scan)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce126",
+   "n_insns": 1,
+   "bytes": "83b94801000000",
+   "insn": "cmp dword ptr [rcx + 0x148], 0",
+   "note": "item+0x148 required unlocked drink ref count"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce13b",
+   "n_insns": 1,
+   "bytes": "498b1f",
+   "insn": "mov rbx, qword ptr [r15]",
+   "note": "owned array begin ptr (TSet/array data)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce13e",
+   "n_insns": 1,
+   "bytes": "49634708",
+   "insn": "movsxd rax, dword ptr [r15 + 8]",
+   "note": "owned count at +8 (s32)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce188",
+   "n_insns": 1,
+   "bytes": "4c8b03",
+   "insn": "mov r8, qword ptr [rbx]",
+   "note": "owned entry pointer (owned array element qword)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce18b",
+   "n_insns": 1,
+   "bytes": "4d85c0",
+   "insn": "test r8, r8",
+   "note": "skip null owned entry"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce190",
+   "n_insns": 1,
+   "bytes": "41387830",
+   "insn": "cmp byte ptr [r8 + 0x30], dil",
+   "note": "owned+0x30 flag byte must be nonzero"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce196",
+   "n_insns": 1,
+   "bytes": "41387848",
+   "insn": "cmp byte ptr [r8 + 0x48], dil",
+   "note": "owned+0x48 flag byte must be nonzero"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce19c",
+   "n_insns": 1,
+   "bytes": "41387849",
+   "insn": "cmp byte ptr [r8 + 0x49], dil",
+   "note": "owned+0x49 flag byte must be zero"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce1a2",
+   "n_insns": 1,
+   "bytes": "4983c034",
+   "insn": "add r8, 0x34",
+   "note": "owned drink id field at +0x34"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce1b1",
+   "n_insns": 1,
+   "bytes": "e8ca7549fc",
+   "insn": "call 0x141265780",
+   "note": "call 0x141265780 (TSet/array add distinct drink id)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce255",
+   "n_insns": 1,
+   "bytes": "413bbe38010000",
+   "insn": "cmp edi, dword ptr [r14 + 0x138]",
+   "note": "compare distinct count (edi) vs required special drink count"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce25c",
+   "n_insns": 1,
+   "bytes": "0f8ca7000000",
+   "insn": "jl 0x144dce309",
+   "note": "jl 0x144dce309 -> false when distinct owned < required"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce262",
+   "n_insns": 1,
+   "bytes": "498bbe40010000",
+   "insn": "mov rdi, qword ptr [r14 + 0x140]",
+   "note": "item+0x140 required drink soft refs array"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce269",
+   "n_insns": 1,
+   "bytes": "49638648010000",
+   "insn": "movsxd rax, dword ptr [r14 + 0x148]",
+   "note": "item+0x148 required drink count (s32)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce27b",
+   "n_insns": 1,
+   "bytes": "0f8499000000",
+   "insn": "je 0x144dce31a",
+   "note": "je 0x144dce31a -> true when required drinks array empty"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce284",
+   "n_insns": 1,
+   "bytes": "e827036efc",
+   "insn": "call 0x1414ae5b0",
+   "note": "call 0x1414ae5b0 (soft ref resolve get)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce28c",
+   "n_insns": 1,
+   "bytes": "4885c0",
+   "insn": "test rax, rax",
+   "note": "test resolved drink != 0"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce2b7",
+   "n_insns": 1,
+   "bytes": "e8e4ebf1ff",
+   "insn": "call 0x144cecea0",
+   "note": "call 0x144cecea0 BCS_DrinkDataAsset::StaticClass"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce2d4",
+   "n_insns": 1,
+   "bytes": "4c3904c8",
+   "insn": "cmp qword ptr [rax + rcx*8], r8",
+   "note": "class chain contains BCS_DrinkDataAsset"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce2d8",
+   "n_insns": 1,
+   "bytes": "752f",
+   "insn": "jne 0x144dce309",
+   "note": "jne 0x144dce309 -> false on class mismatch"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce2f0",
+   "n_insns": 1,
+   "bytes": "488b10",
+   "insn": "mov rdx, qword ptr [rax]",
+   "note": "owned entry pointer in membership scan"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce2f3",
+   "n_insns": 1,
+   "bytes": "4885d2",
+   "insn": "test rdx, rdx",
+   "note": "skip null owned entry"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce2f8",
+   "n_insns": 1,
+   "bytes": "8b4b34",
+   "insn": "mov ecx, dword ptr [rbx + 0x34]",
+   "note": "resolved drink+0x34 drink id"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce2fb",
+   "n_insns": 1,
+   "bytes": "394a34",
+   "insn": "cmp dword ptr [rdx + 0x34], ecx",
+   "note": "owned+0x34 drink id == resolved drink id"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce2fe",
+   "n_insns": 1,
+   "bytes": "740d",
+   "insn": "je 0x144dce30d",
+   "note": "je 0x144dce30d -> drink satisfied, next required"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce309",
+   "n_insns": 1,
+   "bytes": "32c0",
+   "insn": "xor al, al",
+   "note": "return false (xor al,al)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce30d",
+   "n_insns": 1,
+   "bytes": "4883c728",
+   "insn": "add rdi, 0x28",
+   "note": "required drink array stride 0x28"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce314",
+   "n_insns": 1,
+   "bytes": "0f8567ffffff",
+   "insn": "jne 0x144dce281",
+   "note": "jne 0x144dce281 next required drink"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce31a",
+   "n_insns": 1,
+   "bytes": "b001",
+   "insn": "mov al, 1",
+   "note": "return true (mov al,1)"
+  },
+  {
+   "group": "requirements_met",
+   "va": "0x144dce33e",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": "RequirementsMet ret"
+  },
+  {
+   "group": "resolve_item",
+   "va": "0x144df296d",
+   "n_insns": 1,
+   "bytes": "e83ebc6bfc",
+   "insn": "call 0x1414ae5b0",
+   "note": "call 0x1414ae5b0 soft ref resolve"
+  },
+  {
+   "group": "resolve_item",
+   "va": "0x144df297a",
+   "n_insns": 1,
+   "bytes": "48394708",
+   "insn": "cmp qword ptr [rdi + 8], rax",
+   "note": "cmp soft ref +8 path qword vs 0 (null check)"
+  },
+  {
+   "group": "resolve_item",
+   "va": "0x144df2989",
+   "n_insns": 1,
+   "bytes": "e802316efc",
+   "insn": "call 0x1414d5a90",
+   "note": "call 0x1414d5a90 lazy resolve helper"
+  },
+  {
+   "group": "resolve_item",
+   "va": "0x144df29da",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b00",
+   "n_insns": 1,
+   "bytes": "448b4138",
+   "insn": "mov r8d, dword ptr [rcx + 0x38]",
+   "note": "ClampedRoundEntry: count = selector+0x38"
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b04",
+   "n_insns": 1,
+   "bytes": "4c8bc9",
+   "insn": "mov r9, rcx",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b07",
+   "n_insns": 1,
+   "bytes": "4585c0",
+   "insn": "test r8d, r8d",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b0a",
+   "n_insns": 1,
+   "bytes": "7508",
+   "insn": "jne 0x144de6b14",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b0c",
+   "n_insns": 1,
+   "bytes": "488d056d4db502",
+   "insn": "lea rax, [rip + 0x2b54d6d]",
+   "note": "lea rax,[rip+...] -> static default round record 0x14793b880",
+   "target_va": "0x14793b880"
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b13",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b14",
+   "n_insns": 1,
+   "bytes": "418d48ff",
+   "insn": "lea ecx, [r8 - 1]",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b18",
+   "n_insns": 1,
+   "bytes": "8d42ff",
+   "insn": "lea eax, [rdx - 1]",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b1b",
+   "n_insns": 1,
+   "bytes": "3bc1",
+   "insn": "cmp eax, ecx",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b1d",
+   "n_insns": 1,
+   "bytes": "440f4cc2",
+   "insn": "cmovl r8d, edx",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b21",
+   "n_insns": 1,
+   "bytes": "33c0",
+   "insn": "xor eax, eax",
+   "note": "xor eax,eax"
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b23",
+   "n_insns": 1,
+   "bytes": "418d48ff",
+   "insn": "lea ecx, [r8 - 1]",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b27",
+   "n_insns": 1,
+   "bytes": "85c9",
+   "insn": "test ecx, ecx",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b29",
+   "n_insns": 1,
+   "bytes": "0f4fc1",
+   "insn": "cmovg eax, ecx",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b2c",
+   "n_insns": 1,
+   "bytes": "4898",
+   "insn": "cdqe",
+   "note": ""
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b2e",
+   "n_insns": 1,
+   "bytes": "48c1e004",
+   "insn": "shl rax, 4",
+   "note": "idx << 4 (round entry stride 0x10)"
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b32",
+   "n_insns": 1,
+   "bytes": "49034130",
+   "insn": "add rax, qword ptr [r9 + 0x30]",
+   "note": "base = selector+0x30 round array"
+  },
+  {
+   "group": "round_entry",
+   "va": "0x144de6b36",
+   "n_insns": 1,
+   "bytes": "c3",
+   "insn": "ret",
+   "note": ""
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6298",
+   "n_insns": 1,
+   "bytes": "4c893a",
+   "insn": "mov qword ptr [rdx], r15",
+   "note": "zero outItem (*arg2 = 0)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df62a2",
+   "n_insns": 1,
+   "bytes": "458838",
+   "insn": "mov byte ptr [r8], r15b",
+   "note": "zero outBool (*arg3 = 0)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df62a5",
+   "n_insns": 1,
+   "bytes": "41c701ffffffff",
+   "insn": "mov dword ptr [r9], 0xffffffff",
+   "note": "initialize outInt (*arg4 = -1)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df62b0",
+   "n_insns": 1,
+   "bytes": "4c897d88",
+   "insn": "mov qword ptr [rbp - 0x78], r15",
+   "note": "zero local primary/fallback qword [rbp-0x78]"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df62b4",
+   "n_insns": 1,
+   "bytes": "4c897d90",
+   "insn": "mov qword ptr [rbp - 0x70], r15",
+   "note": "zero local secondary qword [rbp-0x70]"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6367",
+   "n_insns": 1,
+   "bytes": "488b8fb8000000",
+   "insn": "mov rcx, qword ptr [rdi + 0xb8]",
+   "note": "actor+0xb8 status holder pointer"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df637b",
+   "n_insns": 1,
+   "bytes": "4c8ba140030000",
+   "insn": "mov r12, qword ptr [rcx + 0x340]",
+   "note": "status+0x340 fam alcohol holder"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df638e",
+   "n_insns": 1,
+   "bytes": "458ba42424010000",
+   "insn": "mov r12d, dword ptr [r12 + 0x124]",
+   "note": "fam holder +0x124 current fam alcohol"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6396",
+   "n_insns": 1,
+   "bytes": "8bb92c010000",
+   "insn": "mov edi, dword ptr [rcx + 0x12c]",
+   "note": "fam holder +0x12c max fam alcohol"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6406",
+   "n_insns": 1,
+   "bytes": "e8c5490100",
+   "insn": "call 0x144e0add0",
+   "note": "call 0x144e0add0 SelectEffectiveLevelIndex"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6410",
+   "n_insns": 1,
+   "bytes": "e8ab4a0100",
+   "insn": "call 0x144e0aec0",
+   "note": "call 0x144e0aec0 ResolveGameLevelDataAsset (GetGameSelector)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6421",
+   "n_insns": 1,
+   "bytes": "488b9838010000",
+   "insn": "mov rbx, qword ptr [rax + 0x138]",
+   "note": "selector+0x138 items pointer"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df642b",
+   "n_insns": 1,
+   "bytes": "48638040010000",
+   "insn": "movsxd rax, dword ptr [rax + 0x140]",
+   "note": "selector+0x140 item count (s32)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6435",
+   "n_insns": 1,
+   "bytes": "486bf038",
+   "insn": "imul rsi, rax, 0x38",
+   "note": "item entry stride 0x38 (56 bytes)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6460",
+   "n_insns": 1,
+   "bytes": "f30f104328",
+   "insn": "movss xmm0, dword ptr [rbx + 0x28]",
+   "note": "item entry +0x28 raw weight float"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6483",
+   "n_insns": 1,
+   "bytes": "e8d8c4ffff",
+   "insn": "call 0x144df2960",
+   "note": "call 0x144df2960 ResolveFamSkillItemSoftRef"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6494",
+   "n_insns": 1,
+   "bytes": "80783000",
+   "insn": "cmp byte ptr [rax + 0x30], 0",
+   "note": "item+0x30 enabled byte check"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df64a4",
+   "n_insns": 1,
+   "bytes": "e8b7fefeff",
+   "insn": "call 0x144de6360",
+   "note": "call 0x144de6360 HasWaiver(ctx,item)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df64ba",
+   "n_insns": 1,
+   "bytes": "e89175fdff",
+   "insn": "call 0x144dcda50",
+   "note": "call 0x144dcda50 FamAlcoholGate(item,owned,cur,max,waiver)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df64c3",
+   "n_insns": 1,
+   "bytes": "0fb64b2c",
+   "insn": "movzx ecx, byte ptr [rbx + 0x2c]",
+   "note": "entry+0x2c scaling mode byte (EBCS_FamSkillWeightScaling)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df64cd",
+   "n_insns": 1,
+   "bytes": "e86e6dffff",
+   "insn": "call 0x144ded240",
+   "note": "call 0x144ded240 FamWeightScale(mode,cur,max)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df64d8",
+   "n_insns": 1,
+   "bytes": "f30f597328",
+   "insn": "mulss xmm6, dword ptr [rbx + 0x28]",
+   "note": "mulss effective weight = scale * raw weight"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df654c",
+   "n_insns": 1,
+   "bytes": "0fb65d50",
+   "insn": "movzx ebx, byte ptr [rbp + 0x50]",
+   "note": "byte arg5 flag (bypass chance check when nonzero)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6550",
+   "n_insns": 1,
+   "bytes": "84db",
+   "insn": "test bl, bl",
+   "note": "test arg5 flag"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6552",
+   "n_insns": 1,
+   "bytes": "0f85a0000000",
+   "insn": "jne 0x144df65f8",
+   "note": "jne 0x144df65f8 -> weighted path bypassing rand threshold"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6558",
+   "n_insns": 1,
+   "bytes": "4183be5801000000",
+   "insn": "cmp dword ptr [r14 + 0x158], 0",
+   "note": "selector+0x158 combo group count; skip chance if zero"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df656f",
+   "n_insns": 1,
+   "bytes": "f3450f108648010000",
+   "insn": "movss xmm8, dword ptr [r14 + 0x148]",
+   "note": "selector+0x148 combo base chance float"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6586",
+   "n_insns": 1,
+   "bytes": "f3440f5d05a9fdb201",
+   "insn": "minss xmm8, dword ptr [rip + 0x1b2fda9]",
+   "note": "minss base chance with 1.0f ([0x146926338])",
+   "target_va": "0x146926338"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df658f",
+   "n_insns": 1,
+   "bytes": "f3440f5fc7",
+   "insn": "maxss xmm8, xmm7",
+   "note": "maxss clamped chance with 0.0f"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65a2",
+   "n_insns": 1,
+   "bytes": "66410f6ef4",
+   "insn": "movd xmm6, r12d",
+   "note": "float(cur fam alcohol)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65b1",
+   "n_insns": 1,
+   "bytes": "f30f5ef0",
+   "insn": "divss xmm6, xmm0",
+   "note": "divss cur / max"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65b5",
+   "n_insns": 1,
+   "bytes": "f30f5d357bfdb201",
+   "insn": "minss xmm6, dword ptr [rip + 0x1b2fd7b]",
+   "note": "minss ratio with 1.0f ([0x146926338])",
+   "target_va": "0x146926338"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65bd",
+   "n_insns": 1,
+   "bytes": "f30f5ff7",
+   "insn": "maxss xmm6, xmm7",
+   "note": "maxss ratio with 0.0f"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65c6",
+   "n_insns": 1,
+   "bytes": "f3410f59f0",
+   "insn": "mulss xmm6, xmm8",
+   "note": "mulss chance = ratio * clamped base chance"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65d9",
+   "n_insns": 1,
+   "bytes": "ff1549c8af01",
+   "insn": "call qword ptr [rip + 0x1afc849]",
+   "note": "call [IAT rand] (api-ms-win-crt-utility rand)",
+   "target_va": "0x1468f2e28"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65df",
+   "n_insns": 1,
+   "bytes": "25ff7f0000",
+   "insn": "and eax, 0x7fff",
+   "note": "rand15 = rand() & 0x7fff"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65eb",
+   "n_insns": 1,
+   "bytes": "f30f5905c1c6b501",
+   "insn": "mulss xmm0, dword ptr [rip + 0x1b5c6c1]",
+   "note": "mulss rand15 * 0x38000100f ([0x146952cb4])",
+   "target_va": "0x146952cb4"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df65f3",
+   "n_insns": 1,
+   "bytes": "0f2ff0",
+   "insn": "comiss xmm6, xmm0",
+   "note": "comiss chance, threshold (weighted iff chance > threshold)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6600",
+   "n_insns": 1,
+   "bytes": "4c897c2450",
+   "insn": "mov qword ptr [rsp + 0x50], r15",
+   "note": "weighted_picker rngState local = 0 (NULL -> rand path)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df663c",
+   "n_insns": 1,
+   "bytes": "e85fcfffff",
+   "insn": "call 0x144df35a0",
+   "note": "call 0x144df35a0 WeightedPicker(sel,cands,owned,cur,max,ctx,flag,..,rngState=NULL)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df664d",
+   "n_insns": 1,
+   "bytes": "c60001",
+   "insn": "mov byte ptr [rax], 1",
+   "note": "outBool=1 on weighted success"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6657",
+   "n_insns": 1,
+   "bytes": "837c247000",
+   "insn": "cmp dword ptr [rsp + 0x70], 0",
+   "note": "if weighted outInt != 0 -> skip uniform fallback"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6669",
+   "n_insns": 1,
+   "bytes": "e8c2d7ffff",
+   "insn": "call 0x144df3e30",
+   "note": "call 0x144df3e30 UniformPicker(candidates,ctx,rngState=NULL)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df668e",
+   "n_insns": 1,
+   "bytes": "488b87d0020000",
+   "insn": "mov rax, qword ptr [rdi + 0x2d0]",
+   "note": "rule_data = actor+0x2d0"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df669e",
+   "n_insns": 1,
+   "bytes": "83b8c801000000",
+   "insn": "cmp dword ptr [rax + 0x1c8], 0",
+   "note": "rule+0x1c8 fallback item count"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df66bb",
+   "n_insns": 1,
+   "bytes": "488bb8c0010000",
+   "insn": "mov rdi, qword ptr [rax + 0x1c0]",
+   "note": "rule+0x1c0 fallback item soft refs array"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df66c9",
+   "n_insns": 1,
+   "bytes": "488d0c80",
+   "insn": "lea rcx, [rax + rax*4]",
+   "note": "fallback array stride 0x28 (40 bytes)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df673b",
+   "n_insns": 1,
+   "bytes": "4c3904c8",
+   "insn": "cmp qword ptr [rax + rcx*8], r8",
+   "note": "fallback soft ref +8 path qword vs zero (present test)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6741",
+   "n_insns": 1,
+   "bytes": "807b3000",
+   "insn": "cmp byte ptr [rbx + 0x30], 0",
+   "note": "fallback item+0x30 enabled byte"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df674d",
+   "n_insns": 1,
+   "bytes": "e80efcfeff",
+   "insn": "call 0x144de6360",
+   "note": "call 0x144de6360 HasWaiver"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6765",
+   "n_insns": 1,
+   "bytes": "e8e672fdff",
+   "insn": "call 0x144dcda50",
+   "note": "call 0x144dcda50 FamAlcoholGate"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df6775",
+   "n_insns": 1,
+   "bytes": "c745a00000803f",
+   "insn": "mov dword ptr [rbp - 0x60], 0x3f800000",
+   "note": "fallback Candidate.weight = 1.0f (0x3f800000)"
+  },
+  {
+   "group": "select_random",
+   "va": "0x144df67d1",
+   "n_insns": 1,
+   "bytes": "e85ad6ffff",
+   "insn": "call 0x144df3e30",
+   "note": "call 0x144df3e30 UniformPicker on fallback candidates"
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab39",
+   "n_insns": 1,
+   "bytes": "e8425b67ff",
+   "insn": "call 0x144480680",
+   "note": "call 0x144480680 stub (returns false; dead branch)"
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab3e",
+   "n_insns": 1,
+   "bytes": "84c0",
+   "insn": "test al, al",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab40",
+   "n_insns": 1,
+   "bytes": "7558",
+   "insn": "jne 0x144e0ab9a",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab42",
+   "n_insns": 1,
+   "bytes": "e8395b67ff",
+   "insn": "call 0x144480680",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab4b",
+   "n_insns": 1,
+   "bytes": "488b83d0020000",
+   "insn": "mov rax, qword ptr [rbx + 0x2d0]",
+   "note": "progress+0x2d0 rule_data"
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab52",
+   "n_insns": 1,
+   "bytes": "4885c0",
+   "insn": "test rax, rax",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab57",
+   "n_insns": 1,
+   "bytes": "8b8020010000",
+   "insn": "mov eax, dword ptr [rax + 0x120]",
+   "note": "rule+0x120 game_levels count"
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab5d",
+   "n_insns": 1,
+   "bytes": "83f801",
+   "insn": "cmp eax, 1",
+   "note": "count > 1?"
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab62",
+   "n_insns": 1,
+   "bytes": "39839c010000",
+   "insn": "cmp dword ptr [rbx + 0x19c], eax",
+   "note": "progress+0x19c current_level_index == count?"
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab68",
+   "n_insns": 1,
+   "bytes": "7511",
+   "insn": "jne 0x144e0ab7b",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab71",
+   "n_insns": 1,
+   "bytes": "4883c040",
+   "insn": "add rax, 0x40",
+   "note": "return rule+0x40 modifier context"
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab7b",
+   "n_insns": 1,
+   "bytes": "80bb5402000001",
+   "insn": "cmp byte ptr [rbx + 0x254], 1",
+   "note": "progress+0x254 byte == 1?"
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab82",
+   "n_insns": 1,
+   "bytes": "7516",
+   "insn": "jne 0x144e0ab9a",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab90",
+   "n_insns": 1,
+   "bytes": "4883c040",
+   "insn": "add rax, 0x40",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab94",
+   "n_insns": 1,
+   "bytes": "4883c420",
+   "insn": "add rsp, 0x20",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab9e",
+   "n_insns": 1,
+   "bytes": "5b",
+   "insn": "pop rbx",
+   "note": ""
+  },
+  {
+   "group": "selector_context",
+   "va": "0x144e0ab9f",
+   "n_insns": 1,
+   "bytes": "e91cb6fdff",
+   "insn": "jmp 0x144de61c0",
+   "note": "tail jmp 0x144de61c0 DefaultFamModifierContext"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3ee0",
+   "n_insns": 1,
+   "bytes": "f30f107608",
+   "insn": "movss xmm6, dword ptr [rsi + 8]",
+   "note": "candidate raw weight float [rsi+8]"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3ee8",
+   "n_insns": 1,
+   "bytes": "488b16",
+   "insn": "mov rdx, qword ptr [rsi]",
+   "note": "candidate item pointer [rsi]"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3eeb",
+   "n_insns": 1,
+   "bytes": "f3440f58c6",
+   "insn": "addss xmm8, xmm6",
+   "note": "addss rawSum += rawWeight"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3ef0",
+   "n_insns": 1,
+   "bytes": "e87b23ffff",
+   "insn": "call 0x144de6270",
+   "note": "call 0x144de6270 ItemModifier(ctx,item)"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3efc",
+   "n_insns": 1,
+   "bytes": "f30f59fe",
+   "insn": "mulss xmm7, xmm6",
+   "note": "mulss adjusted weight = itemModifier * rawWeight"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3f25",
+   "n_insns": 1,
+   "bytes": "f3440f58cf",
+   "insn": "addss xmm9, xmm7",
+   "note": "addss modSum += adjustedWeight"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3f3c",
+   "n_insns": 1,
+   "bytes": "450f2fca",
+   "insn": "comiss xmm9, xmm10",
+   "note": "comiss modSum, 0.0f"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3fa2",
+   "n_insns": 1,
+   "bytes": "4d85ff",
+   "insn": "test r15, r15",
+   "note": ""
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3fa7",
+   "n_insns": 1,
+   "bytes": "416947043584b30b",
+   "insn": "imul eax, dword ptr [r15 + 4], 0xbb38435",
+   "note": "xorshift state*0x0bb38435"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3faf",
+   "n_insns": 1,
+   "bytes": "056b631936",
+   "insn": "add eax, 0x3619636b",
+   "note": "add 0x3619636b"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3fb8",
+   "n_insns": 1,
+   "bytes": "c1e809",
+   "insn": "shr eax, 9",
+   "note": "shr eax,9"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3fbb",
+   "n_insns": 1,
+   "bytes": "0d0000803f",
+   "insn": "or eax, 0x3f800000",
+   "note": "or eax,0x3f800000"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3fc4",
+   "n_insns": 1,
+   "bytes": "f30f5c056c23b301",
+   "insn": "subss xmm0, dword ptr [rip + 0x1b3236c]",
+   "note": "subss by 1.0f ([0x146926338]) -> unit float",
+   "target_va": "0x146926338"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3fdd",
+   "n_insns": 1,
+   "bytes": "ff1545eeaf01",
+   "insn": "call qword ptr [rip + 0x1afee45]",
+   "note": "call [IAT rand] on rngState==NULL path",
+   "target_va": "0x1468f2e28"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3fe3",
+   "n_insns": 1,
+   "bytes": "25ff7f0000",
+   "insn": "and eax, 0x7fff",
+   "note": "rand() & 0x7fff"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3fef",
+   "n_insns": 1,
+   "bytes": "f30f5905bdecb501",
+   "insn": "mulss xmm0, dword ptr [rip + 0x1b5ecbd]",
+   "note": "mulss rand15 * 0x38000100f",
+   "target_va": "0x146952cb4"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df3ff7",
+   "n_insns": 1,
+   "bytes": "f3410f59c0",
+   "insn": "mulss xmm0, xmm8",
+   "note": "mulss target = unit * total sum"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df4024",
+   "n_insns": 1,
+   "bytes": "410f2fc2",
+   "insn": "comiss xmm0, xmm10",
+   "note": "comiss target, accum"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df402d",
+   "n_insns": 1,
+   "bytes": "f30f58c8",
+   "insn": "addss xmm1, xmm0",
+   "note": "addss accum += weight"
+  },
+  {
+   "group": "uniform_picker",
+   "va": "0x144df4035",
+   "n_insns": 1,
+   "bytes": "0f2fd1",
+   "insn": "comiss xmm2, xmm1",
+   "note": "comiss target, accum (choose when target <= accum)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df35d0",
+   "n_insns": 1,
+   "bytes": "488910",
+   "insn": "mov qword ptr [rax], rdx",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df364c",
+   "n_insns": 1,
+   "bytes": "4889542438",
+   "insn": "mov qword ptr [rsp + 0x38], rdx",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3651",
+   "n_insns": 1,
+   "bytes": "399158010000",
+   "insn": "cmp dword ptr [rcx + 0x158], edx",
+   "note": "combos count == 0 -> immediate fail"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3690",
+   "n_insns": 1,
+   "bytes": "488bb150010000",
+   "insn": "mov rsi, qword ptr [rcx + 0x150]",
+   "note": "combo group array ptr selector+0x150, stride 0x68"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df36b2",
+   "n_insns": 1,
+   "bytes": "4803c9",
+   "insn": "add rcx, rcx",
+   "note": "group index*2 offset for scale accumulation? (rcx=2*i)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df36d5",
+   "n_insns": 1,
+   "bytes": "f30f5ef8",
+   "insn": "divss xmm7, xmm0",
+   "note": "divss cur/max for scaling mode 1"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df36d9",
+   "n_insns": 1,
+   "bytes": "f3410f5dfc",
+   "insn": "minss xmm7, xmm12",
+   "note": "minss clamp ratio with 1.0f"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df36de",
+   "n_insns": 1,
+   "bytes": "f3410f5ffa",
+   "insn": "maxss xmm7, xmm10",
+   "note": "maxss clamp ratio with 0.0f"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df36ef",
+   "n_insns": 1,
+   "bytes": "f30f597c3758",
+   "insn": "mulss xmm7, dword ptr [rdi + rsi + 0x58]",
+   "note": "mulss group effective scale"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df379b",
+   "n_insns": 1,
+   "bytes": "e8c0f1ffff",
+   "insn": "call 0x144df2960",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df37d2",
+   "n_insns": 1,
+   "bytes": "e879a2fdff",
+   "insn": "call 0x144dcda50",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3803",
+   "n_insns": 1,
+   "bytes": "e858f1ffff",
+   "insn": "call 0x144df2960",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3836",
+   "n_insns": 1,
+   "bytes": "e8252bffff",
+   "insn": "call 0x144de6360",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df384c",
+   "n_insns": 1,
+   "bytes": "e8ffa1fdff",
+   "insn": "call 0x144dcda50",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3866",
+   "n_insns": 1,
+   "bytes": "e8052affff",
+   "insn": "call 0x144de6270",
+   "note": "call 0x144de6270 ItemModifier(ctx,item)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df387c",
+   "n_insns": 1,
+   "bytes": "e8ef29ffff",
+   "insn": "call 0x144de6270",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df388e",
+   "n_insns": 1,
+   "bytes": "e89d29ffff",
+   "insn": "call 0x144de6230",
+   "note": "call 0x144de6230 PairModifier(ctx,a,b)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3990",
+   "n_insns": 1,
+   "bytes": "f30f5841fc",
+   "insn": "addss xmm0, dword ptr [rcx - 4]",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3995",
+   "n_insns": 1,
+   "bytes": "f30f5831",
+   "insn": "addss xmm6, dword ptr [rcx]",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df39d1",
+   "n_insns": 1,
+   "bytes": "ff1539efaf01",
+   "insn": "call qword ptr [rip + 0x1afef39]",
+   "note": "",
+   "target_va": "0x1468f2910"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df39e4",
+   "n_insns": 1,
+   "bytes": "416947043584b30b",
+   "insn": "imul eax, dword ptr [r15 + 4], 0xbb38435",
+   "note": "imul state*0x0bb38435 (xorshift-style PRNG)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df39ec",
+   "n_insns": 1,
+   "bytes": "056b631936",
+   "insn": "add eax, 0x3619636b",
+   "note": "add 0x3619636b"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df39f5",
+   "n_insns": 1,
+   "bytes": "c1e809",
+   "insn": "shr eax, 9",
+   "note": "shr eax,9"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df39f8",
+   "n_insns": 1,
+   "bytes": "0d0000803f",
+   "insn": "or eax, 0x3f800000",
+   "note": "or eax,0x3f800000 -> float in [1,2)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3a0f",
+   "n_insns": 1,
+   "bytes": "ff1513f4af01",
+   "insn": "call qword ptr [rip + 0x1aff413]",
+   "note": "call [IAT rand] on rngState==NULL path",
+   "target_va": "0x1468f2e28"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3a15",
+   "n_insns": 1,
+   "bytes": "25ff7f0000",
+   "insn": "and eax, 0x7fff",
+   "note": "rand() & 0x7fff"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3a21",
+   "n_insns": 1,
+   "bytes": "f3410f59c0",
+   "insn": "mulss xmm0, xmm8",
+   "note": "mulss rand15 * 0x38000100f"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3a26",
+   "n_insns": 1,
+   "bytes": "f30f59c6",
+   "insn": "mulss xmm0, xmm6",
+   "note": "mulss threshold * total weight"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3a7e",
+   "n_insns": 1,
+   "bytes": "0f2fd1",
+   "insn": "comiss xmm2, xmm1",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3ada",
+   "n_insns": 1,
+   "bytes": "e851030000",
+   "insn": "call 0x144df3e30",
+   "note": "call 0x144df3e30 UniformPicker for random_pair first pick"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3aec",
+   "n_insns": 1,
+   "bytes": "e83f030000",
+   "insn": "call 0x144df3e30",
+   "note": "call 0x144df3e30 UniformPicker for random_pair second pick"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3afa",
+   "n_insns": 1,
+   "bytes": "e8f198ffff",
+   "insn": "call 0x144ded3f0",
+   "note": "call 0x144ded3f0 AbilityTagsDisjoint(pick1,pick2)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3b09",
+   "n_insns": 1,
+   "bytes": "83fb20",
+   "insn": "cmp ebx, 0x20",
+   "note": "max 32 pair attempts (cmp ebx,0x20)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3b0e",
+   "n_insns": 1,
+   "bytes": "44386d5f",
+   "insn": "cmp byte ptr [rbp + 0x5f], r13b",
+   "note": ""
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3bfb",
+   "n_insns": 1,
+   "bytes": "e840ccffff",
+   "insn": "call 0x144df0840",
+   "note": "call 0x144df0840 ChangeCostForItem(sel,pick2)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c08",
+   "n_insns": 1,
+   "bytes": "e833ccffff",
+   "insn": "call 0x144df0840",
+   "note": "call 0x144df0840 ChangeCostForItem(sel,pick1)"
+  }
+ ],
+ "constants": [
+  {
+   "va": "0x146926338",
+   "kind": "f32",
+   "bytes": "0000803f",
+   "bits": "0x3f800000",
+   "value": 1.0,
+   "note": "1.0f: clamp upper bound (minss) and item/pair modifier default"
+  },
+  {
+   "va": "0x146952df8",
+   "kind": "f32",
+   "bytes": "00000040",
+   "bits": "0x40000000",
+   "value": 2.0,
+   "note": "2.0f: FamAlcoholHalfDouble (mode 2) effective weight scale"
+  },
+  {
+   "va": "0x146952cb4",
+   "kind": "f32",
+   "bytes": "00010038",
+   "bits": "0x38000100",
+   "value": 3.0518509447574615e-05,
+   "note": "0x38000100 ~= 1/32768: scale for rand()&0x7fff thresholds/targets"
+  },
+  {
+   "va": "0x146952d78",
+   "kind": "f64",
+   "bytes": "7b14ae47e17a843f",
+   "bits": "0x3f847ae147ae147b",
+   "value": 0.01,
+   "note": "0.01 double: combo change-cost percent factor"
+  },
+  {
+   "va": "0x14695a190",
+   "kind": "f64",
+   "bytes": "0000c0ffffffdf41",
+   "bits": "0x41dfffffffc00000",
+   "value": 2147483647.0,
+   "note": "2147483647.0 double: int32-max cap for combo change cost"
+  }
+ ],
+ "strings": [
+  {
+   "kind": "ascii",
+   "va": "0x1478ea368",
+   "text": "EBCS_FamSkillWeightScaling::None",
+   "bytes_hex": "454243535f46616d536b696c6c5765696768745363616c696e673a3a4e6f6e6500",
+   "note": "enum display-name string (value 0) in the shipping string pool"
+  },
+  {
+   "kind": "ascii",
+   "va": "0x1478ea390",
+   "text": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+   "bytes_hex": "454243535f46616d536b696c6c5765696768745363616c696e673a3a46616d416c636f686f6c526174696f00",
+   "note": "enum display-name string (value 1) in the shipping string pool"
+  },
+  {
+   "kind": "ascii",
+   "va": "0x1478ea3c0",
+   "text": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+   "bytes_hex": "454243535f46616d536b696c6c5765696768745363616c696e673a3a46616d416c636f686f6c48616c66446f75626c6500",
+   "note": "enum display-name string (value 2) in the shipping string pool"
+  },
+  {
+   "kind": "ascii",
+   "va": "0x1478ea460",
+   "text": "EBCS_FamSkillWeightScaling",
+   "bytes_hex": "454243535f46616d536b696c6c5765696768745363616c696e6700",
+   "note": "ASCII enum type name in the shipping string pool"
+  },
+  {
+   "kind": "wide",
+   "va": "0x1478ea498",
+   "text": "EBCS_FamSkillWeightScaling",
+   "utf16_hex": "45004200430053005f00460061006d0053006b0069006c006c005700650069006700680074005300630061006c0069006e0067000000",
+   "note": "UTF-16LE enum name referenced by EnumRegistration 0x144d052ed (r8 arg)"
+  },
+  {
+   "kind": "wide",
+   "va": "0x1478db542",
+   "text": "BCS_FamSkillItemDataAsset",
+   "utf16_hex": "4200430053005f00460061006d0053006b0069006c006c004900740065006d004400610074006100410073007300650074000000",
+   "note": "UTF-16LE class-name pool string (class registration metadata in classes.json)"
+  },
+  {
+   "kind": "wide",
+   "va": "0x147901658",
+   "text": "BCS_FamSkillItemDataAsset",
+   "utf16_hex": "4200430053005f00460061006d0053006b0069006c006c004900740065006d004400610074006100410073007300650074000000",
+   "note": "UTF-16LE class-name pool string (second occurrence)"
+  },
+  {
+   "kind": "wide",
+   "va": "0x1478f2bba",
+   "text": "BCS_GameLevelDataAsset",
+   "utf16_hex": "4200430053005f00470061006d0065004c006500760065006c004400610074006100410073007300650074000000",
+   "note": "UTF-16LE class-name pool string (class registration metadata in classes.json)"
+  },
+  {
+   "kind": "wide",
+   "va": "0x1479039b0",
+   "text": "BCS_GameLevelDataAsset",
+   "utf16_hex": "4200430053005f00470061006d0065004c006500760065006c004400610074006100410073007300650074000000",
+   "note": "UTF-16LE class-name pool string (second occurrence)"
+  },
+  {
+   "kind": "wide",
+   "va": "0x1478b2e3a",
+   "text": "BCS_DrinkDataAsset",
+   "utf16_hex": "4200430053005f004400720069006e006b004400610074006100410073007300650074000000",
+   "note": "UTF-16LE class-name pool string (class registration metadata in classes.json)"
+  },
+  {
+   "kind": "wide",
+   "va": "0x1478beb70",
+   "text": "BCS_DrinkDataAsset",
+   "utf16_hex": "4200430053005f004400720069006e006b004400610074006100410073007300650074000000",
+   "note": "UTF-16LE class-name pool string (second occurrence)"
+  },
+  {
+   "kind": "wide",
+   "va": "0x1478fbed2",
+   "text": "BCS_PlayerProgressSubsystem",
+   "utf16_hex": "4200430053005f0050006c006100790065007200500072006f0067007200650073007300530075006200730079007300740065006d000000",
+   "note": "UTF-16LE class-name pool string (class registration metadata in classes.json)"
+  },
+  {
+   "kind": "wide",
+   "va": "0x147919bd0",
+   "text": "BCS_PlayerProgressSubsystem",
+   "utf16_hex": "4200430053005f0050006c006100790065007200500072006f0067007200650073007300530075006200730079007300740065006d000000",
+   "note": "UTF-16LE class-name pool string (second occurrence)"
+  }
+ ],
+ "static_objects": [
+  {
+   "name": "round_default_record",
+   "va": "0x14793b880",
+   "size": 16,
+   "bytes_hex": "00000000000000000a00000000000000",
+   "sha256": "4ab5e45571b9db4e2d397a37fe9ef3b436ccd6f764544c306518f679774e5f37",
+   "fields": {
+    "word_0": 0,
+    "fam_table_level": 0,
+    "word_8": 10,
+    "word_12": 0
+   },
+   "note": "static RoundEntry returned by ClampedRoundEntry 0x144de6b00 when the selector round count is 0; FamTableLevel (+4) is 0 and word_8 (+8) is 10"
+  },
+  {
+   "name": "default_fam_modifier_ctx",
+   "va": "0x14874f600",
+   "size": 288,
+   "bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f0000803f0000803f0000803f0000803f0000803f0000803f0000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000ffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000ffffffff0000000000000000000000000000000000000000000000000000000040b3d54301000000a025cc440100000020eee844010000000000000000000000",
+   "sha256": "a1ef2f41d03213400a607f979a8526496aef901ce6bb67d0eea357449bfe7c41",
+   "fields": {
+    "floats_0x30_to_0x48": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "dword_0x58": 14,
+    "dword_0x8c": 128,
+    "dword_0x90": 4294967295,
+    "dword_0xdc": 128,
+    "dword_0xe0": -1,
+    "qword_0x100": "0x143d5b340",
+    "qword_0x108": "0x144cc25a0",
+    "qword_0x110": "0x144e8ee20"
+   },
+   "note": "static default FamContext returned by DefaultFamModifierContext 0x144de61c0 (lea at 0x144de61e7); all modifier table/waiver pointer+count qwords at +0x00..+0x2f are zero; pointer-like qwords at +0x100/+0x108/+0x110 are recorded as raw observed values (0x144cc25a0 is also called by EnumRegistration path1 at 0x144d052e5)"
+  },
+  {
+   "name": "bool_false_stub",
+   "va": "0x144480680",
+   "size": 16,
+   "bytes_hex": "32c0c3cccccccccccccccccccccccccc",
+   "sha256": "9aa0858555b2f0dcfb2e62c18e238df28fbaf81f25346fcc428385196cd18139",
+   "fields": {
+    "code_hex": "32c0c3",
+    "code_disasm": "xor al, al; ret",
+    "int3_fill": 13
+   },
+   "note": "always-false helper (xor al,al; ret) called by GetFamModifierContext 0x144e0ab39/0x144e0ab42 and SelectEffectiveLevelIndex 0x144e0add9; makes their al-tested early branches dead"
+  },
+  {
+   "name": "enum_registration_record",
+   "va": "0x1478f29d8",
+   "size": 40,
+   "bytes_hex": "d052d0440100000098a48e4701000000b0dfaf480100000000000000000000000000000000000000",
+   "sha256": "883b989869914a38519cdb95a4df70c616807cb97cdf8ed26c6e0cdd109376a1",
+   "fields": {
+    "qwords": [
+     "0x144d052d0",
+     "0x1478ea498",
+     "0x148afdfb0",
+     "0x0",
+     "0x0"
+    ]
+   },
+   "note": "5-qword reflection record for EBCS_FamSkillWeightScaling: [0]=registration func 0x144d052d0, [1]=wide enum name 0x1478ea498, [2]=class slot 0x148afdfb0, [3]/[4]=0; class slots 0x148afdfb0/+8 are uninitialized .data and are verified only as RIP-relative targets, never raw-read",
+   "file_offset": "0x78f1bd8"
+  }
+ ],
+ "imports": [
+  {
+   "slot_va": "0x1468f2e28",
+   "iat_qword_rva": "0x862b122",
+   "hint": 27,
+   "name": "rand",
+   "name_va": "0x14862b122",
+   "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+   "hint_name_hex": "1b0072616e6400",
+   "note": "CRT rand() import called by SelectRandom/WeightedPicker/UniformPicker (rngState==NULL path)"
+  },
+  {
+   "slot_va": "0x1468f2910",
+   "iat_qword_rva": "0x862b314",
+   "hint": 41,
+   "name": "_finite",
+   "name_va": "0x14862b314",
+   "dll": "api-ms-win-crt-math-l1-1-0.dll",
+   "hint_name_hex": "29005f66696e69746500",
+   "note": "CRT _finite import called by ItemModifier/PairModifierEntryLookup weight validation"
+  }
+ ],
+ "enum": {
+  "name": "EBCS_FamSkillWeightScaling",
+  "underlying_read": "selector item entry +0x2c read as unsigned byte (movzx ecx, byte ptr [rbx+0x2c] at 0x144df64c3) and passed in cl to FamWeightScale 0x144ded240",
+  "values": {
+   "0": "None",
+   "1": "FamAlcoholRatio",
+   "2": "FamAlcoholHalfDouble",
+   "3": "EBCS_MAX"
+  },
+  "reflection": {
+   "registration_func_va": "0x144d052d0",
+   "function_size_bytes": 103,
+   "record_file_offset": "0x78f1bd8",
+   "class_slot_va": "0x148afdfb0",
+   "static_class_thunk_records": []
+  },
+  "registration_func_va": "0x144d052d0",
+  "record_va": "0x1478f29d8",
+  "record_file_offset": "0x78f1bd8",
+  "record_qwords": {
+   "qwords": [
+    "0x144d052d0",
+    "0x1478ea498",
+    "0x148afdfb0",
+    "0x0",
+    "0x0"
+   ]
+  },
+  "wide_name_va": "0x1478ea498",
+  "ascii_names": [
+   {
+    "va": "0x1478ea368",
+    "text": "EBCS_FamSkillWeightScaling::None"
+   },
+   {
+    "va": "0x1478ea390",
+    "text": "EBCS_FamSkillWeightScaling::FamAlcoholRatio"
+   },
+   {
+    "va": "0x1478ea3c0",
+    "text": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble"
+   },
+   {
+    "va": "0x1478ea460",
+    "text": "EBCS_FamSkillWeightScaling"
+   }
+  ],
+  "class_slot_va": "0x148afdfb0",
+  "class_slot_plus8_va": "0x148afdfb8",
+  "note": "class slots 0x148afdfb0 and 0x148afdfb8 are uninitialized .data (beyond raw file-backed range of .data); they are verified only as RIP-relative targets of EnumRegistration instructions, never raw-read. Record bytes and strings are verified against the exe."
+ },
+ "semantics": {
+  "enum_ebcs_famskillweightscaling": {
+   "confidence": "confirmed",
+   "confirmed": "EBCS_FamSkillWeightScaling values come from the cooked reflection metadata: 0=None, 1=FamAlcoholRatio, 2=FamAlcoholHalfDouble, 3=EBCS_MAX (analysis/gameplay/scoring.json). EnumRegistration 0x144d052d0 (103 bytes, record at 0x1478f29d8 / file offset 0x78f1bd8) references wide name 0x1478ea498 and class slot 0x148afdfb0; with cl==1 it ensures the slot+8 object exists via 0x144cc25a0 + 0x1414cbdd0(self,name) and stores it, and with cl!=1 it ensures the class slot via 0x1414ede00(&slot,0x148744f68). SelectRandom reads the mode as an unsigned byte from selector item entry +0x2c (movzx ecx, byte ptr [rbx+0x2c] at 0x144df64c3) and passes cl to FamWeightScale 0x144ded240.",
+   "inferred": "The ASCII strings EBCS_FamSkillWeightScaling::{None,FamAlcoholRatio,FamAlcoholHalfDouble} and EBCS_FamSkillWeightScaling at 0x1478ea368/0x1478ea390/0x1478ea3c0/0x1478ea460 are the enum's display-name pool entries; no direct xref from our anchored instructions is claimed."
+  },
+  "fam_weight_scale_0x144ded240": {
+   "confidence": "confirmed",
+   "confirmed": "float f(uint8 mode=cl, int32 cur=edx, int32 max=r8d). mode==0 or mode>2 -> 1.0f (0x146926338). mode==1: if max<=0 -> 0.0f; else ratio = divss(f32(cur), f32(max)), then minss(ratio,1.0f) and maxss(x,0.0f) -> clamp01. mode==2: if max>0 && (s64)(2*cur) >= (s64)max -> 2.0f (0x146952df8), else 1.0f. 2*cur compare is signed 64-bit after movsxd."
+  },
+  "weighted_picker_0x144df35a0": {
+   "confidence": "confirmed",
+   "confirmed": "WeightedPicker(selector, candidates, owned, cur, max, ctx, flag, ..., rngState). selector==NULL or combos count (+0x158)==0 -> fail. Group array at selector+0x150, stride 0x68: g = f32(FamWeightScale(group mode, cur, max) * f32(group weight)); skip unless finite and >0. random_pair group: needs candidates>=2; record scale=g, weight=g, change_cost=-1. Otherwise primary soft ref must resolve (0x144df2960 class check) and be enabled (+0x30) and pass FamAlcoholGate with HasWaiver; partner present iff qword[group+0x38]!=0; if flag!=0 and no partner -> skip; if partner present it must resolve, be enabled, differ from primary, and pass gate; weight = f32(f32(PairModifier * ItemModifier(partner)) * f32(g * ItemModifier(primary))); change_cost=s32(group+0x30). Record selection: sequential f32 sums of weights and scales; use weights if sumW>0 else scales if sumS>0 else fail; total must be finite. target = RNG block (below); scan positive values accumulating f32 and remembering last positive; hit when target<=accum or unordered; fall back to last positive. Non-random record returns success (primary,secondary,change_cost). Random-pair record tries up to 32 times: two UniformPicker draws from candidates over the same stream, accepted iff disjoint_items(pick1,pick2); if no pair after 32 and flag==0 -> fail, else delete record and retry. Accepted pair: c1=ChangeCost(sel,pick2), c2=ChangeCost(sel,pick1), negatives->0; factor=max(s32(selector combo_cost_percent),0); raw=((double(c1)+double(c2))*double(factor))*0.01; capped=min(raw,2147483647.0); outInt = cvttsd2si(capped) (truncate toward zero); return success primary=pick1,secondary=pick2,outInt.",
+   "inferred": "The selector combo_cost_percent field address/registration is not anchored here; the model carries the field and the recovered double formula is anchored at 0x144df3bfb..0x144df3c1e."
+  },
+  "uniform_picker_0x144df3e30": {
+   "confidence": "confirmed",
+   "confirmed": "UniformPicker(candidates, ctx, rngState). Empty -> None. For each candidate: temp = f32(ItemModifier(ctx,item) * f32(rawWeight)), accumulating rawSum and modSum sequentially in f32. Use modified weights iff modSum>0 (strict), else raw weights iff rawSum>0, else None. target = RNG block (below). Scan weights, skipping values <=0/NaN; accum = f32(accum+weight); chosen=item; break when target<=accum or unordered; return last chosen (None if none)."
+  },
+  "rng_block_weighted_and_uniform": {
+   "confidence": "confirmed",
+   "confirmed": "Both pickers share the same target block. rngState!=NULL: state = (state*0x0bb38435 + 0x3619636b) in 32 bits, unit = f32(bits_to_f32((state>>9)|0x3f800000) - 1.0f), target = f32(double(unit)*double(total)). rngState==NULL: r=CRT rand()&0x7fff (IAT slot 0x1468f2e28 -> 'rand'), target = f32(f32(f32(r)*0x38000100f)*f32(total)). SelectRandom always passes rngState=NULL (stack local [rsp+0x50]/[rbp-0x60] set to zero at 0x144df6600 and 0x144df6775), so its picker calls use the rand() path; vectors optionally exercise both paths."
+  },
+  "requirements_met_0x144dce0f0": {
+   "confidence": "confirmed",
+   "confirmed": "RequirementsMet(item, ownedList). item==NULL -> false. spec=s32(item+0x138 required special drink count); requiredRefs=item+0x140 array, count=item+0x148 (stride 0x28). If spec<=0 and count==0 -> true. If spec>0: iterate owned array (pair at ownedList arg: ptr,count at +8); skip null entries; include entry iff byte[+0x30]!=0, byte[+0x48]!=0, byte[+0x49]==0; add its drink id at +0x34 to a distinct set via 0x141265780; false if distinct count < spec. Then for each required ref: resolve soft ref (0x1414ae5b0 or lazy 0x1414d5a90 when path qword +8!=0), require resolved object class chain contains BCS_DrinkDataAsset (StaticClass 0x144cecea0); scan owned array for a non-null entry with +0x34 == drink+0x34; any miss -> false; all satisfied -> true.",
+   "inferred": "0x141265780 is identified from usage as a set/array insert of the owned distinct drink id; the helper body itself was not decoded line-by-line. The membership scan compares the +0x34 drink id."
+  },
+  "fam_alcohol_gate_0x144dcda50": {
+   "confidence": "confirmed",
+   "confirmed": "FamAlcoholGate(item, ownedList, cur=r8d, max=r9d, waiverByte stack arg). Calls RequirementsMet 0x144dce0f0; false -> false. waiverByte!=0 -> true. req=s32(item+0x150 required fam-alcohol percent); req<=0 -> true. max<=0 -> false. Else true iff (s64)(cur*100) >= (s64)(req*max)."
+  },
+  "modifiers_0x144de6270_0x144de5f80_0x144de6230_0x144de6360": {
+   "confidence": "confirmed",
+   "confirmed": "ItemModifier 0x144de6270(ctx,item): item==NULL -> 1.0f; find entry in ctx item table (0x1414d3910); match fast key compare 0x1414c51d0(entry+8, itemKey) or ModifierEntryResolveHelper 0x144de6070 (resolved soft ref + BCS_FamSkillItemDataAsset class check == item). First match weight rounded f32; if [_finite] (import 0x1468f2910) and weight>=0 -> weight else 1.0f; no match -> 1.0f. PairModifierEntryLookup 0x144de5f80 is the same lookup over ctx pair entries; PairModifier 0x144de6230 = f32(lookup(a)*lookup(b)). HasWaiver 0x144de6360 checks ctx waiver array membership with the same key/helper match; NULL item -> false."
+  },
+  "selector_helpers_0x144e0ab30_0x144e0add0_0x144e0aec0_0x144de6b00": {
+   "confidence": "confirmed",
+   "confirmed": "GetFamModifierContext(progress): progress+0x2d0 rule_data; if rule!=NULL and rules+0x120 game_levels count>1 and progress+0x19c current_level_index==count -> rule+0x40 modifier ctx; else if rule!=NULL and byte[progress+0x254]==1 -> rule+0x40; else tail-jmp DefaultFamModifierContext 0x144de61c0 -> static default 0x14874f600. Calls to 0x144480680 return false (xor al,al), so the al-tested early blocks are dead. SelectEffectiveLevelIndex(progress): normally s32(progress+0x19c); only when rule!=NULL, game_levels count>1 and idx==count: roundOneBased= s32(round_index_at_progress+0x274 + 1); if progress+0x1dc==roundOneBased and byte[progress+0x1e0]!=0 -> 4; else selector=ResolveGameLevelDataAsset(progress, idx) and if selector!=NULL: entry=ClampedRoundEntry(selector, roundOneBased); fam_table_level=s32(entry+4); if >0 return it. Otherwise return idx. ResolveGameLevelDataAsset 0x144e0aec0: rule NULL -> NULL; idx=edx-1; require idx>=0 and idx<rule+0x120; game-level soft refs array at rule+0x118 stride 0x28; resolve and class-check BCS_GameLevelDataAsset (StaticClass 0x144d0c0f0) -> object or NULL. ClampedRoundEntry 0x144de6b00: count=selector+0x38; zero -> static record 0x14793b880 {word_0=0,fam_table_level=0,word_8=10,word_12=0}; else 32-bit signed steps: eax=index-1, if eax < count-1 r8d=index else r8d=count; ecx=r8d-1; idx=ecx>0?ecx:0; return (selector+0x30)+idx*0x10."
+  },
+  "select_random_fam_skill_item_0x144df6270": {
+   "confidence": "confirmed",
+   "confirmed": "ABI: primary=return rax; outItem=*rdx, outBool=*r8, outInt=*r9, stack arg5 flag. Initializes outItem=0, outBool=0, outInt=-1. Actor fam alcohol comes from holder chain actor+0xb8 -> +0x340 -> {+0x124 cur,+0x12c max}. Progress/rule/ctx/owned established from actor; selector = ResolveGameLevelDataAsset(progress, SelectEffectiveLevelIndex(progress)). Candidate build over selector items (+0x138 ptr, +0x140 count, stride 0x38): skip raw weight (+0x28) non-finite or <=0; resolve item ref (0x144df2960), require enabled (+0x30), pass FamAlcoholGate with HasWaiver; effective = f32(FamWeightScale(entry+0x2c,cur,max) * rawWeight); if non-finite or <0 -> 0.0f; non-finite sanitized weights are kept as 0.0f candidates. If selector!=NULL: weighted attempt iff flag!=0, or (combo count+0x158!=0 and chance>0 and chance>f32(rand()&0x7fff * 0x38000100f)), where chance = f32(clamp01(f32(selector+0x148 combo_base_chance)) * (max>0 ? clamp01(f32(cur)/f32(max)) : 0)). WeightedPicker called with rngState=NULL; on success returns its primary, writes outItem=secondary (0 if paired with none), outBool=1, outInt=combo/change cost. If weighted was not tried or failed: if candidates non-empty -> UniformPicker(candidates,ctx,rngState=NULL), returns primary, outItem=0, outBool=0, outInt=-1; else fallback. Fallback: rule+0x2d0; if rule!=NULL and fallback count rule+0x1c8!=0: iterate soft refs at rule+0x1c0 stride 0x28; include resolved enabled items passing FamAlcoholGate(w/ waiver) with Candidate.weight=1.0f; if non-empty UniformPicker; returns primary, outItem=0,outBool=0,outInt=-1 (or NULL if none)."
+  },
+  "change_cost_and_disjoint_0x144df0840_0x144ded3f0": {
+   "confidence": "confirmed",
+   "confirmed": "ChangeCostForItem 0x144df0840(selector,item): selector==NULL or item==NULL -> -1. Iterate selector items (+0x138,count+0x140,stride 0x38): fast path key compare entry soft path (+8) vs item key 0x1414c51d0 -> return s32(entry+0x30 ChangeCost); else resolve entry ref, require BCS_FamSkillItemDataAsset (0x144cfc2d0) and identity with item -> return ChangeCost. Default -1. AbilityTagsDisjoint 0x144ded3f0(a,b): NULL either or a==b -> false; build ability tag sets via 0x144dcdc30 and test disjoint via 0x141149f80."
+  },
+  "float_and_wait_notes": {
+   "confidence": "confirmed",
+   "confirmed": "All float arithmetic in these functions is SSE scalar binary32 (movss/addss/mulss/divss/minss/maxss/comiss) unless a double path is explicit (combo cost calculation uses double at 0x144df3c1e..; constants 0.01 and 2147483647.0 are double). minss(x,1.0f)+maxss(y,0.0f) clamp pairs give NaN/unordered behavior per SSE operand order; model emulates clamp01_finite for finite inputs. Negative-zero effective weights are canonicalized to +0.0. Weight sanitization uses non-finite or <0 -> 0.0 for candidates and non-finite or <0 -> 1.0f default for modifiers.",
+   "note": "Helper model rounds every binary32 intermediate through struct.pack('<f'); vector comparison uses rel_tol=1e-6, abs_tol=1e-6 and no NaN/Infinity expected values are stored in JSON."
+  }
+ },
+ "abstractions": [
+  "Model operates on Python dataclasses (Actor/Progress/RuleDataAsset/GameLevelAsset/FamSkillItem/DrinkAsset/OwnedItem/FamContext) rather than raw UObject memory; struct offsets and strides are recorded in the evidence instruction anchors and semantics.",
+  "Soft references carry a pre-resolved object in SoftRef.obj and a path string in SoftRef.path; there is no async UE asset loader. Lazy-load branches are modelled via the path qword present test and unresolved references resolve to None, matching 0x1414ae5b0/0x1414d5a90 usage.",
+  "Fast-path key comparison 0x1414c51d0 is modelled as string equality between entry key/path and item key (with empty keys treated as non-matches); resolved-object fallback compares object identity after the exact BCS_FamSkillItemDataAsset class check 0x144de6070.",
+  "Ability tag sets built by 0x144dcdc30 are represented by FamSkillItem.tags; disjoint_items reproduces non-null, distinct-pointer, disjoint-set semantics (an empty tag set is disjoint from everything).",
+  "The actor+0xb8 -> +0x340 -> {+0x124,+0x12c} alcohol holder chain is collapsed into Actor.cur_fam_alcohol/max_fam_alcohol; absent holder corresponds to cur=0,max=0.",
+  "CRT rand() is deterministic via caller-supplied rand_source (int/list/callable/RandStream); each draw is masked &0x7fff exactly like the exe. The xorshift-style state path is exposed via RngState for picker vectors while SelectRandom always uses rngState=NULL (rand path).",
+  "RequirementsMet's distinct-drink count helper 0x141265780 and the tag-set builder 0x144dcdc30 are modelled by set semantics rather than decoding their internal UE container bodies line-by-line.",
+  "Asset fixtures in the 221 vectors are synthetic worlds/labels; only numeric mechanics, offsets, formulas, class checks, and constants are recovered from the exe, not cooked asset payloads."
+ ],
+ "unresolved": [
+  "Semantic role/writer of the always-false stub 0x144480680: only its 3 code bytes (xor al,al; ret) and callers in GetFamModifierContext/SelectEffectiveLevelIndex are confirmed; the al-guarded blocks it disables are dead in the shipping image.",
+  "Exact internal semantics of the enum registration helpers 0x144cc25a0, 0x1414cbdd0, and 0x1414ede00 (arguments/return usage and slot addresses are decoded; helper bodies are not line-by-line decoded).",
+  "Exact internal semantics of the distinct-drink set add 0x141265780 used by RequirementsMet (inferred to be a set/array insert keyed by drink id at +0x34 from surrounding usage).",
+  "Meaning/registration of the selector combo_cost_percent field used by WeightedPicker's random-pair cost formula: the double arithmetic and constants are anchored, but the field's exact struct offset/asset registration is not decoded in this slice.",
+  "Pointer-like qwords in the static default context at +0x100 (0x143d5b340), +0x108 (0x144cc25a0), +0x110 (0x144e8ee20) are observed raw values; their roles are not decoded (only +0x108 coincidentally equals a helper called by EnumRegistration).",
+  "Class-name wide strings for BCS_FamSkillItemDataAsset/BCS_GameLevelDataAsset/BCS_DrinkDataAsset/BCS_PlayerProgressSubsystem are verified bytes in the string pool and cross-checked against classes.json metadata, but the static-class registration functions that reference them are outside the decoded function table.",
+  "Full-game integration into owner bar_rule_model.py/bar_rules_recovered.json and the C++ runtime is proposed in docs/gameplay/p15_agent30_u09.md and reports/helpers/p15-agent-30.md; helper scope does not edit owner files."
+ ]
+}
