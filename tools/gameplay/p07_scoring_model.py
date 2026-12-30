@@ -127,12 +127,12 @@ LEVEL_PARAM_DESCRIPTORS: List[Dict[str, Any]] = [
     {"row_offset": 0x18, "field": "HandLimit", "key": "SYS_05BTN_MNU_023", "key_va": 0x14793CAC8,
      "fallback": "手札上限", "fallback_va": 0x14793CAB8},
     {"row_offset": 0x1C, "field": "LP", "key": "SYS_05BTN_MNU_021", "key_va": 0x14793CB08,
-     "fallback": "残機（ロウソクの数）", "fallback_va": 0x14793CAC8 + 0x20},
+     "fallback": "残機（ロウソクの数）", "fallback_va": 0x14793CAF0},
 ]
-# NOTE: fallback VA for LP entry re-checked below; the descriptor table stores
-# fallback pointers 0x14793ca40, 0x14793ca78, 0x14793cab8, 0x14793cae0 (see
-# level_param_descriptor_table EXE_DATA_CHECKS: second qword of each entry).
-LEVEL_PARAM_DESCRIPTORS[3]["fallback_va"] = 0x14793CAE0
+# NOTE: descriptor table @0x14793c9e0 stores fallback pointers 0x14793ca40,
+# 0x14793ca78, 0x14793cab8, 0x14793caf0 (see level_param_descriptor_table
+# EXE_DATA_CHECKS: second qword of each entry; entry 4 q0 bytes f0ca9347 =
+# 0x14793CAF0, verified independently in p16 agent-4 audit).
 
 # BCS_OverkillBonusWidget constructor defaults (ctor 0x144d0f480, vtable
 # 0x147917ac0) vs serialized CDO values observed in WB_OverkillBonus.json.
@@ -457,6 +457,43 @@ BLOCKERS: Dict[str, Dict[str, str]] = {
 def f32(x: float) -> float:
     """Round a Python float to IEEE-754 binary32 (SSE single precision)."""
     return struct.unpack("<f", struct.pack("<f", float(x)))[0]
+
+
+def _sse_f32_div(a: float, b: float) -> float:
+    """divss semantics: IEEE binary32 divide including zero/NaN divisors.
+
+    Python raises ZeroDivisionError for finite/zero; hardware divss returns
+    +/-inf (nonzero numerator) or NaN (0/0).  Both operands are single-precision
+    fields in the native widget, so the quotient is rounded to binary32.
+    """
+    fa = f32(a)
+    fb = f32(b)
+    if math.isnan(fa) or math.isnan(fb):
+        return float("nan")
+    if fb == 0.0:
+        if fa == 0.0:
+            return float("nan")
+        sign = math.copysign(1.0, fa) * math.copysign(1.0, fb)
+        return math.copysign(float("inf"), sign)
+    if math.isinf(fa) and math.isinf(fb):
+        return float("nan")
+    q = fa / fb
+    if math.isnan(q) or math.isinf(q):
+        return q
+    return f32(q)
+
+
+def _sse_clamp01(v: float) -> float:
+    """MINSS(v, 1.0) then MAXSS(v, 0.0) as emitted by native SSE.
+
+    x86 minss/maxss return the second source operand when either input is NaN
+    or when the comparison is false, so NaN -> 1.0 and -0.0 -> +0.0.
+    """
+    if not (v < 1.0):
+        v = 1.0
+    if not (v > 0.0):
+        v = 0.0
+    return v
 
 
 def _f32_finite_nonneg_or_one(x: float) -> float:
@@ -2241,30 +2278,35 @@ class OverkillWidgetState:
             self.removed = True
 
     def tick(self, dt: float) -> None:
-        """Overkill_Tick 0x144e76130: slide-in has priority over fade-out."""
+        """Overkill_Tick 0x144e76130: slide-in has priority over fade-out.
+
+        Literal SSE instruction order recovered by agent-4 disassembly:
+          slide: addss elapsed,dt; comiss duration,0; jbe alpha=1; divss;
+                 minss 1.0; maxss 0.0; x = subss(offset, mulss(offset,alpha))
+                 -> float32; cvtps2pd translation; complete when alpha>=1.
+          fade:  addss elapsed,dt; divss duration (no >0 guard); minss 1.0;
+                 maxss 0.0; opacity = subss(saved, mulss(saved,p)) -> float32;
+                 x/y = double subsd/mulsd/addsd interpolation; complete when
+                 progress>=1 (comiss+cmov/jb).
+        """
         dt = f32(dt)
         if self.slide_active:
             self.elapsed = f32(self.elapsed + dt)
-            if self.slide_duration <= 0.0:
-                alpha = 1.0
+            if self.slide_duration > 0.0:
+                alpha = _sse_clamp01(_sse_f32_div(self.elapsed, self.slide_duration))
             else:
-                alpha = f32(self.elapsed / self.slide_duration)
-                alpha = 0.0 if alpha < 0.0 else (1.0 if alpha > 1.0 else alpha)
+                alpha = 1.0
             self.opacity = alpha
-            self.x = f32(self.slide_offset_x * f32(1.0 - alpha))
+            self.x = f32(self.slide_offset_x - f32(self.slide_offset_x * alpha))
             self.y = 0.0
             if alpha >= 1.0:
                 self.state_word = 0
         elif self.fade_active:
             self.elapsed = f32(self.elapsed + dt)
-            if self.fade_duration <= 0.0:
-                progress = 1.0
-            else:
-                progress = f32(self.elapsed / self.fade_duration)
-                progress = 0.0 if progress < 0.0 else (1.0 if progress > 1.0 else progress)
-            self.opacity = f32(self.saved_opacity * f32(1.0 - progress))
-            self.x = f32(f32(f32(self.slide_offset_x - self.saved_x) * progress) + self.saved_x)
-            self.y = f32(self.saved_y * f32(1.0 - progress))
+            progress = _sse_clamp01(_sse_f32_div(self.elapsed, self.fade_duration))
+            self.opacity = f32(self.saved_opacity - f32(self.saved_opacity * progress))
+            self.x = (self.slide_offset_x - self.saved_x) * progress + self.saved_x
+            self.y = self.saved_y - self.saved_y * progress
             if progress >= 1.0:
                 self.state_word = 0
                 self.removed = True

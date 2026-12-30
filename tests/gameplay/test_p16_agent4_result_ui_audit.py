@@ -13,7 +13,7 @@ The suite covers three layers:
    0x14793cae0 typo vs the exe's 0x14793caf0);
 2. direct behavioural assertions on H8/U09, H9/U10, U12, U13, U16, U18 and the
    BCS_OverkillBonusWidget state machine, including NaN/zero duration edges;
-3. the static exe/layout/dossier audit (372 checks when the original exe is
+3. the static exe/layout/dossier audit (363 checks when the original exe is
    present). Exe-dependent assertions skip with an explicit reason when the exe
    is absent; layout/dossier checks always run.
 """
@@ -126,33 +126,16 @@ class TestOracleVectors(unittest.TestCase):
             self.assertIn(blocker, catalog)
 
     def test_p07_crosscheck_is_exactly_frozen(self) -> None:
+        # Owner agent-60 fixed both p07 defects (Overkill Tick SSE order and
+        # LP fallback VA).  The oracle and all overlapping p07 vectors must now
+        # agree exactly; p07 gained 5 H9_U10_115..119 overkill vectors.
         report = oracle.crosscheck_p07(REPO_ROOT)
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["checked"], 101)
-        self.assertEqual(len(report["diffs"]), 9)
-        self.assertEqual(len(report["known"]), 9)
+        self.assertEqual(report["checked"], 106)
+        self.assertEqual(len(report["diffs"]), 0)
+        self.assertEqual(len(report["known"]), 0)
         self.assertEqual(report["unexpected"], [])
-        self.assertEqual(len(oracle.P07_KNOWN_DEVIATIONS), 9)
-
-        float_devs = [d for d in oracle.P07_KNOWN_DEVIATIONS if d["kind"] == "float"]
-        self.assertEqual(len(float_devs), 1)
-        fd = float_devs[0]
-        self.assertEqual(fd["vector"], "H9_U10_101_overkill_show_tick_complete")
-        self.assertEqual(fd["path"], "/steps[2]/state/translation_x")
-        self.assertEqual(fd["oracle"], -40.00000762939453)
-        self.assertEqual(fd["p07"], -40.000003814697266)
-        self.assertEqual(fd["ulp_f32"], 1)
-
-        va_devs = [d for d in oracle.P07_KNOWN_DEVIATIONS if d["kind"] == "number"]
-        self.assertEqual(len(va_devs), 8)
-        for dev in va_devs:
-            self.assertEqual(dev["oracle"], 0x14793CAF0)
-            self.assertEqual(dev["p07"], 0x14793CAE0)
-            self.assertTrue(dev["vector"].startswith("H4_U04_"))
-
-        known_pairs = {(d["vector"], d["path"]) for d in report["known"]}
-        expected_pairs = {(d["vector"], d["path"]) for d in oracle.P07_KNOWN_DEVIATIONS}
-        self.assertEqual(known_pairs, expected_pairs)
+        self.assertEqual(len(oracle.P07_KNOWN_DEVIATIONS), 0)
         # The oracle itself uses the exe table's LP fallback pointer.
         self.assertEqual(oracle.LEVEL_PARAM_DESCRIPTORS[3]["fallback_va"], 0x14793CAF0)
         self.assertEqual(oracle.LEVEL_PARAM_DESCRIPTORS[3]["fallback"], "残機（ロウソクの数）")
@@ -637,7 +620,7 @@ class TestStaticAudit(unittest.TestCase):
             "dossier.summary.vectors",
             "dossier.item.U16.blockers",
             "dossier.blocker.B_OVERKILL_RUNTIME",
-            "dossier.p07_lp_fallback_va_typo_still_frozen",
+            "dossier.p07_lp_fallback_va_recovered",
         ):
             self.assertIn(cid, by_id, cid)
             self.assertTrue(by_id[cid]["ok"], f"{cid}: {by_id[cid]['detail']}")
@@ -662,7 +645,7 @@ class TestStaticAudit(unittest.TestCase):
             self.assertIn(group, groups)
             self.assertEqual(groups[group]["ok"], count, group)
             self.assertEqual(groups[group]["failed"], 0, group)
-        self.assertEqual(sum(c["ok"] for c in report["checks"]), 372)
+        self.assertEqual(sum(c["ok"] for c in report["checks"]), 363)
         by_id = {c["id"]: c for c in report["checks"]}
         for cid in (
             "exe.sha256",

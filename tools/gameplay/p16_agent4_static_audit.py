@@ -761,7 +761,7 @@ def audit_dossier(audit: Audit) -> None:
         audit.check("dossier", "dossier.p07_vectors_present", False, str(P07_VECTORS))
     else:
         vecs = p07.get("vectors", [])
-        audit.equal("dossier", "dossier.p07_vectors_count", len(vecs), 408)
+        audit.equal("dossier", "dossier.p07_vectors_count", len(vecs), 413)
         audit.check(
             "dossier",
             "dossier.p07_vectors_have_ids",
@@ -779,7 +779,8 @@ def audit_dossier(audit: Audit) -> None:
                 known["vector"] in present,
                 f"vector={known['vector']}",
             )
-        # Confirm the p07 committed LP fallback VA typo is still what we froze.
+        # Confirmed fixed: p07 committed LP fallback VA now matches the exe
+        # descriptor table entry 4 q0 value 0x14793CAF0 (not 0x14793CAE0).
         find_vec = next(
             (v for v in vecs if v.get("id") == "H4_U04_007_descriptor_table_and_canonical_params"),
             None,
@@ -788,9 +789,9 @@ def audit_dossier(audit: Audit) -> None:
             lp = (find_vec.get("expected", {}).get("descriptors") or [None, None, None, None])[3]
             audit.equal(
                 "dossier",
-                "dossier.p07_lp_fallback_va_typo_still_frozen",
+                "dossier.p07_lp_fallback_va_recovered",
                 (lp or {}).get("fallback_va"),
-                0x14793CAE0,
+                0x14793CAF0,
             )
 
 

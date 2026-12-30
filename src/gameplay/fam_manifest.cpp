@@ -257,6 +257,18 @@ std::vector<std::string> read_string_array(const JsonValue& arr,
   return out;
 }
 
+std::vector<int> read_int_array(const JsonValue& arr, const std::string& src,
+                                const std::string& path) {
+  expect_array(arr, src, path);
+  std::vector<int> out;
+  out.reserve(arr.array_items.size());
+  for (std::size_t i = 0; i < arr.array_items.size(); ++i) {
+    out.push_back(static_cast<int>(read_int(
+        arr.array_items[i], src, path + "[" + std::to_string(i) + "]")));
+  }
+  return out;
+}
+
 Backend parse_backend(const std::string& raw, const std::string& src,
                       const std::string& path) {
   if (raw == "media") {
@@ -500,6 +512,39 @@ FamSkillItem parse_skill_item(const JsonValue& value, const std::string& src,
       member_string(value, "cutin_category", src, path, false);
   item.cutin_category_raw =
       member_string(value, "cutin_category_raw", src, path, false);
+  // Recovered Fam skill fields (p08/p16): explicit manifest members win;
+  // otherwise inherit the recovered cooked-data catalog values for this id.
+  const RecoveredFamSkillItem* recovered =
+      find_recovered_fam_skill_item(item.id);
+  const int derived_category =
+      item.cutin_category.empty()
+          ? (recovered != nullptr ? recovered->cutin_category : 0)
+          : fam_cutin_category_from_string(item.cutin_category);
+  item.cutin_category_value = static_cast<int>(member_int(
+      value, "cutin_category_value", src, path, false, derived_category));
+  item.enabled = member_bool(
+      value, "enabled", src, path, false,
+      recovered != nullptr ? recovered->enabled : true);
+  item.required_unlocked_special_drink_count = static_cast<int>(member_int(
+      value, "required_unlocked_special_drink_count", src, path, false,
+      recovered != nullptr ? recovered->required_unlocked_special_drink_count
+                           : 0));
+  const JsonValue* required_drinks =
+      find_member(value, "required_unlocked_drink_ids", src, path);
+  if (required_drinks != nullptr && !required_drinks->is_null()) {
+    item.required_unlocked_drink_ids = read_int_array(
+        expect_array(*required_drinks, src,
+                     child(path, "required_unlocked_drink_ids")),
+        src, child(path, "required_unlocked_drink_ids"));
+  } else if (recovered != nullptr) {
+    item.required_unlocked_drink_ids = recovered->required_unlocked_drink_ids;
+  }
+  item.required_fam_alcohol_percent = static_cast<int>(member_int(
+      value, "required_fam_alcohol_percent", src, path, false,
+      recovered != nullptr ? recovered->required_fam_alcohol_percent : 0));
+  item.item_name_key = member_string(
+      value, "item_name_key", src, path, false,
+      recovered != nullptr ? recovered->item_name_key : std::string());
   const JsonValue& effects = member_array(value, "effects", src, path, false);
   for (std::size_t i = 0; i < effects.array_items.size(); ++i) {
     const std::string eff_path =
@@ -1030,6 +1075,56 @@ std::string FamTrickFlow::select_cutin_flipbook(std::string_view cutin_key) cons
 
 bool skill_item_triggers_cutin(const FamSkillItem& item) {
   return !item.cutin_category.empty() && item.cutin_category != "None";
+}
+
+FamSkillEligibility skill_item_eligibility(const FamSkillItem& item) {
+  FamSkillEligibility eligibility;
+  eligibility.required_unlocked_special_drink_count =
+      item.required_unlocked_special_drink_count;
+  eligibility.required_unlocked_drink_ids = item.required_unlocked_drink_ids;
+  eligibility.required_fam_alcohol_percent =
+      item.required_fam_alcohol_percent;
+  return eligibility;
+}
+
+bool skill_item_eligible(const FamSkillItem& item,
+                         const std::vector<FamUnlockedDrink>& unlocked_drinks,
+                         int fam_alcohol, int fam_alcohol_max,
+                         bool ignore_alcohol_condition) {
+  return fam_skill_item_eligible(skill_item_eligibility(item),
+                                 unlocked_drinks, fam_alcohol, fam_alcohol_max,
+                                 ignore_alcohol_condition);
+}
+
+int FamTrickFlow::combined_cutin_category(
+    const std::vector<int>& active_skill_item_ids) const {
+  std::vector<std::optional<int>> categories;
+  categories.reserve(active_skill_item_ids.size());
+  for (int id : active_skill_item_ids) {
+    if (id <= 0) {
+      categories.push_back(std::nullopt);  // empty active slot
+      continue;
+    }
+    const FamSkillItem* item = find_skill_item(id);
+    if (item != nullptr) {
+      const int value =
+          item->cutin_category_value != 0
+              ? item->cutin_category_value
+              : fam_cutin_category_from_string(item->cutin_category);
+      categories.push_back(value);
+      continue;
+    }
+    const RecoveredFamSkillItem* recovered =
+        find_recovered_fam_skill_item(id);
+    categories.push_back(recovered != nullptr ? recovered->cutin_category : 0);
+  }
+  return combine_cutin_categories(categories);
+}
+
+std::string FamTrickFlow::combined_cutin_key(
+    const std::vector<int>& active_skill_item_ids) const {
+  return fam_cutin_key_for_category(
+      combined_cutin_category(active_skill_item_ids));
 }
 
 const FamPhaseTable* FamChooser::find_phase(std::string_view phase_key) const {

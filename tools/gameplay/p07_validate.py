@@ -134,7 +134,7 @@ def emit_vectors() -> int:
     doc = build_vectors_doc()
     text = json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     VECTORS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    VECTORS_PATH.write_text(text, encoding="utf-8")
+    VECTORS_PATH.write_text(text, encoding="utf-8", newline="\n")
     print(f"WROTE {VECTORS_PATH.relative_to(REPO_ROOT)} "
           f"vectors={doc['summary']['total']} bytes={len(text.encode('utf-8'))}")
     return 0

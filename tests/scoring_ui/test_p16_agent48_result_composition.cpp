@@ -80,34 +80,20 @@ void check_float(const char* label, double got, double expected)
     }
 }
 
-void check_slide_x(const char* label, double got, double expected)
-{
-    (void)label;
-    // p07's committed H9 vectors were generated from the pre-native
-    // offset*(1-alpha) slide formula, whose completed x is -0.0; native Tick
-    // 0x144e76280..88 uses `subss offset, offset*alpha` and yields +0.0.
-    // Signed-zero exactness is asserted against the agent-4 oracle vectors in
-    // test_p16_agent7_result_ui_crosscheck.cpp; keep magnitude checking here so
-    // this p07-vector suite stays green on both old and fixed p07 revisions.
-    DG_CHECK_NEAR(got, expected, 1e-9);
-}
-
-void check_snapshot(const rec::OverkillWidgetSnapshot& s, const JsonValue& expected,
-                    const double* expected_translation_x_override = nullptr)
+void check_snapshot(const rec::OverkillWidgetSnapshot& s, const JsonValue& expected)
 {
     DG_CHECK_EQ(s.slide_active, get_bool(expected, "slide_active"));
     DG_CHECK_EQ(s.fade_active, get_bool(expected, "fade_active"));
     DG_CHECK_EQ(s.state_word, static_cast<std::uint32_t>(get_int(expected, "state_word")));
     check_float("elapsed", s.elapsed, get_double(expected, "elapsed"));
     check_float("opacity", s.opacity, get_double(expected, "opacity"));
-    const double expected_tx = expected_translation_x_override != nullptr
-                                   ? *expected_translation_x_override
-                                   : get_double(expected, "translation_x");
-    check_slide_x("translation_x", s.translation_x, expected_tx);
+    // Strict exactness, including signed zero and 1-ULP SSE order: owner
+    // fa34f76 fixed the p07 vectors, so no stale-p07 allowances remain.
+    check_float("translation_x", s.translation_x, get_double(expected, "translation_x"));
     check_float("translation_y", s.translation_y, get_double(expected, "translation_y"));
     DG_CHECK_EQ(s.removed, get_bool(expected, "removed"));
     check_float("saved_opacity", s.saved_opacity, get_double(expected, "saved_opacity"));
-    check_slide_x("saved_x", s.saved_x, get_double(expected, "saved_x"));
+    check_float("saved_x", s.saved_x, get_double(expected, "saved_x"));
     check_float("saved_y", s.saved_y, get_double(expected, "saved_y"));
 }
 
@@ -123,8 +109,7 @@ std::string join_ints(const std::vector<int>& values)
     return out;
 }
 
-void check_overkill_sequence(const std::string& id, const JsonValue& inputs,
-                             const JsonValue& expected)
+void check_overkill_sequence(const JsonValue& inputs, const JsonValue& expected)
 {
     const JsonValue* defaults = find(inputs, "defaults");
     const JsonValue empty(JsonValue::make_object());
@@ -156,30 +141,17 @@ void check_overkill_sequence(const std::string& id, const JsonValue& inputs,
         }
         const std::string name = op.as_array()[0].as_string();
         DG_CHECK_EQ(name, get_string(exp, "op"));
-        // p07 H9_U10_101 step 2 encodes the stale offset*(1-alpha) slide x
-        // (-40.000003814697266); native 0x144e7627a..88 computes
-        // offset - offset*alpha (-40.00000762939453). Accept the native value
-        // while the committed p07 vector still carries the 1-ULP deviation.
-        double tx_override = 0.0;
-        const double* tx_override_ptr = nullptr;
         const JsonValue* exp_state = find(exp, "state");
-        if (name == "tick" && id == "H9_U10_101_overkill_show_tick_complete" && i == 2 &&
-            exp_state != nullptr &&
-            std::fabs(get_double(*exp_state, "translation_x") - (-40.000003814697266)) <
-                1e-12) {
-            tx_override = -40.00000762939453;
-            tx_override_ptr = &tx_override;
-        }
         if (name == "show_start") {
             state.show_start();
-            check_snapshot(state.snapshot(), *exp_state, tx_override_ptr);
+            check_snapshot(state.snapshot(), *exp_state);
         } else if (name == "hide") {
             state.hide();
-            check_snapshot(state.snapshot(), *exp_state, tx_override_ptr);
+            check_snapshot(state.snapshot(), *exp_state);
         } else if (name == "tick") {
             const double dt = op.as_array().size() > 1 ? op.as_array()[1].as_number() : 0.0;
             state.tick(static_cast<float>(dt));
-            check_snapshot(state.snapshot(), *exp_state, tx_override_ptr);
+            check_snapshot(state.snapshot(), *exp_state);
         } else if (name == "set_text") {
             const std::string text =
                 op.as_array().size() > 1 ? op.as_array()[1].as_string() : std::string();
@@ -399,7 +371,7 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
             DG_CHECK_EQ(plan.set_text, get_bool(*expected, "set_text"));
         } else if (runner == "overkill_widget_sequence") {
             ++overkill_seq;
-            check_overkill_sequence(id, *inputs, *expected);
+            check_overkill_sequence(*inputs, *expected);
         } else if (runner == "wb_coin_step") {
             ++coin_step;
             const int current = get_int(*inputs, "current");
@@ -540,14 +512,14 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
     DG_CHECK_EQ(challenge, 5);
     DG_CHECK_EQ(retry_options, 10);
     DG_CHECK_EQ(overkill_plans, 3);
-    DG_CHECK_EQ(overkill_seq, 10);
+    DG_CHECK_EQ(overkill_seq, 15);
     DG_CHECK_EQ(coin_step, 6);
     DG_CHECK_EQ(coin_tick, 3);
     DG_CHECK_EQ(snapshots_handled, 5);
-    DG_CHECK_EQ(handled, 88);
+    DG_CHECK_EQ(handled, 93);
     DG_CHECK_EQ(out_of_scope, 320);
     std::printf(
-        "p16_agent48 result-UI slice vectors matched: %d/408 (deck=%d signed=%d excess=%d "
+        "p16_agent48 result-UI slice vectors matched: %d/413 (deck=%d signed=%d excess=%d "
         "overkill=%d retry=%d levelup=%d setlevel=%d challenge=%d options=%d plans=%d seq=%d "
         "coin_step=%d coin_tick=%d snapshots=%d; %d out-of-slice handled by agent-36 runner)\n",
         handled, deck, signed_text, excess, overkill, retry_text, level_up_only, set_level_up,

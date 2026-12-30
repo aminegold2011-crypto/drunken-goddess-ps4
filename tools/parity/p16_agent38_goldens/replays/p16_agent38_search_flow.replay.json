@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "python",
+    "tools/parity/p16_agent38_emit.py",
+    "--replay",
+    "{replay}",
+    "--out",
+    "{out}",
+    "--repo",
+    "{repo}"
+  ],
+  "description": "Replay for the synthetic p16 search-rules recovered-model reference trace (p06 oracle outputs; not an original capture).",
+  "id": "p16_agent38_search_flow",
+  "producer": "command",
+  "scenario": "p16_agent38_search_flow",
+  "schema": "dg-parity-replay-v1",
+  "screens": [
+    "search"
+  ],
+  "tick_rate": 60,
+  "ticks": 18,
+  "timeout_s": 60
+}

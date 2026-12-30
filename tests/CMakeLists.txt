@@ -181,6 +181,7 @@ add_executable(dg_fam_runtime_tests
   test_fam_runtime.cpp
   test_fam_media.cpp
   test_fam_sequence.cpp
+  test_fam_skill_runtime.cpp
   test_framework.cpp
 )
 target_include_directories(dg_fam_runtime_tests PRIVATE
@@ -190,6 +191,7 @@ target_include_directories(dg_fam_runtime_tests PRIVATE
 target_link_libraries(dg_fam_runtime_tests PRIVATE dg_fam_runtime dg_warnings)
 target_compile_definitions(dg_fam_runtime_tests PRIVATE
   DG_FAM_MANIFEST_PATH="${CMAKE_SOURCE_DIR}/analysis/gameplay/fam_runtime_manifest.json"
+  DG_FAM_VECTORS_PATH="${CMAKE_CURRENT_SOURCE_DIR}/vectors/p16_agent15_fam_vectors.json"
 )
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_fam_runtime_tests COMMAND dg_fam_runtime_tests)

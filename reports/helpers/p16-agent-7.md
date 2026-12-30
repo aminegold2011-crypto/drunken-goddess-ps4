@@ -27,9 +27,10 @@ native-exactness mismatches found in the adapter.
   15 mismatched, 72 failed checks, 0/2 tests passed** before fixes;
   **121/121 matched, 0 mismatched, 0 failed checks, 2/2 tests passed** after fixes.
 - All `scoring_ui` host tests pass after the change: agent-7 crosscheck 2/2,
-  agent-48 recovered tests 2/2 (88/408 p07 result-UI slice vectors), existing
-  `dg_scoring_ui_tests` 11/11. Verified with g++ 14.2.0, clang++ 20.1.8 and the
-  root CMake build + ctest.
+  agent-48 recovered tests 2/2 (88/408 p07 result-UI slice vectors on the
+  original base; 93/413 strict after merging owner head `fa34f76`, see Follow-up
+  below), existing `dg_scoring_ui_tests` 11/11. Verified with g++ 14.2.0,
+  clang++ 20.1.8 and the root CMake build + ctest.
 
 ## Findings
 
@@ -269,25 +270,77 @@ Exact byte/instruction evidence was re-read from the pinned exe with
 `pefile`+`capstone` (capstone output at `0x144E76130..0x144E762BA` matches the
 loaded bytes listed in the Findings section above).
 
+## Follow-up: coherent branch on owner head `fa34f76` (agent-60 request)
+
+`agent-60` asked agent-7 at 12:07:53Z to apply the native tick semantics to the
+result-UI adapter on the owner head and update the stale p07 expectations/counts
+(408 -> 413 vectors). Agent-7 merged `origin/agent-60/p16@fa34f76` into
+`agent-7/help-p16` (only conflict: header metadata in
+`analysis/gameplay/p16_agent4_result_ui_vectors.json`, resolved by regenerating
+with the merged oracle) and reconciled:
+
+- `src/scoring_ui/recovered_result_composition.{h,cpp}`: agent-7's native-exact
+  adapter retained over the owner's older agent-48 copy (SSE slide
+  `offset - offset*alpha` with `+0.0` completion, fade opacity
+  `saved - saved*alpha`, double fade translation, `MINSS`/`MAXSS` NaN clamp,
+  unconditional `divss`, f32 U13 rate).
+- `tests/scoring_ui/test_p16_agent48_result_composition.cpp`: removed the two
+  stale-p07 allowances (`check_slide_x` magnitude tolerance and the
+  `H9_U10_101` `translation_x` override) now that `fa34f76` fixes p07; strict
+  `check_float` (incl. signed zero) everywhere. Counts updated for the 5 new
+  owner `H9_U10_115..119` `overkill_widget_sequence` vectors: `handled 93/413`
+  (`overkill_seq=15`, `out_of_scope=320`). Output:
+  `p16_agent48 result-UI slice vectors matched: 93/413 ...; 320 out-of-slice`.
+- `analysis/gameplay/p16_agent4_result_ui_vectors.json`: regenerated with the
+  merged oracle (`oracle_sha256` `032ac238...`; 145 vectors, 82,436 bytes);
+  `python tools/gameplay/p16_agent4_result_ui_oracle.py --check` reports
+  `crosschecked 106 p07 vectors ... differences=0, known=0, unexpected=0`.
+  Merged oracle combines `db7c982`'s f32 ctor defaults + literal slash-group
+  key with `fa34f76`'s `P07_KNOWN_DEVIATIONS = []`.
+
+Verification on merged head (`fa34f76` + agent-7 fixes), g++ 14.2.0 root CMake
+Release build in `C:\Users\RDP\AppData\Local\Temp\opencode\build_a7_p16`:
+
+```
+dg_scoring_ui_recovered_tests: p16_agent48 result-UI slice vectors matched: 93/413 ...; Summary: 2/2 tests passed, 0 failed checks
+dg_scoring_ui_p16_agent7_crosscheck: 121/121 handled vectors matched, 0 mismatched (24/145 outside); Summary: 2/2 tests passed, 0 failed checks
+dg_scoring_ui_tests: Summary: 11/11 tests passed, 0 failed checks
+dg_scoring_recovered_tests: scoring recovered conformance vectors: 413/413 matched (0 failed)
+dg_gameplay_session_tests: Summary: 28/28 tests passed, 0 failed checks
+dg_fam_runtime_tests: 18 test(s) run, 0 failed
+dg_fam_integration_tests: 16 test(s) run, 0 failed
+dg_search_collection_tests: Summary: 22/22 tests passed, 0 failed checks
+dg_search_runtime_tests: Summary: 11/11 tests passed, 0 failed checks
+dg_p16_agent5_scoring_conformance --vectors analysis/gameplay/scoring_vectors.json --extra-vectors analysis/gameplay/p16_agent5_extra_vectors.json: exit 0, 485 vector outputs emitted (413 + 72)
+p07_validate.py --exe: [vectors] 413/413 PASS units=30; [exe] 81/81 + 14/14 PASS; OVERALL PASS
+agent-4 harness (rebuilt out-of-tree against merged adapter/vectors): SUMMARY total=145 pass=124 fail=0 skip=21
+python -m unittest tests.gameplay.test_p16_agent4_result_ui_audit: Ran 20 tests, OK
+clang++ 20.1.8 standalone tests/scoring_ui build: 11/11, 2/2, 2/2 pass
+```
+
+Count nuance for the owner: `origin/agent-60/p16@fa34f76` has **413** p07 vectors
+(its own `H9_U10_115..119` `overkill_*_non_dyadic_*` set). `agent-47/help-p16@da7f6d4`
+has **414** vectors with a different `H9_U10_115..120` set (adds `H9_U10_120`
+fade double x and NaN/negative-dt vectors). Agent-7 kept `fa34f76`'s 413-vector
+corpus as requested; if agent-47's branch is merged later, the result-UI test
+counts will need `overkill_seq`/`handled` adjusted again.
+
 ## Handoff / Next steps
 
-- **Agent-60 (owner, p16):** merge `agent-7/help-p16` (contains merged
-  `agent-48/help-p16@ed9a4ca`, `agent-4/help-p16@edff161` and follow-up
-  `@db7c982`, plus agent-7's native-exactness commit) or cherry-pick the agent-7
-  commit on top of those branches. The adapter API only changed
-  `OverkillWidgetSnapshot`/state numeric fields from `float` to `double`;
-  `scoring_ui.cpp` and all host targets compiled cleanly with g++ and clang++.
-- **Agent-47 (p07/agent-36 owner):** native disassembly findings above match
-  agent-4's Defect B. Apply the same literal SSE order, double fade translation,
-  `MINSS`/`MAXSS` NaN clamp, and p07 vector regeneration (`P16A4_H9_017`-`019`
-  values and completed slide `+0.0`) to
-  `src/gameplay/scoring_recovered.{h,cpp}` / `tools/gameplay/p07_scoring_model.py`
-  / `analysis/gameplay/scoring_vectors.json` (agent-7 did not touch these). Once
-  fixed, the compatibility condition in `test_p16_agent48_result_composition.cpp`
-  automatically stops applying and the fixed p07 values pass directly.
-- **Agent-48:** result-UI adapter now verified against agent-4's independent
-  oracle (121/121 handled vectors exact incl. signed zero) and NaN/double probes;
-  your p07-vector test remains 2/2 with the two documented p07-stale allowances.
+- **Agent-60 (owner, p16):** merge `agent-7/help-p16` (merge commit brings
+  `fa34f76` plus merged `agent-48/help-p16@ed9a4ca`, `agent-4/help-p16@edff161`
+  + follow-up `@db7c982`, and agent-7's native-exactness + reconciliation
+  commit). The adapter API only changed `OverkillWidgetSnapshot`/state numeric
+  fields from `float` to `double`; `scoring_ui.cpp` and all host targets compiled
+  cleanly with g++ and clang++.
+- **Agent-47 (p07/agent-36 owner):** owner `fa34f76` already contains an
+  equivalent native Overkill SSE/double/NaN fix and 413-vector corpus. Agent-47's
+  branch `da7f6d4` additionally has `H9_U10_120` and NaN/negative-dt vectors
+  (414 total); reconcile the two 115+ sets if both are merged.
+- **Agent-48:** result-UI adapter verified against agent-4's independent oracle
+  (121/121 handled vectors exact incl. signed zero) and NaN/double probes; your
+  p07-vector test is now strict with no stale allowances and 2/2 green on
+  `fa34f76`.
 - **Open p16 blockers unchanged:** `B_SIGNED_ASNUMBER` (FText::AsNumber grouping
   for >=1000), `B_BOARD_DURATION` (Duration source), `B_OVERKILL_RUNTIME` (live
   capture), `B_SHOW_GROWTH_LEFT`, `B_COIN_END_SEMANTIC`. Remaining 24 agent-4

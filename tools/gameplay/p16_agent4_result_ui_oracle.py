@@ -1342,100 +1342,15 @@ P07_CROSSCHECK_RUNNERS = {
     "level_descriptors",
 }
 
-# Known p07 committed-vector deviations from the shipping exe. Each entry is
-# frozen to an exact (vector, path, oracle, p07) tuple; anything else fails.
+# Known p07 committed-vector deviations from the shipping exe.
 #
-# 1) SSE order in BCS_OverkillBonusWidget::Tick (0x144e7627a..0x144e76284):
-#    p07_scoring_model.OverkillWidgetState.tick computes slide x as
-#    f32(offset * f32(1.0 - alpha)), while the exe does `mulss xmm0(offset),
-#    xmm7(alpha); movaps xmm1, offset; subss xmm1, xmm0` = f32(offset -
-#    f32(offset*alpha)). At elapsed=0.1f/0.15f (alpha=2/3) the two float32
-#    results differ by 1 ULP: -40.000003814697266 vs -40.00000762939453.
-#
-# 2) Level-param descriptor table @0x14793c9e0 entry 4 (qword @0x14793ca28):
-#    the exe stores fallback TCHAR* 0x14793caf0 ("残機（ロウソクの数）").
-#    p07's committed vectors and its model override use 0x14793cae0, which is
-#    actually the interior of HandLimit's key string ("SYS_05BTN_MNU_023" ->
-#    "U_023"). Note p07's own EXE_DATA_CHECKS hex for the table contains the
-#    correct f0ca9347 pointer; only the model constant/vectors are off by -0x10.
-P07_KNOWN_DEVIATIONS = [
-    {
-        "kind": "float",
-        "vector": "H9_U10_101_overkill_show_tick_complete",
-        "path": "/steps[2]/state/translation_x",
-        "oracle": -40.00000762939453,
-        "p07": -40.000003814697266,
-        "ulp_f32": 1,
-        "reason": (
-            "p07 model slide x = f32(offset*f32(1-alpha)); exe 0x144e7627a..0x144e76284 "
-            "mulss/subss computes f32(offset - f32(offset*alpha))"
-        ),
-    },
-    {
-        "kind": "number",
-        "vector": "H4_U04_001_level_params_row1",
-        "path": "[3]/parameter_name_va",
-        "oracle": 0x14793CAF0,
-        "p07": 0x14793CAE0,
-        "reason": "p07 LP fallback_va typo; exe descriptor table entry 4 q0 = 0x14793caf0",
-    },
-    {
-        "kind": "number",
-        "vector": "H4_U04_002_level_params_row6",
-        "path": "[3]/parameter_name_va",
-        "oracle": 0x14793CAF0,
-        "p07": 0x14793CAE0,
-        "reason": "p07 LP fallback_va typo; exe descriptor table entry 4 q0 = 0x14793caf0",
-    },
-    {
-        "kind": "number",
-        "vector": "H4_U04_003_level_diff_1_to_3",
-        "path": "[2]/parameter_name_va",
-        "oracle": 0x14793CAF0,
-        "p07": 0x14793CAE0,
-        "reason": "p07 LP fallback_va typo; exe descriptor table entry 4 q0 = 0x14793caf0",
-    },
-    {
-        "kind": "number",
-        "vector": "H4_U04_004_level_diff_1_to_6",
-        "path": "[3]/parameter_name_va",
-        "oracle": 0x14793CAF0,
-        "p07": 0x14793CAE0,
-        "reason": "p07 LP fallback_va typo; exe descriptor table entry 4 q0 = 0x14793caf0",
-    },
-    {
-        "kind": "number",
-        "vector": "H4_U04_006_level_diff_conditional_rows",
-        "path": "[1]/parameter_name_va",
-        "oracle": 0x14793CAF0,
-        "p07": 0x14793CAE0,
-        "reason": "p07 LP fallback_va typo; exe descriptor table entry 4 q0 = 0x14793caf0",
-    },
-    {
-        "kind": "number",
-        "vector": "H4_U04_007_descriptor_table_and_canonical_params",
-        "path": "/descriptors[3]/fallback_va",
-        "oracle": 0x14793CAF0,
-        "p07": 0x14793CAE0,
-        "reason": "p07 LP fallback_va typo; exe descriptor table entry 4 q0 = 0x14793caf0",
-    },
-    {
-        "kind": "number",
-        "vector": "H4_U04_007_descriptor_table_and_canonical_params",
-        "path": "/row1_params[3]/parameter_name_va",
-        "oracle": 0x14793CAF0,
-        "p07": 0x14793CAE0,
-        "reason": "p07 LP fallback_va typo; exe descriptor table entry 4 q0 = 0x14793caf0",
-    },
-    {
-        "kind": "number",
-        "vector": "H4_U04_007_descriptor_table_and_canonical_params",
-        "path": "/row1_to_row3_diff[2]/parameter_name_va",
-        "oracle": 0x14793CAF0,
-        "p07": 0x14793CAE0,
-        "reason": "p07 LP fallback_va typo; exe descriptor table entry 4 q0 = 0x14793caf0",
-    },
-]
+# History: agent-4 originally froze 9 deviations here (1 float32 ULP in
+# BCS_OverkillBonusWidget::Tick x order + 8 LP fallback VA copies of the
+# 0x14793cae0 typo).  Owner agent-60 fixed both defects in p07_scoring_model.py,
+# scoring_recovered.cpp, scoring_recovered_data.inc and the regenerated p07
+# vectors (413 vectors incl. H9_U10_115..119 non-dyadic/negative-duration
+# cases), so the oracle and committed p07 vectors now agree exactly.
+P07_KNOWN_DEVIATIONS = []
 
 # Backwards-compatible alias for the float-only subset.
 P07_KNOWN_FLOAT_DEVIATIONS = [d for d in P07_KNOWN_DEVIATIONS if d["kind"] == "float"]
