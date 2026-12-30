@@ -190,8 +190,14 @@ INT32_MAX)`, then `Set(min(total,max))`. `Reset` carries
 `min(max, overflow)` into gauge and subtracts it from overflow when gauge is
 full and overflow > 0; otherwise clears overflow and sets gauge 0.
 `OnBartenderDrinkedForFamRuleGauge` counts non-null drinks in the input TArray,
-multiplies by `+0x638` when flag `+0x63c`/`SharedFlagGet 0x141505fd0` is set,
-and adds the gain.
+multiplies by `+0x638` when the weak item pointer `+0x63c` resolves
+(`SharedFlagGet 0x141505fd0`), and adds the gain. The
+`BCS_FamSkillAbility_MultiplyGlassAlcohol` handler `0x144dd4630` computes
+`max(cvtss2si(2 * float(EventMagnitude) + 0.5f) >> 1, 1)` and calls
+`0x144df7260` to install that multiplier at `+0x638` plus the weak pointer at
+`+0x63c`; `DA_FamSkillItem_0001`/`0002` ship magnitudes 2.0/3.0, so rule 0001
+doubles and rule 0002 triples the gauge gain (the latter also triggers next
+turn by caller policy).
 
 ### 4.8 Femme blessing — `0x144df1060`, `0x144df0bb0`, `0x144dec630`, `0x144df71b0`, `0x144dedd40`, `0x144df2f20`, flag `0x141505fd0`
 

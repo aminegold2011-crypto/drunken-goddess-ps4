@@ -1360,7 +1360,13 @@ def check_native(v: Verifier, repo: Path, build_dir: Path, gxx: str,
             gauge_seen.add(key)
             cb = max(before, 0)
             glasses = max(g, 0)
-            mult = 2 if (rule == 1 and items_cat.get(1, {}).get("enabled")) else 1
+            # p87 owner 0e191f1c: rule 0001/0002 ship MultiplyGlassAlcohol
+            # EventMagnitude 2.0/3.0; native 0x144dd4630 installs the gauge
+            # multiplier (+0x638) and 0x144df2fa0 scales the non-null drinks count.
+            if items_cat.get(rule, {}).get("enabled") and rule in (1, 2):
+                mult = 2 if rule == 1 else 3
+            else:
+                mult = 1
             gs = model.GaugeState(gauge=min(cb, 3), overflow=cb - min(cb, 3), max_field=3)
             gs.add(glasses * mult)
             trigger = gs.is_full()
