@@ -147,6 +147,33 @@
       ],
       "cause": "p82 synthetic captures are magic-only: device_markers.PNG_BYTES=89PNG+24 zeros; marker_selftest JPEG=ffd8ffe0+16 zeros; MP4=ftypmp42+16 zeros; emitted runs use PNG_BYTES for 3 captures so strict evaluate marks gnm/ui_2d/video fail",
       "disposition": "fixture bug in unmerged p82 branch, not p36; agent-32 notified in #p82/#lobby with exact failures and valid fixture builders; p82 must update fixtures before/with merge; p36 validation not weakened"
+    },
+    "helper_agent16_independent_verifier": {
+      "helper_branch": "agent-16/help-p36@efd9d45ca4aa952e50a8a91916d1d9a63c0a71b3",
+      "report": "reports/helpers/p36-agent-16.md",
+      "helper_done": true,
+      "tool": "tools/ps4/release_gate/p36_hardening_verify_agent16.py (+ 4 unittests)",
+      "main_b4cdd43": {
+        "verdict": "GAPS_OPEN",
+        "core_rejected": "0/18",
+        "extended_rejected": "0/6",
+        "controls": "6/6",
+        "exit_code": 2,
+        "evidence_json_sha256": "b6d89c1eb1484796ffebb572145c959934777b45da2924d880865e5189610131"
+      },
+      "fixed_agent54_p36_f0f58b2d": {
+        "verdict": "FIXED",
+        "core_rejected": "18/18",
+        "extended_rejected": "5/6",
+        "controls": "selftest 116/116, probe_run 18/18, full PASS pipeline, valid 664B JPEG + 152B MP4 accepted, tamper+reevaluate signoff exit 2",
+        "exit_code": 0,
+        "evidence_json_sha256": "a39b1e2f19ab6546cdb7672d6c837f003187b3b80487deeb41ad4f95760bcbee",
+        "hardening1": "6/6 rejected including H1-E/H1-F rehashed-manifest signoff exit 2 FAIL",
+        "hardening2": "5/5 + duplicate 1/1 rejected",
+        "hardening3": "7/7 core rejected; extended 5/6"
+      },
+      "open_extended_observation": "H3-K: valid captures/video.png alongside invalid captures/video.mp4 still passes video (existing any-valid-capture policy); non-blocking, optional fail-closed follow-up",
+      "p82_overlay_crosscheck": "clean main + p82 = 118/118 and validate_spec 16/16; p36 + p82 = 105/118 and 14/16; STALE-15 device_run.py line anchor 588 -> 962 (text unchanged)"
     }
   },
   "console_reachability_recheck": {
@@ -168,5 +195,6 @@
     "scripts/ps4/device/device_run.py": "35c783eadc98ea5e2770d2a72774a9aa06e3d899c0d23a1189dfc103eed8904f",
     "scripts/ps4/device/evidence_manifest.py": "a2720d9eb7a5843ce3d01f55723808b5f5a949c7d2d93eed8c3900aec805c58a",
     "scripts/ps4/device/selftest.py": "a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822"
-  }
+  },
+  "findings_p82_stale15": "p82 analysis/ps4/device_markers.json STALE-15 quotes unchanged device_run.py pending-harness-wiring text at line 588 +/-4; p36 moves it to 962; p82 must refresh anchor on merge."
 }
