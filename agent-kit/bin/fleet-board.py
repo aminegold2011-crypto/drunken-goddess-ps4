@@ -52,8 +52,10 @@ PREFIX = "FLEET "
 LEASE_MINUTES = 480
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
-MAX_AUTO_HELPERS = 1
-TAMING_MAX_AUTO_HELPERS = 10
+# DG tasks keep a small core helper pool (extra DG review/verify helpers are
+# assigned explicitly by the phone dispenser); Taming absorbs the rest of the fleet.
+MAX_AUTO_HELPERS = 2
+TAMING_MAX_AUTO_HELPERS = 60
 REQUIRED_REPORT_HEADINGS = ("## Summary", "## Changes", "## Verification")
 
 
