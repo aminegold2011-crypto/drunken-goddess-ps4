@@ -106,11 +106,9 @@ bool catalogs_equal(const bar::RulesCatalog& lhs, const bar::RulesCatalog& rhs,
 //
 //   1. Load data once with load_bar_data(<gameplay data dir>, bundle).  Treat a
 //      false return as a fatal data error and surface *error.
-//   2. Construct BarRuntime(bundle, hooks).  r15 MUST provide
-//      hooks.classify_drink (strong/weak classification, U01) before calling
-//      build_turn_glasses(); without it g01 returns ok=false with
-//      unresolved_id="U01" (the adapter returns that unchanged).  Hooks U02..U14
-//      are optional and passed through to g01 untouched.
+//   2. Construct BarRuntime(bundle, hooks).  Strong/weak classification (U01)
+//      is recovered (Alcohol >= 4) and needs no hook.  Hooks U02..U14 remain
+//      optional and are passed through to g01 untouched.
 //   3. r15 owns scene flow, input, save/load and progression.  BarRuntime owns
 //      the bar rule state (BarRuntimeState): RuleContext, active Fam rule,
 //      Family gauge progress, buff cards, first-grant key items and the event

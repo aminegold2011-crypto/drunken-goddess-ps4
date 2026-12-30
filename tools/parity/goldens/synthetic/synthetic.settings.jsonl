@@ -1,0 +1,23 @@
+{"capture_tool":"synthetic-vector-producer","description":"SYNTHETIC fixture (not game evidence): settings slider/toggle/cancel fixture.","evidence":"harness self-test vector; values are chosen fixtures, not captured from the original game or the port","provenance":"synthetic-unit-vector","scenario":"settings","schema":"dg-parity-trace-v1","screens":["boot","title","menu","settings"],"session":"synthetic.settings","source":"synthetic","tick_rate":60,"type":"header"}
+{"phase":"enter","raw":"boot_checks","screen":"boot","stack_depth":1,"tick":0,"type":"state"}
+{"phase":"exit","raw":"boot_checks","screen":"boot","tick":5,"type":"state"}
+{"from":"boot","phase":"enter","raw":"title","screen":"title","stack_depth":1,"tick":5,"type":"state"}
+{"phase":"exit","raw":"title","screen":"title","tick":10,"type":"state"}
+{"from":"title","phase":"enter","raw":"main_menu","screen":"menu","stack_depth":2,"tick":10,"type":"state"}
+{"action":"OpenSettings","action_set":"MenuControls","device":"action","state":"press","tick":16,"type":"input"}
+{"phase":"exit","raw":"main_menu","screen":"menu","tick":17,"type":"state"}
+{"from":"menu","phase":"enter","raw":"settings","screen":"settings","stack_depth":2,"tick":17,"type":"state"}
+{"screen":"settings","tick":18,"type":"ui","visible":true,"widget":"SettingsRoot"}
+{"focus":true,"screen":"settings","tick":20,"type":"ui","value":0.75,"visible":true,"widget":"VolumeSlider"}
+{"screen":"settings","tick":22,"type":"ui","value":true,"visible":true,"widget":"VibrationToggle"}
+{"action":"MoveLeft","action_set":"MenuControls","device":"action","state":"press","tick":26,"type":"input"}
+{"focus":true,"screen":"settings","tick":27,"type":"ui","value":0.5,"visible":true,"widget":"VolumeSlider"}
+{"data":{"key":"master_volume","value":0.5},"name":"settings.changed","tick":28,"type":"event"}
+{"action":"play","channel":"ui","cue":"synthetic.ui_move","loop":false,"tick":29,"type":"audio","volume":0.8}
+{"device":"keyboard","key":"Escape","state":"press","tick":36,"type":"input"}
+{"action":"Cancel","action_set":"MenuControls","device":"action","state":"press","tick":37,"type":"input"}
+{"action":"play","channel":"ui","cue":"synthetic.ui_back","loop":false,"tick":40,"type":"audio","volume":0.8}
+{"phase":"exit","raw":"settings","screen":"settings","tick":42,"type":"state"}
+{"from":"settings","phase":"enter","raw":"main_menu","screen":"menu","stack_depth":2,"tick":42,"type":"state"}
+{"screen":"menu","tick":43,"type":"ui","visible":true,"widget":"MainMenuPanel"}
+{"counters":{"changed":1,"ticks":100},"final_screen":"menu","result":"ok","tick":99,"type":"summary"}
