@@ -1,0 +1,8422 @@
+{
+  "probe": "tools/rev/p07_agent7_probe.py",
+  "reference_models": [
+    "add_battle_xp",
+    "add_coin_wrapper",
+    "add_lp_thunk",
+    "add_run_alcohol_consumed",
+    "apply_level_row",
+    "calc_level_for_xp",
+    "clear_run_init",
+    "cumulative_xp_table",
+    "decrease_lp_thunk",
+    "effective_total_xp",
+    "effective_xp_by_difficulty",
+    "get_alcohol_max",
+    "get_difficulty",
+    "is_challenge_new",
+    "is_challenge_unlocked",
+    "is_in_challenge_mode",
+    "max_player_level",
+    "reset_lp_thunk",
+    "reset_progress_for_new_game_head",
+    "set_coin_core",
+    "set_coin_thunk",
+    "set_coin_wrapper",
+    "set_lp",
+    "setup_challenge",
+    "start_new_game_with_difficulty"
+  ],
+  "schema": "p07_agent7_vectors/v1",
+  "summary": {
+    "by_group": {
+      "alcohol_max": {
+        "failed": 0,
+        "passed": 12,
+        "total": 12
+      },
+      "apply_row": {
+        "failed": 0,
+        "passed": 8,
+        "total": 8
+      },
+      "battle_xp": {
+        "failed": 0,
+        "passed": 18,
+        "total": 18
+      },
+      "challenge_mode": {
+        "failed": 0,
+        "passed": 5,
+        "total": 5
+      },
+      "challenge_new": {
+        "failed": 0,
+        "passed": 9,
+        "total": 9
+      },
+      "challenge_unlock": {
+        "failed": 0,
+        "passed": 9,
+        "total": 9
+      },
+      "clear_run": {
+        "failed": 0,
+        "passed": 7,
+        "total": 7
+      },
+      "coin": {
+        "failed": 0,
+        "passed": 29,
+        "total": 29
+      },
+      "difficulty": {
+        "failed": 0,
+        "passed": 9,
+        "total": 9
+      },
+      "effective_total": {
+        "failed": 0,
+        "passed": 7,
+        "total": 7
+      },
+      "effective_xp": {
+        "failed": 0,
+        "passed": 14,
+        "total": 14
+      },
+      "level_calc": {
+        "failed": 0,
+        "passed": 23,
+        "total": 23
+      },
+      "level_cumulative": {
+        "failed": 0,
+        "passed": 8,
+        "total": 8
+      },
+      "level_table": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      },
+      "lp": {
+        "failed": 0,
+        "passed": 20,
+        "total": 20
+      },
+      "reset_progress": {
+        "failed": 0,
+        "passed": 9,
+        "total": 9
+      },
+      "run_alcohol": {
+        "failed": 0,
+        "passed": 8,
+        "total": 8
+      },
+      "setup_challenge": {
+        "failed": 0,
+        "passed": 8,
+        "total": 8
+      },
+      "start_new_game": {
+        "failed": 0,
+        "passed": 11,
+        "total": 11
+      }
+    },
+    "failed": 0,
+    "passed": 224,
+    "total": 224
+  },
+  "vectors": [
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "difficulty",
+      "id": "difficulty.normal_default",
+      "input": {
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "game_level_count": 5,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "get_difficulty",
+      "note": "0x144e0aad0: rule present, count>1, current!=count -> [+0x254].",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "difficulty",
+      "id": "difficulty.normal_byte1",
+      "input": {
+        "current_game_level": 3,
+        "difficulty_byte": 1,
+        "game_level_count": 5,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "get_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "difficulty",
+      "id": "difficulty.forced_hard_last_game_level",
+      "input": {
+        "current_game_level": 5,
+        "difficulty_byte": 0,
+        "game_level_count": 5,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "get_difficulty",
+      "note": "When currentGameLevel (+0x19c)==GameLevelDatas.Num() and count>1, returns 1 regardless of byte +0x254.",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "difficulty",
+      "id": "difficulty.count_must_exceed_one",
+      "input": {
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "game_level_count": 1,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "get_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "difficulty",
+      "id": "difficulty.rule_required_for_forced_hard",
+      "input": {
+        "current_game_level": 5,
+        "difficulty_byte": 0,
+        "game_level_count": 5,
+        "rule_present": false,
+        "stub": false
+      },
+      "model": "get_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "difficulty",
+      "id": "difficulty.rule_absent_uses_byte",
+      "input": {
+        "current_game_level": 5,
+        "difficulty_byte": 1,
+        "game_level_count": 5,
+        "rule_present": false,
+        "stub": false
+      },
+      "model": "get_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "difficulty",
+      "id": "difficulty.stub_true_returns_zero",
+      "input": {
+        "current_game_level": 5,
+        "difficulty_byte": 1,
+        "game_level_count": 5,
+        "rule_present": true,
+        "stub": true
+      },
+      "model": "get_difficulty",
+      "note": "Hypothetical guarded branch: shipping bytes at 0x144480680 are xor al,al; ret.",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "difficulty",
+      "id": "difficulty.byte_two_passthrough",
+      "input": {
+        "current_game_level": 4,
+        "difficulty_byte": 2,
+        "game_level_count": 5,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "get_difficulty",
+      "note": "Byte +0x254 is returned without normalization outside forced-hard.",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "difficulty",
+      "id": "difficulty.count_two_current_two",
+      "input": {
+        "current_game_level": 2,
+        "difficulty_byte": 0,
+        "game_level_count": 2,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "get_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "challenge_mode",
+      "id": "challenge_mode.last_level_true",
+      "input": {
+        "current_game_level": 5,
+        "game_level_count": 5,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "is_in_challenge_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_mode",
+      "id": "challenge_mode.earlier_level_false",
+      "input": {
+        "current_game_level": 4,
+        "game_level_count": 5,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "is_in_challenge_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_mode",
+      "id": "challenge_mode.count_one_false",
+      "input": {
+        "current_game_level": 1,
+        "game_level_count": 1,
+        "rule_present": true,
+        "stub": false
+      },
+      "model": "is_in_challenge_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_mode",
+      "id": "challenge_mode.rule_absent_false",
+      "input": {
+        "current_game_level": 5,
+        "game_level_count": 5,
+        "rule_present": false,
+        "stub": false
+      },
+      "model": "is_in_challenge_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_mode",
+      "id": "challenge_mode.stub_true_false",
+      "input": {
+        "current_game_level": 5,
+        "game_level_count": 5,
+        "rule_present": true,
+        "stub": true
+      },
+      "model": "is_in_challenge_mode",
+      "note": "Hypothetical guarded branch; stub is always false in shipping exe.",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "effective_xp",
+      "id": "effective_xp.normal_ignores_rule_multiplier",
+      "input": {
+        "difficulty": 0,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 2.5
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 250,
+      "expected": 250,
+      "group": "effective_xp",
+      "id": "effective_xp.hard_multiplier_2_5",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 2.5
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 252,
+      "expected": 252,
+      "group": "effective_xp",
+      "id": "effective_xp.hard_floor_fraction",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 101,
+        "rule_present": true,
+        "xp_multiplier": 2.5
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "101 * 2.5 = 252.5; roundpd imm 1 is floor toward -inf -> 252.",
+      "pass": true
+    },
+    {
+      "actual": 50,
+      "expected": 50,
+      "group": "effective_xp",
+      "id": "effective_xp.hard_half",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 0.5
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_xp",
+      "id": "effective_xp.hard_zero_multiplier_allowed",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 0.0
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "effective_xp",
+      "id": "effective_xp.negative_multiplier_fallback",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": -0.5
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "Negative multiplier fails comiss mult,0.0 jae and is replaced by 1.0f.",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "effective_xp",
+      "id": "effective_xp.float32_overflow_fallback",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 1e+39
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "1e39 overflows binary32 to +inf; _finite returns 0 -> 1.0f fallback.",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_xp",
+      "id": "effective_xp.tiny_multiplier_float32_zero",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 1e-50
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "Binary32 underflows to +0.0, which is finite and >=0, so product is 0.",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_xp",
+      "id": "effective_xp.negative_raw_clamped_zero",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": -5,
+        "rule_present": true,
+        "xp_multiplier": 2.0
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2147483647,
+      "expected": 2147483647,
+      "group": "effective_xp",
+      "id": "effective_xp.product_clamped_intmax",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 2147483647,
+        "rule_present": true,
+        "xp_multiplier": 2.0
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "effective_xp",
+      "id": "effective_xp.hard_requires_rule",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": false,
+        "xp_multiplier": 5.0
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "Without rule, block is GetDefaultDifficultyModifiers static block whose +0x44 float is 1.0.",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "effective_xp",
+      "id": "effective_xp.stub_forces_default_difficulty",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "stub": true,
+        "xp_multiplier": 5.0
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "Hypothetical guarded branch; stub true zeroes dl before block selection.",
+      "pass": true
+    },
+    {
+      "actual": 1000000000,
+      "expected": 1000000000,
+      "group": "effective_xp",
+      "id": "effective_xp.float32_rounding_exposed",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 1000000000,
+        "rule_present": true,
+        "xp_multiplier": 1.00000005
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "1.00000005 rounds to binary32 1.0; a double-precision model would return 1000000050.",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_xp",
+      "id": "effective_xp.negative_zero_multiplier",
+      "input": {
+        "difficulty": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": -0.0
+      },
+      "model": "effective_xp_by_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "effective_total",
+      "id": "effective_total.normal",
+      "input": {
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "game_level_count": 5,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 2.0
+      },
+      "model": "effective_total_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 252,
+      "expected": 252,
+      "group": "effective_total",
+      "id": "effective_total.hard_byte",
+      "input": {
+        "current_game_level": 3,
+        "difficulty_byte": 1,
+        "game_level_count": 5,
+        "raw_xp": 101,
+        "rule_present": true,
+        "xp_multiplier": 2.5
+      },
+      "model": "effective_total_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 200,
+      "expected": 200,
+      "group": "effective_total",
+      "id": "effective_total.last_level_forces_hard",
+      "input": {
+        "current_game_level": 5,
+        "difficulty_byte": 0,
+        "game_level_count": 5,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 2.0
+      },
+      "model": "effective_total_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 150,
+      "expected": 150,
+      "group": "effective_total",
+      "id": "effective_total.challenge_forced_hard",
+      "input": {
+        "current_game_level": 5,
+        "difficulty_byte": 0,
+        "game_level_count": 5,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 1.5
+      },
+      "model": "effective_total_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "effective_total",
+      "id": "effective_total.stub_true",
+      "input": {
+        "current_game_level": 5,
+        "difficulty_byte": 1,
+        "game_level_count": 5,
+        "raw_xp": 100,
+        "rule_present": true,
+        "stub": true,
+        "xp_multiplier": 2.0
+      },
+      "model": "effective_total_xp",
+      "note": "Hypothetical guarded branch; stub true returns difficulty 0.",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "effective_total",
+      "id": "effective_total.rule_absent_byte1_default_block",
+      "input": {
+        "current_game_level": 1,
+        "difficulty_byte": 1,
+        "game_level_count": 5,
+        "raw_xp": 100,
+        "rule_present": false,
+        "xp_multiplier": 2.0
+      },
+      "model": "effective_total_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 200,
+      "expected": 200,
+      "group": "effective_total",
+      "id": "effective_total.count_one_uses_byte",
+      "input": {
+        "current_game_level": 1,
+        "difficulty_byte": 1,
+        "game_level_count": 1,
+        "raw_xp": 100,
+        "rule_present": true,
+        "xp_multiplier": 2.0
+      },
+      "model": "effective_total_xp",
+      "note": "Count=1 disables forced hard, but byte +0x254=1 still selects rule.HardModifiers.XPMultiplier.",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_table",
+      "id": "level.max_shipped_table",
+      "input": {
+        "override": 0,
+        "row_count": 20,
+        "rule_present": true,
+        "table_present": true
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "group": "level_table",
+      "id": "level.max_override_5",
+      "input": {
+        "override": 5,
+        "row_count": 20,
+        "rule_present": true,
+        "table_present": true
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_table",
+      "id": "level.max_override_larger_than_table",
+      "input": {
+        "override": 100,
+        "row_count": 20,
+        "rule_present": true,
+        "table_present": true
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_table",
+      "id": "level.max_override_zero_ignored",
+      "input": {
+        "override": 0,
+        "row_count": 20,
+        "rule_present": true,
+        "table_present": true
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_table",
+      "id": "level.max_override_negative_ignored",
+      "input": {
+        "override": -3,
+        "row_count": 20,
+        "rule_present": true,
+        "table_present": true
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_table",
+      "id": "level.max_override_requires_rule",
+      "input": {
+        "override": 5,
+        "row_count": 20,
+        "rule_present": false,
+        "table_present": true
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_table",
+      "id": "level.max_absent_table_20",
+      "input": {
+        "override": 0,
+        "rule_present": true,
+        "table_present": false
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "group": "level_table",
+      "id": "level.max_absent_table_override_5",
+      "input": {
+        "override": 5,
+        "rule_present": true,
+        "table_present": false
+      },
+      "model": "max_player_level",
+      "note": "GetMaxPlayerLevel uses base=20 when table pointer is null, then applies rule override >=1.",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "level_table",
+      "id": "level.max_zero_rows_clamped_one",
+      "input": {
+        "override": 0,
+        "row_count": 0,
+        "rule_present": true,
+        "table_present": true
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "level_table",
+      "id": "level.max_override_one",
+      "input": {
+        "override": 1,
+        "row_count": 20,
+        "rule_present": true,
+        "table_present": true
+      },
+      "model": "max_player_level",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "level_calc",
+      "id": "level.calc_0_to_1",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 0
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "level_calc",
+      "id": "level.calc_29_still_1",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 29
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "level_calc",
+      "id": "level.calc_30_is_2",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 30
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "level_calc",
+      "id": "level.calc_62_still_2",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 62
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "level_calc",
+      "id": "level.calc_63_is_3",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 63
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "group": "level_calc",
+      "id": "level.calc_100_is_4",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 100
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 19,
+      "expected": 19,
+      "group": "level_calc",
+      "id": "level.calc_1371_is_19",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 1371
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_calc",
+      "id": "level.calc_1372_is_20",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 1372
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_calc",
+      "id": "level.calc_intmax_is_20",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 2147483647
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "level_calc",
+      "id": "level.calc_negative_is_1",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": -1
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "level_calc",
+      "id": "level.calc_hard_32_is_1",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20",
+        "total_xp": 32
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "level_calc",
+      "id": "level.calc_hard_33_is_2",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20",
+        "total_xp": 33
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "level_calc",
+      "id": "level.calc_hard_70_is_2",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20",
+        "total_xp": 70
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "level_calc",
+      "id": "level.calc_hard_71_is_3",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20",
+        "total_xp": 71
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 19,
+      "expected": 19,
+      "group": "level_calc",
+      "id": "level.calc_hard_1933_is_19",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20",
+        "total_xp": 1933
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_calc",
+      "id": "level.calc_hard_1934_is_20",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20",
+        "total_xp": 1934
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "level_calc",
+      "id": "level.calc_stub_true_uses_normal_table",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20",
+        "stub": true,
+        "total_xp": 32
+      },
+      "model": "calc_level_for_xp",
+      "note": "Hard threshold for level 2 is 33, normal is 30; stub forces difficulty 0 -> level 2.",
+      "pass": true
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "group": "level_calc",
+      "id": "level.calc_override_caps_5",
+      "input": {
+        "difficulty": 0,
+        "override": 5,
+        "rows": "shipped_20",
+        "total_xp": 412
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 9,
+      "expected": 9,
+      "group": "level_calc",
+      "id": "level.calc_no_override_412_is_9",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "total_xp": 412
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "level_calc",
+      "id": "level.calc_absent_table_returns_1",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "table_present": false,
+        "total_xp": 1000
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "level_calc",
+      "id": "level.calc_negative_hard_field_uses_normal",
+      "input": {
+        "difficulty": 1,
+        "rows": {
+          "1": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 0,
+            "XPToThisLevelHard": -1
+          },
+          "2": {
+            "AlcoholMax": 16,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 20,
+            "XPToThisLevelHard": -1
+          }
+        },
+        "total_xp": 25
+      },
+      "model": "calc_level_for_xp",
+      "note": "Row hard field <0 selects normal XPToThisLevel; row1=0,row2=20, total25 -> level2.",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "level_calc",
+      "id": "level.calc_missing_row_returns_maxlevel",
+      "input": {
+        "difficulty": 0,
+        "rows": {
+          "1": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 0,
+            "XPToThisLevelHard": 0
+          },
+          "2": null,
+          "3": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 10,
+            "XPToThisLevelHard": 10
+          }
+        },
+        "total_xp": 0
+      },
+      "model": "calc_level_for_xp",
+      "note": "GetLevelRow null mid-loop returns max player level (row map count=3) per 0x144e080af/0x144e080e8.",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "level_calc",
+      "id": "level.calc_rule_absent_override_ignored",
+      "input": {
+        "difficulty": 0,
+        "override": 5,
+        "rows": "shipped_20",
+        "rule_present": false,
+        "total_xp": 1372
+      },
+      "model": "calc_level_for_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        30,
+        63,
+        100,
+        141,
+        186,
+        236,
+        290,
+        349,
+        413,
+        482,
+        557,
+        637,
+        723,
+        815,
+        913,
+        1018,
+        1129,
+        1247,
+        1372
+      ],
+      "expected": [
+        0,
+        30,
+        63,
+        100,
+        141,
+        186,
+        236,
+        290,
+        349,
+        413,
+        482,
+        557,
+        637,
+        723,
+        815,
+        913,
+        1018,
+        1129,
+        1247,
+        1372
+      ],
+      "group": "level_cumulative",
+      "id": "level.cum_normal_shipped",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20"
+      },
+      "model": "cumulative_xp_table",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        33,
+        71,
+        115,
+        165,
+        222,
+        286,
+        357,
+        436,
+        523,
+        619,
+        724,
+        838,
+        962,
+        1096,
+        1241,
+        1397,
+        1564,
+        1743,
+        1934
+      ],
+      "expected": [
+        0,
+        33,
+        71,
+        115,
+        165,
+        222,
+        286,
+        357,
+        436,
+        523,
+        619,
+        724,
+        838,
+        962,
+        1096,
+        1241,
+        1397,
+        1564,
+        1743,
+        1934
+      ],
+      "group": "level_cumulative",
+      "id": "level.cum_hard_shipped",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20"
+      },
+      "model": "cumulative_xp_table",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        30,
+        63,
+        100,
+        141,
+        186,
+        236,
+        290,
+        349,
+        413,
+        482,
+        557,
+        637,
+        723,
+        815,
+        913,
+        1018,
+        1129,
+        1247,
+        1372
+      ],
+      "expected": [
+        0,
+        30,
+        63,
+        100,
+        141,
+        186,
+        236,
+        290,
+        349,
+        413,
+        482,
+        557,
+        637,
+        723,
+        815,
+        913,
+        1018,
+        1129,
+        1247,
+        1372
+      ],
+      "group": "level_cumulative",
+      "id": "level.cum_stub_true_normal",
+      "input": {
+        "difficulty": 1,
+        "rows": "shipped_20",
+        "stub": true
+      },
+      "model": "cumulative_xp_table",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        30,
+        63,
+        100,
+        141
+      ],
+      "expected": [
+        0,
+        30,
+        63,
+        100,
+        141
+      ],
+      "group": "level_cumulative",
+      "id": "level.cum_override_5",
+      "input": {
+        "difficulty": 0,
+        "override": 5,
+        "rows": "shipped_20"
+      },
+      "model": "cumulative_xp_table",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "group": "level_cumulative",
+      "id": "level.cum_override_1",
+      "input": {
+        "difficulty": 0,
+        "override": 1,
+        "rows": "shipped_20"
+      },
+      "model": "cumulative_xp_table",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "group": "level_cumulative",
+      "id": "level.cum_absent_table_empty",
+      "input": {
+        "difficulty": 0,
+        "rows": "shipped_20",
+        "table_present": false
+      },
+      "model": "cumulative_xp_table",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "group": "level_cumulative",
+      "id": "level.cum_missing_row_stops",
+      "input": {
+        "difficulty": 0,
+        "rows": {
+          "1": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 0,
+            "XPToThisLevelHard": 0
+          },
+          "2": null,
+          "3": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 10,
+            "XPToThisLevelHard": 10
+          }
+        }
+      },
+      "model": "cumulative_xp_table",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        10,
+        30
+      ],
+      "expected": [
+        0,
+        10,
+        30
+      ],
+      "group": "level_cumulative",
+      "id": "level.cum_negative_hard_uses_normal",
+      "input": {
+        "difficulty": 1,
+        "rows": {
+          "1": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 0,
+            "XPToThisLevelHard": -1
+          },
+          "2": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 10,
+            "XPToThisLevelHard": -1
+          },
+          "3": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 20,
+            "XPToThisLevelHard": -1
+          }
+        }
+      },
+      "model": "cumulative_xp_table",
+      "note": "Rows with negative hard XP fall back to XPToThisLevel individually.",
+      "pass": true
+    },
+    {
+      "actual": 14,
+      "expected": 14,
+      "group": "alcohol_max",
+      "id": "alcohol_max.base_only",
+      "input": {
+        "base_alcohol": 14
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 10,
+      "expected": 10,
+      "group": "alcohol_max",
+      "id": "alcohol_max.bonus_and_rule_cap",
+      "input": {
+        "alcohol_bonus_240": 3,
+        "base_alcohol": 14,
+        "max_alcohol_max": 10
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "alcohol_max",
+      "id": "alcohol_max.cap_zero",
+      "input": {
+        "alcohol_bonus_240": 3,
+        "base_alcohol": 14,
+        "max_alcohol_max": 0
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 17,
+      "expected": 17,
+      "group": "alcohol_max",
+      "id": "alcohol_max.rule_absent_no_cap",
+      "input": {
+        "alcohol_bonus_240": 3,
+        "base_alcohol": 14,
+        "rule_present": false
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "alcohol_max",
+      "id": "alcohol_max.negative_cap_clamped_zero",
+      "input": {
+        "alcohol_bonus_240": 3,
+        "base_alcohol": 14,
+        "max_alcohol_max": -5
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 19,
+      "expected": 19,
+      "group": "alcohol_max",
+      "id": "alcohol_max.soul_bonuses_relative_to_soul_object",
+      "input": {
+        "alcohol_bonus_240": 2,
+        "base_alcohol": 10,
+        "soul_248": 4,
+        "soul_2b0": 3,
+        "soul_present": true
+      },
+      "model": "get_alcohol_max",
+      "note": "Soul accessor 0x144e0b870 returns an object; +0x2b0 and +0x248 are read from that object, not from this.",
+      "pass": true
+    },
+    {
+      "actual": 15,
+      "expected": 15,
+      "group": "alcohol_max",
+      "id": "alcohol_max.soul_bonuses_capped",
+      "input": {
+        "alcohol_bonus_240": 2,
+        "base_alcohol": 10,
+        "max_alcohol_max": 15,
+        "soul_248": 4,
+        "soul_2b0": 3,
+        "soul_present": true
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 12,
+      "expected": 12,
+      "group": "alcohol_max",
+      "id": "alcohol_max.soul_absent_ignores_fields",
+      "input": {
+        "alcohol_bonus_240": 2,
+        "base_alcohol": 10,
+        "soul_248": 50,
+        "soul_2b0": 100,
+        "soul_present": false
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "alcohol_max",
+      "id": "alcohol_max.negative_total_returns_zero",
+      "input": {
+        "alcohol_bonus_240": 0,
+        "base_alcohol": 5,
+        "soul_248": -4,
+        "soul_2b0": -2,
+        "soul_present": true
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2147483647,
+      "expected": 2147483647,
+      "group": "alcohol_max",
+      "id": "alcohol_max.large_sum_capped_intmax",
+      "input": {
+        "alcohol_bonus_240": 1,
+        "base_alcohol": 2147483647,
+        "rule_present": false
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "alcohol_max",
+      "id": "alcohol_max.zero_total",
+      "input": {},
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "alcohol_max",
+      "id": "alcohol_max.negative_bonus",
+      "input": {
+        "alcohol_bonus_240": -20,
+        "base_alcohol": 14
+      },
+      "model": "get_alcohol_max",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            0,
+            15
+          ]
+        ],
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            0,
+            15
+          ]
+        ],
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "apply_row",
+      "id": "apply_row.fresh_row1_events_and_dirty",
+      "input": {
+        "row": {
+          "AlcoholMax": 15,
+          "HandLimit": 2,
+          "LP": 0,
+          "SoulCapacity": 3,
+          "SoulVariety": 7,
+          "TrickCount": 0,
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0
+        },
+        "state": {}
+      },
+      "model": "apply_level_row",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xa0",
+            15,
+            16
+          ]
+        ],
+        "hand_limit": 3,
+        "lp": 0,
+        "max_lp": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xa0",
+            15,
+            16
+          ]
+        ],
+        "hand_limit": 3,
+        "lp": 0,
+        "max_lp": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "apply_row",
+      "id": "apply_row.base_change_dirty_already_one",
+      "input": {
+        "row": {
+          "AlcoholMax": 16,
+          "HandLimit": 3,
+          "LP": 0,
+          "SoulCapacity": 3,
+          "SoulVariety": 7,
+          "TrickCount": 0,
+          "XPToThisLevel": 30,
+          "XPToThisLevelHard": 33
+        },
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "dirty": 1
+        }
+      },
+      "model": "apply_level_row",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "apply_row",
+      "id": "apply_row.suppressed_alcohol_event_keeps_cache",
+      "input": {
+        "row": {
+          "AlcoholMax": 15,
+          "HandLimit": 2,
+          "LP": 0,
+          "SoulCapacity": 3,
+          "SoulVariety": 7,
+          "TrickCount": 0,
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0
+        },
+        "state": {
+          "base_alcohol": 14,
+          "cached_alcohol_max": 15,
+          "dirty": 1,
+          "suppress_alcohol_event": 1
+        }
+      },
+      "model": "apply_level_row",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 99,
+        "cached_alcohol_max": 99,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 3,
+        "lp": 5,
+        "max_lp": 5,
+        "soul_capacity": 4,
+        "soul_variety": 8,
+        "trick_count": 2
+      },
+      "expected": {
+        "base_alcohol": 99,
+        "cached_alcohol_max": 99,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 3,
+        "lp": 5,
+        "max_lp": 5,
+        "soul_capacity": 4,
+        "soul_variety": 8,
+        "trick_count": 2
+      },
+      "group": "apply_row",
+      "id": "apply_row.base_clamped_to_rule_max_alcohol",
+      "input": {
+        "row": {
+          "AlcoholMax": 150,
+          "HandLimit": 3,
+          "LP": 5,
+          "SoulCapacity": 4,
+          "SoulVariety": 8,
+          "TrickCount": 2,
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0
+        },
+        "state": {
+          "base_alcohol": 99,
+          "cached_alcohol_max": 99,
+          "dirty": 1,
+          "suppress_alcohol_event": 1
+        }
+      },
+      "model": "apply_level_row",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 0,
+        "cached_alcohol_max": 0,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 1,
+        "lp": 1,
+        "max_lp": 1,
+        "soul_capacity": 1,
+        "soul_variety": 1,
+        "trick_count": 1
+      },
+      "expected": {
+        "base_alcohol": 0,
+        "cached_alcohol_max": 0,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 1,
+        "lp": 1,
+        "max_lp": 1,
+        "soul_capacity": 1,
+        "soul_variety": 1,
+        "trick_count": 1
+      },
+      "group": "apply_row",
+      "id": "apply_row.negative_row_alcohol_clamped_zero",
+      "input": {
+        "row": {
+          "AlcoholMax": -3,
+          "HandLimit": 1,
+          "LP": 1,
+          "SoulCapacity": 1,
+          "SoulVariety": 1,
+          "TrickCount": 1,
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0
+        },
+        "state": {
+          "base_alcohol": 5,
+          "cached_alcohol_max": 0,
+          "dirty": 1,
+          "suppress_alcohol_event": 1
+        }
+      },
+      "model": "apply_level_row",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "apply_row",
+      "id": "apply_row.lp_and_trick_dirty_trigger_when_base_same",
+      "input": {
+        "row": {
+          "AlcoholMax": 15,
+          "HandLimit": 2,
+          "LP": 0,
+          "SoulCapacity": 3,
+          "SoulVariety": 7,
+          "TrickCount": 0,
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0
+        },
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "dirty": 0,
+          "suppress_alcohol_event": 1
+        }
+      },
+      "model": "apply_level_row",
+      "note": "Second dirty test runs after +0x248/+0x244/+0x278 writes.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 0,
+        "lp": 3,
+        "max_lp": 3,
+        "soul_capacity": 2,
+        "soul_variety": 5,
+        "trick_count": 5
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 0,
+        "lp": 3,
+        "max_lp": 3,
+        "soul_capacity": 2,
+        "soul_variety": 5,
+        "trick_count": 5
+      },
+      "group": "apply_row",
+      "id": "apply_row.trick_hand_clamps_and_lp_overwrite",
+      "input": {
+        "row": {
+          "AlcoholMax": 15,
+          "HandLimit": -4,
+          "LP": 3,
+          "SoulCapacity": 2,
+          "SoulVariety": 5,
+          "TrickCount": 9,
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0
+        },
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "dirty": 1,
+          "hand_limit": 9,
+          "lp": 7,
+          "max_lp": 10,
+          "suppress_alcohol_event": 1,
+          "trick_count": 4
+        }
+      },
+      "model": "apply_level_row",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 2000000000,
+        "cached_alcohol_max": 99,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 0,
+        "lp": 2,
+        "max_lp": 2,
+        "soul_capacity": 0,
+        "soul_variety": 0,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 2000000000,
+        "cached_alcohol_max": 99,
+        "dirty": 1,
+        "events": [],
+        "hand_limit": 0,
+        "lp": 2,
+        "max_lp": 2,
+        "soul_capacity": 0,
+        "soul_variety": 0,
+        "trick_count": 0
+      },
+      "group": "apply_row",
+      "id": "apply_row.rule_absent_no_alcohol_cap",
+      "input": {
+        "row": {
+          "AlcoholMax": 2000000000,
+          "HandLimit": 0,
+          "LP": 2,
+          "SoulCapacity": 0,
+          "SoulVariety": 0,
+          "TrickCount": -3,
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0
+        },
+        "state": {
+          "base_alcohol": 99,
+          "cached_alcohol_max": 99,
+          "dirty": 1,
+          "rule_present": 0,
+          "suppress_alcohol_event": 1
+        }
+      },
+      "model": "apply_level_row",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "changed": false,
+        "dirty": 0,
+        "events": [],
+        "run_alcohol_consumed": 0
+      },
+      "expected": {
+        "changed": false,
+        "dirty": 0,
+        "events": [],
+        "run_alcohol_consumed": 0
+      },
+      "group": "run_alcohol",
+      "id": "run_alcohol.delta_zero_noop",
+      "input": {
+        "delta": 0,
+        "dirty": 0,
+        "run_alcohol_consumed": 0
+      },
+      "model": "add_run_alcohol_consumed",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "changed": false,
+        "dirty": 0,
+        "events": [],
+        "run_alcohol_consumed": 5
+      },
+      "expected": {
+        "changed": false,
+        "dirty": 0,
+        "events": [],
+        "run_alcohol_consumed": 5
+      },
+      "group": "run_alcohol",
+      "id": "run_alcohol.negative_delta_noop",
+      "input": {
+        "delta": -3,
+        "dirty": 0,
+        "run_alcohol_consumed": 5
+      },
+      "model": "add_run_alcohol_consumed",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "changed": true,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "run_alcohol_consumed": 12
+      },
+      "expected": {
+        "changed": true,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "run_alcohol_consumed": 12
+      },
+      "group": "run_alcohol",
+      "id": "run_alcohol.positive_delta_emits_dirty",
+      "input": {
+        "delta": 7,
+        "dirty": 0,
+        "run_alcohol_consumed": 5
+      },
+      "model": "add_run_alcohol_consumed",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "changed": true,
+        "dirty": 1,
+        "events": [],
+        "run_alcohol_consumed": 12
+      },
+      "expected": {
+        "changed": true,
+        "dirty": 1,
+        "events": [],
+        "run_alcohol_consumed": 12
+      },
+      "group": "run_alcohol",
+      "id": "run_alcohol.positive_delta_dirty_already_one",
+      "input": {
+        "delta": 7,
+        "dirty": 1,
+        "run_alcohol_consumed": 5
+      },
+      "model": "add_run_alcohol_consumed",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "changed": true,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "run_alcohol_consumed": 2147483647
+      },
+      "expected": {
+        "changed": true,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "run_alcohol_consumed": 2147483647
+      },
+      "group": "run_alcohol",
+      "id": "run_alcohol.saturates_intmax",
+      "input": {
+        "delta": 5,
+        "dirty": 0,
+        "run_alcohol_consumed": 2147483645
+      },
+      "model": "add_run_alcohol_consumed",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "changed": false,
+        "dirty": 0,
+        "events": [],
+        "run_alcohol_consumed": 2147483647
+      },
+      "expected": {
+        "changed": false,
+        "dirty": 0,
+        "events": [],
+        "run_alcohol_consumed": 2147483647
+      },
+      "group": "run_alcohol",
+      "id": "run_alcohol.saturated_equal_noop",
+      "input": {
+        "delta": 7,
+        "dirty": 0,
+        "run_alcohol_consumed": 2147483647
+      },
+      "model": "add_run_alcohol_consumed",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "changed": true,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "run_alcohol_consumed": -5
+      },
+      "expected": {
+        "changed": true,
+        "dirty": 1,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "run_alcohol_consumed": -5
+      },
+      "group": "run_alcohol",
+      "id": "run_alcohol.signed_negative_old",
+      "input": {
+        "delta": 5,
+        "dirty": 0,
+        "run_alcohol_consumed": -10
+      },
+      "model": "add_run_alcohol_consumed",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "changed": false,
+        "dirty": 0,
+        "events": [],
+        "run_alcohol_consumed": 0
+      },
+      "expected": {
+        "changed": false,
+        "dirty": 0,
+        "events": [],
+        "run_alcohol_consumed": 0
+      },
+      "group": "run_alcohol",
+      "id": "run_alcohol.intmin_delta_noop",
+      "input": {
+        "delta": -2147483648,
+        "dirty": 0,
+        "run_alcohol_consumed": 0
+      },
+      "model": "add_run_alcohol_consumed",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": null,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": false,
+        "lp": 4,
+        "max_lp": 10,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 50,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 1
+      },
+      "expected": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": null,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": false,
+        "lp": 4,
+        "max_lp": 10,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 50,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 1
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.early_zero_delta_clears_run_emits_dirty",
+      "input": {
+        "delta": 0,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 16,
+          "cached_alcohol_max": 16,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 3,
+          "lp": 4,
+          "max_lp": 10,
+          "player_level": 2,
+          "raw_xp": 50,
+          "run_alcohol_consumed": 7,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 1
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": null,
+        "events": [],
+        "hand_limit": 3,
+        "level_up": false,
+        "lp": 4,
+        "max_lp": 10,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 50,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 1
+      },
+      "expected": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": null,
+        "events": [],
+        "hand_limit": 3,
+        "level_up": false,
+        "lp": 4,
+        "max_lp": 10,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 50,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 1
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.negative_delta_clears_run_no_dirty_event",
+      "input": {
+        "delta": -5,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 16,
+          "cached_alcohol_max": 16,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 1,
+          "hand_limit": 3,
+          "lp": 4,
+          "max_lp": 10,
+          "player_level": 2,
+          "raw_xp": 50,
+          "run_alcohol_consumed": 7,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 1
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": null,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": false,
+        "lp": 4,
+        "max_lp": 10,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 50,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 1
+      },
+      "expected": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": null,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": false,
+        "lp": 4,
+        "max_lp": 10,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 50,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 1
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.table_absent_old_run_emits_dirty",
+      "input": {
+        "delta": 10,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 16,
+          "cached_alcohol_max": 16,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 3,
+          "lp": 4,
+          "max_lp": 10,
+          "player_level": 2,
+          "raw_xp": 50,
+          "run_alcohol_consumed": 4,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 1
+        },
+        "table_present": false
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 0,
+        "effective_xp": null,
+        "events": [],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 50,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 0,
+        "effective_xp": null,
+        "events": [],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 50,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.table_absent_old_run_zero_no_dirty",
+      "input": {
+        "delta": 10,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 2,
+          "raw_xp": 50,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        },
+        "table_present": false
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            16
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            16
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.levelup_1_to_2_fresh",
+      "input": {
+        "delta": 30,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 1,
+        "events": [
+          [
+            "+0x158",
+            1
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 1,
+        "raw_xp": 1,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 1,
+        "events": [
+          [
+            "+0x158",
+            1
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 1,
+        "raw_xp": 1,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.no_levelup_dirty0_emits_b0",
+      "input": {
+        "delta": 1,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 5,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 1,
+        "events": [
+          [
+            "+0x158",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 1,
+        "raw_xp": 1,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 1,
+        "events": [
+          [
+            "+0x158",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 1,
+        "raw_xp": 1,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.no_levelup_dirty1_no_b0",
+      "input": {
+        "delta": 1,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 1,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 0,
+        "events": [
+          [
+            "+0x158",
+            0
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 1,
+        "raw_xp": -5,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 0,
+        "events": [
+          [
+            "+0x158",
+            0
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 1,
+        "raw_xp": -5,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.negative_raw_xp_effective_zero",
+      "input": {
+        "delta": 5,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 1,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": -10,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 2147483647,
+        "events": [
+          [
+            "+0x158",
+            2147483647
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 20,
+        "raw_xp": 2147483647,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 2147483647,
+        "events": [
+          [
+            "+0x158",
+            2147483647
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": false,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 20,
+        "raw_xp": 2147483647,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.raw_xp_saturates_intmax",
+      "input": {
+        "delta": 1000,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 20,
+          "raw_xp": 2147483600,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 20,
+        "cached_alcohol_max": 20,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 186,
+        "events": [
+          [
+            "+0x158",
+            186
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            20
+          ],
+          [
+            "+0xc0",
+            0,
+            2
+          ],
+          [
+            "+0x148",
+            1,
+            6
+          ]
+        ],
+        "hand_limit": 4,
+        "level_up": true,
+        "lp": 2,
+        "max_lp": 2,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 6,
+        "raw_xp": 186,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 4,
+        "soul_variety": 7,
+        "trick_count": 1
+      },
+      "expected": {
+        "base_alcohol": 20,
+        "cached_alcohol_max": 20,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 186,
+        "events": [
+          [
+            "+0x158",
+            186
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            20
+          ],
+          [
+            "+0xc0",
+            0,
+            2
+          ],
+          [
+            "+0x148",
+            1,
+            6
+          ]
+        ],
+        "hand_limit": 4,
+        "level_up": true,
+        "lp": 2,
+        "max_lp": 2,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 6,
+        "raw_xp": 186,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 4,
+        "soul_variety": 7,
+        "trick_count": 1
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.multi_level_jump_1_to_6_lp_gain",
+      "input": {
+        "delta": 186,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 24,
+        "cached_alcohol_max": 24,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 413,
+        "events": [
+          [
+            "+0x158",
+            413
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            20,
+            24
+          ],
+          [
+            "+0xc0",
+            1,
+            2
+          ],
+          [
+            "+0x148",
+            6,
+            10
+          ]
+        ],
+        "hand_limit": 4,
+        "level_up": true,
+        "lp": 2,
+        "max_lp": 3,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 10,
+        "raw_xp": 413,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 5,
+        "soul_variety": 10,
+        "trick_count": 1
+      },
+      "expected": {
+        "base_alcohol": 24,
+        "cached_alcohol_max": 24,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 413,
+        "events": [
+          [
+            "+0x158",
+            413
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            20,
+            24
+          ],
+          [
+            "+0xc0",
+            1,
+            2
+          ],
+          [
+            "+0x148",
+            6,
+            10
+          ]
+        ],
+        "hand_limit": 4,
+        "level_up": true,
+        "lp": 2,
+        "max_lp": 3,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 10,
+        "raw_xp": 413,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 5,
+        "soul_variety": 10,
+        "trick_count": 1
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.levelup_6_to_10_preserves_lp_plus_delta",
+      "input": {
+        "delta": 227,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 20,
+          "cached_alcohol_max": 20,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 4,
+          "lp": 1,
+          "max_lp": 2,
+          "player_level": 6,
+          "raw_xp": 186,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 4,
+          "soul_variety": 7,
+          "trick_count": 1
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xc0",
+            5,
+            2
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 2,
+        "max_lp": 2,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xc0",
+            5,
+            2
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 2,
+        "max_lp": 2,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.lp_clamped_to_new_max",
+      "input": {
+        "delta": 30,
+        "rows": {
+          "1": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 0,
+            "XPToThisLevelHard": 0
+          },
+          "2": {
+            "AlcoholMax": 15,
+            "HandLimit": 3,
+            "LP": 2,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 30,
+            "XPToThisLevelHard": 33
+          }
+        },
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 5,
+          "max_lp": 5,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "ApplyLevelRow first sets maxLP=LP=2; then deltaMax=max(2-5,0)=0, min(2,5+0)=2.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xc0",
+            4,
+            2
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 2,
+        "max_lp": 2,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xc0",
+            4,
+            2
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 2,
+        "max_lp": 2,
+        "out_tarray": "empty",
+        "player_level": 2,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.old_row_missing_no_diff_call",
+      "input": {
+        "delta": 30,
+        "rows": {
+          "1": null,
+          "2": {
+            "AlcoholMax": 15,
+            "HandLimit": 3,
+            "LP": 2,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 30,
+            "XPToThisLevelHard": 33
+          }
+        },
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 4,
+          "max_lp": 4,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "CalcLevelForXP returns max level 2 on null row 1; old GetLevelRow(1) null skips 0x144e03bf0, out remains empty.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0x148",
+            1,
+            3
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 3,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 15,
+        "cached_alcohol_max": 15,
+        "diff_call_made": false,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0x148",
+            1,
+            3
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "hand_limit": 2,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "empty",
+        "player_level": 3,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.new_row_missing_emits_148_no_diff",
+      "input": {
+        "delta": 30,
+        "rows": {
+          "1": {
+            "AlcoholMax": 15,
+            "HandLimit": 2,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 0,
+            "XPToThisLevelHard": 0
+          },
+          "2": {
+            "AlcoholMax": 15,
+            "HandLimit": 3,
+            "LP": 0,
+            "SoulCapacity": 3,
+            "SoulVariety": 7,
+            "TrickCount": 0,
+            "XPToThisLevel": 30,
+            "XPToThisLevelHard": 33
+          },
+          "3": null
+        },
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "New row null: skips ApplyLevelRow/LP/diff call but still emits +0x148{old,new} before final dirty event.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 50,
+        "events": [
+          [
+            "+0x158",
+            50
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            16
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 25,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 50,
+        "events": [
+          [
+            "+0x158",
+            50
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            16
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 25,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.forced_hard_last_game_level_multiplier",
+      "input": {
+        "delta": 25,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 5,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "game_level_count": 5,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0,
+          "xp_multiplier": 2.0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "Game level 5/5 forces difficulty 1: effective 25*2=50, hard table level 2 at >=33.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 18,
+        "cached_alcohol_max": 18,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 100,
+        "events": [
+          [
+            "+0x158",
+            100
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            18
+          ],
+          [
+            "+0xc0",
+            0,
+            1
+          ],
+          [
+            "+0x148",
+            1,
+            4
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 1,
+        "max_lp": 1,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 4,
+        "raw_xp": 100,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 18,
+        "cached_alcohol_max": 18,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 100,
+        "events": [
+          [
+            "+0x158",
+            100
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            18
+          ],
+          [
+            "+0xc0",
+            0,
+            1
+          ],
+          [
+            "+0x148",
+            1,
+            4
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 1,
+        "max_lp": 1,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 4,
+        "raw_xp": 100,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.stub_true_forces_difficulty0",
+      "input": {
+        "delta": 100,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 5,
+          "difficulty_byte": 0,
+          "dirty": 0,
+          "game_level_count": 5,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0,
+          "xp_multiplier": 2.0
+        },
+        "stub": true
+      },
+      "model": "add_battle_xp",
+      "note": "Hypothetical guarded branch: stub true forces difficulty 0, so normal thresholds and 1.0 multiplier apply.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 33,
+        "events": [
+          [
+            "+0x158",
+            33
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            16
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 33,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 33,
+        "events": [
+          [
+            "+0x158",
+            33
+          ],
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0xa0",
+            15,
+            16
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 33,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.rule_absent_byte1_hard_table_default_mult",
+      "input": {
+        "delta": 33,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 2,
+          "difficulty_byte": 1,
+          "dirty": 0,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "rule_present": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "No rule: difficulty byte 1 still selects hard XP table in CalcLevelForXP, but multiplier uses default block 1.0 -> effective 33.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0xa0",
+            15,
+            16
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "expected": {
+        "base_alcohol": 16,
+        "cached_alcohol_max": 16,
+        "diff_call_made": true,
+        "dirty": 1,
+        "effective_xp": 30,
+        "events": [
+          [
+            "+0x158",
+            30
+          ],
+          [
+            "+0xa0",
+            15,
+            16
+          ],
+          [
+            "+0x148",
+            1,
+            2
+          ]
+        ],
+        "hand_limit": 3,
+        "level_up": true,
+        "lp": 0,
+        "max_lp": 0,
+        "out_tarray": "opaque_0x144e03bf0_result",
+        "player_level": 2,
+        "raw_xp": 30,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_variety": 7,
+        "trick_count": 0
+      },
+      "group": "battle_xp",
+      "id": "battle_xp.levelup_dirty_already_one_suppresses_b0",
+      "input": {
+        "delta": 30,
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "current_game_level": 1,
+          "difficulty_byte": 0,
+          "dirty": 1,
+          "hand_limit": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "player_level": 1,
+          "raw_xp": 0,
+          "run_alcohol_consumed": 0,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "trick_count": 0
+        }
+      },
+      "model": "add_battle_xp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 50,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            50
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "expected": {
+        "coins": 50,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            50
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.core_set_normal",
+      "input": {
+        "coins": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": false,
+        "rule_present": true,
+        "value": 50
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 150,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            150
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            50
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 150,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            150
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            50
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.core_notify_gain",
+      "input": {
+        "coins": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": true,
+        "rule_present": true,
+        "value": 150
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.core_notify_broke",
+      "input": {
+        "coins": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": true,
+        "rule_present": true,
+        "value": 0
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 999,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            999
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            899
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 999,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            999
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            899
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.core_capped_gain",
+      "input": {
+        "coins": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": true,
+        "rule_present": true,
+        "value": 2000
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            10,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            10,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.core_negative_max_clamps_zero",
+      "input": {
+        "coins": 10,
+        "dirty": 0,
+        "max_coins": -5,
+        "message_service_available": true,
+        "notify": false,
+        "rule_present": true,
+        "value": 10
+      },
+      "model": "set_coin_core",
+      "note": "cap=-5 -> min(10,-5)=-5 -> max(...,0)=0; broke check old>0 && new==0 is independent of notify.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 5000,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            0,
+            5000
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "expected": {
+        "coins": 5000,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            0,
+            5000
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.core_rule_absent_ignores_max_coins",
+      "input": {
+        "coins": 0,
+        "dirty": 0,
+        "max_coins": 5,
+        "message_service_available": true,
+        "notify": false,
+        "rule_present": false,
+        "value": 5000
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 100,
+        "dirty": 0,
+        "events": [],
+        "messages": []
+      },
+      "expected": {
+        "coins": 100,
+        "dirty": 0,
+        "events": [],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.core_equal_noop",
+      "input": {
+        "coins": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": true,
+        "rule_present": true,
+        "value": 100
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 150,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            150
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "expected": {
+        "coins": 150,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            150
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.core_service_unavailable_no_messages",
+      "input": {
+        "coins": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": false,
+        "notify": true,
+        "rule_present": true,
+        "value": 150
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 150,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            150
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            50
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 150,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            150
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            50
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.core_dirty_already_one",
+      "input": {
+        "coins": 100,
+        "dirty": 1,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": true,
+        "rule_present": true,
+        "value": 150
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            50,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            50,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.core_negative_value_broke",
+      "input": {
+        "coins": 50,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": true,
+        "rule_present": true,
+        "value": -10
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 0,
+        "events": [],
+        "messages": []
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 0,
+        "events": [],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.core_negative_value_zero_equal_noop",
+      "input": {
+        "coins": 0,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": true,
+        "rule_present": true,
+        "value": -10
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            -5,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            -5,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.core_negative_old_no_broke",
+      "input": {
+        "coins": -5,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": false,
+        "rule_present": true,
+        "value": -3
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 2147483647,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            0,
+            2147483647
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "expected": {
+        "coins": 2147483647,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            0,
+            2147483647
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.core_rule_absent_intmax_value",
+      "input": {
+        "coins": 0,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": false,
+        "rule_present": false,
+        "value": 2147483647
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            0
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            0
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.core_broke_when_dirty_already_one_notify_false",
+      "input": {
+        "coins": 100,
+        "dirty": 1,
+        "max_coins": 999,
+        "message_service_available": true,
+        "notify": false,
+        "rule_present": true,
+        "value": 0
+      },
+      "model": "set_coin_core",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 120,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            120
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            20
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 120,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            120
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            20
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.wrapper_notify_true",
+      "input": {
+        "coins": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true,
+        "value": 120
+      },
+      "model": "set_coin_wrapper",
+      "note": "0x144e12810 sets r8b=1 then jumps to SetCoinCore.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 999,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            999
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            899
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 999,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            999
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            899
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.wrapper_capped",
+      "input": {
+        "coins": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true,
+        "value": 2000
+      },
+      "model": "set_coin_wrapper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 100,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            200,
+            100
+          ]
+        ],
+        "messages": []
+      },
+      "expected": {
+        "coins": 100,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            200,
+            100
+          ]
+        ],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.wrapper_decrease_dirty_one",
+      "input": {
+        "coins": 200,
+        "dirty": 1,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true,
+        "value": 100
+      },
+      "model": "set_coin_wrapper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 50,
+        "dirty": 0,
+        "events": [],
+        "messages": []
+      },
+      "expected": {
+        "coins": 50,
+        "dirty": 0,
+        "events": [],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.thunk_equal_noop",
+      "input": {
+        "coins": 50,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true,
+        "value": 50
+      },
+      "model": "set_coin_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            10,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            10,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ]
+      },
+      "group": "coin",
+      "id": "coin.thunk_to_zero_broke",
+      "input": {
+        "coins": 10,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true,
+        "value": 0
+      },
+      "model": "set_coin_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 30,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            0,
+            30
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "expected": {
+        "coins": 30,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            0,
+            30
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": []
+      },
+      "group": "coin",
+      "id": "coin.thunk_service_unavailable",
+      "input": {
+        "coins": 0,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": false,
+        "rule_present": true,
+        "value": 30
+      },
+      "model": "set_coin_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 125,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            125
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            25
+          ]
+        ],
+        "setcoin_input_value": 125
+      },
+      "expected": {
+        "coins": 125,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            125
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            25
+          ]
+        ],
+        "setcoin_input_value": 125
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_gain",
+      "input": {
+        "coins": 100,
+        "delta": 25,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true
+      },
+      "model": "add_coin_wrapper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 999,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            999
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            899
+          ]
+        ],
+        "setcoin_input_value": 1000
+      },
+      "expected": {
+        "coins": 999,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            999
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            899
+          ]
+        ],
+        "setcoin_input_value": 1000
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_core_cap",
+      "input": {
+        "coins": 100,
+        "delta": 900,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true
+      },
+      "model": "add_coin_wrapper",
+      "note": "Wrapper computes old+delta=1000 before core clamps to rule.MaxCoins=999; gain notification is 999-100=899.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ],
+        "setcoin_input_value": -150
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ],
+        "setcoin_input_value": -150
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_negative_delta_to_zero",
+      "input": {
+        "coins": 100,
+        "delta": -250,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true
+      },
+      "model": "add_coin_wrapper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 999,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            2147483642,
+            999
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [],
+        "setcoin_input_value": 2147483647
+      },
+      "expected": {
+        "coins": 999,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            2147483642,
+            999
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [],
+        "setcoin_input_value": 2147483647
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_intmax_saturation_capped_by_core",
+      "input": {
+        "coins": 2147483642,
+        "delta": 100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true
+      },
+      "model": "add_coin_wrapper",
+      "note": "Wrapper clamps sum to 0x7fffffff, but core then clamps min(value,MaxCoins=999) to 999; new 999 is not > old 2147483642 so no gain message.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            -2147483643,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            2147483643
+          ]
+        ],
+        "setcoin_input_value": -2147483648
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            -2147483643,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            2147483643
+          ]
+        ],
+        "setcoin_input_value": -2147483648
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_intmin_saturation_gain_from_negative_old",
+      "input": {
+        "coins": -2147483643,
+        "delta": -100,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true
+      },
+      "model": "add_coin_wrapper",
+      "note": "Core gain test is new>old (0>-2147483643), so negative old still sends gain message with wrapped difference? new-old=2147483643.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 100,
+        "dirty": 0,
+        "events": [],
+        "messages": [],
+        "setcoin_input_value": 100
+      },
+      "expected": {
+        "coins": 100,
+        "dirty": 0,
+        "events": [],
+        "messages": [],
+        "setcoin_input_value": 100
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_delta_zero_noop",
+      "input": {
+        "coins": 100,
+        "delta": 0,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true
+      },
+      "model": "add_coin_wrapper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            0
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ],
+        "setcoin_input_value": 0
+      },
+      "expected": {
+        "coins": 0,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            0
+          ]
+        ],
+        "messages": [
+          [
+            "broke",
+            1
+          ]
+        ],
+        "setcoin_input_value": 0
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_to_zero_dirty_one_broke",
+      "input": {
+        "coins": 100,
+        "delta": -100,
+        "dirty": 1,
+        "max_coins": 999,
+        "message_service_available": true,
+        "rule_present": true
+      },
+      "model": "add_coin_wrapper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 1010,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            990,
+            1010
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            20
+          ]
+        ],
+        "setcoin_input_value": 1010
+      },
+      "expected": {
+        "coins": 1010,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            990,
+            1010
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [
+          [
+            "gain",
+            20
+          ]
+        ],
+        "setcoin_input_value": 1010
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_rule_absent",
+      "input": {
+        "coins": 990,
+        "delta": 20,
+        "dirty": 0,
+        "max_coins": 5,
+        "message_service_available": true,
+        "rule_present": false
+      },
+      "model": "add_coin_wrapper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "coins": 125,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            125
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [],
+        "setcoin_input_value": 125
+      },
+      "expected": {
+        "coins": 125,
+        "dirty": 1,
+        "events": [
+          [
+            "+0x40",
+            100,
+            125
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "messages": [],
+        "setcoin_input_value": 125
+      },
+      "group": "coin",
+      "id": "coin.add_wrapper_service_unavailable",
+      "input": {
+        "coins": 100,
+        "delta": 25,
+        "dirty": 0,
+        "max_coins": 999,
+        "message_service_available": false,
+        "rule_present": true
+      },
+      "model": "add_coin_wrapper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            5
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 5
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            5
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 5
+      },
+      "group": "lp",
+      "id": "lp.set_normal",
+      "input": {
+        "dirty": 0,
+        "lp": 3,
+        "max_lp": 10,
+        "value": 5
+      },
+      "model": "set_lp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            10
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 10
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            10
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 10
+      },
+      "group": "lp",
+      "id": "lp.set_capped_to_max",
+      "input": {
+        "dirty": 0,
+        "lp": 3,
+        "max_lp": 10,
+        "value": 15
+      },
+      "model": "set_lp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "group": "lp",
+      "id": "lp.set_negative_clamped_zero",
+      "input": {
+        "dirty": 0,
+        "lp": 3,
+        "max_lp": 10,
+        "value": -5
+      },
+      "model": "set_lp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 0,
+        "events": [],
+        "lp": 5
+      },
+      "expected": {
+        "dirty": 0,
+        "events": [],
+        "lp": 5
+      },
+      "group": "lp",
+      "id": "lp.set_equal_noop",
+      "input": {
+        "dirty": 0,
+        "lp": 5,
+        "max_lp": 10,
+        "value": 5
+      },
+      "model": "set_lp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            2,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            2,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "group": "lp",
+      "id": "lp.set_negative_max_clamps_zero",
+      "input": {
+        "dirty": 0,
+        "lp": 2,
+        "max_lp": -2,
+        "value": 5
+      },
+      "model": "set_lp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 0,
+        "events": [],
+        "lp": 0
+      },
+      "expected": {
+        "dirty": 0,
+        "events": [],
+        "lp": 0
+      },
+      "group": "lp",
+      "id": "lp.set_zero_max_zero_noop",
+      "input": {
+        "dirty": 0,
+        "lp": 0,
+        "max_lp": 0,
+        "value": 5
+      },
+      "model": "set_lp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            5
+          ]
+        ],
+        "lp": 5
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            5
+          ]
+        ],
+        "lp": 5
+      },
+      "group": "lp",
+      "id": "lp.set_dirty_already_one",
+      "input": {
+        "dirty": 1,
+        "lp": 3,
+        "max_lp": 10,
+        "value": 5
+      },
+      "model": "set_lp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            7,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            7,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "group": "lp",
+      "id": "lp.set_to_zero",
+      "input": {
+        "dirty": 0,
+        "lp": 7,
+        "max_lp": 10,
+        "value": 0
+      },
+      "model": "set_lp",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            5,
+            7
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 7
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            5,
+            7
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 7
+      },
+      "group": "lp",
+      "id": "lp.add_positive",
+      "input": {
+        "delta": 2,
+        "dirty": 0,
+        "lp": 5,
+        "max_lp": 10
+      },
+      "model": "add_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            5,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            5,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "group": "lp",
+      "id": "lp.add_negative",
+      "input": {
+        "delta": -10,
+        "dirty": 0,
+        "lp": 5,
+        "max_lp": 10
+      },
+      "model": "add_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            2147483640,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            2147483640,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 0
+      },
+      "group": "lp",
+      "id": "lp.add_int32_wrap",
+      "input": {
+        "delta": 100,
+        "dirty": 0,
+        "lp": 2147483640,
+        "max_lp": 2147483647
+      },
+      "model": "add_lp_thunk",
+      "note": "add edx,[+0x244] wraps 2147483740 to -2147483556; SetLP clamps negative to 0.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 0,
+        "events": [],
+        "lp": 5
+      },
+      "expected": {
+        "dirty": 0,
+        "events": [],
+        "lp": 5
+      },
+      "group": "lp",
+      "id": "lp.add_zero_noop",
+      "input": {
+        "delta": 0,
+        "dirty": 0,
+        "lp": 5,
+        "max_lp": 10
+      },
+      "model": "add_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            10
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 10
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            10
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "lp": 10
+      },
+      "group": "lp",
+      "id": "lp.reset_to_max",
+      "input": {
+        "dirty": 0,
+        "lp": 3,
+        "max_lp": 10
+      },
+      "model": "reset_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 0,
+        "events": [],
+        "lp": 10
+      },
+      "expected": {
+        "dirty": 0,
+        "events": [],
+        "lp": 10
+      },
+      "group": "lp",
+      "id": "lp.reset_already_full_noop",
+      "input": {
+        "dirty": 0,
+        "lp": 10,
+        "max_lp": 10
+      },
+      "model": "reset_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            10
+          ]
+        ],
+        "lp": 10
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            3,
+            10
+          ]
+        ],
+        "lp": 10
+      },
+      "group": "lp",
+      "id": "lp.reset_dirty_one",
+      "input": {
+        "dirty": 1,
+        "lp": 3,
+        "max_lp": 10
+      },
+      "model": "reset_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            5,
+            4
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_199": 0,
+        "lp": 4
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            5,
+            4
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_199": 0,
+        "lp": 4
+      },
+      "group": "lp",
+      "id": "lp.decrease_normal",
+      "input": {
+        "dirty": 0,
+        "lp": 5,
+        "max_lp": 10
+      },
+      "model": "decrease_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            1,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_199": 0,
+        "lp": 0
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            1,
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_199": 0,
+        "lp": 0
+      },
+      "group": "lp",
+      "id": "lp.decrease_to_zero",
+      "input": {
+        "dirty": 0,
+        "lp": 1,
+        "max_lp": 10
+      },
+      "model": "decrease_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 0,
+        "events": [],
+        "flag_199": 0,
+        "lp": 0
+      },
+      "expected": {
+        "dirty": 0,
+        "events": [],
+        "flag_199": 0,
+        "lp": 0
+      },
+      "group": "lp",
+      "id": "lp.decrease_at_zero_noop_still_clears_flag",
+      "input": {
+        "dirty": 0,
+        "lp": 0,
+        "max_lp": 10
+      },
+      "model": "decrease_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            -2147483648,
+            2147483647
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_199": 0,
+        "lp": 2147483647
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            -2147483648,
+            2147483647
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_199": 0,
+        "lp": 2147483647
+      },
+      "group": "lp",
+      "id": "lp.decrease_int32_wrap",
+      "input": {
+        "dirty": 0,
+        "lp": -2147483648,
+        "max_lp": 2147483647
+      },
+      "model": "decrease_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            5,
+            4
+          ]
+        ],
+        "flag_199": 0,
+        "lp": 4
+      },
+      "expected": {
+        "dirty": 1,
+        "events": [
+          [
+            "+0xc0",
+            5,
+            4
+          ]
+        ],
+        "flag_199": 0,
+        "lp": 4
+      },
+      "group": "lp",
+      "id": "lp.decrease_dirty_one",
+      "input": {
+        "dirty": 1,
+        "lp": 5,
+        "max_lp": 10
+      },
+      "model": "decrease_lp_thunk",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "base_alcohol": 15,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 15,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xa0",
+            0,
+            15
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 7,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "base_alcohol": 15,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 15,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xa0",
+            0,
+            15
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 7,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "group": "clear_run",
+      "id": "clear_run.default_fresh",
+      "input": {
+        "rows": "shipped_20",
+        "state": {},
+        "table_present": true
+      },
+      "model": "clear_run_init",
+      "note": "Default state dirty=0 cached=0: head sets InitialAlcoholMax=14, ApplyLevelRow row1 overwrites base to 15 and emits +0xb0{1}; tail emits +0x178,+0xb0{0},+0xa0{0,15}.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "base_alcohol": 15,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 15,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_cleanup_invoked": true,
+        "soul_variety": 7,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "base_alcohol": 15,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 15,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_cleanup_invoked": true,
+        "soul_variety": 7,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "group": "clear_run",
+      "id": "clear_run.dirty_one_and_soul_cleanup_invoked",
+      "input": {
+        "rows": "shipped_20",
+        "state": {
+          "active_run": 1,
+          "base_alcohol": 15,
+          "byte_1b8": 1,
+          "cached_alcohol_max": 15,
+          "coins": 777,
+          "current_game_level": 3,
+          "difficulty_byte": 1,
+          "dirty": 1,
+          "dword_260": 9,
+          "flag_1d4": 1,
+          "flag_1ec": 0,
+          "hand_limit": 9,
+          "lp": 7,
+          "max_lp": 10,
+          "player_level": 9,
+          "qword_1c0": 99,
+          "qword_1c8": 88,
+          "raw_xp": 500,
+          "run_alcohol_consumed": 12,
+          "soul_248": 0,
+          "soul_2b0": 0,
+          "soul_capacity": 1,
+          "soul_present": 1,
+          "soul_variety": 2,
+          "suppress_alcohol_event": 0,
+          "trick_count": 4,
+          "word_1b6": 2,
+          "word_25c": 5
+        },
+        "table_present": true
+      },
+      "model": "clear_run_init",
+      "note": "Soul bonuses zeroed in input because 0x144e344b0 cleanup side effects are not modeled; only invocation is recorded.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "base_alcohol": 15,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 15,
+        "coins": 55,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xa0",
+            7,
+            15
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 7,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "base_alcohol": 15,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 15,
+        "coins": 55,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xa0",
+            7,
+            15
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 7,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "group": "clear_run",
+      "id": "clear_run.rule_absent_keeps_coins",
+      "input": {
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 4,
+          "cached_alcohol_max": 7,
+          "coins": 55,
+          "dirty": 1,
+          "hand_limit": 9,
+          "lp": 7,
+          "max_lp": 10,
+          "rule_present": 0,
+          "trick_count": 4
+        },
+        "table_present": true
+      },
+      "model": "clear_run_init",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "base_alcohol": 14,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 14,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xa0",
+            0,
+            14
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 5,
+        "lp": 7,
+        "max_lp": 10,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 1,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 2,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "base_alcohol": 14,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 14,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xa0",
+            0,
+            14
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 5,
+        "lp": 7,
+        "max_lp": 10,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 1,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 2,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "group": "clear_run",
+      "id": "clear_run.table_absent_row_skipped",
+      "input": {
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 0,
+          "cached_alcohol_max": 0,
+          "coins": 50,
+          "dirty": 0,
+          "hand_limit": 9,
+          "lp": 7,
+          "max_lp": 10,
+          "soul_capacity": 1,
+          "soul_variety": 2,
+          "trick_count": 4
+        },
+        "table_present": false
+      },
+      "model": "clear_run_init",
+      "note": "No row1: InitialAlcoholMax=14 remains base; tail dirty test emits +0xb0{1} itself; trick_count still zeroed at +0x278.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "base_alcohol": 15,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 15,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 7,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "base_alcohol": 15,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 15,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 3,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 7,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "group": "clear_run",
+      "id": "clear_run.base_reinitialized_14_then_row15",
+      "input": {
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 15,
+          "cached_alcohol_max": 15,
+          "dirty": 0
+        },
+        "table_present": true
+      },
+      "model": "clear_run_init",
+      "note": "Even if base was 15, ClearRunInit writes rule.InitialAlcoholMax=14 before row1, so ApplyLevelRow changes 14->15 and emits +0xb0{1}; cache already 15 suppresses final +0xa0.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "base_alcohol": 4,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 4,
+        "coins": 55,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xa0",
+            0,
+            4
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 5,
+        "lp": 7,
+        "max_lp": 10,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 0,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 0,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "base_alcohol": 4,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 4,
+        "coins": 55,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0xb0",
+            1
+          ],
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xa0",
+            0,
+            4
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 5,
+        "lp": 7,
+        "max_lp": 10,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 0,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 0,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "group": "clear_run",
+      "id": "clear_run.no_rule_no_table_keeps_ruleless_state",
+      "input": {
+        "rows": "shipped_20",
+        "state": {
+          "base_alcohol": 4,
+          "cached_alcohol_max": 0,
+          "coins": 55,
+          "dirty": 0,
+          "hand_limit": 9,
+          "lp": 7,
+          "max_lp": 10,
+          "rule_present": 0,
+          "trick_count": 4
+        },
+        "table_present": false
+      },
+      "model": "clear_run_init",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "base_alcohol": 10,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 10,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 5,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 0,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 0,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "base_alcohol": 10,
+        "byte_1b8": 0,
+        "cached_alcohol_max": 10,
+        "coins": 100,
+        "current_game_level": 1,
+        "difficulty_byte": 0,
+        "dirty": 0,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "flag_1d4": 0,
+        "flag_1ec": 0,
+        "hand_limit": 5,
+        "lp": 0,
+        "max_lp": 0,
+        "player_level": 1,
+        "qword_1c0": 0,
+        "qword_1c8": 0,
+        "raw_xp": 0,
+        "run_alcohol_consumed": 0,
+        "soul_capacity": 0,
+        "soul_cleanup_invoked": false,
+        "soul_variety": 0,
+        "trick_count": 0,
+        "virtual_cleanup_invoked": true,
+        "word_1b6": 0,
+        "word_25c": 0
+      },
+      "group": "clear_run",
+      "id": "clear_run.initial_alcohol_10_table_absent",
+      "input": {
+        "rows": "shipped_20",
+        "state": {
+          "cached_alcohol_max": 10,
+          "dirty": 1,
+          "initial_alcohol_max": 10
+        },
+        "table_present": false
+      },
+      "model": "clear_run_init",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "clear_run_called": false,
+        "ret": 0
+      },
+      "expected": {
+        "clear_run_called": false,
+        "ret": 0
+      },
+      "group": "setup_challenge",
+      "id": "setup_challenge.stub_true_guard",
+      "input": {
+        "challenge_save_1b4": 77,
+        "challenge_save_present": true,
+        "flag_419": 0,
+        "mode_byte": 1,
+        "rows": "shipped_20",
+        "save_found": true,
+        "state": {},
+        "stub": true
+      },
+      "model": "setup_challenge",
+      "note": "Hypothetical guarded branch; shipping stub is always false.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "clear_run_called": false,
+        "ret": 0
+      },
+      "expected": {
+        "clear_run_called": false,
+        "ret": 0
+      },
+      "group": "setup_challenge",
+      "id": "setup_challenge.mode_not_1_guard",
+      "input": {
+        "flag_419": 0,
+        "mode_byte": 0,
+        "rows": "shipped_20",
+        "save_found": true,
+        "state": {},
+        "stub": false
+      },
+      "model": "setup_challenge",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "clear_run_called": false,
+        "ret": 0
+      },
+      "expected": {
+        "clear_run_called": false,
+        "ret": 0
+      },
+      "group": "setup_challenge",
+      "id": "setup_challenge.flag_419_guard",
+      "input": {
+        "flag_419": 1,
+        "mode_byte": 1,
+        "rows": "shipped_20",
+        "save_found": true,
+        "state": {},
+        "stub": false
+      },
+      "model": "setup_challenge",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "clear_run_called": false,
+        "ret": 0
+      },
+      "expected": {
+        "clear_run_called": false,
+        "ret": 0
+      },
+      "group": "setup_challenge",
+      "id": "setup_challenge.save_lookup_null_guard",
+      "input": {
+        "flag_419": 0,
+        "mode_byte": 1,
+        "rows": "shipped_20",
+        "save_found": false,
+        "state": {},
+        "stub": false
+      },
+      "model": "setup_challenge",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "byte_232": 0,
+        "clear_run_called": true,
+        "clear_run_events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "coins": 300,
+        "current_game_level": 5,
+        "difficulty_byte": 1,
+        "dirty": 1,
+        "dword_260": 77,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_1d4": 1,
+        "helper_0x144e09d30_dirty_modeled": false,
+        "helper_calls": [
+          "0x144e04bc0",
+          "0x144e09d30"
+        ],
+        "ret": 1,
+        "save_flag_1b8": 1
+      },
+      "expected": {
+        "byte_232": 0,
+        "clear_run_called": true,
+        "clear_run_events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "coins": 300,
+        "current_game_level": 5,
+        "difficulty_byte": 1,
+        "dirty": 1,
+        "dword_260": 77,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_1d4": 1,
+        "helper_0x144e09d30_dirty_modeled": false,
+        "helper_calls": [
+          "0x144e04bc0",
+          "0x144e09d30"
+        ],
+        "ret": 1,
+        "save_flag_1b8": 1
+      },
+      "group": "setup_challenge",
+      "id": "setup_challenge.success_prefers_challenge_save",
+      "input": {
+        "challenge_save_1b4": 77,
+        "challenge_save_present": true,
+        "flag_419": 0,
+        "mode_byte": 1,
+        "normal_save_1b4": 11,
+        "normal_save_present": true,
+        "rows": "shipped_20",
+        "save_found": true,
+        "state": {
+          "cached_alcohol_max": 15,
+          "dirty": 1
+        },
+        "stub": false
+      },
+      "model": "setup_challenge",
+      "note": "Final +0xb0{1} is emitted from ClearRunInit's dirty=0 state assuming opaque 0x144e09d30 does not set dirty.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "byte_232": 0,
+        "clear_run_called": true,
+        "clear_run_events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "coins": 300,
+        "current_game_level": 5,
+        "difficulty_byte": 1,
+        "dirty": 1,
+        "dword_260": 77,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "flag_1d4": 1,
+        "helper_0x144e09d30_dirty_modeled": true,
+        "helper_calls": [
+          "0x144e04bc0",
+          "0x144e09d30"
+        ],
+        "ret": 1,
+        "save_flag_1b8": 1
+      },
+      "expected": {
+        "byte_232": 0,
+        "clear_run_called": true,
+        "clear_run_events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "coins": 300,
+        "current_game_level": 5,
+        "difficulty_byte": 1,
+        "dirty": 1,
+        "dword_260": 77,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "flag_1d4": 1,
+        "helper_0x144e09d30_dirty_modeled": true,
+        "helper_calls": [
+          "0x144e04bc0",
+          "0x144e09d30"
+        ],
+        "ret": 1,
+        "save_flag_1b8": 1
+      },
+      "group": "setup_challenge",
+      "id": "setup_challenge.success_helper_sets_dirty_hypothetical",
+      "input": {
+        "challenge_save_1b4": 77,
+        "challenge_save_present": true,
+        "flag_419": 0,
+        "helper_0x144e09d30_sets_dirty": true,
+        "mode_byte": 1,
+        "rows": "shipped_20",
+        "save_found": true,
+        "state": {
+          "cached_alcohol_max": 15,
+          "dirty": 1
+        },
+        "stub": false
+      },
+      "model": "setup_challenge",
+      "note": "Sensitivity vector for unresolved helper 0x144e09d30: if it sets dirty, the trailing +0xb0{1} at 0x144e0eb1b is skipped.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "byte_232": 0,
+        "clear_run_called": true,
+        "clear_run_events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "coins": 300,
+        "current_game_level": 1,
+        "difficulty_byte": 1,
+        "dirty": 1,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_1d4": 1,
+        "helper_0x144e09d30_dirty_modeled": false,
+        "helper_calls": [
+          "0x144e04bc0",
+          "0x144e09d30"
+        ],
+        "ret": 1,
+        "save_flag_1b8": 1
+      },
+      "expected": {
+        "byte_232": 0,
+        "clear_run_called": true,
+        "clear_run_events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "coins": 300,
+        "current_game_level": 1,
+        "difficulty_byte": 1,
+        "dirty": 1,
+        "dword_260": 0,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_1d4": 1,
+        "helper_0x144e09d30_dirty_modeled": false,
+        "helper_calls": [
+          "0x144e04bc0",
+          "0x144e09d30"
+        ],
+        "ret": 1,
+        "save_flag_1b8": 1
+      },
+      "group": "setup_challenge",
+      "id": "setup_challenge.rule_absent_fallback_300_level1",
+      "input": {
+        "challenge_save_present": false,
+        "flag_419": 0,
+        "mode_byte": 1,
+        "normal_save_1b4": 11,
+        "normal_save_present": true,
+        "rows": "shipped_20",
+        "save_found": true,
+        "state": {
+          "cached_alcohol_max": 15,
+          "coins": 77,
+          "dirty": 1,
+          "dword_260": 9,
+          "rule_present": 0
+        },
+        "stub": false
+      },
+      "model": "setup_challenge",
+      "note": "No rule: coins=300, count=0 -> currentGameLevel=max(0,1)=1. Mode is 1 so +0x3d8 normal-save fallback is not taken; +0x260 is 0.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "byte_232": 0,
+        "clear_run_called": true,
+        "clear_run_events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "coins": 123,
+        "current_game_level": 1,
+        "difficulty_byte": 1,
+        "dirty": 1,
+        "dword_260": -5,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_1d4": 1,
+        "helper_0x144e09d30_dirty_modeled": false,
+        "helper_calls": [
+          "0x144e04bc0",
+          "0x144e09d30"
+        ],
+        "ret": 1,
+        "save_flag_1b8": 1
+      },
+      "expected": {
+        "byte_232": 0,
+        "clear_run_called": true,
+        "clear_run_events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ]
+        ],
+        "coins": 123,
+        "current_game_level": 1,
+        "difficulty_byte": 1,
+        "dirty": 1,
+        "dword_260": -5,
+        "events": [
+          [
+            "+0x178"
+          ],
+          [
+            "+0xb0",
+            0
+          ],
+          [
+            "+0xb0",
+            1
+          ]
+        ],
+        "flag_1d4": 1,
+        "helper_0x144e09d30_dirty_modeled": false,
+        "helper_calls": [
+          "0x144e04bc0",
+          "0x144e09d30"
+        ],
+        "ret": 1,
+        "save_flag_1b8": 1
+      },
+      "group": "setup_challenge",
+      "id": "setup_challenge.rule_count_zero_and_signed_save_1b4",
+      "input": {
+        "challenge_save_1b4": -5,
+        "challenge_save_present": true,
+        "flag_419": 0,
+        "mode_byte": 1,
+        "rows": "shipped_20",
+        "save_found": true,
+        "state": {
+          "cached_alcohol_max": 15,
+          "challenge_initial_coins": 123,
+          "dirty": 1,
+          "game_level_count": 0
+        },
+        "stub": false
+      },
+      "model": "setup_challenge",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_stub_true_false",
+      "input": {
+        "mode_byte": 0,
+        "save_3e0_ids": [
+          10
+        ],
+        "stub": true,
+        "unlock_id": 10
+      },
+      "model": "is_challenge_unlocked",
+      "note": "Hypothetical guarded branch; stub always false in shipping exe.",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_rule_absent_false",
+      "input": {
+        "mode_byte": 0,
+        "rule_present": false,
+        "save_3e0_ids": [
+          10
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_unlocked",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_id_zero_false",
+      "input": {
+        "mode_byte": 0,
+        "save_3e0_ids": [
+          0
+        ],
+        "unlock_id": 0
+      },
+      "model": "is_challenge_unlocked",
+      "note": "Explicit test edx,edx; je before scanning save array +0x158.",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_mode1_ignores_3d8",
+      "input": {
+        "mode_byte": 1,
+        "save_3d8_ids": [
+          10
+        ],
+        "save_3e0_ids": null,
+        "unlock_id": 10
+      },
+      "model": "is_challenge_unlocked",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_mode0_uses_3d8_fallback",
+      "input": {
+        "mode_byte": 0,
+        "save_3d8_ids": [
+          10
+        ],
+        "save_3e0_ids": null,
+        "unlock_id": 10
+      },
+      "model": "is_challenge_unlocked",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_prefers_3e0_when_present",
+      "input": {
+        "mode_byte": 0,
+        "save_3d8_ids": [
+          1
+        ],
+        "save_3e0_ids": [
+          20,
+          10
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_unlocked",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_3e0_empty_blocks_3d8_fallback",
+      "input": {
+        "mode_byte": 0,
+        "save_3d8_ids": [
+          10
+        ],
+        "save_3e0_ids": [],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_unlocked",
+      "note": "Non-null +0x3e0 selects that save even when its unlock list does not contain id.",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_id_absent_false",
+      "input": {
+        "mode_byte": 0,
+        "save_3e0_ids": [
+          1,
+          2,
+          3
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_unlocked",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "challenge_unlock",
+      "id": "challenge.unlock_mode1_uses_3e0",
+      "input": {
+        "mode_byte": 1,
+        "save_3e0_ids": [
+          10
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_unlocked",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_new",
+      "id": "challenge.new_stub_true_false",
+      "input": {
+        "mode_byte": 0,
+        "save_3e0_flag_1b0": 0,
+        "save_3e0_ids": [
+          10
+        ],
+        "stub": true,
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "challenge_new",
+      "id": "challenge.new_unlocked_flag0_true",
+      "input": {
+        "mode_byte": 0,
+        "save_3e0_flag_1b0": 0,
+        "save_3e0_ids": [
+          10
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_new",
+      "id": "challenge.new_unlocked_flag1_false",
+      "input": {
+        "mode_byte": 0,
+        "save_3e0_flag_1b0": 1,
+        "save_3e0_ids": [
+          10
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_new",
+      "id": "challenge.new_not_unlocked_false",
+      "input": {
+        "mode_byte": 0,
+        "save_3e0_flag_1b0": 0,
+        "save_3e0_ids": [
+          1
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_new",
+      "id": "challenge.new_mode1_ignores_3d8",
+      "input": {
+        "mode_byte": 1,
+        "save_3d8_flag_1b0": 0,
+        "save_3d8_ids": [
+          10
+        ],
+        "save_3e0_ids": null,
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "challenge_new",
+      "id": "challenge.new_mode1_uses_3e0",
+      "input": {
+        "mode_byte": 1,
+        "save_3e0_flag_1b0": 0,
+        "save_3e0_ids": [
+          10
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_new",
+      "id": "challenge.new_prefers_3e0_flag",
+      "input": {
+        "mode_byte": 0,
+        "save_3d8_flag_1b0": 0,
+        "save_3d8_ids": [
+          10
+        ],
+        "save_3e0_flag_1b0": 1,
+        "save_3e0_ids": [
+          10
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "challenge_new",
+      "id": "challenge.new_mode0_3d8",
+      "input": {
+        "mode_byte": 0,
+        "save_3d8_flag_1b0": 0,
+        "save_3d8_ids": [
+          10
+        ],
+        "save_3e0_ids": null,
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "challenge_new",
+      "id": "challenge.new_rule_absent_false",
+      "input": {
+        "mode_byte": 0,
+        "rule_present": false,
+        "save_3e0_flag_1b0": 0,
+        "save_3e0_ids": [
+          10
+        ],
+        "unlock_id": 10
+      },
+      "model": "is_challenge_new",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "delegate_setup_challenge",
+        "ret": false
+      },
+      "expected": {
+        "kind": "delegate_setup_challenge",
+        "ret": false
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.delegate_setup_false",
+      "input": {
+        "active_run": 5,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode_byte": 1,
+        "setup_challenge_result": false,
+        "stub": false
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "delegate_setup_challenge",
+        "ret": true
+      },
+      "expected": {
+        "kind": "delegate_setup_challenge",
+        "ret": true
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.delegate_setup_true",
+      "input": {
+        "active_run": 5,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode_byte": 1,
+        "setup_challenge_result": true,
+        "stub": false
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "delegate_setup_challenge",
+        "ret": true
+      },
+      "expected": {
+        "kind": "delegate_setup_challenge",
+        "ret": true
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.delegate_precedes_flags",
+      "input": {
+        "active_run": 5,
+        "flag_418": 1,
+        "flag_419": 1,
+        "mode_byte": 1,
+        "setup_challenge_result": true,
+        "stub": false
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "Mode==1 tail dispatch occurs before +0x418/+0x419 flag checks at 0x144e1072c.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "blocked_flags",
+        "ret": 0
+      },
+      "expected": {
+        "kind": "blocked_flags",
+        "ret": 0
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.blocked_flag_418",
+      "input": {
+        "active_run": 0,
+        "flag_418": 1,
+        "flag_419": 0,
+        "mode_byte": 0,
+        "stub": false
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "blocked_flags",
+        "ret": 0
+      },
+      "expected": {
+        "kind": "blocked_flags",
+        "ret": 0
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.blocked_flag_419",
+      "input": {
+        "active_run": 0,
+        "flag_418": 0,
+        "flag_419": 1,
+        "mode_byte": 0,
+        "stub": false
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "byte_1b8": 0,
+        "kind": "active_run_cleared",
+        "qword_1c8": 0,
+        "ret": 1,
+        "run_clear_called": true,
+        "word_1b6": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "byte_1b8": 0,
+        "kind": "active_run_cleared",
+        "qword_1c8": 0,
+        "ret": 1,
+        "run_clear_called": true,
+        "word_1b6": 0
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.active_run_cleared",
+      "input": {
+        "active_run": 19088743,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode_byte": 0,
+        "stub": false
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "0x144e0e090 helper internals not modeled; only visible field clears and return true recorded.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "unresolved_normal_branch",
+        "ret": null
+      },
+      "expected": {
+        "kind": "unresolved_normal_branch",
+        "ret": null
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.normal_branch_unresolved",
+      "input": {
+        "active_run": 0,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode_byte": 0,
+        "stub": false
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "Deep normal branch 0x144e10780..0x144e1152d is intentionally not modeled beyond classification.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "byte_1b8": 0,
+        "kind": "active_run_cleared",
+        "qword_1c8": 0,
+        "ret": 1,
+        "run_clear_called": true,
+        "word_1b6": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "byte_1b8": 0,
+        "kind": "active_run_cleared",
+        "qword_1c8": 0,
+        "ret": 1,
+        "run_clear_called": true,
+        "word_1b6": 0
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.stub_true_skips_delegate",
+      "input": {
+        "active_run": 7,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode_byte": 1,
+        "setup_challenge_result": true,
+        "stub": true
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "Hypothetical guarded branch: stub true bypasses mode==1 delegate and falls into active-run clear.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "unresolved_normal_branch",
+        "ret": null
+      },
+      "expected": {
+        "kind": "unresolved_normal_branch",
+        "ret": null
+      },
+      "group": "reset_progress",
+      "id": "reset_progress.stub_true_normal_unresolved",
+      "input": {
+        "active_run": 0,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode_byte": 1,
+        "setup_challenge_result": true,
+        "stub": true
+      },
+      "model": "reset_progress_for_new_game_head",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 7,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": null,
+        "flag_1d4": 1,
+        "mode1_prep_called": false,
+        "post_success_called": false,
+        "reset_called": false,
+        "ret": 0
+      },
+      "expected": {
+        "active_run": 7,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": null,
+        "flag_1d4": 1,
+        "mode1_prep_called": false,
+        "post_success_called": false,
+        "reset_called": false,
+        "ret": 0
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.blocked_flag_418",
+      "input": {
+        "current_active_run": 7,
+        "current_flag_1d4": 1,
+        "flag_418": 1,
+        "flag_419": 0,
+        "mode1_prep_ok": true,
+        "mode_byte": 1,
+        "old_difficulty": 1,
+        "requested_difficulty": 0,
+        "reset_return": true,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 2,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": null,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": false,
+        "reset_called": false,
+        "ret": 0
+      },
+      "expected": {
+        "active_run": 2,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": null,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": false,
+        "reset_called": false,
+        "ret": 0
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.blocked_flag_419",
+      "input": {
+        "current_active_run": 2,
+        "current_flag_1d4": 0,
+        "flag_418": 0,
+        "flag_419": 1,
+        "mode1_prep_ok": true,
+        "mode_byte": 0,
+        "old_difficulty": 0,
+        "requested_difficulty": 0,
+        "reset_return": true,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 3,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": null,
+        "flag_1d4": 1,
+        "mode1_prep_called": false,
+        "post_success_called": false,
+        "reset_called": false,
+        "ret": 0
+      },
+      "expected": {
+        "active_run": 3,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": null,
+        "flag_1d4": 1,
+        "mode1_prep_called": false,
+        "post_success_called": false,
+        "reset_called": false,
+        "ret": 0
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.blocked_even_stub_true",
+      "input": {
+        "current_active_run": 3,
+        "current_flag_1d4": 1,
+        "flag_418": 1,
+        "flag_419": 0,
+        "mode1_prep_ok": true,
+        "mode_byte": 1,
+        "old_difficulty": 0,
+        "requested_difficulty": 1,
+        "reset_return": true,
+        "stub": true
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 7,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": null,
+        "flag_1d4": 1,
+        "mode1_prep_called": true,
+        "post_success_called": false,
+        "reset_called": false,
+        "ret": 0
+      },
+      "expected": {
+        "active_run": 7,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": null,
+        "flag_1d4": 1,
+        "mode1_prep_called": true,
+        "post_success_called": false,
+        "reset_called": false,
+        "ret": 0
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.mode1_prep_fails_no_side_writes",
+      "input": {
+        "current_active_run": 7,
+        "current_flag_1d4": 1,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode1_prep_ok": false,
+        "mode_byte": 1,
+        "old_difficulty": 1,
+        "requested_difficulty": 0,
+        "reset_return": true,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": 1,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "expected": {
+        "active_run": 0,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": 1,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.normal_success",
+      "input": {
+        "current_active_run": 9,
+        "current_flag_1d4": 1,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode1_prep_ok": false,
+        "mode_byte": 0,
+        "old_difficulty": 0,
+        "requested_difficulty": 1,
+        "reset_return": true,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": 1,
+        "flag_1d4": 0,
+        "mode1_prep_called": true,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "expected": {
+        "active_run": 0,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": 1,
+        "flag_1d4": 0,
+        "mode1_prep_called": true,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.mode1_prep_then_success",
+      "input": {
+        "current_active_run": 5,
+        "current_flag_1d4": 1,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode1_prep_ok": true,
+        "mode_byte": 1,
+        "old_difficulty": 0,
+        "requested_difficulty": 1,
+        "reset_return": true,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": 0,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "expected": {
+        "active_run": 0,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": 0,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.stub_true_zeroes_requested_difficulty",
+      "input": {
+        "current_active_run": 5,
+        "current_flag_1d4": 1,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode1_prep_ok": false,
+        "mode_byte": 0,
+        "old_difficulty": 0,
+        "requested_difficulty": 1,
+        "reset_return": true,
+        "stub": true
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "Hypothetical guarded branch: stub true sets cl=0 before storing +0x254.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": 0,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": false,
+        "reset_called": true,
+        "ret": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "difficulty_byte": 1,
+        "difficulty_during_reset": 0,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": false,
+        "reset_called": true,
+        "ret": 0
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.reset_fails_restores_old_difficulty",
+      "input": {
+        "current_active_run": 9,
+        "current_flag_1d4": 1,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode1_prep_ok": false,
+        "mode_byte": 0,
+        "old_difficulty": 1,
+        "requested_difficulty": 0,
+        "reset_return": false,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "Active run and +0x1d4 side writes are not reverted, but +0x254 is restored to old difficulty on reset failure.",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": 1,
+        "flag_1d4": 0,
+        "mode1_prep_called": true,
+        "post_success_called": false,
+        "reset_called": true,
+        "ret": 0
+      },
+      "expected": {
+        "active_run": 0,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": 1,
+        "flag_1d4": 0,
+        "mode1_prep_called": true,
+        "post_success_called": false,
+        "reset_called": true,
+        "ret": 0
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.mode1_prep_then_reset_fails",
+      "input": {
+        "current_active_run": 5,
+        "current_flag_1d4": 1,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode1_prep_ok": true,
+        "mode_byte": 1,
+        "old_difficulty": 0,
+        "requested_difficulty": 1,
+        "reset_return": false,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "difficulty_byte": 2,
+        "difficulty_during_reset": 2,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "expected": {
+        "active_run": 0,
+        "difficulty_byte": 2,
+        "difficulty_during_reset": 2,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.requested_difficulty_byte_truncation",
+      "input": {
+        "current_active_run": 0,
+        "current_flag_1d4": 0,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode1_prep_ok": false,
+        "mode_byte": 0,
+        "old_difficulty": 0,
+        "requested_difficulty": 258,
+        "reset_return": true,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "active_run": 0,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": 0,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "expected": {
+        "active_run": 0,
+        "difficulty_byte": 0,
+        "difficulty_during_reset": 0,
+        "flag_1d4": 0,
+        "mode1_prep_called": false,
+        "post_success_called": true,
+        "reset_called": true,
+        "ret": 1
+      },
+      "group": "start_new_game",
+      "id": "start_new_game.success_overwrites_old_difficulty_with_zero",
+      "input": {
+        "current_active_run": 0,
+        "current_flag_1d4": 1,
+        "flag_418": 0,
+        "flag_419": 0,
+        "mode1_prep_ok": false,
+        "mode_byte": 0,
+        "old_difficulty": 1,
+        "requested_difficulty": 0,
+        "reset_return": true,
+        "stub": false
+      },
+      "model": "start_new_game_with_difficulty",
+      "note": "",
+      "pass": true
+    }
+  ]
+}
