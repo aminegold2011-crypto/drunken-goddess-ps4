@@ -7,6 +7,7 @@ cmake_minimum_required(VERSION 3.16)
 # only for DG_TARGET_PS4 and pulls the OpenOrbis-backed platform/audio/input/
 # video/render/runtime/persistence/asset services together behind RuntimePorts.
 add_library(dg_ps4_app STATIC
+  runtime_engine.cpp
   runtime_facade.cpp
   device_markers.cpp
   replay_runtime_input.cpp
@@ -21,7 +22,29 @@ set_target_properties(dg_ps4_app PROPERTIES CXX_EXTENSIONS OFF)
 # persistence/telemetry modules on host and PS4 targets.
 # ReplayRuntimeInput (p27) sits on the d07 input pipeline and the r07 replay
 # codec so console replay is host-testable without any PS4 SDK headers.
-target_link_libraries(dg_ps4_app PUBLIC dg_core dg_input dg_replay PRIVATE dg_warnings dg_persistence)
+# RuntimeEngine (p28) composes the recovered wave-5 runtime modules (boot
+# slice, UI flow + real-asset overlay renderer, EventScript/story runtime,
+# gameplay/search runtime, persistence, assets, audio, input and video); all of
+# them are host+PS4 targets and none of them is the host-only dg_runtime_app.
+target_link_libraries(dg_ps4_app
+  PUBLIC
+    dg_core
+    dg_input
+    dg_replay
+    dg_ui
+    dg_boot_slice
+    dg_gameplay_session
+    dg_search_runtime
+    dg_event_runtime
+    dg_story
+    dg_persistence
+    dg_audio
+    dg_render
+    dg_video_runtime
+    dgpack
+    dg_platform
+  PRIVATE dg_warnings
+)
 
 if(DG_TARGET_PS4)
   target_sources(dg_ps4_app PRIVATE ps4_runtime_ports.cpp)
