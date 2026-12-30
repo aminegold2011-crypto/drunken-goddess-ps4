@@ -32,6 +32,39 @@ bool is_sprite_brush(const Brush& b)
     return b.resource_class == "PaperSprite";
 }
 
+std::string ascii_lower_copy(std::string_view value)
+{
+    std::string out(value);
+    for (char& c : out) {
+        if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c - 'A' + 'a');
+        }
+    }
+    return out;
+}
+
+// PaperSprite assets are named `<source_asset>_Sprite`; the asset converter
+// registers the underlying Texture2D under the stripped asset name (role
+// `paper_sprite_texture`), so `T_X_Sprite` renders the texture of `T_X`.
+std::string strip_sprite_suffix(std::string_view value)
+{
+    constexpr std::string_view kSuffix = "_sprite";
+    if (value.size() <= kSuffix.size()) {
+        return {};
+    }
+    const std::string lower = ascii_lower_copy(value);
+    if (lower.compare(lower.size() - kSuffix.size(), kSuffix.size(), kSuffix) != 0) {
+        return {};
+    }
+    return lower.substr(0, lower.size() - kSuffix.size());
+}
+
+std::string strip_object_suffix(std::string_view leaf)
+{
+    const std::size_t dot = leaf.find('.');
+    return std::string(dot == std::string_view::npos ? leaf : leaf.substr(0, dot));
+}
+
 void add_unique(std::vector<std::string>& list, const std::string& value)
 {
     if (std::find(list.begin(), list.end(), value) == list.end()) {
@@ -352,6 +385,27 @@ private:
             if (is_sprite_brush(brush)) {
                 ++stats_->sprite_brushes;
                 add_unique(stats_->sprite_brush_resources, key);
+                ++stats_->texture_lookups;
+                const UiTextureEntry* entry = resolve_sprite_texture(
+                    textures_.index(), brush.resource_name, brush.resource_path);
+                if (entry == nullptr) {
+                    ++stats_->unresolved_sprite_brushes;
+                    return false;
+                }
+                std::string error;
+                const TextureId texture = textures_.upload(sink_, *entry, &error);
+                if (texture == kInvalidTexture) {
+                    ++stats_->texture_upload_failures;
+                    ++stats_->unresolved_sprite_brushes;
+                    return false;
+                }
+                add_unique(stats_->texture_paths_used, entry->runtime_path);
+                if (emit_quad(xf, design_rect.x, design_rect.y, design_rect.w, design_rect.h,
+                              0.0f, 0.0f, 1.0f, 1.0f, texture, rgba, clip_screen, false)) {
+                    ++stats_->texture_quads;
+                    ++stats_->sprite_quads;
+                    return true;
+                }
                 return false;
             }
             ++stats_->texture_lookups;
@@ -812,6 +866,43 @@ bool RealScreenRenderer::render(ScreenRuntime& runtime, const RealRenderOptions&
     RenderPass pass(runtime, sink_, textures_, fonts_, white_, options, &stats_);
     pass.run();
     return true;
+}
+
+const UiTextureEntry* resolve_sprite_texture(const UiTextureIndex& index,
+                                             std::string_view resource_name,
+                                             std::string_view resource_path)
+{
+    const auto try_candidate = [&index](std::string_view raw) -> const UiTextureEntry* {
+        const std::string base = strip_sprite_suffix(raw);
+        if (base.empty()) {
+            return nullptr;
+        }
+        return index.find_by_asset_key(base);
+    };
+    if (!resource_name.empty()) {
+        if (const UiTextureEntry* entry = try_candidate(resource_name)) {
+            return entry;
+        }
+    }
+    if (!resource_path.empty()) {
+        const std::string full(resource_path);
+        const std::size_t slash = full.find_last_of('/');
+        const std::string leaf =
+            slash == std::string::npos ? full : full.substr(slash + 1);
+        const std::string asset_leaf = strip_object_suffix(leaf);
+        if (const UiTextureEntry* entry = try_candidate(asset_leaf)) {
+            return entry;
+        }
+        if (asset_leaf != leaf) {
+            if (const UiTextureEntry* entry = try_candidate(leaf)) {
+                return entry;
+            }
+        }
+        if (const UiTextureEntry* entry = try_candidate(full)) {
+            return entry;
+        }
+    }
+    return nullptr;
 }
 
 TextMeasureFn make_real_text_measure(const FontAtlasRuntime& fonts)
