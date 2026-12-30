@@ -304,7 +304,10 @@ TEST_CASE("r06_extracted_wb_title_renders_deterministic_golden")
     CHECK_EQ(stats_first.text_quads, static_cast<uint32_t>(119));
     CHECK_EQ(stats_first.placeholder_quads, static_cast<uint32_t>(14));
     CHECK_EQ(stats_first.focus_outlines, static_cast<uint32_t>(1));
-    CHECK_EQ(hash_first, static_cast<uint64_t>(0x03101A30719504E2ULL));
+    // Hash updated by p88 owner agent-33 when ui_parse.cpp started decoding the
+    // authored sRGB FLinearColor `hex` (e.g. TextDefaultColor FF005A) instead of
+    // packing linear floats; the old hash was 0x03101A30719504E2.
+    CHECK_EQ(hash_first, static_cast<uint64_t>(0xB217D8D40F2EF8C2ULL));
 
     // Re-rendering the same runtime produces byte-identical pixels.
     sink.clear(0x101018FFu);

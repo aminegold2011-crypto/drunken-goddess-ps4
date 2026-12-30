@@ -1,5 +1,6 @@
 #include "ui/runtime/ui_parse.h"
 
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
@@ -97,6 +98,49 @@ bool parse_color_value(const JsonValue& value, Color* out)
     if (!value.is_object()) {
         return false;
     }
+    // Layout dumps serialize UE FLinearColor as {r,g,b,a (linear floats), hex}.
+    // `hex` is the authored display (sRGB) colour: 6 digits = RRGGBB with alpha
+    // carried by the float `a`; 8 digits = AARRGGBB (alpha first, matching the
+    // dumped FColor byte order, e.g. D9000000 = a=0.85 black, 99FFFFFF = a=0.6
+    // white). Prefer the authored sRGB hex bytes over the linear floats so the
+    // 8-bit UI sink receives the colour the original authored (e.g. Continue
+    // TextDefaultColor FF005A, not linear 1.0/0.0/0.1022 = FF001A).
+    if (const JsonValue* hex = value.find("hex"); hex != nullptr && hex->is_string()) {
+        std::string s = hex->string_value;
+        if (!s.empty() && s[0] == '#') {
+            s.erase(s.begin());
+        }
+        const bool valid_hex =
+            (s.size() == 6 || s.size() == 8) &&
+            std::all_of(s.begin(), s.end(), [](char c) {
+                return std::isxdigit(static_cast<unsigned char>(c)) != 0;
+            });
+        if (valid_hex) {
+            const auto byte_at = [&s](std::size_t pos) {
+                const auto nibble = [](char c) -> unsigned int {
+                    if (c >= '0' && c <= '9') {
+                        return static_cast<unsigned int>(c - '0');
+                    }
+                    return static_cast<unsigned int>(
+                        std::tolower(static_cast<unsigned char>(c)) - 'a' + 10);
+                };
+                return static_cast<float>((nibble(s[pos]) << 4) | nibble(s[pos + 1])) / 255.0f;
+            };
+            if (s.size() == 8) {
+                out->a = byte_at(0);
+                out->r = byte_at(2);
+                out->g = byte_at(4);
+                out->b = byte_at(6);
+            } else {
+                out->r = byte_at(0);
+                out->g = byte_at(2);
+                out->b = byte_at(4);
+                const JsonValue* a = value.find_any({"a", "A"});
+                out->a = (a && a->is_number()) ? clamp01(static_cast<float>(a->number_value)) : 1.0f;
+            }
+            return true;
+        }
+    }
     if (const JsonValue* specified = value.find("SpecifiedColor")) {
         if (parse_color_value(*specified, out)) {
             return true;
@@ -109,10 +153,15 @@ bool parse_color_value(const JsonValue& value, Color* out)
         return false;
     }
     const JsonValue* a = value.find_any({"a", "A"});
-    out->r = static_cast<float>(r->number_value);
-    out->g = static_cast<float>(g->number_value);
-    out->b = static_cast<float>(b->number_value);
-    out->a = (a && a->is_number()) ? static_cast<float>(a->number_value) : 1.0f;
+    const auto linear_to_srgb = [](double v) {
+        const double c = v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);
+        return static_cast<float>(c <= 0.0031308 ? c * 12.92
+                                                 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055);
+    };
+    out->r = linear_to_srgb(r->number_value);
+    out->g = linear_to_srgb(g->number_value);
+    out->b = linear_to_srgb(b->number_value);
+    out->a = (a && a->is_number()) ? clamp01(static_cast<float>(a->number_value)) : 1.0f;
     return true;
 }
 
@@ -437,6 +486,33 @@ void parse_brush_state_map(const JsonValue& style, Brush* normal, Brush* hovered
             *disabled = parse_brush(*v);
         }
     }
+}
+
+bool parse_button_disabled_foreground(const JsonValue& style, Color* out)
+{
+    if (!out || !style.is_object()) {
+        return false;
+    }
+    const JsonValue* value = style.find("DisabledForeground");
+    if (value == nullptr) {
+        return false;
+    }
+    if (value->is_object()) {
+        const JsonValue* rule = value->find("ColorUseRule");
+        if (rule != nullptr && rule->is_string()) {
+            // Only an explicitly specified color overrides the label color;
+            // UseColor_Foreground means "inherit the foreground", not FF00FF.
+            if (enum_suffix(rule->string_value) != "UseColor_Specified") {
+                return false;
+            }
+        }
+    }
+    Color color;
+    if (!parse_color_value(*value, &color)) {
+        return false;
+    }
+    *out = color;
+    return true;
 }
 
 void parse_ftext_object(const JsonValue& value, TextSpec* spec)

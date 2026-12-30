@@ -21,7 +21,9 @@ set(DG_UI_TEST_SOURCES
     test_ui_animation.cpp
     test_ui_flow_runtime.cpp
     test_ui_runtime_content.cpp
+    test_ui_p88_runtime_content.cpp
     test_ui_p18_agent43_preconstruct.cpp
+    test_ui_p18_agent12_title_state.cpp
 )
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)

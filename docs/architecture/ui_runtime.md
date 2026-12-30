@@ -274,8 +274,10 @@ Golden artifact: `docs/artifacts/r06_title_golden.ppm` is the focused
 `WB_Title` render at 960x540 with the deterministic 5x7 fallback font.
 
 - File: 1,555,215 bytes, P6 `960 540 255`
-- Pixel buffer FNV-1a 64: `0x03101A30719504E2`
-- File bytes FNV-1a 64: `0x735AA32F805FCE32`
-- SHA-256: `02c3fce4ba0c30d4bd125fae99589c4077916077aa4f47efc2c380b8311e1745`
+- Pixel buffer FNV-1a 64: `0xB217D8D40F2EF8C2` (updated by p88 when
+  `parse_color_value` switched to decoding authored sRGB `hex` colours;
+  previously `0x03101A30719504E2`)
+- File bytes FNV-1a 64: `0xA8845B812892D25A`
+- SHA-256: `995cfefb89cb61425880f03413062b89b025ab8371b5e7358c46f3ea55a35228`
 - Render stats: visited 54, solid_quads 17, text_blocks 12, text_quads 119,
   placeholders 14, focus_outlines 1, draw_calls 136

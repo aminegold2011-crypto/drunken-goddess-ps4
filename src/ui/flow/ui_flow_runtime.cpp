@@ -1,5 +1,6 @@
 // Wave-5 real UI flow runtime (task p18). See ui_flow_runtime.h.
 #include "ui/flow/ui_flow_runtime.h"
+#include "ui/flow/ui_title_state_agent12.h"
 
 #include <algorithm>
 #include <cctype>
@@ -93,6 +94,24 @@ std::string focus_with_descendant_fallback(ScreenRuntime& rt, const std::string&
         }
     }
     return {};
+}
+
+// Re-applies the recovered WB_Title state projection (has_save ->
+// Button_Continue enabled; challenge_unlocked/challenge_new -> Button_Challenge
+// + ChallengeNewBadge visibility) to every mounted layer after a state change.
+void apply_title_state_to_layers_agent12(UiFlowRuntime& flow)
+{
+    const auto lookup = [&flow](const std::string& name) {
+        const auto& states = flow.states();
+        const auto it = states.find(name);
+        return it == states.end() ? StateValue::make_null() : it->second;
+    };
+    const agent12::TitleStateSnapshot snapshot = agent12::read_title_state(lookup);
+    for (int i = 0; i < flow.stack_size(); ++i) {
+        if (ScreenRuntime* rt = flow.layer(i)) {
+            agent12::apply_title_state(*rt, snapshot);
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -713,6 +732,13 @@ bool UiFlowRuntime::mount_layer(const std::string& screen_or_asset, Layer* out,
     for (const auto& kv : state_) {
         runtime->set_state(kv.first, kv.second);
     }
+    {
+        const auto lookup = [this](const std::string& name) {
+            const auto it = state_.find(name);
+            return it == state_.end() ? StateValue::make_null() : it->second;
+        };
+        agent12::apply_title_state(*runtime, agent12::read_title_state(lookup));
+    }
 
     Layer layer;
     layer.screen_id = screen_id;
@@ -779,6 +805,7 @@ void UiFlowRuntime::set_state(const std::string& name, const StateValue& value)
             l.runtime->set_state(name, value);
         }
     }
+    apply_title_state_to_layers_agent12(*this);
 }
 
 void UiFlowRuntime::set_state_json(const std::string& name, const JsonValue& value)
@@ -813,6 +840,7 @@ void UiFlowRuntime::clear_state(const std::string& name)
             l.runtime->set_state(name, reset);
         }
     }
+    apply_title_state_to_layers_agent12(*this);
 }
 
 bool UiFlowRuntime::eval_guard(const std::string& expr, std::string* error) const
@@ -902,6 +930,94 @@ bool UiFlowRuntime::apply_scenario(const std::string& scenario_id, std::string* 
                 *error = "scenario '" + scenario_id + "' steps: " + err;
             }
             return false;
+        }
+    }
+    // Wire the recovered runtime content (p88): WB_Setting rows/tabs/language
+    // grid and WB_LanguageSelect language grid are generated at runtime by the
+    // original game, so after the scenario ops compose them with the recorded
+    // original defaults. The active settings tab follows the scenario's own
+    // UINavSwitcher op (Basic 0 / Sound 1 / Language 2).
+    int settings_tab = 0;
+    for (const char* section : {"initial", "steps"}) {
+        const JsonValue* ops = scenario->find(section);
+        if (ops == nullptr || !ops->is_array()) {
+            continue;
+        }
+        for (const JsonValue& op : ops->array_items) {
+            if (op.get_string("op", "") == "set_switcher_index" &&
+                op.get_string("path", "") == kSettingsSwitcherPath) {
+                settings_tab = op.get_int("index", settings_tab);
+            }
+        }
+    }
+    if (settings_tab < 0 || settings_tab >= kSettingsTabCount) {
+        settings_tab = 0;
+    }
+    if (!apply_runtime_content(settings_tab, &err)) {
+        if (error != nullptr) {
+            *error = "scenario '" + scenario_id + "' runtime content: " + err;
+        }
+        return false;
+    }
+    return true;
+}
+
+bool UiFlowRuntime::apply_runtime_content(int settings_tab, std::string* error)
+{
+    if (settings_tab < 0 || settings_tab >= kSettingsTabCount) {
+        if (error != nullptr) {
+            *error = "runtime content: settings tab out of range: " +
+                     std::to_string(settings_tab);
+        }
+        return false;
+    }
+    bool needs_catalog = false;
+    for (const Layer& layer : stack_) {
+        if (layer.asset == kSettingScreenAsset ||
+            layer.asset == kLanguageSelectScreenAsset) {
+            needs_catalog = true;
+            break;
+        }
+    }
+    if (!needs_catalog) {
+        return true;
+    }
+    if (catalog_ == nullptr) {
+        if (error != nullptr) {
+            *error = "runtime content: no WidgetCatalog attached";
+        }
+        return false;
+    }
+    const std::string language = normalize_content_language(language_);
+    for (Layer& layer : stack_) {
+        if (!layer.runtime) {
+            continue;
+        }
+        std::string content_error;
+        if (layer.asset == kSettingScreenAsset) {
+            const SettingsContentState state =
+                recorded_settings_content_state(language, settings_tab);
+            SettingsBindingReport report;
+            if (!apply_settings_content(*layer.runtime, *catalog_, state, &report,
+                                        &content_error)) {
+                if (error != nullptr) {
+                    *error = "runtime content on layer '" + layer.screen_id +
+                             "': " + content_error;
+                }
+                return false;
+            }
+        } else if (layer.asset == kLanguageSelectScreenAsset) {
+            const SettingsContentState state =
+                recorded_settings_content_state(language, 0);
+            LanguageSelectBindingReport report;
+            if (!apply_language_select_content(*layer.runtime, *catalog_, state, &report,
+                                               &content_error)) {
+                if (error != nullptr) {
+                    *error = "runtime content on layer '" + layer.screen_id +
+                             "': " + content_error;
+                }
+                return false;
+            }
         }
     }
     return true;
@@ -1798,6 +1914,9 @@ FlowDispatchResult UiFlowRuntime::dispatch(const std::string& event, const std::
                 result.reason = "action_failed";
             }
         }
+        // Re-apply WB_Title state rules after accepted actions (e.g.
+        // flow_09.yes clear_state has_save/has_challenge_save then pop).
+        apply_title_state_to_layers_agent12(*this);
         result.stack_after = stack_screens();
         dispatch_log_.push_back(result);
         return result;
