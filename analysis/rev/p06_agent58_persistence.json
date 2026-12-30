@@ -1,0 +1,2938 @@
+{
+  "descriptor_arrays": {
+    "BCS_SaveGame": {
+      "array_va": "0x1478e05b0",
+      "entries": [
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478de9e0",
+          "flags_word": 1,
+          "index": 0,
+          "name": "SaveDataVersion",
+          "offset_field": 40,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x53004300420055",
+          "descriptor_va": "0x1478dea60",
+          "flags_word": 1,
+          "index": 1,
+          "name": "ClearRoundIndex",
+          "offset_field": 44,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x146983d90",
+          "descriptor_va": "0x1478deb28",
+          "flags_word": 1,
+          "index": 2,
+          "name": "GameLevel",
+          "offset_field": 48,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478deba0",
+          "flags_word": 1,
+          "index": 3,
+          "name": "LevelWinCount",
+          "offset_field": 52,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e1900",
+          "descriptor_va": "0x1478dec20",
+          "flags_word": 1,
+          "index": 4,
+          "name": "ChallengeMaxStartedInternalLevel",
+          "offset_field": 56,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478dfa70",
+          "descriptor_va": "0x1478dec58",
+          "flags_word": 1,
+          "index": 5,
+          "name": "ChallengeBattleRound",
+          "offset_field": 60,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144b11e90",
+          "descriptor_va": "0x1478ded10",
+          "flags_word": 1,
+          "index": 6,
+          "name": "bChallengeBattleUsesLevel4",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478dfae0",
+          "descriptor_va": "0x1478ded90",
+          "flags_word": 1,
+          "index": 7,
+          "name": "ChallengeBGMGameLevel",
+          "offset_field": 68,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x657461756c617645",
+          "descriptor_va": "0x1478dee00",
+          "flags_word": 1,
+          "index": 8,
+          "name": "EachRoundWinCounts",
+          "offset_field": 1,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x6154656c646e6148",
+          "descriptor_va": "0x1478deea0",
+          "flags_word": 1,
+          "index": 9,
+          "name": "EachRoundWinCounts_Key",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e1c70",
+          "descriptor_va": "0x1478deef0",
+          "flags_word": 1,
+          "index": 10,
+          "name": "EachRoundWinCounts",
+          "offset_field": 72,
+          "struct_size_field": 0,
+          "tag_qword": "0x17",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x14784d0f0",
+          "descriptor_va": "0x1478def28",
+          "flags_word": 1,
+          "index": 11,
+          "name": "UnlockedDrinkIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1469732a8",
+          "descriptor_va": "0x1478def98",
+          "flags_word": 1,
+          "index": 12,
+          "name": "UnlockedDrinkIDs",
+          "offset_field": 152,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478def60",
+          "descriptor_va": "0x1478df008",
+          "flags_word": 1,
+          "index": 13,
+          "name": "CurrentSkillItemIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478f95c0",
+          "descriptor_va": "0x1478df050",
+          "flags_word": 1,
+          "index": 14,
+          "name": "CurrentSkillItemIDs",
+          "offset_field": 168,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1469732a8",
+          "descriptor_va": "0x1478df088",
+          "flags_word": 1,
+          "index": 15,
+          "name": "SkillItemRanks",
+          "offset_field": 1,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478df0c0",
+          "descriptor_va": "0x1478df100",
+          "flags_word": 1,
+          "index": 16,
+          "name": "SkillItemRanks_Key",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478f96c0",
+          "descriptor_va": "0x1478df140",
+          "flags_word": 1,
+          "index": 17,
+          "name": "SkillItemRanks",
+          "offset_field": 184,
+          "struct_size_field": 0,
+          "tag_qword": "0x17",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x656c6553656b6154",
+          "descriptor_va": "0x1478df178",
+          "flags_word": 1,
+          "index": 18,
+          "name": "SeenSkillRanks",
+          "offset_field": 1,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x556c6c416b72614d",
+          "descriptor_va": "0x1478df1c8",
+          "flags_word": 1,
+          "index": 19,
+          "name": "SeenSkillRanks_Key",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d0a940",
+          "descriptor_va": "0x1478df220",
+          "flags_word": 1,
+          "index": 20,
+          "name": "SeenSkillRanks",
+          "offset_field": 264,
+          "struct_size_field": 0,
+          "tag_qword": "0x17",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e1e88",
+          "descriptor_va": "0x1478df278",
+          "flags_word": 1,
+          "index": 21,
+          "name": "AchievedEndingIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x53004300420055",
+          "descriptor_va": "0x1478df2b0",
+          "flags_word": 1,
+          "index": 22,
+          "name": "AchievedEndingIDs",
+          "offset_field": 344,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e1ea0",
+          "descriptor_va": "0x1478df320",
+          "flags_word": 1,
+          "index": 23,
+          "name": "EndingIDsReachedThisRun",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478df358",
+          "flags_word": 1,
+          "index": 24,
+          "name": "EndingIDsReachedThisRun",
+          "offset_field": 360,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03160",
+          "descriptor_va": "0x1478df3a0",
+          "flags_word": 1,
+          "index": 25,
+          "name": "bHasSeenFamRuleSuggest",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03170",
+          "descriptor_va": "0x1478df420",
+          "flags_word": 1,
+          "index": 26,
+          "name": "bHasSeenDrinkDeckHelp",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03180",
+          "descriptor_va": "0x1478df520",
+          "flags_word": 1,
+          "index": 27,
+          "name": "bHasSeenFirstPlayHelp",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03190",
+          "descriptor_va": "0x1478df600",
+          "flags_word": 1,
+          "index": 28,
+          "name": "bHasSeenLevelHelp",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d031a0",
+          "descriptor_va": "0x1478df6f0",
+          "flags_word": 1,
+          "index": 29,
+          "name": "bHasSeenFamTrickHelp",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d031b0",
+          "descriptor_va": "0x1478df800",
+          "flags_word": 1,
+          "index": 30,
+          "name": "bHasAcquiredRabbitMemo",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x650053006e004f",
+          "descriptor_va": "0x1478df880",
+          "flags_word": 1,
+          "index": 31,
+          "name": "AcquiredTipIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x6973736150746547",
+          "descriptor_va": "0x1478df8f0",
+          "flags_word": 1,
+          "index": 32,
+          "name": "AcquiredTipIDs",
+          "offset_field": 384,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e2318",
+          "descriptor_va": "0x1478df940",
+          "flags_word": 1,
+          "index": 33,
+          "name": "ReadTipIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d01330",
+          "descriptor_va": "0x1478df978",
+          "flags_word": 1,
+          "index": 34,
+          "name": "ReadTipIDs",
+          "offset_field": 400,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e23c0",
+          "descriptor_va": "0x1478df9d0",
+          "flags_word": 1,
+          "index": 35,
+          "name": "SeenPaintingIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x53004300420041",
+          "descriptor_va": "0x1478dfa08",
+          "flags_word": 1,
+          "index": 36,
+          "name": "SeenPaintingIDs",
+          "offset_field": 416,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03310",
+          "descriptor_va": "0x1478dfaa0",
+          "flags_word": 1,
+          "index": 37,
+          "name": "bHasPressedChallengeButton",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03320",
+          "descriptor_va": "0x1478dfb00",
+          "flags_word": 1,
+          "index": 38,
+          "name": "bFamInRoom",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03330",
+          "descriptor_va": "0x1478dfc10",
+          "flags_word": 1,
+          "index": 39,
+          "name": "bFamRoomMorningTalkPending",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x6e69747465536e4f",
+          "descriptor_va": "0x1478dfc50",
+          "flags_word": 1,
+          "index": 40,
+          "name": "OneNightCount",
+          "offset_field": 436,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03340",
+          "descriptor_va": "0x1478dfcd0",
+          "flags_word": 1,
+          "index": 41,
+          "name": "bHasWonAgainstFam",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478f8d90",
+          "descriptor_va": "0x1478dfd28",
+          "flags_word": 1,
+          "index": 42,
+          "name": "AlcoholMax",
+          "offset_field": 444,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e27e8",
+          "descriptor_va": "0x1478dfd60",
+          "flags_word": 1,
+          "index": 43,
+          "name": "PersistentAlcoholMaxBonus",
+          "offset_field": 448,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478a0c28",
+          "descriptor_va": "0x1478dfd98",
+          "flags_word": 1,
+          "index": 44,
+          "name": "Coins",
+          "offset_field": 452,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478f90e8",
+          "descriptor_va": "0x1478dfdd0",
+          "flags_word": 1,
+          "index": 45,
+          "name": "LP",
+          "offset_field": 456,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x657461756c617645",
+          "descriptor_va": "0x1478dfe08",
+          "flags_word": 1,
+          "index": 46,
+          "name": "InitialActiveTrickCount",
+          "offset_field": 460,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478dfe50",
+          "flags_word": 1,
+          "index": 47,
+          "name": "PlayerLevel",
+          "offset_field": 464,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1469732a8",
+          "descriptor_va": "0x1478dfed0",
+          "flags_word": 1,
+          "index": 48,
+          "name": "TotalXP",
+          "offset_field": 468,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478dff60",
+          "flags_word": 1,
+          "index": 49,
+          "name": "UnderlyingType",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x0",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144cee3f0",
+          "descriptor_va": "0x1478dffb0",
+          "flags_word": 1,
+          "index": 50,
+          "name": "Difficulty",
+          "offset_field": 472,
+          "struct_size_field": 0,
+          "tag_qword": "0x1e",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478dfff0",
+          "flags_word": 1,
+          "index": 51,
+          "name": "RunAlcoholConsumed",
+          "offset_field": 476,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d03440",
+          "descriptor_va": "0x1478e00c0",
+          "flags_word": 1,
+          "index": 52,
+          "name": "bBarDrinkBonusPending",
+          "offset_field": 1,
+          "struct_size_field": 720,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x14144e8d0",
+          "descriptor_va": "0x1478e0110",
+          "flags_word": 1,
+          "index": 53,
+          "name": "LastSavedTime",
+          "offset_field": 488,
+          "struct_size_field": 0,
+          "tag_qword": "0x19",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e2d30",
+          "descriptor_va": "0x1478e0150",
+          "flags_word": 1,
+          "index": 54,
+          "name": "AcquiredSoulCounts",
+          "offset_field": 1,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e2cf0",
+          "descriptor_va": "0x1478e0188",
+          "flags_word": 1,
+          "index": 55,
+          "name": "AcquiredSoulCounts_Key",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478e01c0",
+          "flags_word": 1,
+          "index": 56,
+          "name": "AcquiredSoulCounts",
+          "offset_field": 496,
+          "struct_size_field": 0,
+          "tag_qword": "0x17",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e0200",
+          "descriptor_va": "0x1478e0278",
+          "flags_word": 1,
+          "index": 57,
+          "name": "OwnedKeyItemIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e2e90",
+          "descriptor_va": "0x1478e02c0",
+          "flags_word": 1,
+          "index": 58,
+          "name": "OwnedKeyItemIDs",
+          "offset_field": 576,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x6d657449646e6148",
+          "descriptor_va": "0x1478e02f8",
+          "flags_word": 1,
+          "index": 59,
+          "name": "EverAcquiredKeyItemIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e2f38",
+          "descriptor_va": "0x1478e0340",
+          "flags_word": 1,
+          "index": 60,
+          "name": "EverAcquiredKeyItemIDs",
+          "offset_field": 592,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144cfb700",
+          "descriptor_va": "0x1478e0378",
+          "flags_word": 1,
+          "index": 61,
+          "name": "PendingNextRoundSoulIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e2fe0",
+          "descriptor_va": "0x1478e03f0",
+          "flags_word": 1,
+          "index": 62,
+          "name": "PendingNextRoundSoulIDs",
+          "offset_field": 608,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478e08f8",
+          "descriptor_va": "0x1478e0428",
+          "flags_word": 1,
+          "index": 63,
+          "name": "RecentAcquiredSoulIDs",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1469732a8",
+          "descriptor_va": "0x1478e04e0",
+          "flags_word": 1,
+          "index": 64,
+          "name": "RecentAcquiredSoulIDs",
+          "offset_field": 624,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d0b1b0",
+          "descriptor_va": "0x1478e0560",
+          "flags_word": 1,
+          "index": 65,
+          "name": "SearchState",
+          "offset_field": 640,
+          "struct_size_field": 0,
+          "tag_qword": "0x19",
+          "type_word": 0
+        }
+      ],
+      "entry_count": 66,
+      "key_fields": [
+        {
+          "descriptor_index": 0,
+          "descriptor_offset_field": 40,
+          "name": "SaveDataVersion",
+          "offset": "0x28",
+          "ok": true
+        },
+        {
+          "descriptor_index": 53,
+          "descriptor_offset_field": 488,
+          "name": "LastSavedTime",
+          "offset": "0x1e8",
+          "ok": true
+        },
+        {
+          "descriptor_index": 56,
+          "descriptor_offset_field": 496,
+          "name": "AcquiredSoulCounts",
+          "offset": "0x1f0",
+          "ok": true
+        },
+        {
+          "descriptor_index": 58,
+          "descriptor_offset_field": 576,
+          "name": "OwnedKeyItemIDs",
+          "offset": "0x240",
+          "ok": true
+        },
+        {
+          "descriptor_index": 60,
+          "descriptor_offset_field": 592,
+          "name": "EverAcquiredKeyItemIDs",
+          "offset": "0x250",
+          "ok": true
+        },
+        {
+          "descriptor_index": 62,
+          "descriptor_offset_field": 608,
+          "name": "PendingNextRoundSoulIDs",
+          "offset": "0x260",
+          "ok": true
+        },
+        {
+          "descriptor_index": 64,
+          "descriptor_offset_field": 624,
+          "name": "RecentAcquiredSoulIDs",
+          "offset": "0x270",
+          "ok": true
+        },
+        {
+          "descriptor_index": 65,
+          "descriptor_offset_field": 640,
+          "name": "SearchState",
+          "offset": "0x280",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "struct_size": "0x2d0"
+    },
+    "BCS_SearchSaveState": {
+      "array_va": "0x1478dd960",
+      "descriptor_names_ok": true,
+      "entries": [
+        {
+          "aux_qword": "0x144479ea0",
+          "descriptor_va": "0x1478dd3f0",
+          "flags_word": 1,
+          "index": 0,
+          "name": "bInProgress",
+          "offset_field": 1,
+          "struct_size_field": 80,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144b6d5d0",
+          "descriptor_va": "0x1478dd530",
+          "flags_word": 1,
+          "index": 1,
+          "name": "bWin",
+          "offset_field": 1,
+          "struct_size_field": 80,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x526c6c696b537349",
+          "descriptor_va": "0x1478dd580",
+          "flags_word": 1,
+          "index": 2,
+          "name": "PlayerAlcohol",
+          "offset_field": 4,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478de180",
+          "descriptor_va": "0x1478dd5c8",
+          "flags_word": 1,
+          "index": 3,
+          "name": "FamAlcohol",
+          "offset_field": 8,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x4365657246746547",
+          "descriptor_va": "0x1478dd600",
+          "flags_word": 1,
+          "index": 4,
+          "name": "RemainingSearchCount",
+          "offset_field": 12,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478dd650",
+          "flags_word": 1,
+          "index": 5,
+          "name": "MaxSearchCount",
+          "offset_field": 16,
+          "struct_size_field": 0,
+          "tag_qword": "0x3",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d0b140",
+          "descriptor_va": "0x1478dd690",
+          "flags_word": 1,
+          "index": 6,
+          "name": "SoulAssignments",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x19",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478de2b0",
+          "descriptor_va": "0x1478dd6d0",
+          "flags_word": 1,
+          "index": 7,
+          "name": "SoulAssignments",
+          "offset_field": 24,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x1478de300",
+          "descriptor_va": "0x1478dd708",
+          "flags_word": 1,
+          "index": 8,
+          "name": "RabbitSpotName",
+          "offset_field": 40,
+          "struct_size_field": 0,
+          "tag_qword": "0x14",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144afe130",
+          "descriptor_va": "0x1478dd740",
+          "flags_word": 1,
+          "index": 9,
+          "name": "bRabbitFound",
+          "offset_field": 1,
+          "struct_size_field": 80,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144d0b0d0",
+          "descriptor_va": "0x1478dd780",
+          "flags_word": 1,
+          "index": 10,
+          "name": "RabbitAssignments",
+          "offset_field": 0,
+          "struct_size_field": 0,
+          "tag_qword": "0x19",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x0",
+          "descriptor_va": "0x1478dd7c0",
+          "flags_word": 1,
+          "index": 11,
+          "name": "RabbitAssignments",
+          "offset_field": 56,
+          "struct_size_field": 0,
+          "tag_qword": "0x16",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144cebea0",
+          "descriptor_va": "0x1478dd860",
+          "flags_word": 1,
+          "index": 12,
+          "name": "bFamRoomDocumentsRead",
+          "offset_field": 1,
+          "struct_size_field": 80,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        },
+        {
+          "aux_qword": "0x144cecb10",
+          "descriptor_va": "0x1478dd8e0",
+          "flags_word": 1,
+          "index": 13,
+          "name": "bBarDrinkUsed",
+          "offset_field": 1,
+          "struct_size_field": 80,
+          "tag_qword": "0x4c",
+          "type_word": 0
+        }
+      ],
+      "entry_count": 14,
+      "fields": [
+        {
+          "descriptor_index": 0,
+          "descriptor_offset_field": 1,
+          "name": "bInProgress",
+          "offset": "0x0",
+          "offset_source": "disassembly: mov byte ptr [rdx], 1 @0x144e20f01",
+          "ok": true
+        },
+        {
+          "descriptor_index": 1,
+          "descriptor_offset_field": 1,
+          "name": "bWin",
+          "offset": "0x1",
+          "offset_source": "descriptor offset + disassembly mov [rdx+1] @0x144e20f08",
+          "ok": true
+        },
+        {
+          "descriptor_index": 2,
+          "descriptor_offset_field": 4,
+          "name": "PlayerAlcohol",
+          "offset": "0x4",
+          "offset_source": "descriptor offset 0x04",
+          "ok": true
+        },
+        {
+          "descriptor_index": 3,
+          "descriptor_offset_field": 8,
+          "name": "FamAlcohol",
+          "offset": "0x8",
+          "offset_source": "descriptor offset 0x08",
+          "ok": true
+        },
+        {
+          "descriptor_index": 4,
+          "descriptor_offset_field": 12,
+          "name": "RemainingSearchCount",
+          "offset": "0xc",
+          "offset_source": "descriptor offset 0x0c",
+          "ok": true
+        },
+        {
+          "descriptor_index": 5,
+          "descriptor_offset_field": 16,
+          "name": "MaxSearchCount",
+          "offset": "0x10",
+          "offset_source": "descriptor offset 0x10",
+          "ok": true
+        },
+        {
+          "descriptor_index": 7,
+          "descriptor_offset_field": 24,
+          "name": "SoulAssignments",
+          "offset": "0x18",
+          "offset_source": "descriptor offset for ArrayProperty entry 7",
+          "ok": true
+        },
+        {
+          "descriptor_index": 8,
+          "descriptor_offset_field": 40,
+          "name": "RabbitSpotName",
+          "offset": "0x28",
+          "offset_source": "descriptor offset 0x28",
+          "ok": true
+        },
+        {
+          "descriptor_index": 9,
+          "descriptor_offset_field": 1,
+          "name": "bRabbitFound",
+          "offset": "0x30",
+          "offset_source": "disassembly mov byte ptr [r14+0x30] @0x144e20fb4",
+          "ok": true
+        },
+        {
+          "descriptor_index": 11,
+          "descriptor_offset_field": 56,
+          "name": "RabbitAssignments",
+          "offset": "0x38",
+          "offset_source": "descriptor offset for ArrayProperty entry 11",
+          "ok": true
+        },
+        {
+          "descriptor_index": 12,
+          "descriptor_offset_field": 1,
+          "name": "bFamRoomDocumentsRead",
+          "offset": "0x48",
+          "offset_source": "disassembly mov byte ptr [r14+0x48] @0x144e210f2",
+          "ok": true
+        },
+        {
+          "descriptor_index": 13,
+          "descriptor_offset_field": 1,
+          "name": "bBarDrinkUsed",
+          "offset": "0x49",
+          "offset_source": "disassembly mov byte ptr [r14+0x49] @0x144e210fd",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "struct_size": "0x50"
+    }
+  },
+  "enum": {
+    "getter_va": "0x144d10460",
+    "lookup_va": "0x141415bd0",
+    "name": "EBCS_SearchModeInteractPointID",
+    "name_encoding": "UTF-16LE",
+    "name_va": "0x1478d7e38",
+    "singleton_va": "0x148afdaf0"
+  },
+  "executable": {
+    "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "expected_size": 151393064,
+    "file_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "image_base": "0x140000000",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "functions": [
+    {
+      "checks": [
+        {
+          "bytes": "4438b9f1010000",
+          "note": "cmp byte ptr [rcx+0x1f1], r15b (early-return flag)",
+          "ok": true,
+          "va": "0x144e20ee4"
+        },
+        {
+          "bytes": "0f853c030000",
+          "note": "jne 0x144e2122d (early return)",
+          "ok": true,
+          "va": "0x144e20eeb"
+        },
+        {
+          "bytes": "c60201",
+          "note": "mov byte ptr [rdx], 1 (bInProgress)",
+          "ok": true,
+          "va": "0x144e20f01"
+        },
+        {
+          "bytes": "0fb64170",
+          "note": "movzx eax, byte ptr [rcx+0x70] (bWin)",
+          "ok": true,
+          "va": "0x144e20f04"
+        },
+        {
+          "bytes": "884201",
+          "note": "mov byte ptr [rdx+1], al",
+          "ok": true,
+          "va": "0x144e20f08"
+        },
+        {
+          "bytes": "8b4178",
+          "note": "mov eax, dword ptr [rcx+0x78] (RemainingSearchCount)",
+          "ok": true,
+          "va": "0x144e20f0b"
+        },
+        {
+          "bytes": "89420c",
+          "note": "mov dword ptr [rdx+0xc], eax",
+          "ok": true,
+          "va": "0x144e20f0e"
+        },
+        {
+          "bytes": "8b4174",
+          "note": "mov eax, dword ptr [rcx+0x74] (MaxSearchCount)",
+          "ok": true,
+          "va": "0x144e20f11"
+        },
+        {
+          "bytes": "894210",
+          "note": "mov dword ptr [rdx+0x10], eax",
+          "ok": true,
+          "va": "0x144e20f14"
+        },
+        {
+          "bytes": "e844f5eeff",
+          "note": "call 0x144d10460 (enum getter)",
+          "ok": true,
+          "va": "0x144e20f17"
+        },
+        {
+          "bytes": "0fb68ff3010000",
+          "note": "movzx ecx, byte ptr [rdi+0x1f3] (rabbit spot slot)",
+          "ok": true,
+          "va": "0x144e20f1c"
+        },
+        {
+          "bytes": "488d15b91ab001",
+          "note": "lea rdx, [rip+...] -> 0x146922a20 empty-string fallback (zero FName)",
+          "ok": true,
+          "va": "0x144e20f60"
+        },
+        {
+          "bytes": "49894628",
+          "note": "mov qword ptr [r14+0x28], rax (RabbitSpotName)",
+          "ok": true,
+          "va": "0x144e20f8e"
+        },
+        {
+          "bytes": "0fb687fc010000",
+          "note": "movzx eax, byte ptr [rdi+0x1fc] (bRabbitFound)",
+          "ok": true,
+          "va": "0x144e20fa9"
+        },
+        {
+          "bytes": "41884630",
+          "note": "mov byte ptr [r14+0x30], al",
+          "ok": true,
+          "va": "0x144e20fb4"
+        },
+        {
+          "bytes": "49c1e505",
+          "note": "shl r13, 5 (runtime rabbit stride 0x20)",
+          "ok": true,
+          "va": "0x144e20ff5"
+        },
+        {
+          "bytes": "e86d4b5ffc",
+          "note": "call 0x141415bd0 (rabbit spot enum lookup)",
+          "ok": true,
+          "va": "0x144e2105e"
+        },
+        {
+          "bytes": "488b4604",
+          "note": "mov rax, qword ptr [rsi+4] (runtime MemoID)",
+          "ok": true,
+          "va": "0x144e210c0"
+        },
+        {
+          "bytes": "49894708",
+          "note": "mov qword ptr [r15+8], rax",
+          "ok": true,
+          "va": "0x144e210c4"
+        },
+        {
+          "bytes": "0fb6461c",
+          "note": "movzx eax, byte ptr [rsi+0x1c] (runtime bFound)",
+          "ok": true,
+          "va": "0x144e210c8"
+        },
+        {
+          "bytes": "4883c620",
+          "note": "add rsi, 0x20",
+          "ok": true,
+          "va": "0x144e210cc"
+        },
+        {
+          "bytes": "41884710",
+          "note": "mov byte ptr [r15+0x10], al",
+          "ok": true,
+          "va": "0x144e210d0"
+        },
+        {
+          "bytes": "0fb68711020000",
+          "note": "movzx eax, byte ptr [rdi+0x211] (bFamRoomDocumentsRead)",
+          "ok": true,
+          "va": "0x144e210e8"
+        },
+        {
+          "bytes": "41884648",
+          "note": "mov byte ptr [r14+0x48], al (save bFamRoomDocumentsRead)",
+          "ok": true,
+          "va": "0x144e210f2"
+        },
+        {
+          "bytes": "0fb68712020000",
+          "note": "movzx eax, byte ptr [rdi+0x212] (bBarDrinkUsed)",
+          "ok": true,
+          "va": "0x144e210f6"
+        },
+        {
+          "bytes": "41884649",
+          "note": "mov byte ptr [r14+0x49], al (save bBarDrinkUsed)",
+          "ok": true,
+          "va": "0x144e210fd"
+        },
+        {
+          "bytes": "80bf1302000000",
+          "note": "cmp byte ptr [rdi+0x213], 0 (alcohol override)",
+          "ok": true,
+          "va": "0x144e2113a"
+        },
+        {
+          "bytes": "8b8718020000",
+          "note": "mov eax, dword ptr [rdi+0x218]",
+          "ok": true,
+          "va": "0x144e21143"
+        },
+        {
+          "bytes": "41894604",
+          "note": "mov dword ptr [r14+4], eax",
+          "ok": true,
+          "va": "0x144e21149"
+        },
+        {
+          "bytes": "8b871c020000",
+          "note": "mov eax, dword ptr [rdi+0x21c]",
+          "ok": true,
+          "va": "0x144e2114d"
+        },
+        {
+          "bytes": "41894608",
+          "note": "mov dword ptr [r14+8], eax",
+          "ok": true,
+          "va": "0x144e21153"
+        },
+        {
+          "bytes": "8b8024010000",
+          "note": "mov eax, dword ptr [rax+0x124] (player alcohol)",
+          "ok": true,
+          "va": "0x144e21176"
+        },
+        {
+          "bytes": "41894604",
+          "note": "mov dword ptr [r14+4], eax",
+          "ok": true,
+          "va": "0x144e2117c"
+        },
+        {
+          "bytes": "8b8024010000",
+          "note": "mov eax, dword ptr [rax+0x124] (fam alcohol)",
+          "ok": true,
+          "va": "0x144e211a6"
+        },
+        {
+          "bytes": "41894608",
+          "note": "mov dword ptr [r14+8], eax",
+          "ok": true,
+          "va": "0x144e211ac"
+        },
+        {
+          "bytes": "e80892ffff",
+          "note": "call 0x144e1a3c0 (get soul subsystem)",
+          "ok": true,
+          "va": "0x144e211b3"
+        },
+        {
+          "bytes": "e836cc0000",
+          "note": "call 0x144e2de00 (GetSearchAssignments)",
+          "ok": true,
+          "va": "0x144e211c5"
+        },
+        {
+          "bytes": "e849ba0000",
+          "note": "call 0x144e2cc20 (ConvertSearchAssignments)",
+          "ok": true,
+          "va": "0x144e211d2"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 38,
+      "expected_end": "0x144e21238",
+      "name": "SnapshotStateToSave",
+      "pdata_chunk": [
+        "0x144e20ec0",
+        "0x144e20ef1"
+      ],
+      "pdata_merged": [
+        "0x144e20ec0",
+        "0x144e21238"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e20ec0"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "4885d2",
+          "note": "test rdx, rdx (save)",
+          "ok": true,
+          "va": "0x144e35e90"
+        },
+        {
+          "bytes": "0f849b020000",
+          "note": "je 0x144e36134 (null save return)",
+          "ok": true,
+          "va": "0x144e35e93"
+        },
+        {
+          "bytes": "488d9af0010000",
+          "note": "lea rbx, [rdx+0x1f0] (AcquiredSoulCounts)",
+          "ok": true,
+          "va": "0x144e35eb2"
+        },
+        {
+          "bytes": "488d7978",
+          "note": "lea rdi, [rcx+0x78] (soul map)",
+          "ok": true,
+          "va": "0x144e35eb9"
+        },
+        {
+          "bytes": "e8f29334fc",
+          "note": "call 0x14117f2d0 (deep map copy)",
+          "ok": true,
+          "va": "0x144e35ed9"
+        },
+        {
+          "bytes": "488d9d40020000",
+          "note": "lea rbx, [rbp+0x240] (OwnedKeyItemIDs)",
+          "ok": true,
+          "va": "0x144e35f48"
+        },
+        {
+          "bytes": "498d95c8000000",
+          "note": "lea rdx, [r13+0xc8] (soul OwnedKeyItemIDs)",
+          "ok": true,
+          "va": "0x144e35f5a"
+        },
+        {
+          "bytes": "e87a433ffc",
+          "note": "call 0x14122a2e0 (TArray copy)",
+          "ok": true,
+          "va": "0x144e35f61"
+        },
+        {
+          "bytes": "498b8de8000000",
+          "note": "mov rcx, qword ptr [r13+0xe8] (KeyItemsReturnedThisWin)",
+          "ok": true,
+          "va": "0x144e35f73"
+        },
+        {
+          "bytes": "496385f0000000",
+          "note": "movsxd rax, dword ptr [r13+0xf0]",
+          "ok": true,
+          "va": "0x144e35f7c"
+        },
+        {
+          "bytes": "483901",
+          "note": "cmp qword ptr [rcx], rax (FName equality)",
+          "ok": true,
+          "va": "0x144e35fa5"
+        },
+        {
+          "bytes": "e8ef049a01",
+          "note": "call 0x1467d653b (memmove run compaction)",
+          "ok": true,
+          "va": "0x144e36047"
+        },
+        {
+          "bytes": "44897808",
+          "note": "mov dword ptr [rax+8], r15d (new owned count)",
+          "ok": true,
+          "va": "0x144e36076"
+        },
+        {
+          "bytes": "488dbd50020000",
+          "note": "lea rdi, [rbp+0x250] (EverAcquiredKeyItemIDs)",
+          "ok": true,
+          "va": "0x144e36086"
+        },
+        {
+          "bytes": "483bf8",
+          "note": "cmp rdi, rax (self-copy guard)",
+          "ok": true,
+          "va": "0x144e3608d"
+        },
+        {
+          "bytes": "e8417432fc",
+          "note": "call 0x14115d520 (array allocate)",
+          "ok": true,
+          "va": "0x144e360da"
+        },
+        {
+          "bytes": "498d9508010000",
+          "note": "lea rdx, [r13+0x108] (PendingNextRoundSoulIDs)",
+          "ok": true,
+          "va": "0x144e360f5"
+        },
+        {
+          "bytes": "e8d8413ffc",
+          "note": "call 0x14122a2e0 (TArray copy)",
+          "ok": true,
+          "va": "0x144e36103"
+        },
+        {
+          "bytes": "498d9518010000",
+          "note": "lea rdx, [r13+0x118] (RecentAcquiredSoulIDs)",
+          "ok": true,
+          "va": "0x144e36108"
+        },
+        {
+          "bytes": "e8c5413ffc",
+          "note": "call 0x14122a2e0 (TArray copy)",
+          "ok": true,
+          "va": "0x144e36116"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 20,
+      "expected_end": "0x144e36135",
+      "name": "WriteToSaveData",
+      "pdata_chunk": [
+        "0x144e35e90",
+        "0x144e35ea7"
+      ],
+      "pdata_merged": [
+        "0x144e35e90",
+        "0x144e36135"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e35e90"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "4c8d98f0010000",
+          "note": "lea r11, [rax+0x1f0] (save acquired map)",
+          "ok": true,
+          "va": "0x144e320f7"
+        },
+        {
+          "bytes": "48833c8800",
+          "note": "cmp qword ptr [rax+rcx*4], 0 (key zero skip)",
+          "ok": true,
+          "va": "0x144e32282"
+        },
+        {
+          "bytes": "837a0800",
+          "note": "cmp dword ptr [rdx+8], 0 (value <=0 skip)",
+          "ok": true,
+          "va": "0x144e3228d"
+        },
+        {
+          "bytes": "7e09",
+          "note": "jle 0x144e322a0 (skip non-positive)",
+          "ok": true,
+          "va": "0x144e32295"
+        },
+        {
+          "bytes": "e8107c9cfc",
+          "note": "call 0x1417f9eb0 (insert acquired soul count)",
+          "ok": true,
+          "va": "0x144e3229b"
+        },
+        {
+          "bytes": "498b9f40020000",
+          "note": "mov rbx, qword ptr [r15+0x240] (OwnedKeyItemIDs)",
+          "ok": true,
+          "va": "0x144e322bf"
+        },
+        {
+          "bytes": "498b9f50020000",
+          "note": "mov rbx, qword ptr [r15+0x250] (EverAcquired)",
+          "ok": true,
+          "va": "0x144e322f8"
+        },
+        {
+          "bytes": "498b9f60020000",
+          "note": "mov rbx, qword ptr [r15+0x260] (PendingNextRound)",
+          "ok": true,
+          "va": "0x144e32332"
+        },
+        {
+          "bytes": "498b9f70020000",
+          "note": "mov rbx, qword ptr [r15+0x270] (RecentAcquired)",
+          "ok": true,
+          "va": "0x144e32392"
+        },
+        {
+          "bytes": "488b33",
+          "note": "mov rsi, qword ptr [rbx] (recent entry)",
+          "ok": true,
+          "va": "0x144e323b0"
+        },
+        {
+          "bytes": "4885f6",
+          "note": "test rsi, rsi (zero FName skip)",
+          "ok": true,
+          "va": "0x144e323b3"
+        },
+        {
+          "bytes": "83c6fb",
+          "note": "add esi, -5 (cap at 5)",
+          "ok": true,
+          "va": "0x144e323e4"
+        },
+        {
+          "bytes": "e83b419a01",
+          "note": "call 0x1467d653b (memmove trailing 5)",
+          "ok": true,
+          "va": "0x144e323fb"
+        },
+        {
+          "bytes": "297708",
+          "note": "sub dword ptr [rdi+8], esi (trim recent count by dropped esi)",
+          "ok": true,
+          "va": "0x144e32400"
+        },
+        {
+          "bytes": "498bcd",
+          "note": "mov rcx, r13 (soul)",
+          "ok": true,
+          "va": "0x144e32427"
+        },
+        {
+          "bytes": "e89185ffff",
+          "note": "call 0x144e2a9c0 (reset search assignment container)",
+          "ok": true,
+          "va": "0x144e3242a"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 16,
+      "expected_end": "0x144e32482",
+      "name": "ReadFromSaveData",
+      "pdata_chunk": [
+        "0x144e31ec0",
+        "0x144e32482"
+      ],
+      "pdata_merged": [
+        "0x144e31ec0",
+        "0x144e32482"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e31ec0"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "448b8148010000",
+          "note": "mov r8d, dword ptr [rcx+0x148] (count)",
+          "ok": true,
+          "va": "0x144e2de28"
+        },
+        {
+          "bytes": "442b8174010000",
+          "note": "sub r8d, dword ptr [rcx+0x174]",
+          "ok": true,
+          "va": "0x144e2de2f"
+        },
+        {
+          "bytes": "0f8828020000",
+          "note": "js 0x144e2e064 (sanity guard)",
+          "ok": true,
+          "va": "0x144e2de36"
+        },
+        {
+          "bytes": "4c8da640010000",
+          "note": "lea r12, [rsi+0x140] (search assignment container)",
+          "ok": true,
+          "va": "0x144e2de67"
+        },
+        {
+          "bytes": "0fb606",
+          "note": "movzx eax, byte ptr [rsi] (slot)",
+          "ok": true,
+          "va": "0x144e2e017"
+        },
+        {
+          "bytes": "488b4604",
+          "note": "mov rax, qword ptr [rsi+4] (SoulID)",
+          "ok": true,
+          "va": "0x144e2e020"
+        },
+        {
+          "bytes": "48894304",
+          "note": "mov qword ptr [rbx+4], rax (output stride 0x0c)",
+          "ok": true,
+          "va": "0x144e2e024"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 7,
+      "expected_end": "0x144e2e06d",
+      "name": "GetSearchAssignments",
+      "pdata_chunk": [
+        "0x144e2de00",
+        "0x144e2de3c"
+      ],
+      "pdata_merged": [
+        "0x144e2de00",
+        "0x144e2e06d"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e2de00"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "e81438eeff",
+          "note": "call 0x144d10460 (enum getter)",
+          "ok": true,
+          "va": "0x144e2cc47"
+        },
+        {
+          "bytes": "488b1f",
+          "note": "mov rbx, qword ptr [rdi] (input data)",
+          "ok": true,
+          "va": "0x144e2cc4c"
+        },
+        {
+          "bytes": "488d1449",
+          "note": "lea rdx, [rcx+rcx*2] (stride 3 dwords = 0xc)",
+          "ok": true,
+          "va": "0x144e2cc56"
+        },
+        {
+          "bytes": "4c8d3c93",
+          "note": "lea r15, [rbx+rdx*4] (input end)",
+          "ok": true,
+          "va": "0x144e2cc5a"
+        },
+        {
+          "bytes": "0f8494000000",
+          "note": "je 0x144e2cd04 (null enum skip)",
+          "ok": true,
+          "va": "0x144e2cc6a"
+        },
+        {
+          "bytes": "803b00",
+          "note": "cmp byte ptr [rbx], 0 (slot zero skip)",
+          "ok": true,
+          "va": "0x144e2cc70"
+        },
+        {
+          "bytes": "0f848b000000",
+          "note": "je 0x144e2cd04",
+          "ok": true,
+          "va": "0x144e2cc73"
+        },
+        {
+          "bytes": "48837b0400",
+          "note": "cmp qword ptr [rbx+4], 0 (SoulID zero skip)",
+          "ok": true,
+          "va": "0x144e2cc79"
+        },
+        {
+          "bytes": "0f8480000000",
+          "note": "je 0x144e2cd04",
+          "ok": true,
+          "va": "0x144e2cc7e"
+        },
+        {
+          "bytes": "440fb603",
+          "note": "movzx r8d, byte ptr [rbx] (slot byte)",
+          "ok": true,
+          "va": "0x144e2ccba"
+        },
+        {
+          "bytes": "83780800",
+          "note": "cmp dword ptr [rax+8], 0 (empty lookup string)",
+          "ok": true,
+          "va": "0x144e2cccb"
+        },
+        {
+          "bytes": "488b10",
+          "note": "mov rdx, qword ptr [rax] (enum string)",
+          "ok": true,
+          "va": "0x144e2ccd1"
+        },
+        {
+          "bytes": "488d15435daf01",
+          "note": "lea rdx, [rip+...] -> NAME_None string",
+          "ok": true,
+          "va": "0x144e2ccd6"
+        },
+        {
+          "bytes": "488b4304",
+          "note": "mov rax, qword ptr [rbx+4] (SoulID)",
+          "ok": true,
+          "va": "0x144e2ccfc"
+        },
+        {
+          "bytes": "48894708",
+          "note": "mov qword ptr [rdi+8], rax (out stride 0x10)",
+          "ok": true,
+          "va": "0x144e2cd00"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 15,
+      "expected_end": "0x144e2cd2d",
+      "name": "ConvertSearchAssignments",
+      "pdata_chunk": [
+        "0x144e2cc20",
+        "0x144e2cd2d"
+      ],
+      "pdata_merged": [
+        "0x144e2c080",
+        "0x144e2cd2d"
+      ],
+      "range_kind": "chunk",
+      "range_ok": true,
+      "va": "0x144e2cc20"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "c7402813000000",
+          "note": "mov dword ptr [rax+0x28], 0x13 (SaveDataVersion=19)",
+          "ok": true,
+          "va": "0x144e06799"
+        },
+        {
+          "bytes": "e8cb500000",
+          "note": "call 0x144e0b870 (get soul subsystem)",
+          "ok": true,
+          "va": "0x144e067a0"
+        },
+        {
+          "bytes": "e8d7f60200",
+          "note": "call 0x144e35e90 (WriteToSaveData)",
+          "ok": true,
+          "va": "0x144e067b4"
+        },
+        {
+          "bytes": "ff9070010000",
+          "note": "call qword ptr [rax+0x170]",
+          "ok": true,
+          "va": "0x144e067bf"
+        },
+        {
+          "bytes": "e82e32fbff",
+          "note": "call 0x144db9a00 (resolve SearchModeSubsystem)",
+          "ok": true,
+          "va": "0x144e067cd"
+        },
+        {
+          "bytes": "ffd2",
+          "note": "call rdx (virtual +0x2e8)",
+          "ok": true,
+          "va": "0x144e067e7"
+        },
+        {
+          "bytes": "84c0",
+          "note": "test al, al",
+          "ok": true,
+          "va": "0x144e067e9"
+        },
+        {
+          "bytes": "7428",
+          "note": "je 0x144e06815 (skip snapshot)",
+          "ok": true,
+          "va": "0x144e067eb"
+        },
+        {
+          "bytes": "4038afc8000000",
+          "note": "cmp byte ptr [rdi+0xc8], bpl",
+          "ok": true,
+          "va": "0x144e067ed"
+        },
+        {
+          "bytes": "751f",
+          "note": "jne 0x144e06815",
+          "ok": true,
+          "va": "0x144e067f4"
+        },
+        {
+          "bytes": "4038ab1c040000",
+          "note": "cmp byte ptr [rbx+0x41c], bpl",
+          "ok": true,
+          "va": "0x144e067f6"
+        },
+        {
+          "bytes": "7516",
+          "note": "jne 0x144e06815",
+          "ok": true,
+          "va": "0x144e067fd"
+        },
+        {
+          "bytes": "4881c280020000",
+          "note": "add rdx, 0x280 (SearchState)",
+          "ok": true,
+          "va": "0x144e06809"
+        },
+        {
+          "bytes": "e8aba60100",
+          "note": "call 0x144e20ec0 (SnapshotStateToSave)",
+          "ok": true,
+          "va": "0x144e06810"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 14,
+      "expected_end": "0x144e06a1e",
+      "name": "SaveProfile",
+      "pdata_chunk": [
+        "0x144e06510",
+        "0x144e06618"
+      ],
+      "pdata_merged": [
+        "0x144e06510",
+        "0x144e06a1e"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e06510"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "e8f7200000",
+          "note": "call 0x144e1a2a0 (get save owner)",
+          "ok": true,
+          "va": "0x144e181a4"
+        },
+        {
+          "bytes": "488b80d8030000",
+          "note": "mov rax, qword ptr [rax+0x3d8] (save)",
+          "ok": true,
+          "va": "0x144e181ae"
+        },
+        {
+          "bytes": "83782807",
+          "note": "cmp dword ptr [rax+0x28], 7 (min save version)",
+          "ok": true,
+          "va": "0x144e181ba"
+        },
+        {
+          "bytes": "7c10",
+          "note": "jl 0x144e181d0 (false)",
+          "ok": true,
+          "va": "0x144e181be"
+        },
+        {
+          "bytes": "80b88002000000",
+          "note": "cmp byte ptr [rax+0x280], 0 (bInProgress)",
+          "ok": true,
+          "va": "0x144e181c0"
+        },
+        {
+          "bytes": "7407",
+          "note": "je 0x144e181d0 (false)",
+          "ok": true,
+          "va": "0x144e181c7"
+        },
+        {
+          "bytes": "b001",
+          "note": "mov al, 1",
+          "ok": true,
+          "va": "0x144e181c9"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 7,
+      "expected_end": "0x144e181d7",
+      "name": "CanResumeFromSave",
+      "pdata_chunk": [
+        "0x144e181a0",
+        "0x144e181d7"
+      ],
+      "pdata_merged": [
+        "0x144e181a0",
+        "0x144e181d7"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e181a0"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "83782807",
+          "note": "cmp dword ptr [rax+0x28], 7",
+          "ok": true,
+          "va": "0x144e1e070"
+        },
+        {
+          "bytes": "80b88002000000",
+          "note": "cmp byte ptr [rax+0x280], 0 (bInProgress)",
+          "ok": true,
+          "va": "0x144e1e07a"
+        },
+        {
+          "bytes": "ff90e8020000",
+          "note": "call qword ptr [rax+0x2e8] (pre-gate must be 0)",
+          "ok": true,
+          "va": "0x144e1e08d"
+        },
+        {
+          "bytes": "0f85e8030000",
+          "note": "jne 0x144e1e483 (return false)",
+          "ok": true,
+          "va": "0x144e1e095"
+        },
+        {
+          "bytes": "e8f8b8f2ff",
+          "note": "call 0x144d49b10 (get alcohol subsystem)",
+          "ok": true,
+          "va": "0x144e1e213"
+        },
+        {
+          "bytes": "66c787f00100000101",
+          "note": "mov word ptr [rdi+0x1f0], 0x101",
+          "ok": true,
+          "va": "0x144e1e22b"
+        },
+        {
+          "bytes": "c687f201000001",
+          "note": "mov byte ptr [rdi+0x1f2], 1",
+          "ok": true,
+          "va": "0x144e1e246"
+        },
+        {
+          "bytes": "e8e91d0000",
+          "note": "call 0x144e200f0 (Start)",
+          "ok": true,
+          "va": "0x144e1e302"
+        },
+        {
+          "bytes": "4088b7f1010000",
+          "note": "mov byte ptr [rdi+0x1f1], 0",
+          "ok": true,
+          "va": "0x144e1e30d"
+        },
+        {
+          "bytes": "ff90e8020000",
+          "note": "call qword ptr [rax+0x2e8] (post-Start must be non-zero)",
+          "ok": true,
+          "va": "0x144e1e314"
+        },
+        {
+          "bytes": "7568",
+          "note": "jne 0x144e1e386 (success path)",
+          "ok": true,
+          "va": "0x144e1e31c"
+        },
+        {
+          "bytes": "44896774",
+          "note": "mov dword ptr [rdi+0x74], r12d (rollback max)",
+          "ok": true,
+          "va": "0x144e1e31e"
+        },
+        {
+          "bytes": "895f78",
+          "note": "mov dword ptr [rdi+0x78], ebx (rollback remaining)",
+          "ok": true,
+          "va": "0x144e1e322"
+        },
+        {
+          "bytes": "4088b7f0010000",
+          "note": "mov byte ptr [rdi+0x1f0], 0",
+          "ok": true,
+          "va": "0x144e1e32c"
+        },
+        {
+          "bytes": "0fb6452f",
+          "note": "movzx eax, byte ptr [rbp+0x2f] (saved bFamRoomDocumentsRead)",
+          "ok": true,
+          "va": "0x144e1e386"
+        },
+        {
+          "bytes": "888711020000",
+          "note": "mov byte ptr [rdi+0x211], al (restore bFamRoomDocumentsRead)",
+          "ok": true,
+          "va": "0x144e1e38a"
+        },
+        {
+          "bytes": "0fb64530",
+          "note": "movzx eax, byte ptr [rbp+0x30] (saved bBarDrinkUsed)",
+          "ok": true,
+          "va": "0x144e1e390"
+        },
+        {
+          "bytes": "888712020000",
+          "note": "mov byte ptr [rdi+0x212], al (restore bBarDrinkUsed)",
+          "ok": true,
+          "va": "0x144e1e394"
+        },
+        {
+          "bytes": "c687f201000000",
+          "note": "mov byte ptr [rdi+0x1f2], 0",
+          "ok": true,
+          "va": "0x144e1e465"
+        },
+        {
+          "bytes": "41c6871c04000000",
+          "note": "mov byte ptr [r15+0x41c], 0",
+          "ok": true,
+          "va": "0x144e1e46e"
+        },
+        {
+          "bytes": "41c687b701000000",
+          "note": "mov byte ptr [r15+0x1b7], 0",
+          "ok": true,
+          "va": "0x144e1e476"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 21,
+      "expected_end": "0x144e1e48f",
+      "name": "ResumeFromSave",
+      "pdata_chunk": [
+        "0x144e1e040",
+        "0x144e1e09b"
+      ],
+      "pdata_merged": [
+        "0x144e1e040",
+        "0x144e1e48f"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e1e040"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "40383a",
+          "note": "cmp byte ptr [rdx], dil (SearchState.bInProgress)",
+          "ok": true,
+          "va": "0x144e2b96c"
+        },
+        {
+          "bytes": "0f84dc010000",
+          "note": "je 0x144e2bb51 (return empty)",
+          "ok": true,
+          "va": "0x144e2b96f"
+        },
+        {
+          "bytes": "e8da4aeeff",
+          "note": "call 0x144d10460 (enum getter)",
+          "ok": true,
+          "va": "0x144e2b981"
+        },
+        {
+          "bytes": "488b7318",
+          "note": "mov rsi, qword ptr [rbx+0x18] (SoulAssignments data)",
+          "ok": true,
+          "va": "0x144e2b986"
+        },
+        {
+          "bytes": "4c636b20",
+          "note": "movsxd r13, dword ptr [rbx+0x20] (count)",
+          "ok": true,
+          "va": "0x144e2b98d"
+        },
+        {
+          "bytes": "49c1e504",
+          "note": "shl r13, 4 (stride 0x10)",
+          "ok": true,
+          "va": "0x144e2b991"
+        },
+        {
+          "bytes": "e8c36c4efc",
+          "note": "call 0x1413126a0 (FName to string)",
+          "ok": true,
+          "va": "0x144e2b9d8"
+        },
+        {
+          "bytes": "e8b5ae5efc",
+          "note": "call 0x1414168a0 (enum string to index)",
+          "ok": true,
+          "va": "0x144e2b9e6"
+        },
+        {
+          "bytes": "488d4701",
+          "note": "lea rax, [rdi+1]",
+          "ok": true,
+          "va": "0x144e2ba0f"
+        },
+        {
+          "bytes": "4883f801",
+          "note": "cmp rax, 1",
+          "ok": true,
+          "va": "0x144e2ba13"
+        },
+        {
+          "bytes": "0f86e0000000",
+          "note": "jbe 0x144e2bafd (index -1/0 skip)",
+          "ok": true,
+          "va": "0x144e2ba17"
+        },
+        {
+          "bytes": "e848e05efc",
+          "note": "call 0x141419a70 (enum index validity)",
+          "ok": true,
+          "va": "0x144e2ba23"
+        },
+        {
+          "bytes": "488b4608",
+          "note": "mov rax, qword ptr [rsi+8] (SoulID)",
+          "ok": true,
+          "va": "0x144e2ba7d"
+        },
+        {
+          "bytes": "4885c0",
+          "note": "test rax, rax",
+          "ok": true,
+          "va": "0x144e2ba81"
+        },
+        {
+          "bytes": "7477",
+          "note": "je 0x144e2bafd (zero SoulID skip)",
+          "ok": true,
+          "va": "0x144e2ba84"
+        },
+        {
+          "bytes": "ffd0",
+          "note": "call rax (0x144e2a6b0 soul lookup callback)",
+          "ok": true,
+          "va": "0x144e2ba99"
+        },
+        {
+          "bytes": "84c0",
+          "note": "test al, al",
+          "ok": true,
+          "va": "0x144e2ba9b"
+        },
+        {
+          "bytes": "40883b",
+          "note": "mov byte ptr [rbx], dil (out slot)",
+          "ok": true,
+          "va": "0x144e2bade"
+        },
+        {
+          "bytes": "48894304",
+          "note": "mov qword ptr [rbx+4], rax (out SoulID)",
+          "ok": true,
+          "va": "0x144e2baf0"
+        },
+        {
+          "bytes": "e81384feff",
+          "note": "call 0x144e13f10 (insert slot into dedup set after acceptance; first accepted wins)",
+          "ok": true,
+          "va": "0x144e2baf8"
+        },
+        {
+          "bytes": "4883c610",
+          "note": "add rsi, 0x10 (saved stride 0x10)",
+          "ok": true,
+          "va": "0x144e2bafd"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 21,
+      "expected_end": "0x144e2bb6f",
+      "name": "FilterSavedAssignments",
+      "pdata_chunk": [
+        "0x144e2b930",
+        "0x144e2b975"
+      ],
+      "pdata_merged": [
+        "0x144e2b930",
+        "0x144e2bb6f"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e2b930"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "e83261ffff",
+          "note": "call 0x144e2b930 (filter saved assignments)",
+          "ok": true,
+          "va": "0x144e357f9"
+        },
+        {
+          "bytes": "4d8dae40010000",
+          "note": "lea r13, [r14+0x140] (soul search assignments)",
+          "ok": true,
+          "va": "0x144e35861"
+        },
+        {
+          "bytes": "e8904de3ff",
+          "note": "call 0x144c6a610 (reset container)",
+          "ok": true,
+          "va": "0x144e3587b"
+        },
+        {
+          "bytes": "e81125ffff",
+          "note": "call 0x144e27e50 (insert assignment)",
+          "ok": true,
+          "va": "0x144e3593a"
+        },
+        {
+          "bytes": "e83a44ffff",
+          "note": "call 0x144e29da0 (refresh soul lookup cache)",
+          "ok": true,
+          "va": "0x144e35961"
+        },
+        {
+          "bytes": "e86b26e3ff",
+          "note": "call 0x144c67fe0 (lookup soul at +0x320)",
+          "ok": true,
+          "va": "0x144e35970"
+        },
+        {
+          "bytes": "e8adb5ffff",
+          "note": "call 0x144e30f80 (downstream cache callback)",
+          "ok": true,
+          "va": "0x144e359ce"
+        },
+        {
+          "bytes": "e85de0ffff",
+          "note": "call 0x144e33a40 (downstream cache callback)",
+          "ok": true,
+          "va": "0x144e359de"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 8,
+      "expected_end": "0x144e35a24",
+      "name": "ApplySavedAssignments",
+      "pdata_chunk": [
+        "0x144e357c0",
+        "0x144e35a24"
+      ],
+      "pdata_merged": [
+        "0x144e347c0",
+        "0x144e35a24"
+      ],
+      "range_kind": "chunk",
+      "range_ok": true,
+      "va": "0x144e357c0"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "4438b3f0010000",
+          "note": "cmp byte ptr [rbx+0x1f0], r14b (owner in search)",
+          "ok": true,
+          "va": "0x144e17695"
+        },
+        {
+          "bytes": "742a",
+          "note": "je 0x144e176c8 (else 0x144e2e4e0)",
+          "ok": true,
+          "va": "0x144e1769c"
+        },
+        {
+          "bytes": "488b90d8030000",
+          "note": "mov rdx, qword ptr [rax+0x3d8] (save)",
+          "ok": true,
+          "va": "0x144e176ab"
+        },
+        {
+          "bytes": "4881c280020000",
+          "note": "add rdx, 0x280 (SearchState)",
+          "ok": true,
+          "va": "0x144e176b7"
+        },
+        {
+          "bytes": "e8fae00100",
+          "note": "call 0x144e357c0 (apply saved SoulAssignments)",
+          "ok": true,
+          "va": "0x144e176c1"
+        },
+        {
+          "bytes": "e80c6e0100",
+          "note": "call 0x144e2e4e0 (non-saved branch)",
+          "ok": true,
+          "va": "0x144e176cf"
+        },
+        {
+          "bytes": "4438b3f0010000",
+          "note": "cmp byte ptr [rbx+0x1f0], r14b",
+          "ok": true,
+          "va": "0x144e176f2"
+        },
+        {
+          "bytes": "4438b3c8000000",
+          "note": "cmp byte ptr [rbx+0xc8], r14b",
+          "ok": true,
+          "va": "0x144e176fb"
+        },
+        {
+          "bytes": "e8e7edfeff",
+          "note": "call 0x144e06500 (SaveProfile helper)",
+          "ok": true,
+          "va": "0x144e17714"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 9,
+      "expected_end": "0x144e17734",
+      "name": "RestoreSearchOwner",
+      "pdata_chunk": [
+        "0x144e175b0",
+        "0x144e17734"
+      ],
+      "pdata_merged": [
+        "0x144e175b0",
+        "0x144e17734"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e175b0"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "488b9900020000",
+          "note": "mov rbx, qword ptr [rcx+0x200] (runtime rabbit array)",
+          "ok": true,
+          "va": "0x144e16b09"
+        },
+        {
+          "bytes": "4863b908020000",
+          "note": "movsxd rdi, dword ptr [rcx+0x208] (count)",
+          "ok": true,
+          "va": "0x144e16b18"
+        },
+        {
+          "bytes": "4188bdf3010000",
+          "note": "mov byte ptr [r13+0x1f3], dil (clear rabbit spot slot)",
+          "ok": true,
+          "va": "0x144e16ba0"
+        },
+        {
+          "bytes": "4188bdfc010000",
+          "note": "mov byte ptr [r13+0x1fc], dil (clear bRabbitFound)",
+          "ok": true,
+          "va": "0x144e16ba7"
+        },
+        {
+          "bytes": "e8bdcefeff",
+          "note": "call 0x144e03a70 (outer auxiliary object getter)",
+          "ok": true,
+          "va": "0x144e16bae"
+        },
+        {
+          "bytes": "4138bdc8000000",
+          "note": "cmp byte ptr [r13+0xc8], dil (runtime gate)",
+          "ok": true,
+          "va": "0x144e16bc5"
+        },
+        {
+          "bytes": "410f2fb4240c020000",
+          "note": "comiss xmm6, dword ptr [r12+0x20c] (aux float gate)",
+          "ok": true,
+          "va": "0x144e16be6"
+        },
+        {
+          "bytes": "0f83f9070000",
+          "note": "jae 0x144e173ee (skip unless aux float > 0)",
+          "ok": true,
+          "va": "0x144e16bef"
+        },
+        {
+          "bytes": "4138bdf0010000",
+          "note": "cmp byte ptr [r13+0x1f0], dil (in-search gate)",
+          "ok": true,
+          "va": "0x144e16bf5"
+        },
+        {
+          "bytes": "0f8461020000",
+          "note": "je 0x144e16e63 (other restore path)",
+          "ok": true,
+          "va": "0x144e16bfc"
+        },
+        {
+          "bytes": "e84098efff",
+          "note": "call 0x144d10460 (enum getter)",
+          "ok": true,
+          "va": "0x144e16c1b"
+        },
+        {
+          "bytes": "837e280e",
+          "note": "cmp dword ptr [rsi+0x28], 0xe (version gate)",
+          "ok": true,
+          "va": "0x144e16c20"
+        },
+        {
+          "bytes": "0f8c85000000",
+          "note": "jl 0x144e16cb2 (legacy single-entry path)",
+          "ok": true,
+          "va": "0x144e16c27"
+        },
+        {
+          "bytes": "39bec0020000",
+          "note": "cmp dword ptr [rsi+0x2c0], edi (RabbitAssignments count)",
+          "ok": true,
+          "va": "0x144e16c2d"
+        },
+        {
+          "bytes": "4839bea8020000",
+          "note": "cmp qword ptr [rsi+0x2a8], rdi (RabbitSpotName)",
+          "ok": true,
+          "va": "0x144e16c35"
+        },
+        {
+          "bytes": "7574",
+          "note": "jne 0x144e16cb2 (v>=14, count==0, legacy spot -> legacy path)",
+          "ok": true,
+          "va": "0x144e16c3c"
+        },
+        {
+          "bytes": "488bb6b8020000",
+          "note": "mov rsi, qword ptr [rsi+0x2b8] (RabbitAssignments data)",
+          "ok": true,
+          "va": "0x144e16c48"
+        },
+        {
+          "bytes": "33c0",
+          "note": "xor eax, eax (legacy path)",
+          "ok": true,
+          "va": "0x144e16cb2"
+        },
+        {
+          "bytes": "483986a8020000",
+          "note": "cmp qword ptr [rsi+0x2a8], 0 (legacy RabbitSpotName)",
+          "ok": true,
+          "va": "0x144e16cbf"
+        },
+        {
+          "bytes": "745c",
+          "note": "je 0x144e16d24 (no legacy entry)",
+          "ok": true,
+          "va": "0x144e16cc6"
+        },
+        {
+          "bytes": "488b86a8020000",
+          "note": "mov rax, qword ptr [rsi+0x2a8] (legacy SpotName)",
+          "ok": true,
+          "va": "0x144e16cfb"
+        },
+        {
+          "bytes": "488b05fc96ce03",
+          "note": "mov rax, qword ptr [rip+...] -> global FName at 0x148b00408",
+          "ok": true,
+          "va": "0x144e16d05"
+        },
+        {
+          "bytes": "48894308",
+          "note": "mov qword ptr [rbx+8], rax (legacy MemoID)",
+          "ok": true,
+          "va": "0x144e16d0c"
+        },
+        {
+          "bytes": "0fb686b0020000",
+          "note": "movzx eax, byte ptr [rsi+0x2b0] (legacy bRabbitFound)",
+          "ok": true,
+          "va": "0x144e16d10"
+        },
+        {
+          "bytes": "884310",
+          "note": "mov byte ptr [rbx+0x10], al",
+          "ok": true,
+          "va": "0x144e16d17"
+        },
+        {
+          "bytes": "e844b94ffc",
+          "note": "call 0x1413126a0 (FName to string)",
+          "ok": true,
+          "va": "0x144e16d57"
+        },
+        {
+          "bytes": "e836fb5ffc",
+          "note": "call 0x1414168a0 (enum string to index)",
+          "ok": true,
+          "va": "0x144e16d65"
+        },
+        {
+          "bytes": "e8ea2c60fc",
+          "note": "call 0x141419a70 (enum validity)",
+          "ok": true,
+          "va": "0x144e16d81"
+        },
+        {
+          "bytes": "0f84a8000000",
+          "note": "je 0x144e16e36 (skip invalid)",
+          "ok": true,
+          "va": "0x144e16d88"
+        },
+        {
+          "bytes": "0f849f000000",
+          "note": "je 0x144e16e36 (skip slot 0)",
+          "ok": true,
+          "va": "0x144e16d91"
+        },
+        {
+          "bytes": "488d150962b202",
+          "note": "lea rdx, [rip+...] -> 0x14793cfe0 UTF-16 'Resume'",
+          "ok": true,
+          "va": "0x144e16dd0"
+        },
+        {
+          "bytes": "e831d94efc",
+          "note": "call 0x141304720 (wide string to FName)",
+          "ok": true,
+          "va": "0x144e16dea"
+        },
+        {
+          "bytes": "88461c",
+          "note": "mov byte ptr [rsi+0x1c], al (runtime bFound)",
+          "ok": true,
+          "va": "0x144e16de7"
+        },
+        {
+          "bytes": "807e1c00",
+          "note": "cmp byte ptr [rsi+0x1c], 0 (bFound check)",
+          "ok": true,
+          "va": "0x144e16def"
+        },
+        {
+          "bytes": "4889460c",
+          "note": "mov qword ptr [rsi+0xc], rax (runtime extra FName 'Resume')",
+          "ok": true,
+          "va": "0x144e16df7"
+        },
+        {
+          "bytes": "7539",
+          "note": "jne 0x144e16e36 (found entries need no MemoID check)",
+          "ok": true,
+          "va": "0x144e16dfb"
+        },
+        {
+          "bytes": "48837e0400",
+          "note": "cmp qword ptr [rsi+4], 0 (unfound entry MemoID zero)",
+          "ok": true,
+          "va": "0x144e16dfd"
+        },
+        {
+          "bytes": "7432",
+          "note": "je 0x144e16e36 (zero MemoID unfound kept; jump to loop tail)",
+          "ok": true,
+          "va": "0x144e16e02"
+        },
+        {
+          "bytes": "e8a04fffff",
+          "note": "call 0x144e0bdb0 (MemoID lookup predicate for unfound)",
+          "ok": true,
+          "va": "0x144e16e0b"
+        },
+        {
+          "bytes": "84c0",
+          "note": "test al, al (MemoID lookup true?)",
+          "ok": true,
+          "va": "0x144e16e10"
+        },
+        {
+          "bytes": "7422",
+          "note": "je 0x144e16e36 (lookup false keeps entry; jump to loop tail)",
+          "ok": true,
+          "va": "0x144e16e12"
+        },
+        {
+          "bytes": "ff4f08",
+          "note": "dec dword ptr [rdi+8] (rollback invalid unfound)",
+          "ok": true,
+          "va": "0x144e16e14"
+        },
+        {
+          "bytes": "4883c314",
+          "note": "add rbx, 0x14 (saved rabbit stride 0x14)",
+          "ok": true,
+          "va": "0x144e16e36"
+        },
+        {
+          "bytes": "0f850dffffff",
+          "note": "jne 0x144e16d50 (loop over saved/legacy entries)",
+          "ok": true,
+          "va": "0x144e16e3d"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 44,
+      "expected_end": "0x144e175a6",
+      "name": "RestoreRabbitAssignments",
+      "pdata_chunk": [
+        "0x144e16ae0",
+        "0x144e16b02"
+      ],
+      "pdata_merged": [
+        "0x144e16ae0",
+        "0x144e175a6"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e16ae0"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "4883ec28",
+          "note": "sub rsp, 0x28",
+          "ok": true,
+          "va": "0x144d10460"
+        },
+        {
+          "bytes": "488b0585d6de03",
+          "note": "mov rax, qword ptr [rip+...] -> 0x148afdaf0 singleton",
+          "ok": true,
+          "va": "0x144d10464"
+        },
+        {
+          "bytes": "4c8d05b779bc02",
+          "note": "lea r8, [rip+...] -> 0x1478d7e38 UTF-16 enum name",
+          "ok": true,
+          "va": "0x144d1047a"
+        },
+        {
+          "bytes": "488d0db84effff",
+          "note": "lea rcx, [rip-...] -> 0x144d05340 enum class",
+          "ok": true,
+          "va": "0x144d10481"
+        },
+        {
+          "bytes": "e843b97bfc",
+          "note": "call 0x1414cbdd0 (static enum constructor)",
+          "ok": true,
+          "va": "0x144d10488"
+        },
+        {
+          "bytes": "4889055cd6de03",
+          "note": "mov qword ptr [rip+...], rax -> 0x148afdaf0",
+          "ok": true,
+          "va": "0x144d1048d"
+        },
+        {
+          "bytes": "4883c428",
+          "note": "add rsp, 0x28",
+          "ok": true,
+          "va": "0x144d10494"
+        },
+        {
+          "bytes": "c3",
+          "note": "ret",
+          "ok": true,
+          "va": "0x144d10498"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 8,
+      "expected_end": "0x144d10499",
+      "name": "EnumTableGetter",
+      "pdata_chunk": [
+        "0x144d10460",
+        "0x144d10499"
+      ],
+      "pdata_merged": [
+        "0x144d10460",
+        "0x144d10499"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144d10460"
+    },
+    {
+      "checks": [
+        {
+          "bytes": "48634150",
+          "note": "movsxd rax, dword ptr [rcx+0x50] (enum value count)",
+          "ok": true,
+          "va": "0x141415bd6"
+        },
+        {
+          "bytes": "4c8b4948",
+          "note": "mov r9, qword ptr [rcx+0x48] (enum value array)",
+          "ok": true,
+          "va": "0x141415be7"
+        },
+        {
+          "bytes": "4c8bd0",
+          "note": "mov r10, rax",
+          "ok": true,
+          "va": "0x141415beb"
+        },
+        {
+          "bytes": "4d391cc1",
+          "note": "cmp qword ptr [r9+rax*8], r11 (byte slot match)",
+          "ok": true,
+          "va": "0x141415bf5"
+        }
+      ],
+      "checks_ok": true,
+      "checks_total": 4,
+      "expected_end": "0x141415c1a",
+      "name": "EnumLookupName",
+      "pdata_chunk": [
+        "0x141415bd0",
+        "0x141415c1a"
+      ],
+      "pdata_merged": [
+        "0x141415bd0",
+        "0x141415c1a"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x141415bd0"
+    },
+    {
+      "checks": [],
+      "checks_ok": true,
+      "checks_total": 0,
+      "expected_end": "0x144e2d4ab",
+      "name": "SoulFindByID",
+      "pdata_chunk": [
+        "0x144e2d440",
+        "0x144e2d44b"
+      ],
+      "pdata_merged": [
+        "0x144e2d440",
+        "0x144e2d4ab"
+      ],
+      "range_kind": "merged",
+      "range_ok": true,
+      "va": "0x144e2d440"
+    }
+  ],
+  "literal_strings": {
+    "empty_name_fallback": {
+      "first_utf16_units": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_empty": true,
+      "note": "FName conversion 0x141304720 writes zero qword when the wide string is empty (0x141304783..0x141304792).",
+      "va": "0x146922a20"
+    },
+    "legacy_global_memo_fname": {
+      "note": "Opaque process-wide FName handle loaded by mov rax,[rip+0x3ce96fc] at 0x144e16d05 into the uninitialized .data tail; runtime-initialized, no bytes in the image.",
+      "raw_backed": false,
+      "rip_load_at": "0x144e16d05",
+      "rip_target": "0x148b00408",
+      "section": ".data",
+      "va": "0x148b00408"
+    },
+    "resume_label": {
+      "encoding": "UTF-16LE",
+      "text": "Resume",
+      "va": "0x14793cfe0"
+    }
+  },
+  "pe_sections": {
+    ".data": {
+      "name": ".data",
+      "raw_pointer": "0x862b000",
+      "raw_size": "0x1cb600",
+      "virtual_address": "0x862c000",
+      "virtual_size": "0x5478e8"
+    },
+    ".pdata": {
+      "name": ".pdata",
+      "raw_pointer": "0x87f6600",
+      "raw_size": "0x53fc00",
+      "virtual_address": "0x8b74000",
+      "virtual_size": "0x53fa0c"
+    },
+    ".rdata": {
+      "name": ".rdata",
+      "raw_pointer": "0x68f0200",
+      "raw_size": "0x1d3ae00",
+      "virtual_address": "0x68f1000",
+      "virtual_size": "0x1d3adec"
+    },
+    ".text": {
+      "name": ".text",
+      "raw_pointer": "0x600",
+      "raw_size": "0x68efc00",
+      "virtual_address": "0x1000",
+      "virtual_size": "0x68efbac"
+    }
+  },
+  "runtime_layout": {
+    "min_rabbit_assignments_version": 14,
+    "min_resume_save_version": 7,
+    "rabbit_assignment_runtime_stride": "0x20",
+    "rabbit_assignments_saved_stride": "0x14",
+    "recent_acquired_cap": 5,
+    "save_game_size": "0x2d0",
+    "search_assignment_runtime_stride": "0xc",
+    "search_save_state_size": "0x50",
+    "searchstate_save_offset": "0x280",
+    "soul_assignments_saved_stride": "0x10",
+    "sparse_map_element_stride": "0x14"
+  },
+  "schema": "dgps4.p06_agent58.persistence_probe/1",
+  "summary": {
+    "errors": [],
+    "functions_checked": 15,
+    "instruction_checks": 232,
+    "instruction_checks_failed": 0,
+    "ok": true
+  },
+  "unresolved_outside_probe": [
+    "outer restore gate 0x144e16bbd..0x144e16bfc: auxiliary object returned by 0x144e03a70 must be non-null with float +0x20c > 0.0, sm+0xc8 == 0, save owner+save non-null, sm+0x1f0 != 0; documented but not modeled beyond the helper gate",
+    "the non-saved restore path at 0x144e16e63 when sm+0x1f0 == 0 is not modeled",
+    "tail reset helper 0x144e2a9c0 resets soul+0x140 but also releases/updates other soul caches (e.g. +0x190, 0x144e319c0); only the +0x140 assignment reset is modeled; helpers 0x144e365b0/0x144e32490 and callbacks 0x144e30f80/0x144e33a40 are call-site verified only",
+    "high-level names of wrappers 0x144e15ce0 and 0x144e16190 and of auxiliary getter 0x144e03a70 are not recovered",
+    "ResumeFromSave side effects outside search-state gating (round counter at save-owner+0x26c, alcohol container updates, 0x144e1d560 notification call) are call-site verified but not modeled"
+  ],
+  "xrefs": {
+    "callers": {
+      "ApplySavedAssignments": [
+        "0x144e176c1"
+      ],
+      "CanResumeFromSave": [
+        "0x144d1cd1e",
+        "0x144d909fe"
+      ],
+      "ConvertSearchAssignments": [
+        "0x144e211d2"
+      ],
+      "FilterSavedAssignments": [
+        "0x144e357f9"
+      ],
+      "GetSearchAssignments": [
+        "0x144d20bd5",
+        "0x144e1b545",
+        "0x144e211c5"
+      ],
+      "ReadFromSaveData": [
+        "0x144d264d0",
+        "0x144e11abb"
+      ],
+      "RestoreRabbitAssignments": [
+        "0x144e15fc2",
+        "0x144e164a3"
+      ],
+      "RestoreSearchOwner": [
+        "0x144e15fd0",
+        "0x144e164b1"
+      ],
+      "ResumeFromSave": [
+        "0x144d2764e",
+        "0x144d7365b"
+      ],
+      "SaveProfile": [
+        "0x144e094d3",
+        "0x144e0de47",
+        "0x144e0e063"
+      ],
+      "SnapshotStateToSave": [
+        "0x144e06810",
+        "0x144e0fdc3"
+      ],
+      "WriteToSaveData": [
+        "0x144d2ad90",
+        "0x144e067b4",
+        "0x144e13929"
+      ]
+    },
+    "expected_callers": {
+      "ApplySavedAssignments": [
+        "0x144e176c1"
+      ],
+      "CanResumeFromSave": [
+        "0x144d1cd1e",
+        "0x144d909fe"
+      ],
+      "ConvertSearchAssignments": [
+        "0x144e211d2"
+      ],
+      "FilterSavedAssignments": [
+        "0x144e357f9"
+      ],
+      "GetSearchAssignments": [
+        "0x144d20bd5",
+        "0x144e1b545",
+        "0x144e211c5"
+      ],
+      "ReadFromSaveData": [
+        "0x144d264d0",
+        "0x144e11abb"
+      ],
+      "RestoreRabbitAssignments": [
+        "0x144e15fc2",
+        "0x144e164a3"
+      ],
+      "RestoreSearchOwner": [
+        "0x144e15fd0",
+        "0x144e164b1"
+      ],
+      "ResumeFromSave": [
+        "0x144d2764e",
+        "0x144d7365b"
+      ],
+      "SaveProfile": [
+        "0x144e094d3",
+        "0x144e0de47",
+        "0x144e0e063"
+      ],
+      "SnapshotStateToSave": [
+        "0x144e06810",
+        "0x144e0fdc3"
+      ],
+      "WriteToSaveData": [
+        "0x144d2ad90",
+        "0x144e067b4",
+        "0x144e13929"
+      ]
+    },
+    "ok": true
+  }
+}
