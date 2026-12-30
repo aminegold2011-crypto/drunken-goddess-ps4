@@ -1,0 +1,515 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog",
+  "file": "Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.uasset",
+  "asset_name": "WB_SoulTrickHelpDialog",
+  "counts": {
+    "exports": 14,
+    "widgets": 6,
+    "widgets_reachable": 6,
+    "slot_exports": 5,
+    "widget_slots": 5,
+    "texts": 7,
+    "animations": 0,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_SoulTrickHelpDialog_C",
+    "BCS_SoulTrickHelpDialogWidget",
+    "BCS_MenuRootWidget",
+    "UINavWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_SoulTrickHelpDialog_C",
+    "class_export_index": 12,
+    "parent_class": "BCS_SoulTrickHelpDialogWidget",
+    "class_hierarchy": [
+      "WB_SoulTrickHelpDialog_C",
+      "BCS_SoulTrickHelpDialogWidget",
+      "BCS_MenuRootWidget",
+      "UINavWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 13,
+    "root_widget_export": "Root",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_SoulTrickHelpDialog_C",
+    "default_class_object_export_index": 10,
+    "defaults": {
+      "RankPanelClass": {
+        "name": "WB_TrickList_RankPanel_C",
+        "class": "WidgetBlueprintGeneratedClass",
+        "path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.WB_TrickList_RankPanel_C",
+        "kind": "import"
+      },
+      "RankLabels": [
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_00_01",
+          "source_string": "",
+          "localized_string": ""
+        },
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_00_02",
+          "source_string": "",
+          "localized_string": ""
+        },
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_00_03",
+          "source_string": "",
+          "localized_string": ""
+        },
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_00_04",
+          "source_string": "",
+          "localized_string": ""
+        }
+      ],
+      "RequiredAlcoholFormat": {
+        "history_type": "StringTableEntry",
+        "flags": "0",
+        "text": "",
+        "table": "DA_LocalizeTextData_UI",
+        "key": "SYS_05BTN_MNU_051",
+        "source_string": "",
+        "localized_string": ""
+      },
+      "RequiredAlcoholLabel": {
+        "history_type": "StringTableEntry",
+        "flags": "0",
+        "text": "",
+        "table": "DA_LocalizeTextData_UI",
+        "key": "SYS_05BTN_ING_021",
+        "source_string": "",
+        "localized_string": ""
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "Root",
+  "widgets": [
+    {
+      "path": "Root",
+      "name": "Root",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/Dim",
+        "Root/DialogBox"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/Dim",
+      "name": "Dim",
+      "export_index": 3,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0,
+              "hex": "000000"
+            }
+          }
+        },
+        "ColorAndOpacity": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.75,
+          "hex": "BFFFFFFF"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/DialogBox",
+      "name": "DialogBox",
+      "export_index": 6,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 1
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/DialogBox/RankPanelScale",
+        "Root/DialogBox/OkButton"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/DialogBox/RankPanelScale",
+      "name": "RankPanelScale",
+      "export_index": 4,
+      "class": "ScaleBox",
+      "class_hierarchy": [
+        "ScaleBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/DialogBox",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_0",
+        "export_index": 8,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Stretch": "EStretch::UserSpecified",
+        "UserSpecifiedScale": 1.25
+      },
+      "children": [
+        "Root/DialogBox/RankPanelScale/RankPanelBox"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/DialogBox/RankPanelScale/RankPanelBox",
+      "name": "RankPanelBox",
+      "export_index": 7,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/DialogBox/RankPanelScale",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ScaleBoxSlot_0",
+        "export_index": 5,
+        "class": "ScaleBoxSlot",
+        "order": 0,
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/DialogBox/OkButton",
+      "name": "OkButton",
+      "export_index": 11,
+      "class": "WB_UINavButton_Text_C",
+      "class_hierarchy": [
+        "WB_UINavButton_Text_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/DialogBox",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 9,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 20.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "In Height Override": 56.0,
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_MNU_060",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "FontOverride": {
+          "FontObject": {
+            "name": "Font_Main",
+            "class": "Font",
+            "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+            "kind": "import"
+          },
+          "TypefaceFontName": "Main"
+        },
+        "bOverride_Font": true
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Root/DialogBox/OkButton.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_MNU_060",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_SoulTrickHelpDialog_C.RankLabels[0]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_Trick",
+      "key": "SYS_00TRK_00_01",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_SoulTrickHelpDialog_C.RankLabels[1]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_Trick",
+      "key": "SYS_00TRK_00_02",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_SoulTrickHelpDialog_C.RankLabels[2]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_Trick",
+      "key": "SYS_00TRK_00_03",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_SoulTrickHelpDialog_C.RankLabels[3]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_Trick",
+      "key": "SYS_00TRK_00_04",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_SoulTrickHelpDialog_C.RequiredAlcoholFormat",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_MNU_051",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_SoulTrickHelpDialog_C.RequiredAlcoholLabel",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_ING_021",
+      "source_string": "",
+      "localized_string": ""
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "WB_TrickList_RankPanel_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.WB_TrickList_RankPanel_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_SoulTrickHelpDialog_C.RankPanelClass"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/DialogBox/OkButton.FontOverride.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "search_mode",
+    "groups": [
+      "search_mode"
+    ]
+  }
+}
