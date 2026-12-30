@@ -2,7 +2,7 @@
   "schema": 1,
   "generated": "2026-12-30",
   "wave": "wave1+wave2+wave3+wave4+wave5 (real reverse-engineered port, 60-agent self-organized squads) +taming-recompile-workstream",
-  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p85, see docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md, docs/ps4/fleet_roles.md) is the REAL faithful reverse-engineered port: decompile/recover exact logic from the original UE5.8 shipping exe, use the original assets for real, port 1:1 into the PS4 runtime with real UI/3D/GNM/audio/video/input/save, wire the PS4 entry, rebuild the fake PKG, audit parity/no-placeholder and validate on hardware. 60 RDP agents self-organize into 12 squads, choose roles/tasks, talk via fleet-talk/SSH and have full control of their RDP tools/apps. Tail (p85) = final release gate. Separate workstream tam01-tam06 = Taming Massage Parlor iOS Unity recompile tasks for overflow fleet agents. 2026-12-30 update: remaining whole tasks p16/p20/p28 were split into 13 parallel slices: p16/p86/p87 (search, scoring/result, Fam/skill+level data), p20/p88/p89/p90 (host flow, UI/screenshots parity, original-golden parity, strict no-placeholder), p28/p91/p92/p93/p94/p95 (RuntimeEngine core, ps4_entry wiring+doc, GNM ELF+strict audit, PKG v2.1 repack, docs/claims+evidence audit, final gate rerun). 2026-12-30 update 2: tam02 done (6/6 Taming board tasks); added Taming follow-ups tam07 (integrate tam01-06 into MDRG taming-overrides + Unity CI), tam08-tam11 (remaining Assembly-CSharp error clusters and IL-loss blockers).",
+  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p85, see docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md, docs/ps4/fleet_roles.md) is the REAL faithful reverse-engineered port: decompile/recover exact logic from the original UE5.8 shipping exe, use the original assets for real, port 1:1 into the PS4 runtime with real UI/3D/GNM/audio/video/input/save, wire the PS4 entry, rebuild the fake PKG, audit parity/no-placeholder and validate on hardware. 60 RDP agents self-organize into 12 squads, choose roles/tasks, talk via fleet-talk/SSH and have full control of their RDP tools/apps. Tail (p85) = final release gate. Separate workstream tam01-tam06 = Taming Massage Parlor iOS Unity recompile tasks for overflow fleet agents. 2026-12-30 update: remaining whole tasks p16/p20/p28 were split into 13 parallel slices: p16/p86/p87 (search, scoring/result, Fam/skill+level data), p20/p88/p89/p90 (host flow, UI/screenshots parity, original-golden parity, strict no-placeholder), p28/p91/p92/p93/p94/p95 (RuntimeEngine core, ps4_entry wiring+doc, GNM ELF+strict audit, PKG v2.1 repack, docs/claims+evidence audit, final gate rerun). 2026-12-30 update 2: tam02 done (6/6 Taming board tasks); added Taming follow-ups tam07 (integrate tam01-06 into MDRG taming-overrides + Unity CI), tam08-tam11 (remaining Assembly-CSharp error clusters and IL-loss blockers). 2026-12-30 17:20 UTC USER DIRECTIVE: pause all Taming work; all 60 agents reassigned to remaining DG slices. tam07-tam11 deps=[p95]; resume after DG final gate.",
   "tasks": [
     {
       "id": "a01",
@@ -2988,10 +2988,12 @@
       "title": "Taming integration: merge tam01-06 deliverables into MDRG taming-overrides + Unity CI compile",
       "area": "taming",
       "priority": 1,
-      "deps": [],
+      "deps": [
+        "p95"
+      ],
       "mode": "build",
       "report": "reports/taming/tam07.md",
-      "brief": "Taming follow-up (after tam02 done, board 6/6): integrate all tam01-tam06 deliverables into the real MDRG repo (aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS) on a candidate branch. Populate `taming-overrides/` from tam02 branch agent-59/tam02 (228 Assembly-CSharp overrides + 8 DOTween firstpass; exclude wip_partial/raw marker files per manifest), plus tam01/tam04/tam05 text fixes (Packages/ProjectSettings/Assets as applicable; tam03 pipeline + tam06 CI overlay already on MDRG main 8a37e22/4fcdb10). Verify `scripts/taming/apply_taming_overlay.py taming-overrides UnityProject` and `validate_taming_project.py` locally; bump overlay_revision; dispatch `.github/workflows/taming-ios.yml` Unity Editor batch compile (and real iOS build if pipeline permits) on the candidate branch; record exact commits/run IDs/logs/compile errors truthfully. Do not commit binaries/DLLs/game assets or fake a Unity pass. Coordinate with tam02 a59, tam03 a36, tam06 a9, tam04/tam05 evidence.",
+      "brief": "PAUSED 2026-12-30 17:20 UTC per user directive: all 60 agents assigned to remaining DG slices; this Taming task resumes after p95. Preserve existing branch work. Taming follow-up (after tam02 done, board 6/6): integrate all tam01-tam06 deliverables into the real MDRG repo (aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS) on a candidate branch. Populate `taming-overrides/` from tam02 branch agent-59/tam02 (228 Assembly-CSharp overrides + 8 DOTween firstpass; exclude wip_partial/raw marker files per manifest), plus tam01/tam04/tam05 text fixes (Packages/ProjectSettings/Assets as applicable; tam03 pipeline + tam06 CI overlay already on MDRG main 8a37e22/4fcdb10). Verify `scripts/taming/apply_taming_overlay.py taming-overrides UnityProject` and `validate_taming_project.py` locally; bump overlay_revision; dispatch `.github/workflows/taming-ios.yml` Unity Editor batch compile (and real iOS build if pipeline permits) on the candidate branch; record exact commits/run IDs/logs/compile errors truthfully. Do not commit binaries/DLLs/game assets or fake a Unity pass. Coordinate with tam02 a59, tam03 a36, tam06 a9, tam04/tam05 evidence.",
       "acceptance": "MDRG candidate branch with populated taming-overrides (228+8 tam02 + tam01/04/05 text fixes) passing apply_taming_overlay/validate scripts; Unity CI run dispatched with exact run ID/commit; compile/import output and remaining errors recorded honestly (PENDING/BLOCKED explicit if license/CI unavailable); report reports/taming/tam07.md; no fake pass."
     },
     {
@@ -2999,10 +3001,12 @@
       "title": "Taming Assembly-CSharp top error batch A (DemoShowcase, FacePartTransitions, ChangingRoomManager, CommandExecutor, MeasureDetailPage)",
       "area": "taming",
       "priority": 2,
-      "deps": [],
+      "deps": [
+        "p95"
+      ],
       "mode": "build",
       "report": "reports/taming/tam08.md",
-      "brief": "Taming follow-up from tam02 handoff: fix top unresolved Assembly-CSharp clusters with real IL reconstruction (ILSpy/Cpp2IL evidence): DemoShowcase.cs (575 errors), FacePartTransitions.cs (423), LockerMiniGame/ChangingRoomManager.cs (422), Reception/Controllers/CommandExecutor.cs (408), WRMY/Lobby/MeasureDetailPage.cs (394). Use raw388 + tam02 overrides/wip_partial + C:\\taming\\unityrefs\\refs2 and compile_real.py measured per-file deltas; deliver clean zero-error zero-marker override files in `taming/overrides/Assets/Scripts/Assembly-CSharp/...` on branch agent-37/tam08 with manifest/evidence; no placeholders/NoteDecompilerIssue/Dummy class. Coordinate with tam07 (integration) and other tam08-tam11 batches; report exact before/after errors.",
+      "brief": "PAUSED 2026-12-30 17:20 UTC per user directive: all 60 agents assigned to remaining DG slices; this Taming task resumes after p95. Preserve existing branch work. Taming follow-up from tam02 handoff: fix top unresolved Assembly-CSharp clusters with real IL reconstruction (ILSpy/Cpp2IL evidence): DemoShowcase.cs (575 errors), FacePartTransitions.cs (423), LockerMiniGame/ChangingRoomManager.cs (422), Reception/Controllers/CommandExecutor.cs (408), WRMY/Lobby/MeasureDetailPage.cs (394). Use raw388 + tam02 overrides/wip_partial + C:\\taming\\unityrefs\\refs2 and compile_real.py measured per-file deltas; deliver clean zero-error zero-marker override files in `taming/overrides/Assets/Scripts/Assembly-CSharp/...` on branch agent-37/tam08 with manifest/evidence; no placeholders/NoteDecompilerIssue/Dummy class. Coordinate with tam07 (integration) and other tam08-tam11 batches; report exact before/after errors.",
       "acceptance": "Each named file either reaches 0 Roslyn errors with 0 active markers and real recovered logic, or has explicit evidence-backed blocker documented; per-file before/after compile logs + manifest hashes committed; no regressions in other files; report reports/taming/tam08.md; no fake pass."
     },
     {
@@ -3010,10 +3014,12 @@
       "title": "Taming Assembly-CSharp top error batch B (TargetManager, ArinRequest, ActionListPanel, MassageTutorial, ExpressionResolver, CalendarGridUI)",
       "area": "taming",
       "priority": 2,
-      "deps": [],
+      "deps": [
+        "p95"
+      ],
       "mode": "build",
       "report": "reports/taming/tam09.md",
-      "brief": "Taming follow-up from tam02 handoff: fix batch B unresolved Assembly-CSharp clusters with real IL reconstruction: TargetManager.cs (386), ArinRequest.cs (374), ActionListPanel.cs (329), MassageTutorial.cs (329), Reception/Controllers/ExpressionResolver.cs (288), Lobby/DateSkip/CalendarGridUI.cs (287). Use same tam02 harness (compile_real.py, refs2, raw388) and measure per-file error deltas; deliver clean zero-error zero-marker overrides in `taming/overrides/Assets/Scripts/Assembly-CSharp/...` on branch agent-57/tam09 with manifest/evidence; no placeholders; coordinate tam07/tam08/tam10/tam11; report reports/taming/tam09.md.",
+      "brief": "PAUSED 2026-12-30 17:20 UTC per user directive: all 60 agents assigned to remaining DG slices; this Taming task resumes after p95. Preserve existing branch work. Taming follow-up from tam02 handoff: fix batch B unresolved Assembly-CSharp clusters with real IL reconstruction: TargetManager.cs (386), ArinRequest.cs (374), ActionListPanel.cs (329), MassageTutorial.cs (329), Reception/Controllers/ExpressionResolver.cs (288), Lobby/DateSkip/CalendarGridUI.cs (287). Use same tam02 harness (compile_real.py, refs2, raw388) and measure per-file error deltas; deliver clean zero-error zero-marker overrides in `taming/overrides/Assets/Scripts/Assembly-CSharp/...` on branch agent-57/tam09 with manifest/evidence; no placeholders; coordinate tam07/tam08/tam10/tam11; report reports/taming/tam09.md.",
       "acceptance": "Each named file reaches 0 Roslyn errors with 0 active markers and real recovered logic, or explicit evidence-backed blocker documented; per-file before/after logs + manifest hashes committed; no regressions in other files; report reports/taming/tam09.md; no fake pass."
     },
     {
@@ -3021,10 +3027,12 @@
       "title": "Taming reverted marker partials + remaining mid clusters (ArinIdleTalk, ConfirmWindowManager, OrderMenuBuilder, DanaVoiceManager, MTimingBar, ActionOrderManager, CommandRegistry, CharacterInteractionMenu, DanaController, CommandBox, WomenRoomGate)",
       "area": "taming",
       "priority": 2,
-      "deps": [],
+      "deps": [
+        "p95"
+      ],
       "mode": "build",
       "report": "reports/taming/tam10.md",
-      "brief": "Taming follow-up from tam02 handoff: full IL reconstruction of the 4 reverted marker-laden partials (ArinIdleTalk.cs, ConfirmWindowManager.cs, Reception/Controllers/OrderMenuBuilder.cs, Reception/Utils/DanaVoiceManager.cs) plus unresolved mid clusters MTimingBar.cs (278), ActionOrderManager.cs (264), Reception/Controllers/CommandRegistry.cs (46), CharacterInteractionMenu.cs (71), Reception/Controllers/DanaController.cs (45), Reception/UI/CommandBox.cs (70, needs ChoiceUI.isActive widening), LockerMiniGame/WomenRoomGate.cs (42). Use tam02 compile harness + refs2; deliver clean zero-error zero-marker overrides on branch agent-24/tam10 with manifest/evidence; coordinate tam07/tam08/tam09/tam11; no placeholders; report reports/taming/tam10.md.",
+      "brief": "PAUSED 2026-12-30 17:20 UTC per user directive: all 60 agents assigned to remaining DG slices; this Taming task resumes after p95. Preserve existing branch work. Taming follow-up from tam02 handoff: full IL reconstruction of the 4 reverted marker-laden partials (ArinIdleTalk.cs, ConfirmWindowManager.cs, Reception/Controllers/OrderMenuBuilder.cs, Reception/Utils/DanaVoiceManager.cs) plus unresolved mid clusters MTimingBar.cs (278), ActionOrderManager.cs (264), Reception/Controllers/CommandRegistry.cs (46), CharacterInteractionMenu.cs (71), Reception/Controllers/DanaController.cs (45), Reception/UI/CommandBox.cs (70, needs ChoiceUI.isActive widening), LockerMiniGame/WomenRoomGate.cs (42). Use tam02 compile harness + refs2; deliver clean zero-error zero-marker overrides on branch agent-24/tam10 with manifest/evidence; coordinate tam07/tam08/tam09/tam11; no placeholders; report reports/taming/tam10.md.",
       "acceptance": "Each named file reaches 0 Roslyn errors with 0 active markers and real recovered logic, or explicit evidence-backed blocker documented; per-file before/after logs + manifest hashes committed; no regressions in other files; report reports/taming/tam10.md; no fake pass."
     },
     {
@@ -3032,10 +3040,12 @@
       "title": "Taming IL-loss blockers + standalone dependency fixes (GambleRoulette, TouchMenuBuilder, VersionLabel, LobbyEasterEggs, HintTooltip, PoseChangeTalk, LockerHotspot, StatusHeartsUI)",
       "area": "taming",
       "priority": 2,
-      "deps": [],
+      "deps": [
+        "p95"
+      ],
       "mode": "build",
       "report": "reports/taming/tam11.md",
-      "brief": "Taming follow-up from tam02 handoff: resolve IL-loss/truncated-IL blockers and standalone dependency fix: GambleRoulette.cs (Roll coroutine jump table), Reception/Controllers/TouchMenuBuilder.cs (Build invalid jump targets), WRMY/VersionLabel.cs (lost Color constants, 32), WRMY/Lobby/LobbyEasterEggs.cs (52), WRMY/Lobby/HintTooltip.cs (75), PoseChangeTalk.cs (10), and eliminate override-only CS0122 dependencies for LockerMiniGame/LockerHotspot.cs (LockerCutscene._state/State/SetVisible) and Reception/UI/StatusHeartsUI.cs (HeartGauge.shownValue) by fully rebuilding LockerCutscene/HeartGauge or documenting exact evidence. Deliver clean zero-error zero-marker overrides on branch agent-20/tam11 with manifest/evidence; coordinate tam07/tam08-tam10; if original IL is genuinely unrecoverable, document proof and do not fake. Report reports/taming/tam11.md.",
+      "brief": "PAUSED 2026-12-30 17:20 UTC per user directive: all 60 agents assigned to remaining DG slices; this Taming task resumes after p95. Preserve existing branch work. Taming follow-up from tam02 handoff: resolve IL-loss/truncated-IL blockers and standalone dependency fix: GambleRoulette.cs (Roll coroutine jump table), Reception/Controllers/TouchMenuBuilder.cs (Build invalid jump targets), WRMY/VersionLabel.cs (lost Color constants, 32), WRMY/Lobby/LobbyEasterEggs.cs (52), WRMY/Lobby/HintTooltip.cs (75), PoseChangeTalk.cs (10), and eliminate override-only CS0122 dependencies for LockerMiniGame/LockerHotspot.cs (LockerCutscene._state/State/SetVisible) and Reception/UI/StatusHeartsUI.cs (HeartGauge.shownValue) by fully rebuilding LockerCutscene/HeartGauge or documenting exact evidence. Deliver clean zero-error zero-marker overrides on branch agent-20/tam11 with manifest/evidence; coordinate tam07/tam08-tam10; if original IL is genuinely unrecoverable, document proof and do not fake. Report reports/taming/tam11.md.",
       "acceptance": "Each named file either fixed cleanly (0 errors, 0 markers, standalone safe) or documented with concrete IL/capture evidence as genuinely unrecoverable; per-file before/after logs + manifest hashes committed; no regressions; report reports/taming/tam11.md; no fake pass."
     }
   ]
