@@ -1,0 +1,1901 @@
+{
+  "schema": "p42.scoring_functions.v1",
+  "task": "p42",
+  "agent": 26,
+  "generated_at": "2026-12-30",
+  "title": "Scoring, rank and result-screen native function dossier (wave 5 real port)",
+  "source_of_truth": {
+    "exe_path_windows": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_size": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "pe_machine": "0x8664",
+    "pe_image_base": "0x140000000",
+    "pe_entry_va": "0x1467cb628",
+    "pe_timestamp": "0x8ed99cff",
+    "sections": [
+      {
+        "name": ".text",
+        "va": "0x140001000",
+        "vsize": 110033836,
+        "raw_ptr": 1536,
+        "raw_size": 110033920
+      },
+      {
+        "name": ".rdata",
+        "va": "0x1468f1000",
+        "vsize": 30649836,
+        "raw_ptr": 110035456,
+        "raw_size": 30649856
+      },
+      {
+        "name": ".data",
+        "va": "0x14862c000",
+        "vsize": 5535976,
+        "raw_ptr": 140685312,
+        "raw_size": 1881600
+      },
+      {
+        "name": ".pdata",
+        "va": "0x148b74000",
+        "vsize": 5503500,
+        "raw_ptr": 142566912,
+        "raw_size": 5504000
+      },
+      {
+        "name": ".msvcjmc",
+        "va": "0x1490b4000",
+        "vsize": 8,
+        "raw_ptr": 148070912,
+        "raw_size": 512
+      },
+      {
+        "name": "_RDATA",
+        "va": "0x1490b5000",
+        "vsize": 381968,
+        "raw_ptr": 148071424,
+        "raw_size": 382464
+      },
+      {
+        "name": ".rsrc",
+        "va": "0x149113000",
+        "vsize": 575212,
+        "raw_ptr": 148453888,
+        "raw_size": 575488
+      },
+      {
+        "name": ".reloc",
+        "va": "0x1491a0000",
+        "vsize": 2347544,
+        "raw_ptr": 149029376,
+        "raw_size": 2348032
+      }
+    ],
+    "recovery_method": "PE32+ x86-64 static disassembly (capstone) of the original UE 5.8 shipping exe at the listed VAs, cross-checked against cooked asset JSON (DT_PlayerLevelStatus, main_game_rule, skill_items, game_levels), native reflection schema58 and decoded Blueprint bytecode summaries. Entry bytes re-read from the exe by tools/rev/p42_scoring_probe.py."
+  },
+  "data_baselines": {
+    "DT_PlayerLevelStatus_rows": 20,
+    "row_offsets": {
+      "0x8": "XPToThisLevel",
+      "0xc": "XPToThisLevelHard",
+      "0x10": "AlcoholMax",
+      "0x14": "TrickCount",
+      "0x18": "HandLimit",
+      "0x1c": "LP",
+      "0x20": "SoulCapacity",
+      "0x24": "SoulVariety"
+    },
+    "cumulative_normal_1_20": [
+      0,
+      30,
+      63,
+      100,
+      141,
+      186,
+      236,
+      290,
+      349,
+      413,
+      482,
+      557,
+      637,
+      723,
+      815,
+      913,
+      1018,
+      1129,
+      1247,
+      1372
+    ],
+    "cumulative_hard_1_20": [
+      0,
+      33,
+      71,
+      115,
+      165,
+      222,
+      286,
+      357,
+      436,
+      523,
+      619,
+      724,
+      838,
+      962,
+      1096,
+      1241,
+      1397,
+      1564,
+      1743,
+      1934
+    ],
+    "rank_required_alcohol": {
+      "skill_1": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "skill_2": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "skill_3": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "skill_4": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "skill_5": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "skill_6": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "skill_7": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "skill_8": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "skill_9": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "skill_10": [
+        2,
+        14,
+        26,
+        38
+      ]
+    },
+    "rank_mode_skill9": "OffsetFromAlcoholMax",
+    "serialized_hard_modifiers": {
+      "FamAlcoholMaxMultiplier": 1.5,
+      "FamSkillComboWeightMultipliers": {
+        "0006": 2.0
+      },
+      "FamSkillsIgnoringFamAlcoholCondition": [
+        "0006"
+      ]
+    },
+    "serialized_rule_values": {
+      "InitialAlcoholMax": 14,
+      "InitialUnlockedDrinks": [
+        "0010",
+        "0020"
+      ],
+      "PlayerLevelDataTable": "DT_PlayerLevelStatus",
+      "GameLevelDatas_count": 5,
+      "DrinkTransformRules_count": 3,
+      "DrinkDeckPatterns_count": 4
+    }
+  },
+  "functions": [
+    {
+      "id": "demo_flag",
+      "name": "ShippingDemoFlag",
+      "va": "0x144480680",
+      "confidence": "high",
+      "role": "Global 'is demo build' predicate used by difficulty/XP/rank/table paths.",
+      "key_offsets": [],
+      "calls": [],
+      "pseudocode": "bool ShippingDemoFlag() { return false; }  // bytes: xor al,al; ret",
+      "notes": "0x144480680 = 32 c0 c3. All demo-forcing branches in this dossier are dead in the shipping exe.",
+      "entry_bytes_hex": "32c0c3cccccccccccccccccccccccccc",
+      "size_bytes": 3
+    },
+    {
+      "id": "get_difficulty",
+      "name": "GetDifficulty",
+      "va": "0x144e0aad0",
+      "confidence": "high",
+      "role": "Returns effective difficulty (0 normal / 1 hard) for the current run.",
+      "key_offsets": [
+        "this+0x19c current level index",
+        "this+0x254 saved difficulty byte",
+        "this+0x2d0 MainGameRule"
+      ],
+      "calls": [
+        "0x144480680 ShippingDemoFlag"
+      ],
+      "pseudocode": "int GetDifficulty() {\n  if (ShippingDemoFlag()) return 0;\n  Rule = *(this+0x2d0);\n  if (Rule && *(int*)(Rule+0x120) > 1 && *(int*)(this+0x19c) == *(int*)(Rule+0x120))\n      return 1; // forced Hard on the level matching rule+0x120\n  return *(uint8*)(this+0x254) ? 1 : 0;\n}",
+      "notes": "Verified full 81-byte body: early demo return, rule+0x120 gate, then saved byte +0x254.",
+      "entry_bytes_hex": "40534883ec20488bd9e8a25b67ff84c0",
+      "size_bytes": 81
+    },
+    {
+      "id": "effective_total_xp_wrapper",
+      "name": "GetEffectiveTotalXP",
+      "va": "0x144e0ad70",
+      "confidence": "high",
+      "role": "Public GetEffectiveTotalXP(): computes difficulty then tail-calls internal 0x144e07f00.",
+      "key_offsets": [
+        "this+0x254",
+        "this+0x2d0"
+      ],
+      "calls": [
+        "0x144480680",
+        "0x144e07f00"
+      ],
+      "pseudocode": "int GetEffectiveTotalXP() {\n  int d = ShippingDemoFlag() ? 0 : GetDifficulty();\n  return GetEffectiveTotalXP_Internal(d); // 0x144e07f00\n}",
+      "notes": "95 bytes; calls ShippingDemoFlag then GetDifficulty (0x144e0aad0) and jumps to 0x144e07f00.",
+      "entry_bytes_hex": "40534883ec20488bd9e8025967ff84c0",
+      "size_bytes": 95
+    },
+    {
+      "id": "effective_total_xp_internal",
+      "name": "GetEffectiveTotalXP_Internal",
+      "va": "0x144e07f00",
+      "confidence": "high",
+      "role": "Applies Hard XPMultiplier to raw TotalXP with floor/clamp.",
+      "key_offsets": [
+        "this+0x250 raw TotalXP",
+        "this+0x2d0 rule",
+        "rule+0x40 BCS_DifficultyModifiers block",
+        "modifiers+0x44 XPMultiplier"
+      ],
+      "calls": [
+        "0x144480680",
+        "0x144de61c0"
+      ],
+      "pseudocode": "int GetEffectiveTotalXP_Internal(int difficulty) {\n  if (ShippingDemoFlag()) difficulty = 0;\n  Rule = *(this+0x2d0);\n  Mods = (difficulty==1 && Rule) ? (void*)(Rule+0x40) : GetDefaultDifficultyModifiers(); // 0x144de61c0\n  int raw = *(this+0x250); if (raw < 0) raw = 0;\n  double m = *(float*)(Mods+0x44);\n  if (!finite(m) || m < 0) m = 1.0;\n  double v = floor((double)raw * m); // roundpd imm=1\n  return clamp(v, 0.0, (double)INT_MAX); // cvttsd2si\n}",
+      "notes": "173 bytes. Multiplier float read at modifiers+0x44 validated finite/>=0. Hard column + hard multiplier are separate mechanisms.",
+      "entry_bytes_hex": "48895c24084889742410574883ec300f",
+      "size_bytes": 173
+    },
+    {
+      "id": "cumulative_xp_table",
+      "name": "GetCumulativeXPTable",
+      "va": "0x144e0a7b0",
+      "confidence": "high",
+      "role": "Builds the 20-entry cumulative XP table for the selected difficulty.",
+      "key_offsets": [
+        "this+0x2d8 PlayerLevelDataTable",
+        "row+0x8 XPToThisLevel",
+        "row+0xc XPToThisLevelHard"
+      ],
+      "calls": [
+        "0x144480680",
+        "0x144e0b670 GetMaxPlayerLevel",
+        "0x144e0b130 GetLevelRow"
+      ],
+      "pseudocode": "TArray<int> GetCumulativeXPTable(int difficulty) {\n  if (!*(this+0x2d8)) return {};\n  if (ShippingDemoFlag()) difficulty = 0;\n  int maxL = GetMaxPlayerLevel(); int acc = 0;\n  for (int lvl=1; lvl<=maxL; ++lvl) {\n    Row = GetLevelRow(lvl); if (!Row) continue/break as compiled;\n    int v = Row->XPToThisLevel;                       // +0x8\n    if (difficulty==1 && Row->XPToThisLevelHard >= 0) // +0xc, negative falls back\n        v = Row->XPToThisLevelHard;\n    acc += v; out.Add(acc);\n  }\n  return out;\n}",
+      "notes": "205 bytes. Entry k = total XP needed for level k+2. Confirmed Normal/Hard arrays match probe vectors.",
+      "entry_bytes_hex": "48895c241848896c2420565741564883",
+      "size_bytes": 205
+    },
+    {
+      "id": "max_player_level",
+      "name": "GetMaxPlayerLevel",
+      "va": "0x144e0b670",
+      "confidence": "high",
+      "role": "Returns DT row count (default 20), clamped >=1, optionally limited by rule override.",
+      "key_offsets": [
+        "this+0x2d8 DataTable",
+        "rule+0x180 MaxPlayerLevelOverride"
+      ],
+      "calls": [],
+      "pseudocode": "int GetMaxPlayerLevel() {\n  int n = *(this+0x2d8) ? RowCount(*(this+0x2d8)) : 20;\n  if (n < 1) n = 1;\n  Rule = *(this+0x2d0);\n  if (Rule && *(int*)(Rule+0x180) >= 1) return min(*(int*)(Rule+0x180), n);\n  return n;\n}",
+      "notes": "149 bytes. Override at schema property index 23 (MaxPlayerLevelOverride). Cooked main_game_rule.json does not serialize it, so checked in code only when CDO value >=1.",
+      "entry_bytes_hex": "48895c24104889742418574883ec3033",
+      "size_bytes": 149
+    },
+    {
+      "id": "get_level_row",
+      "name": "GetLevelRow",
+      "va": "0x144e0b130",
+      "confidence": "high",
+      "role": "Looks up DT_PlayerLevelStatus row by level index via UE DataTable row lookup.",
+      "key_offsets": [
+        "this+0x2d8 DataTable",
+        "edx level index (1-based)",
+        "row+0x8..+0x24 fields"
+      ],
+      "calls": [
+        "0x141304720 row lookup helper",
+        "0x144d0a010"
+      ],
+      "pseudocode": "LevelRow* GetLevelRow(int level) {\n  DT = *(this+0x2d8); if (!DT) return nullptr;\n  return FindRowByKey(DT, 'DT_PlayerLevelStatus', level); // 0x141304720\n}",
+      "notes": "141 bytes. Row field offsets: +0x8 XPToThisLevel, +0xc XPToThisLevelHard, +0x10 AlcoholMax, +0x14 TrickCount, +0x18 HandLimit, +0x1c LP, +0x20 SoulCapacity, +0x24 SoulVariety.",
+      "entry_bytes_hex": "40574883ec40488bb9d802000033c048",
+      "size_bytes": 141
+    },
+    {
+      "id": "calc_level_for_xp",
+      "name": "CalcLevelForXP",
+      "va": "0x144e07fb0",
+      "confidence": "high",
+      "role": "Maps an effective XP total to a 1-based level by summing per-row XP columns.",
+      "key_offsets": [
+        "this+0x2d8 DataTable",
+        "edx xp",
+        "r8b difficulty",
+        "row+0x8/+0xc"
+      ],
+      "calls": [
+        "0x144e0b670",
+        "0x144480680",
+        "0x141162180",
+        "0x141304720",
+        "0x144d0a010",
+        "0x1427da5d0"
+      ],
+      "pseudocode": "int CalcLevelForXP(int xp, bool difficulty) {\n  if (!*(this+0x2d8)) return 1;\n  int maxL = GetMaxPlayerLevel();\n  if (ShippingDemoFlag()) difficulty = 0;\n  int acc = 0;\n  for (int level=1; level<=maxL; ++level) {\n    Row = GetLevelRow(level); if (!Row) return maxL; // observed early exit\n    int v = Row->XPToThisLevel; // +0x8\n    if (difficulty && Row->XPToThisLevelHard >= 0) v = Row->XPToThisLevelHard;\n    acc += v;\n    if (xp < acc) return max(level-1, 1);\n  }\n  return maxL;\n}",
+      "notes": "0x144e07fb0..0x144e08110 (353 bytes). Sums per-level increments from DT rows -- NOT the prefix-summed cumulative table (important difference discovered during p42).",
+      "entry_bytes_hex": "8954241053415541574883ec604883b9",
+      "size_bytes": 353
+    },
+    {
+      "id": "apply_level_row",
+      "name": "ApplyLevelRow",
+      "va": "0x144e05e50",
+      "confidence": "high",
+      "role": "Writes a DT_PlayerLevelStatus row into progress subsystem fields during level-up/new game.",
+      "key_offsets": [
+        "row+0x10 AlcoholMax",
+        "row+0x14 TrickCount",
+        "row+0x18 HandLimit",
+        "row+0x1c LP",
+        "row+0x20 SoulCapacity",
+        "row+0x24 SoulVariety",
+        "rule+0xf8 MaxAlcoholMax cap"
+      ],
+      "calls": [
+        "0x144e07e80"
+      ],
+      "pseudocode": "void ApplyLevelRow(LevelRow* row) {\n  Rule = *(this+0x2d0);\n  int cap = Rule ? max(0, *(int*)(Rule+0xf8)) : INT_MAX;\n  *(int*)(this+0x23c) = max(0, min(cap, row->AlcoholMax));       // +0x10\n  *(int*)(this+0x248) = row->LP; *(int*)(this+0x244) = row->LP;  // +0x1c MaxLP/LP\n  *(int*)(this+0x278) = clamp(row->TrickCount, 0, 5);            // +0x14\n  *(int*)(this+0x234) = max(row->HandLimit, 0);                  // +0x18\n  *(int*)(this+0x264) = row->SoulCapacity;                       // +0x20\n  *(int*)(this+0x268) = row->SoulVariety;                        // +0x24\n  RecomputeActiveTricks(); // 0x144e07e80\n}",
+      "notes": "Confirmed writes from 0x144e05e50 disassembly; exact +0x23c/+0x278 consumer names inferred (alcohol max / initial hand count).",
+      "entry_bytes_hex": "48895c24104889742418574883ec2048",
+      "size_bytes": null
+    },
+    {
+      "id": "add_battle_xp",
+      "name": "AddBattleXP",
+      "va": "0x144e05570",
+      "confidence": "high",
+      "role": "Adds XP at game over, updates TotalXP, recomputes level/LP and returns LevelUpParamDiff.",
+      "key_offsets": [
+        "this+0x258 RunAlcoholConsumed (read then zeroed)",
+        "this+0x250 TotalXP",
+        "this+0x24c CurrentLevel",
+        "this+0x244 LP",
+        "this+0x248 MaxLP"
+      ],
+      "calls": [
+        "0x144e0ad70",
+        "0x144e0aad0",
+        "0x144e07fb0",
+        "0x144e0b130",
+        "0x144e05e50",
+        "0x144e03bf0"
+      ],
+      "pseudocode": "LevelUpParamDiff AddBattleXP(int xpAmount) { // r8d=xpAmount\n  int prevRunAlcohol = *(int*)(this+0x258); *(int*)(this+0x258) = 0;\n  if (xpAmount < 0) xpAmount = 0; // cmovs\n  if (xpAmount <= 0 || !*(this+0x2d8)) return emptyDiff;\n  long sum = (long)*(int*)(this+0x250) + xpAmount;\n  *(int*)(this+0x250) = min(sum, INT_MAX);\n  int effXP = GetEffectiveTotalXP(); // 0x144e0ad70\n  int oldLevel = *(int*)(this+0x24c);\n  int newLevel = CalcLevelForXP(effXP, GetDifficulty());\n  if (newLevel > oldLevel) {\n    oldRow = GetLevelRow(oldLevel);\n    *(int*)(this+0x24c) = newLevel; newRow = GetLevelRow(newLevel);\n    if (newRow) {\n      oldLP = *(this+0x244); oldMaxLP = *(this+0x248);\n      ApplyLevelRow(newRow);\n      newLP = clamp(oldLP + max(0, newMaxLP - oldMaxLP), 0, newMaxLP);\n      *(this+0x244) = newLP;\n      if (oldRow) diff = MakeLevelUpParamDiff(oldRow, newRow); // 0x144e03bf0\n    }\n  }\n  return diff;\n}",
+      "notes": "141 instructions. XP amount is the r8d argument (WB_GameOver passes GetRunAlcoholConsumed()). Raw TotalXP stored, effective XP used only for level computation via GetEffectiveTotalXP + CalcLevelForXP.",
+      "entry_bytes_hex": "4c8bdc5556574883ec608b8158020000",
+      "size_bytes": null
+    },
+    {
+      "id": "get_level_params",
+      "name": "GetLevelParams",
+      "va": "0x144e0b060",
+      "confidence": "high",
+      "role": "Returns the 8-property level parameter struct for a level (Growth screen display).",
+      "key_offsets": [
+        "this+0x2d8",
+        "arg level",
+        "row+0x8..+0x24"
+      ],
+      "calls": [
+        "0x144e0b130",
+        "0x144e03bd0"
+      ],
+      "pseudocode": "LevelParams GetLevelParams(int level) {\n  Row = GetLevelRow(level);\n  if (!Row) return empty;\n  return MakeLevelParamsFromRow(Row); // 0x144e03bd0 (8-property struct copy)\n}",
+      "notes": "Observed 201-byte range. Caller display keys (WB_GameOver GetDisplayGrowthName): AlcoholMax->SYS_05BTN_MNU_020, LP->SYS_05BTN_MNU_021, TrickCount->SYS_05BTN_MNU_022, HandLimit->SYS_05BTN_MNU_023.",
+      "entry_bytes_hex": "48895c24084889742418574883ec4048",
+      "size_bytes": 201
+    },
+    {
+      "id": "get_level_up_param_diff",
+      "name": "GetLevelUpParamDiff",
+      "va": "0x144e0b1c0",
+      "confidence": "high",
+      "role": "Returns per-stat old/new differences between two level rows.",
+      "key_offsets": [
+        "old row",
+        "new row"
+      ],
+      "calls": [
+        "0x144e0b130",
+        "0x144e03bf0"
+      ],
+      "pseudocode": "LevelUpParamDiff GetLevelUpParamDiff(int oldLevel, int newLevel) {\n  Old = GetLevelRow(oldLevel); New = GetLevelRow(newLevel);\n  if (!Old || !New) return empty;\n  return MakeLevelUpParamDiff(Old, New); // 0x144e03bf0\n}",
+      "notes": "Observed 109-byte range. Exact field-by-field delta wiring in 0x144e03bf0 not linearly transcribed -> U04 residual.",
+      "entry_bytes_hex": "48895c240848896c2410488974241857",
+      "size_bytes": 109
+    },
+    {
+      "id": "make_level_params",
+      "name": "MakeLevelParamsFromRow",
+      "va": "0x144e03bd0",
+      "confidence": "medium",
+      "role": "Copies 8 row properties into the level-params struct returned by GetLevelParams.",
+      "key_offsets": [
+        "row+0x8..+0x24"
+      ],
+      "calls": [],
+      "pseudocode": "LevelParams MakeLevelParamsFromRow(Row* r) { /* 8-property struct built from row fields; exact field order not fully transcribed */ }",
+      "notes": "Name inferred from call site 0x144e0b060; role confirmed by usage.",
+      "entry_bytes_hex": "40534883ec204533c94c8bc2488bd9e8",
+      "size_bytes": null
+    },
+    {
+      "id": "make_level_diff",
+      "name": "MakeLevelUpParamDiff",
+      "va": "0x144e03bf0",
+      "confidence": "medium",
+      "role": "Builds the LevelUpParamDiff struct from old/new level rows.",
+      "key_offsets": [
+        "old row",
+        "new row"
+      ],
+      "calls": [],
+      "pseudocode": "LevelUpParamDiff MakeLevelUpParamDiff(Row* old, Row* new) { /* computes changed-stat diffs; field wiring not fully transcribed -> U04 */ }",
+      "notes": "Name inferred from GetLevelUpParamDiff call site 0x144e0b1c0.",
+      "entry_bytes_hex": "40534883ec2041b101488bd9e80f0000",
+      "size_bytes": null
+    },
+    {
+      "id": "get_run_alcohol_consumed",
+      "name": "GetRunAlcoholConsumed",
+      "va": "0x144e0b7e0",
+      "confidence": "high",
+      "role": "Returns the per-run consumed-alcohol counter zeroed by AddBattleXP.",
+      "key_offsets": [
+        "this+0x258"
+      ],
+      "calls": [],
+      "pseudocode": "int GetRunAlcoholConsumed() { return *(int*)(this+0x258); } // 2 instructions",
+      "notes": "6-byte body: mov eax,[rcx+0x258]; ret.",
+      "entry_bytes_hex": "8b8158020000c3cccccccccccccccccc",
+      "size_bytes": 6
+    },
+    {
+      "id": "difficulty_preview",
+      "name": "GetDifficultyPreview",
+      "va": "0x144e0abb0",
+      "confidence": "high",
+      "role": "Computes the Difficulty Select / preview struct including four bonus deltas vs level 1.",
+      "key_offsets": [
+        "this+0x238 Coin",
+        "this+0x24c fallback level",
+        "this+0x2d0 rule",
+        "rule+0xf8 cap",
+        "row+0x10 AlcoholMax",
+        "row+0x14 TrickCount",
+        "row+0x18 HandLimit",
+        "row+0x1c LP",
+        "preview+0x10..+0x24"
+      ],
+      "calls": [
+        "0x144e0b670",
+        "0x144e0a7b0?",
+        "0x144e07fb0",
+        "0x144e0b130"
+      ],
+      "pseudocode": "DifficultyPreview GetDifficultyPreview() {\n  Level = 1; MaxLevel = GetMaxPlayerLevel();\n  EffectiveTotalXP = GetEffectiveTotalXP();\n  Coin = *(int*)(this+0x238);\n  lvl = CalcLevelForXP(...); if (!(lvl>=1)) lvl = *(this+0x24c); clamp(lvl,1,MaxLevel);\n  Row = GetLevelRow(lvl);\n  cap = rule ? rule+0xf8 : INT_MAX;\n  out.Level=lvl; out.MaxLevel=MaxLevel; out.EffectiveTotalXP=effXP; out.Coin=Coin;\n  out.AlcoholMax = clamp(Row->AlcoholMax, 0, cap); // +0x10\n  out.LP = Row->LP;                               // +0x14\n  out.InitialHandCount = Row->TrickCount;         // +0x18\n  out.HandLimit = max(Row->HandLimit, 0);         // +0x1c\n  Row1 = GetLevelRow(1);\n  out.AlcoholMaxBonus = max(0, out.AlcoholMax - clamp(Row1->AlcoholMax,0,cap));\n  out.LPBonus = max(0, out.LP - Row1->LP);\n  out.InitialHandCountBonus = max(0, out.InitialHandCount - Row1->TrickCount);\n  out.HandLimitBonus = max(0, out.HandLimit - max(Row1->HandLimit,0));\n  return out;\n}",
+      "notes": "Field offsets +0x10 AlcoholMax(preview), +0x14 LP, +0x18 InitialHandCount, +0x1c HandLimit; delta writes at +0x20..+0x2c confirmed from preview_dump tail. Precise CalcLevelForXP call arguments not fully traced; core arithmetic described.",
+      "entry_bytes_hex": "48895c240848896c2410488974241857",
+      "size_bytes": null
+    },
+    {
+      "id": "add_coin_helper",
+      "name": "AddCoinHelper",
+      "va": "0x144e12820",
+      "confidence": "high",
+      "role": "Clamps and stores Coin at this+0x238, broadcasts delegate changes (used by AddCoin).",
+      "key_offsets": [
+        "this+0x238 Coin",
+        "this+0x2d0 rule",
+        "rule+0xe4 MaxCoins",
+        "this+0x41a one-shot flag"
+      ],
+      "calls": [
+        "0x142302eb0",
+        "0x142f057b0",
+        "0x144de9ec0",
+        "0x144dd9de0"
+      ],
+      "pseudocode": "void AddCoinHelper(int deltaOrValue, bool notifyGain) {\n  int cap = *(this+0x2d0) ? *(int*)(*(this+0x2d0)+0xe4) : INT_MAX; // MaxCoins\n  int old = *(this+0x238);\n  int v = min(cap, arg); if (v < 0) v = 0; // cmovl / cmovg clamp\n  if (v == old) return;\n  *(this+0x238) = v; broadcast coin changed (old,new);\n  if (old > 0 && v == 0) fire zero-coin event;\n  if (notifyGain && v > old) fire gain event (v-old);\n  if (!*(byte*)(this+0x41a)) { *(byte*)(this+0x41a)=1; broadcast flag; }\n}",
+      "notes": "282 bytes (0x144e12820..0x144e12939). Note: this helper clamps the passed value directly; callers compute new coin. Fallback cap INT_MAX when rule null.",
+      "entry_bytes_hex": "48895c2420565741564883ec20488b81",
+      "size_bytes": 282
+    },
+    {
+      "id": "is_fam_overkill",
+      "name": "IsFamOverkill",
+      "va": "0x144df26b0",
+      "confidence": "high",
+      "role": "Evaluates the Overkill condition for the Fam (enemy) alcohol component.",
+      "key_offsets": [
+        "this+0xb8 fam component",
+        "famComp+0x340 status",
+        "status+0x124 alcohol",
+        "status+0x12c max",
+        "playerStatus+0x120 guard byte",
+        "rule+0xec OverkillAlcoholMargin"
+      ],
+      "calls": [
+        "0x144daa4d0 GetExcessAlcohol"
+      ],
+      "pseudocode": "bool IsFamOverkill() {\n  Fam = this+0xb8 ? GetStatus(*(this+0xb8)+0x340) : nullptr;\n  int excess = Fam ? GetExcessAlcohol(Fam) : 0; // max(0, +0x124 - +0x12c)\n  Rule = *(this+0x2d0);\n  int margin = Rule ? max(1, *(int*)(Rule+0xec)) : 10;\n  bool guard = (this+0xb0 && GetStatus(*(this+0xb0)+0x340) &&\n                *(uint8*)(GetStatus(*(this+0xb0)+0x340)+0x120) != 0);\n  return Fam != nullptr && this+0xb0 != nullptr &&\n         GetStatus(*(this+0xb0)+0x340) != nullptr &&\n         excess >= margin && !guard;\n}",
+      "notes": "219 bytes. Margin equality is inclusive (excess >= margin). Default margin 10 when rule null; minimum 1 when set.",
+      "entry_bytes_hex": "48895c24084889742410574883ec2048",
+      "size_bytes": 219
+    },
+    {
+      "id": "get_excess_alcohol",
+      "name": "GetExcessAlcohol",
+      "va": "0x144daa4d0",
+      "confidence": "high",
+      "role": "Returns alcohol over the max as a non-negative int.",
+      "key_offsets": [
+        "component+0x124 current alcohol",
+        "component+0x12c max alcohol"
+      ],
+      "calls": [],
+      "pseudocode": "int GetExcessAlcohol(Component* c) { return max(0, *(int*)(c+0x124) - *(int*)(c+0x12c)); }",
+      "notes": "6 instructions total.",
+      "entry_bytes_hex": "8b912401000033c02b912c01000085d2",
+      "size_bytes": 6
+    },
+    {
+      "id": "calc_victory_coin_reward",
+      "name": "CalcVictoryCoinReward",
+      "va": "0x144ded2b0",
+      "confidence": "high",
+      "role": "Computes battle-win coin reward incl. overkill term then applies coin multipliers.",
+      "key_offsets": [
+        "this+0xb0 player comp",
+        "this+0xb8 fam comp",
+        "comp+0x340 status",
+        "status+0x124 alcohol",
+        "levelAsset+0x54 VictoryCoinMultiplier",
+        "rule+0xf0 OverkillCoinPerAlcohol"
+      ],
+      "calls": [
+        "0x144df17e0",
+        "0x144e0a880",
+        "0x144e0aec0",
+        "0x144df26b0 IsFamOverkill",
+        "0x144daa4d0",
+        "0x144deb5f0 ApplyCoinGainedMultiplier"
+      ],
+      "pseudocode": "int CalcVictoryCoinReward() {\n  int famAlcohol = (this+0xb8 && [*(this+0xb8)+0x340]) ? status->+0x124 : 0;\n  int playerAlcohol = (this+0xb0 && [*(this+0xb0)+0x340]) ? status->+0x124 : 0;\n  double mult = 2.0; // fallback\n  LevelAsset = GetGameLevelAssetByIndex(*(this+0x19c));\n  if (LevelAsset) { float f = *(float*)(LevelAsset+0x54); /* used as multiplier */ mult = f; }\n  double base = mult * (playerAlcohol + famAlcohol);\n  if (IsFamOverkill()) {\n    int excess = GetExcessAlcohol(FamStatus);\n    Rule = *(this+0x2d0);\n    int per = Rule ? max(0, *(int*)(Rule+0xf0)) : 5;\n    base += excess * per;\n  }\n  int reward = clamp(floor(base), 0, INT_MAX);\n  return ApplyCoinGainedMultiplier(reward); // 0x144deb5f0\n}",
+      "notes": "308 bytes. VictoryCoinMultiplier at BCS_GameLevelDataAsset+0x54 per schema property order; all 5 cooked levels omit it -> CDO/default value residual (see blockers).",
+      "entry_bytes_hex": "48895c240848896c2410488974241848",
+      "size_bytes": 308
+    },
+    {
+      "id": "apply_coin_multiplier",
+      "name": "ApplyCoinGainedMultiplier",
+      "va": "0x144deb5f0",
+      "confidence": "high",
+      "role": "Multiplies a positive coin reward by subsystem coin-gained modifiers, floor/clamp.",
+      "key_offsets": [
+        "this+0x398 multiplier A",
+        "this+0x3a0 multiplier B"
+      ],
+      "calls": [],
+      "pseudocode": "int ApplyCoinGainedMultiplier(int reward) {\n  if (reward <= 0) return reward;\n  double a = *(double*)(this+0x398); if (!finite(a) || a < 0) a = 1.0;\n  double b = *(double*)(this+0x3a0); if (!finite(b) || b < 0) b = 1.0;\n  double v = floor((double)reward * a * b); // roundpd imm=1\n  return clamp(v, 0, INT_MAX);\n}",
+      "notes": "Multiplier fields correspond to BCS_MainGameSubsystem CoinGainedMultiplier (33) / FamCoinGainedMultiplier (35) per schema58 property indices; exact mapping A/B to property names inferred from order. Validation pattern finite>=0 else 1.0.",
+      "entry_bytes_hex": "48895c2408574883ec508bda488bf985",
+      "size_bytes": null
+    },
+    {
+      "id": "calc_drink_deck_bonus",
+      "name": "CalcDrinkDeckBonus",
+      "va": "0x144decde0",
+      "confidence": "high",
+      "role": "Computes Drink Deck Bonus from played drinks: sum + 5*special, type multiplier, coin multipliers.",
+      "key_offsets": [
+        "this+0xc8 array begin",
+        "this+0xd0 array end?",
+        "comp+0x4c alcohol value",
+        "comp+0x48 isSpecial byte",
+        "out+0x0 OutSumAlcohol",
+        "out+0x4 OutSpecialDrinkCount",
+        "out+0x8 OutSameAlcoholCount",
+        "out+0xc OutBonusResult"
+      ],
+      "calls": [],
+      "pseudocode": "void CalcDrinkDeckBonus(int* outSum, int* outSpecial, int* outSame, int* outBonus) {\n  *outSum=*outSpecial=*outSame=*outBonus=0;\n  Map<int,int> counts; int sum=0, special=0;\n  for (Comp* c in *(TArray<Comp*>*)this+0xc8) {\n    int a = *(int*)(c+0x4c); sum += a;\n    if (*(uint8*)(c+0x48)) special++;\n    counts[a]++;\n  }\n  int same = max(counts.values(), 0);\n  int base = sum + 5*special;\n  if (same == 2) base = (int)floor((double)base * 1.5);\n  else if (same == 3) base = base * 2;\n  *outSum=sum; *outSpecial=special; *outSame=same;\n  if (base <= 0) { *outBonus=0; return; }\n  double a = *(double*)(this+0x398), b=*(double*)(this+0x3a0); // validated finite>=0 else 1.0\n  *outBonus = clamp(floor((double)base * a * b), 0, INT_MAX);\n}",
+      "notes": "1120 bytes. Exact same-count handling for >3 not observed in shipped deck rules; vector deck_three_same_double covers maxCount==3. OutBonusResult is the value later formatted by MakeSignedNumberText.",
+      "entry_bytes_hex": "4c8bdc55498d6b884881ec7001000048",
+      "size_bytes": 1120
+    },
+    {
+      "id": "make_signed_number_text",
+      "name": "MakeSignedNumberText",
+      "va": "0x144e57270",
+      "confidence": "high",
+      "role": "Formats an int with explicit + / - sign, optional leading space, absolute value digits.",
+      "key_offsets": [
+        "string literals 0x146925788 space, 0x1469220a0 empty, 0x1469372b8 '+', 0x1469372b0 '-', format 0x147120488 '{0}{1}{2}'"
+      ],
+      "calls": [
+        "0x1411f23c0 int->text",
+        "0x14129e710 format"
+      ],
+      "pseudocode": "FText MakeSignedNumberText(int value, bool leadingSpace) {\n  FText digits = IntToText(abs(value)); // 0x1411f23c0\n  FText prefix = leadingSpace ? TEXT(\" \") : TEXT(\"\");\n  FText sign   = (value >= 0) ? TEXT(\"+\") : TEXT(\"-\");\n  return Format(TEXT(\"{0}{1}{2}\"), prefix, sign, digits);\n}",
+      "notes": "Full disassembly in work/p42/msnt_full.txt. Zero yields '+0'. INT_MIN handled via abs (int) then digit conversion; vector signed_int_min expects '-2147483648'.",
+      "entry_bytes_hex": "48895c240848896c2410565741564881",
+      "size_bytes": null
+    },
+    {
+      "id": "make_signed_number_text_wrapper",
+      "name": "MakeSignedNumberTextWrapper",
+      "va": "0x144d24680",
+      "confidence": "medium",
+      "role": "Wrapper around MakeSignedNumberText used by UI call sites.",
+      "key_offsets": [],
+      "calls": [
+        "0x144e57270"
+      ],
+      "pseudocode": "FText MakeSignedNumberTextWrapper(int value, bool leadingSpace) { return MakeSignedNumberText(value, leadingSpace); }",
+      "notes": "Wrapper observed in earlier session; exact argument shuffle not re-disassembled.",
+      "entry_bytes_hex": "48895c24084889742418574883ec4033",
+      "size_bytes": null
+    },
+    {
+      "id": "status_handle_clicked",
+      "name": "BCS_StatusCheckButton::HandleClicked",
+      "va": "0x144e88f00",
+      "confidence": "high",
+      "role": "StatusCheckButton click handler: opens HandCheck when Phase==3 else StatusCheck.",
+      "key_offsets": [
+        "this+0x338 Phase byte (HandCheck==3)",
+        "this+0x340 widget",
+        "global byte 0x149f7a8"
+      ],
+      "calls": [
+        "0x144e8d6a0 OpenHandCheck",
+        "0x144e8e1b0 OpenStatusCheck"
+      ],
+      "pseudocode": "void HandleClicked() {\n  if (*(uint8*)(this+0x338) == 3) OpenHandCheck(); // 0x144e8d6a0\n  else OpenStatusCheck();                           // 0x144e8e1b0\n}",
+      "notes": "Confirms HandCheckButton/StatusCheckButton share the same phase byte +0x338 (enum value 3 = HandCheck).",
+      "entry_bytes_hex": "40534883ec20488b01488bd9ff907001",
+      "size_bytes": null
+    },
+    {
+      "id": "open_hand_check",
+      "name": "OpenHandCheck",
+      "va": "0x144e8d6a0",
+      "confidence": "medium",
+      "role": "Opens HandCheck UI from StatusCheckButton.",
+      "key_offsets": [],
+      "calls": [],
+      "pseudocode": "void OpenHandCheck() { /* creates/shows HandCheck widget; details not transcribed */ }",
+      "notes": "Call target from HandleClicked 0x144e88f00; name inferred from phase semantics.",
+      "entry_bytes_hex": "48895c24084889742410574883ec2048",
+      "size_bytes": null
+    },
+    {
+      "id": "open_status_check",
+      "name": "OpenStatusCheck",
+      "va": "0x144e8e1b0",
+      "confidence": "medium",
+      "role": "Opens StatusCheck UI from StatusCheckButton when Phase != 3.",
+      "key_offsets": [],
+      "calls": [],
+      "pseudocode": "void OpenStatusCheck() { /* creates/shows StatusCheck widget; details not transcribed */ }",
+      "notes": "Call target from HandleClicked 0x144e88f00.",
+      "entry_bytes_hex": "48895c24084889742410574883ec2048",
+      "size_bytes": null
+    },
+    {
+      "id": "get_skill_rank_map",
+      "name": "GetSkillRankFromMap",
+      "va": "0x144e0b7f0",
+      "confidence": "high",
+      "role": "Hash-map lookup of persisted skill rank in progress subsystem +0x388 area.",
+      "key_offsets": [
+        "this+0x388 map",
+        "key skillID int",
+        "entry value int at +8"
+      ],
+      "calls": [],
+      "pseudocode": "int GetSkillRankFromMap(int skillId) {\n  // open-addressed map: bucket = this+0x370, entries at this+0x338 (stride 0x10), count/keys at +0x36c/+0x380\n  return map.Find(skillId); // returns 0 if absent (-1 sentinel chains)\n}",
+      "notes": "Map layout partially decoded; entry struct stride 0x30 in another path (key +0, value +8, FText +0x10 with flags at +0x18) matches the 'unreferenced +0x18' FText flag word.",
+      "entry_bytes_hex": "8b81400300004c8bc93b816c03000074",
+      "size_bytes": null
+    },
+    {
+      "id": "get_effective_trick_rank",
+      "name": "GetEffectiveTrickRank",
+      "va": "0x144dce5f0",
+      "confidence": "medium",
+      "role": "Computes effective rank used for trick rank display/effects from stored rank, alcohol and skill thresholds.",
+      "key_offsets": [
+        "arg skill item",
+        "arg+0x34 skillID",
+        "playerStatus+0x124 current alcohol",
+        "playerStatus+0x12c max alcohol",
+        "component+0x47c float scale",
+        "component+0x488 int base",
+        "this+0x388 rank map"
+      ],
+      "calls": [
+        "0x142f072e0",
+        "0x144e0b7f0",
+        "0x144cfc2d0",
+        "0x144d49b10",
+        "0x144dce9d0",
+        "0x144dcfc10"
+      ],
+      "pseudocode": "int GetEffectiveTrickRank(SkillItem* item, ..., PlayerCtx* ctx) {\n  int stored = item ? GetSkillRankFromMap(item->SkillItemID /*+0x34*/) : 0;\n  int maxRank = clamp(stored, 0, 3); // edx\n  PlayerComp = GetPlayerComponent(ctx); if (!PlayerComp) return 0;\n  Status = PlayerComp+0x340; if (!Status) return 0;\n  int currentAlcohol = *(int*)(Status+0x124);\n  int helper = RankHelper(0x144dce9d0)(...); // edi\n  int thresholds[4]; BuildRankThresholds(item, thresholds, *(int*)(Status+0x12c)); // 0x144dcfc10\n  float scale = *(float*)(Ctx+0x47c); int signBase = *(int*)(Ctx+0x488);\n  for (int r = maxRank; r >= 1; --r) {\n    int idx = min(r, 3);\n    int req = signBase - ((int)(1.0f - 2.0f*scale*(float)thresholds[idx]) >> 1);\n    if (helper != 0) req = max(0, req + helper);\n    if (currentAlcohol >= req) return r;\n  }\n  return 0;\n}",
+      "notes": "Structure confirmed from disasm 0x144dce5f0..; exact meaning/identity of [rbp+0x47c]/[rbp+0x488] and helper 0x144dce9d0 result not resolved -> U19 residual. Threshold array builder 0x144dcfc10 fully recovered.",
+      "entry_bytes_hex": "4c8bdc5641564883ec78488b05ff07a2",
+      "size_bytes": null
+    },
+    {
+      "id": "build_rank_thresholds",
+      "name": "BuildRankThresholds",
+      "va": "0x144dcfc10",
+      "confidence": "high",
+      "role": "Builds the 4 int32 rank-alcohol thresholds from a skill item's RankRequiredAlcohol / mode.",
+      "key_offsets": [
+        "item+0x84 RequiredAlcohol",
+        "item+0x88 percentage flag",
+        "item+0x90 RankRequiredAlcohol data",
+        "item+0x98 RankRequiredAlcohol count",
+        "item+0xa0 mode byte (1=OffsetFromAlcoholMax)"
+      ],
+      "calls": [],
+      "pseudocode": "void BuildRankThresholds(SkillItem* item, int out[4], int alcoholMax) {\n  int count = *(int*)(item+0x98);\n  if (count == 0) { // fallback: single RequiredAlcohol (percentage branch unexercised by shipped assets)\n    int r9 = 0;\n    if (*(uint8*)(item+0x88) && alcoholMax > 0) r9 = -((int)(1.0f - const*alcoholMax*RequiredAlcohol) >> 1);\n    out[0]=out[1]=out[2]=out[3]=r9; return;\n  }\n  int* arr = *(int**)(item+0x90); int prev = 0;\n  for (int i=0;i<4;++i) {\n    int idx = min(count-1, i); int t = arr[idx];\n    if (*(uint8*)(item+0xa0) == 1) t = (alcoholMax > 0) ? t + alcoholMax : 0;\n    if (t < 0) t = 0; if (t < prev) t = prev; // cumulative max\n    out[i] = t; prev = t;\n  }\n}",
+      "notes": "Recovered from 0x144dcfc10 disasm + schema58. Shipped values: skills 1/7 [1,13,25,37]; 2/3/6/8/10 [2,14,26,38]; 4/5 [10,22,34,46]; 9 [-4,-3,-2,-1] mode OffsetFromAlcoholMax.",
+      "entry_bytes_hex": "48895c24088b8198000000458bd04c8b",
+      "size_bytes": null
+    },
+    {
+      "id": "rank_helper",
+      "name": "RankAdjustmentHelper",
+      "va": "0x144dce9d0",
+      "confidence": "low",
+      "role": "Produces the per-skill adjustment added to rank requirements in GetEffectiveTrickRank.",
+      "key_offsets": [
+        "skill descriptor +0x2b0..+0x2c0",
+        "returns int at +0x2bc"
+      ],
+      "calls": [
+        "0x144dd0190",
+        "0x144dce5b0",
+        "0x144cff6e0",
+        "0x142f072e0",
+        "0x141189300"
+      ],
+      "pseudocode": "int RankAdjustmentHelper(...) { /* null/gate checks then returns int derived from +0x2bc of a found descriptor; exact formula not resolved -> U19 */ }",
+      "notes": "Marked low confidence; included for transparency of the residual.",
+      "entry_bytes_hex": "48895c2418488974242055574156488d",
+      "size_bytes": null
+    },
+    {
+      "id": "get_default_modifiers",
+      "name": "GetDefaultDifficultyModifiers",
+      "va": "0x144de61c0",
+      "confidence": "medium",
+      "role": "Returns default BCS_DifficultyModifiers block used in Normal difficulty (and when rule absent).",
+      "key_offsets": [
+        "modifiers block layout: +0x40 rule block base, +0x44 XPMultiplier"
+      ],
+      "calls": [],
+      "pseudocode": "DifficultyModifiers* GetDefaultDifficultyModifiers() { return global/CDO default modifiers block; }",
+      "notes": "Referenced from GetEffectiveTotalXP_Internal when difficulty!=1 or rule null. CDO contents (all modifier defaults) are un-serialized and blocked by U07.",
+      "entry_bytes_hex": "4883ec288b0d26d1d80365488b042558",
+      "size_bytes": null
+    }
+  ],
+  "formulas": [
+    {
+      "id": "F01_cumulative_xp_table",
+      "name": "GetCumulativeXPTable",
+      "confidence": "high",
+      "expression": "out[k] = sum_{i=1..k+1} (difficulty==1 && XPToThisLevelHard[i]>=0 ? XPToThisLevelHard[i] : XPToThisLevel[i])",
+      "normal": [
+        0,
+        30,
+        63,
+        100,
+        141,
+        186,
+        236,
+        290,
+        349,
+        413,
+        482,
+        557,
+        637,
+        723,
+        815,
+        913,
+        1018,
+        1129,
+        1247,
+        1372
+      ],
+      "hard": [
+        0,
+        33,
+        71,
+        115,
+        165,
+        222,
+        286,
+        357,
+        436,
+        523,
+        619,
+        724,
+        838,
+        962,
+        1096,
+        1241,
+        1397,
+        1564,
+        1743,
+        1934
+      ],
+      "evidence": [
+        "0x144e0a7b0",
+        "DT_PlayerLevelStatus rows 1..20",
+        "vectors cum_normal_20, cum_hard_20"
+      ],
+      "vectors": [
+        "cum_normal_20",
+        "cum_hard_20",
+        "cum_demo_forces_normal",
+        "cum_hard_negative_falls_back_normal"
+      ]
+    },
+    {
+      "id": "F02_max_player_level",
+      "name": "GetMaxPlayerLevel",
+      "confidence": "high",
+      "expression": "n = DT ? rowCount(DT) : 20; n = max(n,1); if (rule && rule+0x180 >= 1) n = min(rule+0x180, n); return n",
+      "evidence": [
+        "0x144e0b670",
+        "vectors maxlevel_*"
+      ],
+      "vectors": [
+        "maxlevel_dt_table_count",
+        "maxlevel_no_dt_default_20",
+        "maxlevel_override_clamped_to_table",
+        "maxlevel_override_used_when_smaller",
+        "maxlevel_override_ignored_below_1"
+      ]
+    },
+    {
+      "id": "F03_calc_level_for_xp",
+      "name": "CalcLevelForXP",
+      "confidence": "high",
+      "expression": "acc=0; for level=1..max: acc += per-row XP (hard col if diff==1 and hard>=0); if xp<acc return max(level-1,1); return max; missing DT -> 1",
+      "evidence": [
+        "0x144e07fb0",
+        "vectors level_*"
+      ],
+      "vectors": [
+        "level_xp_30",
+        "level_xp_63",
+        "level_xp_1371",
+        "level_xp_1372",
+        "level_hard_xp_33",
+        "level_override_max5_at_141",
+        "level_missing_table_returns_1"
+      ]
+    },
+    {
+      "id": "F04_effective_total_xp",
+      "name": "GetEffectiveTotalXP",
+      "confidence": "high",
+      "expression": "raw=max(TotalXP,0); m = (diff==1) ? XPMultiplier(mods+0x44) : 1.0; m = (finite(m)&&m>=0)?m:1.0; return clamp(floor(raw*m),0,INT_MAX)",
+      "evidence": [
+        "0x144e07f00",
+        "0x144e0ad70",
+        "0x144e0aad0",
+        "vectors effxp_*"
+      ],
+      "vectors": [
+        "effxp_normal_no_mult",
+        "effxp_hard_1.5",
+        "effxp_hard_1.25_floor",
+        "effxp_negative_total_clamped_0",
+        "effxp_nan_mult_fallback_1",
+        "effxp_clamp_int_max"
+      ]
+    },
+    {
+      "id": "F05_apply_level_row_lp",
+      "name": "ApplyLevelRow / LP transfer",
+      "confidence": "high",
+      "expression": "ApplyLevelRow: MaxLP=LP=row.LP; OnLevelUp: LP'=clamp(LP+max(0,newMaxLP-oldMaxLP),0,newMaxLP); SetLP clamps [0,MaxLP]",
+      "evidence": [
+        "0x144e05e50",
+        "0x144e05570 lines 0x144e05663..0x144e056a7",
+        "vectors levelrow_*, lp_*"
+      ],
+      "vectors": [
+        "levelrow_lvl1_lp_0",
+        "levelrow_lvl3_lp_1",
+        "lp_gain_levelup_0_to_1",
+        "lp_loss_when_max_drops"
+      ]
+    },
+    {
+      "id": "F06_difficulty_preview",
+      "name": "GetDifficultyPreview",
+      "confidence": "medium",
+      "expression": "preview fields from row(CalcLevelForXP); deltas vs row(1) clamped >=0; AlcoholMax capped by rule+0xf8",
+      "evidence": [
+        "0x144e0abb0",
+        "preview_dump.txt",
+        "vectors preview_*"
+      ],
+      "vectors": [
+        "preview_lvl3_alcohol_max",
+        "preview_bonus_alcohol",
+        "preview_bonus_lp",
+        "preview_bonus_hand_limit",
+        "preview_alcohol_capped_by_rule"
+      ]
+    },
+    {
+      "id": "F07_calc_victory_coin_reward",
+      "name": "CalcVictoryCoinReward + ApplyCoinGainedMultiplier",
+      "confidence": "high",
+      "expression": "base = mult*(famAlcohol+playerAlcohol); if IsFamOverkill: base += excess*max(0,per); reward=clamp(floor(base),0,INT_MAX); out=clamp(floor(reward*a*b),0,INT_MAX) (reward<=0 returns 0)",
+      "evidence": [
+        "0x144ded2b0",
+        "0x144deb5f0",
+        "0x144df26b0",
+        "vectors coin_reward_*"
+      ],
+      "vectors": [
+        "coin_reward_base_no_overkill",
+        "coin_reward_with_overkill_excess",
+        "coin_reward_level_fallback_2",
+        "coin_reward_rule_null_per_alcohol_fallback_5",
+        "coin_reward_floor_not_round",
+        "coin_reward_invalid_mults_fallback_1"
+      ]
+    },
+    {
+      "id": "F08_is_fam_overkill",
+      "name": "IsFamOverkill",
+      "confidence": "high",
+      "expression": "excess=max(0, famCurrent-famMax); margin=rule?max(1,rule+0xec):10; overkill = famPresent && playerPresent && excess>=margin && playerStatus[0x120]==0",
+      "evidence": [
+        "0x144df26b0",
+        "0x144daa4d0",
+        "vectors overkill_*"
+      ],
+      "vectors": [
+        "overkill_exactly_margin_true",
+        "overkill_below_margin_false",
+        "overkill_guard_byte_blocks",
+        "overkill_margin_min_1",
+        "overkill_margin_fallback_10_when_rule_null"
+      ]
+    },
+    {
+      "id": "F09_calc_drink_deck_bonus",
+      "name": "CalcDrinkDeckBonus",
+      "confidence": "high",
+      "expression": "sum=\u03a3alcohol; special=count(isSpecial); base=sum+5*special; same==2 -> floor(base*1.5); same==3 -> base*2; bonus=clamp(floor(base*a*b),0,INT_MAX) (base<=0 -> 0)",
+      "evidence": [
+        "0x144decde0",
+        "vectors deck_*"
+      ],
+      "vectors": [
+        "deck_two_same_floor_40",
+        "deck_three_same_double",
+        "deck_mixed_no_type_bonus",
+        "deck_multipliers_floor",
+        "deck_invalid_mult_fallback",
+        "deck_single_special_type1_no_multiplier"
+      ]
+    },
+    {
+      "id": "F10_make_signed_number_text",
+      "name": "MakeSignedNumberText",
+      "confidence": "high",
+      "expression": "(leadingSpace ? ' ' : '') + (value>=0 ? '+' : '-') + decimal(abs(value))",
+      "evidence": [
+        "0x144e57270",
+        "msnt_full.txt",
+        "vectors signed_*"
+      ],
+      "vectors": [
+        "signed_zero_plus0",
+        "signed_positive",
+        "signed_negative",
+        "signed_int_min"
+      ]
+    },
+    {
+      "id": "F11_add_coin_clamp",
+      "name": "AddCoinHelper clamp",
+      "confidence": "high",
+      "expression": "cap = rule ? rule+0xe4 : INT_MAX; v = max(0, min(cap, arg)); store this+0x238 if changed",
+      "evidence": [
+        "0x144e12820",
+        "vectors addcoin_*"
+      ],
+      "vectors": [
+        "addcoin_clamp_rule_maxcoins",
+        "addcoin_clamp_negative_0",
+        "addcoin_exact_cap",
+        "addcoin_rule_null_intmax"
+      ]
+    },
+    {
+      "id": "F12_rank_thresholds",
+      "name": "BuildRankThresholds (0x144dcfc10)",
+      "confidence": "high",
+      "expression": "for i=0..3: idx=min(count-1,i); t=arr[idx]; if mode==1: t = alcoholMax>0 ? t+alcoholMax : 0; t=max(0,t); t=max(t,prev); out[i]=t",
+      "evidence": [
+        "0x144dcfc10",
+        "DA_SkillItemV2_0001..0010 RankRequiredAlcohol",
+        "vectors rank_thresh_*"
+      ],
+      "vectors": [
+        "rank_thresh_skill1_absolute",
+        "rank_thresh_skill4_absolute",
+        "rank_thresh_skill9_at_alcoholmax16",
+        "rank_thresh_offset_clamped_zero",
+        "rank_thresh_cumulative_max",
+        "rank_thresh_short_array_clamped"
+      ]
+    },
+    {
+      "id": "F13_board_count_up_play_rate",
+      "name": "WB_MainGame_Board_Score CountUpPlayRate",
+      "confidence": "medium",
+      "expression": "playRate = 1.0 / ((GetAlcoholUpdateEffectDuration(CountUpLength)/CountUpLength)/Change.EndTime) = CountUpLength*EndTime/Duration; fallback 1.0 on non-positive/non-finite",
+      "evidence": [
+        "board_flow.txt @1166..@1560",
+        "vectors playrate_*"
+      ],
+      "vectors": [
+        "playrate_10x0.5_over_2.5",
+        "playrate_20x1_over_2",
+        "playrate_nonpositive_duration_fallback"
+      ]
+    },
+    {
+      "id": "F14_wb_coin_step_tick",
+      "name": "WB_Coin Step and tick",
+      "confidence": "high",
+      "expression": "Step=max(1,(abs(Goal-Current)+24)/25) integer division; tick: Current=clamp(Goal, Current-Step, Current+Step); timer 0.02s",
+      "evidence": [
+        "coin_flow.txt @126..@335 @2431..@2595",
+        "vectors coin_step_*, coin_tick_*"
+      ],
+      "vectors": [
+        "coin_step_25",
+        "coin_step_26",
+        "coin_tick_gain_start",
+        "coin_tick_reach_goal_clamped",
+        "coin_tick_loss"
+      ]
+    },
+    {
+      "id": "F15_get_difficulty",
+      "name": "GetDifficulty",
+      "confidence": "high",
+      "expression": "if demo: 0; if rule && rule+0x120>1 && levelIndex==rule+0x120: 1; else savedByte(+0x254)!=0",
+      "evidence": [
+        "0x144e0aad0",
+        "vectors difficulty_*"
+      ],
+      "vectors": [
+        "difficulty_rule_gate_match_hard",
+        "difficulty_rule_gate_nomatch_saved",
+        "difficulty_no_rule_saved0"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "topic": "Cumulative XP table construction",
+      "status": "confirmed",
+      "resolution": "GetCumulativeXPTable 0x144e0a7b0 prefix-sums per-row XPToThisLevel (+0x8) for Normal or XPToThisLevelHard (+0xc) for Hard when hard>=0, over level 1..GetMaxPlayerLevel. Normal [0,30,63,100,141,186,236,290,349,413,482,557,637,723,815,913,1018,1129,1247,1372]; Hard [0,33,71,115,165,222,286,357,436,523,619,724,838,962,1096,1241,1397,1564,1743,1934]. Demo forces Normal. Negative hard entry falls back to normal column per row.",
+      "evidence": [
+        "0x144e0a7b0",
+        "0x144e0b130",
+        "vectors cum_normal_20/cum_hard_20/cum_demo_forces_normal"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "H2",
+      "topic": "Player level indexing and max",
+      "status": "confirmed",
+      "resolution": "Levels are 1-based (NewGame sets +0x24c=1; CalcLevelForXP returns 1..max). GetMaxPlayerLevel 0x144e0b670 returns DT row count (default 20 if DT null), clamped >=1, then if rule+0x180 (MaxPlayerLevelOverride) >= 1 returns min(override, rowCount). CalcLevelForXP 0x144e07fb0 sums per-row XP increments (NOT cumulative array), returns max(level-1,1) when xp<runningSum, else maxLevel.",
+      "evidence": [
+        "0x144e0b670",
+        "0x144e07fb0",
+        "vectors maxlevel_*, level_*"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "H3",
+      "topic": "Run XP source and AddBattleXP / Hard multiplier",
+      "status": "resolved_with_residual",
+      "resolution": "GetRunAlcoholConsumed 0x144e0b7e0 returns *(int*)(this+0x258). AddBattleXP 0x144e05570 takes xpAmount in r8d (WB_GameOver passes GetRunAlcoholConsumed()), zeroes +0x258, clamps xpAmount>=0, stores min(TotalXP + xpAmount, INT_MAX) at +0x250 (raw XP, 1 XP per consumed alcohol), computes EffectiveTotalXP = floor(raw * XPMultiplier when Hard else 1.0) via 0x144e07f00, then CalcLevelForXP uses Hard or Normal per-row XP column. HardModifiers.XPMultiplier value (mods+0x44) is un-serialized in cooked data; code validates finite/>=0 else 1.0.",
+      "evidence": [
+        "0x144e05570",
+        "0x144e0ad70",
+        "0x144e07f00",
+        "0x144e0b7e0",
+        "vectors effxp_*, level_hard_*"
+      ],
+      "confidence": "high for control flow; residual CDO value of XPMultiplier",
+      "remaining": "XPMultiplier CDO default (and 6 other HardModifiers defaults) not present in cooked assets (U07).",
+      "next_probe": "Dump BCS_DifficultyModifiers CDO via debugger/reflection or locate constructor immediates for mods+0x44."
+    },
+    {
+      "id": "H4",
+      "topic": "GetLevelParams and GetLevelUpParamDiff semantics",
+      "status": "partially_resolved",
+      "resolution": "GetLevelParams 0x144e0b060 looks up the level row and returns an 8-property param struct built by 0x144e03bd0; GetLevelUpParamDiff 0x144e0b1c0 returns empty if either row missing, else 0x144e03bf0 diff struct. Display keys: AlcoholMax(+0x10)->SYS_05BTN_MNU_020, LP->SYS_05BTN_MNU_021, TrickCount(+0x14)->SYS_05BTN_MNU_022, HandLimit(+0x18)->SYS_05BTN_MNU_023.",
+      "evidence": [
+        "0x144e0b060",
+        "0x144e0b1c0",
+        "0x144e03bd0",
+        "0x144e03bf0",
+        "WB_GameOver GetDisplayGrowthName @0..@200"
+      ],
+      "confidence": "high for lookup/wrapping and 4 display keys; medium for diff field wiring",
+      "remaining": "Exact old/new delta field wiring inside 0x144e03bf0 and display keys for SoulCapacity/SoulVariety not transcribed.",
+      "next_probe": "Linearly disassemble 0x144e03bd0 and 0x144e03bf0 and cross-check BCS_LevelUpParamDiff property names in schema58."
+    },
+    {
+      "id": "H5",
+      "topic": "LP column interpretation",
+      "status": "refuted",
+      "resolution": "Refuted the additive-bonus hypothesis: ApplyLevelRow 0x144e05e50 writes MaxLP and LP both equal to row.LP (+0x1c); NewGame applies row 1 giving LP=MaxLP=0. AddBattleXP on level-up computes LP' = clamp(oldLP + max(0,newMaxLP-oldMaxLP), 0, newMaxLP) and stores at +0x244; SetLP clamps [0,MaxLP]. So LP is absolute stored lives value, not a delta on a hidden base; value 0 at level 1 is what the shipped DT contains.",
+      "evidence": [
+        "0x144e05e50",
+        "0x144e05570",
+        "vectors levelrow_lvl1_lp_0, levelrow_lvl3_lp_1, lp_gain_levelup_0_to_1"
+      ],
+      "confidence": "high for native field writes; runtime lives handling beyond these fields not probed"
+    },
+    {
+      "id": "H6",
+      "topic": "Difficulty effect scope",
+      "status": "resolved_with_residual",
+      "resolution": "GetDifficulty 0x144e0aad0 returns Hard when rule+0x120 > 1 and levelIndex==rule+0x120, else saved byte this+0x254 (demo build always false). Confirmed difficulty consumers: Hard XP table column (GetCumulativeXPTable/CalcLevelForXP), XPMultiplier (GetEffectiveTotalXP), serialized HardModifiers: FamAlcoholMaxMultiplier 1.5, FamSkillComboWeightMultipliers 0006 x2.0, FamSkillsIgnoringFamAlcoholCondition 0006. Other modifier fields are declared but un-serialized.",
+      "evidence": [
+        "0x144e0aad0",
+        "0x144e0a7b0",
+        "0x144e07f00",
+        "main_game_rule.json HardModifiers"
+      ],
+      "confidence": "high for confirmed fields; blocked for remaining modifiers",
+      "remaining": "CDO defaults for the other BCS_DifficultyModifiers fields unknown (U07).",
+      "next_probe": "Dump CDO of BCS_DifficultyModifiers (all fields) via debugger or constructor analysis."
+    },
+    {
+      "id": "H7",
+      "topic": "Victory / Battle coin formula",
+      "status": "confirmed",
+      "resolution": "CalcVictoryCoinReward 0x144ded2b0: famAlcohol = famStatus+0x124 if present else 0; playerAlcohol = playerStatus+0x124 if present else 0; base multiplier from level asset +0x54 (VictoryCoinMultiplier) with code fallback 2.0 if level/asset null; base = mult*(player+fam); if IsFamOverkill: base += excess*max(0, rule+0xf0) (fallback 5 if rule null); reward = clamp(floor(base),0,INT_MAX); ApplyCoinGainedMultiplier 0x144deb5f0 (reward<=0 returns 0) multiplies doubles +0x398 and +0x3a0 (finite/>=0 else 1.0), floor, clamp [0,INT_MAX].",
+      "evidence": [
+        "0x144ded2b0",
+        "0x144deb5f0",
+        "0x144df26b0",
+        "vectors coin_reward_*"
+      ],
+      "confidence": "high for formula; residual for CDO default of VictoryCoinMultiplier",
+      "remaining": "All 5 cooked game level assets omit VictoryCoinMultiplier (+0x54); CDO default value not observed.",
+      "next_probe": "Dump BCS_GameLevelDataAsset CDO +0x54 or breakpoint 0x144ded2b0 with level asset and read float."
+    },
+    {
+      "id": "H8",
+      "topic": "DrinkDeckBonus formula",
+      "status": "confirmed",
+      "resolution": "CalcDrinkDeckBonus 0x144decde0 writes OutSumAlcohol=\u03a3 drink+0x4c, OutSpecialDrinkCount=count drink+0x48!=0, OutSameAlcoholCount=max multiplicity of an alcohol value; base=sum+5*special; same==2 -> floor(base*1.5), same==3 -> base*2; OutBonusResult=clamp(floor(base*a*b),0,INT_MAX) using the same +0x398/+0x3a0 multipliers, 0 when base<=0.",
+      "evidence": [
+        "0x144decde0",
+        "WB_MainGame_DrinkDeckBonus @60..@2825",
+        "vectors deck_*"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "H9",
+      "topic": "Overkill definition and reward",
+      "status": "partially_resolved",
+      "resolution": "IsFamOverkill 0x144df26b0: excess=max(0,fam+0x124-fam+0x12c); margin = rule ? max(1,rule+0xec) : 10; overkill true iff fam and player status components exist, excess >= margin (inclusive), and playerStatus byte +0x120 == 0 (guard). Reward adds excess * max(0, rule+0xf0) to coin base (fallback 5). WB_OverkillBonus widget has an empty widget tree/0 functions; only CDO text key SYS_05BTN_ING_070 ('Overkill Bonus'), BandPosition (36,290), BandSize (430,34), font 20.",
+      "evidence": [
+        "0x144df26b0",
+        "0x144daa4d0",
+        "0x144ded2b0",
+        "schema58 WB_OverkillBonus",
+        "vectors overkill_*"
+      ],
+      "confidence": "high for predicate/reward; blocked for widget runtime display logic",
+      "remaining": "WB_OverkillBonus has no serialized widget tree/scripts; visibility/value driver not observable from cooked asset.",
+      "next_probe": "Runtime breakpoint on IsFamOverkill return and on WB_OverkillBonus visibility; inspect ShowOverkillBonus / CS_Battle_Win calls."
+    },
+    {
+      "id": "H10",
+      "topic": "Lose/draw coin handling",
+      "status": "partially_resolved",
+      "resolution": "Decoded event scripts: CS_Battle_Lose starts search mode and has no AddCoin call (no direct coin award). CS_Battle_Win and CS_Battle_Draw both call AddCoinBattleWin_C then HideCoinUI_C; AddCoinBattleWin_C invokes CalcVictoryCoinReward -> AddCoin. GA_MainGameState_BustPlayer with LP>0 after WaitDelay(2) uses RandomBool coin flip; exact branch consequences unresolved.",
+      "evidence": [
+        "event_scripts_decoded.json CS_Battle_Win/Draw/Lose",
+        "GA_MainGameState_BustPlayer @3285..@3921"
+      ],
+      "confidence": "high for scripted call order; medium for draw reward equivalence",
+      "remaining": "BP_ChobiCommand_AddCoinBattleWin_C graph and BustPlayer random branch consequences not decoded.",
+      "next_probe": "Disassemble BP_ChobiCommand_AddCoinBattleWin_C and GA_MainGameState_BustPlayer @3285..@3921."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U01",
+      "topic": "GetCumulativeXPTable arithmetic",
+      "status": "resolved",
+      "resolution": "0x144e0a7b0 prefix-sums selected per-row column (hard fallback per row on negative); demo forces normal; max level from GetMaxPlayerLevel. Vectors match both shipped tables.",
+      "evidence": [
+        "0x144e0a7b0",
+        "0x144e0b130",
+        "0x144e0b670"
+      ],
+      "vector_refs": [
+        "cum_normal_20",
+        "cum_hard_20",
+        "cum_demo_forces_normal",
+        "cum_hard_negative_falls_back_normal"
+      ]
+    },
+    {
+      "id": "U02",
+      "topic": "1-based level indexing / GetMaxPlayerLevel override",
+      "status": "resolved",
+      "resolution": "CalcLevelForXP 0x144e07fb0 is 1-based; GetMaxPlayerLevel 0x144e0b670 uses DT row count default 20, clamp>=1, override rule+0x180 if >=1 then min(override,count). NewGame sets level field +0x24c=1.",
+      "evidence": [
+        "0x144e0b670",
+        "0x144e07fb0",
+        "vectors maxlevel_*, level_*"
+      ],
+      "vector_refs": [
+        "maxlevel_dt_table_count",
+        "maxlevel_no_dt_default_20",
+        "maxlevel_override_clamped_to_table",
+        "maxlevel_override_used_when_smaller",
+        "maxlevel_override_ignored_below_1",
+        "level_xp_63",
+        "level_xp_1372"
+      ]
+    },
+    {
+      "id": "U03",
+      "topic": "AddBattleXP result and Hard XPMultiplier",
+      "status": "resolved_core",
+      "resolution": "AddBattleXP 0x144e05570: arg r8d = xp amount (WB_GameOver passes GetRunAlcoholConsumed()=+0x258); stores raw TotalXP=min(old+arg,INT_MAX) at +0x250; effective XP = floor(raw*XPMultiplier) on Hard via 0x144e07f00; level via CalcLevelForXP; returns LevelUpParamDiff; LP transfer clamp(oldLP+max(0,newMax-oldMax),0,newMax).",
+      "evidence": [
+        "0x144e05570",
+        "0x144e0ad70",
+        "0x144e07f00",
+        "0x144e07fb0",
+        "vectors effxp_*, level_*"
+      ],
+      "remaining": "XPMultiplier CDO value (mods+0x44) un-serialized in cooked data.",
+      "next_probe": "Dump BCS_DifficultyModifiers CDO mods+0x44 or breakpoint 0x144e07f6a (multiplier load) in Hard run.",
+      "vector_refs": [
+        "effxp_normal_no_mult",
+        "effxp_hard_1.5",
+        "effxp_hard_1.25_floor",
+        "effxp_nan_mult_fallback_1",
+        "level_hard_xp_33"
+      ]
+    },
+    {
+      "id": "U04",
+      "topic": "GetLevelParams / GetLevelUpParamDiff row + display key contents",
+      "status": "partially_resolved",
+      "resolution": "GetLevelParams 0x144e0b060 -> GetLevelRow + 0x144e03bd0 8-property struct; GetLevelUpParamDiff 0x144e0b1c0 -> rows + 0x144e03bf0 diff struct. Display keys confirmed for AlcoholMax (SYS_05BTN_MNU_020), LP (021), TrickCount (022), HandLimit (023).",
+      "evidence": [
+        "0x144e0b060",
+        "0x144e0b1c0",
+        "0x144e03bd0",
+        "0x144e03bf0",
+        "WB_GameOver GetDisplayGrowthName"
+      ],
+      "remaining": "Exact field wiring of 0x144e03bf0 and display keys for SoulCapacity/SoulVariety not transcribed.",
+      "next_probe": "Disassemble 0x144e03bf0 linearly and match BCS_LevelUpParamDiff property names in schema58; locate SoulCapacity/SoulVariety text keys in WB_GameOver bytecode.",
+      "vector_refs": [
+        "levelrow_lvl3_lp_1",
+        "preview_lvl3_hand_limit"
+      ]
+    },
+    {
+      "id": "U05",
+      "topic": "LP column interpretation (0/1/2/3 vs base lives delta)",
+      "status": "resolved",
+      "resolution": "LP is absolute: ApplyLevelRow writes LP=MaxLP=row.LP; NewGame row 1 gives LP=0; AddBattleXP LP'=clamp(oldLP+max(0,newMax-oldMax),0,newMax); SetLP clamps [0,MaxLP].",
+      "evidence": [
+        "0x144e05e50",
+        "0x144e05570",
+        "vectors levelrow_*, lp_*"
+      ],
+      "vector_refs": [
+        "levelrow_lvl1_lp_0",
+        "levelrow_lvl3_lp_1",
+        "lp_gain_levelup_0_to_1",
+        "lp_loss_when_max_drops"
+      ]
+    },
+    {
+      "id": "U06",
+      "topic": "Difficulty preview arithmetic and invalid raw enum",
+      "status": "resolved",
+      "resolution": "GetDifficultyPreview 0x144e0abb0: level clamped [1,MaxLevel] from CalcLevelForXP fallback +0x24c; fields from level row (AlcoholMax clamped [0,rule+0xf8], LP=row+0x1c, InitialHandCount=row+0x14, HandLimit=max(row+0x18,0)); four bonuses = max(0, preview - clamped row1 value). EffectiveTotalXP from 0x144e0ad70; Coin from +0x238.",
+      "evidence": [
+        "0x144e0abb0",
+        "preview_dump.txt",
+        "vectors preview_*"
+      ],
+      "vector_refs": [
+        "preview_lvl3_alcohol_max",
+        "preview_lvl3_lp",
+        "preview_lvl3_initial_hand",
+        "preview_lvl3_hand_limit",
+        "preview_bonus_alcohol",
+        "preview_bonus_lp",
+        "preview_bonus_hand_limit",
+        "preview_alcohol_capped_by_rule"
+      ]
+    },
+    {
+      "id": "U07",
+      "topic": "Seven un-serialized HardModifiers CDO defaults",
+      "status": "blocked",
+      "resolution": "Only 3 HardModifiers fields serialize in main_game_rule.json: FamAlcoholMaxMultiplier 1.5, FamSkillComboWeightMultipliers 0006 x2.0, FamSkillsIgnoringFamAlcoholCondition 0006. Code reads mods+0x44 XPMultiplier with fallback 1.0 if invalid.",
+      "evidence": [
+        "main_game_rule.json",
+        "schema58 BCS_DifficultyModifiers",
+        "0x144e07f00"
+      ],
+      "remaining": "7 declared HardModifiers fields have no cooked serialized value; CDO defaults unknown.",
+      "next_probe": "Find BCS_DifficultyModifiers constructor/CDO in exe or dump CDO object via debugger at 0x144de61c0 return.",
+      "vector_refs": [
+        "effxp_hard_1.5",
+        "effxp_nan_mult_fallback_1"
+      ]
+    },
+    {
+      "id": "U08",
+      "topic": "CalcVictoryCoinReward, AddCoin multipliers, VictoryCoinMultiplier",
+      "status": "resolved_core",
+      "resolution": "Base = levelMult*(famAlcohol+playerAlcohol); level asset null -> mult 2; overkill adds excess*max(0,rule+0xf0) (fallback 5); floor/clamp; ApplyCoinGainedMultiplier uses doubles +0x398/+0x3a0 validated finite/>=0 else 1.0, floor/clamp; reward<=0 returns 0. AddCoinHelper clamps to rule+0xe4 MaxCoins else INT_MAX, floor 0.",
+      "evidence": [
+        "0x144ded2b0",
+        "0x144deb5f0",
+        "0x144e12820",
+        "vectors coin_reward_*, addcoin_*"
+      ],
+      "remaining": "VictoryCoinMultiplier (+0x54) un-serialized in all 5 cooked level assets; CDO default not directly observed (fallback 2.0 only when asset null). Exact A/B mapping of +0x398/+0x3a0 to CoinGainedMultiplier/FamCoinGainedMultiplier inferred from schema order.",
+      "next_probe": "Dump BCS_GameLevelDataAsset CDO +0x54 and BCS_MainGameSubsystem +0x398/+0x3a0, or runtime breakpoint in CalcVictoryCoinReward.",
+      "vector_refs": [
+        "coin_reward_base_no_overkill",
+        "coin_reward_with_overkill_excess",
+        "coin_reward_level_fallback_2",
+        "coin_reward_rule_null_per_alcohol_fallback_5",
+        "coin_reward_floor_not_round",
+        "coin_reward_invalid_mults_fallback_1",
+        "addcoin_clamp_rule_maxcoins",
+        "addcoin_rule_null_intmax"
+      ]
+    },
+    {
+      "id": "U09",
+      "topic": "CalcDrinkDeckBonus OutBonusResult",
+      "status": "resolved",
+      "resolution": "0x144decde0: sum+5*special; same multiplicity 2 -> floor(base*1.5), 3 -> base*2; OutBonusResult=clamp(floor(base*mult0*mult1),0,INT_MAX), 0 if base<=0. Outputs: OutSumAlcohol, OutSpecialDrinkCount, OutSameAlcoholCount, OutBonusResult.",
+      "evidence": [
+        "0x144decde0",
+        "vectors deck_*"
+      ],
+      "vector_refs": [
+        "deck_two_same_floor_40",
+        "deck_three_same_double",
+        "deck_mixed_no_type_bonus",
+        "deck_multipliers_floor",
+        "deck_invalid_mult_fallback"
+      ]
+    },
+    {
+      "id": "U10",
+      "topic": "Overkill predicate strictness and WB_OverkillBonus runtime/text",
+      "status": "partially_resolved",
+      "resolution": "IsFamOverkill 0x144df26b0 uses excess>=margin inclusive; margin=max(1,rule+0xec) else 10; guard byte playerStatus+0x120!=0 disables overkill. WB_OverkillBonus: empty widget tree, 0 functions, CDO-only BandPosition (36,290)/BandSize (430,34)/font 20/text key SYS_05BTN_ING_070.",
+      "evidence": [
+        "0x144df26b0",
+        "0x144daa4d0",
+        "schema58 WB_OverkillBonus",
+        "vectors overkill_*"
+      ],
+      "remaining": "No serialized widget/script logic in WB_OverkillBonus; runtime visibility/value driver unknown.",
+      "next_probe": "Runtime breakpoint on IsFamOverkill and WB_OverkillBonus visibility; inspect CS_Battle_Win ShowOverkillBonus command.",
+      "vector_refs": [
+        "overkill_exactly_margin_true",
+        "overkill_below_margin_false",
+        "overkill_guard_byte_blocks",
+        "overkill_margin_min_1",
+        "overkill_margin_fallback_10_when_rule_null"
+      ]
+    },
+    {
+      "id": "U11",
+      "topic": "30 un-serialized DA_MainGameRule properties and 6 per-level fields",
+      "status": "blocked",
+      "resolution": "Code fallbacks observed: MaxCoins rule+0xe4 -> INT_MAX; OverkillAlcoholMargin rule+0xec -> 10; OverkillCoinPerAlcohol rule+0xf0 -> 5; MaxPlayerLevelOverride rule+0x180 ignored if <1; MaxAlcoholMax rule+0xf8 clamps AlcoholMax; VictoryCoinMultiplier level+0x54 code fallback 2.0. All other declared props remain unknown.",
+      "evidence": [
+        "schema58 BCS_MainGameRuleDataAsset (51 props, 30 un-serialized)",
+        "main_game_rule.json",
+        "0x144e12820",
+        "0x144df26b0",
+        "0x144ded2b0",
+        "0x144e05e50"
+      ],
+      "remaining": "Cooked assets omit 30 rule properties and 6 BCS_GameLevelDataAsset fields; only code fallbacks listed are known.",
+      "next_probe": "Dump BCS_MainGameRuleDataAsset and BCS_GameLevelDataAsset CDOs from running game/debugger, or reconstruct constructor defaults from exe.",
+      "vector_refs": [
+        "addcoin_rule_null_intmax",
+        "overkill_margin_fallback_10_when_rule_null",
+        "coin_reward_rule_null_per_alcohol_fallback_5",
+        "levelrow_alcohol_clamped_by_rule"
+      ]
+    },
+    {
+      "id": "U12",
+      "topic": "WB_Coin clamp bytecode order and End PingPong 2x intent",
+      "status": "resolved",
+      "resolution": "WB_Coin bytecode: Step = max(1,(abs(Goal-Current)+24)/25) integer division; timer 0.02s; each tick Current=Clamp(Goal, Current-Step, Current+Step); gain/lose SE; equality reaches End; @2716 PlayAnimation(0,1,1) PingPong 2.0 (Out_INST not played).",
+      "evidence": [
+        "coin_flow.txt @126..@335 @2431..@2595 @2716",
+        "vectors coin_step_*, coin_tick_*"
+      ],
+      "vector_refs": [
+        "coin_step_equal",
+        "coin_step_25",
+        "coin_step_26",
+        "coin_step_250",
+        "coin_tick_gain_start",
+        "coin_tick_gain_mid",
+        "coin_tick_reach_goal_clamped",
+        "coin_tick_loss",
+        "coin_tick_at_goal"
+      ]
+    },
+    {
+      "id": "U13",
+      "topic": "Board CountUpPlayRate algebra using Change.GetEndTime() and AlcoholUpdateEffectDuration",
+      "status": "partially_resolved",
+      "resolution": "Board bytecode formula: CountUpPlayRate = 1.0 / (((float(GetAlcoholUpdateEffectDuration(CountUpLength)) / CountUpLength) / Change.GetEndTime())) = CountUpLength*EndTime/Duration, fallback 1.0 when non-positive/non-finite. GetAlcoholUpdateEffectDuration is a native getter on BCS_MainGameRuleDataAsset taking CountUpLength, reading FloatInterval AlcoholUpdateEffectDuration.",
+      "evidence": [
+        "board_flow.txt @1166..@1560",
+        "schema58 AlcoholUpdateEffectDuration FloatInterval",
+        "vectors playrate_*"
+      ],
+      "remaining": "Mapping from FloatInterval (un-serialized; CDO default) to returned float per CountUpLength and default duration unknown.",
+      "next_probe": "Locate GetAlcoholUpdateEffectDuration thunk/target via vtable/xref on BCS_MainGameRuleDataAsset and disassemble; dump CDO FloatInterval; runtime log return values.",
+      "vector_refs": [
+        "playrate_10x0.5_over_2.5",
+        "playrate_20x1_over_2",
+        "playrate_nonpositive_duration_fallback",
+        "playrate_nonpositive_endtime_fallback",
+        "playrate_zero_length_fallback"
+      ]
+    },
+    {
+      "id": "U14",
+      "topic": "AddCoinBattleWin_C / HideCoinUI_C graphs and draw/lose coin consequences",
+      "status": "partially_resolved",
+      "resolution": "Decoded event scripts: CS_Battle_Win calls AddCoinBattleWin_C then HideCoinUI_C; CS_Battle_Draw (BustBoth) also calls AddCoinBattleWin_C + HideCoinUI_C then RestartMainGame; CS_Battle_Lose starts search mode with no AddCoin call. AddCoinBattleWin_C runs CalcVictoryCoinReward -> AddCoin.",
+      "evidence": [
+        "event_scripts_decoded.json CS_Battle_Win/Draw/Lose",
+        "0x144ded2b0",
+        "0x144e12820"
+      ],
+      "remaining": "Exact BP_ChobiCommand_AddCoinBattleWin_C/HideCoinUI_C graph body and BustPlayer RandomBool branch consequences not decoded at native level.",
+      "next_probe": "Disassemble/dump AddCoinBattleWin_C and HideCoinUI_C bytecode and GA_MainGameState_BustPlayer @3285..@3921.",
+      "vector_refs": [
+        "coin_reward_base_no_overkill"
+      ]
+    },
+    {
+      "id": "U15",
+      "topic": "Level index inference and AdvanceCondition conjunction semantics",
+      "status": "partially_resolved",
+      "resolution": "Cooked levels: DA_GameLevel_02..05 serialize LevelIndex 2,3,4,5; DA_GameLevel_01 omits LevelIndex (default 1). AdvanceCondition serialized per level: 01 RequiredKeyItems Silver; 02 RequiredKeyItems Gold; 03 RequiredKeyItems GoddessFragment + bRequireScriptApproval + RequiredLevelWinCount 3; 04 RequiredLevelWinCount 3; 05 RequiredLevelWinCount 99.",
+      "evidence": [
+        "game_levels.json",
+        "schema58 BCS_GameLevelDataAsset",
+        "level progression assets"
+      ],
+      "remaining": "DA_GameLevel_01 LevelIndex is default value (not serialized); native AdvanceCondition evaluation (AND of keys/approval/win count) not decompiled.",
+      "next_probe": "Find native AdvanceCondition evaluator xrefs on LevelAsset+0x30 (Rounds)/AdvanceCondition block and disassemble; runtime log level advance with partial conditions.",
+      "vector_refs": []
+    },
+    {
+      "id": "U16",
+      "topic": "ResolveRetryButtonText and IsLevelUpOnly native logic",
+      "status": "partially_resolved",
+      "resolution": "WB_GameOver creates WB_Choise with UseMoney=false (@3095): left text SYS_05BTN_END_000 (Title), right text ResolveRetryButtonText(SYS_05BTN_TTL_000); OnPressedLeftFast->Title, OnPressedRightFast->Retry; calls AddBattleXP @710 with GetRunAlcoholConsumed; IsLevelUpOnly -> NotifyGrowthFinished skip path.",
+      "evidence": [
+        "gameover_flow.txt",
+        "bp_summary.txt WB_GameOver",
+        "go_choice_raw.txt"
+      ],
+      "remaining": "Exact ResolveRetryButtonText string override conditions and IsLevelUpOnly native predicate body not disassembled.",
+      "next_probe": "Locate ResolveRetryButtonText and IsLevelUpOnly native symbols via xrefs from WB_GameOver bytecode and disassemble.",
+      "vector_refs": []
+    },
+    {
+      "id": "U17",
+      "topic": "Save Difficulty field schema discrepancy",
+      "status": "resolved",
+      "resolution": "Native schema58 BCS_SaveGame contains Difficulty; the old save_schema scan missed it because it was absent from that extraction output. Save field is confirmed present in native reflection schema.",
+      "evidence": [
+        "schema58.json BCS_SaveGame Difficulty",
+        "old save_schema scan gap"
+      ],
+      "vector_refs": []
+    },
+    {
+      "id": "U18",
+      "topic": "MakeSignedNumberText and zero/negative coin labels; +28 origin",
+      "status": "resolved",
+      "resolution": "MakeSignedNumberText 0x144e57270 returns (leadingSpace?' ':'') + (value>=0?'+':'-') + abs(value) decimal, format '{0}{1}{2}'; zero -> '+0'. WB_Coin formats '+{value}' via FName 0BB4363546FB9AD37A0EE494BCE17DB3. '+28' is NOT hardcoded: WB_MainGame_DrinkDeckBonus CDO default TextBlock_CoinBonus shows placeholder, overwritten at runtime @2787..@2825 with MakeSignedNumberText(OutBonusResult).",
+      "evidence": [
+        "0x144e57270",
+        "msnt_full.txt",
+        "WB_MainGame_DrinkDeckBonus @2787..@2825",
+        "schema58 WB_MainGame_DrinkDeckBonus CDO"
+      ],
+      "vector_refs": [
+        "signed_zero_plus0",
+        "signed_zero_space_plus0",
+        "signed_positive",
+        "signed_positive_no_space",
+        "signed_negative",
+        "signed_negative_space",
+        "signed_int_min"
+      ]
+    },
+    {
+      "id": "U19",
+      "topic": "Trick rank threshold evaluation / active-rank selection",
+      "status": "partially_resolved",
+      "resolution": "BuildRankThresholds 0x144dcfc10 fully recovered: 4 int32 thresholds from RankRequiredAlcohol (+0x90 ptr, +0x98 count), entries idx=min(count-1,i), OffsetFromAlcoholMax (mode byte +0xa0==1) adds alcoholMax (if >0 else 0), clamp>=0, cumulative max. Shipped arrays: 1/7 [1,13,25,37]; 2/3/6/8/10 [2,14,26,38]; 4/5 [10,22,34,46]; 9 [-4,-3,-2,-1] OffsetFromAlcoholMax. GetEffectiveTrickRank 0x144dce5f0 starts from stored rank map value (0 if absent) clamped 3, loops r down to 1 comparing current alcohol (+0x124) against requirement = signBase(Ctx+0x488) - ((int)(1 - 2*scale(Ctx+0x47c)*threshold[r])>>1) + helper(0x144dce9d0) if nonzero.",
+      "evidence": [
+        "0x144dce5f0",
+        "0x144dcfc10",
+        "0x144dce9d0",
+        "skill_items.json RankRequiredAlcohol",
+        "vectors rank_*"
+      ],
+      "remaining": "Exact identity/meaning of Ctx+0x47c float scale and Ctx+0x488 int base and helper 0x144dce9d0 formula not resolved; percentage/no-array branch 0x144dcfc28..0x144dcfc86 unexercised by shipped assets (all 10 have arrays).",
+      "next_probe": "Breakpoint 0x144dce7c0 in a live skill check, log r12d/xmm6/edi and threshold array; disassemble 0x144dce9d0 callers to identify descriptor fields +0x2b0..+0x2c0 and Ctx type.",
+      "vector_refs": [
+        "rank_thresh_skill1_absolute",
+        "rank_thresh_skill4_absolute",
+        "rank_thresh_skill9_at_alcoholmax16",
+        "rank_thresh_offset_clamped_zero",
+        "rank_thresh_cumulative_max",
+        "rank_thresh_short_array_clamped",
+        "rank_thresh_empty_array_none"
+      ]
+    },
+    {
+      "id": "U20",
+      "topic": "Runtime audio ordering on gauge finish/skip",
+      "status": "blocked",
+      "resolution": "ExecuteUbergraph_WB_GameOver_Gauge bytecode order: timer 0.05s; @378 PlayManagedSE ExpGauge_Loop; tick guard; @918 clear timer; @968 StopManagedSEOfOwner; @1044 PlayManagedSE ExpGauge_Stop; level-up path @1608 LevelUp, @1714 LevelCountUp; progress bar calc; skip path @3478.. plays LevelCountUp then LevelUp.",
+      "evidence": [
+        "gauge_flow.txt @271..@3478"
+      ],
+      "remaining": "No runtime audio capture on real hardware/build; actual audible ordering, overlap and skip behavior may differ from bytecode order.",
+      "next_probe": "Instrument PlayManagedSE/StopManagedSEOfOwner (log timestamps) in a live run and compare normal vs skip gauge finish.",
+      "vector_refs": []
+    }
+  ],
+  "ui_bytecode": [
+    {
+      "widget": "WB_GameOver",
+      "finding": "Creates WB_Choise (UseMoney=false @3095) with left='SYS_05BTN_END_000' (Title) and right=ResolveRetryButtonText('SYS_05BTN_TTL_000'); OnPressedLeftFast->Title, OnPressedRightFast->Retry; calls GetRunAlcoholConsumed then AddBattleXP @710; IsLevelUpOnly gates NotifyGrowthFinished skip path; loops GetLevelParams and GetLevelUpParamDiff for Growth rows.",
+      "anchors": [
+        "WB_GameOver @60..@1217",
+        "WB_GameOver @1801..@2333",
+        "WB_GameOver @3095",
+        "bp_summary.txt WB_GameOver @710"
+      ],
+      "confidence": "high"
+    },
+    {
+      "widget": "WB_GameOver_Gauge",
+      "finding": "Initialize reads difficulty, cumulative XP table, level, XP; @271 binds 0.05s timer; @378 PlayManagedSE ExpGauge_Loop; tick guard; @918 clear timer; @968 StopManagedSEOfOwner; @1044 PlayManagedSE ExpGauge_Stop; level-up compare EqualEqual/InRange level+1 @1121/@1259/@1319; @1523 PlayAnimation(0,5,1); @1608 LevelUp SE; @1714 LevelCountUp SE; progress bar (CurrentXP - NeedTotalXP[m-1])/NextXP; skip path @3478.. plays LevelCountUp then LevelUp.",
+      "anchors": [
+        "gauge_flow.txt @271,@378,@918,@968,@1044,@1523,@1608,@1714,@3478"
+      ],
+      "confidence": "high for bytecode order; U20 runtime audio blocked"
+    },
+    {
+      "widget": "WB_Coin",
+      "finding": "Step = max(1,(abs(Goal-Current)+24)/25) (@126..@335); visible check; gain/lose PlayManagedSE; 0.02s timer; tick Current=Clamp(Goal, Current-Step, Current+Step) (@2431..@2595); equality -> End; @2716 PlayAnimation(0,1,1) (PingPong 2.0; Out_INST unused). Gain label formats '+{value}' via FName 0BB4363546FB9AD37A0EE494BCE17DB3.",
+      "anchors": [
+        "coin_flow.txt @126..@335,@2431..@2595,@2716",
+        "WB_Coin format FName 0BB4363546FB9AD37A0EE494BCE17DB3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "widget": "WB_MainGame_DrinkDeckBonus",
+      "finding": "Displays Base Score=OutSumAlcohol, House Special=5*OutSpecialDrinkCount, Type Bonus multiplier text 1/1/1.5/2 for same counts 0/1/2/3; CoinBonus text @2787..@2825 overwritten with MakeSignedNumberText(OutBonusResult). CDO default TextBlock_CoinBonus (+28 text) is only an editor placeholder, not hardcoded logic.",
+      "anchors": [
+        "WB_MainGame_DrinkDeckBonus @60,@881..@2825",
+        "schema58 WB_MainGame_DrinkDeckBonus CDO"
+      ],
+      "confidence": "high"
+    },
+    {
+      "widget": "WB_MainGame_Board_Score",
+      "finding": "CountUpPlayRate computed as 1.0 / (((float(GetAlcoholUpdateEffectDuration(CountUpLength))/CountUpLength)/Change.GetEndTime())); default PlayRate 1.0; guard for finite/positive values; CountUpLength from abs(int delta); step plays SE, ShakeBoard etc.",
+      "anchors": [
+        "board_flow.txt @1166..@1560"
+      ],
+      "confidence": "medium (formula bytecode confirmed; getter semantics blocked U13)"
+    },
+    {
+      "widget": "WB_Choise",
+      "finding": "Only gates UI options on GetCoin() < UseMoneyCount (Disable) / UseMoneyCountRight (DisablePressRight); does not deduct coins itself. WB_GameOver instantiates it with UseMoney=false so no cost check for Title/Retry.",
+      "anchors": [
+        "go_choice_raw.txt",
+        "raw_choise*.txt"
+      ],
+      "confidence": "high"
+    },
+    {
+      "widget": "WB_MainGame_HandCheckButton",
+      "finding": "Widget class with Phase enum property; native bytecode sets Phase=HandCheck (3); 0 native widget functions; shares handling with BCS_StatusCheckButton::HandleClicked 0x144e88f00.",
+      "anchors": [
+        "0x144e88f00",
+        "schema58 WB_MainGame_HandCheckButton",
+        "raw_choise*.txt"
+      ],
+      "confidence": "high"
+    },
+    {
+      "widget": "BCS_StatusCheckButton",
+      "finding": "HandleClicked 0x144e88f00: if byte this+0x338 == 3 -> OpenHandCheck 0x144e8d6a0; else OpenStatusCheck 0x144e8e1b0; also checks global byte 0x149f7a8 and this+0x340 widget pointer.",
+      "anchors": [
+        "0x144e88f00",
+        "0x144e8d6a0",
+        "0x144e8e1b0"
+      ],
+      "confidence": "high"
+    },
+    {
+      "widget": "CS_Battle_Win / CS_Battle_Draw / CS_Battle_Lose",
+      "finding": "Win and Draw both call AddCoinBattleWin_C then HideCoinUI_C; AddCoinBattleWin_C evaluates CalcVictoryCoinReward -> AddCoin. Lose starts search mode and has no AddCoin call (no coin award).",
+      "anchors": [
+        "event_scripts_decoded.json CS_Battle_Win/Draw/Lose"
+      ],
+      "confidence": "high for scripted calls; U14 graph body partial"
+    },
+    {
+      "widget": "WB_OverkillBonus",
+      "finding": "Empty widget tree / 0 functions; CDO properties only: Brush/Font (size 20), BandPosition (36,290), BandSize (430,34), text key SYS_05BTN_ING_070 ('Overkill Bonus'). Runtime logic not recoverable from asset.",
+      "anchors": [
+        "schema58.json WB_OverkillBonus"
+      ],
+      "confidence": "high for asset emptiness; runtime blocked"
+    },
+    {
+      "widget": "WB_GameOver Growth rows",
+      "finding": "GetDisplayGrowthName maps reward/stat types to text keys; confirmed level param labels: AlcoholMax SYS_05BTN_MNU_020, LP SYS_05BTN_MNU_021, TrickCount SYS_05BTN_MNU_022, HandLimit SYS_05BTN_MNU_023; loops GetLevelParams before AddBattleXP and GetLevelUpParamDiff on OnLevelUp.",
+      "anchors": [
+        "WB_GameOver GetDisplayGrowthName @0..@200",
+        "WB_GameOver @85..@1217,@1801..@2333"
+      ],
+      "confidence": "high for four labels; U04 residual for SoulCapacity/SoulVariety"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B1_WB_OverkillBonus_empty",
+      "related": [
+        "U10",
+        "H9"
+      ],
+      "summary": "WB_OverkillBonus has an empty widget tree, 0 functions/anims, only CDO BandPosition (36,290)/BandSize (430,34)/font 20/text key SYS_05BTN_ING_070 'Overkill Bonus'.",
+      "next_probe": "Runtime breakpoint on IsFamOverkill return and WB_OverkillBonus visibility; trace ShowOverkillBonus / CS_Battle_Win."
+    },
+    {
+      "id": "B2_VictoryCoinMultiplier_CDO",
+      "related": [
+        "U08",
+        "H7"
+      ],
+      "summary": "VictoryCoinMultiplier (+0x54 on BCS_GameLevelDataAsset) is omitted by all 5 cooked level assets; code fallback 2.0 applies only when level/asset is null.",
+      "next_probe": "Dump BCS_GameLevelDataAsset CDO +0x54 or breakpoint 0x144ded2b0 with valid level asset and read the float."
+    },
+    {
+      "id": "B3_AlcoholUpdateEffectDuration",
+      "related": [
+        "U13"
+      ],
+      "summary": "AlcoholUpdateEffectDuration is an un-serialized FloatInterval; native GetAlcoholUpdateEffectDuration(CountUpLength) mapping and CDO default are unknown.",
+      "next_probe": "Find GetAlcoholUpdateEffectDuration target via xref/vtable and disassemble; dump CDO FloatInterval; log return values in a live board count-up."
+    },
+    {
+      "id": "B4_unserialized_rule_and_modifier_defaults",
+      "related": [
+        "U07",
+        "U11",
+        "H6"
+      ],
+      "summary": "30 BCS_MainGameRuleDataAsset props, 7 BCS_DifficultyModifiers props and 6 BCS_GameLevelDataAsset fields lack cooked serialized values; only code fallbacks observed (MaxCoins INT_MAX, margin 10, perAlcohol 5, max level override <1 ignored, AlcoholMax cap rule+0xf8).",
+      "next_probe": "Dump CDOs of BCS_MainGameRuleDataAsset, BCS_DifficultyModifiers and BCS_GameLevelDataAsset from a running game/debugger, or reconstruct constructor immediates from exe."
+    },
+    {
+      "id": "B5_rank_effective_formula",
+      "related": [
+        "U19"
+      ],
+      "summary": "GetEffectiveTrickRank 0x144dce5f0 scales thresholds using component fields +0x47c (float) and +0x488 (int) plus helper 0x144dce9d0; the percentage/no-array branch of 0x144dcfc10 is unexercised by shipped skill assets.",
+      "next_probe": "Breakpoint 0x144dce7c0 during a live skill check, log r12d/xmm6/edi and threshold array; disassemble 0x144dce9d0 callers/descriptor fields."
+    },
+    {
+      "id": "B6_level_advance_condition",
+      "related": [
+        "U15"
+      ],
+      "summary": "DA_GameLevel_01 omits LevelIndex (default 1) and native AdvanceCondition conjunction evaluation (RequiredKeyItems, bRequireScriptApproval, RequiredLevelWinCount) is not decompiled.",
+      "next_probe": "Find xrefs to AdvanceCondition / level asset fields and disassemble evaluator; runtime test partial condition sets."
+    },
+    {
+      "id": "B7_retry_text_and_levelup_only",
+      "related": [
+        "U16"
+      ],
+      "summary": "ResolveRetryButtonText and IsLevelUpOnly native bodies not disassembled.",
+      "next_probe": "Locate native functions via WB_GameOver bytecode references/vtable and disassemble."
+    },
+    {
+      "id": "B8_runtime_audio_ordering",
+      "related": [
+        "U20"
+      ],
+      "summary": "No runtime audio capture for WB_GameOver_Gauge finish/skip; only bytecode call order known.",
+      "next_probe": "Instrument PlayManagedSE/StopManagedSEOfOwner with timestamps in a live run, normal vs skip."
+    },
+    {
+      "id": "B9_bustplayer_random_and_coin_cmd",
+      "related": [
+        "U14",
+        "H10"
+      ],
+      "summary": "BP_ChobiCommand_AddCoinBattleWin_C graph and GA_MainGameState_BustPlayer RandomBool branch consequences not decoded.",
+      "next_probe": "Dump/disassemble BP_ChobiCommand_AddCoinBattleWin_C bytecode and GA_MainGameState_BustPlayer @3285..@3921."
+    },
+    {
+      "id": "B10_growth_diff_wiring",
+      "related": [
+        "U04",
+        "H4"
+      ],
+      "summary": "MakeLevelUpParamDiff 0x144e03bf0 field wiring and SoulCapacity/SoulVariety display keys not transcribed.",
+      "next_probe": "Disassemble 0x144e03bf0 and match BCS_LevelUpParamDiff fields in schema58; locate remaining GetDisplayGrowthName labels."
+    }
+  ],
+  "coverage": {
+    "hypotheses": {
+      "total": 10,
+      "ids": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8",
+        "H9",
+        "H10"
+      ]
+    },
+    "unresolved": {
+      "total": 20,
+      "ids": [
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U15",
+        "U16",
+        "U17",
+        "U18",
+        "U19",
+        "U20"
+      ]
+    },
+    "functions": 32,
+    "formulas": 15
+  },
+  "verification": {
+    "tool": "tools/rev/p42_scoring_probe.py",
+    "command": "python tools/rev/p42_scoring_probe.py --exe <original exe>",
+    "vectors_total": 135,
+    "vectors_passed": 135,
+    "exe_entry_bytes_verified": true
+  }
+}
