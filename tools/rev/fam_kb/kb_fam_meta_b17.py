@@ -53,7 +53,7 @@ B17_CHECK_MAPPING = [
             {"va": "0x144dce340", "role": "Pair combiner from up to 2 item category bytes at +0x154; outputs EBCS_FamTrickCutIn 0..9 (special-cases two category-0 items to 0)"},
             {"va": "0x144d61630", "role": "compare_i64(Op ecx, lhs rdx, rhs r8): jump table cases 0..5; out-of-range false"},
             {"va": "0x14448d300", "role": "compare_i32(Op ecx, lhs edx, rhs r8d): jump table cases 0..5; out-of-range false"},
-            {"va": "0x144e0b900", "role": "GetCurrentFamTableLevel consumed by FamTableLevel evaluator (requires state [this+0x2d0], [state+0x120]>1, [this+0x19c]==[state+0x120])"},
+            {"va": "0x144e0b900", "role": "ResolveCurrentFamTableLevel consumed by FamTableLevel evaluator: unless DemoBuild/GameManager/guard fail (gm=[this+0x2d0], [gm+0x120]>1, [this+0x19c]==[gm+0x120]) and round+1 != [this+0x1dc], returns 4 when current GameLevel round entry InternalLevel >=2 and > subsystem+0x1d8; otherwise tail-calls GetCurrentFamTableLevel 0x144e0add0"},
         ],
         "interpretation": "Native condition defaults and evaluations are confirmed from exe; b17's native.* checks verify these byte-level facts. All referenced VAs are function anchors verified by the probe.",
     },

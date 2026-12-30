@@ -304,33 +304,124 @@
   ],
   "data_layouts": [
     {
-      "struct": "FBCS_FamWeightTableEntry (in FamTable)",
+      "struct": "FBCS_FamSkillWeightMultiplierEntry (in BCS_DifficultyModifiers.FamSkillWeightMultipliers at +0x00)",
       "stride": "0x30",
-      "evidence": "0x144de6270 / 0x144de5f80 array iteration; stride shl 4 + *2; field at +0x28",
+      "evidence": "0x144de6270 key lookup array iteration; stride computed rax+rax*2 then shl 4 = 0x30; float at entry+0x28; compare e+8 via 0x1414c51d0 and resolve entry via 0x144de6070",
       "fields": [
         {
           "offset": "0x00",
-          "type": "soft/object ref",
-          "meaning": "Skill item key compared by 0x1414c51d0 (soft path) or resolved object 0x144de6070",
+          "type": "weak/object ref part",
+          "meaning": "Resolved item key path via 0x144de6070(entry); pointer checked directly at +0",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x08",
+          "type": "soft ref/path",
+          "meaning": "Soft item key compared by 0x1414c51d0(entry+8,&temp) against the target item",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x28",
           "type": "float",
-          "meaning": "Per-item FamTable weight multiplier; non-finite or <0 falls back to 1.0f",
+          "meaning": "Item weight multiplier; non-finite or <0 falls back to 1.0f",
           "confidence": "confirmed-static"
         }
       ]
     },
     {
-      "struct": "FBCS_FamMembershipEntry (in FamTable +0x10 array)",
+      "struct": "FBCS_FamSkillIgnoringAlcoholEntry (in BCS_DifficultyModifiers.FamSkillsIgnoringFamAlcoholCondition at +0x10)",
       "stride": "0x28",
-      "evidence": "0x144de6360 iteration (lea rcx,[rax+rax*4]; *8 = 0x28), count at FamTable+0x18",
+      "evidence": "0x144de6360 iteration (lea rcx,[rax+rax*4]; *8 = 0x28), count at difficultyModifiers+0x18; compare entry+8 via 0x1414c51d0 and resolve entry via 0x144de6070",
       "fields": [
         {
           "offset": "0x00",
-          "type": "soft/object ref",
-          "meaning": "Allowed skill item key matched by soft compare or resolved pointer",
+          "type": "weak/object ref part",
+          "meaning": "Resolved item key path via 0x144de6070(entry)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x08",
+          "type": "soft ref/path",
+          "meaning": "Soft item key matched by 0x1414c51d0(entry+8,&temp); a match means the item bypasses the alcohol threshold check in 0x144dcda50",
+          "confidence": "confirmed-static"
+        }
+      ]
+    },
+    {
+      "struct": "FBCS_FamSkillComboWeightMultiplierEntry (in BCS_DifficultyModifiers.FamSkillComboWeightMultipliers at +0x20)",
+      "stride": "0x30",
+      "evidence": "0x144de5f80 lookup on [diff+0x20]/[diff+0x28] count, stride rax+rax*2 shl 4 = 0x30, float +0x28",
+      "fields": [
+        {
+          "offset": "0x00",
+          "type": "weak/object ref part",
+          "meaning": "Resolved item key path via 0x144de6070(entry)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x08",
+          "type": "soft ref/path",
+          "meaning": "Soft item key compared by 0x1414c51d0(entry+8,&temp)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x28",
+          "type": "float",
+          "meaning": "Combo-item weight multiplier; non-finite or <0 falls back to 1.0f",
+          "confidence": "confirmed-static"
+        }
+      ]
+    },
+    {
+      "struct": "BCS_DifficultyModifiers (embedded in BCS_GameManager+0x40; static default at 0x14874f600, 256B)",
+      "evidence": "0x144e0ab30 returns gm+0x40 or 0x144de61c0(); consumers 0x144de6270/0x144de6360/0x144de5f80/0x144de6230; fields +0x38/+0x48 read in 0x144df1400/0x144df0df0; exe strings contain FamRuleChangeCostMultiplier/FamAlcoholMaxMultiplier",
+      "fields": [
+        {
+          "offset": "0x00",
+          "type": "array pointer",
+          "meaning": "FamSkillWeightMultipliers entry pointer (FBCS_FamSkillWeightMultiplierEntry, stride 0x30)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x08",
+          "type": "int32",
+          "meaning": "FamSkillWeightMultipliers entry count",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x10",
+          "type": "array pointer",
+          "meaning": "FamSkillsIgnoringFamAlcoholCondition entry pointer (FBCS_FamSkillIgnoringAlcoholEntry, stride 0x28)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x18",
+          "type": "int32",
+          "meaning": "FamSkillsIgnoringFamAlcoholCondition entry count",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x20",
+          "type": "array pointer",
+          "meaning": "FamSkillComboWeightMultipliers entry pointer (FBCS_FamSkillComboWeightMultiplierEntry, stride 0x30)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x28",
+          "type": "int32",
+          "meaning": "FamSkillComboWeightMultipliers entry count",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x38",
+          "type": "float",
+          "meaning": "FamRuleChangeCostMultiplier passed as m2 to CostAdjust in GetFamRuleChangeCost",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x48",
+          "type": "float",
+          "meaning": "FamAlcoholMaxMultiplier scaling round FamAlcoholMax in GetCurrentFamAlcoholMax (sanitized to 1.0f if non-finite/<0)",
           "confidence": "confirmed-static"
         }
       ]
@@ -346,9 +437,15 @@
           "confidence": "confirmed-static"
         },
         {
+          "offset": "0xa0",
+          "type": "delegate/event target",
+          "meaning": "Broadcast target for {old,new} familiar-change event via 0x142302eb0 in init",
+          "confidence": "confirmed-static"
+        },
+        {
           "offset": "0xb0",
           "type": "player actor pointer",
-          "meaning": "Player character checked by MaxDownUnlessStronger / IsFamOverkill",
+          "meaning": "Actor checked by MaxDownUnlessStronger / IsFamOverkill; actor+0x340 is status",
           "confidence": "confirmed-static"
         },
         {
@@ -358,39 +455,105 @@
           "confidence": "confirmed-static"
         },
         {
-          "offset": "0x118",
-          "type": "TArray<soft GameLevelDataAsset> (stride 0x28)",
-          "meaning": "GameLevelDatas array used by 0x144e0aec0; element payload pointer read at +8",
+          "offset": "0x19c",
+          "type": "int32",
+          "meaning": "Current FamTableLevel: guard compared with GameManager+0x120 count, passed to 0x144e0aec0 by 0x144e0a880, fallback return in 0x144e0add0/0x144e0b900",
           "confidence": "confirmed-static"
         },
         {
-          "offset": "0x19c",
+          "offset": "0x1a8",
+          "type": "helper object",
+          "meaning": "Constructed in init via 0x144d4c5a0(0x148651ad0,&out,this,0x144e0bd20)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x1d8",
           "type": "int32",
-          "meaning": "Current fam table level / state count compared in 0x144e0b900 guard",
+          "meaning": "InternalLevel threshold in ResolveCurrentFamTableLevel 0x144e0b900 (return 4 when round entry+0 > this and >=2)",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x1dc",
           "type": "int32",
-          "meaning": "Comparison value for alternate branch in 0x144e0b900",
+          "meaning": "Round cutoff compared with round+1 in 0x144e0add0 special branch and 0x144e0b900 guard",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x1e0",
-          "type": "int32",
-          "meaning": "Flag/index used with [0x274]+1 == [0x1dc] branch; exact gameplay meaning unconfirmed",
+          "type": "byte",
+          "meaning": "Flag checked with (round+1)==[0x1dc] in 0x144e0add0 special-case return 4; exact gameplay meaning unconfirmed",
           "confidence": "hypothesis"
+        },
+        {
+          "offset": "0x1e8",
+          "type": "int32",
+          "meaning": "Cached familiar-change event value computed by 0x144e07e80(this); compared/broadcast in init",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x1ec",
+          "type": "byte",
+          "meaning": "Familiar-change event init/evaluated flag (init computes event when ==0)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x238",
+          "type": "int32",
+          "meaning": "Currency/points copied from BCS_GameManager+0xdc in init; debited by PayFamRuleChangeCost via 0x144e12810",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x23c",
+          "type": "int32",
+          "meaning": "Int copied from BCS_GameManager+0xf4 in init; exact property name not reflection-resolved",
+          "confidence": "hypothesis"
+        },
+        {
+          "offset": "0x254",
+          "type": "byte",
+          "meaning": "When ==1 with a live GameManager, forces GetActiveDifficultyModifiers to return GameManager+0x40",
+          "confidence": "confirmed-static"
         },
         {
           "offset": "0x274",
           "type": "int32",
-          "meaning": "Zero-based level/round index; +1 used as 1-based index in 0x144e0add0/0x144e0a880/0x144df0df0",
+          "meaning": "Zero-based round index; +1 used as 1-based round entry index in 0x144e0add0/0x144e0b900/0x144df0df0/0x144df1400 (0x144e0aec0 receives [0x19c], not this)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x2b0",
+          "type": "array/state",
+          "meaning": "Active skill state field read together with +0x2b8 in 0x144e07e80 max/event computation",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x2b8",
+          "type": "array/state",
+          "meaning": "Active skill state field adjacent to +0x2b0",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x2d0",
-          "type": "pointer",
-          "meaning": "Current GameLevelDataAsset/state object; +0x1f8 gauge max, +0xec overkill threshold, +0x120 count.",
+          "type": "BCS_GameManager*",
+          "meaning": "Live GameManager cached in init via 0x144e03a70; source of gauge max, difficulty modifiers, overkill threshold, GameLevelDatas and fallback item pool",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x2d8",
+          "type": "object pointer",
+          "meaning": "Validated object resolved from GameManager+0x158 soft ref in init (class hierarchy check 0x1427bf8f0); null when invalid/absent",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x2e0",
+          "type": "array pointer",
+          "meaning": "Context/unlocked object TArray copied by SelectorInner for eligibility checks (8B entries); count +0x2e8",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x2e8",
+          "type": "int32",
+          "meaning": "Context TArray count",
           "confidence": "confirmed-static"
         },
         {
@@ -409,6 +572,12 @@
           "offset": "0x39c",
           "type": "float",
           "meaning": "Base cost multiplier passed as xmm1 to CostAdjust",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x3f8",
+          "type": "GameData soft ref",
+          "meaning": "GameData_Demo (0x14793cba0) when DemoBuild 0x144480680 else GameData (0x14692b208), resolved in init via 0x14115f9e0",
           "confidence": "confirmed-static"
         },
         {
@@ -498,7 +667,7 @@
         {
           "offset": "0x678",
           "type": "int32",
-          "meaning": "Reroll/change counter incremented by PayFamRuleChangeCost; fallback cost uses max(0,count)+1",
+          "meaning": "Reroll/change counter incremented unconditionally by PayFamRuleChangeCost; fallback cost uses max(0,(count+1))",
           "confidence": "confirmed-static"
         },
         {
@@ -516,13 +685,13 @@
         {
           "offset": "0x690",
           "type": "byte",
-          "meaning": "Promoted combo-selected flag (from Selector outBool)",
+          "meaning": "Promoted combo-selected flag (from Selector outIsCombo)",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x694",
           "type": "int32",
-          "meaning": "Promoted selected index (-1 when none)",
+          "meaning": "Promoted selected combo cost/cache (-1 when none)",
           "confidence": "confirmed-static"
         },
         {
@@ -540,19 +709,19 @@
         {
           "offset": "0x6a8",
           "type": "byte",
-          "meaning": "Cached selection outBool before promotion",
+          "meaning": "Cached selection outIsCombo before promotion",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x6ac",
           "type": "int32",
-          "meaning": "Cached selection index before promotion (-1 when none)",
+          "meaning": "Cached selection cost before promotion (-1 when none)",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x6b0",
           "type": "byte",
-          "meaning": "Cached selection valid flag, set by PayFamRuleChangeCost, cleared by ApplyFamSkillCombo",
+          "meaning": "Cached selection valid flag, set by PayFamRuleChangeCost",
           "confidence": "confirmed-static"
         },
         {
@@ -575,25 +744,19 @@
         {
           "offset": "0x30",
           "type": "array pointer",
-          "meaning": "Round entries, 16-byte stride: +0 InternalLevel?, +4 FamTableLevel, +8 FamAlcoholMax, +0xc combo/reroll count",
+          "meaning": "Round entries, 16-byte stride: +0 InternalLevel, +4 FamTableLevel, +8 FamAlcoholMax, +0xc round combo/reroll count",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x38",
           "type": "int32",
-          "meaning": "Round entry count; 0 selects static default entry 0x14793b880",
+          "meaning": "Round entry count; 0 selects static default entry 0x14793b880 in 0x144de6b00",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x50",
           "type": "int32",
-          "meaning": "Default combo/reroll count when entry+0xc <= 0 (used by 0x144de6ab0)",
-          "confidence": "confirmed-static"
-        },
-        {
-          "offset": "0xec",
-          "type": "int32",
-          "meaning": "Overkill threshold default 10 (minimum 1) read by IsFamOverkill",
+          "meaning": "Default round combo/reroll count when entry+0xc <= 0 (returned by GetRoundCostBase 0x144de6ab0)",
           "confidence": "confirmed-static"
         },
         {
@@ -617,13 +780,13 @@
         {
           "offset": "0x14c",
           "type": "int32",
-          "meaning": "Random-pair cost percent factor (min((idxA+idxB)*value*0.01, double int max))",
+          "meaning": "RandomFamSkillPairCostPercent: random-pair cost = (int)min((costA+costB)*value*0.01, 2147483647.0) with negative inputs clamped to 0 (name from p08 reflection, behavior confirmed here)",
           "confidence": "confirmed-static"
         },
         {
           "offset": "0x150",
           "type": "array pointer",
-          "meaning": "FamSkillCombos entries stride 0x68: +0 bRandomPair byte, +8 primary ref, +0x30 partner ref, +0x58 Weight float, +0x5c WeightScaling byte, +0x60 ChangeCost int",
+          "meaning": "FamSkillCombos entries stride 0x68: +0 bRandomPair byte, +8 primary ref, +0x30 partner ref, +0x38 partner-present count, +0x58 Weight float, +0x5c WeightScaling byte, +0x60 ChangeCost int",
           "confidence": "confirmed-static"
         },
         {
@@ -631,11 +794,65 @@
           "type": "int32",
           "meaning": "FamSkillCombos count; 0 disables combo selection branch",
           "confidence": "confirmed-static"
+        }
+      ]
+    },
+    {
+      "struct": "BCS_GameManager (live object at BCS_PlayerProgressSubsystem+0x2d0)",
+      "evidence": "0x144e0c060 init caches GameManager via 0x144e03a70 at subsystem+0x2d0; 0x144e0aec0/0x144e0ab30/0x144df1660/0x144df26b0/0x144df6270 read fields below",
+      "fields": [
+        {
+          "offset": "0x40",
+          "type": "BCS_DifficultyModifiers (embedded)",
+          "meaning": "Active difficulty modifiers returned by GetActiveDifficultyModifiers 0x144e0ab30",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0xdc",
+          "type": "int32",
+          "meaning": "Currency/points copied to BCS_PlayerProgressSubsystem+0x238 at init",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0xec",
+          "type": "int32",
+          "meaning": "Overkill threshold (default 10 when GameManager absent, minimum 1) read by IsFamOverkill 0x144df26b0",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0xf4",
+          "type": "int32",
+          "meaning": "Int copied to BCS_PlayerProgressSubsystem+0x23c at init; property name unresolved",
+          "confidence": "hypothesis"
+        },
+        {
+          "offset": "0x118",
+          "type": "array pointer",
+          "meaning": "GameLevelDatas soft ref entries stride 0x28; resolved by GetGameLevelDataAssetByIndex 0x144e0aec0 (element payload at +8)",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x120",
+          "type": "int32",
+          "meaning": "GameLevelDatas count",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x158",
+          "type": "soft object ref",
+          "meaning": "Soft object resolved via 0x1414ae5b0(&gm+0x158) (retry after clear 0x1414d5a90 at +0x160 when null) and class-validated via 0x1427bf8f0 at init; stored at subsystem+0x2d8 only when nonzero",
+          "confidence": "confirmed-static"
+        },
+        {
+          "offset": "0x160",
+          "type": "qword (soft ref payload)",
+          "meaning": "Soft ref payload word tested nonzero to gate GameManager+0x158 resolution; cleared via 0x1414d5a90(&gm+0x160,0,0) before retry",
+          "confidence": "confirmed-static"
         },
         {
           "offset": "0x1c0",
           "type": "array pointer",
-          "meaning": "Fallback FamSkillItemDataAsset soft refs stride 0x28; count +0x1c8",
+          "meaning": "Fallback FamSkillItemDataAsset soft refs stride 0x28 scanned by SelectorInner when GameLevel missing; class 0x144cfc2d0; count +0x1c8",
           "confidence": "confirmed-static"
         },
         {
@@ -647,7 +864,7 @@
         {
           "offset": "0x1f8",
           "type": "int32",
-          "meaning": "Gauge max; default 3 when absent, clamped min 1",
+          "meaning": "Fam rule gauge max; default 3 when GameManager absent, clamped min 1",
           "confidence": "confirmed-static"
         }
       ]
@@ -852,9 +1069,9 @@
       "fields": [
         {
           "offset": "0x120",
-          "type": "int32",
-          "meaning": "Overkill read used by IsFamOverkill; semantic label unconfirmed",
-          "confidence": "hypothesis"
+          "type": "byte/flag",
+          "meaning": "IsFamOverkill on the actor status reads byte +0x120: nonzero suppresses the overkill result; on the player status 0x144daa4d0(status) returns the 32-bit overkill value (body undecoded). Exact semantic name unresolved.",
+          "confidence": "partial-static"
         },
         {
           "offset": "0x124",
@@ -878,7 +1095,7 @@
       "size": 4,
       "hex": "0000803f",
       "value": "1.0f",
-      "role": "Weight default / CostAdjust sanitized fallback / famTable defaults.",
+      "role": "Weight default / CostAdjust sanitized fallback / BCS_DifficultyModifiers multiplier defaults.",
       "anchor_sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
       "bytes_hex": "0000803f"
     },
@@ -918,7 +1135,7 @@
       "size": 8,
       "hex": "000000000000e03f",
       "value": "0.5",
-      "role": "Half-unit bias in integer doubling/floor patterns (e.g. GetCurrentFamAlcoholMax).",
+      "role": "Half-unit bias in integer doubling/floor patterns (e.g. GetCurrentFamAlcoholMax cvtsd2si formula).",
       "anchor_sha256": "4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
       "bytes_hex": "000000000000e03f"
     },
@@ -928,7 +1145,7 @@
       "size": 8,
       "hex": "0000c0ffffffdf41",
       "value": "2147483647.0",
-      "role": "CostAdjust result upper bound.",
+      "role": "CostAdjust and random-pair cost result upper bound.",
       "anchor_sha256": "d31fd89040be33e989108350841a8f9f32d17dcb74dd708fa0303f4aaa5c1b5a",
       "bytes_hex": "0000c0ffffffdf41"
     },
@@ -943,10 +1160,10 @@
       "bytes_hex": "000080bf"
     },
     {
-      "name": "default_fam_table_object",
+      "name": "default_difficulty_modifiers_object",
       "va": "0x14874f600",
       "size": 256,
-      "role": "Static default FamTable object returned by 0x144de61c0 when no live table is available.",
+      "role": "Static default BCS_DifficultyModifiers object returned by 0x144de61c0 (TLS-guarded) when no live GameManager difficulty modifiers are active.",
       "anchor_sha256": "ceb1bdb6daac67b05c69a0518bafcff5282ebba077cc3a3515d5cd9ae0d2fe61",
       "bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f0000803f0000803f0000803f0000803f0000803f0000803f0000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000ffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000ffffffff00000000000000000000000000000000000000000000000000000000"
     }
@@ -2809,63 +3026,95 @@
       "name": "GetCurrentFamAlcoholMax",
       "va": "0x144df0df0",
       "group": "cost",
-      "role": "Computes current Fam alcohol max from GameLevel round entry +8 times FamTable+0x48 multiplier (rounded half-to-even style idiom, min 1), default 12.",
+      "role": "Computes current Fam alcohol max: subsystem 0x144df17e0(this), round index [sub+0x274]+1 (default 1), current GameLevel 0x144e0a880(sub), round entry+8 (FamAlcoholMax) scaled by BCS_DifficultyModifiers+0x48 (FamAlcoholMaxMultiplier, sanitized to 1.0f if non-finite or negative), then (int)cvtsd2si(2.0*mult*base - 0.5) >> 1 with minimum 1; returns 12 if subsystem or GameLevel unavailable.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 219,
       "anchor_sha256": "0fc794b9f083c1e243d1eb7d238ab2680596d9bda508e674151bf5c4f6808360",
       "entry_bytes_hex": "48895c241048896c2418574883ec3048",
       "call_sites": [],
-      "pseudocode": "state=0x144df17e0(this); idx=state?[state+0x274]+1:1; if (state && gl=0x144e0a880(state)) { entry=0x144de6b00(gl,idx); base=[entry+8]; fam=0x144e0ab30(state); mult=[fam+0x48]; if (!finite(mult)||mult<0) mult=1.0f; v=(int)cvtsd2si(2.0*(double)mult*(double)base - 0.5); return max(1, v>>1); } return 12",
+      "pseudocode": "sub=0x144df17e0(this); idx=sub?[sub+0x274]+1:1; sub=0x144df17e0(this); if (!sub) return 12; gl=0x144e0a880(sub); if (!gl) return 12; diff=0x144e0ab30(sub); entry=0x144de6b00(gl,idx); base=[entry+8]; mult=[diff+0x48]; if (!finite(mult)||mult<0.0f) mult=1.0f; v=(int)cvtsd2si(2.0*(double)mult*(double)base - 0.5); return max(1, v>>1)",
       "fields": [
-        "state+0x274",
-        "entry+8 round alcohol base",
-        "fam+0x48 float multiplier",
+        "sub+0x274 zero-based round index",
+        "entry+8 FamAlcoholMax",
+        "diff+0x48 FamAlcoholMaxMultiplier",
         "double 0.5 at 0x146926380",
-        "default 12"
+        "default return 12"
       ],
       "vectors": [
         {
-          "input": "base=4, mult=1.0",
-          "expected": "cvtsd2si(7.5)=7; 7>>1=3; max(1,3)=3",
-          "basis": "static-derived"
+          "input": "base=4, mult=1.0, default MXCSR",
+          "expected": "2.0*1.0*4.0-0.5=7.5 -> cvtsd2si=8 -> 8>>1=4 -> max(1,4)=4",
+          "basis": "static-derived from 0x144df0e81-0x144df0eaf; MXCSR rounding mode affects tie cases"
         }
       ],
-      "blockers": []
+      "blockers": [],
+      "links": [
+        "0x144df17e0",
+        "0x144e0a880",
+        "0x144e0ab30",
+        "0x144de6b00"
+      ],
+      "notes": "Instruction at 0x144df0ea1 is cvtsd2si (not cvttsd2si as p08 labeled): conversion honors MXCSR rounding mode (default round-to-nearest-even). Vector base=4,mult=1.0 -> 7.5 -> 8 -> 8>>1=4 under default MXCSR."
     },
     {
       "id": "cost.change_cost",
       "name": "GetFamRuleChangeCost",
       "va": "0x144df1400",
       "group": "cost",
-      "role": "Computes rule-change cost using selected combo/item cost with CostAdjust, or fallback reroll count*combo count.",
+      "role": "Computes Fam rule-change cost. Primary: if a combo is selected (byte +0x690 or partner +0x688 nonnull) and the GameLevel has combo entries, use cached combo cost +0x694 unless -1, else lookup pair cost 0x144df0940; otherwise lookup single item change cost 0x144df0840. Applies CostAdjust(max(0,costVal), +0x39c, difficultyModifiers+0x38 or 1.0f). Fallback when costVal==-1: CostAdjust(max(0,[+0x678]+1) * max(0,GetRoundCostBase(currentGameLevel, round+1 or default 10)), +0x39c, mult).",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 578,
       "anchor_sha256": "9b5d62f6cbfb989bf353c58940127cee772263691ef3718466ef6a6599339687",
       "entry_bytes_hex": "48895c241048896c2418488974242057",
       "call_sites": [],
-      "pseudocode": "if ([this+0x674] != [this+0x37c]) reset cache (+0x678=0,+0x698=0,+0x6a0=0,+0x6b0=0,+0x6a8=0,+0x6ac=-1,+0x6b4=-1,[+0x674]=[+0x37c]); state=0x144df17e0(this); idx=0x144e0add0(state); gl=0x144e0aec0(state,idx); famTable=0x144e0ab30(state); comboSelected=([this+0x690]!=0 || [this+0x688]!=null); if (comboSelected && [gl+0x158]!=0) costVal = [this+0x694]>=0 ? [this+0x694] : 0x144df0940(gl,[this+0x680],[this+0x688]); else costVal=0x144df0840(gl,[this+0x680]); mult=[famTable+0x38] finite? :1.0f; if (costVal!=-1) return 0x144decd20(max(0,[this+0x678]),[this+0x39c],mult); update weak +0x6b8/+0x6c0=[+0x680]; curLevel=0x144e0a880(state); edx=state?[state+0x274]+1:1; comboCount=curLevel?0x144de6ab0(curLevel,edx):10; return 0x144decd20(max(0,[this+0x678]+1)*max(0,comboCount),[this+0x39c],mult)",
+      "pseudocode": "if ([this+0x674] != [this+0x37c]) { [this+0x678]=0; [this+0x698]=0; [this+0x6a0]=0; [this+0x6b0]=0; [this+0x6a8]=0; [this+0x6ac]=-1; [this+0x6b4]=-1; [this+0x674]=[this+0x37c]; } pendingPrimary=[this+0x680]; sub=0x144df17e0(this); gl=sub?0x144e0aec0(sub,0x144e0add0(sub)):0; comboSelected=(byte [this+0x690]!=0 || [this+0x688]!=0); if (comboSelected && gl && [gl+0x158]!=0) { costVal=[this+0x694]; if (costVal==-1) costVal=0x144df0940(gl,pendingPrimary,[this+0x688]); } else costVal=0x144df0840(gl,pendingPrimary); sub2=0x144df17e0(this); mult=sub2?[0x144e0ab30(sub2)+0x38]:1.0f; if (costVal != -1) { x=max(0,costVal); return 0x144decd20(x,[this+0x39c],mult); } if (byte [this+0x6c0]==0 || 0x141504aa0(&[this+0x6b8])!=pendingPrimary) { weak-assign [this+0x6b8]=pendingPrimary via 0x141502df0 (refcount guard 0x14141a2a0); [this+0x6c0]=1; } sub=0x144df17e0(this); curLevel=sub?0x144e0a880(sub):0; idx=sub?[sub+0x274]+1:1; base=curLevel?0x144de6ab0(curLevel,idx):10; x=max(0,[this+0x678]+1); y=max(0,base); return 0x144decd20(x*y,[this+0x39c],mult)",
       "fields": [
-        "+0x37c key",
-        "+0x674 cache key",
-        "+0x678 reroll counter",
-        "+0x680/+0x688 pending primary/partner",
-        "+0x690 combo flag",
-        "+0x694 selected combo cost/index",
+        "+0x37c/+0x674 cache key",
+        "+0x678 reroll/change counter",
+        "+0x680 pending primary item",
+        "+0x688 pending partner item",
+        "+0x690 combo-selected byte",
+        "+0x694 cached combo cost (-1 = lookup)",
         "+0x39c base cost multiplier",
-        "+0x6b8/+0x6c0 weak primary",
-        "famTable+0x38 cost multiplier",
-        "gl+0x158 combos count"
+        "+0x698/+0x6a0/+0x6a8/+0x6ac/+0x6b0/+0x6b4 selection cache",
+        "+0x6b8/+0x6c0 weak pending-primary cache",
+        "subsystem resolved via 0x144df17e0(this)",
+        "sub+0x274 zero-based round index",
+        "gl+0x158 combo entry count",
+        "diff+0x38 FamRuleChangeCostMultiplier (via 0x144e0ab30)"
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "input": "costVal=100, +0x39c=1.0, diff+0x38=1.0",
+          "expected": "CostAdjust(100,1,1)=100",
+          "basis": "static-derived"
+        },
+        {
+          "input": "costVal=-1, +0x678=2, curLevel nonnull and GetRoundCostBase returns 10, +0x39c=1, mult=1",
+          "expected": "CostAdjust(max(0,3)*max(0,10))=30",
+          "basis": "static-derived"
+        },
+        {
+          "input": "costVal=-1, curLevel null, +0x678=0",
+          "expected": "base defaults 10 -> 1*10=10",
+          "basis": "static-derived 0x144df15e4 mov ecx,0xa"
+        }
+      ],
       "blockers": [],
       "links": [
         "0x144df0940",
         "0x144df0840",
         "0x144decd20",
-        "0x144de6ab0"
-      ]
+        "0x144de6ab0",
+        "0x144e0ab30",
+        "0x144e0a880",
+        "0x144df17e0",
+        "0x144e0aec0",
+        "0x144e0add0"
+      ],
+      "notes": "Disassembly loads [this+0x678], clamps it nonnegative and tests sign before the primary return, but the code is dead-sign-guarded and xmm0 passed to CostAdjust is max(0,costVal); the reroll count multiplies only in the fallback costVal==-1 branch."
     },
     {
       "id": "cost.free_changes",
@@ -2911,26 +3160,38 @@
       "name": "PayFamRuleChangeCost",
       "va": "0x144df3310",
       "group": "cost",
-      "role": "Pays calculated cost from state currency at +0x238, increments reroll counter, selects next skills and promotes cache to pending fields.",
+      "role": "Pays the computed Fam rule-change cost from BCS_PlayerProgressSubsystem currency +0x238 (copied from GameManager+0xdc at subsystem init), calls 0x144e12810 to write the new currency, always increments change counter +0x678, calls selector 0x144df6270 (returns primary, writes partner/isCombo/cost, forceComboFlag = [this+0x688]!=0), stores the result cache and promotes it to pending selection fields, then returns cost.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 372,
       "anchor_sha256": "556c636fa3c8be74ae57b9faecfed3233a7fc387433df4876a8baa8a3f396d3a",
       "entry_bytes_hex": "405356574883ec30488bd9e8e0e0ffff",
       "call_sites": [],
-      "pseudocode": "cost=0x144df1400(this); state=0x144df17e0(this); if (cost>0 && state) { newVal=max(0,[state+0x238]-cost); 0x144e12810(state,newVal); if (cost>0) [this+0x678]++; } 0x144df6270(this,&outChosen,&outBool,&outIndex, arg5=([this+0x688]!=0)); [this+0x698]=ret; [this+0x6a0]=outChosen; [this+0x6a8]=outBool; [this+0x6ac]=outIndex; [this+0x6b4]=[this+0x37c]; [this+0x6b0]=1; [this+0x680]=[this+0x698]; [this+0x688]=[this+0x6a0]; [this+0x690]=[this+0x6a8]; [this+0x694]=[this+0x6ac]; return cost",
+      "pseudocode": "cost=0x144df1400(this); if (cost>0 && sub=0x144df17e0(this)) { newVal=clamp([sub+0x238]-cost,-2147483648,2147483647); 0x144e12810(sub,newVal); } [this+0x678]++; leader=0x144df6270(this,&partner,&isCombo,&comboCost, arg5=([this+0x688]!=0)); [this+0x698]=leader (refcount guard 0x14141a2a0); [this+0x6a0]=partner; [this+0x6a8]=isCombo; [this+0x6ac]=comboCost; [this+0x6b4]=[this+0x37c]; [this+0x6b0]=1; [this+0x680]=[this+0x698]; [this+0x688]=[this+0x6a0]; [this+0x690]=[this+0x6a8]; [this+0x694]=[this+0x6ac]; return cost",
       "fields": [
-        "state+0x238 currency/points",
-        "+0x678 reroll count",
-        "+0x698/+0x6a0/+0x6a8/+0x6ac/+0x6b0/+0x6b4 cache",
-        "+0x680/+0x688/+0x690/+0x694 promoted"
+        "subsystem+0x238 currency (from BCS_GameManager+0x2d0's +0xdc at init)",
+        "+0x678 change counter incremented unconditionally",
+        "+0x698 primary cache (return of selector)",
+        "+0x6a0 partner cache",
+        "+0x6a8 isCombo cache",
+        "+0x6ac combo/cost cache",
+        "+0x6b0/+0x6b4 cache-valid/key",
+        "+0x680/+0x688/+0x690/+0x694 promoted pending selection",
+        "arg5 forceComboFlag = [this+0x688]!=0"
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "input": "cost=10, subsystem+0x238=50, selector returns primary P/partner Q/combo=true/cost=10",
+          "expected": "subsystem+0x238=40; +0x678 incremented; +0x698=P,+0x6a0=Q,+0x6a8=1,+0x6ac=10; pending fields promoted; returns 10",
+          "basis": "static-derived"
+        }
+      ],
       "blockers": [],
       "links": [
         "0x144df1400",
         "0x144df6270",
-        "0x144e12810"
+        "0x144e12810",
+        "0x144df17e0"
       ]
     },
     {
@@ -3465,22 +3726,25 @@
       "name": "BCS_PlayerProgressSubsystem::MaxDownUnlessStronger",
       "va": "0x144deb260",
       "group": "femme",
-      "role": "Accumulates max-down amount at +0x644 and applies reduced max when player/status exist.",
+      "role": "Accumulates max-down amount at +0x644 (delta<=0 returns immediately) and, when actor+0xb0 and its status exist, resolves subsystem 0x144df17e0(this), queries base max via 0x144e0a180, and applies max(0, base - cumulative) to the actor status via 0x144daafa0.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 145,
       "anchor_sha256": "382c6cf6870563cb7392739a96d25d50becea0f9290eea17ce262366a78e5d5a",
       "entry_bytes_hex": "85d20f8e88000000574883ec204c6381",
       "call_sites": [],
-      "pseudocode": "[this+0x644]=clamp([this+0x644]+delta,0,0x7fffffff); if ([this+0xb0] && [[this+0xb0]+0x340]) { base=0x144df17e0(this)? via 0x144e0a180; 0x144daafa0( max(0, base - [this+0x644]) ); }",
+      "pseudocode": "if (delta<=0) return; [this+0x644]=min(0x7fffffff, [this+0x644]+delta); actor=[this+0xb0]; if (!actor || ![actor+0x340]) return; sub=0x144df17e0(this); if (!sub) return; status=[actor+0x340]; base=0x144e0a180(sub); 0x144daafa0(status, max(0, base-[this+0x644]))",
       "fields": [
         "+0x644 cumulative max-down",
-        "+0xb0 player actor",
-        "+0x340 status"
+        "+0xb0 actor",
+        "actor+0x340 status object",
+        "subsystem resolved via 0x144df17e0(this)",
+        "0x144e0a180 jmp 0x144e07e80",
+        "0x144daafa0 applies reduced max"
       ],
       "vectors": [],
       "blockers": [
-        "0x144e0a180 and 0x144daafa0 bodies not decoded"
+        "0x144e0a180 is an 8-byte jump to 0x144e07e80; body of 0x144e07e80 (max query) and 0x144daafa0 (status max setter) are not decoded"
       ],
       "links": [
         "0x144df17e0",
@@ -3493,24 +3757,48 @@
       "name": "IsFamOverkill",
       "va": "0x144df26b0",
       "group": "femme",
-      "role": "Checks whether player alcohol overkill meets GameLevel threshold (default 10, min 1) and status flag conditions.",
-      "confidence": "confirmed-static",
+      "role": "Overkill predicate: resolves player (this+0xb8) status [player+0x340], reads overkill value via 0x144daa4d0(status), threshold from GameManager (this+0x2d0)+0xec (default 10, min 1), and requires actor (this+0xb0) status with byte +0x120 == 0. Returns true iff playerStatus && actor && actorStatus && value>=threshold && actorStatus byte+0x120 == 0.",
+      "confidence": "partial-static",
       "anchor_kind": "pdata_full_function",
       "size": 219,
       "anchor_sha256": "21052aaa00b161cb5a1f0ce575d6e82c36c5037bba9af380f5881753b3be4a26",
       "entry_bytes_hex": "48895c24084889742410574883ec2048",
       "call_sites": [],
-      "pseudocode": "player=[rcx+0xb8]; status=[player+0x340] via 0x144daa4d0; threshold = state?[state+0x2d0]+0xec : 10; threshold=max(threshold,1); overkill=[status+0x120]; cond = [status+0x120] >= threshold? ; return (overkill>=threshold) && !flag && [this+0xb0] && [[this+0xb0]+0x340]",
+      "pseudocode": "player=[this+0xb8]; status=player?[player+0x340]:0; if (guard byte 0x1489189c0 && status) 0x14141a2a0(status); value=status?0x144daa4d0(status):0; gm=[this+0x2d0]; threshold=gm?max(1,[gm+0xec]):10; actor=[this+0xb0]; flag=(actor && [actor+0x340] && byte [[actor+0x340]+0x120]!=0); return status && actor && [actor+0x340] && value>=threshold && !flag",
       "fields": [
-        "+0xb8 player/status owner",
-        "+0xb0 player actor",
-        "+0x2d0 state",
-        "state+0xec threshold default 10",
-        "status+0x120 overkill read"
+        "+0xb8 player object",
+        "+0xb0 actor",
+        "[player+0x340] player status",
+        "[actor+0x340] actor status",
+        "actorStatus+0x120 nonzero suppresses overkill",
+        "+0x2d0 BCS_GameManager*",
+        "GameManager+0xec overkill threshold default 10 min 1",
+        "0x1489189c0 refcount guard byte",
+        "0x144daa4d0 overkill value read (body undecoded)"
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "input": "player+0x340 and actor+0x340 nonnull, 0x144daa4d0 returns threshold, byte[actorStatus+0x120]==0",
+          "expected": "true",
+          "basis": "static-derived"
+        },
+        {
+          "input": "same but byte[actorStatus+0x120]!=0",
+          "expected": "false",
+          "basis": "static-derived"
+        },
+        {
+          "input": "gm null, value=9",
+          "expected": "false (default threshold 10)",
+          "basis": "static-derived"
+        }
+      ],
       "blockers": [
-        "Exact flag byte at status (+0x121?) and 0x144daa4d0 body not fully decoded; threshold/offset arithmetic confirmed."
+        "0x144daa4d0 body is not decoded; return value role (named overkill here) is inferred from caller only. Semantic name of actorStatus+0x120 nonzero suppression is unresolved; only the compare/nonzero check is confirmed."
+      ],
+      "links": [
+        "0x144daa4d0",
+        "0x14141a2a0"
       ]
     },
     {
@@ -3537,24 +3825,24 @@
       "name": "BCS_PlayerProgressSubsystem::AddFamRuleGauge",
       "va": "0x144deb110",
       "group": "gauge",
-      "role": "Adds delta to Fam rule gauge with overflow carry and clamping, then notifies listeners.",
+      "role": "Adds delta to Fam rule gauge with overflow carry and clamping, then tail-calls notify 0x144df71f0. Max comes from BCS_GameManager at subsystem+0x2d0 (+0x1f8), default 3, minimum 1.",
       "confidence": "confirmed-static",
       "anchor_kind": "linear_entry_prefix",
       "size": 30,
       "anchor_sha256": "b12fd2b45ceaf675bcb5b7c7b6ff4a03073e85a57c9ceacde18403a2197b2b2b",
       "entry_bytes_hex": "4c63c24c8bd185d27e6a488b91d00200",
       "call_sites": [],
-      "pseudocode": "if (delta<=0) return; max=state?[state+0x1f8]:3; max=max(max,1); total=gauge[+0x630]+overflow[+0x634]+delta; newOverflow=clamp(total-max,0,0x7fffffff); newGauge=clamp(total-newOverflow,0,0x7fffffff); [this+0x634]=newOverflow; if (newGauge != [this+0x630]) [this+0x630]=newGauge; notify 0x144df71f0(this,newGauge)",
+      "pseudocode": "if (delta<=0) return; gm=[this+0x2d0]; max=gm?[gm+0x1f8]:3; max=max(max,1); total=[this+0x630]+[this+0x634]+delta; newOverflow=clamp(total-max,0,0x7fffffff); newGauge=min(total,max) (clamped >=0); [this+0x634]=newOverflow; return 0x144df71f0(this,newGauge)",
       "fields": [
         "+0x630 int gauge",
         "+0x634 int overflow",
-        "+0x2d0 state",
-        "state+0x1f8 gauge max"
+        "+0x2d0 BCS_GameManager*",
+        "GameManager+0x1f8 gauge max (default 3, min 1)"
       ],
       "vectors": [
         {
           "input": "max=5, gauge=4, overflow=0, delta=3",
-          "expected": "overflow=2, gauge=5, notify(5)",
+          "expected": "overflow=2, notify(5)",
           "basis": "static-derived"
         },
         {
@@ -3592,17 +3880,17 @@
       "name": "GetFamRuleGaugeMax",
       "va": "0x144df1660",
       "group": "gauge",
-      "role": "Returns gauge max: state? [state+0x1f8]:3, minimum 1.",
+      "role": "Returns gauge max from GameManager (=subsystem+0x2d0)+0x1f8, default 3, minimum 1.",
       "confidence": "confirmed-static",
       "anchor_kind": "linear_entry_prefix",
       "size": 29,
       "anchor_sha256": "0866b08d091b503eef3592f71541d54f33c8103a9c02f75854a297f3dac1d5ee",
       "entry_bytes_hex": "488b81d00200004885c074118b80f801",
       "call_sites": [],
-      "pseudocode": "s=[this+0x2d0]; eax=s?[s+0x1f8]:3; return max(eax,1)",
+      "pseudocode": "gm=[this+0x2d0]; eax=gm?[gm+0x1f8]:3; return max(eax,1)",
       "fields": [
-        "+0x2d0",
-        "state+0x1f8"
+        "+0x2d0 BCS_GameManager*",
+        "GameManager+0x1f8 gauge max"
       ],
       "vectors": [],
       "blockers": []
@@ -3612,17 +3900,18 @@
       "name": "IsFamRuleGaugeFull",
       "va": "0x144df2790",
       "group": "gauge",
-      "role": "Returns [this+0x630] >= max.",
+      "role": "Returns [this+0x630] >= max where max is GameManager (=subsystem+0x2d0)+0x1f8, default 3, minimum 1.",
       "confidence": "confirmed-static",
       "anchor_kind": "linear_entry_prefix",
       "size": 38,
       "anchor_sha256": "47bc820c9756c9f21a7c43b6757817ace42655f22ccd0ada4dfc380aef5dfef5",
       "entry_bytes_hex": "488b81d00200004885c0741a8b80f801",
       "call_sites": [],
-      "pseudocode": "s=[this+0x2d0]; max=s?[s+0x1f8]:3; max=max(max,1); return [this+0x630] >= max",
+      "pseudocode": "gm=[this+0x2d0]; max=gm?[gm+0x1f8]:3; max=max(max,1); return [this+0x630] >= max",
       "fields": [
         "+0x630",
-        "+0x2d0"
+        "+0x2d0 BCS_GameManager*",
+        "GameManager+0x1f8 gauge max"
       ],
       "vectors": [],
       "blockers": []
@@ -3653,24 +3942,35 @@
       "name": "BCS_PlayerProgressSubsystem::ResetFamRuleGauge",
       "va": "0x144df5cd0",
       "group": "gauge",
-      "role": "Resets gauge: if full with overflow subtracts min(max,overflow) from overflow and tail-notifies; else clears overflow and updates gauge with delegate broadcast on change.",
+      "role": "Gauge rollover/reset: if gauge >= max and overflow > 0, takes min(max,overflow) out of overflow (+0x634 -= take) and tail-calls notify 0x144df71f0(this, take), which clamps/stores it into gauge +0x630 and broadcasts on change; otherwise clears overflow and gauge to 0 and broadcasts {0,max} at +0x98 if gauge changed. Max from GameManager (=subsystem+0x2d0)+0x1f8, default 3, minimum 1.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 199,
       "anchor_sha256": "b9801a35b852314cdfc2abfaa8a830a5da6dd1cf2eba3aacd9af7c01e31a7928",
       "entry_bytes_hex": "4883ec28488b81d0020000ba03000000",
       "call_sites": [],
-      "pseudocode": "max=state?[state+0x1f8]:3; max=max(max,1); if ([this+0x630]>=max && [this+0x634]>0) { [this+0x634]-=min(max,[this+0x634]); return 0x144df71f0(this,[this+0x630]); } [this+0x634]=0; newG=clamp(...); if (newG != [this+0x630]) { [this+0x630]=newG; 0x142302eb0(this+0x98,&{newG,max}); }",
+      "pseudocode": "gm=[this+0x2d0]; max=gm?[gm+0x1f8]:3; max=max(max,1); if ([this+0x630]>=max && [this+0x634]>0) { take=min(max,[this+0x634]); [this+0x634]-=take; return 0x144df71f0(this,take); } [this+0x634]=0; if ([this+0x630]!=0) { [this+0x630]=0; 0x142302eb0(this+0x98,&{0,max}); }",
       "fields": [
         "+0x630",
         "+0x634",
-        "state+0x1f8"
+        "+0x2d0 BCS_GameManager*",
+        "GameManager+0x1f8 gauge max"
       ],
       "vectors": [
         {
           "input": "max=3, gauge=3, overflow=2",
-          "expected": "overflow=0, gauge stays 3, notify path",
+          "expected": "take=2, overflow=0, notify(this,2) -> gauge=2",
+          "basis": "static-derived 0x144df5d28-0x144df5d3d + 0x144df71f0"
+        },
+        {
+          "input": "max=3, gauge=3, overflow=5",
+          "expected": "take=3, overflow=2, notify(this,3) -> gauge stays 3",
           "basis": "static-derived"
+        },
+        {
+          "input": "max=3, gauge=2, overflow=1",
+          "expected": "overflow=0, gauge=0, broadcast {0,3}",
+          "basis": "static-derived 0x144df5d42-0x144df5d92"
         }
       ],
       "blockers": []
@@ -3680,16 +3980,18 @@
       "name": "NotifyFamRuleGaugeChanged",
       "va": "0x144df71f0",
       "group": "gauge",
-      "role": "Clamps value to [0,max], stores if changed and broadcasts delegate at subsystem+0x98 with {value,max}.",
+      "role": "Clamps value to [0,max], stores if changed and broadcasts delegate at subsystem+0x98 with {value,max}. Max from GameManager (=subsystem+0x2d0)+0x1f8, default 3, minimum 1.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 104,
       "anchor_sha256": "7a473fdebe638c8a79db410cc96b0033319b31580288f6acc2cfac7e4531759c",
       "entry_bytes_hex": "4883ec284c8b81d00200004d85c07409",
       "call_sites": [],
-      "pseudocode": "max=state?[state+0x1f8]:3; max=max(max,1); v=clamp(arg,0,max); if (v != [this+0x630]) { [this+0x630]=v; 0x142302eb0(this+0x98,&{v,max}); }",
+      "pseudocode": "gm=[this+0x2d0]; max=gm?[gm+0x1f8]:3; max=max(max,1); v=min(arg,max); v=v>0?v:0; if (v != [this+0x630]) { [this+0x630]=v; 0x142302eb0(this+0x98,&{v,max}); }",
       "fields": [
         "this+0x630 gauge",
+        "this+0x2d0 BCS_GameManager*",
+        "GameManager+0x1f8 gauge max",
         "this+0x98 delegate signal",
         "payload {int value,int max}"
       ],
@@ -3698,20 +4000,23 @@
     },
     {
       "id": "level.combo_count",
-      "name": "GetRoundComboCount",
+      "name": "BCS_PlayerProgressSubsystem::GetRoundCostBase",
       "va": "0x144de6ab0",
       "group": "level",
-      "role": "Returns combo/reroll count from selected round entry (+0xc), falling back to GameLevel+0x50 when <=0.",
+      "role": "Returns the round cost base: selected round entry +0xc (RerollCostBaseOverride) when >0, else GameLevel+0x50 (RerollCostBase); uses static default entry 0x14793b880 when round count is 0.",
       "confidence": "confirmed-static",
       "anchor_kind": "linear_entry_prefix",
       "size": 21,
       "anchor_sha256": "1c0363adc7cf614c9a4f56ef0615c12ccec95e94c452c7d3b86a9a9ca97e4630",
       "entry_bytes_hex": "448b49384c8bc14585c97509488d05bd",
       "call_sites": [],
-      "pseudocode": "if ([gameLevel+0x38]==0) entry=0x14793b880 else i=min(count-1,max(0,idx-1)); entry=[gameLevel+0x30]+16*i; v=[entry+0xc]; return v>0 ? v : [gameLevel+0x50]",
+      "pseudocode": "count=[gl+0x38]; if (count==0) entry=0x14793b880; else { i=min(count-1,max(0,idx-1)); entry=[gl+0x30]+16*i; } v=[entry+0xc]; return v>0 ? v : [gl+0x50]",
       "fields": [
-        "entry+0xc int",
-        "gameLevel+0x50 default"
+        "gl+0x30 round entries",
+        "gl+0x38 round count",
+        "entry+0xc RerollCostBaseOverride",
+        "gl+0x50 RerollCostBase",
+        "static default entry 0x14793b880"
       ],
       "vectors": [],
       "blockers": []
@@ -3732,7 +4037,7 @@
       "fields": [
         "gameLevel+0x30 round ptr",
         "gameLevel+0x38 round count",
-        "entry: +0 int, +4 int, +8 int, +0xc int",
+        "entry: +0 InternalLevel, +4 FamTableLevel, +8 FamAlcoholMax, +0xc RerollCostBaseOverride",
         "default entry 0x14793b880"
       ],
       "vectors": [],
@@ -3740,61 +4045,83 @@
     },
     {
       "id": "level.current_asset",
-      "name": "GetCurrentGameLevelDataAsset",
+      "name": "BCS_PlayerProgressSubsystem::GetCurrentGameLevel",
       "va": "0x144e0a880",
       "group": "level",
-      "role": "Small leaf helper that resolves the current GameLevelDataAsset pointer from state for cost and alcohol-max calculations.",
+      "role": "Leaf helper: tail-jumps 0x144e0aec0(this, [this+0x19c]) to resolve the GameLevelDataAsset for the current FamTableLevel.",
       "confidence": "confirmed-static",
       "anchor_kind": "linear_entry_prefix",
       "size": 11,
       "anchor_sha256": "a4a4f023dba0bbb7d3bc24dcb4ecf809742a02e56d3dcc668df67d5413d53836",
       "entry_bytes_hex": "8b919c010000e935060000",
       "call_sites": [],
-      "pseudocode": "loads [this+state?] fields, calls/returns current GameLevel pointer (0xc bytes linear; used by 0x144df1400 and 0x144df0df0)",
-      "fields": [],
+      "pseudocode": "edx=[this+0x19c]; jmp 0x144e0aec0",
+      "fields": [
+        "this+0x19c current FamTableLevel"
+      ],
       "vectors": [],
       "blockers": [],
-      "notes": "Used at 0x144df1400 and 0x144df0df0 with state argument; returns the GameLevel used by those functions."
+      "links": [
+        "0x144e0aec0"
+      ]
     },
     {
       "id": "level.current_index",
-      "name": "GetCurrentLevelIndex",
+      "name": "BCS_PlayerProgressSubsystem::GetCurrentFamTableLevel",
       "va": "0x144e0add0",
       "group": "level",
-      "role": "Computes 1-based current level index/entry for the active GameLevel state; uses state+0x274 + 1 and resolves GameLevelDataAsset.",
+      "role": "Computes the active FamTableLevel: normally returns [this+0x19c]; in the live GameManager late-table state it looks up the current round entry and returns [entry+4] when >0, with a special-case return of 4 when round+1 == [this+0x1dc] and byte [this+0x1e0]!=0.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 230,
       "anchor_sha256": "211df909bf558e4697bf6b793141be36d67495be720aa75f4c23e7af91a93fc8",
       "entry_bytes_hex": "40534883ec20488bd9e8a25867ff84c0",
       "call_sites": [],
-      "pseudocode": "if (DemoBuild) ...; state=[this+0x2d0]; if (!state) return ...; idx=[state+0x274]+1; special branch using [this+0x1dc]/[+0x1e0]; resolve 0x144e0aec0(state,idx); if (gameLevel) entry=0x144de6b00(gameLevel,idx); ret=[entry+4]; if (ret>0) return ret; fallback guard [state+0x120]>1 && [this+0x19c]==[state+0x120] -> return [state+0x120]/[this+0x19c]",
+      "pseudocode": "if (DemoBuild 0x144480680) return [this+0x19c]; gm=[this+0x2d0]; if (!gm || [gm+0x120]<=1 || [this+0x19c]!=[gm+0x120]) return [this+0x19c]; if (DemoBuild 0x144480680) return [this+0x19c]; gm=[this+0x2d0]; if (!gm || [gm+0x120]<=1 || [this+0x19c]!=[gm+0x120]) goto normal_resolve; if (([this+0x274]+1)==[this+0x1dc] && byte [this+0x1e0]!=0) return 4; normal_resolve: gl=0x144e0aec0(this,[this+0x19c]); if (gl) { e=0x144de6b00(gl,[this+0x274]+1); if ([e+4]>0) return [e+4]; } return [this+0x19c]",
       "fields": [
-        "state+0x274 index base",
-        "state+0x120 level/round count",
-        "this+0x19c mirrored count",
-        "this+0x1dc/+0x1e0 special branch",
-        "round entry+4"
+        "this+0x19c current FamTableLevel (guard and fallback)",
+        "this+0x2d0 BCS_GameManager*",
+        "GameManager+0x120 GameLevelDatas count",
+        "this+0x274 zero-based round index",
+        "this+0x1dc/+0x1e0 special-case round/flag",
+        "round entry+4 FamTableLevel"
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "input": "gm+0x120=2, this+0x19c=2, this+0x274=3 (round=4), this+0x1dc=4, byte this+0x1e0=1",
+          "expected": "returns 4 via special-case branch",
+          "basis": "derived from 0x144e0add0 branch"
+        },
+        {
+          "input": "gm+0x120=2, this+0x19c=2, special-case not taken, round entry+4=4",
+          "expected": "returns 4 via round entry; if entry+4<=0 falls back to this+0x19c",
+          "basis": "derived from 0x144e0add0 normal_resolve"
+        }
+      ],
       "blockers": [],
-      "notes": "Field semantic labels (level vs round count) are hypotheses; index arithmetic and offsets are confirmed."
+      "links": [
+        "0x144e0aec0",
+        "0x144de6b00"
+      ],
+      "notes": "Labels for +0x274/+0x1dc/+0x1e0 are inferred from usage and p08/host recovery; offsets and control flow are confirmed-static. 0x144e0aec0 receives [this+0x19c], not the round index."
     },
     {
       "id": "level.resolve_asset",
       "name": "GetGameLevelDataAssetByIndex",
       "va": "0x144e0aec0",
       "group": "level",
-      "role": "Resolves GameLevelDatas[idx-1] soft reference from state+0x118 array (stride 0x28) via 0x1414ae5b0 and validates BCS_GameLevelDataAsset class 0x144d0c0f0.",
+      "role": "Resolves GameLevelDatas[idx-1] soft reference from GameManager+0x118 (stride 0x28) via 0x1414ae5b0 (retrying once after 0x1414d5a90) and validates BCS_GameLevelDataAsset class 0x144d0c0f0.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 187,
       "anchor_sha256": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
       "entry_bytes_hex": "4883ec284c8b81d00200004d85c00f84",
       "call_sites": [],
-      "pseudocode": "arr=[state+0x118]; if (!arr) return null; elem=arr+(idx-1)*0x28; obj=0x1414ae5b0(elem+8); if (obj && IsA(obj,0x144d0c0f0)) return obj; return null",
+      "pseudocode": "gm=[ctx+0x2d0]; if (!gm) return 0; if (idx-1<0 || idx-1>=[gm+0x120]) return 0; elem=[gm+0x118]+(idx-1)*0x28; obj=0x1414ae5b0(elem); if (!obj && [elem+8]!=0) { 0x1414d5a90(elem+8,0,0); obj=0x1414ae5b0(elem); } if (obj && IsA(obj,0x144d0c0f0)) return obj; return 0",
       "fields": [
-        "state+0x118 soft GameLevel array stride 0x28",
+        "ctx+0x2d0 BCS_GameManager*",
+        "GameManager+0x118 soft GameLevelDatas array stride 0x28",
+        "GameManager+0x120 count",
         "class 0x144d0c0f0"
       ],
       "vectors": [],
@@ -3802,34 +4129,43 @@
     },
     {
       "id": "level.table_level_getter",
-      "name": "GetCurrentFamTableLevel",
+      "name": "BCS_PlayerProgressSubsystem::ResolveCurrentFamTableLevel",
       "va": "0x144e0b900",
       "group": "level",
-      "role": "Getter consumed by FamTableLevel condition evaluator 0x144d91720; returns computed FamTableLevel for the current state.",
-      "confidence": "partial-static",
+      "role": "FamTableLevel condition getter consumed by 0x144d91720: in the live GameManager late-table state returns 4 when the current round InternalLevel ([entry+0], >=2) exceeds [this+0x1d8]; otherwise tail-calls 0x144e0add0(this).",
+      "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 169,
       "anchor_sha256": "ce40ba7f413fa4860cf6af0da9d6fbb952a0e956232ab1936aa292a6576263aa",
       "entry_bytes_hex": "40534883ec20488bd9e8724d67ff84c0",
       "call_sites": [],
-      "pseudocode": "if (DemoBuild) ...; state=[this+0x2d0]; if (!state || [state+0x120]<=1 || [this+0x19c]!=[state+0x120]) goto fallback; idx=[this+0x274]+1; compare with [this+0x1dc]; gameLevel=0x144e0aec0(state,idx); entry=0x144de6b00(gameLevel,idx); return entry-level value; fallback at 0x144e0b99c not fully decoded",
+      "pseudocode": "if (DemoBuild 0x144480680) goto tail 0x144e0add0; gm=[this+0x2d0]; if (!gm || [gm+0x120]<=1 || [this+0x19c]!=[gm+0x120] || ([this+0x274]+1)==[this+0x1dc]) goto tail 0x144e0add0; gl=0x144e0aec0(this,[this+0x19c]); if (gl) { e=0x144de6b00(gl,[this+0x274]+1); v=[e+0]; if (v>=2 && v>[this+0x1d8]) return 4; } return 0x144e0add0(this)",
       "fields": [
-        "state+0x2d0",
-        "state+0x120",
-        "this+0x19c",
-        "this+0x274",
-        "this+0x1dc",
-        "round entry+4"
+        "this+0x2d0 BCS_GameManager*",
+        "GameManager+0x120 GameLevelDatas count",
+        "this+0x19c current FamTableLevel",
+        "this+0x274 zero-based round index",
+        "this+0x1dc round cutoff",
+        "this+0x1d8 InternalLevel threshold",
+        "round entry+0 InternalLevel"
       ],
       "vectors": [
         {
-          "input": "state [0x2d0] with [0x120]=2, [0x19c]=2, [0x274]=3, round entry+4=4",
-          "expected": "returns 4 (current table level)",
-          "basis": "derived from primary path"
+          "input": "gm+0x120=2, this+0x19c=2, this+0x274=3, this+0x1dc!=4, this+0x1d8=3, entry+0=4",
+          "expected": "returns 4 (4>=2 and 4>3)",
+          "basis": "derived from 0x144e0b900 guard + entry check"
+        },
+        {
+          "input": "gm+0x120=2, this+0x19c=2, same guard, entry+0=3",
+          "expected": "tail-calls 0x144e0add0 (returns current FamTableLevel)",
+          "basis": "derived from 0x144e0b900"
         }
       ],
-      "blockers": [
-        "Fallback path at 0x144e0b99c not fully decoded; b17 native.fam_table_level_eval confirms the condition calls this getter."
+      "blockers": [],
+      "links": [
+        "0x144e0add0",
+        "0x144e0aec0",
+        "0x144de6b00"
       ]
     },
     {
@@ -4021,26 +4357,35 @@
     },
     {
       "id": "elig.outer",
-      "name": "IsEligible",
+      "name": "BCS_PlayerProgressSubsystem::IsFamSkillItemEligible",
       "va": "0x144dcda50",
       "group": "selection",
-      "role": "Eligibility wrapper: inner drink conditions, stack override, then alcohol threshold cur*100 >= item+0x150*max.",
+      "role": "Eligibility wrapper for a Fam skill item: first calls inner drink/context eligibility 0x144dce0f0; if passed, stack arg5 ignoreAlcoholCondition=true bypasses the alcohol threshold check, item+0x150<=0 also passes, max<=0 fails, else checks cur*100 >= [item+0x150]*max as signed 64-bit products.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 107,
       "anchor_sha256": "3343d32c934321fa79cdb34c0970e172cdad3ac69a9af00bb56f3c4f76010f48",
       "entry_bytes_hex": "48895c24084889742410574883ec2049",
       "call_sites": [],
-      "pseudocode": "if (!0x144dce0f0(item,context)) return false; if (stackFlag) return true; if ([item+0x150]<=0) return true; if (max<=0) return false; return cur*100 >= [item+0x150]*max",
+      "pseudocode": "if (!0x144dce0f0(item,context)) return false; if (byte [rsp+0x50] ignoreAlcoholCondition) return true; if ((int)[item+0x150]<=0) return true; if ((int)max<=0) return false; return (int64)(int)cur*100 >= (int64)(int)[item+0x150]*(int64)(int)max",
       "fields": [
-        "item+0x150 int threshold",
-        "cur/max alcohol args"
+        "rcx=item",
+        "rdx=context",
+        "r8d=curAlcohol",
+        "r9d=maxAlcohol",
+        "stack arg5 [rsp+0x50]=ignoreAlcoholCondition flag (from 0x144de6360 membership)",
+        "item+0x150 int alcohol threshold"
       ],
       "vectors": [
         {
-          "input": "item+0x150=50, cur=4, max=10",
-          "expected": "false; cur=5 -> true",
+          "input": "item+0x150=50, cur=4, max=10, ignore=false",
+          "expected": "400 >= 500 false; cur=5 -> 500>=500 true",
           "basis": "static-derived"
+        },
+        {
+          "input": "inner eligibility true, ignoreAlcoholCondition=true, item+0x150=999, max>0",
+          "expected": "true (alcohol threshold bypassed, not rejected)",
+          "basis": "static-derived 0x144dcda76 jne true"
         }
       ],
       "blockers": []
@@ -4069,81 +4414,110 @@
     },
     {
       "id": "sel.item_weight",
-      "name": "GetFamTableItemWeight",
+      "name": "BCS_DifficultyModifiers::GetComboItemWeightMultiplier",
       "va": "0x144de5f80",
       "group": "selection",
-      "role": "Per-item FamTable weight lookup used by combo pair weighting (same +0x20/+0x28 table, returns 1.0f default).",
+      "role": "Looks up a combo item's weight multiplier in BCS_DifficultyModifiers.FamSkillComboWeightMultipliers at diff+0x20 (ptr) / +0x28 (count), stride 0x30, float at entry+0x28. Null item or missing/invalid entry returns 1.0f; non-finite or negative weights sanitize to 1.0f.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 227,
       "anchor_sha256": "3b0d52278fe671a95be96b26bd0c422bf14646894f6e5271348ff402119b4f4e",
       "entry_bytes_hex": "48895c2410564883ec50488bf2488bd9",
       "call_sites": [],
-      "pseudocode": "same lookup pattern as 0x144de6270: scan weight array stride 0x30; return finite && >=0 ? float+0x28 : 1.0f",
+      "pseudocode": "d=[rcx]; if (!item) return 1.0f; temp=0x1414d3910(item); for e in [d+0x20][0..[d+0x28]) stride 0x30: if (0x1414c51d0(e+8,&temp) || 0x144de6070(e)==item) { v=[e+0x28]; if (finite(v) && v>=0.0f) return v; return 1.0f; } return 1.0f; cleanup temp",
       "fields": [
-        "weight entry +0x28"
+        "diff+0x20 combo weight entry ptr",
+        "diff+0x28 count",
+        "entry stride 0x30",
+        "entry+8 soft/object ref",
+        "entry+0x28 float multiplier",
+        "default 1.0f"
       ],
       "vectors": [],
-      "blockers": []
+      "blockers": [],
+      "links": [
+        "0x1414d3910",
+        "0x1414c51d0",
+        "0x144de6070"
+      ]
     },
     {
       "id": "sel.pair_weight",
-      "name": "GetFamTablePairWeight",
+      "name": "BCS_DifficultyModifiers::GetComboWeightMultiplier",
       "va": "0x144de6230",
       "group": "selection",
-      "role": "Returns itemWeight(A) * itemWeight(B).",
+      "role": "Pair weight helper: returns GetComboItemWeightMultiplier(diff, itemA) * GetComboItemWeightMultiplier(diff, itemB) by calling 0x144de5f80 twice with a pointer to the local diff pointer.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 63,
       "anchor_sha256": "970603646a0ec779d72a5e151638c2930115e649befd96fb17c4044c9a6ce16b",
       "entry_bytes_hex": "40534883ec3048894c2440498bd8488d",
       "call_sites": [],
-      "pseudocode": "return 0x144de5f80(A) * 0x144de5f80(B)",
-      "fields": [],
+      "pseudocode": "localDiff=diff; a=0x144de5f80(&localDiff,itemA); b=0x144de5f80(&localDiff,itemB); return a*b",
+      "fields": [
+        "diff ptr passed indirectly to 0x144de5f80",
+        "itemA/itemB"
+      ],
       "vectors": [],
-      "blockers": []
+      "blockers": [],
+      "links": [
+        "0x144de5f80"
+      ]
     },
     {
       "id": "sel.fam_weight",
-      "name": "GetFamTableSkillWeight",
+      "name": "BCS_DifficultyModifiers::GetItemWeightMultiplier",
       "va": "0x144de6270",
       "group": "selection",
-      "role": "Looks up item weight entry in famTable weight array (offset +0x20 obj / count +0x28 stride 0x30) and returns float +0x28 or 1.0f.",
+      "role": "Looks up an item's weight multiplier in BCS_DifficultyModifiers.FamSkillWeightMultipliers (array at diff+0x00, count diff+0x08, stride 0x30, float at +0x28). Null item or missing/invalid entry returns 1.0f; non-finite or negative weights sanitize to 1.0f.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 227,
       "anchor_sha256": "94f25b62160c9ea85fc26061477d3805f53613461ac2dd3187a37d63fe6a7232",
       "entry_bytes_hex": "4889742410574883ec50488bf2488bf9",
       "call_sites": [],
-      "pseudocode": "lookup item in [[famTable+0x20]+ptr] count [famTable+0x28] stride 0x30; v=[entry+0x28]; if non-finite or <0 return 1.0f; return v; if missing return 1.0f",
+      "pseudocode": "if (!item) return 1.0f; temp=0x1414d3910(item); for e in [diff][0..[diff+8]) stride 0x30: if (0x1414c51d0(e+8,&temp) || 0x144de6070(e)==item) { v=[e+0x28]; if (finite(v) && v>=0.0f) return v; return 1.0f; } return 1.0f; cleanup temp via 0x1411c4430",
       "fields": [
-        "famTable+0x20 weight array object",
-        "famTable+0x28 count",
-        "entry+0x28 float weight"
+        "diff = BCS_DifficultyModifiers* (TArray at +0x00 ptr/+0x08 count)",
+        "weight entry stride 0x30",
+        "entry+8 soft/object ref",
+        "entry+0x28 float multiplier",
+        "default 1.0f at 0x146926338"
       ],
       "vectors": [],
-      "blockers": []
+      "blockers": [],
+      "links": [
+        "0x1414d3910",
+        "0x1414c51d0",
+        "0x144de6070"
+      ]
     },
     {
       "id": "sel.membership",
-      "name": "IsInFamTableMembership",
+      "name": "BCS_DifficultyModifiers::IsFamSkillIgnoringAlcoholCondition",
       "va": "0x144de6360",
       "group": "selection",
-      "role": "Checks item membership in FamTable+0x10 array (stride 0x28, count +0x18) using soft-ref compare or resolved pointer.",
+      "role": "Checks item membership in BCS_DifficultyModifiers.FamSkillsIgnoringFamAlcoholCondition (+0x10 array, stride 0x28, count +0x18) using soft-ref compare 0x1414c51d0 or resolved pointer 0x144de6070. True means bypass the alcohol threshold, NOT reject the item: result is passed as ignoreAlcoholCondition to 0x144dcda50.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 176,
       "anchor_sha256": "95a666798691b43b0a1f4306d1271b2ff22f2d17bb5060d409be9120ac81bbef",
       "entry_bytes_hex": "4889742410574883ec40488bfa488bf1",
       "call_sites": [],
-      "pseudocode": "if (!item) return false; for e in famTable+0x10[0..+0x18): if compare(e soft ref,item via 0x1414c51d0) or resolve 0x144de6070(e)==item return true; return false",
+      "pseudocode": "if (!item) return false; temp=0x1414d3910(item); for e in diff+0x10[0..diff+0x18) stride 0x28: if (0x1414c51d0(e+8,&temp) || 0x144de6070(e)==item) return true; return false",
       "fields": [
-        "famTable+0x10 ptr",
-        "famTable+0x18 count",
-        "entry stride 0x28"
+        "diff+0x10 ignore-alcohol entry array",
+        "diff+0x18 entry count",
+        "entry stride 0x28",
+        "entry+8 soft/object ref"
       ],
       "vectors": [],
-      "blockers": []
+      "blockers": [],
+      "links": [
+        "0x1414d3910",
+        "0x1414c51d0",
+        "0x144de6070"
+      ]
     },
     {
       "id": "sel.weight",
@@ -4210,39 +4584,66 @@
       "name": "BCS_PlayerProgressSubsystem::SelectorCombo",
       "va": "0x144df35a0",
       "group": "selection",
-      "role": "Selects a FamSkill combo pair from GameLevel FamSkillCombos with weighted pick, computing fixed or random-pair change cost.",
+      "role": "Selects a FamSkill combo entry from GameLevel FamSkillCombos: builds combo candidates (fixed pair, primary-only, or random-pair special), picks with inline two-weight cumulative random walk, resolves random pairs via up to 32 compatible picks, and computes fixed or percent-based change cost. Args: rcx=GameLevel, rdx=singles candidates TArray (stride 0x10), r8=eligibility context, r9d=curAlcohol, stack arg5=maxAlcohol, arg6=diff (BCS_DifficultyModifiers*), arg7=forceComboFlag, arg8=&outPrimary, arg9=&outPartner, arg10=&outCost, arg11=rngState. Returns true and writes outputs on success.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 1756,
       "anchor_sha256": "860027eb55b6f41f9e303e19fd03ee6ee2f7fdc6be28a9843f1cbeaa933e72ca",
       "entry_bytes_hex": "4c89442418488954241048894c240855",
       "call_sites": [],
-      "pseudocode": "for entry in gl+0x150[0..gl+0x158] stride 0x68: bRandomPair=[entry+0]; A=resolve soft [entry+8]; B=resolve soft [entry+0x30]; validate both, enabled, membership, IsEligible; pairW=0x144de6230(A,B)*0x144ded240([entry+0x5c],cur,max)*[entry+0x58]; candidates.push({A,B,entry}); weighted pick via RNG 0x1468f2e28; cost = bRandomPair ? (int)min((idxA+idxB)*gl[0x14c]*0.01, 2147483647.0) : [entry+0x60]; return primary/partner/cost/true",
+      "pseudocode": "zero *outPrimary=0,*outPartner=0,*outCost=-1. if (!level || [level+0x158]<=0) return false. cands=[]; for each entry in level+0x150[0..level+0x158) stride 0x68: raw=WeightScaling(byte [entry+0x5c],cur,max)*[entry+0x58]; if (!finite(raw)||raw<=0) continue; if ([entry+0]!=0 bRandomPair) { if (singles.count<2) continue; cands.push({comboIndex,item=0,partner=0,randomPair=1,cost=-1,weightA=raw,weightB=raw}); } else { item=0x144df2960(entry+8); if (!item||byte [item+0x30]==0) continue; ignore=0x144de6360(diff,item); if (!0x144dcda50(item,context,cur,max,ignore)) continue; if (arg7!=0 && [entry+0x38]==0) continue; partner=null; if ([entry+0x38]!=0) { partner=0x144df2960(entry+0x30); if (!partner||byte [partner+0x30]==0||partner==item) continue; ignoreB=0x144de6360(diff,partner); if (!0x144dcda50(partner,context,cur,max,ignoreB)) continue; } partnerWeight=partner?0x144de6270(diff,partner):1.0f; itemWeight=0x144de6270(diff,item); pairWeight=0x144de6230(diff,item,partner); combined=pairWeight*partnerWeight*itemWeight*raw; cands.push({comboIndex,item,partner,randomPair=0,cost=[entry+0x60],weightA=combined,weightB=raw}); } if (cands.count==0) return false; sumA=sum(+0x20); sumB=sum(+0x24); if (sumA>0) {useB=false; total=sumA;} else if (sumB>0) {useB=true; total=sumB;} else return false; if (!finite(total)) return false; if (arg11) { s=[arg11+4]; s=s*0xbb38435+0x3619636b; [arg11+4]=s; roll=(double)((float)((s>>9)|0x3f800000)-1.0f)*(double)total; } else roll=(double)((float)((rand()&0x7fff)*(1/32768))*total); walk cands: skip weight<=0; cum+=chosenWeight(useB?+0x24:+0x20); if (roll<=cum) select candidate; else lastPositive fallback; if none fail; if selected.randomPair==0 { *outPrimary=selected.item; *outPartner=selected.partner; *outCost=selected.cost; return true; } else { repeat up to 32 times: A=0x144df3e30(singles,diff,arg11); B=0x144df3e30(singles,diff,arg11); if (0x144ded3f0(A,B)) { percent=[level+0x14c]; if (percent<0) percent=0; costA=0x144df0840(level,A); costB=0x144df0840(level,B); if (costA<0) costA=0; if (costB<0) costB=0; cost=(int)min((double)(costA+costB)*(double)percent*0.01, 2147483647.0); if (!A) return false; *outPrimary=A; *outPartner=B; *outCost=cost; return true; } } if (arg7==0) return false; remove selected candidate from cands (memmove, count--); if (cands.count==0) return false; retry weighted select from the top; }",
       "fields": [
-        "gl+0x150/+0x158 combos array/count stride 0x68",
+        "level+0x150 ptr/+0x158 count FamSkillCombos stride 0x68",
         "entry+0 bRandomPair",
         "entry+8 primary soft ref",
         "entry+0x30 partner soft ref",
+        "entry+0x38 partner-present count",
         "entry+0x58 Weight",
         "entry+0x5c WeightScaling",
         "entry+0x60 ChangeCost",
-        "gl+0x14c cost percent",
-        "0x144df0840 item index lookup"
+        "candidate stride 0x28: +0x00 comboIndex, +0x08 item, +0x10 partner, +0x18 randomPair byte, +0x1c cost, +0x20 weightA, +0x24 weightB",
+        "level+0x14c RandomFamSkillPairCostPercent",
+        "0x144df0840 per-item change cost lookup",
+        "arg11 rngState+4 LCG state (0xbb38435, 0x3619636b)",
+        "constants 1.0f 0x146926338, 0.01 0x146952d78, 2147483647.0 0x14695a190"
       ],
       "vectors": [
         {
-          "input": "fixed combo entry Cost=120, Weight=1.0, scaling=0",
-          "expected": "pair weight = itemWeight(A)*itemWeight(B)*1.0; cost=120",
+          "input": "fixed combo entry Cost=120, Weight=1.0, scaling mode 0, enabled eligible pair",
+          "expected": "weightA = pairWeight*partnerWeight*itemWeight*1.0; weightB=1.0; selected cost=120, partner=entry partner",
           "basis": "static-derived"
+        },
+        {
+          "input": "bRandomPair entry, singles.count<2",
+          "expected": "entry skipped, no random-pair candidate added",
+          "basis": "static-derived 0x144df371a cmp [r14+8],2 jl skip"
+        },
+        {
+          "input": "random pair A,B compatible, level+0x14c=25, costA=-1, costB=80",
+          "expected": "negatives clamp to 0 -> cost=(int)min((0+80)*25*0.01,2147483647)=20; outputs A,B,20,true",
+          "basis": "static-derived 0x144df3bea-0x144df3c77"
+        },
+        {
+          "input": "random-pair 32 attempts all incompatible, arg7(forceComboFlag)=0",
+          "expected": "return false",
+          "basis": "static-derived 0x144df3b0e je fail"
+        },
+        {
+          "input": "random-pair 32 attempts all incompatible, arg7(forceComboFlag)!=0",
+          "expected": "selected candidate removed and selection retried; fail only when candidate list becomes empty",
+          "basis": "static-derived 0x144df3b14-0x144df3b77"
         }
       ],
-      "blockers": [],
+      "blockers": [
+        "0x144ded3f0 RandomPairCompatibilityPredicate body is not included in this record set (p08 lists its VA); compatibility semantics are delegated to that predicate, only the call/retry control flow is verified here."
+      ],
       "links": [
         "0x144de6230",
         "0x144de6270",
         "0x144ded240",
         "0x144df0840",
-        "0x144df3e30"
+        "0x144df3e30",
+        "0x144ded3f0"
       ]
     },
     {
@@ -4250,21 +4651,44 @@
       "name": "BCS_PlayerProgressSubsystem::WeightedPick",
       "va": "0x144df3e30",
       "group": "selection",
-      "role": "Weighted random selection over candidates: scales each candidate weight by FamTable weight 0x144de6270, sums, rolls RNG 0x1468f2e28, walks cumulative.",
+      "role": "Weighted random selection over item candidates (stride 0x10: {object* item +0x00, float weight +0x08}). First pass multiplies each weight by GetItemWeightMultiplier(diff,item) 0x144de6270 and sums scaled weights; if scaled sum<=0 but raw sum>0, copies raw weights instead; else returns null. Rolls using optional LCG rngState (arg3) or rand()&0x7fff, then walks cumulative weights and returns the item.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 628,
       "anchor_sha256": "e547847d2f46c676e96988466d21550747edfb7c9695fda558d50f03162cd3e4",
       "entry_bytes_hex": "4c8bdc49895b1857415641574881ec90",
       "call_sites": [],
-      "pseudocode": "total=0; for c in candidates: sw=0x144de6270(famTable,c.item)*c.weight; c.scaled=sw; total+=sw; r=rand(0x1468f2e28)*total; acc=0; for c: acc+=c.scaled; if (r<=acc) return c; return last/fallback",
+      "pseudocode": "rawSum=0; effSum=0; scaled=[]; for c in candidates: rawSum+=c.weight; s=0x144de6270(diff,c.item)*c.weight; effSum+=s; scaled.push(s); if (effSum>0) {weights=scaled; total=effSum;} else if (rawSum>0) {weights=[c.weight for c in candidates]; total=rawSum;} else return 0; if (arg3 rngState) { s=[arg3+4]; s=s*0xbb38435+0x3619636b; [arg3+4]=s; roll=(double)((float)((s>>9)|0x3f800000)-1.0f)*(double)total; } else roll=(double)((float)((rand()&0x7fff)*(1/32768))*total); roll=(float)roll; cum=0; last=0; for i,c in enumerate(candidates): w=weights[i]; if (w<=0) continue; cum+=w; last=c.item; if (roll<=cum) return c.item; return last (null only if no positive candidate/data)",
       "fields": [
-        "candidate {item,weight,scaled}"
+        "candidates TArray ptr+0 count+8, stride 0x10 {item +0x00, weight +0x08}",
+        "diff BCS_DifficultyModifiers*",
+        "rngState arg3 (LCG uses [rngState+4], multiplier 0xbb38435, add 0x3619636b)",
+        "constants 1/32768 0x146952cb4, 1.0f 0x146926338",
+        "temp float array via 0x1411400d0/0x14113f360, freed 0x1411c4430"
       ],
-      "vectors": [],
-      "blockers": [],
+      "vectors": [
+        {
+          "input": "candidates weights [1,1], scaled weights [2,1], arg3=0, rand&0x7fff=0",
+          "expected": "total=3, roll=0, first positive candidate chosen (roll<=cum)",
+          "basis": "static-derived"
+        },
+        {
+          "input": "all scaled weights <=0 but rawSum>0",
+          "expected": "raw weights copied and used; total=rawSum",
+          "basis": "static-derived 0x144df3f4f-0x144df3f92"
+        },
+        {
+          "input": "zero candidates or positive total impossible",
+          "expected": "return null after cleanup",
+          "basis": "static-derived 0x144df3f94/0x144df4054"
+        }
+      ],
+      "blockers": [
+        "When arg3=rngState, only the LCG state update/bit packing is static-confirmed; callers pass 0 in current selector paths, so the rand() branch is the runtime-used one."
+      ],
       "links": [
-        "0x144de6270"
+        "0x144de6270",
+        "0x1468f2e28"
       ]
     },
     {
@@ -4272,35 +4696,63 @@
       "name": "BCS_PlayerProgressSubsystem::SelectorInner",
       "va": "0x144df6270",
       "group": "selection",
-      "role": "Main skill selection: builds weighted eligible candidate list from GameLevel FamSkillItems; optional combo selector else weighted pick; fallback list when GameLevel missing.",
+      "role": "Main skill selector, returns chosen primary item: resolves live subsystem/difficulty modifiers and player alcohol cur/max, copies subsystem unlocked/context TArray (+0x2e0/+0x2e8), builds weighted eligible singles from GameLevel FamSkillItems, optionally attempts combo selection 0x144df35a0 (forced when arg5!=0 or gated by combo chance random roll), else weighted-picks singles 0x144df3e30, and falls back to GameManager+0x1c0 item pool when GameLevel is missing/empty. Outputs partner (*rdx), isCombo (*r8), cost (*r9).",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 1495,
       "anchor_sha256": "4c7caee499d2110e09ef396626c4a53c99dfe6a44f1656d8e720cf5db1b5e008",
       "entry_bytes_hex": "488bc44c8948204c8940184889501048",
       "call_sites": [],
-      "pseudocode": "zero outs; state=0x144df17e0(this); famTable=0x144e0ab30(state); copy state+0x2e0 context TArray; player=[this+0xb8]+0x340; cur=[player+0x124]; max=[player+0x12c]; idx=0x144e0add0(state); gl=0x144e0aec0(state,idx); if (gl) { for entry in gl+0x138[0..gl+0x140] stride 0x38: w=[entry+0x28]; if (!finite(w)||w<=0) continue; item=0x144df2960(entry); if (!item || ![item+0x30]) continue; if (!0x144de6360(famTable,item)) continue; if (!0x144dcda50(item,ctx,cur,max,stack)) continue; mult=0x144ded240([entry+0x2c],cur,max); cw=w*mult; if (!finite(cw)||cw<0) cw=0; push {item,cw}; } if (!arg5 && [gl+0x158]>0) { chance=clamp([gl+0x148],0,1)*clamp(cur/max,0,1); rand 0x1468f2e28; if (roll<chance && 0x144df35a0(...)) { *outBool=1; chosen=comboPrimary; } else 0x144df3e30(cands,famTable,0); } else 0x144df3e30(cands,famTable,0); } else { iterate [this+0x2d0]+0x1c0 count +0x1c8 stride 0x28 soft refs class 0x144cfc2d0; enabled/membership/elig; weight 1.0; 0x144df3e30; }",
+      "pseudocode": "outs: *rdx=0, *r8=false, *r9=-1. sub=0x144df17e0(this); if (sub) { diff=0x144e0ab30(sub); copy TArray [sub+0x2e0 ptr]/[sub+0x2e8 count] into local context array (8B entries); } else { diff=0x144de61c0(); context empty; } player=[this+0xb8]; status=player?[player+0x340]:0; cur=status?[status+0x124]:0; max=status?[status+0x12c]:0. sub=0x144df17e0(this); gl=(sub?0x144e0aec0(sub,0x144e0add0(sub)):0). if (gl) { candidates=[]; for e in gl+0x138[0..gl+0x140) stride 0x38: w=[e+0x28]; if (!finite(w)||w<=0) continue; item=0x144df2960(e); if (!item||byte [item+0x30]==0) continue; ignore=0x144de6360(diff,item); if (!0x144dcda50(item,&context,cur,max,ignore)) continue; scaled=0x144ded240(byte [e+0x2c],cur,max)*w; if (!finite(scaled)||scaled<0) scaled=0; candidates.push({item,scaled}); if (arg5!=0) { comboOK=0x144df35a0(gl,&candidates,&context,cur,max,diff,arg5,&chosen,&outPartner,&outCost,0); } else if ([gl+0x158]>0) { c1=clamp([gl+0x148],0,1); c2=max>0?clamp((float)cur/(float)max,0,1):0; chance=c1*c2; if (chance>0) { roll=(rand()&0x7fff)*(1/32768); if (chance>roll) comboOK=0x144df35a0(gl,&candidates,&context,cur,max,diff,0,&chosen,&outPartner,&outCost,0); } } if (comboOK) { *r8=true; return chosen; } if (candidates.count>0) return 0x144df3e30(&candidates,diff,0); } gm=[this+0x2d0]; if (!gm || [gm+0x1c8]==0) return 0; fallback=[]; for e in gm+0x1c0[0..gm+0x1c8) stride 0x28 { obj=0x1414ae5b0(e); if (!obj && [e+8]!=0) { 0x1414d5a90(e+8,0,0); obj=0x1414ae5b0(e); } if (!obj) continue; if (!class_check_0x144cfc2d0(obj)) continue; if (byte [obj+0x30]==0) continue; ignore=0x144de6360(diff,obj); if (!0x144dcda50(obj,&context,cur,max,ignore)) continue; fallback.push({obj,1.0f}); } if (fallback.count>0) return 0x144df3e30(&fallback,diff,0); return 0",
       "fields": [
-        "state+0x2e0 context array",
-        "this+0xb8 player/status",
-        "gl+0x138/+0x140 FamSkillItems stride 0x38",
+        "sub=0x144df17e0(this) (BCS_PlayerProgressSubsystem*)",
+        "diff=0x144e0ab30(sub) or default 0x144de61c0()",
+        "sub+0x2e0 ptr / +0x2e8 count context TArray (8B entries)",
+        "this+0xb8 player",
+        "[player+0x340] status",
+        "status+0x124 curAlcohol",
+        "status+0x12c maxAlcohol",
+        "gl+0x138 ptr / +0x140 count FamSkillItems stride 0x38",
         "entry+0x28 Weight",
-        "entry+0x2c WeightScaling",
-        "entry+0x30 ChangeCost",
-        "gl+0x148 combo chance",
-        "gl+0x14c combo cost factor",
-        "gl+0x150/+0x158 combos array/count",
-        "gl+0x1c0/+0x1c8 fallback array"
+        "entry+0x2c byte WeightScaling",
+        "item+0x30 enabled byte",
+        "gl+0x148 combo chance percent",
+        "gl+0x158 combo entry count",
+        "GameManager [this+0x2d0]+0x1c0 ptr/+0x1c8 count fallback item soft refs stride 0x28",
+        "class 0x144cfc2d0 BCS_FamSkillItemDataAsset"
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "input": "gl has combo entries, forceComboFlag(arg5)=0, chance <= roll",
+          "expected": "combo selector not called; weighted pick among eligible singles",
+          "basis": "static-derived from 0x144df65d4/jbe"
+        },
+        {
+          "input": "gl has combo entries, forceComboFlag(arg5)=1",
+          "expected": "0x144df35a0 attempted immediately without chance roll; on success *outIsCombo=true and chosen primary returned",
+          "basis": "static-derived from 0x144df6552/jne"
+        },
+        {
+          "input": "eligible singles list empty, GameLevel missing/null",
+          "expected": "fallback scans GameManager+0x1c0 with weight 1.0f and returns weighted pick or null",
+          "basis": "static-derived from 0x144df668e fallback"
+        }
+      ],
       "blockers": [
-        "RNG byte helpers 0x1468f2e28/0x1468f2910 are engine RNG imports; exact distribution not reversed (call sites confirm single roll comparison/cumulative walk)."
+        "RNG primitive 0x1468f2e28 (called as rand() and masked 0x7fff) is an engine/CRT import; its internal distribution is not reversed, though call sites confirm roll=(rand&0x7fff)*(1/32768) and strict chance>roll."
       ],
       "links": [
-        "0x144df3e30",
+        "0x144df17e0",
+        "0x144e0ab30",
+        "0x144e0add0",
+        "0x144e0aec0",
+        "0x144de6360",
+        "0x144dcda50",
         "0x144df35a0",
+        "0x144df3e30",
         "0x144ded240",
-        "0x144dcda50"
+        "0x144de61c0",
+        "0x144dce0f0"
       ]
     },
     {
@@ -4328,38 +4780,43 @@
     },
     {
       "id": "sub.default_table",
-      "name": "GetDefaultFamTable",
+      "name": "GetDefaultDifficultyModifiers",
       "va": "0x144de61c0",
       "group": "subsystem",
-      "role": "Returns static default FamTable object at 0x14874f600 guarded by thread-safe init check.",
+      "role": "TLS-guarded accessor for the static default BCS_DifficultyModifiers object at 0x14874f600 (256 bytes); returns that object after one-time TLS initialization.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 98,
       "anchor_sha256": "c57886c03683553d7cc8af9ff03fe693879fb625db9e67c7c74cf4d514785af5",
       "entry_bytes_hex": "4883ec288b0d26d1d80365488b042558",
       "call_sites": [],
-      "pseudocode": "if (init guard at 0x148b00d18 not ready) 0x1467ca9fc/0x1467ca930/0x1467caa68 init; return 0x14874f600",
+      "pseudocode": "tlsValue=*(gs:[0x58]+0x132c) (TLS slot index from 0x148b732f0); if (epoch 0x148b00d18 <= tlsValue) return 0x14874f600; 0x1467caa68(&epoch); if (epoch == -1) return 0x14874f600; 0x1467ca930(0x1468e04b0); 0x1467ca9fc(&epoch); return 0x14874f600",
       "fields": [
-        "static default FamTable 0x14874f600"
+        "static default BCS_DifficultyModifiers object 0x14874f600 (256 bytes)",
+        "TLS guard offset 0x132c with epoch 0x148b00d18"
       ],
       "vectors": [],
       "blockers": []
     },
     {
       "id": "sub.get_state",
-      "name": "BCS_PlayerProgressSubsystem::GetCurrentState/WorldSubsystemResolver",
+      "name": "BCS_PlayerProgressSubsystem::GetSubsystemCtx",
       "va": "0x144df17e0",
       "group": "subsystem",
-      "role": "Returns current state/GameLevel pointer stored at subsystem+0x2d0 via world lookup 0x142f07690 and subsystem 0x144cfba40.",
+      "role": "Resolves the live BCS_PlayerProgressSubsystem (class 0x144cfba40) from this context: world via 0x142f07690(this), game instance world+0x228, class validation with refcount guard 0x14141a2a0, then tail-calls 0x142f072e0(gameInstance+0x100, class). Returns the subsystem pointer, not a GameLevel.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 174,
       "anchor_sha256": "734799fd8031db1aa3f038bbd9660de8bc73356597037662db1db1020ff0296f",
       "entry_bytes_hex": "48895c2408574883ec20488bd9e89e5e",
       "call_sites": [],
-      "pseudocode": "world=0x142f07690(this); sub=find 0x144cfba40(world); if (!sub) return null; refcount guard 0x14141a2a0; return [sub+0x2d0]",
+      "pseudocode": "world=0x142f07690(this); if (!world) return 0; gi=[world+0x228]; if (!gi) return 0; cls=0x144cfba40(0); if (guard byte 0x1489189c0 != 0) { if (!cls) return 0; 0x14141a2a0(cls); } else if (!cls) return 0; cls2=0x144cfba40(0); if (!cls2) return 0; if ([cls2+0x38] > [cls+0x38] || [cls+0x30][[cls2+0x38]] != cls2+0x30) return 0; return 0x142f072e0(gi+0x100, cls)",
       "fields": [
-        "sub+0x2d0 state/GameLevel"
+        "world via 0x142f07690(this)",
+        "game instance world+0x228",
+        "subsystem class 0x144cfba40",
+        "game-instance subsystem container gi+0x100",
+        "class-hierarchy guard byte 0x1489189c0"
       ],
       "vectors": [],
       "blockers": []
@@ -4388,24 +4845,29 @@
     },
     {
       "id": "sub.fam_table",
-      "name": "GetFamTableForState",
+      "name": "BCS_PlayerProgressSubsystem::GetActiveDifficultyModifiers",
       "va": "0x144e0ab30",
       "group": "subsystem",
-      "role": "Resolves the active FamTable from state; falls back to default table when unavailable or DemoBuild guard applies.",
+      "role": "Returns the active BCS_DifficultyModifiers: embedded GameManager+0x40 when the live GameManager is in the late-table state ([gm+0x120]>1 and [this+0x19c]==[gm+0x120]) or force flag byte +0x254==1 with a GameManager; otherwise, and always on DemoBuild, the static default via 0x144de61c0().",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 116,
       "anchor_sha256": "909afb2999b34de370c949181048aaf6771b894fbed5a01efdacda78465fddd5",
       "entry_bytes_hex": "40534883ec20488bd9e8425b67ff84c0",
       "call_sites": [],
-      "pseudocode": "if (DemoBuild 0x144480680) ...; return state ? resolved FamTable : 0x144de61c0() default",
+      "pseudocode": "if (DemoBuild 0x144480680) return 0x144de61c0(); if (DemoBuild 0x144480680) return 0x144de61c0(); gm=[this+0x2d0]; if (gm && [gm+0x120]>1 && [this+0x19c]==[gm+0x120]) return gm+0x40; if (byte [this+0x254]==1 && gm) return gm+0x40; return 0x144de61c0()",
       "fields": [
-        "FamTable object (+0x10 membership array, +0x18 count, +0x20 weight list, +0x28 count, +0x38 cost mult, +0x48 alcohol max mult)"
+        "this+0x2d0 BCS_GameManager*",
+        "GameManager+0x120 GameLevelDatas count",
+        "this+0x19c current FamTableLevel",
+        "byte this+0x254 force-live-table flag",
+        "returns GameManager+0x40 embedded BCS_DifficultyModifiers or default 0x144de61c0()"
       ],
       "vectors": [],
       "blockers": [],
       "links": [
-        "0x144de61c0"
+        "0x144de61c0",
+        "0x144480680"
       ]
     },
     {
@@ -4413,23 +4875,26 @@
       "name": "BCS_PlayerProgressSubsystem::Initialize/Constructor",
       "va": "0x144e0c060",
       "group": "subsystem",
-      "role": "PlayerProgressSubsystem setup: loads GameData (DemoBuild picks GameData_Demo via 0x144480680), binds delegates, caches GameLevel state at +0x2d0 and initializes enabled-item cache.",
+      "role": "PlayerProgressSubsystem setup: constructs helper 0x144e0bd20 at +0x1a8, soft-resolves GameData (GameData_Demo when DemoBuild 0x144480680, else GameData) into +0x3f8, registers soul-modifier callback, caches BCS_GameManager (+0x2d0) plus its +0xdc/+0xf4/+0x158 fields, evaluates the familiar-change event, rebuilds enabled-item cache and registers world callback 0x144e0bcb0.",
       "confidence": "confirmed-static",
       "anchor_kind": "pdata_full_function",
       "size": 566,
       "anchor_sha256": "4f0901e9406e76622775c9b3de90770208402d813d2f38a37124993f82198ce2",
       "entry_bytes_hex": "40574883ec20488bf948895c2438488b",
       "call_sites": [],
-      "pseudocode": "call 0x144d4c5a0; if (DemoBuild 0x144480680) use GameData_Demo else GameData; read [data+0x3f8] -> current level/state [this+0x2d0]; bind HandleSoulModifiersChanged delegates via 0x142302eb0/0x144485b40; cache [this+0x238]=[data+0xdc], [this+0x23c]=[data+0xf4], [this+0x2d8]=[data+0x158]; call 0x144e06b10 enabled cache; ...",
+      "pseudocode": "0x144d4c5a0(0x148651ad0,&out,this,0x144e0bd20) -> [this+0x1a8]=*out; 0x14115f9e0(this+0x3f8, DemoBuild 0x144480680 ? GameData_Demo 0x14793cba0 : GameData 0x14692b208); find class 0x144cff6e0 via 0x142f097b0, validate and register HandleSoulModifiersChanged 0x14793cb60 (0x141304350, 0x144c97f10 on [soul+0x68]); call 0x144e06b10; gm=0x144e03a70(); store [this+0x2d0]=gm with refcount guard; if (gm) { [this+0x238]=[gm+0xdc]; [this+0x23c]=[gm+0xf4]; if ([gm+0x160]!=0) { resolve soft ref [gm+0x158] via 0x1414ae5b0 (retry after 0x1414d5a90 if [elem+8]!=0); validate class hierarchy via 0x1427bf8f0; [this+0x2d8]=valid?obj:null; } } if (byte [this+0x1ec]==0) { ev=0x144e07e80(this); if (ev!=[this+0x1e8]) { [this+0x1e8]=ev; broadcast {old,new} via 0x142302eb0(this+0xa0,&pair); } } call 0x144e062e0(this); world=0x1411fe200(); register 0x144e0bcb0 at world+8 via 0x144485b40",
       "fields": [
-        "+0x2d0 current state/GameLevel",
-        "+0x238/+0x23c cached ints",
-        "+0x2d8 cached field",
-        "+0x3f8 GameData pointer source"
+        "+0x1a8 helper constructed by 0x144e0bd20",
+        "+0x3f8 GameData soft ref (GameData_Demo/GameData)",
+        "+0x2d0 BCS_GameManager*",
+        "+0x238/+0x23c ints copied from GameManager+0xdc/+0xf4",
+        "+0x2d8 object validated from GameManager+0x158 (class descriptor check 0x1427bf8f0)",
+        "+0x1e8/+0x1ec familiar-change event cache/init flag",
+        "+0xa0 event delegate"
       ],
       "vectors": [],
       "blockers": [
-        "Property semantics of +0x238/+0x23c/+0x2d8 are not name-resolved; only offsets and data sources confirmed."
+        "Property names for +0x1a8/+0x238/+0x23c/+0x2d8 are not reflection-resolved; only offsets and data sources are confirmed. Event payload type/name of 0x144e07e80 is unresolved."
       ],
       "links": [
         "0x144e06b10",
@@ -4454,24 +4919,34 @@
         "0x142302eb0"
       ],
       "confidence": "confirmed-static",
-      "summary": "Gauge is an int32 at ProgressSubsystem+0x630 with overflow accumulator +0x634, per-drink increment +0x638 and a max read from GameLevel/state+0x1f8 (default 3, minimum 1).",
+      "summary": "Gauge is an int32 at ProgressSubsystem+0x630 with overflow accumulator +0x634, per-drink increment +0x638 and a max read from BCS_GameManager (=subsystem+0x2d0) +0x1f8 (default 3 when GameManager absent, minimum 1).",
       "steps": [
-        "0x144df1650 returns [this+0x630]; 0x144df1660 returns max = state?[state+0x1f8]:3 clamped minimum 1; 0x144df2790 returns gauge >= max.",
-        "AddFamRuleGauge(this, delta): if delta <= 0 return. max = state?[state+0x1f8]:3, min 1. new = gauge + overflow + delta. overflow' = clamp(new - max, 0, INT32_MAX); gauge' = clamp(new - overflow', 0, INT32_MAX). Notify 0x144df71f0(this, gauge').",
-        "0x144df71f0(this, value): max as above; edx = clamp(value, 0, max); if edx != [this+0x630] store and broadcast delegate 0x142302eb0(this+0x98, {value=edx, max=max}).",
-        "ResetFamRuleGauge: if gauge >= max and overflow > 0: subtract min(max, overflow) from overflow and tail-notify current gauge. Else overflow = 0; newGauge = clamp(gauge + overflow'? decoded branch stores clamped value); if changed store [this+0x630] and call 0x142302eb0(this+0x98, {gauge, max}).",
+        "0x144df1650 returns [this+0x630]; 0x144df1660 returns max = gm?[gm+0x1f8]:3 (gm=[this+0x2d0]) clamped minimum 1; 0x144df2790 returns [this+0x630] >= max.",
+        "AddFamRuleGauge(this, delta): if delta <= 0 return. max = gm?[gm+0x1f8]:3, min 1. total = gauge + overflow + delta (signed 64-bit sum). overflow' = clamp(total - max, 0, INT32_MAX); gauge' = min(total, max) (numeric cmovl; total positive since delta>0). Store overflow' and tail-call notify 0x144df71f0(this, gauge').",
+        "0x144df71f0(this, value): max as above; v = clamp(value, 0, max); if v != [this+0x630] store +0x630=v and broadcast delegate 0x142302eb0(this+0x98, {value=v, max=max}).",
+        "ResetFamRuleGauge 0x144df5cd0: if gauge >= max and overflow > 0: take = min(max, overflow); overflow -= take; tail-call 0x144df71f0(this, take), so gauge becomes take (clamped) and overflow keeps the excess. Otherwise: overflow = 0; gauge = 0; if gauge changed broadcast 0x142302eb0(this+0x98, {0, max}).",
         "OnBartenderDrinkedForFamRuleGauge: count non-null drinks in array; per-drink value = [this+0x638] or 1 when 0; delta = count * value; calls AddFamRuleGauge then explicit notify 0x144df71f0."
       ],
       "vectors": [
         {
           "input": "max=5, gauge=4, overflow=0, delta=3",
-          "expected": "new=7, overflow'=clamp(7-5)=2, gauge'=5; notify(5)",
+          "expected": "total=7, overflow'=clamp(7-5)=2, gauge'=min(7,5)=5; notify(5)",
           "basis": "derived from 0x144deb110 pseudocode"
         },
         {
           "input": "max=3, gauge=3, overflow=2, ResetFamRuleGauge",
-          "expected": "overflow'=0, gauge stays 3 (subtract min(3,2)=2 from overflow only)",
+          "expected": "take=min(3,2)=2, overflow=0, notify(this,2) -> gauge=2",
+          "basis": "derived from 0x144df5cd0 + 0x144df71f0"
+        },
+        {
+          "input": "max=3, gauge=3, overflow=5, ResetFamRuleGauge",
+          "expected": "take=3, overflow=2, notify(this,3) -> gauge stays 3",
           "basis": "derived from 0x144df5cd0"
+        },
+        {
+          "input": "max=3, gauge=2, overflow=1, ResetFamRuleGauge",
+          "expected": "overflow=0, gauge=0, broadcast {0,3}",
+          "basis": "derived from 0x144df5d42 branch"
         },
         {
           "input": "delta=0 or -4",
@@ -4507,7 +4982,7 @@
         "BlessDrinkByDrinkID(drinkID): count = TMap lookup at +0x178; if count >= 16 return 0; increment map count. Scan containers +0xd8, +0xc8, +0x1f0, +0x3f8 and [[this+0x1e8]+0x310] for drinks where [drink+0x34] == drinkID and [drink+0x20] == this. If [drink+0xac] < min(count,16): double [drink+0x4c] as float, clamp to [-99, 99], increment [drink+0xac]. Return updated count.",
         "GetBlessedAlcohol(drink): n = min(count(this,[drink+0x34]), 16) - [drink+0xac], clamped 0..16; result = [drink+0x4c] doubled n times.",
         "FemmeHook1 (0x144dd55f0) and FemmeHook2 (0x144dd50a0, 8-byte jmp stub): check virtual [vtable+0x170] world and class/helper 0x144d49b10, flags 0x10200000, delegate active at +0x4f4; counters +0x500 (dl=true) / +0x504 (dl=false), marks +0x508/+0x509, both-set flag +0x50a. Both set and +0x500 <= +0x504 -> +0x50a=1 and MaxDownUnlessStronger(rsi, [this+0x4e8]). On dl=false with [rdi+0x120]==0 and [rdi+0x124] >= [rdi+0x12c], call 0x144da9860(rdi).",
-        "MaxDownUnlessStronger 0x144deb260: [this+0x644] += delta clamped INT32_MAX; if player [this+0xb0] and status [+0x340] exist, query base max via 0x144df17e0 and 0x144e0a180, then apply 0x144daafa0(max(0, baseMax - [this+0x644]))."
+        "MaxDownUnlessStronger 0x144deb260: if delta<=0 return; [this+0x644]=min(INT32_MAX, [this+0x644]+delta); if actor [this+0xb0] and actor status [actor+0x340] exist, sub=0x144df17e0(this), base=0x144e0a180(sub) (an 8-byte jmp to 0x144e07e80), then 0x144daafa0(status, max(0, base-[this+0x644])). Bodies of 0x144e07e80 and 0x144daafa0 are not decoded (blocker)."
       ],
       "vectors": [
         {
@@ -4536,6 +5011,12 @@
         "0x144df3e30"
       ],
       "related_functions": [
+        "0x144df17e0",
+        "0x144e0ab30",
+        "0x144de61c0",
+        "0x144e0add0",
+        "0x144e0aec0",
+        "0x144e0a880",
         "0x144ded240",
         "0x144dcda50",
         "0x144dce0f0",
@@ -4549,17 +5030,21 @@
         "0x144df0940"
       ],
       "confidence": "confirmed-static",
-      "summary": "SelectorInner builds candidate {item, weight} pairs from the current GameLevel FamSkillItems pool, requiring enabled, FamTable membership, IsEligible (drink context + alcohol threshold) and positive finite weight. Optional combo branch uses GameLevel FamSkillCombos; otherwise WeightedPick.",
+      "summary": "SelectorInner resolves the live BCS_PlayerProgressSubsystem and active BCS_DifficultyModifiers plus player alcohol cur/max, builds weighted eligible single candidates from the current GameLevel FamSkillItems pool (enabled guard, ignore-alcohol bypass, inner drink eligibility + alcohol threshold, weight scaling), optionally runs SelectorCombo (forced by arg5 or gated by GameLevel+0x148 chance roll), otherwise WeightedPick. If no GameLevel/subsystem is available it falls back to the GameManager+0x1c0 item pool.",
       "steps": [
-        "Resolve state = 0x144df17e0(this), famTable = 0x144e0ab30(state), current level via 0x144e0add0(state) and GameLevel 0x144e0aec0(state, idx); copy state+0x2e0 context array.",
-        "For each GameLevel FamSkillItems entry (stride 0x38: soft SkillItem, Weight +0x28, WeightScaling +0x2c, ChangeCost +0x30): reject non-finite or <=0 weight; resolve item 0x144df2960(entry); require [item+0x30] != 0 (bIsEnabled); check FamTable membership 0x144de6360; check IsEligible 0x144dcda50; multiply weight by Weight(scaling, curAlcohol, maxAlcohol) 0x144ded240; clamp candidate weight >= 0 and finite; push {item, weight}.",
-        "Weight 0x144ded240: scaling 0/unknown -> 1.0f; scaling 1 -> max>0 ? clamp(cur/max, 0, 1) : 0.0f; scaling 2 -> (max>0 && 2*cur >= max) ? 2.0f : 1.0f.",
-        "IsEligible 0x144dcda50: must pass IsEligibleInner; stack flag != 0 -> true; [item+0x150] <= 0 -> true; max <= 0 -> false; else cur*100 >= [item+0x150]*max.",
+        "Resolve sub = 0x144df17e0(this) (BCS_PlayerProgressSubsystem via world game instance + type lookup); diff = sub ? 0x144e0ab30(sub) : 0x144de61c0() (active BCS_DifficultyModifiers: GameManager+0x40 when [sub+0x19c]==GameManager+0x120>1, or when byte [sub+0x254]==1 with a live GameManager; otherwise TLS-guarded static default 0x14874f600). Copy sub+0x2e0 ptr / +0x2e8 count (8B entries) into a local context TArray.",
+        "Current GameLevel: idx = 0x144e0add0(sub) (GetCurrentFamTableLevel: DemoBuild -> [sub+0x19c]; else require GameManager [sub+0x2d0] with [gm+0x120]>1 and [sub+0x19c]==[gm+0x120]; special (round+1)==[sub+0x1dc] && byte [sub+0x1e0] -> 4; else gl=0x144e0aec0(sub,[sub+0x19c]), entry=0x144de6b00(gl,round+1), return [entry+4] if >0; fallback [sub+0x19c]). gl = 0x144e0aec0(sub,idx) resolves GameManager+0x118 soft refs (stride 0x28, count +0x120) at index idx-1 via 0x1414ae5b0 (clear/retry via 0x1414d5a90 if null and elem+8!=0) and validates class 0x144d0c0f0.",
+        "Player alcohol: player=[this+0xb8]; status=player?[player+0x340]:0; cur=[status+0x124], max=[status+0x12c] (status refcount guarded 0x14141a2a0 when byte 0x1489189c0!=0).",
+        "For each gl+0x138 FamSkillItems entry (count gl+0x140, stride 0x38: soft SkillItem +0, Weight float +0x28, WeightScaling byte +0x2c, ChangeCost +0x30): skip if weight non-finite or <=0; item=0x144df2960(entry); require item and byte [item+0x30]!=0 (bIsEnabled); ignore=0x144de6360(diff,item) tests BCS_DifficultyModifiers+0x10/+0x18 FamSkillsIgnoringFamAlcoholCondition and is passed as the ignore-alcohol flag to 0x144dcda50; require 0x144dcda50(item,&ctx,cur,max,ignore); scaled=0x144ded240(byte [entry+0x2c],cur,max)*weight; clamp non-finite or <0 to 0; push {item, scaled} (stride 0x10).",
+        "Weight scaling 0x144ded240: mode 0/unknown -> 1.0f; mode 1 -> max>0 ? clamp(cur/max,0,1) : 0.0f; mode 2 -> (max>0 && 2*cur>=max) ? 2.0f : 1.0f.",
+        "IsFamSkillItemEligible 0x144dcda50: first must pass inner 0x144dce0f0(item,context). Then if stack ignoreAlcoholCondition byte != 0 return true (bypass threshold, not rejection); if [item+0x150]<=0 return true; if max<=0 return false; else return (int64)cur*100 >= (int64)[item+0x150]*(int64)max.",
         "IsEligibleInner 0x144dce0f0: both condition arrays empty -> true. First array builds TSet of distinct drink IDs [obj+0x34] from context objects satisfying [obj+0x30]!=0 && [obj+0x48]!=0 && [obj+0x49]==0; require count >= [item+0x138]. Second array [item+0x140] stride 0x28 soft refs (count +0x148) must resolve to BCS_DrinkDataAsset whose [drink+0x34] equals context [rdx+0x34]; mismatch -> false.",
-        "If not arg5 and GameLevel+0x158 > 0: comboChance = clamp(GameLevel+0x148,0,1) * clamp(cur/max,0,1); RNG 0x1468f2e28; on success call SelectorCombo. If combo returns true -> outBool=1 and chosen is combo result; else WeightedPick(candidates, famTable, 0).",
-        "SelectorCombo 0x144df35a0 iterates FamSkillCombos (stride 0x68): bRandomPair +0, primary soft ref +8, partner +0x30, Weight +0x58, WeightScaling +0x5c, ChangeCost +0x60. Pair weight = itemWeight(A)*itemWeight(B)*Weight(scaling,cur,max). Change cost = fixed [entry+0x60] or random pair (int)min((idxA+idxB)*[GameLevel+0x14c]*0.01, 2147483647.0).",
-        "WeightedPick 0x144df3e30: scaled = 0x144de6270(famTable,item) * candidate weight; sum; RNG roll; cumulative walk selects one candidate.",
-        "Fallback when GameLevel/round null: iterate [this+0x2d0]+0x1c0 array (count +0x1c8, stride 0x28 soft refs to BCS_FamSkillItemDataAsset class 0x144cfc2d0), enabled, membership, IsEligible, weight 1.0, then WeightedPick."
+        "Combo gate: if arg5 forceComboFlag != 0 -> call SelectorCombo immediately without a chance roll. Else if gl && gl+0x158>0: chance = clamp(gl+0x148,0,1) * clamp((float)cur/(float)max,0,1) (ratio 0 when max<=0); roll = (rand()&0x7fff)*(1/32768) via 0x1468f2e28; if chance > roll (strict) call SelectorCombo (rngState=0). If SelectorCombo returns true -> *outIsCombo=true and chosen is the returned combo primary (partner/cost already written to out pointers); otherwise if candidates nonempty return WeightedPick(candidates,diff,0) else null. Note there is no singles-nonempty precheck before the combo attempt; the only gate is gl+0x158>0 (or arg5).",
+        "SelectorCombo 0x144df35a0 (rcx=GameLevel, rdx=singles candidates, r8=ctx, r9d=cur, stack arg5=max, arg6=diff, arg7=force, arg8=&outPrimary, arg9=&outPartner, arg10=&outCost, arg11=rngState): zero outputs (item=0,partner=0,cost=-1); fail if level null or [level+0x158]<=0. Iterate FamSkillCombos (stride 0x68) building candidates stride 0x28 {+0 comboIndex,+8 item,+0x10 partner,+0x18 randomPair,+0x1c cost,+0x20 weightA,+0x24 weightB}: raw=WeightScaling(byte [entry+0x5c],cur,max)*[entry+0x58]; skip non-finite/<=0. bRandomPair=[entry+0] -> require singles.count>=2 and push {randomPair=1, cost=-1, weightA=weightB=raw}. Fixed entry: primary=0x144df2960(entry+8) with enabled byte, ignore/eligibility checks; if arg7!=0 require partner-present [entry+0x38]!=0; when [entry+0x38]!=0 resolve partner 0x144df2960(entry+0x30), require non-null, enabled, != primary, ignore/eligibility; weightA = pairWeight(diff,item,partner)*itemWeight(diff,partner)*itemWeight(diff,item)*raw (itemWeight(partner)=1.0f when partner null), weightB=raw, cost=[entry+0x60].",
+        "SelectorCombo selection: sum weightA and weightB; if sumA>0 use A weights, else if sumB>0 use B weights, else fail; finite total required. If arg11 rngState: s=[arg11+4]; s=s*0xbb38435+0x3619636b; [arg11+4]=s; roll=(double)(((float)((s>>9)|0x3f800000))-1.0f)*total. Else roll=(double)((float)((rand()&0x7fff)*(1/32768))*total). Walk candidates skipping weight<=0, accumulate, select first with roll<=cum (unsigned float compare), else last positive. Fixed selection writes item/partner/cost and returns true.",
+        "SelectorCombo random-pair selection: up to 32 attempts drawing A=WeightedPick(singles,diff,arg11) and B=WeightedPick(singles,diff,arg11), test compatibility 0x144ded3f0(A,B); on success percent=gl+0x14c clamped >=0, costA=costB lookups 0x144df0840 clamped >=0, cost=(int)min((double)(costA+costB)*percent*0.01, 2147483647.0) via cvttsd2si; require A non-null; write A,B,cost and true. After 32 failures: if arg7==0 fail; else remove the selected candidate (memmove + decrement count) and retry, failing only when candidate list empties.",
+        "WeightedPick 0x144df3e30 (candidates stride 0x10 {item +0, weight +8}): first pass rawSum+=weight, scaled=0x144de6270(diff,item)*weight, effSum+=scaled, store scaled; if effSum>0 use scaled weights; else if rawSum>0 copy raw weights; else return null. Roll via optional LCG rngState arg3 or rand()&0x7fff*(1/32768), multiplied by total; walk skipping weight<=0, return item at roll<=cum, falling back to last positive candidate; null only when no positive weight/data.",
+        "Fallback (GameLevel/sub missing): gm=[this+0x2d0]; scan gm+0x1c0 array (count +0x1c8, stride 0x28 soft refs) resolving each via 0x1414ae5b0 (clear/retry 0x1414d5a90 when null and elem+8!=0), class check against 0x144cfc2d0, enabled byte [item+0x30]!=0, ignore-alcohol via 0x144de6360(diff,item), eligibility 0x144dcda50, weight 1.0f, then WeightedPick(diff)."
       ],
       "vectors": [
         {
@@ -4578,9 +5063,34 @@
           "basis": "0x144ded240"
         },
         {
-          "input": "IsEligible item+0x150=50, cur=4, max=10",
+          "input": "IsEligible item+0x150=50, cur=4, max=10, ignore=false",
           "expected": "false (400 >= 500 false); cur=5 -> 500>=500 true",
           "basis": "derived from 0x144dcda50"
+        },
+        {
+          "input": "IsEligible inner true, ignoreAlcoholCondition=true (item in DifficultyModifiers FamSkillsIgnoringFamAlcoholCondition), item+0x150=50, cur=4, max=10",
+          "expected": "true (alcohol threshold bypassed)",
+          "basis": "derived from 0x144dcda50 + 0x144de6360"
+        },
+        {
+          "input": "DifficultyModifiers weight arrays empty",
+          "expected": "GetItemWeightMultiplier and GetComboItemWeightMultiplier return 1.0f defaults",
+          "basis": "derived from 0x144de6270/0x144de5f80"
+        },
+        {
+          "input": "gl has combo entries, forceComboFlag(arg5)=1",
+          "expected": "SelectorCombo called without chance roll; on success *outIsCombo=true and primary returned",
+          "basis": "derived from 0x144df6270 combo gate"
+        },
+        {
+          "input": "random pair A,B compatible, percent=25, costA=-1, costB=80",
+          "expected": "costA,costB clamped >=0 -> cost=(int)min(80*25*0.01, 2147483647)=20",
+          "basis": "derived from 0x144df35a0"
+        },
+        {
+          "input": "bRandomPair entry but singles.count<2",
+          "expected": "random-pair candidate skipped",
+          "basis": "derived from 0x144df35a0 cmp [singles+8],2"
         }
       ]
     },
@@ -4608,7 +5118,15 @@
         "0x144df16c0",
         "0x144df0df0",
         "0x144df0940",
-        "0x144e0b7f0"
+        "0x144e0b7f0",
+        "0x144df17e0",
+        "0x144e0ab30",
+        "0x144e0a880",
+        "0x144e0aec0",
+        "0x144e0add0",
+        "0x144de6b00",
+        "0x144de6ab0",
+        "0x144df6270"
       ],
       "confidence": "confirmed-static",
       "summary": "ApplyFamSkill resolves pending primary/partner and calls ApplyFamSkillCombo, which clears caches, records active skill(s), and invokes effect application for each skill. Rank is computed from progress TMap or alcohol thresholds; effects are looked up by key/rank and dispatched through GAS-associated objects.",
@@ -4622,11 +5140,11 @@
         "Effect apply 0x144dcefc0: lookup skill effect TMap entry: array [skill+0xa8] stride 0xa8, hash inline +0xe0 ptr +0xe8 size +0xf0, count [skill+0xb0], [skill+0xdc]; bucket=(size-1)&key; chain next at entry+0xa0; entry key byte +0; miss -> false. payload 0x144dcfb80(entry+8, rank); null -> false. Then GAS path via MainGameSubsystem 0x142f072e0(world+0x9e8, 0x144d01be0), class checks (0x1448543e0 etc.), arrays [obj+0x520] stride 0x108, alloc 0x60 object 0x144d37810 with vtable 0x14793b100, event tag L'Bacchus.Event.Skill.Movie.End' 0x1479371c0, BCS_Drinker/BCS_FamSkillItemDataAsset checks, 0x144df5fd0 retained delegate setup, weak context at [obj+0x64], skips/queues and registers callback 0x144dcec50/0x144dce9f0 via 0x144dfb560(fn=0x144dcf9f0). Returns true.",
         "0x144dcfb80(entry, rank): rank'=clamp(rank,0,3); if [entry+0x30]==[entry+0x5c] return null; bucket=(size-1)&rank' with [entry+0x70] size and ptr [entry+0x68] or inline entry+0x60; walk chain index [rcx+0x28] else next; entries stride 0x30; match [entry+0] == rank; return inner ptr or null.",
         "CostAdjust 0x144decd20: sanitize xmm1/xmm2 (non-finite or <0 -> 1.0f); return clamp(floor((double)xmm0*(double)xmm1*(double)xmm2), 0, 2147483647.0).",
-        "GetFamRuleChangeCost 0x144df1400: cache key [this+0x37c] vs [+0x674]; on change zero reroll/cache state. If ([this+0x690]!=0 || [this+0x688]!=null) && GameLevel+0x158!=0: costVal = [this+0x694] if >=0 else 0x144df0940(gameLevel, [this+0x680], [this+0x688]); else costVal = 0x144df0840(gameLevel, [this+0x680]). famMult = [famTable+0x38] default 1.0. If costVal != -1: CostAdjust(max(0,[+0x678]), [this+0x39c], famMult). Else: fallback weak update +0x6b8; xmm7=[+0x39c]; curLevel=0x144e0a880(state); edx = state?[state+0x274]+1:1; comboCount = curLevel?0x144de6ab0(curLevel, edx):10; CostAdjust(max(0,[+0x678]+1)*max(0,comboCount), xmm7, famMult).",
+        "GetFamRuleChangeCost 0x144df1400: cache key [this+0x37c] vs [+0x674]; on change clear +0x678=0, +0x698/+0x6a0=0, +0x6b0/+0x6a8=0, +0x6ac/+0x6b4=-1, +0x674=[+0x37c]. sub=0x144df17e0(this); gl=sub?0x144e0aec0(sub,0x144e0add0(sub)):0; comboSelected=(byte [+0x690]!=0 || [+0x688]!=0). If comboSelected && gl && [gl+0x158]!=0: costVal=[+0x694], or if -1 -> 0x144df0940(gl,[+0x680],[+0x688]); else costVal=0x144df0840(gl,[+0x680]). mult = sub2?[0x144e0ab30(sub2)+0x38]:1.0f (BCS_DifficultyModifiers+0x38 FamRuleChangeCostMultiplier). If costVal != -1: CostAdjust(max(0,costVal), [+0x39c], mult) (disasm has a dead sign guard on [+0x678] here; xmm0 is max(0,costVal)). Else fallback: if byte [+0x6c0]==0 or weak compare [+0x6b8] != pending primary [+0x680], weak-assign +0x6b8=[+0x680] via 0x141502df0 and set +0x6c0=1; curLevel=sub?0x144e0a880(sub):0; idx=sub?[sub+0x274]+1:1; base=curLevel?0x144de6ab0(curLevel,idx):10; CostAdjust(max(0,[+0x678]+1)*max(0,base), [+0x39c], mult).",
         "0x144df0840(GameLevel, item): find item in +0x138/+0x140 pool stride 0x38 and return [entry+0x30] ChangeCost else -1. 0x144df0940(GameLevel, skillA, skillB): scan combos +0x150 stride 0x68 skipping bRandomPair!=0; compare soft refs; if skillB null require [entry+0x38]==0; match returns [entry+0x60] else -1.",
-        "PayFamRuleChangeCost 0x144df3310: cost = GetFamRuleChangeCost; if cost > 0 and state exist: [state+0x238] = max(0, [state+0x238]-cost) clamped int32 via 0x144e12810(state,new); if cost > 0 [this+0x678]++; SelectorInner(this,&outChosen,&outBool,&outIndex, arg5=([this+0x688]!=0)); cache results into +0x698/+0x6a0/+0x6a8/+0x6ac/+0x6b4/+0x6b0=1; promote to +0x680/+0x688/+0x690/+0x694; return cost.",
+        "PayFamRuleChangeCost 0x144df3310: cost = GetFamRuleChangeCost(this). If cost>0 and sub=0x144df17e0(this) non-null: new = clamp_s32([sub+0x238]-cost, INT32_MIN, INT32_MAX) and write via 0x144e12810(sub,new). Unconditionally increment [this+0x678]. Call 0x144df6270(this,&partner,&isCombo,&comboCost, arg5=([this+0x688]!=0)): it returns the primary item in rax and directly writes partner/isCombo/cost through the out pointers. Store cache [+0x698]=primary (refcount-guarded), [+0x6a0]=partner, [+0x6a8]=isCombo, [+0x6ac]=comboCost, [+0x6b4]=[+0x37c], [+0x6b0]=1; promote [+0x680]=[+0x698], [+0x688]=[+0x6a0], [+0x690]=[+0x6a8], [+0x694]=[+0x6ac]. Return cost.",
         "GetFreeChangeCountPerTurn 0x144df16c0: soul = 0x144df1a10(this); if null return 0; else max(0, [soul+0x2b4]+[soul+0x24c]) (0x144e2da80).",
-        "GetCurrentFamAlcoholMax 0x144df0df0: state=0x144df17e0(this); idx=state?[state+0x274]+1:1; if state && gameLevel=0x144e0a880(state): entry=0x144de6b00(gameLevel,idx), roundBase=[entry+8]; mult=[famTable+0x48] default 1.0 if non-finite/<0; result=max(1, cvtsd2si(2*mult*roundBase - 0.5)>>1); else default 12."
+        "GetCurrentFamAlcoholMax 0x144df0df0: sub=0x144df17e0(this); idx=sub?[sub+0x274]+1:1; if !sub return 12; gl=0x144e0a880(sub); if !gl return 12; diff=0x144e0ab30(sub); entry=0x144de6b00(gl,idx); base=[entry+8] FamAlcoholMax; mult=[diff+0x48] FamAlcoholMaxMultiplier, sanitized to 1.0f if non-finite or <0; v=(int)cvtsd2si(2.0*(double)mult*(double)base - 0.5) (MXCSR rounding, default nearest-even); return max(1, v>>1)."
       ],
       "vectors": [
         {
@@ -4640,9 +5158,19 @@
           "basis": "derived"
         },
         {
+          "input": "GetFamRuleChangeCost primary costVal=100, +0x39c=1.0, diff+0x38=1.0",
+          "expected": "CostAdjust(100,1,1)=100",
+          "basis": "derived from 0x144df1400"
+        },
+        {
+          "input": "GetFamRuleChangeCost costVal=-1, +0x678=2, GetRoundCostBase=10, +0x39c=1.0, mult=1.0",
+          "expected": "CostAdjust(max(0,3)*max(0,10))=30",
+          "basis": "derived from 0x144df1400 fallback"
+        },
+        {
           "input": "GetCurrentFamAlcoholMax base=4, mult=1.0",
-          "expected": "max(1, cvtsd2si(2*1.0*4 - 0.5) >> 1); exact integer depends on MXCSR rounding mode (cvtsd2si round-to-nearest-even by default)",
-          "basis": "derived from 0x144df0df0 instruction sequence; symbolic vector only"
+          "expected": "2*1.0*4-0.5=7.5 -> cvtsd2si nearest-even=8 -> 8>>1=4 -> max(1,4)=4 under default MXCSR",
+          "basis": "derived from 0x144df0df0; MXCSR rounding mode affects tie cases"
         },
         {
           "input": "threshold default value=50, percent flag=1, maxAlcohol=100",
@@ -4801,9 +5329,9 @@
         "0x144ce1ef0"
       ],
       "confidence": "confirmed-static",
-      "summary": "FamTableLevel condition evaluates a compare between computed current FamTableLevel (0x144e0b900) and serialized Value using Op; FamTrickCutIn condition compares computed category from 0x144dce340 against Value. Comparators support ops 0..5, out-of-range false.",
+      "summary": "FamTableLevel condition evaluates a compare between computed FamTableLevel (ResolveCurrentFamTableLevel 0x144e0b900, which tail-calls GetCurrentFamTableLevel 0x144e0add0) and serialized Value using Op; FamTrickCutIn condition compares computed category from 0x144dce340 against Value. Comparators support ops 0..5, out-of-range false.",
       "steps": [
-        "BCS_ChobiCondition_FamTableLevel ctor 0x144d916e0 defaults Op byte +0x38 = 0 (Equal), Value dword +0x3c = 1, vt 0x1478987d0. Evaluator 0x144d91720: world [vtable+0x170], subsystem/state 0x142f072e0 -> 0x144cfba40, computed level = 0x144e0b900; ecx=Op [this+0x38], edx=level, r8d=Value [this+0x3c]; tail 0x14448d300 (32-bit compare).",
+        "BCS_ChobiCondition_FamTableLevel ctor 0x144d916e0 defaults Op byte +0x38 = 0 (Equal), Value dword +0x3c = 1, vt 0x1478987d0. Evaluator 0x144d91720: world [vtable+0x170], subsystem via 0x142f072e0(gi+0x100, 0x144cfba40), computed level = 0x144e0b900(this): unless DemoBuild/GameManager/guard fail, resolves current GameLevel via 0x144e0aec0(ctx,[ctx+0x19c]) and returns 4 when round entry [entry+0] >= 2 and > subsystem+0x1d8, else tails 0x144e0add0 (DemoBuild -> [ctx+0x19c]; live guard requires gm=[ctx+0x2d0], [gm+0x120]>1, [ctx+0x19c]==[gm+0x120]; special (round+1)==[ctx+0x1dc] && byte [ctx+0x1e0]!=0 -> 4; else round entry [entry+4] if >0 or [ctx+0x19c]). ecx=Op [this+0x38], edx=level, r8d=Value [this+0x3c]; tail 0x14448d300 (32-bit compare).",
         "BCS_ChobiCondition_FamTrickCutIn ctor 0x144d91800 defaults Op byte +0x38=0, Value byte +0x39=0, vt 0x147898ac8. Evaluator 0x144d91840: computes category 0x144dce340(active items from 0x144df0ed0); ecx=Op, edx=category, r8b=Value; tail 0x144d61630 (64-bit compare; r8b zero-extended).",
         "Comparators 0x144d61630 (i64) and 0x14448d300 (i32): jump table by Op 0..5 {Equal, NotEqual, Less, LessOrEqual, Greater, GreaterOrEqual}; return setcc(lhs, rhs); Op outside 0..5 returns false.",
         "Cooked trick script: entry If BCS_ChobiCondition_FamTrickCutIn with no serialized props resolves to computed_trick == None(0) -> Then PlayFullscreenMovie T_FAM_RULE_CUTIN; Else switch computed trick: Bottle->single Bottle sound, Rule->single Rule sound, Card->single Card sound, Case_3 nested If FamTableLevel >= 4 -> combo sound FemmeTrick_Combo2 else Combo1; trailing If FamTableLevel == 4 -> Then PlayFamAnim DA_FamAnim_Idle_C_06_Loop.",
@@ -4845,7 +5373,7 @@
         "SkillDataMap": "1 entry (ActiveSkill) with RankDataMap SkillEffects lists empty"
       },
       "main_rule_reference": "Not present in DA_MainGameRule.FamSkillItemDataAssets (18 entries serialized).",
-      "native_consequence": "SelectorInner skips any item with [item+0x30]==0 (bIsEnabled false). Disabled items are also omitted from the enabled-item cache built by 0x144e06b10 which reads property 'bIsEnabled'. Therefore rule 0010 cannot be offered by the native selector while disabled.",
+      "native_consequence": "SelectorInner skips any item with [item+0x30]==0 (bIsEnabled false) before eligibility checks; the DifficultyModifiers FamSkillsIgnoringFamAlcoholCondition list only bypasses the alcohol threshold inside 0x144dcda50 after the enabled guard and inner eligibility, so it cannot rescue a disabled item. Disabled items are also omitted from the enabled-item cache built by 0x144e06b10 which reads property 'bIsEnabled'. Therefore rule 0010 cannot be offered by the native selector while disabled.",
       "confidence": "confirmed-static (cooked data + selector guard 0x144df6270 / filter 0x144e06b10)"
     },
     "disabled_pool_items": [
@@ -4985,7 +5513,7 @@
         },
         {
           "va": "0x144e0b900",
-          "role": "GetCurrentFamTableLevel consumed by FamTableLevel evaluator (requires state [this+0x2d0], [state+0x120]>1, [this+0x19c]==[state+0x120])"
+          "role": "ResolveCurrentFamTableLevel consumed by FamTableLevel evaluator: unless DemoBuild/GameManager/guard fail (gm=[this+0x2d0], [gm+0x120]>1, [this+0x19c]==[gm+0x120]) and round+1 != [this+0x1dc], returns 4 when current GameLevel round entry InternalLevel >=2 and > subsystem+0x1d8; otherwise tail-calls GetCurrentFamTableLevel 0x144e0add0"
         }
       ],
       "interpretation": "Native condition defaults and evaluations are confirmed from exe; b17's native.* checks verify these byte-level facts. All referenced VAs are function anchors verified by the probe."
@@ -5311,7 +5839,7 @@
         "0x144e0b900",
         "0x144d916e0"
       ],
-      "interpretation": "Nested If condition BCS_ChobiCondition_FamTableLevel with Value=4, Op=GreaterOrEqual(5) is evaluated by 0x144d91720: getter 0x144e0b900 returns current FamTableLevel, tail 0x14448d300 compares level >= 4.",
+      "interpretation": "Nested If condition BCS_ChobiCondition_FamTableLevel with Value=4, Op=GreaterOrEqual(5) is evaluated by 0x144d91720: getter 0x144e0b900 returns current FamTableLevel (GameManager [this+0x2d0] with [gm+0x120]>1 and [this+0x19c]==[gm+0x120], round-entry check then tail to 0x144e0add0), tail 0x14448d300 compares level >= 4.",
       "status": "decoded_static"
     },
     {
@@ -5340,7 +5868,7 @@
         "0x144e0b900",
         "0x14448d300"
       ],
-      "interpretation": "FamTableLevel constructor default Op byte +0x38 = 0 (Equal); with serialized Value=4 the trailing If predicate is current_table_level == 4. Evaluator 0x144d91720 + 32-bit comparator 0x14448d300 execute it.",
+      "interpretation": "FamTableLevel constructor default Op byte +0x38 = 0 (Equal); with serialized Value=4 the trailing If predicate is current_table_level == 4. Evaluator 0x144d91720 + getter 0x144e0b900 (GameManager guard [this+0x2d0]/[gm+0x120], tail 0x144e0add0) + 32-bit comparator 0x14448d300 execute it.",
       "status": "decoded_static"
     },
     {
@@ -5380,7 +5908,8 @@
       "exe_functions": [
         "0x144df6270",
         "0x144dcda50",
-        "0x144dcda50",
+        "0x144df17e0",
+        "0x144de6360",
         "0x144dce0f0",
         "0x144df35a0",
         "0x144df3e30",
@@ -5402,7 +5931,7 @@
         "0x144de6b00",
         "0x144e06b10"
       ],
-      "interpretation": "Selector iterates GameLevel FamSkillItems pools (+0x138 ptr / +0x140 count) and fallback array +0x1c0, not DA_FamSkillItem_Deck. Empty deck composition remains a data blocker (gap 4/16).",
+      "interpretation": "Selector iterates GameLevel FamSkillItems pools (+0x138 ptr / +0x140 count) and, when no GameLevel is available, the GameManager ([subsystem+0x2d0]) fallback array +0x1c0/+0x1c8, not DA_FamSkillItem_Deck. Empty deck composition remains a data blocker (gap 4/16).",
       "status": "data_blocker_confirmed"
     },
     {
@@ -5569,7 +6098,7 @@
         "0x144df35a0",
         "0x144e06b10"
       ],
-      "p43_finding": "SelectorInner iterates GameLevel FamSkillItems (+0x138 ptr/+0x140 count, stride 0x38) or the fallback per-state array +0x1c0 (count +0x1c8, stride 0x28). It does not read DA_FamSkillItem_Deck; the cooked deck asset is empty (20/20 slots).",
+      "p43_finding": "SelectorInner iterates GameLevel FamSkillItems (+0x138 ptr/+0x140 count, stride 0x38) or, when no GameLevel is resolved, the GameManager ([subsystem+0x2d0]) fallback array +0x1c0 (count +0x1c8, stride 0x28 soft refs). It does not read DA_FamSkillItem_Deck; the cooked deck asset is empty (20/20 slots).",
       "remaining": "Locate runtime deck-building code or a save/live fixture that populates DA_FamSkillItem_Deck.",
       "blockers": [
         "deck_runtime_composition"
@@ -5592,7 +6121,7 @@
         "0x144e0a880",
         "0x144e0add0"
       ],
-      "p43_finding": "FamTrickCutIn evaluator 0x144d91840 gets active skill list via 0x144df0ed0 then category via 0x144dce340 (reads skill item +0x154, combines up to two items to 0..9). FamTableLevel evaluator 0x144d91720 reads getter 0x144e0b900 which requires state [this+0x2d0] and compares [this+0x19c] with [state+0x120]. Save-data/BP callers that populate these states are not fully traced.",
+      "p43_finding": "FamTrickCutIn evaluator 0x144d91840 gets active skill list via 0x144df0ed0 then category via 0x144dce340 (reads skill item +0x154, combines up to two items to 0..9). FamTableLevel evaluator 0x144d91720 reads getter 0x144e0b900 which requires GameManager [this+0x2d0] with [gm+0x120]>1 and [this+0x19c]==[gm+0x120], then resolves the current GameLevel round entry and may return 4 or tail-call 0x144e0add0. Save-data/BP callers that populate these states are not fully traced.",
       "remaining": "Trace gameplay callers/save paths that set ProgressSubsystem state used by 0x144df0ed0 and 0x144e0b900.",
       "blockers": [
         "cutin_runtime_inputs_callers"
@@ -5671,7 +6200,7 @@
         "0x14448d300",
         "0x144e0b900"
       ],
-      "p43_finding": "FamTableLevel ctor 0x144d916e0 writes Op +0x38=0 (Equal), Value +0x3c=1 default (overridden by serialized Value=4). Evaluator 0x144d91720 calls getter 0x144e0b900 and tail-jumps to 32-bit comparator 0x14448d300. Predicate == 4 confirmed.",
+      "p43_finding": "FamTableLevel ctor 0x144d916e0 writes Op +0x38=0 (Equal), Value +0x3c=1 default (overridden by serialized Value=4). Evaluator 0x144d91720 calls getter 0x144e0b900 (GameManager guard [this+0x2d0]/[gm+0x120], current GameLevel round-entry check, else tail 0x144e0add0) and tail-jumps to 32-bit comparator 0x14448d300. Predicate == 4 confirmed.",
       "remaining": "Trace current-level caller state (gap 5 overlaps); condition function itself is resolved.",
       "blockers": [
         "cutin_runtime_inputs_callers"
@@ -5765,7 +6294,7 @@
         "0x14448d300",
         "0x144e0b900"
       ],
-      "p43_finding": "The combo sound branch predicate is current FamTableLevel >= 4 via 0x144d91720/0x14448d300; single-sound switch cases select Bottle/Rule/Card. SoundCue playback/payload resolution is script/audio-engine side and no native SoundCue selection function was anchored.",
+      "p43_finding": "The combo sound branch predicate is current FamTableLevel >= 4 via 0x144d91720/0x144e0b900/0x14448d300 (GameManager guard [this+0x2d0]/[gm+0x120], GetCurrentFamTableLevel 0x144e0add0 fallback); single-sound switch cases select Bottle/Rule/Card. SoundCue playback/payload resolution is script/audio-engine side and no native SoundCue selection function was anchored.",
       "remaining": "Extract real audio payloads and decode PlaySE/SoundCue/Voice selection.",
       "blockers": [
         "audio_payloads_and_voice_selection"
@@ -5796,7 +6325,7 @@
         "0x144df6270",
         "0x144de6b00"
       ],
-      "p43_finding": "Duplicate of gap 4: selector uses GameLevel pool/fallback arrays; empty deck template has no native reader in the decoded selector path.",
+      "p43_finding": "Duplicate of gap 4: selector uses GameLevel pools and the GameManager ([subsystem+0x2d0]) +0x1c0/+0x1c8 fallback array; empty deck template has no native reader in the decoded selector path.",
       "remaining": "Same as gap 4.",
       "blockers": [
         "deck_runtime_composition"
@@ -5816,7 +6345,7 @@
         "0x144df0df0",
         "0x144deb260"
       ],
-      "p43_finding": "DrinkerStatus offsets used by Fam rules are decoded: +0x124 current alcohol, +0x12c max alcohol, +0x120 flag/overkill read. IsFamOverkill threshold reads GameLevel +0xec (default 10, min1); GetCurrentFamAlcoholMax computes Fam alcohol cap (default 12). Rig transforms, mouth-clip sampling and DrinkerStatus transition logic are not decoded.",
+      "p43_finding": "DrinkerStatus offsets used by Fam rules are decoded: +0x124 current alcohol, +0x12c max alcohol, +0x120 flag read (actor status byte nonzero suppresses IsFamOverkill; player status is passed to 0x144daa4d0 whose body is undecoded). IsFamOverkill threshold reads GameManager [subsystem+0x2d0] +0xec (default 10, min1), not a GameLevel field; GetCurrentFamAlcoholMax computes Fam alcohol cap (default 12). Rig transforms, mouth-clip sampling and DrinkerStatus transition logic are not decoded.",
       "remaining": "Decode BP_BT0000 construction, lip-sync sampling and DrinkerStatus transitions (or trace them).",
       "blockers": [
         "rig_lipsync_drinker_status",
@@ -5888,7 +6417,7 @@
         "0x144de6360",
         "0x144d279a0"
       ],
-      "detail": "SelectorInner 0x144df6270 requires [item+0x30]!=0 (bIsEnabled) and 0x144e06b10 builds an enabled-item cache reading property 'bIsEnabled'. The separate path SelectRandomFamSkillItem (0x144d279a0 -> 0x144df6c00, reading [rbx+0x6b0]/[rbx+0x698]) that may consume the filtered list vs raw GameLevel pool was not traced in p43.",
+      "detail": "SelectorInner 0x144df6270 requires [item+0x30]!=0 (bIsEnabled) before eligibility; the DifficultyModifiers FamSkillsIgnoringFamAlcoholCondition list +0x10/+0x18 only passes an ignore-alcohol flag to 0x144dcda50 (bypasses the alcohol threshold after inner checks) and cannot rescue a disabled item. 0x144e06b10 builds an enabled-item cache reading property 'bIsEnabled'. The separate path SelectRandomFamSkillItem (0x144d279a0 -> 0x144df6c00, reading [rbx+0x6b0]/[rbx+0x698]) that may consume the filtered list vs raw GameLevel pool was not traced in p43.",
       "next_probe": "Disassemble and trace 0x144d279a0 -> 0x144df6c00 and its callers; confirm the disabled items 0005/0016 and rule 0010 are never offered through any selection path."
     },
     {
@@ -6101,6 +6630,18 @@
       "claimed_role": "prior docs claimed bIsEnabled unresolved / disabled items handled only in runtime metadata",
       "actual_role": "cooked assets bIsEnabled=false; native selector requires [item+0x30]!=0 and 0x144e06b10 reads property 'bIsEnabled'",
       "evidence": "selector 0x144df6270 item loop guard; 0x144e06b10 property-name lookup; fam_skills.json/game_levels.json cross-check."
+    },
+    {
+      "claimed_va": "0x144df0df0 (p08 GetCurrentFamAlcoholMax)",
+      "claimed_role": "p08 semantics: returns 12 if missing, else max(1, int(round(FamAlcoholMax * multiplier))) using float->double cvtss2sd and cvttsd2si",
+      "actual_role": "Returns 12 only when subsystem or GameLevel is missing; otherwise sanitizes mult=[DifficultyModifiers+0x48] to 1.0f when non-finite or negative and returns max(1, (int)cvtsd2si(2.0*(double)mult*(double)base - 0.5) >> 1). This is MXCSR-rounded cvtsd2si on twice the product minus 0.5 (default nearest-even), not cvttsd2si truncation or round(base*mult): base=4, mult=1.0 gives 7.5 -> 8 -> >>1 = 4, and half-step multipliers resolve at 0.5 granularity.",
+      "evidence": "0x144df0e5c-0x144df0eaf: cvtps2pd mult; call qword [0x1468f2910] (finite check) then comiss mult,0.0f, else movss mult=[0x146926338]=1.0f; cvtps2pd mult; addsd xmm1,xmm1; cvtdq2pd base; mulsd; subsd qword [0x146926380]=0.5; cvtsd2si rax,xmm1; sar rax,1; cmp rax,rbp(1); cmovl eax,ebp. Constants 0x146926380=000000000000e03f, 0x146926338=0000803f probe-verified."
+    },
+    {
+      "claimed_va": "0x144df6c00 / 0x144df3310 (p08 SelectRandomFamSkillItem wrapper and PayFamRuleChangeCost selector call)",
+      "claimed_role": "p08 semantics: call 0x144df6270(this,&item,&isCombo,&partner,arg5=0 / arg5=(partner(+0x688)!=0)), storing current fields +0x680 item/+0x688 partner/+0x690 isCombo/+0x694 comboCost",
+      "actual_role": "0x144df6270 signature is (this, Item** outPartner /*rdx*/, uint8* outIsCombo /*r8*/, int32* outCost /*r9*/, uint8 forceFlag /*[rsp+0x20]*/), returning the primary Item* in rax; it pre-zeroes *outPartner/*outIsCombo and sets *outCost=-1. Wrapper 0x144df6c00 calls it with (&partner,&isCombo,&cost) and forceFlag=0; PayFamRuleChangeCost 0x144df3310 calls it with (&partner,&isCombo,&cost) and forceFlag=([this+0x688]!=0), then caches primary/partner/isCombo/cost at +0x698/+0x6a0/+0x6a8/+0x6ac, epoch at +0x6b4, valid at +0x6b0, and promotes them to +0x680/+0x688/+0x690/+0x694. Neither caller passes an item out-pointer; the primary is the rax return value.",
+      "evidence": "0x144df6298-0x144df62a5 zeros [rdx]/[r8] and writes -1 to [r9]; wrapper 0x144df6c8e-0x144df6ccc: rdx=rsp+0x70 (loaded to +0x688), r8=rsp+0x60 (loaded to +0x690), r9=rsp+0x68 (loaded to +0x694), [rsp+0x20]=0 from xor ecx,ecx; Pay 0x144df336b-0x144df33a2: cmp qword [rbx+0x688],0 -> setne arg5, rdx=rsp+0x60 (loaded to +0x6a0), r8=rsp+0x50 (loaded to +0x6a8), r9=rsp+0x58 (loaded to +0x6ac); stores at 0x144df33c0-0x144df3474."
     }
   ],
   "crosscheck": {
