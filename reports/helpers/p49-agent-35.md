@@ -149,17 +149,17 @@ seeded save (or the next in-game drink opportunity), not a retry in the same exp
 All changes are additive new files on branch `agent-35/help-p49` (no existing file modified, no other
 agent's work touched):
 
-* `tools/rev/capture/p49_agent35_prepare.py` (148 lines) — materializes the pinned read-only dependency set
+* `tools/rev/capture/p49_agent35_prepare.py` (171 lines) — materializes the pinned read-only dependency set
   outside git (`p02` = branch `agent-6/p02` @ `cd65c4ac595ba5c4a741fbc042bd1a9d554f4f44`; `a51` = branch
   `agent-51/help-p49` @ `4760ccd8f916792d9587bbb17d49947bf05c1fa6`) with per-file sha256 manifest and
   `--check`.
-* `tools/rev/capture/p49_agent35_search.py` (443 lines) — real capture driver: seeds local low-appdata
+* `tools/rev/capture/p49_agent35_search.py` (484 lines) — real capture driver: seeds local low-appdata
   saves, launches via the p02 interactive agent, drives the 17-stage post-round → search route, follows the
   p02 golden click plan with hover moves, runs dense search-bar probes, records d162/nearest/sha256 per
   probe, does up to 3 corrective pushes to restore exploration, and stores resumable `driver_state.json`.
   Made resume-safe during this task (title-after-autosave as its own guarded stage; final-explore block
   retains all frames and record `golden_162_captured` / `golden_162_best_d162`).
-* `tools/rev/capture/p49_agent35_bundle.py` (592 lines) — stdlib text-only bundle builder + offline
+* `tools/rev/capture/p49_agent35_bundle.py` (639 lines) — stdlib text-only bundle builder + offline
   verifier: pure-Python PNG chunk CRC/IHDR validation and 8-bit RGB unfilter/decode, 4x4 block-luma
   signatures, embedded 32 golden ref signatures, threshold/matches recomputation, trace screenshot
   cross-checks, raw-binary rejection, ≤1 MiB / ≤20 MiB guards. Fixed during this task: verifier now wraps
