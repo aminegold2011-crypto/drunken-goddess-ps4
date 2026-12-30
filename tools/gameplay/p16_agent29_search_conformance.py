@@ -9,16 +9,18 @@ translates the runtime-supported vectors into the thin JSONL wire format read by
 adapter against the recovered native_* API in ``src/gameplay/search_collection.h``
 and performs a strict differential compare against the observed exe results.
 
-The 15 CountUnlockedSpecialDrinks vectors are exe-verified in the probe but have
-no standalone runtime entry point in the agent-1 @283d1b3 native_* API; they are
-reported as skipped_no_api (their semantics are exercised indirectly by the 11
-challenge-gate eligibility vectors once B01 lands).
+All 88 vectors route through the recovered native_* API in
+``src/gameplay/search_collection.h``: CountUnlockedSpecialDrinks 0x144dcdac0
+through ``native_count_unique_special_drinks``, SoulEligibility 0x144e2f600
+through ``native_soul_eligibility``, and GetEffectiveRequiredCoin 0x144e2d9e0
+through ``native_required_coin``. No vector is skipped.
 
-Known-open divergences on agent-1 @283d1b3 are classified explicitly so the
-driver can run in two modes:
+Known-open divergences are classified explicitly so the driver can run in two
+modes:
   * default strict mode: any mismatch (known-open or unexpected) exits 1;
   * ``--allow-known-open``: known-open mismatches are allowed, unexpected
-    mismatches still exit 1.
+    mismatches still exit 1. All former known-open vectors were closed by
+    agent-46, so strict mode requires 88/88.
 
 Examples:
   python tools/gameplay/p16_agent29_search_conformance.py --audit-only
@@ -52,7 +54,8 @@ PROBE_SHA256 = "fdf0ca2b2a7fe5c50d7d6e900e4e0c913128d62a198a6ccbd18b2077dfceb589
 # Known-open return-value divergences. All seven former divergences (four B01
 # challenge-gate vectors and three 0x144e0c540 final-level shortcut vectors)
 # were closed by agent-46's recovered C02/p06 implementation; strict mode now
-# requires 73/73.
+# requires 88/88 (all 15 CountUnlockedSpecialDrinks vectors route through
+# native_count_unique_special_drinks as well).
 KNOWN_OPEN: dict[str, str] = {}
 
 
@@ -198,12 +201,38 @@ def translate_vector(vector: dict) -> tuple[dict | None, dict]:
     inputs = vector["inputs"]
     expected = vector["expected"]
     if group == "count_unlocked_special_drinks":
-        return None, {
+        # 0x144dcdac0: null entries -> present=false; enabled/special/draw_only
+        # default to the non-null asset values (enabled=1, special=1,
+        # draw_only=0). The TSet key is the low 32 bits of DrinkID (+0x34), so
+        # id_hi is intentionally dropped and id_lo is emitted as a 32-bit hex
+        # literal to keep 0xffffffff exact through the C++ wire parser.
+        entries_wire = []
+        for entry in inputs.get("entries", []) or []:
+            if not isinstance(entry, dict):
+                entries_wire.append({"present": False})
+                continue
+            id_lo = _int(entry.get("id_lo", 0)) & 0xFFFFFFFF
+            entries_wire.append({
+                "present": True,
+                "drink_id": f"0x{id_lo:08x}",
+                "enabled": _int(entry.get("enabled", 1)) != 0,
+                "special": _int(entry.get("special", 1)) != 0,
+                "draw_only": _int(entry.get("draw_only", 0)) != 0,
+            })
+        req = {
             "id": vid,
             "group": group,
-            "reason": "exe_emulation_only_no_runtime_api",
-            "expected_return_eax": _int(expected["return_eax"]),
+            "inputs": {"entries": entries_wire},
         }
+        meta = {
+            "id": vid,
+            "group": group,
+            "expected_key": "return_eax",
+            "expected": _int(expected["return_eax"]),
+            "gate_positive": False,
+            "description": vector.get("description", ""),
+        }
+        return req, meta
     if group == "required_coin":
         req = {
             "id": vid,
@@ -528,7 +557,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if evaluation["known_open"] and not args.allow_known_open:
         print("[result] FAIL (known-open divergences present; rerun with --allow-known-open "
-              "only to classify them; strict mode requires 73/73)")
+              "only to classify them; strict mode requires 88/88)")
         return 1
     mode = "ALLOW_KNOWN_OPEN" if evaluation["known_open"] else "STRICT"
     print(f"[result] PASS ({mode})")

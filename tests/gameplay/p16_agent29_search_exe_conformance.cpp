@@ -10,6 +10,8 @@
 //   {"id": "...", "group": "required_coin", "inputs": {
 //      "soul_present": bool, "required_coin_field": int,
 //      "multiplier_bits": "0x3fc00000", "progress_present": bool}}
+//   {"id": "...", "group": "count_unlocked_special_drinks", "inputs": {
+//      "entries": [null | {present, drink_id, enabled, special, draw_only}]}}
 //   {"id": "...", "group": "eligibility", "inputs": {
 //      "object": {enabled, category, min_level, stage_list, min_phase,
 //                 required_soul_ids, required_flag, final_gate,
@@ -182,6 +184,40 @@ std::string handle_required_coin(const JsonValue& inputs) {
     return "{\"return_eax\":" + std::to_string(result) + "}";
 }
 
+std::string handle_count_unlocked_special_drinks(const JsonValue& inputs) {
+    // 0x144dcdac0: build the raw UnlockedDrinks element list (null elements
+    // modelled as present=false); the recovered native helper applies the
+    // bIsEnabled/bIsSpecial/bDrawOnlyByTransform filters and low-32-bit key.
+    std::vector<NativeDrinkElement> drinks;
+    const JsonValue* entries = field(inputs, "entries");
+    if (entries != nullptr && entries->is_array()) {
+        for (const auto& item : entries->as_array()) {
+            NativeDrinkElement drink;
+            if (item.is_null()) {
+                drink.present = false;
+            } else if (item.is_object()) {
+                drink.present = jbool(item, "present", true);
+                const JsonValue* id = field(item, "drink_id");
+                std::uint64_t raw_id = 0;
+                if (id != nullptr && id->is_string()) {
+                    raw_id = parse_u64_literal(id->as_string());
+                } else if (id != nullptr && id->is_number() && id->as_number() >= 0.0) {
+                    raw_id = static_cast<std::uint64_t>(id->as_number());
+                }
+                drink.drink_id = static_cast<int>(static_cast<std::uint32_t>(raw_id));
+                drink.enabled = jbool(item, "enabled", true);
+                drink.is_special = jbool(item, "special", true);
+                drink.draw_only_by_transform = jbool(item, "draw_only", false);
+            } else {
+                drink.present = false;
+            }
+            drinks.push_back(drink);
+        }
+    }
+    const int count = native_count_unique_special_drinks(drinks);
+    return "{\"return_eax\":" + std::to_string(count) + "}";
+}
+
 std::string handle_eligibility(const JsonValue& inputs) {
     NativeEligibilityObject object;
     const JsonValue* obj = field(inputs, "object");
@@ -273,6 +309,8 @@ int process_line(const std::string& line) {
         output = handle_required_coin(*inputs);
     } else if (group == "eligibility") {
         output = handle_eligibility(*inputs);
+    } else if (group == "count_unlocked_special_drinks") {
+        output = handle_count_unlocked_special_drinks(*inputs);
     } else {
         error = "unknown group: " + group;
     }

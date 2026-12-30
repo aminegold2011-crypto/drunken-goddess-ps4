@@ -236,3 +236,49 @@ include the two new targets in its next owner-head matrix run.
   exactly.
 - Optional follow-up for owner/agent-40: run the MSVC matrix over the two new
   CMake targets when validating the merged owner head.
+
+## Follow-up (duplicate agent-53 session): strict 88/88 in the agent-29 driver
+
+A second concurrent agent-53 session (same HELPER assignment, race with the
+session that delivered `4c5712b`) independently wired the same 15
+`CountUnlockedSpecialDrinks` vectors into the existing agent-29 differential
+tool instead of leaving them skipped. This follow-up commit sits on top of
+`4c5712b`, touches only the three agent-29 conformance files (no production
+`src/` changes, no edits to the p16_agent53_* slice), and keeps the earlier
+standalone slice intact.
+
+Changes in this follow-up:
+
+- `tools/gameplay/p16_agent29_search_conformance.py`: translate every
+  `count_unlocked_special_drinks` vector to a `{"entries": [...]}` wire request
+  (null entries -> `present=false`; `id_lo` masked to 32 bits and emitted as
+  `0x%08x` so `0xffffffff` survives exactly; `id_hi` dropped; `enabled`,
+  `special`, `draw_only` default to the non-null asset values 1/1/0). No vector
+  is skipped; strict mode now requires 88/88.
+- `tests/gameplay/p16_agent29_search_exe_conformance.cpp`: added
+  `handle_count_unlocked_special_drinks`, which builds `NativeDrinkElement`
+  entries and calls the recovered `native_count_unique_special_drinks`
+  (`0x144dcdac0`), returning `{"return_eax": N}`.
+- `tests/gameplay/test_p16_agent29_search_conformance.py`: updated expected
+  counts (88 requests, 0 skipped, 88/88 matched, synthetic known-open case
+  81 matched + 7 known-open), added `test_count_special_drinks_translation`
+  covering duplicates/low-dword collisions, nulls, `0` vs `0xffffffff`
+  boundary, byte-flag overrides and `id_hi` dropping, and added a routed-count
+  negative control in the compiled e2e test.
+
+Verification on `agent-53/help-p16` @ `4c5712b` + follow-up:
+- `python -m unittest tests.gameplay.test_p16_agent29_search_conformance -v`
+  -> `Ran 11 tests in 17.646s` / `OK` (includes compiled e2e harness against
+  `native_*` API, 88/88 matched, 0 unexpected).
+- `python tools\gameplay\p16_agent29_search_conformance.py --compile
+  --src-root . --build-dir <tmp>` -> exit 0:
+  `[compare] compared=88 matched=88 (stub_coincidence=0) known_open=0
+  unexpected=0 parse_errors=0 skipped_no_api=0` / `[result] PASS (STRICT)`.
+  Matched groups: soul_eligibility 49, required_coin 24,
+  count_unlocked_special_drinks 15.
+- Provenance unchanged: vectors sha256 `695b97e9...`, probe sha256
+  `fdf0ca2b...`, 88/88 vectors passed, 40/40 anchors.
+- No MSVC rerun from this session; the changes use the existing JSONL harness
+  and standard C++17 only. Existing CMake ctest
+  `gameplay.p16_agent29_search_exe_conformance` invokes this driver and now
+  observes 88/88 matched with skipped_no_api=0.
