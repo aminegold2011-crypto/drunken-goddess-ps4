@@ -208,6 +208,36 @@ Commands and results:
   not rebased.
 - `git diff --check` -> exit 0 (no whitespace errors).
 
+### Independent agent-29 real-body cross-check (confirmed)
+
+Agent-29's `origin/agent-60/p16` carries an independent Unicorn full-body
+probe (`tools/rev/p16_agent29_search_probe.py`,
+`analysis/rev/p16_agent29_search_vectors.json`, vectors sha256
+`695b97e92e0dc97d9ec84b71c35cbe2a1a11a29163f7aa6a90ac37abb3807b0a`, 88
+vectors: 15 `count_unlocked_special_drinks`, 24 `required_coin`, 49
+`soul_eligibility`). Their committed conformance driver against the pre-C02
+API reported `compared=73 matched=69 known_open=4` (the 4 `gate_*` vectors,
+because its adapter only set the old `challenge_gate` boolean and did not pass
+`required_unlocked_special_drink_count` / `unlocked_drinks`).
+
+A temporary extended adapter in `%TEMP%\opencode\a46_agent29` (not committed)
+mapped `required_unlocked_special_drink_count`, the filtered `unlocked_drinks`
+array, `progress_present`, and `is_challenge_mode`/`final_level_flag` onto the
+new `native_soul_eligibility` / `native_count_unique_special_drinks` APIs and
+replayed those vectors against this branch:
+
+```
+g++ -std=c++17 -O2 -I C:\dgps4-a46\repo\src a46_ext_adapter.cpp ^
+  src\gameplay\search_collection.cpp src\gameplay\data\json.cpp -o a46_ext_adapter.exe
+python ext_driver.py
+compared=64 matched=64 mismatches=0
+```
+
+Result: **49/49 eligibility vectors and 15/15 special-drink dedup vectors
+match the independent real-body emulator**, including the 4 previously
+known-open gate vectors, `elig_38`–`elig_49` (`0x144e0c540` semantics), and the
+low-dword TSet dedup vectors `count_11`/`count_15`.
+
 Blocked / not re-run: `C:\dgps4-cache\original` is absent on this VM, so the
 original shipping exe could not be loaded to re-run the agent-12/agent-2
 Unicorn harnesses or re-hash the binary locally; tests consume the committed
