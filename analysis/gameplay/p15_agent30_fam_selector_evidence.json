@@ -74,8 +74,8 @@
  },
  "counts": {
   "functions": 21,
-  "instructions": 354,
-  "instructions_with_rip_target": 30,
+  "instructions": 377,
+  "instructions_with_rip_target": 32,
   "constants": 5,
   "strings": 13,
   "static_objects": 4,
@@ -2541,7 +2541,7 @@
    "n_insns": 1,
    "bytes": "837c247000",
    "insn": "cmp dword ptr [rsp + 0x70], 0",
-   "note": "if weighted outInt != 0 -> skip uniform fallback"
+   "note": "candidate count == 0 -> skip uniform, go to fallback"
   },
   {
    "group": "select_random",
@@ -2960,7 +2960,7 @@
    "n_insns": 1,
    "bytes": "488bb150010000",
    "insn": "mov rsi, qword ptr [rcx + 0x150]",
-   "note": "combo group array ptr selector+0x150, stride 0x68"
+   "note": "combo group array base selector+0x150 (group stride 0x68)"
   },
   {
    "group": "weighted_picker",
@@ -2968,7 +2968,7 @@
    "n_insns": 1,
    "bytes": "4803c9",
    "insn": "add rcx, rcx",
-   "note": "group index*2 offset for scale accumulation? (rcx=2*i)"
+   "note": "mode 2 check: rcx = 2*cur (signed 64), compare vs max"
   },
   {
    "group": "weighted_picker",
@@ -3000,7 +3000,7 @@
    "n_insns": 1,
    "bytes": "f30f597c3758",
    "insn": "mulss xmm7, dword ptr [rdi + rsi + 0x58]",
-   "note": "mulss group effective scale"
+   "note": "mulss g = mode_scale * group+0x58 weight float"
   },
   {
    "group": "weighted_picker",
@@ -3206,6 +3206,14 @@
   },
   {
    "group": "weighted_picker",
+   "va": "0x144df3bf4",
+   "n_insns": 1,
+   "bytes": "418bbf4c010000",
+   "insn": "mov edi, dword ptr [r15 + 0x14c]",
+   "note": "selector+0x14c combo_cost_percent (s32), loaded before cost calls"
+  },
+  {
+   "group": "weighted_picker",
    "va": "0x144df3bfb",
    "n_insns": 1,
    "bytes": "e840ccffff",
@@ -3219,6 +3227,184 @@
    "bytes": "e833ccffff",
    "insn": "call 0x144df0840",
    "note": "call 0x144df0840 ChangeCostForItem(sel,pick1)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c1e",
+   "n_insns": 1,
+   "bytes": "85ff",
+   "insn": "test edi, edi",
+   "note": "test factor sign"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c20",
+   "n_insns": 1,
+   "bytes": "660f6ecb",
+   "insn": "movd xmm1, ebx",
+   "note": "movd xmm1, ebx (change cost c1)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c24",
+   "n_insns": 1,
+   "bytes": "410f48fd",
+   "insn": "cmovs edi, r13d",
+   "note": "cmovs edi, r13d -> negative factor clamped to 0"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c28",
+   "n_insns": 1,
+   "bytes": "f30fe6c9",
+   "insn": "cvtdq2pd xmm1, xmm1",
+   "note": "cvtdq2pd xmm1 -> double(c1)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c2c",
+   "n_insns": 1,
+   "bytes": "660f6ec0",
+   "insn": "movd xmm0, eax",
+   "note": "movd xmm0, eax (change cost c2)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c30",
+   "n_insns": 1,
+   "bytes": "f30fe6c0",
+   "insn": "cvtdq2pd xmm0, xmm0",
+   "note": "cvtdq2pd xmm0 -> double(c2)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c34",
+   "n_insns": 1,
+   "bytes": "f20f58c8",
+   "insn": "addsd xmm1, xmm0",
+   "note": "addsd xmm1, xmm0 -> double(c1)+double(c2)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c38",
+   "n_insns": 1,
+   "bytes": "660f6ec7",
+   "insn": "movd xmm0, edi",
+   "note": "movd xmm0, edi (factor)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c3c",
+   "n_insns": 1,
+   "bytes": "f30fe6c0",
+   "insn": "cvtdq2pd xmm0, xmm0",
+   "note": "cvtdq2pd xmm0 -> double(factor)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c40",
+   "n_insns": 1,
+   "bytes": "f20f59c8",
+   "insn": "mulsd xmm1, xmm0",
+   "note": "mulsd sum * factor"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c44",
+   "n_insns": 1,
+   "bytes": "f20f590d2cf1b501",
+   "insn": "mulsd xmm1, qword ptr [rip + 0x1b5f12c]",
+   "note": "mulsd * [0x146952d78] = 0.01",
+   "target_va": "0x146952d78"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c4c",
+   "n_insns": 1,
+   "bytes": "f20f5d0d3c65b601",
+   "insn": "minsd xmm1, qword ptr [rip + 0x1b6653c]",
+   "note": "minsd with [0x14695a190] = 2147483647.0",
+   "target_va": "0x14695a190"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c54",
+   "n_insns": 1,
+   "bytes": "f20f2cc9",
+   "insn": "cvttsd2si ecx, xmm1",
+   "note": "cvttsd2si ecx, xmm1 -> truncate toward zero"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c58",
+   "n_insns": 1,
+   "bytes": "4885f6",
+   "insn": "test rsi, rsi",
+   "note": "test rsi, rsi (primary pick1 non-null)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c61",
+   "n_insns": 1,
+   "bytes": "488b4567",
+   "insn": "mov rax, qword ptr [rbp + 0x67]",
+   "note": "outPrimary pointer [rbp+0x67]"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c65",
+   "n_insns": 1,
+   "bytes": "b301",
+   "insn": "mov bl, 1",
+   "note": "mov bl, 1 (outBool success)"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c67",
+   "n_insns": 1,
+   "bytes": "488930",
+   "insn": "mov qword ptr [rax], rsi",
+   "note": "store outPrimary = pick1"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c6a",
+   "n_insns": 1,
+   "bytes": "488b456f",
+   "insn": "mov rax, qword ptr [rbp + 0x6f]",
+   "note": "outSecondary pointer [rbp+0x6f]"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c6e",
+   "n_insns": 1,
+   "bytes": "4c8930",
+   "insn": "mov qword ptr [rax], r14",
+   "note": "store outSecondary = pick2"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c71",
+   "n_insns": 1,
+   "bytes": "488b4577",
+   "insn": "mov rax, qword ptr [rbp + 0x77]",
+   "note": "outInt pointer [rbp+0x77]"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c75",
+   "n_insns": 1,
+   "bytes": "8908",
+   "insn": "mov dword ptr [rax], ecx",
+   "note": "store outInt = change cost"
+  },
+  {
+   "group": "weighted_picker",
+   "va": "0x144df3c77",
+   "n_insns": 1,
+   "bytes": "e908ffffff",
+   "insn": "jmp 0x144df3b84",
+   "note": "jmp epilogue"
   }
  ],
  "constants": [
@@ -3515,8 +3701,8 @@
   },
   "weighted_picker_0x144df35a0": {
    "confidence": "confirmed",
-   "confirmed": "WeightedPicker(selector, candidates, owned, cur, max, ctx, flag, ..., rngState). selector==NULL or combos count (+0x158)==0 -> fail. Group array at selector+0x150, stride 0x68: g = f32(FamWeightScale(group mode, cur, max) * f32(group weight)); skip unless finite and >0. random_pair group: needs candidates>=2; record scale=g, weight=g, change_cost=-1. Otherwise primary soft ref must resolve (0x144df2960 class check) and be enabled (+0x30) and pass FamAlcoholGate with HasWaiver; partner present iff qword[group+0x38]!=0; if flag!=0 and no partner -> skip; if partner present it must resolve, be enabled, differ from primary, and pass gate; weight = f32(f32(PairModifier * ItemModifier(partner)) * f32(g * ItemModifier(primary))); change_cost=s32(group+0x30). Record selection: sequential f32 sums of weights and scales; use weights if sumW>0 else scales if sumS>0 else fail; total must be finite. target = RNG block (below); scan positive values accumulating f32 and remembering last positive; hit when target<=accum or unordered; fall back to last positive. Non-random record returns success (primary,secondary,change_cost). Random-pair record tries up to 32 times: two UniformPicker draws from candidates over the same stream, accepted iff disjoint_items(pick1,pick2); if no pair after 32 and flag==0 -> fail, else delete record and retry. Accepted pair: c1=ChangeCost(sel,pick2), c2=ChangeCost(sel,pick1), negatives->0; factor=max(s32(selector combo_cost_percent),0); raw=((double(c1)+double(c2))*double(factor))*0.01; capped=min(raw,2147483647.0); outInt = cvttsd2si(capped) (truncate toward zero); return success primary=pick1,secondary=pick2,outInt.",
-   "inferred": "The selector combo_cost_percent field address/registration is not anchored here; the model carries the field and the recovered double formula is anchored at 0x144df3bfb..0x144df3c1e."
+   "confirmed": "WeightedPicker(selector, candidates, owned, cur, max, ctx, flag, ..., rngState). selector==NULL or combos count (+0x158)==0 -> fail. Group array at selector+0x150, stride 0x68: g = f32(FamWeightScale(group mode, cur, max) * f32(group weight)); skip unless finite and >0. random_pair group: needs candidates>=2; record scale=g, weight=g, change_cost=-1. Otherwise primary soft ref must resolve (0x144df2960 class check) and be enabled (+0x30) and pass FamAlcoholGate with HasWaiver; partner present iff qword[group+0x38]!=0; if flag!=0 and no partner -> skip; if partner present it must resolve, be enabled, differ from primary, and pass gate; weight = f32(f32(PairModifier * ItemModifier(partner)) * f32(g * ItemModifier(primary))); change_cost=s32(group+0x30). Record selection: sequential f32 sums of weights and scales; use weights if sumW>0 else scales if sumS>0 else fail; total must be finite. target = RNG block (below); scan positive values accumulating f32 and remembering last positive; hit when target<=accum or unordered; fall back to last positive. Non-random record returns success (primary,secondary,change_cost). Random-pair record tries up to 32 times: two UniformPicker draws from candidates over the same stream, accepted iff disjoint_items(pick1,pick2); if no pair after 32 and flag==0 -> fail, else delete record and retry. Accepted pair: c1=ChangeCost(sel,pick2), c2=ChangeCost(sel,pick1), negatives->0 (cmovs at 0x144df3c14/0x144df3c1a); factor=max(s32(selector+0x14c combo_cost_percent),0) (mov edi,[r15+0x14c] at 0x144df3bf4, cmovs edi,0 at 0x144df3c24); raw=((double(c1)+double(c2))*double(factor))*0.01 (cvtdq2pd/addsd at 0x144df3c28..0x144df3c34, mulsd at 0x144df3c40, mulsd [0x146952d78] at 0x144df3c44); capped=min(raw,2147483647.0) (minsd [0x14695a190] at 0x144df3c4c); outInt = cvttsd2si(capped) (0x144df3c54, truncate toward zero); return success primary=pick1,secondary=pick2,outInt (stores at 0x144df3c67/0x144df3c6e/0x144df3c75, bl=1 at 0x144df3c65).",
+   "inferred": "The selector+0x14c field offset and its use as the combo cost percent are confirmed by instruction anchors; its cooked-schema field name and asset registration site were not independently checked."
   },
   "uniform_picker_0x144df3e30": {
    "confidence": "confirmed",
@@ -3553,7 +3739,7 @@
   },
   "float_and_wait_notes": {
    "confidence": "confirmed",
-   "confirmed": "All float arithmetic in these functions is SSE scalar binary32 (movss/addss/mulss/divss/minss/maxss/comiss) unless a double path is explicit (combo cost calculation uses double at 0x144df3c1e..; constants 0.01 and 2147483647.0 are double). minss(x,1.0f)+maxss(y,0.0f) clamp pairs give NaN/unordered behavior per SSE operand order; model emulates clamp01_finite for finite inputs. Negative-zero effective weights are canonicalized to +0.0. Weight sanitization uses non-finite or <0 -> 0.0 for candidates and non-finite or <0 -> 1.0f default for modifiers.",
+   "confirmed": "All float arithmetic in these functions is SSE scalar binary32 (movss/addss/mulss/divss/minss/maxss/comiss) unless a double path is explicit (combo cost calculation uses cvtdq2pd/addsd/mulsd/minsd/cvttsd2si at 0x144df3c1e..0x144df3c54; constants [0x146952d78]=0.01 and [0x14695a190]=2147483647.0 are double). minss(x,1.0f)+maxss(y,0.0f) clamp pairs give NaN/unordered behavior per SSE operand order; model emulates clamp01_finite for finite inputs. Negative-zero effective weights are canonicalized to +0.0. Weight sanitization uses non-finite or <0 -> 0.0 for candidates and non-finite or <0 -> 1.0f default for modifiers.",
    "note": "Helper model rounds every binary32 intermediate through struct.pack('<f'); vector comparison uses rel_tol=1e-6, abs_tol=1e-6 and no NaN/Infinity expected values are stored in JSON."
   }
  },
@@ -3571,7 +3757,7 @@
   "Semantic role/writer of the always-false stub 0x144480680: only its 3 code bytes (xor al,al; ret) and callers in GetFamModifierContext/SelectEffectiveLevelIndex are confirmed; the al-guarded blocks it disables are dead in the shipping image.",
   "Exact internal semantics of the enum registration helpers 0x144cc25a0, 0x1414cbdd0, and 0x1414ede00 (arguments/return usage and slot addresses are decoded; helper bodies are not line-by-line decoded).",
   "Exact internal semantics of the distinct-drink set add 0x141265780 used by RequirementsMet (inferred to be a set/array insert keyed by drink id at +0x34 from surrounding usage).",
-  "Meaning/registration of the selector combo_cost_percent field used by WeightedPicker's random-pair cost formula: the double arithmetic and constants are anchored, but the field's exact struct offset/asset registration is not decoded in this slice.",
+  "Cooked-schema field name and asset registration of selector+0x14c (used as combo_cost_percent by WeightedPicker's random-pair cost formula): the read at 0x144df3bf4, clamping and double arithmetic (0x144df3c14..0x144df3c54) are anchored, but the cooked property name/registration was not independently checked.",
   "Pointer-like qwords in the static default context at +0x100 (0x143d5b340), +0x108 (0x144cc25a0), +0x110 (0x144e8ee20) are observed raw values; their roles are not decoded (only +0x108 coincidentally equals a helper called by EnumRegistration).",
   "Class-name wide strings for BCS_FamSkillItemDataAsset/BCS_GameLevelDataAsset/BCS_DrinkDataAsset/BCS_PlayerProgressSubsystem are verified bytes in the string pool and cross-checked against classes.json metadata, but the static-class registration functions that reference them are outside the decoded function table.",
   "Full-game integration into owner bar_rule_model.py/bar_rules_recovered.json and the C++ runtime is proposed in docs/gameplay/p15_agent30_u09.md and reports/helpers/p15-agent-30.md; helper scope does not edit owner files."

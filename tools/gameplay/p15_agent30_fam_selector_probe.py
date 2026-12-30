@@ -92,7 +92,8 @@ FUNCTIONS = [
     ('SelectRandomFamSkillItem', 0x144DF6270, 0x144DF6850, 359, 0x144DF6846, 'ret', 9, '488bc44c8948204c8940184889501048', 'bb58651fd43745005cbd14d031991eb404356e16280360f001345725fc1e287e', 'entry actor rcx, outItem rdx, outBool r8, outInt r9, stack arg5 flag; selects weighted/uniform/fallback and returns primary item'),
     ('GetFamModifierContext', 0x144E0AB30, 0x144E0ABB0, 34, 0x144E0AB9F, 'jmp', 12, '40534883ec20488bd9e8425b67ff84c0', 'a214e4fd2bbde61226701efde309de80203a63090ed1179fda4b041464545783', 'returns rule+0x40 modifier context iff (game_levels count>1 and current_level_idx==count) or byte+0x254==1, else tail-jmps DefaultFamModifierContext; 0x144480680 stub returns false so early dead branches omitted'),
     ('SelectEffectiveLevelIndex', 0x144E0ADD0, 0x144E0AEC0, 61, 0x144E0AEB5, 'ret', 10, '40534883ec20488bd9e8a25867ff84c0', '397a6da96839ec92f9a1f2cdb989d1f4d86af3b7c954a6ddc9a7e16ecc53c67b', '1-based selector index: normal current_level_index; at last level table applies round override (4 or clamped round entry FamTableLevel>0)'),
-    ('ResolveGameLevelDataAsset', 0x144E0AEC0, 0x144E0AF80, 51, 0x144E0AF7A, 'ret', 5, '4883ec284c8b81d00200004d85c00f84', '62407a8d6f60a280f9c0b2962e5b0f57c89bd9cc4dc290a3d67b129b7ba83235', 'GetGameSelector: 1-based index into rule+0x118 game-level soft refs (stride 0x28), class-checked BCS_GameLevelDataAsset'),]
+    ('ResolveGameLevelDataAsset', 0x144E0AEC0, 0x144E0AF80, 51, 0x144E0AF7A, 'ret', 5, '4883ec284c8b81d00200004d85c00f84', '62407a8d6f60a280f9c0b2962e5b0f57c89bd9cc4dc290a3d67b129b7ba83235', 'GetGameSelector: 1-based index into rule+0x118 game-level soft refs (stride 0x28), class-checked BCS_GameLevelDataAsset'),
+]
 
 # (group, va, bytes_hex, insn_text, target_va_or_None, note)
 # n_insns is 1 for every anchored instruction; bytes/insn are exact.
@@ -366,7 +367,7 @@ INSTRUCTION_SPECS = [
     ('select_random', 0x144DF6600, '4c897c2450', 'mov qword ptr [rsp + 0x50], r15', None, 'weighted_picker rngState local = 0 (NULL -> rand path)'),
     ('select_random', 0x144DF663C, 'e85fcfffff', 'call 0x144df35a0', None, 'call 0x144df35a0 WeightedPicker(sel,cands,owned,cur,max,ctx,flag,..,rngState=NULL)'),
     ('select_random', 0x144DF664D, 'c60001', 'mov byte ptr [rax], 1', None, 'outBool=1 on weighted success'),
-    ('select_random', 0x144DF6657, '837c247000', 'cmp dword ptr [rsp + 0x70], 0', None, 'if weighted outInt != 0 -> skip uniform fallback'),
+    ('select_random', 0x144DF6657, '837c247000', 'cmp dword ptr [rsp + 0x70], 0', None, 'candidate count == 0 -> skip uniform, go to fallback'),
     ('select_random', 0x144DF6669, 'e8c2d7ffff', 'call 0x144df3e30', None, 'call 0x144df3e30 UniformPicker(candidates,ctx,rngState=NULL)'),
     ('select_random', 0x144DF668E, '488b87d0020000', 'mov rax, qword ptr [rdi + 0x2d0]', None, 'rule_data = actor+0x2d0'),
     ('select_random', 0x144DF669E, '83b8c801000000', 'cmp dword ptr [rax + 0x1c8], 0', None, 'rule+0x1c8 fallback item count'),
@@ -418,12 +419,12 @@ INSTRUCTION_SPECS = [
     ('weighted_picker', 0x144DF35D0, '488910', 'mov qword ptr [rax], rdx', None, ''),
     ('weighted_picker', 0x144DF364C, '4889542438', 'mov qword ptr [rsp + 0x38], rdx', None, ''),
     ('weighted_picker', 0x144DF3651, '399158010000', 'cmp dword ptr [rcx + 0x158], edx', None, 'combos count == 0 -> immediate fail'),
-    ('weighted_picker', 0x144DF3690, '488bb150010000', 'mov rsi, qword ptr [rcx + 0x150]', None, 'combo group array ptr selector+0x150, stride 0x68'),
-    ('weighted_picker', 0x144DF36B2, '4803c9', 'add rcx, rcx', None, 'group index*2 offset for scale accumulation? (rcx=2*i)'),
+    ('weighted_picker', 0x144DF3690, '488bb150010000', 'mov rsi, qword ptr [rcx + 0x150]', None, 'combo group array base selector+0x150 (group stride 0x68)'),
+    ('weighted_picker', 0x144DF36B2, '4803c9', 'add rcx, rcx', None, 'mode 2 check: rcx = 2*cur (signed 64), compare vs max'),
     ('weighted_picker', 0x144DF36D5, 'f30f5ef8', 'divss xmm7, xmm0', None, 'divss cur/max for scaling mode 1'),
     ('weighted_picker', 0x144DF36D9, 'f3410f5dfc', 'minss xmm7, xmm12', None, 'minss clamp ratio with 1.0f'),
     ('weighted_picker', 0x144DF36DE, 'f3410f5ffa', 'maxss xmm7, xmm10', None, 'maxss clamp ratio with 0.0f'),
-    ('weighted_picker', 0x144DF36EF, 'f30f597c3758', 'mulss xmm7, dword ptr [rdi + rsi + 0x58]', None, 'mulss group effective scale'),
+    ('weighted_picker', 0x144DF36EF, 'f30f597c3758', 'mulss xmm7, dword ptr [rdi + rsi + 0x58]', None, 'mulss g = mode_scale * group+0x58 weight float'),
     ('weighted_picker', 0x144DF379B, 'e8c0f1ffff', 'call 0x144df2960', None, ''),
     ('weighted_picker', 0x144DF37D2, 'e879a2fdff', 'call 0x144dcda50', None, ''),
     ('weighted_picker', 0x144DF3803, 'e858f1ffff', 'call 0x144df2960', None, ''),
@@ -449,8 +450,31 @@ INSTRUCTION_SPECS = [
     ('weighted_picker', 0x144DF3AFA, 'e8f198ffff', 'call 0x144ded3f0', None, 'call 0x144ded3f0 AbilityTagsDisjoint(pick1,pick2)'),
     ('weighted_picker', 0x144DF3B09, '83fb20', 'cmp ebx, 0x20', None, 'max 32 pair attempts (cmp ebx,0x20)'),
     ('weighted_picker', 0x144DF3B0E, '44386d5f', 'cmp byte ptr [rbp + 0x5f], r13b', None, ''),
+    ('weighted_picker', 0x144DF3BF4, '418bbf4c010000', 'mov edi, dword ptr [r15 + 0x14c]', None, 'selector+0x14c combo_cost_percent (s32), loaded before cost calls'),
     ('weighted_picker', 0x144DF3BFB, 'e840ccffff', 'call 0x144df0840', None, 'call 0x144df0840 ChangeCostForItem(sel,pick2)'),
     ('weighted_picker', 0x144DF3C08, 'e833ccffff', 'call 0x144df0840', None, 'call 0x144df0840 ChangeCostForItem(sel,pick1)'),
+    ('weighted_picker', 0x144DF3C1E, '85ff', 'test edi, edi', None, 'test factor sign'),
+    ('weighted_picker', 0x144DF3C20, '660f6ecb', 'movd xmm1, ebx', None, 'movd xmm1, ebx (change cost c1)'),
+    ('weighted_picker', 0x144DF3C24, '410f48fd', 'cmovs edi, r13d', None, 'cmovs edi, r13d -> negative factor clamped to 0'),
+    ('weighted_picker', 0x144DF3C28, 'f30fe6c9', 'cvtdq2pd xmm1, xmm1', None, 'cvtdq2pd xmm1 -> double(c1)'),
+    ('weighted_picker', 0x144DF3C2C, '660f6ec0', 'movd xmm0, eax', None, 'movd xmm0, eax (change cost c2)'),
+    ('weighted_picker', 0x144DF3C30, 'f30fe6c0', 'cvtdq2pd xmm0, xmm0', None, 'cvtdq2pd xmm0 -> double(c2)'),
+    ('weighted_picker', 0x144DF3C34, 'f20f58c8', 'addsd xmm1, xmm0', None, 'addsd xmm1, xmm0 -> double(c1)+double(c2)'),
+    ('weighted_picker', 0x144DF3C38, '660f6ec7', 'movd xmm0, edi', None, 'movd xmm0, edi (factor)'),
+    ('weighted_picker', 0x144DF3C3C, 'f30fe6c0', 'cvtdq2pd xmm0, xmm0', None, 'cvtdq2pd xmm0 -> double(factor)'),
+    ('weighted_picker', 0x144DF3C40, 'f20f59c8', 'mulsd xmm1, xmm0', None, 'mulsd sum * factor'),
+    ('weighted_picker', 0x144DF3C44, 'f20f590d2cf1b501', 'mulsd xmm1, qword ptr [rip + 0x1b5f12c]', 0x146952D78, 'mulsd * [0x146952d78] = 0.01'),
+    ('weighted_picker', 0x144DF3C4C, 'f20f5d0d3c65b601', 'minsd xmm1, qword ptr [rip + 0x1b6653c]', 0x14695A190, 'minsd with [0x14695a190] = 2147483647.0'),
+    ('weighted_picker', 0x144DF3C54, 'f20f2cc9', 'cvttsd2si ecx, xmm1', None, 'cvttsd2si ecx, xmm1 -> truncate toward zero'),
+    ('weighted_picker', 0x144DF3C58, '4885f6', 'test rsi, rsi', None, 'test rsi, rsi (primary pick1 non-null)'),
+    ('weighted_picker', 0x144DF3C61, '488b4567', 'mov rax, qword ptr [rbp + 0x67]', None, 'outPrimary pointer [rbp+0x67]'),
+    ('weighted_picker', 0x144DF3C65, 'b301', 'mov bl, 1', None, 'mov bl, 1 (outBool success)'),
+    ('weighted_picker', 0x144DF3C67, '488930', 'mov qword ptr [rax], rsi', None, 'store outPrimary = pick1'),
+    ('weighted_picker', 0x144DF3C6A, '488b456f', 'mov rax, qword ptr [rbp + 0x6f]', None, 'outSecondary pointer [rbp+0x6f]'),
+    ('weighted_picker', 0x144DF3C6E, '4c8930', 'mov qword ptr [rax], r14', None, 'store outSecondary = pick2'),
+    ('weighted_picker', 0x144DF3C71, '488b4577', 'mov rax, qword ptr [rbp + 0x77]', None, 'outInt pointer [rbp+0x77]'),
+    ('weighted_picker', 0x144DF3C75, '8908', 'mov dword ptr [rax], ecx', None, 'store outInt = change cost'),
+    ('weighted_picker', 0x144DF3C77, 'e908ffffff', 'jmp 0x144df3b84', None, 'jmp epilogue'),
 ]
 
 # (va, kind, bytes_hex, note)
@@ -633,13 +657,17 @@ SEMANTICS = {
             "(primary,secondary,change_cost). Random-pair record tries up to 32 times: two UniformPicker "
             "draws from candidates over the same stream, accepted iff disjoint_items(pick1,pick2); if no "
             "pair after 32 and flag==0 -> fail, else delete record and retry. Accepted pair: c1=ChangeCost"
-            "(sel,pick2), c2=ChangeCost(sel,pick1), negatives->0; factor=max(s32(selector combo_cost_percent),0); "
-            "raw=((double(c1)+double(c2))*double(factor))*0.01; capped=min(raw,2147483647.0); outInt = "
-            "cvttsd2si(capped) (truncate toward zero); return success primary=pick1,secondary=pick2,outInt."
+            "(sel,pick2), c2=ChangeCost(sel,pick1), negatives->0 (cmovs at 0x144df3c14/0x144df3c1a); "
+            "factor=max(s32(selector+0x14c combo_cost_percent),0) (mov edi,[r15+0x14c] at 0x144df3bf4, "
+            "cmovs edi,0 at 0x144df3c24); raw=((double(c1)+double(c2))*double(factor))*0.01 "
+            "(cvtdq2pd/addsd at 0x144df3c28..0x144df3c34, mulsd at 0x144df3c40, mulsd [0x146952d78] "
+            "at 0x144df3c44); capped=min(raw,2147483647.0) (minsd [0x14695a190] at 0x144df3c4c); outInt = "
+            "cvttsd2si(capped) (0x144df3c54, truncate toward zero); return success primary=pick1,secondary=pick2,"
+            "outInt (stores at 0x144df3c67/0x144df3c6e/0x144df3c75, bl=1 at 0x144df3c65)."
         ),
         "inferred": (
-            "The selector combo_cost_percent field address/registration is not anchored here; the model "
-            "carries the field and the recovered double formula is anchored at 0x144df3bfb..0x144df3c1e."
+            "The selector+0x14c field offset and its use as the combo cost percent are confirmed by instruction "
+            "anchors; its cooked-schema field name and asset registration site were not independently checked."
         ),
     },
     "uniform_picker_0x144df3e30": {
@@ -757,8 +785,9 @@ SEMANTICS = {
         "confidence": "confirmed",
         "confirmed": (
             "All float arithmetic in these functions is SSE scalar binary32 (movss/addss/mulss/divss/minss/"
-            "maxss/comiss) unless a double path is explicit (combo cost calculation uses double at "
-            "0x144df3c1e..; constants 0.01 and 2147483647.0 are double). minss(x,1.0f)+maxss(y,0.0f) clamp "
+            "maxss/comiss) unless a double path is explicit (combo cost calculation uses cvtdq2pd/addsd/mulsd/"
+            "minsd/cvttsd2si at 0x144df3c1e..0x144df3c54; constants [0x146952d78]=0.01 and "
+            "[0x14695a190]=2147483647.0 are double). minss(x,1.0f)+maxss(y,0.0f) clamp "
             "pairs give NaN/unordered behavior per SSE operand order; model emulates clamp01_finite for "
             "finite inputs. Negative-zero effective weights are canonicalized to +0.0. Weight sanitization "
             "uses non-finite or <0 -> 0.0 for candidates and non-finite or <0 -> 1.0f default for modifiers."
@@ -785,7 +814,7 @@ UNRESOLVED = [
     "Semantic role/writer of the always-false stub 0x144480680: only its 3 code bytes (xor al,al; ret) and callers in GetFamModifierContext/SelectEffectiveLevelIndex are confirmed; the al-guarded blocks it disables are dead in the shipping image.",
     "Exact internal semantics of the enum registration helpers 0x144cc25a0, 0x1414cbdd0, and 0x1414ede00 (arguments/return usage and slot addresses are decoded; helper bodies are not line-by-line decoded).",
     "Exact internal semantics of the distinct-drink set add 0x141265780 used by RequirementsMet (inferred to be a set/array insert keyed by drink id at +0x34 from surrounding usage).",
-    "Meaning/registration of the selector combo_cost_percent field used by WeightedPicker's random-pair cost formula: the double arithmetic and constants are anchored, but the field's exact struct offset/asset registration is not decoded in this slice.",
+    "Cooked-schema field name and asset registration of selector+0x14c (used as combo_cost_percent by WeightedPicker's random-pair cost formula): the read at 0x144df3bf4, clamping and double arithmetic (0x144df3c14..0x144df3c54) are anchored, but the cooked property name/registration was not independently checked.",
     "Pointer-like qwords in the static default context at +0x100 (0x143d5b340), +0x108 (0x144cc25a0), +0x110 (0x144e8ee20) are observed raw values; their roles are not decoded (only +0x108 coincidentally equals a helper called by EnumRegistration).",
     "Class-name wide strings for BCS_FamSkillItemDataAsset/BCS_GameLevelDataAsset/BCS_DrinkDataAsset/BCS_PlayerProgressSubsystem are verified bytes in the string pool and cross-checked against classes.json metadata, but the static-class registration functions that reference them are outside the decoded function table.",
     "Full-game integration into owner bar_rule_model.py/bar_rules_recovered.json and the C++ runtime is proposed in docs/gameplay/p15_agent30_u09.md and reports/helpers/p15-agent-30.md; helper scope does not edit owner files.",
@@ -909,7 +938,7 @@ def _rip_target(va: int, raw: bytes) -> int:
         return va + 6 + struct.unpack_from("<i", b, 2)[0]
     if n >= 7 and b[0] == 0x80 and (b[1] & 0xC7) == 0x05:
         return va + 7 + struct.unpack_from("<i", b, 2)[0]
-    if n >= 7 and b[0] == 0xF3:
+    if n >= 7 and b[0] in (0xF2, 0xF3):
         p = 1
         if p < n and 0x40 <= b[p] <= 0x4F:
             p += 1
@@ -1405,12 +1434,12 @@ def verify_evidence_structure(ev):
     counts = _counts_from_specs()
     _require(ev["counts"] == counts, "evidence counts mismatch: %r != %r" % (ev["counts"], counts))
     _require(counts["functions"] == 21, "expected 21 functions")
-    _require(counts["instructions"] == 354, "expected 354 instruction anchors")
+    _require(counts["instructions"] == 377, "expected 377 instruction anchors")
     _require(counts["constants"] == 5, "expected 5 constants")
     _require(counts["strings"] == 13, "expected 13 strings")
     _require(counts["static_objects"] == 4, "expected 4 static objects")
     _require(counts["imports"] == 2, "expected 2 imports")
-    _require(counts["instructions_with_rip_target"] == 30, "expected 30 RIP-target anchors")
+    _require(counts["instructions_with_rip_target"] == 32, "expected 32 RIP-target anchors")
 
     # function entries must match embedded specs exactly, and be ordered by VA
     expected_fns = _expected_function_entries()
