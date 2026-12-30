@@ -1,0 +1,344 @@
+{
+  "agent": 36,
+  "baseline": {
+    "note": "Override was authored from raw run 52768422933 sources + recovered Assembly-CSharp.dll IL and verified on top of owner newpass7; DialogueMarkup.cs content in newpass7 differs from raw only by raw._stringLength -> raw.Length, which the override already uses.",
+    "owner_baseline_tree": "C:\\taming-work\\newpass7 on agent-59 (copied over SSH to C:\\taming\\newpass7 here); newpass7 = newpass6 + redundant List._002Ector removal + 11 IL-verified small-file repairs (owner agent-59)",
+    "raw_source_count": 388,
+    "raw_source_sha256_dialogue_markup": "225f866adf033685b22b422e1eb6aeec153d5c95d22e6cd01f746af39e8ba900",
+    "run_id": 52768422933,
+    "scripts_root": "Assets/Scripts/Assembly-CSharp",
+    "taming_scripts_artifact_id": 18248389564,
+    "taming_unity_export_artifact_id": 18249570915
+  },
+  "files": [
+    {
+      "baseline_newpass7_bytes": 9768,
+      "baseline_newpass7_sha256": "0fa1e9aee74694f9d4c055bb6b6ec2e38954e5c066562da472758cb26a05579e",
+      "error_codes_before": {
+        "CS0019": 8,
+        "CS0030": 5,
+        "CS0122": 1,
+        "CS0177": 3,
+        "CS0191": 1,
+        "CS0269": 2,
+        "CS1061": 5,
+        "CS1510": 1,
+        "CS8172": 1
+      },
+      "errors_after": 0,
+      "errors_before": 27,
+      "markers_in_baseline": {
+        "IL_markers": 26,
+        "NoteDecompilerIssue": 5
+      },
+      "methods_reconstructed": [
+        "Item.get_Slow",
+        "Line..ctor",
+        "Line.Build",
+        "Line.Open",
+        "Line.Close",
+        "Line.SizeFor",
+        "DialogueMarkup.Parse",
+        "DialogueMarkup.Full",
+        "DialogueMarkup.TryMarker",
+        "DialogueMarkup..cctor (Pink/Names/Bits constants)"
+      ],
+      "notes": "All method bodies rewritten from Assembly-CSharp.dll IL (new 1.0.11 run, IL_DialogueMarkup.txt) + old-export structural cross-check. Constants Pink=\"#FF6FA8\", Names[5]={p,big,small,b,slow}, bit values 1/2/4/8/16, sizes 1.3f/0.8f, Math.Round + Math.Max(1,..), 0x10 SlowBit are directly present in baseline/IL. Residual uncertainty limited to IL opcodes elided by Cpp2IL in Parse/Open (style|=bit / style&=~bit and Item field stores), reconstructed from surrounding branches and struct field use in Build.",
+      "override_bytes": 3688,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs",
+      "override_sha256": "fd9369764037afa085d07c790fa59182b5b0cb84c7732f0a8c4980edf7007bff",
+      "path": "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs",
+      "raw_export_sha256": "225f866adf033685b22b422e1eb6aeec153d5c95d22e6cd01f746af39e8ba900",
+      "status": "repaired_verified"
+    }
+  ],
+  "harness": {
+    "compiler": "dotnet C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll (Roslyn) via roslyn_build.py",
+    "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- -nowarn:CS0436,CS0618,CS0649,CS0169,CS0414,CS0219,CS0162,CS0168,CS1998,CS0108,CS0109,CS0114,CS0660,CS0661,CS0472,CS0252,CS0253,CS1701,CS1702 (no preprocessor defines)",
+    "langversion": "latest",
+    "note": "Error totals differ slightly from owner harness (owner: 17,031/282 on newpass7; this harness: 17,914/283) because reference closure differs; per-file deltas are the meaningful signal.",
+    "refs_dir": "C:\\taming\\unityrefs\\refs2 (239 assemblies: Unity 6000.0.85f1 managed modules copied from agent-9 C:\\Unity6000\\Editor\\Data, netstandard 2.0 facade, project Plugins + firstpass DLLs)",
+    "sources": "all 388 .cs under baseline scripts root with slice overrides applied; no temp declaration patches needed on newpass7",
+    "target": "library"
+  },
+  "helper_branch": "agent-36/help-tam02",
+  "schema": "tam02-slice-manifest-v1",
+  "slice_scope": {
+    "claimed_files_at_new_baseline": [
+      "CharacterInteractionMenu.cs",
+      "CustomerManager.cs",
+      "DialogueManager.cs",
+      "DialogueMarkup.cs",
+      "DialogueTrigger.cs",
+      "FadeInOut.cs",
+      "Letterbox16x9.cs",
+      "LobbyUIManager.cs",
+      "MapManager.cs",
+      "PlayerManager.cs",
+      "VoiceReferenceReel.cs"
+    ],
+    "excluded_to_avoid_overlap": [
+      "AlphaFade.cs",
+      "ConfirmWindowManager.cs",
+      "DoorOpen.cs",
+      "LobbyLanguageManager.cs (agent-41)",
+      "Hstatus1Manager.cs/Files with ILSpy failures (agent-6)",
+      "9 IL-damaged files (agent-26)",
+      "firstpass DOTween (agent-33)",
+      "owner newpass7 small-file repairs"
+    ]
+  },
+  "task": "tam02",
+  "unresolved": [
+    {
+      "baseline_newpass7_sha256": "486223ac74c40de0c7ef2e00320468adf4a2184a6d84b027433f3586c59e4b7e",
+      "error_codes": {
+        "CS0019": 9,
+        "CS0023": 2,
+        "CS0030": 17,
+        "CS0122": 15,
+        "CS0266": 2,
+        "CS0426": 2,
+        "CS1061": 39
+      },
+      "file": "CharacterInteractionMenu.cs",
+      "markers_in_baseline": {
+        "IL_markers": 38,
+        "NoteDecompilerIssue": 55
+      },
+      "newpass7_bytes": 30610,
+      "newpass7_lines": 1105,
+      "raw_sha256": "fc5f0765fd1bf971e2d5224bca7df813c15d385c8933a6355d360e7baa358055",
+      "reason": "Huge lossy decompilation: 24 methods, 55 NoteDecompilerIssue placeholders (indirect calls, unmanaged memory loads, missing decorator/event bodies) plus 86 Roslyn errors; fields serialize fine but behavior methods (menu build, panel transitions, dispatch) lost indirect calls/constants. Not reconstructed; would require native binary.",
+      "roslyn_errors_newpass7_refs2": 86,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "f86ede914ff6e2f101a22d04460dc4e2baa38a52dd355761f017bf8caf964f5e",
+      "error_codes": {
+        "CS0023": 3,
+        "CS0030": 4,
+        "CS0037": 1,
+        "CS0122": 1,
+        "CS0266": 14,
+        "CS1061": 7
+      },
+      "file": "CustomerManager.cs",
+      "markers_in_baseline": {
+        "IL_markers": 30,
+        "NoteDecompilerIssue": 39
+      },
+      "newpass7_bytes": 14010,
+      "newpass7_lines": 410,
+      "raw_sha256": "f86ede914ff6e2f101a22d04460dc4e2baa38a52dd355761f017bf8caf964f5e",
+      "reason": "7 methods analyzed against IL (IL_CustomerManager.txt). Start/InitializeCustomerSlots/ClearAllCustomers semantics recoverable; RollCustomerLayout has lost List<T> internals/immediates (AddWithResize/unmanaged loads, Random.Range bounds, missing lobbyCustomerSlots assignment), SpawnCustomers/CreateArinInSlot/CreateCustomerInSlot have lost Vector3/Color immediates (IL passes uninitialized locals to set_position/set_color). Not delivered to avoid inventing constants.",
+      "roslyn_errors_newpass7_refs2": 30,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "ff5743b0735871c02ccc3fb78d6182296b32a3c85fe121257ebebf027516b155",
+      "error_codes": {
+        "CS0019": 13,
+        "CS0029": 2,
+        "CS0030": 46,
+        "CS0037": 14,
+        "CS0122": 12,
+        "CS0266": 1,
+        "CS1061": 55
+      },
+      "file": "DialogueManager.cs",
+      "markers_in_baseline": {
+        "IL_markers": 124,
+        "NoteDecompilerIssue": 93
+      },
+      "newpass7_bytes": 56801,
+      "newpass7_lines": 1824,
+      "raw_sha256": "3367b98d56c62b87717db47b6543a3a8d0f99000d75fcca7974b2334e08a0135",
+      "reason": "15 methods, 143 Roslyn errors, 93 NoteDecompilerIssue; typewriter state machine and dialogue flow IL heavily corrupted (CS0030/CS1061/CS0019/CS0122); not reconstructed.",
+      "roslyn_errors_newpass7_refs2": 143,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "6c0c3ab5b6b52f063bd4f3e663c2a5729c8ddd025a9a4094f96611f8414cc9b7",
+      "error_codes": {
+        "CS0019": 8,
+        "CS0023": 1,
+        "CS0029": 1,
+        "CS0030": 44,
+        "CS0037": 7,
+        "CS0122": 19,
+        "CS0165": 1,
+        "CS0266": 5,
+        "CS1061": 28
+      },
+      "file": "DialogueTrigger.cs",
+      "markers_in_baseline": {
+        "IL_markers": 99,
+        "NoteDecompilerIssue": 54
+      },
+      "newpass7_bytes": 58203,
+      "newpass7_lines": 2005,
+      "raw_sha256": "448bf77b40007de594cf10900112292b235f79b5b5df6f0955ab9deb651c9918",
+      "reason": "32 methods, 114 Roslyn errors, 54 NoteDecompilerIssue; trigger/event handling IL corrupted; not reconstructed.",
+      "roslyn_errors_newpass7_refs2": 114,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "c6745ec453b90b313499693811e8def3eea142680c2b2d2747818288f4841cfa",
+      "error_codes": {
+        "CS0019": 1,
+        "CS0030": 12
+      },
+      "file": "FadeInOut.cs",
+      "markers_in_baseline": {
+        "IL_markers": 33,
+        "NoteDecompilerIssue": 12
+      },
+      "newpass7_bytes": 19637,
+      "newpass7_lines": 843,
+      "raw_sha256": "f741816591be467c4bd5e4010af34583615aa1fd0daa17e4f12f3c29739daf6b",
+      "reason": "11 methods, 13 Roslyn errors, 33 //IL_ markers; Color lerp math in state machines lost: IL stores only a single float into Color locals (e.g. MoveNext stfld Color <newColor> from float) and passes uninitialized object* to Graphic.set_color; fade alpha/easing constants unrecoverable without native IL. Not delivered.",
+      "roslyn_errors_newpass7_refs2": 13,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "255c0cbf99843f8acc8d0e50a36be1411ef4e12b7ccc0ebdfb0162125e7e2dc7",
+      "error_codes": {
+        "CS0019": 7,
+        "CS0023": 3,
+        "CS0029": 5,
+        "CS0030": 58,
+        "CS0037": 6,
+        "CS0122": 1,
+        "CS0165": 1,
+        "CS0234": 5,
+        "CS0266": 12,
+        "CS1061": 6,
+        "CS1510": 2,
+        "CS1661": 2,
+        "CS1678": 2
+      },
+      "file": "Letterbox16x9.cs",
+      "markers_in_baseline": {
+        "IL_markers": 96,
+        "NoteDecompilerIssue": 49
+      },
+      "newpass7_bytes": 33077,
+      "newpass7_lines": 1106,
+      "raw_sha256": "7fdd410e10733367bf871e7087bf12d527eb18513d4e4d63849c00f5456195e4",
+      "reason": "12 methods, 110 Roslyn errors, 49 NoteDecompilerIssue; despite new Cpp2IL output fixing instance.BuildBars(), remaining IL is lossy (58 CS0030 object/nint casts, CS1661/CS1678 delegate mismatches, missing generic args); not reconstructed.",
+      "roslyn_errors_newpass7_refs2": 110,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "7ebef82bd260d474cfe9800e13acc917fbec0c0675109629aa50904ea9e7df71",
+      "error_codes": {
+        "CS0019": 3,
+        "CS0030": 14,
+        "CS0234": 4,
+        "CS0266": 1,
+        "CS1061": 4
+      },
+      "file": "LobbyUIManager.cs",
+      "markers_in_baseline": {
+        "IL_markers": 37,
+        "NoteDecompilerIssue": 26
+      },
+      "newpass7_bytes": 12673,
+      "newpass7_lines": 422,
+      "raw_sha256": "7ebef82bd260d474cfe9800e13acc917fbec0c0675109629aa50904ea9e7df71",
+      "reason": "7 methods, 26 Roslyn errors, 26 NoteDecompilerIssue; Start/UpdateAllUI/SoundSliderUpdate end in uncompilable infinite while(true) from lost indirect jumps; OnCalendarChanged has lost indirect calls/format args; OnBarChanged lost value-box calls. Not delivered.",
+      "roslyn_errors_newpass7_refs2": 26,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "f01296867985eabbc178e0e8b4a3010b5a14114786bf22bb3a19aa870c33bf4d",
+      "error_codes": {
+        "CS0019": 52,
+        "CS0030": 19,
+        "CS0103": 4,
+        "CS0122": 8,
+        "CS0234": 24,
+        "CS1510": 12
+      },
+      "file": "MapManager.cs",
+      "markers_in_baseline": {
+        "IL_markers": 99,
+        "NoteDecompilerIssue": 39
+      },
+      "newpass7_bytes": 38860,
+      "newpass7_lines": 1422,
+      "raw_sha256": "a265df6952b52d1ade233c26bc542a608238493b330b44c6befa65aefb02e0f9",
+      "reason": "17 methods, 119 Roslyn errors, 39 NoteDecompilerIssue (52 CS0019, 24 CS0234 from lost generic types, 12 CS1510 ref args); map/mesh logic heavily corrupted; not reconstructed.",
+      "roslyn_errors_newpass7_refs2": 119,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "b450c21c63c3f41b94eb52ad52e89532a34cd7fd5b917b55b1cf2ed209422c18",
+      "error_codes": {
+        "CS0019": 2,
+        "CS0030": 15,
+        "CS1061": 2
+      },
+      "file": "PlayerManager.cs",
+      "markers_in_baseline": {
+        "IL_markers": 30,
+        "NoteDecompilerIssue": 19
+      },
+      "newpass7_bytes": 15084,
+      "newpass7_lines": 533,
+      "raw_sha256": "0b567dbea9749cf524583fb930aa84113ab68dc0cb94615a4a94051a3aa9ee9a",
+      "reason": "7 methods, 19 Roslyn errors, 19 NoteDecompilerIssue; InitializePlayers lost list iteration/Add calls, FadeTransition/FinishFade lost Color field math (IL stores float where Color expected, uninitialized object* to set_color). Not delivered.",
+      "roslyn_errors_newpass7_refs2": 19,
+      "status": "not_delivered_unresolved"
+    },
+    {
+      "baseline_newpass7_sha256": "a0e1a580e77b682e4a6e242a734f780887f858eaa3564b00be842e267519f34b",
+      "error_codes": {
+        "CS0019": 14,
+        "CS0023": 4,
+        "CS0030": 54,
+        "CS0234": 76,
+        "CS0246": 1,
+        "CS0266": 4,
+        "CS1061": 5,
+        "CS1503": 64,
+        "CS1950": 32
+      },
+      "file": "VoiceReferenceReel.cs",
+      "markers_in_baseline": {
+        "IL_markers": 174,
+        "NoteDecompilerIssue": 116
+      },
+      "newpass7_bytes": 79975,
+      "newpass7_lines": 2359,
+      "raw_sha256": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+      "reason": "18 methods, 254 Roslyn errors, 116 NoteDecompilerIssue (76 CS0234, 64 CS1503, 54 CS0030, 32 CS1950); audio clip/reel logic heavily corrupted; not reconstructed.",
+      "roslyn_errors_newpass7_refs2": 254,
+      "status": "not_delivered_unresolved"
+    }
+  ],
+  "verification": {
+    "baseline_newpass7_no_override": {
+      "errors": 17914,
+      "files_with_errors": 283,
+      "sources": 388
+    },
+    "baseline_newpass7_with_slice_overrides": {
+      "errors": 17887,
+      "files_with_errors": 282,
+      "sources": 388
+    },
+    "commands": [
+      "python C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\roslyn_build.py --sources C:\\taming\\newpass7 --refs-dir C:\\taming\\unityrefs\\refs2 --out C:\\taming\\work\\out\\base7.dll --json-out C:\\taming\\work\\out\\base7.json",
+      "python C:\\taming\\work\\check_n7.py DialogueMarkup.cs"
+    ],
+    "compile_returncode": 1,
+    "compile_returncode_reason": "17887 pre-existing errors remain in 282 other files outside this slice override (expected; library emit blocked by those errors). The override file itself contributes 0 diagnostics.",
+    "dialogue_markup_errors_after": 0,
+    "dialogue_markup_errors_before": 27,
+    "raw_export_crosscheck": {
+      "note": "Same override applied to raw run 52768422933 scripts + temp FertilityCycle/Spine declaration fixes (work/out/diag.json): 388 sources, 19,231 errors / 298 files, DialogueMarkup.cs 0 errors."
+    }
+  }
+}
