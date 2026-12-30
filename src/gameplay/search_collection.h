@@ -35,6 +35,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -112,6 +113,10 @@ struct SoulConditionDef {
   std::vector<std::string_view> required_soul_ids;
   int required_unlocked_special_drink_count = 0;
   std::string_view required_tip_id;
+  // Native eligibility 0x144e2f600 fields (p06 U04).
+  int min_phase = 0;             // soul+0x120
+  bool required_flag = false;    // soul+0x138 (FinalFlagSatisfied lookup)
+  bool final_level_gate = false; // soul+0x198 (blocks when HasFinalLevelFlag)
 };
 
 struct SoulAcquireEffectDef {
@@ -145,6 +150,12 @@ struct SoulDef {
   std::string_view asset_name;
   std::string_view soul_id;
   SoulCategory category = SoulCategory::Unknown;
+  // Native byte soul+0x30 (p06 U04). Catalog entries default enabled.
+  bool enabled = true;
+  // Native gate 0x144e36370(soul+0x1d8): true suppresses appending the soul to
+  // the pending-next-round spawn list (soul+0x108). Default struct values make
+  // the gate true; set false to model a soul that appends.
+  bool suppress_pending_next_round = true;
   std::string_view name_key;
   std::string_view description_main_key;
   std::string_view description_sub_key;
@@ -359,19 +370,31 @@ struct SearchState {
   int challenge_rounds_advanced = 0;
   int game_level = 1; // 1..5 (DA_GameLevel_01..05)
   int current_round_index = 0;
+  int cleared_round_index = 0; // ClearedRound progress+0x270 (p06 U15/U20)
   int fam_table_level = 0; // copied from current round; free-form for Challenge mode
   int level_win_count = 0;
   int remain_life = 0;
+  int search_phase = 0;         // phase input for eligibility 0x144e2f600
+  bool final_flag_satisfied = false; // FinalFlagSatisfied query
+  bool final_level_flag = false;     // HasFinalLevelFlag(progress)
+  bool skip_next_search_cost_reduction = false; // sm+0x159
 
   // Inventory / collection.
   int coins = 0;
   int total_rabbit_coins = 0;
-  int search_available_count = 0; // exposed counter; semantics unresolved (U09)
+  int search_available_count = 0; // current search count (sm+0x78, may go negative)
   std::vector<int> unlocked_drinks;
   std::vector<std::string_view> owned_key_items;
   std::vector<std::string_view> ever_acquired_key_items;
-  std::vector<std::string_view> owned_souls;
+  std::vector<std::string_view> owned_souls; // derived view: acquired count > 0
   std::vector<std::string_view> ever_acquired_souls;
+  // Native sparse acquired-count map soul+0x78 (int32 counts, may be negative).
+  std::vector<std::pair<std::string_view, int>> acquired_soul_counts;
+  // Native pending-next-round spawn list (+0x108) and recent list (+0x118, cap 5).
+  std::vector<std::string_view> pending_next_round_soul_ids;
+  std::vector<std::string_view> recent_acquired_soul_ids;
+  // Native transient KeyItemsReturnedThisWin (+0xe8), excluded from save-owned keys.
+  std::vector<std::string_view> key_items_returned_this_win;
   std::vector<std::string_view> acquired_tips;
   std::vector<std::string_view> seen_paintings;
   std::vector<std::string_view> enabled_spots_override;
@@ -384,6 +407,8 @@ struct SearchState {
   bool has_tip(std::string_view id) const;
   bool owns_key_item(std::string_view key_item_id) const;
   bool ever_had_key_item(std::string_view key_item_id) const;
+  int acquired_soul_count(std::string_view soul_id) const;
+  void set_acquired_soul_count(std::string_view soul_id, int count);
   bool owns_soul(std::string_view soul_id) const;
   bool ever_had_soul(std::string_view soul_id) const;
   bool owns_drink(int drink_id) const;
@@ -481,23 +506,215 @@ std::string describe_events(const std::vector<SearchEvent>& events);
 // FNV-1a 64-bit digest over (type, rule_id bytes, a, b, c).
 std::uint64_t hash_event_log(const std::vector<SearchEvent>& events);
 
-// RNG boundary: the original game's RNG algorithm is unknown (U02); this host
-// policy (SplitMix64) is deterministic for tests/replays only.
+// Native draw RNG (p06 U02, DrawSearchAssignments 0x144e2c080 at 0x144e2c9a8):
+//   new  = (old * 0x0BB38435 + 0x3619636B) mod 2^32
+//   frac = float32((new >> 9) | 0x3F800000) - 1.0f
+//   idx  = trunc(frac * n)
+// Only seed_pair+4 evolves; bound <= 0 returns 0 without advancing.
+class NativeLcg32 {
+ public:
+  explicit NativeLcg32(std::uint32_t seed = 0) : state_(seed) {}
+  std::uint32_t index(std::uint32_t bound);
+  std::uint32_t state() const { return state_; }
+  void set_state(std::uint32_t state) { state_ = state; }
+
+ private:
+  std::uint32_t state_ = 0;
+};
+
 class RandomSource {
  public:
   virtual ~RandomSource() = default;
   virtual std::uint32_t uniform(std::uint32_t bound) = 0; // [0, bound), bound > 0
 };
 
+// Host wrapper over the recovered native LCG. uniform(bound) == index(bound).
+// next_u64() retains the legacy SplitMix64 stream only for host-only tests
+// that explicitly request it; no recovered rule consumes next_u64().
 class DeterministicRng final : public RandomSource {
  public:
   explicit DeterministicRng(std::uint64_t seed);
   std::uint32_t uniform(std::uint32_t bound) override;
-  std::uint64_t next_u64();
+  std::uint32_t state() const { return lcg_.state(); }
+  void set_state(std::uint32_t state) { lcg_.set_state(state); }
+  std::uint64_t next_u64(); // SplitMix64 host-only test policy (not native)
 
  private:
-  std::uint64_t state_;
+  NativeLcg32 lcg_;
+  std::uint64_t split_state_;
 };
+
+// ---------------------------------------------------------------------------
+// Native recovered-rule entry points (p06; independent of catalog string ids)
+// ---------------------------------------------------------------------------
+
+// Eligibility predicate 0x144e2f600 (p06 U04).
+struct NativeEligibilityObject {
+  bool enabled = true;      // soul+0x30
+  int category = 0;         // soul+0x3c: 1 == Unique
+  int min_level = 0;        // soul+0x108
+  std::vector<int> stage_list; // soul+0x110/+0x118
+  int min_phase = 0;        // soul+0x120
+  std::vector<std::uint64_t> required_soul_ids; // soul+0x128/+0x130
+  bool required_flag = false; // soul+0x138
+  bool final_gate = false;    // soul+0x198 != 0
+  bool challenge_gate = false; // soul+0x124 (unvectorized blocker B01)
+};
+
+struct NativeEligibilityInput {
+  int level = 0;
+  int phase = 0;
+  bool final_level_flag = false;
+  bool flag_satisfied = false;
+  int acquired_value = 0; // raw int32 from acquired-count map
+  std::map<std::uint64_t, int> required_soul_counts;
+};
+
+struct NativeEligibilityOutcome {
+  bool eligible = false;
+  bool challenge_gate_blocked = false; // B01: obj+0x124 branch stubbed/unknown
+  const char* deny = "";               // first failing predicate, "" if eligible
+};
+NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject& object,
+                                                 const NativeEligibilityInput& input);
+
+// AcquireSoul 0x144e293e0 (p06 U04). The 52-byte gate at soul+0x1d8 suppresses
+// the pending-next-round append when it evaluates true.
+struct NativeAcquireGate {
+  float f0 = 1.0f;
+  int d4 = 0;
+  int d8 = 0;
+  int d12 = 0;
+  int d16 = 0;
+  int d48 = 0;
+  bool suppresses_pending() const;
+};
+
+struct NativeAcquireInput {
+  bool soul_present = true;
+  bool soul_enabled = true;
+  int category = 0;
+  int acquired_count_before = 0;
+  int required_coin_field = 0;
+  double multiplier = 1.0;
+  int coins_before = 0;
+  std::uint64_t soul_id = 0;
+  std::vector<std::uint64_t> recent_before;
+  NativeAcquireGate gate;
+};
+
+struct NativeAcquireOutput {
+  bool ok = false;
+  int coins_after = 0;
+  int required_coin = 0;
+  int map_count_after = 0;
+  std::vector<std::uint64_t> recent_ids_after;
+  std::vector<std::uint64_t> spawn_ids_after;
+  int broadcast_calls = 0;
+  bool set_coin_called = false;
+  int set_coin_old = 0;
+  int set_coin_arg = 0;
+  int set_coin_new = 0;
+};
+constexpr int kNativeRecentSoulCap = 5;
+constexpr int kNativeIntMax = 2147483647;
+int native_required_coin(int required_coin_field, double multiplier);
+NativeAcquireOutput native_acquire_soul(const NativeAcquireInput& input);
+
+// DrawSearchAssignments 0x144e2c080 / BuildSearchAssignments 0x144e2a3f0 (p06 U02).
+struct NativeDrawLevelData {
+  std::vector<std::uint8_t> bytes; // level+0x60/+0x68
+  int limit = 0;                   // level+0x58
+  int weight_cap = 0;              // level+0x5c
+};
+
+struct NativeDrawSpot {
+  std::uint64_t id = 0;
+  int category = 0;       // 0 -> pool A, else pool B
+  int weight = 0;
+  std::uint64_t group_key = 0; // pool A grouping (0 == own group)
+  int mode = 0;           // horizon/AppearOn mode
+  bool enabled = true;
+  int min_level = 0;
+  int min_phase = 0;
+  bool final_gate = false;
+  bool required_flag = false;
+  bool challenge_gate = false;
+  std::vector<int> stage_list;
+  std::vector<std::uint8_t> appear_on;
+  int appearon_flag = 0; // obj+0x140: nonzero excludes spot from pass 2
+  int acquired_count = 0;
+  std::vector<std::uint64_t> required_soul_ids;
+};
+
+struct NativeDrawInput {
+  std::uint32_t seed_state = 0;
+  std::uint8_t param3_byte = 0;
+  int level = 0;
+  int phase = 0;
+  bool final_level_flag = false;
+  bool flag_satisfied = false;
+  NativeDrawLevelData level_data;
+  std::vector<NativeDrawSpot> spots;
+  std::map<std::uint64_t, int> acquired_soul_counts;
+};
+
+struct NativeDrawRecord {
+  std::uint32_t byte = 0;
+  std::uint64_t id = 0;
+  bool operator==(const NativeDrawRecord& other) const {
+    return byte == other.byte && id == other.id;
+  }
+};
+
+struct NativeDrawOutput {
+  std::vector<NativeDrawRecord> records;
+  std::uint32_t final_state = 0;
+};
+NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input);
+
+struct NativeBuildOutput {
+  std::vector<NativeDrawRecord> records;
+  std::vector<std::uint64_t> mapped_values;
+  std::uint32_t final_state = 0;
+  bool seed_pair_equal = true; // song+seed_pair both dwords set from rand()
+  int rand_calls = 1;
+};
+NativeBuildOutput native_build_search_assignments(
+    const NativeDrawInput& input, const std::map<std::uint64_t, std::uint64_t>& slot_values);
+
+// Native search counter / alcohol rules (p06 U09).
+struct NativeAlcoholRule {
+  int alcohol_current = 0; // drinker status +0x124
+  int denominator = 5;     // rule +0x208 (SearchAvailableCountDenominator)
+  int max_search_count = 4; // rule +0x204 (MaxSearchAvailableCount)
+};
+
+struct NativeCounterOutcome {
+  bool skipped = false;
+  bool changed = false;
+  bool max_changed = false;
+  bool current_changed = false;
+  bool exhausted_changed = false;
+  int old_max = 0;
+  int new_max = 0;
+  int old_current = 0;
+  int new_current = 0;
+};
+// OnUpdateAlcohol 0x144e20da0. Guards: sm+0x1f2, sm+0x213 and drinker ready.
+NativeCounterOutcome native_on_update_alcohol(const NativeAlcoholRule& rule,
+                                              int& max_search_count, int& current_search_count,
+                                              bool flag_1f2 = false, bool flag_213 = false,
+                                              bool drinker_ready = true);
+// ReduceSearchCount 0x144e1b8d0 (no lower clamp; sm+0x159 skip-once flag).
+NativeCounterOutcome native_reduce_search_count(int& current_search_count,
+                                                bool& skip_next_cost_reduction);
+// ForceEndSearch / ClearSearchCount 0x144e1a020.
+NativeCounterOutcome native_clear_search_count(int& current_search_count);
+// CanResumeFromSave 0x144e181a0.
+bool native_can_resume_from_save(bool save_present, int save_version, bool in_progress);
+// ApproveLevelAdvance 0x144e29b80: sets soul+0x31a approval flag.
+void approve_level_advance(SearchState& state, int level);
 
 // ---------------------------------------------------------------------------
 // Script references / UI message tokens
@@ -698,6 +915,10 @@ struct RuleHooks {
   std::function<bool(const TargetCandidate& candidate, const InteractSpotDef& spot,
                      bool reference)>
       front_facing_ok;
+
+  // U04 (p06 D02/D05): effective soul cost rate (native 0x144e0ab30+0x40).
+  // Reference = 1.0; non-finite/negative values fall back to 1.0.
+  std::function<double(const SearchState& state, double reference)> soul_cost_multiplier;
 };
 
 // ---------------------------------------------------------------------------
