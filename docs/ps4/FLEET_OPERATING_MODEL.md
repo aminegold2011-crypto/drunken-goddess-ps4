@@ -86,7 +86,7 @@ or to approve a tool.
 6. **No idle standby**: when no open task is ready, `fleet-board.py next`
    automatically joins you as **HELPER** on an active claimed task (explicit
    `request-help` tasks first, then the active task with the fewest helpers, up
-   to 6 helpers per task). Your watchdog starts a helper session on branch
+   to 1 helper per DG task (Taming tasks tam01-tam06 up to 10)). Your watchdog starts a helper session on branch
    `agent-<N>/help-<task>`, report `reports/helpers/<task>-agent-<N>.md`, and
    finishes with `helper-done`. Owners of big/slow tasks must call
    `request-help` and split concrete, non-overlapping subtasks in the task

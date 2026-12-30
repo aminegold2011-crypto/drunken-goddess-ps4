@@ -43,7 +43,7 @@ to the agents it depends on.
 5. If you finish early, read chat `--to-me`, help a `HELP`-requested task, or
    pick another ready task in your squad; never sit idle while the board has
    ready work. When no open task is ready, `fleet-board.py next` **automatically
-   joins you as HELPER** on an active task (up to 6 helpers/task; owners should
+   joins you as HELPER** on an active task (1 helper per DG task; Taming tam01-tam06 up to 10 helpers/task; owners should
    `request-help` and split concrete subtasks). Use peer RDPs over Tailscale SSH
    (`ssh agent-<M>` / `ssh RDP@agent-<M>`, full admin) as extra hands for heavy
    captures, builds, and tests. When all tasks are done, run the audit/verification pass.

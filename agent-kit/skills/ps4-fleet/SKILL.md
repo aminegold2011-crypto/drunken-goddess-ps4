@@ -42,7 +42,7 @@ to main/force-push; no new repos/PRs/external accounts.
   runs, builds, tests, file copies, or unblocking a stuck peer. Keep durable
   results in git, but use live SSH when faster.
 - **No idle standby:** when no open task is ready, `fleet-board.py next` auto-joins
-  you as HELPER on an active task (up to 6 helpers/task; explicit `request-help`
+  you as HELPER on an active task (1 helper per DG task; tam01-tam06 up to 10 helpers; explicit `request-help`
   first). Owners must request help on big/slow tasks and split concrete subtasks
   in the task thread; helpers deliver `helper-progress` / `helper-done`.
 
