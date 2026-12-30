@@ -912,7 +912,7 @@ def build_closure(root: Path, gate_json, placeholder, truth, evidence_corpus, gi
     }
 
 
-def evaluate_overall(gate_rc, gate_json, tree_before, tree_after, truth=None, p30_ref=None, p30_art=None, placeholder=None, ctest=None, evidence_audit=None, tool_probes=None, baseline_check=None, closure=None):
+def evaluate_overall(gate_rc, gate_json, tree_before, tree_after, truth=None, p30_ref=None, p30_art=None, placeholder=None, ctest=None, evidence_audit=None, tool_probes=None, baseline_check=None, closure=None, host_build_ev=None):
     """Pure truthfulness/consistency evaluation. Returns (overall_dict, errors, advisories)."""
     errors = []
     advisories = []
@@ -994,6 +994,12 @@ def evaluate_overall(gate_rc, gate_json, tree_before, tree_after, truth=None, p3
             errors.append("release_truth_gate release_ready=true with nonzero exit")
         if trc == 0 and tv.get("release_ready") is not True:
             errors.append("release_truth_gate exit 0 but release_ready is not true")
+        live_truth_ok = trc in (0, 3) and not te and tv.get("truth_error_count") in (0, None)
+        so_status = (comps.get("signoff_truth") or {}).get("status")
+        if so_status == "PASS" and not live_truth_ok:
+            errors.append(f"signoff_truth claims PASS but live release_truth_gate is not truthful (rc={trc}, status={tv.get('status')}, truth_errors={len(te)})")
+        elif so_status != "PASS" and live_truth_ok:
+            advisories.append(f"live release_truth_gate is truthful (rc={trc}) but components.json marks signoff_truth {so_status}")
 
     # p30 reference / artifact live cross-check
     if isinstance(p30_ref, dict):
@@ -1032,6 +1038,44 @@ def evaluate_overall(gate_rc, gate_json, tree_before, tree_after, truth=None, p3
             errors.append(f"live ctest parsed {ctest.get('parsed_failed')} failed test(s)")
         if ctest.get("returncode") == 0 and ctest.get("parsed_failed", 0) == 0 and ctest.get("parsed_total", 0) == 0:
             advisories.append("live ctest passed but no 'tests passed ... out of N' summary line could be parsed")
+
+        # Staleness: the host_build_tests evidence consumed by release_gate.py must
+        # describe the candidate tree being rerun, not an earlier tree/branch.
+        live_total = ctest.get("parsed_total") or 0
+        live_failed = ctest.get("parsed_failed") or 0
+        live_passed = live_total - live_failed if live_total else None
+        hb = comps.get("host_build_tests") or {}
+        hb_details = hb.get("details") if isinstance(hb.get("details"), dict) else {}
+        if hb.get("status") == "PASS" and live_total:
+            claimed_total = hb_details.get("ctest_total")
+            if isinstance(claimed_total, int) and claimed_total != live_total:
+                errors.append(
+                    f"STALE host_build_tests evidence: components.json claims ctest_total={claimed_total} "
+                    f"but live ctest on candidate ran {live_total} test(s) "
+                    f"(regenerate analysis/release_gate/final evidence for this candidate)"
+                )
+            claimed_passed = hb_details.get("ctest_passed")
+            if isinstance(claimed_passed, int) and live_failed == 0 and claimed_passed != live_passed:
+                errors.append(
+                    f"STALE host_build_tests evidence: components.json claims ctest_passed={claimed_passed} "
+                    f"but live ctest passed {live_passed}/{live_total}"
+                )
+            if isinstance(host_build_ev, dict):
+                hb_ct = host_build_ev.get("ctest_final") if isinstance(host_build_ev.get("ctest_final"), dict) else {}
+                ev_total = hb_ct.get("tests_total")
+                ev_passed = hb_ct.get("tests_passed")
+                if isinstance(ev_total, int) and ev_total != live_total:
+                    errors.append(
+                        f"STALE evidence file host_build_ctest.json: tests_total={ev_total} "
+                        f"!= live ctest total={live_total} on candidate tree"
+                    )
+                if isinstance(ev_passed, int) and live_failed == 0 and ev_passed != live_passed:
+                    errors.append(
+                        f"STALE evidence file host_build_ctest.json: tests_passed={ev_passed} "
+                        f"!= live ctest passed={live_passed}"
+                    )
+            if not isinstance(host_build_ev, dict):
+                advisories.append("host_build_tests PASS but analysis/release_gate/final/host_build_ctest.json is missing/unreadable")
 
     # evidence audit cross-check
     if isinstance(evidence_audit, dict):
@@ -1169,6 +1213,13 @@ def run_final(args) -> int:
     tree_before = tree_snapshot(root)
     evidence_audit = audit_evidence_bundle(root, evidence_dir)
     corpus = load_evidence_corpus(evidence_dir, evidence_audit.get("evidence_paths", []))
+    host_build_ev = None
+    hb_path = evidence_dir / "host_build_ctest.json"
+    if hb_path.is_file():
+        try:
+            host_build_ev = json.loads(hb_path.read_text(encoding="utf-8"))
+        except Exception:
+            host_build_ev = None
 
     tool_paths = [
         "tools/ps4/release_gate/release_gate.py",
@@ -1371,6 +1422,7 @@ def run_final(args) -> int:
         rec_gate.get("returncode"), gate_json, tree_before, tree_after,
         truth=truth, p30_ref=p30_ref, p30_art=p30_art, placeholder=placeholder, ctest=ctest,
         evidence_audit=evidence_audit, baseline_check=baseline_check, closure=closure,
+        host_build_ev=host_build_ev,
     )
 
     def slim_cmd(rec):

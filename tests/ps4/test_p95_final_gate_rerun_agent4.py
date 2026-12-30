@@ -136,6 +136,36 @@ class PureLogicTests(unittest.TestCase):
         self.assertEqual(ov["status"], "INCONSISTENT")
         self.assertTrue(any("host_build_tests claims PASS" in e for e in errs), errs)
 
+    def test_stale_host_build_evidence_flagged(self):
+        gj = M._selftest_gate("BLOCKED", 2, comps_status={"host_build_tests": "PASS"})
+        for c in gj["components"]:
+            if c["id"] == "host_build_tests":
+                c["details"] = {"ctest_total": 144, "ctest_passed": 144}
+        ct = {"returncode": 0, "parsed_failed": 0, "parsed_total": 183}
+        hb_ev = {"ctest_final": {"tests_total": 144, "tests_passed": 144}}
+        ov, errs, _ = M.evaluate_overall(2, gj, TREE, TREE, truth=TR_PENDING, placeholder=PH_FAIL, ctest=ct, evidence_audit=EV_OK, closure=EMPTY_CLOSURE, host_build_ev=hb_ev)
+        self.assertEqual(ov["status"], "INCONSISTENT")
+        self.assertTrue(any("STALE host_build_tests evidence" in e for e in errs), errs)
+        self.assertTrue(any("STALE evidence file host_build_ctest.json" in e for e in errs), errs)
+
+    def test_host_build_evidence_aligned_ok(self):
+        gj = M._selftest_gate("BLOCKED", 2, comps_status={"host_build_tests": "PASS"})
+        for c in gj["components"]:
+            if c["id"] == "host_build_tests":
+                c["details"] = {"ctest_total": 183, "ctest_passed": 183}
+        ct = {"returncode": 0, "parsed_failed": 0, "parsed_total": 183}
+        hb_ev = {"ctest_final": {"tests_total": 183, "tests_passed": 183}}
+        ov, errs, _ = M.evaluate_overall(2, gj, TREE, TREE, truth=TR_PENDING, placeholder=PH_FAIL, ctest=ct, evidence_audit=EV_OK, closure=EMPTY_CLOSURE, host_build_ev=hb_ev)
+        self.assertEqual(ov["status"], "BLOCKED", errs)
+        self.assertFalse(any("STALE" in e for e in errs), errs)
+
+    def test_signoff_truth_contradiction_flagged(self):
+        gj = M._selftest_gate("PENDING_CONSOLE", 3)
+        tr = {"returncode": 1, "json": {"verdict": {"status": "fail", "exit_code": 1, "truth_error_count": 1, "release_ready": False}, "truth_errors": ["stale claim"]}}
+        ov, errs, _ = M.evaluate_overall(3, gj, TREE, TREE, truth=tr, placeholder=PH_FAIL, evidence_audit=EV_OK, closure=EMPTY_CLOSURE)
+        self.assertEqual(ov["status"], "INCONSISTENT")
+        self.assertTrue(any("signoff_truth claims PASS" in e for e in errs), errs)
+
     def test_truth_errors_flagged(self):
         gj = M._selftest_gate("BLOCKED", 2)
         tr = {"returncode": 1, "json": {"verdict": {"status": "fail", "exit_code": 1, "truth_error_count": 2, "release_ready": False}, "truth_errors": ["x", "y"]}}
