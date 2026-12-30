@@ -1,0 +1,110 @@
+{
+  "schema": "dgps4.p49.agent57.compare/1",
+  "generated_utc": "2026-12-30T08:29:56Z",
+  "a": "C:\\dgps4-cache\\capture_runs\\a57_boot_title",
+  "b": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p49_owner\\p49caps\\boot_title",
+  "summary": {
+    "common_shots": 9,
+    "only_a": [],
+    "only_b": [],
+    "grid_mad_mean": 0.8395,
+    "grid_mad_max": 2.2083,
+    "grid_mad_min": 0.1181,
+    "mean_abs_rgb_max": 2.9281,
+    "identical_pixel_pct_min": 49.61,
+    "identical_pixel_pct_max": 98.62,
+    "dims_mismatch": []
+  },
+  "rows": [
+    {
+      "name": "01_lang_select",
+      "dims_match": true,
+      "grid_mad": 0.7083,
+      "mean_abs_rgb": 1.2796,
+      "identical_pixel_pct": 98.62,
+      "pixel_sha_equal": false,
+      "a_luma": 6.7724,
+      "b_luma": 7.4695
+    },
+    {
+      "name": "02_legal_notice",
+      "dims_match": true,
+      "grid_mad": 1.2986,
+      "mean_abs_rgb": 1.8583,
+      "identical_pixel_pct": 98.16,
+      "pixel_sha_equal": false,
+      "a_luma": 6.403,
+      "b_luma": 6.5591
+    },
+    {
+      "name": "03_splash_alliance",
+      "dims_match": true,
+      "grid_mad": 0.2014,
+      "mean_abs_rgb": 0.2645,
+      "identical_pixel_pct": 96.08,
+      "pixel_sha_equal": false,
+      "a_luma": 249.0258,
+      "b_luma": 248.8509
+    },
+    {
+      "name": "04_title",
+      "dims_match": true,
+      "grid_mad": 1.5764,
+      "mean_abs_rgb": 2.0303,
+      "identical_pixel_pct": 51.66,
+      "pixel_sha_equal": false,
+      "a_luma": 42.3013,
+      "b_luma": 41.3982
+    },
+    {
+      "name": "05_settings_general",
+      "dims_match": true,
+      "grid_mad": 0.1181,
+      "mean_abs_rgb": 0.1251,
+      "identical_pixel_pct": 89.93,
+      "pixel_sha_equal": false,
+      "a_luma": 34.9665,
+      "b_luma": 34.8855
+    },
+    {
+      "name": "06_settings_sound",
+      "dims_match": true,
+      "grid_mad": 0.3958,
+      "mean_abs_rgb": 0.4369,
+      "identical_pixel_pct": 84.59,
+      "pixel_sha_equal": false,
+      "a_luma": 37.8568,
+      "b_luma": 38.1763
+    },
+    {
+      "name": "07_settings_language",
+      "dims_match": true,
+      "grid_mad": 0.3889,
+      "mean_abs_rgb": 0.4552,
+      "identical_pixel_pct": 82.11,
+      "pixel_sha_equal": false,
+      "a_luma": 41.1472,
+      "b_luma": 41.4362
+    },
+    {
+      "name": "08_back_to_title",
+      "dims_match": true,
+      "grid_mad": 2.2083,
+      "mean_abs_rgb": 2.9281,
+      "identical_pixel_pct": 49.61,
+      "pixel_sha_equal": false,
+      "a_luma": 39.6153,
+      "b_luma": 38.9145
+    },
+    {
+      "name": "09_difficulty",
+      "dims_match": true,
+      "grid_mad": 0.6597,
+      "mean_abs_rgb": 0.6906,
+      "identical_pixel_pct": 65.44,
+      "pixel_sha_equal": false,
+      "a_luma": 35.0664,
+      "b_luma": 34.5271
+    }
+  ]
+}

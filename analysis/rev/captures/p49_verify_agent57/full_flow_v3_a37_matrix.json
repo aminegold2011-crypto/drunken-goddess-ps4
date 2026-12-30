@@ -1,0 +1,996 @@
+{
+  "schema": "dgps4.p49.agent57.coverage/1",
+  "generated_utc": "2026-12-30T08:29:38Z",
+  "source": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a37_full_flow_v3",
+  "mode": "run",
+  "profile": "full_flow",
+  "max_mad": 8.0,
+  "summary": {
+    "shots": 36,
+    "distinct_pixel_digests": 36,
+    "duplicate_pixel_digest_groups": [],
+    "labeled_expected": 20,
+    "labels_ok": 11,
+    "labels_ambiguous": 1,
+    "labels_failed": 8,
+    "unlabeled_shots": [
+      "10_bar_bartender",
+      "13_fam_choose_pressed",
+      "15_first_toast_tutorial",
+      "16_tutorial_first_toast_cutin",
+      "17_tutorial_story_line",
+      "18_tutorial_hand_hint",
+      "19_tutorial_skip_cg",
+      "20b_turn1_board_bottle_selected",
+      "22_round_bottle_select",
+      "22b_round_lockin_hand",
+      "27_turn2_glass_select",
+      "29_skill_select_glasses",
+      "30_skill_glass_pick",
+      "31_skill_toast",
+      "32_skill_toast_cheers",
+      "33_fam_drunk_reaction"
+    ],
+    "over_1miB": [
+      "11_fam_intro_cg",
+      "27_turn2_glass_select"
+    ],
+    "integrity_errors": [
+      "11_fam_intro_cg: 1105288 B > 1 MiB",
+      "27_turn2_glass_select: 1052357 B > 1 MiB"
+    ],
+    "result_status": "error",
+    "result_steps": 243,
+    "result_failures": 1,
+    "elapsed_ms": 670761,
+    "fresh_launch": true,
+    "exe_sha256_expected": true,
+    "host": "runnervm4wwbs",
+    "session": 2,
+    "inputs": {
+      "click": 24,
+      "sclick": 0,
+      "hover": 15,
+      "key": 94,
+      "skey": 0,
+      "move": 0
+    },
+    "inputs_total": 133,
+    "sync_total": 19,
+    "sync_ok": 16,
+    "sync_failed": [
+      {
+        "seq": 413,
+        "event": "advance_screen",
+        "sig": "level_result",
+        "mad": 70.9722,
+        "reason": "ok=false"
+      },
+      {
+        "seq": 427,
+        "event": "advance_screen",
+        "sig": "level_result",
+        "mad": 55.6458,
+        "reason": "ok=false"
+      },
+      {
+        "seq": 428,
+        "event": "wait_screen",
+        "sig": "level_result",
+        "mad": 55.9792,
+        "reason": "ok=false"
+      }
+    ],
+    "event_counts": {
+      "env": 1,
+      "set": 1,
+      "coords": 1,
+      "launch": 1,
+      "window_found": 1,
+      "wait_screen": 11,
+      "focus": 134,
+      "hover": 15,
+      "wait_color": 2,
+      "sleep": 93,
+      "screenshot": 36,
+      "marker": 8,
+      "click": 24,
+      "key": 94,
+      "click_screen": 1,
+      "advance_screen": 4,
+      "wait_not_screen": 1,
+      "step_error": 1,
+      "game_kill": 1,
+      "run_end": 1
+    },
+    "categories_passed": 3,
+    "categories_failed": 8,
+    "categories_total": 11,
+    "aux_hashes": {}
+  },
+  "categories": {
+    "boot_to_title": {
+      "brief": "boot -> title",
+      "required": [
+        "03_title"
+      ],
+      "verified": [
+        {
+          "shot": "03_title",
+          "sig": "title",
+          "mad": 4.0417,
+          "best_sig": "title",
+          "best_mad": 4.0417
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "language_select": {
+      "brief": "language select",
+      "required": [
+        "01_lang_select"
+      ],
+      "verified": [
+        {
+          "shot": "01_lang_select",
+          "sig": "lang_select",
+          "mad": 0.5833,
+          "best_sig": "lang_select",
+          "best_mad": 0.5833
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "new_game_menu_nav": {
+      "brief": "new game / menu navigation",
+      "required": [
+        "04_difficulty"
+      ],
+      "verified": [
+        {
+          "shot": "04_difficulty",
+          "sig": "difficulty",
+          "mad": 2.6111,
+          "best_sig": "difficulty",
+          "best_mad": 2.6111
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "cutscene_video": {
+      "brief": "one cutscene / video",
+      "required": [
+        "02_boot_video_splash",
+        "05_opening_quote",
+        "06_opening_cutscene_page",
+        "07_skip_event_scenes_confirm"
+      ],
+      "verified": [
+        {
+          "shot": "02_boot_video_splash",
+          "sig": "splash_alliance",
+          "mad": 0.1944,
+          "best_sig": "splash_alliance",
+          "best_mad": 0.1944
+        },
+        {
+          "shot": "05_opening_quote",
+          "sig": "p49_opening_quote",
+          "mad": 0.0833,
+          "best_sig": "p49_opening_quote",
+          "best_mad": 0.0833
+        },
+        {
+          "shot": "07_skip_event_scenes_confirm",
+          "sig": "skip_dialog",
+          "mad": 1.375,
+          "best_sig": "skip_dialog",
+          "best_mad": 1.375
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [
+        {
+          "shot": "06_opening_cutscene_page",
+          "sig": "p49_opening_cutscene",
+          "mad": 8.0972,
+          "best_sig": "p49_opening_quote",
+          "best_mad": 0.4375,
+          "errors": []
+        }
+      ],
+      "status": "FAIL"
+    },
+    "bar_round_fam": {
+      "brief": "one bar round: Fam intro / choice / toast",
+      "required": [
+        "11_fam_intro_cg",
+        "12_fam_choose_glasses",
+        "14_first_toast_glass"
+      ],
+      "verified": [
+        {
+          "shot": "11_fam_intro_cg",
+          "sig": "fam_talk",
+          "mad": 2.9375,
+          "best_sig": "fam_talk",
+          "best_mad": 2.9375
+        },
+        {
+          "shot": "12_fam_choose_glasses",
+          "sig": "choose_tutorial",
+          "mad": 4.3125,
+          "best_sig": "choose_tutorial",
+          "best_mad": 4.3125
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [
+        {
+          "shot": "14_first_toast_glass",
+          "sig": "toast_pre",
+          "mad": 11.4792,
+          "best_sig": "toast_pre",
+          "best_mad": 11.4792,
+          "errors": []
+        }
+      ],
+      "status": "FAIL"
+    },
+    "bar_round_deck": {
+      "brief": "one bar round: turn board / hand / deck",
+      "required": [
+        "20_turn1_board",
+        "20a_round1_tutorial_popup",
+        "21_round_view_hand",
+        "26_round_turn2_board"
+      ],
+      "verified": [
+        {
+          "shot": "20_turn1_board",
+          "sig": "turn1_board",
+          "mad": 5.9444,
+          "best_sig": "glass_selected",
+          "best_mad": 3.625
+        },
+        {
+          "shot": "20a_round1_tutorial_popup",
+          "sig": "tutorial_popup",
+          "mad": 1.0069,
+          "best_sig": "tutorial_popup",
+          "best_mad": 1.0069
+        }
+      ],
+      "ambiguous": [
+        {
+          "shot": "20_turn1_board",
+          "sig": "turn1_board",
+          "mad": 5.9444,
+          "best_sig": "glass_selected",
+          "best_mad": 3.625,
+          "nearest_ok": false
+        }
+      ],
+      "missing": [],
+      "failed": [
+        {
+          "shot": "21_round_view_hand",
+          "sig": "view_hand",
+          "mad": 24.7708,
+          "best_sig": "turn1_board",
+          "best_mad": 5.7153,
+          "errors": []
+        },
+        {
+          "shot": "26_round_turn2_board",
+          "sig": "turn2_board",
+          "mad": 42.9861,
+          "best_sig": "p49_toast_talk",
+          "best_mad": 8.1944,
+          "errors": []
+        }
+      ],
+      "status": "FAIL"
+    },
+    "bar_round_drink": {
+      "brief": "one bar round: glass pick / drink / lock-in",
+      "required": [
+        "23_round_glass_pick",
+        "24_round_first_drink",
+        "25_round_drink_locked"
+      ],
+      "verified": [
+        {
+          "shot": "24_round_first_drink",
+          "sig": "p49_first_drink",
+          "mad": 1.7708,
+          "best_sig": "p49_first_drink",
+          "best_mad": 1.7708
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [
+        {
+          "shot": "23_round_glass_pick",
+          "sig": "p49_glass_choose",
+          "mad": 21.4444,
+          "best_sig": "drink_cutin",
+          "best_mad": 5.0347,
+          "errors": []
+        },
+        {
+          "shot": "25_round_drink_locked",
+          "sig": "p49_board_locked",
+          "mad": 25.6597,
+          "best_sig": "p49_toast_talk",
+          "best_mad": 14.3056,
+          "errors": []
+        }
+      ],
+      "status": "FAIL"
+    },
+    "bar_round_skill": {
+      "brief": "one bar round: Pick a Shot skill cut-in",
+      "required": [
+        "28_skill_pick_a_shot_cutin"
+      ],
+      "verified": [],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [
+        {
+          "shot": "28_skill_pick_a_shot_cutin",
+          "sig": "p49_pick_a_shot",
+          "mad": 36.5486,
+          "best_sig": "opening_event",
+          "best_mad": 9.7083,
+          "errors": []
+        }
+      ],
+      "status": "FAIL"
+    },
+    "result_screen": {
+      "brief": "result screen (LEVEL 1/20)",
+      "required": [
+        "36_level_result"
+      ],
+      "verified": [],
+      "ambiguous": [],
+      "missing": [
+        "36_level_result"
+      ],
+      "failed": [],
+      "status": "FAIL"
+    },
+    "pause_settings": {
+      "brief": "pause / settings",
+      "required": [
+        "39_pause_menu",
+        "40_settings_opened",
+        "41_settings_sound",
+        "42_settings_language",
+        "43_back_to_pause_menu"
+      ],
+      "verified": [],
+      "ambiguous": [],
+      "missing": [
+        "39_pause_menu",
+        "40_settings_opened",
+        "41_settings_sound",
+        "42_settings_language",
+        "43_back_to_pause_menu"
+      ],
+      "failed": [],
+      "status": "FAIL"
+    },
+    "search_branch": {
+      "brief": "search branch (book piles -> Examine -> Notes)",
+      "required": [
+        "45_bar_book_piles",
+        "46_examine_prompt",
+        "47_search_notes"
+      ],
+      "verified": [],
+      "ambiguous": [],
+      "missing": [
+        "45_bar_book_piles",
+        "46_examine_prompt",
+        "47_search_notes"
+      ],
+      "failed": [],
+      "status": "FAIL"
+    }
+  },
+  "rows": [
+    {
+      "name": "01_lang_select",
+      "source_bytes": 56555,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "807dae869b1fd09f621c2634e9b83676751090c330de0c78420d736fb9142a8a",
+      "pixel_sha256": "aeacd67ac8ce00559b0dfed8d089b997c84d5100750ff402e84c60439076fa3b",
+      "mean_luma": 7.4695,
+      "nonblack_pct": 6.7971,
+      "expected_sig": "lang_select",
+      "expected_mad": 0.5833,
+      "best_sig": "lang_select",
+      "best_mad": 0.5833,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "02_boot_video_splash",
+      "source_bytes": 92923,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "8ea6106c45a606ffc36ad8d6519298cdcd0e3d946fec7a40f5d73f329d5aba5e",
+      "pixel_sha256": "5c9356b9b04ac40ecd1ad4004a3aa3a406b6ea77c17f7a30a7937d4e73a49160",
+      "mean_luma": 248.8379,
+      "nonblack_pct": 100.0,
+      "expected_sig": "splash_alliance",
+      "expected_mad": 0.1944,
+      "best_sig": "splash_alliance",
+      "best_mad": 0.1944,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "03_title",
+      "source_bytes": 742294,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "c0b70e4ca3d559bf43f2d80e13df393bd85b55bde9b1b9fb3bf4a6a31a72c8fd",
+      "pixel_sha256": "99fa1244d458ed9fb120de3567338d787c4a758a3def33993bf0b1421720cb83",
+      "mean_luma": 41.5271,
+      "nonblack_pct": 91.9401,
+      "expected_sig": "title",
+      "expected_mad": 4.0417,
+      "best_sig": "title",
+      "best_mad": 4.0417,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "04_difficulty",
+      "source_bytes": 545369,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "2e4d26b33cd41cdfd510b6bbb68f03509a44be044bf17feae48fe1696c1c3abd",
+      "pixel_sha256": "229190cc1d4a5ddd745e607abd9dc409d2c7dc5512df594ed18fab2a13ce97a5",
+      "mean_luma": 34.8083,
+      "nonblack_pct": 67.8285,
+      "expected_sig": "difficulty",
+      "expected_mad": 2.6111,
+      "best_sig": "difficulty",
+      "best_mad": 2.6111,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "05_opening_quote",
+      "source_bytes": 6762,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "2f4d735d90c08d8ad36108026f40bed2a848491bc8b0844a5db24dcc75fee90d",
+      "pixel_sha256": "8b41d7a69dcee45db3611336dfd76b25f6859d2adde3da19da03e67adee99cd6",
+      "mean_luma": 0.52,
+      "nonblack_pct": 0.2662,
+      "expected_sig": "p49_opening_quote",
+      "expected_mad": 0.0833,
+      "best_sig": "p49_opening_quote",
+      "best_mad": 0.0833,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "06_opening_cutscene_page",
+      "source_bytes": 3591,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "794c7223c1ea1f89f21d0503fe15f758cc7d833391a3de39e02b3a84ac2ddede",
+      "pixel_sha256": "a12357d2346f426b9df00b2976a008d8dba9b6433c39e39b1b3d694e9f1b213d",
+      "mean_luma": 0.0,
+      "nonblack_pct": 0.0,
+      "expected_sig": "p49_opening_cutscene",
+      "expected_mad": 8.0972,
+      "best_sig": "p49_opening_quote",
+      "best_mad": 0.4375,
+      "nearest_ok": false,
+      "sig_ok": false,
+      "status": "fail"
+    },
+    {
+      "name": "07_skip_event_scenes_confirm",
+      "source_bytes": 158589,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "322fc89202cf5c29845c4732cb6401cf613d6f80a651624b3effbffc05bd2ef9",
+      "pixel_sha256": "1e166eb0e0da03460034bf746c47f6071a25c1db0b8ae7a4a9cb288f08dd3e99",
+      "mean_luma": 8.9991,
+      "nonblack_pct": 12.3406,
+      "expected_sig": "skip_dialog",
+      "expected_mad": 1.375,
+      "best_sig": "skip_dialog",
+      "best_mad": 1.375,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "08_bar_intro",
+      "source_bytes": 532798,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "80bf9af2536b9f9d2b733fe84aebc01bc4403a301c852bd9e5571da79790257f",
+      "pixel_sha256": "5015ebbaa1412b26ebf223912a66a21e3a3c341aa9fa517fced0ff3efc24c46b",
+      "mean_luma": 10.7626,
+      "nonblack_pct": 23.9168,
+      "expected_sig": "bar_intro",
+      "expected_mad": 0.1806,
+      "best_sig": "bar_intro",
+      "best_mad": 0.1806,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "09_bar_free_roam",
+      "source_bytes": 537362,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "2f1f7c782cb178ca2dbc109bb8c509d2746fbd3cabec3853257e53a5c3b3efc2",
+      "pixel_sha256": "95ab859972116880e50a25c3fb490a6e99df8d134cf49cdceffbc9ef9f4b2ed4",
+      "mean_luma": 11.291,
+      "nonblack_pct": 24.5829,
+      "expected_sig": "bar_roam",
+      "expected_mad": 30.3472,
+      "best_sig": "bar_intro",
+      "best_mad": 0.9306,
+      "nearest_ok": false,
+      "sig_ok": false,
+      "status": "fail"
+    },
+    {
+      "name": "10_bar_bartender",
+      "source_bytes": 723420,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "8add6c1cfe7ca8f709c6ce4a190f80c5d3f32a48b68f1e0dc58166a9a81c7fec",
+      "pixel_sha256": "6289853f7c152fb7d37983237ba1c822f01343a7812ebf42ed3d9ff3962621b0",
+      "mean_luma": 20.4229,
+      "nonblack_pct": 43.2809,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "11_fam_intro_cg",
+      "source_bytes": 1105288,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "0d6ddfabadbd05a8449031a275330f4953555b3e5e757053b28a6ff09c634c67",
+      "pixel_sha256": "de0ded240e1c8bc5512e36ed1b39f70e0ed7ade9923b34bc681ea1a846b05f3c",
+      "mean_luma": 66.2904,
+      "nonblack_pct": 81.464,
+      "expected_sig": "fam_talk",
+      "expected_mad": 2.9375,
+      "best_sig": "fam_talk",
+      "best_mad": 2.9375,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "12_fam_choose_glasses",
+      "source_bytes": 913238,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "2e2890c5e5a7e5cf6260c338c032d57fb6f83218015c5fc636efa6a4ee2b494c",
+      "pixel_sha256": "10b03e907f881b2d20a19d793571f2b381a9555861f19183f71fcd579f43181e",
+      "mean_luma": 45.108,
+      "nonblack_pct": 73.811,
+      "expected_sig": "choose_tutorial",
+      "expected_mad": 4.3125,
+      "best_sig": "choose_tutorial",
+      "best_mad": 4.3125,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "13_fam_choose_pressed",
+      "source_bytes": 912772,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "d536abcfe7defac543af24a687dc1534bbcace7947ace48367cd07fa22c65cf2",
+      "pixel_sha256": "674156a69f26d754781f701f3428fdd0b7517bd44d70359fc79dcbc28bb8397a",
+      "mean_luma": 44.9106,
+      "nonblack_pct": 73.8141,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "14_first_toast_glass",
+      "source_bytes": 877026,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "71147695992798f4c2908087391543d8ae86be1da989fd941be9669f084b791d",
+      "pixel_sha256": "677698e0f7636fb3b3accd72d0fc5ddb8c91493d2ac04eb500652a05de675665",
+      "mean_luma": 58.3144,
+      "nonblack_pct": 78.215,
+      "expected_sig": "toast_pre",
+      "expected_mad": 11.4792,
+      "best_sig": "toast_pre",
+      "best_mad": 11.4792,
+      "nearest_ok": true,
+      "sig_ok": false,
+      "status": "fail"
+    },
+    {
+      "name": "15_first_toast_tutorial",
+      "source_bytes": 954487,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "8642a7316384cc76aa7ac5136fb6ff1762531d71c0d252d86c223e93a1bde654",
+      "pixel_sha256": "3986ddb2895f8b22e19767b2c8b9e4d4033ba18f7ad5ccf587f70031afa097dd",
+      "mean_luma": 63.3585,
+      "nonblack_pct": 80.5081,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "16_tutorial_first_toast_cutin",
+      "source_bytes": 896854,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "72350eab3f90856c0ff063d9eef20e363388374a16dfea681959baddd1cbe0a9",
+      "pixel_sha256": "683854f995835ad13427a0750bd0251cb68acf0dbfabe7496199f52fffaecc58",
+      "mean_luma": 58.7189,
+      "nonblack_pct": 74.1072,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "17_tutorial_story_line",
+      "source_bytes": 911839,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "774d4dd3ab976d56f746ac51b9d9837aec4c0c53851ff9f6f41e896eef7d7090",
+      "pixel_sha256": "ddcb0ee7c1447a2fe97dd633e1ccea1944e0671ca9a2b0bebd488df165a42147",
+      "mean_luma": 61.2796,
+      "nonblack_pct": 75.4049,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "18_tutorial_hand_hint",
+      "source_bytes": 262442,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "9a7dc6fc2af376894dd69359ace4ba22be6c8bbc77fd829d6805a9729499c998",
+      "pixel_sha256": "f5335720a8f66140616d82cfc6aa6001773f206ac8b41c30766784e069a3c72f",
+      "mean_luma": 12.9508,
+      "nonblack_pct": 34.392,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "19_tutorial_skip_cg",
+      "source_bytes": 206529,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "4e191571df491c4b393637605b838c844de93d95802d80550aed88bc4c14f76b",
+      "pixel_sha256": "47ad59c28a0fac977a8dd690ef4363367588c34e19e08387e66eb99850bb76d4",
+      "mean_luma": 10.1728,
+      "nonblack_pct": 12.342,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "20_turn1_board",
+      "source_bytes": 907646,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "a7f8cdc2b3730bf09d60900e264dccd315557756f6f1af19f6948bb0f8fe4fc7",
+      "pixel_sha256": "b74bf5f576b1acde909661f03811961225f8db384f5fc8775f1dde101463f021",
+      "mean_luma": 68.043,
+      "nonblack_pct": 85.0774,
+      "expected_sig": "turn1_board",
+      "expected_mad": 5.9444,
+      "best_sig": "glass_selected",
+      "best_mad": 3.625,
+      "nearest_ok": false,
+      "sig_ok": true,
+      "status": "ambiguous"
+    },
+    {
+      "name": "20a_round1_tutorial_popup",
+      "source_bytes": 394226,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "f05258daa0f4143f5e23f6fee501d3649e0e249ca5adfbce42b9c4b2f50944d3",
+      "pixel_sha256": "6ffe94046fe02a7d9e6ff3e6bff1f569cad405297578548cf01e8ea8ad507ca5",
+      "mean_luma": 19.2153,
+      "nonblack_pct": 42.3386,
+      "expected_sig": "tutorial_popup",
+      "expected_mad": 1.0069,
+      "best_sig": "tutorial_popup",
+      "best_mad": 1.0069,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "20b_turn1_board_bottle_selected",
+      "source_bytes": 888611,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "302a0d8867255c7c574db196c04e3c47611cef3036542d72d98bc7486d32ff16",
+      "pixel_sha256": "b6a610632882c4df54672fd1c673affdf9f660ba9e7ce3b5f2d72ad01fc38311",
+      "mean_luma": 64.4905,
+      "nonblack_pct": 79.9227,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "21_round_view_hand",
+      "source_bytes": 950885,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "c93273d75b74356ee10bfa63e77fcc0d9611abf907bc38b5f8d3e80b9e73108b",
+      "pixel_sha256": "82ec7631fa8da050626f8041b655ca3b0233bd6f80b15f20d680e72f428b9a71",
+      "mean_luma": 64.547,
+      "nonblack_pct": 84.7407,
+      "expected_sig": "view_hand",
+      "expected_mad": 24.7708,
+      "best_sig": "turn1_board",
+      "best_mad": 5.7153,
+      "nearest_ok": false,
+      "sig_ok": false,
+      "status": "fail"
+    },
+    {
+      "name": "22_round_bottle_select",
+      "source_bytes": 901989,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "f2e0a9b88011ca751b735dec5b12f805073afd0488df070becb09253d2e6a3c3",
+      "pixel_sha256": "708799087908f907938fcb2b1cca434f175a49764c965281a3eef55e5598e794",
+      "mean_luma": 66.5659,
+      "nonblack_pct": 84.5907,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "22b_round_lockin_hand",
+      "source_bytes": 955186,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "06e3e37871b01a7f676a5ea5a9e263b569676e9d4b4f0bde74031efec82a5597",
+      "pixel_sha256": "96d91f2796955efb9bbf7214be216402f0dee408baefbc1a427ea3887c88d684",
+      "mean_luma": 52.6736,
+      "nonblack_pct": 77.8837,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "23_round_glass_pick",
+      "source_bytes": 1029221,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "ccf3aad23763a4a471b0ffd0708af3be96b328802ad78c2698ce2ecfb38645d0",
+      "pixel_sha256": "c42c737e60474eab48e2e7fa1b0e0bf8ac3fdde507f5df1a89130346b6cf54af",
+      "mean_luma": 54.1203,
+      "nonblack_pct": 80.5869,
+      "expected_sig": "p49_glass_choose",
+      "expected_mad": 21.4444,
+      "best_sig": "drink_cutin",
+      "best_mad": 5.0347,
+      "nearest_ok": false,
+      "sig_ok": false,
+      "status": "fail"
+    },
+    {
+      "name": "24_round_first_drink",
+      "source_bytes": 909444,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "75822275ddab95bd6bbb2c2ab945be2636b1655e1d8d96d5b61c6f0922fe10dc",
+      "pixel_sha256": "7e699b9d3ba76ffc96bf6218f0bb02f62132b00e2742ae713487f094309a8618",
+      "mean_luma": 64.2396,
+      "nonblack_pct": 76.6454,
+      "expected_sig": "p49_first_drink",
+      "expected_mad": 1.7708,
+      "best_sig": "p49_first_drink",
+      "best_mad": 1.7708,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "25_round_drink_locked",
+      "source_bytes": 979746,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "3101e2b771aab36767566ef05db53b7b52e2df4a27a41dbe4a939ae27c551f26",
+      "pixel_sha256": "f755a4bc1734843d5aa1c2d1c7052b650769c13cb67eecd023d0dc8fc2139237",
+      "mean_luma": 70.2206,
+      "nonblack_pct": 79.0794,
+      "expected_sig": "p49_board_locked",
+      "expected_mad": 25.6597,
+      "best_sig": "p49_toast_talk",
+      "best_mad": 14.3056,
+      "nearest_ok": false,
+      "sig_ok": false,
+      "status": "fail"
+    },
+    {
+      "name": "26_round_turn2_board",
+      "source_bytes": 962521,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "dc28f70a82a663295d9ebc290a22963c0d8560fde8fadf74cbed7c6825693e19",
+      "pixel_sha256": "4138f63a72614acaf19c37fce40c55ae4d91ecff8edaa84603913b1dc380e080",
+      "mean_luma": 71.9397,
+      "nonblack_pct": 76.7039,
+      "expected_sig": "turn2_board",
+      "expected_mad": 42.9861,
+      "best_sig": "p49_toast_talk",
+      "best_mad": 8.1944,
+      "nearest_ok": false,
+      "sig_ok": false,
+      "status": "fail"
+    },
+    {
+      "name": "27_turn2_glass_select",
+      "source_bytes": 1052357,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "cd3ca4a0d2ebbdfef07fc7e2a9fc512b8a2a4900a23629bf458a0c67ff8b7547",
+      "pixel_sha256": "bb9d28c8800ec29e8e15d7bdf73248d2012a18d63ff517b6ed83a654af570946",
+      "mean_luma": 59.8006,
+      "nonblack_pct": 77.7835,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "28_skill_pick_a_shot_cutin",
+      "source_bytes": 611225,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "f21905672a0d0b09d106c8a3455ccddbf9aa247bc3ac5058a4739a5234c323fe",
+      "pixel_sha256": "14e97701fa170dded114e2a877afe8591ae178ad27f1bfe5a7fa9c2cf0892511",
+      "mean_luma": 21.7761,
+      "nonblack_pct": 61.9732,
+      "expected_sig": "p49_pick_a_shot",
+      "expected_mad": 36.5486,
+      "best_sig": "opening_event",
+      "best_mad": 9.7083,
+      "nearest_ok": false,
+      "sig_ok": false,
+      "status": "fail"
+    },
+    {
+      "name": "29_skill_select_glasses",
+      "source_bytes": 918163,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "4a2dc5f68c6fd0ad27872d60e139a93468c343bd99c8578958b514eab02643eb",
+      "pixel_sha256": "e95953db29b9ff600d1f2224f1d6615cbd2afa831628e8cbe88138507caf79da",
+      "mean_luma": 69.1377,
+      "nonblack_pct": 83.7665,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "30_skill_glass_pick",
+      "source_bytes": 875757,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "d3d89d9b6c9e7838786c6feb70d6f4c8bea61e1abbc4ee5ebacd7dc5fe91f24f",
+      "pixel_sha256": "8c5aacd0a9941847f0bc804029b21056474471945a823eae0dc8f6d548507f53",
+      "mean_luma": 53.3194,
+      "nonblack_pct": 93.0603,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "31_skill_toast",
+      "source_bytes": 900737,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "eb1210dcf257f67d1d1540753765f08a50033a6ec311663b3883c7d0d0a497b3",
+      "pixel_sha256": "ca824dfb7fa30126b3a59dc213e95ec8b98b66af7370fc54408548e8af08c31c",
+      "mean_luma": 53.6031,
+      "nonblack_pct": 92.1005,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "32_skill_toast_cheers",
+      "source_bytes": 909187,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "09abab7e7a0c5e27f242c3cceddb18da7f300ba1de68a1f9edeefb6fa5758b70",
+      "pixel_sha256": "3b405477dac8fc6e39ebec3f7c567aa161bf3804fe8d0a3b66d5ebb378a26caa",
+      "mean_luma": 55.1643,
+      "nonblack_pct": 92.9023,
+      "expected_sig": null,
+      "status": "unlabeled"
+    },
+    {
+      "name": "33_fam_drunk_reaction",
+      "source_bytes": 898449,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "54f7c07a7e62210747cf813829fbea4af27d3b9da46996db0624cd935e72e8c3",
+      "pixel_sha256": "183bc83f5c9a5cc27f908789e3e31e8001ea91dda49f96d376860004801c8215",
+      "mean_luma": 53.828,
+      "nonblack_pct": 92.4433,
+      "expected_sig": null,
+      "status": "unlabeled"
+    }
+  ],
+  "gate": {
+    "distinct_ge_6": true,
+    "no_integrity_errors": false,
+    "fresh_launch": true,
+    "exe_sha_ok": true,
+    "result_ok": false,
+    "no_label_failures": false,
+    "all_categories_pass": false,
+    "pass": false
+  }
+}

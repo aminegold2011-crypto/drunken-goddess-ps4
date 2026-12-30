@@ -1,0 +1,349 @@
+{
+  "schema": "dgps4.p49.agent57.coverage/1",
+  "generated_utc": "2026-12-30T08:29:41Z",
+  "source": "C:\\dgps4-cache\\capture_runs\\a57_boot_title",
+  "mode": "run",
+  "profile": "boot_title",
+  "max_mad": 8.0,
+  "summary": {
+    "shots": 9,
+    "distinct_pixel_digests": 9,
+    "duplicate_pixel_digest_groups": [],
+    "labeled_expected": 9,
+    "labels_ok": 9,
+    "labels_ambiguous": 0,
+    "labels_failed": 0,
+    "unlabeled_shots": [],
+    "over_1miB": [],
+    "integrity_errors": [],
+    "result_status": "ok",
+    "result_steps": 48,
+    "result_failures": 0,
+    "elapsed_ms": 61458,
+    "fresh_launch": true,
+    "exe_sha256_expected": true,
+    "host": "runnervm4wwbs",
+    "session": 2,
+    "inputs": {
+      "click": 7,
+      "sclick": 0,
+      "hover": 1,
+      "key": 1,
+      "skey": 0,
+      "move": 0
+    },
+    "inputs_total": 9,
+    "sync_total": 8,
+    "sync_ok": 8,
+    "sync_failed": [],
+    "event_counts": {
+      "env": 1,
+      "set": 1,
+      "coords": 1,
+      "launch": 1,
+      "window_found": 1,
+      "wait_screen": 7,
+      "focus": 10,
+      "hover": 1,
+      "wait_color": 1,
+      "sleep": 11,
+      "screenshot": 9,
+      "marker": 5,
+      "click": 7,
+      "key": 1,
+      "kill": 1,
+      "run_end": 1
+    },
+    "categories_passed": 5,
+    "categories_failed": 0,
+    "categories_total": 5,
+    "aux_hashes": {}
+  },
+  "categories": {
+    "boot_to_title": {
+      "brief": "boot -> title",
+      "required": [
+        "04_title"
+      ],
+      "verified": [
+        {
+          "shot": "04_title",
+          "sig": "title",
+          "mad": 4.1944,
+          "best_sig": "title",
+          "best_mad": 4.1944
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "language_select": {
+      "brief": "language select",
+      "required": [
+        "01_lang_select"
+      ],
+      "verified": [
+        {
+          "shot": "01_lang_select",
+          "sig": "lang_select",
+          "mad": 1.2917,
+          "best_sig": "lang_select",
+          "best_mad": 1.2917
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "new_game_menu_nav": {
+      "brief": "New Game -> difficulty",
+      "required": [
+        "09_difficulty"
+      ],
+      "verified": [
+        {
+          "shot": "09_difficulty",
+          "sig": "difficulty",
+          "mad": 2.7708,
+          "best_sig": "difficulty",
+          "best_mad": 2.7708
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "cutscene_video": {
+      "brief": "boot video splash",
+      "required": [
+        "03_splash_alliance"
+      ],
+      "verified": [
+        {
+          "shot": "03_splash_alliance",
+          "sig": "splash_alliance",
+          "mad": 0.3472,
+          "best_sig": "splash_alliance",
+          "best_mad": 0.3472
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "pause_settings": {
+      "brief": "settings general/sound/language",
+      "required": [
+        "05_settings_general",
+        "06_settings_sound",
+        "07_settings_language"
+      ],
+      "verified": [
+        {
+          "shot": "05_settings_general",
+          "sig": "p49_settings_general",
+          "mad": 0.3194,
+          "best_sig": "p49_settings_general",
+          "best_mad": 0.3194
+        },
+        {
+          "shot": "06_settings_sound",
+          "sig": "p49_settings_sound",
+          "mad": 1.3681,
+          "best_sig": "p49_settings_sound",
+          "best_mad": 1.3681
+        },
+        {
+          "shot": "07_settings_language",
+          "sig": "p49_settings_language",
+          "mad": 1.3264,
+          "best_sig": "p49_settings_language",
+          "best_mad": 1.3264
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    }
+  },
+  "rows": [
+    {
+      "name": "01_lang_select",
+      "source_bytes": 54053,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "b09d9bdbc33e12574f6cdedfc289c5f18ebeb743164a866f0f573854cef2b6d8",
+      "pixel_sha256": "94da81ce98c5f5c39f94a4cfe4937fbfdb700dcbaf1c368ba1ee7a31b061547d",
+      "mean_luma": 6.7724,
+      "nonblack_pct": 6.3502,
+      "expected_sig": "lang_select",
+      "expected_mad": 1.2917,
+      "best_sig": "lang_select",
+      "best_mad": 1.2917,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "02_legal_notice",
+      "source_bytes": 35161,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "f346f552c47aacf317cc8b1e27e569724ec7767982b6d926680f19a12664b8a8",
+      "pixel_sha256": "fcdd86f920f68d863f343f0a634ad352bd60d09cc3d515ac45a7c767d59df4e8",
+      "mean_luma": 6.403,
+      "nonblack_pct": 3.9147,
+      "expected_sig": "legal_notice",
+      "expected_mad": 1.9028,
+      "best_sig": "legal_notice",
+      "best_mad": 1.9028,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "03_splash_alliance",
+      "source_bytes": 92794,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "3c8b2313645678474c2cbefaddc185050a651bdf3d3e9a8e30eba5729b04cc50",
+      "pixel_sha256": "2c8c42dd0ef23a5976257fe1383ebbc023f56f1b70c8983050fdfb49b85a56c3",
+      "mean_luma": 249.0258,
+      "nonblack_pct": 100.0,
+      "expected_sig": "splash_alliance",
+      "expected_mad": 0.3472,
+      "best_sig": "splash_alliance",
+      "best_mad": 0.3472,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "04_title",
+      "source_bytes": 778184,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "7bc9da9bd3b7b1731695ebe8c8e2f82733d0a3c59712860931e8e90038230d55",
+      "pixel_sha256": "4c7a3a6f5235a5815fbeffcede4ac9c3d3e52345c17f199c91fa43a629f06062",
+      "mean_luma": 42.3013,
+      "nonblack_pct": 91.9739,
+      "expected_sig": "title",
+      "expected_mad": 4.1944,
+      "best_sig": "title",
+      "best_mad": 4.1944,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "05_settings_general",
+      "source_bytes": 460586,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "ade8271146f836e4d5588d51c99a49c7a20950227952a7e07448da952495482b",
+      "pixel_sha256": "c4fab6be3db8ab1bd8032cd3cc124fc080ee1296e66fc02bd59518d1283e110a",
+      "mean_luma": 34.9665,
+      "nonblack_pct": 63.7705,
+      "expected_sig": "p49_settings_general",
+      "expected_mad": 0.3194,
+      "best_sig": "p49_settings_general",
+      "best_mad": 0.3194,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "06_settings_sound",
+      "source_bytes": 490185,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "a78cb075898cc80f7d292f53d1a58afb21be138eb7686710a98e727de12d1139",
+      "pixel_sha256": "3108cfd68f0020e1a3bad76163a49a60fe5615db66a82286761b511c3bc227ce",
+      "mean_luma": 37.8568,
+      "nonblack_pct": 76.2666,
+      "expected_sig": "p49_settings_sound",
+      "expected_mad": 1.3681,
+      "best_sig": "p49_settings_sound",
+      "best_mad": 1.3681,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "07_settings_language",
+      "source_bytes": 540580,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "3df8ec3d3b21c8f8b47ef7edd346a381fb10cd290b9b57fc75648b08c9b46e11",
+      "pixel_sha256": "72edc256894a132cece03ec8bc336e14077b694b35686632b3f46cfad1b6e20c",
+      "mean_luma": 41.1472,
+      "nonblack_pct": 82.3641,
+      "expected_sig": "p49_settings_language",
+      "expected_mad": 1.3264,
+      "best_sig": "p49_settings_language",
+      "best_mad": 1.3264,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "08_back_to_title",
+      "source_bytes": 723259,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "80202ad9ca59b588ad62e3745b5af2102274502c9ba99c3a0f7927f5b687d24f",
+      "pixel_sha256": "8aaf83db692cc9931952267d263c8d3dd700c7f87504a8cc0c965b75738b2dca",
+      "mean_luma": 39.6153,
+      "nonblack_pct": 91.8759,
+      "expected_sig": "title",
+      "expected_mad": 2.125,
+      "best_sig": "title",
+      "best_mad": 2.125,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "09_difficulty",
+      "source_bytes": 550882,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "eb6fbb6372fea8cfbd325da37d59aa5fac3fdf6a79e66bb898ef1e57182d14d7",
+      "pixel_sha256": "024998781d163fd9b1f4a1b25172fef996f4eee5e18c6147f7f5466968182a2d",
+      "mean_luma": 35.0664,
+      "nonblack_pct": 68.7273,
+      "expected_sig": "difficulty",
+      "expected_mad": 2.7708,
+      "best_sig": "difficulty",
+      "best_mad": 2.7708,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    }
+  ],
+  "gate": {
+    "distinct_ge_6": true,
+    "no_integrity_errors": true,
+    "fresh_launch": true,
+    "exe_sha_ok": true,
+    "result_ok": true,
+    "no_label_failures": true,
+    "all_categories_pass": true,
+    "pass": true
+  }
+}

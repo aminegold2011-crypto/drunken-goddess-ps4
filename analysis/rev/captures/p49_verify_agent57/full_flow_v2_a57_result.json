@@ -1,0 +1,14 @@
+{
+  "schema": "dg.original.capture.result.v1",
+  "status": "error",
+  "message": "wait-screen timeout: sig=level_result mad=57.2847 > 8",
+  "scenario": "C:\\dgps4-cache\\capture_runs\\a57_full_flow_v2\\scenario.dsl",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1024 -ResY=576 -WinX=0 -WinY=0",
+  "attach": false,
+  "steps": 243,
+  "failures": 1,
+  "last_error": "wait-screen timeout: sig=level_result mad=57.2847 > 8",
+  "elapsed_ms": 646035,
+  "screens": ["01_lang_select", "02_boot_video_splash", "03_title", "04_difficulty", "05_opening_quote", "06_opening_cutscene_page", "07_skip_event_scenes_confirm", "08_bar_intro", "09_bar_free_roam", "10_bar_bartender", "11_fam_intro_cg", "12_fam_choose_glasses", "13_fam_choose_pressed", "14_first_toast_glass", "15_first_toast_tutorial", "16_tutorial_first_toast_cutin", "17_tutorial_story_line", "18_tutorial_hand_hint", "19_tutorial_skip_cg", "20_turn1_board", "20a_round1_tutorial_popup", "20b_turn1_board_bottle_selected", "21_round_view_hand", "22_round_bottle_select", "22b_round_lockin_hand", "23_round_glass_pick", "24_round_first_drink", "25_round_drink_locked", "26_round_turn2_board", "27_turn2_glass_select", "28_skill_pick_a_shot_cutin", "29_skill_select_glasses", "30_skill_glass_pick", "31_skill_toast", "32_skill_toast_cheers", "33_fam_drunk_reaction"]
+}

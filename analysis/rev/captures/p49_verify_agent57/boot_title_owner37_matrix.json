@@ -1,0 +1,369 @@
+{
+  "schema": "dgps4.p49.agent57.coverage/1",
+  "generated_utc": "2026-12-30T08:29:43Z",
+  "source": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p49_owner\\p49caps\\boot_title",
+  "mode": "bundle",
+  "profile": "boot_title",
+  "max_mad": 8.0,
+  "summary": {
+    "shots": 9,
+    "distinct_pixel_digests": 9,
+    "duplicate_pixel_digest_groups": [],
+    "labeled_expected": 9,
+    "labels_ok": 9,
+    "labels_ambiguous": 0,
+    "labels_failed": 0,
+    "unlabeled_shots": [],
+    "over_1miB": [],
+    "integrity_errors": [],
+    "result_status": "ok",
+    "result_steps": 48,
+    "result_failures": 0,
+    "elapsed_ms": 122024,
+    "fresh_launch": true,
+    "exe_sha256_expected": true,
+    "host": "runnervm4wwbs",
+    "session": 2,
+    "inputs": {
+      "click": 7,
+      "sclick": 0,
+      "hover": 1,
+      "key": 1,
+      "skey": 0,
+      "move": 0
+    },
+    "inputs_total": 9,
+    "sync_total": 8,
+    "sync_ok": 8,
+    "sync_failed": [],
+    "event_counts": {
+      "env": 1,
+      "set": 1,
+      "coords": 1,
+      "launch": 1,
+      "window_found": 1,
+      "wait_screen": 7,
+      "focus": 10,
+      "hover": 1,
+      "wait_color": 1,
+      "sleep": 11,
+      "screenshot": 9,
+      "marker": 5,
+      "click": 7,
+      "key": 1,
+      "kill": 1,
+      "run_end": 1
+    },
+    "categories_passed": 5,
+    "categories_failed": 0,
+    "categories_total": 5,
+    "aux_hashes": {
+      "trace_sha256": {
+        "manifest": "164314c3cb894e9f968540851a86c77707b13fcb137ee011c5aa7c3a2dcfee2a",
+        "actual": "164314c3cb894e9f968540851a86c77707b13fcb137ee011c5aa7c3a2dcfee2a",
+        "match": true
+      },
+      "scenario_sha256": {
+        "manifest": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a",
+        "actual": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a",
+        "match": true
+      },
+      "pre_run_sha256": {
+        "manifest": "be7e9bc5792f0b7dd1e13bbde88bb6a1d05e162fd8d3a87741f0fcaeee8288b8",
+        "actual": "5f4760f42cff976c746c73b9eb999a2d34c05536902d88bf1bac450f4dd81fa7",
+        "match": false
+      },
+      "scenario_text_match": true
+    }
+  },
+  "categories": {
+    "boot_to_title": {
+      "brief": "boot -> title",
+      "required": [
+        "04_title"
+      ],
+      "verified": [
+        {
+          "shot": "04_title",
+          "sig": "title",
+          "mad": 4.0625,
+          "best_sig": "title",
+          "best_mad": 4.0625
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "language_select": {
+      "brief": "language select",
+      "required": [
+        "01_lang_select"
+      ],
+      "verified": [
+        {
+          "shot": "01_lang_select",
+          "sig": "lang_select",
+          "mad": 0.5833,
+          "best_sig": "lang_select",
+          "best_mad": 0.5833
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "new_game_menu_nav": {
+      "brief": "New Game -> difficulty",
+      "required": [
+        "09_difficulty"
+      ],
+      "verified": [
+        {
+          "shot": "09_difficulty",
+          "sig": "difficulty",
+          "mad": 2.5139,
+          "best_sig": "difficulty",
+          "best_mad": 2.5139
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "cutscene_video": {
+      "brief": "boot video splash",
+      "required": [
+        "03_splash_alliance"
+      ],
+      "verified": [
+        {
+          "shot": "03_splash_alliance",
+          "sig": "splash_alliance",
+          "mad": 0.1458,
+          "best_sig": "splash_alliance",
+          "best_mad": 0.1458
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    },
+    "pause_settings": {
+      "brief": "settings general/sound/language",
+      "required": [
+        "05_settings_general",
+        "06_settings_sound",
+        "07_settings_language"
+      ],
+      "verified": [
+        {
+          "shot": "05_settings_general",
+          "sig": "p49_settings_general",
+          "mad": 0.4236,
+          "best_sig": "p49_settings_general",
+          "best_mad": 0.4236
+        },
+        {
+          "shot": "06_settings_sound",
+          "sig": "p49_settings_sound",
+          "mad": 1.3611,
+          "best_sig": "p49_settings_sound",
+          "best_mad": 1.3611
+        },
+        {
+          "shot": "07_settings_language",
+          "sig": "p49_settings_language",
+          "mad": 1.3264,
+          "best_sig": "p49_settings_language",
+          "best_mad": 1.3264
+        }
+      ],
+      "ambiguous": [],
+      "missing": [],
+      "failed": [],
+      "status": "PASS"
+    }
+  },
+  "rows": [
+    {
+      "name": "01_lang_select",
+      "source_bytes": 56609,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "fb393c4d97b88df16f5b35f76ea108966fae372fb85ae5e95d27a461128bba97",
+      "pixel_sha256": "cd76bfbce79b47b515e69c8065ab1f0a9f5dff8445e4578e7ed239d94f84aeb3",
+      "mean_luma": 7.4695,
+      "nonblack_pct": 6.7971,
+      "expected_sig": "lang_select",
+      "expected_mad": 0.5833,
+      "best_sig": "lang_select",
+      "best_mad": 0.5833,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "02_legal_notice",
+      "source_bytes": 39516,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "9462cf5730945fd264c444ea4c1acfb8241dcc847d4caed6f9006b1ef726e5e2",
+      "pixel_sha256": "d9fddf3eb8795a3ba9c800a1e3cb1d6b9dbf60bd1ebe2bc6140d1ca994f63939",
+      "mean_luma": 6.5591,
+      "nonblack_pct": 4.018,
+      "expected_sig": "legal_notice",
+      "expected_mad": 0.9097,
+      "best_sig": "legal_notice",
+      "best_mad": 0.9097,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "03_splash_alliance",
+      "source_bytes": 86673,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "0780cd01cb91aa5ba18e454bcd12d3fbc42634a3b8fde21873536854890331cc",
+      "pixel_sha256": "32953126a3f55d9f95ad0c1a7ade5cf89702a6ff27eead66ee1ef3ebe69e9f64",
+      "mean_luma": 248.8509,
+      "nonblack_pct": 100.0,
+      "expected_sig": "splash_alliance",
+      "expected_mad": 0.1458,
+      "best_sig": "splash_alliance",
+      "best_mad": 0.1458,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "04_title",
+      "source_bytes": 743451,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "13b649e353d42e966c5406aee0b48c88237898bce3811c715bbca066fda27bb1",
+      "pixel_sha256": "19de45212ac9978732f9372c16461c52fd0ba78ad0180882c71c4a4f16416f9e",
+      "mean_luma": 41.3982,
+      "nonblack_pct": 91.9218,
+      "expected_sig": "title",
+      "expected_mad": 4.0625,
+      "best_sig": "title",
+      "best_mad": 4.0625,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "05_settings_general",
+      "source_bytes": 460043,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "8630ad50856b8ef5066386fddd2a4f91949f9a17e1e79e55e3b1832ee1546891",
+      "pixel_sha256": "593be1f83ea4bfdbfcf84e0ab650940fbe4ddd0fca65d0cc64197a64713ffc93",
+      "mean_luma": 34.8855,
+      "nonblack_pct": 63.494,
+      "expected_sig": "p49_settings_general",
+      "expected_mad": 0.4236,
+      "best_sig": "p49_settings_general",
+      "best_mad": 0.4236,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "06_settings_sound",
+      "source_bytes": 490000,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "b22b1f2da101db840503764038b07d25dc0e91dcab06517df2117fb11393a095",
+      "pixel_sha256": "497c01bc0098639575882a3495b889aa9e42867a50c8bc7c7bb3a2529e088781",
+      "mean_luma": 38.1763,
+      "nonblack_pct": 76.7666,
+      "expected_sig": "p49_settings_sound",
+      "expected_mad": 1.3611,
+      "best_sig": "p49_settings_sound",
+      "best_mad": 1.3611,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "07_settings_language",
+      "source_bytes": 543838,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "a60424fbfebe50470e8e5aabcdc354a8848ed13b532245e52f67f12f2c13a02b",
+      "pixel_sha256": "cf79bd579aa87bd3377d215d2316361664ed41df2170f4e0088782ecdb0f6fd0",
+      "mean_luma": 41.4362,
+      "nonblack_pct": 83.1277,
+      "expected_sig": "p49_settings_language",
+      "expected_mad": 1.3264,
+      "best_sig": "p49_settings_language",
+      "best_mad": 1.3264,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "08_back_to_title",
+      "source_bytes": 752932,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "bd3d2a385b0330eb5fd275a7b011d8615f600ec422943ecbcaa2f30c3d0b77f8",
+      "pixel_sha256": "f434a5f184a568ee10e602931f626783df7f8909c6ca0713829573d353f14aae",
+      "mean_luma": 38.9145,
+      "nonblack_pct": 91.8225,
+      "expected_sig": "title",
+      "expected_mad": 3.7222,
+      "best_sig": "title",
+      "best_mad": 3.7222,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    },
+    {
+      "name": "09_difficulty",
+      "source_bytes": 543504,
+      "errors": [],
+      "width": 1024,
+      "height": 576,
+      "png_sha256": "7ec57757ef1dcf59a1a99ef2344e3b05028bdb521292c48b6d5e43b0b934e8f4",
+      "pixel_sha256": "1fecb4dd5ec99cf4bb03b7c1c3217e8283ab89af9a9a2ebf1ef7a4737a624f7c",
+      "mean_luma": 34.5271,
+      "nonblack_pct": 67.1546,
+      "expected_sig": "difficulty",
+      "expected_mad": 2.5139,
+      "best_sig": "difficulty",
+      "best_mad": 2.5139,
+      "nearest_ok": true,
+      "sig_ok": true,
+      "status": "ok"
+    }
+  ],
+  "gate": {
+    "distinct_ge_6": true,
+    "no_integrity_errors": true,
+    "fresh_launch": true,
+    "exe_sha_ok": true,
+    "result_ok": true,
+    "no_label_failures": true,
+    "all_categories_pass": true,
+    "pass": true,
+    "aux_hash_mismatches": [
+      "pre_run_sha256"
+    ]
+  }
+}
