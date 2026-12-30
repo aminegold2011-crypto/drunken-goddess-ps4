@@ -258,6 +258,7 @@ cmake --build build/host --parallel 8
 build\host\bin\dg_ui_tests.exe        # passed=70 failed=0 skipped=0 total=70
 build\host\bin\dg_render_tests.exe    # Summary: 468 checks, 0 failures
 build\host\bin\dg_ps4_gnm_tests.exe   # Summary: 497 checks, 0 failures
+ctest --test-dir build/host --output-on-failure   # 100% tests passed, 0 failed out of 141
 ```
 
 New p22 test coverage in `dg_ui_tests`: `ui_texture_index` (committed index
@@ -286,6 +287,29 @@ Quad vs d04 (same frame, two independent host rasterizers):
 The FNV frame hashes differ slightly between quad and d04 (e.g. title
 `0xCBEC7AA0624A2798` vs `0x7E2A28AB0B903A7C`) because each sink rounds its own
 bilinear/alpha blend; the diff is visually zero.
+
+Additional host audit sweeps (outside the committed evidence JSON; captures in
+`C:\dgps4-a24\captures`):
+
+* **101 extracted widget assets, 960x540 quad**: 100/101 instantiate and render
+  (`WB_OverkillBonus` fails with "widget document has no widgets" because its
+  extracted layout has `counts.widgets = 0`); 67 render texture quads, 64 render
+  glyph quads, 0 unresolved brushes, 0 placeholder quads, 0 texture upload
+  failures, 0 glyph page failures. 13 assets carry deferred non-Texture2D
+  resources (1 video brush, 10 material brushes across 5 unique resources,
+  7 sprite brushes). The only glyph misses are 7 replacement glyphs for the
+  design-time Japanese text in `WB_Common_OperateGuide`.
+* **16 named screens at 960x540, quad and d04**: 32/32 renders, 0 failures,
+  0 unresolved. Cross-backend pixel differences stay small (title MAE 0.0198 /
+  max 1, settings MAE 0.0060 / changed 0.43% with isolated edge rounding,
+  choice MAE 0.228 / changed 0.12%, `WB_GameMenu` MAE 0.0188 / changed 1.65%);
+  hash equality holds for empty frames, and non-identical hashes come from
+  sub-LSB rounding in bilinear/alpha edges.
+* **6 older pixel-hash snapshots in `tests/scoring_ui/test_scoring_ui.cpp`**
+  (`WB_DifficultySelect` default/normal/hard, `WB_GameOver` default/level-up,
+  `WB_Ending` default) were refreshed after promoted FText parameters and the
+  combined localization table changed the rendered strings; every functional
+  assertion in that suite is unchanged and passing.
 
 ## p02 parity comparison (honest result: 0/10 PASS)
 
@@ -409,6 +433,17 @@ under `DG_PS4_SHADER_DIR`, which is a console-run step.
 
 Nothing below is claimed as verified on console hardware.
 
+**Shader bank handoff (p67, agent-56 @44725e0).** The validated GNM bank now
+contains the `dg_ui`/`dg_text` shaders that this renderer targets: 32 B
+`Gnm2DVertex` (`pos f32x2@0`, `uv f32x2@8`, `color f32x4@16`), a 112 B PS
+descriptor table at startreg 2 (binding0 `DgUiParams` UBO 64 B: tint@0,
+uv_rect@16, clip@32, extra@48; binding1 combined sampler `GnmTexture` 32 B +
+`GnmSampler` 16 B @64), VS fetch@2 + VB table@4, PS desc@2. `dg_text` uses
+`clip.z > 0.5` for SDF mode, otherwise bitmap RGBA with optional `clip.x` alpha
+discard. This is the ABI for p24/p61 to wire `RealScreenRenderer`'s GNM path to
+the p67 bank; it has not been executed on console here. See
+`docs/ps4/gnm_shader_bank.md` and `analysis/rendering/gnm_shader_bank_manifest.json`.
+
 1. **Console run + frame capture.** Stage `eboot.bin` (or a packaged pkg with
    `eboot.bin` + shader `.sb` files + `/app0` bundle/atlas pages) on a PS4
    test kit and run the real-UI demo; capture frames via the GPU copy/`sceGpa`
@@ -453,6 +488,7 @@ cmake --build build/host --parallel 8
 build\host\bin\dg_ui_tests.exe
 build\host\bin\dg_render_tests.exe
 build\host\bin\dg_ps4_gnm_tests.exe
+ctest --test-dir build/host --output-on-failure
 
 # real-UI captures + p02/quad-d04 parity + committed evidence JSON
 python tools\ui\p22_capture_evidence.py --run --repo C:/dgps4-a24/repo `
