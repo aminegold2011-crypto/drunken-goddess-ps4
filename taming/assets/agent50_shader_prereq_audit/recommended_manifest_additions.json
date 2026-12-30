@@ -1,0 +1,1459 @@
+{
+ "schema": "agent50.tam05.recommended_manifest_additions.v1",
+ "generated_utc": "2026-12-30T15:14:54Z",
+ "author": "agent-50 (helper, tam05)",
+ "audience": "tam04 overlay owner (agent-56) + tam05 owner (agent-52) + integrator",
+ "status": "RECOMMENDATION_ONLY_NOT_APPLIED_TO_TAM04",
+ "request": "Embed these shader-only package subtrees under Packages/<name>/ in the tam04 overlay (or stage them next to it). They contain only package.json + .hlsl files (zero .cs/.asmdef/.meta).",
+ "why_shader_only_embedded_not_manifest_registry_declaration": {
+  "confirmed": [
+   "Pristine/new-export project already ships 24 precompiled plugin DLLs in Assets/Plugins, including Unity.RenderPipelines.Core.Runtime.dll (AssemblyName Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0), Unity.RenderPipelines.Core.Runtime.Shared.dll, Unity.RenderPipelines.Universal.Runtime.dll, Unity.RenderPipelines.Universal.2D.Runtime.dll, Unity.RenderPipeline.Universal.ShaderLibrary.dll, Unity.RenderPipelines.GPUDriven.Runtime.dll.",
+   "Unity Graphics 6000.0 package source declares asmdef names Unity.RenderPipelines.Core.Runtime, Unity.RenderPipelines.Universal.Runtime, Unity.RenderPipelines.Universal.2D.Runtime, Unity.RenderPipelines.Core.Editor, Unity.RenderPipelines.Universal.Editor; adding the full UPM packages (manifest dependencies) would compile duplicate assemblies against the precompiled DLLs and requires registry/network resolution (package.json core 17.0.4 -> burst 1.8.20, mathematics 1.3.2, ugui 2.0.0, collections 2.4.3, rendering.light-transport 1.0.1; URP 17.0.4 -> shadergraph 17.0.4, universal-config 17.0.3).",
+   "An embedded folder Packages/<pkg>/ with only package.json + shader includes adds no assemblies and no transitive package resolution (minimal package.json omits dependencies).",
+   "Project has no Packages/manifest.json in pristine export; tam04 manifest.json baseline is scripted/baseline metadata only (34 com.unity.modules.* entries)."
+  ],
+  "hypothesis_not_verified_in_unity": [
+   "Unity 6000.0 Package Manager treats Packages/<name>/ with package.json (name/version/unity) as an embedded package and resolves #include \"Packages/<name>/...\" against files on disk without needing .meta files in the package.",
+   "No duplicate-assembly or missing-shader errors occur because zero .cs/.asmdef files are embedded.",
+   "Unity Editor was not invoked on this VM (compile/import/console = PENDING); static audit only."
+  ]
+ },
+ "packages": {
+  "com.unity.render-pipelines.core": {
+   "name": "com.unity.render-pipelines.core",
+   "version": "17.0.4",
+   "unity": "6000.0",
+   "displayName": "Scriptable Render Pipeline Core",
+   "description": "Shader-library-only embedded subset of Unity SRP Core 17.0.4 (Unity 6000.0 Graphics staging). No C# assemblies: runtime remains in Assets/Plugins precompiled DLLs.",
+   "package_json": {
+    "name": "com.unity.render-pipelines.core",
+    "version": "17.0.4",
+    "unity": "6000.0",
+    "displayName": "Scriptable Render Pipeline Core",
+    "description": "Shader-library-only embedded subset of Unity SRP Core 17.0.4 (Unity 6000.0 Graphics staging). No C# assemblies: runtime remains in Assets/Plugins precompiled DLLs."
+   },
+   "file_count": 60,
+   "hlsl_file_count": 59,
+   "total_bytes": 1017801,
+   "ios_metal_reachable_files": 52,
+   "files": [
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/Lighting/ProbeVolume/DecodeSH.hlsl",
+     "package_relative_path": "Runtime/Lighting/ProbeVolume/DecodeSH.hlsl",
+     "bytes": 3408,
+     "sha256": "f3076129b5c7589c7dfd2f6e970cb031ea6094d1fe5353ae6f5adc07373a3815",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/Lighting/ProbeVolume/DecodeSH.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/Lighting/ProbeVolume/ProbeVolume.hlsl",
+     "package_relative_path": "Runtime/Lighting/ProbeVolume/ProbeVolume.hlsl",
+     "bytes": 36020,
+     "sha256": "15065811ab31760954f1bc8dde683882e7eda0dc6c97011a7ccaeb80f299c2e5",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/Lighting/ProbeVolume/ProbeVolume.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/Lighting/ProbeVolume/ShaderVariablesProbeVolumes.cs.hlsl",
+     "package_relative_path": "Runtime/Lighting/ProbeVolume/ShaderVariablesProbeVolumes.cs.hlsl",
+     "bytes": 1269,
+     "sha256": "c8354aba69d89ef3be341fd146e2eb3e0948bde74d1f0575b8dce9ef2968d2b6",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/Lighting/ProbeVolume/ShaderVariablesProbeVolumes.cs.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/HDROutputDefines.cs.hlsl",
+     "package_relative_path": "Runtime/PostProcessing/HDROutputDefines.cs.hlsl",
+     "bytes": 876,
+     "sha256": "3dd321933c72d252725b87607edac0efc911e15f33ab94451c4eab705ec47099",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/HDROutputDefines.cs.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/LensFlareDataSRP.cs.hlsl",
+     "package_relative_path": "Runtime/PostProcessing/LensFlareDataSRP.cs.hlsl",
+     "bytes": 699,
+     "sha256": "356c16ff2dd10a54d94ea45ef528eb946e45c597b4498294b72d4b330847d522",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/LensFlareDataSRP.cs.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/LensFlareOcclusionPermutation.cs.hlsl",
+     "package_relative_path": "Runtime/PostProcessing/LensFlareOcclusionPermutation.cs.hlsl",
+     "bytes": 435,
+     "sha256": "faaca66a3da96b85122186e2aff1b30530d990a61f52296ae66cd1bd5c811bd5",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/LensFlareOcclusionPermutation.cs.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/FSRCommon.hlsl",
+     "package_relative_path": "Runtime/PostProcessing/Shaders/FSRCommon.hlsl",
+     "bytes": 8271,
+     "sha256": "395727f6d8f0fbd9d84003f9fcf85f40bc25bb1ed60e534c40d2b301df96bb49",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/FSRCommon.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/LensFlareCommon.hlsl",
+     "package_relative_path": "Runtime/PostProcessing/Shaders/LensFlareCommon.hlsl",
+     "bytes": 19040,
+     "sha256": "77177e8431315c4fab9867b13995d2fc7396158877d879978a7a92afe1865855",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/LensFlareCommon.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/LensFlareScreenSpaceCommon.hlsl",
+     "package_relative_path": "Runtime/PostProcessing/Shaders/LensFlareScreenSpaceCommon.hlsl",
+     "bytes": 16859,
+     "sha256": "d85bbf7e265e597a45fbc10c433d66b1eb0bc2cd457d7c6851cded4221dba352",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/LensFlareScreenSpaceCommon.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/ffx/ffx_a.hlsl",
+     "package_relative_path": "Runtime/PostProcessing/Shaders/ffx/ffx_a.hlsl",
+     "bytes": 182267,
+     "sha256": "a215aca7fa35969988141b97ce3b29a78d54ecb733c70989c80b01e40722b95c",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/ffx/ffx_a.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/ffx/ffx_fsr1.hlsl",
+     "package_relative_path": "Runtime/PostProcessing/Shaders/ffx/ffx_fsr1.hlsl",
+     "bytes": 60775,
+     "sha256": "22f8bd6c2236d0150e6f3ebf445278f4e5f4421383c0626affb1e5b7b6af903f",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/PostProcessing/Shaders/ffx/ffx_fsr1.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/ShaderLibrary/Sampling/Hammersley.cs.hlsl",
+     "package_relative_path": "Runtime/ShaderLibrary/Sampling/Hammersley.cs.hlsl",
+     "bytes": 913,
+     "sha256": "04f63398fba53a8e6e3377d15ce57440a4f30966bced9025cbe201d84cdb7d85",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/ShaderLibrary/Sampling/Hammersley.cs.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl",
+     "package_relative_path": "Runtime/Utilities/Blit.hlsl",
+     "bytes": 7731,
+     "sha256": "a7e9c074019f1daf484f039ea319da996fbc3e4abb37a935953fcf817fb5934c",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/Runtime/Utilities/BlitColorAndDepth.hlsl",
+     "package_relative_path": "Runtime/Utilities/BlitColorAndDepth.hlsl",
+     "bytes": 1862,
+     "sha256": "28dafee215943d141be96b1ac05b9cc6c9e8bbe70c31ec4f6af9f03a4b9bb8b0",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/Runtime/Utilities/BlitColorAndDepth.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/ACES.hlsl",
+     "package_relative_path": "ShaderLibrary/ACES.hlsl",
+     "bytes": 53943,
+     "sha256": "7e7978f40993e90c34c29ba3cbda505a64ed5d2e7920907b247e5ff335522c94",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/ACES.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/D3D11.hlsl",
+     "package_relative_path": "ShaderLibrary/API/D3D11.hlsl",
+     "bytes": 13738,
+     "sha256": "dc9362fc3f1f495735681247bbca47d304d08b2a7252772d71037bad9a8b70dc",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/D3D11.hlsl",
+     "ios_metal_reachable": false
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/FoveatedRendering_Metal.hlsl",
+     "package_relative_path": "ShaderLibrary/API/FoveatedRendering_Metal.hlsl",
+     "bytes": 3217,
+     "sha256": "ce559157c19b6e8a61a0b9fe3e60ab541848fa256cbd7eb00699995a99e2c259",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/FoveatedRendering_Metal.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/GLCore.hlsl",
+     "package_relative_path": "ShaderLibrary/API/GLCore.hlsl",
+     "bytes": 15809,
+     "sha256": "b969e702b5ed398036f1539b2bc3e6293701d13b84fb862b31da98f2fff87e41",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/GLCore.hlsl",
+     "ios_metal_reachable": false
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/GLES3.hlsl",
+     "package_relative_path": "ShaderLibrary/API/GLES3.hlsl",
+     "bytes": 16640,
+     "sha256": "3be0f69084d94b1c40d327ce554b5f83e927e61bb9cb5f56d35dae39bf572602",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/GLES3.hlsl",
+     "ios_metal_reachable": false
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Metal.hlsl",
+     "package_relative_path": "ShaderLibrary/API/Metal.hlsl",
+     "bytes": 13571,
+     "sha256": "ad2ea4c9a5081350f8e4c70f70c25186c47497b70f34a76257a50e9f97a9f218",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Metal.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Switch.hlsl",
+     "package_relative_path": "ShaderLibrary/API/Switch.hlsl",
+     "bytes": 13416,
+     "sha256": "a5c3676af63d5a5ac08977b392a2b1b09928938f396d5c7fa9ff1fc48667a8d9",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Switch.hlsl",
+     "ios_metal_reachable": false
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Switch2.hlsl",
+     "package_relative_path": "ShaderLibrary/API/Switch2.hlsl",
+     "bytes": 13412,
+     "sha256": "d9a25983634c677901d972d7f3b69d1c20bf430a8856c74cefe45e7b4ae7224f",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Switch2.hlsl",
+     "ios_metal_reachable": false
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Validate.hlsl",
+     "package_relative_path": "ShaderLibrary/API/Validate.hlsl",
+     "bytes": 803,
+     "sha256": "3134db504d40f1a1fbf300af43fbf8c7ba62937dab96e873c998b20546be9b0d",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Validate.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Vulkan.hlsl",
+     "package_relative_path": "ShaderLibrary/API/Vulkan.hlsl",
+     "bytes": 14700,
+     "sha256": "e4e9558be11646a03dae3d91d41a407ee546bd65cdec1ab35dc67da3299f337c",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Vulkan.hlsl",
+     "ios_metal_reachable": false
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/WebGPU.hlsl",
+     "package_relative_path": "ShaderLibrary/API/WebGPU.hlsl",
+     "bytes": 13503,
+     "sha256": "c175504ba82912a22031213b5b81fcb2896f0db13f4697ebd44ee8e0b72db541",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/API/WebGPU.hlsl",
+     "ios_metal_reachable": false
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/AmbientProbe.hlsl",
+     "package_relative_path": "ShaderLibrary/AmbientProbe.hlsl",
+     "bytes": 3338,
+     "sha256": "c34711410eddad9de1f189ced4e711d02c0245cfb8dd3bb93d06944ad8d5aa54",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/AmbientProbe.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/BSDF.hlsl",
+     "package_relative_path": "ShaderLibrary/BSDF.hlsl",
+     "bytes": 26373,
+     "sha256": "c19e8362b94a9e9ecdb2b422706b825b2f9599220d29c97f29d7801b1e53eb83",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/BSDF.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package_relative_path": "ShaderLibrary/Color.hlsl",
+     "bytes": 20236,
+     "sha256": "21ec6ebfa1ae02cce8b4966e669ddd0d437dd4c89422712e6b48d1ee3cf18c3e",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl",
+     "package_relative_path": "ShaderLibrary/Common.hlsl",
+     "bytes": 71653,
+     "sha256": "9ee9a26c9d8245aa7b2a8c44f2d92ccdc055f86be9e366bdbd9d217d831e3acd",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonDeprecated.hlsl",
+     "package_relative_path": "ShaderLibrary/CommonDeprecated.hlsl",
+     "bytes": 613,
+     "sha256": "44745d7cebaa271e6aef262d55db3debcbe26117a1929a21459cac5f62dd2cdd",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonDeprecated.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonLighting.hlsl",
+     "package_relative_path": "ShaderLibrary/CommonLighting.hlsl",
+     "bytes": 24621,
+     "sha256": "88a3da8d877f2d5f4406ae621b2eb3a3761bdd3a687906ef77dd7d48d583f028",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonLighting.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl",
+     "package_relative_path": "ShaderLibrary/CommonMaterial.hlsl",
+     "bytes": 15802,
+     "sha256": "1025efb7d34f4f73864944624490684ca11e5d35dfa5435895d7bd6d2d640b74",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Debug.hlsl",
+     "package_relative_path": "ShaderLibrary/Debug.hlsl",
+     "bytes": 20571,
+     "sha256": "b98556d3ee6d2be7dafaca88ebe7e5764c4de4c146d08568568a862090527046",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Debug.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/DebugMipmapStreaming.hlsl",
+     "package_relative_path": "ShaderLibrary/DebugMipmapStreaming.hlsl",
+     "bytes": 36016,
+     "sha256": "47dc63086ba665147ef4633d21f6a900367b97576aab203f1ea0a483a83ac455",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/DebugMipmapStreaming.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/DebugMipmapStreamingMacros.hlsl",
+     "package_relative_path": "ShaderLibrary/DebugMipmapStreamingMacros.hlsl",
+     "bytes": 805,
+     "sha256": "e5062897f2e34f61da4260804bd2fda337bb0e0a22c9ba020089521886c7bab1",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/DebugMipmapStreamingMacros.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/DynamicScaling.hlsl",
+     "package_relative_path": "ShaderLibrary/DynamicScaling.hlsl",
+     "bytes": 627,
+     "sha256": "c164f4ec318a8aef241e4917a03890773d53b77fe21531f28d8ffa7901e7fab1",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/DynamicScaling.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/DynamicScalingClamping.hlsl",
+     "package_relative_path": "ShaderLibrary/DynamicScalingClamping.hlsl",
+     "bytes": 1465,
+     "sha256": "5ddd7c916537b74608af51ad688985ac6e1d12ac7d984fa6b901a31a73aeb2ee",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/DynamicScalingClamping.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/EntityLighting.hlsl",
+     "package_relative_path": "ShaderLibrary/EntityLighting.hlsl",
+     "bytes": 16739,
+     "sha256": "7a13ea784c5f57c5483ba55fb16958aa9c6ac933d6398cd503718ee1b50e8aa0",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/EntityLighting.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Filtering.hlsl",
+     "package_relative_path": "ShaderLibrary/Filtering.hlsl",
+     "bytes": 7917,
+     "sha256": "6b8e0ad9d70cf4af4b43ccb0a068172db524397b48596cd0bebac8b9ba4110c5",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Filtering.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRendering.hlsl",
+     "package_relative_path": "ShaderLibrary/FoveatedRendering.hlsl",
+     "bytes": 7941,
+     "sha256": "188d904bfd6357f0e6bf5ecefb6839030a552ce8b72c427ad11e9b6720f31ed1",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRendering.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRenderingKeywords.hlsl",
+     "package_relative_path": "ShaderLibrary/FoveatedRenderingKeywords.hlsl",
+     "bytes": 726,
+     "sha256": "a62e7ef2c463b3e3c9f03565ecc67da01163400cb16683f4fed387340a0a3486",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRenderingKeywords.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/GlobalSamplers.hlsl",
+     "package_relative_path": "ShaderLibrary/GlobalSamplers.hlsl",
+     "bytes": 522,
+     "sha256": "f8db3219070a49de17e423bbfa2839becbecbd614c02f4888b39396f8e5d90db",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/GlobalSamplers.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/HDROutput.hlsl",
+     "package_relative_path": "ShaderLibrary/HDROutput.hlsl",
+     "bytes": 29354,
+     "sha256": "226a4a25a9be2828bc3620e6276864b94244112639988297c949dc788cc5037e",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/HDROutput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/ImageBasedLighting.hlsl",
+     "package_relative_path": "ShaderLibrary/ImageBasedLighting.hlsl",
+     "bytes": 28685,
+     "sha256": "0fb6c5f7d1ad7102700211aee6a060eac7c8b1d181d19f637a64ac10b229e007",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/ImageBasedLighting.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Macros.hlsl",
+     "package_relative_path": "ShaderLibrary/Macros.hlsl",
+     "bytes": 12607,
+     "sha256": "bc2fcddd337b4f18ff6b1f89b5c487f9b974d18e9d4eac4f1da63ca1e2914816",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Macros.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/MetaPass.hlsl",
+     "package_relative_path": "ShaderLibrary/MetaPass.hlsl",
+     "bytes": 6243,
+     "sha256": "f36f7105fcae2519561d50853f8e188e04255ced43535b8977d5fd1b0e2b2bc7",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/MetaPass.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl",
+     "package_relative_path": "ShaderLibrary/Packing.hlsl",
+     "bytes": 19090,
+     "sha256": "df21b00c1457ce5c8c1ae6069fb4e6e4b4e15b3334ece98a28b7d2e8f302082e",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Random.hlsl",
+     "package_relative_path": "ShaderLibrary/Random.hlsl",
+     "bytes": 2769,
+     "sha256": "4d788edda5d92cb119ae7fe19e47965338979997e64d8df701ae6df1175d0be7",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Random.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Sampling/Fibonacci.hlsl",
+     "package_relative_path": "ShaderLibrary/Sampling/Fibonacci.hlsl",
+     "bytes": 10501,
+     "sha256": "142f2411b6854a4d68077fda893c3ac90ec13f9a94fe429b2bac8ab7d9cd0048",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Sampling/Fibonacci.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Sampling/Hammersley.hlsl",
+     "package_relative_path": "ShaderLibrary/Sampling/Hammersley.hlsl",
+     "bytes": 15169,
+     "sha256": "69ec8e738afd4641c24976fbe8f07da1cdea6ef012ff21daef4f573ad56f7f88",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Sampling/Hammersley.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Sampling/Sampling.hlsl",
+     "package_relative_path": "ShaderLibrary/Sampling/Sampling.hlsl",
+     "bytes": 9673,
+     "sha256": "d7e890aee6984117561f87a05a6d6ec89c5dc9989fac00f547b04bcab6523df5",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Sampling/Sampling.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/ScreenCoordOverride.hlsl",
+     "package_relative_path": "ShaderLibrary/ScreenCoordOverride.hlsl",
+     "bytes": 1038,
+     "sha256": "8b244dbb92a478cf748b296fb2c77447517468fab3857b1be0357bf1dc8deccc",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/ScreenCoordOverride.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Shadow/ShadowSamplingTent.hlsl",
+     "package_relative_path": "ShaderLibrary/Shadow/ShadowSamplingTent.hlsl",
+     "bytes": 16348,
+     "sha256": "77e2d61fdcfa891d5164653d6e0b3fd0666987189aa9d67a826209c457144a9b",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Shadow/ShadowSamplingTent.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/SpaceTransforms.hlsl",
+     "package_relative_path": "ShaderLibrary/SpaceTransforms.hlsl",
+     "bytes": 11461,
+     "sha256": "bd0c174c2300eec9baf99bddc5b003e34082766950d86e8d3746df7e8693acfa",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/SpaceTransforms.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/SphericalHarmonics.hlsl",
+     "package_relative_path": "ShaderLibrary/SphericalHarmonics.hlsl",
+     "bytes": 5890,
+     "sha256": "a55afb8fffcbc918b1ab607be74cce0b5be995b9a743e76c93677d76b999dd97",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/SphericalHarmonics.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/TextureXR.hlsl",
+     "package_relative_path": "ShaderLibrary/TextureXR.hlsl",
+     "bytes": 16260,
+     "sha256": "9c51eac26211d6e5be1b01f3fbc4c656d8f60f19c48f3481f7976b34002f53ff",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/TextureXR.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/UnityDOTSInstancing.hlsl",
+     "package_relative_path": "ShaderLibrary/UnityDOTSInstancing.hlsl",
+     "bytes": 33889,
+     "sha256": "7e09ccf4267412c30ee60271f1149c045a783938e7681e8b33a1d13e46b96b65",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/UnityDOTSInstancing.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/UnityInstancing.hlsl",
+     "package_relative_path": "ShaderLibrary/UnityInstancing.hlsl",
+     "bytes": 28462,
+     "sha256": "2edb4ed8a69277a5a7f94f00dd323b5d594f9737b2761af99e943809a4c54862",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/UnityInstancing.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Version.hlsl",
+     "package_relative_path": "ShaderLibrary/Version.hlsl",
+     "bytes": 885,
+     "sha256": "7712221f6a5d67235080a7e5a11b83b2a51c641f1b6cee4b73a702af33adde59",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/ShaderLibrary/Version.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.core/package.json",
+     "package_relative_path": "package.json",
+     "bytes": 335,
+     "sha256": "2576d3acb1d4c0ccbeece72dae5df309b85d24b7ff0733d09fdf0285374708b2",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.core/package.json",
+     "ios_metal_reachable": false
+    }
+   ]
+  },
+  "com.unity.render-pipelines.universal": {
+   "name": "com.unity.render-pipelines.universal",
+   "version": "17.0.4",
+   "unity": "6000.0",
+   "displayName": "Universal Render Pipeline",
+   "description": "Shader-library-only embedded subset of URP 17.0.4 (Unity 6000.0 Graphics staging). No C# assemblies: runtime remains in Assets/Plugins precompiled DLLs.",
+   "package_json": {
+    "name": "com.unity.render-pipelines.universal",
+    "version": "17.0.4",
+    "unity": "6000.0",
+    "displayName": "Universal Render Pipeline",
+    "description": "Shader-library-only embedded subset of URP 17.0.4 (Unity 6000.0 Graphics staging). No C# assemblies: runtime remains in Assets/Plugins precompiled DLLs."
+   },
+   "file_count": 65,
+   "hlsl_file_count": 64,
+   "total_bytes": 503741,
+   "ios_metal_reachable_files": 63,
+   "files": [
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/AmbientOcclusion.hlsl",
+     "package_relative_path": "ShaderLibrary/AmbientOcclusion.hlsl",
+     "bytes": 2383,
+     "sha256": "ca4eb8189f5db08f839e768a1fa1e4c3a198addf6d06e60a9d5ebbc8dd08ed36",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/AmbientOcclusion.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/BRDF.hlsl",
+     "package_relative_path": "ShaderLibrary/BRDF.hlsl",
+     "bytes": 12208,
+     "sha256": "1e8427056b0ab3046adf753d72fc3afee3d54c335e38a4d1069e6eedb0f78075",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/BRDF.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Clustering.hlsl",
+     "package_relative_path": "ShaderLibrary/Clustering.hlsl",
+     "bytes": 5832,
+     "sha256": "9e7887889903a63c1cc9ced314aabff82712664dbdfa14faa60edcb439b61bdf",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Clustering.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl",
+     "package_relative_path": "ShaderLibrary/Core.hlsl",
+     "bytes": 14207,
+     "sha256": "d2a0d8fc95539837ec612e768f80284df0a50aca39a50e1d5e91a827dad4f0c0",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DBuffer.hlsl",
+     "package_relative_path": "ShaderLibrary/DBuffer.hlsl",
+     "bytes": 7964,
+     "sha256": "8b0fa67deb613f74f9baaec694a154ccf51bf5c1aac3df69a7431922797d6a83",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/DBuffer.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl",
+     "package_relative_path": "ShaderLibrary/DOTS.hlsl",
+     "bytes": 447,
+     "sha256": "424a623118393c12bf4191ed1873c1d88fc66c9afa74e7488782271a25cc9e0f",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/DebugViewEnums.cs.hlsl",
+     "package_relative_path": "ShaderLibrary/Debug/DebugViewEnums.cs.hlsl",
+     "bytes": 5023,
+     "sha256": "184b6b5970cbd3f6c52a20ba8181584f62137a141af73c2609443d0e3649d5e7",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/DebugViewEnums.cs.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/Debugging2D.hlsl",
+     "package_relative_path": "ShaderLibrary/Debug/Debugging2D.hlsl",
+     "bytes": 5433,
+     "sha256": "2d71b561ef1ea35c5e2e697c9945aefc9eec17dafb4c6a22830eb552ba39d715",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/Debugging2D.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/Debugging3D.hlsl",
+     "package_relative_path": "ShaderLibrary/Debug/Debugging3D.hlsl",
+     "bytes": 14971,
+     "sha256": "59a9d66505bea7985df2b6f3b39d8860339aff48b138b48901a6d394f1256678",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/Debugging3D.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/DebuggingCommon.hlsl",
+     "package_relative_path": "ShaderLibrary/Debug/DebuggingCommon.hlsl",
+     "bytes": 10244,
+     "sha256": "98b99e2cb1490186c1041eab8ca20ca88160746937c3c58b03fb52d202726030",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/DebuggingCommon.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/DebuggingFullscreen.hlsl",
+     "package_relative_path": "ShaderLibrary/Debug/DebuggingFullscreen.hlsl",
+     "bytes": 7504,
+     "sha256": "7977d699c0141c050f698a6e9d3d4b13685fbf3cb67914751264f306bde941be",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/DebuggingFullscreen.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DecalInput.hlsl",
+     "package_relative_path": "ShaderLibrary/DecalInput.hlsl",
+     "bytes": 290,
+     "sha256": "7d05a2431d8b2c2aa633c617ac149fdbe6f74d3e773e34944dcfb93146d39036",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/DecalInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl",
+     "package_relative_path": "ShaderLibrary/DeclareDepthTexture.hlsl",
+     "bytes": 934,
+     "sha256": "f30ee21e8f8bf01944bd558cae67c388b426115c5e7de2edc58d526ad9bee48b",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Deprecated.hlsl",
+     "package_relative_path": "ShaderLibrary/Deprecated.hlsl",
+     "bytes": 316,
+     "sha256": "5b6c0b3a2e9ad8f6285f30aed67952de8e4431524f14c326c574dbc7502a2d21",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Deprecated.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/GlobalIllumination.hlsl",
+     "package_relative_path": "ShaderLibrary/GlobalIllumination.hlsl",
+     "bytes": 23183,
+     "sha256": "072e9862550c8b6daac4adef5fdddfddb969a0a391b9aee849173ac2c6920f67",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/GlobalIllumination.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Input.hlsl",
+     "package_relative_path": "ShaderLibrary/Input.hlsl",
+     "bytes": 8301,
+     "sha256": "2d6acc42177e51decb6933af61e6f4b56565a3e1697060120f4c7d52b4f82bdd",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Input.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl",
+     "package_relative_path": "ShaderLibrary/LODCrossFade.hlsl",
+     "bytes": 584,
+     "sha256": "95fea0c28560e3f0355cdc35c98558296fa870c154c916a3939945779ebd874e",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LightCookie/LightCookie.hlsl",
+     "package_relative_path": "ShaderLibrary/LightCookie/LightCookie.hlsl",
+     "bytes": 4453,
+     "sha256": "2660a79e9653764b9567923994fbc83d52b3ee16a574471e7c729293870bf772",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/LightCookie/LightCookie.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LightCookie/LightCookieInput.hlsl",
+     "package_relative_path": "ShaderLibrary/LightCookie/LightCookieInput.hlsl",
+     "bytes": 3832,
+     "sha256": "e548590c9f8bc05d04853a56830688fb4327ea4166673d76cfb3f2dee20cc962",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/LightCookie/LightCookieInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LightCookie/LightCookieTypes.hlsl",
+     "package_relative_path": "ShaderLibrary/LightCookie/LightCookieTypes.hlsl",
+     "bytes": 403,
+     "sha256": "e72f8359e539e3a69dcd3b772fe27587830e883a5e9c73b1a183c95d5f3562fb",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/LightCookie/LightCookieTypes.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl",
+     "package_relative_path": "ShaderLibrary/Lighting.hlsl",
+     "bytes": 20054,
+     "sha256": "e537487af94a66d46b1456fd0431c7edaab226df66dd1e3637bd84434b181951",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MetaInput.hlsl",
+     "package_relative_path": "ShaderLibrary/MetaInput.hlsl",
+     "bytes": 576,
+     "sha256": "b136d7a0686fc53e872759a911cbcd318fa3bc97ee70a1f17e6e34dba9d95eae",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/MetaInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ProbeVolumeVariants.hlsl",
+     "package_relative_path": "ShaderLibrary/ProbeVolumeVariants.hlsl",
+     "bytes": 281,
+     "sha256": "6f194470c6b45a98a651a5d61bb982c43e05536f70deac6e06f5921d7591f678",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/ProbeVolumeVariants.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RealtimeLights.hlsl",
+     "package_relative_path": "ShaderLibrary/RealtimeLights.hlsl",
+     "bytes": 12390,
+     "sha256": "de581ad5bea94c57e723cffa2c3b6d18bb79ac7b15889d7f325a32442b34d246",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/RealtimeLights.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl",
+     "package_relative_path": "ShaderLibrary/RenderingLayers.hlsl",
+     "bytes": 278,
+     "sha256": "a7ba8c8f4504a3b2aee358787ad3612b5394095de5c44398ae05d29bb6fa24a9",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderTypes.cs.hlsl",
+     "package_relative_path": "ShaderLibrary/ShaderTypes.cs.hlsl",
+     "bytes": 482,
+     "sha256": "f48eb2e6338da6e9aef933f1b42533b459308f728cde48dac8fa5cfa21f53bad",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderTypes.cs.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderVariablesFunctions.deprecated.hlsl",
+     "package_relative_path": "ShaderLibrary/ShaderVariablesFunctions.deprecated.hlsl",
+     "bytes": 734,
+     "sha256": "87423aab757b97e99f1b8905d7980c527aac8134efe2f9ca66cbecbddf5e0c24",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderVariablesFunctions.deprecated.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderVariablesFunctions.hlsl",
+     "package_relative_path": "ShaderLibrary/ShaderVariablesFunctions.hlsl",
+     "bytes": 18618,
+     "sha256": "b76aff0ed3773c02c824c35527156c630097747bc5784731473cbf2d8f8ce25f",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderVariablesFunctions.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.deprecated.hlsl",
+     "package_relative_path": "ShaderLibrary/Shadows.deprecated.hlsl",
+     "bytes": 470,
+     "sha256": "3294bf6448a0724a251634502ebe135e1e2b8b4e2e31e423cc2c3cd5979d82b8",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.deprecated.hlsl",
+     "ios_metal_reachable": false
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl",
+     "package_relative_path": "ShaderLibrary/Shadows.hlsl",
+     "bytes": 27832,
+     "sha256": "b459ec72515e7edd4c0ad49f6a266fd3f479149bf0fc501f0ad9f3a72c7d7e98",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceData.hlsl",
+     "package_relative_path": "ShaderLibrary/SurfaceData.hlsl",
+     "bytes": 375,
+     "sha256": "789c20cdfaa4f9578770e999d75adec5dbd337d93d5718056013636ed19af039",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceData.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceInput.hlsl",
+     "package_relative_path": "ShaderLibrary/SurfaceInput.hlsl",
+     "bytes": 2038,
+     "sha256": "245362e43921bbd9bb8a346f88636c8d93e1f3e0e2322082247543edd38c12ef",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/UnityGBuffer.hlsl",
+     "package_relative_path": "ShaderLibrary/UnityGBuffer.hlsl",
+     "bytes": 12036,
+     "sha256": "2c6be8a06278495f3c1732779712f815c6a1f7dd1803cfeba684662c6295f8a7",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/UnityGBuffer.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/UnityInput.hlsl",
+     "package_relative_path": "ShaderLibrary/UnityInput.hlsl",
+     "bytes": 10941,
+     "sha256": "891980d4a828e843a053c16277040c24145e613ef0a6d626fc61017db19a2ef2",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/UnityInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/UnityTypes.hlsl",
+     "package_relative_path": "ShaderLibrary/UnityTypes.hlsl",
+     "bytes": 696,
+     "sha256": "c63be00e04bf36eb4455df64f722f0423979005ff0c3b78f2599ca92ca0a9140",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/UnityTypes.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/UniversalDOTSInstancing.hlsl",
+     "package_relative_path": "ShaderLibrary/UniversalDOTSInstancing.hlsl",
+     "bytes": 3881,
+     "sha256": "71aa2633c1b9314cac16fa3d1e2fc49797b9a47796ce706c27a7fd933f22691c",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/UniversalDOTSInstancing.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/ShaderLibrary/UniversalMetaPass.hlsl",
+     "package_relative_path": "ShaderLibrary/UniversalMetaPass.hlsl",
+     "bytes": 1243,
+     "sha256": "a95a0a8e5edfe1c27235f421711bc3025cb0ab7bacd9676b88851bb403b68cc1",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/ShaderLibrary/UniversalMetaPass.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl",
+     "package_relative_path": "Shaders/2D/Include/CombinedShapeLightShared.hlsl",
+     "bytes": 3771,
+     "sha256": "e57fb24c83d1e23952bc9634e047e02cd5250c8004d1c3e1a1664c2986030ee6",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl",
+     "package_relative_path": "Shaders/2D/Include/Core2D.hlsl",
+     "bytes": 2102,
+     "sha256": "4ebe275e7fb5684521f6f9cbea4afbe4fdd7b48207a42db5f808c3485c3929d4",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/InputData2D.hlsl",
+     "package_relative_path": "Shaders/2D/Include/InputData2D.hlsl",
+     "bytes": 633,
+     "sha256": "e9b36d53aea8815238f881cad0e7f3290d36f12504a1b1fdb89b17499729d368",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/InputData2D.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/LightingUtility.hlsl",
+     "package_relative_path": "Shaders/2D/Include/LightingUtility.hlsl",
+     "bytes": 8324,
+     "sha256": "22e017b1d3b535838e8faeed3ecc55bae593eb7f37d419af0f7eef9ca86a9edc",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/LightingUtility.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/NormalsRenderingShared.hlsl",
+     "package_relative_path": "Shaders/2D/Include/NormalsRenderingShared.hlsl",
+     "bytes": 505,
+     "sha256": "3c50991c17decb35efd8c20e55f667e93788f177cb3d151f4c347f5e45a96211",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/NormalsRenderingShared.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShadowProjectVertex.hlsl",
+     "package_relative_path": "Shaders/2D/Include/ShadowProjectVertex.hlsl",
+     "bytes": 4283,
+     "sha256": "af949d1a83da83b5a45f17c71f7b6ca9597e88f5164b37ad6c01156cb0350623",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShadowProjectVertex.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl",
+     "package_relative_path": "Shaders/2D/Include/ShapeLightShared.hlsl",
+     "bytes": 257,
+     "sha256": "0dd8186a8091562b59dfb3758f8431f889c28a6d06277b8a52d1f47d9f6f0c97",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightVariables.hlsl",
+     "package_relative_path": "Shaders/2D/Include/ShapeLightVariables.hlsl",
+     "bytes": 94,
+     "sha256": "3a8c4921bff815c829acdf2d5a9bd12fc6d5574a43562ed95140dbdf284a27c9",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightVariables.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/SurfaceData2D.hlsl",
+     "package_relative_path": "Shaders/2D/Include/SurfaceData2D.hlsl",
+     "bytes": 873,
+     "sha256": "647a9f479db2463236480a3a816e8d25f944e2cab55e77d78ecf89c1e5972439",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/SurfaceData2D.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl",
+     "package_relative_path": "Shaders/DepthOnlyPass.hlsl",
+     "bytes": 1475,
+     "sha256": "e85742944bcb2d9fdc03a742e70232021dde254338dca18020ea0c71b1a04826",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/Common.hlsl",
+     "package_relative_path": "Shaders/PostProcessing/Common.hlsl",
+     "bytes": 8699,
+     "sha256": "f4841f0e7293f94881be782de97b2cf98b6190e97f7452f35100a8eeae6ca6d8",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/Common.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/FXAA3_11.hlsl",
+     "package_relative_path": "Shaders/PostProcessing/FXAA3_11.hlsl",
+     "bytes": 90360,
+     "sha256": "73a0ed1ce6d4e9f5cb60e786d3cffd5846a893d12dfc1c859e300ee267a6876c",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/FXAA3_11.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/SubpixelMorphologicalAntialiasing.hlsl",
+     "package_relative_path": "Shaders/PostProcessing/SubpixelMorphologicalAntialiasing.hlsl",
+     "bytes": 57502,
+     "sha256": "588ff4924b4d57dfcb541a236557239464f34170b8c6a2c2f967e147674c3eb9",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/SubpixelMorphologicalAntialiasing.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/TemporalAA.hlsl",
+     "package_relative_path": "Shaders/PostProcessing/TemporalAA.hlsl",
+     "bytes": 14215,
+     "sha256": "b9c7613044fecf244be7929e90d42f086056857e75404799f67faaf3b0e2405e",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/TemporalAA.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/SimpleLitInput.hlsl",
+     "package_relative_path": "Shaders/SimpleLitInput.hlsl",
+     "bytes": 3821,
+     "sha256": "ef96887af6b709ce1fc55e9bc08a34658ce89dde8cd783d23514dba8d4b9d010",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/SimpleLitInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/SimpleLitMetaPass.hlsl",
+     "package_relative_path": "Shaders/SimpleLitMetaPass.hlsl",
+     "bytes": 578,
+     "sha256": "78c7c7f792892642f133915c4e7d7738a9faf056187e3ad718bf9b2ecc69250e",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/SimpleLitMetaPass.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainDetailLitInput.hlsl",
+     "package_relative_path": "Shaders/Terrain/TerrainDetailLitInput.hlsl",
+     "bytes": 156,
+     "sha256": "1f7cd3ff2d7cbfee1fb2898714f85bbe0748fddced34c27bc4d89a829f5f46d7",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainDetailLitInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainDetailLitPasses.hlsl",
+     "package_relative_path": "Shaders/Terrain/TerrainDetailLitPasses.hlsl",
+     "bytes": 7353,
+     "sha256": "de061257de7ca14271f2517ccfc8073ba2150de079403ee74a8f5b0e80390d50",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainDetailLitPasses.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitDepthNormalsPass.hlsl",
+     "package_relative_path": "Shaders/Terrain/TerrainLitDepthNormalsPass.hlsl",
+     "bytes": 4298,
+     "sha256": "fd4fc34377ddc56eb0dc08601d672f77f218f0dfaede01e082ccd3d47e09123d",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitDepthNormalsPass.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl",
+     "package_relative_path": "Shaders/Terrain/TerrainLitInput.hlsl",
+     "bytes": 5457,
+     "sha256": "23f7b720ee3d3b29b6c21d0fc094db5e0ce65fd0901aea76b38e79c266a2ba1a",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitPasses.hlsl",
+     "package_relative_path": "Shaders/Terrain/TerrainLitPasses.hlsl",
+     "bytes": 22918,
+     "sha256": "d1107fb1d2dd63c49e88bb4d698d7c1929d401071d06dce9f7686642defcbc2e",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitPasses.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrassDepthNormalsPass.hlsl",
+     "package_relative_path": "Shaders/Terrain/WavingGrassDepthNormalsPass.hlsl",
+     "bytes": 2974,
+     "sha256": "454e698227a7eefceed148d6d2acb1052e07400bb48594f4b96de30a221f4505",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrassDepthNormalsPass.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrassInput.hlsl",
+     "package_relative_path": "Shaders/Terrain/WavingGrassInput.hlsl",
+     "bytes": 3810,
+     "sha256": "2c6e7212dc7797f861f1aea1ca576f0c3f443daaab73a96994ea6ad4f6ba1e4f",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrassInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrassPasses.hlsl",
+     "package_relative_path": "Shaders/Terrain/WavingGrassPasses.hlsl",
+     "bytes": 10270,
+     "sha256": "2594247959d09d4c9e8e0f171d34e0109681ae55f4e38d515f8f275ad388eb1d",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrassPasses.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/UnlitInput.hlsl",
+     "package_relative_path": "Shaders/UnlitInput.hlsl",
+     "bytes": 1568,
+     "sha256": "69520851f4d1ad8b99fcbe667f63f3bf75a515c5513c69dbacc0412c0d67966b",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/UnlitInput.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/Utils/CopyDepthPass.hlsl",
+     "package_relative_path": "Shaders/Utils/CopyDepthPass.hlsl",
+     "bytes": 2061,
+     "sha256": "07003753fa1c4725b2a730bd9d6756a34262ab27c06944981373e8d1ebd7d71a",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/Utils/CopyDepthPass.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/Shaders/XR/XRMirrorView.hlsl",
+     "package_relative_path": "Shaders/XR/XRMirrorView.hlsl",
+     "bytes": 3624,
+     "sha256": "b7f4202bc86f56dc6f89fcf9ab5a4dd52335d0b25c050875cd0be388afc14437",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/Shaders/XR/XRMirrorView.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal/package.json",
+     "package_relative_path": "package.json",
+     "bytes": 323,
+     "sha256": "68517699db7ca6b72d9f758ca51fbc8e6f3f8a34cb61b453b03925f247e04ceb",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal/package.json",
+     "ios_metal_reachable": false
+    }
+   ]
+  },
+  "com.unity.render-pipelines.universal-config": {
+   "name": "com.unity.render-pipelines.universal-config",
+   "version": "17.0.3",
+   "unity": "6000.0",
+   "displayName": "Universal Render Pipeline Config",
+   "description": "Generated ShaderConfig.cs.hlsl subset of URP Config 17.0.3 (Unity 6000.0 Graphics staging).",
+   "package_json": {
+    "name": "com.unity.render-pipelines.universal-config",
+    "version": "17.0.3",
+    "unity": "6000.0",
+    "displayName": "Universal Render Pipeline Config",
+    "description": "Generated ShaderConfig.cs.hlsl subset of URP Config 17.0.3 (Unity 6000.0 Graphics staging)."
+   },
+   "file_count": 2,
+   "hlsl_file_count": 1,
+   "total_bytes": 711,
+   "ios_metal_reachable_files": 1,
+   "files": [
+    {
+     "path": "Packages/com.unity.render-pipelines.universal-config/Runtime/ShaderConfig.cs.hlsl",
+     "package_relative_path": "Runtime/ShaderConfig.cs.hlsl",
+     "bytes": 435,
+     "sha256": "386f4b4362ac4b158b3b87c94d571e12ddb22d078a6016cd2eebd64df098c9a4",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal-config/Runtime/ShaderConfig.cs.hlsl",
+     "ios_metal_reachable": true
+    },
+    {
+     "path": "Packages/com.unity.render-pipelines.universal-config/package.json",
+     "package_relative_path": "package.json",
+     "bytes": 276,
+     "sha256": "92c2bf41f4fcecd1d5b3783088c556e8f9a22aca635659bf91acea4f1b6268fe",
+     "source_url": "https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.0/staging/Packages/com.unity.render-pipelines.universal-config/package.json",
+     "ios_metal_reachable": false
+    }
+   ]
+  }
+ },
+ "totals": {
+  "package_count": 3,
+  "file_count": 127,
+  "hlsl_file_count": 124,
+  "total_bytes": 1522253,
+  "ios_metal_reachable_files": 116
+ },
+ "vendor_script": {
+  "repo_path": "taming/assets/agent50_shader_prereq_audit/vendor_urp_core_shader_only.py",
+  "usage": "python vendor_urp_core_shader_only.py --project <unity_project> [--check]",
+  "provenance": {
+   "repo": "https://github.com/Unity-Technologies/Graphics",
+   "ref": "6000.0 (staging branch)",
+   "package_versions": {
+    "com.unity.render-pipelines.core": "17.0.4",
+    "com.unity.render-pipelines.universal": "17.0.4",
+    "com.unity.render-pipelines.universal-config": "17.0.3"
+   },
+   "note": "GitHub API returned 404 from this VM; raw.githubusercontent.com ref 6000.0 served package.json version 17.0.4 / unity 6000.0. Every file is sha256-pinned in this manifest and re-verified by the vendor script."
+  }
+ },
+ "verification_evidence": {
+  "baseline_export": {
+   "workflow_run": 52768422933,
+   "artifact_id": 18249570915,
+   "outer_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+   "inner_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02",
+   "note": "owner overlay verified on both new export (C:\\taming\\pristine_new) and old export (C:\\taming\\old_pristine)"
+  },
+  "overlay_without_embedded_packages": {
+   "status": "STRUCTURAL_PASS_PREREQ_BLOCKED",
+   "structural_errors": 0,
+   "unresolved_local_includes": 0,
+   "unresolved_package_includes": 160,
+   "missing_packages": 4,
+   "package_totals": {
+    "com.unity.render-pipelines.core": {
+     "refs": 103,
+     "unresolved": 103
+    },
+    "com.unity.render-pipelines.universal": {
+     "refs": 145,
+     "unresolved": 145
+    }
+   },
+   "old_export_matches": true
+  },
+  "overlay_with_embedded_shader_only_packages": {
+   "status": "STRUCTURAL_PASS_PREREQ_BLOCKED",
+   "structural_errors": 0,
+   "unresolved_local_includes": 0,
+   "unresolved_package_includes": 0,
+   "missing_packages": 2,
+   "remaining_missing_packages": [
+    "com.unity.render-pipelines.high-definition",
+    "com.unity.shadergraph"
+   ],
+   "package_totals": {
+    "com.unity.render-pipelines.core": {
+     "refs": 1271,
+     "unresolved": 0,
+     "files_reached": 52
+    },
+    "com.unity.render-pipelines.universal": {
+     "refs": 732,
+     "unresolved": 0,
+     "files_reached": 63
+    },
+    "com.unity.render-pipelines.universal-config": {
+     "refs": 37,
+     "unresolved": 0,
+     "files_reached": 1
+    }
+   },
+   "inactive_non_ios_includes_skipped": [
+    "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/D3D11.hlsl",
+    "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/GLCore.hlsl",
+    "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/GLES3.hlsl",
+    "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Switch.hlsl",
+    "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Switch2.hlsl",
+    "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/Vulkan.hlsl",
+    "Packages/com.unity.render-pipelines.core/ShaderLibrary/API/WebGPU.hlsl",
+    "Packages/com.unity.render-pipelines.gamecore/ShaderLibrary/API/GameCore.hlsl",
+    "Packages/com.unity.render-pipelines.ps4/ShaderLibrary/API/PSSL.hlsl",
+    "Packages/com.unity.render-pipelines.ps5/ShaderLibrary/API/FoveatedRendering_PSSL.hlsl",
+    "Packages/com.unity.render-pipelines.ps5/ShaderLibrary/API/PSSL.hlsl",
+    "Packages/com.unity.render-pipelines.xboxone/ShaderLibrary/API/XBoxOne.hlsl",
+    "Packages/com.unity.visualeffectgraph/Shaders/VFXMatricesOverride.hlsl"
+   ]
+  },
+  "prereq_without_packages": {
+   "status": "BLOCKED",
+   "blockers": [
+    "4 required UPM package(s) missing from Packages/manifest.json: ['com.unity.render-pipelines.core', 'com.unity.render-pipelines.high-definition', 'com.unity.render-pipelines.universal', 'com.unity.shadergraph']",
+    "2 TMP HDRP ShaderGraphs (HDTarget) require com.unity.render-pipelines.high-definition if imported as .shadergraph; manifest lacks HDRP (and project runs URP)",
+    "160 include(s) unresolved in current project"
+   ]
+  },
+  "prereq_with_embedded_shader_only_packages": {
+   "status": "BLOCKED",
+   "blockers": [
+    "2 required UPM package(s) missing from Packages/manifest.json: ['com.unity.render-pipelines.high-definition', 'com.unity.shadergraph']",
+    "2 TMP HDRP ShaderGraphs (HDTarget) require com.unity.render-pipelines.high-definition if imported as .shadergraph; manifest lacks HDRP (and project runs URP)"
+   ],
+   "missing_packages": [
+    "com.unity.render-pipelines.high-definition",
+    "com.unity.shadergraph"
+   ],
+   "project_unresolved_includes": 0,
+   "expected_local_includes_missing": 0
+  },
+  "fresh_vendor_reproducibility": {
+   "command": "vendor_urp_core_shader_only.py --project <copy of overlay without Packages pkg> ; then --check",
+   "output": "vendor_pkg_vendor: verified=0 written=127 failures=0; vendor_pkg_check: verified=127 written=0 failures=0",
+   "packages_tree_vs_manual_embedded_copy": "128 files (127 + manifest.json) byte-identical sha256",
+   "overlay_unresolved_package_includes": 0,
+   "prereq_missing_packages": [
+    "com.unity.render-pipelines.high-definition",
+    "com.unity.shadergraph"
+   ]
+  }
+ },
+ "remaining_blockers_after_embedding": [
+  {
+   "id": "HDRP_SHADERGRAPH",
+   "detail": "2 TMP HDRP .shadergraph assets (Unity Atlas Material.mat and Roboto-Bold SDF - HDRP Unlit.mat use HDRP UNLIT graph guid c377a3cab4227c34895ddd22676675b1; Unity SDF - HDRP LIT - Bloom/- Outline use HDRP LIT graph guid e6420ccd8abdbd5498350958c47228b1) require com.unity.render-pipelines.high-definition; project renderer is URP 2D (Renderer2D.asset).",
+   "impact": "If ShaderGraph+HDRP are not provisioned, those 2 graph assets fail to generate shaders; the 4 HDRP-bound materials import with missing shader. Those 4 materials are unreferenced by any scene/prefab/font asset (confirmed via GUID scan); only Unity Atlas Material.mat is referenced by Unity SDF.asset (which has no direct refs from scenes/TMP Settings; TMP Settings default font is LiberationSans SDF using TextMeshPro/Mobile/Distance Field, present in the 56 ShaderLab set).",
+   "options": [
+    "A (defer, recommended for compile prerequisite): leave the 3 .shadergraph assets and 6 SRP materials as documented PENDING; compile prerequisite for 56 ShaderLab shaders is met once core+URP+config embedded. Do not delete original assets.",
+    "B (full import): provide ShaderGraph 17.0.4 + HDRP 17.0.4 (registry or embedded full packages with Editor/Runtime asmdefs) and validate against the 24 plugin DLLs; HDRP pulls VFXGraph 17.0.4, HDRP-config, plus video/animation/imageconversion modules; heavy and unverified."
+   ]
+  },
+  {
+   "id": "SHADERGRAPH_PACKAGE",
+   "detail": "3 TMP SRP .shadergraph assets require com.unity.shadergraph 17.0.4 (Editor ScriptedImporter GUID 625f186215c104763be7675aa2d941aa + Generator); URP Lit graph also requires com.unity.render-pipelines.universal runtime shader library (present in URP 17.0.4; shader-only subset has no ShaderGraph generator code).",
+   "owner_note": "agent-52 overlay graph asset filenames are flattened (TextMeshPro_SRP_TMP_SDF-*.shadergraph) so generated shader names differ from original stub names (TextMeshPro/SRP/TMP_SDF-*); rename graph asset files to TMP_SDF-URP Lit.shadergraph / TMP_SDF-HDRP LIT.shadergraph / TMP_SDF-HDRP UNLIT.shadergraph while keeping GraphData m_Path=TextMeshPro/SRP (same fix independently reported by agent-45). Warning only: all 54 materials bind by GUID, no script uses Shader.Find for these names."
+  }
+ ],
+ "pragma_and_platform_findings": {
+  "candidate_pragma_audit": {
+   "target_counts": {
+    "2.0": 23,
+    "3.0": 13,
+    "3.5": 8,
+    "4.5": 12
+   },
+   "renderer_pragmas": [
+    {
+     "entry": "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader:73",
+     "pragma": "exclude_renderers gles3 glcore"
+    },
+    {
+     "entry": "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader:80",
+     "pragma": "exclude_renderers gles3 glcore"
+    },
+    {
+     "entry": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader:169",
+     "pragma": "exclude_renderers gles"
+    },
+    {
+     "entry": "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader:4",
+     "pragma": "exclude_renderers gles"
+    }
+   ],
+   "stage_pragmas": [],
+   "require_pragmas": [
+    {
+     "entry": "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader:81",
+     "pragma": "require msaatex"
+    }
+   ],
+   "metal_problems": [],
+   "include_target_counts": {},
+   "include_stage_pragmas": [],
+   "include_metal_problems": []
+  },
+  "summary": [
+   "56 ShaderLab shaders: #pragma target counts 2.0:23, 3.0:13, 3.5:8, 4.5:12 (all valid Metal targets; no compute-only targets).",
+   "exclude_renderers pragmas only exclude gles/gles3/glcore (4 shaders: Terrain Detail BillboardWavingDoublePass + WavingDoublePass exclude gles3 glcore; LensFlareDataDriven + TemporalAA exclude gles). None excludes Metal or vulkan/metal.",
+   "1 require pragma: Hidden_CoreSRP_CoreCopy.shader:81 `require msaatex` (Metal supports MSAATexture; URP shade variant requirement; verify at import).",
+   "metal_problems: 0; include_files metal problems: 0."
+  ]
+ },
+ "project_settings_and_srp_asset_findings": {
+  "editor_version": "6000.0.85f1",
+  "color_space": {
+   "m_ActiveColorSpace": "0",
+   "meaning": "Gamma (not Linear); original project setting, not a compile blocker; URP recommends Linear but Gamma is supported.",
+   "confidence": "confirmed setting; runtime impact hypothesis"
+  },
+  "metal_flags": {
+   "metalFramebufferOnly": "0",
+   "metalEditorSupport": "0",
+   "iOSTargetOSVersionString": "",
+   "metalCompileShaderBinary": "0",
+   "iOSMetalForceHardShadows": "0",
+   "metalAPIValidation": "0"
+  },
+  "graphics_api_overrides": {
+   "m_BuildTargetGraphicsAPIs": "[]",
+   "note": "empty override list -> iOS uses Unity default Metal; no explicit OpenGLES override"
+  },
+  "ios_scripting": {
+   "scriptingBackend": "{}",
+   "apiCompatibilityLevel": "3",
+   "activeInputHandler": "2",
+   "note": "no iOS-specific IL2CPP override found in ProjectSettings search; confirm in Unity iOS build settings"
+  },
+  "urp_wiring": {
+   "custom_render_pipeline_guid": "ebf46b9051e0ef748a2b3999133a6f45",
+   "resolved_asset": "Assets/MonoBehaviour/UniversalRP.asset",
+   "resolved": true,
+   "pipeline_asset_name": "UniversalRP",
+   "pipeline_script_guid": "c88ab7b37c4f350242674d2efd621c19",
+   "pipeline_script_resolves_to": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+   "renderer_list_refs": [
+    "  - {fileID: 11400000, guid: 6467029487bc680499a39966bb413262, type: 2}\n"
+   ],
+   "raw_renderer_guids": [
+    "6467029487bc680499a39966bb413262"
+   ],
+   "supports_hdr": true,
+   "renderer_type": "1",
+   "renderer_type_meaning": "0=UniversalRenderer, 1=Renderer2D (URP enum)",
+   "renderer2d_asset_resolves": {
+    "6467029487bc680499a39966bb413262": "Assets/MonoBehaviour/Renderer2D.asset"
+   },
+   "always_included_shader_count": 35
+  },
+  "quality_settings": {
+   "current_quality": "5",
+   "custom_render_pipelines": [
+    "{fileID: 0}",
+    "{fileID: 0}",
+    "{fileID: 0}",
+    "{fileID: 0}",
+    "{fileID: 0}",
+    "{fileID: 0}"
+   ],
+   "pipeline_null_count": 6
+  },
+  "srp_shader_refs": {
+   "PostProcessData.asset": {
+    "guid_refs": 61,
+    "resolved_shader_refs": 16,
+    "all_present_in_overlay_set": true,
+    "shaders": [
+     "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader"
+    ]
+   },
+   "Renderer2D.asset": {
+    "guid_refs": 4,
+    "resolved_shader_refs": 2,
+    "all_present_in_overlay_set": true,
+    "shaders": [
+     "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+     "Assets/Shader/Hidden_Universal_HDRDebugView.shader"
+    ]
+   },
+   "UniversalRP.asset": {
+    "guid_refs": 4,
+    "resolved_shader_refs": 0
+   }
+  },
+  "postprocess_note": "16 URP post-processing shaders referenced by PostProcessData.asset and 2 referenced by Renderer2D.asset all resolve to extracted shaders in Assets/Shader (present set)."
+ },
+ "tmp_srp_material_graph_usage": {
+  "graphs": {
+   "6fcdda86371d5994b91e1bd378aca5a5": {
+    "materials": [
+     "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat"
+    ],
+    "referenced_by": [
+     "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat"
+    ],
+    "graph_asset": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+    "original_stub_shader_name": "TextMeshPro/SRP/TMP_SDF-URP Lit (UniversalLitSubTarget)"
+   },
+   "c377a3cab4227c34895ddd22676675b1": {
+    "materials": [
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+     "Assets/Resources/fonts & materials/Unity Atlas Material.mat"
+    ],
+    "referenced_by": [
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+     "Assets/Resources/fonts & materials/Unity Atlas Material.mat"
+    ],
+    "graph_asset": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+    "original_stub_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT (HDUnlitSubTarget)"
+   },
+   "e6420ccd8abdbd5498350958c47228b1": {
+    "materials": [
+     "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+     "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat"
+    ],
+    "referenced_by": [
+     "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+     "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat"
+    ],
+    "graph_asset": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+    "original_stub_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT (HDLitSubTarget)"
+   }
+  },
+  "material_reference_scan": "Of 6 SRP-graph-bound materials, only Assets/Resources/fonts & materials/Unity Atlas Material.mat is referenced by a non-material asset (Unity SDF.asset m_Material). Bangers SDF Logo - URP.mat, Roboto-Bold SDF - URP.mat, Roboto-Bold SDF - HDRP Unlit.mat, Unity SDF - HDRP LIT - Bloom.mat, Unity SDF - HDRP LIT - Outline.mat have zero GUID references in Assets.",
+  "tmp_settings_default_font": "Assets/Resources/fonts & materials/LiberationSans SDF.asset (m_Material LiberationSans SDF Material_0.mat -> TextMeshPro/Mobile/Distance Field, classic TMP shader present in 56-shader set)."
+ },
+ "plugin_dlls_present_in_pristine": [
+  "DOTween.dll",
+  "System.Runtime.CompilerServices.Unsafe.dll",
+  "Unity.2D.Animation.Runtime.dll",
+  "Unity.2D.Common.Runtime.dll",
+  "Unity.2D.SpriteShape.Runtime.dll",
+  "Unity.Burst.Unsafe.dll",
+  "Unity.Burst.dll",
+  "Unity.Collections.LowLevel.ILSupport.dll",
+  "Unity.Collections.dll",
+  "Unity.InputSystem.ForUI.dll",
+  "Unity.InputSystem.dll",
+  "Unity.InternalAPIEngineBridge.001.dll",
+  "Unity.Mathematics.dll",
+  "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+  "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+  "Unity.RenderPipelines.Core.Runtime.dll",
+  "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+  "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+  "Unity.RenderPipelines.Universal.Runtime.dll",
+  "Unity.TextMeshPro.dll",
+  "UnityEngine.UI.dll",
+  "__Generated.dll",
+  "spine-csharp.dll",
+  "spine-unity.dll"
+ ],
+ "cross_references": {
+  "evidence_dir": "evidence/",
+  "evidence_index": "evidence/evidence_index.json",
+  "overlay_evidence_json": "evidence/overlay_owner_b4bf4545_new.json / evidence/overlay_owner_b4bf4545_old.json",
+  "overlay_with_embedded_packages_json": "evidence/overlay_owner_b4bf4545_new_with_embedded_pkg.json",
+  "prereq_baseline_json": "evidence/prereq_new_export_baseline.json",
+  "prereq_candidate_new_json": "evidence/prereq_owner_b4bf4545_new.json",
+  "prereq_candidate_with_embedded_packages_json": "evidence/prereq_owner_b4bf4545_new_with_embedded_pkg.json",
+  "spine_chain_json": "evidence/spine_chain_new_export.json / evidence/spine_chain_owner_overlay.json / evidence/spine_chain_owner_overlay_with_embedded_pkg.json",
+  "refscan_json": "evidence/srp_asset_reference_scan.json"
+ }
+}

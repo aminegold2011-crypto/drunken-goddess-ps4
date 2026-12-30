@@ -1,0 +1,2514 @@
+{
+ "schema": "agent50.tam05.spine_chain.v1",
+ "generated_utc": "2026-12-30T15:14:03Z",
+ "mode": "spine_chain",
+ "arguments": {
+  "project": "C:\\taming\\candidate_new",
+  "ref": "C:\\taming\\ref"
+ },
+ "summary": {
+  "status": "CHAIN_PASS_SHADER_BLOCKED",
+  "spine_shaders_total": 6,
+  "spine_shaders_non_stub": 6,
+  "spine_shaders_identical_upstream": 6,
+  "spine_shaders_property_contract_match": 6,
+  "expected_local_includes": 5,
+  "present_local_includes": 5,
+  "matching_upstream_local_includes": 5,
+  "package_prereqs": 1,
+  "missing_package_prereqs": 1,
+  "skeleton_data_assets": 13,
+  "skeleton_jsons": 13,
+  "atlas_assets": 13,
+  "atlas_texts_total": 13,
+  "atlas_texts_used": 13,
+  "atlas_pages": 13,
+  "atlas_regions": 557,
+  "spine_materials_total": 19,
+  "spine_materials_bound_to_atlas": 15,
+  "spine_materials_unattached": 4,
+  "scene_skeletonDataAsset_field_refs": 18,
+  "chain_error_count": 0,
+  "shader_blocker_count": 1,
+  "warning_count": 3
+ },
+ "chain_errors": [],
+ "shader_blockers": [
+  "Spine shader package include requires com.unity.render-pipelines.core (not declared/embedded)"
+ ],
+ "warnings": [
+  "Assets/Material/cut_face2_Material_0.mat: material _MainTex Assets/Texture2D/cut_face2_0.png is a byte-identical duplicate of page PNG Assets/Texture2D/cut_face2.png (sha256 d8281b697bbb)",
+  "Assets/Texture2D/Onani.png: PNG is proportionally pre-scaled 0.5020x of atlas page size (4080x528 -> 2048x265); normalized UVs remain valid",
+  "Assets/Texture2D/cut_4.png: wrap mode Repeat (0) on atlas page; Clamp (1) expected to avoid edge bleed"
+ ],
+ "ref_manifest": {
+  "spine_shaders": [
+   {
+    "file": "Spine-Skeleton-PMA-Multiply.shader",
+    "shader_name": "Spine/Blend Modes/Skeleton PMA Multiply",
+    "sha256": "55f6f8944849d02729035b838bb806a6635d7af7cb06ec5031af79f963902b42"
+   },
+   {
+    "file": "Spine-Skeleton.shader",
+    "shader_name": "Spine/Skeleton",
+    "sha256": "c248780b938c3e5d945b73ef1191226b84de4f343a8626ed22c5c948780f4952"
+   },
+   {
+    "file": "Spine-SkeletonGraphic.shader",
+    "shader_name": "Spine/SkeletonGraphic",
+    "sha256": "7bcc63323ad1ef410d647535bbab3141c1bd4342ddf027c2b430954121a89161"
+   },
+   {
+    "file": "Spine-SkeletonGraphic-Additive.shader",
+    "shader_name": "Spine/SkeletonGraphic Additive",
+    "sha256": "1e27804d67ffa31f012bb20eb8277ed78ead9adb07697eddb8160f533380fd29"
+   },
+   {
+    "file": "Spine-SkeletonGraphic-Multiply.shader",
+    "shader_name": "Spine/SkeletonGraphic Multiply",
+    "sha256": "5ad8f89c2e89d9558a3982ce99890a9f3b385f36daf85ee8f14b4bb38ac6f275"
+   },
+   {
+    "file": "Spine-SkeletonGraphic-Screen.shader",
+    "shader_name": "Spine/SkeletonGraphic Screen",
+    "sha256": "7b0427654d15b5851203af941698c2451ae81a0695c9d66f4a14cb54d32940c8"
+   }
+  ],
+  "spine_cginc": [
+   {
+    "name": "Spine-BlendModes-NormalPass.cginc",
+    "sha256": "2b03c01a6548bc8a4422986e7b011fc9473c76207252738cc203e83f00886f3d"
+   },
+   {
+    "name": "Spine-BlendModes-ShadowCasterPass.cginc",
+    "sha256": "15901cc7d2310d9559911f363e12540b555dc84d6a27656ed5869172ada4896c"
+   },
+   {
+    "name": "Spine-Common.cginc",
+    "sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+   },
+   {
+    "name": "Spine-SkeletonGraphic-NormalPass.cginc",
+    "sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+   }
+  ],
+  "issues": []
+ },
+ "shaders": [
+  {
+   "shader_name": "Spine/Blend Modes/Skeleton PMA Multiply",
+   "present": true,
+   "relpath": "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+   "guid": "00a7003dc56d9884e883be4ac655182c",
+   "sha256": "207cb57268ebb52e961533ca2ede8ef15a3bce010063bbb4166831c8120f414e",
+   "size": 2493,
+   "format": "shaderlab",
+   "stub": false,
+   "properties": [
+    "_Color",
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_Cutoff",
+    "_StencilRef",
+    "_StencilComp",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "fallbacks": [],
+   "upstream_path": "spine/Spine-Skeleton-PMA-Multiply.shader",
+   "upstream_sha256": "55f6f8944849d02729035b838bb806a6635d7af7cb06ec5031af79f963902b42",
+   "identical_normalized": true,
+   "upstream_properties": [
+    "_Color",
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_Cutoff",
+    "_StencilRef",
+    "_StencilComp",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "properties_match_upstream": true,
+   "expected_local_includes": [
+    {
+     "include": "../CGIncludes/Spine-BlendModes-NormalPass.cginc",
+     "from": "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+     "expected_target": "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc",
+     "upstream_name": "Spine-BlendModes-NormalPass.cginc",
+     "upstream_sha256": "2b03c01a6548bc8a4422986e7b011fc9473c76207252738cc203e83f00886f3d"
+    },
+    {
+     "include": "../CGIncludes/Spine-Common.cginc",
+     "from": "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc",
+     "expected_target": "Assets/CGIncludes/Spine-Common.cginc",
+     "upstream_name": "Spine-Common.cginc",
+     "upstream_sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+    },
+    {
+     "include": "../CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+     "from": "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+     "expected_target": "Assets/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+     "upstream_name": "Spine-BlendModes-ShadowCasterPass.cginc",
+     "upstream_sha256": "15901cc7d2310d9559911f363e12540b555dc84d6a27656ed5869172ada4896c"
+    }
+   ],
+   "expected_package_includes": [
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    },
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    }
+   ],
+   "unresolved_expected_includes": [],
+   "resolved_local_includes_direct": [
+    {
+     "include": "../CGIncludes/Spine-BlendModes-NormalPass.cginc",
+     "target": "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc",
+     "sha256": "2b03c01a6548bc8a4422986e7b011fc9473c76207252738cc203e83f00886f3d"
+    },
+    {
+     "include": "../CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+     "target": "Assets/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+     "sha256": "15901cc7d2310d9559911f363e12540b555dc84d6a27656ed5869172ada4896c"
+    }
+   ],
+   "unresolved_local_includes_direct": []
+  },
+  {
+   "shader_name": "Spine/Skeleton",
+   "present": true,
+   "relpath": "Assets/Shader/Spine_Skeleton.shader",
+   "guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "sha256": "1893f0753894e527b8c5231e7ed35b6af5b95d4977367060daefc7a0170f3577",
+   "size": 3461,
+   "format": "shaderlab",
+   "stub": false,
+   "properties": [
+    "_Cutoff",
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_StencilRef",
+    "_StencilComp",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "fallbacks": [],
+   "upstream_path": "spine/Spine-Skeleton.shader",
+   "upstream_sha256": "c248780b938c3e5d945b73ef1191226b84de4f343a8626ed22c5c948780f4952",
+   "identical_normalized": true,
+   "upstream_properties": [
+    "_Cutoff",
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_StencilRef",
+    "_StencilComp",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "properties_match_upstream": true,
+   "expected_local_includes": [
+    {
+     "include": "CGIncludes/Spine-Common.cginc",
+     "from": "Assets/Shader/Spine_Skeleton.shader",
+     "expected_target": "Assets/Shader/CGIncludes/Spine-Common.cginc",
+     "upstream_name": "Spine-Common.cginc",
+     "upstream_sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+    }
+   ],
+   "expected_package_includes": [
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/Shader/CGIncludes/Spine-Common.cginc"
+    },
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/Shader/CGIncludes/Spine-Common.cginc"
+    }
+   ],
+   "unresolved_expected_includes": [],
+   "resolved_local_includes_direct": [
+    {
+     "include": "CGIncludes/Spine-Common.cginc",
+     "target": "Assets/Shader/CGIncludes/Spine-Common.cginc",
+     "sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+    }
+   ],
+   "unresolved_local_includes_direct": []
+  },
+  {
+   "shader_name": "Spine/SkeletonGraphic",
+   "present": true,
+   "relpath": "Assets/Shader/Spine_SkeletonGraphic.shader",
+   "guid": "67596d51ac0abdf4daa0fbfa538f70f3",
+   "sha256": "30e7f3f1f3412558226d97066f1c2a3c2877050590d42b7aee6b3f529dddb115",
+   "size": 2725,
+   "format": "shaderlab",
+   "stub": false,
+   "properties": [
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_CanvasGroupCompatible",
+    "_Color",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask",
+    "_UseUIAlphaClip",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "fallbacks": [],
+   "upstream_path": "spine/Spine-SkeletonGraphic.shader",
+   "upstream_sha256": "7bcc63323ad1ef410d647535bbab3141c1bd4342ddf027c2b430954121a89161",
+   "identical_normalized": true,
+   "upstream_properties": [
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_CanvasGroupCompatible",
+    "_Color",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask",
+    "_UseUIAlphaClip",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "properties_match_upstream": true,
+   "expected_local_includes": [
+    {
+     "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "from": "Assets/Shader/Spine_SkeletonGraphic.shader",
+     "expected_target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "upstream_name": "Spine-SkeletonGraphic-NormalPass.cginc",
+     "upstream_sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+    },
+    {
+     "include": "../../CGIncludes/Spine-Common.cginc",
+     "from": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "expected_target": "Assets/CGIncludes/Spine-Common.cginc",
+     "upstream_name": "Spine-Common.cginc",
+     "upstream_sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+    }
+   ],
+   "expected_package_includes": [
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    },
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    }
+   ],
+   "unresolved_expected_includes": [],
+   "resolved_local_includes_direct": [
+    {
+     "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+    }
+   ],
+   "unresolved_local_includes_direct": []
+  },
+  {
+   "shader_name": "Spine/SkeletonGraphic Additive",
+   "present": true,
+   "relpath": "Assets/Shader/Spine_SkeletonGraphic Additive.shader",
+   "guid": "8e9730d9b101f274483f160a66607acc",
+   "sha256": "e2509564da10d137df53307529c8760fb46f9eeab1d21f10b4dd6df33380b088",
+   "size": 2721,
+   "format": "shaderlab",
+   "stub": false,
+   "properties": [
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_CanvasGroupCompatible",
+    "_Color",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask",
+    "_UseUIAlphaClip",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "fallbacks": [],
+   "upstream_path": "spine/Spine-SkeletonGraphic-Additive.shader",
+   "upstream_sha256": "1e27804d67ffa31f012bb20eb8277ed78ead9adb07697eddb8160f533380fd29",
+   "identical_normalized": true,
+   "upstream_properties": [
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_CanvasGroupCompatible",
+    "_Color",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask",
+    "_UseUIAlphaClip",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "properties_match_upstream": true,
+   "expected_local_includes": [
+    {
+     "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "from": "Assets/Shader/Spine_SkeletonGraphic Additive.shader",
+     "expected_target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "upstream_name": "Spine-SkeletonGraphic-NormalPass.cginc",
+     "upstream_sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+    },
+    {
+     "include": "../../CGIncludes/Spine-Common.cginc",
+     "from": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "expected_target": "Assets/CGIncludes/Spine-Common.cginc",
+     "upstream_name": "Spine-Common.cginc",
+     "upstream_sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+    }
+   ],
+   "expected_package_includes": [
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    },
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    }
+   ],
+   "unresolved_expected_includes": [],
+   "resolved_local_includes_direct": [
+    {
+     "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+    }
+   ],
+   "unresolved_local_includes_direct": []
+  },
+  {
+   "shader_name": "Spine/SkeletonGraphic Multiply",
+   "present": true,
+   "relpath": "Assets/Shader/Spine_SkeletonGraphic Multiply.shader",
+   "guid": "9390e618d1722314dae190c7579ba26a",
+   "sha256": "8f9d6ce554fe1a7fe90ac1beaa4b49a54ec80d4ff8d3da29a2ec829cefde4854",
+   "size": 2739,
+   "format": "shaderlab",
+   "stub": false,
+   "properties": [
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_CanvasGroupCompatible",
+    "_Color",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask",
+    "_UseUIAlphaClip",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "fallbacks": [],
+   "upstream_path": "spine/Spine-SkeletonGraphic-Multiply.shader",
+   "upstream_sha256": "5ad8f89c2e89d9558a3982ce99890a9f3b385f36daf85ee8f14b4bb38ac6f275",
+   "identical_normalized": true,
+   "upstream_properties": [
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_CanvasGroupCompatible",
+    "_Color",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask",
+    "_UseUIAlphaClip",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "properties_match_upstream": true,
+   "expected_local_includes": [
+    {
+     "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "from": "Assets/Shader/Spine_SkeletonGraphic Multiply.shader",
+     "expected_target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "upstream_name": "Spine-SkeletonGraphic-NormalPass.cginc",
+     "upstream_sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+    },
+    {
+     "include": "../../CGIncludes/Spine-Common.cginc",
+     "from": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "expected_target": "Assets/CGIncludes/Spine-Common.cginc",
+     "upstream_name": "Spine-Common.cginc",
+     "upstream_sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+    }
+   ],
+   "expected_package_includes": [
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    },
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    }
+   ],
+   "unresolved_expected_includes": [],
+   "resolved_local_includes_direct": [
+    {
+     "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+    }
+   ],
+   "unresolved_local_includes_direct": []
+  },
+  {
+   "shader_name": "Spine/SkeletonGraphic Screen",
+   "present": true,
+   "relpath": "Assets/Shader/Spine_SkeletonGraphic Screen.shader",
+   "guid": "77ba2dc958ec9e949b37db53f7c8d17d",
+   "sha256": "a972c97e3b5c33471512504de50d7cad0c6d94e1d46f4507baeda8013b6d7330",
+   "size": 2732,
+   "format": "shaderlab",
+   "stub": false,
+   "properties": [
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_CanvasGroupCompatible",
+    "_Color",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask",
+    "_UseUIAlphaClip",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "fallbacks": [],
+   "upstream_path": "spine/Spine-SkeletonGraphic-Screen.shader",
+   "upstream_sha256": "7b0427654d15b5851203af941698c2451ae81a0695c9d66f4a14cb54d32940c8",
+   "identical_normalized": true,
+   "upstream_properties": [
+    "_MainTex",
+    "_StraightAlphaInput",
+    "_CanvasGroupCompatible",
+    "_Color",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask",
+    "_UseUIAlphaClip",
+    "_OutlineWidth",
+    "_UseScreenSpaceOutlineWidth",
+    "_OutlineColor",
+    "_Fill",
+    "_OutlineReferenceTexWidth",
+    "_ThresholdEnd",
+    "_OutlineSmoothness",
+    "_Use8Neighbourhood",
+    "_OutlineOpaqueAlpha",
+    "_OutlineMipLevel"
+   ],
+   "properties_match_upstream": true,
+   "expected_local_includes": [
+    {
+     "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "from": "Assets/Shader/Spine_SkeletonGraphic Screen.shader",
+     "expected_target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "upstream_name": "Spine-SkeletonGraphic-NormalPass.cginc",
+     "upstream_sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+    },
+    {
+     "include": "../../CGIncludes/Spine-Common.cginc",
+     "from": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "expected_target": "Assets/CGIncludes/Spine-Common.cginc",
+     "upstream_name": "Spine-Common.cginc",
+     "upstream_sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+    }
+   ],
+   "expected_package_includes": [
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    },
+    {
+     "include": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+     "package": "com.unity.render-pipelines.core",
+     "from": "Assets/CGIncludes/Spine-Common.cginc"
+    }
+   ],
+   "unresolved_expected_includes": [],
+   "resolved_local_includes_direct": [
+    {
+     "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+    }
+   ],
+   "unresolved_local_includes_direct": []
+  }
+ ],
+ "local_includes": [
+  {
+   "expected_target": "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc",
+   "include": "../CGIncludes/Spine-BlendModes-NormalPass.cginc",
+   "upstream_name": "Spine-BlendModes-NormalPass.cginc",
+   "referencing_shaders": [
+    "Spine/Blend Modes/Skeleton PMA Multiply"
+   ],
+   "present_in_project": true,
+   "sha256": "2b03c01a6548bc8a4422986e7b011fc9473c76207252738cc203e83f00886f3d",
+   "upstream_sha256": "2b03c01a6548bc8a4422986e7b011fc9473c76207252738cc203e83f00886f3d",
+   "matches_upstream": true
+  },
+  {
+   "expected_target": "Assets/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+   "include": "../CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+   "upstream_name": "Spine-BlendModes-ShadowCasterPass.cginc",
+   "referencing_shaders": [
+    "Spine/Blend Modes/Skeleton PMA Multiply"
+   ],
+   "present_in_project": true,
+   "sha256": "15901cc7d2310d9559911f363e12540b555dc84d6a27656ed5869172ada4896c",
+   "upstream_sha256": "15901cc7d2310d9559911f363e12540b555dc84d6a27656ed5869172ada4896c",
+   "matches_upstream": true
+  },
+  {
+   "expected_target": "Assets/CGIncludes/Spine-Common.cginc",
+   "include": "../../CGIncludes/Spine-Common.cginc",
+   "upstream_name": "Spine-Common.cginc",
+   "referencing_shaders": [
+    "Spine/Blend Modes/Skeleton PMA Multiply",
+    "Spine/SkeletonGraphic",
+    "Spine/SkeletonGraphic Additive",
+    "Spine/SkeletonGraphic Multiply",
+    "Spine/SkeletonGraphic Screen"
+   ],
+   "present_in_project": true,
+   "sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78",
+   "upstream_sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78",
+   "matches_upstream": true
+  },
+  {
+   "expected_target": "Assets/Shader/CGIncludes/Spine-Common.cginc",
+   "include": "CGIncludes/Spine-Common.cginc",
+   "upstream_name": "Spine-Common.cginc",
+   "referencing_shaders": [
+    "Spine/Skeleton"
+   ],
+   "present_in_project": true,
+   "sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78",
+   "upstream_sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78",
+   "matches_upstream": true
+  },
+  {
+   "expected_target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+   "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+   "upstream_name": "Spine-SkeletonGraphic-NormalPass.cginc",
+   "referencing_shaders": [
+    "Spine/SkeletonGraphic",
+    "Spine/SkeletonGraphic Additive",
+    "Spine/SkeletonGraphic Multiply",
+    "Spine/SkeletonGraphic Screen"
+   ],
+   "present_in_project": true,
+   "sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa",
+   "upstream_sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa",
+   "matches_upstream": true
+  }
+ ],
+ "extra_cginc_in_project": [
+  "Assets/Shader/TMPro.cginc",
+  "Assets/Shader/TMPro_Mobile.cginc",
+  "Assets/Shader/TMPro_Properties.cginc",
+  "Assets/Shader/TMPro_Surface.cginc"
+ ],
+ "package_prereqs": [
+  {
+   "package": "com.unity.render-pipelines.core",
+   "referenced_by": [
+    "Spine/Blend Modes/Skeleton PMA Multiply",
+    "Spine/Skeleton",
+    "Spine/SkeletonGraphic",
+    "Spine/SkeletonGraphic Additive",
+    "Spine/SkeletonGraphic Multiply",
+    "Spine/SkeletonGraphic Screen"
+   ],
+   "declared_in_manifest": false,
+   "embedded_dir": false,
+   "resolved": false
+  }
+ ],
+ "skeleton_data_assets": [
+  {
+   "relpath": "Assets/MonoBehaviour/Onani_SkeletonData.asset",
+   "guid": "f054f58931ac7914aa1eb7f7779cd090",
+   "sha256": "3b67dcd0aeca255fddbc096376580a57bb449419fddf390af5666d3622be6a9c",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/Onani_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/Onani.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/Onani.json",
+    "guid": "c9850a8662bbda24bae253a3e56f4fc9",
+    "sha256": "13f9c457063dd0198dafedf7de26aa943c15f8f0f2c210f3cb21dc40a9e81917",
+    "size": 18765,
+    "spine_version": "4.2.43",
+    "hash": "Drrgujy+bUo",
+    "images": "./images/",
+    "counts": {
+     "bones": 12,
+     "slots": 4,
+     "skins": 1,
+     "animations": 6,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/Sleep_Body1_SkeletonData.asset",
+   "guid": "959a31fd4f0534449afb0bdee855e225",
+   "sha256": "0113fa133305fa2cbc7e538a85624b6297c43f90c9de5adc743310dcb166a470",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/Sleep_Body1_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/Sleep_Body1.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/Sleep_Body1.json",
+    "guid": "50f915408e35de940b32443a3ee4cbff",
+    "sha256": "f1806119883854bc8ea3370dbf0a150d1259a19019889ed4a554804dcc6a2f8a",
+    "size": 29238,
+    "spine_version": "4.2.43",
+    "hash": "rXJDxLC0ZkU",
+    "images": "./images2/",
+    "counts": {
+     "bones": 20,
+     "slots": 21,
+     "skins": 1,
+     "animations": 7,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/Sleep_Body2-1_Boobs_SkeletonData.asset",
+   "guid": "be39cc6cc6f6b6a4196f3481a3640ea2",
+   "sha256": "b8b549d91deb5cd24ab7899a88ca6dc107c36509936f9e0ec278dd609d5d88b4",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/Sleep_Body2-1_Boobs_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/Sleep_Body2-1_Boobs.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/Sleep_Body2-1_Boobs.json",
+    "guid": "01168a0b510b8b645aaf985531e0cb31",
+    "sha256": "07893e4aebd1c7cf61fcc00743874b1e03c8d03feef63e1b00e41e56bc2105c7",
+    "size": 18438,
+    "spine_version": "4.2.43",
+    "hash": "V5uiJMMTGQ0",
+    "images": "./images/",
+    "counts": {
+     "bones": 17,
+     "slots": 7,
+     "skins": 1,
+     "animations": 1,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/Sleep_Body2-1_Face_SkeletonData.asset",
+   "guid": "bab975ea0d2de684c9f6235b12b6896a",
+   "sha256": "0155bc8b53be578e80d0fcbc793df83af91a9cfac4d80a855283e09b887d5adc",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/Sleep_Body2-1_Face_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/Sleep_Body2-1_Face.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/Sleep_Body2-1_Face.json",
+    "guid": "ec1faf6c0e8695f46b66c1c740b806af",
+    "sha256": "dea12262d4df598d5e9d8bcc904483f622e657ddc5ad796ea1290c65d7e071d1",
+    "size": 25957,
+    "spine_version": "4.2.43",
+    "hash": "d43fiefmEbo",
+    "images": "./images2/",
+    "counts": {
+     "bones": 21,
+     "slots": 17,
+     "skins": 1,
+     "animations": 5,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_1_SkeletonData.asset",
+   "guid": "6769f7cb08f84344a81f530b1132e277",
+   "sha256": "27859bd3768ce26f19c3325473499b420b642619ce75fbe7543112d39c30c70d",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/arin_1_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/arin_1.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/arin_1.json",
+    "guid": "4e63ab55a1635874ba01e76ff12620bc",
+    "sha256": "f21b82a87b97c09a56ecd8561c998a936a1ec4ee51708922c938f50087a0a5d6",
+    "size": 2494118,
+    "spine_version": "4.2.43",
+    "hash": "XccLkIpuXgU",
+    "images": "./images/",
+    "counts": {
+     "bones": 364,
+     "slots": 85,
+     "skins": 1,
+     "animations": 65,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_2-1_SkeletonData.asset",
+   "guid": "65b9b135e623da649b778108b5e8f7cf",
+   "sha256": "c7ca6149be0eec3bc85f2f37fba11230c9279ad100859b4aa51e240c8c906231",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/arin_2-1_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/arin_2-1.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/arin_2-1.json",
+    "guid": "08b7b19b6d5aa9d4989a8e48e7023b32",
+    "sha256": "f2b0ddcfbfff4ecf321a795a310e8ea9cc22d18d310b1abfb8a4adda9a9e3c76",
+    "size": 1787343,
+    "spine_version": "4.2.43",
+    "hash": "4Iy/K33TTwg",
+    "images": "./images/",
+    "counts": {
+     "bones": 347,
+     "slots": 85,
+     "skins": 1,
+     "animations": 93,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_2-2_SkeletonData.asset",
+   "guid": "c57237368f73f5942b67e79ac88b4fab",
+   "sha256": "f005b2a9583e339fea9ce668871db422c871e0542d607b09974476f5d9c47f63",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/arin_2-2_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/arin_2-2.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/arin_2-2.json",
+    "guid": "8e60230a1e6959a4fa48cbc1696067e2",
+    "sha256": "8c609c3ff5aae0f680af2741abbe8f864275f77f7eb941d31e89fb83dc49f047",
+    "size": 1362860,
+    "spine_version": "4.2.43",
+    "hash": "1J2BPAtIv58",
+    "images": "./images/",
+    "counts": {
+     "bones": 335,
+     "slots": 85,
+     "skins": 1,
+     "animations": 78,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_3_SkeletonData.asset",
+   "guid": "f2f4746fc3da99b4c8e0bd46fa8163f2",
+   "sha256": "2f251fb0db0dd4fbded2fe799a8e3a502f40c4275f297e7065491eedb5cf3ba6",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/arin_3_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/arin_3.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/arin_3.json",
+    "guid": "bf468a23d2cfee34894dc839a16f546d",
+    "sha256": "71c8a04384955e372317610e9c31bf3dd25dedb6683f5778b4e59455047d8896",
+    "size": 2375661,
+    "spine_version": "4.2.43",
+    "hash": "DMOShXiLIQc",
+    "images": "./images/",
+    "counts": {
+     "bones": 526,
+     "slots": 117,
+     "skins": 1,
+     "animations": 116,
+     "events": 0,
+     "ik": 0,
+     "transform": 2,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_Hand_SkeletonData.asset",
+   "guid": "b0ac9b710e65d6f458fff06223dc64ab",
+   "sha256": "ada807a050b95a533f59d8977a3e0095a81aea75fd282ab565cc8e25da318753",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/arin_Hand_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/arin_Hand.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/arin_Hand.json",
+    "guid": "f99c152c299e9e74784a239caa64465c",
+    "sha256": "99cf75500224216770edc4a1c058faaea67e09c1465893b967b89d2fe8d7ca63",
+    "size": 36968,
+    "spine_version": "4.2.43",
+    "hash": "H6I68GlzjHE",
+    "images": "./images/",
+    "counts": {
+     "bones": 42,
+     "slots": 2,
+     "skins": 1,
+     "animations": 3,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_title_SkeletonData.asset",
+   "guid": "b10f7a940c5066946a41408c3afa43c7",
+   "sha256": "b625cbd9f0094c5bf908aebec4ef199433aa768acd422e03f2353381e0dffd06",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/arin_title_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/arin_title.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/arin_title.json",
+    "guid": "2cacb9a02929f204ab610c9c4808b7bb",
+    "sha256": "f1369e63ad1437cbcd90a2d0a0e8d4f1e4461bb2f7a17d1afee9bc031c50db6f",
+    "size": 1616969,
+    "spine_version": "4.2.43",
+    "hash": "ReDxnrFoTYY",
+    "images": "./images/",
+    "counts": {
+     "bones": 266,
+     "slots": 36,
+     "skins": 1,
+     "animations": 5,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/cut_4_SkeletonData.asset",
+   "guid": "f0bdbb30d18583f4abd6213eeefd2663",
+   "sha256": "09a86c5e613c3b314d5798a8ab2fc6d7db32cfd7361caedba5608e662cb90c83",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/cut_4_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/cut_4.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/cut_4.json",
+    "guid": "4d551f1b8acf10f45b701147be65e3bf",
+    "sha256": "4f0b4630d9885a0fec05c4dd3358cb45037f3db1d0d3d4da7e8c41c273126f05",
+    "size": 1369,
+    "spine_version": "4.2.43",
+    "hash": "9mSNDQ/Rr1o",
+    "images": "./images/",
+    "counts": {
+     "bones": 1,
+     "slots": 4,
+     "skins": 1,
+     "animations": 1,
+     "events": 0,
+     "ik": 0,
+     "transform": 0,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 0,
+    "entries": []
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/cut_face2_SkeletonData.asset",
+   "guid": "53cd3db0a7c6f3a4bbcc97380ee3d60b",
+   "sha256": "efd7cb8a8a1f42ed85c51e67736beb7cc0a6b6b18104c5433f63f6589f361b6d",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/cut_face2_Atlas.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/cut_face2.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/cut_face2.json",
+    "guid": "c1fcc2cddcbcee34db220eccb5c8b774",
+    "sha256": "43959b06eebc4e173002bde739be47581d4e541655cc85d08f713ab7d751a75b",
+    "size": 17078674,
+    "spine_version": "4.2.43",
+    "hash": "czfeeYWY+zQ",
+    "images": "./images/",
+    "counts": {
+     "bones": 78,
+     "slots": 68,
+     "skins": 1,
+     "animations": 656,
+     "events": 1,
+     "ik": 0,
+     "transform": 1,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 1,
+    "entries": [
+     {
+      "kind": "multiplyMaterials",
+      "pageName": "cut_face2.png",
+      "material_guid": "841da529507db1f4b96486e6ca31bcfd",
+      "material": "Assets/Material/cut_face2_Material-Multiply.mat",
+      "shader": "Spine/Blend Modes/Skeleton PMA Multiply",
+      "kind_state": "shader"
+     }
+    ]
+   }
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/cut_face2_SkeletonData_0.asset",
+   "guid": "bdda9f0fbbd958648b6435b751992011",
+   "sha256": "de2ac656874031872a5981195160acf270edced7753e5105a647a119dfc905ff",
+   "issues": [],
+   "shader_issues": [],
+   "script_guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "script_resolves_to": "Assets/Plugins/spine-unity.dll",
+   "atlas_assets": [
+    "Assets/MonoBehaviour/cut_face2_Atlas_0.asset"
+   ],
+   "skeleton_json": "Assets/TextAsset/cut_face2_0.json",
+   "skeleton": {
+    "valid": true,
+    "errors": [],
+    "relpath": "Assets/TextAsset/cut_face2_0.json",
+    "guid": "2159d45b0301509448749f6b88ab8595",
+    "sha256": "8cb3e2ac62c02468669a9e13385f3ec3f6b526cc53eba28876185c245c52212f",
+    "size": 17078570,
+    "spine_version": "4.2.43",
+    "hash": "dc5ZnOvSl9A",
+    "images": "./images/",
+    "counts": {
+     "bones": 78,
+     "slots": 68,
+     "skins": 1,
+     "animations": 656,
+     "events": 1,
+     "ik": 0,
+     "transform": 1,
+     "path": 0
+    },
+    "skin_names": [
+     "default"
+    ],
+    "has_audio": true
+   },
+   "blend_mode_materials": {
+    "requires": 1,
+    "entries": [
+     {
+      "kind": "multiplyMaterials",
+      "pageName": "cut_face2.png",
+      "material_guid": "7ff34366e94426c478abf22dd30212aa",
+      "material": "Assets/Material/cut_face2_Material-Multiply_0.mat",
+      "shader": "Spine/Blend Modes/Skeleton PMA Multiply",
+      "kind_state": "shader"
+     }
+    ]
+   }
+  }
+ ],
+ "atlas_assets": [
+  {
+   "relpath": "Assets/MonoBehaviour/Onani_Atlas.asset",
+   "guid": "94bb6b399c2cae14f8d1ec3c59bee477",
+   "sha256": "c91caa25088747a6c342f0b3a1846ef535f98304d89c3363306c03ad756caf51",
+   "issues": [],
+   "atlas_file_guid": "2b04a2bd60454914aaaa2cdab742a721",
+   "atlas_file": "Assets/TextAsset/Onani.atlas.txt",
+   "atlas_file_sha256": "4f92f8e743953e915130e33bd03ce696caa10107cdd21e694e51009faba85e96",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "Onani.png",
+     "atlas_size": [
+      4080,
+      528
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 4,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/Onani.png",
+     "png_guid": "0c7de1c1517f6dd4aae77021128dce38",
+     "png_sha256": "dd467df95167ebe3ab5cc163936e046362bae7be0a0718133cf69d3b656371b7",
+     "png_size": [
+      2048,
+      265
+     ],
+     "png_importer": {
+      "maxTextureSize": 2048,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       2048,
+       2048
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      0.50196,
+      0.50189
+     ],
+     "pre_scaled_proportional": true,
+     "note": "PNG is proportionally pre-scaled 0.5020x of atlas page size (4080x528 -> 2048x265); normalized UVs remain valid",
+     "material_guid": "5812b41033bb10a4a9d687c35be67565",
+     "material": "Assets/Material/Onani_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "0c7de1c1517f6dd4aae77021128dce38"
+     ],
+     "material_maintex": "Assets/Texture2D/Onani.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 4,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/Sleep_Body1_Atlas.asset",
+   "guid": "aa3a47b1371fdc34187cab4455063c69",
+   "sha256": "943e0be9c77570d998e622c590411dec4d521997b1ad31313ce73073e8ac72b2",
+   "issues": [],
+   "atlas_file_guid": "b1bfd626a693bd24faab96cf466b84a1",
+   "atlas_file": "Assets/TextAsset/Sleep_Body1.atlas.txt",
+   "atlas_file_sha256": "6d9e98c01c8fb233cae3fab4b869e225992cbe68fa4b5ba8e368100d745f13b6",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "Sleep_Body1.png",
+     "atlas_size": [
+      4548,
+      4064
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 17,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/Sleep_Body1.png",
+     "png_guid": "510e9935978436244b036db7b9402680",
+     "png_sha256": "63037de89ae5c5a5e3eda683b840596a13100b6309c8daf9acc5396fb5d36e93",
+     "png_size": [
+      4548,
+      4064
+     ],
+     "png_importer": {
+      "maxTextureSize": 8192,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       8192,
+       8192
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "bf691896c6be8464e82714f9d12daf50",
+     "material": "Assets/Material/Sleep_Body1_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "510e9935978436244b036db7b9402680"
+     ],
+     "material_maintex": "Assets/Texture2D/Sleep_Body1.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 17,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/Sleep_Body2-1_Boobs_Atlas.asset",
+   "guid": "21f991bf3cccbad4d84586e5e44588c6",
+   "sha256": "9da368791702368fdc0ea2c50a73504183e171126cff70ad47f067ed4823735d",
+   "issues": [],
+   "atlas_file_guid": "87238fedbf9960c42b3870d26a3555cc",
+   "atlas_file": "Assets/TextAsset/Sleep_Body2-1_Boobs.atlas.txt",
+   "atlas_file_sha256": "13c6dea949cc32956f01b126de7f079834bd07d8a6a0c284f7e66dbf65b86160",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "Sleep_Body2-1_Boobs.png",
+     "atlas_size": [
+      7696,
+      4376
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 16,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/Sleep_Body2-1_Boobs.png",
+     "png_guid": "588b274b63a98104d857ded93a392a80",
+     "png_sha256": "b94883e9548c10bc0117aebf629a4b11628591359cd3e8ce07fb6afc2cbc4a08",
+     "png_size": [
+      7696,
+      4376
+     ],
+     "png_importer": {
+      "maxTextureSize": 8192,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       8192,
+       8192
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "d90a84b95c9fb82458b54b78dd62beb7",
+     "material": "Assets/Material/Sleep_Body2-1_Boobs_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "588b274b63a98104d857ded93a392a80"
+     ],
+     "material_maintex": "Assets/Texture2D/Sleep_Body2-1_Boobs.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 16,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/Sleep_Body2-1_Face_Atlas.asset",
+   "guid": "0fc8d7d4792b47044a2987a0b6505dfa",
+   "sha256": "bd95db864c9ab9c6cac7c7420122f5cc45cc6024b7051ae06c4ee9eb0abba598",
+   "issues": [],
+   "atlas_file_guid": "619ab752b0b539a4d8cb1f733ca9d4ac",
+   "atlas_file": "Assets/TextAsset/Sleep_Body2-1_Face.atlas.txt",
+   "atlas_file_sha256": "ad69b4a002b67b244cedaf0b8d9f763b9f49c9dc97dc800194fef8c3710db359",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "Sleep_Body2-1_Face.png",
+     "atlas_size": [
+      3880,
+      4088
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 21,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/Sleep_Body2-1_Face.png",
+     "png_guid": "73c9bb5240c84494597f8d3087ae5255",
+     "png_sha256": "3ba27ce6bd61da3274166b68a4d1b5f6d5756d3c2c61e7b9067c90d40b26949b",
+     "png_size": [
+      3880,
+      4088
+     ],
+     "png_importer": {
+      "maxTextureSize": 4096,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       4096,
+       4096
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "e5141f0e7e60f704787603d2bfc5f863",
+     "material": "Assets/Material/Sleep_Body2-1_Face_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "73c9bb5240c84494597f8d3087ae5255"
+     ],
+     "material_maintex": "Assets/Texture2D/Sleep_Body2-1_Face.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 21,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_1_Atlas.asset",
+   "guid": "9d1878f48f292714a8fc5c7bd056b318",
+   "sha256": "9b4855ecfc677ab295a5e95116a067ea44f8044ea73068fdc31b36aa4f0d0e9e",
+   "issues": [],
+   "atlas_file_guid": "699f16ab87655484ba35e1800a90dfc5",
+   "atlas_file": "Assets/TextAsset/arin_1.atlas.txt",
+   "atlas_file_sha256": "eea5932d0ef3fe002dfbc087b220a599b4354e1e7a0e68f42b14d3513b70a5dd",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "arin_1.png",
+     "atlas_size": [
+      1824,
+      2060
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 46,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/arin_1.png",
+     "png_guid": "8c7f26fa5054a964eba0f65c4f9ca62b",
+     "png_sha256": "8aab867f04c9d4ddf8446d1e374baca33b8d9afcaaab8863416c3c6d2d621b1e",
+     "png_size": [
+      1824,
+      2060
+     ],
+     "png_importer": {
+      "maxTextureSize": 4096,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       4096,
+       4096
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "ac8e0464fd20c454793dbc16ebbd21cf",
+     "material": "Assets/Material/arin_1_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "8c7f26fa5054a964eba0f65c4f9ca62b"
+     ],
+     "material_maintex": "Assets/Texture2D/arin_1.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 46,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_2-1_Atlas.asset",
+   "guid": "902667eb93f73104f9eb928be7086605",
+   "sha256": "30f461ea2c94ceeb903954915be5172eb53de52db51ad3c86db8323a9e88c209",
+   "issues": [],
+   "atlas_file_guid": "47f2aa626936c4446ae49c89a57d4abe",
+   "atlas_file": "Assets/TextAsset/arin_2-1.atlas.txt",
+   "atlas_file_sha256": "07a780beeaac5dfa77ae53d4094ad468b30a0d37a3e208e2aef16210379529b7",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "arin_2-1.png",
+     "atlas_size": [
+      3008,
+      1108
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 43,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/arin_2-1.png",
+     "png_guid": "65c4acd28e1217949a6f1ea045758273",
+     "png_sha256": "df164dd2b919487ab3972bf657e248deaa9bd9c16f5dddb8c0850fe4f80799e1",
+     "png_size": [
+      3008,
+      1108
+     ],
+     "png_importer": {
+      "maxTextureSize": 4096,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       4096,
+       4096
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "4619e76dd7d53de4893e4f80e387aa95",
+     "material": "Assets/Material/arin_2-1_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "65c4acd28e1217949a6f1ea045758273"
+     ],
+     "material_maintex": "Assets/Texture2D/arin_2-1.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 43,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_2-2_Atlas.asset",
+   "guid": "e25cbfd7839eee54f9011288b4d2845f",
+   "sha256": "cab1238739fee0560d861a12432512b0053accf16d5734312101fd57a72f4a30",
+   "issues": [],
+   "atlas_file_guid": "3d384c3578247dc4b908b9cb11538870",
+   "atlas_file": "Assets/TextAsset/arin_2-2.atlas.txt",
+   "atlas_file_sha256": "e0c36a95b5eb53245665dd96196b99f4eb8e3c9d8ff5809dee78eba296236537",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "arin_2-2.png",
+     "atlas_size": [
+      2364,
+      2060
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 65,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/arin_2-2.png",
+     "png_guid": "cc7000aba04c4e844b15e0e5f63665e2",
+     "png_sha256": "c5bccc746dcd887af5c68b4b2385dc448a1842e0128f1394fae0e84275d9e389",
+     "png_size": [
+      2364,
+      2060
+     ],
+     "png_importer": {
+      "maxTextureSize": 4096,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       4096,
+       4096
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "814bd28f3d31f9049a520ac7d60af76b",
+     "material": "Assets/Material/arin_2-2_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "cc7000aba04c4e844b15e0e5f63665e2"
+     ],
+     "material_maintex": "Assets/Texture2D/arin_2-2.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 65,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_3_Atlas.asset",
+   "guid": "d532de382a7538943b3d56af6e67f8bd",
+   "sha256": "c88ab8f042d173ca6e99a1f209cbdc0f4322983beb0f7222e076f084d3ff5bfd",
+   "issues": [],
+   "atlas_file_guid": "c01c8a528ba77fe45891eed8d7de4403",
+   "atlas_file": "Assets/TextAsset/arin_3.atlas.txt",
+   "atlas_file_sha256": "91359c26fb40d18052be79d9cc13171a32d8dea9b647a214f3e15ca1f833b8b7",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "arin_3.png",
+     "atlas_size": [
+      6288,
+      968
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 68,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/arin_3.png",
+     "png_guid": "12c3b0983b5e32745b81f51a94f231bc",
+     "png_sha256": "80669063306aefd0bad60e1d84aa427869787c4699bf6e22dacb1800b3d4127f",
+     "png_size": [
+      6288,
+      968
+     ],
+     "png_importer": {
+      "maxTextureSize": 8192,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       8192,
+       8192
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "7b257831c91a927458ef45b85a1da4e5",
+     "material": "Assets/Material/arin_3_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "12c3b0983b5e32745b81f51a94f231bc"
+     ],
+     "material_maintex": "Assets/Texture2D/arin_3.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 68,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_Hand_Atlas.asset",
+   "guid": "3edaeff827458b24ea48ff4fc4c20dbf",
+   "sha256": "dc1dd8adf87bccb3c65d1c532ddff4e107b772da8da44b2773e6198b08d041db",
+   "issues": [],
+   "atlas_file_guid": "cde63f9f9cf9d414a84cd002aa424f8d",
+   "atlas_file": "Assets/TextAsset/arin_Hand.atlas.txt",
+   "atlas_file_sha256": "70f211cc4b4dae5fa3c06b8203bee472e6f096ccd67bcdf91bdc10d252927bb2",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "arin_Hand.png",
+     "atlas_size": [
+      236,
+      288
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 1,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/arin_Hand.png",
+     "png_guid": "6125ab1fb8b2cc9498da96b519488334",
+     "png_sha256": "63b853b7f25337d6e056ff78f9cee6e23ba8d20129eaa37c68a529fc112a6faf",
+     "png_size": [
+      236,
+      288
+     ],
+     "png_importer": {
+      "maxTextureSize": 2048,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       2048,
+       2048
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "b4b41a86c5eaed14ea32d5e18eb63e0d",
+     "material": "Assets/Material/arin_Hand_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "6125ab1fb8b2cc9498da96b519488334"
+     ],
+     "material_maintex": "Assets/Texture2D/arin_Hand.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 1,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/arin_title_Atlas.asset",
+   "guid": "b5d987b4140ce0b44879e71f7c32d13d",
+   "sha256": "077fccb2203aed2959a54d76e6e9b0777a55843f190064adbfbe82b8f35537e0",
+   "issues": [],
+   "atlas_file_guid": "5bc8913a7cc8131409d25c014ae2b9cf",
+   "atlas_file": "Assets/TextAsset/arin_title.atlas.txt",
+   "atlas_file_sha256": "27410c61cbc905538dc3f8bb588567b20b93ad0fa062cc26a7702833d6eb12a8",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "arin_title.png",
+     "atlas_size": [
+      2108,
+      2056
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 35,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/arin_title.png",
+     "png_guid": "ef4694e0fb4eb6643b9a9b8aba3ae42f",
+     "png_sha256": "837e28b176947895e1d2843b1a56faf8a19d3d6726ab41ac58bcaddaa46d3271",
+     "png_size": [
+      2108,
+      2056
+     ],
+     "png_importer": {
+      "maxTextureSize": 4096,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       4096,
+       4096
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "f7bcfc46b399c8946baebe8073cc3102",
+     "material": "Assets/Material/arin_title_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "ef4694e0fb4eb6643b9a9b8aba3ae42f"
+     ],
+     "material_maintex": "Assets/Texture2D/arin_title.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 35,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/cut_4_Atlas.asset",
+   "guid": "7eb455d8afb031347aae02f93c924f45",
+   "sha256": "cfd9837024736b2a3e2c97985e76b1042f0447a9d4940a333a733a99f3fba00a",
+   "issues": [],
+   "atlas_file_guid": "7e07308520c639a46a9508e87b690fea",
+   "atlas_file": "Assets/TextAsset/cut_4.atlas.txt",
+   "atlas_file_sha256": "3b5524c400c836138fd256a7cf3b5a0d30f99d325832d3f106c85ac95bf278d3",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "cut_4.png",
+     "atlas_size": [
+      1820,
+      1800
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 3,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/cut_4.png",
+     "png_guid": "058355ae90fec204bbaf42132d5fec4d",
+     "png_sha256": "095092f7b20a21ac3ee9aff10e6686d04870361587a7c9d71fe5ad035641ef6e",
+     "png_size": [
+      1820,
+      1800
+     ],
+     "png_importer": {
+      "maxTextureSize": 2048,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 29,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       2048,
+       2048
+      ],
+      "wrap": [
+       0,
+       0,
+       0
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "note_wrap": "wrap mode Repeat (0) on atlas page; Clamp (1) expected to avoid edge bleed",
+     "material_guid": "9cbb58ffc2c1c2b4b817d49b4cfdd4c7",
+     "material": "Assets/Material/cut_4_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "058355ae90fec204bbaf42132d5fec4d"
+     ],
+     "material_maintex": "Assets/Texture2D/cut_4.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 3,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/cut_face2_Atlas.asset",
+   "guid": "1d0ca85afe435af41bac6e3105aff53a",
+   "sha256": "e935a4960447bf4edfffeddc72de91e0600f7d06dc7bc6dfef0ea369e1212668",
+   "issues": [],
+   "atlas_file_guid": "75a6abb9a96b9254aaf1d950e56cd0f1",
+   "atlas_file": "Assets/TextAsset/cut_face2.atlas.txt",
+   "atlas_file_sha256": "0b060ae19600f8607ccf03b343b5bdb476544b63983b50c2ac0a55fc12ca3c04",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "cut_face2.png",
+     "atlas_size": [
+      2172,
+      4048
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 119,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/cut_face2.png",
+     "png_guid": "cd42044c12be2344583b41dfcc520ee5",
+     "png_sha256": "d8281b697bbb6b926d397f1a1775cd3dab59f6d188852b1c95f0952e2bbdc7e5",
+     "png_size": [
+      2172,
+      4048
+     ],
+     "png_importer": {
+      "maxTextureSize": 4096,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       4096,
+       4096
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "d54192ca484a6a144b16042375a1ec9d",
+     "material": "Assets/Material/cut_face2_Material.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "cd42044c12be2344583b41dfcc520ee5"
+     ],
+     "material_maintex": "Assets/Texture2D/cut_face2.png"
+    }
+   ],
+   "materials": [],
+   "region_total": 119,
+   "pma_all_true": true
+  },
+  {
+   "relpath": "Assets/MonoBehaviour/cut_face2_Atlas_0.asset",
+   "guid": "d3546b3b6ca2ce945bb6390d883d8021",
+   "sha256": "192fe40341108e1da31cc0b893d27fba5e32460b288345b6f355a31a7b51d791",
+   "issues": [],
+   "atlas_file_guid": "0b452cd800c7f8141bc87eaf630ba74b",
+   "atlas_file": "Assets/TextAsset/cut_face2.atlas_0.txt",
+   "atlas_file_sha256": "0b060ae19600f8607ccf03b343b5bdb476544b63983b50c2ac0a55fc12ca3c04",
+   "atlas_parse_errors": [],
+   "pages": [
+    {
+     "name": "cut_face2.png",
+     "atlas_size": [
+      2172,
+      4048
+     ],
+     "filter": "Linear,Linear",
+     "pma": "true",
+     "region_count": 119,
+     "issues": [],
+     "shader_issues": [],
+     "png": "Assets/Texture2D/cut_face2.png",
+     "png_guid": "cd42044c12be2344583b41dfcc520ee5",
+     "png_sha256": "d8281b697bbb6b926d397f1a1775cd3dab59f6d188852b1c95f0952e2bbdc7e5",
+     "png_size": [
+      2172,
+      4048
+     ],
+     "png_importer": {
+      "maxTextureSize": 4096,
+      "enableMipMap": 0,
+      "nPOTScale": 0,
+      "textureFormat": 4,
+      "textureCompression": 2,
+      "alphaIsTransparency": 1,
+      "sRGBTexture": 0,
+      "maxTextureSizes": [
+       4096,
+       4096
+      ],
+      "wrap": [
+       1,
+       1,
+       1
+      ],
+      "platforms": [
+       "DefaultTexturePlatform"
+      ]
+     },
+     "png_to_atlas_scale": [
+      1.0,
+      1.0
+     ],
+     "pre_scaled_proportional": true,
+     "material_guid": "f011476fd4e465540adb2ca66f9dba9c",
+     "material": "Assets/Material/cut_face2_Material_0.mat",
+     "material_shader": "Spine/Skeleton",
+     "material_kind": "shader",
+     "material_maintex_guids": [
+      "a400b898c85c58a409531dc6a17be297"
+     ],
+     "material_maintex": "Assets/Texture2D/cut_face2_0.png",
+     "note_duplicate_texture": "material _MainTex Assets/Texture2D/cut_face2_0.png is a byte-identical duplicate of page PNG Assets/Texture2D/cut_face2.png (sha256 d8281b697bbb)"
+    }
+   ],
+   "materials": [],
+   "region_total": 119,
+   "pma_all_true": true
+  }
+ ],
+ "all_atlas_texts": [
+  "Assets/TextAsset/Onani.atlas.txt",
+  "Assets/TextAsset/Sleep_Body1.atlas.txt",
+  "Assets/TextAsset/Sleep_Body2-1_Boobs.atlas.txt",
+  "Assets/TextAsset/Sleep_Body2-1_Face.atlas.txt",
+  "Assets/TextAsset/arin_1.atlas.txt",
+  "Assets/TextAsset/arin_2-1.atlas.txt",
+  "Assets/TextAsset/arin_2-2.atlas.txt",
+  "Assets/TextAsset/arin_3.atlas.txt",
+  "Assets/TextAsset/arin_Hand.atlas.txt",
+  "Assets/TextAsset/arin_title.atlas.txt",
+  "Assets/TextAsset/cut_4.atlas.txt",
+  "Assets/TextAsset/cut_face2.atlas.txt",
+  "Assets/TextAsset/cut_face2.atlas_0.txt"
+ ],
+ "unused_atlas_texts": [],
+ "unused_atlas_assets": [],
+ "spine_materials": [
+  {
+   "material": "Assets/Material/Onani_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/SkeletonGraphicAdditive.mat",
+   "shader": "Spine/SkeletonGraphic Additive",
+   "shader_kind": "shader",
+   "attached_to_atlas": false
+  },
+  {
+   "material": "Assets/Material/SkeletonGraphicDefault.mat",
+   "shader": "Spine/SkeletonGraphic",
+   "shader_kind": "shader",
+   "attached_to_atlas": false
+  },
+  {
+   "material": "Assets/Material/SkeletonGraphicMultiply.mat",
+   "shader": "Spine/SkeletonGraphic Multiply",
+   "shader_kind": "shader",
+   "attached_to_atlas": false
+  },
+  {
+   "material": "Assets/Material/SkeletonGraphicScreen.mat",
+   "shader": "Spine/SkeletonGraphic Screen",
+   "shader_kind": "shader",
+   "attached_to_atlas": false
+  },
+  {
+   "material": "Assets/Material/Sleep_Body1_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/Sleep_Body2-1_Boobs_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/Sleep_Body2-1_Face_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/arin_1_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/arin_2-1_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/arin_2-2_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/arin_3_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/arin_Hand_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/arin_title_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/cut_4_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/cut_face2_Material-Multiply.mat",
+   "shader": "Spine/Blend Modes/Skeleton PMA Multiply",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/cut_face2_Material-Multiply_0.mat",
+   "shader": "Spine/Blend Modes/Skeleton PMA Multiply",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/cut_face2_Material.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  },
+  {
+   "material": "Assets/Material/cut_face2_Material_0.mat",
+   "shader": "Spine/Skeleton",
+   "shader_kind": "shader",
+   "attached_to_atlas": true
+  }
+ ],
+ "unattached_spine_materials": [
+  "Assets/Material/SkeletonGraphicAdditive.mat",
+  "Assets/Material/SkeletonGraphicDefault.mat",
+  "Assets/Material/SkeletonGraphicMultiply.mat",
+  "Assets/Material/SkeletonGraphicScreen.mat"
+ ],
+ "scene_refs": {
+  "skeletonDataAssets": {
+   "Assets/MonoBehaviour/arin_3_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/cut_face2_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/arin_2-2_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/cut_face2_SkeletonData_0.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/Sleep_Body1_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/arin_2-1_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/Sleep_Body2-1_Face_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/Sleep_Body2-1_Boobs_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/arin_1_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/Onani_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/arin_Hand_SkeletonData.asset": [
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "Assets/MonoBehaviour/cut_4_SkeletonData.asset": [
+    "Assets/Scenes/Opening.unity"
+   ],
+   "Assets/MonoBehaviour/arin_title_SkeletonData.asset": [
+    "Assets/Scenes/StartMenu.unity"
+   ]
+  },
+  "atlasAssets": {},
+  "materials": {
+   "Assets/Material/SkeletonGraphicAdditive.mat": [
+    "Assets/Scenes/MassageRoom.unity",
+    "Assets/Scenes/Opening.unity",
+    "Assets/Scenes/StartMenu.unity"
+   ],
+   "Assets/Material/SkeletonGraphicScreen.mat": [
+    "Assets/Scenes/MassageRoom.unity",
+    "Assets/Scenes/Opening.unity",
+    "Assets/Scenes/StartMenu.unity"
+   ],
+   "Assets/Material/SkeletonGraphicDefault.mat": [
+    "Assets/Scenes/MassageRoom.unity",
+    "Assets/Scenes/Opening.unity",
+    "Assets/Scenes/StartMenu.unity"
+   ],
+   "Assets/Material/SkeletonGraphicMultiply.mat": [
+    "Assets/Scenes/MassageRoom.unity",
+    "Assets/Scenes/Opening.unity",
+    "Assets/Scenes/StartMenu.unity"
+   ]
+  },
+  "skeletonDataAsset_fields": [
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "be39cc6cc6f6b6a4196f3481a3640ea2",
+    "resolved": "Assets/MonoBehaviour/Sleep_Body2-1_Boobs_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "6769f7cb08f84344a81f530b1132e277",
+    "resolved": "Assets/MonoBehaviour/arin_1_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "c57237368f73f5942b67e79ac88b4fab",
+    "resolved": "Assets/MonoBehaviour/arin_2-2_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "65b9b135e623da649b778108b5e8f7cf",
+    "resolved": "Assets/MonoBehaviour/arin_2-1_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "b0ac9b710e65d6f458fff06223dc64ab",
+    "resolved": "Assets/MonoBehaviour/arin_Hand_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "c57237368f73f5942b67e79ac88b4fab",
+    "resolved": "Assets/MonoBehaviour/arin_2-2_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "f054f58931ac7914aa1eb7f7779cd090",
+    "resolved": "Assets/MonoBehaviour/Onani_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "6769f7cb08f84344a81f530b1132e277",
+    "resolved": "Assets/MonoBehaviour/arin_1_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "f2f4746fc3da99b4c8e0bd46fa8163f2",
+    "resolved": "Assets/MonoBehaviour/arin_3_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "53cd3db0a7c6f3a4bbcc97380ee3d60b",
+    "resolved": "Assets/MonoBehaviour/cut_face2_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "65b9b135e623da649b778108b5e8f7cf",
+    "resolved": "Assets/MonoBehaviour/arin_2-1_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "bab975ea0d2de684c9f6235b12b6896a",
+    "resolved": "Assets/MonoBehaviour/Sleep_Body2-1_Face_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "f2f4746fc3da99b4c8e0bd46fa8163f2",
+    "resolved": "Assets/MonoBehaviour/arin_3_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "bdda9f0fbbd958648b6435b751992011",
+    "resolved": "Assets/MonoBehaviour/cut_face2_SkeletonData_0.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "959a31fd4f0534449afb0bdee855e225",
+    "resolved": "Assets/MonoBehaviour/Sleep_Body1_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/MassageRoom.unity",
+    "guid": "bdda9f0fbbd958648b6435b751992011",
+    "resolved": "Assets/MonoBehaviour/cut_face2_SkeletonData_0.asset"
+   },
+   {
+    "file": "Assets/Scenes/Opening.unity",
+    "guid": "f0bdbb30d18583f4abd6213eeefd2663",
+    "resolved": "Assets/MonoBehaviour/cut_4_SkeletonData.asset"
+   },
+   {
+    "file": "Assets/Scenes/StartMenu.unity",
+    "guid": "b10f7a940c5066946a41408c3afa43c7",
+    "resolved": "Assets/MonoBehaviour/arin_title_SkeletonData.asset"
+   }
+  ]
+ },
+ "elapsed_seconds": 2.01
+}

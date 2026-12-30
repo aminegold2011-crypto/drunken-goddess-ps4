@@ -1,0 +1,1769 @@
+{
+ "schema": "agent50.tam05.prereq_audit.v1",
+ "generated_utc": "2026-12-30T15:13:46Z",
+ "mode": "prereq",
+ "arguments": {
+  "project": "C:\\taming\\pristine_new",
+  "ref": "C:\\taming\\ref"
+ },
+ "summary": {
+  "status": "BLOCKED",
+  "blocker_count": 4,
+  "project_shader_files": 59,
+  "project_stub_count": 59,
+  "project_shadergraph_count": 0,
+  "project_include_files": 0,
+  "expected_packages": [
+   "com.unity.render-pipelines.core",
+   "com.unity.render-pipelines.high-definition",
+   "com.unity.render-pipelines.universal",
+   "com.unity.shadergraph"
+  ],
+  "missing_packages": [
+   "com.unity.render-pipelines.core",
+   "com.unity.render-pipelines.high-definition",
+   "com.unity.render-pipelines.universal",
+   "com.unity.shadergraph"
+  ],
+  "expected_local_includes_missing": 8,
+  "project_unresolved_includes": 0,
+  "ref_urp_sources": 40,
+  "ref_spine_sources": 6,
+  "ref_ess32_shaders": 13,
+  "ref_ess32_graphs": 4,
+  "ref_mapping_categories": {
+   "urp": 40,
+   "spine": 6,
+   "tmp_classic": 8,
+   "tmp_srp_graph": 3,
+   "custom": 2
+  }
+ },
+ "blockers": [
+  "4 required UPM package(s) missing from Packages/manifest.json: ['com.unity.render-pipelines.core', 'com.unity.render-pipelines.high-definition', 'com.unity.render-pipelines.universal', 'com.unity.shadergraph']",
+  "8 local shader include file(s) absent (verbatim flattened includes; see missing_local_includes)",
+  "3 TMP SRP shader stubs remain; upstream sources are .shadergraph JSON (need ShaderGraph import or converted ShaderLab)",
+  "2 TMP HDRP ShaderGraphs (HDTarget) require com.unity.render-pipelines.high-definition if imported as .shadergraph; manifest lacks HDRP (and project runs URP)"
+ ],
+ "project_settings": {
+  "project_version": {
+   "editor_version": "6000.0.85f1",
+   "raw": "m_EditorVersion: 6000.0.85f1"
+  },
+  "graphics": {
+   "custom_render_pipeline_guid": "ebf46b9051e0ef748a2b3999133a6f45",
+   "resolved_asset": "Assets/MonoBehaviour/UniversalRP.asset",
+   "resolved": true,
+   "pipeline_asset_name": "UniversalRP",
+   "pipeline_script_guid": "c88ab7b37c4f350242674d2efd621c19",
+   "pipeline_script_resolves_to": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+   "renderer_list_refs": [
+    "  - {fileID: 11400000, guid: 6467029487bc680499a39966bb413262, type: 2}\n"
+   ],
+   "raw_renderer_guids": [
+    "6467029487bc680499a39966bb413262"
+   ],
+   "supports_hdr": true,
+   "renderer_type": "1",
+   "renderer_type_meaning": "0=UniversalRenderer, 1=Renderer2D (URP enum)",
+   "renderer2d_asset_resolves": {
+    "6467029487bc680499a39966bb413262": "Assets/MonoBehaviour/Renderer2D.asset"
+   },
+   "always_included_shader_count": 35
+  },
+  "quality": {
+   "current_quality": "5",
+   "custom_render_pipelines": [
+    "{fileID: 0}",
+    "{fileID: 0}",
+    "{fileID: 0}",
+    "{fileID: 0}",
+    "{fileID: 0}",
+    "{fileID: 0}"
+   ],
+   "pipeline_null_count": 6
+  },
+  "project_settings": {
+   "companyName": "Warumiyo",
+   "productName": "The Taming Massage Parlor - Arin Demo",
+   "bundleVersion": "1.0.0",
+   "m_ActiveColorSpace": "0",
+   "metalFramebufferOnly": "0",
+   "metalEditorSupport": "0",
+   "metalCompileShaderBinary": "0",
+   "iOSMetalForceHardShadows": "0",
+   "scriptingBackend": "{}",
+   "apiCompatibilityLevel": "3",
+   "activeInputHandler": "2",
+   "iOSSimulatorArchitecture": "0",
+   "iOSTargetOSVersionString": "tvOSSdkVersion: 0",
+   "m_BuildTargetGraphicsAPIs": "[]",
+   "m_BuildTargetGraphicsJobs": "[]",
+   "graphics_api_overrides_present": true
+  },
+  "plugins": {
+   "dll_count": 24,
+   "dlls": [
+    {
+     "name": "__Generated.dll",
+     "size": 2048,
+     "guid": "cc7e543252cb63203527c9e973a2c818"
+    },
+    {
+     "name": "DOTween.dll",
+     "size": 587264,
+     "guid": "9684ab7ac98f2cc8be57bb5146ddf8ea"
+    },
+    {
+     "name": "spine-csharp.dll",
+     "size": 692224,
+     "guid": "64d63b0eb7497faf6b2257eeb6a1a632"
+    },
+    {
+     "name": "spine-unity.dll",
+     "size": 636416,
+     "guid": "ebe353a9e51fc6708625f16edcb81e06"
+    },
+    {
+     "name": "System.Runtime.CompilerServices.Unsafe.dll",
+     "size": 1536,
+     "guid": "8f5abbffcf2903ce2a87297afbb7b1fc"
+    },
+    {
+     "name": "Unity.2D.Animation.Runtime.dll",
+     "size": 38400,
+     "guid": "f68e4d9210748575b7313c5ba1460876"
+    },
+    {
+     "name": "Unity.2D.Common.Runtime.dll",
+     "size": 17408,
+     "guid": "d462138d8923d273fcf1412cc352d456"
+    },
+    {
+     "name": "Unity.2D.SpriteShape.Runtime.dll",
+     "size": 39936,
+     "guid": "12831dbd5a9e24fd92fe9a125c26ccae"
+    },
+    {
+     "name": "Unity.Burst.dll",
+     "size": 317440,
+     "guid": "f9e6ab31de7e28f8ee6d8bccbf68c30b"
+    },
+    {
+     "name": "Unity.Burst.Unsafe.dll",
+     "size": 5120,
+     "guid": "f3e57126236932925e5621371b4cd0c2"
+    },
+    {
+     "name": "Unity.Collections.dll",
+     "size": 252416,
+     "guid": "1e2cd6865d5432b3da74f10a8513ff92"
+    },
+    {
+     "name": "Unity.Collections.LowLevel.ILSupport.dll",
+     "size": 3584,
+     "guid": "c88e9feb8b93381fbd709693297e0021"
+    },
+    {
+     "name": "Unity.InputSystem.dll",
+     "size": 531456,
+     "guid": "a7c8ed169960a6d09f38393641221f85"
+    },
+    {
+     "name": "Unity.InputSystem.ForUI.dll",
+     "size": 6656,
+     "guid": "c445df69fc7778a003d6dd4a335bd0d4"
+    },
+    {
+     "name": "Unity.InternalAPIEngineBridge.001.dll",
+     "size": 3584,
+     "guid": "2f92b61a7e05d70dfa91c2dffdda434e"
+    },
+    {
+     "name": "Unity.Mathematics.dll",
+     "size": 520704,
+     "guid": "602fd9348eb91a11ff8b03dba11afd47"
+    },
+    {
+     "name": "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+     "size": 6144,
+     "guid": "63b56368cfda4a6094baf9123f30bd22"
+    },
+    {
+     "name": "Unity.RenderPipelines.Core.Runtime.dll",
+     "size": 413184,
+     "guid": "57c9a3e5193e26c4b968cc86e528416d"
+    },
+    {
+     "name": "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+     "size": 2560,
+     "guid": "c30d19b0196f9d14d49f7f9ec4cc25a0"
+    },
+    {
+     "name": "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+     "size": 100352,
+     "guid": "ccf74b6c97a7d75659a966dc3e4add10"
+    },
+    {
+     "name": "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+     "size": 93184,
+     "guid": "841024f847a9ee126ccc5cbf660ee0d4"
+    },
+    {
+     "name": "Unity.RenderPipelines.Universal.Runtime.dll",
+     "size": 335360,
+     "guid": "c88ab7b37c4f350242674d2efd621c19"
+    },
+    {
+     "name": "Unity.TextMeshPro.dll",
+     "size": 135680,
+     "guid": "67dfb1fdfb2b407222eda8e23ac8b724"
+    },
+    {
+     "name": "UnityEngine.UI.dll",
+     "size": 118784,
+     "guid": "d3e719b59ab71ba3f6b398058c866280"
+    }
+   ]
+  }
+ },
+ "packages": {
+  "manifest_path": "C:\\taming\\pristine_new\\Packages\\manifest.json",
+  "manifest": {
+   "manifest_exists": true,
+   "dependencies": {
+    "com.unity.modules.ai": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.assetbundle": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.cloth": "1.0.0",
+    "com.unity.modules.director": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0",
+    "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.modules.terrain": "1.0.0",
+    "com.unity.modules.terrainphysics": "1.0.0",
+    "com.unity.modules.tilemap": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.umbra": "1.0.0",
+    "com.unity.modules.unityanalytics": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+    "com.unity.modules.unitywebrequestaudio": "1.0.0",
+    "com.unity.modules.unitywebrequesttexture": "1.0.0",
+    "com.unity.modules.unitywebrequestwww": "1.0.0",
+    "com.unity.modules.vehicles": "1.0.0",
+    "com.unity.modules.video": "1.0.0",
+    "com.unity.modules.vr": "1.0.0",
+    "com.unity.modules.wind": "1.0.0",
+    "com.unity.modules.xr": "1.0.0"
+   },
+   "embedded_packages": [],
+   "lock_exists": false
+  },
+  "required": {
+   "com.unity.render-pipelines.core": {
+    "required_by_count": 73,
+    "required_by_shaders": [
+     "Hidden/CoreSRP/CoreCopy",
+     "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass",
+     "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit",
+     "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass",
+     "Hidden/Universal Render Pipeline/Bloom",
+     "Hidden/Universal Render Pipeline/BokehDepthOfField",
+     "Hidden/Universal Render Pipeline/CameraMotionBlur",
+     "Hidden/Universal Render Pipeline/Debug/DebugReplacement",
+     "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling",
+     "Hidden/Universal Render Pipeline/FallbackError",
+     "Hidden/Universal Render Pipeline/FinalPost",
+     "Hidden/Universal Render Pipeline/GaussianDepthOfField",
+     "Hidden/Universal Render Pipeline/LensFlareDataDriven",
+     "Hidden/Universal Render Pipeline/LensFlareScreenSpace",
+     "Hidden/Universal Render Pipeline/LutBuilderHdr",
+     "Hidden/Universal Render Pipeline/LutBuilderLdr",
+     "Hidden/Universal Render Pipeline/PaniniProjection",
+     "Hidden/Universal Render Pipeline/Sampling",
+     "Hidden/Universal Render Pipeline/Scaling Setup",
+     "Hidden/Universal Render Pipeline/Stop NaN",
+     "Hidden/Universal Render Pipeline/UberPost",
+     "Hidden/Universal Render Pipeline/XR/XRMirrorView",
+     "Hidden/Universal/BlitHDROverlay",
+     "Hidden/Universal/CoreBlit",
+     "Hidden/Universal/CoreBlitColorAndDepth",
+     "Hidden/Universal/HDRDebugView",
+     "Spine/Blend Modes/Skeleton PMA Multiply",
+     "Spine/Skeleton",
+     "Spine/SkeletonGraphic",
+     "Spine/SkeletonGraphic Additive",
+     "Spine/SkeletonGraphic Multiply",
+     "Spine/SkeletonGraphic Screen",
+     "Universal Render Pipeline/2D/Sprite-Lit-Default"
+    ],
+    "declared_in_manifest": false,
+    "manifest_version": null,
+    "embedded_dir": false,
+    "resolved": false,
+    "hint": "Core RP 17.0.4. Required by Packages/com.unity.render-pipelines.core includes (URP/Spine/ShaderGraph)."
+   },
+   "com.unity.render-pipelines.high-definition": {
+    "required_by_count": 2,
+    "required_by_shaders": [
+     "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+     "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT"
+    ],
+    "declared_in_manifest": false,
+    "manifest_version": null,
+    "embedded_dir": false,
+    "resolved": false,
+    "hint": "HDRP: required only if the 2 TMP HDRP .shadergraph assets are imported as ShaderGraph (HDTarget)."
+   },
+   "com.unity.render-pipelines.universal": {
+    "required_by_count": 88,
+    "required_by_shaders": [
+     "Hidden/Light2D",
+     "Hidden/Shadow2DShadowGeometry",
+     "Hidden/Shadow2DShadowSprite",
+     "Hidden/Shadow2DUnshadowGeometry",
+     "Hidden/Shadow2DUnshadowSprite",
+     "Hidden/ShadowProjected2D",
+     "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass",
+     "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit",
+     "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass",
+     "Hidden/Universal Render Pipeline/Bloom",
+     "Hidden/Universal Render Pipeline/BokehDepthOfField",
+     "Hidden/Universal Render Pipeline/CameraMotionBlur",
+     "Hidden/Universal Render Pipeline/CopyDepth",
+     "Hidden/Universal Render Pipeline/Debug/DebugReplacement",
+     "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling",
+     "Hidden/Universal Render Pipeline/FallbackError",
+     "Hidden/Universal Render Pipeline/FinalPost",
+     "Hidden/Universal Render Pipeline/GaussianDepthOfField",
+     "Hidden/Universal Render Pipeline/LensFlareDataDriven",
+     "Hidden/Universal Render Pipeline/LensFlareScreenSpace",
+     "Hidden/Universal Render Pipeline/LutBuilderHdr",
+     "Hidden/Universal Render Pipeline/LutBuilderLdr",
+     "Hidden/Universal Render Pipeline/PaniniProjection",
+     "Hidden/Universal Render Pipeline/Sampling",
+     "Hidden/Universal Render Pipeline/Scaling Setup",
+     "Hidden/Universal Render Pipeline/Stop NaN",
+     "Hidden/Universal Render Pipeline/TemporalAA",
+     "Hidden/Universal Render Pipeline/UberPost",
+     "Hidden/Universal Render Pipeline/XR/XRMirrorView",
+     "Hidden/Universal Render Pipeline/XR/XRMotionVector",
+     "Hidden/Universal Render Pipeline/XR/XROcclusionMesh",
+     "Hidden/Universal/BlitHDROverlay",
+     "Hidden/Universal/CoreBlit",
+     "Hidden/Universal/CoreBlitColorAndDepth",
+     "Hidden/Universal/HDRDebugView",
+     "TextMeshPro/SRP/TMP_SDF-URP Lit",
+     "Universal Render Pipeline/2D/Sprite-Lit-Default"
+    ],
+    "declared_in_manifest": false,
+    "manifest_version": null,
+    "embedded_dir": false,
+    "resolved": false,
+    "hint": "URP 17.0.4 (Unity 6000.0.85f1). Required by URP ShaderLibrary includes and URP 2D renderer assets."
+   },
+   "com.unity.shadergraph": {
+    "required_by_count": 3,
+    "required_by_shaders": [
+     "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+     "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+     "TextMeshPro/SRP/TMP_SDF-URP Lit"
+    ],
+    "declared_in_manifest": false,
+    "manifest_version": null,
+    "embedded_dir": false,
+    "resolved": false,
+    "hint": "ShaderGraph 17.0.4. Required to import the 3 TMP SRP .shadergraph assets and Hidden/Shader Graph fallback source."
+   }
+  },
+  "issues": [
+   "com.unity.render-pipelines.core: Core RP 17.0.4. Required by Packages/com.unity.render-pipelines.core includes (URP/Spine/ShaderGraph).",
+   "com.unity.render-pipelines.high-definition: HDRP: required only if the 2 TMP HDRP .shadergraph assets are imported as ShaderGraph (HDTarget).",
+   "com.unity.render-pipelines.universal: URP 17.0.4 (Unity 6000.0.85f1). Required by URP ShaderLibrary includes and URP 2D renderer assets.",
+   "com.unity.shadergraph: ShaderGraph 17.0.4. Required to import the 3 TMP SRP .shadergraph assets and Hidden/Shader Graph fallback source."
+  ],
+  "shadergraph_importer_guid": "625f186215c104763be7675aa2d941aa",
+  "shadergraph_importer_guid_resolved": false
+ },
+ "expected_local_includes": [
+  {
+   "expected_target": "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc",
+   "include": "../CGIncludes/Spine-BlendModes-NormalPass.cginc",
+   "referencing_shaders": [
+    "Spine/Blend Modes/Skeleton PMA Multiply"
+   ],
+   "present_in_project": false,
+   "upstream_sha256": [
+    "2b03c01a6548bc8a4422986e7b011fc9473c76207252738cc203e83f00886f3d"
+   ],
+   "notes": [
+    "requires Spine 4.2 CGIncludes; see upstream_reference_manifest.json"
+   ]
+  },
+  {
+   "expected_target": "Assets/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+   "include": "../CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+   "referencing_shaders": [
+    "Spine/Blend Modes/Skeleton PMA Multiply"
+   ],
+   "present_in_project": false,
+   "upstream_sha256": [
+    "15901cc7d2310d9559911f363e12540b555dc84d6a27656ed5869172ada4896c"
+   ],
+   "notes": [
+    "requires Spine 4.2 CGIncludes; see upstream_reference_manifest.json"
+   ]
+  },
+  {
+   "expected_target": "Assets/CGIncludes/Spine-Common.cginc",
+   "include": "../../CGIncludes/Spine-Common.cginc",
+   "referencing_shaders": [
+    "Spine/Blend Modes/Skeleton PMA Multiply",
+    "Spine/SkeletonGraphic",
+    "Spine/SkeletonGraphic Additive",
+    "Spine/SkeletonGraphic Multiply",
+    "Spine/SkeletonGraphic Screen"
+   ],
+   "present_in_project": false,
+   "upstream_sha256": [
+    "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+   ],
+   "notes": [
+    "requires Spine 4.2 CGIncludes; see upstream_reference_manifest.json"
+   ]
+  },
+  {
+   "expected_target": "Assets/Shader/CGIncludes/Spine-Common.cginc",
+   "include": "CGIncludes/Spine-Common.cginc",
+   "referencing_shaders": [
+    "Spine/Skeleton"
+   ],
+   "present_in_project": false,
+   "upstream_sha256": [
+    "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78"
+   ],
+   "notes": [
+    "requires Spine 4.2 CGIncludes; see upstream_reference_manifest.json"
+   ]
+  },
+  {
+   "expected_target": "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+   "include": "CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+   "referencing_shaders": [
+    "Spine/SkeletonGraphic",
+    "Spine/SkeletonGraphic Additive",
+    "Spine/SkeletonGraphic Multiply",
+    "Spine/SkeletonGraphic Screen"
+   ],
+   "present_in_project": false,
+   "upstream_sha256": [
+    "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa"
+   ],
+   "notes": [
+    "requires Spine 4.2 CGIncludes; see upstream_reference_manifest.json"
+   ]
+  },
+  {
+   "expected_target": "Assets/Shader/TMPro.cginc",
+   "include": "TMPro.cginc",
+   "referencing_shaders": [
+    "TextMeshPro/Distance Field",
+    "TextMeshPro/Distance Field (Surface)",
+    "TextMeshPro/Mobile/Distance Field (Surface)"
+   ],
+   "present_in_project": false,
+   "upstream_sha256": [],
+   "notes": []
+  },
+  {
+   "expected_target": "Assets/Shader/TMPro_Properties.cginc",
+   "include": "TMPro_Properties.cginc",
+   "referencing_shaders": [
+    "TextMeshPro/Distance Field",
+    "TextMeshPro/Distance Field (Surface)",
+    "TextMeshPro/Mobile/Distance Field",
+    "TextMeshPro/Mobile/Distance Field (Surface)",
+    "TextMeshPro/Mobile/Distance Field - 2 Pass",
+    "TextMeshPro/Mobile/Distance Field - Masking",
+    "TextMeshPro/Mobile/Distance Field Overlay"
+   ],
+   "present_in_project": false,
+   "upstream_sha256": [],
+   "notes": []
+  },
+  {
+   "expected_target": "Assets/Shader/TMPro_Surface.cginc",
+   "include": "TMPro_Surface.cginc",
+   "referencing_shaders": [
+    "TextMeshPro/Distance Field (Surface)",
+    "TextMeshPro/Mobile/Distance Field (Surface)"
+   ],
+   "present_in_project": false,
+   "upstream_sha256": [],
+   "notes": []
+  }
+ ],
+ "expected_unresolved_includes": [
+  {
+   "shader": "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing",
+   "include": "SubpixelMorphologicalAntialiasingBridge.hlsl",
+   "from": "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+   "expected_target": "Assets/Shader/SubpixelMorphologicalAntialiasingBridge.hlsl",
+   "note": "relative include in URP upstream source; URP package copy is not in ref/urp (shaders only) - rewrite to Packages/... or copy the .hlsl next to the flattened shader."
+  }
+ ],
+ "graph_assets_in_project": [],
+ "srp_shader_stubs_in_project": [
+  {
+   "relpath": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+   "name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+   "guid": "e6420ccd8abdbd5498350958c47228b1",
+   "is_stub": true
+  },
+  {
+   "relpath": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+   "name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+   "guid": "c377a3cab4227c34895ddd22676675b1",
+   "is_stub": true
+  },
+  {
+   "relpath": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+   "name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+   "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+   "is_stub": true
+  }
+ ],
+ "pragma_audit": {
+  "reference_sources": {
+   "target_counts": {
+    "2.0": 21,
+    "3.0": 13,
+    "3.5": 8,
+    "4.5": 12
+   },
+   "renderer_pragmas": [
+    {
+     "entry": "urp/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader:73",
+     "pragma": "exclude_renderers gles3 glcore"
+    },
+    {
+     "entry": "urp/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader:80",
+     "pragma": "exclude_renderers gles3 glcore"
+    },
+    {
+     "entry": "urp/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader:169",
+     "pragma": "exclude_renderers gles"
+    },
+    {
+     "entry": "urp/Hidden_Universal Render Pipeline_TemporalAA.shader:4",
+     "pragma": "exclude_renderers gles"
+    }
+   ],
+   "stage_pragmas": [],
+   "require_pragmas": [
+    {
+     "entry": "urp/Hidden_CoreSRP_CoreCopy.shader:81",
+     "pragma": "require msaatex"
+    }
+   ],
+   "metal_problems": []
+  },
+  "project": {
+   "target_counts": {},
+   "renderer_pragmas": [],
+   "stage_pragmas": [],
+   "require_pragmas": [],
+   "metal_problems": []
+  },
+  "project_include_files": {
+   "target_counts": {},
+   "renderer_pragmas": [],
+   "stage_pragmas": [],
+   "require_pragmas": [],
+   "metal_problems": []
+  }
+ },
+ "reference_mapping": {
+  "Hidden/Core/FallbackError": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Core_FallbackError.shader",
+   "source_sha256": "d98a814cd05dc721837098cdeb82e916f7f452e125de12f49ed1bb02f2b21e93",
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/CoreSRP/CoreCopy": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_CoreSRP_CoreCopy.shader",
+   "source_sha256": "c322b9834b9f75008a5fc01c197250505d057d53df23a63ddcf37e0813b0e1b4",
+   "packages": [
+    "com.unity.render-pipelines.core"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Light2D": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Light2D.shader",
+   "source_sha256": "ce7ad6cdfb9ddf82859b713079b29acd1fe5a032d5fd820b32ef0fcb6586df93",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Shader Graph/FallbackError": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Shader Graph_FallbackError.shader",
+   "source_sha256": "ed25f92548fb8a4b99574118079b877352dd8142eda87df02ce2c01b25af2699",
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Shadow2DShadowGeometry": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Shadow2DShadowGeometry.shader",
+   "source_sha256": "6e43a4908976c9488075ef24a6105b24b42f7f53eb7b989319cc256543a1e754",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Shadow2DShadowSprite": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Shadow2DShadowSprite.shader",
+   "source_sha256": "3059b04487264f15711c975c272605c5bd5fd2fbdda5f7434698d9b07522443d",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Shadow2DUnshadowGeometry": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Shadow2DUnshadowGeometry.shader",
+   "source_sha256": "584efa10cb4eddaec2c74d5f57c1a4a65bc81a16ce5f2081d02ec7d598f91402",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Shadow2DUnshadowSprite": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Shadow2DUnshadowSprite.shader",
+   "source_sha256": "b3b17b50a3844ddbad03e5ad888fea94ad5209a6babfc9a4f530839b6ba40e4f",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/ShadowProjected2D": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_ShadowProjected2D.shader",
+   "source_sha256": "7b284f48ca4158eb0a6b00808ed881af4b9d2e3420dde25d49991f931556cd94",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader",
+   "source_sha256": "cfa7148b52d1a81569d4d9e7aa0362b4198cc80c2dabfeeadb34c5f8c622b833",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader",
+   "source_sha256": "f89529c62dc4d5deda7a005f2b7fa808fc3595d3aec7f5ac03dfa2dd6ad07fb6",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader",
+   "source_sha256": "eb2860a6a49ba5113d21daecf990d1fe662daecf201528283eafe3dddd6b5ac3",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/Bloom": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_Bloom.shader",
+   "source_sha256": "c9f2ea0a7c00de3914572e2239dbddcf8799bc62210d4166d897dcda797771e6",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/BokehDepthOfField": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+   "source_sha256": "0832e88938830e8e08613830643ef0b48572408e40fc4540de7e702731b1e233",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/CameraMotionBlur": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+   "source_sha256": "60555b5c91155f7f6a32f9abac04faa62a78a9a3d58034882aff7b6440644780",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/CopyDepth": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_CopyDepth.shader",
+   "source_sha256": "465d81eb964e0b44485a2c0f6e4bfd42e66fc6329b4164f1775b57519851646e",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/Debug/DebugReplacement": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+   "source_sha256": "b9509c00cf949c892eba9aafd2b60d5b5962908c0c59669a2dd7e865d7349a6c",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+   "source_sha256": "8c00ba6f3465720e9295e7335c2e6958b3000d5cefd1363ea876fc4c6d917ecd",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/FallbackError": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_FallbackError.shader",
+   "source_sha256": "6bdb875dc44fdbdd5ea2a92b3c9bd7aaf9ac9e7650c62bd9e77d0332d048418e",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/FinalPost": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_FinalPost.shader",
+   "source_sha256": "e9be627ebf749bf8b47fd87b4cbbb356f87c0f1c111e9ace7bd600a81381f799",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/GaussianDepthOfField": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+   "source_sha256": "daf1449bbd23d14eba8381cba415b2fae995ea7a1f0ab279d1731e40f3537735",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/LensFlareDataDriven": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+   "source_sha256": "bf43d36bf0e1e24c1ec6fd08dfb5e378a5d3fd299465d3c1531f225bdea94e3c",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/LensFlareScreenSpace": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+   "source_sha256": "3cd6c18348914be6627c4c82888328503f855b624da6ff931c648a86231624a2",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/LutBuilderHdr": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+   "source_sha256": "9aaa902e8d6b47f9fd9a96b6d52fe0c677cb98204fa8e0f96a7995dc8b711f9a",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/LutBuilderLdr": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+   "source_sha256": "e858546a45890d9b45f3d83f289ced7ab28a594c6bbfaa76e484f2b954e34f4a",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/PaniniProjection": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+   "source_sha256": "e9d728d3e795e1b551f0acc73b69717cc1d10754ec6f7712266977e80918bb1d",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/Sampling": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_Sampling.shader",
+   "source_sha256": "097d0523ccfe54bcd351ff5273840ed5a84dc1ee3ae9fa91bd230003b611c968",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/Scaling Setup": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+   "source_sha256": "9e3ce9bc1d27d9d39496c023c1d3bf208f4e253295a2fcee2e1dc7391521008b",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/Stop NaN": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_Stop NaN.shader",
+   "source_sha256": "157731dfb02a03e11525737375c1872296eb0e1e301cac9ab56edb97162ff489",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+   "source_sha256": "84d602c0d79abaadda480ab88b28b324529d50c8bd1d02d80f9fa1fb25da6372",
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 1,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/TemporalAA": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_TemporalAA.shader",
+   "source_sha256": "48b53bc4087c86a1e56976afbe1faefbd73a4e6452997a670de0a4d887488451",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/UberPost": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_UberPost.shader",
+   "source_sha256": "32abcd1b4a99808c9d0c719a7a0eac619cb6ff93951c98364ecd5319840c4864",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/XR/XRMirrorView": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader",
+   "source_sha256": "287ab3e36dd6fdda72dd57c1cc6d83929b4d3a48da1d5967597a06e7094ed0bf",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/XR/XRMotionVector": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader",
+   "source_sha256": "21b5e659390ac39852629be7c4ee6afbc2aa6004f8be077defc674a09b712883",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal Render Pipeline/XR/XROcclusionMesh": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader",
+   "source_sha256": "15f5f2f7b563a3cf0b9218f091aadafe02d7618dbea10df862e3099237f55272",
+   "packages": [
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal/BlitHDROverlay": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal_BlitHDROverlay.shader",
+   "source_sha256": "374ceb8fd152a7079364fb836ccf27170610fc30af1ebcaba0284351796f2890",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal/CoreBlit": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal_CoreBlit.shader",
+   "source_sha256": "111adb36a08142215867771ad85487ce6aae4880e08e54569ac7d90996519067",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal/CoreBlitColorAndDepth": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal_CoreBlitColorAndDepth.shader",
+   "source_sha256": "fd8b76d8e952fed6ea354bbf5a947ffab2e04d5cfa7920e73d6ee6ffe6540861",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Hidden/Universal/HDRDebugView": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Hidden_Universal_HDRDebugView.shader",
+   "source_sha256": "a504b149f27c44b591ebe7accd68c7a494ea0b6a084e00e7ce4f4998d7c74b9d",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Spine/Blend Modes/Skeleton PMA Multiply": {
+   "category": "spine",
+   "variant": null,
+   "source_path": "spine/Spine-Skeleton-PMA-Multiply.shader",
+   "source_sha256": "55f6f8944849d02729035b838bb806a6635d7af7cb06ec5031af79f963902b42",
+   "packages": [
+    "com.unity.render-pipelines.core"
+   ],
+   "resolved_local_refs_count": 3,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Spine/Skeleton": {
+   "category": "spine",
+   "variant": null,
+   "source_path": "spine/Spine-Skeleton.shader",
+   "source_sha256": "c248780b938c3e5d945b73ef1191226b84de4f343a8626ed22c5c948780f4952",
+   "packages": [
+    "com.unity.render-pipelines.core"
+   ],
+   "resolved_local_refs_count": 1,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Spine/SkeletonGraphic": {
+   "category": "spine",
+   "variant": null,
+   "source_path": "spine/Spine-SkeletonGraphic.shader",
+   "source_sha256": "7bcc63323ad1ef410d647535bbab3141c1bd4342ddf027c2b430954121a89161",
+   "packages": [
+    "com.unity.render-pipelines.core"
+   ],
+   "resolved_local_refs_count": 2,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Spine/SkeletonGraphic Additive": {
+   "category": "spine",
+   "variant": null,
+   "source_path": "spine/Spine-SkeletonGraphic-Additive.shader",
+   "source_sha256": "1e27804d67ffa31f012bb20eb8277ed78ead9adb07697eddb8160f533380fd29",
+   "packages": [
+    "com.unity.render-pipelines.core"
+   ],
+   "resolved_local_refs_count": 2,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Spine/SkeletonGraphic Multiply": {
+   "category": "spine",
+   "variant": null,
+   "source_path": "spine/Spine-SkeletonGraphic-Multiply.shader",
+   "source_sha256": "5ad8f89c2e89d9558a3982ce99890a9f3b385f36daf85ee8f14b4bb38ac6f275",
+   "packages": [
+    "com.unity.render-pipelines.core"
+   ],
+   "resolved_local_refs_count": 2,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Spine/SkeletonGraphic Screen": {
+   "category": "spine",
+   "variant": null,
+   "source_path": "spine/Spine-SkeletonGraphic-Screen.shader",
+   "source_sha256": "7b0427654d15b5851203af941698c2451ae81a0695c9d66f4a14cb54d32940c8",
+   "packages": [
+    "com.unity.render-pipelines.core"
+   ],
+   "resolved_local_refs_count": 2,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "TextMeshPro/Distance Field": {
+   "category": "tmp_classic",
+   "variant": "TMP 3.2.0-pre.15 essentials (ess32)",
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+   "source_sha256": "10efe6d4728474a09970b857faf37913793e168dc13dbd4d7316b54b37615d97",
+   "packages": [],
+   "resolved_local_refs_count": 2,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "TextMeshPro/Distance Field (Surface)": {
+   "category": "tmp_classic",
+   "variant": "TMP 3.2.0-pre.15 essentials (ess32)",
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader",
+   "source_sha256": "5dadb68b56429547918b392626e9af8fd5173936d20bb43cfca58dfa00947257",
+   "packages": [],
+   "resolved_local_refs_count": 3,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "TextMeshPro/Mobile/Distance Field": {
+   "category": "tmp_classic",
+   "variant": "TMP 3.2.0-pre.15 essentials (ess32)",
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+   "source_sha256": "44c39aabc7e88e7e1feffc1880df754f4adf86b62e9512aa89e9d2d65171aff4",
+   "packages": [],
+   "resolved_local_refs_count": 1,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "TextMeshPro/Mobile/Distance Field (Surface)": {
+   "category": "tmp_classic",
+   "variant": "TMP 3.2.0-pre.15 essentials (ess32)",
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader",
+   "source_sha256": "f9fae5906dd37d89298338953294459975de58a5421e68dd9e82a79794b95509",
+   "packages": [],
+   "resolved_local_refs_count": 3,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "TextMeshPro/Mobile/Distance Field - 2 Pass": {
+   "category": "tmp_classic",
+   "variant": "TMP 3.2.0-pre.15 essentials (ess32)",
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader",
+   "source_sha256": "4bc2db64befbd0e37e23539f21096ad2fcd9d61b36d2174d208a7d831a0883f7",
+   "packages": [],
+   "resolved_local_refs_count": 1,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "TextMeshPro/Mobile/Distance Field - Masking": {
+   "category": "tmp_classic",
+   "variant": "TMP 3.2.0-pre.15 essentials (ess32)",
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader",
+   "source_sha256": "41cff58473557bf760d03513a8c098f43a24e4eeb4c8ccd7d828c045a338a9ed",
+   "packages": [],
+   "resolved_local_refs_count": 1,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "TextMeshPro/Mobile/Distance Field Overlay": {
+   "category": "tmp_classic",
+   "variant": "TMP 3.2.0-pre.15 essentials (ess32)",
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader",
+   "source_sha256": "fb286386d0592ce6d63eb736f180b4b0f638ec538b0855aa54767a438ebd1173",
+   "packages": [],
+   "resolved_local_refs_count": 1,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "TextMeshPro/SRP/TMP_SDF-HDRP LIT": {
+   "category": "tmp_srp_graph",
+   "variant": null,
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph",
+   "source_sha256": "bf68062f68b38b588abd1c354f64e905f824d9a2c47f92ebdd70a32989eb2097",
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": {
+    "valid": true,
+    "graph_path": "TextMeshPro/SRP",
+    "targets": [
+     "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDLitSubTarget",
+     "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDTarget"
+    ],
+    "packages_required": [
+     "com.unity.render-pipelines.high-definition",
+     "com.unity.shadergraph"
+    ]
+   }
+  },
+  "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT": {
+   "category": "tmp_srp_graph",
+   "variant": null,
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph",
+   "source_sha256": "8a969c2d775079cce4e1c45d5eb6d3964b27d44dc884178363050c74fd5e9742",
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": {
+    "valid": true,
+    "graph_path": "TextMeshPro/SRP",
+    "targets": [
+     "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDTarget",
+     "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDUnlitSubTarget"
+    ],
+    "packages_required": [
+     "com.unity.render-pipelines.high-definition",
+     "com.unity.shadergraph"
+    ]
+   }
+  },
+  "TextMeshPro/SRP/TMP_SDF-URP Lit": {
+   "category": "tmp_srp_graph",
+   "variant": null,
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph",
+   "source_sha256": "e0148ce8e5904232a4e711376a45b7af2a007fb9690c5a69c1cb4952a696cdbf",
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": {
+    "valid": true,
+    "graph_path": "TextMeshPro/SRP",
+    "targets": [
+     "UnityEditor.Rendering.Universal.ShaderGraph.UniversalLitSubTarget",
+     "UnityEditor.Rendering.Universal.ShaderGraph.UniversalTarget"
+    ],
+    "packages_required": [
+     "com.unity.render-pipelines.universal",
+     "com.unity.shadergraph"
+    ]
+   }
+  },
+  "TextMeshPro/Sprite": {
+   "category": "tmp_classic",
+   "variant": "TMP 3.2.0-pre.15 essentials (ess32)",
+   "source_path": "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
+   "source_sha256": "af669bb9ae136c8099f8e0a94a6933fd2f1e1fb0a6842129939a319fab4b8dbb",
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "UI/HeartSaturation": {
+   "category": "custom",
+   "variant": null,
+   "source_path": null,
+   "source_sha256": null,
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "UI/Multiply": {
+   "category": "custom",
+   "variant": null,
+   "source_path": null,
+   "source_sha256": null,
+   "packages": [],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  },
+  "Universal Render Pipeline/2D/Sprite-Lit-Default": {
+   "category": "urp",
+   "variant": null,
+   "source_path": "urp/Universal Render Pipeline_2D_Sprite-Lit-Default.shader",
+   "source_sha256": "aa310810fd107305fa43fad0f73abbda0cc57125dcc102b866887d4a4c67a57d",
+   "packages": [
+    "com.unity.render-pipelines.core",
+    "com.unity.render-pipelines.universal"
+   ],
+   "resolved_local_refs_count": 0,
+   "unresolved_expected_count": 0,
+   "graph": null
+  }
+ },
+ "project_include_closure": {
+  "include_files_scanned": 0,
+  "package_totals": {},
+  "unresolved_unique": [],
+  "per_root_summary": {
+   "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Core_FallbackError.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Light2D.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Shader Graph_FallbackError.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Shadow2DShadowSprite.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_ShadowProjected2D.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal_BlitHDROverlay.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal_CoreBlit.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Hidden_Universal_HDRDebugView.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Spine_Skeleton.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Spine_SkeletonGraphic Additive.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Spine_SkeletonGraphic Multiply.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Spine_SkeletonGraphic Screen.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Spine_SkeletonGraphic.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_Distance Field (Surface).shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_Distance Field.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/TextMeshPro_Sprite.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/UI_HeartSaturation.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/UI_Multiply.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   },
+   "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader": {
+    "package_ref_count": 0,
+    "package_files_count": 0,
+    "local_files": [],
+    "inactive_includes": [],
+    "unresolved": []
+   }
+  }
+ },
+ "project_include_extra_unresolved_from_include_files": [],
+ "upstream_manifest": {
+  "path": "upstream_reference_manifest.json",
+  "spine_cginc_entries": [
+   "Spine-BlendModes-NormalPass.cginc",
+   "Spine-BlendModes-ShadowCasterPass.cginc",
+   "Spine-Common.cginc",
+   "Spine-SkeletonGraphic-NormalPass.cginc"
+  ],
+  "tmp_cginc_entries": [
+   "SDFFunctions.hlsl",
+   "TMPro.cginc",
+   "TMPro_Mobile.cginc",
+   "TMPro_Properties.cginc",
+   "TMPro_Surface.cginc"
+  ]
+ },
+ "elapsed_seconds": 1.44
+}

@@ -1,0 +1,816 @@
+{
+ "focus": {
+  "Assets/MonoBehaviour/PostProcessData.asset": {
+   "guid": "03b9ce7b8ab686e43b3c40e0c27f1a75",
+   "referenced_by": [
+    "Assets/MonoBehaviour/Renderer2D.asset"
+   ],
+   "fields": {},
+   "guid_targets": [
+    "0072b18aaac8bdd46873e57867bb806e->Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+    "0ea8eb052ae0b06409edaacd77c87880->Assets/Texture2D/LDR_LLL1_17.png",
+    "106fbde6124010d49909e9916a5845b1->Assets/Texture2D/LDR_LLL1_6.png",
+    "1080c0ac0879c5e4b897bf053d804e68->Assets/Texture2D/LDR_LLL1_18.png",
+    "19d5b3a9ac6c28b4fa1849dff3136f40->Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+    "1b144fb1caf6b284683d0f9748b7d4cd->Assets/Texture2D/LDR_LLL1_1.png",
+    "35d9377fe222e0243bfc1f40c0703cda->Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+    "3b06f2cd577521d4e91478fb38340367->Assets/Texture2D/LDR_LLL1_14.png",
+    "41fa05edaa22ae14f9b8f83ce3593db6->Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+    "4dda840e402b3b04385eb75312b7c2c9->Assets/Texture2D/LDR_LLL1_10.png",
+    "4f60b4632d9515f4baf12226766461f8->Assets/Texture2D/LDR_LLL1_3.png",
+    "50018fc27c9725446b37cf466018db0d->Assets/Texture2D/LDR_LLL1_12.png",
+    "519f04325869b184f95ffa84c1196585->Assets/Texture2D/LDR_LLL1_26.png",
+    "53f8b9d7a23d14b4884a1a319856ebfa->Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+    "58c95beac67db8444ac7f3cc16fd0acf->Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+    "5a2e34e9173398e44b5b628dd1e96db6->Assets/Texture2D/Large01.png",
+    "5f7359d104ab0874dac715ae5a3ed803->Assets/Texture2D/LDR_LLL1_24.png",
+    "6577ae54e9c3b6245b0429284abe0e7f->Assets/Texture2D/LDR_LLL1_2.png",
+    "65b7425c2cca89f44851b8118060f57c->Assets/Texture2D/LDR_LLL1_16.png",
+    "693e736a3545331498bfd23ffe98aa72->Assets/Texture2D/LDR_LLL1_29.png",
+    "6dc0920d2ae5f1c48b6908a469088f39->Assets/Texture2D/LDR_LLL1_25.png",
+    "6f4538a38fabad140acb66362e62f972->Assets/Texture2D/Medium04.png",
+    "7205bb5c3e7435545ae15c7329dc16d6->Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+    "809d38b55ca7cd74fbeca04af0f8fb2e->Assets/Texture2D/Medium02.png",
+    "820aa7e10f472dd46bed9f196ee8a4ae->Assets/Texture2D/Medium01.png",
+    "8349de64d63071e4a9ec4752bee975a3->Assets/Texture2D/LDR_LLL1_4.png",
+    "880a2884245ea30479fb995d4b7e8ea0->Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+    "882c9353d445a7e42a13b3a927150412->Assets/Texture2D/Large02.png",
+    "926de7bde82ffc841bb16169ec601ff5->Assets/Texture2D/Medium03.png",
+    "984762bfc039b2f41af7c8adfaaeb5d8->Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+    "aa85b067482bd974ead75593f2a1f200->Assets/Texture2D/LDR_LLL1_20.png",
+    "b5913825f5a22c04e8643e8f153592ea->Assets/Texture2D/LDR_LLL1_0.png",
+    "b7be63442d6895a4d84ed9d259e5d9a5->Assets/Texture2D/LDR_LLL1_13.png",
+    "b85038c7204063044b769efb5ff98ab8->Assets/Texture2D/SearchTex.png",
+    "bc21842946e3f9140994b4b7480d3545->Assets/Texture2D/LDR_LLL1_15.png",
+    "bef5d4daa670a1d4197eaee9fba71f0c->Assets/Texture2D/LDR_LLL1_23.png",
+    "c2814091a406c7847a834d59eb26214f->Assets/Texture2D/Medium05.png",
+    "c6da899a1c3c95b4096c3debc5c268fa->Assets/Texture2D/AreaTex.png",
+    "c88ab7b37c4f350242674d2efd621c19->Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+    "c8bb1c26cf1c17c48baad865feca5f29->Assets/Texture2D/Thin02.png",
+    "d45b20f2a5749c947ac674e7c65982f8->Assets/Texture2D/Medium06.png",
+    "d6871a2cf79216240ac1da1f238f362c->Assets/Texture2D/LDR_LLL1_7.png",
+    "d7afdbe6c0e566f4694897f10a8cd9b3->Assets/Texture2D/Thin01.png",
+    "d90b8a071879fa94abf741a4a6e9ecb1->Assets/Texture2D/LDR_LLL1_22.png",
+    "d983e754782112d479bfa73872595acd->Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+    "da5f47a89aa80e1438665e2debb9d9d0->Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+    "de2cc007362ce00488bddb2dc5f4155d->Assets/Texture2D/LDR_LLL1_27.png",
+    "def55f4638459694e977f94c7bb285bb->Assets/Texture2D/LDR_LLL1_8.png",
+    "e45cf2c8ce9dc5c40883d3433009ac2e->Assets/Texture2D/LDR_LLL1_19.png",
+    "e5bc3ac1f83e47c4c950d67f4159df40->Assets/Texture2D/LDR_LLL1_28.png",
+    "f02c5701ff33f4b4db726d1cd6ad00e6->Assets/Texture2D/LDR_LLL1_30.png",
+    "f3a1ad83db726464894c962fd2dcbbbd->Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+    "f45e0e6bd63a4914f8dce88d3ea4b9bd->Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+    "f47878a2ecc40ff48b6f217be1496462->Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+    "f6472d828da3db440a18bb115d190ac2->Assets/Texture2D/LDR_LLL1_5.png",
+    "f6504454a3261ff41be86e28ba7df3ec->Assets/Texture2D/LDR_LLL1_21.png",
+    "f9e1a704b808b584da75a9687f0df3c6->Assets/Texture2D/LDR_LLL1_9.png",
+    "faa1a51f705c68749b7afdc400084749->Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+    "faeb93f0796aae343b04390ff1d0e9e7->Assets/Texture2D/LDR_LLL1_31.png",
+    "fb87da7f420a01945b855c8ffe2f6d99->Assets/Texture2D/LDR_LLL1_11.png",
+    "ffdd3a7fb557fac40be767281a6be2af->Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader"
+   ]
+  },
+  "Assets/MonoBehaviour/Renderer2D.asset": {
+   "guid": "6467029487bc680499a39966bb413262",
+   "referenced_by": [
+    "Assets/MonoBehaviour/UniversalRP.asset"
+   ],
+   "fields": {},
+   "guid_targets": [
+    "03b9ce7b8ab686e43b3c40e0c27f1a75->Assets/MonoBehaviour/PostProcessData.asset",
+    "31353f17653603042a380861a8ad97ff->Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+    "83b2505ab3282074fbc02cf171ff8ac1->Assets/Shader/Hidden_Universal_HDRDebugView.shader",
+    "841024f847a9ee126ccc5cbf660ee0d4->Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll"
+   ]
+  },
+  "Assets/MonoBehaviour/UniversalRP.asset": {
+   "guid": "ebf46b9051e0ef748a2b3999133a6f45",
+   "referenced_by": [],
+   "fields": {
+    "m_RendererType": [
+     "1"
+    ]
+   },
+   "guid_targets": [
+    "6467029487bc680499a39966bb413262->Assets/MonoBehaviour/Renderer2D.asset",
+    "c31fdda1c8ba5ee4685525fdeef474ee->Assets/Texture2D/BayerMatrix.png",
+    "c88ab7b37c4f350242674d2efd621c19->Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+    "fa0b0da3eb5b6fe47bf3663bdd76174d->Assets/Texture2D/LDR_LLL1_0_0.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Anton SDF - Drop Shadow.mat": {
+   "guid": "7a00ff569016a6b48a14007c632f3bcf",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+    "e87761b0baf7060458a24db0876efcc6->Assets/Resources/fonts & materials/Anton SDF Atlas.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Anton SDF - Outline.mat": {
+   "guid": "82a56b4cc83ef5846b9a28b1364f71e5",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+    "e87761b0baf7060458a24db0876efcc6->Assets/Resources/fonts & materials/Anton SDF Atlas.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Anton SDF - Sunny Days.mat": {
+   "guid": "5f4e66a9b3472d74faf95ce44df60c91",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: a06f8dca56e05894fa1e7acdb0c83d59, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- BEVEL_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "92293a20d0287fa43a0973f8e0de86a2->Assets/Texture2D/Sunny Days - Seamless.png",
+    "a06f8dca56e05894fa1e7acdb0c83d59->Assets/Shader/TextMeshPro_Distance Field.shader",
+    "bb7d96b25e4fb0b4897d9e65d56c5f1b->Assets/Texture2D/Fruit Jelly (B&W).png",
+    "e87761b0baf7060458a24db0876efcc6->Assets/Resources/fonts & materials/Anton SDF Atlas.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Anton SDF Material.mat": {
+   "guid": "e29bd3183c9a4754b9ef7c295f194d99",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Anton SDF.asset"
+   ],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+    "e87761b0baf7060458a24db0876efcc6->Assets/Resources/fonts & materials/Anton SDF Atlas.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow - 2 Pass.mat": {
+   "guid": "fb09064e8a17cb648bc8aaf01927cd08",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: 081b60fdffaa0bd4c8f78c9cf2768f18, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "081b60fdffaa0bd4c8f78c9cf2768f18->Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader",
+    "350016c11ddb7bf48a762b49d2362fb1->Assets/Resources/fonts & materials/Bangers SDF Atlas.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow.mat": {
+   "guid": "6c7444e4b8cc2ec4abf84cf0d4f95b43",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "350016c11ddb7bf48a762b49d2362fb1->Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF - Outline.mat": {
+   "guid": "b5bb030238ef2b548b62f70700e42d2a",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "350016c11ddb7bf48a762b49d2362fb1->Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF Glow.mat": {
+   "guid": "1ee718c89912a9342bcc2e3b30c7f6d9",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: a06f8dca56e05894fa1e7acdb0c83d59, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- GLOW_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "350016c11ddb7bf48a762b49d2362fb1->Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+    "4599da3068b92f54aa710228860575ca->Assets/Texture2D/Gradient Diagonal (Color).png",
+    "a06f8dca56e05894fa1e7acdb0c83d59->Assets/Shader/TextMeshPro_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat": {
+   "guid": "de2709a4d3a87d34599cb948ef59b0f8",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: -6465566751694194690, guid: 6fcdda86371d5994b91e1bd378aca5a5, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "- GLOW_ON"
+    ]
+   },
+   "guid_targets": [
+    "350016c11ddb7bf48a762b49d2362fb1->Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+    "6fcdda86371d5994b91e1bd378aca5a5->Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+    "a25551e8b80c16743925904e4be5a60d->Assets/Texture2D/Floor Cement.png",
+    "bb7d96b25e4fb0b4897d9e65d56c5f1b->Assets/Texture2D/Fruit Jelly (B&W).png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF Logo.mat": {
+   "guid": "699340286c84b674c9d8bf08f3c20273",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: 8d6d7657f62dbce4a872292c4eb34965, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- GLOW_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "350016c11ddb7bf48a762b49d2362fb1->Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+    "8d6d7657f62dbce4a872292c4eb34965->Assets/Shader/TextMeshPro_Distance Field (Surface).shader",
+    "a25551e8b80c16743925904e4be5a60d->Assets/Texture2D/Floor Cement.png",
+    "bb7d96b25e4fb0b4897d9e65d56c5f1b->Assets/Texture2D/Fruit Jelly (B&W).png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF Material.mat": {
+   "guid": "a1295f4207d6858429b58404bc6468a9",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Bangers SDF.asset"
+   ],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: a06f8dca56e05894fa1e7acdb0c83d59, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "350016c11ddb7bf48a762b49d2362fb1->Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+    "a06f8dca56e05894fa1e7acdb0c83d59->Assets/Shader/TextMeshPro_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Electronic Highway Sign SDF Material.mat": {
+   "guid": "42ae2592811150f42a2d5dc60c4507a8",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+   ],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "4559a8248f66ee54a9391e66216b934e->Assets/Resources/fonts & materials/Electronic Highway Sign SDF Atlas.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Drop Shadow.mat": {
+   "guid": "3dcba92524af8a0478be8fef788d47a9",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "6946e04d5cf9779489f36b833a923e04->Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat": {
+   "guid": "4377124078d2b1f4e9f404becc068a3e",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: a06f8dca56e05894fa1e7acdb0c83d59, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- BEVEL_ON"
+    ],
+    "m_InvalidKeywords": [
+     "- OUTLINE_ON"
+    ]
+   },
+   "guid_targets": [
+    "6946e04d5cf9779489f36b833a923e04->Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+    "7b152f804fe87b841a0f3bfaf9bbc7dd->Assets/Texture2D/Brushed Metal 3.png",
+    "a06f8dca56e05894fa1e7acdb0c83d59->Assets/Shader/TextMeshPro_Distance Field.shader",
+    "a25551e8b80c16743925904e4be5a60d->Assets/Texture2D/Floor Cement.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Outline.mat": {
+   "guid": "c986a3ac5a88589478cbf5cf478c0df4",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "6946e04d5cf9779489f36b833a923e04->Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Overlay.mat": {
+   "guid": "653d34e27f7e186459f9120904a6e8fb",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: 6d7ebef615982a64682b86265287c47d, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "6946e04d5cf9779489f36b833a923e04->Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+    "6d7ebef615982a64682b86265287c47d->Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Soft Mask.mat": {
+   "guid": "30b4e2617d3c87f458799f7ff1729508",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: 8f42ccff0eb049e48b1a3d3c56d26d9c, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "6946e04d5cf9779489f36b833a923e04->Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+    "8f42ccff0eb049e48b1a3d3c56d26d9c->Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader",
+    "ca4fbb431a09c23449a78aacddd8bf4f->Assets/Texture2D/Wipe Pattern - Circle.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF Material.mat": {
+   "guid": "d4c41df48901cba48a4692094a395198",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+    "Assets/Scenes/MassageRoom.unity"
+   ],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "39eae7453d4162b478a08737abe075cf->Assets/Resources/fonts & materials/LiberationSans SDF Atlas.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat": {
+   "guid": "51d7ba87a19540b4082d1745e642bdfa",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/LiberationSans SDF.asset"
+   ],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "6946e04d5cf9779489f36b833a923e04->Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Oswald Bold SDF Material.mat": {
+   "guid": "1be9ae035d9f76f439fbe0c73f5d465d",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Oswald Bold SDF.asset"
+   ],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: a06f8dca56e05894fa1e7acdb0c83d59, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "7c3859b73943c904c80e462568659646->Assets/Resources/fonts & materials/Oswald Bold SDF Atlas.png",
+    "a06f8dca56e05894fa1e7acdb0c83d59->Assets/Shader/TextMeshPro_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF - Drop Shadow.mat": {
+   "guid": "0c199456a57aecf459893611f5e4e4c7",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "- OUTLINE_ON"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "95eba15e0ccbaf142a7ab9c71175e44e->Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat": {
+   "guid": "e46d5031fec63dd4ca136de08013ab99",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: -6465566751694194690, guid: c377a3cab4227c34895ddd22676675b1, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "- _ALPHATEST_ON"
+    ]
+   },
+   "guid_targets": [
+    "74cb5f1992175ac4bb87776e625848f8->Assets/Texture2D/Gradient Horizontal (Color).png",
+    "95eba15e0ccbaf142a7ab9c71175e44e->Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+    "c377a3cab4227c34895ddd22676675b1->Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF - Surface.mat": {
+   "guid": "8136659c273ab7045b72444468cebe55",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: ed68bc2a0d7bcee41a3ae3b94217f59d, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "- UNDERLAY_ON"
+    ]
+   },
+   "guid_targets": [
+    "95eba15e0ccbaf142a7ab9c71175e44e->Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+    "ed68bc2a0d7bcee41a3ae3b94217f59d->Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat": {
+   "guid": "49501bbedc543bd45820ab6a5cd6ea6d",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: -6465566751694194690, guid: 6fcdda86371d5994b91e1bd378aca5a5, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "- UNDERLAY_ON"
+    ]
+   },
+   "guid_targets": [
+    "6fcdda86371d5994b91e1bd378aca5a5->Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+    "95eba15e0ccbaf142a7ab9c71175e44e->Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF Material.mat": {
+   "guid": "08bfabb4d1b54fe408a9e444db94a49a",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Roboto-Bold SDF.asset"
+   ],
+   "fields": {
+    "m_Shader": [
+     "{fileID: 4800000, guid: e546e83bff26e2c40aac0108adb70504, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "[]"
+    ]
+   },
+   "guid_targets": [
+    "95eba15e0ccbaf142a7ab9c71175e44e->Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+    "e546e83bff26e2c40aac0108adb70504->Assets/Shader/TextMeshPro_Mobile_Distance Field.shader"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Unity Atlas Material.mat": {
+   "guid": "c7dc2215399a456438abce86016ffd49",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Unity SDF.asset"
+   ],
+   "fields": {
+    "m_Shader": [
+     "{fileID: -6465566751694194690, guid: c377a3cab4227c34895ddd22676675b1, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "- _ALPHATEST_ON"
+    ]
+   },
+   "guid_targets": [
+    "ae3fc8ab040b262429a64e961cd1bccb->Assets/Resources/fonts & materials/Unity Atlas.png",
+    "c377a3cab4227c34895ddd22676675b1->Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat": {
+   "guid": "4d4959b11825c6943b4c29f69ea5e12b",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: -6465566751694194690, guid: e6420ccd8abdbd5498350958c47228b1, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "- _ALPHATEST_ON"
+    ]
+   },
+   "guid_targets": [
+    "ae3fc8ab040b262429a64e961cd1bccb->Assets/Resources/fonts & materials/Unity Atlas.png",
+    "e6420ccd8abdbd5498350958c47228b1->Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat": {
+   "guid": "a30405fec1df4db43b3eee4d471405ec",
+   "referenced_by": [],
+   "fields": {
+    "m_Shader": [
+     "{fileID: -6465566751694194690, guid: e6420ccd8abdbd5498350958c47228b1, type: 3}"
+    ],
+    "m_ValidKeywords": [
+     "[]"
+    ],
+    "m_InvalidKeywords": [
+     "- _ALPHATEST_ON"
+    ]
+   },
+   "guid_targets": [
+    "ae3fc8ab040b262429a64e961cd1bccb->Assets/Resources/fonts & materials/Unity Atlas.png",
+    "e6420ccd8abdbd5498350958c47228b1->Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph"
+   ]
+  },
+  "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph": {
+   "guid": "e6420ccd8abdbd5498350958c47228b1",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+    "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat"
+   ],
+   "fields": {},
+   "guid_targets": null
+  },
+  "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph": {
+   "guid": "c377a3cab4227c34895ddd22676675b1",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+    "Assets/Resources/fonts & materials/Unity Atlas Material.mat"
+   ],
+   "fields": {},
+   "guid_targets": null
+  },
+  "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph": {
+   "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+   "referenced_by": [
+    "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+    "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat"
+   ],
+   "fields": {},
+   "guid_targets": null
+  }
+ },
+ "shader_refs": {
+  "Assets/MonoBehaviour/PostProcessData.asset": {
+   "guid_count": 61,
+   "resolved_shader_refs": [
+    {
+     "guid": "0072b18aaac8bdd46873e57867bb806e",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "19d5b3a9ac6c28b4fa1849dff3136f40",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "35d9377fe222e0243bfc1f40c0703cda",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "41fa05edaa22ae14f9b8f83ce3593db6",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "53f8b9d7a23d14b4884a1a319856ebfa",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "58c95beac67db8444ac7f3cc16fd0acf",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "7205bb5c3e7435545ae15c7329dc16d6",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "880a2884245ea30479fb995d4b7e8ea0",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "984762bfc039b2f41af7c8adfaaeb5d8",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "d983e754782112d479bfa73872595acd",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "da5f47a89aa80e1438665e2debb9d9d0",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "f3a1ad83db726464894c962fd2dcbbbd",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "f45e0e6bd63a4914f8dce88d3ea4b9bd",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "f47878a2ecc40ff48b6f217be1496462",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "faa1a51f705c68749b7afdc400084749",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "ffdd3a7fb557fac40be767281a6be2af",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader",
+     "in_included_set": true
+    }
+   ],
+   "other_refs_count": 45,
+   "other_refs_sample_paths": [
+    "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+    "Assets/Texture2D/AreaTex.png",
+    "Assets/Texture2D/LDR_LLL1_0.png",
+    "Assets/Texture2D/LDR_LLL1_1.png",
+    "Assets/Texture2D/LDR_LLL1_10.png",
+    "Assets/Texture2D/LDR_LLL1_11.png"
+   ]
+  },
+  "Assets/MonoBehaviour/Renderer2D.asset": {
+   "guid_count": 4,
+   "resolved_shader_refs": [
+    {
+     "guid": "31353f17653603042a380861a8ad97ff",
+     "shader": "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+     "in_included_set": true
+    },
+    {
+     "guid": "83b2505ab3282074fbc02cf171ff8ac1",
+     "shader": "Assets/Shader/Hidden_Universal_HDRDebugView.shader",
+     "in_included_set": true
+    }
+   ],
+   "other_refs_count": 2,
+   "other_refs_sample_paths": [
+    "Assets/MonoBehaviour/PostProcessData.asset",
+    "Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll"
+   ]
+  },
+  "Assets/MonoBehaviour/UniversalRP.asset": {
+   "guid_count": 4,
+   "resolved_shader_refs": [],
+   "other_refs_count": 4,
+   "other_refs_sample_paths": [
+    "Assets/MonoBehaviour/Renderer2D.asset",
+    "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+    "Assets/Texture2D/BayerMatrix.png",
+    "Assets/Texture2D/LDR_LLL1_0_0.png"
+   ]
+  }
+ }
+}

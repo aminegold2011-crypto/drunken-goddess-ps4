@@ -1,0 +1,170 @@
+{
+ "schema": "agent50.tam05.evidence_index.v1",
+ "generated_utc": "2026-12-30T15:14:43Z",
+ "baseline_export": {
+  "workflow_run": 52768422933,
+  "artifact_id": 18249570915,
+  "outer_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+  "inner_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02"
+ },
+ "owner_overlay_commit": "b4bf4545065f7d8910b25e5b69d5a713ef04d051",
+ "local_runs": {
+  "new_export_baseline": "C:\\taming\\pristine_new",
+  "old_export_baseline": "C:\\taming\\old_pristine",
+  "owner_overlay_on_new": "C:\\taming\\candidate_new",
+  "owner_overlay_on_old": "C:\\taming\\candidate_old",
+  "owner_overlay_plus_embedded_pkg": "C:\\taming\\candidate_pkg",
+  "owner_overlay_plus_fresh_vendor": "C:\\taming\\candidate_fresh"
+ },
+ "extra_run_summaries": {
+  "old_export_overlay_trimmed_checks": {
+   "status": "STRUCTURAL_PASS_PREREQ_BLOCKED",
+   "structural_errors": 0,
+   "logical": 59,
+   "missing_packages": 4
+  },
+  "fresh_vendor_overlay": {
+   "status": "STRUCTURAL_PASS_PREREQ_BLOCKED",
+   "structural_errors": 0,
+   "unresolved_package_includes": 0,
+   "missing_packages": 2,
+   "package_tree_identical_to_embedded_pkg": true,
+   "package_tree_file_count": 128
+  },
+  "fresh_vendor_prereq": {
+   "status": "BLOCKED",
+   "blockers": [
+    "2 required UPM package(s) missing from Packages/manifest.json: ['com.unity.render-pipelines.high-definition', 'com.unity.shadergraph']",
+    "2 TMP HDRP ShaderGraphs (HDTarget) require com.unity.render-pipelines.high-definition if imported as .shadergraph; manifest lacks HDRP (and project runs URP)"
+   ]
+  },
+  "old_export_prereq": {
+   "status": "BLOCKED",
+   "blockers": [
+    "4 required UPM package(s) missing from Packages/manifest.json: ['com.unity.render-pipelines.core', 'com.unity.render-pipelines.high-definition', 'com.unity.render-pipelines.universal', 'com.unity.shadergraph']",
+    "2 TMP HDRP ShaderGraphs (HDTarget) require com.unity.render-pipelines.high-definition if imported as .shadergraph; manifest lacks HDRP (and project runs URP)",
+    "160 include(s) unresolved in current project"
+   ]
+  },
+  "spine_old_export_pristine": {
+   "status": "CHAIN_PASS_SHADER_BLOCKED",
+   "spine_shaders_total": 6,
+   "spine_shaders_non_stub": 0,
+   "spine_shaders_identical_upstream": 0,
+   "spine_shaders_property_contract_match": 6,
+   "expected_local_includes": 5,
+   "present_local_includes": 0,
+   "matching_upstream_local_includes": 0,
+   "package_prereqs": 1,
+   "missing_package_prereqs": 1,
+   "skeleton_data_assets": 13,
+   "skeleton_jsons": 13,
+   "atlas_assets": 13,
+   "atlas_texts_total": 13,
+   "atlas_texts_used": 13,
+   "atlas_pages": 13,
+   "atlas_regions": 557,
+   "spine_materials_total": 19,
+   "spine_materials_bound_to_atlas": 15,
+   "spine_materials_unattached": 4,
+   "scene_skeletonDataAsset_field_refs": 18,
+   "chain_error_count": 0,
+   "shader_blocker_count": 27,
+   "warning_count": 3
+  },
+  "spine_old_export_owner_overlay": {
+   "status": "CHAIN_PASS_SHADER_BLOCKED",
+   "spine_shaders_total": 6,
+   "spine_shaders_non_stub": 6,
+   "spine_shaders_identical_upstream": 6,
+   "spine_shaders_property_contract_match": 6,
+   "expected_local_includes": 5,
+   "present_local_includes": 5,
+   "matching_upstream_local_includes": 5,
+   "package_prereqs": 1,
+   "missing_package_prereqs": 1,
+   "skeleton_data_assets": 13,
+   "skeleton_jsons": 13,
+   "atlas_assets": 13,
+   "atlas_texts_total": 13,
+   "atlas_texts_used": 13,
+   "atlas_pages": 13,
+   "atlas_regions": 557,
+   "spine_materials_total": 19,
+   "spine_materials_bound_to_atlas": 15,
+   "spine_materials_unattached": 4,
+   "scene_skeletonDataAsset_field_refs": 18,
+   "chain_error_count": 0,
+   "shader_blocker_count": 1,
+   "warning_count": 3
+  },
+  "spine_fresh_vendor_overlay": {
+   "status": "PASS",
+   "spine_shaders_total": 6,
+   "spine_shaders_non_stub": 6,
+   "spine_shaders_identical_upstream": 6,
+   "spine_shaders_property_contract_match": 6,
+   "expected_local_includes": 5,
+   "present_local_includes": 5,
+   "matching_upstream_local_includes": 5,
+   "package_prereqs": 1,
+   "missing_package_prereqs": 0,
+   "skeleton_data_assets": 13,
+   "skeleton_jsons": 13,
+   "atlas_assets": 13,
+   "atlas_texts_total": 13,
+   "atlas_texts_used": 13,
+   "atlas_pages": 13,
+   "atlas_regions": 557,
+   "spine_materials_total": 19,
+   "spine_materials_bound_to_atlas": 15,
+   "spine_materials_unattached": 4,
+   "scene_skeletonDataAsset_field_refs": 18,
+   "chain_error_count": 0,
+   "shader_blocker_count": 0,
+   "warning_count": 3
+  }
+ },
+ "files": {
+  "overlay_owner_b4bf4545_new.json": {
+   "bytes": 221096,
+   "sha256": "3e1c75de788af0ffe14b19930c4a10eda68aebbac21945d1e44396e8bc595dad"
+  },
+  "overlay_owner_b4bf4545_old.json": {
+   "bytes": 221096,
+   "sha256": "22aa7e9b24fd5113e4d45079d6b5bfac6b3ee718c4a87934046696d63bb83e7a"
+  },
+  "overlay_owner_b4bf4545_new_with_embedded_pkg.json": {
+   "bytes": 312216,
+   "sha256": "2b15035dbc71edcb07c4de03bac6b33dddac228e95b7f62a95ac8db3f2ba89e3"
+  },
+  "prereq_new_export_baseline.json": {
+   "bytes": 60296,
+   "sha256": "b6d28576c4d307873eeab912e040438f93929ba35b207fe8ff2751439b840a2f"
+  },
+  "prereq_owner_b4bf4545_new.json": {
+   "bytes": 161490,
+   "sha256": "271d1383fe5df382e721a7fe459585ec5aa6b7c01930177a4b8c6662224f6b5f"
+  },
+  "prereq_owner_b4bf4545_new_with_embedded_pkg.json": {
+   "bytes": 241691,
+   "sha256": "da479200c3d7bc62558531cd8c29947761071069d6c7bf5a7f49b1998726bafd"
+  },
+  "spine_chain_new_export.json": {
+   "bytes": 80229,
+   "sha256": "49e0ec0d98f6b52bc49a13ea0dce2734ace1c1017a99d47799e08b8f790a21e7"
+  },
+  "spine_chain_owner_overlay.json": {
+   "bytes": 76704,
+   "sha256": "a22a93f2713f45c3c22f8c70122a7b6a5cf1449b05f17ddc5abffa513f745b7f"
+  },
+  "spine_chain_owner_overlay_with_embedded_pkg.json": {
+   "bytes": 76579,
+   "sha256": "7108a25c628f64f12a7fca6b94937efe271592f508f031263de293b692211a0a"
+  },
+  "srp_asset_reference_scan.json": {
+   "bytes": 30498,
+   "sha256": "b9577dec908d99d2af7ebb7f9467eebffec060d3a67e22c1cf65cc0b69de7901"
+  }
+ }
+}

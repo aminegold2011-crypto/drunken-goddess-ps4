@@ -1,0 +1,101 @@
+{
+  "schema": "agent50.tam05.upstream_reference_manifest.v1",
+  "purpose": "Derived sha256/include metadata for public upstream shader include files used by the tam05 shader overlay audit. No upstream source bodies are stored here; only hashes and include edges.",
+  "sources": {
+    "spine_cginc": {
+      "repo": "https://github.com/EsotericSoftware/spine-runtimes",
+      "ref": "4.2",
+      "base_url": "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/",
+      "retrieved_utc": "2026-12-30",
+      "path_map_note": "Upstream paths: CGIncludes/Spine-Common.cginc, CGIncludes/Spine-BlendModes-NormalPass.cginc, CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc, SkeletonGraphic/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc. ref/spine contains only the 6 .shader files, so transitive CGIncludes edges are recorded here."
+    },
+    "tmp_cginc": {
+      "package": "com.unity.textmeshpro",
+      "version": "3.2.0-pre.15",
+      "artifact": "TMP Essential Resources.unitypackage",
+      "extracted_ref": "ref/ess32/<guid>/asset (pathname Assets/TextMesh Pro/Shaders/...)",
+      "note": "Hashes computed from ref/ess32 extracted files; includes SDFFunctions.hlsl because it ships in TMP 3.2 essentials, although none of the 8 classic TMP shaders referenced by this project include it."
+    }
+  },
+  "spine_cginc": {
+    "Spine-Common.cginc": {
+      "upstream_path": "spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/CGIncludes/Spine-Common.cginc",
+      "size": 1787,
+      "sha256": "6d7a655ceeef504d8cd2c3129844ab19ee5ca7a00f488c1d378699dfaca82c78",
+      "includes": [
+        "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+        "UnityCG.cginc"
+      ]
+    },
+    "Spine-BlendModes-NormalPass.cginc": {
+      "upstream_path": "spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/CGIncludes/Spine-BlendModes-NormalPass.cginc",
+      "size": 888,
+      "sha256": "2b03c01a6548bc8a4422986e7b011fc9473c76207252738cc203e83f00886f3d",
+      "includes": [
+        "UnityCG.cginc",
+        "../CGIncludes/Spine-Common.cginc"
+      ]
+    },
+    "Spine-BlendModes-ShadowCasterPass.cginc": {
+      "upstream_path": "spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+      "size": 646,
+      "sha256": "15901cc7d2310d9559911f363e12540b555dc84d6a27656ed5869172ada4896c",
+      "includes": [
+        "UnityCG.cginc"
+      ]
+    },
+    "Spine-SkeletonGraphic-NormalPass.cginc": {
+      "upstream_path": "spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+      "size": 2614,
+      "sha256": "9aab4267bb4e511e41b6db915455d2af37a9ba3d90b1d1ccd61e2d47f71433aa",
+      "includes": [
+        "UnityCG.cginc",
+        "UnityUI.cginc",
+        "../../CGIncludes/Spine-Common.cginc"
+      ]
+    }
+  },
+  "tmp_cginc": {
+    "TMPro_Properties.cginc": {
+      "pathname": "Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc",
+      "size": 2707,
+      "sha256": "66db1f03e8d7a413eba79bcb6602fdb2de710b586f34a6f2584ed6f68f028e90",
+      "includes": []
+    },
+    "TMPro.cginc": {
+      "pathname": "Assets/TextMesh Pro/Shaders/TMPro.cginc",
+      "size": 2277,
+      "sha256": "14edb7d7b88caf2b82cae68200abe895e5b5b3474c3fffbf0e9b4b09a4e2467e",
+      "includes": []
+    },
+    "TMPro_Mobile.cginc": {
+      "pathname": "Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc",
+      "size": 5453,
+      "sha256": "d9d43ddd9810476162f21b42477d9ce2cdc4e6cc7571d354c3253aafc6673ead",
+      "includes": []
+    },
+    "TMPro_Surface.cginc": {
+      "pathname": "Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc",
+      "size": 3515,
+      "sha256": "244b442520282a66363d121c8d2aeeb30bb1e72cbbadbf41ce68d9100322ade5",
+      "includes": []
+    },
+    "SDFFunctions.hlsl": {
+      "pathname": "Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl",
+      "size": 6021,
+      "sha256": "88cf0f62e4000b71750c059d0886b19504cd1cf10f39bb61ddc11b77a882d417",
+      "includes": [],
+      "used_by_baseline_59": false
+    }
+  },
+  "tmp_classic_shaders_used_by_baseline": {
+    "TextMeshPro/Distance Field": {"pathname": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader", "sha256": "10efe6d4728474a09970b857faf37913793e168dc13dbd4d7316b54b37615d97"},
+    "TextMeshPro/Distance Field (Surface)": {"pathname": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader", "sha256": "5dadb68b56429547918b392626e9af8fd5173936d20bb43cfca58dfa00947257"},
+    "TextMeshPro/Mobile/Distance Field": {"pathname": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader", "sha256": "44c39aabc7e88e7e1feffc1880df754f4adf86b62e9512aa89e9d2d65171aff4"},
+    "TextMeshPro/Mobile/Distance Field - 2 Pass": {"pathname": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader", "sha256": "4bc2db64befbd0e37e23539f21096ad2fcd9d61b36d2174d208a7d831a0883f7"},
+    "TextMeshPro/Mobile/Distance Field - Masking": {"pathname": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader", "sha256": "41cff58473557bf760d03513a8c098f43a24e4eeb4c8ccd7d828c045a338a9ed"},
+    "TextMeshPro/Mobile/Distance Field (Surface)": {"pathname": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader", "sha256": "f9fae5906dd37d89298338953294459975de58a5421e68dd9e82a79794b95509"},
+    "TextMeshPro/Mobile/Distance Field Overlay": {"pathname": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader", "sha256": "fb286386d0592ce6d63eb736f180b4b0f638ec538b0855aa54767a438ebd1173"},
+    "TextMeshPro/Sprite": {"pathname": "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader", "sha256": "af669bb9ae136c8099f8e0a94a6933fd2f1e1fb0a6842129939a319fab4b8dbb"}
+  }
+}
