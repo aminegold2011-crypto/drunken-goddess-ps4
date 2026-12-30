@@ -174,6 +174,17 @@ if(DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API AND TARGET dg_search_collection)
     dg_search_collection dg_gameplay_data dg_warnings)
 endif()
 
+# p16 agent-29 real-exe search conformance JSONL adapter (new files only).
+# Guarded by the same native_* API probe; safe no-op on branches without it.
+if(DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API AND TARGET dg_search_collection)
+  add_executable(dg_p16_agent29_search_exe_conformance
+    p16_agent29_search_exe_conformance.cpp)
+  target_include_directories(dg_p16_agent29_search_exe_conformance PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_p16_agent29_search_exe_conformance PRIVATE
+    dg_search_collection dg_gameplay_data dg_warnings)
+endif()
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
@@ -200,6 +211,13 @@ if(NOT DG_TARGET_PS4)
           --harness "$<TARGET_FILE:dg_p16_agent51_search_conformance>"
           --extra-vectors "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p16_agent51_extra_vectors.json"
           --quiet)
+    endif()
+    if(TARGET dg_p16_agent29_search_exe_conformance)
+      add_test(NAME gameplay.p16_agent29_search_exe_conformance
+        COMMAND "${Python3_EXECUTABLE}"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent29_search_conformance.py"
+          --harness "$<TARGET_FILE:dg_p16_agent29_search_exe_conformance>"
+          --allow-known-open)
     endif()
   endif()
   if(TARGET dg_p16_agent32_fam_conformance)
