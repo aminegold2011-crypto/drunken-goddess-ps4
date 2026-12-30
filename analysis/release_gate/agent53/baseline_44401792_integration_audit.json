@@ -1,0 +1,621 @@
+{
+  "schema": "dgps4.p95.p90-p94-integration-audit.v1",
+  "tool": "tools/ps4/release_gate/audit_p90_p94_integration_agent53.py",
+  "generated_utc": "2026-12-30T18:39:45Z",
+  "root": "C:\\dgps4-wt-a53\\base",
+  "candidate": {
+    "head": "4440179280568a1768b338911d043c0b0d7c4d22",
+    "branch": "HEAD",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "signoff": {
+    "exists": true,
+    "gates_pass": 0,
+    "gates_pending": 12,
+    "gates_fail": 0,
+    "record_complete": false,
+    "errors": [],
+    "rows": [
+      {
+        "number": 1,
+        "key": "boot",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 2,
+        "key": "gnm_firstlight",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 3,
+        "key": "ui_2d",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 4,
+        "key": "audio",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 5,
+        "key": "video",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 6,
+        "key": "pad",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 7,
+        "key": "saves",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 8,
+        "key": "telemetry_fatal",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 9,
+        "key": "console_commands",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 10,
+        "key": "cleanup",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 11,
+        "key": "evidence_manifest",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 12,
+        "key": "workflow_evaluation",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      }
+    ]
+  },
+  "claims": {
+    "docs_scanned": [
+      "README.md",
+      "docs/project_status.md",
+      "docs/RELEASE_NOTES.md",
+      "docs/RELEASE_GAPS.md",
+      "docs/PROJECT_CONTEXT.md",
+      "docs/ps4/release_signoff.md",
+      "docs/ps4/real_port_plan.md",
+      "docs/ps4/packaging.md",
+      "docs/ps4/release_gaps_wave5_reconciliation.md"
+    ],
+    "release_claims": [],
+    "gate_pass_claims": [],
+    "stale_citations": [],
+    "host_build_tests_exists": false
+  },
+  "p90": {
+    "verdict": "P90_MISSING",
+    "artifacts": {
+      "src/video/mp4_demuxer.h": false,
+      "src/video/mp4_demuxer.cpp": false,
+      "src/video/ps4_openh264_hook.h": false,
+      "src/video/ps4_openh264_hook.cpp": false,
+      "docs/ps4/video_backend_v2.md": false,
+      "build_openh264_script": false
+    },
+    "missing": [
+      "src/video/mp4_demuxer.h",
+      "src/video/mp4_demuxer.cpp",
+      "src/video/ps4_openh264_hook.h",
+      "src/video/ps4_openh264_hook.cpp",
+      "docs/ps4/video_backend_v2.md",
+      "scripts/ps4/ci/build_openh264.{py,sh}"
+    ],
+    "report": {
+      "path": "reports/tasks/p90.md",
+      "exists": false,
+      "bytes": 0
+    },
+    "bitmap_fallback_present": true,
+    "substance": {},
+    "markers": {
+      "video_result_pass": true,
+      "legacy_video_smoke_emit": false,
+      "ui2d_result_pass": true,
+      "legacy_ui2d_emit": false
+    },
+    "strict_scan": {
+      "ran": true,
+      "returncode": 1,
+      "summary": {
+        "strict": true,
+        "status": "FAIL",
+        "rules": 10,
+        "rules_triggered": 10,
+        "blockers": 45,
+        "warnings": 36,
+        "findings": 81,
+        "files_scanned": 273
+      },
+      "findings_by_rule": {
+        "W5-UI-PLACEHOLDER-BLOCKS": 17,
+        "W5-UI-5X7-FALLBACK": 24,
+        "W5-VIDEO-FFMPEG-DEFAULT-OFF": 1,
+        "W5-PS4-BLACKFRAME-SHELL": 2,
+        "W5-PS4-GNM-WIRED": 1,
+        "W5-VIDEO-DECODE-STUB-FALLBACK": 4,
+        "W5-RENDER-STUB-PROTOTYPES": 6,
+        "W5-PLATFORM-WINDOW-STUB": 4,
+        "W5-REPLAY-PLACEHOLDER-DEMO": 21,
+        "W5-GAMEPLAY-UNRESOLVED-HOOKS": 1
+      },
+      "p90_scope_counts": {
+        "W5-VIDEO-FFMPEG-DEFAULT-OFF": 1,
+        "W5-VIDEO-DECODE-STUB-FALLBACK": 4,
+        "W5-RENDER-STUB-PROTOTYPES": 6,
+        "W5-UI-5X7-FALLBACK": 24
+      },
+      "p90_scope_findings": [
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/bitmap_fallback_font.cpp",
+          "line": 1,
+          "excerpt": "#include \"ui/bitmap_fallback_font.h\""
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/bitmap_fallback_font.h",
+          "line": 1,
+          "excerpt": "// Built-in generated 5x7 bitmap fallback font (ASCII 0x20..0x7E)."
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/font_stack.cpp",
+          "line": 3,
+          "excerpt": "#include \"ui/bitmap_fallback_font.h\""
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/font_stack.cpp",
+          "line": 52,
+          "excerpt": "out.via_bitmap = false;"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/font_stack.cpp",
+          "line": 60,
+          "excerpt": "out.via_bitmap = true;"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/font_stack.cpp",
+          "line": 69,
+          "excerpt": "out.via_bitmap = false;"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/font_stack.cpp",
+          "line": 78,
+          "excerpt": "out.via_bitmap = true;"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/font_stack.h",
+          "line": 25,
+          "excerpt": "bool via_bitmap = false; // true -> embedded 5x7 fallback font"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/font_stack.h",
+          "line": 47,
+          "excerpt": "// 2. embedded 5x7 bitmap font (ASCII 0x20..0x7E)"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/glyph_atlas.cpp",
+          "line": 6,
+          "excerpt": "#include \"ui/bitmap_fallback_font.h\""
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/glyph_atlas.cpp",
+          "line": 153,
+          "excerpt": "slot.via_bitmap = resolved.via_bitmap;"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/glyph_atlas.cpp",
+          "line": 163,
+          "excerpt": "if (resolved.via_bitmap) {"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/glyph_atlas.h",
+          "line": 39,
+          "excerpt": "bool via_bitmap = false; // rendered with the embedded 5x7 fallback font"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+          "line": 6,
+          "excerpt": "// embedded 5x7 bitmap fallback font, and frame presentation."
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+          "line": 155,
+          "excerpt": "fm.line1.bitmap_fallback_count != expected_line1.bitmap_fallback_count ||"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+          "line": 156,
+          "excerpt": "fm.line2.bitmap_fallback_count != expected_line2.bitmap_fallback_count) {"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/runtime/ui_screen_runtime.h",
+          "line": 59,
+          "excerpt": "// TextRenderer use its deterministic embedded 5x7 bitmap fallback."
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/system_fonts.h",
+          "line": 5,
+          "excerpt": "// and the embedded 5x7 bitmap fallback otherwise."
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/text_renderer.cpp",
+          "line": 7,
+          "excerpt": "#include \"ui/bitmap_fallback_font.h\""
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/text_renderer.cpp",
+          "line": 147,
+          "excerpt": "if (atom.slot.via_bitmap && !atom.is_space) {"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/text_renderer.cpp",
+          "line": 148,
+          "excerpt": "++metrics.bitmap_fallback_count;"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/text_renderer.h",
+          "line": 56,
+          "excerpt": "uint32_t bitmap_fallback_count = 0; // drawn with embedded 5x7 bitmap font"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/ui2d_scene.cpp",
+          "line": 124,
+          "excerpt": "// Keep the embedded 5x7 fallback path explicit: font_stack_ has no"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "path": "src/ui/ui2d_scene.h",
+          "line": 11,
+          "excerpt": "// embedded 5x7 bitmap fallback font (no system/TrueType font files needed,"
+        },
+        {
+          "rule": "W5-VIDEO-FFMPEG-DEFAULT-OFF",
+          "path": "src/video/CMakeLists.txt",
+          "line": 31,
+          "excerpt": "option(DG_VIDEO_ENABLE_FFMPEG"
+        },
+        {
+          "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "path": "src/video/ps4_decode_hook.cpp",
+          "line": 26,
+          "excerpt": "class Ps4DecodeHookStub final : public Ps4VideoDecodeHook {"
+        },
+        {
+          "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "path": "src/video/ps4_decode_hook.cpp",
+          "line": 67,
+          "excerpt": "return \"ps4-decode-hook-stub\";"
+        },
+        {
+          "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "path": "src/video/ps4_decode_hook.cpp",
+          "line": 112,
+          "excerpt": "return \"ps4-decode-hook-unavailable\";"
+        },
+        {
+          "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "path": "src/video/ps4_decode_hook.cpp",
+          "line": 154,
+          "excerpt": "return std::make_unique<Ps4DecodeHookStub>();"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "path": "src/render/ps4/gnm_backend.cpp",
+          "line": 506,
+          "excerpt": "class GnmStubRenderer final : public IRenderer {"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "path": "src/render/ps4/gnm_backend.cpp",
+          "line": 508,
+          "excerpt": "GnmStubRenderer() {"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "path": "src/render/ps4/gnm_backend.cpp",
+          "line": 546,
+          "excerpt": "IRenderer* create_ps4_gnm_renderer() { return new GnmStubRenderer(); }"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "path": "src/render/ps4/vulkan_backend.cpp",
+          "line": 18,
+          "excerpt": "class VulkanStubRenderer final : public IRenderer {"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "path": "src/render/ps4/vulkan_backend.cpp",
+          "line": 20,
+          "excerpt": "VulkanStubRenderer() {"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "path": "src/render/ps4/vulkan_backend.cpp",
+          "line": 58,
+          "excerpt": "IRenderer* create_ps4_vulkan_renderer() { return new VulkanStubRenderer(); }"
+        }
+      ]
+    },
+    "p90_scope_rules_clean": false,
+    "issues": [
+      "bitmap fallback font still present: ['src/ui/bitmap_fallback_font.cpp', 'src/ui/bitmap_fallback_font.h']",
+      "p90-scope strict findings remain: {\"W5-RENDER-STUB-PROTOTYPES\": 6, \"W5-UI-5X7-FALLBACK\": 24, \"W5-VIDEO-DECODE-STUB-FALLBACK\": 4, \"W5-VIDEO-FFMPEG-DEFAULT-OFF\": 1}"
+    ],
+    "notes": []
+  },
+  "p94": {
+    "verdict": "P94_PARTIAL",
+    "artifacts": {
+      "reports/tasks/p94.md": false,
+      "analysis/release_gate/p94_p85_blocker_audit.json": true,
+      "analysis/release_gate/p94_doc_audit_agent8.json": false
+    },
+    "missing": [
+      "reports/tasks/p94.md",
+      "analysis/release_gate/p94_doc_audit_agent8.json"
+    ],
+    "report": {
+      "path": "reports/tasks/p94.md",
+      "exists": false,
+      "bytes": 0,
+      "sections": []
+    },
+    "docs_present": {
+      "README.md": true,
+      "docs/project_status.md": true,
+      "docs/RELEASE_NOTES.md": true,
+      "docs/RELEASE_GAPS.md": true,
+      "docs/ps4/release_signoff.md": true
+    },
+    "audit_json": {
+      "p94_p85_blocker_audit.json": {
+        "keys": [
+          "anchors",
+          "blockers",
+          "checks",
+          "components",
+          "evidence_manifest",
+          "evidence_recency",
+          "helper",
+          "schema",
+          "slice",
+          "snapshot",
+          "summary",
+          "task",
+          "tree_context"
+        ],
+        "verdict": {
+          "result": "PASS_15_OF_15_OPEN_BLOCKED_AT_P85",
+          "blockers_total": 15,
+          "blockers_open_blocked": 15,
+          "blockers_closed": 0,
+          "blockers_by_component": {
+            "release_artifacts": 2,
+            "parity_original": 2,
+            "no_placeholder": 1,
+            "p28_runtime": 4,
+            "p30_release": 2,
+            "docs_claims": 4
+          },
+          "blocking_components": [
+            "docs_claims",
+            "no_placeholder",
+            "p28_runtime",
+            "p30_release",
+            "parity_original",
+            "release_artifacts"
+          ],
+          "evidence_files_verified": 36,
+          "evidence_files_expected": 36,
+          "evidence_bytes_verified": 1080011,
+          "anchors_ok": 4,
+          "anchors_total": 4,
+          "checks_total": 44,
+          "checks_required": 44,
+          "checks_required_passed": 44,
+          "checks_required_failed": 0,
+          "failed_check_ids": [],
+          "exit_code": 0
+        },
+        "open_blockers": null
+      }
+    },
+    "snapshot_present": false,
+    "issues": [
+      "missing p94 deliverable: reports/tasks/p94.md",
+      "missing p94 deliverable: analysis/release_gate/p94_doc_audit_agent8.json"
+    ],
+    "notes": [
+      "optional helper claims checker not present on tree",
+      "optional docs reconciler not present on tree"
+    ]
+  },
+  "evidence_bundle_state": {
+    "components.json": {
+      "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+      "matches_p85_pinned": true
+    },
+    "evidence_manifest.json": {
+      "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+      "matches_p85_pinned": true
+    },
+    "host_build_ctest.json": {
+      "sha256": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44",
+      "matches_p85_pinned": true
+    }
+  },
+  "stale_p85_evidence_files": [
+    "components.json",
+    "evidence_manifest.json",
+    "host_build_ctest.json"
+  ],
+  "merge_sim": {
+    "p90": {
+      "ref": "origin/agent-12/p90",
+      "checked": true,
+      "ref_exists": true,
+      "integrated": false,
+      "merge_base": "4440179280568a1768b338911d043c0b0d7c4d22",
+      "would_conflict": false,
+      "conflicts": [],
+      "incoming_changed_paths": 105,
+      "incoming_evidence_paths": [],
+      "error": null,
+      "slice_head": "15c9459ad55e170e7e3a9649c23bbb14205fed41",
+      "merged_tree": "53e593df08924e7feab0120502a829ba9aa44e2d"
+    },
+    "p94": {
+      "ref": "origin/agent-35/p94",
+      "checked": true,
+      "ref_exists": true,
+      "integrated": false,
+      "merge_base": "1297c60f10b3fec65565cb0f0a762b38254ef6d9",
+      "would_conflict": true,
+      "conflicts": [
+        "README.md",
+        "docs/RELEASE_GAPS.md",
+        "docs/RELEASE_NOTES.md",
+        "docs/project_status.md",
+        "docs/ps4/packaging.md",
+        "docs/ps4/real_port_plan.md",
+        "docs/ps4/release_signoff.md",
+        "docs/ps4/runtime_constraints.md",
+        "tools/ci/test_audit_repo.py",
+        "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+        "tools/ps4/release_gate/test_audit_p85_blockers_agent25.py"
+      ],
+      "incoming_changed_paths": 78,
+      "incoming_evidence_paths": [
+        "analysis/release_gate/final/branch_heads.json",
+        "analysis/release_gate/final/bundle_release_verification_agent56.json",
+        "analysis/release_gate/final/components.json",
+        "analysis/release_gate/final/device_evaluator_evidence.json",
+        "analysis/release_gate/final/device_evaluator_evidence_agent58.json",
+        "analysis/release_gate/final/device_evaluator_gate_final.json",
+        "analysis/release_gate/final/device_evaluator_negatives_agent16.json",
+        "analysis/release_gate/final/device_evaluator_negatives_agent16.txt",
+        "analysis/release_gate/final/device_selftest.txt",
+        "analysis/release_gate/final/doc_audit_agent8.json",
+        "analysis/release_gate/final/doc_audit_agent8.txt",
+        "analysis/release_gate/final/docs_claims_agent11.json",
+        "analysis/release_gate/final/evidence_manifest.json",
+        "analysis/release_gate/final/host_build_ctest.json",
+        "analysis/release_gate/final/host_build_p85.txt",
+        "analysis/release_gate/final/host_ctest_final.txt",
+        "analysis/release_gate/final/live_release_verification_agent51.json",
+        "analysis/release_gate/final/p28_runtime_audit.json",
+        "analysis/release_gate/final/p29_verify.json",
+        "analysis/release_gate/final/p29_verify.txt",
+        "analysis/release_gate/final/p30_reference_verify.json",
+        "analysis/release_gate/final/p31_verify.json",
+        "analysis/release_gate/final/p31_verify.txt",
+        "analysis/release_gate/final/p34_opt_recheck.json",
+        "analysis/release_gate/final/p36_hardening_evidence.json",
+        "analysis/release_gate/final/parity_placeholder_evidence.json",
+        "analysis/release_gate/final/release_gaps_wave5_agent11.json",
+        "analysis/release_gate/final/release_gaps_wave5_evidence_agent11.json",
+        "analysis/release_gate/final/release_gate_audit_agent41.json",
+        "analysis/release_gate/final/release_gate_selftest_agent35.json",
+        "analysis/release_gate/final/release_pipeline_preflight.json",
+        "analysis/release_gate/final/signoff_12gate_truth_agent58.json",
+        "analysis/release_gate/final/truth_gate.json",
+        "analysis/release_gate/final/truth_gate.txt",
+        "analysis/release_gate/final/validate_repo_quick.json",
+        "analysis/release_gate/final/wave5_no_placeholders.json",
+        "analysis/release_gate/final/wave5_no_placeholders.txt",
+        "analysis/release_gate/final_verdict.json"
+      ],
+      "error": null,
+      "slice_head": "b4b9ec5624387b9de6a8acc46826305d808022c2",
+      "merged_tree": "9d88e8c00edf22b6e918725c814dd3dd988cc371"
+    }
+  },
+  "integration_hazards": [
+    "p94 slice ref carries 38 incoming path(s) under the final evidence bundle; merging it after a refresh can reintroduce stale p85 bundle/verdict bytes",
+    "candidate final evidence still byte-identical to pinned p85 files: components.json, evidence_manifest.json, host_build_ctest.json",
+    "p94 slice ref merge conflicts: README.md, docs/RELEASE_GAPS.md, docs/RELEASE_NOTES.md, docs/project_status.md, docs/ps4/packaging.md, docs/ps4/real_port_plan.md"
+  ],
+  "truth_errors": [],
+  "verdict": {
+    "status": "INTEGRATION_PENDING",
+    "exit_code": 0,
+    "p90": "P90_MISSING",
+    "p94": "P94_PARTIAL",
+    "p90_ref_integrated": false,
+    "p94_ref_integrated": false,
+    "p90_merge_conflicts": [],
+    "p94_merge_conflicts": [
+      "README.md",
+      "docs/RELEASE_GAPS.md",
+      "docs/RELEASE_NOTES.md",
+      "docs/project_status.md",
+      "docs/ps4/packaging.md",
+      "docs/ps4/real_port_plan.md",
+      "docs/ps4/release_signoff.md",
+      "docs/ps4/runtime_constraints.md",
+      "tools/ci/test_audit_repo.py",
+      "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+      "tools/ps4/release_gate/test_audit_p85_blockers_agent25.py"
+    ],
+    "summary": "p90=P90_MISSING (ref integrated=False), p94=P94_PARTIAL (ref integrated=False), truth_errors=0, status=INTEGRATION_PENDING"
+  }
+}

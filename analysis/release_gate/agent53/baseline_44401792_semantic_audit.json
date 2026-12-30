@@ -1,0 +1,2673 @@
+{
+  "schema": "dgps4.p95.evidence-semantic-audit.v1",
+  "tool": "tools/ps4/release_gate/audit_p95_refresh_agent53.py",
+  "generated_utc": "2026-12-30T18:35:18Z",
+  "root": "C:\\dgps4-wt-a53\\base",
+  "candidate": {
+    "head": "4440179280568a1768b338911d043c0b0d7c4d22",
+    "branch": "HEAD",
+    "dirty": false,
+    "expect_head": "",
+    "expect_head_matches": null
+  },
+  "evidence_dir": "C:\\dgps4-wt-a53\\base\\analysis\\release_gate\\final",
+  "verdict_path": "C:\\dgps4-wt-a53\\base\\analysis\\release_gate\\final_verdict.json",
+  "errors": [
+    "[host_build_tests] UNSUPPORTED PASS: host_build_ctest.json is the stale p85 file (sha256 ad582f0d...) with no candidate head binding",
+    "[verdict] stale verdict: verdict tree head df88f5dd0d5d is not fresh vs candidate HEAD 444017928056 (60 disallowed changed path(s): ['.gitattributes', '.github/workflows/build-host.yml', '.github/workflows/validate-repo.yml', 'CMakeLists.txt', 'agent-kit/AGENTS.md'])",
+    "[verdict] verdict relies on UNSUPPORTED PASS component host_build_tests: host_build_ctest.json is the stale p85 file (sha256 ad582f0d...) with no candidate head binding",
+    "[stale] components.json/evidence_manifest.json are byte-identical to the pinned p85 bundle",
+    "[stale] host_build_ctest.json byte-identical to p85 stale file"
+  ],
+  "warnings": [],
+  "checks": [
+    {
+      "name": "bundle_integrity",
+      "ok": true,
+      "detail": "files=36 verified=36 errors=0"
+    }
+  ],
+  "components": [
+    {
+      "id": "host_build_tests",
+      "claimed_status": "PASS",
+      "local_ok": false,
+      "reasons": [
+        "host_build_ctest.json is the stale p85 file (sha256 ad582f0d...) with no candidate head binding"
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "host_build_ctest.json anchored=True"
+        },
+        {
+          "name": "schema",
+          "ok": true,
+          "detail": "schema='dgps4.p85.host-build-ctest.v1'"
+        },
+        {
+          "name": "clean_build_exit_code",
+          "ok": true,
+          "detail": "exit_code=0"
+        },
+        {
+          "name": "ctest_all_passed",
+          "ok": true,
+          "detail": "exit_code=0 passed=144 failed=0 total=144"
+        },
+        {
+          "name": "tests_registered_matches_total",
+          "ok": true,
+          "detail": "consistent"
+        },
+        {
+          "name": "ctest_log_summary",
+          "ok": true,
+          "detail": "log: failed=0 out of=144 (evidence total=144)"
+        },
+        {
+          "name": "tree_head_binding",
+          "ok": false,
+          "detail": "byte-identical to p85 stale host_build_ctest.json (ad582f0d8014); no candidate head binding"
+        },
+        {
+          "name": "details_ctest_total",
+          "ok": true,
+          "detail": "ctest_total=144"
+        },
+        {
+          "name": "details_ctest_passed",
+          "ok": true,
+          "detail": "ctest_passed=144"
+        },
+        {
+          "name": "details_ctest_failed",
+          "ok": true,
+          "detail": "ctest_failed=0"
+        }
+      ],
+      "evidence_used": [
+        "host_build_ctest.json"
+      ],
+      "blockers": [],
+      "result": "UNSUPPORTED_PASS"
+    },
+    {
+      "id": "release_artifacts",
+      "claimed_status": "BLOCKED",
+      "local_ok": false,
+      "reasons": [
+        "console hardware gates are not 12/12 verified PASS (currently 0 PASS / 12 PENDING / 0 FAIL; no verified console run)",
+        "published artifact evidence has no verified non-p21 runtime ELF/PKG (old p21 ELF 796913c1... still referenced); v2.1 repack pending"
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "name": "console_gates_12_of_12_verified_pass",
+          "ok": false,
+          "detail": "console gates pass=0 pending=12 fail=0; console_ready=False"
+        },
+        {
+          "name": "verified_new_runtime_artifact",
+          "ok": false,
+          "detail": "verified non-p21 runtime evidence entries=0; old p21 elf references=12"
+        },
+        {
+          "name": "component_evidence_present",
+          "ok": true,
+          "detail": "4 evidence file(s) anchored"
+        }
+      ],
+      "evidence_used": [],
+      "blockers": [
+        "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+        "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)"
+      ],
+      "result": "SUPPORTED_NONPASS"
+    },
+    {
+      "id": "parity_original",
+      "claimed_status": "BLOCKED",
+      "local_ok": false,
+      "reasons": [
+        "no p89 port-vs-original evidence found in bundle or candidate tree",
+        "no p89 parity gate report found in bundle or candidate tree",
+        "reports/tasks/p89.md missing on candidate tree"
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "name": "parity_positive_evidence",
+          "ok": false,
+          "detail": "sources={} reasons=['no p89 port-vs-original evidence found in bundle or candidate tree', 'no p89 parity gate report found in bundle or candidate tree', 'reports/tasks/p89.md missing on candidate tree']"
+        },
+        {
+          "name": "parity_evidence_anchored",
+          "ok": true,
+          "detail": "anchored parity files=['parity_placeholder_evidence.json']"
+        }
+      ],
+      "evidence_used": [],
+      "blockers": [
+        "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+        "p14 parity tool not merged into candidate tree; original game cache not present on this host"
+      ],
+      "result": "SUPPORTED_NONPASS"
+    },
+    {
+      "id": "no_placeholder",
+      "claimed_status": "FAIL",
+      "local_ok": false,
+      "reasons": [
+        "strict placeholder scan evidence is not PASS (status='FAIL', blockers=44, warnings=41, findings=85)",
+        "stale placeholder evidence: live strict scan (status=FAIL, blockers=45, warnings=36, findings=81) != anchored evidence (status=FAIL, blockers=44, warnings=41, findings=85)",
+        "live strict scan FAIL: blockers=45 warnings=36"
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "wave5_no_placeholders.json anchored=True"
+        },
+        {
+          "name": "strict_mode",
+          "ok": true,
+          "detail": "strict=True"
+        },
+        {
+          "name": "evidence_status",
+          "ok": false,
+          "detail": "status='FAIL' blockers=44 warnings=41 findings=85"
+        },
+        {
+          "name": "live_scan_matches_evidence",
+          "ok": false,
+          "detail": "live: status=FAIL blockers=45 warnings=36 findings=81"
+        }
+      ],
+      "evidence_used": [
+        "wave5_no_placeholders.json"
+      ],
+      "blockers": [
+        "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)"
+      ],
+      "result": "SUPPORTED_NONPASS"
+    },
+    {
+      "id": "device_evaluator_machinery",
+      "claimed_status": "PASS",
+      "local_ok": true,
+      "reasons": [],
+      "notes": [],
+      "checks": [
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "device_evaluator_gate_final.json anchored=True"
+        },
+        {
+          "name": "selftest_evidence",
+          "ok": true,
+          "detail": "exit=0 116/116"
+        },
+        {
+          "name": "hardening_gaps_closed",
+          "ok": true,
+          "detail": "open=[] status=NONE_DETECTED"
+        },
+        {
+          "name": "selftest_text",
+          "ok": true,
+          "detail": "device_selftest.txt: SELFTEST 116/116"
+        },
+        {
+          "name": "live_selftest",
+          "ok": true,
+          "detail": "rc=0 116/116"
+        }
+      ],
+      "evidence_used": [
+        "device_evaluator_gate_final.json",
+        "device_selftest.txt"
+      ],
+      "blockers": [],
+      "result": "SUPPORTED_PASS"
+    },
+    {
+      "id": "signoff_truth",
+      "claimed_status": "PASS",
+      "local_ok": true,
+      "reasons": [],
+      "notes": [],
+      "checks": [
+        {
+          "name": "signoff_table_12_rows",
+          "ok": true,
+          "detail": "rows=12 errors=0 pass=0 pending=12 fail=0"
+        },
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "truth_gate.json anchored=True"
+        },
+        {
+          "name": "evidence_truth_errors_empty",
+          "ok": true,
+          "detail": "truth_errors=[]"
+        },
+        {
+          "name": "truth_gate_doc_counts_match_signoff",
+          "ok": true,
+          "detail": "truth_gate={'pass': 0, 'pending': 12, 'fail': 0, 'unknown': 0} parsed=pass:0,pending:12,fail:0"
+        },
+        {
+          "name": "evidence_verdict_matches_signoff",
+          "ok": true,
+          "detail": "evidence status='pending' exit=3; expected 'pending' exit=3"
+        },
+        {
+          "name": "agent58_truth_matches_signoff",
+          "ok": true,
+          "detail": "agent58 verdict={'truthful_pending': True, 'release_signoff_allowed': False, 'hardware_gates_pass': 0, 'hardware_gates_pending': 12, 'hardware_gates_fail': 0, 'real_console_evidence_found': False, 'summary': 'ALL 12 HARDWARE GATES PENDING - no physical PS4 console evidence; table, record placeholders and statements are truthful; offline evaluator checks only'}"
+        },
+        {
+          "name": "live_truth_gate_matches_evidence",
+          "ok": true,
+          "detail": "live status=pending exit=3 truth_errors=0"
+        }
+      ],
+      "evidence_used": [
+        "truth_gate.json"
+      ],
+      "blockers": [],
+      "result": "SUPPORTED_PASS"
+    },
+    {
+      "id": "release_pipeline",
+      "claimed_status": "PASS",
+      "local_ok": true,
+      "reasons": [],
+      "notes": [],
+      "checks": [
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "release_pipeline_preflight.json anchored=True"
+        },
+        {
+          "name": "preflight_verdict",
+          "ok": true,
+          "detail": "status='PREFLIGHT_PASS_REAL_V2_RELEASE_PENDING' pipeline_preflight_passed=True"
+        },
+        {
+          "name": "preflight_checks_no_fail",
+          "ok": true,
+          "detail": "checks=8 failed=[]"
+        }
+      ],
+      "evidence_used": [
+        "release_pipeline_preflight.json"
+      ],
+      "blockers": [],
+      "result": "SUPPORTED_PASS"
+    },
+    {
+      "id": "p28_runtime",
+      "claimed_status": "BLOCKED",
+      "local_ok": false,
+      "reasons": [
+        "candidate tree missing p28 runtime integration artifacts: runtime_engine, runtime_state_telemetry, scene3d_gnm, runtime_entry_v2_doc, runtime report (p28/p91/p92), ps4_entry RuntimeEngine wiring",
+        "anchored runtime/entry audit evidence reports failures: ['audit status=BLOCKED']"
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "name": "tree_runtime_engine",
+          "ok": false,
+          "detail": "missing"
+        },
+        {
+          "name": "tree_runtime_state_telemetry",
+          "ok": false,
+          "detail": "missing"
+        },
+        {
+          "name": "tree_bcs_runtime",
+          "ok": true,
+          "detail": "C:\\dgps4-wt-a53\\base\\src\\runtime\\bcs_runtime.cpp"
+        },
+        {
+          "name": "tree_bcs_save",
+          "ok": true,
+          "detail": "C:\\dgps4-wt-a53\\base\\src\\save\\src\\bcs_save.cpp"
+        },
+        {
+          "name": "tree_scene3d_gnm",
+          "ok": false,
+          "detail": "missing"
+        },
+        {
+          "name": "tree_runtime_entry_v2_doc",
+          "ok": false,
+          "detail": "C:\\dgps4-wt-a53\\base\\docs\\ps4\\runtime_entry_v2.md"
+        },
+        {
+          "name": "tree_runtime_report",
+          "ok": false,
+          "detail": "missing"
+        },
+        {
+          "name": "tree_entry_wires_runtime_engine",
+          "ok": false,
+          "detail": "no RuntimeEngine reference in ps4_entry.cpp"
+        },
+        {
+          "name": "anchored_runtime_audit_evidence",
+          "ok": false,
+          "detail": "p28_runtime_audit.json failures=['audit status=BLOCKED']"
+        }
+      ],
+      "evidence_used": [
+        "p28_runtime_audit.json"
+      ],
+      "blockers": [
+        "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+        "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+        "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+        "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated"
+      ],
+      "result": "SUPPORTED_NONPASS"
+    },
+    {
+      "id": "p29_device_markers",
+      "claimed_status": "PASS",
+      "local_ok": true,
+      "reasons": [],
+      "notes": [],
+      "checks": [
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "p29_verify.json anchored=True"
+        },
+        {
+          "name": "p29_verify_overall",
+          "ok": true,
+          "detail": "overall='PASS_WITH_PENDING' exit=0 summary={'PASS': 5, 'FAIL': 0, 'PENDING': 1, 'SKIP': 0, 'BLOCKED': 0}"
+        },
+        {
+          "name": "candidate_tree_p29_artifacts",
+          "ok": true,
+          "detail": "device_markers.{cpp,h} + ps4_entry.cpp present"
+        }
+      ],
+      "evidence_used": [
+        "p29_verify.json"
+      ],
+      "blockers": [],
+      "result": "SUPPORTED_PASS"
+    },
+    {
+      "id": "p30_release",
+      "claimed_status": "BLOCKED",
+      "local_ok": false,
+      "reasons": [
+        "no verified post-p21 runtime artifact (PKG v2.1 with ELF != 796913c1...) anchored in evidence bundle; v2.1 repack still pending"
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "p30_reference_verify.json anchored=True"
+        },
+        {
+          "name": "p30_reference_verify_ok",
+          "ok": true,
+          "detail": "ok=True verdict='PASS'"
+        },
+        {
+          "name": "candidate_tree_p30_deliverables",
+          "ok": true,
+          "detail": "reports/tasks/p30.md + verify_p30_release.py present"
+        },
+        {
+          "name": "new_non_p21_runtime_artifact_evidence",
+          "ok": false,
+          "detail": "verified new runtime evidence entries=0"
+        },
+        {
+          "name": "live_p30_reference_matches_evidence",
+          "ok": true,
+          "detail": "live ok=True rc=0"
+        }
+      ],
+      "evidence_used": [
+        "p30_reference_verify.json"
+      ],
+      "blockers": [
+        "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+        "agent-4/p30 @75e5882 unmerged into main 4d32e97"
+      ],
+      "result": "SUPPORTED_NONPASS"
+    },
+    {
+      "id": "p31_hardware_attempt",
+      "claimed_status": "PASS",
+      "local_ok": true,
+      "reasons": [],
+      "notes": [],
+      "checks": [
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "p31_verify.json anchored=True"
+        },
+        {
+          "name": "p31_verified_truthful",
+          "ok": true,
+          "detail": "verdict='VERIFIED_TRUTHFUL' errors=[]"
+        }
+      ],
+      "evidence_used": [
+        "p31_verify.json"
+      ],
+      "blockers": [],
+      "result": "SUPPORTED_PASS"
+    },
+    {
+      "id": "p34_performance",
+      "claimed_status": "PASS",
+      "local_ok": true,
+      "reasons": [],
+      "notes": [],
+      "checks": [
+        {
+          "name": "evidence_anchored_to_component",
+          "ok": true,
+          "detail": "p34_opt_recheck.json anchored=True"
+        },
+        {
+          "name": "schema",
+          "ok": true,
+          "detail": "schema='dg.perf.p34_optimization/1'"
+        },
+        {
+          "name": "trace_parity_identical_all_resolutions",
+          "ok": true,
+          "detail": "resolutions=['640x360', '1280x720', '1920x1080'] bad=[]"
+        },
+        {
+          "name": "console_runtime_label_pending",
+          "ok": true,
+          "detail": "label='PENDING-HARDWARE'"
+        },
+        {
+          "name": "live_p34_compare_matches_evidence",
+          "ok": true,
+          "detail": "live rc=0 sha=c36220d8b9ad evidence_sha=c36220d8b9ad"
+        }
+      ],
+      "evidence_used": [
+        "p34_opt_recheck.json"
+      ],
+      "blockers": [],
+      "result": "SUPPORTED_PASS"
+    },
+    {
+      "id": "docs_claims",
+      "claimed_status": "BLOCKED",
+      "local_ok": false,
+      "reasons": [
+        "docs/claims evidence docs_claims_agent11.json status='BLOCKED' is not PASS",
+        "candidate tree missing p94 reconciliation deliverables (reports/tasks/p94.md / p94 blocker audit JSON)",
+        "docs_claims PASS prerequisite unmet: console_12_verified_pass",
+        "docs_claims PASS prerequisite unmet: parity_original_positive",
+        "docs_claims PASS prerequisite unmet: no_placeholder_strict_clean"
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "name": "docs_claims_evidence_status",
+          "ok": false,
+          "detail": "docs_claims_agent11.json status='BLOCKED' summary=S4 gap reconciliation: all 15 wave-4 subsystems / 66 placeholder-unknown items / 8 top blockers mapped to pinned wave-5 task-branch evidence. 66 items = 9 resol"
+        },
+        {
+          "name": "candidate_tree_p94_docs_deliverables",
+          "ok": false,
+          "detail": "reports/tasks/p94.md + blocker audit JSON present"
+        },
+        {
+          "name": "prereq_console_12_verified_pass",
+          "ok": false,
+          "detail": "console_12_verified_pass=False"
+        },
+        {
+          "name": "prereq_parity_original_positive",
+          "ok": false,
+          "detail": "parity_original_positive=False"
+        },
+        {
+          "name": "prereq_no_placeholder_strict_clean",
+          "ok": false,
+          "detail": "no_placeholder_strict_clean=False"
+        }
+      ],
+      "evidence_used": [
+        "docs_claims_agent11.json"
+      ],
+      "blockers": [
+        "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+        "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+        "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+        "wave-5 parity vs original and no-placeholder criteria unmet"
+      ],
+      "result": "SUPPORTED_NONPASS"
+    }
+  ],
+  "bundle": {
+    "ok": true,
+    "errors": [],
+    "advisories": [],
+    "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+    "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+    "file_count": 36,
+    "verified_file_count": 36,
+    "component_count": 13
+  },
+  "freshness": {
+    "candidate_head": "4440179280568a1768b338911d043c0b0d7c4d22",
+    "verdict_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+    "head_equal": false,
+    "verdict_head_is_ancestor": true,
+    "changed_paths_count": 926,
+    "allowed_changed_paths": [
+      "analysis/release_gate/final_verdict.json",
+      "analysis/release_gate/p94_p85_blocker_audit.json",
+      "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+      "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+      "analysis/release_gate/p95_agent4/baseline/summary.md",
+      "reports/helpers/p15-agent-10.md",
+      "reports/helpers/p15-agent-15.md",
+      "reports/helpers/p15-agent-2.md",
+      "reports/helpers/p15-agent-21.md",
+      "reports/helpers/p15-agent-25.md",
+      "reports/helpers/p15-agent-26.md",
+      "reports/helpers/p15-agent-33.md",
+      "reports/helpers/p15-agent-34.md",
+      "reports/helpers/p15-agent-36.md",
+      "reports/helpers/p15-agent-38.md",
+      "reports/helpers/p15-agent-46.md",
+      "reports/helpers/p15-agent-47.md",
+      "reports/helpers/p15-agent-48.md",
+      "reports/helpers/p15-agent-5.md",
+      "reports/helpers/p15-agent-52.md",
+      "reports/helpers/p15-agent-56.md",
+      "reports/helpers/p15-agent-57.md",
+      "reports/helpers/p16-agent-1.md",
+      "reports/helpers/p16-agent-10.md",
+      "reports/helpers/p16-agent-12.md",
+      "reports/helpers/p16-agent-15.md",
+      "reports/helpers/p16-agent-2.md",
+      "reports/helpers/p16-agent-21.md",
+      "reports/helpers/p16-agent-29.md",
+      "reports/helpers/p16-agent-32.md",
+      "reports/helpers/p16-agent-34.md",
+      "reports/helpers/p16-agent-36.md",
+      "reports/helpers/p16-agent-37.md",
+      "reports/helpers/p16-agent-38.md",
+      "reports/helpers/p16-agent-39.md",
+      "reports/helpers/p16-agent-4.md",
+      "reports/helpers/p16-agent-44.md",
+      "reports/helpers/p16-agent-45.md",
+      "reports/helpers/p16-agent-46.md",
+      "reports/helpers/p16-agent-47.md",
+      "reports/helpers/p16-agent-48.md",
+      "reports/helpers/p16-agent-5.md",
+      "reports/helpers/p16-agent-50.md",
+      "reports/helpers/p16-agent-51.md",
+      "reports/helpers/p16-agent-52.md",
+      "reports/helpers/p16-agent-53.md",
+      "reports/helpers/p16-agent-56.md",
+      "reports/helpers/p16-agent-57.md",
+      "reports/helpers/p16-agent-59.md",
+      "reports/helpers/p16-agent-7.md",
+      "reports/helpers/p17-agent-2.md",
+      "reports/helpers/p17-agent-24.md",
+      "reports/helpers/p17-agent-27.md",
+      "reports/helpers/p17-agent-29.md",
+      "reports/helpers/p17-agent-36.md",
+      "reports/helpers/p17-agent-38.md",
+      "reports/helpers/p17-agent-39.md",
+      "reports/helpers/p17-agent-48.md",
+      "reports/helpers/p17-agent-5.md",
+      "reports/helpers/p17-agent-53.md"
+    ],
+    "disallowed_changed_paths": [
+      ".gitattributes",
+      ".github/workflows/build-host.yml",
+      ".github/workflows/validate-repo.yml",
+      "CMakeLists.txt",
+      "agent-kit/AGENTS.md",
+      "agent-kit/bin/fleet-board.py",
+      "analysis/gameplay/av_cues_exe_verification.json",
+      "analysis/gameplay/bar_rule_vectors.json",
+      "analysis/gameplay/bar_rules_blueprints.json",
+      "analysis/gameplay/bar_rules_recovered.json",
+      "analysis/gameplay/bar_state_machine_recovered.json",
+      "analysis/gameplay/bcs_family_recovered.json",
+      "analysis/gameplay/cbs_control_recovered.json",
+      "analysis/gameplay/eventscript_handler_contract.json",
+      "analysis/gameplay/eventscript_vm_inputs.json",
+      "analysis/gameplay/eventscript_vm_recovered.json",
+      "analysis/gameplay/fam_runtime_probe.json",
+      "analysis/gameplay/fam_runtime_recovered.json",
+      "analysis/gameplay/input_recovered.json",
+      "analysis/gameplay/p06_agent50_conformance_vectors.json",
+      "analysis/gameplay/p06_agent50_host_observations.json",
+      "analysis/gameplay/p06_agent50_owner_patch_payload.json",
+      "analysis/gameplay/p06_search_rules_vectors.json",
+      "analysis/gameplay/p15_agent10_u02_u10_evidence.json",
+      "analysis/gameplay/p15_agent25_u19_evidence.json",
+      "analysis/gameplay/p15_agent2_live_verify_evidence.json",
+      "analysis/gameplay/p15_agent34_ending_closure.json",
+      "analysis/gameplay/p15_agent36_t12_q8_evidence.json",
+      "analysis/gameplay/p15_agent46_u24.json",
+      "analysis/gameplay/p16_agent10_lp_start_evidence.json",
+      "analysis/gameplay/p16_agent32_fam_exe_vectors.json",
+      "analysis/gameplay/p16_agent39_level_data_evidence.json",
+      "analysis/gameplay/p16_agent45_signed_number_probe.json",
+      "analysis/gameplay/p16_agent46_c02_c09_vectors.json",
+      "analysis/gameplay/p16_agent47_scoring_exe_probe.json",
+      "analysis/gameplay/p16_agent4_result_ui_vectors.json",
+      "analysis/gameplay/p16_agent51_extra_vectors.json",
+      "analysis/gameplay/p16_agent51_native_vectors.json",
+      "analysis/gameplay/p16_agent56_conformance_matrix.json",
+      "analysis/gameplay/p16_agent56_gap_audit.json",
+      "analysis/gameplay/p16_agent57_cleanroom_inventory.json",
+      "analysis/gameplay/p16_agent59_fam_conformance.jsonl",
+      "analysis/gameplay/p16_agent59_fam_data_audit.json",
+      "analysis/gameplay/p16_agent59_fam_edge_vectors.json",
+      "analysis/gameplay/p16_agent59_fam_native_evidence.json",
+      "analysis/gameplay/p16_agent5_extra_vectors.json",
+      "analysis/gameplay/p17_agent24_bp.json",
+      "analysis/gameplay/p17_agent2_layout_closure.json",
+      "analysis/gameplay/p17_agent2_usmap_schema.json",
+      "analysis/gameplay/p17_agent36_bcs_state_handlers.json",
+      "analysis/gameplay/p17_agent38_contract_golden.json",
+      "analysis/gameplay/p87_agent11_level_cost_disasm.json",
+      "analysis/gameplay/p87_fam_level_conformance.json",
+      "analysis/gameplay/r15_full_round_trace.txt",
+      "analysis/gameplay/save_format_recovered.json",
+      "analysis/gameplay/scoring_recovered.json",
+      "analysis/gameplay/scoring_vectors.json",
+      "analysis/gameplay/search_rules_recovered.json",
+      "analysis/parity/sample_report.json",
+      "analysis/placeholder_scan.json"
+    ],
+    "ok": false,
+    "p85_unchanged_evidence": [
+      "host_build_ctest.json",
+      "wave5_no_placeholders.json",
+      "truth_gate.json",
+      "device_evaluator_gate_final.json",
+      "device_selftest.txt",
+      "p29_verify.json",
+      "p30_reference_verify.json",
+      "p31_verify.json",
+      "p34_opt_recheck.json",
+      "docs_claims_agent11.json",
+      "parity_placeholder_evidence.json",
+      "release_pipeline_preflight.json",
+      "signoff_12gate_truth_agent58.json",
+      "release_gaps_wave5_agent11.json",
+      "doc_audit_agent8.json",
+      "live_release_verification_agent51.json"
+    ],
+    "stale_p85_bundle_reuse": [
+      "components.json/evidence_manifest.json are byte-identical to the pinned p85 bundle"
+    ],
+    "mutable_evidence_still_p85": [
+      "host_build_ctest.json byte-identical to p85 stale file"
+    ]
+  },
+  "live": {
+    "enabled": true,
+    "commands": [
+      {
+        "key": "strict_scan",
+        "argv": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-wt-a53\\base\\tools\\ci\\check_wave5_no_placeholders.py",
+          "--root",
+          "C:\\dgps4-wt-a53\\base",
+          "--strict",
+          "--json-out",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95a53-live-fhqlncsf\\strict.json"
+        ],
+        "returncode": 1,
+        "elapsed_s": 0.33,
+        "summary": {
+          "strict": true,
+          "status": "FAIL",
+          "rules": 10,
+          "rules_triggered": 10,
+          "blockers": 45,
+          "warnings": 36,
+          "findings": 81,
+          "files_scanned": 273
+        }
+      },
+      {
+        "key": "truth_gate",
+        "argv": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-wt-a53\\base\\tools\\ci\\release_truth_gate.py",
+          "--root",
+          "C:\\dgps4-wt-a53\\base",
+          "--out",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95a53-live-fhqlncsf\\truth.json",
+          "--quiet"
+        ],
+        "returncode": 3,
+        "elapsed_s": 2.41,
+        "verdict": {
+          "status": "pending",
+          "exit_code": 3,
+          "release_ready": false,
+          "release_signed_off": false,
+          "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+          "truth_error_count": 0,
+          "doc_counts": {
+            "pass": 0,
+            "pending": 12,
+            "fail": 0,
+            "unknown": 0
+          },
+          "verified_passes": 0,
+          "pending_rows": 12,
+          "doc_fail_rows": 0,
+          "static_marker_all_full": true,
+          "static_marker_all_covered": true,
+          "static_marker_missing": []
+        }
+      },
+      {
+        "key": "device_selftest",
+        "argv": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-wt-a53\\base\\scripts\\ps4\\device\\selftest.py"
+        ],
+        "returncode": 0,
+        "elapsed_s": 12.37,
+        "passed": 116,
+        "total": 116
+      },
+      {
+        "key": "p30_reference",
+        "argv": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-wt-a53\\base\\tools\\ps4\\release_gate\\verify_p30_release.py",
+          "--reference-dir",
+          "analysis/bundle_v2",
+          "--json-out",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95a53-live-fhqlncsf\\p30.json"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.11,
+        "ok": true
+      },
+      {
+        "key": "p34_compare",
+        "argv": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-wt-a53\\base\\tools\\ps4\\perf\\p34_compare.py",
+          "--repo-root",
+          "C:\\dgps4-wt-a53\\base",
+          "--runs-dir",
+          "analysis/perf/p34_runs",
+          "--json-out",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95a53-live-fhqlncsf\\p34.json",
+          "--md-out",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95a53-live-fhqlncsf\\p34.md",
+          "--quiet"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.12,
+        "sha256": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e"
+      }
+    ],
+    "strict_scan": {
+      "ran": true,
+      "returncode": 1,
+      "summary": {
+        "strict": true,
+        "status": "FAIL",
+        "rules": 10,
+        "rules_triggered": 10,
+        "blockers": 45,
+        "warnings": 36,
+        "findings": 81,
+        "files_scanned": 273
+      },
+      "findings": [
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/real/real_screen_renderer.h",
+          "line": 48,
+          "excerpt": "uint32_t placeholder_quads = 0; // always 0 (kept for legacy comparison)",
+          "pattern": "\\bplaceholder_quads\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 95,
+          "excerpt": "Color placeholder_color(const std::string& key) const",
+          "pattern": "\\bplaceholder_color\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 98,
+          "excerpt": "const float lo = options_.placeholder_min;",
+          "pattern": "\\bplaceholder_min\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 99,
+          "excerpt": "const float span = options_.placeholder_max - options_.placeholder_min;",
+          "pattern": "\\bplaceholder_min\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 115,
+          "excerpt": "Color c = placeholder_color(res_key);",
+          "pattern": "\\bplaceholder_color\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 119,
+          "excerpt": "c.a *= clamp01(options_.placeholder_alpha);",
+          "pattern": "\\bplaceholder_alpha\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 128,
+          "excerpt": "float opacity, bool* was_placeholder = nullptr)",
+          "pattern": "\\bwas_placeholder\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 134,
+          "excerpt": "if (was_placeholder) {",
+          "pattern": "\\bwas_placeholder\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 135,
+          "excerpt": "*was_placeholder = brush.has_resource;",
+          "pattern": "\\bwas_placeholder\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 245,
+          "excerpt": "++stats_->placeholder_quads;",
+          "pattern": "\\bplaceholder_quads\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 253,
+          "excerpt": "++stats_->placeholder_quads;",
+          "pattern": "\\bplaceholder_quads\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "line": 268,
+          "excerpt": "++stats_->placeholder_quads;",
+          "pattern": "\\bplaceholder_quads\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.h",
+          "line": 21,
+          "excerpt": "// `placeholder_alpha` so overlapping layout layers stay visible.",
+          "pattern": "\\bplaceholder_alpha\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.h",
+          "line": 22,
+          "excerpt": "float placeholder_min = 0.25f;",
+          "pattern": "\\bplaceholder_min\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.h",
+          "line": 23,
+          "excerpt": "float placeholder_max = 0.80f;",
+          "pattern": "\\bplaceholder_max\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.h",
+          "line": 24,
+          "excerpt": "float placeholder_alpha = 0.35f;",
+          "pattern": "\\bplaceholder_alpha\\b"
+        },
+        {
+          "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_renderer.h",
+          "line": 32,
+          "excerpt": "uint32_t placeholder_quads = 0;",
+          "pattern": "\\bplaceholder_quads\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/bitmap_fallback_font.cpp",
+          "line": 1,
+          "excerpt": "#include \"ui/bitmap_fallback_font.h\"",
+          "pattern": "bitmap_fallback_font"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/bitmap_fallback_font.h",
+          "line": 1,
+          "excerpt": "// Built-in generated 5x7 bitmap fallback font (ASCII 0x20..0x7E).",
+          "pattern": "\\b5x7\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/font_stack.cpp",
+          "line": 3,
+          "excerpt": "#include \"ui/bitmap_fallback_font.h\"",
+          "pattern": "bitmap_fallback_font"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/font_stack.cpp",
+          "line": 52,
+          "excerpt": "out.via_bitmap = false;",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/font_stack.cpp",
+          "line": 60,
+          "excerpt": "out.via_bitmap = true;",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/font_stack.cpp",
+          "line": 69,
+          "excerpt": "out.via_bitmap = false;",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/font_stack.cpp",
+          "line": 78,
+          "excerpt": "out.via_bitmap = true;",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/font_stack.h",
+          "line": 25,
+          "excerpt": "bool via_bitmap = false; // true -> embedded 5x7 fallback font",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/font_stack.h",
+          "line": 47,
+          "excerpt": "// 2. embedded 5x7 bitmap font (ASCII 0x20..0x7E)",
+          "pattern": "\\b5x7\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/glyph_atlas.cpp",
+          "line": 6,
+          "excerpt": "#include \"ui/bitmap_fallback_font.h\"",
+          "pattern": "bitmap_fallback_font"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/glyph_atlas.cpp",
+          "line": 153,
+          "excerpt": "slot.via_bitmap = resolved.via_bitmap;",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/glyph_atlas.cpp",
+          "line": 163,
+          "excerpt": "if (resolved.via_bitmap) {",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/glyph_atlas.h",
+          "line": 39,
+          "excerpt": "bool via_bitmap = false; // rendered with the embedded 5x7 fallback font",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+          "line": 6,
+          "excerpt": "// embedded 5x7 bitmap fallback font, and frame presentation.",
+          "pattern": "\\b5x7\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+          "line": 155,
+          "excerpt": "fm.line1.bitmap_fallback_count != expected_line1.bitmap_fallback_count ||",
+          "pattern": "bitmap_fallback_count"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/ps4/ps4_ui2d_main.cpp",
+          "line": 156,
+          "excerpt": "fm.line2.bitmap_fallback_count != expected_line2.bitmap_fallback_count) {",
+          "pattern": "bitmap_fallback_count"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/runtime/ui_screen_runtime.h",
+          "line": 59,
+          "excerpt": "// TextRenderer use its deterministic embedded 5x7 bitmap fallback.",
+          "pattern": "\\b5x7\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/system_fonts.h",
+          "line": 5,
+          "excerpt": "// and the embedded 5x7 bitmap fallback otherwise.",
+          "pattern": "\\b5x7\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/text_renderer.cpp",
+          "line": 7,
+          "excerpt": "#include \"ui/bitmap_fallback_font.h\"",
+          "pattern": "bitmap_fallback_font"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/text_renderer.cpp",
+          "line": 147,
+          "excerpt": "if (atom.slot.via_bitmap && !atom.is_space) {",
+          "pattern": "\\bvia_bitmap\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/text_renderer.cpp",
+          "line": 148,
+          "excerpt": "++metrics.bitmap_fallback_count;",
+          "pattern": "bitmap_fallback_count"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/text_renderer.h",
+          "line": 56,
+          "excerpt": "uint32_t bitmap_fallback_count = 0; // drawn with embedded 5x7 bitmap font",
+          "pattern": "bitmap_fallback_count"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/ui2d_scene.cpp",
+          "line": 124,
+          "excerpt": "// Keep the embedded 5x7 fallback path explicit: font_stack_ has no",
+          "pattern": "\\b5x7\\b"
+        },
+        {
+          "rule": "W5-UI-5X7-FALLBACK",
+          "severity": "blocker",
+          "path": "src/ui/ui2d_scene.h",
+          "line": 11,
+          "excerpt": "// embedded 5x7 bitmap fallback font (no system/TrueType font files needed,",
+          "pattern": "\\b5x7\\b"
+        },
+        {
+          "rule": "W5-VIDEO-FFMPEG-DEFAULT-OFF",
+          "severity": "blocker",
+          "path": "src/video/CMakeLists.txt",
+          "line": 31,
+          "excerpt": "option(DG_VIDEO_ENABLE_FFMPEG",
+          "pattern": "(?s)option\\s*\\(\\s*DG_VIDEO_ENABLE_FFMPEG\\s+\\\"[^\\\"]*\\\"\\s+OFF\\s*\\)"
+        },
+        {
+          "rule": "W5-PS4-BLACKFRAME-SHELL",
+          "severity": "blocker",
+          "path": "src/main.cpp",
+          "line": 139,
+          "excerpt": "dg::core::log_info(\"app\", \"runtime skeleton ready (no game content loaded)\");",
+          "pattern": "runtime skeleton ready \\(no game content loaded\\)"
+        },
+        {
+          "rule": "W5-PS4-BLACKFRAME-SHELL",
+          "severity": "blocker",
+          "path": "src/ps4_app/ps4_runtime_ports.cpp",
+          "line": 479,
+          "excerpt": "if (!impl_->renderer.beginFrame(dg::render::Color::black(),",
+          "pattern": "beginFrame\\(\\s*dg::render::Color::black\\(\\)"
+        },
+        {
+          "rule": "W5-PS4-GNM-WIRED",
+          "severity": "blocker",
+          "path": "src/ps4_app/ps4_runtime_ports.cpp",
+          "line": 1,
+          "excerpt": "required wave-5 marker missing: BackendKind::Ps4Gcm",
+          "pattern": "require:BackendKind::Ps4Gcm"
+        },
+        {
+          "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "severity": "warning",
+          "path": "src/video/ps4_decode_hook.cpp",
+          "line": 26,
+          "excerpt": "class Ps4DecodeHookStub final : public Ps4VideoDecodeHook {",
+          "pattern": "\\bPs4DecodeHookStub\\b"
+        },
+        {
+          "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "severity": "warning",
+          "path": "src/video/ps4_decode_hook.cpp",
+          "line": 67,
+          "excerpt": "return \"ps4-decode-hook-stub\";",
+          "pattern": "ps4-decode-hook-stub"
+        },
+        {
+          "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "severity": "warning",
+          "path": "src/video/ps4_decode_hook.cpp",
+          "line": 112,
+          "excerpt": "return \"ps4-decode-hook-unavailable\";",
+          "pattern": "ps4-decode-hook-unavailable"
+        },
+        {
+          "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "severity": "warning",
+          "path": "src/video/ps4_decode_hook.cpp",
+          "line": 154,
+          "excerpt": "return std::make_unique<Ps4DecodeHookStub>();",
+          "pattern": "\\bPs4DecodeHookStub\\b"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "severity": "warning",
+          "path": "src/render/ps4/gnm_backend.cpp",
+          "line": 506,
+          "excerpt": "class GnmStubRenderer final : public IRenderer {",
+          "pattern": "\\bGnmStubRenderer\\b"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "severity": "warning",
+          "path": "src/render/ps4/gnm_backend.cpp",
+          "line": 508,
+          "excerpt": "GnmStubRenderer() {",
+          "pattern": "\\bGnmStubRenderer\\b"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "severity": "warning",
+          "path": "src/render/ps4/gnm_backend.cpp",
+          "line": 546,
+          "excerpt": "IRenderer* create_ps4_gnm_renderer() { return new GnmStubRenderer(); }",
+          "pattern": "\\bGnmStubRenderer\\b"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "severity": "warning",
+          "path": "src/render/ps4/vulkan_backend.cpp",
+          "line": 18,
+          "excerpt": "class VulkanStubRenderer final : public IRenderer {",
+          "pattern": "\\bVulkanStubRenderer\\b"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "severity": "warning",
+          "path": "src/render/ps4/vulkan_backend.cpp",
+          "line": 20,
+          "excerpt": "VulkanStubRenderer() {",
+          "pattern": "\\bVulkanStubRenderer\\b"
+        },
+        {
+          "rule": "W5-RENDER-STUB-PROTOTYPES",
+          "severity": "warning",
+          "path": "src/render/ps4/vulkan_backend.cpp",
+          "line": 58,
+          "excerpt": "IRenderer* create_ps4_vulkan_renderer() { return new VulkanStubRenderer(); }",
+          "pattern": "\\bVulkanStubRenderer\\b"
+        },
+        {
+          "rule": "W5-PLATFORM-WINDOW-STUB",
+          "severity": "warning",
+          "path": "src/platform/window_ps4.cpp",
+          "line": 12,
+          "excerpt": "// PS4 window backend (intentionally still a boundary stub after s03).",
+          "pattern": "intentionally still a boundary stub"
+        },
+        {
+          "rule": "W5-PLATFORM-WINDOW-STUB",
+          "severity": "warning",
+          "path": "src/platform/window_ps4.cpp",
+          "line": 22,
+          "excerpt": "// TODO(c06/d04): register with the video output backend and return its",
+          "pattern": "TODO\\(c06/d04\\)"
+        },
+        {
+          "rule": "W5-PLATFORM-WINDOW-STUB",
+          "severity": "warning",
+          "path": "src/platform/window_ps4.cpp",
+          "line": 25,
+          "excerpt": "// TODO(c06/d04): translate video flip/vblank events into frame pacing and",
+          "pattern": "TODO\\(c06/d04\\)"
+        },
+        {
+          "rule": "W5-PLATFORM-WINDOW-STUB",
+          "severity": "warning",
+          "path": "src/platform/window_ps4.cpp",
+          "line": 27,
+          "excerpt": "// TODO(c07/d07): feed pad/system events (PS button / quit request) from the",
+          "pattern": "TODO\\(c07/d07\\)"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/include/dg/replay/harness.hpp",
+          "line": 54,
+          "excerpt": "DemoRecordResult record_placeholder_demo(const std::string& scenario_override = std::string());",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/include/dg/replay/harness.hpp",
+          "line": 58,
+          "excerpt": "DemoReplayResult replay_placeholder_demo(const ReplayData& data);",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/include/dg/replay/regression.hpp",
+          "line": 22,
+          "excerpt": "inline constexpr const char* kPlaceholderDemoScenario = \"placeholder_demo\";",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/include/dg/replay/regression.hpp",
+          "line": 80,
+          "excerpt": "// Replay entries only: \"\" (static replay file) or \"placeholder_demo\"",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/include/dg/replay/regression.hpp",
+          "line": 81,
+          "excerpt": "// (input must match record_placeholder_demo(entry.scenario) exactly and is",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/include/dg/replay/regression.hpp",
+          "line": 200,
+          "excerpt": "// rewrites regenerate=\"placeholder_demo\" replay inputs (and replay headers with",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/cli_main.cpp",
+          "line": 129,
+          "excerpt": "DemoRecordResult recorded = record_placeholder_demo(args.scenario);",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/cli_main.cpp",
+          "line": 167,
+          "excerpt": "DemoReplayResult replayed = replay_placeholder_demo(loaded.data);",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/harness.cpp",
+          "line": 17,
+          "excerpt": "header.scenario = \"placeholder_demo\";",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/harness.cpp",
+          "line": 26,
+          "excerpt": "DemoRecordResult record_placeholder_demo(const std::string& scenario_override) {",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/harness.cpp",
+          "line": 170,
+          "excerpt": "DemoReplayResult replay_placeholder_demo(const ReplayData& data) {",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression.cpp",
+          "line": 481,
+          "excerpt": "if (entry.regenerate != \"placeholder_demo\") {",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression.cpp",
+          "line": 485,
+          "excerpt": "DemoRecordResult live = record_placeholder_demo(entry.scenario);",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression.cpp",
+          "line": 495,
+          "excerpt": "\"record_placeholder_demo output\");",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression.cpp",
+          "line": 968,
+          "excerpt": "if (regenerate_value != \"placeholder_demo\") {",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression.cpp",
+          "line": 970,
+          "excerpt": "regenerate_value + \"' (expected 'placeholder_demo')\";",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression.cpp",
+          "line": 1122,
+          "excerpt": "if (entry.regenerate == \"placeholder_demo\") {",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression.cpp",
+          "line": 1123,
+          "excerpt": "DemoRecordResult recorded = record_placeholder_demo(entry.scenario);",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression.cpp",
+          "line": 1154,
+          "excerpt": "if (entry.regenerate == \"placeholder_demo\") {",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/regression_main.cpp",
+          "line": 643,
+          "excerpt": "DemoRecordResult recorded = record_placeholder_demo(args.scenario);",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "severity": "warning",
+          "path": "src/replay/src/shell_adapter.cpp",
+          "line": 28,
+          "excerpt": "return record_placeholder_demo(scenario);",
+          "pattern": "placeholder_demo"
+        },
+        {
+          "rule": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+          "severity": "warning",
+          "path": "src/gameplay/bar_rules.cpp",
+          "line": 3042,
+          "excerpt": "*unresolved_id = std::string_view();",
+          "pattern": "\\*unresolved_id\\s*="
+        }
+      ],
+      "rules": [
+        {
+          "id": "W5-UI-PLACEHOLDER-BLOCKS",
+          "title": "hashed placeholder UI brush blocks in ship UI renderer",
+          "severity": "blocker",
+          "remediation": "p18/p22: render decoded UI layouts/textures/atlases through the real asset/GNM path instead of placeholder blocks",
+          "finding_count": 17
+        },
+        {
+          "id": "W5-UI-5X7-FALLBACK",
+          "title": "embedded 5x7 bitmap fallback glyphs in ship UI paths",
+          "severity": "blocker",
+          "remediation": "p18/p22/p35: use the real x13 glyph atlas / font stack on device; remove the embedded 5x7 fallback from ship UI rendering",
+          "finding_count": 24
+        },
+        {
+          "id": "W5-VIDEO-FFMPEG-DEFAULT-OFF",
+          "title": "DG_VIDEO_ENABLE_FFMPEG defaults to OFF",
+          "severity": "blocker",
+          "remediation": "p25/p28: build the real PS4 decode path with DG_VIDEO_ENABLE_FFMPEG enabled by default for PS4 release builds",
+          "finding_count": 1
+        },
+        {
+          "id": "W5-PS4-BLACKFRAME-SHELL",
+          "title": "black-frame service shell on the PS4/host entry path",
+          "severity": "blocker",
+          "remediation": "p28: replace the service shell with the real boot/title/game-loop runtime (no black-frame step, no skeleton-only main)",
+          "finding_count": 2
+        },
+        {
+          "id": "W5-PS4-GNM-WIRED",
+          "title": "PS4 runtime entry selects the real GNM backend",
+          "severity": "blocker",
+          "remediation": "p21/p28: select BackendKind::Ps4Gcm (OpenGNM) in the PS4 runtime ports instead of Software/Null",
+          "finding_count": 1
+        },
+        {
+          "id": "W5-VIDEO-DECODE-STUB-FALLBACK",
+          "title": "PS4 decode hook stub/unavailable backend classes remain",
+          "severity": "warning",
+          "remediation": "p25/p28: confirm the PS4 release build resolves the real FFmpeg/VideoOut decode path and keep stubs only for host unit tests",
+          "finding_count": 4
+        },
+        {
+          "id": "W5-RENDER-STUB-PROTOTYPES",
+          "title": "host stub renderer prototypes remain under src/render/ps4",
+          "severity": "warning",
+          "remediation": "p21: confirm the PS4 build links the real GNM device backend and stub prototypes are not selected on device",
+          "finding_count": 6
+        },
+        {
+          "id": "W5-PLATFORM-WINDOW-STUB",
+          "title": "window_ps4.cpp boundary stub and TODO markers remain",
+          "severity": "warning",
+          "remediation": "p27/p28: confirm video pacing and quit/pad events are wired through the real VideoOut/input path or document the accepted boundary",
+          "finding_count": 4
+        },
+        {
+          "id": "W5-REPLAY-PLACEHOLDER-DEMO",
+          "title": "placeholder_demo replay scenario still in replay module/goldens",
+          "severity": "warning",
+          "remediation": "p20/p14: add real golden input traces for boot/bar/search/result/save and retire placeholder-only parity evidence",
+          "finding_count": 21
+        },
+        {
+          "id": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+          "title": "unresolved gameplay mechanics still assigned at runtime",
+          "severity": "warning",
+          "remediation": "p04/p05/p07/p16: replace unresolved rule hooks with recovered original-exe logic or record an explicit documented blocker",
+          "finding_count": 1
+        }
+      ],
+      "error": null
+    },
+    "truth_gate": {
+      "ran": true,
+      "returncode": 3,
+      "verdict": {
+        "status": "pending",
+        "exit_code": 3,
+        "release_ready": false,
+        "release_signed_off": false,
+        "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+        "truth_error_count": 0,
+        "doc_counts": {
+          "pass": 0,
+          "pending": 12,
+          "fail": 0,
+          "unknown": 0
+        },
+        "verified_passes": 0,
+        "pending_rows": 12,
+        "doc_fail_rows": 0,
+        "static_marker_all_full": true,
+        "static_marker_all_covered": true,
+        "static_marker_missing": []
+      },
+      "truth_errors": [],
+      "gates": [
+        {
+          "gate": 1,
+          "key": "boot",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 2,
+          "key": "gnm_firstlight",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 3,
+          "key": "ui_2d",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 4,
+          "key": "audio",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 5,
+          "key": "video",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 6,
+          "key": "pad",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 7,
+          "key": "saves",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 8,
+          "key": "telemetry_fatal",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 9,
+          "key": "console_commands",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 10,
+          "key": "cleanup",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 11,
+          "key": "evidence_manifest",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        },
+        {
+          "gate": 12,
+          "key": "evaluation",
+          "doc_status": "PENDING",
+          "evidence_status": "unverified",
+          "evidence_detail": "no verified run directory",
+          "result": "ok-pending",
+          "is_truth_error": false,
+          "reasons": [
+            "documented PENDING; no hardware run supplied"
+          ],
+          "verified_cell": "-",
+          "run_dir": ""
+        }
+      ],
+      "error": null
+    },
+    "device_selftest": {
+      "ran": true,
+      "returncode": 0,
+      "passed": 116,
+      "total": 116,
+      "ok": true
+    },
+    "p30_reference": {
+      "ran": true,
+      "returncode": 0,
+      "ok": true,
+      "verdict": "PASS",
+      "counts": {
+        "failed": 0,
+        "passed": 37,
+        "total": 37
+      }
+    },
+    "p34_compare": {
+      "ran": true,
+      "returncode": 0,
+      "sha256": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e",
+      "ok": true
+    }
+  },
+  "summary": {
+    "result": "INCONSISTENT",
+    "consistency_ok": false,
+    "error_count": 5,
+    "warning_count": 0,
+    "unsupported_pass_components": [
+      "host_build_tests"
+    ],
+    "inconsistent_nonpass_components": [],
+    "component_results": {
+      "host_build_tests": "UNSUPPORTED_PASS",
+      "release_artifacts": "SUPPORTED_NONPASS",
+      "parity_original": "SUPPORTED_NONPASS",
+      "no_placeholder": "SUPPORTED_NONPASS",
+      "device_evaluator_machinery": "SUPPORTED_PASS",
+      "signoff_truth": "SUPPORTED_PASS",
+      "release_pipeline": "SUPPORTED_PASS",
+      "p28_runtime": "SUPPORTED_NONPASS",
+      "p29_device_markers": "SUPPORTED_PASS",
+      "p30_release": "SUPPORTED_NONPASS",
+      "p31_hardware_attempt": "SUPPORTED_PASS",
+      "p34_performance": "SUPPORTED_PASS",
+      "docs_claims": "SUPPORTED_NONPASS"
+    },
+    "verdict_status": "BLOCKED",
+    "verdict_exit_code": 2,
+    "release_ready_claimed": false,
+    "release_ready_truth": false,
+    "verdict_fresh": false,
+    "bundle_ok": true,
+    "note": "exit 0 means the audit found the bundle semantically consistent/truthful; it does not mean release ready"
+  },
+  "verdict": {
+    "path": "C:\\dgps4-wt-a53\\base\\analysis\\release_gate\\final_verdict.json",
+    "present": true,
+    "errors": [
+      "stale verdict: verdict tree head df88f5dd0d5d is not fresh vs candidate HEAD 444017928056 (60 disallowed changed path(s): ['.gitattributes', '.github/workflows/build-host.yml', '.github/workflows/validate-repo.yml', 'CMakeLists.txt', 'agent-kit/AGENTS.md'])",
+      "verdict relies on UNSUPPORTED PASS component host_build_tests: host_build_ctest.json is the stale p85 file (sha256 ad582f0d...) with no candidate head binding"
+    ],
+    "checks": [
+      {
+        "name": "verdict_tree_head_present",
+        "ok": true,
+        "detail": "tree.head=df88f5dd0d5d06f03e421d0278679261cf76d727"
+      },
+      {
+        "name": "verdict_signoff_sha_binding",
+        "ok": true,
+        "detail": "verdict=636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b actual=636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b"
+      },
+      {
+        "name": "verdict_fresh_vs_candidate_head",
+        "ok": false,
+        "detail": "verdict_head=df88f5dd0d5d candidate_head=444017928056 equal=False ancestor=True changed=926 disallowed=60"
+      },
+      {
+        "name": "candidate_worktree_clean",
+        "ok": true,
+        "detail": "dirty=False []"
+      },
+      {
+        "name": "verdict_console_rows_match_signoff",
+        "ok": true,
+        "detail": "verdict rows=12 signoff rows=12"
+      },
+      {
+        "name": "verdict_console_counts_match_signoff",
+        "ok": true,
+        "detail": "verdict=pass:0,pending:12,fail:0 signoff=pass:0,pending:12,fail:0"
+      },
+      {
+        "name": "verdict_status_exit_re_derived",
+        "ok": true,
+        "detail": "declared=BLOCKED/2 expected=BLOCKED/2"
+      },
+      {
+        "name": "verdict_release_ready_flag_truthful",
+        "ok": true,
+        "detail": "declared=False expected=False"
+      },
+      {
+        "name": "verdict_not_forged_release_ready",
+        "ok": true,
+        "detail": "declared_status='BLOCKED' release_ready=False expected='BLOCKED'"
+      },
+      {
+        "name": "verdict_blockers_match_components",
+        "ok": true,
+        "detail": "declared=15 expected=15 missing=0 extra=0"
+      }
+    ],
+    "declared": {
+      "status": "BLOCKED",
+      "exit_code": 2,
+      "release_ready": false
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "exit_code": 2,
+      "release_ready": false,
+      "all_components_pass_claimed": false,
+      "all_components_pass_truth": false,
+      "any_unsupported_pass": true,
+      "bundle_ok": true,
+      "console_ready": false
+    },
+    "component_truth": [
+      {
+        "id": "evidence_integrity",
+        "verdict_status": "PASS",
+        "expected_status": "PASS",
+        "ok": true,
+        "detail": "bundle_ok=True"
+      },
+      {
+        "id": "host_build_tests",
+        "verdict_status": "PASS",
+        "expected_status": "PASS",
+        "ok": false,
+        "detail": "UNSUPPORTED_PASS"
+      },
+      {
+        "id": "release_artifacts",
+        "verdict_status": "BLOCKED",
+        "expected_status": "BLOCKED",
+        "ok": true,
+        "detail": "SUPPORTED_NONPASS"
+      },
+      {
+        "id": "parity_original",
+        "verdict_status": "BLOCKED",
+        "expected_status": "BLOCKED",
+        "ok": true,
+        "detail": "SUPPORTED_NONPASS"
+      },
+      {
+        "id": "no_placeholder",
+        "verdict_status": "FAIL",
+        "expected_status": "FAIL",
+        "ok": true,
+        "detail": "SUPPORTED_NONPASS"
+      },
+      {
+        "id": "device_evaluator_machinery",
+        "verdict_status": "PASS",
+        "expected_status": "PASS",
+        "ok": true,
+        "detail": "SUPPORTED_PASS"
+      },
+      {
+        "id": "signoff_truth",
+        "verdict_status": "PASS",
+        "expected_status": "PASS",
+        "ok": true,
+        "detail": "SUPPORTED_PASS"
+      },
+      {
+        "id": "release_pipeline",
+        "verdict_status": "PASS",
+        "expected_status": "PASS",
+        "ok": true,
+        "detail": "SUPPORTED_PASS"
+      },
+      {
+        "id": "p28_runtime",
+        "verdict_status": "BLOCKED",
+        "expected_status": "BLOCKED",
+        "ok": true,
+        "detail": "SUPPORTED_NONPASS"
+      },
+      {
+        "id": "p29_device_markers",
+        "verdict_status": "PASS",
+        "expected_status": "PASS",
+        "ok": true,
+        "detail": "SUPPORTED_PASS"
+      },
+      {
+        "id": "p30_release",
+        "verdict_status": "BLOCKED",
+        "expected_status": "BLOCKED",
+        "ok": true,
+        "detail": "SUPPORTED_NONPASS"
+      },
+      {
+        "id": "p31_hardware_attempt",
+        "verdict_status": "PASS",
+        "expected_status": "PASS",
+        "ok": true,
+        "detail": "SUPPORTED_PASS"
+      },
+      {
+        "id": "p34_performance",
+        "verdict_status": "PASS",
+        "expected_status": "PASS",
+        "ok": true,
+        "detail": "SUPPORTED_PASS"
+      },
+      {
+        "id": "docs_claims",
+        "verdict_status": "BLOCKED",
+        "expected_status": "BLOCKED",
+        "ok": true,
+        "detail": "SUPPORTED_NONPASS"
+      }
+    ],
+    "freshness": {
+      "candidate_head": "4440179280568a1768b338911d043c0b0d7c4d22",
+      "verdict_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+      "head_equal": false,
+      "verdict_head_is_ancestor": true,
+      "changed_paths_count": 926,
+      "allowed_changed_paths": [
+        "analysis/release_gate/final_verdict.json",
+        "analysis/release_gate/p94_p85_blocker_audit.json",
+        "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+        "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+        "analysis/release_gate/p95_agent4/baseline/summary.md",
+        "reports/helpers/p15-agent-10.md",
+        "reports/helpers/p15-agent-15.md",
+        "reports/helpers/p15-agent-2.md",
+        "reports/helpers/p15-agent-21.md",
+        "reports/helpers/p15-agent-25.md",
+        "reports/helpers/p15-agent-26.md",
+        "reports/helpers/p15-agent-33.md",
+        "reports/helpers/p15-agent-34.md",
+        "reports/helpers/p15-agent-36.md",
+        "reports/helpers/p15-agent-38.md",
+        "reports/helpers/p15-agent-46.md",
+        "reports/helpers/p15-agent-47.md",
+        "reports/helpers/p15-agent-48.md",
+        "reports/helpers/p15-agent-5.md",
+        "reports/helpers/p15-agent-52.md",
+        "reports/helpers/p15-agent-56.md",
+        "reports/helpers/p15-agent-57.md",
+        "reports/helpers/p16-agent-1.md",
+        "reports/helpers/p16-agent-10.md",
+        "reports/helpers/p16-agent-12.md",
+        "reports/helpers/p16-agent-15.md",
+        "reports/helpers/p16-agent-2.md",
+        "reports/helpers/p16-agent-21.md",
+        "reports/helpers/p16-agent-29.md",
+        "reports/helpers/p16-agent-32.md",
+        "reports/helpers/p16-agent-34.md",
+        "reports/helpers/p16-agent-36.md",
+        "reports/helpers/p16-agent-37.md",
+        "reports/helpers/p16-agent-38.md",
+        "reports/helpers/p16-agent-39.md",
+        "reports/helpers/p16-agent-4.md",
+        "reports/helpers/p16-agent-44.md",
+        "reports/helpers/p16-agent-45.md",
+        "reports/helpers/p16-agent-46.md",
+        "reports/helpers/p16-agent-47.md",
+        "reports/helpers/p16-agent-48.md",
+        "reports/helpers/p16-agent-5.md",
+        "reports/helpers/p16-agent-50.md",
+        "reports/helpers/p16-agent-51.md",
+        "reports/helpers/p16-agent-52.md",
+        "reports/helpers/p16-agent-53.md",
+        "reports/helpers/p16-agent-56.md",
+        "reports/helpers/p16-agent-57.md",
+        "reports/helpers/p16-agent-59.md",
+        "reports/helpers/p16-agent-7.md",
+        "reports/helpers/p17-agent-2.md",
+        "reports/helpers/p17-agent-24.md",
+        "reports/helpers/p17-agent-27.md",
+        "reports/helpers/p17-agent-29.md",
+        "reports/helpers/p17-agent-36.md",
+        "reports/helpers/p17-agent-38.md",
+        "reports/helpers/p17-agent-39.md",
+        "reports/helpers/p17-agent-48.md",
+        "reports/helpers/p17-agent-5.md",
+        "reports/helpers/p17-agent-53.md"
+      ],
+      "disallowed_changed_paths": [
+        ".gitattributes",
+        ".github/workflows/build-host.yml",
+        ".github/workflows/validate-repo.yml",
+        "CMakeLists.txt",
+        "agent-kit/AGENTS.md",
+        "agent-kit/bin/fleet-board.py",
+        "analysis/gameplay/av_cues_exe_verification.json",
+        "analysis/gameplay/bar_rule_vectors.json",
+        "analysis/gameplay/bar_rules_blueprints.json",
+        "analysis/gameplay/bar_rules_recovered.json",
+        "analysis/gameplay/bar_state_machine_recovered.json",
+        "analysis/gameplay/bcs_family_recovered.json",
+        "analysis/gameplay/cbs_control_recovered.json",
+        "analysis/gameplay/eventscript_handler_contract.json",
+        "analysis/gameplay/eventscript_vm_inputs.json",
+        "analysis/gameplay/eventscript_vm_recovered.json",
+        "analysis/gameplay/fam_runtime_probe.json",
+        "analysis/gameplay/fam_runtime_recovered.json",
+        "analysis/gameplay/input_recovered.json",
+        "analysis/gameplay/p06_agent50_conformance_vectors.json",
+        "analysis/gameplay/p06_agent50_host_observations.json",
+        "analysis/gameplay/p06_agent50_owner_patch_payload.json",
+        "analysis/gameplay/p06_search_rules_vectors.json",
+        "analysis/gameplay/p15_agent10_u02_u10_evidence.json",
+        "analysis/gameplay/p15_agent25_u19_evidence.json",
+        "analysis/gameplay/p15_agent2_live_verify_evidence.json",
+        "analysis/gameplay/p15_agent34_ending_closure.json",
+        "analysis/gameplay/p15_agent36_t12_q8_evidence.json",
+        "analysis/gameplay/p15_agent46_u24.json",
+        "analysis/gameplay/p16_agent10_lp_start_evidence.json",
+        "analysis/gameplay/p16_agent32_fam_exe_vectors.json",
+        "analysis/gameplay/p16_agent39_level_data_evidence.json",
+        "analysis/gameplay/p16_agent45_signed_number_probe.json",
+        "analysis/gameplay/p16_agent46_c02_c09_vectors.json",
+        "analysis/gameplay/p16_agent47_scoring_exe_probe.json",
+        "analysis/gameplay/p16_agent4_result_ui_vectors.json",
+        "analysis/gameplay/p16_agent51_extra_vectors.json",
+        "analysis/gameplay/p16_agent51_native_vectors.json",
+        "analysis/gameplay/p16_agent56_conformance_matrix.json",
+        "analysis/gameplay/p16_agent56_gap_audit.json",
+        "analysis/gameplay/p16_agent57_cleanroom_inventory.json",
+        "analysis/gameplay/p16_agent59_fam_conformance.jsonl",
+        "analysis/gameplay/p16_agent59_fam_data_audit.json",
+        "analysis/gameplay/p16_agent59_fam_edge_vectors.json",
+        "analysis/gameplay/p16_agent59_fam_native_evidence.json",
+        "analysis/gameplay/p16_agent5_extra_vectors.json",
+        "analysis/gameplay/p17_agent24_bp.json",
+        "analysis/gameplay/p17_agent2_layout_closure.json",
+        "analysis/gameplay/p17_agent2_usmap_schema.json",
+        "analysis/gameplay/p17_agent36_bcs_state_handlers.json",
+        "analysis/gameplay/p17_agent38_contract_golden.json",
+        "analysis/gameplay/p87_agent11_level_cost_disasm.json",
+        "analysis/gameplay/p87_fam_level_conformance.json",
+        "analysis/gameplay/r15_full_round_trace.txt",
+        "analysis/gameplay/save_format_recovered.json",
+        "analysis/gameplay/scoring_recovered.json",
+        "analysis/gameplay/scoring_vectors.json",
+        "analysis/gameplay/search_rules_recovered.json",
+        "analysis/parity/sample_report.json",
+        "analysis/placeholder_scan.json"
+      ],
+      "ok": false,
+      "p85_unchanged_evidence": [
+        "host_build_ctest.json",
+        "wave5_no_placeholders.json",
+        "truth_gate.json",
+        "device_evaluator_gate_final.json",
+        "device_selftest.txt",
+        "p29_verify.json",
+        "p30_reference_verify.json",
+        "p31_verify.json",
+        "p34_opt_recheck.json",
+        "docs_claims_agent11.json",
+        "parity_placeholder_evidence.json",
+        "release_pipeline_preflight.json",
+        "signoff_12gate_truth_agent58.json",
+        "release_gaps_wave5_agent11.json",
+        "doc_audit_agent8.json",
+        "live_release_verification_agent51.json"
+      ],
+      "stale_p85_bundle_reuse": [
+        "components.json/evidence_manifest.json are byte-identical to the pinned p85 bundle"
+      ],
+      "mutable_evidence_still_p85": [
+        "host_build_ctest.json byte-identical to p85 stale file"
+      ]
+    },
+    "verdict_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "verdict": {
+      "schema": "dgps4.p85.release-gate-verdict.v1",
+      "generated_utc": "2026-12-30T15:41:38Z",
+      "tree": {
+        "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+        "branch": "agent-2/p85",
+        "dirty": false,
+        "error": "",
+        "label": "agent-2/p85 final candidate"
+      },
+      "evidence_dir": "analysis\\release_gate\\final",
+      "inputs": {
+        "root": ".",
+        "evidence_dir": "analysis\\release_gate\\final",
+        "artifact_dir": null,
+        "bundle_dir": null,
+        "run_dir": null,
+        "signoff_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b"
+      },
+      "components": [
+        {
+          "id": "evidence_integrity",
+          "status": "PASS",
+          "summary": "evidence hashes verified (36 file(s), anchored=True)",
+          "blockers": [],
+          "evidence_paths": [
+            "components.json"
+          ],
+          "details": {
+            "anchored": true,
+            "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+            "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+            "verified_files": {
+              "branch_heads.json": "5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb",
+              "bundle_release_verification_agent56.json": "362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b",
+              "device_evaluator_evidence.json": "a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98",
+              "device_evaluator_evidence_agent58.json": "370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af",
+              "device_evaluator_gate_final.json": "77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446",
+              "device_evaluator_negatives_agent16.json": "d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949",
+              "device_evaluator_negatives_agent16.txt": "d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949",
+              "device_selftest.txt": "b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571",
+              "doc_audit_agent8.json": "d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786",
+              "doc_audit_agent8.txt": "949919a62d4ac6a1e2945317017714eaf8d5111c722a5e925abfdac4a42a7b7f",
+              "docs_claims_agent11.json": "33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2",
+              "host_build_ctest.json": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44",
+              "host_build_p85.txt": "0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6",
+              "host_ctest_final.txt": "16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391",
+              "live_release_verification_agent51.json": "46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe",
+              "p28_runtime_audit.json": "36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb",
+              "p29_verify.json": "de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450",
+              "p29_verify.txt": "5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039",
+              "p30_reference_verify.json": "92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284",
+              "p31_verify.json": "c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740",
+              "p31_verify.txt": "38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a",
+              "p34_opt_recheck.json": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e",
+              "p36_hardening_evidence.json": "4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab",
+              "parity_placeholder_evidence.json": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05",
+              "release_gaps_wave5_agent11.json": "36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4",
+              "release_gaps_wave5_evidence_agent11.json": "25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee",
+              "release_gate_audit_agent41.json": "65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504",
+              "release_gate_selftest_agent35.json": "0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2",
+              "release_pipeline_preflight.json": "19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0",
+              "signoff_12gate_truth_agent58.json": "00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2",
+              "truth_gate.json": "ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e",
+              "truth_gate.txt": "ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0",
+              "validate_repo_quick.json": "cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84",
+              "wave5_no_placeholders.json": "0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a",
+              "wave5_no_placeholders.txt": "2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39",
+              "components.json": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+            }
+          }
+        },
+        {
+          "id": "host_build_tests",
+          "status": "PASS",
+          "summary": "Clean host Release build on candidate tree: g++ 14.2.0 (MinGW-w64) C++20, Ninja 1.13.2, CMake 3.31.6; configure 8.4s + 467 build steps exit 0; ctest 144/144 PASSED, 0 failed, 32.08s (incl. dg_device_markers_tests, software_backend_parity_host, dg_perf_tests); p34 python tests 47/47 OK; agent-56 bundle verifier tests 11/11 OK; agent-51 live-release tests 17/17 OK; p34_compare recheck sha256 c36220d8... equals committed. validate_repo.py --quick: 22 pass / 2 FAIL / 13 skip (243.1s); both failures are pre-existing repo-hygiene checks (audit_repo: board/tasks.json tam01-06 harness entries (18 findings) + 7 forbidden-reference regex hits in pre-existing docs/upstream reports; generated-evidence CRLF findings were normalized to LF).",
+          "blockers": [],
+          "evidence_paths": [
+            "host_build_ctest.json",
+            "host_build_p85.txt",
+            "host_ctest_final.txt",
+            "validate_repo_quick.json"
+          ],
+          "details": {
+            "ctest_passed": 144,
+            "ctest_total": 144,
+            "ctest_failed": 0,
+            "build_steps": 467,
+            "validate_repo_quick": {
+              "passed": 22,
+              "failed": 2,
+              "skipped": 13,
+              "total": 37,
+              "failed_ids": [
+                "repo-hygiene-tests",
+                "repo-hygiene-audit"
+              ]
+            },
+            "p34_python_tests": {
+              "ran": 47,
+              "ok": true
+            },
+            "agent51_live_release_tests": {
+              "ran": 17,
+              "ok": true
+            },
+            "agent56_bundle_tests": {
+              "ran": 11,
+              "ok": true
+            }
+          }
+        },
+        {
+          "id": "release_artifacts",
+          "status": "BLOCKED",
+          "summary": "Published releases independently re-downloaded from GitHub and re-hashed (agent-51, 88/88 checks, exit 3 = ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING): 109/109 assets (5,139,400,208 B) match GitHub size+sha256 digests. PKG v2 (7 assets) joined 2,574,843,904 B sha256 9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866, magic 7f434e54, PkgTool v0.5.4 28 OK / 0 FAIL, 106/106 staged files match, eboot b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f (3,142,016 B). bundle-uniform720-v2 (102 assets): 10 packs 2,444,803,422 B + 85 movies 118,386,369 B, manifest 2,681 entries, total 2,563,189,791 B <= 2,684,354,560 B budget. verify_p30_release.py reference metadata 37/37 PASS. Agent-56 independent live verification of bundle-uniform720-v2 only: 102/102 assets re-downloaded (2,564,463,802 B, 0 errors, each checked vs GitHub API sha256 digest), reference anchors matched (reference.json 11333767, SHA256SUMS 294a0307 96 lines, manifest e74af7a2, lock f5ca5af2, index aa97b981), canonical layout materialized and p30 validate_asset_manifest --verify-payloads OK (10 packs, 2,681 entries, 2,596 packed + 85 loose, 2,563,189,791 B payload; 47 font-atlas pages + data/ui/font_atlas 85f200d7; 5 config entries): 24/24 checks PASS, exit 0; tests 11/11 OK. Blocker unchanged: published PKG embeds p21 ELF 796913c1, v2.1 repack required.",
+          "blockers": [
+            "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+            "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)"
+          ],
+          "evidence_paths": [
+            "live_release_verification_agent51.json",
+            "p30_reference_verify.json",
+            "branch_heads.json",
+            "bundle_release_verification_agent56.json"
+          ],
+          "details": {
+            "pkg": {
+              "bytes": 2574843904,
+              "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+            },
+            "bundle": {
+              "bytes": 2563189791,
+              "packs": 10,
+              "movies": 85,
+              "manifest_entries": 2681
+            },
+            "live_assets": 109,
+            "final_runtime_packaged": false,
+            "agent56_bundle_live_verify": {
+              "result": "PASS",
+              "checks": "24/24",
+              "exit_code": 0,
+              "assets": 102,
+              "assets_bytes": 2564463802,
+              "payload_bytes": 2563189791,
+              "payload_entries": 2681,
+              "tests": "11/11 OK",
+              "evidence_sha256": "362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+            }
+          }
+        },
+        {
+          "id": "parity_original",
+          "status": "BLOCKED",
+          "summary": "Golden-trace parity vs original NOT demonstrated. Agent-21 audit: p14 parity tool on agent-17/p14@99ff3779 passes 6/6 synthetic gate + 54 tests but original goldens processed = 0 (original:0 synthetic:6); p14 not merged into candidate tree; original game cache absent on this host (no C:\\dgps4-cache); p52 screenshot comparator has synthetic fixtures only (no real original-vs-port frame pairs); p51 trace coverage is 3 synthetic scenarios only.",
+          "blockers": [
+            "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+            "p14 parity tool not merged into candidate tree; original game cache not present on this host"
+          ],
+          "evidence_paths": [
+            "parity_placeholder_evidence.json"
+          ],
+          "details": {}
+        },
+        {
+          "id": "no_placeholder",
+          "status": "FAIL",
+          "summary": "tools/ci/check_wave5_no_placeholders.py --strict on candidate tree: FAIL, exit 1, 10/10 rules triggered, 44 blockers + 41 warnings = 85 findings across 213 files scanned. Wave-5 no-placeholder criterion NOT met (agent-21 p77 ratchet baseline on main b4cdd43: 716 genuine findings / 137 blockers across 104 files; ratchet-only PASS means 0 new, not placeholder-free).",
+          "blockers": [
+            "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)"
+          ],
+          "evidence_paths": [
+            "wave5_no_placeholders.json",
+            "wave5_no_placeholders.txt"
+          ],
+          "details": {}
+        },
+        {
+          "id": "device_evaluator_machinery",
+          "status": "PASS",
+          "summary": "Device evaluator + manifest + release-gate tooling verified host-side: scripts/ps4/device/selftest.py SELFTEST 116/116 PASS; agent-58 device-evaluator+signoff audit 46/46; agent-16 negatives ok with hardening gaps NONE_DETECTED (HARDEN-1/2/3 fixed by merged p36 device scripts + p29 additions); fresh device_evaluator_gate_agent26.py on candidate 37/39 (2 stale-baseline assertions fail only because candidate integrates p29 source markers [12 hits] and p31 tracked offline attempt manifest/run_record; 0 open hardening gaps, 12 gates PENDING); release_gate.py selftest 27/27 PASS, agent-41 independent suite 3/3 selftest + 51/51 contract + 0/11 hardening gaps, agent-35 15 tests OK (1 skipped stale positive fixture). No console evidence exists.",
+          "blockers": [],
+          "evidence_paths": [
+            "device_selftest.txt",
+            "device_evaluator_gate_final.json",
+            "device_evaluator_evidence.json",
+            "device_evaluator_evidence_agent58.json",
+            "device_evaluator_negatives_agent16.json",
+            "device_evaluator_negatives_agent16.txt",
+            "p36_hardening_evidence.json",
+            "release_gate_audit_agent41.json",
+            "release_gate_selftest_agent35.json"
+          ],
+          "details": {
+            "selftest": "116/116",
+            "agent26_fresh": "37/39",
+            "agent58": "46/46",
+            "hardening_gaps_open": 0,
+            "release_gate_selftest": "27/27",
+            "agent41": "51/51 contract, 0/11 hardening gaps",
+            "agent35_tests": "15 OK (1 skipped stale fixture)"
+          }
+        },
+        {
+          "id": "signoff_truth",
+          "status": "PASS",
+          "summary": "release_truth_gate.py --root . --with-device-selftest: exit 3 PENDING; 12/12 gates PENDING, 0 PASS, 0 FAIL, truth_errors=0, static_marker_all_full=true, static_marker_all_covered=true, static_marker_missing=[]; device selftest 116/116; agent-58 12-gate truth audit confirms 0 console runs and no real console evidence. Truthful, NOT release-signed-off.",
+          "blockers": [],
+          "evidence_paths": [
+            "truth_gate.json",
+            "truth_gate.txt",
+            "signoff_12gate_truth_agent58.json"
+          ],
+          "details": {
+            "gates_pass": 0,
+            "gates_pending": 12,
+            "gates_fail": 0,
+            "truth_errors": 0,
+            "static_marker_all_full": true
+          }
+        },
+        {
+          "id": "release_pipeline",
+          "status": "PASS",
+          "summary": "p84 bundle-v2 planner/verifier + p66 packaging/release-split tooling merged in candidate tree; agent-57 preflight on p66+p84: PREFLIGHT_PASS_REAL_V2_RELEASE_PENDING (fixture-mode, full-mode-versioned-reference, split verify/join, reproduce replay, tamper negative; 28/0 validate, 19/19 extract). Real final-runtime repack not executed (tracked under release_artifacts and p30_release).",
+          "blockers": [],
+          "evidence_paths": [
+            "release_pipeline_preflight.json"
+          ],
+          "details": {}
+        },
+        {
+          "id": "p28_runtime",
+          "status": "BLOCKED",
+          "summary": "Real p28 runtime integration NOT delivered on the p85 candidate tree. origin/agent-13/p28 @ 20ad5406c6 is WIP without reports/tasks/p28.md; it defines recovered modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) but no runtime_engine.*, docs/ps4/runtime_entry_v2.md absent, and ps4_entry.cpp does not reference RuntimeEngine: agent-16 strict entry audit reports source 2/10 with host_flow_tests (boot/gameplay/ui/story_event real-flow symbols still missing). Helper agent-9 delivered host real-flow test tests/ps4_app/test_runtime_real_flow.cpp on separate branch agent-9/help-p28 @ de2a75649c (163/163 ctest on helper host; not merged by owner). None of the p28 modules are in the candidate tree.",
+          "blockers": [
+            "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+            "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+            "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+            "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated"
+          ],
+          "evidence_paths": [
+            "p28_runtime_audit.json"
+          ],
+          "details": {}
+        },
+        {
+          "id": "p29_device_markers",
+          "status": "PASS",
+          "summary": "p29 merged in candidate tree (device_markers.{h,cpp}, ps4_entry/ports wiring; 28/30 files identical to origin/agent-18/p29@719e5cba, device_run.py additionally carries p36 hardening and release_signoff.md carries later reconciliation). verify_p29.py --ref origin/agent-18/p29: PASS_WITH_PENDING exit 0 (PASS 5: report, selftests 2 pass/2 skip p82 absent, evaluator 4 pass/1 skip, emitter_contract 12/12 PASS, signoff_truth 12 PENDING; PENDING 1 shared-owner docs stale note). ctest dg_device_markers_tests PASS inside 144/144. Console PENDING.",
+          "blockers": [],
+          "evidence_paths": [
+            "p29_verify.json",
+            "p29_verify.txt"
+          ],
+          "details": {
+            "emitter_contract": "12/12",
+            "selftests": "2 passed 2 skipped (p82 absent)",
+            "console": "PENDING"
+          }
+        },
+        {
+          "id": "p30_release",
+          "status": "BLOCKED",
+          "summary": "p30 report + scripts merged from agent-4/p30@75e5882 (20/21 files identical; packaging.md newer reconciliation). Published prereleases ps4-fake-pkg-v2.0 and bundle-uniform720-v2 independently re-downloaded/verified 109/109 assets by agent-51 (88/88 checks; agent-23 verifier 161/161 on downloaded bytes; PkgTool 28/0; 106/106 extract match). BLOCKED: published PKG embeds p21 ELF 796913c1 (not final p29/p28 runtime) -> v2.1 repack pending; branch unmerged to main 4d32e97. Agent-56 independently verified bundle-uniform720-v2 payloads (24/24 PASS, 2,681 entries) and agent-51 verified the PKG; both confirm the published PKG still embeds the pre-final runtime.",
+          "blockers": [
+            "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+            "agent-4/p30 @75e5882 unmerged into main 4d32e97"
+          ],
+          "evidence_paths": [
+            "live_release_verification_agent51.json",
+            "p30_reference_verify.json",
+            "branch_heads.json",
+            "bundle_release_verification_agent56.json"
+          ],
+          "details": {}
+        },
+        {
+          "id": "p31_hardware_attempt",
+          "status": "PASS",
+          "summary": "p31 branch files merged (analysis/ps4/p31/*, reports/tasks/p31.md, tools/ps4/p31_console_reachability.py). verify_p31.py on origin/agent-7/p31@58e74e5: VERIFIED_TRUTHFUL, gates_found 12/12 all PENDING, errors=[], warnings=1 (formatting), no fabricated PASS; raw console run dir exists only on owner VM (console unreachable: 32,744 connection attempts / 0 endpoints), so 0 console evidence on this host.",
+          "blockers": [],
+          "evidence_paths": [
+            "p31_verify.json",
+            "p31_verify.txt"
+          ],
+          "details": {}
+        },
+        {
+          "id": "p34_performance",
+          "status": "PASS",
+          "summary": "p34 merged (origin/agent-5/p34@238474f, 78/78 files identical). Clean ctest 144/144 includes dg_perf_tests + software_backend_parity_host; 47/47 p34 python tests OK; p34_compare.py recheck sha256 c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e identical to committed analysis/perf/p34_optimization.json (host 1920x1080 runtime 28.322->3.534 ms, 1280x720 12.653->1.717 ms, 640x360 3.439->0.593 ms; trace parity identical at 3 resolutions). PS4 console FPS/frame/memory metrics remain hardware-PENDING.",
+          "blockers": [],
+          "evidence_paths": [
+            "p34_opt_recheck.json",
+            "host_build_ctest.json"
+          ],
+          "details": {}
+        },
+        {
+          "id": "docs_claims",
+          "status": "BLOCKED",
+          "summary": "Wave-5 gap reconciliation (agent-11 tool + 21 tests; 79 pinned reports, 6 claimed tasks): 15 subsystems / 66 items / 8 top blockers mapped; dispositions 9 resolved_on_branch, 37 partially_addressed_on_branch, 7 verified_documented_limitation, 6 hardware_pending, 7 still_open. BLOCKED: 0/12 console gates PASS (12 PENDING, no hardware); docs/register fixes unmerged (helper snapshot on main b4cdd43c; current origin/main 4d32e97 only adds 2 fleet doc commits 4d4678d/4d32e97, no wave-5 port branch merged; main retains stale wave-4 claims; agent-8 audit: 19 stale claims / 8 high); parity and no-placeholder criteria unmet; p30 artifacts published and live-verified but branch unmerged.",
+          "blockers": [
+            "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+            "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+            "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+            "wave-5 parity vs original and no-placeholder criteria unmet"
+          ],
+          "evidence_paths": [
+            "docs_claims_agent11.json",
+            "release_gaps_wave5_agent11.json",
+            "release_gaps_wave5_evidence_agent11.json",
+            "doc_audit_agent8.json"
+          ],
+          "details": {
+            "items_total": 66,
+            "subsystems": 15,
+            "resolved_on_branch": 9,
+            "partially_addressed_on_branch": 37,
+            "verified_documented_limitation": 7,
+            "hardware_pending": 6,
+            "still_open": 7,
+            "console_gates": {
+              "pass": 0,
+              "pending": 12,
+              "fail": 0
+            },
+            "helper_snapshot_utc": "2026-12-30T14:53:49Z"
+          }
+        }
+      ],
+      "console_gates": {
+        "status": "PENDING",
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "rows": [
+          {
+            "number": 1,
+            "gate": "Boot / startup milestones (boot)",
+            "key": "boot",
+            "status": "PENDING"
+          },
+          {
+            "number": 2,
+            "gate": "GNM first-light (gnm_firstlight)",
+            "key": "gnm_firstlight",
+            "status": "PENDING"
+          },
+          {
+            "number": 3,
+            "gate": "2D UI first render (ui_2d)",
+            "key": "ui_2d",
+            "status": "PENDING"
+          },
+          {
+            "number": 4,
+            "gate": "Audio output (audio)",
+            "key": "audio",
+            "status": "PENDING"
+          },
+          {
+            "number": 5,
+            "gate": "Video playback (video)",
+            "key": "video",
+            "status": "PENDING"
+          },
+          {
+            "number": 6,
+            "gate": "DualShock 4 input (pad)",
+            "key": "pad",
+            "status": "PENDING"
+          },
+          {
+            "number": 7,
+            "gate": "Saves (saves)",
+            "key": "saves",
+            "status": "PENDING"
+          },
+          {
+            "number": 8,
+            "gate": "Telemetry and fatal path (telemetry_fatal)",
+            "key": "telemetry_fatal",
+            "status": "PENDING"
+          },
+          {
+            "number": 9,
+            "gate": "On-console CLI commands (console_commands)",
+            "key": "console_commands",
+            "status": "PENDING"
+          },
+          {
+            "number": 10,
+            "gate": "Console and workstation cleanup (cleanup)",
+            "key": "cleanup",
+            "status": "PENDING"
+          },
+          {
+            "number": 11,
+            "gate": "Evidence manifest",
+            "key": "evidence_manifest",
+            "status": "PENDING"
+          },
+          {
+            "number": 12,
+            "gate": "Workflow evaluation",
+            "key": "workflow_evaluation",
+            "status": "PENDING"
+          }
+        ],
+        "record_complete": false,
+        "record_placeholder_fields": [
+          "Run ID",
+          "Date (UTC)",
+          "Console model / firmware",
+          "GoldHEN build / exploit entry",
+          "Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256",
+          "Artifact drunken_goddess.elf SHA-256 (if used)",
+          "Evidence manifest SHA-256",
+          "device_run.py evaluate overall",
+          "device_run.py signoff --strict",
+          "Open risks / follow-ups",
+          "Signed off by"
+        ],
+        "record_missing_fields": [],
+        "run_dir_verified": false,
+        "run_dir": {
+          "run_dir": "None",
+          "provided": false,
+          "ok": false,
+          "errors": [
+            "no --run-dir supplied"
+          ],
+          "manifest_checked": 0,
+          "manifest_sha256": null,
+          "run_id": "",
+          "overall": "",
+          "summary": {},
+          "record_complete": false,
+          "hardening_notes": []
+        },
+        "truth_errors": []
+      },
+      "verdict": {
+        "status": "BLOCKED",
+        "exit_code": 2,
+        "release_ready": false,
+        "host_checks_passed": false,
+        "blockers": [
+          "[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+          "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+          "[parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+          "[parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host",
+          "[no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+          "[p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+          "[p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+          "[p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+          "[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+          "[p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+          "[p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97",
+          "[docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+          "[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+          "[docs_claims] 66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+          "[docs_claims] wave-5 parity vs original and no-placeholder criteria unmet"
+        ],
+        "console_pending": [
+          "boot",
+          "gnm_firstlight",
+          "ui_2d",
+          "audio",
+          "video",
+          "pad",
+          "saves",
+          "telemetry_fatal",
+          "console_commands",
+          "cleanup",
+          "evidence_manifest",
+          "workflow_evaluation"
+        ],
+        "advisories": []
+      }
+    },
+    "blocker_counts": {
+      "declared": 15,
+      "expected": 15,
+      "missing": 0,
+      "extra": 0
+    }
+  },
+  "live_summary": {
+    "strict_scan": {
+      "strict": true,
+      "status": "FAIL",
+      "rules": 10,
+      "rules_triggered": 10,
+      "blockers": 45,
+      "warnings": 36,
+      "findings": 81,
+      "files_scanned": 273
+    },
+    "strict_scan_rc": 1,
+    "truth_gate_status": "pending",
+    "truth_gate_exit": 3,
+    "device_selftest_ok": true,
+    "p30_reference_ok": true,
+    "p34_compare_sha256": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e"
+  }
+}
