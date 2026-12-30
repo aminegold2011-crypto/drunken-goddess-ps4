@@ -1,0 +1,2271 @@
+{
+  "schema": "p15-agent24-u08-vectors-v1",
+  "task": "p15",
+  "agent": 24,
+  "title": "U08 residual helper vectors (draw weight decay, selection, Doping LastDrink scope)",
+  "model": "tools/gameplay/p15_agent24_draw_model.py",
+  "note": "draw_weight expectations are hand-derived with tolerance 1e-4; selection/hand-generation/replacement expectations were generated from the recovered pseudocode model and cross-checked with explicit assertions in the generator.",
+  "count": 55,
+  "cases": [
+    {
+      "id": "dw_70_0.7_0",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 0.7,
+        "copies": 0
+      },
+      "expect": 70.0,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_0.7_1",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 0.7,
+        "copies": 1
+      },
+      "expect": 49.0,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_0.7_2",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 0.7,
+        "copies": 2
+      },
+      "expect": 34.3,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_0.7_3",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 0.7,
+        "copies": 3
+      },
+      "expect": 24.01,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_20_0.7_2",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 20,
+        "hand_count_decay": 0.7,
+        "copies": 2
+      },
+      "expect": 9.8,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_10_0.7_4",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 10,
+        "hand_count_decay": 0.7,
+        "copies": 4
+      },
+      "expect": 2.401,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_1.0_5",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 1.0,
+        "copies": 5
+      },
+      "expect": 70.0,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_1.5_2",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 1.5,
+        "copies": 2
+      },
+      "expect": 70.0,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_decay0_2",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 0.0,
+        "copies": 2
+      },
+      "expect": 0.007,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_decay0.001_2",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 0.001,
+        "copies": 2
+      },
+      "expect": 0.007,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_decayneg_3",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": -0.5,
+        "copies": 3
+      },
+      "expect": 7e-05,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_neg_base_0.7_2",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": -5,
+        "hand_count_decay": 0.7,
+        "copies": 2
+      },
+      "expect": 0.0,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_zero_base_0.7_2",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 0,
+        "hand_count_decay": 0.7,
+        "copies": 2
+      },
+      "expect": 0.0,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_100_1.0_0",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 100,
+        "hand_count_decay": 1.0,
+        "copies": 0
+      },
+      "expect": 100.0,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_123_0.5_1",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 123,
+        "hand_count_decay": 0.5,
+        "copies": 1
+      },
+      "expect": 61.5,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_70_0.7_10",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 0.7,
+        "copies": 10
+      },
+      "expect": 1.9773267429999986,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_1_0.7_0",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 1,
+        "hand_count_decay": 0.7,
+        "copies": 0
+      },
+      "expect": 1.0,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "dw_f32_0.333_2",
+      "kind": "draw_weight",
+      "input": {
+        "base_weight": 70,
+        "hand_count_decay": 0.333,
+        "copies": 2
+      },
+      "expect": 7.762230200071336,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "sel_default_empty_rand0",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "skill1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "skill2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "skill3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "rand": 0
+      },
+      "expect": "skill1"
+    },
+    {
+      "id": "sel_default_empty_rand32767",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "skill1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "skill2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "skill3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "rand": 32767
+      },
+      "expect": "skill3"
+    },
+    {
+      "id": "sel_default_empty_rand16383",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "skill1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "skill2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "skill3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "rand": 16383
+      },
+      "expect": "skill1"
+    },
+    {
+      "id": "sel_default_copies_223",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "skill1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "skill2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "skill3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [
+          2,
+          2,
+          3
+        ],
+        "rand": 0
+      },
+      "expect": "skill1"
+    },
+    {
+      "id": "sel_default_copies_223_high",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "skill1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "skill2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "skill3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [
+          2,
+          2,
+          3
+        ],
+        "rand": 32767
+      },
+      "expect": "skill3"
+    },
+    {
+      "id": "sel_null_skill_skipped",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          null,
+          {
+            "name": "skill1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          null,
+          {
+            "name": "skill2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "rand": 32767
+      },
+      "expect": "skill2"
+    },
+    {
+      "id": "sel_all_null",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          null,
+          null
+        ],
+        "hand": [],
+        "rand": 0
+      },
+      "expect": null
+    },
+    {
+      "id": "sel_empty_entries",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [],
+        "hand": [],
+        "rand": 0
+      },
+      "expect": null
+    },
+    {
+      "id": "sel_zero_total_uniform_0",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "a",
+            "skill_item_id": 1,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "b",
+            "skill_item_id": 2,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c",
+            "skill_item_id": 3,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          }
+        ],
+        "hand": [],
+        "rand": 0
+      },
+      "expect": "a"
+    },
+    {
+      "id": "sel_zero_total_uniform_mid",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "a",
+            "skill_item_id": 1,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "b",
+            "skill_item_id": 2,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c",
+            "skill_item_id": 3,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          }
+        ],
+        "hand": [],
+        "rand": 16384
+      },
+      "expect": "b"
+    },
+    {
+      "id": "sel_zero_total_uniform_max",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "a",
+            "skill_item_id": 1,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "b",
+            "skill_item_id": 2,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c",
+            "skill_item_id": 3,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          }
+        ],
+        "hand": [],
+        "rand": 32767
+      },
+      "expect": "c"
+    },
+    {
+      "id": "sel_negative_weight_becomes_zero",
+      "kind": "select_additional_skill_random",
+      "input": {
+        "entries": [
+          {
+            "name": "a",
+            "skill_item_id": 1,
+            "weight": -3,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "b",
+            "skill_item_id": 2,
+            "weight": 5,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c",
+            "skill_item_id": 3,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          }
+        ],
+        "hand": [],
+        "rand": 0
+      },
+      "expect": "b"
+    },
+    {
+      "id": "hg_n2_rand0_0",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "c1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "c3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "count_fields": [
+          2,
+          0
+        ],
+        "base_hand_limit": 5,
+        "bonus_hand_limit": 0,
+        "rands": [
+          0,
+          0
+        ]
+      },
+      "expect": {
+        "hand": [
+          1,
+          1
+        ],
+        "passes": 2,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "hg_decay_two_picks",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "c1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "c3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "count_fields": [
+          0,
+          3
+        ],
+        "base_hand_limit": 5,
+        "bonus_hand_limit": 0,
+        "rands": [
+          24575,
+          24575,
+          24575
+        ]
+      },
+      "expect": {
+        "hand": [
+          2,
+          2,
+          1
+        ],
+        "passes": 3,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "hg_total_zero",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "z1",
+            "skill_item_id": 1,
+            "weight": 0,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "z2",
+            "skill_item_id": 2,
+            "weight": -5,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "count_fields": [
+          3,
+          0
+        ],
+        "base_hand_limit": 5,
+        "bonus_hand_limit": 0,
+        "rands": []
+      },
+      "expect": {
+        "hand": [],
+        "passes": 0,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "hg_n_clamp_5",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "c1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "c3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "count_fields": [
+          4,
+          4
+        ],
+        "base_hand_limit": 9,
+        "bonus_hand_limit": 0,
+        "rands": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expect": {
+        "hand": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "passes": 5,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "hg_limit_2",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "c1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "c3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "count_fields": [
+          5,
+          0
+        ],
+        "base_hand_limit": 2,
+        "bonus_hand_limit": 0,
+        "rands": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expect": {
+        "hand": [
+          1,
+          1
+        ],
+        "passes": 2,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "hg_bonus_limit",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "c1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "c3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "count_fields": [
+          5,
+          0
+        ],
+        "base_hand_limit": 2,
+        "bonus_hand_limit": 2,
+        "rands": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expect": {
+        "hand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "passes": 4,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "hg_negative_limit",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "c1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "c3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "count_fields": [
+          2,
+          0
+        ],
+        "base_hand_limit": -1,
+        "bonus_hand_limit": 0,
+        "rands": []
+      },
+      "expect": {
+        "hand": [],
+        "passes": 0,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "hg_existing_hand_copies",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "c1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "c3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [
+          2,
+          2,
+          3
+        ],
+        "count_fields": [
+          1,
+          0
+        ],
+        "base_hand_limit": 5,
+        "bonus_hand_limit": 0,
+        "rands": [
+          0
+        ]
+      },
+      "expect": {
+        "hand": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "passes": 1,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "hg_create_none",
+      "kind": "weighted_hand_draw",
+      "input": {
+        "candidates": [
+          {
+            "name": "c1",
+            "skill_item_id": 1,
+            "weight": 70,
+            "hand_count_decay": 1.0
+          },
+          {
+            "name": "c2",
+            "skill_item_id": 2,
+            "weight": 20,
+            "hand_count_decay": 0.7
+          },
+          {
+            "name": "c3",
+            "skill_item_id": 3,
+            "weight": 10,
+            "hand_count_decay": 0.7
+          }
+        ],
+        "hand": [],
+        "count_fields": [
+          2,
+          0
+        ],
+        "base_hand_limit": 5,
+        "bonus_hand_limit": 0,
+        "rands": [
+          0,
+          0
+        ],
+        "create_returns_none": true
+      },
+      "expect": {
+        "hand": [],
+        "passes": 2,
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "rh_basic",
+      "kind": "replace_hand_slots",
+      "input": {
+        "skills": [
+          {
+            "name": "s1",
+            "skill_item_id": 1,
+            "random_draw_rate": 70,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s2",
+            "skill_item_id": 2,
+            "random_draw_rate": 20,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s3_rdr0",
+            "skill_item_id": 3,
+            "random_draw_rate": 0,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s1_dup",
+            "skill_item_id": 1,
+            "random_draw_rate": 50,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s4_inelig",
+            "skill_item_id": 4,
+            "random_draw_rate": 10,
+            "flag_a1": true,
+            "eligible": false
+          },
+          {
+            "name": "s5_noflag",
+            "skill_item_id": 5,
+            "random_draw_rate": 10,
+            "flag_a1": false,
+            "eligible": true
+          }
+        ],
+        "drinks": [
+          {
+            "enabled_48": true,
+            "flag_49": false,
+            "special": {
+              "name": "sp8",
+              "skill_item_id": 8,
+              "flag_a1": true,
+              "eligible": true
+            }
+          },
+          {
+            "enabled_48": false,
+            "flag_49": false,
+            "special": {
+              "name": "sp9",
+              "skill_item_id": 9,
+              "flag_a1": true,
+              "eligible": true
+            }
+          },
+          {
+            "enabled_48": true,
+            "flag_49": true,
+            "special": {
+              "name": "sp10",
+              "skill_item_id": 10,
+              "flag_a1": true,
+              "eligible": true
+            }
+          },
+          {
+            "enabled_48": true,
+            "flag_49": false,
+            "special": {
+              "name": "sp8_dup",
+              "skill_item_id": 8,
+              "flag_a1": true,
+              "eligible": true
+            }
+          }
+        ],
+        "hand": [
+          {
+            "name": "h1",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "h2",
+            "skill_item_id": 2,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "h3",
+            "skill_item_id": 3,
+            "flag_a1": true,
+            "eligible": false
+          },
+          null
+        ],
+        "rands": [
+          0,
+          32767
+        ]
+      },
+      "expect": {
+        "candidates": [
+          "s1",
+          "s2",
+          "sp8"
+        ],
+        "hand": [
+          "s1",
+          "sp8",
+          "h3",
+          null
+        ],
+        "replaced": [
+          "h1",
+          "h2"
+        ],
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178",
+          "delegate_0x188"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "rh_no_candidates",
+      "kind": "replace_hand_slots",
+      "input": {
+        "skills": [
+          {
+            "name": "s3_rdr0",
+            "skill_item_id": 3,
+            "random_draw_rate": 0,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s4_inelig",
+            "skill_item_id": 4,
+            "random_draw_rate": 10,
+            "flag_a1": true,
+            "eligible": false
+          },
+          {
+            "name": "s5_noflag",
+            "skill_item_id": 5,
+            "random_draw_rate": 10,
+            "flag_a1": false,
+            "eligible": true
+          }
+        ],
+        "drinks": [],
+        "hand": [
+          {
+            "name": "h1",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          }
+        ],
+        "rands": []
+      },
+      "expect": {
+        "candidates": [],
+        "hand": [
+          "h1"
+        ],
+        "replaced": [],
+        "events": [],
+        "flag_41a": false
+      }
+    },
+    {
+      "id": "rh_empty_hand_with_candidates",
+      "kind": "replace_hand_slots",
+      "input": {
+        "skills": [
+          {
+            "name": "s1",
+            "skill_item_id": 1,
+            "random_draw_rate": 70,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s2",
+            "skill_item_id": 2,
+            "random_draw_rate": 20,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s3_rdr0",
+            "skill_item_id": 3,
+            "random_draw_rate": 0,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s1_dup",
+            "skill_item_id": 1,
+            "random_draw_rate": 50,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "s4_inelig",
+            "skill_item_id": 4,
+            "random_draw_rate": 10,
+            "flag_a1": true,
+            "eligible": false
+          },
+          {
+            "name": "s5_noflag",
+            "skill_item_id": 5,
+            "random_draw_rate": 10,
+            "flag_a1": false,
+            "eligible": true
+          }
+        ],
+        "drinks": [
+          {
+            "enabled_48": true,
+            "flag_49": false,
+            "special": {
+              "name": "sp8",
+              "skill_item_id": 8,
+              "flag_a1": true,
+              "eligible": true
+            }
+          },
+          {
+            "enabled_48": false,
+            "flag_49": false,
+            "special": {
+              "name": "sp9",
+              "skill_item_id": 9,
+              "flag_a1": true,
+              "eligible": true
+            }
+          },
+          {
+            "enabled_48": true,
+            "flag_49": true,
+            "special": {
+              "name": "sp10",
+              "skill_item_id": 10,
+              "flag_a1": true,
+              "eligible": true
+            }
+          },
+          {
+            "enabled_48": true,
+            "flag_49": false,
+            "special": {
+              "name": "sp8_dup",
+              "skill_item_id": 8,
+              "flag_a1": true,
+              "eligible": true
+            }
+          }
+        ],
+        "hand": [],
+        "rands": []
+      },
+      "expect": {
+        "candidates": [
+          "s1",
+          "s2",
+          "sp8"
+        ],
+        "hand": [],
+        "replaced": [],
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178",
+          "delegate_0x188"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "rh_negative_rdr",
+      "kind": "replace_hand_slots",
+      "input": {
+        "skills": [
+          {
+            "name": "sneg",
+            "skill_item_id": 1,
+            "random_draw_rate": -1,
+            "flag_a1": true,
+            "eligible": true
+          }
+        ],
+        "drinks": [],
+        "hand": [
+          {
+            "name": "h1",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          }
+        ],
+        "rands": []
+      },
+      "expect": {
+        "candidates": [],
+        "hand": [
+          "h1"
+        ],
+        "replaced": [],
+        "events": [],
+        "flag_41a": false
+      }
+    },
+    {
+      "id": "rh_trim_history_64",
+      "kind": "replace_hand_slots",
+      "input": {
+        "skills": [
+          {
+            "name": "s1",
+            "skill_item_id": 1,
+            "random_draw_rate": 70,
+            "flag_a1": true,
+            "eligible": true
+          }
+        ],
+        "drinks": [],
+        "hand": [
+          {
+            "name": "old00",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old01",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old02",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old03",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old04",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old05",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old06",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old07",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old08",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old09",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old10",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old11",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old12",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old13",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old14",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old15",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old16",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old17",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old18",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old19",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old20",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old21",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old22",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old23",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old24",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old25",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old26",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old27",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old28",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old29",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old30",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old31",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old32",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old33",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old34",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old35",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old36",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old37",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old38",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old39",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old40",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old41",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old42",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old43",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old44",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old45",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old46",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old47",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old48",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old49",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old50",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old51",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old52",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old53",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old54",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old55",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old56",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old57",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old58",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old59",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old60",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old61",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old62",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old63",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old64",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old65",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old66",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old67",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old68",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          },
+          {
+            "name": "old69",
+            "skill_item_id": 1,
+            "flag_a1": true,
+            "eligible": true
+          }
+        ],
+        "rands": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expect": {
+        "candidates": [
+          "s1"
+        ],
+        "hand": [
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1",
+          "s1"
+        ],
+        "replaced": [
+          "old06",
+          "old07",
+          "old08",
+          "old09",
+          "old10",
+          "old11",
+          "old12",
+          "old13",
+          "old14",
+          "old15",
+          "old16",
+          "old17",
+          "old18",
+          "old19",
+          "old20",
+          "old21",
+          "old22",
+          "old23",
+          "old24",
+          "old25",
+          "old26",
+          "old27",
+          "old28",
+          "old29",
+          "old30",
+          "old31",
+          "old32",
+          "old33",
+          "old34",
+          "old35",
+          "old36",
+          "old37",
+          "old38",
+          "old39",
+          "old40",
+          "old41",
+          "old42",
+          "old43",
+          "old44",
+          "old45",
+          "old46",
+          "old47",
+          "old48",
+          "old49",
+          "old50",
+          "old51",
+          "old52",
+          "old53",
+          "old54",
+          "old55",
+          "old56",
+          "old57",
+          "old58",
+          "old59",
+          "old60",
+          "old61",
+          "old62",
+          "old63",
+          "old64",
+          "old65",
+          "old66",
+          "old67",
+          "old68",
+          "old69"
+        ],
+        "events": [
+          "delegate_0xb0",
+          "delegate_0x178",
+          "delegate_0x188"
+        ],
+        "flag_41a": true
+      }
+    },
+    {
+      "id": "ld_append_two_calls",
+      "kind": "last_drink",
+      "input": {
+        "ops": [
+          [
+            "append",
+            7,
+            [
+              10,
+              20
+            ]
+          ],
+          [
+            "append",
+            7,
+            [
+              30
+            ]
+          ],
+          [
+            "get",
+            7
+          ],
+          [
+            "get",
+            8
+          ]
+        ],
+        "expect": {
+          "get_7": [
+            10,
+            20,
+            30
+          ],
+          "get_8": []
+        }
+      },
+      "expect": {
+        "get_7": [
+          10,
+          20,
+          30
+        ],
+        "get_8": []
+      }
+    },
+    {
+      "id": "ld_append_empty_and_reset",
+      "kind": "last_drink",
+      "input": {
+        "ops": [
+          [
+            "append",
+            7,
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "get",
+            7
+          ],
+          [
+            "append",
+            7,
+            []
+          ],
+          [
+            "get",
+            7
+          ],
+          [
+            "reset"
+          ],
+          [
+            "get",
+            7
+          ],
+          [
+            "append",
+            7,
+            [
+              3
+            ]
+          ],
+          [
+            "get",
+            7
+          ]
+        ],
+        "expect": {
+          "seq": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [],
+            [
+              3
+            ]
+          ]
+        }
+      },
+      "expect": {
+        "seq": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [],
+          [
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ld_scope_within_reset_window",
+      "kind": "last_drink",
+      "input": {
+        "ops": [
+          [
+            "append",
+            7,
+            [
+              10
+            ]
+          ],
+          [
+            "append",
+            7,
+            [
+              20
+            ]
+          ],
+          [
+            "append",
+            7,
+            [
+              30
+            ]
+          ],
+          [
+            "append",
+            7,
+            [
+              40
+            ]
+          ],
+          [
+            "append",
+            7,
+            [
+              50
+            ]
+          ],
+          [
+            "get",
+            7
+          ],
+          [
+            "reset"
+          ],
+          [
+            "append",
+            7,
+            [
+              60
+            ]
+          ],
+          [
+            "get",
+            7
+          ]
+        ],
+        "expect": {
+          "seq": [
+            [
+              10,
+              20,
+              30,
+              40,
+              50
+            ],
+            [
+              60
+            ]
+          ]
+        }
+      },
+      "expect": {
+        "seq": [
+          [
+            10,
+            20,
+            30,
+            40,
+            50
+          ],
+          [
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "id": "doping_count",
+      "kind": "doping_count",
+      "input": {
+        "counts": [
+          0,
+          1,
+          2,
+          5
+        ]
+      },
+      "expect": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "doping_liver_item",
+      "kind": "doping_liver_item_id",
+      "input": {
+        "ranks": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          9
+        ]
+      },
+      "expect": [
+        101,
+        101,
+        102,
+        103,
+        104,
+        104
+      ]
+    },
+    {
+      "id": "gate_true",
+      "kind": "random_draw_rate_gate",
+      "input": {
+        "random_draw_rate": 70,
+        "flag_a1": true,
+        "eligible": true
+      },
+      "expect": true
+    },
+    {
+      "id": "gate_zero",
+      "kind": "random_draw_rate_gate",
+      "input": {
+        "random_draw_rate": 0,
+        "flag_a1": true,
+        "eligible": true
+      },
+      "expect": false
+    },
+    {
+      "id": "gate_negative",
+      "kind": "random_draw_rate_gate",
+      "input": {
+        "random_draw_rate": -5,
+        "flag_a1": true,
+        "eligible": true
+      },
+      "expect": false
+    },
+    {
+      "id": "gate_flag_false",
+      "kind": "random_draw_rate_gate",
+      "input": {
+        "random_draw_rate": 10,
+        "flag_a1": false,
+        "eligible": true
+      },
+      "expect": false
+    },
+    {
+      "id": "gate_eligible_false",
+      "kind": "random_draw_rate_gate",
+      "input": {
+        "random_draw_rate": 10,
+        "flag_a1": true,
+        "eligible": false
+      },
+      "expect": false
+    },
+    {
+      "id": "gate_rdr_1",
+      "kind": "random_draw_rate_gate",
+      "input": {
+        "random_draw_rate": 1,
+        "flag_a1": true,
+        "eligible": true
+      },
+      "expect": true
+    }
+  ]
+}
