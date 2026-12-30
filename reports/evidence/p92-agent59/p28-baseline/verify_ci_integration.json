@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "tool": "tools/ps4/p92/verify_ci_integration.py",
+  "generated_utc": "2026-12-30T18:01:57Z",
+  "ok": true,
+  "passed": 14,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    {
+      "name": "ci_workflow_runtime_gnm",
+      "status": "PASS",
+      "detail": "ps4-runtime parsed with PyYAML; ps4-gnm parsed with PyYAML; ps4-full-package parsed with PyYAML; errors=none"
+    },
+    {
+      "name": "ci_runtime_script_gnm_on",
+      "status": "PASS",
+      "detail": "errors=none"
+    },
+    {
+      "name": "ci_gnm_prepare_contract",
+      "status": "PASS",
+      "detail": "errors=none"
+    },
+    {
+      "name": "ci_workflow_validator",
+      "status": "PASS",
+      "detail": "validator=validate-workflow: checked .github\\workflows\\build-ps4.yml (54 steps, 4 pinned actions, toolchain v0.5.4, 0 error(s)) | validate-workflow: OK; errors=none"
+    },
+    {
+      "name": "ci_scripts_syntax",
+      "status": "PASS",
+      "detail": "py_checked=21, sh_checked=17; errors=none"
+    },
+    {
+      "name": "p28_inputs_present",
+      "status": "PASS",
+      "detail": "errors=none"
+    },
+    {
+      "name": "artifact_core_files_present",
+      "status": "PASS",
+      "detail": "missing=none; staged_sb=7"
+    },
+    {
+      "name": "sha256sums_integrity",
+      "status": "PASS",
+      "detail": "entries=21 errors=none"
+    },
+    {
+      "name": "elf_header_ps4_dyn_x86_64",
+      "status": "PASS",
+      "detail": "bytes=4418088 sha256=f4434e7dff057eb991201f9cb1c282405f3cbf2af86477b0720083492b7c6164 e_type=3 e_machine=62 errors=none"
+    },
+    {
+      "name": "build_info_gnm_on",
+      "status": "PASS",
+      "detail": "render=ON backend=opengnm shaders=7 pkg_ok=28 errors=none"
+    },
+    {
+      "name": "gnm_imports_and_markers",
+      "status": "PASS",
+      "detail": "errors=none"
+    },
+    {
+      "name": "shader_manifest_staged_match",
+      "status": "PASS",
+      "detail": "manifest_sb=7 staged_sb=7 required_present=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] errors=none"
+    },
+    {
+      "name": "pkg_validate_clean",
+      "status": "PASS",
+      "detail": "ok_lines=28 fail_lines=0 reported=28 errors=none"
+    },
+    {
+      "name": "gnm_build_log_complete",
+      "status": "PASS",
+      "detail": "bytes=968248 errors=none"
+    }
+  ],
+  "label": "p28-5b7ab1b",
+  "repo_root": "C:\\dgps4-a59\\wt\\p28-base",
+  "artifacts": {
+    "drunken_goddess.oelf": {
+      "bytes": 4538664,
+      "sha256": "48e3bed94d61da5e8d9ee960036fe32451189c67a64f1968cee2e4d7fe6b52c0"
+    },
+    "drunken_goddess.eboot.bin": {
+      "bytes": 3324992,
+      "sha256": "c7669eea0080eafda6ce6cbfbc6f082ce07885ff0ab7fc8559dcdd305c308d8e"
+    },
+    "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+      "bytes": 6619136,
+      "sha256": "111ebb4e6bfd1df02eb7e9f41191e8c1564c21bc7eb9aa52a9f909ef109beffa"
+    }
+  },
+  "require_p91": false,
+  "elf": {
+    "file": "C:\\dgps4-a59\\p92-work\\p28-out\\drunken_goddess.elf",
+    "bytes": 4418088,
+    "sha256": "f4434e7dff057eb991201f9cb1c282405f3cbf2af86477b0720083492b7c6164"
+  },
+  "build_info": {
+    "compiler": "clang version 20.1.8",
+    "linker": "LLD 20.1.8 (compatible with GNU linkers)",
+    "cmake": "cmake version 3.31.6",
+    "render_ps4_gnm": "ON",
+    "gnm_backend": "opengnm",
+    "psbc_bytes": "91374197",
+    "psbc_sha256": "09db6b0bbd45684c3f9d91ea9e3753239a05309a7a848aa870e9acf9ca3af870",
+    "libopengnm_bytes": "440932",
+    "libopengnm_sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+    "shader_sb_count": "7",
+    "pkg_validate_ok_checks": "28",
+    "packaging": "ok"
+  },
+  "gnm_log": {
+    "file": "C:\\dgps4-a59\\p92-work\\logs\\p28-gnm.log",
+    "bytes": 968248,
+    "sha256": "27c4adc280b3e232d74b2e827a63fb14a1e6e886121c827b25eae47a214bb957",
+    "tail": [
+      "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c *app0/assets/shaders/tri_static.vert.sb",
+      "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f *app0/assets/shaders/tri_static.frag.sb",
+      "[ps4-runtime] runtime ELF/OELF/eboot + fake PKG complete (28 pkg_validate checks OK)"
+    ],
+    "complete_line": "runtime ELF/OELF/eboot + fake PKG complete (28 pkg_validate checks OK)"
+  }
+}

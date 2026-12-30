@@ -1,0 +1,514 @@
+{
+  "command": "verify",
+  "passed": false,
+  "checks_passed": 43,
+  "checks_total": 49,
+  "checks": [
+    {
+      "name": "wiring:runtime_engine_module",
+      "ok": true,
+      "detail": "module=runtime_engine header=True source=True type=RuntimeEngine advance_decl=True cmake=True placeholder_hits=0"
+    },
+    {
+      "name": "wiring:entry_wires_runtime_engine",
+      "ok": true,
+      "detail": "hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine includes_engine=True constructs_engine=True"
+    },
+    {
+      "name": "wiring:engine_frame_advance",
+      "ok": true,
+      "detail": "calls=2 engine_advance_calls=2"
+    },
+    {
+      "name": "wiring:flow_states_entered_in_flow_code",
+      "ok": true,
+      "detail": "states=9/9 missing=none enter_calls=9"
+    },
+    {
+      "name": "wiring:all_subsystems_wired",
+      "ok": true,
+      "detail": "10/10 groups: assets,audio,gameplay,input,persistence,render,runtime_boot,story_event,ui,video missing=none"
+    },
+    {
+      "name": "wiring:telemetry_bound_and_finished_in_entry",
+      "ok": true,
+      "detail": "app_telemetry=True state_bind=True finish=True state_symbol=True"
+    },
+    {
+      "name": "wiring:overlay_ui_rendered",
+      "ok": true,
+      "detail": "overlay_assigned=True ui_renderer=RealScreenRenderer,real_screen_renderer,UiFlowRuntime,ui_flow,ui_screen,renderOverlay,render_overlay"
+    },
+    {
+      "name": "wiring:ports_no_black_frame_shell",
+      "ok": true,
+      "detail": "real_present_path=True black_clear_only=False engine_driven=True"
+    },
+    {
+      "name": "wiring:fallback_paths_removed",
+      "ok": true,
+      "detail": "hits=0"
+    },
+    {
+      "name": "wiring:no_placeholder_markers",
+      "ok": true,
+      "detail": "hits=0"
+    },
+    {
+      "name": "wiring:runtime_entry_v2_doc",
+      "ok": true,
+      "detail": "exists=True bytes=8533 missing_states=none keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}"
+    },
+    {
+      "name": "wiring:host_flow_test_registered",
+      "ok": true,
+      "detail": "real_test_sources=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp registered=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp"
+    },
+    {
+      "name": "telemetry:state_records_present",
+      "ok": true,
+      "detail": "records=9 schema_errors=0"
+    },
+    {
+      "name": "telemetry:state_sequence_consistent",
+      "ok": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "telemetry:state_coverage_9_of_9",
+      "ok": true,
+      "detail": "visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load"
+    },
+    {
+      "name": "telemetry:state_order_boot_title_first",
+      "ok": true,
+      "detail": "first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load"
+    },
+    {
+      "name": "telemetry:state_summary_consistent",
+      "ok": true,
+      "detail": "summaries=1 errors=0"
+    },
+    {
+      "name": "elf:elf_header",
+      "ok": true,
+      "detail": "e_type=3 e_machine=62 entry=0xb84e8"
+    },
+    {
+      "name": "elf:elf_real_flow_symbols",
+      "ok": true,
+      "detail": "10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none"
+    },
+    {
+      "name": "p95:device_markers_module",
+      "ok": false,
+      "detail": "header=False source=False in_cmake=False"
+    },
+    {
+      "name": "p95:device_markers_in_entry_and_ports",
+      "ok": false,
+      "detail": "entry_includes=False ports_includes=False formatters=0/5"
+    },
+    {
+      "name": "p95:device_markers_tests_registered",
+      "ok": false,
+      "detail": "source=False registered=False"
+    },
+    {
+      "name": "p95:p29_console_commands_hook",
+      "ok": false,
+      "detail": "flag=False checker=False"
+    },
+    {
+      "name": "p95:p29_simulate_fatal_hook",
+      "ok": false,
+      "detail": "flag=False fatalError=True message=False"
+    },
+    {
+      "name": "p95:p29_memory_telemetry_hooks",
+      "ok": false,
+      "detail": "measure_file_bytes=False executablePath=False set_memory_usage=False log_memory_snapshot=False"
+    },
+    {
+      "name": "p95:p28_telemetry_replay_modules",
+      "ok": true,
+      "detail": "runtime_state_telemetry=True replay_runtime_input=True"
+    },
+    {
+      "name": "p95:p28_platform_tests_registered",
+      "ok": true,
+      "detail": "present=4/4 registered=4/4 missing=none"
+    },
+    {
+      "name": "agent16:source:entry_real_engine_hook",
+      "ok": true,
+      "detail": "hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine"
+    },
+    {
+      "name": "agent16:source:engine_driver_present",
+      "ok": true,
+      "detail": "tokens=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,identifier:*Engine*,main_game_session,search_runtime flow_critical=RealScreenRenderer,RuntimeEngine,ScriptVm,SearchRuntime,UiFlowRuntime,main_game_session,search_runtime"
+    },
+    {
+      "name": "agent16:source:flow_states_entered_in_flow_code",
+      "ok": true,
+      "detail": "states=9/9 missing=none enter_calls=9"
+    },
+    {
+      "name": "agent16:source:all_subsystems_wired",
+      "ok": true,
+      "detail": "10/10 groups: assets,audio,gameplay,input,persistence,render,runtime_boot,story_event,ui,video missing=none"
+    },
+    {
+      "name": "agent16:source:telemetry_bound_in_entry",
+      "ok": true,
+      "detail": "app_telemetry=True bind=True finish=True state_symbol=True"
+    },
+    {
+      "name": "agent16:source:overlay_ui_rendered",
+      "ok": true,
+      "detail": "overlay_assigned=True ui_renderer=RealScreenRenderer,real_screen_renderer,UiFlowRuntime,ui_flow,ui_screen,renderOverlay,render_overlay"
+    },
+    {
+      "name": "agent16:source:engine_frame_advance",
+      "ok": true,
+      "detail": "calls=2"
+    },
+    {
+      "name": "agent16:source:runtime_entry_v2_doc",
+      "ok": true,
+      "detail": "exists=True bytes=8533 missing_states=none keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}"
+    },
+    {
+      "name": "agent16:source:host_flow_tests",
+      "ok": true,
+      "detail": "real_test_sources=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp registered=test_runtime_engine.cpp,test_runtime_entry_flow.cpp,test_runtime_real_flow.cpp"
+    },
+    {
+      "name": "agent16:source:no_placeholder_markers",
+      "ok": true,
+      "detail": "hits=0"
+    },
+    {
+      "name": "agent16:elf:elf_header",
+      "ok": true,
+      "detail": "e_type=3 e_machine=62 entry=0xb84e8"
+    },
+    {
+      "name": "agent16:elf:main_defined",
+      "ok": true,
+      "detail": "main=yes"
+    },
+    {
+      "name": "agent16:elf:ps4_dt_needed",
+      "ok": true,
+      "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so missing=none foreign=none"
+    },
+    {
+      "name": "agent16:elf:ps4_service_imports",
+      "ok": true,
+      "detail": "gnm_imports=14 missing_required=none services={'sceAudioOut': True, 'scePad': True, 'sceUserService': True, 'sceVideoOut': True}"
+    },
+    {
+      "name": "agent16:elf:gnm_backend_symbols",
+      "ok": true,
+      "detail": "markers={'createPs4GcmBackend': True, 'Ps4GnmBackend': True, 'Ps4GnmDevice': True}"
+    },
+    {
+      "name": "agent16:elf:p28_presenter_telemetry_symbols",
+      "ok": true,
+      "detail": "markers={'Ps4VideoPresenter': True, 'Ps4VideoPresentation': True, 'RuntimeStateTelemetry': True}"
+    },
+    {
+      "name": "agent16:elf:real_flow_symbols",
+      "ok": true,
+      "detail": "10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none"
+    },
+    {
+      "name": "agent16:state:state_records_present",
+      "ok": true,
+      "detail": "records=9 schema_errors=0"
+    },
+    {
+      "name": "agent16:state:state_sequence_consistent",
+      "ok": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "agent16:state:state_coverage_9_of_9",
+      "ok": true,
+      "detail": "visited=9/9 missing=none order=boot>title>menu>bar>search>result>pause>settings>save_load"
+    },
+    {
+      "name": "agent16:state:state_order_boot_title_first",
+      "ok": true,
+      "detail": "first=boot order=boot>title>menu>bar>search>result>pause>settings>save_load"
+    },
+    {
+      "name": "agent16:state:state_summary_consistent",
+      "ok": true,
+      "detail": "summaries=1 errors=0"
+    }
+  ],
+  "details": {
+    "wiring": {
+      "repo_root": "C:\\dgps4-a59\\wt\\p92-0785",
+      "ps4_app_files": [
+        "ps4_entry.cpp",
+        "ps4_runtime_ports.cpp",
+        "ps4_runtime_ports.h",
+        "replay_runtime_input.cpp",
+        "replay_runtime_input.hpp",
+        "runtime_engine.cpp",
+        "runtime_engine.h",
+        "runtime_entry_flow.cpp",
+        "runtime_entry_flow.h",
+        "runtime_facade.cpp",
+        "runtime_facade.h",
+        "runtime_state_telemetry.cpp",
+        "runtime_state_telemetry.h"
+      ],
+      "flow_files": [
+        "ps4_entry.cpp",
+        "ps4_runtime_ports.cpp",
+        "ps4_runtime_ports.h",
+        "replay_runtime_input.cpp",
+        "replay_runtime_input.hpp",
+        "runtime_engine.cpp",
+        "runtime_engine.h",
+        "runtime_entry_flow.cpp",
+        "runtime_entry_flow.h",
+        "runtime_facade.cpp",
+        "runtime_facade.h"
+      ],
+      "runtime_engine": {
+        "candidates": [
+          {
+            "stem": "runtime_engine",
+            "header_exists": true,
+            "source_exists": true,
+            "type": "RuntimeEngine",
+            "advance_declared": true,
+            "compiled_in_cmake": true,
+            "placeholder_hits": []
+          }
+        ],
+        "chosen": "runtime_engine",
+        "ok": true
+      },
+      "entry": {
+        "hooks": [
+          "RuntimeEngine",
+          "RuntimeFlowState",
+          "attachTelemetry",
+          "finishStateTelemetry",
+          "identifier:*Engine*",
+          "overlay_callback",
+          "runtime_engine"
+        ],
+        "includes_engine": true,
+        "constructs_engine": true
+      },
+      "frame_advance": {
+        "calls": 2,
+        "engine_advance_calls": 2
+      },
+      "flow_states": {
+        "entered": {
+          "Boot": 1,
+          "Title": 1,
+          "Menu": 1,
+          "Bar": 1,
+          "Search": 1,
+          "Result": 1,
+          "Pause": 1,
+          "Settings": 1,
+          "SaveLoad": 1
+        },
+        "missing": [],
+        "enter_calls": 9
+      },
+      "subsystems": {
+        "groups": [
+          "assets",
+          "audio",
+          "gameplay",
+          "input",
+          "persistence",
+          "render",
+          "runtime_boot",
+          "story_event",
+          "ui",
+          "video"
+        ],
+        "missing": []
+      },
+      "entry_telemetry": {
+        "app_telemetry": true,
+        "bind": true,
+        "state_bind": true,
+        "finish": true,
+        "state_symbol": true
+      },
+      "overlay": {
+        "assigned": true,
+        "ui_renderer_tokens": [
+          "RealScreenRenderer",
+          "real_screen_renderer",
+          "UiFlowRuntime",
+          "ui_flow",
+          "ui_screen",
+          "renderOverlay",
+          "render_overlay"
+        ]
+      },
+      "ports": {
+        "real_present_path": true,
+        "black_clear_only": false,
+        "engine_driven": true,
+        "has_overlay_callback": true
+      },
+      "fallback_hits": [],
+      "placeholder_hits": [],
+      "doc": {
+        "path": "docs/ps4/runtime_entry_v2.md",
+        "exists": true,
+        "bytes": 8533,
+        "missing_states": [],
+        "keywords": {
+          "ps4_entry": true,
+          "gnm": true,
+          "build": true,
+          "tests": true,
+          "hardware_pending": true
+        }
+      },
+      "host_flow_tests": {
+        "real_test_sources": [
+          "test_runtime_engine.cpp",
+          "test_runtime_entry_flow.cpp",
+          "test_runtime_real_flow.cpp"
+        ],
+        "registered": [
+          "test_runtime_engine.cpp",
+          "test_runtime_entry_flow.cpp",
+          "test_runtime_real_flow.cpp"
+        ]
+      }
+    },
+    "telemetry": {
+      "log": "C:\\dgps4-a59\\wt\\p92-0785\\reports\\evidence\\p92\\host_telemetry_state.log",
+      "state_records": 9,
+      "summary_records": 1,
+      "visits": {
+        "boot": 1,
+        "title": 1,
+        "menu": 1,
+        "bar": 1,
+        "search": 1,
+        "result": 1,
+        "pause": 1,
+        "settings": 1,
+        "save_load": 1
+      },
+      "first_seen_order": [
+        "boot",
+        "title",
+        "menu",
+        "bar",
+        "search",
+        "result",
+        "pause",
+        "settings",
+        "save_load"
+      ],
+      "missing_states": [],
+      "summary": {
+        "transitions": 9,
+        "coverage": "9/9",
+        "current": "save_load",
+        "missing": "none"
+      }
+    },
+    "elf": {
+      "elf": "C:\\dgps4-a59\\p92-work\\a48-out\\drunken_goddess.elf",
+      "bytes": 7950664,
+      "needed": [
+        "libSceAudioOut.so",
+        "libSceGnmDriver.so",
+        "libScePad.so",
+        "libSceUserService.so",
+        "libSceVideoOut.so",
+        "libkernel.so"
+      ],
+      "defined_symbols": 17900,
+      "flow_groups": {
+        "boot": [
+          "BootFlow",
+          "BootSlice",
+          "boot_slice"
+        ],
+        "gameplay": [
+          "MainGameSession",
+          "SearchRuntime",
+          "search_runtime"
+        ],
+        "ui": [
+          "UiFlowRuntime",
+          "RealScreenRenderer",
+          "UiFlow"
+        ],
+        "story_event": [
+          "ScriptVm",
+          "ScriptRunner"
+        ],
+        "persistence": [
+          "PersistenceService",
+          "SaveSlot"
+        ],
+        "video": [
+          "VideoService",
+          "Ps4VideoPresentation"
+        ],
+        "audio": [
+          "Ps4AudioRuntime",
+          "Mixer",
+          "CueController"
+        ],
+        "input": [
+          "RuntimeInput",
+          "InputManager",
+          "ReplayRuntimeInput"
+        ],
+        "render": [
+          "Renderer",
+          "Ps4VideoPresenter"
+        ],
+        "assets": [
+          "AssetRegistry"
+        ]
+      },
+      "missing_flow_groups": []
+    },
+    "p95": {
+      "repo_root": "C:\\dgps4-a59\\wt\\p92-0785",
+      "device_markers_module": {
+        "header": false,
+        "source": false,
+        "in_cmake": false
+      },
+      "device_markers_wiring": {
+        "entry_includes": false,
+        "ports_includes": false,
+        "formatters_used": []
+      }
+    },
+    "agent16": {
+      "script": "C:\\dgps4-a59\\wt\\a16-tools\\tools\\ps4\\p28\\agent16\\entry_audit.py",
+      "returncode": 0,
+      "passed": true,
+      "checks_passed": 22,
+      "checks_total": 22
+    }
+  }
+}
