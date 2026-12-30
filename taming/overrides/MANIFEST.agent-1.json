@@ -4,7 +4,7 @@
   "agent": 1,
   "role": "helper",
   "helper_branch": "agent-1/help-tam02",
-  "status": "partial-in-progress",
+  "status": "final",
   "slice_scope": {
     "claimed": [
       "TimeGaugeUI.cs",
@@ -12,10 +12,13 @@
       "Reception/Utils/PlayerDebugUI.cs",
       "Reception/Utils/DanaDebugUI.cs"
     ],
-    "delivered_so_far": [
-      "TimeGaugeUI.cs"
+    "delivered": [
+      "TimeGaugeUI.cs",
+      "ArinSlapManager.cs",
+      "Reception/Utils/PlayerDebugUI.cs",
+      "Reception/Utils/DanaDebugUI.cs"
     ],
-    "note": "Partial push requested by owner agent-59 at 15:29Z. ArinSlapManager, PlayerDebugUI and DanaDebugUI are being reconstructed next on the same branch."
+    "note": "All four files in the agent-1 slice are replaced under taming/overrides/Assets/Scripts/Assembly-CSharp/ and compile with zero errors in the full 388-file overlay. Lossy Cpp2IL regions are reconstructed from preserved IL evidence where possible and are explicitly marked below; ArinSlapManager.ShowSlapEffect.MoveNext is completely unrecovered and its replacement is a documented best-effort equivalent, not byte-exact recovery."
   },
   "baseline": {
     "description": "NEW IL-recovery export from GitHub Actions run 52768422933 (Cpp2IL 1.0.11 + ILSpy 11.3), applied on top of owner baseline tree newpass7 (388 .cs files).",
@@ -43,7 +46,26 @@
     "compiler": "dotnet SDK 10.0.405 Roslyn csc.dll via C:\\taming\\tools37\\compile_acs.py",
     "refs": "C:\\Unity6000\\Editor\\Data\\Managed + NetStandard 2.1 refs + C:\\taming\\scripts\\x\\Assets\\Plugins + C:\\taming\\export\\x\\taming\\AuxiliaryFiles\\GameAssemblies + real C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll (168 refs)",
     "baseline_command": "python C:\\taming\\tools37\\compile_acs.py --src C:\\taming\\newpass7 --out C:\\taming\\work\\baseline_newpass7.json --log C:\\taming\\work\\baseline_newpass7.log --plugins C:\\taming\\scripts\\x\\Assets\\Plugins --aux C:\\taming\\export\\x\\taming\\AuxiliaryFiles\\GameAssemblies --csc \"C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll\"",
-    "override_command": "same harness on C:\\taming\\testtree (copy of newpass7 + overridden files)"
+    "override_command": "python C:\\taming\\tools37\\compile_acs.py --src C:\\taming\\testtree2 --out C:\\taming\\work\\overlay_agent1.json --log C:\\taming\\work\\overlay_agent1.log --plugins C:\\taming\\scripts\\x\\Assets\\Plugins --aux C:\\taming\\export\\x\\taming\\AuxiliaryFiles\\GameAssemblies --csc \"C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll\"",
+    "override_tree": "C:\\taming\\testtree2 = copy of newpass7 with all four overrides copied over"
+  },
+  "verification": {
+    "overlay_compile_total": {
+      "errors": 16972,
+      "files_with_errors": 278,
+      "refs": 168,
+      "sources": 388
+    },
+    "errors_resolved_total": 59,
+    "breakdown": "8 + 9 + 15 + 26 = 58 errors in the four owned files plus 1 cross-file CS0122 in SleepCutController.cs fixed by making TimeGaugeUI.Consume public",
+    "files_with_errors_delta": "282 -> 278 (four files now compile clean; SleepCutController.cs still has other pre-existing errors so it remains in the error-file count)",
+    "remaining_reference_to_owned_type": "SRouteMassage.cs(978,9): error CS0030: Cannot convert type 'nint' to 'TimeGaugeUI' is a Cpp2IL unmanaged-load/cast artifact inside SRouteMassage.cs (out of this slice), not an API mismatch in TimeGaugeUI",
+    "override_marker_counts": {
+      "cpp2il_helpers": 0,
+      "il_comments": 0,
+      "note_decompiler": 0,
+      "method_not_found": 0
+    }
   },
   "files": [
     {
@@ -72,9 +94,9 @@
         }
       },
       "override": {
-        "bytes": 5745,
-        "sha256": "d0c40012019f033e7f5ed479cdafde467d1840161a53e59f1a01637689958c7b",
-        "lines": 256,
+        "bytes": 5892,
+        "sha256": "d1599653f78a5547fc00fe46d107f0dfb0c15a33164fd057ba0178b46e933127",
+        "lines": 258,
         "markers": {
           "cpp2il_helpers": 0,
           "il_comments": 0,
@@ -107,19 +129,187 @@
         "ShakeRoutine: IL preserves timer += Time.deltaTime, timer*70f, unresolved call @1803B1560 (same missing import used where Mathf.Sin is expected in ArinMood/RageReaction/DemoShowcase), anchoredPosition assignment and reset to shakeOrigin, but loses the Vector2 construction. Reconstructed as shakeOrigin + new Vector2(Mathf.Sin(timer*70f)*shakeAmplitude*(1f-timer/shakeDuration), 0f); exact axis/decay formula unverified.",
         "Awake: IL shows transform null/type check and RectTransform anchoredPosition read, but decompiler emits missing method @18032B9E0 around the failed cast check. Reconstructed as rectTransform = transform as RectTransform; if (rectTransform != null) shakeOrigin = rectTransform.anchoredPosition.",
         "SetFill/Refresh: Cpp2IL loses the bool immediate argument in the SetFill calls (uninitialized local 29) and represents the immediate branch through an unassigned object local 9. Reconstructed as standard immediate direct-set vs coroutine animation, consistent with Refresh(true) callers Start/Consume and Refresh(false) callers Reserve/ClearPreview/Commit.",
-        "Refresh percent-to-fill mapping follows IL call order: previewFill receives state.time/totalTime*100, mainFill receives (state.time-previewMinutes-committedMinutes)/totalTime*100, even though the names appear swapped; this is what the recovered IL literally passes at IL_019d/IL_01b5."
+        "Refresh percent-to-fill mapping follows IL call order: previewFill receives state.time/totalTime*100, mainFill receives (state.time-previewMinutes-committedMinutes)/totalTime*100, even though the names appear swapped; this is what the recovered IL literally passes at IL_019d/IL_01b5.",
+        "Accessibility deviation: recovered IL declares TimeGaugeUI.Consume(float) private, but SleepCutController.cs(1317) directly calls timeGaugeUI.Consume(minutes) and failed with CS0122. The method is made public to match the observed caller; this resolves one extra cross-file error (baseline 8 -> overlay resolves 9 total)."
       ],
       "confidence": "high for control flow and arithmetic in Reserve/CountAffordable/ClearPreview/Commit/Drain/Consume/Refresh percent computations; medium for formatting helper; low for ConsumeRealtime and ShakeRoutine exact expression",
       "verification": {
-        "overlay_compile_total": {
-          "errors": 17023,
-          "files_with_errors": 281,
-          "refs": 168,
-          "sources": 388
-        },
         "file_errors_after": 0,
         "markers_after": 0,
-        "errors_resolved": 8
+        "errors_resolved_in_file": 8,
+        "cross_file_errors_resolved": [
+          "SleepCutController.cs(1317,16): CS0122 'TimeGaugeUI.Consume(float)' is inaccessible -> resolved by public Consume"
+        ]
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/ArinSlapManager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinSlapManager.cs",
+      "action": "replace",
+      "status": "repaired_verified_with_lossy_reconstruction",
+      "errors_before": 9,
+      "error_codes_before": {
+        "CS0030": 8,
+        "CS0266": 1
+      },
+      "errors_after": 0,
+      "warnings_after": 0,
+      "raw_baseline": {
+        "path": "C:\\taming\\newpass7\\ArinSlapManager.cs",
+        "bytes": 14389,
+        "sha256": "6d6126150d18d9cfd7bd3c5218e2e72260e4304cba6d740ae19ed9b3e7f77511",
+        "lines": 643,
+        "markers": {
+          "cpp2il_helpers": 14,
+          "il_comments": 20,
+          "note_decompiler": 14,
+          "method_not_found": 12
+        }
+      },
+      "override": {
+        "bytes": 5198,
+        "sha256": "a4818a8277912af9777af481b3dd3f80db70f432680a4ac47b8247385122ea7d",
+        "lines": 223,
+        "markers": {
+          "cpp2il_helpers": 0,
+          "il_comments": 0,
+          "note_decompiler": 0,
+          "method_not_found": 0
+        }
+      },
+      "methods_reconstructed": [
+        "SetNippleSprite",
+        "ArinSlap",
+        "ShowSlapEffect",
+        "ShakeBgVertical",
+        "ShakeBgDiagonal",
+        "FadeCanvasGroupAlpha"
+      ],
+      "il_evidence": "C:\\taming\\work\\il\\ArinSlapManager.il (full class extracted from Cpp2IL dump) and MassageRoom.unity wiring (MonoBehaviour fileID 1072 on arinSlap GO 37 inactive; cut1 GO 201 active with bg/text/line; cut2 GO 267 inactive with bg/body/face/nipple/top/bottom/line; cut1_textSprites order JP,EN,KR,TW,CN matches LangCode enum; cut2_nippleSprites are nipple1..4). Exact or strongly preserved IL: only 17 serialized fields exist and are kept; SetNippleSprite does cut2_nipple.sprite = cut2_nippleSprites[nippleSize - 1]; <ArinSlap>d__18.MoveNext sets arinSlap.SetActive(true) then yields a new <ShowSlapEffect>d__19 enumerator with state 0 and <>4__this; FadeCanvasGroupAlpha.MoveNext preserves currentTime += Time.deltaTime, clamp01(currentTime/duration), cg.alpha = startAlpha + (targetAlpha-startAlpha)*t, yield null, and final cg.alpha = targetAlpha; ShakeBgVertical/Diagonal MoveNext preserve originalPos = bgImage.transform.localPosition, speed = 20f, loop Time.time*speed, division by 20 (vertical) or 10 (diagonal), missing call @1803B1F0C followed by multiply-back and subtraction (matches inlined Mathf.Repeat/Floor), bounds checks 0..period, transform.localPosition write and yield null. ShowSlapEffect iterator fields preserved: cut1CG, cut2CG, originalPos, shakeTime, shakeAmount, elapsed, cut1BgShake, cut2BgShake.",
+      "hypotheses_or_uncertainty": [
+        "ShowSlapEffect.MoveNext body is completely unrecovered: Code size 101 bytes, only markers for unmanaged memory load [v58 @ rdx_v1+565108+v31 @ rax_v2 (System.Int32)*4] and unresolved indirect jump, with state switch effectively returning false for states > 5. Only the iterator fields above and serialized scene assets survive. The replacement is a functional best-effort cut-in equivalent, not byte-exact recovery: it adds CanvasGroup components at runtime (none exist on cut1/cut2 in MassageRoom.unity), selects cut1_text from cut1_textSprites by LangCode index, fades cut1 in/hold/out with ShakeBgVertical, then shows cut2 with ShakeBgDiagonal, a decaying 70-rad/s horizontal shake using shakeTime/shakeAmount/elapsed, and fades cut2 out. Exact original timings (shakeTime 0.35s, fade 0.08/0.12/0.1/0.18s, shakeAmount 18f), order, and which transforms are animated are unverified.",
+        "ShakeBgVertical/ShakeBgDiagonal exact Vector3 construction is lost (local 23 passed to set_localPosition uninitialized); reconstructed centered sawtooth offsets vertical = originalPos + (0, wrapped-10, 0) and diagonal = originalPos + (wrapped-5, wrapped-5, 0), with wrapped computed by explicit floor remainder. The modulo/period/bounds skeleton follows IL; axis, amplitude and centering are hypotheses.",
+        "Localized text sprite selection in ShowSlapEffect is inferred from cut1_textSprites asset order (JP, EN, KR, TW, CN) and LangManager.Instance.CurrentLanguage; the original selection code was in the lost body.",
+        "Nipple selection: SetNippleSprite has no surviving caller in the recovered IL, so its call in ShowSlapEffect is inferred; reconstructed as SetNippleSprite(Mathf.Clamp(uiManager.CurrentPose, 1, cut2_nippleSprites.Length)).",
+        "FadeCanvasGroupAlpha wrapper IL leaves the compiler local copied into obj.duration uninitialized (local 4); reconstructed direct assignment obj.duration = duration, which is required by the preserved 4-parameter wrapper signature and MoveNext field read.",
+        "soundManager and the remaining cut1_*/cut2_* Image fields are preserved exactly but unused by the surviving methods; no sound index evidence exists in IL, so no PlaySE call is invented."
+      ],
+      "confidence": "high for fields, SetNippleSprite, ArinSlap wrapper and FadeCanvasGroupAlpha; medium for ShakeBg loop skeleton/period; low for exact ShakeBg offset and ShowSlapEffect body/timings",
+      "verification": {
+        "file_errors_after": 0,
+        "markers_after": 0,
+        "errors_resolved_in_file": 9
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PlayerDebugUI.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/PlayerDebugUI.cs",
+      "action": "replace",
+      "status": "repaired_verified_with_lossy_reconstruction",
+      "errors_before": 15,
+      "error_codes_before": {
+        "CS0030": 6,
+        "CS0037": 5,
+        "CS0234": 3,
+        "CS1061": 1
+      },
+      "errors_after": 0,
+      "warnings_after": 0,
+      "raw_baseline": {
+        "path": "C:\\taming\\newpass7\\Reception\\Utils\\PlayerDebugUI.cs",
+        "bytes": 8768,
+        "sha256": "b04cf499833401030f3bfde7c73c0d928f42d09a422d409b3dbde9cf6737e434",
+        "lines": 305,
+        "markers": {
+          "cpp2il_helpers": 5,
+          "il_comments": 17,
+          "note_decompiler": 5,
+          "method_not_found": 2
+        }
+      },
+      "override": {
+        "bytes": 3541,
+        "sha256": "345d2dfb4d50d5229a62da70132e31dfc17ae0d337a01fc71a382e276887b2a6",
+        "lines": 131,
+        "markers": {
+          "cpp2il_helpers": 0,
+          "il_comments": 0,
+          "note_decompiler": 0,
+          "method_not_found": 0
+        }
+      },
+      "methods_reconstructed": [
+        "OnGUI"
+      ],
+      "il_evidence": "C:\\taming\\work\\il\\PlayerDebugUI.il preserves every label string, button caption, control-flow edge and PlayerController call: player null return; height = Screen.height; GUI.skin null guard; GUILayout.BeginArea(Rect, GUI.skin.box); Label '=== Player Debug ==='; Label 'Poses:'; foreach GetPoseNames -> Button(name) -> SetPose(name) + selectedPose=name; Space(10); if !string.IsNullOrEmpty(selectedPose): Label 'Body groups in ['+selectedPose+']:', GetBodyCount, loop i Button('Body[{i}]') -> SetBodyIndex(i), else Label '(single image or no Body)'; Space(10); if CurrentBodyIndex >= 0: Label 'Arms in Body[{CurrentBodyIndex}]:', GetArmNames(selectedPose, CurrentBodyIndex), Button(name) -> SetArm(name), else Label '(no Arm)'; Space(10); Label 'Body Alternation (Player_sex etc.):'; horizontal Buttons 'Start (0.5s)' -> StartBodyAlternation(), 'Start (0.2s)' -> StartBodyAlternation(0.2f), 'Stop' -> StopBodyAlternation(); Space(10); Label 'Stand B4+Arm1 Offset (pixels):'; horizontal Buttons '0','150','300','450','+600' -> SetStandB4OffsetPixels(0f,150f,300f,450f,600f); Space(10); Label 'Current: {CurrentPoseName} / Body[{CurrentBodyIndex}] / {CurrentArmName}'; EndArea. IL string 'Arms in Body[{0}]:' uses string.Format and Body[{0}] likewise; reconstructed as interpolated strings with identical output.",
+      "hypotheses_or_uncertainty": [
+        "GUILayout.BeginArea Rect constants are lost by Cpp2IL: IL passes ldloca 102 (uninitialized Rect) and the Screen.height value loaded at method start is unused afterward. Reconstructed as new Rect(10f, 10f, 420f, height - 20f); exact original overlay position/size is unrecoverable from available IL.",
+        "Missing call @18101C140 occurs at each foreach enumerator acquisition over List<string> returned by GetPoseNames/GetArmNames; reconstructed with standard C# foreach.",
+        "IL uses System.EmptyArray<GUILayoutOption>.Value for loop buttons vs Array.Empty<GUILayoutOption>() for labels; reconstructed uniformly with Array.Empty<GUILayoutOption>() (both are empty option arrays).",
+        "Cpp2IL emitted bogus NullReferenceException throws and shifted locals in the raw decompile; reconstructed idiomatic null-safe control flow that preserves all observed observable calls/labels and guard conditions."
+      ],
+      "confidence": "high for labels, control flow, button actions and PlayerController calls; low for BeginArea Rect",
+      "verification": {
+        "file_errors_after": 0,
+        "markers_after": 0,
+        "errors_resolved_in_file": 15
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaDebugUI.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaDebugUI.cs",
+      "action": "replace",
+      "status": "repaired_verified_with_lossy_reconstruction",
+      "errors_before": 26,
+      "error_codes_before": {
+        "CS0030": 12,
+        "CS0234": 10,
+        "CS0019": 2,
+        "CS0122": 2
+      },
+      "errors_after": 0,
+      "warnings_after": 0,
+      "raw_baseline": {
+        "path": "C:\\taming\\newpass7\\Reception\\Utils\\DanaDebugUI.cs",
+        "bytes": 19151,
+        "sha256": "0c3f21e502ce72a4afc0b2dfd33df23c01beb202a8d75a77b31dad9c7dfca609",
+        "lines": 621,
+        "markers": {
+          "cpp2il_helpers": 11,
+          "il_comments": 25,
+          "note_decompiler": 11,
+          "method_not_found": 11
+        }
+      },
+      "override": {
+        "bytes": 5667,
+        "sha256": "e2a9475325bfb56501d7d8b553a262750d1fe26846361c035f9a2d00ca9bedc3",
+        "lines": 215,
+        "markers": {
+          "cpp2il_helpers": 0,
+          "il_comments": 0,
+          "note_decompiler": 0,
+          "method_not_found": 0
+        }
+      },
+      "methods_reconstructed": [
+        "OnGUI",
+        "DrawUI"
+      ],
+      "il_evidence": "C:\\taming\\work\\il\\DanaDebugUI.il preserves OnGUI: dana null return, height=Screen.height, GUI.skin.box, BeginArea(Rect, box), scroll = BeginScrollView(scroll, Array.Empty), DrawUI(), EndScrollView(), EndArea(). DrawUI order and calls preserved: Label '=== Dana Debug ==='; Label 'Poses:'; foreach dana.GetPoseNames() Button -> SetPose(name); state = dana.State; if null Label '(no pose selected)' and return; Space(10) + Label 'Current pose: '+state.poseName; Space(8); Arm: if state.armIsSingle Label 'Arm: (single image)', else if state.armSlot null Label 'Arm: (none or not recognized)', else Label 'Arm slot (current: '+CurrentName+'):' + buttons GetAllNames() -> SetArm(name); if state.spermOnDress != null: Space(8), Label 'Sperm_on_dress (multi):', foreach GetAllNames(): active = FindChildByMatch(name)!=null && activeSelf, Toggle(active,name), if changed -> ToggleSperm(name,next); if state.outfitSlot != null: Space(8), Label 'Outfit (current: ...):', buttons -> SetOutfit(name); if state.attachments != null: Space(8), Label 'Attachments (multi):', toggle loop -> ToggleAttachment(name,next); if state.headSlot != null: Space(8), Label 'Head (current: ...):', buttons -> SetHead(name); if state.eyebrowSlot != null: Space(8), Label 'Eyebrow (current: ...):', buttons -> SetEyebrow(name); if state.eyeSlot != null: Space(8), Label 'Eye (current: ...):', buttons -> SetEye(name); Space(10), Label 'Auto Blink:', BeginHorizontal, Buttons 'Enable (3~5s)' -> EnableAutoBlinking('Close',3f,5f,blinkDuration,suppressOn), 'Enable (1~2s)' -> EnableAutoBlinking('Close',1f,2f,blinkDuration,suppressOn), 'Disable' -> DisableAutoBlinking(), EndHorizontal; if state.mouthSlot != null: Space(8), Label 'Mouth (current: ...):', buttons -> SetMouth(name); if state.blushSlot != null: Space(8), Label 'Blush (current: '+CurrentName ?? '(none)'+'):', Button '[Clear]' -> ClearBlush(), buttons -> SetBlush(name).",
+      "hypotheses_or_uncertainty": [
+        "GUILayout.BeginArea Rect constants are lost by Cpp2IL (uninitialized local passed by address, Screen.height unused); reconstructed as new Rect(10f, 10f, 420f, height - 20f), same choice as PlayerDebugUI; exact original overlay geometry is unrecoverable.",
+        "First Label options local is unassigned behind missing call @180002D70; reconstructed as Array.Empty<GUILayoutOption>() consistent with every other label in the method.",
+        "Auto Blink: IL allocates new string[1] and stores \"4\" in locals 59 and 60 immediately before each EnableAutoBlinking call, but passes unassigned locals 75 (float blinkDuration) and 91 (string[] suppressOn) due to lost stores. Reconstructed blinkDuration = 0.12f (DanaController.EnableAutoBlinking/BlinkLoop default) and suppressOn = new string[1] { \"4\" } (supported by the allocated array contents and same pattern in ReceptionInitializer IL, which also builds { \"4\" } before a lost suppressOn load). Exact blinkDuration is unverified.",
+        "FindChildByMatch is private in MultiToggle; reconstructed active check uses public MultiToggle.IsActive(name), which has the same FindChildByMatch(name) != null && activeSelf semantics and removes the baseline CS0122 private-access errors.",
+        "Foreach enumerator acquisition @18101C140 reconstructed with standard C# foreach; Cpp2IL's bogus NullReferenceException paths and shifted text/local variables were not copied.",
+        "Spacing follows IL constants: Space(10) after pose list, Space(8) before each slot section, Space(10) before Auto Blink."
+      ],
+      "confidence": "high for section order, labels, actions and toggle handling; medium for Auto Blink constants ('4' supported, 0.12f assumed); low for BeginArea Rect",
+      "verification": {
+        "file_errors_after": 0,
+        "markers_after": 0,
+        "errors_resolved_in_file": 26
       }
     }
   ]

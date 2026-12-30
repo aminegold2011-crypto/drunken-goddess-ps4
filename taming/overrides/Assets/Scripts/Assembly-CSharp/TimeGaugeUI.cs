@@ -134,7 +134,9 @@ public class TimeGaugeUI : MonoBehaviour
 		Consume(seconds / 60f);
 	}
 
-	private void Consume(float minutes)
+	// Recovered IL marks this private, but SleepCutController calls
+	// timeGaugeUI.Consume(minutes) directly, so the real member must be accessible.
+	public void Consume(float minutes)
 	{
 		MassageState state = State;
 		float time = state.time - minutes;
