@@ -1018,6 +1018,19 @@ function Initialize-BoardSession {
       $task.branch = Get-TaskBranchName -TaskId $id -Helper $isHelper
       $task.report = Get-TaskReportPath -TaskId $id -Helper $isHelper -TaskReport ([string]$t.report)
       if (-not $task.assignedAt) { $task.assignedAt = (Get-Date).ToUniversalTime().ToString("o") }
+      $taskSid = [string]$task.sessionId
+      if ($taskSid -and $State.ContainsKey("sessionWaits") -and $State.sessionWaits -and $State.sessionWaits.ContainsKey($taskSid)) {
+        $waitEntry = $State.sessionWaits[$taskSid]
+        $waitUntil = $null
+        try { if ($waitEntry -and $waitEntry.retryAt) { $waitUntil = [datetime]::Parse([string]$waitEntry.retryAt).ToUniversalTime() } } catch {}
+        if ($waitUntil -and ((Get-Date).ToUniversalTime() -lt $waitUntil)) {
+          $script:CurrentSessionId = $taskSid
+          $script:CurrentTask = $task
+          $exists = Test-SessionExists -Svc $Svc -SessionId $taskSid
+          Write-Log ("Resuming owned task {0} while the free-limit wait window is active until {1} (session {2}, exists={3}); waiting on the same RDP without probing before retryAt." -f $id, $waitUntil.ToString("o"), $taskSid, $exists)
+          return "started"
+        }
+      }
       Write-Log "Resuming owned task $id (helper=$isHelper, branch=$($task.branch)) with a fresh session"
       if ($task.status -ne "assigned") { $task.status = "assigned" }
       return (Start-BoardTaskSession -Svc $Svc -State $State -Task $task)
@@ -1293,6 +1306,42 @@ while (-not $script:StopWatchdog) {
       continue
     }
     $serviceMissingSince = $null
+
+    # If a free-limit wait window elapsed but the limited session disappeared
+    # (failed sessions are not persisted by OpenCode), start a fresh session on
+    # this same RDP and resume the owned task instead of probing a 404 session.
+    if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) {
+      $nowUtc = (Get-Date).ToUniversalTime()
+      $curSid = [string]$script:CurrentSessionId
+      foreach ($sidKey in @($State.sessionWaits.Keys)) {
+        $sidText = [string]$sidKey
+        if ($curSid -and ($sidText -ne $curSid)) { continue }
+        $waitEntry = $State.sessionWaits[$sidKey]
+        $waitAt = $null
+        try { if ($waitEntry -and $waitEntry.retryAt) { $waitAt = [datetime]::Parse([string]$waitEntry.retryAt).ToUniversalTime() } } catch {}
+        if (-not $waitAt -or $nowUtc -lt $waitAt) { continue }
+        if (Test-SessionExists -Svc $Svc -SessionId $sidText) { continue }
+        $State.sessionWaits.Remove($sidKey)
+        foreach ($errKey in @($State.handledErrors.Keys)) {
+          $errEntry = $State.handledErrors[$errKey]
+          if ($errEntry -and ([string]$errEntry.session -eq $sidText) -and ([string]$errEntry.status -eq "waiting_limit")) {
+            $errEntry.status = "superseded"
+            $errEntry.reason = "session_gone_after_wait"
+          }
+        }
+        Save-WatchdogState -State $State
+        Write-Log ("Free-limit wait elapsed but session {0} no longer exists; starting a fresh session on the same RDP (no replacement)." -f $sidText)
+        $waitTask = Get-CurrentTask
+        if ($waitTask) {
+          $resume = Start-BoardTaskSession -Svc $Svc -State $State -Task $waitTask
+          if ($resume -eq "started") { $lastCheckpoint = Get-Date }
+        } else {
+          $script:CurrentSessionId = ""
+          try { Remove-Item -LiteralPath $script:SessionPath -Force -ErrorAction SilentlyContinue } catch {}
+        }
+        break
+      }
+    }
 
     if (-not $script:CleanedRestoredSessions) {
       $script:CleanedRestoredSessions = $true

@@ -179,6 +179,9 @@ function Set-FullOpenCodePermissions {
   if (-not $doc.PSObject.Properties['$schema']) {
     Set-Prop $doc '$schema' 'https://opencode.ai/config.json'
   }
+  foreach ($extraName in @('mcp', 'instructions')) {
+    if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
+  }
   Set-Prop $doc 'model' 'opencode/deepseek-v4.1-flash-free#max'
   $rules = @(
     [pscustomobject]@{ action = "*"; resource = "*"; effect = "allow" },
@@ -241,10 +244,9 @@ $rdpCfg = Join-Path $cfgDir "opencode.json"
 if (-not (Test-Path -LiteralPath $rdpCfg)) {
   Copy-Item -LiteralPath $programDataCfg -Destination $rdpCfg -Force
 }
-if (Test-Path -LiteralPath (Join-Path $programDataDir "AGENTS.md")) {
-  Copy-Item -LiteralPath (Join-Path $programDataDir "AGENTS.md") -Destination (Join-Path $cfgDir "AGENTS.md") -Force
+foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $cfgDir "skills"), (Join-Path $programDataDir "AGENTS.md"), (Join-Path $programDataDir "skills"))) {
+  if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
-Copy-TreeMirror -Source (Join-Path $programDataDir "skills") -Destination (Join-Path $cfgDir "skills")
 Copy-TreeMirror -Source (Join-Path $programDataDir "files") -Destination (Join-Path $shareDir "files")
 foreach ($cfg in @($programDataCfg, $rdpCfg)) {
   Set-FullOpenCodePermissions -ConfigPath $cfg | Out-Null
@@ -337,30 +339,28 @@ try {
   }
 } catch { Write-SvcLog "agent env seed error: $($_.Exception.Message)" }
 
-# Refresh profile configs/skills/files from ProgramData (single source of truth).
+# Refresh profile configs/files from ProgramData (single source of truth).
+# OpenCode instructions are the workdir AGENTS.md only; remove duplicate
+# profile/ProgramData instruction and skill files so nothing bloats the prompt.
 try {
   $pd = "C:\ProgramData\opencode"
   $cfgDir = Join-Path $env:USERPROFILE ".config\opencode"
   $shareDir = Join-Path $env:USERPROFILE ".local\share\opencode"
   $stateDir = Join-Path $env:USERPROFILE ".local\state\opencode"
   New-Item -ItemType Directory -Force -Path $cfgDir, $shareDir, $stateDir, (Join-Path $env:USERPROFILE "Downloads") | Out-Null
-  foreach ($name in @("opencode.json", "cli.json", "AGENTS.md")) {
+  foreach ($name in @("opencode.json", "cli.json")) {
     $src = Join-Path $pd $name
     if (Test-Path -LiteralPath $src) { Copy-Item -Force -LiteralPath $src -Destination (Join-Path $cfgDir $name) }
   }
-  if (Test-Path -LiteralPath (Join-Path $pd "skills")) {
-    Get-ChildItem -LiteralPath (Join-Path $pd "skills") -Directory | ForEach-Object {
-      $dest = Join-Path (Join-Path $cfgDir "skills") $_.Name
-      New-Item -ItemType Directory -Force -Path $dest | Out-Null
-      & robocopy.exe $_.FullName $dest /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
-    }
+  foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $cfgDir "skills"), (Join-Path $pd "AGENTS.md"), (Join-Path $pd "skills"))) {
+    if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
   }
   if (Test-Path -LiteralPath (Join-Path $pd "files")) {
     $dest = Join-Path $shareDir "files"
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
     & robocopy.exe (Join-Path $pd "files") $dest /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
   }
-  Write-SvcLog "profile config refreshed from ProgramData"
+  Write-SvcLog "profile config refreshed from ProgramData (minimal; workdir AGENTS.md only)"
 } catch { Write-SvcLog "config refresh error: $($_.Exception.Message)" }
 
 try {

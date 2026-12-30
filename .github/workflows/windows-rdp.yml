@@ -88,7 +88,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Fleet script validation failed under Windows PowerShell 5.1" }
           python --version
 
-      - name: Restore saved OpenCode/REA cache
+      - name: Restore saved OpenCode cache
         id: tools-cache
         uses: actions/cache/restore@v4
         continue-on-error: true
@@ -96,11 +96,11 @@ jobs:
           path: 'C:\npm\prefix'
           key: windows-rdp-tools-v1
 
-      - name: Install OpenCode CLI and REA
+      - name: Install OpenCode CLI
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/setup-opencode.ps1
 
-      - name: Save OpenCode/REA cache
+      - name: Save OpenCode cache
         if: success() && steps.tools-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         continue-on-error: true
@@ -108,7 +108,7 @@ jobs:
           path: 'C:\npm\prefix'
           key: windows-rdp-tools-v1
 
-      - name: Configure REA for OpenCode
+      - name: Trim OpenCode to instructions only (remove MCP/skills)
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/configure-rea.ps1
 
@@ -187,10 +187,9 @@ jobs:
         run: |
           $work = $env:DG_WORK_DIR
           $kit = Join-Path $env:GITHUB_WORKSPACE "project\agent-kit"
-          foreach ($rel in @("bin","skills")) {
-            $src = Join-Path $kit $rel
-            $dst = Join-Path $work $rel
-            if (-not (Test-Path -LiteralPath $src)) { continue }
+          $src = Join-Path $kit "bin"
+          $dst = Join-Path $work "bin"
+          if (Test-Path -LiteralPath $src) {
             if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Recurse -Force }
             Copy-Item -LiteralPath $src -Destination $dst -Recurse -Force
           }
@@ -198,8 +197,12 @@ jobs:
             $src = Join-Path $kit $f
             if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination (Join-Path $work $f) -Force }
           }
+          # Minimal OpenCode state: workdir AGENTS.md is the only instructions file;
+          # drop any restored skills or duplicate instruction copies.
+          $staleSkills = Join-Path $work "skills"
+          if (Test-Path -LiteralPath $staleSkills) { Remove-Item -LiteralPath $staleSkills -Recurse -Force }
           # Container repo .git/config carries no token; ps4-git.py uses an env credential helper.
-          Write-Host "Refreshed fleet helpers into $work"
+          Write-Host "Refreshed fleet helpers into $work (workdir AGENTS.md only)"
 
       - name: Install board-driven watchdog and start OpenCode service
         shell: pwsh

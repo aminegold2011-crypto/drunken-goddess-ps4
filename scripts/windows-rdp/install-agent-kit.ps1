@@ -81,17 +81,11 @@ function Update-OpenCodeConfig {
   if (-not $doc.PSObject.Properties['$schema']) {
     Set-Prop $doc '$schema' 'https://opencode.ai/config.json'
   }
-  if ($InstructionFile) {
-    $target = $InstructionFile.Replace('\', '/')
-    $list = @()
-    if ($doc.PSObject.Properties['instructions']) {
-      foreach ($entry in @($doc.instructions)) {
-        $value = [string]$entry
-        if ($value -and ($value -ne $target) -and ($value -ne $InstructionFile)) { $list += $value }
-      }
-    }
-    $list += $target
-    Set-Prop $doc 'instructions' $list
+  # Minimal config: no MCP servers and no extra instruction paths. The only
+  # agent instructions are the workdir AGENTS.md (auto-loaded from the project
+  # root), so the prompt is not duplicated three times.
+  foreach ($extraName in @('mcp', 'instructions')) {
+    if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
   }
   Set-Prop $doc 'model' 'opencode/deepseek-v4.1-flash-free#max'
   Set-Prop $doc 'default_agent' 'build'
@@ -162,6 +156,9 @@ if (-not (Test-Path -LiteralPath $kitDest)) {
   # robocopy mirror avoids failing when the kit directory is in use (e.g. OpenCode cwd).
   Copy-TreeMirror -Source $sourceKit -Destination $kitDest
 }
+# Keep only the workdir AGENTS.md as agent instructions; do not deploy skills.
+$kitSkills = Join-Path $kitDest "skills"
+if (Test-Path -LiteralPath $kitSkills) { Remove-Item -LiteralPath $kitSkills -Recurse -Force -ErrorAction SilentlyContinue }
 Write-Host "Workspace directory: $kitDest"
 
 # Keep the historical C:\agent-kit path working for docs/tasks that mention it,
@@ -189,24 +186,22 @@ try { & icacls.exe $kitDest /grant "*S-1-5-11:(OI)(CI)M" /T /Q | Out-Null } catc
 
 New-Item -ItemType Directory -Force -Path $programDataDir, $toolsDir | Out-Null
 
-$skillsSrc = Join-Path $kitDest "skills"
-$skillsDst = Join-Path $programDataDir "skills"
-if (Test-Path -LiteralPath $skillsSrc) {
-  New-Item -ItemType Directory -Force -Path $skillsDst | Out-Null
-  Get-ChildItem -LiteralPath $skillsSrc -Directory | ForEach-Object {
-    Copy-TreeMirror -Source $_.FullName -Destination (Join-Path $skillsDst $_.Name)
-  }
+foreach ($stale in @((Join-Path $programDataDir "skills"), (Join-Path $programDataDir "AGENTS.md"))) {
+  if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
 $filesSrc = Join-Path $kitDest "files"
 $filesDst = Join-Path $programDataDir "files"
+if (-not (Test-Path -LiteralPath $filesSrc)) {
+  $altFiles = Join-Path (Split-Path -Parent $PSScriptRoot) "..\..\agent-kit\files"
+  if (Test-Path -LiteralPath $altFiles) { $filesSrc = $altFiles }
+}
 if (Test-Path -LiteralPath $filesSrc) {
   Copy-TreeMirror -Source $filesSrc -Destination $filesDst
 }
 
-Copy-Item -LiteralPath (Join-Path $kitDest "AGENTS.md") -Destination (Join-Path $programDataDir "AGENTS.md") -Force
-Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json") -InstructionFile (Join-Path $programDataDir "AGENTS.md")
-Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json") -InstructionFile (Join-Path $programDataDir "AGENTS.md")
+Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json")
+Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json")
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $programDataDir "cli.json")
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\cli.json")
 
@@ -215,10 +210,13 @@ $rdpCfgDir = Join-Path $rdpHome ".config\opencode"
 New-Item -ItemType Directory -Force -Path $rdpCfgDir | Out-Null
 $rdpCfgPath = Join-Path $rdpCfgDir "opencode.json"
 if (-not (Test-Path -LiteralPath $rdpCfgPath)) {
-  # Seed from ProgramData so the RDP user inherits the REA MCP config written by configure-rea.ps1.
+  # Seed from the minimal ProgramData config.
   Copy-Item -LiteralPath (Join-Path $programDataDir "opencode.json") -Destination $rdpCfgPath -Force
 }
-Update-OpenCodeConfig -ConfigPath $rdpCfgPath -InstructionFile (Join-Path $programDataDir "AGENTS.md")
+foreach ($stale in @((Join-Path $rdpCfgDir "AGENTS.md"), (Join-Path $rdpCfgDir "skills"))) {
+  if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
+}
+Update-OpenCodeConfig -ConfigPath $rdpCfgPath
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $rdpCfgDir "cli.json")
 
 $loginScript = @'
@@ -227,24 +225,16 @@ $programDataDir = "C:\ProgramData\opencode"
 $homeDir = $env:USERPROFILE
 if (-not $homeDir) { exit 0 }
 $configDir = Join-Path $homeDir ".config\opencode"
-$skillsDir = Join-Path $configDir "skills"
 $userFilesDir = Join-Path $homeDir ".local\share\opencode\files"
-New-Item -ItemType Directory -Force -Path $configDir, $skillsDir, $userFilesDir | Out-Null
-if (Test-Path (Join-Path $programDataDir "AGENTS.md")) {
-  Copy-Item -Force (Join-Path $programDataDir "AGENTS.md") (Join-Path $configDir "AGENTS.md")
+New-Item -ItemType Directory -Force -Path $configDir, $userFilesDir | Out-Null
+foreach ($stale in @((Join-Path $configDir "AGENTS.md"), (Join-Path $configDir "skills"))) {
+  if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
 if (Test-Path (Join-Path $programDataDir "opencode.json")) {
   Copy-Item -Force (Join-Path $programDataDir "opencode.json") (Join-Path $configDir "opencode.json")
 }
 if (Test-Path (Join-Path $programDataDir "cli.json")) {
   Copy-Item -Force (Join-Path $programDataDir "cli.json") (Join-Path $configDir "cli.json")
-}
-if (Test-Path (Join-Path $programDataDir "skills")) {
-  Get-ChildItem -LiteralPath (Join-Path $programDataDir "skills") -Directory | ForEach-Object {
-    $dest = Join-Path $skillsDir $_.Name
-    $null = New-Item -ItemType Directory -Force -Path $dest
-    & robocopy.exe $_.FullName $dest /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
-  }
 }
 if (Test-Path (Join-Path $programDataDir "files")) {
   & robocopy.exe (Join-Path $programDataDir "files") $userFilesDir /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
@@ -262,21 +252,14 @@ Set-Content -LiteralPath (Join-Path $startupDir "rdp-agent-kit.vbs") -Value $sta
 
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $loginScriptPath
 
-$installedSkills = @()
-if (Test-Path (Join-Path $programDataDir "skills")) {
-  $installedSkills = Get-ChildItem -LiteralPath (Join-Path $programDataDir "skills") -Directory | ForEach-Object { $_.Name }
-}
 Write-Host "Agent kit installed: $kitDest"
-Write-Host ("Global skills: " + ($installedSkills -join ", "))
-Write-Host "Global instructions: C:\ProgramData\opencode\AGENTS.md (+ instructions entry in opencode.json)"
+Write-Host "Instructions: workdir AGENTS.md only (no MCP servers, no skills, no duplicate instruction files)"
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
 if (Test-Path (Join-Path $programDataDir "files\memory\ACTIVE_TASK.md")) {
   Write-Host "Memory installed: C:\ProgramData\opencode\files\memory"
 } else {
-  Write-Host "WARNING: memory files missing under C:\ProgramData\opencode\files"
+  Write-Host "NOTE: memory files are restored into the user profile by checkpoint restore."
 }
-$userAgents = Join-Path $rdpCfgDir "AGENTS.md"
 $userMemory = Join-Path $rdpHome ".local\share\opencode\files\memory\ACTIVE_TASK.md"
 Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome)"
-if (Test-Path $userAgents) { Write-Host "User global instructions: $userAgents" } else { Write-Host "NOTE: RDP AGENTS.md will be copied by setup-agent-automation.ps1" }
-if (Test-Path $userMemory) { Write-Host "User memory: $userMemory" } else { Write-Host "NOTE: RDP memory files will be copied by setup-agent-automation.ps1" }
+if (Test-Path $userMemory) { Write-Host "User memory: $userMemory" } else { Write-Host "NOTE: user memory will be restored by checkpoint restore." }

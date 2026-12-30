@@ -24,21 +24,18 @@ try {
     (Join-Path $npmPrefix "opencode.exe"),
     (Join-Path $npmPrefix "node_modules\@opencode\cli\bin\opencode.exe")
   )
-  $reaEntry = Join-Path $npmPrefix "node_modules\rea-agents\scripts\rea.mjs"
   $opencode = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
-  $cached = $opencode -and (Test-Path $reaEntry)
 
-  if (-not $cached) {
-    Write-Host "Installing OpenCode CLI and REA (first run; saved to cache for next runs)..."
-    & npm.cmd install -g --prefix "$npmPrefix" "--allow-scripts=@opencode/cli" "@opencode/cli@latest" "rea-agents@latest" 2>&1 | Out-File -LiteralPath $log -Append -Encoding utf8
-    if ($LASTEXITCODE -ne 0) { throw "npm install OpenCode/REA failed (exit $LASTEXITCODE)" }
+  if (-not $opencode) {
+    Write-Host "Installing OpenCode CLI (first run; saved to cache for next runs)..."
+    & npm.cmd install -g --prefix "$npmPrefix" "--allow-scripts=@opencode/cli" "@opencode/cli@latest" 2>&1 | Out-File -LiteralPath $log -Append -Encoding utf8
+    if ($LASTEXITCODE -ne 0) { throw "npm install OpenCode CLI failed (exit $LASTEXITCODE)" }
     $opencode = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
   } else {
-    Write-Host "Restored OpenCode/REA from saved cache."
+    Write-Host "Restored OpenCode CLI from saved cache."
   }
 
   if (-not $opencode) { throw "opencode executable not found under $npmPrefix" }
-  if (-not (Test-Path $reaEntry)) { throw "rea-agents entry not found at $reaEntry" }
 
   $version = (& $opencode --version 2>&1 | Out-String).Trim()
   if ($LASTEXITCODE -ne 0) { throw "opencode --version failed (exit $LASTEXITCODE)" }
@@ -49,7 +46,7 @@ try {
   }
   [Environment]::SetEnvironmentVariable("Path", $machinePath, "Machine")
 
-  Write-Host "OpenCode $version + REA ready."
+  Write-Host "OpenCode $version ready (minimal instructions only)."
 } catch {
   Show-InstallLog
   throw
