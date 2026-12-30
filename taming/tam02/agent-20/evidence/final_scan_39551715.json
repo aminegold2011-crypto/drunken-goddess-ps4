@@ -1,0 +1,655 @@
+{
+ "branch": "origin/agent-59/tam02",
+ "tip": "39551715bed737a42d06e4d385fa250ab33c1438",
+ "manifest_compile": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 240,
+  "errors": 13936,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226,
+  "per_code": {
+   "CS0030": 8244,
+   "CS1061": 1571,
+   "CS0019": 1384,
+   "CS0266": 874,
+   "CS0037": 798,
+   "CS0029": 360,
+   "CS0023": 234,
+   "CS1510": 82,
+   "CS1503": 77,
+   "CS1950": 43,
+   "CS1678": 32,
+   "CS0165": 31,
+   "CS1661": 29,
+   "CS0234": 28,
+   "CS0122": 23,
+   "CS0177": 17,
+   "CS0079": 16,
+   "CS0123": 15,
+   "CS0103": 13,
+   "CS0272": 13,
+   "CS0269": 13,
+   "CS0716": 9,
+   "CS0191": 9,
+   "CS0426": 4,
+   "CS0149": 3,
+   "CS0161": 2,
+   "CS8172": 2,
+   "CS0200": 2,
+   "CS0246": 2,
+   "CS0020": 2,
+   "CS0128": 2,
+   "CS0117": 1,
+   "CS1686": 1
+  }
+ },
+ "manifest_counts": {
+  "unresolved_repaired_partial": 110,
+  "repaired_zero_error_clean": 157,
+  "unresolved_unmodified": 29,
+  "raw_clean_unmodified": 69,
+  "raw_zero_error_with_markers": 21,
+  "repaired_zero_error_with_markers": 2
+ },
+ "override_count": 228,
+ "wip_count": 110,
+ "baseline_analysis": {
+  "newpass7_files": 388,
+  "raw20_files": 388,
+  "manifest_raw_matches_newpass7": 192,
+  "manifest_raw_matches_raw20": 388,
+  "manifest_raw_matches_neither": [],
+  "note": "196 rows differ between newpass7 (scripts artifact) and raw20 (export artifact ExportedProject/Assets/Scripts/Assembly-CSharp).",
+  "overrides_identical_to_newpass7": 81,
+  "overrides_identical_to_newpass7_status_breakdown": {
+   "repaired_zero_error_clean": 12,
+   "raw_clean_unmodified": 69
+  },
+  "overrides_identical_to_newpass7_but_changed_true": [
+   "AlphaFade.cs",
+   "DateSkipDebug.cs",
+   "DoorOpen.cs",
+   "DropdownSample.cs",
+   "LockerMiniGame/LockerSkill.cs",
+   "LockerMiniGame/ScrewView.cs",
+   "MassageActionInfo.cs",
+   "Reception/Data/BodyArmGroup.cs",
+   "Reception/Data/PoseGroup.cs",
+   "Reception/Data/ReactionThreshold.cs",
+   "WRMY/Lobby/PropHover.cs",
+   "WRMY/Lobby/ShopStateVisibility.cs"
+  ],
+  "overrides_genuinely_different_from_newpass7": 147,
+  "wip_identical_to_newpass7": 64,
+  "wip_identical_to_newpass7_status_breakdown": {
+   "unresolved_repaired_partial": 64
+  },
+  "wip_genuinely_different_from_newpass7": 46,
+  "genuinely_modified_files_vs_newpass7": 193
+ },
+ "hash_portability": {
+  "override_manifest_repaired_sha_mismatches_vs_git_blob": [
+   {
+    "path": "MassageState.cs",
+    "manifest": "173223e1b01c9555a77ecff30bbcf41b2f84761aec36966dfb5bbf1c118b102b",
+    "blob_lf": "5d0b47459eeda057016ece9ec0c8ffa30be1ddc482b959d7b0f401c7db79b30a",
+    "blob_crlf": "173223e1b01c9555a77ecff30bbcf41b2f84761aec36966dfb5bbf1c118b102b",
+    "matches_crlf": true,
+    "matches_lf": false
+   },
+   {
+    "path": "Reception/UI/ChoiceUI.cs",
+    "manifest": "c740a3cce3ea2eee2ae301a36f611f49e75c99896848daeb6c27d03c66a56b7a",
+    "blob_lf": "be508ef6c547aa20bedb051e27d472dfc45ff4213f0562cdedf19439a0528603",
+    "blob_crlf": "c740a3cce3ea2eee2ae301a36f611f49e75c99896848daeb6c27d03c66a56b7a",
+    "matches_crlf": true,
+    "matches_lf": false
+   },
+   {
+    "path": "Reception/UI/SystemLogEntry.cs",
+    "manifest": "b884ad4d8d2e7790c28c4acd6d4b744d58f0f477d5dd6f25ba62a340a3211f13",
+    "blob_lf": "ed118088e163c08f98a2992c3f78eb32553abe9f28e55179b078ae05c35d6f6c",
+    "blob_crlf": "b884ad4d8d2e7790c28c4acd6d4b744d58f0f477d5dd6f25ba62a340a3211f13",
+    "matches_crlf": true,
+    "matches_lf": false
+   },
+   {
+    "path": "Reception/Utils/Sequence.cs",
+    "manifest": "90434f0982a265d1e036ac26da2a3118b4dfebbd132d35d43a06c979db03b10e",
+    "blob_lf": "4a61eab71168f2a6e57fb3e46b0730aee53cd2b2d41d5e2693ed76f4c06de8b5",
+    "blob_crlf": "90434f0982a265d1e036ac26da2a3118b4dfebbd132d35d43a06c979db03b10e",
+    "matches_crlf": true,
+    "matches_lf": false
+   },
+   {
+    "path": "SleepCutActionTable.cs",
+    "manifest": "db49d8bbb2f572f1b6fe0ab7ea21858da1d2a30f7767b7c72e81892e31f2e0b3",
+    "blob_lf": "84ad0b5de338c2cb5ea400cad590504269a6c7fcd7d053099ad28d62f5ed0c39",
+    "blob_crlf": "db49d8bbb2f572f1b6fe0ab7ea21858da1d2a30f7767b7c72e81892e31f2e0b3",
+    "matches_crlf": true,
+    "matches_lf": false
+   },
+   {
+    "path": "TMPro/TMP_TextEventHandler.cs",
+    "manifest": "4dde8165b69c96d091ee27a771ba6e8d19e133c097482bdb445408cbc7a63b33",
+    "blob_lf": "296c94d8cc935d6c4c27fef1a3221f18acb582bd3713d2f704c936fbbd7065e5",
+    "blob_crlf": "4dde8165b69c96d091ee27a771ba6e8d19e133c097482bdb445408cbc7a63b33",
+    "matches_crlf": true,
+    "matches_lf": false
+   },
+   {
+    "path": "WRMY/Lobby/BlockedSpotLink.cs",
+    "manifest": "e788a48cc8b74393cb667331e8317b6e2810bba505121c833a0caa0674b70d4f",
+    "blob_lf": "c2a5c3c949eadce58af6b748f8393beff6ddd84ea205648ca22e3c9d2c318db8",
+    "blob_crlf": "e788a48cc8b74393cb667331e8317b6e2810bba505121c833a0caa0674b70d4f",
+    "matches_crlf": true,
+    "matches_lf": false
+   }
+  ],
+  "override_manifest_repaired_sha_matches_crlf_only": 220,
+  "wip_manifest_repaired_sha_mismatches_vs_git_blob": [],
+  "report_evidence_hash_vs_blob": [
+   {
+    "path": "taming/tam02/evidence/manifest.json",
+    "claimed_bytes": 143071,
+    "claimed_sha256": "bb67c87c6237cb7418d7724446609030ea0e0a97d368afc82f4d50e38474bd7f",
+    "committed": true,
+    "blob_bytes": 139136,
+    "blob_sha256": "d544be6bc42bb8998cdab4afbd3f533d5600c3351e3deb6eaf9a11936e1b7953",
+    "crlf_bytes": 143071,
+    "crlf_sha256": "bb67c87c6237cb7418d7724446609030ea0e0a97d368afc82f4d50e38474bd7f",
+    "claim_matches_blob": false,
+    "claim_matches_crlf": true
+   },
+   {
+    "path": "taming/tam02/evidence/manifest.csv",
+    "claimed_bytes": 75256,
+    "claimed_sha256": "1f8dfa1c3feee5ddfce956dcedfe7aa7682442f997fc7001c5518754dff07270",
+    "committed": true,
+    "blob_bytes": 74867,
+    "blob_sha256": "83022542cc386692377f2b819d74af7533b5fc7f5e75e60c55abb0f9e51eea5e",
+    "crlf_bytes": 75256,
+    "crlf_sha256": "1f8dfa1c3feee5ddfce956dcedfe7aa7682442f997fc7001c5518754dff07270",
+    "claim_matches_blob": false,
+    "claim_matches_crlf": true
+   },
+   {
+    "path": "taming/tam02/evidence/unresolved.json",
+    "claimed_bytes": 19144,
+    "claimed_sha256": "57bb6051cbf0982853f9bb4c45e0bae2445c18c7c593aa6c528f4e8d6075582b",
+    "committed": true,
+    "blob_bytes": 18170,
+    "blob_sha256": "c656e4bbcf759b7acb0671266ac728371207300b11247b41a5716827eaaed8e1",
+    "crlf_bytes": 19144,
+    "crlf_sha256": "57bb6051cbf0982853f9bb4c45e0bae2445c18c7c593aa6c528f4e8d6075582b",
+    "claim_matches_blob": false,
+    "claim_matches_crlf": true
+   },
+   {
+    "path": "taming/tam02/evidence/compile_integrated_pass5.json",
+    "claimed_bytes": null,
+    "claimed_sha256": "b9613a254c035df90bc534c6459f32f05e221d42692a5e2296b162b819af3d5a",
+    "committed": true,
+    "blob_bytes": 19446,
+    "blob_sha256": "51ea08a950c412aed0cab68519a4dbb00c3a7f5e7fc9ffde9edc7319bede5cea",
+    "crlf_bytes": 20020,
+    "crlf_sha256": "b9613a254c035df90bc534c6459f32f05e221d42692a5e2296b162b819af3d5a",
+    "claim_matches_blob": false,
+    "claim_matches_crlf": true
+   },
+   {
+    "path": "taming/tam02/evidence/compile_integrated_pass5.log",
+    "claimed_bytes": 2281756,
+    "claimed_sha256": "9602afa3bc1091ba89c5d2021eea2f0d0495bf78bc936c50ed09eb9aea6f75b7",
+    "committed": false
+   },
+   {
+    "path": "taming/tam02/evidence/verification_integrated_pass5.json",
+    "claimed_bytes": null,
+    "claimed_sha256": "2bc8d14390121a4db3d9bdcb4e63ed0bd909745275fd5cbcb6ba7a724ffd5475",
+    "committed": true,
+    "blob_bytes": 917,
+    "blob_sha256": "1d05c2bf8bd184194343e14369b126be9d3ed5edf119c45941d0fb0fbd0afb7a",
+    "crlf_bytes": 969,
+    "crlf_sha256": "2bc8d14390121a4db3d9bdcb4e63ed0bd909745275fd5cbcb6ba7a724ffd5475",
+    "claim_matches_blob": false,
+    "claim_matches_crlf": true
+   },
+   {
+    "path": "taming/tam02/evidence/override_only_semantic_probe.json",
+    "claimed_bytes": null,
+    "claimed_sha256": "84d83da4cfac12eb39b1a8a8cd4bf864a7232b4eebfab0f38ee861e5dbf8e808",
+    "committed": true,
+    "blob_bytes": 603,
+    "blob_sha256": "58ef9ebbec7c0dbfc7398b73ae70592409fafdabb0c43749e56ef27e6485b5d9",
+    "crlf_bytes": 613,
+    "crlf_sha256": "84d83da4cfac12eb39b1a8a8cd4bf864a7232b4eebfab0f38ee861e5dbf8e808",
+    "claim_matches_blob": false,
+    "claim_matches_crlf": true
+   }
+  ]
+ },
+ "markers_and_placeholders": {
+  "override_files_with_markers": [
+   {
+    "path": "Hstatus2Manager.cs",
+    "status": "repaired_zero_error_with_markers",
+    "IL_": 4,
+    "NoteDecompilerIssue": 0,
+    "MethodNotFound": 0
+   },
+   {
+    "path": "MeasureManager.cs",
+    "status": "repaired_zero_error_with_markers",
+    "IL_": 10,
+    "NoteDecompilerIssue": 0,
+    "MethodNotFound": 0
+   }
+  ],
+  "placeholder_counts_in_228_overrides": {
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0,
+   "Dummy class": 0,
+   "NotImplementedException": 0,
+   "throw null": 0,
+   "TODO": 0,
+   "FIXME": 0,
+   "NotSupportedException": 11
+  },
+  "placeholder_files": {
+   "NoteDecompilerIssue": [],
+   "Method not found @": [],
+   "Dummy class": [],
+   "NotImplementedException": [],
+   "throw null": [],
+   "TODO": [],
+   "FIXME": [],
+   "NotSupportedException": [
+    {
+     "path": "EnvMapAnimator.cs",
+     "count": 1
+    },
+    {
+     "path": "LockerMiniGame/ComicCutPopup.cs",
+     "count": 1
+    },
+    {
+     "path": "OpeningManager.cs",
+     "count": 2
+    },
+    {
+     "path": "Reception/Controllers/DanaWorkVibrate.cs",
+     "count": 1
+    },
+    {
+     "path": "Reception/Controllers/OngoingCommandRunner.cs",
+     "count": 1
+    },
+    {
+     "path": "Reception/UI/TopInfoUI.cs",
+     "count": 1
+    },
+    {
+     "path": "Reception/Utils/ReceptionSfxManager.cs",
+     "count": 1
+    },
+    {
+     "path": "TargetGroupFader.cs",
+     "count": 2
+    },
+    {
+     "path": "VibrationAnimation.cs",
+     "count": 1
+    }
+   ]
+  },
+  "not_supported_exception_not_in_enumerator_reset": [],
+  "uncertainty_keyword_files": [
+   {
+    "path": "DropdownSample.cs",
+    "lines": [
+     [
+      10,
+      "private TMP_Dropdown dropdownWithoutPlaceholder;"
+     ],
+     [
+      13,
+      "private TMP_Dropdown dropdownWithPlaceholder;"
+     ],
+     [
+      17,
+      "if (dropdownWithPlaceholder.value > -1)"
+     ],
+     [
+      19,
+      "string text = dropdownWithoutPlaceholder.value.ToString();"
+     ],
+     [
+      20,
+      "string text2 = dropdownWithPlaceholder.value.ToString();"
+     ]
+    ]
+   },
+   {
+    "path": "LockerMiniGame/MazePath.cs",
+    "lines": [
+     [
+      9,
+      "// The unresolved call target @1803EDE40 in Build is Mathf.RoundToInt(float)"
+     ]
+    ]
+   },
+   {
+    "path": "PlayerManager.cs",
+    "lines": [
+     [
+      56,
+      "// HYPOTHESIS: Cpp2IL lost two virtual calls on players[\"L3\"] before this"
+     ],
+     [
+      122,
+      "// HYPOTHESIS: lost alpha literal; old active image is hidden (alpha 0)."
+     ],
+     [
+      126,
+      "// HYPOTHESIS: lost alpha literal; new active image is shown (alpha 1)."
+     ],
+     [
+      137,
+      "// HYPOTHESIS: Cpp2IL lost the struct copies for Color fields; the literal"
+     ],
+     [
+      154,
+      "// HYPOTHESIS: lost channel stores; end of fade leaves old image at alpha 0."
+     ],
+     [
+      157,
+      "// HYPOTHESIS: lost channel stores; end of fade leaves new image at alpha 1."
+     ]
+    ]
+   },
+   {
+    "path": "PussyCutNarration.cs",
+    "lines": [
+     [
+      66,
+      "// HYPOTHESIS: the native float compare at IL_02d3-IL_02ec was lost by Cpp2IL;"
+     ],
+     [
+      140,
+      "// HYPOTHESIS: lost call target @1803EDE40 is Mathf.RoundToInt(float)."
+     ]
+    ]
+   },
+   {
+    "path": "Reception/Controllers/MenuRegistry.cs",
+    "lines": [
+     [
+      102,
+      "menuDefinition.entries.Add(new MenuEntry(\"outfit.placeholder1\", \"cmd.placeholder\", 15));"
+     ],
+     [
+      103,
+      "menuDefinition.entries.Add(new MenuEntry(\"outfit.placeholder2\", \"cmd.placeholder\", 15));"
+     ],
+     [
+      111,
+      "menuDefinition.entries.Add(new MenuEntry(\"order.placeholder1\", \"cmd.placeholder\", 30));"
+     ],
+     [
+      119,
+      "menuDefinition.entries.Add(new MenuEntry(\"touch.placeholder1\", \"cmd.placeholder\", 30));"
+     ]
+    ]
+   },
+   {
+    "path": "Reception/Controllers/OngoingCommandRunner.cs",
+    "lines": [
+     [
+      70,
+      "// delegate invoke call target was lost by Cpp2IL during recovery."
+     ]
+    ]
+   },
+   {
+    "path": "Reception/Controllers/OutfitTurnEffects.cs",
+    "lines": [
+     [
+      29,
+      "// UNRESOLVED: the original per-outfit switch jump table was lost by"
+     ],
+     [
+      31,
+      "// \"Indirect jump v45\"), so the case values cannot be recovered from"
+     ]
+    ]
+   },
+   {
+    "path": "Reception/Controllers/SuspicionCalc.cs",
+    "lines": [
+     [
+      143,
+      "// recovered ISIL (unresolved indirect jump), so these per-category base values are"
+     ]
+    ]
+   },
+   {
+    "path": "Reception/UI/ChoiceUI.cs",
+    "lines": [
+     [
+      134,
+      "// The unresolved native call at IL_0005 is activeButtons.GetEnumerator() (foreach);"
+     ],
+     [
+      234,
+      "// : normalBgColor, 0.1f)); the Color operands were lost by Cpp2IL."
+     ],
+     [
+      294,
+      "// The Vector2.y operand was lost in IL (sizeDelta read, then"
+     ]
+    ]
+   },
+   {
+    "path": "Reception/UI/SystemLog.cs",
+    "lines": [
+     [
+      209,
+      "// Hypothesis: IL pushes a Vector2 (effectDistance) and a"
+     ]
+    ]
+   },
+   {
+    "path": "Reception/UI/SystemLogEntry.cs",
+    "lines": [
+     [
+      11,
+      "// The Vector2 literal for effectDistance was also lost in IL (default struct);"
+     ]
+    ]
+   },
+   {
+    "path": "Reception/UI/TopInfoUI.cs",
+    "lines": [
+     [
+      105,
+      "// Recovered .cctor loads both colours from unresolved unmanaged metadata slot [181F44E60]."
+     ],
+     [
+      106,
+      "// Fallback: Unity's yellow highlight colour (documented as unresolved in report)."
+     ],
+     [
+      169,
+      "// Recovered IL has two unresolved calls here: @180427E70 (consistent with"
+     ],
+     [
+      171,
+      "// and @180433350 (consistent with Mathf.Approximately, unresolved the same way in"
+     ],
+     [
+      172,
+      "// HeartGauge/BreathingMesh). Exact float arguments are not recoverable from the"
+     ],
+     [
+      173,
+      "// recovered IL; burstRemaining ~= 0 is the hypothesis used here."
+     ],
+     [
+      174,
+      "if (OngoingCommandRunner.Instance.IsRunning && Mathf.Approximately(burstRemaining, 0f))"
+     ]
+    ]
+   },
+   {
+    "path": "TimeGaugeUI.cs",
+    "lines": [
+     [
+      242,
+      "// Cpp2IL lost the Vector2 construction around the unresolved"
+     ]
+    ]
+   },
+   {
+    "path": "WRMY/Lobby/BreathingMesh.cs",
+    "lines": [
+     [
+      18,
+      "if (root == _root && Mathf.Approximately(_bottom, bottom) && Mathf.Approximately(_factor, factor))"
+     ],
+     [
+      33,
+      "if (!base.IsActive() || _root == null || Mathf.Approximately(_factor, 1f))"
+     ]
+    ]
+   },
+   {
+    "path": "WRMY/Lobby/LockedHint.cs",
+    "lines": [
+     [
+      98,
+      "// Scene.op_Equality (unresolved @181BBCFA0): only icons in the Lobby scene."
+     ]
+    ]
+   }
+  ]
+ },
+ "compiled_integrated_168ref": {
+  "errors": 13926,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "override_files_with_errors": [],
+  "manifest_per_file_mismatches": [
+   {
+    "path": "ArinIdleTalk.cs",
+    "manifest_errors": 5,
+    "compile_errors": 2,
+    "status": "unresolved_unmodified",
+    "codes": {
+     "CS0030": 2
+    }
+   },
+   {
+    "path": "ConfirmWindowManager.cs",
+    "manifest_errors": 8,
+    "compile_errors": 4,
+    "status": "unresolved_unmodified",
+    "codes": {
+     "CS0149": 1,
+     "CS0103": 1,
+     "CS1061": 1,
+     "CS0030": 1
+    }
+   },
+   {
+    "path": "RageReaction.cs",
+    "manifest_errors": 140,
+    "compile_errors": 139,
+    "status": "unresolved_repaired_partial",
+    "codes": {
+     "CS0030": 74,
+     "CS0019": 19,
+     "CS0037": 18,
+     "CS0266": 11,
+     "CS1061": 8,
+     "CS0165": 3,
+     "CS0029": 2,
+     "CS1510": 2,
+     "CS0023": 2
+    }
+   },
+   {
+    "path": "Reception/Utils/DanaVoiceManager.cs",
+    "manifest_errors": 9,
+    "compile_errors": 8,
+    "status": "unresolved_unmodified",
+    "codes": {
+     "CS0030": 6,
+     "CS1061": 2
+    }
+   },
+   {
+    "path": "WRMY/Opening/OpeningIntro.cs",
+    "manifest_errors": 94,
+    "compile_errors": 93,
+    "status": "unresolved_repaired_partial",
+    "codes": {
+     "CS0030": 70,
+     "CS1061": 9,
+     "CS0019": 6,
+     "CS0266": 4,
+     "CS0191": 1,
+     "CS0023": 1,
+     "CS1510": 1,
+     "CS0165": 1
+    }
+   }
+  ],
+  "manifest_marker_mismatches": []
+ },
+ "override_only_168ref": {
+  "errors": 14269,
+  "files_with_errors": 141,
+  "files_zero_error": 247,
+  "override_files_with_errors": [
+   {
+    "path": "LockerMiniGame/LockerHotspot.cs",
+    "errors": 14,
+    "codes": {
+     "CS0122": 14
+    }
+   }
+  ]
+ },
+ "logic_audit": {
+  "massage_state_il_formula_equals_strict_gt3": true,
+  "massage_state_truth_table_mismatches": 0,
+  "shipped_massage_state_override_expressions": [
+   "IsRageOver => rageCount >= 3",
+   "IsSessionOver tail: return rageCount >= 3"
+  ],
+  "outfit_turn_effects_get_always_returns_null": true
+ },
+ "audit20": {
+  "files": 228,
+  "flagged": 59,
+  "parse_error_files": 0,
+  "gutted_files": [
+   "ArinBlinkControllerSC.cs",
+   "LockerMiniGame/LockerFlow.cs",
+   "LockerMiniGame/MazePath.cs",
+   "MassageState.cs",
+   "Reception/Controllers/OutfitCoverRules.cs",
+   "Reception/Data/ExpressionTokens.cs",
+   "Reception/UI/CommandButton.cs",
+   "Reception/UI/SystemLog.cs",
+   "Reception/Utils/PoseGroupParser.cs",
+   "StatusText.cs",
+   "TMPro/Examples/TMP_TextEventCheck.cs",
+   "WRMY/Lobby/LobbyPhaseDisplay.cs"
+  ],
+  "gutted_member_count": 19
+ }
+}

@@ -1,0 +1,810 @@
+{
+ "note": "audit20 on 228 final override files vs newpass7; missingTypes are mostly compiler-generated iterator state machines; missingMembers are implicit default ctors / event backing fields; gutted = override body weight<=2 vs reference weight>=8.",
+ "files": 228,
+ "flagged": 59,
+ "results": [
+  {
+   "path": "ArinBlinkController.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "ArinBlinkController._003CBlinkLoop_003Ed__16"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "ArinBlinkControllerSC.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "ArinBlinkControllerSC",
+     "member": "M:OnEnable/0",
+     "overrideWeight": 2,
+     "refWeight": 12,
+     "refSnippet": "{ \t\tif (blinkCoroutine != null) \t\t{ \t\t\tStopCoroutine(blinkCoroutine); \t\t\tblinkCoroutine = null; \t\t} \t\tSetEyeState(eyeOpen: true); \t\t_003CBlinkLoop_003Ed__9 obj "
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [
+    "ArinBlinkControllerSC._003CBlinkLoop_003Ed__9"
+   ],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "ArinSlapManager.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "ArinSlapManager._003CArinSlap_003Ed__18",
+    "ArinSlapManager._003CFadeCanvasGroupAlpha_003Ed__22",
+    "ArinSlapManager._003CShakeBgDiagonal_003Ed__21",
+    "ArinSlapManager._003CShakeBgVertical_003Ed__20",
+    "ArinSlapManager._003CShowSlapEffect_003Ed__19"
+   ],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "ButtonLabelDim.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "ButtonLabelDim::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "DataManager.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "DataManager::F:m_OnLanguageChanged",
+    "DataManager::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 2
+  },
+  {
+   "path": "GaugeBar.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "GaugeBar._003CAnimateFill_003Ed__11",
+    "GaugeBar._003CPunchRoutine_003Ed__10"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "IntensityBadge.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "IntensityBadge::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "InteractionOptionButton.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "InteractionOptionButton::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 2
+  },
+  {
+   "path": "Letterbox16x9.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "Letterbox16x9::C:0"
+   ],
+   "missingTypes": [
+    "Letterbox16x9._003C_003Ec"
+   ],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "LobbyUIManager.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "LobbyUIManager::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "LockerMiniGame/FitOneLine.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "FitOneLine::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "LockerMiniGame/HintBubble.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "HintBubble::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "LockerMiniGame/LockerFlow.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "LockerFlow",
+     "member": "M:IsAloneDay/1",
+     "overrideWeight": 1,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\t//IL_0012: Expected I4, but got I8 \t\t\t//IL_006b: Expected Obj, but got I4 \t\t\t//IL_003c: Expected Obj, but got I4 \t\t\t//IL_0045: Unknown result type (might b"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "LockerMiniGame/MazePath.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "MazePath",
+     "member": "M:Intersect/3",
+     "overrideWeight": 1,
+     "refWeight": 27,
+     "refSnippet": "{ \t\t\t//IL_0088: Expected F8, but got I4 \t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"cvtsi2sd xmm0,edx\\\"\"); \t\t\tCpp2ILHelpers.NoteDecompi"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "LogSystem.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "LogSystem::C:0"
+   ],
+   "missingTypes": [
+    "LogSystem._003CRemoveLogAfterTime_003Ed__17",
+    "LogSystem._003CRemoveTopLog_003Ed__18"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "LogoVoice.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "LogoVoice._003CStart_003Ed__2"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "MSGInfoController.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "MSGInfoController::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "MassageState.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "MassageState",
+     "member": "P:IsRageOver",
+     "overrideWeight": 0,
+     "refWeight": 10,
+     "refSnippet": "{ \t\tget \t\t{ \t\t\t//IL_0010: Expected Obj, but got I4 \t\t\t//IL_002a: Unknown result type (might be due to invalid IL or missing references) \t\t\t//IL_002f: Expected I"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 3
+  },
+  {
+   "path": "PCPowerToggle.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "PCPowerToggle._003CPlayPowerOnNextFrame_003Ed__4"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "PlayerManager.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "PlayerManager._003CFadeTransition_003Ed__18",
+    "PlayerManager._003CWaitUntilArrived_003Ed__16"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "Reception/Controllers/OutfitCoverRules.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "OutfitCoverRules",
+     "member": "M:ShouldCoverTop/1",
+     "overrideWeight": 1,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\t//IL_000e: Expected Obj, but got I4 \t\t\t//IL_0024: Unknown result type (might be due to invalid IL or missing references) \t\t\t//IL_0029: Expected I4, but got"
+    },
+    {
+     "type": "OutfitCoverRules",
+     "member": "M:ShouldCoverBotSlight/1",
+     "overrideWeight": 1,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\t//IL_000e: Expected Obj, but got I4 \t\t\t//IL_0024: Unknown result type (might be due to invalid IL or missing references) \t\t\t//IL_0029: Expected I4, but got"
+    },
+    {
+     "type": "OutfitCoverRules",
+     "member": "M:ShouldCoverBotFull/1",
+     "overrideWeight": 1,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\t//IL_000e: Expected Obj, but got I4 \t\t\t//IL_0024: Unknown result type (might be due to invalid IL or missing references) \t\t\t//IL_0029: Expected I4, but got"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 3
+  },
+  {
+   "path": "Reception/Controllers/TurnManager.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "TurnManager::F:m_OnTurnEnded",
+    "TurnManager::F:m_OnGameEnded"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 3
+  },
+  {
+   "path": "Reception/Data/ExpressionTokens.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "ExpressionTokens",
+     "member": "M:HeadOnly/1",
+     "overrideWeight": 1,
+     "refWeight": 24,
+     "refSnippet": "{ \t\t\t//IL_0005: Expected native int or pointer, but got VT \t\t\t//IL_000f: Expected native int or pointer, but got VT \t\t\t//IL_0019: Expected native int or pointer"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "Reception/UI/ChoiceButton.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "ChoiceButton::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 3
+  },
+  {
+   "path": "Reception/UI/CommandButton.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "CommandButton",
+     "member": "C:0",
+     "overrideWeight": 2,
+     "refWeight": 8,
+     "refSnippet": "{ \t\t\t//IL_0012: Expected VT, but got I \t\t\t//IL_002f: Expected VT, but got I \t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [181F44DE0]\"); \t\t\tnorma"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "Reception/UI/HoverHintIcon.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "HoverHintIcon::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "Reception/UI/SystemLog.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "SystemLog",
+     "member": "P:HasPendingLogs",
+     "overrideWeight": 0,
+     "refWeight": 28,
+     "refSnippet": "{ \t\t\tget \t\t\t{ \t\t\t\t//IL_0103: Expected I4, but got Obj \t\t\t\t//IL_0078: Expected Obj, but got I \t\t\t\t//IL_0088: Unknown result type (might be due to invalid IL or m"
+    },
+    {
+     "type": "SystemLog",
+     "member": "M:Add/2",
+     "overrideWeight": 2,
+     "refWeight": 24,
+     "refSnippet": "{ \t\t\t//IL_0028: Expected Obj, but got I \t\t\t//IL_007d: Expected Obj, but got I \t\t\t//IL_009d: Expected Obj, but got I \t\t\t//IL_0066: Expected VT, but got Ref \t\t\tLi"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 3
+  },
+  {
+   "path": "Reception/UI/TopInfoUI.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "TopInfoUI::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 6
+  },
+  {
+   "path": "Reception/Utils/BlinkLoop.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "BlinkLoop._003CLoop_003Ed__15"
+   ],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "Reception/Utils/PingPongLoop.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "PingPongLoop._003CLoop_003Ed__7"
+   ],
+   "extraTypes": [],
+   "stubCount": 2
+  },
+  {
+   "path": "Reception/Utils/PoseGroupParser.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "PoseGroupParser",
+     "member": "M:IsBody/1",
+     "overrideWeight": 2,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\t//IL_0058: Expected I4, but got Obj \t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [1829A68D9]\"); \t\t\tif ((nint)0 == 0) \t\t\t{ \t\t\t\t_ = 1; \t\t\t} \t"
+    },
+    {
+     "type": "PoseGroupParser",
+     "member": "M:IsArm/1",
+     "overrideWeight": 2,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\t//IL_0058: Expected I4, but got Obj \t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [1829A68DA]\"); \t\t\tif ((nint)0 == 0) \t\t\t{ \t\t\t\t_ = 1; \t\t\t} \t"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 2
+  },
+  {
+   "path": "Reception/Utils/Sequence.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "Sequence._003CDoStep_003Ed__19",
+    "Sequence._003CRun_003Ed__17",
+    "Sequence._003CWaitStep_003Ed__18",
+    "Sequence._003CWaitUntilStep_003Ed__20"
+   ],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "SMChoiceIcon.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "SMChoiceIcon::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 2
+  },
+  {
+   "path": "SMPointsBox.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "SMPointsBox::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "StatusText.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "StatusText",
+     "member": "M:T/5",
+     "overrideWeight": 1,
+     "refWeight": 14,
+     "refSnippet": "{ \t\tstring[] array = new string[5]; \t\tif (array.Length > 0) \t\t{ \t\t\tarray[0] = jp; \t\t\tif (array.Length > 1) \t\t\t{ \t\t\t\tarray[1] = en; \t\t\t\tif (array.Length > 2) \t\t\t"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 2
+  },
+  {
+   "path": "TMPro/Examples/Benchmark01.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "Benchmark01._003CStart_003Ed__10"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "TMPro/Examples/CameraController.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "CameraController::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "TMPro/Examples/ObjectSpin.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "ObjectSpin::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "TMPro/Examples/ShaderPropAnimator.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "ShaderPropAnimator._003CAnimateProperties_003Ed__6"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "TMPro/Examples/SkewTextExample.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "SkewTextExample::C:0"
+   ],
+   "missingTypes": [
+    "SkewTextExample._003CWarpText_003Ed__7"
+   ],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "TMPro/Examples/TMP_TextEventCheck.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "TMP_TextEventCheck",
+     "member": "M:OnCharacterSelection/2",
+     "overrideWeight": 2,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18124A430\"); \t\t\tint num = default; \t\t\tstring text = num.ToString(); \t\t\tobject obj = default; \t\t\tstring"
+    },
+    {
+     "type": "TMP_TextEventCheck",
+     "member": "M:OnSpriteSelection/2",
+     "overrideWeight": 2,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18124A430\"); \t\t\tint num = default; \t\t\tstring text = num.ToString(); \t\t\tobject obj = default; \t\t\tstring"
+    },
+    {
+     "type": "TMP_TextEventCheck",
+     "member": "M:OnWordSelection/3",
+     "overrideWeight": 2,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\tint num = default; \t\t\tstring text = num.ToString(); \t\t\tint num2 = default; \t\t\tstring text2 = num2.ToString(); \t\t\tstring message = \"Word [\" + word + \"] with"
+    },
+    {
+     "type": "TMP_TextEventCheck",
+     "member": "M:OnLineSelection/3",
+     "overrideWeight": 2,
+     "refWeight": 9,
+     "refSnippet": "{ \t\t\tint num = default; \t\t\tstring text = num.ToString(); \t\t\tint num2 = default; \t\t\tstring text2 = num2.ToString(); \t\t\tstring message = \"Line [\" + lineText + \"] "
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "TMPro/Examples/TMP_TextSelector_B.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "TMP_TextSelector_B::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 6
+  },
+  {
+   "path": "TMPro/Examples/TeleType.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "TeleType._003CStart_003Ed__4"
+   ],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "TMPro/Examples/TextConsoleSimulator.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "TextConsoleSimulator._003CRevealCharacters_003Ed__7",
+    "TextConsoleSimulator._003CRevealWords_003Ed__8"
+   ],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "TMPro/Examples/TextMeshProFloatingText.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "TextMeshProFloatingText::C:0",
+    "TextMeshProFloatingText::C:0#2"
+   ],
+   "missingTypes": [
+    "TextMeshProFloatingText._003CDisplayTextMeshFloatingText_003Ed__16",
+    "TextMeshProFloatingText._003CDisplayTextMeshProFloatingText_003Ed__15"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "TMPro/Examples/VertexColorCycler.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "VertexColorCycler._003CAnimateVertexColors_003Ed__3"
+   ],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "TMPro/Examples/VertexJitter.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "VertexJitter._003CAnimateVertexColors_003Ed__11"
+   ],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "TMPro/Examples/VertexShakeA.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "VertexShakeA._003CAnimateVertexColors_003Ed__11"
+   ],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "TMPro/Examples/VertexShakeB.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "VertexShakeB._003CAnimateVertexColors_003Ed__10"
+   ],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "TMPro/Examples/VertexZoom.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "VertexZoom._003C_003Ec__DisplayClass10_0",
+    "VertexZoom._003CAnimateVertexColors_003Ed__10"
+   ],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "TMPro/Examples/WarpTextExample.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "WarpTextExample::C:0"
+   ],
+   "missingTypes": [
+    "WarpTextExample._003CWarpText_003Ed__8"
+   ],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "TimeGaugeUI.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "TimeGaugeUI._003CAnimateFill_003Ed__33",
+    "TimeGaugeUI._003CDrainRoutine_003Ed__27",
+    "TimeGaugeUI._003CShakeRoutine_003Ed__35"
+   ],
+   "extraTypes": [],
+   "stubCount": 4
+  },
+  {
+   "path": "UISlideController.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [],
+   "missingTypes": [
+    "UISlideController._003CMoveUIObjects_003Ed__7"
+   ],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "WRMY/Achievements.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "Achievements::F:m_Unlocked",
+    "Achievements::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 3
+  },
+  {
+   "path": "WRMY/Legal/TitleLanguageSelector.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "TitleLanguageSelector::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "WRMY/Lobby/BlockedSpot.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "BlockedSpot::C:0#2"
+   ],
+   "missingTypes": [
+    "BlockedSpot._003CClickRoutine_003Ed__10"
+   ],
+   "extraTypes": [],
+   "stubCount": 1
+  },
+  {
+   "path": "WRMY/Lobby/LobbyPhaseDisplay.cs",
+   "parseErrors": 0,
+   "gutted": [
+    {
+     "type": "LobbyPhaseDisplay",
+     "member": "P:Ref",
+     "overrideWeight": 1,
+     "refWeight": 32,
+     "refSnippet": "{ \t\t\tget \t\t\t{ \t\t\t\tTransform parent4; \t\t\t\tif ((object)phaseText != null) \t\t\t\t{ \t\t\t\t\tTransform transform = phaseText.transform; \t\t\t\t\tif ((object)transform != null"
+    }
+   ],
+   "missingMembers": [],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 3
+  },
+  {
+   "path": "WRMY/Lobby/LockedHint.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "LockedHint::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 0
+  },
+  {
+   "path": "WRMY/Lobby/XwitterIconBadge.cs",
+   "parseErrors": 0,
+   "gutted": [],
+   "missingMembers": [
+    "XwitterIconBadge::C:0"
+   ],
+   "missingTypes": [],
+   "extraTypes": [],
+   "stubCount": 1
+  }
+ ]
+}
