@@ -78,18 +78,18 @@ Confirmed bytecode indices (StateProbe metadata, `OCL`/Kismet statements):
 
 ### Discrepancies found against existing docs (not edited here)
 
-- `docs/gameplay/scoring_recovered.md` line 333 (U20 summary) says the skip path `@3478 plays LevelCountUp then LevelUp`; actual jump order is `@3615 LevelUp` -> `@3691 Jump @3478` -> `@3508 LevelCountUp`, i.e. **LevelUp then LevelCountUp**, matching the normal level-up branch order. Its U20 row also still lists `B_AUDIO_ORDER`; static order is now proven, live runtime order remains pending.
+- Owner draft `docs/gameplay/scoring_recovered.md` on `origin/agent-25/p07` (`ec3fbeb`) line 333 (U20 summary) says the skip path `@3478 plays LevelCountUp then LevelUp`; actual jump order is `@3615 LevelUp` -> `@3691 Jump @3478` -> `@3508 LevelCountUp`, i.e. **LevelUp then LevelCountUp**, matching the normal level-up branch order. Its U20 row also still lists `B_AUDIO_ORDER`; static order is now proven, live runtime order remains pending.
 - `docs/gameplay/scoring.md` line 86 says the finish path "then reaches the same level-up check"; actual finish branch ends with `@1120 PopExecutionFlow` (returns from `Update`), so it skips `@1121`.
-- `docs/gameplay/scoring.md` line 109 says Show Choise UI sets `UseMoney=true`; bytecode `@3095` sets `UseMoney` with `EX_False`, i.e. `false` (matching `scoring_recovered.md` line 341).
-- `docs/gameplay/scoring.md` line 90 describes `SkipToEnd` playing `LevelUp`/`LevelCountUp` "before returning" without noting the `@3831/@3869` early return when `SkipStartLevel == CurrentLevel`.
+- `docs/gameplay/scoring.md` line 109 says Show Choise UI sets `UseMoney=true`; bytecode `@3095` sets `UseMoney` with `EX_False`, i.e. `false` (matching owner draft `scoring_recovered.md` line 341 on `origin/agent-25/p07`).
+- `docs/gameplay/scoring.md` line 90 lists `LevelUp`/`LevelCountUp` SE "before returning" after the conditional `OnLevelUp`/`PlayAnimation`; bytecode `@3831/@3869 PopExecutionFlowIfNot` returns before those SEs when `SkipStartLevel == CurrentLevel`, so the SEs only play when the level changed.
 - `docs/gameplay/scoring.md` lines 85-88 do not mention that `SkipToEnd` leaves the 0.05 s timer and `ExpGauge_Loop` running; the next tick plays `ExpGauge_Stop` while `LevelUp`/`LevelCountUp` may still sound.
 
 ## Changes
 
 New files only (no existing files modified):
 
-- `tools/rev/p07_agent27_probe.py` — deterministic stdlib verifier (`PROBE_VERSION = 1.1.0`): PE parsing of the shipping exe (full-body anchors, CDO immediates, property descriptor blocks, registration records, UFunction records/slots, vtable diff), repo-artifact checks (`analysis/gameplay/scoring.json`, layout JSON, event schema, decoded event scripts), pure float32/SSE models, StateProbe metadata checks (`--state-json`), emits verify JSON and vectors JSON. Supports `--skip-exe`.
-- `tests/rev/test_p07_agent27.py` — 25 unit tests covering U13 float32/SSE model and shipped vectors, B3 resolver truth table/usages, U20 static flow/vector ordering, committed verify/vectors structure, and deterministic `--skip-exe` CLI run.
+- `tools/rev/p07_agent27_probe.py` — deterministic stdlib verifier (`PROBE_VERSION = 1.1.0`, 88,483 bytes, SHA-256 `6023312b5a34e56f12d2508697cf0fad9aee1cb34db826f0bba53d39ffab29b2`): PE parsing of the shipping exe (full-body anchors, CDO immediates, property descriptor blocks, registration records, UFunction records/slots, vtable diff), repo-artifact checks (`analysis/gameplay/scoring.json`, layout JSON, event schema, decoded event scripts), pure float32/SSE models, StateProbe metadata checks (`--state-json`), emits verify JSON and vectors JSON. Supports `--skip-exe`.
+- `tests/rev/test_p07_agent27.py` — 26 unit tests (26,784 bytes, SHA-256 `412494c7d1f559492839a938c061ae55e58233adc49e22bf338c482d6d0b27c4`) covering U13 float32/SSE model and shipped vectors, B3 resolver truth table/usages, U20 static flow/vector ordering, committed verify/vectors structure (including the `GetAlcoholUpdateEffectDuration` UFunction record and `GetEndTime`/`GetStartTime` slots), and deterministic `--skip-exe` CLI run.
 - `analysis/rev/p07_agent27_verify.json` — verify artifact generated against the original exe + StateProbe metadata (`probe_version 1.1.0`, 103,744 bytes, SHA-256 `c39236157cf0191b503c9d614a1d69a676030d4de2fd65342bd7146354eaf9d9`).
 - `analysis/rev/p07_agent27_vectors.json` — deterministic vectors (12,678 bytes, SHA-256 `9918a2108c9d6d6e9f7b2647668b65293446a756320d0043a84006cae5caa191`).
 - `reports/helpers/p07-agent-27.md` — this report.
@@ -119,7 +119,7 @@ Environment: Windows, Python 3.12.10; shipping exe verified SHA-256 `9c657b7870b
    ```powershell
    python -m unittest tests.rev.test_p07_agent27 -v
    ```
-   Output: `Ran 25 tests in 0.101s` / `OK` (all 25 passed, including `test_probe_skip_exe_passes_and_is_deterministic`).
+   Output: `Ran 26 tests in 0.128s` / `OK` (all 26 passed, including `test_probe_skip_exe_passes_and_is_deterministic` and `test_verify_ufunction_records_and_table`).
 
 ## Handoff / Next steps
 

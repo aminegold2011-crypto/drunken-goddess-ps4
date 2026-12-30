@@ -313,6 +313,27 @@ class CommittedArtifactTests(unittest.TestCase):
         self.assertEqual(recs[2]["q1_name_utf16"], "UBCS_MainGameRuleDataAsset")
         self.assertEqual(recs[2]["q0_wrapper_va"], "0x144d040b0")
 
+    def test_verify_ufunction_records_and_table(self):
+        exe = self.verify["checks"]["exe"]
+        self.assertEqual(len(exe["ufunction_records"]), 1)
+        rec = exe["ufunction_records"][0]
+        self.assertTrue(rec["ok"], rec)
+        self.assertEqual(rec["name"], "GetAlcoholUpdateEffectDuration")
+        self.assertEqual(rec["exec_thunk_va"], "0x144d1e290")
+        self.assertEqual(rec["record_va"], "0x147915170")
+        entries = {e["label"]: e for e in exe["ufunction_table_entries"]}
+        self.assertEqual(len(entries), 2)
+        for e in entries.values():
+            self.assertTrue(e["ok"], e)
+        get_end = entries["UWidgetAnimation::GetEndTime"]
+        self.assertEqual(get_end["slot_va"], "0x14737c520")
+        self.assertEqual(get_end["name_ptr"], "0x14736a498")
+        self.assertEqual(get_end["exec_thunk_va"], "0x143d50e00")
+        get_start = entries["UWidgetAnimation::GetStartTime"]
+        self.assertEqual(get_start["slot_va"], "0x14737c530")
+        self.assertEqual(get_start["name_ptr"], "0x14736a6e8")
+        self.assertEqual(get_start["exec_thunk_va"], "0x143d51ce0")
+
     def test_verify_cdo_immediates(self):
         cdo = self.verify["checks"]["exe"]["cdo_immediates"]
         self.assertEqual(cdo["AlcoholUpdateEffectDuration_min_float32"], 0.5)
