@@ -1,0 +1,109 @@
+{
+  "agent": 38,
+  "task": "tam02",
+  "branch": "agent-38/help-tam02",
+  "baseline": {
+    "run_id": 52768422933,
+    "taming_scripts_artifact_id": 18248389564,
+    "taming_unity_export_artifact_id": 18249570915,
+    "scripts_root": "Assets/Scripts/Assembly-CSharp",
+    "raw_source_count": 388,
+    "recovered_dll": "C:\\taming\\export-extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "il_tool": "ilspycmd 11.3.0.10298 (-il dumps and decompiled Assembly-CSharp tree)",
+    "owner_checkpoint": "720b2fe tam02 checkpoint 3",
+    "integrated_tree": "raw export scripts + owner overrides/123 + owner wip_partial/181, rebuilt locally at C:\\taming\\integ_owner38",
+    "compile_harness": "owner taming/tam02/compile_real.py (Roslyn, 388 sources, 168 refs available locally including rebuilt firstpass DLLs)",
+    "local_integrated_compile_before": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 168,
+      "errors": 16412,
+      "files_with_errors": 265,
+      "files_zero_error": 123,
+      "files_zero_error_zero_markers": 95
+    },
+    "local_integrated_compile_after": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 168,
+      "errors": 16356,
+      "files_with_errors": 263,
+      "files_zero_error": 125,
+      "files_zero_error_zero_markers": 97
+    },
+    "delta": {
+      "errors": -56,
+      "files_with_errors": -2,
+      "files_zero_error": 2,
+      "files_zero_error_zero_markers": 2
+    },
+    "note": "Owner evidence manifest baseline was 16424 errors with 239 refs; local rebuild with the 168 refs available on agent-38 reproduced the same structure at 16412 errors/265 files and is the before/after baseline used here."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "raw_export_sha256": "27375c89c009b19ff04825a3ccb25aa1fb61f4bfed2163e278ed67b8eac15dfe",
+      "baseline_cp3_sha256": "27375c89c009b19ff04825a3ccb25aa1fb61f4bfed2163e278ed67b8eac15dfe",
+      "baseline_cp3_changed_from_raw": false,
+      "override_sha256": "260611264bef1fa0921ad7fcf9c04cd8f4e6eb79f482a1d68e742e1ccb6a3257",
+      "raw_export_bytes": 7279,
+      "override_bytes": 1887,
+      "errors_before": 14,
+      "errors_after": 0,
+      "markers_before": 31,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "confidence": "medium-high; control flow, Random calls, enum mappings and the post-fill scan are recovered from IL branch structure; defensive null/bounds guards added where Cpp2IL emitted synthetic NRE/IndexOutOfRange throw blocks",
+      "il_evidence": [
+        "ilspycmd -il -t Reception.Controllers.ReceptionDebugInitializer C:\\taming\\export-extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+        "C:\\taming\\work38\\ReceptionDebugInitializer.il (method BuildDebugGuestInfos, IL_0000..IL_0611)",
+        "ILSpy tree file Reception.Controllers/ReceptionDebugInitializer.cs"
+      ],
+      "methods_reconstructed": [
+        "ReceptionDebugInitializer.BuildDebugGuestInfos"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Fills GuestSpawnInfo[4]: when randomGuests is true each entry gets Random.Range(0,4) mapped 2=>GuestGender.F, 3=>GuestGender.M, otherwise GuestGender.None (IL_0166..IL_01d9); when false each entry copies forcedGuests[i] (IL_0005..IL_00e0).",
+        "After the fill, when randomGuests is false returns immediately (IL_0318..IL_032d). When true it scans the array (IL_0337..IL_03fd, IL_05f7..IL_0611) and returns unchanged if any entry has gender != GuestGender.None (missing unmanaged load at +0x10 + double-ceq compare, IL_03b2..IL_03d0); otherwise picks Random.Range(0,4), reads Random.value and assigns M when value >= 0.5f else F (IL_0406..IL_04ff; IL computes 0.5f < value || 0.5f - value == 0 => bool + 1 => 2=M / 1=F).",
+        "References to sender/il2cpp objects in the raw decompile were Cpp2IL decoding artifacts; the reconstruction uses the actual GuestSpawnInfo.gender field and array indexing."
+      ],
+      "notes": "No Cpp2ILHelpers markers or NoteDecompilerIssue calls remain. File compiles clean with 0 errors/0 markers."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/SpineClipRaycastFilter.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/SpineClipRaycastFilter.cs",
+      "raw_export_sha256": "61868c36c843a678f45f105226637caec28d48a3e72e84e73f42537552de601f",
+      "baseline_cp3_sha256": "1153ae309eb60cb9562d33b91cf2e3dd0e17e71a70ed65b0ae6779ab7877b348",
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_change_note": "Owner checkpoint 3 had removed the stray base._002Ector() call from the constructor in its partial WIP copy; integrated cp3 had 42 errors and 46 markers.",
+      "override_sha256": "ad99a61af440943f84cc1a547679c7919c7959465b2b8dc1b0d2799aa0e435f7",
+      "raw_export_bytes": 9131,
+      "override_bytes": 2244,
+      "errors_before": 42,
+      "errors_after": 0,
+      "markers_before": 46,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "confidence": "high; slot/clipping type check, local point conversion, world-vertex computation and even-odd crossing test follow recovered decompile and IL-derived branch semantics",
+      "il_evidence": [
+        "C:\\taming\\integ_owner38\\SpineClipRaycastFilter.cs (integrated cp3 decompiled source)",
+        "C:\\taming\\work38\\spineunity\\Spine.Unity\\SkeletonGraphic.cs (MeshOffset, MeshScale, Skeleton, rectTransform)",
+        "C:\\taming\\work38\\spine\\Spine\\ClippingAttachment.cs and VertexAttachment.cs (ComputeWorldVertices/WorldVerticesLength)",
+        "C:\\taming\\work38\\spine\\Spine\\Slot.cs (Attachment property)"
+      ],
+      "methods_reconstructed": [
+        "SpineClipRaycastFilter.IsRaycastLocationValid",
+        "SpineClipRaycastFilter.ContainsPoint",
+        "SpineClipRaycastFilter..ctor"
+      ],
+      "inferred_or_reconstructed_details": [
+        "IsRaycastLocationValid: returns true if skeleton, named slot, or clipping attachment is missing; otherwise ScreenPointToLocalPointInRectangle -> fails => false; subtracts SkeletonGraphic.meshOffset and divides by meshScale; ensures worldVertices length >= clipping.WorldVerticesLength; calls ComputeWorldVertices(slot, worldVertices); returns ContainsPoint(worldVertices, length, local point). (Original raw allocated new float[0] due to mangled length; corrected to clipping vertex length.)",
+        "ContainsPoint: standard even-odd polygon test using strictly greater-than comparison against p.y on consecutive vertex pairs (matching recovered decompiled flag expressions after removing the corrupted Unsafe.As pointer compares) and intersection x > p.x toggling inside.",
+        "Constructor default clipSlotName remains \"Cut_Cliping\" as recovered."
+      ],
+      "notes": "No Cpp2ILHelpers markers or NoteDecompilerIssue calls remain. File compiles clean with 0 errors/0 markers."
+    }
+  ]
+}
