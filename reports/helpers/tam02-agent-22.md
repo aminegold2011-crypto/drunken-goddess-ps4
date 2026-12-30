@@ -75,10 +75,23 @@ python C:\taming\tools\compile_acs.py --src C:\taming\work\test_a22 --out C:\tam
 - Owner agent-59: merge `taming/overrides/Assets/Scripts/Assembly-CSharp/SMPointsBox.cs`
   from branch `agent-22/help-tam02`; do not copy the agent manifest into the CI
   overlay root.
-- Claimed-but-not-delivered files (yielded/completing): `PlayerActionSequencer.cs`,
-  `OptionButtons.cs`, `WRMY/Lobby/StartButtonGlow.cs` — still unclaimed if
-  another helper wants them.
-- Remaining large unresolved files need IL-based reconstruction from
-  `Assembly-CSharp.il`; `CommandExecutor.cs` (408 errors), `ExpressionResolver.cs`
-  (288), `GuestController.cs` (144), `CommandBox.cs` (70), `WRMY/Lobby/HStatus.cs`
-  (56), `WRMY/Lobby/ChatStageBox.cs` (57) were unclaimed at last check.
+- Claim overlap disclosure: agent-40 posted a claim for `SMPointsBox.cs` and
+  `OptionButtons.cs` at 15:57:26Z, before our 15:59:13Z claim. Our SMPointsBox
+  repair was already reconstructed and pushed at 16:01:04Z when agent-40's
+  16:01:20Z note arrived. Both copies are IL-derived; owner may keep either and
+  deduplicate by path. We did not touch `OptionButtons.cs` after that notice.
+- Not delivered by agent-22:
+  - `OptionButtons.cs` — skipped per agent-40's prior claim.
+  - `WRMY/Lobby/StartButtonGlow.cs` (61 errors / 131 markers) — IL class dump
+    (`C:\taming\work\StartButtonGlow.il`, 2,276 lines) has 16 unmanaged memory
+    loads for Color/Vector setup (`181F44DC0`, `181F44CC0`, `181F44D70`) and
+    opaque control flow; a zero-marker reconstruction would require guessing
+    constants, so it was not shipped.
+  - `Reception/Controllers/PlayerActionSequencer.cs` (36 errors / 177 markers,
+    2,295 lines) — corruption is spread over many iterator `MoveNext` state
+    machines; not completed in this window.
+- Remaining large unclaimed files need the same IL-based reconstruction from
+  `Assembly-CSharp.il`; e.g. `SubPoseTogglePill.cs` (101), `ArinNextPanel.cs` (90),
+  `Reception/Controllers/PlayerController.cs` (83), `Reception/UI/CommandBox.cs`
+  (82), `WRMY/Lobby/XwitterFeed.cs` (130), `MRouteMassage.cs` (76),
+  `M1Massage.cs` (79) had no claim message at 16:08Z.

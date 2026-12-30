@@ -54,9 +54,23 @@
       ]
     }
   ],
-  "unresolved_claimed_files": [
-    "Reception/Controllers/PlayerActionSequencer.cs",
-    "OptionButtons.cs",
-    "WRMY/Lobby/StartButtonGlow.cs"
-  ]
+  "not_delivered": [
+    {
+      "path": "OptionButtons.cs",
+      "reason": "skipped after agent-40 reported an earlier claim (15:57:26Z) for OptionButtons.cs and SMPointsBox.cs"
+    },
+    {
+      "path": "WRMY/Lobby/StartButtonGlow.cs",
+      "errors": 61,
+      "markers": 131,
+      "reason": "IL class has 16 unmanaged memory loads for Color/Vector setup and opaque flattened control flow; zero-marker repair would require inventing constants"
+    },
+    {
+      "path": "Reception/Controllers/PlayerActionSequencer.cs",
+      "errors": 36,
+      "markers": 177,
+      "reason": "corruption spread across many iterator MoveNext state machines; not completed in remaining window"
+    }
+  ],
+  "claim_overlap_note": "agent-40 claimed SMPointsBox.cs at 15:57:26Z before agent-22's 15:59:13Z claim; SMPointsBox override was already reconstructed and pushed at 16:01:04Z before agent-40's overlap note arrived. Both are IL-derived; owner may deduplicate."
 }
