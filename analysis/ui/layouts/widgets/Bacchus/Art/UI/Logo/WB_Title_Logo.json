@@ -1,0 +1,276 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Logo/WB_Title_Logo",
+  "file": "Bacchus/Art/UI/Logo/WB_Title_Logo.uasset",
+  "asset_name": "WB_Title_Logo",
+  "counts": {
+    "exports": 13,
+    "widgets": 4,
+    "widgets_reachable": 4,
+    "slot_exports": 3,
+    "widget_slots": 3,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 3,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Title_Logo_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Title_Logo_C",
+    "class_export_index": 7,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_Title_Logo_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 12,
+    "root_widget_export": "WidgetSwitcher_20",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "WidgetSwitcher_20": "B57AC5574A78E1B1D48A44A77D19B034"
+    },
+    "default_class_object_export": "Default__WB_Title_Logo_C",
+    "default_class_object_export_index": 6,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_Title_Logo",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo",
+      "kind": "export",
+      "export_index": 1
+    },
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "WidgetSwitcher_20",
+  "widgets": [
+    {
+      "path": "WidgetSwitcher_20",
+      "name": "WidgetSwitcher_20",
+      "export_index": 8,
+      "class": "WidgetSwitcher",
+      "class_hierarchy": [
+        "WidgetSwitcher",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "WidgetSwitcher_20/LogoEn",
+        "WidgetSwitcher_20/LogoJp",
+        "WidgetSwitcher_20/Logozn"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "WidgetSwitcher_20/LogoEn",
+      "name": "LogoEn",
+      "export_index": 3,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "WidgetSwitcher_20",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_0",
+        "export_index": 9,
+        "class": "WidgetSwitcherSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 1874.0,
+            "y": 1054.0
+          },
+          "ResourceObject": {
+            "name": "BACCHUS_logo_mihon_EN",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_mihon_EN.BACCHUS_logo_mihon_EN",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "WidgetSwitcher_20/LogoJp",
+      "name": "LogoJp",
+      "export_index": 4,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "WidgetSwitcher_20",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_1",
+        "export_index": 10,
+        "class": "WidgetSwitcherSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 1874.0,
+            "y": 1054.0
+          },
+          "ResourceObject": {
+            "name": "BACCHUS_logo_mihon_JP_fix",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_mihon_JP_fix.BACCHUS_logo_mihon_JP_fix",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "WidgetSwitcher_20/Logozn",
+      "name": "Logozn",
+      "export_index": 5,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "WidgetSwitcher_20",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_2",
+        "export_index": 11,
+        "class": "WidgetSwitcherSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 1920.0,
+            "y": 1080.0
+          },
+          "ResourceObject": {
+            "name": "BACCHUS_logo_A_RGB_SC_20260416",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_A_RGB_SC_20260416.BACCHUS_logo_A_RGB_SC_20260416",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "BACCHUS_logo_A_RGB_SC_20260416",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_A_RGB_SC_20260416.BACCHUS_logo_A_RGB_SC_20260416",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:WidgetSwitcher_20/Logozn.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "BACCHUS_logo_mihon_EN",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_mihon_EN.BACCHUS_logo_mihon_EN",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:WidgetSwitcher_20/LogoEn.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "BACCHUS_logo_mihon_JP_fix",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_mihon_JP_fix.BACCHUS_logo_mihon_JP_fix",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:WidgetSwitcher_20/LogoJp.Brush.ResourceObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "title",
+    "groups": [
+      "title"
+    ]
+  }
+}
