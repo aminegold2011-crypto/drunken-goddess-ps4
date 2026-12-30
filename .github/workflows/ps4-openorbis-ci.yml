@@ -1,0 +1,107 @@
+name: ps4-openorbis-ci
+
+on:
+  push:
+    branches:
+      - main
+      - agent-6/c03
+    paths:
+      - 'scripts/ps4/**'
+      - '.github/workflows/ps4-openorbis-ci.yml'
+  pull_request:
+    paths:
+      - 'scripts/ps4/**'
+      - '.github/workflows/ps4-openorbis-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ps4-openorbis-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  openorbis-hello-elf:
+    name: OpenOrbis v0.5.4 hello_world ELF (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENORBIS_VERSION: v0.5.4
+      OPENORBIS_LLVM: "18"
+      OPENORBIS_PREFIX: /opt/pacbrew/ps4/openorbis
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Runner information
+        run: |
+          uname -a
+          cat /etc/os-release
+          df -h / /opt "$HOME" || true
+
+      - name: Prepare archive cache directory
+        run: mkdir -p "$HOME/.cache/openorbis"
+
+      - name: Cache verified OpenOrbis release archive
+        id: cache-openorbis
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/openorbis
+          key: openorbis-${{ runner.os }}-${{ runner.arch }}-v0.5.4-llvm18-3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526
+
+      - name: Install OpenOrbis v0.5.4 (pinned SHA-256)
+        run: bash scripts/ps4/install-openorbis.sh --install-deps --prefix "$OPENORBIS_PREFIX"
+
+      - name: Record installed toolchain and host tool versions
+        run: |
+          source "$OPENORBIS_PREFIX/env.sh"
+          echo "OO_PS4_TOOLCHAIN=$OO_PS4_TOOLCHAIN"
+          echo "OO_PS4_TOOLCHAIN_VERSION=$OO_PS4_TOOLCHAIN_VERSION"
+          echo "--- INSTALL_INFO ---"
+          cat "$OPENORBIS_PREFIX/INSTALL_INFO"
+          echo "--- host tools ---"
+          clang --version | head -n 1
+          clang++ --version | head -n 1
+          ld.lld --version | head -n 1
+          make --version | head -n 1
+          echo "--- installed linux tools ---"
+          file "$OPENORBIS_PREFIX/bin/linux/create-fself" \
+               "$OPENORBIS_PREFIX/bin/linux/create-gp4" \
+               "$OPENORBIS_PREFIX/bin/linux/readoelf" \
+               "$OPENORBIS_PREFIX/bin/linux/PkgTool.Core" || true
+          echo "--- installed tool hashes ---"
+          cat "$OPENORBIS_PREFIX/TOOL_SHA256SUMS"
+          echo "--- disk usage ---"
+          du -sh "$OPENORBIS_PREFIX" "$HOME/.cache/openorbis"
+
+      - name: Build upstream hello_world PS4 ELF
+        run: |
+          bash scripts/ps4/build-hello.sh \
+            --toolchain "$OPENORBIS_PREFIX" \
+            --out-dir "$RUNNER_TEMP/ps4-hello"
+
+      - name: Show ELF verification evidence
+        run: |
+          cd "$RUNNER_TEMP/ps4-hello"
+          echo "--- files ---"
+          ls -l hello_world.elf hello_world.oelf eboot.bin
+          echo "--- SHA256SUMS ---"
+          cat SHA256SUMS
+          echo "--- file(1) ---"
+          cat file.txt 2>/dev/null || true
+          echo "--- readoelf --headers hello_world.oelf ---"
+          sed -n '1,160p' readoelf-headers.txt
+          echo "--- readoelf --headers hello_world.elf ---"
+          sed -n '1,80p' readoelf-elf-headers.txt
+          echo "--- readoelf --all hello_world.oelf (first 100 lines) ---"
+          sed -n '1,100p' readoelf-all.txt
+          echo "--- build.log ---"
+          cat build.log
+
+      - name: Cleanup summary
+        if: always()
+        run: |
+          df -h / /opt "$HOME" || true
