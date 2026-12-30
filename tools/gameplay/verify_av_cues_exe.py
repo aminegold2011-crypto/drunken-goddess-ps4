@@ -5,7 +5,7 @@ This is an independent static check of tools/gameplay/recover_av_cues.py's `V`
 table and analysis/gameplay/av_cues_recovered.json against the original Windows
 UE 5.8 executable (never committed to the repo).  It does NOT modify the exe.
 
-For each of the 40 recovered AV/visual/dialogue command handlers it checks:
+For every recovered AV/visual/dialogue command handler it checks:
   1. ctor and Execute addresses lie in an executable section and both are .pdata
      function starts (with Execute's .pdata function range containing the
      recorded `execute_continuation` when present);

@@ -400,6 +400,126 @@ def select_pause_movie(*, playing: bool) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Ending / death-call dismissal controls
+# ---------------------------------------------------------------------------
+
+def select_hide_death_call(
+    *,
+    world_present: bool = True,
+    entry_found: bool = True,
+    handle_present: bool = True,
+    skip: bool = False,
+    fade_seconds: float = 1.0,
+    wait: bool = True,
+) -> dict:
+    """HideDeathCall Execute 0x144d7ee70 (ctor 0x144d7ee30 defaults 1.0/true).
+
+    * Resolves world via vtable+0x170, validates the death-call weak handle
+      through 0x144ce5640 and looks the entry up in [world+0x9e8] via
+      0x142f072e0; missing world/handle/entry/+0x38 returns false without fade.
+    * Skip flag 0x144d56750 forces effective fade to 0.0, else FadeSeconds.
+      Calls 0x144d57dc0(entry, effective_fade).
+    * Blocks (returns true) only when Wait && effective_fade > 0, using timer
+      0x144d563d0(effective_fade); abort slot85 is base cancel 0x144d563a0.
+    """
+    if not world_present or not handle_present:
+        return {
+            "outcome": "noop",
+            "reason": "missing_world_or_death_call_handle",
+            "apply_fade": False,
+            "blocks": False,
+            "returns": False,
+            "confidence": CONFIRMED_EXE,
+        }
+    if not entry_found:
+        return {
+            "outcome": "noop",
+            "reason": "death_call_entry_not_found",
+            "apply_fade": False,
+            "blocks": False,
+            "returns": False,
+            "confidence": CONFIRMED_EXE,
+        }
+    fade = 0.0 if skip else float(fade_seconds)
+    blocks = bool(wait and fade > 0.0)
+    return {
+        "outcome": "dismiss_and_wait" if blocks else "dismiss_immediately",
+        "entry_lookup": "0x142f072e0",
+        "apply_fade": True,
+        "apply_fade_call": "0x144d57dc0",
+        "fade_effective": fade,
+        "blocks": blocks,
+        "returns": blocks,
+        "timer_seconds": fade if blocks else None,
+        "abort_call": "0x144d563a0",
+        "confidence": CONFIRMED_EXE,
+    }
+
+
+def select_hide_ending(
+    *,
+    target_found: bool = True,
+    object_found: bool = True,
+    wait: bool = True,
+    already_hiding: bool = False,
+    fade_seconds: float = 0.0,
+    keep_back_seconds: float = 0.0,
+) -> dict:
+    """HideEnding Execute 0x144d7f010 (ctor 0x144d7ef80 defaults 0.0/0.0/true).
+
+    * Unbinds any prior delegate at [+0xa8]+0x380 (handle +0xb0), resolves the
+      target via 0x144cee190/0x144d61f60(...,"HideEnding") and world object via
+      0x144d61d40(world, ...,"HideEnding"); lookup/validation failure returns
+      false without applying.
+    * Calls 0x144d99770(obj, FadeSeconds, KeepBackSeconds).
+    * Blocks (returns true) only when Wait && obj+0x3b4 == 0: stores obj at
+      +0xa8, arms timer 0x144d563d0(this, 0.0), binds callback 0x144d7f1f0 at
+      obj+0x380 (handle +0xb0); callback clears state and jumps to base finish
+      0x144d56700. Otherwise returns false immediately after applying.
+    * Abort slot85 0x144d7efc0 unbinds/clears and jumps to base cancel
+      0x144d563a0.
+    """
+    if not target_found:
+        return {
+            "outcome": "noop",
+            "reason": "hide_ending_target_not_found",
+            "apply_hide": False,
+            "blocks": False,
+            "returns": False,
+            "confidence": CONFIRMED_EXE,
+        }
+    if not object_found:
+        return {
+            "outcome": "noop",
+            "reason": "hide_ending_world_object_not_found",
+            "apply_hide": False,
+            "blocks": False,
+            "returns": False,
+            "confidence": CONFIRMED_EXE,
+        }
+    blocks = bool(wait and not already_hiding)
+    reason = None
+    if not blocks:
+        reason = "wait_false" if not wait else "ending_already_hiding_obj_flag_0x3b4"
+    return {
+        "outcome": "apply_hide_and_wait" if blocks else "apply_hide_and_return_false",
+        "reason": reason,
+        "apply_hide": True,
+        "apply_hide_call": "0x144d99770",
+        "fade_seconds": float(fade_seconds),
+        "keep_back_seconds": float(keep_back_seconds),
+        "blocks": blocks,
+        "returns": blocks,
+        "timer_seconds": 0.0 if blocks else None,
+        "finish_callback": "0x144d7f1f0" if blocks else None,
+        "finish_jump": "0x144d56700",
+        "abort_call": "0x144d7efc0",
+        "base_cancel_call": "0x144d563a0",
+        "confidence": CONFIRMED_EXE,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Fam animation / dialogue voice routing
 # ---------------------------------------------------------------------------
 

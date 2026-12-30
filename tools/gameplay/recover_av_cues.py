@@ -30,7 +30,7 @@ from pathlib import Path
 
 SCHEMA = "dgps4.av-cues-recovered/1"
 GENERATOR = "tools/gameplay/recover_av_cues.py"
-GENERATOR_VERSION = "1.1.0"
+GENERATOR_VERSION = "1.2.0"
 TASK = "p13"
 
 EXE_FILE = "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
@@ -677,6 +677,52 @@ V["StopFullscreenFlipbook"] = dict(
     ],
     evidence=["ctor 0x144d8c130: +0x98=0xbf800000 (-1.0f), +0x9c=0, +0xa0/+0xa8=0, +0xb0=0",
               "Execute 0x144d8c290 (415 B): string \"Stopped\" at 0x144d8c388; 0x144d58b50; 0x144d80150; 0x144d563d0"])
+V["HideDeathCall"] = dict(
+    av_kind="visual", channels=["ending_call"], action="hide_call",
+    ctor="0x144d7ee30", vtable="0x147865c98", execute="0x144d7ee70",
+    helpers={"slot85_cancel": "0x144d563a0", "world_getter": "0x144d56740",
+             "skip_getter": "0x144d56750", "entry_lookup": "0x142f072e0",
+             "apply_fade": "0x144d57dc0", "timer_set": "0x144d563d0"},
+    defaults={"FadeSeconds": 1.0, "Wait": True},
+    property_offsets={"FadeSeconds": "0x98 (float32)", "Wait": "0x9c (bool8)"},
+    confidence="confirmed_exe",
+    rules=[
+        "Ctor 0x144d7ee30 calls base 0x144d56330, sets vtable 0x147865c98, FadeSeconds (+0x98) = 1.0f, Wait (+0x9c) = true.",
+        "Execute 0x144d7ee70 (264 B): gets world via vtable+0x170; resolves/validates the current death-call weak handle through 0x144ce5640 and looks up the entry in [world+0x9e8] via 0x142f072e0; returns false when the entry or its +0x38 handle is missing.",
+        "If command skip flag 0x144d56750(this) is true, effective fade = 0.0; else effective fade = FadeSeconds (+0x98). Calls 0x144d57dc0(entry, effective_fade) to dismiss the death call.",
+        "If Wait (+0x9c) != 0 and effective fade > 0.0, arms timer 0x144d563d0(this, effective_fade) and returns true; otherwise returns false immediately.",
+        "Slot85 is base cancel 0x144d563a0. 1 export CS_EVENT_END05_00 export 6 sets no properties (defaults FadeSeconds=1.0, Wait=true).",
+    ],
+    evidence=[
+        "ctor 0x144d7ee30: call 0x144d56330; lea vtable 0x147865c98; mov dword [rbx+0x98]=0x3f800000 (1.0f); mov byte [rbx+0x9c]=1",
+        "Execute 0x144d7ee70 (264 B): call [rax+0x170] world; call 0x144ce5640 + weakptr validation; lea rcx,[rsi+0x9e8]; call 0x142f072e0; cmp qword [rax+0x38],0; call 0x144d56750 skip check; movss xmm6,[rdi+0x98] / xorps fallback 0.0; call 0x144d57dc0; cmp byte [rdi+0x9c],0; comiss xmm6,xmm7; jbe return_false; call 0x144d563d0; mov al,1",
+        "vtable 0x147865c98 slot84=0x144d7ee70, slot85=0x144d563a0"])
+V["HideEnding"] = dict(
+    av_kind="visual", channels=["ending_call"], action="hide",
+    ctor="0x144d7ef80", vtable="0x147865fc0", execute="0x144d7f010",
+    helpers={"slot85_cancel": "0x144d7efc0", "target_subsystem": "0x144cee190",
+             "target_lookup": "0x144d61f60", "world_object_lookup": "0x144d61d40",
+             "apply_hide": "0x144d99770", "delegate_bind": "0x144485b40",
+             "timer_set": "0x144d563d0", "finish_callback": "0x144d7f1f0",
+             "base_finish": "0x144d56700"},
+    defaults={"FadeSeconds": 0.0, "KeepBackSeconds": 0.0, "Wait": True},
+    property_offsets={"FadeSeconds": "0x98 (float32)", "KeepBackSeconds": "0x9c (float32)",
+                      "Wait": "0xa0 (bool8)", "state": "0xa8 weakptr / 0xb0 handle id"},
+    confidence="confirmed_exe",
+    rules=[
+        "Ctor 0x144d7ef80 calls base 0x144d56330, sets vtable 0x147865fc0, zeroes FadeSeconds (+0x98) and KeepBackSeconds (+0x9c) as one qword, zeroes state +0xa8/+0xb0, and sets Wait (+0xa0) = true.",
+        "Execute 0x144d7f010 (475 B): first unbinds any previous delegate at (+0xa8)+0x380 using handle +0xb0 (0x141176cc0) and clears +0xa8/+0xb0.",
+        "Resolves the HideEnding target via 0x144cee190 -> [+0x118] -> [+0x390]/+0x388 and 0x144d61f60(..., \"HideEnding\"), validates it through 0x143dbe0a0, then resolves the world object via vtable+0x170 and 0x144d61d40(world, object, \"HideEnding\") and validates through 0x144ce8290.",
+        "Calls 0x144d99770(obj, FadeSeconds (+0x98), KeepBackSeconds (+0x9c)) to hide the ending with those fades. Returns false without calling it if either target/object lookup or validation fails.",
+        "If target found, Wait (+0xa0) != 0 and obj+0x3b4 == 0: stores obj at +0xa8, arms timer 0x144d563d0(this, 0.0), binds callback 0x144d7f1f0 at obj+0x380 via 0x144485b40 (handle stored at +0xb0) and returns true; if Wait==0 or obj+0x3b4 != 0 it returns false immediately after apply.",
+        "Finish callback 0x144d7f1f0 unbinds the delegate, clears +0xa8/+0xb0 and jumps to base finish 0x144d56700. Slot85 0x144d7efc0 unbinds, clears state and jumps to base cancel 0x144d563a0.",
+        "11 exports (CS_Battle_GameOver, CS_EVENT_100_00, CS_EVENT_CHALLENGE_100_00, CS_EVENT_END02/03/05/06/07_01, etc.); script properties FadeSeconds and KeepBackSeconds override ctor defaults when serialized.",
+    ],
+    evidence=[
+        "ctor 0x144d7ef80: call 0x144d56330; mov byte [rbx+0xa0]=1; lea vtable 0x147865fc0; xor eax,eax; mov qword [rbx+0x98]=rax; mov qword [rbx+0xa8]=rax; mov qword [rbx+0xb0]=rax",
+        "Execute 0x144d7f010 (475 B): unbind [rbx+0xa8]+0x380 with handle [rbx+0xb0]; call 0x144cee190; [rax+0x118]; [rdx+0x390]; add rdx,0x388; lea r8='HideEnding' at 0x144d7f092; call 0x144d61f60; call 0x143dbe0a0; world via [rax+0x170]; lea r8='HideEnding' at 0x144d7f119; call 0x144d61d40; call 0x144ce8290; movss xmm2,[rbx+0x9c]; movss xmm1,[rbx+0x98]; call 0x144d99770; cmp byte [rbx+0xa0],0 / cmp byte [rdi+0x3b4],0; call 0x144d563d0; call 0x144485b40 (r9=0x144d7f1f0); mov [rbx+0xb0]=handle; return true",
+        "Execute alternate/failure paths jump 0x144d7f1de -> xor al,al (return false); slot85 0x144d7efc0 calls 0x141176cc0 then jmp 0x144d563a0; callback 0x144d7f1f0 calls 0x141176cc0 then jmp 0x144d56700",
+        "vtable 0x147865fc0 slot84=0x144d7f010, slot85=0x144d7efc0"])
 
 
 def sha256_file(path: Path) -> str:
@@ -1465,13 +1511,17 @@ class Resolver:
         base = logical.rsplit("/", 1)[-1] if isinstance(logical, str) else None
         a = self.script_by_asset_path.get(logical) or self.script_by_basename.get(base)
         if a:
-            return {
-                "role": role, "logical_path": logical, "kind": "event_script", "status": "resolved",
+            canonical = a.get("asset_path") or logical
+            ref = {
+                "role": role, "logical_path": canonical, "kind": "event_script", "status": "resolved",
                 "resolution": "story_bundle.assets asset_path/basename",
                 "script_id": a.get("script_id"), "basename": a.get("basename"), "asset_path": a.get("asset_path"),
                 "category": a.get("category"), "relative_path": a.get("relative_path"),
                 "sha256": a.get("sha256"), "hash_kind": "uasset_sha256", "confidence": "confirmed_asset",
             }
+            if canonical != logical:
+                ref["reference_token"] = logical
+            return ref
         return {
             "role": role, "logical_path": logical, "kind": "event_script", "status": "unresolved",
             "resolution": "script_not_found_in_story_bundle", "confidence": "blocker",
@@ -1540,7 +1590,8 @@ def summarize_ref(ref):
               "raw_size", "format", "sample_rate", "channels", "category", "backend", "media_source",
               "flipbook", "fps", "frame_count", "duration_seconds", "uasset_rel", "uasset_chunk",
               "main_export_public_hash", "cooked_class", "script_id", "basename", "relative_path",
-              "explicit_voice", "tag", "movie_name", "movie_package_path", "da_comic_movie"):
+              "explicit_voice", "tag", "movie_name", "movie_package_path", "da_comic_movie",
+              "reference_token"):
         if k in ref and ref[k] is not None:
             out[k] = ref[k]
     if ref.get("blockers"):

@@ -161,7 +161,7 @@ def describe_ref(r: dict) -> str:
 def render_command_sections(d: dict) -> list[str]:
     lines = []
     cmds = d["command_semantics"]
-    lines.append("### 4.1 Command summary (40 commands)")
+    lines.append(f"### 4.1 Command summary ({len(cmds)} commands)")
     lines.append("")
     lines.append("| Command | av_kind | channels | action | confidence | ctor | execute | vtable | execute_continuation |")
     lines.append("|---|---|---|---|---|---|---|---|---|")
@@ -312,7 +312,7 @@ def render_assets(d: dict) -> list[str]:
                  "values come from cooked package manifests. No original media is committed; hashes identify "
                  "the exact real asset in the local original cache.")
     lines.append("")
-    lines.append("### 7.1 Audio waves (769)")
+    lines.append(f"### 7.1 Audio waves ({len(a['audio_waves'])})")
     lines.append("")
     lines.append("| category | asset_name | logical_path | fragment_path | format | Hz/ch | ms | raw_bytes | sha256 (PCM) | uasset_rel |")
     lines.append("|---|---|---|---|---|---|---|---|---|---|")
@@ -331,7 +331,7 @@ def render_assets(d: dict) -> list[str]:
                  "`hypothesis_name_convention` for text-key voice waves (656; see section 8).")
     lines.append("")
 
-    lines.append("### 7.2 SoundCues (5)")
+    lines.append(f"### 7.2 SoundCues ({len(a['audio_sound_cues'])})")
     lines.append("")
     for c in a["audio_sound_cues"]:
         lines.append(f"#### {c['asset_name']}")
@@ -351,7 +351,7 @@ def render_assets(d: dict) -> list[str]:
         lines.append(f"Member hashes: {', '.join(code(h) for h in c['member_sha256s'])}")
         lines.append("")
 
-    lines.append("### 7.3 Movies (20 script movies)")
+    lines.append(f"### 7.3 Movies ({len(a['movies'])} script movies)")
     lines.append("")
     for m in a["movies"]:
         lines.append(f"#### {m['movie_name']} — {code(m['logical_path'])}")
@@ -539,7 +539,7 @@ def render_voice_links(d: dict) -> list[str]:
             cell(m.get("confidence")), cell("; ".join(m.get("blockers") or [])),
         ]) + " |")
     lines.append("")
-    lines.append("### 8.3 Complete text-key -> voice wave map (663 keys)")
+    lines.append(f"### 8.3 Complete text-key -> voice wave map ({len(vl['keys'])} keys)")
     lines.append("")
     lines.append("| text_key | text_table | status | lookup_path | sha256 (PCM) | fragment_path | confidence |")
     lines.append("|---|---|---|---|---|---|---|")
@@ -560,15 +560,17 @@ def render_script_tables(d: dict) -> list[str]:
     by_script = {}
     for e in events:
         by_script.setdefault(e["script_id"], []).append(e)
-    lines.append("## 9. Per-script / per-scene cue tables (126 scripts, 1770 cue events)")
+    with_events = sum(1 for s in scripts if s["cue_event_count"] > 0)
+    without_events = len(scripts) - with_events
+    lines.append(f"## 9. Per-script / per-scene cue tables ({len(scripts)} scripts, {len(events)} cue events)")
     lines.append("")
-    lines.append("Every EventScript in `story_bundle.json` is listed. 106 scripts contain one or more AV cue "
-                 "events; 20 scripts contain none and are listed explicitly with their export counts. Every "
+    lines.append(f"Every EventScript in `story_bundle.json` is listed. {with_events} scripts contain one or more AV cue "
+                 f"events; {without_events} scripts contain none and are listed explicitly with their export counts. Every "
                  "event row records the top-level export index, the command, the merged effective properties "
                  "(serialized observed values plus recovered ctor defaults), and every resolved/unresolved "
                  "asset reference with status, confidence and hash evidence.")
     lines.append("")
-    lines.append("### 9.1 Script index (126)")
+    lines.append(f"### 9.1 Script index ({len(scripts)})")
     lines.append("")
     lines.append("| script | category | exports | cue events | cue commands | asset kinds (refs) | unresolved/context | sha256 (uasset) | relative_path |")
     lines.append("|---|---|---|---|---|---|---|---|---|")
@@ -742,24 +744,24 @@ def render_unresolved(d: dict) -> list[str]:
     lines.append("")
     lines.append("Summary: " + html_code_json(u["summary"]))
     lines.append("")
-    lines.append("### 12.1 Known semantic blockers (9)")
+    lines.append(f"### 12.1 Known semantic blockers ({len(u['known_semantic_blockers'])})")
     lines.append("")
     for i, b in enumerate(u["known_semantic_blockers"], 1):
         lines.append(f"{i}. {b}")
     lines.append("")
-    lines.append("### 12.2 Missing or partial assets (6)")
+    lines.append(f"### 12.2 Missing or partial assets ({len(u['missing_or_partial_assets'])})")
     lines.append("")
     for x in u["missing_or_partial_assets"]:
         lines.append(f"- {code(x.get('logical_path'))} — kind={x.get('kind')} status={x.get('status')} "
                      f"confidence={x.get('confidence')}: {'; '.join(x.get('blockers') or [])}")
     lines.append("")
-    lines.append("### 12.3 Context-dependent assets (15)")
+    lines.append(f"### 12.3 Context-dependent assets ({len(u['context_dependent_assets'])})")
     lines.append("")
     for x in u["context_dependent_assets"]:
         lines.append(f"- {code(x.get('logical_path'))} — kind={x.get('kind')} status={x.get('status')} "
                      f"confidence={x.get('confidence')}: {'; '.join(x.get('blockers') or [])}")
     lines.append("")
-    lines.append("### 12.4 Partial / ctor-default-only command handlers (19)")
+    lines.append(f"### 12.4 Partial / ctor-default-only command handlers ({len(u['partial_or_ctor_only_handlers'])})")
     lines.append("")
     lines.append(", ".join(code(x) for x in u["partial_or_ctor_only_handlers"]))
     lines.append("")
@@ -826,8 +828,9 @@ def render_doc(d: dict, verify_path: Path) -> str:
     lines.append("")
     lines.append("This package contains:")
     lines.append("")
-    lines.append("- `analysis/gameplay/av_cues_recovered.json` — full machine-readable recovery (40 command "
-                 "semantics, 126 scripts, 1770 cue events, asset catalogs with hashes, voice links, cross-checks, "
+    lines.append(f"- `analysis/gameplay/av_cues_recovered.json` — full machine-readable recovery "
+                 f"({len(d['command_semantics'])} command semantics, {len(d['scripts'])} scripts, "
+                 f"{len(d['cue_events'])} cue events, asset catalogs with hashes, voice links, cross-checks, "
                  "unresolved/blocker lists).")
     lines.append("- `tools/gameplay/recover_av_cues.py` — deterministic static recovery generator (JSON writer, "
                  "`--check` verifies regenerated JSON byte-for-byte).")
@@ -880,7 +883,7 @@ def render_doc(d: dict, verify_path: Path) -> str:
     lines.append(f"- asset table counts: " + ", ".join(
         f"`{k}`={v}" for k, v in sorted(cc["asset_tables"].items())))
     lines.append("")
-    lines.append("### 2.1 Inputs (18 manifests, hashes recorded in JSON)")
+    lines.append(f"### 2.1 Inputs ({len(d['inputs'])} manifests, hashes recorded in JSON)")
     lines.append("")
     lines.append("| input | bytes | sha256 |")
     lines.append("|---|---|---|")
@@ -904,7 +907,7 @@ def render_doc(d: dict, verify_path: Path) -> str:
                  "records every defaulted field.")
     lines.append("")
 
-    lines.append("## 4. Command semantics (40 AV commands)")
+    lines.append(f"## 4. Command semantics ({len(d['command_semantics'])} AV commands)")
     lines.append("")
     lines.extend(render_command_sections(d))
     lines.extend(render_video_rules(d))
@@ -952,8 +955,9 @@ def render_doc(d: dict, verify_path: Path) -> str:
                  "`non_script_cue_sources` holds SoundCue/chooser/Fam/StaffRoll context.")
     lines.append("- Runtime cue selection logic proven from the exe is implemented in "
                  "`tools/gameplay/av_cue_rules.py` and tested deterministically in "
-                 "`tests/gameplay/test_av_cues.py`; do not invent selection logic for the 19 ctor-only "
-                 "handlers until their Execute control flow is decoded further.")
+                 "`tests/gameplay/test_av_cues.py`; do not invent selection logic for the "
+                 f"{len(d['unresolved']['partial_or_ctor_only_handlers'])} ctor-only handlers until their "
+                 "Execute control flow is decoded further.")
     lines.append("- Confirmed runtime-facing audio facts: `PlaySE` plays a simple one-shot through "
                  "`0x144d4ec80` only when Name empty/FadeIn<=0/Sound loop flag false/keep false (104 of 116 "
                  "script uses), otherwise extended `0x144d4e820`; fast-forward skip drops plain one-shots and "
@@ -967,10 +971,13 @@ def render_doc(d: dict, verify_path: Path) -> str:
                  "all SHA-256 matched, 0 mismatches); prepared movies `/app0/movies/movie_XX.mp4` "
                  "(85 passed, action fragment SHA-256/raw_size matched) and uniform720 "
                  "`/app0/assets/video/movie_XX.mp4` (85 entries, 1280x720 H.264/AAC, 84 with audio).")
-    lines.append("- Remaining honest gaps: see section 12 (19 partial Execute handlers, 9 semantic blockers, "
-                 "15 context-dependent asset refs, 6 missing/partial assets, 5 missing voice text keys, "
-                 "1 path-only LevelSequence; auto text-key voice mapping is a name-convention hypothesis, not "
-                 "instruction-proven).")
+    u = d["unresolved"]
+    lines.append(f"- Remaining honest gaps: see section 12 ({len(u['partial_or_ctor_only_handlers'])} partial "
+                 f"Execute handlers, {len(u['known_semantic_blockers'])} semantic blockers, "
+                 f"{len(u['context_dependent_assets'])} context-dependent asset refs, "
+                 f"{len(u['missing_or_partial_assets'])} missing/partial assets, "
+                 f"{u['summary']['missing_voice_text_keys']} missing voice text keys, 1 path-only LevelSequence; "
+                 "auto text-key voice mapping is a name-convention hypothesis, not instruction-proven).")
     lines.append("")
     return "\n".join(lines)
 

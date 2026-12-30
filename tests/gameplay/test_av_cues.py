@@ -41,8 +41,8 @@ EXE_PATH = Path(
     r"\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
 )
 
-JSON_SHA256 = "617c88adcf3c051abe948f37524f10c33d85600418272eef86713365f29af03f"
-JSON_BYTES = 6836373
+JSON_SHA256 = "25f47d646129ac437d171a33358c6ec7e9cf89024f5481737607dd5f15f73b73"
+JSON_BYTES = 6852781
 EXE_SHA256 = "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
 EXE_SIZE = 151393064
 
@@ -84,7 +84,7 @@ class TestJsonArtifactAndProvenance(unittest.TestCase):
     def test_top_level_schema_and_source(self):
         d = self.doc
         self.assertEqual(d["schema"], "dgps4.av-cues-recovered/1")
-        self.assertEqual(d["generator_version"], "1.1.0")
+        self.assertEqual(d["generator_version"], "1.2.0")
         self.assertEqual(d["task"], "p13")
         self.assertEqual(d["generator"], "tools/gameplay/recover_av_cues.py")
         self.assertEqual(d["source_exe"]["sha256"], EXE_SHA256)
@@ -162,6 +162,8 @@ class TestCommandSemantics(unittest.TestCase):
         "CountUpFamAlcoholMax": ("0x144d69380", "0x144d69520", "0x1478628f8"),
         "Dialogue": ("0x144d7bee0", "0x144d7c790", "0x147860f98"),
         "DialogueNoVoice": ("0x144d7e720", "0x144d7c790", "0x147860f98"),
+        "HideDeathCall": ("0x144d7ee30", "0x144d7ee70", "0x147865c98"),
+        "HideEnding": ("0x144d7ef80", "0x144d7f010", "0x147865fc0"),
         "HideFullscreenMovie": ("0x144d7f400", "0x144d7f430", "0x14786f238"),
         "PauseMovie": ("0x144d80080", "0x144d800b0", "0x1478721f0"),
         "PlayBGM": ("0x144d646d0", "0x144d64890", "0x147872510"),
@@ -198,8 +200,8 @@ class TestCommandSemantics(unittest.TestCase):
         "WaitPickKeyItems": ("0x144d76870", "0x144d77b90", "0x147892fe8"),
     }
 
-    def test_all_40_commands_and_addresses(self):
-        self.assertEqual(len(self.cmds), 40)
+    def test_all_commands_and_addresses(self):
+        self.assertEqual(len(self.cmds), 42)
         self.assertEqual(set(self.cmds), set(self.EXPECTED_ADDRESSES))
         for name, (ctor, execute, vtable) in self.EXPECTED_ADDRESSES.items():
             spec = self.cmds[name]
@@ -218,8 +220,8 @@ class TestCommandSemantics(unittest.TestCase):
         self.assertEqual(shared["0x144d6a3b0"], 3)  # PlayFamAnim family
         self.assertEqual(shared["0x144d7b470"], 2)  # Accept/ChoiceDialogue
         self.assertEqual(shared["0x144d7c790"], 3)  # Dialogue family
-        # 21 fully confirmed Execute handlers + 19 ctor-default-only handlers.
-        self.assertEqual(sum(1 for v in self.cmds.values() if v["confidence"] == "confirmed_exe"), 21)
+        # 23 fully confirmed Execute handlers + 19 ctor-default-only handlers.
+        self.assertEqual(sum(1 for v in self.cmds.values() if v["confidence"] == "confirmed_exe"), 23)
         partial = {n for n, v in self.cmds.items() if v["confidence"] == "confirmed_exe_ctor_defaults"}
         self.assertEqual(partial, set(self.doc["unresolved"]["partial_or_ctor_only_handlers"]))
         self.assertEqual(len(partial), 19)
@@ -228,7 +230,7 @@ class TestCommandSemantics(unittest.TestCase):
         counts = collections.Counter(e["command"] for e in self.events)
         self.assertEqual(counts, collections.Counter(self.doc["cross_checks"]["counts_by_command"]))
         self.assertEqual(set(counts), set(self.cmds))
-        self.assertEqual(sum(counts.values()), 1770)
+        self.assertEqual(sum(counts.values()), 1782)
         for name in self.cmds:
             self.assertGreater(counts[name], 0, name)
 
@@ -486,6 +488,69 @@ class TestCommandSemantics(unittest.TestCase):
         self.assertIn("FadeSeconds", e["defaulted_properties"])
         self.assertEqual(e["asset_refs"][0]["logical_path"], "/Game/Bacchus/Audio/SE/Blackout")
         self.assertEqual(e["asset_refs"][0]["status"], "resolved")
+
+    def test_hidedeathcall_and_hideending_semantics(self):
+        hdc = self.cmds["HideDeathCall"]
+        self.assertEqual(hdc["confidence"], "confirmed_exe")
+        self.assertEqual(hdc["defaults"], {"FadeSeconds": 1.0, "Wait": True})
+        self.assertEqual((hdc["action"], hdc["av_kind"], hdc["channels"]),
+                         ("hide_call", "visual", ["ending_call"]))
+        self.assertEqual(hdc["helpers"]["apply_fade"], "0x144d57dc0")
+        self.assertEqual(hdc["helpers"]["entry_lookup"], "0x142f072e0")
+        self.assertEqual(hdc["helpers"]["timer_set"], "0x144d563d0")
+        self.assertEqual(hdc["property_offsets"],
+                         {"FadeSeconds": "0x98 (float32)", "Wait": "0x9c (bool8)"})
+        ev = [e for e in self.events if e["command"] == "HideDeathCall"]
+        self.assertEqual(len(ev), 1)
+        self.assertEqual((ev[0]["script_basename"], ev[0]["export_index"]),
+                         ("CS_EVENT_END05_00", 6))
+        self.assertEqual(ev[0]["effective_properties"], {"FadeSeconds": 1.0, "Wait": True})
+        self.assertEqual(sorted(ev[0]["defaulted_properties"]), ["FadeSeconds", "Wait"])
+        self.assertEqual(ev[0]["asset_refs"], [])
+        r = rules.select_hide_death_call(
+            fade_seconds=ev[0]["effective_properties"]["FadeSeconds"],
+            wait=ev[0]["effective_properties"]["Wait"],
+        )
+        self.assertTrue(r["blocks"])
+        self.assertEqual(r["timer_seconds"], 1.0)
+
+        he = self.cmds["HideEnding"]
+        self.assertEqual(he["confidence"], "confirmed_exe")
+        self.assertEqual(he["defaults"],
+                         {"FadeSeconds": 0.0, "KeepBackSeconds": 0.0, "Wait": True})
+        self.assertEqual((he["action"], he["av_kind"], he["channels"]),
+                         ("hide", "visual", ["ending_call"]))
+        self.assertEqual(he["helpers"]["apply_hide"], "0x144d99770")
+        self.assertEqual(he["helpers"]["finish_callback"], "0x144d7f1f0")
+        self.assertEqual(he["helpers"]["base_finish"], "0x144d56700")
+        self.assertEqual(he["property_offsets"]["FadeSeconds"], "0x98 (float32)")
+        self.assertEqual(he["property_offsets"]["KeepBackSeconds"], "0x9c (float32)")
+        self.assertEqual(he["property_offsets"]["Wait"], "0xa0 (bool8)")
+        events = [e for e in self.events if e["command"] == "HideEnding"]
+        self.assertEqual(len(events), 11)
+        self.assertEqual({e["script_basename"] for e in events}, {
+            "CS_Battle_GameOver", "CS_EVENT_100_00", "CS_EVENT_CHALLENGE_100_00",
+            "CS_EVENT_END02_00", "CS_EVENT_END03_00", "CS_EVENT_END05_00",
+            "CS_EVENT_END06_00", "CS_EVENT_END07_01", "CS_EVENT_END08_00",
+            "CS_EVENT_END09_00", "CS_EVENT_END10_00",
+        })
+        self.assertEqual(collections.Counter(
+            (e["effective_properties"]["FadeSeconds"],
+             e["effective_properties"]["KeepBackSeconds"]) for e in events),
+            {(0.3, 0.2): 1, (0.3, 0.7): 9, (0.3, 1.0): 1})
+        for e in events:
+            self.assertIs(e["effective_properties"]["Wait"], True)
+            self.assertEqual(e["defaulted_properties"], ["Wait"])
+            self.assertEqual(e["asset_refs"], [])
+            rr = rules.select_hide_ending(
+                wait=e["effective_properties"]["Wait"],
+                fade_seconds=e["effective_properties"]["FadeSeconds"],
+                keep_back_seconds=e["effective_properties"]["KeepBackSeconds"],
+            )
+            self.assertTrue(rr["apply_hide"])
+            self.assertTrue(rr["blocks"])
+            self.assertEqual(rr["fade_seconds"], e["effective_properties"]["FadeSeconds"])
+            self.assertEqual(rr["keep_back_seconds"], e["effective_properties"]["KeepBackSeconds"])
 
     def test_vanishactor_and_waitpickkeyitems_defaults(self):
         va = self.cmds["VanishActor"]
@@ -839,6 +904,55 @@ class TestCueSelectionRules(unittest.TestCase):
         self.assertTrue(replaced["replaces_active"])
         self.assertEqual(replaced["replaced_reason"], "Replaced")
 
+    def test_hide_death_call_and_hide_ending_rule_vectors(self):
+        default = rules.select_hide_death_call()
+        self.assertEqual(default["outcome"], "dismiss_and_wait")
+        self.assertEqual(default["fade_effective"], 1.0)
+        self.assertTrue(default["blocks"])
+        self.assertEqual(default["timer_seconds"], 1.0)
+        self.assertEqual(default["confidence"], "confirmed_exe")
+        skipped = rules.select_hide_death_call(skip=True)
+        self.assertEqual(skipped["outcome"], "dismiss_immediately")
+        self.assertEqual(skipped["fade_effective"], 0.0)
+        self.assertTrue(skipped["apply_fade"])
+        self.assertFalse(skipped["blocks"])
+        self.assertIsNone(skipped["timer_seconds"])
+        self.assertFalse(rules.select_hide_death_call(wait=False)["blocks"])
+        self.assertFalse(rules.select_hide_death_call(fade_seconds=0.0)["blocks"])
+        for kwargs in ({"world_present": False}, {"handle_present": False}, {"entry_found": False}):
+            r = rules.select_hide_death_call(**kwargs)
+            self.assertEqual(r["outcome"], "noop", kwargs)
+            self.assertFalse(r["apply_fade"], kwargs)
+            self.assertFalse(r["returns"], kwargs)
+
+        default = rules.select_hide_ending()
+        self.assertEqual(default["outcome"], "apply_hide_and_wait")
+        self.assertEqual(default["apply_hide_call"], "0x144d99770")
+        self.assertTrue(default["apply_hide"])
+        self.assertTrue(default["blocks"])
+        self.assertEqual(default["timer_seconds"], 0.0)
+        self.assertEqual(default["finish_callback"], "0x144d7f1f0")
+        self.assertEqual(default["finish_jump"], "0x144d56700")
+        self.assertEqual(default["abort_call"], "0x144d7efc0")
+        self.assertEqual(default["base_cancel_call"], "0x144d563a0")
+        nowait = rules.select_hide_ending(wait=False, fade_seconds=0.3, keep_back_seconds=0.7)
+        self.assertEqual(nowait["outcome"], "apply_hide_and_return_false")
+        self.assertEqual(nowait["reason"], "wait_false")
+        self.assertTrue(nowait["apply_hide"])
+        self.assertFalse(nowait["blocks"])
+        self.assertIsNone(nowait["finish_callback"])
+        self.assertEqual((nowait["fade_seconds"], nowait["keep_back_seconds"]), (0.3, 0.7))
+        already = rules.select_hide_ending(already_hiding=True)
+        self.assertEqual(already["outcome"], "apply_hide_and_return_false")
+        self.assertEqual(already["reason"], "ending_already_hiding_obj_flag_0x3b4")
+        self.assertTrue(already["apply_hide"])
+        self.assertFalse(already["blocks"])
+        for kwargs in ({"target_found": False}, {"object_found": False}):
+            r = rules.select_hide_ending(**kwargs)
+            self.assertEqual(r["outcome"], "noop", kwargs)
+            self.assertFalse(r["apply_hide"], kwargs)
+            self.assertFalse(r["returns"], kwargs)
+
 
 class TestScriptsAndAssetTables(unittest.TestCase):
     @classmethod
@@ -852,7 +966,7 @@ class TestScriptsAndAssetTables(unittest.TestCase):
     def test_scripts_traversal_and_event_merge(self):
         d = self.doc
         self.assertEqual(len(self.scripts), 126)
-        self.assertEqual(sum(s["cue_event_count"] for s in self.scripts), 1770)
+        self.assertEqual(sum(s["cue_event_count"] for s in self.scripts), 1782)
         self.assertEqual(sum(1 for s in self.scripts if s["cue_event_count"] > 0), 106)
         self.assertEqual(sum(1 for s in self.scripts if s["cue_event_count"] == 0), 20)
         self.assertEqual(len({e["node_id"] for e in self.events}), len(self.events))
@@ -866,8 +980,8 @@ class TestScriptsAndAssetTables(unittest.TestCase):
         traversal = d["cross_checks"]["traversal_checks"]
         self.assertEqual(traversal["scripts_scanned"], 126)
         self.assertEqual(traversal["scripts_total"], 126)
-        self.assertEqual(traversal["av_exports_total"], 1770)
-        self.assertEqual(traversal["av_exports_visited"], 1770)
+        self.assertEqual(traversal["av_exports_total"], 1782)
+        self.assertEqual(traversal["av_exports_visited"], 1782)
         self.assertEqual(traversal["orphan_av_exports"], [])
         self.assertEqual(traversal["root_commands_mismatch_count"], 0)
         self.assertEqual(traversal["root_commands_match_execution_order_count"], 126)
@@ -1137,6 +1251,20 @@ class TestScriptsAndAssetTables(unittest.TestCase):
         self.assertTrue(all(d["status"] == "resolved" and d["main_export_public_hash"] for d in a["data_assets"]))
         self.assertEqual(len(a["event_scripts"]), 6)
         self.assertTrue(all(e["status"] == "resolved" and len(e["sha256"]) == 64 for e in a["event_scripts"]))
+        # Script references expose canonical full asset paths; bare tokens are kept only
+        # in reference_token where the script serialized one (CS_Battle_FamRule_CutIn flow script).
+        for e in a["event_scripts"]:
+            self.assertTrue(e["logical_path"].startswith("/Game/Bacchus/EventScript/"), e)
+            self.assertEqual(e["logical_path"], e["asset_path"], e)
+            self.assertNotIn("#", e["logical_path"])
+        famrule = [e for e in a["event_scripts"] if e["basename"] == "CS_Battle_FamRule_CutIn"][0]
+        self.assertEqual(famrule["reference_token"], "CS_Battle_FamRule_CutIn")
+        for e in self.events:
+            for r in e["asset_refs"]:
+                if r["kind"] == "event_script":
+                    self.assertEqual(r["status"], "resolved")
+                    self.assertTrue(r["logical_path"].startswith("/Game/Bacchus/EventScript/"), r)
+                    self.assertTrue(r["logical_path"].endswith("/" + r["basename"]), r)
         self.assertEqual(len(a["voice_effect_profiles"]), 1)
         self.assertEqual(a["voice_effect_profiles"][0]["status"], "candidates")
         self.assertEqual(len(a["voice_key_candidates"]), 5)
