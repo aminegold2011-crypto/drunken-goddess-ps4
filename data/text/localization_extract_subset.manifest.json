@@ -1,0 +1,226 @@
+{
+  "schema": "dg.loc-manifest/1",
+  "generator": {
+    "path": "tools/text/loc_compile.py",
+    "version": "1.0"
+  },
+  "source": {
+    "kind": "dg-loc",
+    "name": "localization_dgloc.json",
+    "bytes": 1678460,
+    "sha256": "6f021642a4112498f7b469788dfa0106f42f7c690ac3ae0def1fa56ef7b92b4d",
+    "default_language": "en",
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "es-419",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "pl",
+      "pt-BR",
+      "ru",
+      "th",
+      "tr",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "stats": {
+      "keys": 1447,
+      "languages": 15,
+      "values": 21705,
+      "empty_values": 0,
+      "characters": 863185,
+      "utf8_bytes": 1229436,
+      "unique_strings": 18664,
+      "unique_codepoints": 3024,
+      "unique_glyph_codepoints": 3023,
+      "newline_occurrences": 7078,
+      "newline_values": 6219,
+      "values_with_percent": 225,
+      "values_with_double_quote": 417,
+      "values_with_trailing_whitespace": 4,
+      "namespaces": 101
+    }
+  },
+  "selection": {
+    "anchors_present": [
+      "SYS_STARTUP.SYS_STARTUP_000",
+      "SYS_VERSION.SYS_VERSION_000",
+      "SYS_VERSION.SYS_VERSION_DEMO_000",
+      "DEMO_LAST.DEMO_LAST_EXPLANATION"
+    ],
+    "anchors_missing": [],
+    "language_button_keys": [
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_000",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_010",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_020",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_030",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_040",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_050",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_060",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_070",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_080",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_090",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_100",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_110",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_120",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_130",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_140"
+    ],
+    "placeholder_keys": [
+      "SYS_05BTN_MNU.SYS_05BTN_MNU_051",
+      "SYS_05BTN_TURN.SYS_05BTN_TURN_000",
+      "SYS_05BTN_TURN.SYS_05BTN_TURN_010"
+    ],
+    "trailing_whitespace_keys": [
+      "DEMO_LAST.DEMO_LAST_EXPLANATION",
+      "SYS_SELECT.SYS_SELECT_DIFFICULTY_01_TEXT",
+      "SYS_SELECT.SYS_SELECT_DIFFICULTY_02_TEXT",
+      "SYS_VERSION.SYS_VERSION_DEMO_000"
+    ],
+    "feature_keys": {
+      "double_quote": "BAR_F_START.BAR_F_START010_PHASE000_050",
+      "newline": "BAR_F_NEXTBATTLE.BAR_F_NEXTBATTLE_PHASE000_070",
+      "percent": "SYS_00TRK.SYS_00TRK_01_02"
+    },
+    "representative_keys": {
+      "BarTalk": "BAR_TALK.BAR_TALK_CHALLENGE_101_010",
+      "Bar_Souls": "SOULS_SPECIAL.SOULS_SPECIAL_GOLD01_000",
+      "Battle": "BATTLE_TRICK.BATTLE_TRICK_CHECK_030",
+      "Drink": "SYS_02BOT.SYS_02BOT_30_00",
+      "EndingCall": "END_030.END_030",
+      "Event": "EVE_090.EVE_090_030",
+      "FamRule": "SYS_01RUL.SYS_01RUL_01_00",
+      "Help": "HELP.HELP_060_TITLE",
+      "Item": "SYS_MEMO.SYS_MEMO_070_TITLE",
+      "Past": "PAST_000.PAST_000_080",
+      "SoulsSkill": "SOULS_SPECIAL.SOULS_SPECIAL_GOLD01_NAME",
+      "Trophy": "TROPHY.TROPHY_28_NAME"
+    },
+    "profile": "r05-v1",
+    "mode": "profile:r05-v1",
+    "rules": [
+      "anchor keys: SYS_STARTUP.SYS_STARTUP_000, SYS_VERSION.SYS_VERSION_000, SYS_VERSION.SYS_VERSION_DEMO_000, DEMO_LAST.DEMO_LAST_EXPLANATION",
+      "all keys in namespace SYS_05BTN_LNG (language button labels)",
+      "all keys whose translations contain '{' or '}' (placeholder coverage)",
+      "all keys with any translation ending in ASCII whitespace (anomaly coverage)",
+      "first sorted key containing 'double_quote' ('\"')",
+      "first sorted key containing 'newline' ('\\n')",
+      "first sorted key containing 'percent' ('%')",
+      "one shortest-total-UTF-8-byte representative per source table not already represented"
+    ],
+    "grouping": "b13 localization_map key_index.table",
+    "groups": 17,
+    "selected_key_count": 39,
+    "selected_keys": [
+      "BAR_F_NEXTBATTLE.BAR_F_NEXTBATTLE_PHASE000_070",
+      "BAR_F_START.BAR_F_START010_PHASE000_050",
+      "BAR_TALK.BAR_TALK_CHALLENGE_101_010",
+      "BATTLE_TRICK.BATTLE_TRICK_CHECK_030",
+      "DEMO_LAST.DEMO_LAST_EXPLANATION",
+      "END_030.END_030",
+      "EVE_090.EVE_090_030",
+      "HELP.HELP_060_TITLE",
+      "PAST_000.PAST_000_080",
+      "SOULS_SPECIAL.SOULS_SPECIAL_GOLD01_000",
+      "SOULS_SPECIAL.SOULS_SPECIAL_GOLD01_NAME",
+      "SYS_00TRK.SYS_00TRK_01_02",
+      "SYS_01RUL.SYS_01RUL_01_00",
+      "SYS_02BOT.SYS_02BOT_30_00",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_000",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_010",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_020",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_030",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_040",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_050",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_060",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_070",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_080",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_090",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_100",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_110",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_120",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_130",
+      "SYS_05BTN_LNG.SYS_05BTN_LNG_140",
+      "SYS_05BTN_MNU.SYS_05BTN_MNU_051",
+      "SYS_05BTN_TURN.SYS_05BTN_TURN_000",
+      "SYS_05BTN_TURN.SYS_05BTN_TURN_010",
+      "SYS_MEMO.SYS_MEMO_070_TITLE",
+      "SYS_SELECT.SYS_SELECT_DIFFICULTY_01_TEXT",
+      "SYS_SELECT.SYS_SELECT_DIFFICULTY_02_TEXT",
+      "SYS_STARTUP.SYS_STARTUP_000",
+      "SYS_VERSION.SYS_VERSION_000",
+      "SYS_VERSION.SYS_VERSION_DEMO_000",
+      "TROPHY.TROPHY_28_NAME"
+    ],
+    "table_map": {
+      "name": "localization_map.json",
+      "bytes": 937486,
+      "sha256": "dd8b441cf019c900e478a63c702e0d80e757e2d041b15323a996356225d90429"
+    }
+  },
+  "placeholder_audit": {
+    "keys_checked": 1447,
+    "values_checked": 21705,
+    "keys_with_placeholders": 3,
+    "placeholder_occurrences": 45,
+    "syntax_error_count": 0,
+    "mismatch_count": 0,
+    "placeholder_tokens": [
+      "{0}"
+    ],
+    "placeholder_keys": [
+      "SYS_05BTN_MNU.SYS_05BTN_MNU_051",
+      "SYS_05BTN_TURN.SYS_05BTN_TURN_000",
+      "SYS_05BTN_TURN.SYS_05BTN_TURN_010"
+    ],
+    "issues": []
+  },
+  "subset": {
+    "default_language": "en",
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "es-419",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "pl",
+      "pt-BR",
+      "ru",
+      "th",
+      "tr",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "stats": {
+      "keys": 39,
+      "languages": 15,
+      "values": 585,
+      "empty_values": 0,
+      "characters": 11212,
+      "utf8_bytes": 15587,
+      "unique_strings": 271,
+      "unique_codepoints": 612,
+      "unique_glyph_codepoints": 611,
+      "newline_occurrences": 93,
+      "newline_values": 90,
+      "values_with_percent": 15,
+      "values_with_double_quote": 3,
+      "values_with_trailing_whitespace": 4,
+      "namespaces": 21
+    }
+  },
+  "output": {
+    "format": "dg-loc-compact",
+    "version": 1,
+    "bytes": 19334,
+    "sha256": "1addcccc4a48d3c2ca56780a6d245e97d5826d5359e373ca46fba43e35159d7d",
+    "strings": 271
+  }
+}
