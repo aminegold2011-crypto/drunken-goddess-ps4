@@ -13,7 +13,7 @@
 // pollEvents() drains UserService login/logout events (non-blocking): logging
 // out the tracked foreground user queues FocusLost + CloseRequested; a login
 // with no tracked user queues FocusGained.
-// The OpenOrbis v0.5.4 SystemService.h only exposes unusable void placeholders
+// The OpenOrbis v0.5.4 SystemService.h only declares unusable void signatures
 // for sceSystemServiceGetStatus/GetPSButtonEvent/ReceiveEvent, so PS-button
 // quit and suspend notifications cannot be observed through this header set
 // (documented as a console-PENDING check in reports/tasks/p27.md).  Pad input
