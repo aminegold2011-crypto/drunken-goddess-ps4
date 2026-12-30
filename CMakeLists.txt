@@ -117,6 +117,8 @@ add_subdirectory(src/persistence)
 add_subdirectory(src/settings_ui)
 # r12 real-data boot-to-title runtime slice over converted datasets.
 add_subdirectory(src/bootslice)
+# p75 host boot/title/menu state-flow harness over the r12 slice data and r23 controllers.
+add_subdirectory(src/boot_harness)
 # s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
 add_subdirectory(src/ps4_app)
 # r21/r25 runtime video service + A/V scheduler library (dg_video_runtime) and
@@ -176,6 +178,8 @@ if(DG_BUILD_TESTS)
   # r23 settings/pause menu controller + screen definition tests.
   add_subdirectory(tests/settings_ui)
   add_subdirectory(tests/bootslice)
+  # p75 host boot/title/menu state-flow harness tests (host only).
+  add_subdirectory(tests/boot_harness)
   # s12 PS4 runtime entry facade state-machine tests (host only).
   add_subdirectory(tests/ps4_app)
   # r11 unified runtime app shell host tests + CLI e2e.
@@ -221,6 +225,8 @@ set(_dg_required_targets
   dg_slice
   dg_boot_slice
   dg_boot_slice_cli
+  dg_boot_harness
+  dg_boot_harness_cli
   dg_ps4_app
   drunken_goddess
   dg_headless_loop
@@ -283,6 +289,7 @@ if(DG_BUILD_TESTS)
     dg_ui_tests
     dg_ui_text_demo
     dg_boot_slice_tests
+    dg_boot_harness_tests
     dg_ps4_app_tests
     dg_runtime_app_tests
   )
