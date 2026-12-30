@@ -1,0 +1,3201 @@
+{
+ "schema": "dg.asset-fragment/1",
+ "producer": "x09-flipbooks/1.0",
+ "notes": "x09 Paper2D flipbook runtime atlases. Payloads stay in the cache (C:\\dgps4-cache\\analysis\\flipbooks) and are referenced relative to it; validate with --source-root <cache>\\analysis\\flipbooks. Compact metadata only in git.",
+ "entries": [
+  {
+   "path": "data/anim/index",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/index.json",
+   "residency": "preload",
+   "priority": 32,
+   "codec": "auto",
+   "sha256": "78f95ef4d3f69c530a6d29ca5de6b7d516c195f5afb033e57ed2dd035407591b",
+   "raw_size": 46016,
+   "meta": {
+    "dataset": "anim_flipbook_index",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook-index/1"
+   },
+   "note": "Flipbook animation catalog: id, asset path, group/category, logical data/atlas paths, fps, frame count, loop policy"
+  },
+  {
+   "path": "textures/anim/fp_fam_result_a_typea_01_back/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/fp_fam_result_a_typea_01_back/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "ab39746a03510929c84a0080209f1498e0186ab9a751b1b75e44058decb91f05",
+   "raw_size": 7990320,
+   "meta": {
+    "width": 788,
+    "height": 2535,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3152
+   },
+   "note": "fp_fam_result_a_typea_01_back RGBA8 frame-atlas page 0/1 (3 unique frames, 20 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/fp_fam_result_a_typea_01_front/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/fp_fam_result_a_typea_01_front/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "65d961ae6920770bb2e749783292129cbf4e55bd173578d11ca4dd122fd7c622",
+   "raw_size": 7243236,
+   "meta": {
+    "width": 737,
+    "height": 2457,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2948
+   },
+   "note": "fp_fam_result_a_typea_01_front RGBA8 frame-atlas page 0/1 (3 unique frames, 20 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/fp_fam_result_a_typeb_01_back/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/fp_fam_result_a_typeb_01_back/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "793f2a5a0b37273d7b601e2a637b95ded6e6c13bb1b0745ab73063d892185e92",
+   "raw_size": 7990320,
+   "meta": {
+    "width": 788,
+    "height": 2535,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3152
+   },
+   "note": "fp_fam_result_a_typeb_01_back RGBA8 frame-atlas page 0/1 (3 unique frames, 20 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/fp_fam_result_a_typeb_01_front/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/fp_fam_result_a_typeb_01_front/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "d6c2b02cb358bc8a9c71357128af0f4e29e1287a373f700cef4093f704705266",
+   "raw_size": 7243236,
+   "meta": {
+    "width": 737,
+    "height": 2457,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2948
+   },
+   "note": "fp_fam_result_a_typeb_01_front RGBA8 frame-atlas page 0/1 (3 unique frames, 20 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/fp_fam_result_a_typec_01_back/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/fp_fam_result_a_typec_01_back/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "247f4cae5ac966d47818f15ea7a7c47356890a215c6ccd6b169a52ad46784265",
+   "raw_size": 10653760,
+   "meta": {
+    "width": 1576,
+    "height": 1690,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 6304
+   },
+   "note": "fp_fam_result_a_typec_01_back RGBA8 frame-atlas page 0/1 (4 unique frames, 4 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/fp_fam_result_a_typec_01_front/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/fp_fam_result_a_typec_01_front/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "862c5e3f15fcf2b279fcd9365117ef890ad4318ce2b803e4c7f088dcdaec7da2",
+   "raw_size": 9657648,
+   "meta": {
+    "width": 1474,
+    "height": 1638,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 5896
+   },
+   "note": "fp_fam_result_a_typec_01_front RGBA8 frame-atlas page 0/1 (4 unique frames, 4 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_coinflip_a_1212/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_coinflip_a_1212/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "96492e12c03edfee28de7d82cd7fe4396557c40e140b00a093a45ed1d3a3f402",
+   "raw_size": 12509280,
+   "meta": {
+    "width": 1530,
+    "height": 2044,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 6120
+   },
+   "note": "pf_coinflip_a_1212 RGBA8 frame-atlas page 0/1 (12 unique frames, 18 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_coinflip_a_1212_0/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_coinflip_a_1212_0/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "96492e12c03edfee28de7d82cd7fe4396557c40e140b00a093a45ed1d3a3f402",
+   "raw_size": 12509280,
+   "meta": {
+    "width": 1530,
+    "height": 2044,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 6120
+   },
+   "note": "pf_coinflip_a_1212_0 RGBA8 frame-atlas page 0/1 (12 unique frames, 18 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_coinflip_a_1212_1/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_coinflip_a_1212_1/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "96492e12c03edfee28de7d82cd7fe4396557c40e140b00a093a45ed1d3a3f402",
+   "raw_size": 12509280,
+   "meta": {
+    "width": 1530,
+    "height": 2044,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 6120
+   },
+   "note": "pf_coinflip_a_1212_1 RGBA8 frame-atlas page 0/1 (12 unique frames, 18 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_coinflip_a_1212_2/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_coinflip_a_1212_2/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "96492e12c03edfee28de7d82cd7fe4396557c40e140b00a093a45ed1d3a3f402",
+   "raw_size": 12509280,
+   "meta": {
+    "width": 1530,
+    "height": 2044,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 6120
+   },
+   "note": "pf_coinflip_a_1212_2 RGBA8 frame-atlas page 0/1 (12 unique frames, 18 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_coinflip_a_1212_3/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_coinflip_a_1212_3/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "96492e12c03edfee28de7d82cd7fe4396557c40e140b00a093a45ed1d3a3f402",
+   "raw_size": 12509280,
+   "meta": {
+    "width": 1530,
+    "height": 2044,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 6120
+   },
+   "note": "pf_coinflip_a_1212_3 RGBA8 frame-atlas page 0/1 (12 unique frames, 18 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_cheers_a_typea/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_cheers_a_typea/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "8338b2902284f5215d52681bb5636ebe1a7fa7fc9140a1dc57bb4edaf27cc438",
+   "raw_size": 40328568,
+   "meta": {
+    "width": 1449,
+    "height": 6958,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 5796
+   },
+   "note": "pf_fam_cheers_a_typea RGBA8 frame-atlas page 0/1 (7 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_01_back/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_01_back/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "35ac4cafaf66fb3b09f69f1ab9df4d87ddd0a3711c0d2e4faa9249ee3013f8b9",
+   "raw_size": 36908352,
+   "meta": {
+    "width": 3627,
+    "height": 2544,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 14508
+   },
+   "note": "pf_fam_puke_a_01_back RGBA8 frame-atlas page 0/1 (9 unique frames, 33 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_01_front/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_01_front/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "18a18911a53fc05c2003c425d3c903da7b56b29725e7432b73b9113922a27c97",
+   "raw_size": 16281000,
+   "meta": {
+    "width": 3015,
+    "height": 1350,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 12060
+   },
+   "note": "pf_fam_puke_a_01_front RGBA8 frame-atlas page 0/1 (9 unique frames, 33 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_02_back/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_02_back/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "823fe511555062e9fb1430700359b8856ccc3bc1d8dda05f4849265f72b73e4a",
+   "raw_size": 41959920,
+   "meta": {
+    "width": 2154,
+    "height": 4870,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8616
+   },
+   "note": "pf_fam_puke_a_02_back RGBA8 frame-atlas page 0/1 (10 unique frames, 37 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_02_back_event_010_00/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_02_back_event_010_00/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "352c84b3041de568ae4a4512b6e55ddadb93679fecc36bceb10a0de16e7ef516",
+   "raw_size": 5224896,
+   "meta": {
+    "width": 1128,
+    "height": 1158,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4512
+   },
+   "note": "pf_fam_puke_a_02_back_event_010_00 RGBA8 frame-atlas page 0/1 (1 unique frames, 1 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_02_back_event_010_01/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_02_back_event_010_01/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "1658656472009f294463273d600406fe1366a5b1340752281bb8a08079c84bf9",
+   "raw_size": 2972992,
+   "meta": {
+    "width": 824,
+    "height": 902,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3296
+   },
+   "note": "pf_fam_puke_a_02_back_event_010_01 RGBA8 frame-atlas page 0/1 (1 unique frames, 1 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_02_back_event_010_02/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_02_back_event_010_02/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "81839c1924738e2925df575affd0574beb88af696eed44bef477604efcca5d36",
+   "raw_size": 33567936,
+   "meta": {
+    "width": 2154,
+    "height": 3896,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8616
+   },
+   "note": "pf_fam_puke_a_02_back_event_010_02 RGBA8 frame-atlas page 0/1 (8 unique frames, 27 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_02_front/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_02_front/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "f54d3c1fb1d5d483414e278f7a14b5abae628c05691a1aa01f2ca6b07a269721",
+   "raw_size": 3152520,
+   "meta": {
+    "width": 1946,
+    "height": 405,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 7784
+   },
+   "note": "pf_fam_puke_a_02_front RGBA8 frame-atlas page 0/1 (10 unique frames, 37 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_02_front_event_010_00/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_02_front_event_010_00/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "0d4d21f141d69a270f0041a12aad6cc4db8f4d5aa58b754b7afffef5e0e0faf8",
+   "raw_size": 212792,
+   "meta": {
+    "width": 794,
+    "height": 67,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3176
+   },
+   "note": "pf_fam_puke_a_02_front_event_010_00 RGBA8 frame-atlas page 0/1 (1 unique frames, 1 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_02_front_event_010_01/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_02_front_event_010_01/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "6e33d0e722791003598c93cf89fe31519f6e8b16a22cc8738065a31d5dfd415a",
+   "raw_size": 203544,
+   "meta": {
+    "width": 771,
+    "height": 66,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3084
+   },
+   "note": "pf_fam_puke_a_02_front_event_010_01 RGBA8 frame-atlas page 0/1 (1 unique frames, 1 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_puke_a_02_front_event_010_02/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_puke_a_02_front_event_010_02/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "f5137209b9e74f1dfa0d002bd5b1fddb080de6496dd1dccd48599601b09b5370",
+   "raw_size": 2522016,
+   "meta": {
+    "width": 1946,
+    "height": 324,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 7784
+   },
+   "note": "pf_fam_puke_a_02_front_event_010_02 RGBA8 frame-atlas page 0/1 (8 unique frames, 27 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_standby_a_typec_02_back/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_standby_a_typec_02_back/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "041b35c745abf6db335c11815682413e54054965133f1de00931196dfabc5f58",
+   "raw_size": 10547328,
+   "meta": {
+    "width": 968,
+    "height": 2724,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3872
+   },
+   "note": "pf_fam_standby_a_typec_02_back RGBA8 frame-atlas page 0/1 (3 unique frames, 6 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_standby_a_typec_02_front/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_standby_a_typec_02_front/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "ac1d7f12e156ca59552b8abfa3b5b6e4536c4b38f2d2baeeb2ca7835df007000",
+   "raw_size": 7527060,
+   "meta": {
+    "width": 789,
+    "height": 2385,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3156
+   },
+   "note": "pf_fam_standby_a_typec_02_front RGBA8 frame-atlas page 0/1 (3 unique frames, 6 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-bottle-bottle/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-bottle-bottle/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "812f548c25f5c0efb9d76b764ba98f08b9c4a39f70945d275e00616515c6e1cc",
+   "raw_size": 38237760,
+   "meta": {
+    "width": 1207,
+    "height": 7920,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4828
+   },
+   "note": "pf_fam_trick_type-bottle-bottle RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-bottle-card/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-bottle-card/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "f66bb2ce6049e550e291c48e951f61088bc0bd86daacc8ff73c22c0c185de412",
+   "raw_size": 38237760,
+   "meta": {
+    "width": 1207,
+    "height": 7920,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4828
+   },
+   "note": "pf_fam_trick_type-bottle-card RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-bottle-rule/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-bottle-rule/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "0b2a97fa9948ad1c99c709dc31ab97ab6d2b3e29418dd064c02fefb7326f1948",
+   "raw_size": 38237760,
+   "meta": {
+    "width": 1207,
+    "height": 7920,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4828
+   },
+   "note": "pf_fam_trick_type-bottle-rule RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-bottle/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-bottle/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "712d5b21bdd12c3705a6595bf25d1a1f732065ea2923288a215661d0ab914cef",
+   "raw_size": 19516288,
+   "meta": {
+    "width": 668,
+    "height": 7304,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2672
+   },
+   "note": "pf_fam_trick_type-bottle RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-card-card/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-card-card/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "de28e6a938c3d98831de7a8a668b55b5cd853e521a0ad5ddd23b8f27391c918c",
+   "raw_size": 38237760,
+   "meta": {
+    "width": 1207,
+    "height": 7920,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4828
+   },
+   "note": "pf_fam_trick_type-card-card RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-card/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-card/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "5727cd87f40ffe4cb1d8d4c96ff2be7b0993d2f7927466d6916acc7847ab14e8",
+   "raw_size": 19516288,
+   "meta": {
+    "width": 668,
+    "height": 7304,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2672
+   },
+   "note": "pf_fam_trick_type-card RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-rule-card/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-rule-card/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "7c11de3d7424decf5492a9cff6e8f859d4b2c247fbe393aaaa32f3f92227acc3",
+   "raw_size": 38237760,
+   "meta": {
+    "width": 1207,
+    "height": 7920,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4828
+   },
+   "note": "pf_fam_trick_type-rule-card RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-rule-rule/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-rule-rule/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "f36a9c86111766b5994f90fd3b3e55238fd8034843f77398949dac7fa63a3ec8",
+   "raw_size": 38237760,
+   "meta": {
+    "width": 1207,
+    "height": 7920,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4828
+   },
+   "note": "pf_fam_trick_type-rule-rule RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_trick_type-rule/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_trick_type-rule/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "54ea0799df7db63b943f28249a45490e5f7ea251eac69209bff715c4c78d2d78",
+   "raw_size": 19516288,
+   "meta": {
+    "width": 668,
+    "height": 7304,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2672
+   },
+   "note": "pf_fam_trick_type-rule RGBA8 frame-atlas page 0/1 (11 unique frames, 42 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_win_a_typea_back/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_win_a_typea_back/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "e740780eb85cf1c636e5757fff7f45fec5f80a939e6569cb9ee7663e0f9d5331",
+   "raw_size": 66355200,
+   "meta": {
+    "width": 3840,
+    "height": 4320,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 15360
+   },
+   "note": "pf_fam_win_a_typea_back RGBA8 frame-atlas page 0/2 (8 unique frames, 32 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_win_a_typea_back/p1",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_win_a_typea_back/p1.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "79169b2061da9dec6c04e4dc84a6a7bfae4e22fb5b0a0f8bfb248ad1cf5255d9",
+   "raw_size": 16588800,
+   "meta": {
+    "width": 3840,
+    "height": 1080,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 15360
+   },
+   "note": "pf_fam_win_a_typea_back RGBA8 frame-atlas page 1/2 (1 unique frames, 32 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fam_win_a_typea_front/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fam_win_a_typea_front/p0.raw",
+   "residency": "ondemand",
+   "priority": 128,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "5a6dad59640fb52a901fa77995cebabbcb2187b59c6082b0a1f3ba154e920394",
+   "raw_size": 26666880,
+   "meta": {
+    "width": 3268,
+    "height": 2040,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 13072
+   },
+   "note": "pf_fam_win_a_typea_front RGBA8 frame-atlas page 0/1 (4 unique frames, 32 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fire_a_typea_loop/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fire_a_typea_loop/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "69e55e3b6388e2794c379422336cda120abba253a9a99f5ea09f2020a0bf9779",
+   "raw_size": 942240,
+   "meta": {
+    "width": 195,
+    "height": 1208,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 780
+   },
+   "note": "pf_fire_a_typea_loop RGBA8 frame-atlas page 0/1 (12 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fire_a_typeb_loop1/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fire_a_typeb_loop1/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "bf85c17e0feaa5ad298ad8374d4fa99b591736b2a91b0fa788733c52bb13b57a",
+   "raw_size": 10147200,
+   "meta": {
+    "width": 2100,
+    "height": 1208,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8400
+   },
+   "note": "pf_fire_a_typeb_loop1 RGBA8 frame-atlas page 0/1 (12 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_fire_a_typeb_out/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_fire_a_typeb_out/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "68c56db8cdfccf68470cc7f7938e8045c0add54f1c1867c3a6320dc962740f32",
+   "raw_size": 11692800,
+   "meta": {
+    "width": 2100,
+    "height": 1392,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8400
+   },
+   "note": "pf_fire_a_typeb_out RGBA8 frame-atlas page 0/1 (12 unique frames, 27 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "9f5c563eb129652317e2ccc815361b8b8d21c7db2ea78bda3f3d544b421d152a",
+   "raw_size": 30372608,
+   "meta": {
+    "width": 1994,
+    "height": 3808,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 7976
+   },
+   "note": "pf_ghost_a RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_00_goldkey/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_00_goldkey/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "1fd53b041a26f339ea0a1e4dac163e024e12cdb7b503a1f6015d922d54403866",
+   "raw_size": 39854592,
+   "meta": {
+    "width": 2232,
+    "height": 4464,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_00_goldkey RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_00_silverkey/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_00_silverkey/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "67c6ccabe4c69cf79c5ec124210dfc3aa305eb92a9c1580cc308593d6c52c1d9",
+   "raw_size": 39249408,
+   "meta": {
+    "width": 2208,
+    "height": 4444,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8832
+   },
+   "note": "pf_ghost_a_00_silverkey RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_01_normaltrick/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_01_normaltrick/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "e2b0ed12609057550605dd63d9c435af91875fe6a0c18a734a1ac24063dad32e",
+   "raw_size": 37569024,
+   "meta": {
+    "width": 2232,
+    "height": 4208,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_01_normaltrick RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_01_specialtrick_050/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_01_specialtrick_050/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "c0ff19b3d0e433af919b0451f0d4f97859ff71cfc39abd4b797aea7e33a673ee",
+   "raw_size": 37783296,
+   "meta": {
+    "width": 2232,
+    "height": 4232,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_01_specialtrick_050 RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_01_specialtrick_060/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_01_specialtrick_060/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "ebb77a2ef981778c365e47a9b69232b8f97b27d7281cfe1e142ce9210350e505",
+   "raw_size": 39854592,
+   "meta": {
+    "width": 2232,
+    "height": 4464,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_01_specialtrick_060 RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_01_specialtrick_070/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_01_specialtrick_070/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "b071a8f1454720d6995da62d689af95a3785119b94e42047afdf25c4fc5efad7",
+   "raw_size": 37783296,
+   "meta": {
+    "width": 2232,
+    "height": 4232,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_01_specialtrick_070 RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_01_specialtrick_080/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_01_specialtrick_080/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "bed766b1eea9a1f5ce6eabf4acdec61f1c75bd2e481975838fc51eb9c8c99cc5",
+   "raw_size": 37854720,
+   "meta": {
+    "width": 2232,
+    "height": 4240,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_01_specialtrick_080 RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_01_specialtrick_090/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_01_specialtrick_090/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "554afe779cc8c31a21f44b40ea69e7a48a0e49cd8fd69dc32b88cd3adfcc4c74",
+   "raw_size": 37890432,
+   "meta": {
+    "width": 2232,
+    "height": 4244,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_01_specialtrick_090 RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_01_specialtrick_100/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_01_specialtrick_100/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "24bccb8445dab858f4c9a7148fc35b615bfc11dd127319e73273111a61918c76",
+   "raw_size": 37783296,
+   "meta": {
+    "width": 2232,
+    "height": 4232,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_01_specialtrick_100 RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_01_specialtrick_110/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_01_specialtrick_110/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "b30508f9ab89c9a4412f26b1dd9227e1c3a408a7cbbfa557c3930f9630b169bb",
+   "raw_size": 37783296,
+   "meta": {
+    "width": 2232,
+    "height": 4232,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_01_specialtrick_110 RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_02_passivenormal/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_02_passivenormal/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "e423a331874d46c02c460b21cada14833db9673402ce9ce073eca35aaa7e431b",
+   "raw_size": 39711744,
+   "meta": {
+    "width": 2232,
+    "height": 4448,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 8928
+   },
+   "note": "pf_ghost_a_02_passivenormal RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_ghost_a_02_passivespecial/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_ghost_a_02_passivespecial/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "db55188c64c8c5bfc96ef191b84dcbdd4f3ab961fdbaeca81b440f77331321d4",
+   "raw_size": 23382720,
+   "meta": {
+    "width": 1412,
+    "height": 4140,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 5648
+   },
+   "note": "pf_ghost_a_02_passivespecial RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_glass_a_typea_loop/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_glass_a_typea_loop/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "416de8e7063020cbf9a745765fba3ccfbb6c35c6c263be3c3955c5a1c49d6b0c",
+   "raw_size": 3480960,
+   "meta": {
+    "width": 784,
+    "height": 1110,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3136
+   },
+   "note": "pf_glass_a_typea_loop RGBA8 frame-atlas page 0/1 (4 unique frames, 12 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_glass_a_typea_select/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_glass_a_typea_select/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "58d7f7c4385d9015c40b8903d14338a76257f0bc7ad50260943f7d199a2add40",
+   "raw_size": 11388600,
+   "meta": {
+    "width": 1350,
+    "height": 2109,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 5400
+   },
+   "note": "pf_glass_a_typea_select RGBA8 frame-atlas page 0/1 (9 unique frames, 9 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_glass_a_typea_start/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_glass_a_typea_start/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "4cc07ab51681f6fd061f5217ee1ab9737fbf5f0fb8f40a33140b6c4824c82bcd",
+   "raw_size": 16289200,
+   "meta": {
+    "width": 844,
+    "height": 4825,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 3376
+   },
+   "note": "pf_glass_a_typea_start RGBA8 frame-atlas page 0/1 (10 unique frames, 28 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_glass_a_typeb/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_glass_a_typeb/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "7cd5677bed67f94362569eb84fe0c0ab95b1db4d18cbd4d57ec94886cd2352e4",
+   "raw_size": 14244320,
+   "meta": {
+    "width": 1402,
+    "height": 2540,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 5608
+   },
+   "note": "pf_glass_a_typeb RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_rabbitsmoke_temp/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_rabbitsmoke_temp/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "a690c8b147ee7467fdecfdfc527dde4540d70ab4917793e3f0c386ec7f5def12",
+   "raw_size": 2762496,
+   "meta": {
+    "width": 704,
+    "height": 981,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2816
+   },
+   "note": "pf_rabbitsmoke_temp RGBA8 frame-atlas page 0/1 (6 unique frames, 6 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_trickeffect_confuse_a/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_trickeffect_confuse_a/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "e5472b51dc0400aeca4fbd867db16b66b096df388733ad9ada7e6ae0d125251d",
+   "raw_size": 59580000,
+   "meta": {
+    "width": 5000,
+    "height": 2979,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 20000
+   },
+   "note": "pf_trickeffect_confuse_a RGBA8 frame-atlas page 0/3 (15 unique frames, 35 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_trickeffect_confuse_a/p1",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_trickeffect_confuse_a/p1.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "38b9cbe0bae277320f6c9f6ab774c80546d59c3672c7f692fbb4401041854736",
+   "raw_size": 59580000,
+   "meta": {
+    "width": 5000,
+    "height": 2979,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 20000
+   },
+   "note": "pf_trickeffect_confuse_a RGBA8 frame-atlas page 1/3 (15 unique frames, 35 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_trickeffect_confuse_a/p2",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_trickeffect_confuse_a/p2.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "5c615817c0a57c92977269f56aab56cc6b99e1ac0edc97700344140ad3990354",
+   "raw_size": 19860000,
+   "meta": {
+    "width": 5000,
+    "height": 993,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 20000
+   },
+   "note": "pf_trickeffect_confuse_a RGBA8 frame-atlas page 2/3 (5 unique frames, 35 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_trickeffect_fire_a/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_trickeffect_fire_a/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "f859c8ae4c1a91eb5d411cdee469ebd2b57e3bd49942b441269b08bf7526d8b0",
+   "raw_size": 13752320,
+   "meta": {
+    "width": 640,
+    "height": 5372,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2560
+   },
+   "note": "pf_trickeffect_fire_a RGBA8 frame-atlas page 0/1 (17 unique frames, 35 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_trickeffect_hammer_a/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_trickeffect_hammer_a/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "78b96768a28b1cf2c1b7e3ed46e1400b9fcc81784c172c0fe960f332b54e3600",
+   "raw_size": 18436096,
+   "meta": {
+    "width": 1024,
+    "height": 4501,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4096
+   },
+   "note": "pf_trickeffect_hammer_a RGBA8 frame-atlas page 0/1 (7 unique frames, 12 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_trickeffect_smoke_a/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_trickeffect_smoke_a/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "ae1eb0853133e563e25e13ba1f6f165e7a1cf230493a4cc60d4251d8d0a91403",
+   "raw_size": 10111104,
+   "meta": {
+    "width": 1608,
+    "height": 1572,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 6432
+   },
+   "note": "pf_trickeffect_smoke_a RGBA8 frame-atlas page 0/1 (8 unique frames, 23 keyframes, fam group)"
+  },
+  {
+   "path": "textures/anim/pf_trickeffect_thunder_a/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/anim/pf_trickeffect_thunder_a/p0.raw",
+   "residency": "ondemand",
+   "priority": 160,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "b8946ec4ede681c3c2ee6e05daac534a3ba6f702e5894a47488e3ae897faa58a",
+   "raw_size": 31416320,
+   "meta": {
+    "width": 1024,
+    "height": 7670,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 4096
+   },
+   "note": "pf_trickeffect_thunder_a RGBA8 frame-atlas page 0/1 (13 unique frames, 25 keyframes, fam group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_00_goldkey_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_00_goldkey_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "41087895bf1e5a0c4d10411ee1a029458593ef603249b73e95f02e52ce21f3b3",
+   "raw_size": 1984000,
+   "meta": {
+    "width": 496,
+    "height": 1000,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 1984
+   },
+   "note": "pf_ghost_a_00_goldkey_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_00_silverkey_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_00_silverkey_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "b1d67b95abd1abcc3009d3129dd0703b19e01978d322a0d27f7e49eb69005136",
+   "raw_size": 1318912,
+   "meta": {
+    "width": 368,
+    "height": 896,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 1472
+   },
+   "note": "pf_ghost_a_00_silverkey_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_01_normaltrick_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_01_normaltrick_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "ccbae98b6514be985b3219ad5d33f9347afbc32c8a6513833490c9581fff7bd4",
+   "raw_size": 1677312,
+   "meta": {
+    "width": 504,
+    "height": 832,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2016
+   },
+   "note": "pf_ghost_a_01_normaltrick_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_01_specialtrick_050_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_01_specialtrick_050_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "b0b31df90f5c003dfea2a4084824aa45046d360f3e8593f76db873758328e198",
+   "raw_size": 1982464,
+   "meta": {
+    "width": 512,
+    "height": 968,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2048
+   },
+   "note": "pf_ghost_a_01_specialtrick_050_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_01_specialtrick_060_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_01_specialtrick_060_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "3d53380b75a0f9e8ad9ba580096bc96c8db7fd9b3712c17635e8a1a074894017",
+   "raw_size": 2097152,
+   "meta": {
+    "width": 512,
+    "height": 1024,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2048
+   },
+   "note": "pf_ghost_a_01_specialtrick_060_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_01_specialtrick_070_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_01_specialtrick_070_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "13b01faccf51525fdd5a184c01fc63b6df70d169d3b8a6a268cf490e2b874b83",
+   "raw_size": 2056192,
+   "meta": {
+    "width": 512,
+    "height": 1004,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2048
+   },
+   "note": "pf_ghost_a_01_specialtrick_070_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_01_specialtrick_080_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_01_specialtrick_080_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "26da8cfbf4bdb4a2abe111e6a1b9ac9e81a2381143722d7e753e2ca78f3344d9",
+   "raw_size": 1905152,
+   "meta": {
+    "width": 488,
+    "height": 976,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 1952
+   },
+   "note": "pf_ghost_a_01_specialtrick_080_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_01_specialtrick_090_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_01_specialtrick_090_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "8ed06a729eeaec883e11cabae11e3054c4dd6575021b260757637a68eed0daf6",
+   "raw_size": 1982464,
+   "meta": {
+    "width": 512,
+    "height": 968,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2048
+   },
+   "note": "pf_ghost_a_01_specialtrick_090_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_01_specialtrick_100_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_01_specialtrick_100_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "6c4e7608cec11eaa513341fedb4168201f72790c74606a7a522b96f7799d4733",
+   "raw_size": 1998848,
+   "meta": {
+    "width": 512,
+    "height": 976,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2048
+   },
+   "note": "pf_ghost_a_01_specialtrick_100_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_01_specialtrick_110_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_01_specialtrick_110_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "c20a2e0b63f74b479fdbf1f0d23e0c54e3d4bc64a517952312fe1ff73229db4e",
+   "raw_size": 1982464,
+   "meta": {
+    "width": 512,
+    "height": 968,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 2048
+   },
+   "note": "pf_ghost_a_01_specialtrick_110_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_02_passivenormal_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_02_passivenormal_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "b84e86e2963fbc1f21206782bd89b11805f5a02855e941fb0cf746ef2197fba5",
+   "raw_size": 1698368,
+   "meta": {
+    "width": 476,
+    "height": 892,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 1904
+   },
+   "note": "pf_ghost_a_02_passivenormal_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_02_passivespecial_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_02_passivespecial_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "3a22041b4063fa1c13e6dbfa02c99102df871963106ace0abb29aed528779c08",
+   "raw_size": 1228608,
+   "meta": {
+    "width": 324,
+    "height": 948,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 1296
+   },
+   "note": "pf_ghost_a_02_passivespecial_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "textures/ui/anim/pf_ghost_a_menu/p0",
+   "type": "texture",
+   "format": "rgba8",
+   "source": "payload/textures/ui/anim/pf_ghost_a_menu/p0.raw",
+   "residency": "ondemand",
+   "priority": 64,
+   "align": 256,
+   "gpu_direct": true,
+   "codec": "zlib",
+   "sha256": "fad7fa6f841fcf6782643cb43e3b84b587295e0a8d324a9535e3053294c6da0f",
+   "raw_size": 1177856,
+   "meta": {
+    "width": 344,
+    "height": 856,
+    "pixel_format": "rgba8",
+    "srgb": true,
+    "mip_count": 1,
+    "pitch_bytes": 1376
+   },
+   "note": "pf_ghost_a_menu RGBA8 frame-atlas page 0/1 (8 unique frames, 24 keyframes, ui group)"
+  },
+  {
+   "path": "data/anim/fp_fam_result_a_typea_01_back",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/fp_fam_result_a_typea_01_back.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/fp_fam_result_a_typea_01_back/p0"
+   ],
+   "sha256": "248bdf7b1969484bf61c8b2a1b2a082e3400b0a14646209a741aab2e4a5a40bf",
+   "raw_size": 4274,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for FP_FAM_RESULT_A_TYPEA_01_BACK (20 frames @ 24/1 fps, 3 unique frames)"
+  },
+  {
+   "path": "data/anim/fp_fam_result_a_typea_01_front",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/fp_fam_result_a_typea_01_front.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/fp_fam_result_a_typea_01_front/p0"
+   ],
+   "sha256": "66801cc538c2c5a1ec0ff6a9f4cf984eb369a33ddd9a32d586346073bbcaaa14",
+   "raw_size": 4283,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for FP_FAM_RESULT_A_TYPEA_01_FRONT (20 frames @ 24/1 fps, 3 unique frames)"
+  },
+  {
+   "path": "data/anim/fp_fam_result_a_typeb_01_back",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/fp_fam_result_a_typeb_01_back.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/fp_fam_result_a_typeb_01_back/p0"
+   ],
+   "sha256": "e63d58ee1cda90e2435488048cb8f90d0b4e26e20df25d5aa450ffe88395de2c",
+   "raw_size": 4276,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for FP_FAM_RESULT_A_TYPEB_01_BACK (20 frames @ 15/1 fps, 3 unique frames)"
+  },
+  {
+   "path": "data/anim/fp_fam_result_a_typeb_01_front",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/fp_fam_result_a_typeb_01_front.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/fp_fam_result_a_typeb_01_front/p0"
+   ],
+   "sha256": "90fb8dcbe6994077072e2bd8c20e0e26110ff9dcaed513c97902ec2cb0352eef",
+   "raw_size": 4285,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for FP_FAM_RESULT_A_TYPEB_01_FRONT (20 frames @ 15/1 fps, 3 unique frames)"
+  },
+  {
+   "path": "data/anim/fp_fam_result_a_typec_01_back",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/fp_fam_result_a_typec_01_back.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/fp_fam_result_a_typec_01_back/p0"
+   ],
+   "sha256": "f53a6ce259df6771c9dee9cb088f5f87f853c9f9edc4ffe921f8e3c7dc237e42",
+   "raw_size": 3025,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for FP_FAM_RESULT_A_TYPEC_01_BACK (4 frames @ 15/1 fps, 4 unique frames)"
+  },
+  {
+   "path": "data/anim/fp_fam_result_a_typec_01_front",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/fp_fam_result_a_typec_01_front.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/fp_fam_result_a_typec_01_front/p0"
+   ],
+   "sha256": "b5ca174874a5408417bea3fc36eed7032c7971539520aed53b5a82346e213559",
+   "raw_size": 3034,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for FP_FAM_RESULT_A_TYPEC_01_FRONT (4 frames @ 15/1 fps, 4 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_coinflip_a_1212",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_coinflip_a_1212.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_coinflip_a_1212/p0"
+   ],
+   "sha256": "6efb6e16b583c6a5ae30d821cf8a46dac86c61d703c7ec94ef55494591d65b4d",
+   "raw_size": 6244,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_COINFLIP_A_1212 (18 frames @ 24/1 fps, 12 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_coinflip_a_1212_0",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_coinflip_a_1212_0.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_coinflip_a_1212_0/p0"
+   ],
+   "sha256": "a94f8d35d0496df2672fc93478d622a0fc30923fab698e5473f3ab6cfea8dcef",
+   "raw_size": 6255,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_COINFLIP_A_1212_0 (18 frames @ 60/1 fps, 12 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_coinflip_a_1212_1",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_coinflip_a_1212_1.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_coinflip_a_1212_1/p0"
+   ],
+   "sha256": "c9d3d38dc370c81613e38c5f3e5c91e919b94cbb3db747d9170a65a4862515a5",
+   "raw_size": 6255,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_COINFLIP_A_1212_1 (18 frames @ 40/1 fps, 12 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_coinflip_a_1212_2",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_coinflip_a_1212_2.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_coinflip_a_1212_2/p0"
+   ],
+   "sha256": "6478645482999ee6b7d30b9d41d9c9a4a79afbe81d0aec6798b533f0488f91aa",
+   "raw_size": 6254,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_COINFLIP_A_1212_2 (18 frames @ 24/1 fps, 12 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_coinflip_a_1212_3",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_coinflip_a_1212_3.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_coinflip_a_1212_3/p0"
+   ],
+   "sha256": "6e24c4a3a99b0a5b15e67042b21f93b7afc491afef7371e940058ef0b1067743",
+   "raw_size": 6256,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_COINFLIP_A_1212_3 (18 frames @ 12/1 fps, 12 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_cheers_a_typea",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_cheers_a_typea.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_cheers_a_typea/p0"
+   ],
+   "sha256": "ef0c3999e86b778996952c7ccd22f64b57654a7a499e87c016a55524985302b4",
+   "raw_size": 5534,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_CHEERS_A_TYPEA (24 frames @ 24/1 fps, 7 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_01_back",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_01_back.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_01_back/p0"
+   ],
+   "sha256": "a2f00c5dc66320d762767b70bca19b6d6adec490d0d0cb4366ab0c737c53ad35",
+   "raw_size": 7196,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_01_BACK (33 frames @ 24/1 fps, 9 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_01_front",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_01_front.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_01_front/p0"
+   ],
+   "sha256": "8ee02c5fbd8f6fb92485f452facaf625d545ebe5c540432681ab55fd7e7af017",
+   "raw_size": 7207,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_01_FRONT (33 frames @ 24/1 fps, 9 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_02_back",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_02_back.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_02_back/p0"
+   ],
+   "sha256": "67d45efec1cd77c58bb180bde4edaf7eeb9bc9f6f35bd461b47cf622bda8b45f",
+   "raw_size": 7862,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_02_BACK (37 frames @ 24/1 fps, 10 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_02_back_event_010_00",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_02_back_event_010_00.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_02_back_event_010_00/p0"
+   ],
+   "sha256": "814b142d3c5e768ef0013c0ab483a0ece57a7f301c18801c6402490417591023",
+   "raw_size": 1919,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_02_BACK_Event_010_00 (1 frames @ 24/1 fps, 1 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_02_back_event_010_01",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_02_back_event_010_01.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_02_back_event_010_01/p0"
+   ],
+   "sha256": "8519f74423cee4a6f35ec9a07acfb3f1e87d0ed2a4dac51072ef82d400b630bb",
+   "raw_size": 1907,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_02_BACK_Event_010_01 (1 frames @ 24/1 fps, 1 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_02_back_event_010_02",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_02_back_event_010_02.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_02_back_event_010_02/p0"
+   ],
+   "sha256": "d43aeee12fc3e71760fde77cd03412f7a28d97369abbb3f95b91ead1804eabd7",
+   "raw_size": 6374,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_02_BACK_Event_010_02 (27 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_02_front",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_02_front.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_02_front/p0"
+   ],
+   "sha256": "133ebb5b1c94d6ca3ecfc2d5a508123d753584dc89ed0ab11ab6b17bd2088de0",
+   "raw_size": 7855,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_02_FRONT (37 frames @ 24/1 fps, 10 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_02_front_event_010_00",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_02_front_event_010_00.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_02_front_event_010_00/p0"
+   ],
+   "sha256": "cafdf2e6c5e30ccf8156e7202a646cd9fd3602e1a670f6f3799b0b5b2ceefcff",
+   "raw_size": 1925,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_02_FRONT_Event_010_00 (1 frames @ 24/1 fps, 1 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_02_front_event_010_01",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_02_front_event_010_01.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_02_front_event_010_01/p0"
+   ],
+   "sha256": "92263bcef1362d859115e0dc83a7faabdf93bb52883f62b21bf8f1583a52ab71",
+   "raw_size": 1925,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_02_FRONT_Event_010_01 (1 frames @ 24/1 fps, 1 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_puke_a_02_front_event_010_02",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_puke_a_02_front_event_010_02.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_puke_a_02_front_event_010_02/p0"
+   ],
+   "sha256": "9f96bd18a700b923844b5ea56e787560737f152f75b01c892ca8397335733d85",
+   "raw_size": 6372,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_PUKE_A_02_FRONT_Event_010_02 (27 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_standby_a_typec_02_back",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_standby_a_typec_02_back.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_standby_a_typec_02_back/p0"
+   ],
+   "sha256": "059138312b8a1d044c4c0694bf6bcbb458280d19374b33ad04b9a2ae920ced74",
+   "raw_size": 2982,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_STANDBY_A_TYPEC_02_BACK (6 frames @ 15/1 fps, 3 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_standby_a_typec_02_front",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_standby_a_typec_02_front.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_standby_a_typec_02_front/p0"
+   ],
+   "sha256": "6976e6af048c5d1422719d212c029baf9bbbc8cd9bf3ba149bf695d392ff2b6e",
+   "raw_size": 2990,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_STANDBY_A_TYPEC_02_FRONT (6 frames @ 15/1 fps, 3 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-bottle",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-bottle.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-bottle/p0"
+   ],
+   "sha256": "7091cfddfde8114d69972d1a1cc5560312ae688c850bacb0a78e2236188873c6",
+   "raw_size": 8433,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-BOTTLE (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-bottle-bottle",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-bottle-bottle.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-bottle-bottle/p0"
+   ],
+   "sha256": "e108799418d4f1f39a750d29986e59715a516429dd9ca35e243a418f1af7ea26",
+   "raw_size": 8540,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-BOTTLE-BOTTLE (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-bottle-card",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-bottle-card.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-bottle-card/p0"
+   ],
+   "sha256": "a9eaf0dac24679944410ec6387fa9b368f8e5802b5451185fcdbe3405297ee96",
+   "raw_size": 8518,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-BOTTLE-CARD (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-bottle-rule",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-bottle-rule.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-bottle-rule/p0"
+   ],
+   "sha256": "cceae752efb6a4b307cf738fc444846af04fa881cbabc486fe4413a1e843064c",
+   "raw_size": 8510,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-BOTTLE-RULE (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-card",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-card.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-card/p0"
+   ],
+   "sha256": "ef1f5ac44f79b6a5b2e5bfcb35c329d1c6c6c6684199f9c330861f8c907ba8a0",
+   "raw_size": 8411,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-CARD (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-card-card",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-card-card.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-card-card/p0"
+   ],
+   "sha256": "11653af0f5950d1657ac65f7c9e543c36c569ff90e53f1248d276a429d65de51",
+   "raw_size": 8496,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-CARD-CARD (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-rule",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-rule.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-rule/p0"
+   ],
+   "sha256": "8de348bc0e0eb46507ff2be663dd1abd26f2f448a967abe62929a67bf4d38175",
+   "raw_size": 8403,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-RULE (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-rule-card",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-rule-card.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-rule-card/p0"
+   ],
+   "sha256": "23b3c9e4eda7bceb3c8fd7733154936ee24c8ddab0d08b23f5778950fbefda90",
+   "raw_size": 8496,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-RULE-CARD (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_trick_type-rule-rule",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_trick_type-rule-rule.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_trick_type-rule-rule/p0"
+   ],
+   "sha256": "7936851010d452ab4e1afb931fd8b2d3451a429f26a8f3b2ad1261edc62b4539",
+   "raw_size": 8488,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_TRICK_TYPE-RULE-RULE (42 frames @ 24/1 fps, 11 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_win_a_typea_back",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_win_a_typea_back.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_win_a_typea_back/p0",
+    "textures/anim/pf_fam_win_a_typea_back/p1"
+   ],
+   "sha256": "d16566336f936f663d39a4a75f50c9c196fc44a89e6b278ae36ef38c70c7bdbf",
+   "raw_size": 7341,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_WIN_A_TYPEA_BACK (32 frames @ 24/1 fps, 9 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fam_win_a_typea_front",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fam_win_a_typea_front.json",
+   "residency": "ondemand",
+   "priority": 128,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fam_win_a_typea_front/p0"
+   ],
+   "sha256": "ebf1a729e4b6bd3f0d2676b7821a4c49e4ff57d116dbf4b5ef92742eb4d91e78",
+   "raw_size": 5711,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FAM_WIN_A_TYPEA_FRONT (32 frames @ 24/1 fps, 4 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fire_a_typea_loop",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fire_a_typea_loop.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fire_a_typea_loop/p0"
+   ],
+   "sha256": "b388c8521b458b0b27328b3557b2dc3c5e5a4a222aad59e27d5230033838cffd",
+   "raw_size": 6894,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FIRE_A_TYPEA_LOOP (24 frames @ 24/1 fps, 12 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fire_a_typeb_loop1",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fire_a_typeb_loop1.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fire_a_typeb_loop1/p0"
+   ],
+   "sha256": "f6becc472bd5f9bfffbcf3f0efdeced5a9b056694156ebefd5479ebf97d801bb",
+   "raw_size": 6922,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FIRE_A_TYPEB_LOOP1 (24 frames @ 24/1 fps, 12 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_fire_a_typeb_out",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_fire_a_typeb_out.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_fire_a_typeb_out/p0"
+   ],
+   "sha256": "a50647211239cee96dd7ded51112f4fe093e6574c3db2d64c23c640dd7b60fb7",
+   "raw_size": 7192,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_FIRE_A_TYPEB_OUT (27 frames @ 24/1 fps, 12 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a/p0"
+   ],
+   "sha256": "d74e6cfdddb4a65336d58e36f19aa4f4f12df60ee7696f4fbfe73ec6385c98ca",
+   "raw_size": 5694,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_00_goldkey",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_00_goldkey.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_00_goldkey/p0"
+   ],
+   "sha256": "acb59f01f9d186107a5ae64e64656865aa65db6d3e6187e004653c074b030cd9",
+   "raw_size": 5860,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_00_GoldKey (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_00_goldkey_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_00_goldkey_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_00_goldkey_menu/p0"
+   ],
+   "sha256": "5910c16419a300d472aabbcbccfd0ddd6b0e31c72a2627aea0d0ada60affea64",
+   "raw_size": 5907,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_00_GoldKey_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_00_silverkey",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_00_silverkey.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_00_silverkey/p0"
+   ],
+   "sha256": "f49e67ef828a1d86685b8229efde14f75b568794bbbb162b44cf3e0f480b6965",
+   "raw_size": 5886,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_00_SilverKey (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_00_silverkey_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_00_silverkey_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_00_silverkey_menu/p0"
+   ],
+   "sha256": "94605d3941280b56ac2a707abf3bf1d667de3a69dd28d9b7ac9b00a16e1c3f9d",
+   "raw_size": 5934,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_00_SilverKey_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_normaltrick",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_normaltrick.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_01_normaltrick/p0"
+   ],
+   "sha256": "ad54bce71d8c35ee7d59907177024aeb629490f89776a357864dffbb6a2cf143",
+   "raw_size": 5913,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_NormalTrick (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_normaltrick_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_normaltrick_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_01_normaltrick_menu/p0"
+   ],
+   "sha256": "1d7ac6fdfa9070b67221d2a723f9e9d586443a27d1972389409f6dc1c6a7f1c0",
+   "raw_size": 5959,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_NormalTrick_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_050",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_050.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_01_specialtrick_050/p0"
+   ],
+   "sha256": "65ad3e32252fa0525ca9635532a4620a423f2edb7d862700fc791aef2f7db230",
+   "raw_size": 5978,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_050 (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_050_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_050_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_01_specialtrick_050_menu/p0"
+   ],
+   "sha256": "d2ea0e9bda2a3d6aaa1624b5151e2a6cd2846b14a61a9605693e3b3aebc8b0ac",
+   "raw_size": 6024,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_050_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_060",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_060.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_01_specialtrick_060/p0"
+   ],
+   "sha256": "f44ad131f40d2ecf5c40dc11d67bdd2ee93c6f6fcb4ef75e987f6bd0fbd2349f",
+   "raw_size": 5977,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_060 (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_060_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_060_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_01_specialtrick_060_menu/p0"
+   ],
+   "sha256": "808a2f03ec396ec82c583d6aec68e0c2d3cd3a8c0ab39d633a994ca0b8947869",
+   "raw_size": 6024,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_060_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_070",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_070.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_01_specialtrick_070/p0"
+   ],
+   "sha256": "062199189a5437ea8c743298984471dd9c243de2302f3bcab5c3b094632eb22c",
+   "raw_size": 5978,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_070 (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_070_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_070_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_01_specialtrick_070_menu/p0"
+   ],
+   "sha256": "7ce73c37631009b84872756f25073602cc112d8815a875f94f8b2ab3827294ab",
+   "raw_size": 6024,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_070_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_080",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_080.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_01_specialtrick_080/p0"
+   ],
+   "sha256": "3fc43eb0a4bbcd15a250a94364848d62aa59b3ebd2d6899f28bddafd6baac7aa",
+   "raw_size": 5978,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_080 (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_080_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_080_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_01_specialtrick_080_menu/p0"
+   ],
+   "sha256": "069f516142a812436ea45ab6a40f79da1eb999ff569614d9077e6717e97e0deb",
+   "raw_size": 6025,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_080_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_090",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_090.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_01_specialtrick_090/p0"
+   ],
+   "sha256": "99053c80aecdc4d5c63dca035c7fb470ddc683b4b3cca8e9f21125543e7b64f2",
+   "raw_size": 5978,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_090 (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_090_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_090_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_01_specialtrick_090_menu/p0"
+   ],
+   "sha256": "5cd40e67ff836ded82ed62799a71bb0fd47b595c4a2df535314382b17a23bcc5",
+   "raw_size": 6024,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_090_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_100",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_100.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_01_specialtrick_100/p0"
+   ],
+   "sha256": "8abd4a5331e82727af9344e56a2cadb671850055c39cc3da70c8b3708528b12c",
+   "raw_size": 5978,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_100 (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_100_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_100_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_01_specialtrick_100_menu/p0"
+   ],
+   "sha256": "ee20a0125a0ffd1225e565ac9f0091b225d4e44082161d0e8a7f8d08e1e53d5a",
+   "raw_size": 6024,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_100_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_110",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_110.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_01_specialtrick_110/p0"
+   ],
+   "sha256": "ed424216476c239b8ef2856bf3918c349dbaa0010c85c0b55827a274269c1673",
+   "raw_size": 5978,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_110 (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_01_specialtrick_110_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_01_specialtrick_110_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_01_specialtrick_110_menu/p0"
+   ],
+   "sha256": "278df76e63df1e7cd8a212291a2ab99604da779438c02d75eed68e53c0fc1fc9",
+   "raw_size": 6024,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_01_SpecialTrick_110_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_02_passivenormal",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_02_passivenormal.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_02_passivenormal/p0"
+   ],
+   "sha256": "8fc6be9fa7b4516dfcdcda724b36ecddd2c2d53e8fdf82bbce830f19ba905c68",
+   "raw_size": 5938,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_02_PassiveNormal (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_02_passivenormal_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_02_passivenormal_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_02_passivenormal_menu/p0"
+   ],
+   "sha256": "32aa7428a7ece65ce7db088f357ee95d5f3d8b6e5daab9a3d058b3c03659802d",
+   "raw_size": 5985,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_02_PassiveNormal_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_02_passivespecial",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_02_passivespecial.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_ghost_a_02_passivespecial/p0"
+   ],
+   "sha256": "4377d4fbf8ee1cc83e85f7d9e380c16b84022dc9c2faa45b9273396b80c0333d",
+   "raw_size": 5940,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_02_PassiveSpecial (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_02_passivespecial_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_02_passivespecial_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_02_passivespecial_menu/p0"
+   ],
+   "sha256": "9b89e36712e76d1f86daf2121150082f26109c313211fe49c421156f902afa38",
+   "raw_size": 5998,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_02_PassiveSpecial_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_ghost_a_menu",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_ghost_a_menu.json",
+   "residency": "ondemand",
+   "priority": 64,
+   "codec": "auto",
+   "deps": [
+    "textures/ui/anim/pf_ghost_a_menu/p0"
+   ],
+   "sha256": "38ad384a897a01816ac73a0cc79eeea530808d47b2808c48a7959cfd2d1938b8",
+   "raw_size": 5764,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GHOST_A_Menu (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_glass_a_typea_loop",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_glass_a_typea_loop.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_glass_a_typea_loop/p0"
+   ],
+   "sha256": "35148364886bda811b591f25b57ab05203f6d94f32b53fca8f3561edd1decca5",
+   "raw_size": 3542,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GLASS_A_TYPEA_LOOP (12 frames @ 24/1 fps, 4 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_glass_a_typea_select",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_glass_a_typea_select.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_glass_a_typea_select/p0"
+   ],
+   "sha256": "54338ccf8890d38f8e4da78b374cdcdc59d6f374a845af903bbacc51860bc09d",
+   "raw_size": 4679,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GLASS_A_TYPEA_SELECT (9 frames @ 24/1 fps, 9 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_glass_a_typea_start",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_glass_a_typea_start.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_glass_a_typea_start/p0"
+   ],
+   "sha256": "4ba49a0690520d93e1e4be222a9b854e395bc44de1978083740a6c573d7b0ecc",
+   "raw_size": 6768,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GLASS_A_TYPEA_START (28 frames @ 24/1 fps, 10 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_glass_a_typeb",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_glass_a_typeb.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_glass_a_typeb/p0"
+   ],
+   "sha256": "98982e6e862d6c11a5367c443993c5ba0df60c9b3865485065497220acd4e9ae",
+   "raw_size": 5751,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_GLASS_A_TYPEB (24 frames @ 24/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_rabbitsmoke_temp",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_rabbitsmoke_temp.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_rabbitsmoke_temp/p0"
+   ],
+   "sha256": "fd5ba2a869dd812dbe6c735f28c29a1a34181f2063e9e4e40ca15b9946986edd",
+   "raw_size": 3415,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_RabbitSmoke_Temp (6 frames @ 12/1 fps, 6 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_trickeffect_confuse_a",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_trickeffect_confuse_a.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_trickeffect_confuse_a/p0",
+    "textures/anim/pf_trickeffect_confuse_a/p1",
+    "textures/anim/pf_trickeffect_confuse_a/p2"
+   ],
+   "sha256": "77c11da18a88381438493cff848a88cb20457ee6a74f67503f5b2b9571ca872e",
+   "raw_size": 14964,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_TRICKEFFECT_CONFUSE_A (35 frames @ 15/1 fps, 35 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_trickeffect_fire_a",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_trickeffect_fire_a.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_trickeffect_fire_a/p0"
+   ],
+   "sha256": "ed20f6db261813a001a11a7038fcbefbb6b50b7755ee4afda6b277a4f081cbe2",
+   "raw_size": 9407,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_TRICKEFFECT_FIRE_A (35 frames @ 24/1 fps, 17 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_trickeffect_hammer_a",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_trickeffect_hammer_a.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_trickeffect_hammer_a/p0"
+   ],
+   "sha256": "c1adb9e2371166cba7fef863c46ebc67d17847fb6296f8a618e3f36d895d1b62",
+   "raw_size": 4427,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_TRICKEFFECT_HAMMER_A (12 frames @ 24/1 fps, 7 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_trickeffect_smoke_a",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_trickeffect_smoke_a.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_trickeffect_smoke_a/p0"
+   ],
+   "sha256": "9c1de92500ece4cb8914739fa721a9361fd2f42f82762a9570e38f80422b08db",
+   "raw_size": 5731,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_TRICKEFFECT_SMOKE_A (23 frames @ 15/1 fps, 8 unique frames)"
+  },
+  {
+   "path": "data/anim/pf_trickeffect_thunder_a",
+   "type": "data",
+   "format": "json",
+   "source": "payload/data/anim/pf_trickeffect_thunder_a.json",
+   "residency": "ondemand",
+   "priority": 160,
+   "codec": "auto",
+   "deps": [
+    "textures/anim/pf_trickeffect_thunder_a/p0"
+   ],
+   "sha256": "d74aeb72f93795f0bc696e1f3fffe6370ab3876c3c7ff7fec1bd9097397ee514",
+   "raw_size": 7372,
+   "meta": {
+    "dataset": "anim_flipbooks",
+    "encoding": "utf-8",
+    "schema": "dg.anim-flipbook/1"
+   },
+   "note": "dg.anim-flipbook/1 descriptor for PF_TRICKEFFECT_THUNDER_A (25 frames @ 15/1 fps, 13 unique frames)"
+  }
+ ]
+}
