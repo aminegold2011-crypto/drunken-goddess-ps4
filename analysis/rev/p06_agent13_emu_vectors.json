@@ -1,0 +1,3299 @@
+{
+  "schema": "dgps4.rev.p06_agent13_emu_vectors/1",
+  "task": "p06",
+  "agent": "agent-13 (helper)",
+  "generated_by": "tools/rev/p06_agent13_emu.py",
+  "environment": {
+    "python": "3.12.10",
+    "unicorn": "2.1.4",
+    "pefile": "2024.8.26",
+    "capstone": "5.0.7"
+  },
+  "static_facts": {
+    "exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "size": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "image_base": "0x140000000"
+    },
+    "identity_ok": true,
+    "constants": {
+      "default_multiplier_1f": {
+        "va": "0x146926338",
+        "value": 1.0,
+        "raw": "0000803f"
+      },
+      "max_required_double": {
+        "va": "0x14695a190",
+        "value": 2147483647.0,
+        "raw": "0000c0ffffffdf41"
+      },
+      "hundred_f32": {
+        "va": "0x1469263f0",
+        "value": 100.0,
+        "raw": "0000c842"
+      }
+    },
+    "functions": {
+      "AcquireSoul_impl": {
+        "va": "0x144e293e0",
+        "in_text": true,
+        "entry32_sha256": "a5e04dc12352b611937d37ba55c66232a5754d19315c696c72a001a8f12420e9",
+        "entry16_hex": "4889542410555356574157488d6c24b0",
+        "role": "soul award full body (void return)"
+      },
+      "CanAcquireSoul_impl": {
+        "va": "0x144e2a6d0",
+        "in_text": true,
+        "entry32_sha256": "5023e810b33a8a65a3d8c044b25f8acc55c2a2f0df4b7fd5c547ce8d7d28b7c3",
+        "entry16_hex": "48895c240848896c2410488974241857"
+      },
+      "GetEffectiveRequiredCoin": {
+        "va": "0x144e2d9e0",
+        "in_text": true,
+        "entry32_sha256": "7e9b0e7b6e9db3e340043f696ee4275216e62fc6501e9d2e2a2804386591864e",
+        "entry16_hex": "40534883ec30488bda4885d2750833c0"
+      },
+      "BuildSearchAssignments": {
+        "va": "0x144e2a3f0",
+        "in_text": true,
+        "entry32_sha256": "04ceaf09047fa683cc12b78851071c2856945b58e97a69b0ea3a948fc1812f11",
+        "entry16_hex": "488bc45741544883ec78488958104c8b"
+      },
+      "DrawSearchAssignments": {
+        "va": "0x144e2c080",
+        "in_text": true,
+        "entry32_sha256": "59dd1c99c6c0b0c6976e064ee1ded72f8b272527ec9401519ece977a75538e9a",
+        "entry16_hex": "4055535657415441564157488dac2470"
+      },
+      "Eligibility_144e2f600": {
+        "va": "0x144e2f600",
+        "in_text": true,
+        "entry32_sha256": "07967e5df66b5a6cfcabfb03ddec13d1b7048e310400ae2b3e4daadd6b3244de",
+        "entry16_hex": "48895c240848896c2418565741544156"
+      },
+      "DrawGroupedUniformPick": {
+        "va": "0x144e2f820",
+        "in_text": true,
+        "entry32_sha256": "9d618928f9472aa2af72e428e6ebea54e3a640c66b9988b045432e9d9d511b4d",
+        "entry16_hex": "48895c24185556574154415541564157"
+      },
+      "RecentAppend_144e31de0": {
+        "va": "0x144e31de0",
+        "in_text": true,
+        "entry32_sha256": "dbef0219215a950c63d0a5191ba9e9894c3c993ff11786e97afedbe648e75bd5",
+        "entry16_hex": "4885d20f84cd00000048895c24104889"
+      },
+      "SpawnGate_144e36370": {
+        "va": "0x144e36370",
+        "in_text": true,
+        "entry32_sha256": "ec3580a1188821106d27eb6e5ee9a26f921aaa0a8d565df545f407e14839c81d",
+        "entry16_hex": "f30f1001f30f5c05bcffae010f54059d"
+      }
+    },
+    "stage_mode_disassembly_144e2c310": [
+      "0x144e2c310: cmp dword ptr [r13 + 0x150], 0",
+      "0x144e2c318: je 0x144e2c528",
+      "0x144e2c31e: movzx ecx, byte ptr [r13 + 0x100]",
+      "0x144e2c326: test ecx, ecx",
+      "0x144e2c328: je 0x144e2c341",
+      "0x144e2c32a: sub ecx, 1",
+      "0x144e2c32d: je 0x144e2c339",
+      "0x144e2c32f: cmp ecx, 1",
+      "0x144e2c332: je 0x144e2c34d",
+      "0x144e2c334: jmp 0x144e2c528",
+      "0x144e2c339: movzx eax, dil",
+      "0x144e2c33d: xor al, 1",
+      "0x144e2c33f: jmp 0x144e2c345",
+      "0x144e2c341: movzx eax, dil",
+      "0x144e2c345: test al, al",
+      "0x144e2c347: je 0x144e2c528",
+      "0x144e2c34d: mov r9d, dword ptr [rbp - 0x78]",
+      "0x144e2c351: mov rdx, r13",
+      "0x144e2c354: mov r8d, dword ptr [rsp + 0x34]",
+      "0x144e2c359: mov rcx, r15",
+      "0x144e2c35c: call 0x144e2f600",
+      "0x144e2c361: test al, al",
+      "0x144e2c363: je 0x144e2c528",
+      "0x144e2c369: xor eax, eax",
+      "0x144e2c36b: mov qword ptr [rsp + 0x38], rax",
+      "0x144e2c370: mov r10d, eax",
+      "0x144e2c373: mov qword ptr [rsp + 0x40], rax",
+      "0x144e2c378: mov r9d, eax"
+    ],
+    "required_coin_rounding_disassembly_144e29480": [
+      "0x144e29480: mov ecx, edi",
+      "0x144e29482: movaps xmmword ptr [rsp + 0x130], xmm6",
+      "0x144e2948a: call 0x144e2dc40",
+      "0x144e2948f: test rax, rax",
+      "0x144e29492: je 0x144e294a3",
+      "0x144e29494: mov rcx, rax",
+      "0x144e29497: call 0x144e0ab30",
+      "0x144e2949c: movss xmm6, dword ptr [rax + 0x40]",
+      "0x144e294a1: jmp 0x144e294ab",
+      "0x144e294a3: movss xmm6, dword ptr [rip + 0x1afce8d]",
+      "0x144e294ab: mov ebx, dword ptr [rbx + 0xf0]",
+      "0x144e294b1: test ebx, ebx",
+      "0x144e294b3: cvtps2pd xmm0, xmm6",
+      "0x144e294b6: cmovs ebx, esi",
+      "0x144e294b9: call qword ptr [rip + 0x1ac9451]",
+      "0x144e294bf: test eax, eax",
+      "0x144e294c1: je 0x144e294cb",
+      "0x144e294c3: xorps xmm0, xmm0",
+      "0x144e294c6: comiss xmm6, xmm0",
+      "0x144e294c9: jae 0x144e294d3",
+      "0x144e294cb: movss xmm6, dword ptr [rip + 0x1afce65]",
+      "0x144e294d3: xorps xmm1, xmm1",
+      "0x144e294d6: cvtsi2sd xmm1, ebx",
+      "0x144e294da: cvtps2pd xmm0, xmm6",
+      "0x144e294dd: movaps xmm6, xmmword ptr [rsp + 0x130]",
+      "0x144e294e5: mulsd xmm1, xmm0",
+      "0x144e294e9: xorps xmm0, xmm0",
+      "0x144e294ec: roundpd xmm1, xmm1, 1",
+      "0x144e294f2: minsd xmm1, qword ptr [rip + 0x1b30c96]",
+      "0x144e294fa: maxsd xmm1, xmm0",
+      "0x144e294fe: cvttsd2si eax, xmm1",
+      "0x144e29502: cmp edi, eax",
+      "0x144e29504: jl 0x144e29b5e",
+      "0x144e2950a: mov rdx, qword ptr [rbp + 0x88]",
+      "0x144e29511: mov rcx, r15",
+      "0x144e29514: mov qword ptr [rsp + 0x190], r12",
+      "0x144e2951c: mov qword ptr [rsp + 0x148], r13",
+      "0x144e29524: mov qword ptr [rsp + 0x140], r14",
+      "0x144e2952c: call 0x144e2d440",
+      "0x144e29531: mov rcx, r15",
+      "0x144e29534: mov r13, rax",
+      "0x144e29537: call 0x144e2dc40",
+      "0x144e2953c: mov rdx, rax",
+      "0x144e2953f: mov qword ptr [rsp + 0x40], rax",
+      "0x144e29544: lea rcx, [rbp - 0x80]",
+      "0x144e29548: mov r12, rax",
+      "0x144e2954b: call 0x144e2a860",
+      "0x144e29550: mov rdx, r13",
+      "0x144e29553: mov rcx, r15",
+      "0x144e29556: call 0x144e2d9e0",
+      "0x144e2955b: test eax, eax",
+      "0x144e2955d: jle 0x144e2958f"
+    ],
+    "draw_lcg_disassembly_sites": [
+      "0x144e2c47a: imul eax, dword ptr [rcx + 4], 0xbb38435",
+      "0x144e2c481: add eax, 0x3619636b",
+      "0x144e2c6a9: imul eax, dword ptr [r13 + 4], 0xbb38435",
+      "0x144e2c6b9: add eax, 0x3619636b",
+      "0x144e2c9a8: imul ebx, dword ptr [rdi + 4], 0xbb38435",
+      "0x144e2c9af: add ebx, 0x3619636b",
+      "0x144e2ca38: imul eax, ebx, 0xbb38435",
+      "0x144e2ca49: add eax, 0x3619636b"
+    ],
+    "pick_lcg_disassembly_sites": [
+      "0x144e2fee6: imul r10d, dword ptr [r11 + 4], 0xbb38435",
+      "0x144e2ff03: add r10d, 0x3619636b",
+      "0x144e2ff4b: imul eax, r10d, 0xbb38435",
+      "0x144e2ff59: add eax, 0x3619636b"
+    ],
+    "pick_weighted_tail_disassembly_144e2fea0": [
+      "0x144e2fea0: mov r11, qword ptr [rbp - 0x78]",
+      "0x144e2fea4: mov r12d, 0xffffffff",
+      "0x144e2feaa: mov rdx, qword ptr [rsp + 0x38]",
+      "0x144e2feaf: mov r8d, r13d",
+      "0x144e2feb2: movsxd rax, r10d",
+      "0x144e2feb5: lea rcx, [rax + rax*2]",
+      "0x144e2feb9: lea r9, [rdx + rcx*8]",
+      "0x144e2febd: cmp rdx, r9",
+      "0x144e2fec0: je 0x144e2ff89",
+      "0x144e2fec6: nop word ptr [rax + rax]",
+      "0x144e2fed0: add r8d, dword ptr [rdx + 0x10]",
+      "0x144e2fed4: add rdx, 0x18",
+      "0x144e2fed8: cmp rdx, r9",
+      "0x144e2fedb: jne 0x144e2fed0",
+      "0x144e2fedd: test r8d, r8d",
+      "0x144e2fee0: jle 0x144e2ff89",
+      "0x144e2fee6: imul r10d, dword ptr [r11 + 4], 0xbb38435",
+      "0x144e2feee: movss xmm3, dword ptr [rip + 0x1af6442]",
+      "0x144e2fef6: mov rdx, qword ptr [rsp + 0x38]",
+      "0x144e2fefb: movd xmm0, r8d",
+      "0x144e2ff00: cvtdq2ps xmm0, xmm0",
+      "0x144e2ff03: add r10d, 0x3619636b",
+      "0x144e2ff0a: mov eax, r10d",
+      "0x144e2ff0d: mov dword ptr [r11 + 4], r10d",
+      "0x144e2ff11: shr eax, 9",
+      "0x144e2ff14: or eax, 0x3f800000",
+      "0x144e2ff19: movd xmm2, eax",
+      "0x144e2ff1d: subss xmm2, xmm3",
+      "0x144e2ff21: mulss xmm2, xmm0",
+      "0x144e2ff25: cvttss2si eax, xmm2",
+      "0x144e2ff29: cmp rdx, r9",
+      "0x144e2ff2c: je 0x144e2ff89",
+      "0x144e2ff2e: nop ",
+      "0x144e2ff30: mov ecx, dword ptr [rdx + 0x10]",
+      "0x144e2ff33: cmp eax, ecx",
+      "0x144e2ff35: jl 0x144e2ff44",
+      "0x144e2ff37: sub eax, ecx",
+      "0x144e2ff39: add rdx, 0x18",
+      "0x144e2ff3d: cmp rdx, r9",
+      "0x144e2ff40: jne 0x144e2ff30",
+      "0x144e2ff42: jmp 0x144e2ff89",
+      "0x144e2ff44: mov ecx, dword ptr [rdx + 8]",
+      "0x144e2ff47: test ecx, ecx",
+      "0x144e2ff49: jle 0x144e2ff7c",
+      "0x144e2ff4b: imul eax, r10d, 0xbb38435",
+      "0x144e2ff52: movd xmm0, ecx",
+      "0x144e2ff56: cvtdq2ps xmm0, xmm0",
+      "0x144e2ff59: add eax, 0x3619636b",
+      "0x144e2ff5e: mov dword ptr [r11 + 4], eax",
+      "0x144e2ff62: shr eax, 9",
+      "0x144e2ff65: or eax, 0x3f800000",
+      "0x144e2ff6a: movd xmm2, eax",
+      "0x144e2ff6e: subss xmm2, xmm3",
+      "0x144e2ff72: mulss xmm2, xmm0",
+      "0x144e2ff76: cvttss2si eax, xmm2",
+      "0x144e2ff7a: jmp 0x144e2ff7f",
+      "0x144e2ff7c: mov eax, r13d",
+      "0x144e2ff7f: movsxd rcx, eax",
+      "0x144e2ff82: mov rax, qword ptr [rdx]",
+      "0x144e2ff85: mov r12d, dword ptr [rax + rcx*4]"
+    ],
+    "build_search_disassembly_144e2a3f0": [
+      "0x144e2a3f0: mov rax, rsp",
+      "0x144e2a3f3: push rdi",
+      "0x144e2a3f4: push r12",
+      "0x144e2a3f6: sub rsp, 0x78",
+      "0x144e2a3fa: mov qword ptr [rax + 0x10], rbx",
+      "0x144e2a3fe: mov r12, rdx",
+      "0x144e2a401: mov qword ptr [rax + 0x18], rbp",
+      "0x144e2a405: movzx ebx, r8b",
+      "0x144e2a409: mov qword ptr [rax + 0x20], rsi",
+      "0x144e2a40d: mov rbp, rcx",
+      "0x144e2a410: mov qword ptr [rax - 0x20], r14",
+      "0x144e2a414: mov qword ptr [rax - 0x28], r15",
+      "0x144e2a418: call qword ptr [rip + 0x1ac8a0a]",
+      "0x144e2a41e: lea r9, [rsp + 0x90]",
+      "0x144e2a426: movzx r8d, bl",
+      "0x144e2a42a: mov rdx, r12",
+      "0x144e2a42d: mov dword ptr [rsp + 0x90], eax",
+      "0x144e2a434: mov rcx, rbp",
+      "0x144e2a437: mov dword ptr [rsp + 0x94], eax",
+      "0x144e2a43e: call 0x144e2c080",
+      "0x144e2a443: mov rbx, qword ptr [rbp + 0x190]",
+      "0x144e2a44a: xor r15d, r15d",
+      "0x144e2a44d: mov edi, r15d",
+      "0x144e2a450: test rbx, rbx",
+      "0x144e2a453: je 0x144e2a460",
+      "0x144e2a455: mov rcx, rbx",
+      "0x144e2a458: call 0x141402360",
+      "0x144e2a45d: mov rdi, rbx",
+      "0x144e2a460: mov qword ptr [rsp + 0x30], r15",
+      "0x144e2a465: xor r9d, r9d",
+      "0x144e2a468: mov qword ptr [rsp + 0x28], r15",
+      "0x144e2a46d: mov r8d, 0x40",
+      "0x144e2a473: mov rdx, r15",
+      "0x144e2a476: mov byte ptr [rsp + 0x20], r15b",
+      "0x144e2a47b: mov rcx, rbp",
+      "0x144e2a47e: mov qword ptr [rsp + 0x90], r15",
+      "0x144e2a486: call 0x144e291f0",
+      "0x144e2a48b: cmp byte ptr [rip + 0x3aee52e], r15b",
+      "0x144e2a492: mov rbx, rax",
+      "0x144e2a495: je 0x144e2a4a4",
+      "0x144e2a497: test rax, rax",
+      "0x144e2a49a: je 0x144e2a4a4",
+      "0x144e2a49c: mov rcx, rax",
+      "0x144e2a49f: call 0x14141a2a0",
+      "0x144e2a4a4: lea rsi, [rbp + 0x140]",
+      "0x144e2a4ab: mov qword ptr [rbp + 0x190], rbx",
+      "0x144e2a4b2: cmp dword ptr [rsi + 0x48], 1",
+      "0x144e2a4b6: jg 0x144e2a4c4",
+      "0x144e2a4b8: xor bl, bl",
+      "0x144e2a4ba: mov rcx, rsi",
+      "0x144e2a4bd: call 0x144c6a610",
+      "0x144e2a4c2: jmp 0x144e2a4c6",
+      "0x144e2a4c4: mov bl, 1",
+      "0x144e2a4c6: lea rax, [rsi + 0xc]",
+      "0x144e2a4ca: mov dword ptr [rsi + 8], r15d",
+      "0x144e2a4ce: cmp dword ptr [rax], r15d",
+      "0x144e2a4d1: je 0x144e2a4f2",
+      "0x144e2a4d3: mov qword ptr [rsp + 0x28], rax",
+      "0x144e2a4d8: mov r9, rsi",
+      "0x144e2a4db: xor r8d, r8d",
+      "0x144e2a4de: mov dword ptr [rsp + 0x20], r15d",
+      "0x144e2a4e3: mov edx, 4",
+      "0x144e2a4e8: mov ecx, 0x14",
+      "0x144e2a4ed: call 0x1411400d0",
+      "0x144e2a4f2: lea rcx, [rsi + 0x10]",
+      "0x144e2a4f6: mov dword ptr [rsi + 0x30], 0xffffffff",
+      "0x144e2a4fd: mov dword ptr [rsi + 0x34], r15d",
+      "0x144e2a501: mov eax, dword ptr [rcx + 0x1c]",
+      "0x144e2a504: mov dword ptr [rcx + 0x18], r15d",
+      "0x144e2a508: test eax, eax",
+      "0x144e2a50a: js 0x144e2a513",
+      "0x144e2a50c: cmp eax, 0x80",
+      "0x144e2a511: jle 0x144e2a521",
+      "0x144e2a513: xor edx, edx",
+      "0x144e2a515: mov dword ptr [rcx + 0x1c], 0x80",
+      "0x144e2a51c: call 0x141151160",
+      "0x144e2a521: test bl, bl",
+      "0x144e2a523: je 0x144e2a534",
+      "0x144e2a525: mov rcx, rsi",
+      "0x144e2a528: mov dword ptr [rsi + 0x48], 1",
+      "0x144e2a52f: call 0x144e32f80",
+      "0x144e2a534: mov rbx, qword ptr [r12]",
+      "0x144e2a538: movsxd rax, dword ptr [r12 + 8]",
+      "0x144e2a53d: lea rcx, [rax + rax*2]",
+      "0x144e2a541: lea r14, [rbx + rcx*4]",
+      "0x144e2a545: cmp rbx, r14",
+      "0x144e2a548: je 0x144e2a57f",
+      "0x144e2a54a: nop word ptr [rax + rax]",
+      "0x144e2a550: lea rax, [rbx + 4]",
+      "0x144e2a554: mov qword ptr [rsp + 0x50], rbx",
+      "0x144e2a559: xor r9d, r9d",
+      "0x144e2a55c: mov qword ptr [rsp + 0x58], rax",
+      "0x144e2a561: lea r8, [rsp + 0x50]",
+      "0x144e2a566: mov rcx, rsi",
+      "0x144e2a569: lea rdx, [rsp + 0x90]",
+      "0x144e2a571: call 0x144e27e50",
+      "0x144e2a576: add rbx, 0xc",
+      "0x144e2a57a: cmp rbx, r14",
+      "0x144e2a57d: jne 0x144e2a550",
+      "0x144e2a57f: mov r14, qword ptr [r12]",
+      "0x144e2a583: movsxd rax, dword ptr [r12 + 8]",
+      "0x144e2a588: mov qword ptr [rsp + 0x40], r15",
+      "0x144e2a58d: mov qword ptr [rsp + 0x48], r15",
+      "0x144e2a592: lea rcx, [rax + rax*2]",
+      "0x144e2a596: lea r15, [r14 + rcx*4]",
+      "0x144e2a59a: cmp r14, r15",
+      "0x144e2a59d: je 0x144e2a631",
+      "0x144e2a5a3: mov qword ptr [rsp + 0x70], r13",
+      "0x144e2a5a8: nop dword ptr [rax + rax]",
+      "0x144e2a5b0: cmp byte ptr [rbp + 0x3c0], 0",
+      "0x144e2a5b7: mov rbx, qword ptr [r14 + 4]",
+      "0x144e2a5bb: je 0x144e2a5ce",
+      "0x144e2a5bd: movzx esi, byte ptr [rbp + 0x3c1]",
+      "0x144e2a5c4: call 0x144480680",
+      "0x144e2a5c9: cmp sil, al",
+      "0x144e2a5cc: je 0x144e2a5d6",
+      "0x144e2a5ce: mov rcx, rbp",
+      "0x144e2a5d1: call 0x144e29da0",
+      "0x144e2a5d6: mov rdx, rbx",
+      "0x144e2a5d9: lea rcx, [rbp + 0x320]",
+      "0x144e2a5e0: call 0x144c67fe0",
+      "0x144e2a5e5: test rax, rax",
+      "0x144e2a5e8: je 0x144e2a623",
+      "0x144e2a5ea: mov rbx, qword ptr [rax]",
+      "0x144e2a5ed: test rbx, rbx",
+      "0x144e2a5f0: je 0x144e2a623",
+      "0x144e2a5f2: mov eax, dword ptr [rsp + 0x48]",
+      "0x144e2a5f6: cmp eax, dword ptr [rsp + 0x4c]",
+      "0x144e2a5fa: jne 0x144e2a610",
+      "0x144e2a5fc: mov ecx, 0x808",
+      "0x144e2a601: lea r8, [rsp + 0x4c]",
+      "0x144e2a606: lea rdx, [rsp + 0x40]",
+      "0x144e2a60b: call 0x14113f360",
+      "0x144e2a610: lea ecx, [rax + 1]",
+      "0x144e2a613: mov dword ptr [rsp + 0x48], ecx",
+      "0x144e2a617: movsxd rcx, eax",
+      "0x144e2a61a: mov rax, qword ptr [rsp + 0x40]",
+      "0x144e2a61f: mov qword ptr [rax + rcx*8], rbx",
+      "0x144e2a623: add r14, 0xc",
+      "0x144e2a627: cmp r14, r15",
+      "0x144e2a62a: jne 0x144e2a5b0",
+      "0x144e2a62c: mov r13, qword ptr [rsp + 0x70]",
+      "0x144e2a631: mov rdx, qword ptr [rbp + 0x190]",
+      "0x144e2a638: lea r8, [rsp + 0x40]",
+      "0x144e2a63d: xor r9d, r9d",
+      "0x144e2a640: mov rcx, rbp",
+      "0x144e2a643: call 0x144e30f80",
+      "0x144e2a648: mov r15, qword ptr [rsp + 0x60]",
+      "0x144e2a64d: mov r14, qword ptr [rsp + 0x68]",
+      "0x144e2a652: mov rsi, qword ptr [rsp + 0xa8]",
+      "0x144e2a65a: mov rbx, qword ptr [rsp + 0x98]",
+      "0x144e2a662: test rdi, rdi",
+      "0x144e2a665: je 0x144e2a672",
+      "0x144e2a667: mov rdx, rdi",
+      "0x144e2a66a: mov rcx, rbp",
+      "0x144e2a66d: call 0x144e33a40",
+      "0x144e2a672: mov rcx, qword ptr [rsp + 0x40]",
+      "0x144e2a677: mov rbp, qword ptr [rsp + 0xa0]",
+      "0x144e2a67f: test rcx, rcx",
+      "0x144e2a682: je 0x144e2a689",
+      "0x144e2a684: call 0x1411c4430",
+      "0x144e2a689: test rdi, rdi",
+      "0x144e2a68c: je 0x144e2a696",
+      "0x144e2a68e: mov rcx, rdi",
+      "0x144e2a691: call 0x1414d0a20",
+      "0x144e2a696: mov rax, r12",
+      "0x144e2a699: add rsp, 0x78",
+      "0x144e2a69d: pop r12",
+      "0x144e2a69f: pop rdi",
+      "0x144e2a6a0: ret "
+    ],
+    "build_search_call_graph": [
+      {
+        "site": "0x144e2a418",
+        "target": "IAT@0x1468f2e28",
+        "role": "rand() via IAT 0x1468f2e28 (eax copied to seed pair)"
+      },
+      {
+        "site": "0x144e2a43e",
+        "target": "0x144e2c080",
+        "role": "DrawSearchAssignments(this, out, param3, &seed_pair)"
+      },
+      {
+        "site": "0x144e2a458",
+        "target": "0x141402360",
+        "role": "AddRef(prev assignment at this+0x190)"
+      },
+      {
+        "site": "0x144e2a486",
+        "target": "0x144e291f0",
+        "role": "construct new assignment 0x144e291f0(this,0,0x40,0)"
+      },
+      {
+        "site": "0x144e2a49f",
+        "target": "0x14141a2a0",
+        "role": "optional init 0x14141a2a0(new) guarded by global byte"
+      },
+      {
+        "site": "0x144e2a4bd",
+        "target": "0x144c6a610",
+        "role": "container reset helper 0x144c6a610(this+0x140)"
+      },
+      {
+        "site": "0x144e2a4ed",
+        "target": "0x1411400d0",
+        "role": "container TArray clear 0x1411400d0"
+      },
+      {
+        "site": "0x144e2a51c",
+        "target": "0x141151160",
+        "role": "container sparse rebuild 0x141151160"
+      },
+      {
+        "site": "0x144e2a52f",
+        "target": "0x144e32f80",
+        "role": "container rekey 0x144e32f80(this+0x140) when flag bl"
+      },
+      {
+        "site": "0x144e2a571",
+        "target": "0x144e27e50",
+        "role": "per-record entry insert 0x144e27e50(container, 0, &pair{rec, rec+4}, 0)"
+      },
+      {
+        "site": "0x144e2a5c4",
+        "target": "0x144480680",
+        "role": "DemoBuild() probe 0x144480680 inside loop 2"
+      },
+      {
+        "site": "0x144e2a5d1",
+        "target": "0x144e29da0",
+        "role": "RefreshSources(this) 0x144e29da0 when 3c0!=0 and 3c1!=DemoBuild"
+      },
+      {
+        "site": "0x144e2a5e0",
+        "target": "0x144c67fe0",
+        "role": "map find 0x144c67fe0(this+0x320, record.id)"
+      },
+      {
+        "site": "0x144e2a60b",
+        "target": "0x14113f360",
+        "role": "TArray grow 0x14113f360 for mapped value array (elemSize 8)"
+      },
+      {
+        "site": "0x144e2a643",
+        "target": "0x144e30f80",
+        "role": "finalize 0x144e30f80(this, this+0x190, &mapped_values, 0)"
+      },
+      {
+        "site": "0x144e2a66d",
+        "target": "0x144e33a40",
+        "role": "reapply prev 0x144e33a40(this, prev) when prev!=0"
+      },
+      {
+        "site": "0x144e2a684",
+        "target": "0x1411c4430",
+        "role": "free mapped value array 0x1411c4430"
+      },
+      {
+        "site": "0x144e2a691",
+        "target": "0x1414d0a20",
+        "role": "release prev 0x1414d0a20(prev) when prev!=0"
+      }
+    ],
+    "build_search_rand_import": {
+      "call_site": "0x144e2a418",
+      "call_bytes": "ff150a8aac01",
+      "computed_iat_target": "0x1468f2e28",
+      "iat_slot_matches_import": true,
+      "import": {
+        "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+        "symbol": "rand",
+        "ordinal": null,
+        "iat_va": "0x1468f2e28"
+      },
+      "seed_copy_disassembly_144e2a418": [
+        "0x144e2a418: call qword ptr [rip + 0x1ac8a0a]",
+        "0x144e2a41e: lea r9, [rsp + 0x90]",
+        "0x144e2a426: movzx r8d, bl",
+        "0x144e2a42a: mov rdx, r12",
+        "0x144e2a42d: mov dword ptr [rsp + 0x90], eax",
+        "0x144e2a434: mov rcx, rbp",
+        "0x144e2a437: mov dword ptr [rsp + 0x94], eax",
+        "0x144e2a43e: call 0x144e2c080"
+      ],
+      "seed_pair_stack_offsets": [
+        "[rsp+0x90]",
+        "[rsp+0x94]"
+      ],
+      "draw_seed_arg": "r9 = &[rsp+0x90] from lea r9,[rsp+0x90] at 0x144e2a41e"
+    },
+    "rand_srand_seeding_chain": {
+      "rand_import": {
+        "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+        "symbol": "rand",
+        "ordinal": null,
+        "iat_va": "0x1468f2e28"
+      },
+      "rand_iat_call_xrefs": [
+        "0x14125be30",
+        "0x14125be66",
+        "0x14125be9b",
+        "0x141260851",
+        "0x141260865",
+        "0x141260ad0",
+        "0x141260af1",
+        "0x141d4a9a7",
+        "0x141d4a9e3",
+        "0x141e8e6c1",
+        "0x141e8e6f9",
+        "0x141e8e732",
+        "0x141ea884c",
+        "0x141ea89f9",
+        "0x141ead28f",
+        "0x141ead3ab",
+        "0x141eb69f0",
+        "0x141eb69f8",
+        "0x141eb6a00",
+        "0x141f8958c",
+        "0x141f8aa1e",
+        "0x1420d7d3f",
+        "0x1420d7da7",
+        "0x14211d82b",
+        "0x14266a6a3",
+        "0x142708d63",
+        "0x1427abd27",
+        "0x142933111",
+        "0x14297286e",
+        "0x14298309c",
+        "0x1429adb06",
+        "0x1429b044a",
+        "0x1429d39dc",
+        "0x1429d3b63",
+        "0x1429d3cdc",
+        "0x1429d3e8e",
+        "0x1429d409a",
+        "0x1429d41c3",
+        "0x1429d4296",
+        "0x1429d4c8e",
+        "0x1429d4cab",
+        "0x1429d4ccd",
+        "0x1429d54d4",
+        "0x1429d54e6",
+        "0x1429d5513",
+        "0x1429d9eb8",
+        "0x142a173d7",
+        "0x142a33d42",
+        "0x142aa3324",
+        "0x142aab2e6",
+        "0x142ab5328",
+        "0x142ab5364",
+        "0x142ab53eb",
+        "0x142ac0a95",
+        "0x142adcd80",
+        "0x142adce40",
+        "0x142aeca06",
+        "0x142affdd6",
+        "0x142b1ab9c",
+        "0x142b1ad06",
+        "0x142b1ad61",
+        "0x142b1e300",
+        "0x142b1e350",
+        "0x142d93860",
+        "0x142e59601",
+        "0x142ea1d89",
+        "0x142ea1e15",
+        "0x142ea1eb1",
+        "0x142ea1edc",
+        "0x142ea1f25",
+        "0x142ea1f57",
+        "0x1430498d0",
+        "0x143bded00",
+        "0x143bf70f3",
+        "0x143c1955b",
+        "0x143c2c98e",
+        "0x143c2e476",
+        "0x143c2f334",
+        "0x143ebf5a4",
+        "0x143f75d69",
+        "0x1440e52a9",
+        "0x14415bdaf",
+        "0x14415bdb7",
+        "0x14415bdbf",
+        "0x14415cbd8",
+        "0x14415cbe0",
+        "0x14415cbe8",
+        "0x144187c52",
+        "0x144187ce7",
+        "0x14438332a",
+        "0x14439e5f0",
+        "0x14446253d",
+        "0x14448e7e8",
+        "0x14448f6a9",
+        "0x1444a0a43",
+        "0x1444a0c70",
+        "0x1444b0dbc",
+        "0x1444eea42",
+        "0x144743a29",
+        "0x144748a02",
+        "0x14474a9e2",
+        "0x14475bdfc",
+        "0x1447ffec3",
+        "0x1448f1ad0",
+        "0x144912f6f",
+        "0x1449b9a64",
+        "0x1449c5626",
+        "0x1449c5644",
+        "0x1449c5656",
+        "0x1449c5823",
+        "0x144a315c4",
+        "0x144a3cc21",
+        "0x144a7db41",
+        "0x144aa1ded",
+        "0x144acc9ff",
+        "0x144adf340",
+        "0x144b44bf4",
+        "0x144b44e26",
+        "0x144b44e44",
+        "0x144b44e63",
+        "0x144b44e82",
+        "0x144b451f8",
+        "0x144b45218",
+        "0x144b45238",
+        "0x144b45258",
+        "0x144bd6505",
+        "0x144be04bd",
+        "0x144be04e2",
+        "0x144be056d",
+        "0x144be0593",
+        "0x144be1302",
+        "0x144be1326",
+        "0x144be1469",
+        "0x144be6b7e",
+        "0x144be736f",
+        "0x144c0fe89",
+        "0x144c0fe92",
+        "0x144c0fe9b",
+        "0x144c0fea4",
+        "0x144c0fead",
+        "0x144c0feb6",
+        "0x144c0febf",
+        "0x144c0fec8",
+        "0x144c1632d",
+        "0x144c16337",
+        "0x144c16341",
+        "0x144c1634b",
+        "0x144c16355",
+        "0x144c1635f",
+        "0x144c16369",
+        "0x144c16373",
+        "0x144c581f7",
+        "0x144c5842c",
+        "0x144c584b5",
+        "0x144cd2235",
+        "0x144cd2295",
+        "0x144d6d733",
+        "0x144d92c5e",
+        "0x144d9d154",
+        "0x144d9d25e",
+        "0x144dc36a0",
+        "0x144dc36de",
+        "0x144dc6ee0",
+        "0x144dd095f",
+        "0x144dd33b7",
+        "0x144dd640b",
+        "0x144dd6491",
+        "0x144deb8fc",
+        "0x144debe67",
+        "0x144def94e",
+        "0x144df3a0f",
+        "0x144df3d6e",
+        "0x144df3fdd",
+        "0x144df65d9",
+        "0x144df7a44",
+        "0x144df7af5",
+        "0x144df7ba6",
+        "0x144e087de",
+        "0x144e104a4",
+        "0x144e12feb",
+        "0x144e1702e",
+        "0x144e172eb",
+        "0x144e2a418",
+        "0x144e57906",
+        "0x144e5795c",
+        "0x144e71a35",
+        "0x1455c3439",
+        "0x1455c44ad",
+        "0x1455c4a1c",
+        "0x1455c5066",
+        "0x1455c56b1",
+        "0x14566e184",
+        "0x145712dbd",
+        "0x14586d3a5",
+        "0x145b22636",
+        "0x145b22665",
+        "0x145b22694",
+        "0x145b226c3",
+        "0x145b226f2",
+        "0x145b22721",
+        "0x145b22750",
+        "0x145b23e27",
+        "0x145b23e49",
+        "0x145b23e63",
+        "0x145b23ec4",
+        "0x145b23ede",
+        "0x145b23ef8",
+        "0x145b23f54",
+        "0x145b24049",
+        "0x145b24072",
+        "0x145b2409e",
+        "0x145b240e6",
+        "0x145b24112",
+        "0x145b2413e",
+        "0x145b24186",
+        "0x145b95f66",
+        "0x145b96da4",
+        "0x145b97b40",
+        "0x145b97b52",
+        "0x145b97b7f",
+        "0x145be170f",
+        "0x145be183d",
+        "0x145be1988",
+        "0x145be1ac7",
+        "0x145c5958a",
+        "0x145c5adc9",
+        "0x145c5b6ba",
+        "0x145f54058",
+        "0x145f54152",
+        "0x145f541b0",
+        "0x145f579f3",
+        "0x145f58676",
+        "0x145f586c3",
+        "0x1460b5464",
+        "0x1460b5470",
+        "0x1460b547c",
+        "0x1460b5488",
+        "0x1460b5494",
+        "0x1460b54a0",
+        "0x1460b54ac",
+        "0x1460b54b8",
+        "0x1466a7a01",
+        "0x1466a7a4b",
+        "0x1466a98a0",
+        "0x1466a9b29",
+        "0x1466aa13f",
+        "0x1466aa175",
+        "0x1466aa332",
+        "0x1466aa36d",
+        "0x1466ab3ee",
+        "0x1466ab479"
+      ],
+      "srand_iat_slot": "0x1468f2e40",
+      "srand_import": {
+        "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+        "symbol": "srand",
+        "ordinal": null,
+        "iat_va": "0x1468f2e40"
+      },
+      "srand_iat_call_xrefs": [
+        "0x14132d52e",
+        "0x144468878"
+      ],
+      "game_srand_call_site": "0x144468878",
+      "seeding_disassembly_144468847": [
+        "0x144468847: lea rcx, [rbp - 0x78]",
+        "0x14446884b: mov byte ptr [rip + 0x43ab867], al",
+        "0x144468851: call qword ptr [rip + 0x24892e9]",
+        "0x144468857: mov ebx, dword ptr [rbp - 0x78]",
+        "0x14446885a: lea rcx, [rbp - 0x78]",
+        "0x14446885e: call qword ptr [rip + 0x24892dc]",
+        "0x144468864: mov edi, dword ptr [rbp - 0x78]",
+        "0x144468867: jmp 0x144468876",
+        "0x144468869: mov byte ptr [rip + 0x43ab848], 1",
+        "0x144468870: mov ebx, r15d",
+        "0x144468873: mov edi, r15d",
+        "0x144468876: mov ecx, ebx",
+        "0x144468878: call qword ptr [rip + 0x248a5c2]",
+        "0x14446887e: mov ecx, edi",
+        "0x144468880: call 0x1411a40c0"
+      ],
+      "qpc_iat_slot": "0x1468f1b40",
+      "qpc_import": {
+        "dll": "KERNEL32.dll",
+        "symbol": "QueryPerformanceCounter",
+        "ordinal": null,
+        "iat_va": "0x1468f1b40"
+      },
+      "fixed_seed_string": {
+        "va": "0x147553c98",
+        "text": "FixedSeed"
+      },
+      "interpretation": "Engine/game init checks the UTF-16 'FixedSeed' option, calls KERNEL32!QueryPerformanceCounter twice and seeds CRT srand() with the low dword of the first QPC value at 0x144468878; the low dword of the second QPC is stored via 0x1411a40c0. The FixedSeed branch at 0x144468869 passes r15d to srand() (r15d source not resolved). BuildSearchAssignments calls CRT rand() at 0x144e2a418."
+    },
+    "build_search_structure": {
+      "out_record_stride_bytes": 12,
+      "out_record_loop_evidence": "index scaling lea rcx,[rax+rax*2]; lea r14,[rbx+rcx*4] and add rbx,0xc at 0x144e2a576/0x144e2a623",
+      "seed_state_evolves_only_second_dword": "Draw 0x144e2c080 evolves state at [seed+4]; Build writes rand() eax to both [rsp+0x90] and [rsp+0x94]",
+      "optional_init_global": {
+        "va": "0x1489189c0",
+        "disassembly_test": "cmp byte ptr [rip+0x3aee52e], r15b at 0x144e2a48b",
+        "section": ".data",
+        "section_raw_size": "0x1cb600",
+        "section_virtual_size": "0x5478e8",
+        "offset_in_section": "0x2ec9c0",
+        "in_file_backed_raw": false,
+        "file_bytes_hex": null,
+        "zero_initialized_bss": true
+      },
+      "prev_assignment_field": "this+0x190",
+      "prev_lifecycle": "save prev -> AddRef 0x141402360; construct new 0x144e291f0(this,0,0x40,0) -> store this+0x190; after finalize Reapply 0x144e33a40(this,prev); free mapped array; RefRelease 0x1414d0a20(prev)",
+      "container_at_this_plus_0x140": "reset ([+0x48]>1 check or 0x144c6a610; clear TArray; [+0x30]=-1; [+0x34]=0; clamp [+0x2c] to 0x80) then per-record insert 0x144e27e50; if constructed new with flag bl: [+0x48]=1 and 0x144e32f80",
+      "loop2_filter": "DemoBuild compare gated by byte [this+0x3c0]!=0; mismatch [this+0x3c1]!=DemoBuild() calls 0x144e29da0(this) per record; map key = record.id ([rec+4]); value [ptr] appended only if ptr and [ptr] nonzero"
+    },
+    "strings_utf16": {
+      "SOUL_GET_event": {
+        "va": "0x14793d270",
+        "text": "SOUL_GET"
+      },
+      "snapshot_format": {
+        "va": "0x14793d288",
+        "text": "%d:%d->%d"
+      },
+      "list_separator": {
+        "va": "0x146937300",
+        "text": ","
+      },
+      "SEARCH_COUNT": {
+        "va": "0x14793cec8",
+        "text": "SEARCH_COUNT"
+      },
+      "TOILET_SEARCH": {
+        "va": "0x14793cee8",
+        "text": "TOILET_SEARCH"
+      }
+    },
+    "lcg_constants": {
+      "mul": "0xbb38435",
+      "add": "0x3619636b",
+      "fraction": "float((state>>9)|0x3f800000)-1.0f"
+    }
+  },
+  "stub_boundaries": [
+    "Allocator/free (0x1411c4430) -> no-op logger; FMemory allocator thunk (0x1411d0190) -> deterministic bump allocator logger (transient temp arrays in grouped pick 0x144e2f820)",
+    "TArray grow/shrink/clear (0x14113f360/0x14113fd70/0x1411400d0) -> deterministic Python memory manager",
+    "TSet<uint8> insert (0x144e13f10) -> stub fills exact sparse/hash fields for inline lookup",
+    "TMap<uint64,int> Find/FindOrAdd (0x1418274d0/0x1412decd0) -> deterministic dict; AcquireSoul inline map probe still executes real bytes",
+    "GetProgress (0x144e2dc40), FindSoulByID (0x144e2d440), GetEffectiveRateStruct (0x144e0ab30), GetLevelData (0x144e0aec0), HasFinalLevelFlag (0x144e0c540), FinalFlagSatisfied (0x144e0bdb0), RefreshSources (0x144e29da0), DemoBuild (0x144480680) -> logged value stubs",
+    "AcquireSoul side effects: SnapshotTake/Diff (0x144e2a860/0x144e2b520), ReduceCoins (0x144e12810), AfterAcquireStateUpdate (0x144e32490), Broadcast (0x142302eb0), ProgressAfterAcquire (0x144e06500) -> logged stubs; GrantKeyItem recorded if called",
+    "CRT helpers: _finite IAT patched to real IEEE test trampoline; memmove/memcpy thunks stubbed; stack cookie check stubbed; PE TArray/TSet/TMap destructors no-op",
+    "BuildSearchAssignments vectors: rand IAT 0x1468f2e28 patched to a logged trampoline returning the vector's rand_value; post-draw callees 0x144e291f0 (construct), 0x144e27e50 (entry insert), 0x144c67fe0 (map find), 0x144e30f80 (finalize), 0x144e33a40 (reapply), 0x141402360/0x1414d0a20 (AddRef/Release), 0x144c6a610/0x141151160/0x144e32f80 (container helpers, owned by agent-18), 0x14141a2a0 (optional init) -> logged stubs; DrawSearchAssignments executes its real body"
+  ],
+  "vectors": {
+    "acquire_soul_vectors": [
+      {
+        "id": "acquire_01_success_round_and_broadcast",
+        "description": "Success: base 100 * rate 1.25 -> required 125; coins 200 -> 75; map increment 1; recent=[id]; gate false appends spawn id; broadcast; progress after hook",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4097,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 100,
+          "multiplier": 1.25,
+          "coins_before": 200,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 75,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4097
+          ],
+          "spawn_ids_after": [
+            4097
+          ],
+          "set_coin_calls": [
+            {
+              "stub": "SetCoin_144e12810",
+              "progress": "0x20000600",
+              "old_coin": 200,
+              "arg": 75,
+              "coin_max": 2147483647,
+              "new_coin": 75
+            }
+          ],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x20000048",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x20000a40"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": 125
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SetCoin_144e12810",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 22
+      },
+      {
+        "id": "acquire_02_success_floor_33x1p5",
+        "description": "roundpd(...,1) floor: base 33 * 1.5 = 49.5 -> effective required 49; coins 100 -> 51",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4098,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 33,
+          "multiplier": 1.5,
+          "coins_before": 100,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 51,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4098
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [
+            {
+              "stub": "SetCoin_144e12810",
+              "progress": "0x200012d0",
+              "old_coin": 100,
+              "arg": 51,
+              "coin_max": 2147483647,
+              "new_coin": 51
+            }
+          ],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x20000d18",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x20001710"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": 49
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SetCoin_144e12810",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 21
+      },
+      {
+        "id": "acquire_03_success_negative_rate_fallback",
+        "description": "negative rate multiplier fails <0 check -> fallback 1.0; base 40 -> 40",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4099,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 40,
+          "multiplier": -2.0,
+          "coins_before": 100,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 60,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4099
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [
+            {
+              "stub": "SetCoin_144e12810",
+              "progress": "0x20001f80",
+              "old_coin": 100,
+              "arg": 60,
+              "coin_max": 2147483647,
+              "new_coin": 60
+            }
+          ],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x200019c8",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x200023c0"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": 40
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SetCoin_144e12810",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 21
+      },
+      {
+        "id": "acquire_04_reject_missing_soul",
+        "description": "missing soul -> no coin move, no map increment, no recent append",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 6553,
+          "soul_present": false,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 100,
+          "multiplier": 1.0,
+          "coins_before": 200,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x0",
+          "coins_after": 200,
+          "acquired_map_increment": null,
+          "recent_ids_after": [],
+          "spawn_ids_after": [],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 0,
+          "snapshot_diff_calls": 0,
+          "broadcast_calls": [],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "FindSoulByID"
+        ],
+        "call_count": 1
+      },
+      {
+        "id": "acquire_05_reject_disabled_soul",
+        "description": "soul+0x30==0 -> early reject",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4100,
+          "soul_present": true,
+          "soul_enabled": 0,
+          "soul_category": 0,
+          "required_coin_field": 100,
+          "multiplier": 1.0,
+          "coins_before": 200,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x20003c00",
+          "coins_after": 200,
+          "acquired_map_increment": null,
+          "recent_ids_after": [],
+          "spawn_ids_after": [],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 0,
+          "snapshot_diff_calls": 0,
+          "broadcast_calls": [],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "FindSoulByID"
+        ],
+        "call_count": 1
+      },
+      {
+        "id": "acquire_06_reject_already_acquired_nonunique",
+        "description": "category 0 + acquired count map value 1 -> early reject",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4101,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 100,
+          "multiplier": 1.0,
+          "coins_before": 200,
+          "acquired_count_before": 1,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x0",
+          "coins_after": 200,
+          "acquired_map_increment": null,
+          "recent_ids_after": [],
+          "spawn_ids_after": [],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 0,
+          "snapshot_diff_calls": 0,
+          "broadcast_calls": [],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "FindSoulByID",
+          "TMapFind_u64_int"
+        ],
+        "call_count": 2
+      },
+      {
+        "id": "acquire_07_unique_ignores_acquired_map",
+        "description": "category 1 (unique) skips acquired-count reject and succeeds",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4102,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 1,
+          "required_coin_field": 10,
+          "multiplier": 1.0,
+          "coins_before": 50,
+          "acquired_count_before": 1,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 40,
+          "acquired_map_increment": 2,
+          "recent_ids_after": [
+            4102
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [
+            {
+              "stub": "SetCoin_144e12810",
+              "progress": "0x200051c0",
+              "old_coin": 50,
+              "arg": 40,
+              "coin_max": 2147483647,
+              "new_coin": 40
+            }
+          ],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x20004c08",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x20005600"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": 10
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SetCoin_144e12810",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 20
+      },
+      {
+        "id": "acquire_08_reject_insufficient_coins",
+        "description": "coins 49 < required 50 -> reject",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4103,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 50,
+          "multiplier": 1.0,
+          "coins_before": 49,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x0",
+          "coins_after": 49,
+          "acquired_map_increment": null,
+          "recent_ids_after": [],
+          "spawn_ids_after": [],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 0,
+          "snapshot_diff_calls": 0,
+          "broadcast_calls": [],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "TMapFind_u64_int"
+        ],
+        "call_count": 6
+      },
+      {
+        "id": "acquire_09_recent_cap_five",
+        "description": "existing recent [1,2,3], append id -> [1,2,3,id] (helper 0x144e31de0)",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4104,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 0,
+          "multiplier": 1.0,
+          "coins_before": 0,
+          "acquired_count_before": 0,
+          "recent_before": [
+            1,
+            2,
+            3
+          ],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 0,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            1,
+            2,
+            3,
+            4104
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x20006538",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x20006f30"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 20
+      },
+      {
+        "id": "acquire_10_recent_cap_truncates",
+        "description": "existing recent [1,2,3,4,5], append id -> [2,3,4,5,id]",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4105,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 0,
+          "multiplier": 1.0,
+          "coins_before": 0,
+          "acquired_count_before": 0,
+          "recent_before": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 0,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            2,
+            3,
+            4,
+            5,
+            4105
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x20007298",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x20007c90"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "memmove",
+          "snapshot_dtor_noop",
+          "tarray_grow",
+          "tarray_shrink"
+        ],
+        "call_count": 22
+      },
+      {
+        "id": "acquire_11_spawn_gate_true_skips_append",
+        "description": "zeroed 0x1d8 gate -> 0x144e36370 true -> id NOT appended to this+0x108",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4106,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 0,
+          "multiplier": 1.0,
+          "coins_before": 0,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 0,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4106
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x20008018",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x20008a10"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 20
+      },
+      {
+        "id": "acquire_12_spawn_gate_false_appends_append",
+        "description": "gate dword +4 nonzero -> 0x144e36370 false -> id appended to this+0x108",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4107,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 0,
+          "multiplier": 1.0,
+          "coins_before": 0,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 0,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4107
+          ],
+          "spawn_ids_after": [
+            4107
+          ],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x20008cc8",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x200096c0"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 21
+      },
+      {
+        "id": "acquire_13_exact_coins_boundary",
+        "description": "coins == required (75 == 75) succeeds; coins become 0",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4108,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 75,
+          "multiplier": 1.0,
+          "coins_before": 75,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 0,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4108
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [
+            {
+              "stub": "SetCoin_144e12810",
+              "progress": "0x20009f50",
+              "old_coin": 75,
+              "arg": 0,
+              "coin_max": 2147483647,
+              "new_coin": 0
+            }
+          ],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x20009998",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x2000a390"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": 75
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SetCoin_144e12810",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 21
+      },
+      {
+        "id": "acquire_14_zero_required_skips_setcoin",
+        "description": "negative base clamped to 0 -> required 0; success; SetCoin not called",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4109,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": -100,
+          "multiplier": 2.0,
+          "coins_before": 10,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 10,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4109
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x2000a648",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x2000b040"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": null
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 20
+      },
+      {
+        "id": "acquire_15_huge_required_clamps_intmax",
+        "description": "base INT_MAX * 2.0 -> roundpd 4294967294 -> clamped to INT_MAX; coins INT_MAX succeeds and become 0",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4110,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 2147483647,
+          "multiplier": 2.0,
+          "coins_before": 2147483647,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 0,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4110
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [
+            {
+              "stub": "SetCoin_144e12810",
+              "progress": "0x2000b8b0",
+              "old_coin": 2147483647,
+              "arg": 0,
+              "coin_max": 2147483647,
+              "new_coin": 0
+            }
+          ],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x2000b2f8",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x2000bcf0"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": 2147483647
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SetCoin_144e12810",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 21
+      },
+      {
+        "id": "acquire_16_infinite_rate_fallback",
+        "description": "rate +inf fails _finite -> fallback 1.0; base 60 -> required 60; coins 100 -> 40",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4111,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 60,
+          "multiplier": Infinity,
+          "coins_before": 100,
+          "acquired_count_before": 0,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 40,
+          "acquired_map_increment": 1,
+          "recent_ids_after": [
+            4111
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [
+            {
+              "stub": "SetCoin_144e12810",
+              "progress": "0x2000c560",
+              "old_coin": 100,
+              "arg": 40,
+              "coin_max": 2147483647,
+              "new_coin": 40
+            }
+          ],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x2000bfa8",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x2000c9a0"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": 60
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SetCoin_144e12810",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 21
+      },
+      {
+        "id": "acquire_17_negative_acquired_count_not_rejected",
+        "description": "category 0, acquired map count -3 clamps to 0 in precheck (passes); success increments the map value -3 -> -2",
+        "entry": "0x144e293e0",
+        "inputs": {
+          "soul_id": 4112,
+          "soul_present": true,
+          "soul_enabled": 1,
+          "soul_category": 0,
+          "required_coin_field": 10,
+          "multiplier": 1.0,
+          "coins_before": 50,
+          "acquired_count_before": -3,
+          "recent_before": [],
+          "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "outputs": {
+          "rax": "0x1",
+          "coins_after": 40,
+          "acquired_map_increment": -2,
+          "recent_ids_after": [
+            4112
+          ],
+          "spawn_ids_after": [],
+          "set_coin_calls": [
+            {
+              "stub": "SetCoin_144e12810",
+              "progress": "0x2000d210",
+              "old_coin": 50,
+              "arg": 40,
+              "coin_max": 2147483647,
+              "new_coin": 40
+            }
+          ],
+          "snapshot_take_calls": 2,
+          "snapshot_diff_calls": 1,
+          "broadcast_calls": [
+            {
+              "stub": "BroadcastSoulAcquired",
+              "delegate": "0x2000cc58",
+              "arg_ptr": "0x703feec0",
+              "soul_ptr": "0x2000d650"
+            }
+          ],
+          "grant_key_item_calls": 0,
+          "effective_required_coin_decision": 10
+        },
+        "stub_names": [
+          "AfterAcquireStateUpdate_144e32490",
+          "BroadcastSoulAcquired",
+          "FindSoulByID",
+          "GetEffectiveRateStruct",
+          "GetProgress",
+          "ProgressAfterAcquire_144e06500",
+          "SetCoin_144e12810",
+          "SnapshotDiff",
+          "SnapshotTake",
+          "TMapFindOrAdd_u64_int",
+          "TMapFind_u64_int",
+          "snapshot_dtor_noop",
+          "tarray_grow"
+        ],
+        "call_count": 21
+      }
+    ],
+    "eligibility_vectors": [
+      {
+        "id": "elig_01_normal_pass",
+        "description": "enabled, level/phase >= mins, no challenge gate, no required list -> 1",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "enabled": 1,
+            "min_level": 2,
+            "min_phase": 3
+          }
+        },
+        "expected_return_al": 1,
+        "observed_return_al": 1,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_02_disabled",
+        "description": "enabled byte 0 -> 0",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "enabled": 0
+          }
+        },
+        "expected_return_al": 0,
+        "observed_return_al": 0,
+        "assertions": "passed",
+        "stub_names": []
+      },
+      {
+        "id": "elig_03_stage_below_min",
+        "description": "level 1 < min 2 -> 0",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 1,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "min_level": 2
+          }
+        },
+        "expected_return_al": 0,
+        "observed_return_al": 0,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_04_stage_not_in_list",
+        "description": "stage list [1,3] excludes level 2 -> 0",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "min_level": 1,
+            "stage_list": [
+              1,
+              3
+            ]
+          }
+        },
+        "expected_return_al": 0,
+        "observed_return_al": 0,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_05_stage_in_list",
+        "description": "stage list [1,3] includes level 3 -> 1",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 3,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "min_level": 1,
+            "stage_list": [
+              1,
+              3
+            ]
+          }
+        },
+        "expected_return_al": 1,
+        "observed_return_al": 1,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_06_phase_below_min",
+        "description": "phase 2 < min 3 -> 0",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 2,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "min_phase": 3
+          }
+        },
+        "expected_return_al": 0,
+        "observed_return_al": 0,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_07_acquired_nonunique",
+        "description": "category 0, acquired map count 1 -> 0",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 1,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "category": 0
+          }
+        },
+        "expected_return_al": 0,
+        "observed_return_al": 0,
+        "assertions": "passed",
+        "stub_names": [
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_08_acquired_unique_ignored",
+        "description": "category 1, acquired map count 1 ignored -> 1",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 1,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "category": 1
+          }
+        },
+        "expected_return_al": 1,
+        "observed_return_al": 1,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag"
+        ]
+      },
+      {
+        "id": "elig_09_required_soul_missing",
+        "description": "required soul IDs [0x77,0x88], 0x77 present, 0x88 missing -> 0",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "required_soul_ids": [
+              119,
+              136
+            ]
+          }
+        },
+        "expected_return_al": 0,
+        "observed_return_al": 0,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_10_required_soul_present",
+        "description": "required soul IDs [0x77,0x88], both map counts >=1 -> 1",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "required_soul_ids": [
+              119,
+              136
+            ]
+          }
+        },
+        "expected_return_al": 1,
+        "observed_return_al": 1,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_11_required_flag_false",
+        "description": "required flag 0x555, flag lookup false -> 0",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 0,
+          "object": {
+            "required_flag": 1365
+          }
+        },
+        "expected_return_al": 0,
+        "observed_return_al": 0,
+        "assertions": "passed",
+        "stub_names": [
+          "FinalFlagSatisfied",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_12_required_flag_true",
+        "description": "required flag 0x555, flag lookup true -> 1",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 0,
+          "flag_satisfied": 1,
+          "object": {
+            "required_flag": 1365
+          }
+        },
+        "expected_return_al": 1,
+        "observed_return_al": 1,
+        "assertions": "passed",
+        "stub_names": [
+          "FinalFlagSatisfied",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int"
+        ]
+      },
+      {
+        "id": "elig_13_final_level_flag_gate_zero",
+        "description": "final-level flag true + obj+0x198==0 -> 1",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 1,
+          "flag_satisfied": 0,
+          "object": {
+            "category": 1,
+            "final_gate": 0
+          }
+        },
+        "expected_return_al": 1,
+        "observed_return_al": 1,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag"
+        ]
+      },
+      {
+        "id": "elig_14_final_level_flag_gate_nonzero",
+        "description": "final-level flag true + obj+0x198!=0 -> 0",
+        "entry": "0x144e2f600",
+        "inputs": {
+          "level": 2,
+          "phase": 3,
+          "acquired_value": 0,
+          "final_level_flag": 1,
+          "flag_satisfied": 0,
+          "object": {
+            "category": 1,
+            "final_gate": 1
+          }
+        },
+        "expected_return_al": 0,
+        "observed_return_al": 0,
+        "assertions": "passed",
+        "stub_names": [
+          "GetProgress",
+          "HasFinalLevelFlag"
+        ]
+      }
+    ],
+    "draw_assignment_vectors": [
+      {
+        "id": "draw_01_mode_matrix_param3_zero",
+        "description": "param3=0: mode0 rejected, mode1 accepted (bVar7^1), mode2 accepted, mode3 rejected; AppearOn distinct nonzero order-preserving [9,4]; single-byte no LCG; 2-byte consumes LCG",
+        "entry": "0x144e2c080",
+        "inputs": {
+          "param3_byte": 0,
+          "seed_state": 305419896,
+          "level": 1,
+          "phase": 1,
+          "final_level_flag": 0,
+          "level_data": {
+            "limit": 0,
+            "weight_cap": 100,
+            "bytes": []
+          },
+          "spots": [
+            {
+              "id": 17,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 1,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 1,
+              "stage_list": [],
+              "appearon": [
+                3
+              ]
+            },
+            {
+              "id": 18,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 1,
+              "stage_list": [],
+              "appearon": [
+                4
+              ]
+            },
+            {
+              "id": 19,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 2,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 1,
+              "stage_list": [],
+              "appearon": [
+                9,
+                4,
+                9,
+                0
+              ]
+            },
+            {
+              "id": 20,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 1,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 1,
+              "stage_list": [],
+              "appearon": [
+                0,
+                0
+              ]
+            },
+            {
+              "id": 21,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 3,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 1,
+              "stage_list": [],
+              "appearon": [
+                8
+              ]
+            }
+          ]
+        },
+        "output_records": [
+          {
+            "byte": 3,
+            "id": 17,
+            "raw_hex": "030000001100000000000000"
+          },
+          {
+            "byte": 4,
+            "id": 19,
+            "raw_hex": "040000001300000000000000"
+          }
+        ],
+        "final_state": 2506959427,
+        "final_state_hex": "0x956d2a43",
+        "rax": "0x20019720",
+        "stub_names": [
+          "DemoBuild_call",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int",
+          "free_noop",
+          "tarray_grow",
+          "tset_destroy_noop",
+          "tset_insert_byte"
+        ],
+        "call_count": 20,
+        "assertions": "passed"
+      },
+      {
+        "id": "draw_02_param3_one_filter_shuffle_A_priority",
+        "description": "param3=1: pass1 takes mode0/2 and inserts assigned bytes; pass2 removes assigned/zero dedupes [1,2,1,0,5,6], Fisher-Yates shuffles, limit=2, weightCap=100 -> A grouped pick (keys 0 => single-member groups; consumes roll100 + group roll + member roll)",
+        "entry": "0x144e2c080",
+        "inputs": {
+          "param3_byte": 1,
+          "seed_state": 195948557,
+          "level": 1,
+          "phase": 1,
+          "final_level_flag": 0,
+          "level_data": {
+            "limit": 2,
+            "weight_cap": 100,
+            "bytes": [
+              1,
+              2,
+              1,
+              0,
+              5,
+              6
+            ]
+          },
+          "spots": [
+            {
+              "id": 33,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 1,
+              "stage_list": [],
+              "appearon": [
+                2
+              ]
+            },
+            {
+              "id": 34,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 1,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 1,
+              "stage_list": [],
+              "appearon": [
+                7
+              ]
+            },
+            {
+              "id": 35,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 2,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 1,
+              "stage_list": [],
+              "appearon": [
+                3,
+                3,
+                0
+              ]
+            },
+            {
+              "id": 36,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 37,
+              "category": 0,
+              "weight": 30,
+              "group_key": 0,
+              "mode": 2,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 38,
+              "category": 1,
+              "weight": 15,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            }
+          ]
+        },
+        "output_records": [
+          {
+            "byte": 2,
+            "id": 33,
+            "raw_hex": "020000002100000000000000"
+          },
+          {
+            "byte": 3,
+            "id": 35,
+            "raw_hex": "030000002300000000000000"
+          },
+          {
+            "byte": 6,
+            "id": 37,
+            "raw_hex": "060000002500000000000000"
+          },
+          {
+            "byte": 1,
+            "id": 36,
+            "raw_hex": "010000002400000000000000"
+          }
+        ],
+        "final_state": 210751189,
+        "final_state_hex": "0x0c8fced5",
+        "rax": "0x2001b090",
+        "stub_names": [
+          "DemoBuild_call",
+          "GetLevelData",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int",
+          "free_noop",
+          "group_array_destroy_noop",
+          "tarray_grow",
+          "tarray_shrink",
+          "tmap_destroy_noop",
+          "tset_destroy_noop",
+          "tset_insert_byte"
+        ],
+        "call_count": 45,
+        "assertions": "passed"
+      },
+      {
+        "id": "draw_03_B_weighted_only",
+        "description": "param3=1, no pass1, level bytes [4,6,8] shuffled, limit=2, weightCap=0, A empty -> B weighted by max(0,weight): consumes roll100 then second LCG roll over sum(weights)",
+        "entry": "0x144e2c080",
+        "inputs": {
+          "param3_byte": 1,
+          "seed_state": 3405691582,
+          "level": 1,
+          "phase": 1,
+          "final_level_flag": 0,
+          "level_data": {
+            "limit": 2,
+            "weight_cap": 0,
+            "bytes": [
+              4,
+              6,
+              8
+            ]
+          },
+          "spots": [
+            {
+              "id": 49,
+              "category": 1,
+              "weight": 15,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 50,
+              "category": 1,
+              "weight": 5,
+              "group_key": 0,
+              "mode": 2,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            }
+          ]
+        },
+        "output_records": [
+          {
+            "byte": 4,
+            "id": 49,
+            "raw_hex": "040000003100000000000000"
+          },
+          {
+            "byte": 8,
+            "id": 50,
+            "raw_hex": "080000003200000000000000"
+          }
+        ],
+        "final_state": 442695668,
+        "final_state_hex": "0x1a62fff4",
+        "rax": "0x2001c230",
+        "stub_names": [
+          "DemoBuild_call",
+          "GetLevelData",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "free_noop",
+          "memmove",
+          "tarray_grow",
+          "tarray_shrink",
+          "tset_destroy_noop"
+        ],
+        "call_count": 16,
+        "assertions": "passed"
+      },
+      {
+        "id": "draw_04_B_then_A_fallback",
+        "description": "param3=1, weightCap=0, A/B both populated, limit=3: first pick B weighted, then B empty so remaining picks fall back to A grouped uniform (keys 0)",
+        "entry": "0x144e2c080",
+        "inputs": {
+          "param3_byte": 1,
+          "seed_state": 3735928559,
+          "level": 1,
+          "phase": 1,
+          "final_level_flag": 0,
+          "level_data": {
+            "limit": 3,
+            "weight_cap": 0,
+            "bytes": [
+              11,
+              12,
+              13
+            ]
+          },
+          "spots": [
+            {
+              "id": 65,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 66,
+              "category": 0,
+              "weight": 20,
+              "group_key": 0,
+              "mode": 2,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 67,
+              "category": 1,
+              "weight": 7,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            }
+          ]
+        },
+        "output_records": [
+          {
+            "byte": 13,
+            "id": 67,
+            "raw_hex": "0d0000004300000000000000"
+          },
+          {
+            "byte": 11,
+            "id": 65,
+            "raw_hex": "0b0000004100000000000000"
+          },
+          {
+            "byte": 12,
+            "id": 66,
+            "raw_hex": "0c0000004200000000000000"
+          }
+        ],
+        "final_state": 3234427473,
+        "final_state_hex": "0xc0c97251",
+        "rax": "0x2001d3e0",
+        "stub_names": [
+          "DemoBuild_call",
+          "GetLevelData",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int",
+          "free_noop",
+          "group_array_destroy_noop",
+          "memmove",
+          "tarray_grow",
+          "tarray_shrink",
+          "tmap_destroy_noop",
+          "tset_destroy_noop"
+        ],
+        "call_count": 34,
+        "assertions": "passed"
+      },
+      {
+        "id": "draw_05_clamps_and_eligibility_filter",
+        "description": "limit=99 clamped to available unique level bytes; weightCap=250 clamped to 100; min_level=5 candidate fails real eligibility; weight=0 candidate excluded; loop stops when A and B are empty",
+        "entry": "0x144e2c080",
+        "inputs": {
+          "param3_byte": 1,
+          "seed_state": 16909060,
+          "level": 1,
+          "phase": 1,
+          "final_level_flag": 0,
+          "level_data": {
+            "limit": 99,
+            "weight_cap": 250,
+            "bytes": [
+              21,
+              22,
+              23,
+              24
+            ]
+          },
+          "spots": [
+            {
+              "id": 81,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 82,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 5,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 83,
+              "category": 0,
+              "weight": 0,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            }
+          ]
+        },
+        "output_records": [
+          {
+            "byte": 23,
+            "id": 81,
+            "raw_hex": "170000005100000000000000"
+          }
+        ],
+        "final_state": 4021952554,
+        "final_state_hex": "0xefba202a",
+        "rax": "0x2001e6a0",
+        "stub_names": [
+          "DemoBuild_call",
+          "GetLevelData",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int",
+          "free_noop",
+          "group_array_destroy_noop",
+          "tarray_grow",
+          "tarray_shrink",
+          "tmap_destroy_noop",
+          "tset_destroy_noop"
+        ],
+        "call_count": 21,
+        "assertions": "passed"
+      },
+      {
+        "id": "draw_06_A_empty_roll_below_cap_takes_B",
+        "description": "param3=1, A empty, weightCap=100: every roll100 < 100, A empty falls through to B weighted pick; 3 unique level bytes, 2 B objects -> 2 records, third iteration breaks",
+        "entry": "0x144e2c080",
+        "inputs": {
+          "param3_byte": 1,
+          "seed_state": 324508639,
+          "level": 1,
+          "phase": 1,
+          "final_level_flag": 0,
+          "level_data": {
+            "limit": 3,
+            "weight_cap": 100,
+            "bytes": [
+              2,
+              4,
+              5
+            ]
+          },
+          "spots": [
+            {
+              "id": 97,
+              "category": 1,
+              "weight": 20,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 98,
+              "category": 1,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 2,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            }
+          ]
+        },
+        "output_records": [
+          {
+            "byte": 5,
+            "id": 97,
+            "raw_hex": "050000006100000000000000"
+          },
+          {
+            "byte": 4,
+            "id": 98,
+            "raw_hex": "040000006200000000000000"
+          }
+        ],
+        "final_state": 2619688381,
+        "final_state_hex": "0x9c2545bd",
+        "rax": "0x2001f680",
+        "stub_names": [
+          "DemoBuild_call",
+          "GetLevelData",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "free_noop",
+          "memmove",
+          "tarray_grow",
+          "tarray_shrink",
+          "tset_destroy_noop"
+        ],
+        "call_count": 16,
+        "assertions": "passed"
+      },
+      {
+        "id": "draw_07_grouped_pick_shared_keys",
+        "description": "param3=1, no pass1; level bytes [1,2,3] shuffled limit 2 cap 100; A candidates share group_key 7 (weights 10/30 -> group weight max=30) and key 9 (weight 20), B cat1 present but cap 100 prefers A; two picks consume roll100 + group roll over sum(group weights)=50 + member roll over chosen group's member count",
+        "entry": "0x144e2c080",
+        "inputs": {
+          "param3_byte": 1,
+          "seed_state": 610839777,
+          "level": 1,
+          "phase": 1,
+          "final_level_flag": 0,
+          "level_data": {
+            "limit": 2,
+            "weight_cap": 100,
+            "bytes": [
+              1,
+              2,
+              3
+            ]
+          },
+          "spots": [
+            {
+              "id": 113,
+              "category": 0,
+              "weight": 10,
+              "group_key": 7,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 114,
+              "category": 0,
+              "weight": 30,
+              "group_key": 7,
+              "mode": 2,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 115,
+              "category": 0,
+              "weight": 20,
+              "group_key": 9,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            },
+            {
+              "id": 116,
+              "category": 1,
+              "weight": 5,
+              "group_key": 0,
+              "mode": 0,
+              "enabled": 1,
+              "min_level": 1,
+              "min_phase": 1,
+              "appearon_flag": 0,
+              "stage_list": [],
+              "appearon": []
+            }
+          ]
+        },
+        "output_records": [
+          {
+            "byte": 1,
+            "id": 114,
+            "raw_hex": "010000007200000000000000"
+          },
+          {
+            "byte": 3,
+            "id": 115,
+            "raw_hex": "030000007300000000000000"
+          }
+        ],
+        "final_state": 1934311209,
+        "final_state_hex": "0x734b3f29",
+        "rax": "0x20020a60",
+        "stub_names": [
+          "DemoBuild_call",
+          "GetLevelData",
+          "GetProgress",
+          "HasFinalLevelFlag",
+          "TMapFind_u64_int",
+          "fmalloc_thunk_1411d0190",
+          "free_noop",
+          "group_array_destroy_noop",
+          "memmove",
+          "tarray_grow",
+          "tarray_shrink",
+          "tmap_destroy_noop",
+          "tset_destroy_noop"
+        ],
+        "call_count": 39,
+        "assertions": "passed"
+      }
+    ],
+    "build_search_vectors": [
+      {
+        "id": "build_01_wrapper_lifecycle_and_draw_seed",
+        "description": "rand()=0x13572468 copied to both seed dwords -> Draw consumes it (pass1 appearon 0x81 gets byte 5, pass2 bytes 7,8 for 0x82/0x83); prev assignment at this+0x190 AddRef'd, replaced by 0x144e291f0 return, mapped values passed to finalize 0x144e30f80, prev reapplied via 0x144e33a40 and released",
+        "entry": "0x144e2a3f0",
+        "inputs": {
+          "param3_byte": 1,
+          "rand_value": 324478056,
+          "prev_present": true,
+          "demo_byte_3c1": 0,
+          "level": 1,
+          "phase": 1,
+          "level_data": {
+            "limit": 2,
+            "weight_cap": 100,
+            "bytes": [
+              7,
+              8
+            ]
+          },
+          "spots": [
+            {
+              "obj_id": 129,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "appearon_flag": 1,
+              "appearon": [
+                5,
+                6
+              ],
+              "min_level": 1,
+              "min_phase": 1
+            },
+            {
+              "obj_id": 130,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "appearon_flag": 0,
+              "min_level": 1,
+              "min_phase": 1
+            },
+            {
+              "obj_id": 131,
+              "category": 1,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "appearon_flag": 0,
+              "min_level": 1,
+              "min_phase": 1
+            }
+          ],
+          "slot_values": {
+            "129": "0xabcd0081",
+            "130": "0xabcd0082",
+            "131": "0xabcd0083"
+          }
+        },
+        "outputs": {
+          "return_is_out": true,
+          "rand_calls": 1,
+          "draw_capture_calls": 1,
+          "draw_seed_pair_hex": [
+            "0x13572468",
+            "0x13572468"
+          ],
+          "draw_seed_ptr_is_stack": true,
+          "draw_args": {
+            "rcx_is_this": true,
+            "rdx_is_out": true,
+            "r8_byte": 1
+          },
+          "records": [
+            {
+              "byte": 5,
+              "id": 129,
+              "raw_hex": "050000008100000000000000"
+            },
+            {
+              "byte": 7,
+              "id": 130,
+              "raw_hex": "070000008200000000000000"
+            },
+            {
+              "byte": 8,
+              "id": 131,
+              "raw_hex": "080000008300000000000000"
+            }
+          ],
+          "prev_assignment_before": "0x20021dd0",
+          "assignment_after": "0x20021e30",
+          "assignment_replaced": true,
+          "construct_calls": [
+            {
+              "this": "0x20020ca0",
+              "rdx": 0,
+              "r8": 64,
+              "r9": 0
+            }
+          ],
+          "entry_inserts": [
+            {
+              "container": "0x20020de0",
+              "record_ptr": "0x20021f60",
+              "byte": 5,
+              "id": "0x81"
+            },
+            {
+              "container": "0x20020de0",
+              "record_ptr": "0x20021f6c",
+              "byte": 7,
+              "id": "0x82"
+            },
+            {
+              "container": "0x20020de0",
+              "record_ptr": "0x20021f78",
+              "byte": 8,
+              "id": "0x83"
+            }
+          ],
+          "map_lookups": [
+            {
+              "map": "0x20020fc0",
+              "key": 129,
+              "found_ptr": "0x20021f30",
+              "value": "0xabcd0081"
+            },
+            {
+              "map": "0x20020fc0",
+              "key": 130,
+              "found_ptr": "0x20021f38",
+              "value": "0xabcd0082"
+            },
+            {
+              "map": "0x20020fc0",
+              "key": 131,
+              "found_ptr": "0x20021f40",
+              "value": "0xabcd0083"
+            }
+          ],
+          "finalize": {
+            "this": "0x20020ca0",
+            "assign": "0x20021e30",
+            "count": 3,
+            "values": [
+              "0xabcd0081",
+              "0xabcd0082",
+              "0xabcd0083"
+            ],
+            "r9": 0
+          },
+          "reapply": [
+            {
+              "this": "0x20020ca0",
+              "prev": "0x20021dd0"
+            }
+          ],
+          "ref_add": [
+            "0x20021dd0"
+          ],
+          "ref_release": [
+            "0x20021dd0"
+          ],
+          "optional_init": [],
+          "container_reset": [
+            "0x20020de0"
+          ],
+          "container_rekey": [],
+          "container_rebuild": [],
+          "refresh_sources_calls": 0,
+          "demo_build_calls": 4,
+          "stub_names": [
+            "BuildEntryInsert_144e27e50",
+            "BuildFinalize_144e30f80",
+            "BuildMapFind_144c67fe0",
+            "BuildReapply_144e33a40",
+            "DemoBuild_call",
+            "GetLevelData",
+            "GetProgress",
+            "HasFinalLevelFlag",
+            "RefAdd_141402360",
+            "RefRelease_1414d0a20",
+            "TMapFind_u64_int",
+            "crt_rand",
+            "free_noop",
+            "group_array_destroy_noop",
+            "tarray_grow",
+            "tarray_shrink",
+            "tmap_destroy_noop",
+            "tset_destroy_noop",
+            "tset_insert_byte"
+          ],
+          "call_count": 46
+        },
+        "assertions": "passed"
+      },
+      {
+        "id": "build_02_no_prev_demo_mismatch_null_map_values",
+        "description": "prev assignment null -> no AddRef/Reapply/Release; this+0x3c1=1 != DemoBuild()=0 -> RefreshSources 0x144e29da0 called once at Draw entry + once per record in Build loop (4 total); map lookup values: 0x91 present nonzero (appended), 0x92 present zero (skipped), 0x93 absent (skipped)",
+        "entry": "0x144e2a3f0",
+        "inputs": {
+          "param3_byte": 1,
+          "rand_value": 572662306,
+          "prev_present": false,
+          "demo_byte_3c1": 1,
+          "level": 1,
+          "phase": 1,
+          "level_data": {
+            "limit": 3,
+            "weight_cap": 100,
+            "bytes": [
+              9,
+              10,
+              11
+            ]
+          },
+          "spots": [
+            {
+              "obj_id": 145,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "appearon_flag": 0,
+              "min_level": 1,
+              "min_phase": 1
+            },
+            {
+              "obj_id": 146,
+              "category": 0,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "appearon_flag": 0,
+              "min_level": 1,
+              "min_phase": 1
+            },
+            {
+              "obj_id": 147,
+              "category": 1,
+              "weight": 10,
+              "group_key": 0,
+              "mode": 0,
+              "appearon_flag": 0,
+              "min_level": 1,
+              "min_phase": 1
+            }
+          ],
+          "slot_values": {
+            "145": "0xabcd0091",
+            "146": "0x0"
+          }
+        },
+        "outputs": {
+          "return_is_out": true,
+          "rand_calls": 1,
+          "draw_capture_calls": 1,
+          "draw_seed_pair_hex": [
+            "0x22222222",
+            "0x22222222"
+          ],
+          "draw_seed_ptr_is_stack": true,
+          "draw_args": {
+            "rcx_is_this": true,
+            "rdx_is_out": true,
+            "r8_byte": 1
+          },
+          "records": [
+            {
+              "byte": 9,
+              "id": 146,
+              "raw_hex": "090000009200000000000000"
+            },
+            {
+              "byte": 11,
+              "id": 145,
+              "raw_hex": "0b0000009100000000000000"
+            },
+            {
+              "byte": 10,
+              "id": 147,
+              "raw_hex": "0a0000009300000000000000"
+            }
+          ],
+          "prev_assignment_before": "0x0",
+          "assignment_after": "0x20023230",
+          "assignment_replaced": true,
+          "construct_calls": [
+            {
+              "this": "0x200220f0",
+              "rdx": 0,
+              "r8": 64,
+              "r9": 0
+            }
+          ],
+          "entry_inserts": [
+            {
+              "container": "0x20022230",
+              "record_ptr": "0x20023410",
+              "byte": 9,
+              "id": "0x92"
+            },
+            {
+              "container": "0x20022230",
+              "record_ptr": "0x2002341c",
+              "byte": 11,
+              "id": "0x91"
+            },
+            {
+              "container": "0x20022230",
+              "record_ptr": "0x20023428",
+              "byte": 10,
+              "id": "0x93"
+            }
+          ],
+          "map_lookups": [
+            {
+              "map": "0x20022410",
+              "key": 146,
+              "found_ptr": "0x20023338",
+              "value": "0x0"
+            },
+            {
+              "map": "0x20022410",
+              "key": 145,
+              "found_ptr": "0x20023330",
+              "value": "0xabcd0091"
+            },
+            {
+              "map": "0x20022410",
+              "key": 147,
+              "found_ptr": "0x0",
+              "value": null
+            }
+          ],
+          "finalize": {
+            "this": "0x200220f0",
+            "assign": "0x20023230",
+            "count": 1,
+            "values": [
+              "0xabcd0091"
+            ],
+            "r9": 0
+          },
+          "reapply": [],
+          "ref_add": [],
+          "ref_release": [],
+          "optional_init": [],
+          "container_reset": [
+            "0x20022230"
+          ],
+          "container_rekey": [],
+          "container_rebuild": [],
+          "refresh_sources_calls": 4,
+          "demo_build_calls": 4,
+          "stub_names": [
+            "BuildEntryInsert_144e27e50",
+            "BuildFinalize_144e30f80",
+            "BuildMapFind_144c67fe0",
+            "DemoBuild_call",
+            "GetLevelData",
+            "GetProgress",
+            "HasFinalLevelFlag",
+            "RefreshSources",
+            "TMapFind_u64_int",
+            "crt_rand",
+            "free_noop",
+            "group_array_destroy_noop",
+            "tarray_grow",
+            "tarray_shrink",
+            "tmap_destroy_noop",
+            "tset_destroy_noop"
+          ],
+          "call_count": 50
+        },
+        "assertions": "passed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "schema": "dgps4.rev.p06_agent13_nogradient/1",
+  "task": "p06",
+  "agent": "agent-13 (helper)",
+  "generated_by": "tools/rev/p06_agent13_nogradient_check.py",
+  "asset": {
+    "name": "T_SRS_G_NoGradient",
+    "asset_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient",
+    "package_path": "PUKEY_GODDESS_SHOT_TRICK/Content/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.uasset"
+  },
+  "png_decode": {
+    "file": {
+      "name": "T_SRS_G_NoGradient.png",
+      "bytes": 99,
+      "sha256": "11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e"
+    },
+    "chunks": [
+      {
+        "type": "IHDR",
+        "length": 13
+      },
+      {
+        "type": "sBIT",
+        "length": 4
+      },
+      {
+        "type": "IDAT",
+        "length": 26
+      },
+      {
+        "type": "IEND",
+        "length": 0
+      }
+    ],
+    "crc_failures": [],
+    "ihdr": {
+      "width": 512,
+      "height": 1,
+      "bit_depth": 8,
+      "color_type": 6,
+      "color_type_name": "RGBA",
+      "compression": 0,
+      "filter": 0,
+      "interlace": 0
+    },
+    "sbit": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "sbit_rgba_bits": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "idat_compressed_bytes": 26,
+    "idat_decompressed_bytes": 2049,
+    "idat_sha256": "c26fa51b77e9d5a04fa57e0e147e704f3b10582a765f6fe3be92a95dba6108d0",
+    "scanline_filter_types": [
+      1
+    ],
+    "pixel_bytes": 2048,
+    "decoded_rgba_sha256": "d0ff1b294b5288d1ae1421eadf5b2d38a8752b76d472ff30bed9028e25b1c5b8",
+    "opaque_white_all_pixels": true,
+    "pixel_count": 512,
+    "distinct_rgba_values": [
+      [
+        255,
+        255,
+        255,
+        255
+      ]
+    ]
+  },
+  "texture_inventory": {
+    "inventory_entry": {
+      "asset_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient",
+      "package_path": "PUKEY_GODDESS_SHOT_TRICK/Content/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.uasset",
+      "export_class": "UTexture2D",
+      "width": 512,
+      "height": 1,
+      "container_format": "PF_B8G8R8A8",
+      "decoded_pixel_format": "PF_B8G8R8A8",
+      "mip_count": 10,
+      "virtual_texture": false,
+      "in_asset_registry": true,
+      "status": "extracted",
+      "converted_filename": "_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.png",
+      "converted_bytes": 99,
+      "sha256": "11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e"
+    },
+    "semantics_entry": {
+      "asset_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient",
+      "srgb": true,
+      "srgb_explicit": false,
+      "compression": null,
+      "pixel_format": "PF_B8G8R8A8",
+      "mip_count": 10,
+      "virtual_texture": false,
+      "class": "Texture2D"
+    }
+  },
+  "cooked_package": {
+    "iostore_package": {
+      "package_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient",
+      "package_id": "ac42cb88106d1c54",
+      "package_type": "uasset",
+      "pak_path": "PUKEY_GODDESS_SHOT_TRICK/Content/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.uasset",
+      "container_file": "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "container_id": "d974a3e09175fabc",
+      "chunks": [
+        {
+          "id": "541c6d1088cb42ac00000001",
+          "type": "ExportBundleData",
+          "type_id": 1,
+          "chunk_index": 0,
+          "toc_index": 945,
+          "length": 1490,
+          "compressed": true
+        },
+        {
+          "id": "541c6d1088cb42ac00000002",
+          "type": "BulkData",
+          "type_id": 2,
+          "chunk_index": 0,
+          "toc_index": 3889,
+          "length": 3584,
+          "compressed": true
+        }
+      ]
+    },
+    "extracted_manifest": {
+      "uasset": {
+        "manifest": "manifest.part-001.jsonl",
+        "path": "PUKEY_GODDESS_SHOT_TRICK/Content/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.uasset",
+        "output_path": "iostore/PUKEY_GODDESS_SHOT_TRICK/Content/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.uasset",
+        "size": 1490,
+        "sha256": "6941dab1e6bea17940c1d95e6aa17bd7ce5e6ca612519d583a15a49057728bc0",
+        "blake3": "6d85fa3f1833c75779c033a7979345b66e5ebd55f286ec3a8975e80a2ecd5b2b",
+        "verification_ok": true,
+        "chunk_id": "541c6d1088cb42ac00000001",
+        "compressed_length": 1490
+      },
+      "ubulk": {
+        "manifest": "manifest.part-001.jsonl",
+        "path": "PUKEY_GODDESS_SHOT_TRICK/Content/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.ubulk",
+        "output_path": "iostore/PUKEY_GODDESS_SHOT_TRICK/Content/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.ubulk",
+        "size": 3584,
+        "sha256": "92feb2e31d43ffb2ce5935a4a58559c35aa422cf7e6f829ddaa5aef1a69190c9",
+        "blake3": "9132386714c48dded7be6b26b2b6dbc1f54617ce44aef9bafb186dff74975dd7",
+        "verification_ok": true,
+        "chunk_id": "541c6d1088cb42ac00000002",
+        "compressed_length": 3584
+      }
+    }
+  },
+  "material_bindings": {
+    "materials_binding_nogradient": [
+      "MI_PP_SRSOutline",
+      "MI_PP_SRSOutline_Search",
+      "M_PP_SRSCelOutline",
+      "M_SRS_BASE_CelShader",
+      "M_SRS_BASE_Translucent"
+    ],
+    "bindings": {
+      "MI_PP_SRSOutline": {
+        "class": "MaterialInstanceConstant",
+        "assetPath": "/Game/Bacchus/Art/PostProcess/MI_PP_SRSOutline",
+        "texture_binding_count": 16,
+        "binding_names": [
+          "H Gradient",
+          "HB Gradient",
+          "MH Gradient",
+          "MHB Gradient",
+          "MR Gradient",
+          "MRB Gradient",
+          "MS Gradient",
+          "MSB Gradient",
+          "PM_SpecularMasks",
+          "R Gradient",
+          "RB Gradient",
+          "RS Gradient",
+          "RSB Gradient",
+          "S Gradient",
+          "SB Gradient",
+          "T_SRS_G_NoGradient"
+        ],
+        "all_target_nogradient": true,
+        "target_object_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.0"
+      },
+      "MI_PP_SRSOutline_Search": {
+        "class": "MaterialInstanceConstant",
+        "assetPath": "/Game/Bacchus/Art/PostProcess/MI_PP_SRSOutline_Search",
+        "texture_binding_count": 16,
+        "binding_names": [
+          "H Gradient",
+          "HB Gradient",
+          "MH Gradient",
+          "MHB Gradient",
+          "MR Gradient",
+          "MRB Gradient",
+          "MS Gradient",
+          "MSB Gradient",
+          "PM_SpecularMasks",
+          "R Gradient",
+          "RB Gradient",
+          "RS Gradient",
+          "RSB Gradient",
+          "S Gradient",
+          "SB Gradient",
+          "T_SRS_G_NoGradient"
+        ],
+        "all_target_nogradient": true,
+        "target_object_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.0"
+      },
+      "M_PP_SRSCelOutline": {
+        "class": "Material",
+        "assetPath": "/Game/Bacchus/Art/PostProcess/M_PP_SRSCelOutline",
+        "texture_binding_count": 1,
+        "binding_names": [
+          "T_SRS_G_NoGradient"
+        ],
+        "all_target_nogradient": true,
+        "target_object_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.0"
+      },
+      "M_SRS_BASE_Translucent": {
+        "class": "Material",
+        "assetPath": "/Game/_Fab/StylizedRenderingSystem/Materials/BaseMaterials/M_SRS_BASE_Translucent",
+        "texture_binding_count": 1,
+        "binding_names": [
+          "T_SRS_G_NoGradient"
+        ],
+        "all_target_nogradient": true,
+        "target_object_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.0"
+      },
+      "M_SRS_BASE_CelShader": {
+        "class": "Material",
+        "assetPath": "/Game/_Fab/StylizedRenderingSystem/Materials/Private/M_SRS_BASE_CelShader",
+        "texture_binding_count": 1,
+        "binding_names": [
+          "T_SRS_G_NoGradient"
+        ],
+        "all_target_nogradient": true,
+        "target_object_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.0"
+      }
+    },
+    "total_texture_bindings": 35,
+    "mi_texture_bindings_each": {
+      "MI_PP_SRSOutline": 16,
+      "MI_PP_SRSOutline_Search": 16
+    },
+    "parent_material_reference_count": 3
+  },
+  "exe_string_scan": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "needle_occurrence_counts": {
+      "ascii_T_SRS_G_NoGradient": 0,
+      "utf16le_T_SRS_G_NoGradient": 0,
+      "ascii_NoGradient": 0,
+      "utf16le_NoGradient": 0,
+      "ascii_StylizedRenderingSystem": 0,
+      "utf16le_StylizedRenderingSystem": 0
+    },
+    "note": "Zero name matches: cooked object references are resolved through package/import tables, not runtime exe strings."
+  },
+  "missing_gap_audit": {
+    "search_mode_json_lists_nogradient_missing": true,
+    "search_mode_json_counts": {
+      "export_packages_indexed": 3672,
+      "referenced_packages": 384,
+      "present_packages": 382,
+      "missing_packages": 2,
+      "asset_reference_check_present": 382,
+      "asset_reference_check_missing": 2
+    },
+    "explanation": "tools/gameplay/extract_search_mode.py builds pkg_files only from exported *.uasset.json/*.umap.json snapshots; the /Game/_Fab package exists in the cooked IoStore (.utoc/.ucas) and is present in analysis/iostore/packages.jsonl, analysis/extraction manifest, and texture_inventory.json. The b10 'missing' list is a snapshot-index artifact, not missing original content."
+  },
+  "conclusion": {
+    "original_asset_present_in_cooked_data": true,
+    "status": "RESOLVED: not missing; cooked package present and decoded",
+    "asset_facts_confirmed": [
+      "512x1 RGBA8 PNG (99 bytes, sha256 11d671d5...) decodes to 512 opaque white RGBA pixels",
+      "PF_B8G8R8A8, sRGB, 10 mips, virtual_texture false, Texture2D",
+      "cooked as T_SRS_G_NoGradient.uasset (1490 B) + .ubulk (3584 B) in IoStore package ac42cb88106d1c54",
+      "16 texture parameter slots in each of MI_PP_SRSOutline and MI_PP_SRSOutline_Search bind to it",
+      "no ASCII/UTF-16 name reference in the shipping exe"
+    ],
+    "shader_semantics_high_confidence": "An all-opaque-white 512x1 gradient texture acts as the neutral 'no gradient' map: every gradient lookup along U returns 1.0 (white), i.e. no falloff/modulation, while alpha stays 1.0. The 16 bound slots include each outline/rim gradient (H/R/S/RB/HB/RS/RSB/MR/MRB/MS/MSB/MH/MHB), SB Gradient, PM_SpecularMasks and the explicit T_SRS_G_NoGradient slot. Exact shader arithmetic is a high-confidence hypothesis from the texture content and slot names; it is NOT asserted as recovered material graph code.",
+    "port_action": "Use the extracted original PNG bytes directly as the gradient/neutral-white texture for MI_PP_SRSOutline and MI_PP_SRSOutline_Search; do not substitute a procedural placeholder or report it as missing. The PNG is 99 bytes and can be regenerated deterministically from cooked data by tools/textures/extract_textures.py."
+  }
+}
