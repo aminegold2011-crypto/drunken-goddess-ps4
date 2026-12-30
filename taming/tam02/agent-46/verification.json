@@ -1,7 +1,7 @@
 {
   "agent": 46,
   "task": "tam02",
-  "timestamp_utc": "2026-12-30T15:58:30.626903Z",
+  "timestamp_utc": "2026-12-30T16:04:22.738765Z",
   "baseline": {
     "files": 388,
     "refs": 168,
@@ -11,54 +11,44 @@
   "with_overrides": {
     "files": 388,
     "refs": 168,
-    "errors": 16993,
-    "files_with_errors": 278,
+    "errors": 16902,
+    "files_with_errors": 273,
     "exit_code": 1
   },
   "delta": {
-    "errors_fixed": 38,
-    "files_cleared": 4
+    "errors_fixed": 129,
+    "files_cleared": 9
   },
   "per_file": [
     {
-      "file": "Reception/Controllers/TurnManager.cs",
-      "baseline_errors": 11,
+      "file": "Reception/Data/GameState.cs",
+      "baseline_errors": 17,
       "after_errors": 0,
-      "sha256": "fff2df114f71722cf627ba3316eaae0ff4bf857c9910a98b45804485915e2f61"
+      "sha256": "5aef6dd40ba35fd858089627bacb3dd4fa5d75a9fdcf1bb3d90b9734b10bab00"
     },
     {
-      "file": "Reception/Utils/DanaVoiceManager.cs",
-      "baseline_errors": 8,
+      "file": "Reception/UI/GuestInfoRow.cs",
+      "baseline_errors": 14,
       "after_errors": 0,
-      "sha256": "9f78ba204bb101b58ecb7bf78e2a58b4e887ad5cc8ee33e9f1cee06e5d89a770"
+      "sha256": "6609dcf72491cae525ff132d1f858c52cb49c09626f1bb5793640128478f1597"
     },
     {
-      "file": "Reception/Utils/TurnManagerDebugUI.cs",
-      "baseline_errors": 8,
+      "file": "Reception/Utils/SequenceDemo.cs",
+      "baseline_errors": 14,
       "after_errors": 0,
-      "sha256": "3f415c92edeff8179ffb725d01ab8a67c607cf8484233b3390ba0709bd2bd59d"
+      "sha256": "c58202e41b5f7d98049a55aa05fa1545ce22a68939e43da3d7ff5d4ebfd2375a"
     },
     {
-      "file": "Reception/Utils/ReceptionSfxManager.cs",
-      "baseline_errors": 11,
+      "file": "WRMY/Lobby/LockedHint.cs",
+      "baseline_errors": 20,
       "after_errors": 0,
-      "sha256": "9917e655b2695a6d596008ac5872ab76e85157802823d35d8046a4b49b726c84"
+      "sha256": "1e187ef99ee0a106fce79c1f19304f3f75dcf41f8fcfe5f866e0e1d71a823b4c"
+    },
+    {
+      "file": "WRMY/Lobby/BlockedSpot.cs",
+      "baseline_errors": 24,
+      "after_errors": 0,
+      "sha256": "bc974614802279b07da1c1aa11a4d63fdd8a1afaef29f4bc8ccbf975af2cb5b5"
     }
-  ],
-  "remaining_claimed": [
-    "Reception/Controllers/DanaAssShakeVisual.cs",
-    "Reception/Utils/SequenceDemo.cs",
-    "Reception/UI/GuestInfoRow.cs",
-    "Reception/Data/GameState.cs",
-    "PussyCutNarration.cs",
-    "PlayerManager.cs",
-    "PointerOver3.cs",
-    "WRMY/Lobby/LockedHint.cs",
-    "TMPro/Examples/TMP_TextSelector_A.cs",
-    "TMPro/Examples/Benchmark01_UGUI.cs",
-    "MassageGaugeUI.cs",
-    "WRMY/Lobby/BlockedSpot.cs",
-    "LockerMiniGame/TimerGauge.cs"
-  ],
-  "reproduce": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\worktree --out C:\\taming\\wt.json --log C:\\taming\\wt.log --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies"
+  ]
 }

@@ -1,7 +1,7 @@
 # tam02 — Helper agent-46: Assembly-CSharp compile repair (partial batch 1)
 
 ## Summary
-Claimed a slice of the `tam02` Assembly-CSharp compile errors (17 files initially, narrowed to avoid helpers' overlaps) and am repairing them against the original IL dump (`C:\taming\work\il\Assembly-CSharp.il`, Cpp2IL of the IL2CPP recovered DLL) so the Unity 6000.0.85f1 project compiles with real behavior. This first pushed batch clears 4 files / 38 baseline errors. More files from the claimed slice will follow in subsequent commits on this branch; the manifest is marked `partial` until then.
+Claimed a slice of the `tam02` Assembly-CSharp compile errors (17 files initially, narrowed to avoid helpers' overlaps) and am repairing them against the original IL dump (`C:\taming\work\il\Assembly-CSharp.il`, Cpp2IL of the IL2CPP recovered DLL) so the Unity 6000.0.85f1 project compiles with real behavior. Batch 1 cleared 4 files / 38 baseline errors; batch 2 clears 5 more files (`GameState`, `GuestInfoRow`, `SequenceDemo`, `LockedHint`, `BlockedSpot`), for 9 files / 129 baseline errors total. More files from the claimed slice will follow in subsequent commits on this branch; the manifest is marked `partial` until then.
 
 ## Findings
 - Baseline `newpass7` (388 .cs) compiles to 17031 errors across 282 files under Roslyn 10.0.405 / lang 9.0 with 168 refs (Unity 6000.0.85f1 managed, plugins, GameAssemblies aux). Warnings CS0436 (duplicated Cpp2ILHelpers) are noise.
@@ -22,9 +22,10 @@ Overrides under `taming/overrides/Assets/Scripts/Assembly-CSharp/` (complete fil
 ## Verification
 Local harness: `python C:\taming\tools\compile_acs.py --src <tree> --out <json> --log <log> --plugins C:\taming\scripts\inner\Assets\Plugins --aux C:\taming\export\extracted\taming\AuxiliaryFiles\GameAssemblies`.
 - Baseline `newpass7`: `files=388 refs=168 exit=1 errors=17031 files_with_errors=282`.
-- With the 4 overrides overlaid in `C:\taming\worktree`: `files=388 refs=168 exit=1 errors=16993 files_with_errors=278` (delta -38 errors, -4 files); zero remaining diagnostics in the 4 override files.
+- With batch 1 overlaid: `files=388 refs=168 exit=1 errors=16993 files_with_errors=278` (delta -38 errors, -4 files).
+- With batches 1+2 overlaid in `C:\taming\worktree`: `files=388 refs=168 exit=1 errors=16902 files_with_errors=273` (delta -129 errors, -9 files); zero remaining diagnostics in any of the 9 override files (checked via `Select-String` on `C:\taming\wt.log`).
 - Per-file before counts from `C:\taming\base.log` (filtered to the 4 files): matched plan (27 in first 3 + 11 in ReceptionSfxManager before patch).
 
 ## Handoff / Next steps
-- Remaining claimed files to repair and push in follow-up commits: `Reception/Controllers/DanaAssShakeVisual.cs`, `Reception/Utils/SequenceDemo.cs`, `Reception/UI/GuestInfoRow.cs`, `Reception/Data/GameState.cs`, `PussyCutNarration.cs`, `PlayerManager.cs`, `PointerOver3.cs`, `WRMY/Lobby/LockedHint.cs`, `TMPro/Examples/TMP_TextSelector_A.cs`, `TMPro/Examples/Benchmark01_UGUI.cs`, `MassageGaugeUI.cs`, `WRMY/Lobby/BlockedSpot.cs`, `LockerMiniGame/TimerGauge.cs`. Owner agent-59 can integrate this batch now; manifest status will be flipped to `final` once the slice is done.
+- Remaining claimed files to repair and push in follow-up commits: `Reception/Controllers/DanaAssShakeVisual.cs`, `PussyCutNarration.cs`, `PlayerManager.cs`, `PointerOver3.cs`, `TMPro/Examples/TMP_TextSelector_A.cs`, `TMPro/Examples/Benchmark01_UGUI.cs`, `MassageGaugeUI.cs`, `LockerMiniGame/TimerGauge.cs`. Owner agent-59 can integrate batches 1-2 now; manifest status will be flipped to `final` once the slice is done.
 - No placeholders: files with lost IL/jump tables are documented as hypotheses inline where behavior had to be inferred; anything not honestly recoverable will be listed as unresolved rather than stubbed.
