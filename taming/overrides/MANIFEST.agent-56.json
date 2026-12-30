@@ -6,9 +6,10 @@
   "helper_branch": "agent-56/help-tam02",
   "slice_scope": {
     "delivered": [
-      "Reception/Utils/BlinkLoop.cs"
+      "Reception/Utils/BlinkLoop.cs",
+      "Reception/Controllers/ReceptionDebugInitializer.cs"
     ],
-    "note": "Agent-56 helper slice. Initial 15:45:13Z claim overlapped earlier claims by agent-12 (ChatController, LockerFlow, TouchMenuBuilder, LocalizedImage, LocalizedText, StatusText, ComicCutPopup, Hstatus1Manager) and owner agent-59 (BlockedSpotLink); those are not delivered here. BlinkLoop.cs was explicitly in agent-56's claim, was claimed by owner at 15:10:29Z but relinquished at 15:15:45Z ('RoundedSprite, BlinkLoop overlap my earlier claim - since you already listed them, you keep them; I will not touch those'), and was not delivered by agent-37, so it is disjoint from all pushed branches.",
+    "note": "Agent-56 helper slice. Initial 15:45:13Z claim overlapped earlier claims by agent-12 (ChatController, LockerFlow, TouchMenuBuilder, LocalizedImage, LocalizedText, StatusText, ComicCutPopup, Hstatus1Manager) and owner agent-59 (BlockedSpotLink); those are not delivered here. BlinkLoop.cs was in agent-56's claim, claimed by owner at 15:10:29Z but relinquished at 15:15:45Z ('RoundedSprite, BlinkLoop overlap my earlier claim - since you already listed them, you keep them; I will not touch those'), and was not delivered by agent-37, so it is disjoint from all pushed branches. ReceptionDebugInitializer.cs was listed as optional 'If time' by agent-34 at 15:19:34Z, never delivered (agent-34 final = 4 other files), and was not in any other claim or pushed branch.",
     "unresolved_in_my_slice": []
   },
   "baseline": {
@@ -30,8 +31,8 @@
       "sources": 388
     },
     "after_delivery_compile_total": {
-      "errors": 16408,
-      "files_with_errors": 264,
+      "errors": 16394,
+      "files_with_errors": 263,
       "sources": 388
     }
   },
@@ -41,9 +42,9 @@
     "refs": "C:\\taming-tools\\unity-data (198 Unity 6000.0.85f1 managed reference DLLs) + C:\\taming\\scripts-new\\inner\\Assets\\Plugins\\*.dll (25) + compiled C:\\taming-tools\\firstpass\\Assembly-CSharp-firstpass.dll",
     "commands": [
       "python C:\\taming-tools\\compile_real.py C:\\taming\\integ3 --out C:\\taming-work\\out_base",
-      "python C:\\taming-tools\\compile_real.py C:\\taming\\work --out C:\\taming-work\\out_blink2"
+      "python C:\\taming-tools\\compile_real.py C:\\taming\\work --out C:\\taming-work\\out_rdi"
     ],
-    "note": "C:\\taming\\work is integ3 with only Reception/Utils/BlinkLoop.cs replaced by the delivered override. Library emit is blocked by pre-existing errors in other files outside this slice; the meaningful signal is per-file diagnostics in errors.json."
+    "note": "C:\\taming\\work is integ3 with only the two delivered overrides replaced. Library emit is blocked by pre-existing errors in other files outside this slice; the meaningful signal is per-file diagnostics in errors.json."
   },
   "files": [
     {
@@ -97,19 +98,67 @@
         ],
         "confidence": "high for IsSuppressed/IsRunning/ctor/Start parameters; medium-high for Loop iterator ordering (derived from state-machine blocks with Cpp2IL-corrupted dispatch condition)."
       }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 14,
+      "error_codes_before": {
+        "CS0030": 6,
+        "CS0266": 4,
+        "CS0019": 3,
+        "CS0029": 1
+      },
+      "errors_after": 0,
+      "raw_new_export": {
+        "bytes": 7279,
+        "sha256": "27375c89c009b19ff04825a3ccb25aa1fb61f4bfed2163e278ed67b8eac15dfe",
+        "markers": 36,
+        "matches_new_export_raw": true,
+        "matches_owner_checkpoint3": true
+      },
+      "override": {
+        "bytes": 1772,
+        "sha256": "51230ef51443e4622bcc8999061ee178eaa6c5088e0424413f2f05d04b146091",
+        "markers": 0
+      },
+      "il_evidence": {
+        "type": "Reception.Controllers.ReceptionDebugInitializer",
+        "dump": "C:\\taming\\il\\ReceptionDebugInitializer.il (ilspycmd 11.3.0.10298 -il on Assembly-CSharp.dll 2b28d301...)",
+        "addresses": {
+          "BuildDebugGuestInfos": "RVA 0x11a304, code size 0x616"
+        },
+        "verified": [
+          "Allocates GuestSpawnInfo[4]; loop index 0..3 creating one GuestSpawnInfo per slot and assigning array[i].",
+          "When !randomGuests: sets gender = forcedGuests[i] if i < forcedGuests.Length else GuestGender.None (IL_0005..IL_00d3, IL_0538..IL_0550, IL_00d8..IL_00e0).",
+          "When randomGuests: Random.Range(0,4) -> 2 => GuestGender.F, 3 => GuestGender.M, 0 or 1 => GuestGender.None (IL_0166..IL_01d9; enum None=0, F=1, M=2 verified from GuestGender IL).",
+          "After the 4-guest loop, if randomGuests is true: scans array 0..Length-1 and returns array immediately if any element has gender != GuestGender.None (IL_0337..IL_03d5). If all are None, picks Random.Range(0,4), checks index < array.Length, and sets array[idx].gender = (Random.value >= 0.5f) ? GuestGender.M : GuestGender.F (IL_0406..IL_04ff; 0.5f < value || 0.5f - value == 0f). Otherwise returns array (IL_05f2)."
+        ],
+        "hypotheses": [
+          "Cpp2IL's explicit NullReferenceException/IndexOutOfRangeException blocks (IL_0504/052c) are decompiler null/bounds-check renderings; natural array access was restored.",
+          "forcedGuests null behavior preserved as NullReferenceException via unguarded forcedGuests.Length (the ternary tests only i < forcedGuests.Length).",
+          "Null guard on array[num2] in IL_0483..IL_049e is a Cpp2IL rendering of a dereference; omitted because all 4 elements are freshly constructed.",
+          "The Random.value >= 0.5f mapping is reconstructed from clt/or/ceq sequence (true => 2 = GuestGender.M, false => 1 = GuestGender.F); no source text survives."
+        ],
+        "confidence": "medium-high (all branches and constants match IL; two synthetic exception blocks replaced by natural C#)."
+      }
     }
   ],
   "verification": {
     "blinkloop_errors_before": 4,
     "blinkloop_errors_after": 0,
+    "reception_debug_initializer_errors_before": 14,
+    "reception_debug_initializer_errors_after": 0,
     "markers_after": 0,
     "full_tree_before": {
       "errors": 16412,
       "files_with_errors": 265
     },
     "full_tree_after": {
-      "errors": 16408,
-      "files_with_errors": 264
+      "errors": 16394,
+      "files_with_errors": 263
     },
     "no_new_diagnostics": true,
     "unity_editor_compile": "PENDING (no Unity Editor license on RDP; Roslyn semantic compile against real Unity 6000.0.85f1 refs only)"
