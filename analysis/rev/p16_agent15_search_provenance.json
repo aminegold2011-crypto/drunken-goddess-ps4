@@ -1,0 +1,1548 @@
+{
+ "checks": [
+  {
+   "actual_hex": "488bc45741544883ec7848895810",
+   "expected_hex": "488bc45741544883ec7848895810",
+   "id": "build_entry",
+   "kind": "bytes",
+   "note": "BuildSearchAssignments 0x144e2a3f0 entry",
+   "ok": true,
+   "va": "0x144e2a3f0"
+  },
+  {
+   "actual_hex": "410fb6d8",
+   "expected_hex": "410fb6d8",
+   "id": "build_param3_capture",
+   "kind": "bytes",
+   "note": "movzx ebx,r8b captures param3 bool at entry",
+   "ok": true,
+   "va": "0x144e2a405"
+  },
+  {
+   "actual_hex": "ff150a8aac01",
+   "expected_hex": "ff150a8aac01",
+   "id": "build_rand_call",
+   "kind": "bytes",
+   "note": "call qword [rip+0x1ac8a0a] -> rand IAT 0x1468f2e28",
+   "ok": true,
+   "va": "0x144e2a418"
+  },
+  {
+   "actual_hex": "4c8d8c2490000000",
+   "expected_hex": "4c8d8c2490000000",
+   "id": "build_draw_outptr",
+   "kind": "bytes",
+   "note": "lea r9,[rsp+0x90] seed pair out pointer",
+   "ok": true,
+   "va": "0x144e2a41e"
+  },
+  {
+   "actual_hex": "440fb6c3",
+   "expected_hex": "440fb6c3",
+   "id": "build_param3_forward",
+   "kind": "bytes",
+   "note": "movzx r8d,bl forwards param3 to Draw",
+   "ok": true,
+   "va": "0x144e2a426"
+  },
+  {
+   "actual_hex": "89842490000000",
+   "expected_hex": "89842490000000",
+   "id": "build_seed_store_a",
+   "kind": "bytes",
+   "note": "mov [rsp+0x90],eax first seed dword",
+   "ok": true,
+   "va": "0x144e2a42d"
+  },
+  {
+   "actual_hex": "89842494000000",
+   "expected_hex": "89842494000000",
+   "id": "build_seed_store_b",
+   "kind": "bytes",
+   "note": "mov [rsp+0x94],eax second seed dword",
+   "ok": true,
+   "va": "0x144e2a437"
+  },
+  {
+   "actual_hex": "e83d1c0000",
+   "expected_hex": "e83d1c0000",
+   "id": "build_draw_call",
+   "kind": "bytes",
+   "note": "call 0x144e2c080 DrawSearchAssignments",
+   "ok": true,
+   "va": "0x144e2a43e"
+  },
+  {
+   "actual_hex": "4055535657415441564157488dac2470",
+   "expected_hex": "4055535657415441564157488dac2470",
+   "id": "draw_entry",
+   "kind": "bytes",
+   "note": "DrawSearchAssignments 0x144e2c080 entry",
+   "ok": true,
+   "va": "0x144e2c080"
+  },
+  {
+   "actual_hex": "410fb6f8",
+   "expected_hex": "410fb6f8",
+   "id": "draw_param3_capture",
+   "kind": "bytes",
+   "note": "movzx edi,r8b captures param3 mode bool",
+   "ok": true,
+   "va": "0x144e2c0b2"
+  },
+  {
+   "actual_hex": "4488442430",
+   "expected_hex": "4488442430",
+   "id": "draw_param3_spill",
+   "kind": "bytes",
+   "note": "mov byte [rsp+0x30],r8b spills param3 mode bool",
+   "ok": true,
+   "va": "0x144e2c0c0"
+  },
+  {
+   "actual_hex": "0fb67c2430",
+   "expected_hex": "0fb67c2430",
+   "id": "draw_param3_use1",
+   "kind": "bytes",
+   "note": "movzx edi,byte [rsp+0x30] mode use in first pass",
+   "ok": true,
+   "va": "0x144e2c2b8"
+  },
+  {
+   "actual_hex": "0fb67c2430",
+   "expected_hex": "0fb67c2430",
+   "id": "draw_param3_use2",
+   "kind": "bytes",
+   "note": "movzx edi,byte [rsp+0x30] mode use in second pass",
+   "ok": true,
+   "va": "0x144e2c548"
+  },
+  {
+   "actual_hex": "695f043584b30b81c36b6319",
+   "expected_hex": "695f043584b30b81c36b6319",
+   "id": "draw_lcg_imul",
+   "kind": "bytes",
+   "note": "imul/add CRT LCG evolution (0x0bb38435/0x3619636b)",
+   "ok": true,
+   "va": "0x144e2c9a8"
+  },
+  {
+   "actual_hex": "48895c240848896c24184889742420574883ec30",
+   "expected_hex": "48895c240848896c24184889742420574883ec30",
+   "id": "build_wrapper_entry",
+   "kind": "bytes",
+   "note": "registered BuildSearchAssignments wrapper 0x144d1c7e0 entry",
+   "ok": true,
+   "va": "0x144d1c7e0"
+  },
+  {
+   "actual_hex": "e8438d7bfc",
+   "expected_hex": "e8438d7bfc",
+   "id": "build_wrapper_argread_call",
+   "kind": "bytes",
+   "note": "call 0x1414d5580 reads reflection dword arg into [rsp+0x48]",
+   "ok": true,
+   "va": "0x144d1c838"
+  },
+  {
+   "actual_hex": "396c2448",
+   "expected_hex": "396c2448",
+   "id": "build_wrapper_cmp_arg",
+   "kind": "bytes",
+   "note": "cmp dword [rsp+0x48],ebp (ebp=0)",
+   "ok": true,
+   "va": "0x144d1c852"
+  },
+  {
+   "actual_hex": "410f95c0",
+   "expected_hex": "410f95c0",
+   "id": "build_wrapper_setne",
+   "kind": "bytes",
+   "note": "setne r8b -> param3 = (arg != 0)",
+   "ok": true,
+   "va": "0x144d1c85d"
+  },
+  {
+   "actual_hex": "e88adb1000",
+   "expected_hex": "e88adb1000",
+   "id": "build_wrapper_call_build",
+   "kind": "bytes",
+   "note": "call 0x144e2a3f0 BuildSearchAssignments",
+   "ok": true,
+   "va": "0x144d1c861"
+  },
+  {
+   "actual_hex": "48895c24084889742418574883ec20",
+   "expected_hex": "48895c24084889742418574883ec20",
+   "id": "handle_wrapper_entry",
+   "kind": "bytes",
+   "note": "registered HandleSearchStarted wrapper 0x144d22860 entry",
+   "ok": true,
+   "va": "0x144d22860"
+  },
+  {
+   "actual_hex": "837c243800",
+   "expected_hex": "837c243800",
+   "id": "handle_wrapper_cmp_arg",
+   "kind": "bytes",
+   "note": "cmp dword [rsp+0x38],0",
+   "ok": true,
+   "va": "0x144d228c6"
+  },
+  {
+   "actual_hex": "0f95c2",
+   "expected_hex": "0f95c2",
+   "id": "handle_wrapper_setne",
+   "kind": "bytes",
+   "note": "setne dl -> param3 = (arg != 0)",
+   "ok": true,
+   "va": "0x144d228cf"
+  },
+  {
+   "actual_hex": "e809bc1000",
+   "expected_hex": "e809bc1000",
+   "id": "handle_wrapper_call_helper",
+   "kind": "bytes",
+   "note": "call 0x144e2e4e0",
+   "ok": true,
+   "va": "0x144d228d2"
+  },
+  {
+   "actual_hex": "885010",
+   "expected_hex": "885010",
+   "id": "helper_spill_dl",
+   "kind": "bytes",
+   "note": "mov [rax+0x10],dl saves param3 (reloads at [rsp+0xa8])",
+   "ok": true,
+   "va": "0x144e2e4e3"
+  },
+  {
+   "actual_hex": "0fb6fa",
+   "expected_hex": "0fb6fa",
+   "id": "helper_movzx_edi",
+   "kind": "bytes",
+   "note": "movzx edi,dl",
+   "ok": true,
+   "va": "0x144e2e50d"
+  },
+  {
+   "actual_hex": "4084ff",
+   "expected_hex": "4084ff",
+   "id": "helper_gate_test",
+   "kind": "bytes",
+   "note": "test dil,dil",
+   "ok": true,
+   "va": "0x144e2e567"
+  },
+  {
+   "actual_hex": "0f847a010000",
+   "expected_hex": "0f847a010000",
+   "id": "helper_gate_je",
+   "kind": "bytes",
+   "note": "je 0x144e2e6ea skips internal scan when param3==0",
+   "ok": true,
+   "va": "0x144e2e56a"
+  },
+  {
+   "actual_hex": "0fb6bc24a8000000",
+   "expected_hex": "0fb6bc24a8000000",
+   "id": "helper_reload_saved",
+   "kind": "bytes",
+   "note": "movzx edi,byte [rsp+0xa8] reloads saved param3",
+   "ok": true,
+   "va": "0x144e2e6d8"
+  },
+  {
+   "actual_hex": "440fb6c7",
+   "expected_hex": "440fb6c7",
+   "id": "helper_forward_r8d",
+   "kind": "bytes",
+   "note": "movzx r8d,dil forwards param3 to Build",
+   "ok": true,
+   "va": "0x144e2e756"
+  },
+  {
+   "actual_hex": "e889bcffff",
+   "expected_hex": "e889bcffff",
+   "id": "helper_call_build",
+   "kind": "bytes",
+   "note": "call 0x144e2a3f0 BuildSearchAssignments",
+   "ok": true,
+   "va": "0x144e2e762"
+  },
+  {
+   "actual_hex": "48895c240848896c2410488974241848897c242041564883ec30",
+   "expected_hex": "48895c240848896c2410488974241848897c242041564883ec30",
+   "id": "state_entry",
+   "kind": "bytes",
+   "note": "0x144e175b0 entry",
+   "ok": true,
+   "va": "0x144e175b0"
+  },
+  {
+   "actual_hex": "0fb6f2",
+   "expected_hex": "0fb6f2",
+   "id": "state_capture_dl",
+   "kind": "bytes",
+   "note": "movzx esi,dl captures param3",
+   "ok": true,
+   "va": "0x144e175ca"
+  },
+  {
+   "actual_hex": "400fb6d6",
+   "expected_hex": "400fb6d6",
+   "id": "state_forward_dl",
+   "kind": "bytes",
+   "note": "movzx edx,sil forwards param3 to helper",
+   "ok": true,
+   "va": "0x144e176c8"
+  },
+  {
+   "actual_hex": "e80c6e0100",
+   "expected_hex": "e80c6e0100",
+   "id": "state_call_helper",
+   "kind": "bytes",
+   "note": "call 0x144e2e4e0",
+   "ok": true,
+   "va": "0x144e176cf"
+  },
+  {
+   "actual_hex": "e863070000",
+   "expected_hex": "e863070000",
+   "id": "lose_call_init",
+   "kind": "bytes",
+   "note": "call 0x144e16720",
+   "ok": true,
+   "va": "0x144e15fb8"
+  },
+  {
+   "actual_hex": "33d2",
+   "expected_hex": "33d2",
+   "id": "lose_xor_edx_a",
+   "kind": "bytes",
+   "note": "xor edx,edx -> dl=0 for 0x144e16ae0",
+   "ok": true,
+   "va": "0x144e15fbd"
+  },
+  {
+   "actual_hex": "e8190b0000",
+   "expected_hex": "e8190b0000",
+   "id": "lose_call_scan",
+   "kind": "bytes",
+   "note": "call 0x144e16ae0 with dl=0",
+   "ok": true,
+   "va": "0x144e15fc2"
+  },
+  {
+   "actual_hex": "4c8d4520",
+   "expected_hex": "4c8d4520",
+   "id": "lose_lea_r8",
+   "kind": "bytes",
+   "note": "lea r8,[rbp+0x20]",
+   "ok": true,
+   "va": "0x144e15fc7"
+  },
+  {
+   "actual_hex": "33d2",
+   "expected_hex": "33d2",
+   "id": "lose_xor_edx_b",
+   "kind": "bytes",
+   "note": "xor edx,edx -> dl=0 for 0x144e175b0",
+   "ok": true,
+   "va": "0x144e15fcb"
+  },
+  {
+   "actual_hex": "e8db150000",
+   "expected_hex": "e8db150000",
+   "id": "lose_call_state",
+   "kind": "bytes",
+   "note": "call 0x144e175b0 with dl=0",
+   "ok": true,
+   "va": "0x144e15fd0"
+  },
+  {
+   "actual_hex": "b201",
+   "expected_hex": "b201",
+   "id": "win_mov_dl_a",
+   "kind": "bytes",
+   "note": "mov dl,1 for 0x144e16ae0",
+   "ok": true,
+   "va": "0x144e1649e"
+  },
+  {
+   "actual_hex": "e838060000",
+   "expected_hex": "e838060000",
+   "id": "win_call_scan",
+   "kind": "bytes",
+   "note": "call 0x144e16ae0 with dl=1",
+   "ok": true,
+   "va": "0x144e164a3"
+  },
+  {
+   "actual_hex": "4c8d4520",
+   "expected_hex": "4c8d4520",
+   "id": "win_lea_r8",
+   "kind": "bytes",
+   "note": "lea r8,[rbp+0x20]",
+   "ok": true,
+   "va": "0x144e164a8"
+  },
+  {
+   "actual_hex": "b201",
+   "expected_hex": "b201",
+   "id": "win_mov_dl_b",
+   "kind": "bytes",
+   "note": "mov dl,1 for 0x144e175b0",
+   "ok": true,
+   "va": "0x144e164ac"
+  },
+  {
+   "actual_hex": "e8fa100000",
+   "expected_hex": "e8fa100000",
+   "id": "win_call_state",
+   "kind": "bytes",
+   "note": "call 0x144e175b0 with dl=1",
+   "ok": true,
+   "va": "0x144e164b1"
+  },
+  {
+   "actual_hex": "488b42204533c04885c0410f95c04c03c04c894220",
+   "expected_hex": "488b42204533c04885c0410f95c04c03c04c894220",
+   "id": "thunk_lose_head",
+   "kind": "bytes",
+   "note": "ActivateInteractPointsByLose thunk: advances [rdx+0x20] slot",
+   "ok": true,
+   "va": "0x144d1af70"
+  },
+  {
+   "actual_hex": "e956ad0f00",
+   "expected_hex": "e956ad0f00",
+   "id": "thunk_lose_jmp",
+   "kind": "bytes",
+   "note": "jmp 0x144e15ce0",
+   "ok": true,
+   "va": "0x144d1af85"
+  },
+  {
+   "actual_hex": "488b42204533c04885c0410f95c04c03c04c894220",
+   "expected_hex": "488b42204533c04885c0410f95c04c03c04c894220",
+   "id": "thunk_win_head",
+   "kind": "bytes",
+   "note": "ActivateInteractPointsByWin thunk: advances [rdx+0x20] slot",
+   "ok": true,
+   "va": "0x144d1af90"
+  },
+  {
+   "actual_hex": "e9e6b10f00",
+   "expected_hex": "e9e6b10f00",
+   "id": "thunk_win_jmp",
+   "kind": "bytes",
+   "note": "jmp 0x144e16190",
+   "ok": true,
+   "va": "0x144d1afa5"
+  },
+  {
+   "actual_hex": "ff15f4bdad01",
+   "expected_hex": "ff15f4bdad01",
+   "id": "scan_rand_1",
+   "kind": "bytes",
+   "note": "call qword [rip+0x1adbdf4] -> rand IAT",
+   "ok": true,
+   "va": "0x144e1702e"
+  },
+  {
+   "actual_hex": "ff1537bbad01",
+   "expected_hex": "ff1537bbad01",
+   "id": "scan_rand_2",
+   "kind": "bytes",
+   "note": "call qword [rip+0x1adbb37] -> rand IAT",
+   "ok": true,
+   "va": "0x144e172eb"
+  },
+  {
+   "actual_hex": "4055535741544155488dac24",
+   "expected_hex": "4055535741544155488dac24",
+   "id": "seed_init_entry",
+   "kind": "bytes",
+   "note": "seed init 0x1444679b0 entry",
+   "ok": true,
+   "va": "0x1444679b0"
+  },
+  {
+   "actual_hex": "4533ff",
+   "expected_hex": "4533ff",
+   "id": "seed_r15_zero_a",
+   "kind": "bytes",
+   "note": "xor r15d,r15d",
+   "ok": true,
+   "va": "0x14446813f"
+  },
+  {
+   "actual_hex": "4533ff",
+   "expected_hex": "4533ff",
+   "id": "seed_r15_zero_b",
+   "kind": "bytes",
+   "note": "xor r15d,r15d",
+   "ok": true,
+   "va": "0x14446869a"
+  },
+  {
+   "actual_hex": "41be01000000",
+   "expected_hex": "41be01000000",
+   "id": "seed_r14d_1",
+   "kind": "bytes",
+   "note": "mov r14d,1",
+   "ok": true,
+   "va": "0x144468744"
+  },
+  {
+   "actual_hex": "c60568b93a0400",
+   "expected_hex": "c60568b93a0400",
+   "id": "seed_global_b9_init0",
+   "kind": "bytes",
+   "note": "mov byte [rip+0x43ab968],0 -> 0x1488140b9",
+   "ok": true,
+   "va": "0x14446874a"
+  },
+  {
+   "actual_hex": "e85bb1e6fc",
+   "expected_hex": "e85bb1e6fc",
+   "id": "seed_flag_deterministic_call",
+   "kind": "bytes",
+   "note": "call 0x1412d38c0 flag query (Deterministic)",
+   "ok": true,
+   "va": "0x144468760"
+  },
+  {
+   "actual_hex": "e840b1e6fc",
+   "expected_hex": "e840b1e6fc",
+   "id": "seed_flag_fixedstep_call",
+   "kind": "bytes",
+   "note": "call 0x1412d38c0 flag query (UseFixedTimeStep)",
+   "ok": true,
+   "va": "0x14446877b"
+  },
+  {
+   "actual_hex": "4084ff7543",
+   "expected_hex": "4084ff7543",
+   "id": "seed_branch_deterministic",
+   "kind": "bytes",
+   "note": "test dil,dil; jne 0x144468869 fixed path",
+   "ok": true,
+   "va": "0x144468821"
+  },
+  {
+   "actual_hex": "40383d8cb83a04",
+   "expected_hex": "40383d8cb83a04",
+   "id": "seed_cmp_global_b9",
+   "kind": "bytes",
+   "note": "cmp byte [rip+0x43ab88c],dil -> 0x1488140b9 (dil=0 here)",
+   "ok": true,
+   "va": "0x144468826"
+  },
+  {
+   "actual_hex": "753a",
+   "expected_hex": "753a",
+   "id": "seed_branch_global_b9",
+   "kind": "bytes",
+   "note": "jne 0x144468869 fixed path",
+   "ok": true,
+   "va": "0x14446882d"
+  },
+  {
+   "actual_hex": "488d155ab40e03",
+   "expected_hex": "488d155ab40e03",
+   "id": "seed_fixedseed_query",
+   "kind": "bytes",
+   "note": "lea rdx,[rip+0x30eb45a] -> wide FixedSeed",
+   "ok": true,
+   "va": "0x144468837"
+  },
+  {
+   "actual_hex": "e87db0e6fc",
+   "expected_hex": "e87db0e6fc",
+   "id": "seed_fixedseed_call",
+   "kind": "bytes",
+   "note": "call 0x1412d38c0 FixedSeed flag query",
+   "ok": true,
+   "va": "0x14446883e"
+  },
+  {
+   "actual_hex": "84c07522",
+   "expected_hex": "84c07522",
+   "id": "seed_branch_fixedseed",
+   "kind": "bytes",
+   "note": "test al,al; jne 0x144468869 fixed path",
+   "ok": true,
+   "va": "0x144468843"
+  },
+  {
+   "actual_hex": "880567b83a04",
+   "expected_hex": "880567b83a04",
+   "id": "seed_nonfixed_mov_b8_0",
+   "kind": "bytes",
+   "note": "mov byte [rip+0x43ab867],al (al=0) -> 0x1488140b8",
+   "ok": true,
+   "va": "0x14446884b"
+  },
+  {
+   "actual_hex": "ff15e9924802",
+   "expected_hex": "ff15e9924802",
+   "id": "seed_qpc_call_1",
+   "kind": "bytes",
+   "note": "call qword [rip+0x24892e9] -> QPC IAT 0x1468f1b40",
+   "ok": true,
+   "va": "0x144468851"
+  },
+  {
+   "actual_hex": "ff15dc924802",
+   "expected_hex": "ff15dc924802",
+   "id": "seed_qpc_call_2",
+   "kind": "bytes",
+   "note": "call qword [rip+0x24892dc] -> QPC IAT 0x1468f1b40",
+   "ok": true,
+   "va": "0x14446885e"
+  },
+  {
+   "actual_hex": "eb0d",
+   "expected_hex": "eb0d",
+   "id": "seed_nonfixed_jmp",
+   "kind": "bytes",
+   "note": "jmp 0x144468876",
+   "ok": true,
+   "va": "0x144468867"
+  },
+  {
+   "actual_hex": "c60548b83a0401",
+   "expected_hex": "c60548b83a0401",
+   "id": "seed_fixed_mov_b8_1",
+   "kind": "bytes",
+   "note": "mov byte [rip+0x43ab848],1 -> 0x1488140b8",
+   "ok": true,
+   "va": "0x144468869"
+  },
+  {
+   "actual_hex": "418bdf",
+   "expected_hex": "418bdf",
+   "id": "seed_fixed_mov_ebx_r15d",
+   "kind": "bytes",
+   "note": "mov ebx,r15d",
+   "ok": true,
+   "va": "0x144468870"
+  },
+  {
+   "actual_hex": "418bff",
+   "expected_hex": "418bff",
+   "id": "seed_fixed_mov_edi_r15d",
+   "kind": "bytes",
+   "note": "mov edi,r15d",
+   "ok": true,
+   "va": "0x144468873"
+  },
+  {
+   "actual_hex": "8bcb",
+   "expected_hex": "8bcb",
+   "id": "seed_mov_ecx_ebx",
+   "kind": "bytes",
+   "note": "mov ecx,ebx",
+   "ok": true,
+   "va": "0x144468876"
+  },
+  {
+   "actual_hex": "ff15c2a54802",
+   "expected_hex": "ff15c2a54802",
+   "id": "seed_srand_call",
+   "kind": "bytes",
+   "note": "call qword [rip+0x248a5c2] -> srand IAT 0x1468f2e40",
+   "ok": true,
+   "va": "0x144468878"
+  },
+  {
+   "actual_hex": "8bcf",
+   "expected_hex": "8bcf",
+   "id": "seed_mov_ecx_edi",
+   "kind": "bytes",
+   "note": "mov ecx,edi",
+   "ok": true,
+   "va": "0x14446887e"
+  },
+  {
+   "actual_hex": "e83bb8d3fc",
+   "expected_hex": "e83bb8d3fc",
+   "id": "seed_float_stream_call",
+   "kind": "bytes",
+   "note": "call 0x1411a40c0 float seed stream",
+   "ok": true,
+   "va": "0x144468880"
+  },
+  {
+   "actual_hex": "48894c2408534883ec30488bd9",
+   "expected_hex": "48894c2408534883ec30488bd9",
+   "id": "guarded_entry",
+   "kind": "bytes",
+   "note": "GuardedRun 0x14132d4e0 entry",
+   "ok": true,
+   "va": "0x14132d4e0"
+  },
+  {
+   "actual_hex": "803d9b6b4e0700",
+   "expected_hex": "803d9b6b4e0700",
+   "id": "guarded_gate_cmp",
+   "kind": "bytes",
+   "note": "cmp byte [rip+0x74e6b9b],0 -> 0x1488140b8",
+   "ok": true,
+   "va": "0x14132d516"
+  },
+  {
+   "actual_hex": "7515",
+   "expected_hex": "7515",
+   "id": "guarded_gate_jne",
+   "kind": "bytes",
+   "note": "jne 0x14132d534 skips QPC+srand when fixed-seed byte != 0",
+   "ok": true,
+   "va": "0x14132d51d"
+  },
+  {
+   "actual_hex": "ff1516465c05",
+   "expected_hex": "ff1516465c05",
+   "id": "guarded_qpc_call",
+   "kind": "bytes",
+   "note": "call qword [rip+0x55c4616] -> QPC IAT",
+   "ok": true,
+   "va": "0x14132d524"
+  },
+  {
+   "actual_hex": "8b4c2448",
+   "expected_hex": "8b4c2448",
+   "id": "guarded_mov_ecx_low",
+   "kind": "bytes",
+   "note": "mov ecx,[rsp+0x48] QPC low dword",
+   "ok": true,
+   "va": "0x14132d52a"
+  },
+  {
+   "actual_hex": "ff150c595c05",
+   "expected_hex": "ff150c595c05",
+   "id": "guarded_srand_call",
+   "kind": "bytes",
+   "note": "call qword [rip+0x55c590c] -> srand IAT",
+   "ok": true,
+   "va": "0x14132d52e"
+  },
+  {
+   "actual_hex": "ff1596455c05",
+   "expected_hex": "ff1596455c05",
+   "id": "guarded_getcmdline_call",
+   "kind": "bytes",
+   "note": "call qword [rip+0x55c4596] -> GetCommandLineW IAT",
+   "ok": true,
+   "va": "0x14132d534"
+  },
+  {
+   "actual_hex": "e9b7180000",
+   "expected_hex": "e9b7180000",
+   "id": "guarded_jmp_thunk",
+   "kind": "bytes",
+   "note": "jmp 0x14132d4e0",
+   "ok": true,
+   "va": "0x14132bc24"
+  },
+  {
+   "actual_target": "0x144e2c080",
+   "expected_target": "0x144e2c080",
+   "id": "rel_build_to_draw",
+   "kind": "rel32",
+   "note": "BuildSearchAssignments calls DrawSearchAssignments",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e2a43e"
+  },
+  {
+   "actual_target": "0x1414d5580",
+   "expected_target": "0x1414d5580",
+   "id": "rel_build_wrapper_argread",
+   "kind": "rel32",
+   "note": "reflection arg dword read into [rsp+0x48]",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144d1c838"
+  },
+  {
+   "actual_target": "0x144e2a3f0",
+   "expected_target": "0x144e2a3f0",
+   "id": "rel_build_wrapper_to_build",
+   "kind": "rel32",
+   "note": "BuildSearchAssignments wrapper calls Build",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144d1c861"
+  },
+  {
+   "actual_target": "0x144e2e4e0",
+   "expected_target": "0x144e2e4e0",
+   "id": "rel_handle_wrapper_to_helper",
+   "kind": "rel32",
+   "note": "HandleSearchStarted wrapper calls helper",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144d228d2"
+  },
+  {
+   "actual_target": "0x144e2a3f0",
+   "expected_target": "0x144e2a3f0",
+   "id": "rel_helper_to_build",
+   "kind": "rel32",
+   "note": "helper 0x144e2e4e0 calls Build",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e2e762"
+  },
+  {
+   "actual_target": "0x144e2e4e0",
+   "expected_target": "0x144e2e4e0",
+   "id": "rel_state_to_helper",
+   "kind": "rel32",
+   "note": "state fn 0x144e175b0 calls helper",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e176cf"
+  },
+  {
+   "actual_target": "0x144e16720",
+   "expected_target": "0x144e16720",
+   "id": "rel_lose_to_init",
+   "kind": "rel32",
+   "note": "Lose path calls init fn",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e15fb8"
+  },
+  {
+   "actual_target": "0x144e16ae0",
+   "expected_target": "0x144e16ae0",
+   "id": "rel_lose_to_scan",
+   "kind": "rel32",
+   "note": "Lose path calls 0x144e16ae0 (dl=0)",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e15fc2"
+  },
+  {
+   "actual_target": "0x144e175b0",
+   "expected_target": "0x144e175b0",
+   "id": "rel_lose_to_state",
+   "kind": "rel32",
+   "note": "Lose path calls 0x144e175b0 (dl=0)",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e15fd0"
+  },
+  {
+   "actual_target": "0x144e16720",
+   "expected_target": "0x144e16720",
+   "id": "rel_win_to_init",
+   "kind": "rel32",
+   "note": "Win path calls init fn",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e16468"
+  },
+  {
+   "actual_target": "0x144e16ae0",
+   "expected_target": "0x144e16ae0",
+   "id": "rel_win_to_scan",
+   "kind": "rel32",
+   "note": "Win path calls 0x144e16ae0 (dl=1)",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e164a3"
+  },
+  {
+   "actual_target": "0x144e175b0",
+   "expected_target": "0x144e175b0",
+   "id": "rel_win_to_state",
+   "kind": "rel32",
+   "note": "Win path calls 0x144e175b0 (dl=1)",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e164b1"
+  },
+  {
+   "actual_target": "0x144e15ce0",
+   "expected_target": "0x144e15ce0",
+   "id": "rel_thunk_lose_jmp",
+   "kind": "rel32",
+   "note": "ByLose thunk jumps to 0x144e15ce0",
+   "ok": true,
+   "opcode": "e9",
+   "site": "0x144d1af85"
+  },
+  {
+   "actual_target": "0x144e16190",
+   "expected_target": "0x144e16190",
+   "id": "rel_thunk_win_jmp",
+   "kind": "rel32",
+   "note": "ByWin thunk jumps to 0x144e16190",
+   "ok": true,
+   "opcode": "e9",
+   "site": "0x144d1afa5"
+  },
+  {
+   "actual_target": "0x1444679b0",
+   "expected_target": "0x1444679b0",
+   "id": "rel_seed_init_caller",
+   "kind": "rel32",
+   "note": "FEngineLoop startup calls seed init",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x1444637e2"
+  },
+  {
+   "actual_target": "0x1411a40c0",
+   "expected_target": "0x1411a40c0",
+   "id": "rel_seed_init_float_stream",
+   "kind": "rel32",
+   "note": "seed init calls float seed stream",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144468880"
+  },
+  {
+   "actual_target": "0x14132d4e0",
+   "expected_target": "0x14132d4e0",
+   "id": "rel_guarded_jmp",
+   "kind": "rel32",
+   "note": "thunk jump to GuardedRun",
+   "ok": true,
+   "opcode": "e9",
+   "site": "0x14132bc24"
+  },
+  {
+   "actual_slot": "0x1468f2e28",
+   "expected_slot": "0x1468f2e28",
+   "id": "ind_build_rand",
+   "kind": "rip_indirect",
+   "note": "BuildSearchAssignments rand() call",
+   "ok": true,
+   "site": "0x144e2a418"
+  },
+  {
+   "actual_slot": "0x1468f2e28",
+   "expected_slot": "0x1468f2e28",
+   "id": "ind_scan_rand_1",
+   "kind": "rip_indirect",
+   "note": "0x144e16ae0 rand() call #1",
+   "ok": true,
+   "site": "0x144e1702e"
+  },
+  {
+   "actual_slot": "0x1468f2e28",
+   "expected_slot": "0x1468f2e28",
+   "id": "ind_scan_rand_2",
+   "kind": "rip_indirect",
+   "note": "0x144e16ae0 rand() call #2",
+   "ok": true,
+   "site": "0x144e172eb"
+  },
+  {
+   "actual_slot": "0x1468f1b40",
+   "expected_slot": "0x1468f1b40",
+   "id": "ind_seed_qpc_1",
+   "kind": "rip_indirect",
+   "note": "seed init QueryPerformanceCounter #1",
+   "ok": true,
+   "site": "0x144468851"
+  },
+  {
+   "actual_slot": "0x1468f1b40",
+   "expected_slot": "0x1468f1b40",
+   "id": "ind_seed_qpc_2",
+   "kind": "rip_indirect",
+   "note": "seed init QueryPerformanceCounter #2",
+   "ok": true,
+   "site": "0x14446885e"
+  },
+  {
+   "actual_slot": "0x1468f2e40",
+   "expected_slot": "0x1468f2e40",
+   "id": "ind_seed_srand",
+   "kind": "rip_indirect",
+   "note": "seed init srand",
+   "ok": true,
+   "site": "0x144468878"
+  },
+  {
+   "actual_slot": "0x1468f1b40",
+   "expected_slot": "0x1468f1b40",
+   "id": "ind_guarded_qpc",
+   "kind": "rip_indirect",
+   "note": "GuardedRun QueryPerformanceCounter",
+   "ok": true,
+   "site": "0x14132d524"
+  },
+  {
+   "actual_slot": "0x1468f2e40",
+   "expected_slot": "0x1468f2e40",
+   "id": "ind_guarded_srand",
+   "kind": "rip_indirect",
+   "note": "GuardedRun srand",
+   "ok": true,
+   "site": "0x14132d52e"
+  },
+  {
+   "actual_slot": "0x1468f1ad0",
+   "expected_slot": "0x1468f1ad0",
+   "id": "ind_guarded_getcmdline",
+   "kind": "rip_indirect",
+   "note": "GuardedRun GetCommandLineW",
+   "ok": true,
+   "site": "0x14132d534"
+  },
+  {
+   "actual_target": "0x147553c50",
+   "disp_offset": 3,
+   "expected_target": "0x147553c50",
+   "id": "mem_deterministic_str",
+   "insn_len": 7,
+   "kind": "rip_mem",
+   "note": "lea rdx -> wide Deterministic",
+   "ok": true,
+   "site": "0x144468759"
+  },
+  {
+   "actual_target": "0x147553c70",
+   "disp_offset": 3,
+   "expected_target": "0x147553c70",
+   "id": "mem_fixedstep_str",
+   "insn_len": 7,
+   "kind": "rip_mem",
+   "note": "lea rdx -> wide UseFixedTimeStep",
+   "ok": true,
+   "site": "0x144468774"
+  },
+  {
+   "actual_target": "0x147553c98",
+   "disp_offset": 3,
+   "expected_target": "0x147553c98",
+   "id": "mem_fixedseed_str",
+   "insn_len": 7,
+   "kind": "rip_mem",
+   "note": "lea rdx -> wide FixedSeed",
+   "ok": true,
+   "site": "0x144468837"
+  },
+  {
+   "actual_target": "0x1488140b9",
+   "disp_offset": 2,
+   "expected_target": "0x1488140b9",
+   "id": "mem_global_b9_init",
+   "insn_len": 7,
+   "kind": "rip_mem",
+   "note": "mov byte [0x1488140b9],0",
+   "ok": true,
+   "site": "0x14446874a"
+  },
+  {
+   "actual_target": "0x1488140b9",
+   "disp_offset": 3,
+   "expected_target": "0x1488140b9",
+   "id": "mem_global_b9_cmp",
+   "insn_len": 7,
+   "kind": "rip_mem",
+   "note": "cmp byte [0x1488140b9],dil (dil=0)",
+   "ok": true,
+   "site": "0x144468826"
+  },
+  {
+   "actual_target": "0x1488140b8",
+   "disp_offset": 2,
+   "expected_target": "0x1488140b8",
+   "id": "mem_global_b8_nonfixed",
+   "insn_len": 6,
+   "kind": "rip_mem",
+   "note": "mov byte [0x1488140b8],0 non-fixed",
+   "ok": true,
+   "site": "0x14446884b"
+  },
+  {
+   "actual_target": "0x1488140b8",
+   "disp_offset": 2,
+   "expected_target": "0x1488140b8",
+   "id": "mem_global_b8_fixed",
+   "insn_len": 7,
+   "kind": "rip_mem",
+   "note": "mov byte [0x1488140b8],1 fixed",
+   "ok": true,
+   "site": "0x144468869"
+  },
+  {
+   "actual_target": "0x1488140b8",
+   "disp_offset": 2,
+   "expected_target": "0x1488140b8",
+   "id": "mem_guarded_gate",
+   "insn_len": 7,
+   "kind": "rip_mem",
+   "note": "cmp byte [0x1488140b8],0 (same fixed-seed state byte written by seed init)",
+   "ok": true,
+   "site": "0x14132d516"
+  },
+  {
+   "actual_dll": "api-ms-win-crt-utility-l1-1-0.dll",
+   "actual_name": "rand",
+   "expected_dll": "api-ms-win-crt-utility-l1-1-0.dll",
+   "expected_name": "rand",
+   "id": "import_rand",
+   "kind": "import_slot",
+   "note": "IAT import resolution",
+   "ok": true,
+   "slot": "0x1468f2e28"
+  },
+  {
+   "actual_dll": "api-ms-win-crt-utility-l1-1-0.dll",
+   "actual_name": "srand",
+   "expected_dll": "api-ms-win-crt-utility-l1-1-0.dll",
+   "expected_name": "srand",
+   "id": "import_srand",
+   "kind": "import_slot",
+   "note": "IAT import resolution",
+   "ok": true,
+   "slot": "0x1468f2e40"
+  },
+  {
+   "actual_dll": "KERNEL32.dll",
+   "actual_name": "QueryPerformanceCounter",
+   "expected_dll": "KERNEL32.dll",
+   "expected_name": "QueryPerformanceCounter",
+   "id": "import_QueryPerformanceCounter",
+   "kind": "import_slot",
+   "note": "IAT import resolution",
+   "ok": true,
+   "slot": "0x1468f1b40"
+  },
+  {
+   "actual_dll": "KERNEL32.dll",
+   "actual_name": "GetCommandLineW",
+   "expected_dll": "KERNEL32.dll",
+   "expected_name": "GetCommandLineW",
+   "id": "import_GetCommandLineW",
+   "kind": "import_slot",
+   "note": "IAT import resolution",
+   "ok": true,
+   "slot": "0x1468f1ad0"
+  },
+  {
+   "actual_fn": "0x144d1ad20",
+   "actual_name": "AcquireSoul",
+   "expected_fn": "0x144d1ad20",
+   "expected_name": "AcquireSoul",
+   "id": "table_AcquireSoul",
+   "kind": "table_entry",
+   "note": "native function table entry",
+   "ok": true,
+   "va": "0x147921240"
+  },
+  {
+   "actual_fn": "0x144d1c7e0",
+   "actual_name": "BuildSearchAssignments",
+   "expected_fn": "0x144d1c7e0",
+   "expected_name": "BuildSearchAssignments",
+   "id": "table_BuildSearchAssignments",
+   "kind": "table_entry",
+   "note": "native function table entry",
+   "ok": true,
+   "va": "0x147921250"
+  },
+  {
+   "actual_fn": "0x144d1cad0",
+   "actual_name": "CanAcquireSoul",
+   "expected_fn": "0x144d1cad0",
+   "expected_name": "CanAcquireSoul",
+   "id": "table_CanAcquireSoul",
+   "kind": "table_entry",
+   "note": "native function table entry",
+   "ok": true,
+   "va": "0x147921260"
+  },
+  {
+   "actual_fn": "0x144d22860",
+   "actual_name": "HandleSearchStarted",
+   "expected_fn": "0x144d22860",
+   "expected_name": "HandleSearchStarted",
+   "id": "table_HandleSearchStarted",
+   "kind": "table_entry",
+   "note": "native function table entry",
+   "ok": true,
+   "va": "0x147921400"
+  },
+  {
+   "actual_fn": "0x144d1ade0",
+   "actual_name": "ActivateInteractPoints",
+   "expected_fn": "0x144d1ade0",
+   "expected_name": "ActivateInteractPoints",
+   "id": "table_ActivateInteractPoints",
+   "kind": "table_entry",
+   "note": "native function table entry",
+   "ok": true,
+   "va": "0x14791b300"
+  },
+  {
+   "actual_fn": "0x144d1af70",
+   "actual_name": "ActivateInteractPointsByLose",
+   "expected_fn": "0x144d1af70",
+   "expected_name": "ActivateInteractPointsByLose",
+   "id": "table_ActivateInteractPointsByLose",
+   "kind": "table_entry",
+   "note": "native function table entry",
+   "ok": true,
+   "va": "0x14791b310"
+  },
+  {
+   "actual_fn": "0x144d1af90",
+   "actual_name": "ActivateInteractPointsByWin",
+   "expected_fn": "0x144d1af90",
+   "expected_name": "ActivateInteractPointsByWin",
+   "id": "table_ActivateInteractPointsByWin",
+   "kind": "table_entry",
+   "note": "native function table entry",
+   "ok": true,
+   "va": "0x14791b320"
+  },
+  {
+   "actual": "FEngineLoop::PreInitPreStartupScreen",
+   "expected": "FEngineLoop::PreInitPreStartupScreen",
+   "id": "str_context",
+   "kind": "ascii_string",
+   "note": "caller context string for seed init",
+   "ok": true,
+   "va": "0x147553900"
+  },
+  {
+   "actual": "Deterministic",
+   "expected": "Deterministic",
+   "id": "wstr_Deterministic",
+   "kind": "utf16_string",
+   "note": "startup flag name",
+   "ok": true,
+   "va": "0x147553c50"
+  },
+  {
+   "actual": "UseFixedTimeStep",
+   "expected": "UseFixedTimeStep",
+   "id": "wstr_UseFixedTimeStep",
+   "kind": "utf16_string",
+   "note": "startup flag name",
+   "ok": true,
+   "va": "0x147553c70"
+  },
+  {
+   "actual": "FixedSeed",
+   "expected": "FixedSeed",
+   "id": "wstr_FixedSeed",
+   "kind": "utf16_string",
+   "note": "startup flag name",
+   "ok": true,
+   "va": "0x147553c98"
+  },
+  {
+   "actual": [
+    {
+     "kind": "call",
+     "site": "0x144e2a43e"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "call",
+     "site": "0x144e2a43e"
+    }
+   ],
+   "id": "callers_DrawSearchAssignments",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x144e2c080"
+  },
+  {
+   "actual": [
+    {
+     "kind": "call",
+     "site": "0x144d1c861"
+    },
+    {
+     "kind": "call",
+     "site": "0x144e2e762"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "call",
+     "site": "0x144d1c861"
+    },
+    {
+     "kind": "call",
+     "site": "0x144e2e762"
+    }
+   ],
+   "id": "callers_BuildSearchAssignments",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x144e2a3f0"
+  },
+  {
+   "actual": [
+    {
+     "kind": "call",
+     "site": "0x144d228d2"
+    },
+    {
+     "kind": "call",
+     "site": "0x144e176cf"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "call",
+     "site": "0x144d228d2"
+    },
+    {
+     "kind": "call",
+     "site": "0x144e176cf"
+    }
+   ],
+   "id": "callers_helper_0x144e2e4e0",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x144e2e4e0"
+  },
+  {
+   "actual": [
+    {
+     "kind": "call",
+     "site": "0x144e15fd0"
+    },
+    {
+     "kind": "call",
+     "site": "0x144e164b1"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "call",
+     "site": "0x144e15fd0"
+    },
+    {
+     "kind": "call",
+     "site": "0x144e164b1"
+    }
+   ],
+   "id": "callers_state_0x144e175b0",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x144e175b0"
+  },
+  {
+   "actual": [
+    {
+     "kind": "jmp",
+     "site": "0x144d1af85"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "jmp",
+     "site": "0x144d1af85"
+    }
+   ],
+   "id": "callers_lose_0x144e15ce0",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x144e15ce0"
+  },
+  {
+   "actual": [
+    {
+     "kind": "jmp",
+     "site": "0x144d1afa5"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "jmp",
+     "site": "0x144d1afa5"
+    }
+   ],
+   "id": "callers_win_0x144e16190",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x144e16190"
+  },
+  {
+   "actual": [
+    {
+     "kind": "call",
+     "site": "0x144e15fc2"
+    },
+    {
+     "kind": "call",
+     "site": "0x144e164a3"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "call",
+     "site": "0x144e15fc2"
+    },
+    {
+     "kind": "call",
+     "site": "0x144e164a3"
+    }
+   ],
+   "id": "callers_scan_0x144e16ae0",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x144e16ae0"
+  },
+  {
+   "actual": [
+    {
+     "kind": "call",
+     "site": "0x1444637e2"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "call",
+     "site": "0x1444637e2"
+    }
+   ],
+   "id": "callers_seed_init_0x1444679b0",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x1444679b0"
+  },
+  {
+   "actual": [
+    {
+     "kind": "jmp",
+     "site": "0x14132bc24"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "jmp",
+     "site": "0x14132bc24"
+    }
+   ],
+   "id": "callers_guarded_0x14132d4e0",
+   "kind": "caller_set",
+   "note": "direct rel32 e8/e9 callers in .text only (no indirect/vtable)",
+   "ok": true,
+   "target": "0x14132d4e0"
+  },
+  {
+   "actual_sites": [
+    "0x14132d52e",
+    "0x144468878"
+   ],
+   "expected_sites": [
+    "0x14132d52e",
+    "0x144468878"
+   ],
+   "id": "scan_srand_sites",
+   "kind": "iat_scan",
+   "note": "all ff 15 call sites through srand IAT in .text",
+   "ok": true,
+   "slot": "0x1468f2e40"
+  },
+  {
+   "actual_game_module": 171,
+   "actual_total": 251,
+   "expected_game_module": 171,
+   "expected_total": 251,
+   "id": "scan_rand_counts",
+   "kind": "iat_scan",
+   "note": "all ff 15 call sites through rand IAT in .text; game module = VA >= 0x144000000",
+   "ok": true,
+   "slot": "0x1468f2e28"
+  },
+  {
+   "id": "scan_rand_required_sites",
+   "kind": "iat_scan_membership",
+   "note": "BuildSearchAssignments rand call and both 0x144e16ae0 rand calls present in scan",
+   "ok": true,
+   "present": {
+    "0x144e1702e": true,
+    "0x144e172eb": true,
+    "0x144e2a418": true
+   },
+   "required_sites": [
+    "0x144e2a418",
+    "0x144e1702e",
+    "0x144e172eb"
+   ]
+  }
+ ],
+ "exe": {
+  "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "expected_size": 151393064,
+  "image_base": "0x140000000",
+  "image_base_ok": true,
+  "label": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "section_count": 8,
+  "sections": [
+   ".text",
+   ".rdata",
+   ".data",
+   ".pdata",
+   ".msvcjmc",
+   "_RDATA",
+   ".rsrc",
+   ".reloc"
+  ],
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "sha256_ok": true,
+  "size": 151393064,
+  "size_ok": true
+ },
+ "generator": "tools/rev/p16_agent15_search_provenance_probe.py",
+ "notes": [
+  "C12/U20 static chain (all rel32/indirect edges asserted in checks): DrawSearchAssignments 0x144e2c080 <- BuildSearchAssignments 0x144e2a3f0 (param3 r8b forwarded unchanged) <- {registered BuildSearchAssignments wrapper 0x144d1c7e0 passes arg != 0; helper 0x144e2e4e0 forwards dl} <- {registered HandleSearchStarted wrapper 0x144d22860 passes arg != 0; state fn 0x144e175b0 forwards dl} <- {thunk 0x144d1af70 ActivateInteractPointsByLose -> 0x144e15ce0 passes dl=0; thunk 0x144d1af90 ActivateInteractPointsByWin -> 0x144e16190 passes dl=1}.",
+  "C12/U20 remains a static provenance result, not a runtime trace: a libc rand() value at 0x144e2a418 still determines the seed pair, and how often the wrappers are invoked per search-start event is not measured here.",
+  "C09 static result: in 0x1444679b0 seed init, the fixed branch at 0x144468869 moves ebx=edi=r15d (r15d zeroed at 0x14446813f and 0x14446869a; capstone register-write scan in exploratory tooling found no other r15/r15d write before 0x144468870), then calls srand(ecx) at 0x144468878 and float stream 0x1411a40c0(ecx) at 0x144468880 -> both seeded with 0. Fixed path condition: Deterministic flag true (0x144468821), or global byte 0x1488140b9 != 0 (0x144468826, byte initialized 0 at 0x14446874a; no static writer to 0x1488140b9 was located), or FixedSeed flag true (0x144468843). The non-fixed path seeds ebx and edi from the low dwords of two QueryPerformanceCounter readings (0x144468851/0x14446885e).",
+  "C09 static result: the process has exactly two static srand call sites (ff 15 -> srand IAT 0x1468f2e40): seed init 0x144468878 and GuardedRun 0x14132d52e. GuardedRun calls QPC+srand only when byte 0x1488140b8 == 0 (cmp at 0x14132d516) — the same fixed-seed state byte that seed init writes 0 (0x14446884b) or 1 (0x144468869). If GuardedRun executes after seed init in fixed-seed mode its own srand is skipped; the static execution order between GuardedRun and seed init 0x1444679b0 was not established (GuardedRun direct caller is only the jmp thunk at 0x14132bc24; its callers were not traced).",
+  "C09 static result: rand IAT 0x1468f2e28 has 251 unique direct call sites (171 at VA >= 0x144000000), including BuildSearchAssignments 0x144e2a418 and two calls inside 0x144e16ae0 (0x144e1702e, 0x144e172eb; 0x144e16ae0 is called at 0x144e15fc2 with dl=0 and 0x144e164a3 with dl=1). The exact process-wide rand() call sequence between startup and the first BuildSearchAssignments call is NOT proven statically; a runtime trace is required (next probe: instrument rand/srand IAT hits and 0x144e2a418/0x144e2c080 during a scripted new-game -> first search-start flow).",
+  "Scans cover direct rel32 e8/e9 edges in .text and ff 15 indirect calls through the rand/srand IAT slots; indirect/virtual dispatch and calls from other sections are out of scope."
+ ],
+ "result": {
+  "checks_failed": 0,
+  "checks_passed": 144,
+  "checks_total": 144,
+  "failed": [],
+  "pass": true,
+  "runtime_rand_order_proven": false,
+  "static_only": true
+ },
+ "scans": {
+  "rand_iat_slot": "0x1468f2e28",
+  "rand_required_sites": [
+   "0x144e2a418",
+   "0x144e1702e",
+   "0x144e172eb"
+  ],
+  "rand_sites_game_module": 171,
+  "rand_sites_total": 251,
+  "srand_iat_slot": "0x1468f2e40",
+  "srand_sites": [
+   "0x14132d52e",
+   "0x144468878"
+  ]
+ },
+ "schema": "dgps4.p16.agent15.search_provenance.v1"
+}
