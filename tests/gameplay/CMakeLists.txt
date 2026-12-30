@@ -66,8 +66,8 @@ target_compile_definitions(dg_search_p16_agent46_vectors_tests PRIVATE
 target_link_libraries(dg_search_p16_agent46_vectors_tests PRIVATE
   dg_search_collection dg_gameplay_data dg_warnings)
 
-# p16 agent-17 recovered search catalog slices: 84 p06 oracle vectors covering
-# U06 (4), U10 (12), U13 (23), U16 (10), U17 (35) plus catalog/flow checks.
+# p16 agent-17 recovered search catalog slices: 98 p06 oracle vectors covering
+# U06 (4), U10 (26), U13 (23), U16 (10), U17 (35) plus catalog/flow checks.
 add_executable(dg_search_p16_agent17_tests test_p16_agent17_search_catalog.cpp)
 target_include_directories(dg_search_p16_agent17_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_compile_definitions(dg_search_p16_agent17_tests PRIVATE

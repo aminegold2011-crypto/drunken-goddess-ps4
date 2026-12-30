@@ -476,7 +476,7 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Disassemble BP_InteractObject_Rabbit and RabbitHasMemo; test map interactions twice.",
        {kRuleRabbit}},
       {"U06", "SetFamInRoom/SetPlayerInFamRoom argument semantics",
-       "Resolved by p06 (U06): both commands read byte[cmd+0x98] (default false when propertyless); SetFamInRoom 0x144e12aa0 writes progress+0x25c, marks +0x41a=1 and broadcasts +0xb0 only on change; SetPlayerInFamRoom 0x144e200d0 writes byte[sm+0x210] directly. Propertyless SetFamInRoom in CS_Search_FamRoomDoor #9 / CS_EVENT_090_01 #17 => false; propertyless SetPlayerInFamRoom in CS_Search_FamRoomExit #4 / CS_EVENT_END07_01 #35 => false; explicit true only in CS_EVENT_090_00 #32 (SetPlayerInFamRoom) and CS_EVENT_080_00 #5 / CS_EVENT_110_01 #19 (SetFamInRoom).",
+       "Resolved by p06 (U06): both commands read byte[cmd+0x98] (default false when propertyless); SetFamInRoom 0x144e12aa0 compares progress+0x25c with the argument and returns at 0x144e12aaa when unchanged (no write, no +0x41a dirty mark, no +0xb0 broadcast); on change it writes +0x25c and, when byte[+0x41a]==0, sets +0x41a=1 and broadcasts 0x142302eb0(progress+0xb0,&{1}). SetPlayerInFamRoom 0x144e200d0 writes byte[sm+0x210] directly. Propertyless SetFamInRoom in CS_Search_FamRoomDoor #9 / CS_EVENT_090_01 #17 => false; propertyless SetPlayerInFamRoom in CS_Search_FamRoomExit #4 / CS_EVENT_END07_01 #35 => false; explicit true only in CS_EVENT_090_00 #32 (SetPlayerInFamRoom) and CS_EVENT_080_00 #5 / CS_EVENT_110_01 #19 (SetFamInRoom).",
        "native_propertyless_bool_default/native_set_fam_in_room/native_set_player_in_fam_room implement recovered semantics; door choice 1 applies SetFamInRoom(false) via native, exit choice 1 clears player, morning event CS_EVENT_090_01 clears fam, door choice 3 runs CS_EVENT_090_00 and sets player true via native. Flow projects physical entry on door choice 1 through player_in_fam_room/entered_room (script itself only ShowSubLevel+move).",
        "None for command semantics; residual flow projection documented (door choice 1 physical entry flag vs script SetPlayerInFamRoom only in CS_EVENT_090_00).",
        {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleInteractAvail}},
@@ -497,9 +497,9 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Residual: broadcast listeners (OnSearchCountChanged/OnMaxSearchCountChanged/OnSearchExhausted) are event hooks outside this dependency-free module.",
        {kRuleSoulPool, kRuleSoulAvail}},
       {"U10", "Challenge skip/advance rounds, coin costs, and gates",
-       "Resolved by p06 (U10): BCS_GameLevelDataAsset ctor 0x144de6870 hard-codes skip pairs (5,400),(10,800) at +0x40; GetSkipCost 0x144e0a690 scans pairs (-1 missing); CanAdvanceChallenge 0x144e08170 gates on max_level>1, player level==max_level, record present/enabled, cost>=0, win_count+1>=1, N>0, coins>=cost, required_wins>0, (win+1)+N<=required_wins; AdvanceChallengeRounds 0x144e13590 verifies GetSkipCost(N)==costArg then deducts cost, adds N wins, clears +0x1dc/+0x1e0 and marks +0x41a=1. Command default Count=5 at cmd+0x98; cooked ChallengeSkipOptions has 0 entries (ctor-injected table).",
-       "native_get_skip_cost/native_challenge_lookup_cost/native_can_advance_challenge/native_advance_challenge_rounds implement the recovered native logic; make_native_challenge_data maps DA_GameLevel_* (level 5 required win count 99) with defaults. execute_fam_talk_choice default advance uses the recovered skip table, 5/10 mutation and coin gate; build_fam_talk_choices consumes recovered condition flags challenge_can_advance5/10; RuleHooks::challenge_advance still overrides.",
-       "Residual documented native side effect: SetLevelWinCount also writes record+0x1a0 = (CurrentRound % 10 == 0) and broadcasts progress+0x40/+0xb0; this module tracks coins/level_win_count/challenge_rounds_advanced only. RuleHooks can inject the gate flags from a full session.",
+       "Resolved by p06 (U10): BCS_GameLevelDataAsset ctor 0x144de6870 hard-codes skip pairs (5,400),(10,800) at +0x40; GetSkipCost 0x144e0a690 scans pairs (-1 missing); CanAdvanceChallenge 0x144e08170 gates on max_level>1, player level==max_level, record present/enabled, cost>=0, win_count+1>=1, N>0, coins>=cost, required_wins>0, (win+1)+N<=required_wins; AdvanceChallengeRounds 0x144e13590 inlines the same gates before mutating (data!=null, max_level>1, level==max_level, record present/enabled, GetSkipCost(N)==costArg, win+1>=1, N>0, costArg>=0, coins>=costArg, required_wins>0, (int64)(win+1)+N<=(int64)required_wins), then deducts costArg, SetLevelWinCount(win+N), clears +0x1dc/+0x1e0 and marks +0x41a=1. Command default Count=5 at cmd+0x98; cooked ChallengeSkipOptions has 0 entries (ctor-injected table).",
+       "native_get_skip_cost/native_challenge_lookup_cost/native_can_advance_challenge/native_advance_challenge_rounds implement the recovered native logic; native_advance_challenge_rounds enforces every inline gate with explicit reasons and leaves the player untouched on reject; make_native_challenge_data maps DA_GameLevel_* (level 5 required win count 99) with defaults. execute_fam_talk_choice default advance uses the recovered skip table, gates, 5/10 mutation and coin gate; build_fam_talk_choices consumes recovered condition flags challenge_can_advance5/10; RuleHooks::challenge_advance still overrides.",
+       "Residual documented native side effect: SetLevelWinCount also writes record+0x1a0 = (CurrentRound % 10 == 0) and broadcasts progress+0x40 {old,new coins}/+0xb0; this module tracks coins/level_win_count/challenge_rounds_advanced only. RuleHooks can inject the gate flags from a full session.",
        {kRuleFamTalkChoice, kRuleFamTalkChoices}},
       {"U11", "SelfDestructTrick, EscapeSpecialSouls, CheckSkillItem and effect combination",
        "MainGameRule fields (SelfDestructTrick=3 uses, EscapeSpecialSouls=Ice01-03, CheckSkillItem=1) and Passive/NextRound effect aggregation "
@@ -1459,11 +1459,16 @@ bool native_propertyless_bool_default() {
 }
 
 NativeBoolWriteOutcome native_set_fam_in_room(bool prev, bool new_value) {
-  // 0x144e12aa0: write progress+0x25c, mark +0x41a=1, broadcast +0xb0 only on change.
+  // 0x144e12aa0: cmp byte[rcx+0x25c], dl; je ret at 0x144e12aaa. Unchanged
+  // values skip the write, the +0x41a mark and the +0xb0 broadcast entirely.
+  // On change the byte is written; only when byte[rcx+0x41a] == 0 does it set
+  // +0x41a = 1 and broadcast 0x142302eb0(rcx+0xb0, &{1}). From an initially
+  // clean (+0x41a == 0) state: changed -> mark_dirty/broadcast, unchanged -> none.
   NativeBoolWriteOutcome out;
   out.value = new_value;
-  out.mark_dirty = true;
-  out.broadcast = prev != new_value;
+  const bool changed = prev != new_value;
+  out.mark_dirty = changed;
+  out.broadcast = changed;
   return out;
 }
 
@@ -1540,27 +1545,86 @@ bool native_can_advance_challenge(const NativeChallengePlayer& player,
 NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
                                                             const NativeChallengeData* data,
                                                             int rounds, int cost_arg) {
-  // 0x144e13590: verify GetSkipCost(N) == costArg, then deduct cost, add N wins,
-  // clear +0x1dc/+0x1e0 and mark +0x41a=1. Does not call CanAdvanceChallenge.
+  // 0x144e13590: inlines the challenge gates before mutating. Every failure
+  // returns al=0 with no state change and an explicit reason:
+  //   0x144e135ad call 0x144480680 (DemoBuild: xor al,al; ret -> dead gate)
+  //   0x144e135ba data != null; 0x144e135ca data->max_level > 1
+  //   0x144e135d9 player.level == max_level; record lookup 0x144e0aec0
+  //   0x144e135fb record.enabled; 0x144e1360d GetSkipCost(N) == cost_arg
+  //   0x144e1362b win+1 >= 1 (32-bit inc); 0x144e13633 N > 0
+  //   0x144e13637 cost_arg >= 0; 0x144e1363c coins >= cost_arg
+  //   0x144e13647 required_wins > 0
+  //   0x144e1364f (int64)(win+1) + (int64)N <= (int64)required_wins
+  // Mutation: coins -= cost_arg; SetLevelWinCount(win+N) at 0x144e12a30
+  // (clamps negative to 0, early-returns if unchanged, writes +0x274 and
+  // record+0x1a0 = (current_round % 10 == 0)); clears +0x1dc dword and +0x1e0
+  // byte; mark/broadcast +0x41a via 0x144e0d290; returns al=1.
   NativeAdvanceRoundsOutcome out;
   out.coins = player.coins;
   out.win_count = player.win_count;
   out.level = player.level;
-  int cost = 0;
-  bool cost_found = false;
-  if (data != nullptr) {
-    const auto it = data->records.find(data->max_level);
-    if (it != data->records.end()) {
-      cost_found = find_skip_cost_impl(it->second, rounds, cost);
-    }
+  if (data == nullptr) {
+    out.reason = "no_data";
+    return out;
   }
-  if (!cost_found || cost != cost_arg) {
-    out.ok = false;
+  if (data->max_level <= 1) {
+    out.reason = "max_level_le_1";
+    return out;
+  }
+  if (player.level != data->max_level) {
+    out.reason = "not_max_level";
+    return out;
+  }
+  const auto it = data->records.find(data->max_level);
+  if (it == data->records.end()) {
+    out.reason = "record_missing";
+    return out;
+  }
+  const NativeChallengeRecord& record = it->second;
+  if (!record.enabled) {
+    out.reason = "disabled";
+    return out;
+  }
+  if (native_get_skip_cost(record, rounds) != cost_arg) {
     out.reason = "cost_mismatch";
     return out;
   }
-  player.coins -= cost;
-  player.win_count += rounds;
+  const std::uint32_t win_plus_one_bits =
+      static_cast<std::uint32_t>(player.win_count) + 1u;
+  int win_plus_one = 0;
+  std::memcpy(&win_plus_one, &win_plus_one_bits, sizeof(win_plus_one));
+  if (win_plus_one < 1) {
+    out.reason = "win_plus_one_nonpositive";
+    return out;
+  }
+  if (rounds <= 0) {
+    out.reason = "nonpositive_rounds";
+    return out;
+  }
+  if (cost_arg < 0) {
+    out.reason = "negative_cost";
+    return out;
+  }
+  if (player.coins < cost_arg) {
+    out.reason = "insufficient_coins";
+    return out;
+  }
+  if (record.required_wins <= 0) {
+    out.reason = "required_wins_nonpositive";
+    return out;
+  }
+  const long long win_sum =
+      static_cast<long long>(win_plus_one) + static_cast<long long>(rounds);
+  if (win_sum > static_cast<long long>(record.required_wins)) {
+    out.reason = "exceeds_required_wins";
+    return out;
+  }
+  player.coins -= cost_arg;
+  // SetLevelWinCount(win + rounds) after the gates: clamp negative to 0,
+  // early-return when unchanged, otherwise write +0x274.
+  const long long new_win = static_cast<long long>(player.win_count) +
+                            static_cast<long long>(rounds);
+  player.win_count = new_win < 0 ? 0 : static_cast<int>(new_win);
   out.ok = true;
   out.reason = "";
   out.coins = player.coins;
@@ -2840,15 +2904,16 @@ FamTalkChoiceResult execute_fam_talk_choice(const Catalog& catalog, SearchState&
     }
     case FlowAction::AdvanceRounds: {
       if (use_advance_policy && requested_rounds > 0 && !hooks.challenge_advance) {
-        // Recovered 0x144e13590 body: verify GetSkipCost(N)==costArg, deduct
-        // cost, add N wins, clear +0x1dc/+0x1e0 and mark +0x41a=1.
+        // Recovered 0x144e13590 body: inline gates (data/max_level/level/
+        // record/enabled/cost/win/N/cost>=0/coins/required_wins/sum), then
+        // deduct cost, add N wins, clear +0x1dc/+0x1e0 and mark +0x41a=1.
         NativeChallengePlayer player = make_native_challenge_player(state);
         NativeAdvanceRoundsOutcome outcome = native_advance_challenge_rounds(
             player, &challenge_data, requested_rounds, policy.coin_cost);
         if (!outcome.ok) {
           result.ok = false;
           result.events.clear();
-          result.error = "challenge advance cost mismatch";
+          result.error = "challenge advance rejected: " + std::string(outcome.reason);
           return result;
         }
         const int spent = state.coins - outcome.coins;

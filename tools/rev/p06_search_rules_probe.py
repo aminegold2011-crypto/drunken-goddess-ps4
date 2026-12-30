@@ -100,7 +100,7 @@ BYTE_CHECKS = [
     # U17 propertyless condition defaults
     ("u17_gamelevel_ctor", 0x144D91930, "40534883ec20488bd9e8c20976fc488bd0488bcbe8a705f5ff488d056877b002c6433800488903488bc3c7433c010000004883c4205bc3cc", "GameLevel ctor writes Op byte 0 / Value dword 1"),
     ("u17_remainlife_ctor", 0x144D92740, "40534883ec20488bd9e8b2fb75fc488bd0488bcbe897f7f4ff488d050090b002c6433800488903488bc3c7433c010000004883c4205bc3cc", "RemainLife ctor writes Op byte 0 / Value dword 1"),
-    ("u17_resultindex_ctor", 0x14448F6F0, "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03", "ResultIndex ctor head; writes +0x38/+0x3c=1"),
+    ("u17_resultindex_ctor", 0x14448F6F0, "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03c6433800488903488bc3c7433c010000004883c4205bc3", "ResultIndex ctor 0x14448f6f0 writes Op byte[+0x38]=0 (c6433800) / Value dword[+0x3c]=1 (c7433c01000000); 0x144479600 is UClass registration thunk"),
     ("u17_compare_dispatch", 0x14448D300, "80f90577414c8d0df42cb7fb0fb6c141", "compare op dispatch 0..5"),
     # U19/U20 native chain
     ("u19_wrapper", 0x144D24BA0, "48895c240848896c2418488974242057", "GrantOnFamDefeatedBy wrapper 0x144d24ba0"),

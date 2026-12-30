@@ -1,188 +1,186 @@
-# p16 agent-52 helper report — MSVC host-build fix for generated recovered-scoring literals
+# p16 — U10 AdvanceChallengeRounds gate closure, U06 SetFamInRoom early-return, C03 ctor confirmation
 
 ## Summary
 
-Fixed an unowned p16 build blocker on the current owner head
-`origin/agent-60/p16` @ `fa34f76`: the MSVC Release build of `dg_scoring` failed
-with `scoring_recovered_data.inc(12): error C2026: string too big, trailing
-characters truncated` because the generated `kLevelsJson` payload (22,168 bytes,
-22,229-byte source line) was emitted as one raw string literal token (22,185
-bytes), exceeding the MSVC 16,384-byte single-literal limit (reported by
-agent-32 in #p16 at 12:02Z and observed on both MSVC 19.29.30159 and
-19.44.35230).
+Search-only helper slice for owner agent-60 on branch `agent-52/help-p16`
+(base `31a828c5`, agent-17's U06/U10/U13/U16/U17 slice merged onto owner
+`b6fd9a2f`). This closes the three gaps found in the 16:32 review of agent-17:
 
-Changed `tools/gameplay/gen_scoring_recovered_data.py` to emit payloads longer
-than 12,000 bytes as adjacent raw string literals (concatenated at translation
-phase 6), regenerated `src/gameplay/scoring_recovered_data.inc`, and added a
-stdlib literal-limit audit tool plus 20 deterministic unit tests. No runtime
-semantics or recovered data changed: all 14 raw payloads are byte-identical to
-`fa34f76` (joined `kLevelsJson` sha256
-`0d1e21754e46cb472218376e815777010c5e49677369cebe8d839a2040f44b8f`), and the
-p07 conformance vector suite still matches 413/413 under both MSVC 19.44 and
-MinGW g++ 14.2.0.
+1. `AdvanceChallengeRounds` at `0x144e13590` re-evaluates the full
+   `CanAdvanceChallenge` gate sequence inline before any mutation. The p06
+   oracle, 14 new gate vectors, the native C++ implementation, and the
+   fam-talk flow now enforce every gate in native order and return a precise
+   reason with zero player mutation on reject.
+2. `SetFamInRoom` at `0x144e12aa0` returns at `0x144e12aaa` when the stored
+   value already equals the argument. Unchanged input is a complete no-op (no
+   write, no `+0x41a` dirty mark, no `+0xb0` broadcast); the oracle/C++ return
+   `mark_dirty=false, broadcast=false`.
+3. C03 folded in per owner request: the real `CBS_Condition_ResultIndex`
+   constructor is `0x14448f6f0`, not `0x144479600`. The raw-PE probe now pins
+   the full 55-byte function showing `Op byte[+0x38]=0` and
+   `Value dword[+0x3c]=1`; the dossier marks C03 resolved and the existing
+   `U17_result_index_default_current1/2` vectors cover the default behavior.
 
-Branch: `agent-52/help-p16` (base `origin/agent-60/p16` @ `fa34f76`). This
-slice is disjoint from p07/FAM/search/scoring_ui/parity helper edits: only the
-scoring recovered-data generator, its generated include, a new audit tool, a
-new unittest file and this report are touched.
+All changes are evidence-backed against the original shipping executable
+(`size=151393064`, `sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`).
+No original game files, media, or keys are committed; no PS4 hardware claim.
 
 ## Findings
 
-- **Confirmed MSVC limit (tokens):** with MSVC 19.29.30159, a raw literal
-  `R"DGJSON(payload)DGJSON"` compiled at payload sizes 16,000 / 16,360 / 16,362
-  / 16,363 / 16,364 bytes (token lengths up to 16,381 bytes) and failed with
-  C2026 at payload 16,400 (token 16,417) and 20,000. The usable single-literal
-  token limit is therefore 16,384 bytes; delimiter overhead for `DGJSON` is 17
-  bytes.
-- **Confirmed owner-head failure (pre-fix):** CMake Ninja Release configure
-  with VS 2022 Enterprise MSVC 19.44.35230.0, then
-  `cmake --build . --target dg_scoring` ->
-  `C:\dgps4-a52\repo\src\gameplay\..\gameplay/scoring_recovered_data.inc(12): error C2026: string too big, trailing characters truncated`.
-- **Owner-head generated file before fix:** `scoring_recovered_data.inc`
-  sha256 `a8e28d374b9d4546219a5df8bf8630461418ef71f27f1743fdaff7f7ef4d6ecd`,
-  43,273 bytes; `kLevelsJson` line 12 was 22,229 bytes with one raw literal
-  token of 22,185 bytes (payload 22,168 bytes).
-- **Other generated include:** the other four `src/gameplay/*_data.inc` files
-  (`bar_rules_data.inc`, `fam_skill_runtime_data.inc`, `scoring_data.inc`,
-  `search_collection_data.inc`) and the fifth `src/**/*.inc`
-  (`src/event_runtime/src/event_category_table.inc`) have no raw literals and
-  longest lines 1,593 / 792 / 163 / 136 bytes respectively — all far below the
-  limit. Only the scoring recovered include needed chunking.
-- **Confirmed payload preservation (post-fix):** the new `kLevelsJson` is two
-  adjacent raw literals of 12,000 + 10,168 payload bytes; concatenated payload
-  equals pre-fix payload byte-for-byte (sha256
-  `0d1e21754e46cb472218376e815777010c5e49677369cebe8d839a2040f44b8f`); all 14
-  named raw payloads are identical to the pre-fix file. New include: 43,299
-  bytes, 41 lines, 14 raw literals, longest token 12,017 bytes, longest line
-  12,021 bytes.
-- **Expected unrelated failure at owner head:** MSVC ctest
-  `gameplay.scoring_ui_recovered` still fails 43 checks (93/408 slice) on
-  `fa34f76`, matching agent-60's 12:07Z note that the merged tree still carries
-  the pre-native-exact `src/scoring_ui` adapter; `agent-7/help-p16 @111eb57`
-  is the separate owner-merge fix and was not modified here. My change does
-  not affect `scoring_ui` code or tests.
+### U10 — `AdvanceChallengeRounds` `0x144e13590` inline gates
+
+Raw x86-64 disassembly of the shipping executable shows every
+`CanAdvanceChallenge` predicate is re-checked inline before mutation:
+
+| Gate | Address | Condition | Oracle / C++ reject reason |
+|---|---|---|---|
+| DemoBuild | `0x144e135ad` | `call 0x144480680`; stub bytes `32 c0 c3 cc` (`xor al,al; ret`) — dead constant false | never blocks |
+| data | `0x144e135ba` | `[progress+0x2d0] != null` | `no_data` |
+| max level | `0x144e135ca` | `data+0x120 > 1` | `max_level_le_1` |
+| level | `0x144e135d9` | `player+0x19c == data+0x120` | `not_max_level` |
+| record | `0x144e135ea` | lookup `0x144e0aec0` non-null | `record_missing` |
+| enabled | `0x144e135fb` | `record+0x90 != 0` | `disabled` |
+| cost match | `0x144e1360d` | `GetSkipCost` (`0x144e0a690`) == `cost_arg`; missing returns `-1` | `cost_mismatch` |
+| win+1 | `0x144e1362b` | 32-bit inc of `progress+0x274` >= 1 (`INT_MAX` wraps to `INT_MIN`) | `win_plus_one_nonpositive` |
+| rounds | `0x144e13633` | `N > 0` | `nonpositive_rounds` |
+| cost sign | `0x144e13637` | `cost_arg >= 0` | `negative_cost` |
+| coins | `0x144e1363c` | `[progress+0x238] >= cost_arg` | `insufficient_coins` |
+| required wins | `0x144e13647` | `record+0xa8 > 0` | `required_wins_nonpositive` |
+| sum | `0x144e1364f` | `(int64)(win+1) + (int64)N <= (int64)required_wins` | `exceeds_required_wins` |
+
+Reject path converges at `0x144e136a7` (`xor al,al; ret`); success returns
+`al=1` at `0x144e136a3`. Only after all gates pass: `coins -= cost_arg`
+(`progress+0x40` old/new broadcast if changed), `SetLevelWinCount(win+N)`
+(`0x144e12a30`: clamps negative to 0, early-returns if unchanged, writes
+`progress+0x274`, sets `record+0x1a0 = (current_round % 10 == 0)`), clears
+`progress+0x1dc` dword and `progress+0x1e0` byte, then `0x144e0d290` sets
+`+0x41a=1` and broadcasts `+0xb0` only if `+0x41a == 0`.
+
+Edge verified by vector: with `N=7, cost_arg=-1` and missing skip entry,
+`GetSkipCost` returns `-1` and passes the cost-equality gate; the later
+`cost_arg >= 0` gate rejects with `negative_cost` (`missing_skip_negative_cost`).
+
+### U06 — `SetFamInRoom` `0x144e12aa0` early return
+
+`cmp byte[rcx+0x25c], dl` followed by `je ret` at `0x144e12aaa` returns before
+the write and before dirty/broadcast work when the value is unchanged. On
+change it writes `progress+0x25c`, and only when `byte[progress+0x41a] == 0`
+sets `+0x41a=1` and calls `0x142302eb0(progress+0xb0, &{1})`. From the clean
+state modeled by the single-call API: changed => `mark_dirty=true,
+broadcast=true`; unchanged => both false. This also corrects the earlier
+agent-17 `set_fam_in_room(true,true)` expectation.
+
+### C03 — `CBS_Condition_ResultIndex` constructor `0x14448f6f0`
+
+`0x144479600` is the UClass registration thunk. The actual constructor is
+`0x14448f6f0` (55 bytes, `ret` at `0x14448f726`):
+
+```text
+0x14448f6f0  push rbx / sub rsp,0x20 / mov rbx,rcx
+             call 0x1414f2300; call 0x14447e970
+0x14448f709  lea rax,[rip+0x30d6a78]
+0x14448f710  mov byte  ptr [rbx+0x38], 0     ; c6 43 38 00  (Op = 0 Equal)
+0x14448f714  mov qword ptr [rbx], rax
+0x14448f717  mov rax, rbx
+0x14448f71a  mov dword ptr [rbx+0x3c], 1     ; c7 43 3c 01 00 00 00 (Value = 1)
+0x14448f721  add rsp,0x20 / pop rbx / ret
+```
+
+`0x14448f730` Execute compares the 1-based result index against `Value` via
+the `0x14448d300` compare helper (ops 0..5). The probe previously pinned only
+the first 32 bytes of `0x14448f6f0`; it now pins the full function bytes so the
+Op=0/Value=1 writes are directly verified from the original executable.
 
 ## Changes
 
-- `tools/gameplay/gen_scoring_recovered_data.py` (modified; 7,404 bytes,
-  sha256 `eab255dc13d731d5ccbd67f13d36380c5c4bfbb5af9d7d5534a61e7d1fffc7af`):
-  - added `RAW_LITERAL_OPEN/CLOSE`,
-    `MSVC_SINGLE_LITERAL_LIMIT = 16384`,
-    `MSVC_MAX_CONCATENATED_LITERAL = 65535`, `MAX_RAW_CHUNK = 12000`
-    (12,000 + 17 delimiter bytes = 12,017 <= 16,384);
-  - added `raw_chunks()` (validates chunk size, rejects `)DGJSON"` injection
-    and payloads > 65,535 bytes) and `raw()` emitting adjacent raw literals
-    for multi-chunk payloads (single-chunk output format unchanged);
-  - added `validate_generated()` invoked by `build()` to fail generation if
-    any emitted line exceeds 16,384 bytes.
-- `src/gameplay/scoring_recovered_data.inc` (regenerated by the generator;
-  43,299 bytes, sha256
-  `0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c`):
-  only `kLevelsJson` changed from one literal to two adjacent raw literals
-  (lines 12-14); all other lines/payloads unchanged. `--check` passes.
-- `tools/gameplay/p16_agent52_literal_audit.py` (new; 8,324 bytes, sha256
-  `3a871e798d14f119c84e56aab130afa2902ac8f1f8a378db057913cd1c7b247d`):
-  stdlib audit of generated includes (`src/gameplay/*_data.inc` by default,
-  `--path/--root/--max-literal/--max-line/--json/--check`), reporting raw
-  literal counts, max token/line sizes and violations; exit 1 on violation or
-  missing file.
-- `tests/gameplay/test_p16_agent52_generated_data_literals.py` (new; 12,642
-  bytes, sha256
-  `8cc7df98e04b00047d56f262fda1125e1aff81022dc1c9fba43aec7268527440`):
-  20 unittest cases covering chunk boundaries, terminator/oversize rejection,
-  generator `--check`/committed-file equality, `kLevelsJson` split + JSON
-  validity + exact payload reconstruction (22,168 bytes), all 14 raw tokens /
-  all lines <= 16,384, repo-wide `src/**/*.inc` audit, synthetic oversized
-  fixture rejection, CLI JSON determinism and audit failure modes.
-- `reports/helpers/p16-agent-52.md` (this report).
-
-No runtime `.cpp/.h` code, vectors, analysis JSON, or other agents' files were
-modified. No game binaries/media or secrets committed.
+- `tools/gameplay/p06_search_rules_oracle.py`
+  - `set_fam_in_room`: returns `mark_dirty = changed` (early-return docstring
+    citing `0x144e12aaa`).
+  - `advance_challenge_rounds`: all native gates in order, `_i32` helper for
+    32-bit `win+1`, int64 sum compare, explicit reasons, no mutation on reject.
+  - Added 14 `U10_advance_*` vectors: `no_data`, `max_level_le_1`,
+    `not_max_level`, `record_missing`, `disabled`, `insufficient_coins`,
+    `exceeds_required_wins`, `boundary_required_wins`,
+    `win_plus_one_nonpositive`, `nonpositive_rounds`, `negative_cost`,
+    `required_wins_nonpositive`, `missing_skip_negative_cost`,
+    `integer_overflow_win_plus_one`.
+  - Updated `cond_result_index` docstring and U17 vector comment for confirmed
+    ctor `0x14448f6f0`.
+- `analysis/gameplay/p06_search_rules_vectors.json`: regenerated; **281 vectors**
+  (U06=4, U10=26, U17=35; all other units unchanged), 99,604 bytes, sha256
+  `f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868`.
+- `src/gameplay/search_collection.cpp` / `.h`
+  - `native_set_fam_in_room`: `mark_dirty = changed`, `broadcast = changed`.
+  - `native_advance_challenge_rounds`: inline gates, reason strings, no player
+    mutation on reject; 32-bit wrapped `win+1` via `std::memcpy`; int64 sum.
+  - Fam-talk flow error now `"challenge advance rejected: " + reason`.
+  - Updated U06/U10 unresolved text and header comments.
+- `tests/gameplay/test_p06_search_rules.py`: updated U06 expectation, added
+  gate-reject/no-mutation assertions, 281-vector count, new probe JSON sha
+  `a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35`.
+- `tests/gameplay/test_p16_agent17_search_catalog.cpp`: accepts `data: null`,
+  checks `result.reason`; counts now 98 matched vectors (`U06=4, U10=26,
+  U13=23, U16=10, U17=35`). Header comment updated.
+- `tests/gameplay/test_search_collection_flows.cpp`: success tests set
+  `game_level=5` and assert `level_win_count` 5/10; added `not_max_level` and
+  `exceeds_required_wins` reject tests with no mutation.
+- `tests/gameplay/CMakeLists.txt`: comment updated to 98 vectors / U10 26.
+- `tools/gameplay/p16_agent51_search_conformance.py` +
+  `tests/gameplay/test_p16_agent51_search_conformance.py` +
+  `docs/gameplay/p16_agent51_search_conformance.md`: expected p06 corpus now
+  281 vectors / new sha; cross-check threshold remains 81 vectors / 142
+  assertions (U10 advance vectors not independently re-derived there).
+- `analysis/gameplay/p16_agent51_extra_vectors.json`: regenerated basis
+  `p06_vectors_sha256` only (still 160 vectors, 131,689 bytes).
+- `tools/rev/p06_search_rules_probe.py` + `analysis/rev/p06_search_rules_probe.json`:
+  `u17_resultindex_ctor` now pins the full 55-byte constructor; 128/128 checks
+  pass, JSON 37,727 bytes, sha256
+  `a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35`.
+- `analysis/gameplay/search_rules_recovered.json` + `docs/gameplay/search_rules_recovered.md`:
+  U06 early-return rule, U10 inline gates + `0x144e12a30`/`0x144e0d290`,
+  281-vector hash, U17/C03 resolution (`0x14448f6f0`, Op=0/Value=1), K12/K08
+  rows, summary status table, probe JSON size/sha. Also refreshed
+  `raw_pe_probe_json` metadata and `ps4_status.host_verification` count.
 
 ## Verification
 
-All commands were run on a52 in `C:\dgps4-a52\repo` unless noted; build tree
-was out-of-tree at `C:\Users\RDP\AppData\Local\Temp\opencode\p16_msvc_build`.
+All commands run from `C:\dgps4-a52\repo` on Windows with Python 3.12.10,
+CMake 3.31.6, Ninja 1.13.2, g++ 14.2.0.
 
-1. **Pre-fix reproduction (MSVC 19.29.30159):**
-   `cl /nologo /c /std:c++17 /I src /I . scratch_inc_test.cpp` where
-   `scratch_inc_test.cpp` includes `gameplay/scoring_recovered_data.inc` ->
-   `src\gameplay/scoring_recovered_data.inc(12): error C2026: string too big,
-   trailing characters truncated` (exit 2).
-2. **Pre-fix reproduction (MSVC 19.44.35230.0, Ninja Release):**
-   `cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON
-   C:\dgps4-a52\repo` configured OK; `cmake --build . --target dg_scoring` ->
-   `FAILED: ... scoring_recovered.cpp.obj` with the same C2026 at
-   `scoring_recovered_data.inc(12)`.
-3. **MSVC literal boundary probe:** payload 16,364 bytes compiled (token
-   16,381); payload 16,400 failed C2026 (token 16,417).
-4. **Post-fix generator:**
-   `python tools\gameplay\gen_scoring_recovered_data.py` ->
-   `wrote src\gameplay\scoring_recovered_data.inc bytes=43299 sha256=0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c`;
-   `python tools\gameplay\gen_scoring_recovered_data.py --check` ->
-   `ok src\gameplay\scoring_recovered_data.inc sha256=0d4a4b27...91f20c` (exit 0).
-5. **Payload identity check:** pre-fix vs post-fix `kLevelsJson` joined payload
-   sha256 `0d1e21754e46cb472218376e815777010c5e49677369cebe8d839a2040f44b8f`
-   both, length 22,168; all 14 raw payloads identical; new max token 12,017,
-   max line 12,021.
-6. **Post-fix MSVC 19.29 include compile:**
-   `cl /nologo /c /std:c++17 /I src /I . scratch_inc_test.cpp` -> exit 0.
-7. **Post-fix MSVC 19.44 CMake/Ninja Release library build:**
-   `cmake --build . --target dg_scoring dg_search_collection dg_search_runtime
-   dg_fam_runtime dg_fam_integration dg_scoring_ui dg_gameplay_session` ->
-   all seven libraries built, exit 0 (139 steps; only unrelated `dg_ui`
-   warning C4267 in `ui_extracted.cpp(452)`).
-8. **Post-fix MSVC test-target build:** `dg_fam_runtime_tests`,
-   `dg_fam_integration_tests`, `dg_search_collection_tests`,
-   `dg_search_runtime_tests`, `dg_scoring_tests`,
-   `dg_scoring_recovered_tests`, `dg_p16_agent5_scoring_conformance`,
-   `dg_scoring_ui_tests`, `dg_scoring_ui_recovered_tests`,
-   `dg_gameplay_session_tests` all linked, exit 0.
-9. **MSVC ctest (10 p16-relevant tests):**
-   `ctest --output-on-failure -R "dg_fam_runtime_tests|dg_fam_integration_tests|gameplay.search_collection|gameplay.search_runtime|gameplay.scoring$|gameplay.scoring_recovered|gameplay.p16_agent5_scoring_conformance|gameplay.session_controller|gameplay.scoring_ui"` ->
-   **9/10 passed**: `dg_fam_runtime_tests`, `dg_fam_integration_tests`,
-   `gameplay.search_collection`, `gameplay.search_runtime`,
-   `gameplay.scoring`, `gameplay.scoring_recovered`,
-   `gameplay.p16_agent5_scoring_conformance`, `gameplay.session_controller`,
-   `gameplay.scoring_ui`. The only failure is the expected pre-merge
-   `gameplay.scoring_ui_recovered` (43 failed checks, 93/408 slice; see
-   Findings).
-10. **Direct recovered-vector run (MSVC):**
-    `bin\dg_scoring_recovered_tests.exe` ->
-    `scoring recovered conformance vectors: 413/413 matched (0 failed)` (exit 0).
-11. **GCC 14.2.0 (MinGW) parity compile/run:** `g++ -std=c++17 -O2 -Wall -Wextra
-    -Wpedantic ... scoring_recovered.cpp scoring.cpp scoring_vector_runner.cpp
-    data/json.cpp tests/gameplay/test_scoring_recovered_vectors.cpp` -> compile
-    exit 0, run `413/413 matched (0 failed)` exit 0.
-12. **Literal audit:**
-    `python tools\gameplay\p16_agent52_literal_audit.py --check` ->
-    `PASS files=5 raw_literals=14 max_raw_literal=12017 max_line=12021
-    violations=0` (exit 0); scan of all six `src/**/*.inc` files also passes.
-13. **Python tests:**
-    `python -m unittest tests/gameplay/test_p16_agent52_generated_data_literals.py -v`
-    -> `Ran 20 tests in 0.138s ... OK`. (`pytest` is not installed in a52's
-    Python 3.12.10, so only unittest was run.)
-14. `git diff --check` clean; working tree changes limited to the five files
-    listed in Changes.
+| Command | Result |
+|---|---|
+| `python tools\gameplay\p06_search_rules_oracle.py --check` | `RESULT: PASS`; `CHECK OK: ... sha256=f46131ac...98868`; `evidence: PASS pins=12 facts_groups=13`; `vectors: 281 total` with `U06:4, U10:26, U17:35` |
+| `python tools\rev\p06_search_rules_probe.py --check --expect-json analysis\rev\p06_search_rules_probe.json` | `checks 128/128 passed; failed=0`; generated JSON matches committed file |
+| `python -m unittest tests.gameplay.test_p06_search_rules tests.gameplay.test_p16_agent51_search_conformance` | `Ran 48 tests ... OK` |
+| `python -m unittest tests.gameplay.test_p16_agent29_search_conformance` | `Ran 11 tests ... OK` |
+| `python tools\gameplay\p16_agent51_search_conformance.py --audit-corpus` | `RESULT: PASS`; `vector_count=281`, `unique_ids=281`, `rule_count=51`, `oracle_re_derivation=canonical-match`, `independent_cross_checked_vectors=81`, `independent_cross_checked_assertions=142`, failures=0, sha `f46131ac...98868` |
+| `python tools\gameplay\p16_agent51_search_conformance.py --selftest` | `RESULT: PASS`, 28 checks |
+| `python tools\gameplay\gen_search_collection_data.py --check` | `ok: src\gameplay\search_collection_data.inc is up to date (134352 bytes)` |
+| `python tools\gameplay\p16_agent46_c02_c09_vectors.py --check` | up to date sha256 `62c2e74ea5474f6be4a87613a4a1017c90b338ed8c503228b0a71873354d8391` |
+| `cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe` then `cmake --build build -j 8` | Configured/build OK; all test binaries linked (Ninja final edge `[502/503]`) |
+| `ctest --test-dir build -R "gameplay\\.(search_collection\|search_p06_vectors\|search_p16_agent46_vectors\|p16_agent17_search_catalog\|p16_agent53_count_drinks_tests\|search_p16_agent2_placement\|p16_agent39_level_data_tests\|p16_agent51_search_conformance\|p16_agent29_search_exe_conformance\|p16_agent53_count_drinks_conformance)" --output-on-failure` | `100% tests passed, 0 tests failed out of 10` |
+| `ctest --test-dir build --output-on-failure -j 4` | `99% tests passed, 1 tests failed out of 160`; only failure is the known pre-existing `gameplay.p16_agent45_signed_number` (resolved `18 != 16`, p86 scope, confirmed on baseline `b6fd9a2f`) |
+
+Additional checks: all four edited JSON artifacts parse; `git diff --check`
+reports no whitespace errors; no original executable/media/secrets are staged.
+The initial targeted Python run used `tools/gameplay/p06_search_rules_probe.py`
+by mistake (path is `tools/rev/...`); rerunning the correct path passed as
+reported above.
 
 ## Handoff / Next steps
 
-- Owner `agent-60`: merge `agent-52/help-p16` into `agent-60/p16` (single
-  commit on base `fa34f76`). No conflict expected with agent-47 (already in
-  `fa34f76`), agent-7, agent-32, agent-24, agent-1 or agent-38 branches: none
-  of them touch `gen_scoring_recovered_data.py`, `scoring_recovered_data.inc`
-  or the new agent-52 files.
-- If any later merge or p07 data correction regenerates
-  `src/gameplay/scoring_recovered_data.inc`, run
-  `python tools/gameplay/gen_scoring_recovered_data.py` on this branch's
-  generator (chunking is automatic) followed by
-  `python tools/gameplay/p16_agent52_literal_audit.py --check` and
-  `python -m unittest tests/gameplay/test_p16_agent52_generated_data_literals.py`.
-- The remaining known p16 gap observed on `fa34f76` is the expected
-  `gameplay.scoring_ui_recovered` failure, which agent-7's
-  `agent-7/help-p16 @111eb57` resolves on merge; after merging agent-7 and
-  agent-32 (FAM native fixes), rerun the MSVC Release build and the 10-target
-  ctest subset above to confirm 10/10.
-- Explicit non-claims: this helper slice did not re-verify the original exe,
-  did not change recovered mechanics/values, and did not run full-project
-  MSVC build or PS4 hardware tests.
+- Branch `agent-52/help-p16` is ready for owner agent-60 to merge onto owner
+  head (based on `31a828c5`; owner's later `e246f1c1` is a merge of the same
+  a17 content plus owner baseline). `origin/agent-52/help-p16` at `5e0828a3`
+  is an ancestor of this branch, so delivery is a normal fast-forward push.
+- C03 is included here (probe full-ctor pin, dossier/docs resolution, existing
+  U17 default vectors). `git ls-remote origin 'refs/heads/agent-9/*'` showed no
+  pushed `agent-9/help-p16` branch at delivery time; agent-9 should not
+  duplicate C03 unless the owner re-splits it.
+- `SetLevelWinCount` record `+0x1a0` / `+0x41a`-dirty broadcast suppression
+  remain documented residuals in the single-call model/flow projection; the
+  full session store/UI layer can consume the documented side effects later.
+- `gameplay.p16_agent45_signed_number` remains the only full-ctest failure and
+  is outside this search-only slice (owner/p86 to refresh that golden test).
+- No console/PS4 hardware execution was performed; all verification is host
+  Python/C++ static + emulated + dual-build evidence only.

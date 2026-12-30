@@ -6,7 +6,7 @@
   "date_utc": "2026-12-30",
   "branch": "agent-1/p06",
   "status": "recovered_with_explicit_blockers",
-  "summary": "Original shipping-exe semantics for search/collection items U01-U21 recovered from raw PE bytes, Capstone disassembly, Unicorn emulation of original bodies, and cooked UE assets. U01-U06, U08-U21 are recovered (U04/U05/U11/U17/U18/U19/U21 carry explicit residuals); U07 (IMC input modifier magnitudes) is data-driven and remains a blocker. CS_EVENT_060_00 is absent and unreachable; T_SRS_G_NoGradient is present and resolved.",
+  "summary": "Original shipping-exe semantics for search/collection items U01-U21 recovered from raw PE bytes, Capstone disassembly, Unicorn emulation of original bodies, and cooked UE assets. U01-U06, U08-U21 are recovered (U04/U05/U11/U18/U19/U21 carry explicit residuals); U07 (IMC input modifier magnitudes) is data-driven and remains a blocker. CS_EVENT_060_00 is absent and unreachable; T_SRS_G_NoGradient is present and resolved.",
   "baseline": {
     "report": "reports/tasks/g03.md",
     "unresolved_items": "U01-U21 in reports/tasks/g03.md (search_collection.cpp unresolved_mechanics/hooks)",
@@ -215,7 +215,7 @@
       "confidence": "confirmed_static + decoded scripts",
       "addresses": [
         ["0x144d73c80", "BCS_ChobiCommand_SetFamInRoom: flag = byte[cmd+0x98]"],
-        ["0x144e12aa0", "PlayerProgress SetFamInRoom(progress, flag): writes progress+0x25c; sets +0x41a=1; broadcasts 0x142302eb0(progress+0xb0, &{1}) only on change"],
+        ["0x144e12aa0", "PlayerProgress SetFamInRoom(progress, flag): cmp byte[rcx+0x25c],dl; je ret at 0x144e12aaa (unchanged is a complete no-op); on change writes progress+0x25c and, if byte[+0x41a]==0, sets +0x41a=1 and broadcasts 0x142302eb0(progress+0xb0, &{1})"],
         ["0x144e0c520", "FamInRoom getter"],
         ["0x144d74720", "BCS_ChobiCommand_SetPlayerInFamRoom: flag = byte[cmd+0x98]"],
         ["0x144e200d0", "SearchMode SetPlayerInFamRoom(sm, flag): writes byte[sm+0x210]"]
@@ -223,7 +223,7 @@
       "rules": [
         "Both commands read a serialized boolean bInRoom at command+0x98; they are not hardcoded enter/exit.",
         "Serialized-default (propertyless) instances use ctor default false/0.",
-        "SetFamInRoom sets progress+0x25c; marks +0x41a=1; broadcasts only when value changes.",
+        "SetFamInRoom early-returns at 0x144e12aaa when progress+0x25c already equals the flag (no write, no +0x41a mark, no +0xb0 broadcast); on change it writes +0x25c and, when +0x41a==0, marks +0x41a=1 and broadcasts 0x142302eb0(progress+0xb0, &{1}).",
         "SetPlayerInFamRoom writes sm+0x210 directly."
       ],
       "data_chain": [
@@ -316,12 +316,14 @@
     "U10": {
       "title": "Challenge skip/advance rounds, coin costs, and gates",
       "status": "recovered",
-      "confidence": "confirmed_emulated (agent-60 28 vectors; owner probe)",
+      "confidence": "confirmed_emulated (agent-60 28 vectors; owner probe; agent-52 inline-gate closure)",
       "addresses": [
         ["0x144de6870", "BCS_GameLevelDataAsset ctor: hard-codes ChallengeSkipOptions at +0x40 as (5,400), (10,800)"],
         ["0x144e0a690", "GetSkipCost: scan 8-byte pairs [rec+0x40] count [rec+0x48]; return paired cost or -1"],
         ["0x144e08170", "CanAdvanceChallenge(progress, N)"],
-        ["0x144e13590", "AdvanceChallengeRounds(progress, N, costArg)"],
+        ["0x144e13590", "AdvanceChallengeRounds(progress, N, costArg): inlines the CanAdvanceChallenge gates before mutating (gate failures jump to 0x144e136a7 xor al,al; success 0x144e136a3 mov al,1)"],
+        ["0x144e12a30", "SetLevelWinCount(progress, wins): clamps negative to 0, early-returns if unchanged, writes +0x274, record+0x1a0=(current_round%10==0), marks/broadcasts if +0x41a==0"],
+        ["0x144e0d290", "Dirty-mark/broadcast helper called after AdvanceChallengeRounds mutation: sets +0x41a=1 and broadcasts +0xb0 {1} only if +0x41a==0"],
         ["0x144d72540", "Challenge advance command wrapper"],
         ["0x144d72570", "Challenge advance command body"],
         ["0x144d90be0", "Condition ChallengeCanAdvance5"],
@@ -331,7 +333,7 @@
       "rules": [
         "Skip table is built in the BCS_GameLevelDataAsset constructor, not read from cooked game_levels.json (cooked ChallengeSkipOptions has 0 entries): pairs (5 -> 400), (10 -> 800) at +0x40.",
         "CanAdvanceChallenge gates: DemoBuild false, data nonzero, cfg+0x120 > 1, current level == cfg+0x120, final-level record exists, cost >= 0, record+0x90 enabled, win_count + 1 >= 1, N > 0, coins >= cost, record+0xa8 > 0, (win_count + 1 + N) <= record+0xa8.",
-        "AdvanceChallengeRounds: verifies GetSkipCost(N) == costArg; deducts cost from coins; SetLevelWinCount(win + N); sets record+0x1a0 = (CurrentRound % 10 == 0); clears +0x1dc and +0x1e0; marks +0x41a = 1; broadcasts progress+0x40 and +0xb0. It does not itself call CanAdvanceChallenge; script conditions ChallengeCanAdvance5/10 run separately before the command.",
+        "AdvanceChallengeRounds inlines the full CanAdvanceChallenge gate sequence before mutating (no mutation on reject): DemoBuild false at 0x144e135ad (call 0x144480680, dead constant false), data non-null, cfg+0x120 > 1, current level == cfg+0x120, final-level record present (0x144e0aec0), record+0x90 enabled, GetSkipCost(N) == costArg (0x144e0a690, returns -1 when missing), win_count+1 >= 1 (32-bit inc at progress+0x274), N > 0, costArg >= 0, coins >= costArg, record+0xa8 required_wins > 0, (int64)(win_count+1) + (int64)N <= required_wins. On success: coins -= costArg (broadcast progress+0x40 old/new if changed), SetLevelWinCount(win + N) (0x144e12a30 clamps negative to 0, early-returns if unchanged, writes progress+0x274 and record+0x1a0 = (CurrentRound % 10 == 0)), clears progress+0x1dc dword and progress+0x1e0 byte, marks +0x41a = 1 via 0x144e0d290 (broadcast +0xb0 if clean), returns true.",
         "Challenge advance command default Count = 5 at cmd+0x98; calls GetSkipCost then AdvanceChallengeRounds and always returns false (command event result).",
         "CS_Search_FamTalk_Normal has four AdvanceChallengeRounds commands: exports 0/2 propertyless (Count=5 default), exports 1/3 explicit Count=10; labels 400/800.",
         "ChallengeMode condition requires [subA+0x2d0] != 0, cfg+0x120 > 1, current level == cfg+0x120."
@@ -340,8 +342,8 @@
         "game_levels.json: 5 levels; DA_GameLevel_05 AdvanceCondition.RequiredLevelWinCount = 99, bEnabled true; no saved ChallengeSkipOptions (ctor-injected)."
       ],
       "vector_rules": ["can_advance_challenge", "advance_challenge_rounds"],
-      "vector_count": 12,
-      "caveats": ["Vector helper uses record+0xa8 as required_wins and level 5 as max_level. SetLevelWinCount side effect +0x1a0 is documented from agent-60; oracle does not model it."]
+      "vector_count": 26,
+      "caveats": ["Vector helper uses record+0xa8 as required_wins and level 5 as max_level. 14 advance_challenge_rounds vectors cover success, cost mismatch, every inline gate reject (no_data, max_level_le_1, not_max_level, record_missing, disabled, insufficient_coins, exceeds_required_wins, win_plus_one_nonpositive incl. 32-bit INT_MAX wrap, nonpositive_rounds, negative_cost, required_wins_nonpositive), missing-skip -1 == costArg pass-through, and the win=93 boundary success; rejects assert zero mutation. SetLevelWinCount side effect record+0x1a0/current-round and the +0x41a-dirty skip of the broadcast are documented but not modeled in the single-call oracle."]
     },
     "U11": {
       "title": "SelfDestructTrick, EscapeSpecialSouls, CheckSkillItem, and soul recall/escape predicates",
@@ -499,10 +501,11 @@
     },
     "U17": {
       "title": "ResultIndex condition and propertyless condition defaults",
-      "status": "recovered_with_caveats",
-      "confidence": "confirmed_emulated/static (agent-50 46 condition vectors; owner counts)",
+      "status": "recovered",
+      "confidence": "confirmed_static/emulated (agent-50 46 condition vectors; agent-52 ctor 0x14448f6f0 confirmation; owner counts)",
       "addresses": [
         ["0x14448d300", "Compare helper ops 0..5 = ==, !=, <, <=, >, >=; invalid ops return false"],
+        ["0x14448f6f0", "CBS_Condition_ResultIndex ctor: writes byte[+0x38]=0 (Op) and dword[+0x3c]=1 (Value); 0x144479600 is UClass registration thunk"],
         ["0x14448f730", "CBS_Condition_ResultIndex Execute: compare helper on 1-based current result index vs Value"],
         ["0x144d91930", "GameLevel ctor: Op=0, Value=1"],
         ["0x144d92740", "RemainLife ctor: Op=0, Value=1"],
@@ -518,7 +521,7 @@
       "rules": [
         "compare_op(a, b) with op 0..5 implements ==, !=, <, <=, >, >=; other op values return false.",
         "Propertyless GameLevel, RemainLife, and ChallengeBGMLevel conditions default to Op=0 (Equal), Value=1; explicit values serialize overrides (e.g. GameLevel Value=2/3/4).",
-        "ResultIndex condition compares the current 1-based result/choice index against Value with the compare op; Value IntProperty; 70 occurrences total, 19 propertyless. Explicit Value 2/3 proven from assets; omitted Value = 1 is high-confidence inference pending ctor 0x144479600 disassembly.",
+        "ResultIndex condition compares the current 1-based result/choice index against Value with the compare op; Value IntProperty; 70 occurrences total, 19 propertyless. Explicit Value 2/3 proven from assets; omitted Value = 1 and Op = 0 confirmed by ctor 0x14448f6f0 (c6433800 Op byte[+0x38]=0, c7433c01000000 Value dword[+0x3c]=1); 0x144479600 is the UClass registration thunk.",
         "Propertyless occurrence counts across 126 scripts: GameLevel 31/2, RemainLife 6/2, ChallengeMode 23/13, FamInRoom 7/6, BarDrinkUsed 15/15, DemoBuild 13/5, ChallengeCanAdvance5 2/2, ChallengeCanAdvance10 2/2, AdvanceChallengeRounds 4/2, SetFamInRoom 5/3, SetPlayerInFamRoom 3/2, ApproveLevelAdvance 1/1, ResultIndex 70/19, ChallengeBGMLevel 3/0 (total/propertyless)."
       ],
       "data_chain": [
@@ -526,7 +529,7 @@
       ],
       "vector_rules": ["compare_op", "cond_game_level", "cond_result_index"],
       "vector_count": 35,
-      "caveats": ["C03: ResultIndex ctor 0x144479600 not disassembled; default Value=1 inferred (explicit 2/3 proven). agent-39 pending."]
+      "caveats": []
     },
     "U18": {
       "title": "Reward effect flow, vtable slots, and grant/reject decision",
@@ -658,7 +661,7 @@
     {
       "id": "K06",
       "baseline": "g03 U06 enter/exit hardcoded mapping",
-      "correction": "Both commands read serialized bInRoom at cmd+0x98 (ctor default false); SetFamInRoom updates progress+0x25c + broadcast; SetPlayerInFamRoom writes sm+0x210."
+      "correction": "Both commands read serialized bInRoom at cmd+0x98 (ctor default false); SetFamInRoom early-returns unchanged (no mark/broadcast) and on change writes progress+0x25c + marks/broadcasts; SetPlayerInFamRoom writes sm+0x210."
     },
     {
       "id": "K07",
@@ -668,7 +671,7 @@
     {
       "id": "K08",
       "baseline": "g03 U10 inferred 5/10 rounds 400/800 coins",
-      "correction": "Costs are ctor-hardcoded pairs (5,400),(10,800) at level asset+0x40; CanAdvanceChallenge full gate list; AdvanceChallengeRounds only verifies lookup==cost then mutates; command default Count=5 and always returns false."
+      "correction": "Costs are ctor-hardcoded pairs (5,400),(10,800) at level asset+0x40; CanAdvanceChallenge full gate list; AdvanceChallengeRounds 0x144e13590 inlines the same gates (data, max_level>1, level==max_level, record, enabled, lookup==costArg, win+1>=1, N>0, costArg>=0, coins>=costArg, required_wins>0, (win+1)+N<=required_wins) before mutating; command default Count=5 and always returns false."
     },
     {
       "id": "K09",
@@ -688,7 +691,7 @@
     {
       "id": "K12",
       "baseline": "g03 U17 default first-result semantics for propertyless switches",
-      "correction": "GameLevel/RemainLife/ChallengeBGMLevel propertyless default Op=0 (Equal), Value=1; compare helper ops 0..5; ResultIndex compares 1-based index to Value (default 1 inferred)."
+      "correction": "GameLevel/RemainLife/ChallengeBGMLevel propertyless default Op=0 (Equal), Value=1; compare helper ops 0..5; ResultIndex compares 1-based index to Value (ctor 0x14448f6f0 confirms Op=0/Value=1 defaults; explicit 2/3 proven)."
     },
     {
       "id": "K13",
@@ -726,7 +729,7 @@
     {"id": "B02", "severity": "resolved", "item": "U14", "text": "T_SRS_G_NoGradient present (512x1, 99B PNG, iostore ac42cb88106d1c54, 14 params in MI_PP_SRSOutline_Search). No fallback needed."},
     {"id": "C01", "severity": "blocker", "item": "U07", "text": "Cooked IMC/InputAction modifier magnitudes and deadzones not decoded (no exe-native body); agent-56 pending. Next probe: parse IMC_Search/IA_Move/IA_Look/IA_Interact cooked assets."},
     {"id": "C02", "severity": "caveat", "item": "U04", "text": "Eligibility challenge branch obj+0x124 (0x144dcdac0/0x14115d520) stubbed and unvectorized; agent-39 pending."},
-    {"id": "C03", "severity": "caveat", "item": "U17", "text": "ResultIndex ctor 0x144479600 not disassembled; propertyless Value=1 default inferred (explicit Value=2/3 proven); agent-39 pending."},
+    {"id": "C03", "severity": "resolved", "item": "U17", "text": "ResultIndex ctor 0x14448f6f0 writes Op byte[+0x38]=0 and Value dword[+0x3c]=1 (opcode c6433800 / c7433c01000000); 0x144479600 is UClass registration thunk. Propertyless defaults Op=0/Value=1 confirmed; explicit Value=2/3 proven."},
     {"id": "C04", "severity": "caveat", "item": "U05/U18", "text": "No once-per-rabbit guard in CS_Search_Rabbit or BP_InteractObject_Rabbit; script AddCoin(50) unconditional. Re-interaction gating depends on interact/reward consumption; agent-35/48 pending."},
     {"id": "C05", "severity": "caveat", "item": "U11", "text": "Effect combination math for SelfDestructTrick(3 uses)/EscapeSpecialSouls(Ice01-03)/CheckSkillItem(V2_0001) is battle/BP side; agent-44/54 pending."},
     {"id": "C06", "severity": "caveat", "item": "U18", "text": "Native reward effect bodies only partly mapped (10 slots); remaining slots/effect execution agent-35/50/54 pending."},
@@ -755,9 +758,9 @@
   },
   "owner_artifacts": {
     "oracle": "tools/gameplay/p06_search_rules_oracle.py",
-    "vectors": {"path": "analysis/gameplay/p06_search_rules_vectors.json", "schema": "dgps4.gameplay.p06_search_rules_vectors/1", "count": 267},
+    "vectors": {"path": "analysis/gameplay/p06_search_rules_vectors.json", "schema": "dgps4.gameplay.p06_search_rules_vectors/1", "count": 281},
     "raw_pe_probe": "tools/rev/p06_search_rules_probe.py",
-    "raw_pe_probe_json": {"path": "analysis/rev/p06_search_rules_probe.json", "size": 37533, "sha256": "05b937b1cfc5879704288952dca713d6ec850c2379a8285ab5567b9d74518ff4", "checks": "128/128"},
+    "raw_pe_probe_json": {"path": "analysis/rev/p06_search_rules_probe.json", "size": 37727, "sha256": "a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35", "checks": "128/128"},
     "doc": "docs/gameplay/search_rules_recovered.md",
     "tests": "tests/gameplay/test_p06_search_rules.py",
     "report": "reports/tasks/p06.md"
@@ -782,7 +785,7 @@
     {"agent": "agent-58", "branch": "interim #p06 facts (not pushed at bundle time)", "report": "chat #p06 2026-12-30T10:37Z", "highlight": "WriteToSave/ReadFromSave field layout, version 19, transient per-win arrays"}
   ],
   "ps4_status": {
-    "host_verification": "PASS: oracle evidence pins 12/12, evidence facts 13 groups, 267 deterministic vectors, raw-PE probe 128/128 checks",
+    "host_verification": "PASS: oracle evidence pins 12/12, evidence facts 13 groups, 281 deterministic vectors, raw-PE probe 128/128 checks",
     "console_status": "PS4 console runtime unclaimed/console-PENDING; no Orbis/GNM hardware executed in this task",
     "port_guidance": "Host runtime must replace g03 hooks/defaults for U01-U06, U08-U21 with the recovered rules above; keep U07 data-driven pending, treat CS_EVENT_060_00 unreachable and use the real T_SRS_G_NoGradient asset."
   }

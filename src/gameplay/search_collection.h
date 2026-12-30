@@ -848,7 +848,8 @@ struct NativeBoolWriteOutcome {
   bool mark_dirty = false;
   bool broadcast = false;
 };
-// 0x144e12aa0: writes progress+0x25c, marks +0x41a=1, broadcasts +0xb0 only on change.
+// 0x144e12aa0: early-returns when prev == new (no write, mark or broadcast);
+// on change writes progress+0x25c, marks +0x41a=1 and broadcasts +0xb0 (if clean).
 NativeBoolWriteOutcome native_set_fam_in_room(bool prev, bool new_value);
 struct NativePlayerInFamRoomOutcome {
   bool value = false;
@@ -887,7 +888,12 @@ bool native_can_advance_challenge(const NativeChallengePlayer& player,
                                   const NativeChallengeData* data, int rounds);
 struct NativeAdvanceRoundsOutcome {
   bool ok = false;
-  std::string_view reason; // "" / "cost_mismatch"
+  // "" on success, else the first failed native gate:
+  // no_data / max_level_le_1 / not_max_level / record_missing / disabled /
+  // cost_mismatch / win_plus_one_nonpositive / nonpositive_rounds /
+  // negative_cost / insufficient_coins / required_wins_nonpositive /
+  // exceeds_required_wins.
+  std::string_view reason;
   int coins = 0;
   int win_count = 0;
   int level = 0;
@@ -895,8 +901,11 @@ struct NativeAdvanceRoundsOutcome {
   int cleared_1e0 = 0;
   int touched_41a = 0;
 };
-// 0x144e13590 AdvanceChallengeRounds: verify GetSkipCost(N) == cost_arg then
-// deduct cost, add N wins, clear +0x1dc/+0x1e0 and mark +0x41a=1.
+// 0x144e13590 AdvanceChallengeRounds: inlines all CanAdvanceChallenge gates
+// (data, max_level>1, level==max_level, record, enabled, GetSkipCost(N)==cost_arg,
+// win+1>=1, N>0, cost>=0, coins>=cost, required_wins>0, (win+1)+N<=required_wins)
+// before mutating; on success deducts cost, adds N wins, clears +0x1dc/+0x1e0
+// and marks +0x41a=1. Rejects leave player untouched and set reason.
 NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
                                                             const NativeChallengeData* data,
                                                             int rounds, int cost_arg);

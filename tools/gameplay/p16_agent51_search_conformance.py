@@ -4,7 +4,7 @@
 Verification-only helper slice (owner p16, agent-60).  This tool does NOT
 modify or import the C++ search runtime.  It provides:
 
-  1. --audit-corpus: strict audit of the committed p06 267-vector corpus
+  1. --audit-corpus: strict audit of the committed p06 281-vector corpus
      (analysis/gameplay/p06_search_rules_vectors.json): schema, canonical
      sha256, units/runners, duplicate ids, evidence pins and full
      re-derivation through the committed p06 oracle; plus an independent
@@ -54,11 +54,11 @@ NATIVE_VECTORS_REL = Path("analysis/gameplay/p16_agent51_native_vectors.json")
 EXTRA_VECTORS_REL = Path("analysis/gameplay/p16_agent51_extra_vectors.json")
 
 P06_SCHEMA = "dgps4.gameplay.p06_search_rules_vectors/1"
-P06_VECTOR_COUNT = 267
-P06_DISK_SHA256 = "e5abadb98f273a4c76db14ff39f97098d4cb7145640f2ec7d02a3bdec40d3ea4"
+P06_VECTOR_COUNT = 281
+P06_DISK_SHA256 = "f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868"
 P06_UNITS = {
     "U01": 7, "U02": 32, "U03": 2, "U04": 21, "U05": 5, "U06": 4,
-    "U08": 24, "U09": 21, "U10": 12, "U11": 5, "U12": 5, "U13": 23,
+    "U08": 24, "U09": 21, "U10": 26, "U11": 5, "U12": 5, "U13": 23,
     "U14": 7, "U15": 10, "U16": 10, "U17": 35, "U18": 16, "U19": 6,
     "U20": 9, "U21": 13,
 }
@@ -2040,7 +2040,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=str(REPO_ROOT), help="repo root")
     parser.add_argument("--audit-corpus", action="store_true",
-                        help="audit p06 267-vector corpus and cross-check overlapping rules")
+                        help="audit p06 281-vector corpus and cross-check overlapping rules")
     parser.add_argument("--audit-native", action="store_true",
                         help="audit frozen agent-50 40 native vectors against model")
     parser.add_argument("--check-extra", action="store_true",
