@@ -1,0 +1,1735 @@
+{
+  "caps": {
+    "max_achievement_records": 256,
+    "max_achievement_stats": 512,
+    "max_assignments": 256,
+    "max_gameplay_counter": 1000000000,
+    "max_id_entries": 1024,
+    "max_id_length": 64,
+    "max_key_field_length": 64,
+    "max_key_mapping_entries": 256,
+    "max_text_length": 128,
+    "max_timestamp_length": 64,
+    "max_window_title_length": 256
+  },
+  "cross_references": {
+    "achievements_fields": [
+      "records",
+      "stats"
+    ],
+    "challenge_fields": [
+      "lastSavedTime",
+      "maxStartedInternalLevel",
+      "battleRound",
+      "battleUsesLevel4",
+      "bgmGameLevel"
+    ],
+    "checks": {
+      "default_payloads_match_fields": true,
+      "profile_keys_unique": true,
+      "search_keys_unique": true,
+      "user_settings_keys_unique": true
+    },
+    "counts": {
+      "achievements_fields": 2,
+      "challenge_fields": 5,
+      "cultures": 15,
+      "profile_fields": 36,
+      "profile_search_fields": 14,
+      "resolutions": 7,
+      "system_fields": 4,
+      "text_speed_types": 4,
+      "user_settings_fields": 36
+    },
+    "cultures": [
+      "en",
+      "ja",
+      "zh-Hans",
+      "zh-Hant",
+      "ko",
+      "ru",
+      "fr",
+      "de",
+      "es-ES",
+      "es-419",
+      "it",
+      "pt-BR",
+      "pl",
+      "tr",
+      "th"
+    ],
+    "profile_fields": [
+      "lastSavedTime",
+      "clearRoundIndex",
+      "unlockedDrinkIDs",
+      "currentSkillItemIDs",
+      "achievedEndingIDs",
+      "endingIDsReachedThisRun",
+      "acquiredTipIDs",
+      "readTipIDs",
+      "seenPaintingIDs",
+      "ownedKeyItemIDs",
+      "everAcquiredKeyItemIDs",
+      "pendingNextRoundSoulIDs",
+      "recentAcquiredSoulIDs",
+      "acquiredSoulCounts",
+      "eachRoundWinCounts",
+      "search",
+      "bHasSeenFamRuleSuggest",
+      "bHasSeenDrinkDeckHelp",
+      "bHasSeenFirstPlayHelp",
+      "bHasSeenLevelHelp",
+      "bHasSeenFamTrickHelp",
+      "bHasAcquiredRabbitMemo",
+      "bHasPressedChallengeButton",
+      "oneNightCount",
+      "coins",
+      "playerLevel",
+      "totalXP",
+      "runAlcoholConsumed",
+      "gameLevel",
+      "levelWinCount",
+      "skillItemRanks",
+      "seenSkillRanks",
+      "bHasWonAgainstFam",
+      "bBarDrinkBonusPending",
+      "bFamRoomMorningTalkPending",
+      "bFamInRoom"
+    ],
+    "profile_search_fields": [
+      "bInProgress",
+      "bWin",
+      "playerAlcohol",
+      "famAlcohol",
+      "remainingSearchCount",
+      "maxSearchCount",
+      "lockDrink",
+      "bResetGlassLocation",
+      "soulAssignments",
+      "rabbitSpotName",
+      "bRabbitFound",
+      "rabbitAssignments",
+      "bFamRoomDocumentsRead",
+      "bBarDrinkUsed"
+    ],
+    "resolutions": [
+      "480p",
+      "576p",
+      "720p",
+      "900p",
+      "1080p",
+      "1440p",
+      "4K"
+    ],
+    "system_fields": [
+      "language",
+      "noLanguageSelect",
+      "bootFlowPlayed",
+      "lastWindowTitle"
+    ],
+    "text_speed_types": [
+      "Slow",
+      "Normal",
+      "Fast",
+      "Maximum"
+    ],
+    "user_settings_fields": [
+      "textSpeedType",
+      "soundVolumeMaster",
+      "soundVolumeBGM",
+      "soundVolumeSE",
+      "soundVolumeVoice",
+      "lookSensitivityMouse",
+      "lookSensitivityGamepad",
+      "bSpecialScreenEffect",
+      "searchFieldOfView",
+      "searchMoveSpeedPercent",
+      "bInvertLookYMouse",
+      "bInvertLookYGamepad",
+      "moveKeyPreset",
+      "borderlessRenderResolution",
+      "dialogueTextSpeedScale",
+      "bDialogueIgnoreUserTextSpeed",
+      "bBacchusDefaultsApplied",
+      "bMoveKeyPresetInitialized",
+      "keyMappings",
+      "keySwaps",
+      "autoSelectLayoutKeys",
+      "frameRateIndex",
+      "windowModeIndex",
+      "qualityIndex",
+      "resolutionSizeX",
+      "resolutionSizeY",
+      "lastUserConfirmedResolutionSizeX",
+      "lastUserConfirmedResolutionSizeY",
+      "preferredFullscreenMode",
+      "frameRateLimit",
+      "bUseVSync",
+      "audioQualityLevel",
+      "bUseDynamicResolution",
+      "lastCPUBenchmarkResult",
+      "lastGPUBenchmarkResult",
+      "language"
+    ]
+  },
+  "dataset": "save_schema",
+  "dgrs_envelope": {
+    "crc32": "CRC-32/ISO-HDLC (polynomial 0xEDB88320, reflected, init/final 0xFFFFFFFF)",
+    "endianness": "little-endian",
+    "envelope_version": 1,
+    "header_layout": [
+      {
+        "field": "magic",
+        "offset": 0,
+        "size": 4,
+        "type": "ascii bytes",
+        "value": "DGRS"
+      },
+      {
+        "field": "envelope_version",
+        "offset": 4,
+        "size": 2,
+        "type": "uint16 LE",
+        "value": 1
+      },
+      {
+        "field": "payload_encoding",
+        "offset": 6,
+        "size": 2,
+        "type": "uint16 LE",
+        "value": 1
+      },
+      {
+        "field": "payload_length",
+        "offset": 8,
+        "size": 4,
+        "type": "uint32 LE"
+      },
+      {
+        "field": "payload_crc32",
+        "offset": 12,
+        "size": 4,
+        "type": "uint32 LE"
+      },
+      {
+        "field": "payload_sha256",
+        "offset": 16,
+        "size": 32,
+        "type": "bytes"
+      }
+    ],
+    "header_size": 48,
+    "magic": "DGRS",
+    "magic_hex": "44475253",
+    "max_payload_bytes": 67108864,
+    "payload": "UTF-8 JSON object; DgrsCodec injects top-level integer schemaVersion",
+    "payload_encoding_json": 1,
+    "sha256": "SHA-256 (FIPS 180-4) over payload bytes"
+  },
+  "enums": {
+    "cultures": [
+      "en",
+      "ja",
+      "zh-Hans",
+      "zh-Hant",
+      "ko",
+      "ru",
+      "fr",
+      "de",
+      "es-ES",
+      "es-419",
+      "it",
+      "pt-BR",
+      "pl",
+      "tr",
+      "th"
+    ],
+    "resolutions": [
+      "480p",
+      "576p",
+      "720p",
+      "900p",
+      "1080p",
+      "1440p",
+      "4K"
+    ],
+    "text_speed_types": [
+      "Slow",
+      "Normal",
+      "Fast",
+      "Maximum"
+    ]
+  },
+  "evidence_unknowns": [
+    "Native UPROPERTY offsets/types/defaults and class ownership were not decoded (no working UE reflection parser).",
+    "No game-specific save slot name literals were found; SystemData is a candidate, not proven as a slot name.",
+    "BCS_SystemSaveGame serialized layout and contents are unknown.",
+    "Storage location of selected language and boot-flow state (SystemSaveGame vs GameUserSettings vs INI) is unresolved.",
+    "BCS_AchievementRecord/StatRecord full fields and AchievementPending_EOS.sav format/path are unknown.",
+    "Whether save data is saved by MySaveModule vs engine SaveGameSystem was not determined beyond the module name config.",
+    "Transient vs persisted membership of runtime-cluster candidates must be validated by playtesting/instrumentation on a legal PC run or reconstructed behavior."
+  ],
+  "format_compatibility": {
+    "clean_room_only": true,
+    "compatible_with_original_saves": false,
+    "note": "DGRS and the JSON payloads are clean-room choices framed by this repository; they are NOT compatible with original UE save files."
+  },
+  "generator": "tools/assets/compile_config_data.py",
+  "generator_version": "1.0.0",
+  "migrations": {
+    "newer_versions": "refuse to overwrite; leave files byte-identical and surface UnsupportedNewerVersion",
+    "profile_v1_to_v2": {
+      "added_fields": {
+        "bBarDrinkBonusPending": false,
+        "bFamInRoom": false,
+        "bFamRoomMorningTalkPending": false,
+        "bHasWonAgainstFam": false,
+        "gameLevel": 0,
+        "levelWinCount": 0,
+        "seenSkillRanks": {},
+        "skillItemRanks": {}
+      },
+      "codec_kind": "profile",
+      "from_version": 1,
+      "invalid_payload": "MigrationFailed; invalid v1 payloads are not silently defaulted",
+      "post_migration": "v2 JSON shape is re-emitted with defaults for missing added fields and DgrsCodec stamps schemaVersion=2",
+      "preserved_fields": "all 28 existing r04 profile fields including nested search are preserved",
+      "to_version": 2,
+      "trigger": "DgrsCodec profile decode sees schemaVersion 1 and invokes registered migrate_profile_v1_to_v2"
+    },
+    "settings_legacy_v1_to_v2": {
+      "codec_kind": "settings",
+      "dropped_legacy_fields": [
+        "muted",
+        "brightness",
+        "ui_scale",
+        "vibration",
+        "layout",
+        "remaps",
+        "subtitles"
+      ],
+      "from_version": 1,
+      "post_migration": "legacy bytes rotated to <path>.bak (when backups enabled); primary rewritten as DGRS",
+      "text_speed_mapping": {
+        "dialogueTextSpeedScale": "copied from legacy language.text_speed",
+        "non_finite": "Normal",
+        "scale_0.75_to_1.25": "Normal",
+        "scale_gt_1.25_to_1.75": "Fast",
+        "scale_gt_1.75": "Maximum",
+        "scale_lt_0.75": "Slow"
+      },
+      "to_version": 2,
+      "trigger": "legacy d09 FNV JSON settings envelope found at settings.sav path",
+      "volume_mapping": "clamp legacy [0,1] volume to [0,1], then lround(value*100) -> 0..100 (non-finite -> 100)"
+    }
+  },
+  "original_storage_plan_status": "proposed clean-room format; not run on PS4 hardware in b08",
+  "paths": {
+    "dgrs_files": {
+      "achievements": "config/achievements.sav",
+      "benchmark_marker": "config/benchmark_in_progress.txt",
+      "challenge": "save/challenge.sav",
+      "profile": "save/profile.sav",
+      "settings": "config/settings.sav",
+      "system": "save/system.sav"
+    },
+    "env_override": "DG_SAVE_DIR",
+    "host_root": "dg-savedata",
+    "legacy_files": {
+      "settings": "settings.json",
+      "slot": "saves/slot_<n>.json"
+    },
+    "ps4_legacy_root": "/data/drunken-goddess-reflux",
+    "ps4_root": "/data/DGR-PS4",
+    "status": "proposed clean-room layout; PS4 root not yet verified on hardware"
+  },
+  "provenance": {
+    "notes": [
+      "Schema/defaults are clean-room and mirrored from src/save/**; field names trace to b08 analysis/gameplay/save_schema.json.",
+      "Profile schema v2 mirrors b20's merged 36-field ProfileSave, 8 new BCS_SaveGame fields and registered v1->v2 migration.",
+      "Original UE save containers are not decoded or supported; DGRS is a new clean-room format.",
+      "Ranges/defaults marked guessed in b08 remain clean-room choices, not extracted values."
+    ],
+    "sources": [
+      {
+        "bytes": 322113,
+        "path": "analysis/gameplay/save_schema.json",
+        "sha256": "c1290a611e45746d7d7ff282b86a97dff98400066a211b3bec1f9cc81579cbf7"
+      },
+      {
+        "bytes": 4126,
+        "path": "src/save/include/dg/save/dgrs.hpp",
+        "sha256": "47403c3a836ba0ec9dbb02b76711390e79b68116e11b19b537b86451d6627ee3"
+      },
+      {
+        "bytes": 2740,
+        "path": "src/save/include/dg/save/paths.hpp",
+        "sha256": "0d4c59324179de65001a61d1d3c79ef453f104b4936f407a96b01a24288788da"
+      },
+      {
+        "bytes": 7684,
+        "path": "src/save/include/dg/save/game_user_settings.hpp",
+        "sha256": "0f92efecb0d1ca9f6c7e82856578f828525bcf084a818a5c8afbe10a2ea368d4"
+      },
+      {
+        "bytes": 11984,
+        "path": "src/save/include/dg/save/gameplay.hpp",
+        "sha256": "6f7dd86e57d16a94f810c27f2813cffb42db187516b2225b35ab7337dc080484"
+      },
+      {
+        "bytes": 22973,
+        "path": "src/save/src/dgrs.cpp",
+        "sha256": "c7c742cd8b0ece32b3fe4e21c4cffde7bb1739a0476c3279d70c2a8afb403d22"
+      },
+      {
+        "bytes": 32042,
+        "path": "src/save/src/game_user_settings.cpp",
+        "sha256": "44f3a5b8edbe6ee6cc7d47554d14dd7b4b4b31cbc220a94d5ad1e8b374a1b81d"
+      },
+      {
+        "bytes": 58101,
+        "path": "src/save/src/gameplay.cpp",
+        "sha256": "e1b9957353848561387919d4ebc0350adc4a4c58e6b548c185ad9673c25b3ff3"
+      }
+    ]
+  },
+  "schema": "dg.config.save_schema/1",
+  "schemas": {
+    "achievements": {
+      "default_payload": {
+        "records": {},
+        "schemaVersion": 1,
+        "stats": {}
+      },
+      "fields": [
+        {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "pending": {
+                "default": false,
+                "type": "boolean"
+              },
+              "unlocked": {
+                "default": false,
+                "type": "boolean"
+              },
+              "unlockedAtUtc": {
+                "default": "",
+                "maxLength": 64,
+                "type": "string"
+              }
+            },
+            "required": [
+              "unlocked",
+              "unlockedAtUtc",
+              "pending"
+            ],
+            "type": "object"
+          },
+          "default": {},
+          "item_default": {
+            "pending": false,
+            "unlocked": false,
+            "unlockedAtUtc": ""
+          },
+          "key": "records",
+          "maxProperties": 256,
+          "on_invalid": "drop invalid ids; clear invalid timestamps; cap 256 records",
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true
+          },
+          "type": "object"
+        },
+        {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "pendingDelta": {
+                "default": 0,
+                "maximum": 1000000000,
+                "minimum": -1000000000,
+                "type": "integer"
+              },
+              "value": {
+                "default": 0,
+                "maximum": 1000000000,
+                "minimum": -1000000000,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "pendingDelta"
+            ],
+            "type": "object"
+          },
+          "default": {},
+          "item_default": {
+            "pendingDelta": 0,
+            "value": 0
+          },
+          "key": "stats",
+          "maxProperties": 512,
+          "on_invalid": "drop invalid ids; clamp values to [-1000000000, 1000000000]; cap 512 stats",
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true
+          },
+          "type": "object"
+        }
+      ],
+      "kind": "achievements",
+      "provenance_note": "BCS_AchievementRecord/StatRecord field set unresolved; clean-room records/stats maps use observed tokens (UnlockedAtUtc, bPending, PendingDelta).",
+      "schema_version": 1,
+      "schema_version_field": "schemaVersion",
+      "schema_version_injected_by": "DgrsCodec::encode"
+    },
+    "challenge": {
+      "default_payload": {
+        "battleRound": 0,
+        "battleUsesLevel4": false,
+        "bgmGameLevel": 0,
+        "lastSavedTime": "",
+        "maxStartedInternalLevel": 0,
+        "schemaVersion": 1
+      },
+      "fields": [
+        {
+          "default": "",
+          "key": "lastSavedTime",
+          "maxLength": 64,
+          "on_invalid": "cleared",
+          "printable_ascii": true,
+          "type": "string"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "maxStartedInternalLevel",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "battleRound",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "default": false,
+          "key": "battleUsesLevel4",
+          "type": "boolean"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "bgmGameLevel",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      ],
+      "kind": "challenge",
+      "provenance_note": "Challenge field names from b08; clean-room types/defaults.",
+      "schema_version": 1,
+      "schema_version_field": "schemaVersion",
+      "schema_version_injected_by": "DgrsCodec::encode"
+    },
+    "profile": {
+      "default_payload": {
+        "achievedEndingIDs": [],
+        "acquiredSoulCounts": {},
+        "acquiredTipIDs": [],
+        "bBarDrinkBonusPending": false,
+        "bFamInRoom": false,
+        "bFamRoomMorningTalkPending": false,
+        "bHasAcquiredRabbitMemo": false,
+        "bHasPressedChallengeButton": false,
+        "bHasSeenDrinkDeckHelp": false,
+        "bHasSeenFamRuleSuggest": false,
+        "bHasSeenFamTrickHelp": false,
+        "bHasSeenFirstPlayHelp": false,
+        "bHasSeenLevelHelp": false,
+        "bHasWonAgainstFam": false,
+        "clearRoundIndex": 0,
+        "coins": 0,
+        "currentSkillItemIDs": [],
+        "eachRoundWinCounts": {},
+        "endingIDsReachedThisRun": [],
+        "everAcquiredKeyItemIDs": [],
+        "gameLevel": 0,
+        "lastSavedTime": "",
+        "levelWinCount": 0,
+        "oneNightCount": 0,
+        "ownedKeyItemIDs": [],
+        "pendingNextRoundSoulIDs": [],
+        "playerLevel": 0,
+        "readTipIDs": [],
+        "recentAcquiredSoulIDs": [],
+        "runAlcoholConsumed": 0.0,
+        "schemaVersion": 2,
+        "search": {
+          "bBarDrinkUsed": false,
+          "bFamRoomDocumentsRead": false,
+          "bInProgress": false,
+          "bRabbitFound": false,
+          "bResetGlassLocation": false,
+          "bWin": false,
+          "famAlcohol": 0.0,
+          "lockDrink": "",
+          "maxSearchCount": 0,
+          "playerAlcohol": 0.0,
+          "rabbitAssignments": [],
+          "rabbitSpotName": "",
+          "remainingSearchCount": 0,
+          "soulAssignments": []
+        },
+        "seenPaintingIDs": [],
+        "seenSkillRanks": {},
+        "skillItemRanks": {},
+        "totalXP": 0,
+        "unlockedDrinkIDs": []
+      },
+      "fields": [
+        {
+          "default": "",
+          "key": "lastSavedTime",
+          "maxLength": 64,
+          "on_invalid": "cleared",
+          "printable_ascii": true,
+          "type": "string"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "clearRoundIndex",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "unlockedDrinkIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "currentSkillItemIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "achievedEndingIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "endingIDsReachedThisRun",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "acquiredTipIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "readTipIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "seenPaintingIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "ownedKeyItemIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "everAcquiredKeyItemIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "pendingNextRoundSoulIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "default": [],
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true,
+            "type": "string"
+          },
+          "key": "recentAcquiredSoulIDs",
+          "maxItems": 1024,
+          "on_invalid": "drop invalid tokens and duplicates; cap at 1024",
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "additionalProperties": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "key": "acquiredSoulCounts",
+          "maxProperties": 1024,
+          "on_invalid": "drop invalid keys; clamp counts [0, 1000000000]; cap 1024 entries",
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true
+          },
+          "type": "object"
+        },
+        {
+          "additionalProperties": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "key": "eachRoundWinCounts",
+          "maxProperties": 1024,
+          "on_invalid": "drop invalid keys; clamp counts [0, 1000000000]; cap 1024 entries",
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true
+          },
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "default": {
+            "bBarDrinkUsed": false,
+            "bFamRoomDocumentsRead": false,
+            "bInProgress": false,
+            "bRabbitFound": false,
+            "bResetGlassLocation": false,
+            "bWin": false,
+            "famAlcohol": 0.0,
+            "lockDrink": "",
+            "maxSearchCount": 0,
+            "playerAlcohol": 0.0,
+            "rabbitAssignments": [],
+            "rabbitSpotName": "",
+            "remainingSearchCount": 0,
+            "soulAssignments": []
+          },
+          "fields": [
+            {
+              "default": false,
+              "key": "bInProgress",
+              "type": "boolean"
+            },
+            {
+              "default": false,
+              "key": "bWin",
+              "type": "boolean"
+            },
+            {
+              "clamp": "clamp finite [0.0, 1000000000.0]; non-finite -> 0.0",
+              "default": 0.0,
+              "key": "playerAlcohol",
+              "maximum": 1000000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "clamp": "clamp finite [0.0, 1000000000.0]; non-finite -> 0.0",
+              "default": 0.0,
+              "key": "famAlcohol",
+              "maximum": 1000000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "clamp": "integer clamp [0, 1000000000]",
+              "default": 0,
+              "key": "remainingSearchCount",
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "clamp": "integer clamp [0, 1000000000]",
+              "default": 0,
+              "key": "maxSearchCount",
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "default": "",
+              "key": "lockDrink",
+              "maxLength": 128,
+              "on_invalid": "cleared",
+              "printable_ascii": true,
+              "type": "string"
+            },
+            {
+              "default": false,
+              "key": "bResetGlassLocation",
+              "type": "boolean"
+            },
+            {
+              "default": [],
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "soulID": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "printable_ascii": true,
+                    "type": "string"
+                  },
+                  "spotID": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "printable_ascii": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "spotID",
+                  "soulID"
+                ],
+                "type": "object"
+              },
+              "key": "soulAssignments",
+              "maxItems": 256,
+              "on_invalid": "clear invalid ids; drop entries with an empty id; cap 256",
+              "type": "array"
+            },
+            {
+              "default": "",
+              "key": "rabbitSpotName",
+              "maxLength": 64,
+              "on_invalid": "cleared",
+              "printable_ascii": true,
+              "type": "string"
+            },
+            {
+              "default": false,
+              "key": "bRabbitFound",
+              "type": "boolean"
+            },
+            {
+              "default": [],
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "bFaceDown": {
+                    "type": "boolean"
+                  },
+                  "memoID": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "printable_ascii": true,
+                    "type": "string"
+                  },
+                  "spotName": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "printable_ascii": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "spotName",
+                  "memoID",
+                  "bFaceDown"
+                ],
+                "type": "object"
+              },
+              "key": "rabbitAssignments",
+              "maxItems": 256,
+              "on_invalid": "clear invalid ids; drop entries with an empty id; cap 256",
+              "type": "array"
+            },
+            {
+              "default": false,
+              "key": "bFamRoomDocumentsRead",
+              "type": "boolean"
+            },
+            {
+              "default": false,
+              "key": "bBarDrinkUsed",
+              "type": "boolean"
+            }
+          ],
+          "key": "search",
+          "on_invalid": "missing search or fields -> defaults/sanitization",
+          "type": "object"
+        },
+        {
+          "default": false,
+          "key": "bHasSeenFamRuleSuggest",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bHasSeenDrinkDeckHelp",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bHasSeenFirstPlayHelp",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bHasSeenLevelHelp",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bHasSeenFamTrickHelp",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bHasAcquiredRabbitMemo",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bHasPressedChallengeButton",
+          "type": "boolean"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "oneNightCount",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "coins",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "playerLevel",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "totalXP",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "clamp finite [0.0, 1000000000.0]; non-finite -> 0.0",
+          "default": 0.0,
+          "key": "runAlcoholConsumed",
+          "maximum": 1000000000.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "gameLevel",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "levelWinCount",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "additionalProperties": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "key": "skillItemRanks",
+          "maxProperties": 1024,
+          "on_invalid": "drop invalid keys; clamp counts [0, 1000000000]; cap 1024 entries",
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true
+          },
+          "type": "object"
+        },
+        {
+          "additionalProperties": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "key": "seenSkillRanks",
+          "maxProperties": 1024,
+          "on_invalid": "drop invalid keys; clamp counts [0, 1000000000]; cap 1024 entries",
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true
+          },
+          "type": "object"
+        },
+        {
+          "default": false,
+          "key": "bHasWonAgainstFam",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bBarDrinkBonusPending",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bFamRoomMorningTalkPending",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bFamInRoom",
+          "type": "boolean"
+        }
+      ],
+      "kind": "profile",
+      "provenance_note": "SearchState field tokens confirmed by b08; spotID/soulID/spotName/memoID types are hypothesized candidates and stored as canonical id tokens. Schema v2 adds the 8 b20 native-reflection confirmed BCS_SaveGame fields (gameLevel, levelWinCount, skillItemRanks, seenSkillRanks, bHasWonAgainstFam, bBarDrinkBonusPending, bFamRoomMorningTalkPending, bFamInRoom) with a registered v1->v2 migration; top-level types/defaults remain clean-room.",
+      "schema_version": 2,
+      "schema_version_field": "schemaVersion",
+      "schema_version_injected_by": "DgrsCodec::encode",
+      "search_fields": [
+        {
+          "default": false,
+          "key": "bInProgress",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bWin",
+          "type": "boolean"
+        },
+        {
+          "clamp": "clamp finite [0.0, 1000000000.0]; non-finite -> 0.0",
+          "default": 0.0,
+          "key": "playerAlcohol",
+          "maximum": 1000000000.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "clamp": "clamp finite [0.0, 1000000000.0]; non-finite -> 0.0",
+          "default": 0.0,
+          "key": "famAlcohol",
+          "maximum": 1000000000.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "remainingSearchCount",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "maxSearchCount",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "default": "",
+          "key": "lockDrink",
+          "maxLength": 128,
+          "on_invalid": "cleared",
+          "printable_ascii": true,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "key": "bResetGlassLocation",
+          "type": "boolean"
+        },
+        {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "soulID": {
+                "maxLength": 64,
+                "minLength": 1,
+                "printable_ascii": true,
+                "type": "string"
+              },
+              "spotID": {
+                "maxLength": 64,
+                "minLength": 1,
+                "printable_ascii": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "spotID",
+              "soulID"
+            ],
+            "type": "object"
+          },
+          "key": "soulAssignments",
+          "maxItems": 256,
+          "on_invalid": "clear invalid ids; drop entries with an empty id; cap 256",
+          "type": "array"
+        },
+        {
+          "default": "",
+          "key": "rabbitSpotName",
+          "maxLength": 64,
+          "on_invalid": "cleared",
+          "printable_ascii": true,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "key": "bRabbitFound",
+          "type": "boolean"
+        },
+        {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "bFaceDown": {
+                "type": "boolean"
+              },
+              "memoID": {
+                "maxLength": 64,
+                "minLength": 1,
+                "printable_ascii": true,
+                "type": "string"
+              },
+              "spotName": {
+                "maxLength": 64,
+                "minLength": 1,
+                "printable_ascii": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "spotName",
+              "memoID",
+              "bFaceDown"
+            ],
+            "type": "object"
+          },
+          "key": "rabbitAssignments",
+          "maxItems": 256,
+          "on_invalid": "clear invalid ids; drop entries with an empty id; cap 256",
+          "type": "array"
+        },
+        {
+          "default": false,
+          "key": "bFamRoomDocumentsRead",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bBarDrinkUsed",
+          "type": "boolean"
+        }
+      ]
+    },
+    "system": {
+      "default_payload": {
+        "bootFlowPlayed": false,
+        "language": "",
+        "lastWindowTitle": "",
+        "noLanguageSelect": true,
+        "schemaVersion": 1
+      },
+      "fields": [
+        {
+          "default": "",
+          "enum": [
+            "",
+            "en",
+            "ja",
+            "zh-Hans",
+            "zh-Hant",
+            "ko",
+            "ru",
+            "fr",
+            "de",
+            "es-ES",
+            "es-419",
+            "it",
+            "pt-BR",
+            "pl",
+            "tr",
+            "th"
+          ],
+          "key": "language",
+          "on_invalid": "",
+          "type": "enum"
+        },
+        {
+          "default": true,
+          "key": "noLanguageSelect",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bootFlowPlayed",
+          "type": "boolean"
+        },
+        {
+          "default": "",
+          "key": "lastWindowTitle",
+          "maxLength": 256,
+          "on_invalid": "cleared",
+          "printable_ascii": true,
+          "type": "string"
+        }
+      ],
+      "kind": "system",
+      "provenance_note": "BCS_SystemSaveGame layout unresolved; language and boot-flow storage are clean-room fields keyed to boot_sequence BootSystemData.",
+      "schema_version": 1,
+      "schema_version_field": "schemaVersion",
+      "schema_version_injected_by": "DgrsCodec::encode"
+    },
+    "user_settings": {
+      "default_payload": {
+        "audioQualityLevel": 0,
+        "autoSelectLayoutKeys": false,
+        "bBacchusDefaultsApplied": false,
+        "bDialogueIgnoreUserTextSpeed": false,
+        "bInvertLookYGamepad": false,
+        "bInvertLookYMouse": false,
+        "bMoveKeyPresetInitialized": false,
+        "bSpecialScreenEffect": true,
+        "bUseDynamicResolution": false,
+        "bUseVSync": true,
+        "borderlessRenderResolution": "1080p",
+        "dialogueTextSpeedScale": 1.0,
+        "frameRateIndex": 0,
+        "frameRateLimit": 0.0,
+        "keyMappings": [],
+        "keySwaps": [],
+        "language": "en",
+        "lastCPUBenchmarkResult": 0.0,
+        "lastGPUBenchmarkResult": 0.0,
+        "lastUserConfirmedResolutionSizeX": 1920,
+        "lastUserConfirmedResolutionSizeY": 1080,
+        "lookSensitivityGamepad": 1.0,
+        "lookSensitivityMouse": 1.0,
+        "moveKeyPreset": 0,
+        "preferredFullscreenMode": 0,
+        "qualityIndex": 0,
+        "resolutionSizeX": 1920,
+        "resolutionSizeY": 1080,
+        "schemaVersion": 2,
+        "searchFieldOfView": 90.0,
+        "searchMoveSpeedPercent": 100.0,
+        "soundVolumeBGM": 100,
+        "soundVolumeMaster": 100,
+        "soundVolumeSE": 100,
+        "soundVolumeVoice": 100,
+        "textSpeedType": "Normal",
+        "windowModeIndex": 0
+      },
+      "field_groups": {
+        "bcs_confirmed_names": [
+          "textSpeedType",
+          "soundVolumeMaster",
+          "soundVolumeBGM",
+          "soundVolumeSE",
+          "soundVolumeVoice",
+          "lookSensitivityMouse",
+          "lookSensitivityGamepad",
+          "bSpecialScreenEffect",
+          "searchFieldOfView",
+          "searchMoveSpeedPercent",
+          "bInvertLookYMouse",
+          "bInvertLookYGamepad",
+          "moveKeyPreset",
+          "borderlessRenderResolution",
+          "dialogueTextSpeedScale",
+          "bDialogueIgnoreUserTextSpeed",
+          "bBacchusDefaultsApplied",
+          "bMoveKeyPresetInitialized",
+          "keyMappings",
+          "keySwaps",
+          "autoSelectLayoutKeys"
+        ],
+        "bcs_inferred_names": [
+          "frameRateIndex",
+          "windowModeIndex",
+          "qualityIndex"
+        ],
+        "engine_base_fields": [
+          "resolutionSizeX",
+          "resolutionSizeY",
+          "lastUserConfirmedResolutionSizeX",
+          "lastUserConfirmedResolutionSizeY",
+          "preferredFullscreenMode",
+          "frameRateLimit",
+          "bUseVSync",
+          "audioQualityLevel",
+          "bUseDynamicResolution",
+          "lastCPUBenchmarkResult",
+          "lastGPUBenchmarkResult"
+        ],
+        "language_mirror": [
+          "language"
+        ]
+      },
+      "fields": [
+        {
+          "default": "Normal",
+          "enum": [
+            "Slow",
+            "Normal",
+            "Fast",
+            "Maximum"
+          ],
+          "key": "textSpeedType",
+          "on_invalid": "Normal",
+          "type": "enum"
+        },
+        {
+          "clamp": "integer clamp [0, 100]",
+          "default": 100,
+          "key": "soundVolumeMaster",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 100]",
+          "default": 100,
+          "key": "soundVolumeBGM",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 100]",
+          "default": 100,
+          "key": "soundVolumeSE",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 100]",
+          "default": 100,
+          "key": "soundVolumeVoice",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "clamp finite [0.1, 5.0]; non-finite -> 1.0",
+          "default": 1.0,
+          "key": "lookSensitivityMouse",
+          "maximum": 5.0,
+          "minimum": 0.1,
+          "type": "number"
+        },
+        {
+          "clamp": "clamp finite [0.1, 5.0]; non-finite -> 1.0",
+          "default": 1.0,
+          "key": "lookSensitivityGamepad",
+          "maximum": 5.0,
+          "minimum": 0.1,
+          "type": "number"
+        },
+        {
+          "default": true,
+          "key": "bSpecialScreenEffect",
+          "type": "boolean"
+        },
+        {
+          "clamp": "clamp finite [60.0, 120.0]; non-finite -> 90.0",
+          "default": 90.0,
+          "key": "searchFieldOfView",
+          "maximum": 120.0,
+          "minimum": 60.0,
+          "type": "number"
+        },
+        {
+          "clamp": "clamp finite [10.0, 200.0]; non-finite -> 100.0",
+          "default": 100.0,
+          "key": "searchMoveSpeedPercent",
+          "maximum": 200.0,
+          "minimum": 10.0,
+          "type": "number"
+        },
+        {
+          "default": false,
+          "key": "bInvertLookYMouse",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bInvertLookYGamepad",
+          "type": "boolean"
+        },
+        {
+          "clamp": "integer clamp [0, 1024]",
+          "default": 0,
+          "key": "moveKeyPreset",
+          "maximum": 1024,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "default": "1080p",
+          "enum": [
+            "480p",
+            "576p",
+            "720p",
+            "900p",
+            "1080p",
+            "1440p",
+            "4K"
+          ],
+          "key": "borderlessRenderResolution",
+          "on_invalid": "1080p",
+          "type": "enum"
+        },
+        {
+          "clamp": "clamp finite [0.5, 2.0]; non-finite -> 1.0",
+          "default": 1.0,
+          "key": "dialogueTextSpeedScale",
+          "maximum": 2.0,
+          "minimum": 0.5,
+          "type": "number"
+        },
+        {
+          "default": false,
+          "key": "bDialogueIgnoreUserTextSpeed",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bBacchusDefaultsApplied",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bMoveKeyPresetInitialized",
+          "type": "boolean"
+        },
+        {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "fromKey": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "keyA": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "keyB": {
+                "maxLength": 64,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "key": "keyMappings",
+          "maxItems": 256,
+          "on_invalid": "clear non-printable/oversize fields; drop all-empty entries; cap 256",
+          "type": "array"
+        },
+        {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "keyA": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "keyB": {
+                "maxLength": 64,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "key": "keySwaps",
+          "maxItems": 256,
+          "on_invalid": "clear non-printable/oversize fields; drop all-empty entries; cap 256",
+          "type": "array"
+        },
+        {
+          "default": false,
+          "key": "autoSelectLayoutKeys",
+          "type": "boolean"
+        },
+        {
+          "clamp": "integer clamp [0, 64]",
+          "default": 0,
+          "key": "frameRateIndex",
+          "maximum": 64,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 64]",
+          "default": 0,
+          "key": "windowModeIndex",
+          "maximum": 64,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 3]",
+          "default": 0,
+          "key": "qualityIndex",
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [640, 7680]",
+          "default": 1920,
+          "key": "resolutionSizeX",
+          "maximum": 7680,
+          "minimum": 640,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [360, 4320]",
+          "default": 1080,
+          "key": "resolutionSizeY",
+          "maximum": 4320,
+          "minimum": 360,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [640, 7680]",
+          "default": 1920,
+          "key": "lastUserConfirmedResolutionSizeX",
+          "maximum": 7680,
+          "minimum": 640,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [360, 4320]",
+          "default": 1080,
+          "key": "lastUserConfirmedResolutionSizeY",
+          "maximum": 4320,
+          "minimum": 360,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 2]",
+          "default": 0,
+          "key": "preferredFullscreenMode",
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "clamp finite [0.0, 1000.0]; non-finite -> 0.0",
+          "default": 0.0,
+          "key": "frameRateLimit",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "default": true,
+          "key": "bUseVSync",
+          "type": "boolean"
+        },
+        {
+          "clamp": "integer clamp [0, 10]",
+          "default": 0,
+          "key": "audioQualityLevel",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "default": false,
+          "key": "bUseDynamicResolution",
+          "type": "boolean"
+        },
+        {
+          "clamp": "clamp finite [-1000000000.0, 1000000000.0]; non-finite -> 0.0",
+          "default": 0.0,
+          "key": "lastCPUBenchmarkResult",
+          "maximum": 1000000000.0,
+          "minimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "clamp": "clamp finite [-1000000000.0, 1000000000.0]; non-finite -> 0.0",
+          "default": 0.0,
+          "key": "lastGPUBenchmarkResult",
+          "maximum": 1000000000.0,
+          "minimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "default": "en",
+          "enum": [
+            "en",
+            "ja",
+            "zh-Hans",
+            "zh-Hant",
+            "ko",
+            "ru",
+            "fr",
+            "de",
+            "es-ES",
+            "es-419",
+            "it",
+            "pt-BR",
+            "pl",
+            "tr",
+            "th"
+          ],
+          "key": "language",
+          "on_invalid": "en",
+          "type": "enum"
+        }
+      ],
+      "kind": "settings",
+      "legacy_schema_version": 1,
+      "provenance_note": "Field names trace to b08 original-build evidence; native UPROPERTY types, ranges and defaults are clean-room choices (some marked guessed in b08). Not compatible with original GameUserSettings.ini.",
+      "schema_version": 2,
+      "schema_version_field": "schemaVersion",
+      "schema_version_injected_by": "DgrsCodec::encode"
+    }
+  },
+  "source_policy": "Clean-room analysis of the original Windows Steam build only (C:\\dgps4-cache\\original). No iOS-port artifacts were used. EOS credential values are redacted and never included."
+}
