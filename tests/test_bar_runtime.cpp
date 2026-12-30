@@ -1068,13 +1068,11 @@ DG_TEST(bar_runtime_skills_cards_draw) {
   DG_CHECK_EQ(req.active_rank, 0);
   DG_CHECK(req.can_use);
 
-  // rank_parameters returns bridged params and propagates g01 unresolved ids.
+  // rank_parameters returns bridged params for every recovered skill rank.
   const int check_chance[4] = {0, 30, 60, 90};
   for (int rank = 0; rank < 4; ++rank) {
-    std::string_view unresolved = "sentinel";
-    const bar::SkillRankParameters params = rt.rank_parameters(1, rank, &unresolved);
+    const bar::SkillRankParameters params = rt.rank_parameters(1, rank);
     DG_CHECK_EQ(params.extra_check_chance, check_chance[rank]);
-    DG_CHECK(unresolved.empty());
     DG_CHECK_EQ(params.effects.size(), 1u);
     if (params.effects.size() == 1u) {
       DG_CHECK_EQ(params.effects[0].param, check_chance[rank]);
@@ -1084,26 +1082,18 @@ DG_TEST(bar_runtime_skills_cards_draw) {
   }
   {
     // U15/U22 resolved: rank parameters bridge without unresolved ids.
-    std::string_view unresolved = "sentinel";
-    bar::SkillRankParameters params = rt.rank_parameters(9, 0, &unresolved);
-    DG_CHECK(unresolved.empty());
+    bar::SkillRankParameters params = rt.rank_parameters(9, 0);
     DG_CHECK(params.shifts_gain_to_fam);
     DG_CHECK_EQ(params.forced_check_cards, 0);
-    unresolved = "sentinel";
-    params = rt.rank_parameters(4, 0, &unresolved);
-    DG_CHECK(unresolved.empty());
+    params = rt.rank_parameters(4, 0);
     DG_CHECK_EQ(params.glass_abv_multiplier, 2);
-    params = rt.rank_parameters(4, 1, &unresolved);
-    DG_CHECK(unresolved.empty());
+    params = rt.rank_parameters(4, 1);
     DG_CHECK_EQ(params.glass_abv_multiplier, 3);
-    params = rt.rank_parameters(8, 0, &unresolved);
-    DG_CHECK(unresolved.empty());
+    params = rt.rank_parameters(8, 0);
     DG_CHECK_EQ(params.coin_spin_speed_percent, 100);
-    params = rt.rank_parameters(8, 1, &unresolved);
-    DG_CHECK(unresolved.empty());
+    params = rt.rank_parameters(8, 1);
     DG_CHECK_EQ(params.coin_spin_speed_percent, 50);
-    params = rt.rank_parameters(999, 0, &unresolved);
-    DG_CHECK(unresolved.empty());
+    params = rt.rank_parameters(999, 0);
     DG_CHECK(params.effects.empty());
   }
 

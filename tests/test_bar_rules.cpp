@@ -2245,24 +2245,22 @@ DG_TEST(bar_rules_card_requirements_and_blockers) {
 DG_TEST(bar_rules_rank_parameters) {
   const RulesCatalog& catalog = default_catalog();
 
-  // 0001 Check: extra check chance 0/30/60/90, no unresolved.
+  // 0001 Check: extra check chance 0/30/60/90 (all ranks recovered).
   const int check_expected[4] = {0, 30, 60, 90};
   for (int rank = 0; rank < 4; ++rank) {
-    std::string_view unresolved = "sentinel";
-    const SkillRankParameters p = rank_parameters(catalog, 1, rank, &unresolved);
+    const SkillRankParameters p = rank_parameters(catalog, 1, rank);
     DG_CHECK_EQ(p.skill_id, 1);
     DG_CHECK_EQ(p.rank, rank);
     DG_CHECK_EQ(p.extra_check_chance, check_expected[rank]);
     DG_CHECK_EQ(p.effects.size(), 1u);
     DG_CHECK_EQ(static_cast<int>(p.effects[0].effect),
                 static_cast<int>(EffectClass::CheckGlassAlcohol));
-    DG_CHECK(unresolved.empty());
   }
 
   // 0002 Double-Fist: 0/10/25/50 halve chance; rank0 only SelectGlassTwice.
   const int halve_expected[4] = {0, 10, 25, 50};
   for (int rank = 0; rank < 4; ++rank) {
-    const SkillRankParameters p = rank_parameters(catalog, 2, rank, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 2, rank);
     DG_CHECK_EQ(p.halve_gain_chance, halve_expected[rank]);
     DG_CHECK_EQ(p.effects.size(), rank == 0 ? 1u : 2u);
   }
@@ -2271,29 +2269,26 @@ DG_TEST(bar_rules_rank_parameters) {
   const int cool_into[4] = {-8, -8, -8, -10};
   const int cool_max[4] = {-3, -2, -1, -1};
   for (int rank = 0; rank < 4; ++rank) {
-    const SkillRankParameters p = rank_parameters(catalog, 3, rank, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 3, rank);
     DG_CHECK_EQ(p.intoxication_delta, cool_into[rank]);
     DG_CHECK_EQ(p.alcohol_max_delta, cool_max[rank]);
   }
 
   // 0004 Demon's Blessing: rank0 payload absent -> BP CDO x2 (U22 resolved), 3/4/5.
   {
-    std::string_view unresolved = "sentinel";
-    SkillRankParameters p = rank_parameters(catalog, 4, 0, &unresolved);
+    SkillRankParameters p = rank_parameters(catalog, 4, 0);
     DG_CHECK_EQ(p.glass_abv_multiplier, 2);
-    DG_CHECK(unresolved.empty());
-    p = rank_parameters(catalog, 4, 1, &unresolved);
+    p = rank_parameters(catalog, 4, 1);
     DG_CHECK_EQ(p.glass_abv_multiplier, 3);
-    DG_CHECK(unresolved.empty());
-    DG_CHECK_EQ(rank_parameters(catalog, 4, 2, nullptr).glass_abv_multiplier, 4);
-    DG_CHECK_EQ(rank_parameters(catalog, 4, 3, nullptr).glass_abv_multiplier, 5);
+    DG_CHECK_EQ(rank_parameters(catalog, 4, 2).glass_abv_multiplier, 4);
+    DG_CHECK_EQ(rank_parameters(catalog, 4, 3).glass_abv_multiplier, 5);
   }
 
   // 0005 Bell of Confusion: 2 glasses, success 50/70/90/100, fail 50/30/10/0.
   const int bell_success[4] = {50, 70, 90, 100};
   const int bell_fail[4] = {50, 30, 10, 0};
   for (int rank = 0; rank < 4; ++rank) {
-    const SkillRankParameters p = rank_parameters(catalog, 5, rank, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 5, rank);
     DG_CHECK_EQ(p.fam_drinks_glasses, 2);
     DG_CHECK_EQ(p.success_chance, bell_success[rank]);
     DG_CHECK_EQ(p.fail_chance, bell_fail[rank]);
@@ -2303,7 +2298,7 @@ DG_TEST(bar_rules_rank_parameters) {
   const int bt_chance[4] = {0, 50, 100, 100};
   const int bt_count[4] = {0, 1, 1, 2};
   for (int rank = 0; rank < 4; ++rank) {
-    const SkillRankParameters p = rank_parameters(catalog, 6, rank, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 6, rank);
     DG_CHECK(p.smashes_glass);
     DG_CHECK_EQ(p.draw_check_chance, bt_chance[rank]);
     DG_CHECK_EQ(p.draw_check_count, bt_count[rank]);
@@ -2311,35 +2306,30 @@ DG_TEST(bar_rules_rank_parameters) {
 
   // 0007 Doping: raw AddDrawCardByAlcohol -1..-4 -> liver tier 1..4, card 101..104.
   for (int rank = 0; rank < 4; ++rank) {
-    const SkillRankParameters p = rank_parameters(catalog, 7, rank, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 7, rank);
     DG_CHECK_EQ(p.liver_tier, rank + 1);
     DG_CHECK_EQ(p.liver_card_id, 101 + rank);
   }
 
   // 0008 Heaven or Hell: rank0 payload absent -> CDO 100% spin speed (U22 resolved).
   {
-    std::string_view unresolved = "sentinel";
-    SkillRankParameters p = rank_parameters(catalog, 8, 0, &unresolved);
+    SkillRankParameters p = rank_parameters(catalog, 8, 0);
     DG_CHECK_EQ(p.coin_spin_speed_percent, 100);
-    DG_CHECK(unresolved.empty());
-    p = rank_parameters(catalog, 8, 1, &unresolved);
+    p = rank_parameters(catalog, 8, 1);
     DG_CHECK_EQ(p.coin_spin_speed_percent, 50);
     DG_CHECK_EQ(p.coin_spin_animation_enum, 2);
-    DG_CHECK(unresolved.empty());
-    DG_CHECK_EQ(rank_parameters(catalog, 8, 2, nullptr).coin_spin_speed_percent, 25);
-    DG_CHECK_EQ(rank_parameters(catalog, 8, 2, nullptr).coin_spin_animation_enum, 3);
-    DG_CHECK_EQ(rank_parameters(catalog, 8, 3, nullptr).coin_spin_speed_percent, 10);
-    DG_CHECK_EQ(rank_parameters(catalog, 8, 3, nullptr).coin_spin_animation_enum, 4);
+    DG_CHECK_EQ(rank_parameters(catalog, 8, 2).coin_spin_speed_percent, 25);
+    DG_CHECK_EQ(rank_parameters(catalog, 8, 2).coin_spin_animation_enum, 3);
+    DG_CHECK_EQ(rank_parameters(catalog, 8, 3).coin_spin_speed_percent, 10);
+    DG_CHECK_EQ(rank_parameters(catalog, 8, 3).coin_spin_animation_enum, 4);
   }
 
   // 0009 Pukey Kiss: shifts gain; ClearCards queue 0/1/2/3 Check replacements
   // on the next draw (U15 resolved).
   for (int rank = 0; rank < 4; ++rank) {
-    std::string_view unresolved = "sentinel";
-    const SkillRankParameters p = rank_parameters(catalog, 9, rank, &unresolved);
+    const SkillRankParameters p = rank_parameters(catalog, 9, rank);
     DG_CHECK(p.shifts_gain_to_fam);
     DG_CHECK_EQ(p.forced_check_cards, rank);
-    DG_CHECK(unresolved.empty());
     bool has_clear = false;
     for (const SkillEffectRef& e : p.effects) {
       if (e.effect == EffectClass::ClearCards) {
@@ -2353,33 +2343,31 @@ DG_TEST(bar_rules_rank_parameters) {
   // 0010 Resetting Shot: rerolls hand; bonus check chance 0/25/50/100.
   const int reset_chance[4] = {0, 25, 50, 100};
   for (int rank = 0; rank < 4; ++rank) {
-    const SkillRankParameters p = rank_parameters(catalog, 10, rank, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 10, rank);
     DG_CHECK(p.rerolls_hand_cards);
     DG_CHECK_EQ(p.bonus_check_chance, reset_chance[rank]);
   }
 
   // Buff cards carry no active rank parameters; unknown skill/rank -> empty.
   {
-    const SkillRankParameters p = rank_parameters(catalog, 101, 0, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 101, 0);
     DG_CHECK_EQ(p.skill_id, 101);
     DG_CHECK_EQ(p.rank, 0);
     DG_CHECK(p.effects.size() == 1u);
     DG_CHECK(p.effects[0].effect == EffectClass::OffsetAlcoholResult);
   }
   {
-    const SkillRankParameters p = rank_parameters(catalog, 1, 4, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 1, 4);
     DG_CHECK_EQ(p.skill_id, 1);
     DG_CHECK(p.effects.empty());
   }
   {
-    const SkillRankParameters p = rank_parameters(catalog, 1, -1, nullptr);
+    const SkillRankParameters p = rank_parameters(catalog, 1, -1);
     DG_CHECK(p.effects.empty());
   }
   {
-    std::string_view unresolved = "keep";
-    const SkillRankParameters p = rank_parameters(catalog, 999, 0, &unresolved);
+    const SkillRankParameters p = rank_parameters(catalog, 999, 0);
     DG_CHECK(p.effects.empty());
-    DG_CHECK(unresolved.empty());
   }
 }
 
