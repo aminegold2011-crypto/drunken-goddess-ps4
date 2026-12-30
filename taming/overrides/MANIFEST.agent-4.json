@@ -17,10 +17,10 @@
       "errors": 16422,
       "files_with_errors": 270
     },
-    "after_these_10_files": {
+    "after_these_11_files": {
       "sources": 388,
-      "errors": 16281,
-      "files_with_errors": 260
+      "errors": 16273,
+      "files_with_errors": 259
     },
     "exit": 1,
     "note": "exit=1 is expected while the raw tree still has 260 unresolved files; all files delivered here compile with 0 errors and contain 0 decompiler markers."
@@ -135,12 +135,22 @@
       "markers_after": 0,
       "sha256_raw": "bd7bec79c79f983d5da6281ff42d2cf9c0626235921ec6a0a22fffd5405cf427",
       "sha256_repaired": "8bfe091a71b1df6ebfd0e4d160da29b683c510b13fd94d35b71bfb58da424eca"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/SuspicionCalc.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/SuspicionCalc.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 8,
+      "errors_after": 0,
+      "markers_before": 33,
+      "markers_after": 0,
+      "sha256_raw": "c95b0e742735d524992977f0dd1f5ef0eca7ba562e8562acc08fc6ae6207e26f",
+      "sha256_repaired": "fe9a2990808935bcdc44cd2e6d76042e35546eafbac703fcb5e8e2e7a7aab01a"
     }
   ],
-  "in_progress_not_yet_delivered": [
-    "Reception/Controllers/SuspicionCalc.cs"
-  ],
+  "in_progress_not_yet_delivered": [],
   "inferences": [
+    "SuspicionCalc.GetTouchBase: the 6-case jump table at 0x1804879D4 is missing from the recovered ISIL (unresolved indirect jump) and no native binary is present in the artifacts; per-category base values INFERRED as Body1=1f, Body2=2f, Body3=3f, Genital1=4f, Genital2=5f, Genital3=6f (fallback 0f for invalid category is IL-confirmed). All other SuspicionCalc methods are reconstructed from ISIL/raw: CalculateTouchSuspicion route/face multipliers and idle minimum, CalculateOrderSuspicion ranges 5-7/3-5/1-3, IsLewdCommand 22 non-lewd command ids + conditional order.parade_rest(_stop), CalculateOutfitStateSuspicion Off/indices max logic, GetGuestDistanceMultiplier 3/2/face multipliers, CalculateMasturbationSuspicion.",
     "TransparencyToggle.Restore: badge alpha restored to 1f (constant lost by Cpp2IL; unconditional set_color loop preserved from IL).",
     "OutfitCoverRules.DetermineCovering: parameter slot shift from hidden ValueTuple return buffer resolved (is*Exposed called on outfit; thresholds 5/2/4 compared on tier); final swap applied when pose == DanaPose.C (5).",
     "DanaWorkVibrate: coroutine state machine, FindActiveArmGameObject and Update guard reconstructed from IL; DOShakePosition strength Vector3, randomness/snapping/fadeOut/randomnessMode arguments are lost by Cpp2IL (locals unassigned in ISIL) and use documented plausible DOTween values (0.15s, Vector3(0.02,0.02,0), vibrato 2, randomness 45f, snapping false, fadeOut true, ShakeRandomnessMode.Full).",
