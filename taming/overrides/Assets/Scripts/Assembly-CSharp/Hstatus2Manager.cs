@@ -169,10 +169,6 @@ public class Hstatus2Manager : MonoBehaviour
 
 	public void UpdateHstatus2()
 	{
-		//IL_0036: Expected Obj, but got I4
-		//IL_0067: Expected Obj, but got I4
-		//IL_0098: Expected Obj, but got I4
-		//IL_00c9: Expected Obj, but got I4
 		int num = PlayerPrefs.GetInt("Language", 1);
 		bool active = num == 0;
 		textJP.SetActive(active);

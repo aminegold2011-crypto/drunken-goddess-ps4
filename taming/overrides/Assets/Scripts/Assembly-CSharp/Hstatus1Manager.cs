@@ -122,11 +122,6 @@ public class Hstatus1Manager : MonoBehaviour
 	{
 		get
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6847]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
 			return StatusText.S("hstatus1.days_ago_text");
 		}
 	}
@@ -135,11 +130,6 @@ public class Hstatus1Manager : MonoBehaviour
 	{
 		get
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6848]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
 			return StatusText.S("hstatus1.one_day_ago_text");
 		}
 	}
@@ -148,11 +138,6 @@ public class Hstatus1Manager : MonoBehaviour
 	{
 		get
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6849]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
 			return StatusText.S("hstatus1.today_text");
 		}
 	}
@@ -161,11 +146,6 @@ public class Hstatus1Manager : MonoBehaviour
 	{
 		get
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A684A]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
 			return StatusText.S("hstatus1.last_masturbation_format");
 		}
 	}
@@ -174,11 +154,6 @@ public class Hstatus1Manager : MonoBehaviour
 	{
 		get
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A684B]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
 			return StatusText.S("hstatus1.virgin_text");
 		}
 	}
@@ -187,21 +162,12 @@ public class Hstatus1Manager : MonoBehaviour
 	{
 		get
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A684C]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
 			return StatusText.S("hstatus1.experienced_text");
 		}
 	}
 
 	public void UpdateHstatus1()
 	{
-		//IL_0036: Expected Obj, but got I4
-		//IL_0067: Expected Obj, but got I4
-		//IL_0098: Expected Obj, but got I4
-		//IL_00c9: Expected Obj, but got I4
 		int num = PlayerPrefs.GetInt("Language", 1);
 		bool active = num == 0;
 		textJP.SetActive(active);
