@@ -1,0 +1,1476 @@
+{
+ "schema": "dgps4.agent51.p49_manifest/2",
+ "task": "p49",
+ "helper": "agent-51",
+ "trace_schema": "dgps4.capture_trace/1",
+ "shot_encoding": {
+  "file_pattern": "shots/<timestamped-name>.png.b64",
+  "encoding": "standard base64 (RFC 4648) of the exact PNG bytes, 76-column lines, LF terminated",
+  "decode": "python -c \"import base64,sys,pathlib; pathlib.Path(sys.argv[1]).write_bytes(base64.b64decode(''.join(open(sys.argv[2]).read().split())))\" out.png shots/<name>.png.b64",
+  "sidecar": "shots/<name>.png.sha256 is sha256sum-compatible for the decoded PNG",
+  "reason": "fleet delivery policy forbids committing raw .png image files; base64 preserves the exact captured PNG bytes and hashes"
+ },
+ "session": {
+  "kind": "seeded-save Continue late-flow capture on the original exe (D3D11 WARP): real in-game autosave GameData.sav + SystemData.sav -> title Continue -> bar round -> LEVEL result -> pause/settings -> title -> Continue exploration -> search branch",
+  "driver_name": "p49_agent51_continue",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_bytes": 151393064,
+  "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+  "host": "runnervm4wwbs",
+  "user": "runneradmin",
+  "windows": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "captured_utc": "2026-12-30T10:56:02.261Z",
+  "input_mode": "auto",
+  "trace_schema": "dgps4.capture_trace/1",
+  "raw_shot_count": 87,
+  "raw_input_count": 68,
+  "raw_record_count": 705
+ },
+ "driver": {
+  "name": "p49_agent51_continue",
+  "script": "tools/rev/capture/p49_agent51_continue.py",
+  "publish_script": "tools/rev/capture/p49_agent51_publish.py",
+  "verify_script": "tools/rev/capture/p49_agent51_verify.py",
+  "launch": true,
+  "task_name": "DG_A51_P49_CONT",
+  "seed_saves": {
+   "GameData.sav": {
+    "size": 2190,
+    "sha256": "03258026aa95d6279052c046d9e54fd169d243c592f564df1a4900935fae9193"
+   },
+   "SystemData.sav": {
+    "size": 1866,
+    "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+   }
+  },
+  "golden_manifest_replayed": "analysis/rev/captures/golden_manifest.json",
+  "golden_manifest_sha256": "83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f",
+  "golden_manifest_source_file": "golden_manifest_p02_source.json",
+  "golden_refs_used_file": "golden_refs_used.json",
+  "state_created_utc": "2026-12-30T10:56:01.096Z",
+  "state_updated_utc": "2026-12-30T11:30:04.104Z",
+  "all_state_stages": [
+   "seed_title_continue",
+   "continue_bar_round1",
+   "continue_bar_round1_b",
+   "ingame_pause_menu",
+   "ingame_settings_general",
+   "ingame_settings_sound",
+   "ingame_settings_language",
+   "back_to_pause",
+   "pause_closed",
+   "bar_resumed",
+   "drink_select",
+   "turn2_board_ready",
+   "turn2_viewhand",
+   "turn2_after_viewhand_back",
+   "level_popup",
+   "level_stats_screen"
+  ],
+  "state_stage_count": 16,
+  "state_matched_golden_stages": [
+   "seed_title_continue",
+   "continue_bar_round1",
+   "continue_bar_round1_b",
+   "ingame_pause_menu",
+   "ingame_settings_general",
+   "ingame_settings_language",
+   "bar_resumed",
+   "drink_select",
+   "turn2_viewhand",
+   "level_popup",
+   "level_stats_screen"
+  ]
+ },
+ "trace": {
+  "file": "trace.jsonl",
+  "sha256": "2fa91e578cb3c0ac5ef1d9c0a0d905cc76fc68b0984b754f86bef394a782a791",
+  "bytes": 175980,
+  "record_count": 705,
+  "record_type_counts": {
+   "ctl_step": 181,
+   "input": 68,
+   "marker": 2,
+   "process_launch": 1,
+   "screenshot": 87,
+   "session_start": 2,
+   "step_begin": 181,
+   "step_end": 181,
+   "window_found": 1,
+   "window_positioned": 1
+  },
+  "first_ts_utc": "2026-12-30T10:56:02.463Z",
+  "last_ts_utc": "2026-12-30T11:29:53.392Z"
+ },
+ "env_file": "env.json",
+ "driver_log_file": "driver_log.jsonl",
+ "segments": [
+  {
+   "id": "boot_title",
+   "capture_count": 1,
+   "stages": [
+    "seed_title_continue"
+   ]
+  },
+  {
+   "id": "bar_round",
+   "capture_count": 7,
+   "stages": [
+    "continue_bar_round1",
+    "continue_bar_round1_b",
+    "bar_resumed",
+    "drink_select",
+    "turn2_board_ready",
+    "turn2_viewhand",
+    "turn2_after_viewhand_back"
+   ]
+  },
+  {
+   "id": "pause_settings",
+   "capture_count": 6,
+   "stages": [
+    "ingame_pause_menu",
+    "ingame_settings_general",
+    "ingame_settings_sound",
+    "ingame_settings_language",
+    "back_to_pause",
+    "pause_closed"
+   ]
+  },
+  {
+   "id": "result",
+   "capture_count": 2,
+   "stages": [
+    "level_popup",
+    "level_stats_screen"
+   ]
+  }
+ ],
+ "curated_screenshots": [
+  {
+   "order": 1,
+   "stage": "seed_title_continue",
+   "file": "shots/012_title_wait_12.png.b64",
+   "png_name": "012_title_wait_12.png",
+   "encoding": "base64-png",
+   "segment": "boot_title",
+   "state": "title_main_menu_continue_lit",
+   "description": "title screen after seeded SystemData.sav: Continue enabled (139_title_after_save_b)",
+   "tag": "title_wait_12",
+   "trace_seq": 86,
+   "ts_utc": "2026-12-30T11:00:34.256Z",
+   "t_ms": 272249,
+   "width": 960,
+   "height": 540,
+   "bytes": 578341,
+   "sha256": "b86603c02d6d7dca25d0d15e8759883685121009bdb1698842a7d003c4ac0572",
+   "b64_sha256": "14a64dcfc87df25f6b98b9a619e27d5df146703d3adf2aae97b4c59d9ee37d85",
+   "b64_bytes": 781271,
+   "frame_sha256": "ed3ee5cc72d1167c0ab53d7ceaf719fa9f3261f087e5322ad4e1a55043407df8",
+   "stats": {
+    "mean_luma": 40.908,
+    "std_luma": 35.339,
+    "lit_ratio": 0.67515,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "title_after_save_b",
+   "golden_reference_file": "139_title_after_save_b.png",
+   "golden_reference_score_measured": 0.0546,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.0546,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 33,
+      "ts_utc": "2026-12-30T10:57:13.434Z",
+      "t_ms": 71436,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 100,
+      "mode": "sendinput",
+      "wait_ms": 3000
+     }
+    ]
+   }
+  },
+  {
+   "order": 2,
+   "stage": "continue_bar_round1",
+   "file": "shots/022_continue_bar2_02.png.b64",
+   "png_name": "022_continue_bar2_02.png",
+   "encoding": "base64-png",
+   "segment": "bar_round",
+   "state": "bar_round1_turn1",
+   "description": "Continue from seeded autosave -> bar Level 1 Round 1 Turn 1 board",
+   "tag": "continue_bar2_02",
+   "trace_seq": 146,
+   "ts_utc": "2026-12-30T11:03:27.596Z",
+   "t_ms": 445589,
+   "width": 960,
+   "height": 540,
+   "bytes": 721523,
+   "sha256": "9c8b8cb58a6595921068bb0c082eee98d03c7831c22680ce8e7d1a2b6fcd2c88",
+   "b64_sha256": "1946a182dac3a42be52326ef9e57cc4637bf3157dfeb055b00fd7c8235f0aec4",
+   "b64_bytes": 974691,
+   "frame_sha256": "bf62a91249c194ca09e869900045865178ccb731010891593d02f13440ddb139",
+   "stats": {
+    "mean_luma": 69.892,
+    "std_luma": 68.854,
+    "lit_ratio": 0.67076,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "bar_viewhand",
+   "golden_reference_file": "058_bar_viewhand.png",
+   "golden_reference_score_measured": 0.0876,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.0876,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 4,
+    "records": [
+     {
+      "seq": 94,
+      "ts_utc": "2026-12-30T11:00:55.157Z",
+      "t_ms": 293151,
+      "action": "mouse",
+      "x": 479,
+      "y": 356,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 98,
+      "ts_utc": "2026-12-30T11:00:56.983Z",
+      "t_ms": 294991,
+      "action": "mouse",
+      "x": 479,
+      "y": 356,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1200
+     },
+     {
+      "seq": 134,
+      "ts_utc": "2026-12-30T11:03:07.251Z",
+      "t_ms": 425243,
+      "action": "mouse",
+      "x": 480,
+      "y": 356,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 138,
+      "ts_utc": "2026-12-30T11:03:08.312Z",
+      "t_ms": 426307,
+      "action": "mouse",
+      "x": 480,
+      "y": 356,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     }
+    ]
+   }
+  },
+  {
+   "order": 3,
+   "stage": "continue_bar_round1_b",
+   "file": "shots/023_continue_bar_round1_b.png.b64",
+   "png_name": "023_continue_bar_round1_b.png",
+   "encoding": "base64-png",
+   "segment": "bar_round",
+   "state": "bar_round1_turn1",
+   "description": "bar Round 1 Turn 1 board, 1.5 s later",
+   "tag": "continue_bar_round1_b",
+   "trace_seq": 153,
+   "ts_utc": "2026-12-30T11:03:45.105Z",
+   "t_ms": 463098,
+   "width": 960,
+   "height": 540,
+   "bytes": 717779,
+   "sha256": "a9e6d15ac7e2a82bb1518ccad624bafd61364873342408caa09533eef2801c95",
+   "b64_sha256": "df69975cd4b42b4218737d4c74c3749993bd573a6c1a9c4866228b48bba84c86",
+   "b64_bytes": 969633,
+   "frame_sha256": "02ee3bdb518d363d887dff7c848df9aaba42ea32d516705b0185b578762d7495",
+   "stats": {
+    "mean_luma": 68.17,
+    "std_luma": 67.322,
+    "lit_ratio": 0.6709,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "bar_viewhand",
+   "golden_reference_file": "058_bar_viewhand.png",
+   "golden_reference_score_measured": 0.0918,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.0918,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 0,
+    "records": []
+   }
+  },
+  {
+   "order": 4,
+   "stage": "ingame_pause_menu",
+   "file": "shots/026_pause_pre.png.b64",
+   "png_name": "026_pause_pre.png",
+   "encoding": "base64-png",
+   "segment": "pause_settings",
+   "state": "ingame_pause_menu",
+   "description": "ESC in-round -> pause menu overlay on the bar screen",
+   "tag": "pause_pre",
+   "trace_seq": 169,
+   "ts_utc": "2026-12-30T11:08:26.331Z",
+   "t_ms": 744323,
+   "width": 960,
+   "height": 540,
+   "bytes": 422936,
+   "sha256": "f7c58fe87439db04f5214828cb7df84145adb630862c5c76fef5b0bde694161e",
+   "b64_sha256": "0b886c7c24aab7c454c2c26a0f2312eda4770ac5f726c9891c7b9d19bc439d9e",
+   "b64_bytes": 571336,
+   "frame_sha256": "480542c2442d98b0743125bea02e053f9da1a45055b0aba2a6d9b41e47fe267f",
+   "stats": {
+    "mean_luma": 41.318,
+    "std_luma": 43.396,
+    "lit_ratio": 0.58844,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "ingame_pause4",
+   "golden_reference_file": "127_ingame_pause4.png",
+   "golden_reference_score_measured": 0.0491,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.0491,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 157,
+      "ts_utc": "2026-12-30T11:03:56.615Z",
+      "t_ms": 474607,
+      "action": "key",
+      "key": "ESC",
+      "vk": 27,
+      "scan": 1,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1800
+     }
+    ]
+   }
+  },
+  {
+   "order": 5,
+   "stage": "ingame_settings_general",
+   "file": "shots/027_settings_gen_01.png.b64",
+   "png_name": "027_settings_gen_01.png",
+   "encoding": "base64-png",
+   "segment": "pause_settings",
+   "state": "ingame_settings_general",
+   "description": "in-game Settings General tab (opened from pause menu)",
+   "tag": "settings_gen_01",
+   "trace_seq": 181,
+   "ts_utc": "2026-12-30T11:09:08.913Z",
+   "t_ms": 786905,
+   "width": 960,
+   "height": 540,
+   "bytes": 369269,
+   "sha256": "a918cdf188593bcf383c05b443acaf89c5f82576b91a71843e47a8e49eb92556",
+   "b64_sha256": "566399d3f4f16783b7315284546a6c9dd99e86947bdaedf1161e6a8e8c13489f",
+   "b64_bytes": 498839,
+   "frame_sha256": "7d53100bde3c60d03d64c977785bc680718a7fd23e7376ee691ef44d5788c487",
+   "stats": {
+    "mean_luma": 34.955,
+    "std_luma": 44.994,
+    "lit_ratio": 0.44152,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "ingame_settings2",
+   "golden_reference_file": "129_ingame_settings2.png",
+   "golden_reference_score_measured": 0.033,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.033,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 173,
+      "ts_utc": "2026-12-30T11:08:50.957Z",
+      "t_ms": 768951,
+      "action": "mouse",
+      "x": 640,
+      "y": 263,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 177,
+      "ts_utc": "2026-12-30T11:08:59.550Z",
+      "t_ms": 777542,
+      "action": "mouse",
+      "x": 640,
+      "y": 263,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2200
+     }
+    ]
+   }
+  },
+  {
+   "order": 6,
+   "stage": "ingame_settings_sound",
+   "file": "shots/028_settings_sound.png.b64",
+   "png_name": "028_settings_sound.png",
+   "encoding": "base64-png",
+   "segment": "pause_settings",
+   "state": "ingame_settings_sound",
+   "description": "in-game Settings Sound tab (click 482,156)",
+   "tag": "settings_sound",
+   "trace_seq": 193,
+   "ts_utc": "2026-12-30T11:09:40.564Z",
+   "t_ms": 818556,
+   "width": 960,
+   "height": 540,
+   "bytes": 389082,
+   "sha256": "03a89505213abdf3ee710f56fb091b6db903223c94fb2f410498fbbf3ae28b70",
+   "b64_sha256": "bed39df4a5bcd0a965ded5de33c17ef08fca2cb78991b099d1e51eede85708ec",
+   "b64_bytes": 525602,
+   "frame_sha256": "4d1bc767e9e2c7c0c15c17350cd613bbbc79402644fc073da4d2f6c7651320a4",
+   "stats": {
+    "mean_luma": 38.62,
+    "std_luma": 39.299,
+    "lit_ratio": 0.57012,
+    "sample_step": 2
+   },
+   "golden_reference_tag": null,
+   "golden_reference_file": null,
+   "golden_reference_score_measured": null,
+   "golden_reference_match": false,
+   "driver_stage_score": 0.2251,
+   "driver_stage_match": null,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 185,
+      "ts_utc": "2026-12-30T11:09:29.806Z",
+      "t_ms": 807799,
+      "action": "mouse",
+      "x": 482,
+      "y": 156,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 189,
+      "ts_utc": "2026-12-30T11:09:33.179Z",
+      "t_ms": 811172,
+      "action": "mouse",
+      "x": 482,
+      "y": 156,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     }
+    ]
+   }
+  },
+  {
+   "order": 7,
+   "stage": "ingame_settings_language",
+   "file": "shots/029_settings_lang_01.png.b64",
+   "png_name": "029_settings_lang_01.png",
+   "encoding": "base64-png",
+   "segment": "pause_settings",
+   "state": "ingame_settings_language",
+   "description": "in-game Settings Language tab",
+   "tag": "settings_lang_01",
+   "trace_seq": 205,
+   "ts_utc": "2026-12-30T11:10:18.644Z",
+   "t_ms": 856636,
+   "width": 960,
+   "height": 540,
+   "bytes": 435068,
+   "sha256": "0918244d44142703850d20c88dbb909aba9eef8c8fedd8c3acc85966920531fc",
+   "b64_sha256": "45858fa3f56f6eebdca39331e5b02d547b412b749b0bcd8f043fc2c4ba272b9a",
+   "b64_bytes": 587725,
+   "frame_sha256": "fad69efda66a61cbae2777dadeb3dfd48ba522938426c4e7d0504eee2ac2ec22",
+   "stats": {
+    "mean_luma": 41.694,
+    "std_luma": 39.221,
+    "lit_ratio": 0.61006,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "settings_language",
+   "golden_reference_file": "012_settings_language.png",
+   "golden_reference_score_measured": 0.0516,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.0516,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 197,
+      "ts_utc": "2026-12-30T11:10:01.928Z",
+      "t_ms": 839921,
+      "action": "mouse",
+      "x": 749,
+      "y": 156,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 201,
+      "ts_utc": "2026-12-30T11:10:09.791Z",
+      "t_ms": 847784,
+      "action": "mouse",
+      "x": 749,
+      "y": 156,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     }
+    ]
+   }
+  },
+  {
+   "order": 8,
+   "stage": "back_to_pause",
+   "file": "shots/030_back_to_pause.png.b64",
+   "png_name": "030_back_to_pause.png",
+   "encoding": "base64-png",
+   "segment": "pause_settings",
+   "state": "back_to_pause",
+   "description": "Back from Settings Language tab -> pause menu again",
+   "tag": "back_to_pause",
+   "trace_seq": 217,
+   "ts_utc": "2026-12-30T11:10:51.126Z",
+   "t_ms": 889119,
+   "width": 960,
+   "height": 540,
+   "bytes": 423388,
+   "sha256": "a3c69842c99a7e74607e5598c674b75351b800259f901943ac0d9dc18ecaa8a7",
+   "b64_sha256": "f14e71f0f42dd7ee3b3c1931bcc8abb1803f747c2bad7363e7d81c6c63deeb04",
+   "b64_bytes": 571948,
+   "frame_sha256": "f5aad5206d86d556add3ec173ee2e7c0161ea9e3bf7a4d3d2d19a82b394dc5c0",
+   "stats": {
+    "mean_luma": 41.471,
+    "std_luma": 43.378,
+    "lit_ratio": 0.58769,
+    "sample_step": 2
+   },
+   "golden_reference_tag": null,
+   "golden_reference_file": null,
+   "golden_reference_score_measured": null,
+   "golden_reference_match": false,
+   "driver_stage_score": 0.0734,
+   "driver_stage_match": null,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 209,
+      "ts_utc": "2026-12-30T11:10:38.852Z",
+      "t_ms": 876847,
+      "action": "mouse",
+      "x": 810,
+      "y": 450,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 213,
+      "ts_utc": "2026-12-30T11:10:45.370Z",
+      "t_ms": 883363,
+      "action": "mouse",
+      "x": 810,
+      "y": 450,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     }
+    ]
+   }
+  },
+  {
+   "order": 9,
+   "stage": "pause_closed",
+   "file": "shots/031_pause_closed.png.b64",
+   "png_name": "031_pause_closed.png",
+   "encoding": "base64-png",
+   "segment": "pause_settings",
+   "state": "pause_closed",
+   "description": "pause closed (resume button) -> back to bar screen",
+   "tag": "pause_closed",
+   "trace_seq": 229,
+   "ts_utc": "2026-12-30T11:11:13.171Z",
+   "t_ms": 911164,
+   "width": 960,
+   "height": 540,
+   "bytes": 728990,
+   "sha256": "37601f5ef954fd7618048d5624a0f8d7cff4e619ea0b764a9642227628099b1e",
+   "b64_sha256": "797eb01350ab52b2c2f163273da0247d133c5b5d1a6b763a491c580ccd78d0d2",
+   "b64_bytes": 984778,
+   "frame_sha256": "b42957b17fb76df058b37de89a6ea7411b597b0b96953f71ceee406835f1689c",
+   "stats": {
+    "mean_luma": 45.334,
+    "std_luma": 52.017,
+    "lit_ratio": 0.54589,
+    "sample_step": 2
+   },
+   "golden_reference_tag": null,
+   "golden_reference_file": null,
+   "golden_reference_score_measured": null,
+   "golden_reference_match": false,
+   "driver_stage_score": 0.2372,
+   "driver_stage_match": null,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 221,
+      "ts_utc": "2026-12-30T11:11:04.454Z",
+      "t_ms": 902447,
+      "action": "mouse",
+      "x": 810,
+      "y": 450,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 225,
+      "ts_utc": "2026-12-30T11:11:07.401Z",
+      "t_ms": 905395,
+      "action": "mouse",
+      "x": 810,
+      "y": 450,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     }
+    ]
+   }
+  },
+  {
+   "order": 10,
+   "stage": "bar_resumed",
+   "file": "shots/032_bar_resumed_01.png.b64",
+   "png_name": "032_bar_resumed_01.png",
+   "encoding": "base64-png",
+   "segment": "bar_round",
+   "state": "bar_resumed",
+   "description": "bar Round 1 Turn 1 resumed after closing pause/settings",
+   "tag": "bar_resumed_01",
+   "trace_seq": 236,
+   "ts_utc": "2026-12-30T11:11:28.814Z",
+   "t_ms": 926806,
+   "width": 960,
+   "height": 540,
+   "bytes": 682242,
+   "sha256": "ef1469d595f6d2890717d34473944e50575b22325a28632c5331e303638ec424",
+   "b64_sha256": "57e2284e5c48d179b7e7c935e50e5b5b41b00da8d954996efd5e3ec0b557f66d",
+   "b64_bytes": 921626,
+   "frame_sha256": "d9463bfecab17a3cd6f7cb7a116df2725d881385dfb2b1a29123dbb1c75812af",
+   "stats": {
+    "mean_luma": 64.064,
+    "std_luma": 65.806,
+    "lit_ratio": 0.6484,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "bar_idle_1",
+   "golden_reference_file": "057_bar_idle_1.png",
+   "golden_reference_score_measured": 0.1072,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.1072,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 0,
+    "records": []
+   }
+  },
+  {
+   "order": 11,
+   "stage": "drink_select",
+   "file": "shots/042_drink_select_01.png.b64",
+   "png_name": "042_drink_select_01.png",
+   "encoding": "base64-png",
+   "segment": "bar_round",
+   "state": "drink_select",
+   "description": "drink selection: 3 glasses with ? marks, Choose, View Status",
+   "tag": "drink_select_01",
+   "trace_seq": 342,
+   "ts_utc": "2026-12-30T11:14:40.829Z",
+   "t_ms": 1118821,
+   "width": 960,
+   "height": 540,
+   "bytes": 746759,
+   "sha256": "d2ab63830429f4eac7729ef337d56d7c067e645a46c616760e683b13f9950d5f",
+   "b64_sha256": "2b2fbea77246321c3067309878271755b100c400c838b47b915b0451bd3be0ed",
+   "b64_bytes": 1008782,
+   "frame_sha256": "21c2b5912cbd56ecfaff08100d0a62ee4540c437370cbb3762bc3870f601aa18",
+   "stats": {
+    "mean_luma": 55.132,
+    "std_luma": 60.33,
+    "lit_ratio": 0.55441,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "drink_choose_mid",
+   "golden_reference_file": "086_drink_choose_mid.png",
+   "golden_reference_score_measured": 0.061,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.061,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 14,
+    "records": [
+     {
+      "seq": 244,
+      "ts_utc": "2026-12-30T11:11:42.575Z",
+      "t_ms": 940568,
+      "action": "mouse",
+      "x": 855,
+      "y": 265,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 248,
+      "ts_utc": "2026-12-30T11:11:43.870Z",
+      "t_ms": 941862,
+      "action": "mouse",
+      "x": 855,
+      "y": 265,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 256,
+      "ts_utc": "2026-12-30T11:12:03.638Z",
+      "t_ms": 961634,
+      "action": "mouse",
+      "x": 680,
+      "y": 323,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 260,
+      "ts_utc": "2026-12-30T11:12:05.169Z",
+      "t_ms": 963165,
+      "action": "mouse",
+      "x": 680,
+      "y": 323,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 268,
+      "ts_utc": "2026-12-30T11:12:23.153Z",
+      "t_ms": 981146,
+      "action": "mouse",
+      "x": 110,
+      "y": 432,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 272,
+      "ts_utc": "2026-12-30T11:12:24.791Z",
+      "t_ms": 982784,
+      "action": "mouse",
+      "x": 110,
+      "y": 432,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 280,
+      "ts_utc": "2026-12-30T11:12:42.576Z",
+      "t_ms": 1000569,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 100,
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 288,
+      "ts_utc": "2026-12-30T11:12:59.189Z",
+      "t_ms": 1017182,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 292,
+      "ts_utc": "2026-12-30T11:13:00.774Z",
+      "t_ms": 1018766,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 300,
+      "ts_utc": "2026-12-30T11:13:17.370Z",
+      "t_ms": 1035456,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1200
+     },
+     {
+      "seq": 308,
+      "ts_utc": "2026-12-30T11:13:34.860Z",
+      "t_ms": 1052852,
+      "action": "mouse",
+      "x": 870,
+      "y": 441,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 312,
+      "ts_utc": "2026-12-30T11:13:36.675Z",
+      "t_ms": 1054668,
+      "action": "mouse",
+      "x": 870,
+      "y": 441,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 327,
+      "ts_utc": "2026-12-30T11:14:14.900Z",
+      "t_ms": 1092893,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 331,
+      "ts_utc": "2026-12-30T11:14:16.982Z",
+      "t_ms": 1094975,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     }
+    ]
+   }
+  },
+  {
+   "order": 12,
+   "stage": "turn2_board_ready",
+   "file": "shots/047_after_drink_pre_01.png.b64",
+   "png_name": "047_after_drink_pre_01.png",
+   "encoding": "base64-png",
+   "segment": "bar_round",
+   "state": "turn2_turn2_board",
+   "description": "after first-drink cutscene advance: Turn 2 screen classified as 'turn2_board'",
+   "tag": "after_drink_pre_01",
+   "trace_seq": 376,
+   "ts_utc": "2026-12-30T11:16:07.499Z",
+   "t_ms": 1205492,
+   "width": 960,
+   "height": 540,
+   "bytes": 695753,
+   "sha256": "3d9e506414cc677fd61a909b5a8880adabf356aee97723dd26a72c5537cfd7b9",
+   "b64_sha256": "c86bc8f848acf6078a967bfcdce43effa25d9bbe96337b8437c673de128ff927",
+   "b64_bytes": 939879,
+   "frame_sha256": "628fa529cd7598d6542b19ec65a9bd56b57a0adcbe0fb79a93c18b52f029567b",
+   "stats": {
+    "mean_luma": 64.405,
+    "std_luma": 65.405,
+    "lit_ratio": 0.65471,
+    "sample_step": 2
+   },
+   "golden_reference_tag": null,
+   "golden_reference_file": null,
+   "golden_reference_score_measured": null,
+   "golden_reference_match": false,
+   "driver_stage_score": 0.1018,
+   "driver_stage_match": null,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 346,
+      "ts_utc": "2026-12-30T11:14:54.857Z",
+      "t_ms": 1132849,
+      "action": "mouse",
+      "x": 480,
+      "y": 360,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 350,
+      "ts_utc": "2026-12-30T11:14:56.650Z",
+      "t_ms": 1134642,
+      "action": "mouse",
+      "x": 480,
+      "y": 360,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2400
+     }
+    ]
+   }
+  },
+  {
+   "order": 13,
+   "stage": "turn2_viewhand",
+   "file": "shots/048_turn2_viewhand_probe.png.b64",
+   "png_name": "048_turn2_viewhand_probe.png",
+   "encoding": "base64-png",
+   "segment": "bar_round",
+   "state": "turn2_view_hand",
+   "description": "Turn 2 View Hand overlay (skill card inspect)",
+   "tag": "turn2_viewhand_probe",
+   "trace_seq": 388,
+   "ts_utc": "2026-12-30T11:18:19.859Z",
+   "t_ms": 1337851,
+   "width": 960,
+   "height": 540,
+   "bytes": 884408,
+   "sha256": "88a258f59d4f2d49b89b0c1a7c59b388ab7c8ac996a511fe73391cb7ff1ef309",
+   "b64_sha256": "4ed04fed47615acf3c305766966488d4fcd55da6ed54b6ed6fd2712d0a59baa3",
+   "b64_bytes": 1194728,
+   "frame_sha256": "39bca0e840f8e68088a85f43f6effb88c2d914a58e1f5759f9efe42b34ffa0ec",
+   "stats": {
+    "mean_luma": 55.802,
+    "std_luma": 54.374,
+    "lit_ratio": 0.62171,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "turn2_viewhand",
+   "golden_reference_file": "094_turn2_viewhand.png",
+   "golden_reference_score_measured": 0.195,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.195,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 380,
+      "ts_utc": "2026-12-30T11:18:13.432Z",
+      "t_ms": 1331426,
+      "action": "mouse",
+      "x": 860,
+      "y": 265,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 384,
+      "ts_utc": "2026-12-30T11:18:15.333Z",
+      "t_ms": 1333338,
+      "action": "mouse",
+      "x": 860,
+      "y": 265,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     }
+    ]
+   }
+  },
+  {
+   "order": 14,
+   "stage": "turn2_after_viewhand_back",
+   "file": "shots/050_after_viewhand_back.png.b64",
+   "png_name": "050_after_viewhand_back.png",
+   "encoding": "base64-png",
+   "segment": "bar_round",
+   "state": "turn2_bar",
+   "description": "Back from Turn 2 View Hand overlay",
+   "tag": "after_viewhand_back",
+   "trace_seq": 407,
+   "ts_utc": "2026-12-30T11:18:56.466Z",
+   "t_ms": 1374458,
+   "width": 960,
+   "height": 540,
+   "bytes": 753754,
+   "sha256": "71fb4c746a85749b31cd4c071afdbbbd2e3404119d6081e204485aaabc900e5c",
+   "b64_sha256": "73da4347b3ce4cb176537d9460e5a0aefe8f79659766f4e1663d70cdfc40a1b1",
+   "b64_bytes": 1018232,
+   "frame_sha256": "7979137d5fa1246e751a5cfe5d517dfd5d2148f13fd2a6f344878728befc1df7",
+   "stats": {
+    "mean_luma": 59.613,
+    "std_luma": 53.157,
+    "lit_ratio": 0.74921,
+    "sample_step": 2
+   },
+   "golden_reference_tag": null,
+   "golden_reference_file": null,
+   "golden_reference_score_measured": null,
+   "golden_reference_match": false,
+   "driver_stage_score": 0.3696,
+   "driver_stage_match": null,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 399,
+      "ts_utc": "2026-12-30T11:18:50.653Z",
+      "t_ms": 1368645,
+      "action": "mouse",
+      "x": 812,
+      "y": 449,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 403,
+      "ts_utc": "2026-12-30T11:18:51.893Z",
+      "t_ms": 1369886,
+      "action": "mouse",
+      "x": 812,
+      "y": 449,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     }
+    ]
+   }
+  },
+  {
+   "order": 15,
+   "stage": "level_popup",
+   "file": "shots/074_finish_puke_b.png.b64",
+   "png_name": "074_finish_puke_b.png",
+   "encoding": "base64-png",
+   "segment": "result",
+   "state": "level_popup",
+   "description": "LEVEL tutorial popup with 'Autosave Complete' after round end (118_after_fade)",
+   "tag": "finish_puke_b",
+   "trace_seq": 622,
+   "ts_utc": "2026-12-30T11:26:39.329Z",
+   "t_ms": 1837321,
+   "width": 960,
+   "height": 540,
+   "bytes": 174067,
+   "sha256": "61ec609e7319d26db5d8e887beb1929e22680f3003d2b9635d33dc169eae6d98",
+   "b64_sha256": "c569684b2b4f8b7fe59b409eaffabc6b961329246b6a4531c602ca27209c9130",
+   "b64_bytes": 235146,
+   "frame_sha256": "315b745093fb41f526446073b7fe48a32aae63d6bfcde8ee11e861bb2b6df1ba",
+   "stats": {
+    "mean_luma": 12.164,
+    "std_luma": 32.607,
+    "lit_ratio": 0.12387,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "after_fade",
+   "golden_reference_file": "118_after_fade.png",
+   "golden_reference_score_measured": 0.0,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.0,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 26,
+    "records": [
+     {
+      "seq": 418,
+      "ts_utc": "2026-12-30T11:19:26.266Z",
+      "t_ms": 1404260,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 422,
+      "ts_utc": "2026-12-30T11:19:28.801Z",
+      "t_ms": 1406793,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 437,
+      "ts_utc": "2026-12-30T11:20:08.257Z",
+      "t_ms": 1446250,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 441,
+      "ts_utc": "2026-12-30T11:20:10.613Z",
+      "t_ms": 1448607,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 453,
+      "ts_utc": "2026-12-30T11:20:50.748Z",
+      "t_ms": 1488741,
+      "action": "mouse",
+      "x": 480,
+      "y": 360,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 457,
+      "ts_utc": "2026-12-30T11:20:52.022Z",
+      "t_ms": 1490015,
+      "action": "mouse",
+      "x": 480,
+      "y": 360,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2400
+     },
+     {
+      "seq": 490,
+      "ts_utc": "2026-12-30T11:22:25.847Z",
+      "t_ms": 1583839,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 494,
+      "ts_utc": "2026-12-30T11:22:27.016Z",
+      "t_ms": 1585008,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 506,
+      "ts_utc": "2026-12-30T11:23:00.390Z",
+      "t_ms": 1618383,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 510,
+      "ts_utc": "2026-12-30T11:23:02.148Z",
+      "t_ms": 1620140,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 518,
+      "ts_utc": "2026-12-30T11:23:18.571Z",
+      "t_ms": 1636563,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 522,
+      "ts_utc": "2026-12-30T11:23:20.119Z",
+      "t_ms": 1638112,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 534,
+      "ts_utc": "2026-12-30T11:23:54.593Z",
+      "t_ms": 1672586,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 538,
+      "ts_utc": "2026-12-30T11:23:56.710Z",
+      "t_ms": 1674702,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 546,
+      "ts_utc": "2026-12-30T11:24:17.599Z",
+      "t_ms": 1695592,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 550,
+      "ts_utc": "2026-12-30T11:24:19.950Z",
+      "t_ms": 1697943,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 562,
+      "ts_utc": "2026-12-30T11:24:53.766Z",
+      "t_ms": 1731758,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 566,
+      "ts_utc": "2026-12-30T11:24:54.932Z",
+      "t_ms": 1732924,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 574,
+      "ts_utc": "2026-12-30T11:25:13.256Z",
+      "t_ms": 1751248,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 578,
+      "ts_utc": "2026-12-30T11:25:14.787Z",
+      "t_ms": 1752779,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 586,
+      "ts_utc": "2026-12-30T11:25:34.077Z",
+      "t_ms": 1772075,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 590,
+      "ts_utc": "2026-12-30T11:25:35.393Z",
+      "t_ms": 1773385,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 602,
+      "ts_utc": "2026-12-30T11:26:12.445Z",
+      "t_ms": 1810438,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 606,
+      "ts_utc": "2026-12-30T11:26:14.415Z",
+      "t_ms": 1812407,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     },
+     {
+      "seq": 614,
+      "ts_utc": "2026-12-30T11:26:33.322Z",
+      "t_ms": 1831315,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 618,
+      "ts_utc": "2026-12-30T11:26:34.669Z",
+      "t_ms": 1832661,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1900
+     }
+    ]
+   }
+  },
+  {
+   "order": 16,
+   "stage": "level_stats_screen",
+   "file": "shots/076_level_stats_01.png.b64",
+   "png_name": "076_level_stats_01.png",
+   "encoding": "base64-png",
+   "segment": "result",
+   "state": "level_stats_screen",
+   "description": "LEVEL stats result screen (121_after_level_ok2)",
+   "tag": "level_stats_01",
+   "trace_seq": 641,
+   "ts_utc": "2026-12-30T11:27:12.949Z",
+   "t_ms": 1870945,
+   "width": 960,
+   "height": 540,
+   "bytes": 224577,
+   "sha256": "e856215fdbc9577d926cfdf7f2085bbff0c348d2618321a8fb44da0088d1e234",
+   "b64_sha256": "0db82b86b64f566871635747cc64a6acde3164b8d0c6f581ceea5c10ea6f1679",
+   "b64_bytes": 303376,
+   "frame_sha256": "5e5db097ac28de8a9abd375b814404b8056cfaa2d00d5516bb8de088d75089a0",
+   "stats": {
+    "mean_luma": 16.832,
+    "std_luma": 30.724,
+    "lit_ratio": 0.26851,
+    "sample_step": 2
+   },
+   "golden_reference_tag": "after_level_ok2",
+   "golden_reference_file": "121_after_level_ok2.png",
+   "golden_reference_score_measured": 0.01,
+   "golden_reference_match": true,
+   "driver_stage_score": 0.01,
+   "driver_stage_match": true,
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 633,
+      "ts_utc": "2026-12-30T11:27:08.093Z",
+      "t_ms": 1866086,
+      "action": "mouse",
+      "x": 479,
+      "y": 361,
+      "button": "none",
+      "mode": "sendinput",
+      "wait_ms": 700
+     },
+     {
+      "seq": 637,
+      "ts_utc": "2026-12-30T11:27:09.219Z",
+      "t_ms": 1867211,
+      "action": "mouse",
+      "x": 479,
+      "y": 361,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     }
+    ]
+   }
+  }
+ ],
+ "curated_shot_count": 16,
+ "selected_stage_count": 16,
+ "curated_png_total_bytes": 8947936,
+ "curated_b64_total_bytes": 12087592,
+ "distinct_frame_hashes": 16,
+ "distinct_states": 15,
+ "raw_shot_count": 87,
+ "raw_input_count": 68,
+ "not_committed_note": "only the curated screenshots (as exact base64 text) + full trace/log are committed; all other raw probe PNGs stay outside the repo"
+}

@@ -1,0 +1,67 @@
+{
+ "schema": "dgps4.agent51.p49_verification/1",
+ "generated_utc": "2026-12-30T11:32:03.340Z",
+ "raw_dir": "C:\\dgps4-a51\\tools_tmp\\p49run_cont\\out",
+ "bundle_dir": "C:\\dgps4-a51\\repo\\analysis\\rev\\captures\\agent51\\continue",
+ "curated_screenshots": 16,
+ "distinct_states": 15,
+ "distinct_frame_hashes": 16,
+ "curated_png_total_bytes": 8947936,
+ "curated_b64_total_bytes": 12087592,
+ "trace_sha256": "2fa91e578cb3c0ac5ef1d9c0a0d905cc76fc68b0984b754f86bef394a782a791",
+ "manifest_sha256": "e149dcbe8dbe9d9baa69619cde863f929c38f52b69746c9c9e8137ed2e80c8c3",
+ "checks": [
+  {
+   "check": "trace_seq_contiguous",
+   "ok": true,
+   "detail": "records=705"
+  },
+  {
+   "check": "session_start_present",
+   "ok": true,
+   "detail": "count=2"
+  },
+  {
+   "check": "screenshots_present",
+   "ok": true,
+   "detail": "count=87"
+  },
+  {
+   "check": "selected_count_ge_6",
+   "ok": true,
+   "detail": "selected=16"
+  },
+  {
+   "check": "distinct_states_ge_6",
+   "ok": true,
+   "detail": "distinct_states=15"
+  },
+  {
+   "check": "distinct_frames",
+   "ok": true,
+   "detail": "distinct_frame_sha256=16/16"
+  },
+  {
+   "check": "all_shots_le_1MiB",
+   "ok": true,
+   "detail": "max_bytes=884408 total_png_bytes=8947936 total_b64_bytes=12087592"
+  },
+  {
+   "check": "all_shots_960x540",
+   "ok": true,
+   "detail": "dims=[(960, 540)]"
+  },
+  {
+   "check": "golden_reference_matches",
+   "ok": true,
+   "detail": "matched=11/11 max_score=1.0000"
+  },
+  {
+   "check": "b64_roundtrip",
+   "ok": true,
+   "detail": "16 screenshots decoded and sha256-verified"
+  }
+ ],
+ "problems": [],
+ "ok": true
+}

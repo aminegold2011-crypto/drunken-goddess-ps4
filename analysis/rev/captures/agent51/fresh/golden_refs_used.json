@@ -1,0 +1,56 @@
+{
+ "schema": "dgps4.agent51.p49_refs_used/1",
+ "note": "p02 golden reference PNGs used for 4x4 block luma signature re-measurement; PNG bytes are not duplicated in this helper bundle (they live on branch agent-6/p02)",
+ "refs": [
+  {
+   "file": "002_probe_02.png",
+   "sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95",
+   "bytes": 58166
+  },
+  {
+   "file": "006_video_05.png",
+   "sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
+   "bytes": 543313
+  },
+  {
+   "file": "010_settings_from_title.png",
+   "sha256": "2caae3dc1d0bef80d9aecdc765f21937298de64fcb4a63acd78dc487a1662faa",
+   "bytes": 351579
+  },
+  {
+   "file": "012_settings_language.png",
+   "sha256": "1912b7ed80a5b3efde27ce688624f2d8d336dc62682977e78137651858e7f980",
+   "bytes": 406912
+  },
+  {
+   "file": "014_after_newgame_click.png",
+   "sha256": "053695d08f28d139df418db50fa69cf38f1473631b04df27884a2d6a876a8d4a",
+   "bytes": 415002
+  },
+  {
+   "file": "018_story_a1.png",
+   "sha256": "1cb2d76348315f49d6b2b80952f3c1638a94e16d7402e462238441730f6a715d",
+   "bytes": 321842
+  },
+  {
+   "file": "021_after_skip_story.png",
+   "sha256": "1409dc1080bab05096595f5fe9875fd01422dd5e5a42ff1e969f7ef565d629d5",
+   "bytes": 112072
+  },
+  {
+   "file": "030_walk_03.png",
+   "sha256": "6c702838fbdf4a4164d6dc038a7a7805c448271bfa8a4ecae3a4ff7fa2d93800",
+   "bytes": 841169
+  },
+  {
+   "file": "057_bar_idle_1.png",
+   "sha256": "d60cbdb9dd69fc0286256bc49845b799efe33178846e99170f217855d34e3b10",
+   "bytes": 718784
+  },
+  {
+   "file": "086_drink_choose_mid.png",
+   "sha256": "1a74a2e13eff49accaedfaea8c9bad9752813c5d0bb935cdf531d42ac77849f0",
+   "bytes": 748877
+  }
+ ]
+}
