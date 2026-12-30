@@ -1,0 +1,1497 @@
+{
+  "schema": "dgps4.rev.p41_agent54_findings/1",
+  "task": "p41",
+  "agent": "agent-54 (helper)",
+  "generated_utc": "2026-12-30T11:08:28.183657+00:00",
+  "source_of_truth": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe": {
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "image_base": "0x140000000",
+    "size_of_image": "0x93de000",
+    "text": {
+      "start": "0x140001000",
+      "raw_end": "0x1468f0c00"
+    }
+  },
+  "checks": {
+    "total": 247,
+    "passed": 247,
+    "failed": 0,
+    "rows": [
+      {
+        "id": "exe.sha256",
+        "ok": true,
+        "detail": "got='9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082' want='9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082'"
+      },
+      {
+        "id": "exe.size",
+        "ok": true,
+        "detail": "got=151393064 want=151393064"
+      },
+      {
+        "id": "exe.image_base",
+        "ok": true,
+        "detail": "got=5368709120 want=5368709120"
+      },
+      {
+        "id": "exe.size_of_image",
+        "ok": true,
+        "detail": "got=155049984 want=155049984"
+      },
+      {
+        "id": "exe.text_range",
+        "ok": true,
+        "detail": ".text 0x140001000..0x1468f0c00"
+      },
+      {
+        "id": "pdata.HandleInteractPointRewardRejected_wrapper",
+        "ok": true,
+        "detail": "entry=0x144d22580 got=(5449590144, 5449590277) want=(0x144d22580, 0x144d22605)"
+      },
+      {
+        "id": "ret_byte.HandleInteractPointRewardRejected_wrapper",
+        "ok": true,
+        "detail": "ret at 0x144d22604 got=195 want=195"
+      },
+      {
+        "id": "pdata.HandleInteractPointRewardRejected_impl",
+        "ok": true,
+        "detail": "entry=0x144e1a480 got=(5450605696, 5450605738) want=(0x144e1a480, 0x144e1a4aa)"
+      },
+      {
+        "id": "ret_byte.HandleInteractPointRewardRejected_impl",
+        "ok": true,
+        "detail": "ret at 0x144e1a691 got=195 want=195"
+      },
+      {
+        "id": "pdata.RewardRejected_delegate_callback",
+        "ok": true,
+        "detail": "entry=0x144e1cc10 got=(5450615824, 5450615841) want=(0x144e1cc10, 0x144e1cc21)"
+      },
+      {
+        "id": "ret_byte.RewardRejected_delegate_callback",
+        "ok": true,
+        "detail": "ret at 0x144e1cef4 got=195 want=195"
+      },
+      {
+        "id": "pdata.FindWeakEntry",
+        "ok": true,
+        "detail": "entry=0x144e19ad0 got=(5450603216, 5450603323) want=(0x144e19ad0, 0x144e19b3b)"
+      },
+      {
+        "id": "ret_byte.FindWeakEntry",
+        "ok": true,
+        "detail": "ret at 0x144e19b3a got=195 want=195"
+      },
+      {
+        "id": "pdata.BuildInteractRewardPackage",
+        "ok": true,
+        "detail": "entry=0x144e13940 got=(5450578240, 5450578648) want=(0x144e13940, 0x144e13ad8)"
+      },
+      {
+        "id": "ret_byte.BuildInteractRewardPackage",
+        "ok": true,
+        "detail": "ret at 0x144e13ad7 got=195 want=195"
+      },
+      {
+        "id": "pdata.ApplyInteractPointRewards",
+        "ok": true,
+        "detail": "entry=0x144e16720 got=(5450589984, 5450590943) want=(0x144e16720, 0x144e16adf)"
+      },
+      {
+        "id": "ret_byte.ApplyInteractPointRewards",
+        "ok": true,
+        "detail": "ret at 0x144e16ade got=195 want=195"
+      },
+      {
+        "id": "pdata.FindInteractObject",
+        "ok": true,
+        "detail": "entry=0x144e19a50 got=(5450603088, 5450603214) want=(0x144e19a50, 0x144e19ace)"
+      },
+      {
+        "id": "ret_byte.FindInteractObject",
+        "ok": true,
+        "detail": "ret at 0x144e19ac8 got=195 want=195"
+      },
+      {
+        "id": "pdata.InteractPointCache_lazy_init",
+        "ok": true,
+        "detail": "entry=0x144e17e00 got=(5450595840, 5450595855) want=(0x144e17e00, 0x144e17e0f)"
+      },
+      {
+        "id": "ret_byte.InteractPointCache_lazy_init",
+        "ok": true,
+        "detail": "ret at 0x144e18192 got=195 want=195"
+      },
+      {
+        "id": "pdata.InteractPointCache_map_add",
+        "ok": true,
+        "detail": "entry=0x144e14100 got=(5450580224, 5450580634) want=(0x144e14100, 0x144e1429a)"
+      },
+      {
+        "id": "ret_byte.InteractPointCache_map_add",
+        "ok": true,
+        "detail": "ret at 0x144e14299 got=195 want=195"
+      },
+      {
+        "id": "pdata.InteractPointRewardKeySet_add",
+        "ok": true,
+        "detail": "entry=0x144e13f10 got=(5450579728, 5450579742) want=(0x144e13f10, 0x144e13f1e)"
+      },
+      {
+        "id": "ret_byte.InteractPointRewardKeySet_add",
+        "ok": true,
+        "detail": "ret at 0x144e140f0 got=195 want=195"
+      },
+      {
+        "id": "pdata.RewardPackage_move_assign",
+        "ok": true,
+        "detail": "entry=0x144e14f80 got=(5450583936, 5450584263) want=(0x144e14f80, 0x144e150c7)"
+      },
+      {
+        "id": "pdata.RewardPackage_destructor",
+        "ok": true,
+        "detail": "entry=0x144d12a60 got=(5449525856, 5449526064) want=(0x144d12a60, 0x144d12b30)"
+      },
+      {
+        "id": "pdata.SearchModeSubsystem_ctor",
+        "ok": true,
+        "detail": "entry=0x144d11ba0 got=(5449522080, 5449522794) want=(0x144d11ba0, 0x144d11e6a)"
+      },
+      {
+        "id": "pdata.SearchModeSubsystem_dtor",
+        "ok": true,
+        "detail": "entry=0x144d13750 got=(5449529168, 5449529603) want=(0x144d13750, 0x144d13903)"
+      },
+      {
+        "id": "pdata.ActorRewardSetter",
+        "ok": true,
+        "detail": "entry=0x144d19c10 got=(5449554960, 5449555081) want=(0x144d19c10, 0x144d19c89)"
+      },
+      {
+        "id": "pdata.GateAccessor_slot2e8.leaf_no_row",
+        "ok": true,
+        "detail": "pdata_cover(0x144af5f60)=None"
+      },
+      {
+        "id": "ret_byte.GateAccessor_slot2e8",
+        "ok": true,
+        "detail": "ret at 0x144af5f64 got=195 want=195"
+      },
+      {
+        "id": "vtable.SearchModeSubsystem",
+        "ok": true,
+        "detail": "slot +0x2e8 got=5447311200 want=5447311200"
+      },
+      {
+        "id": "gate.bytes",
+        "ok": true,
+        "detail": "0x144af5f60 movzx eax,byte[rcx+0x58]; ret got=0fb64158c3 want=0fb64158c3"
+      },
+      {
+        "id": "ctor.vtable_lea",
+        "ok": true,
+        "detail": "0x144d11bb8  target=0x14790c3e0 want=0x14790c3e0"
+      },
+      {
+        "id": "ctor.vtable_store",
+        "ok": true,
+        "detail": "0x144d11c5b mov [rbx],rax got=488903 want=488903"
+      },
+      {
+        "id": "ctor.gate_init",
+        "ok": true,
+        "detail": "0x144d11c58 mov byte[rcx+0x58],cl (cl=0) got=884b58 want=884b58"
+      },
+      {
+        "id": "ctor.flag70",
+        "ok": true,
+        "detail": "0x144d11bb0 byte[this+0x70]=1 got=c6437001 want=c6437001"
+      },
+      {
+        "id": "ctor.map_elems",
+        "ok": true,
+        "detail": "0x144d11c43 qword[this+0x108]=0 got=48898b08010000 want=48898b08010000"
+      },
+      {
+        "id": "ctor.map_bucket_init",
+        "ok": true,
+        "detail": "0x144d11c72 dword[this+0x134]=0x80 got=c7833401000080000000 want=c7833401000080000000"
+      },
+      {
+        "id": "ctor.map_guid",
+        "ok": true,
+        "detail": "0x144d11c7c dword[this+0x138]=-1 got=c78338010000ffffffff want=c78338010000ffffffff"
+      },
+      {
+        "id": "ctor.map_free",
+        "ok": true,
+        "detail": "0x144d11c86 dword[this+0x13c]=ecx(0) got=898b3c010000 want=898b3c010000"
+      },
+      {
+        "id": "ctor.map_buckets",
+        "ok": true,
+        "detail": "0x144d11c8c qword[this+0x148]=0 got=48898b48010000 want=48898b48010000"
+      },
+      {
+        "id": "ctor.map_bucket_count",
+        "ok": true,
+        "detail": "0x144d11c93 dword[this+0x150]=0 got=898b50010000 want=898b50010000"
+      },
+      {
+        "id": "dtor.vtable_lea",
+        "ok": true,
+        "detail": "0x144d13761  target=0x14790c3e0 want=0x14790c3e0"
+      },
+      {
+        "id": "native_table.slot",
+        "ok": true,
+        "detail": "SearchModeSubsystem table 0x14791b300 got=5449590144 want=5449590144"
+      },
+      {
+        "id": "native_table.name_ascii",
+        "ok": true,
+        "detail": "0x1478f1d18 got='HandleInteractPointRewardRejected' want='HandleInteractPointRewardRejected'"
+      },
+      {
+        "id": "delegate_bind.name_ascii",
+        "ok": true,
+        "detail": "0x14793ce10 got='HandleInteractPointRewardRejected' want='HandleInteractPointRewardRejected'"
+      },
+      {
+        "id": "wrapper.prologue",
+        "ok": true,
+        "detail": "0x144d22580 mov [rsp+8],rbx got=48895c2408 want=48895c2408"
+      },
+      {
+        "id": "wrapper.call_resolve",
+        "ok": true,
+        "detail": "0x144d2259c call 0x14149e3e0 got=e83fbe77fc want=e83fbe77fc"
+      },
+      {
+        "id": "wrapper.call_param_a",
+        "ok": true,
+        "detail": "0x144d225b3 call 0x1414d5550 got=e8982f7bfc want=e8982f7bfc"
+      },
+      {
+        "id": "wrapper.call_param_b",
+        "ok": true,
+        "detail": "0x144d225d1 call 0x1414d5580 got=e8aa2f7bfc want=e8aa2f7bfc"
+      },
+      {
+        "id": "wrapper.call_impl",
+        "ok": true,
+        "detail": "0x144d225f0 call 0x144e1a480 got=e88b7e0f00 want=e88b7e0f00"
+      },
+      {
+        "id": "wrapper.call_count",
+        "ok": true,
+        "detail": "direct rel32 calls in wrapper got=4 want=4"
+      },
+      {
+        "id": "wrapper.edge.0x14149e3e0",
+        "ok": true,
+        "detail": "call 0x14149e3e0"
+      },
+      {
+        "id": "wrapper.edge.0x1414d5550",
+        "ok": true,
+        "detail": "call 0x1414d5550"
+      },
+      {
+        "id": "wrapper.edge.0x1414d5580",
+        "ok": true,
+        "detail": "call 0x1414d5580"
+      },
+      {
+        "id": "wrapper.edge.0x144e1a480",
+        "ok": true,
+        "detail": "call 0x144e1a480"
+      },
+      {
+        "id": "impl.null_actor_test",
+        "ok": true,
+        "detail": "0x144e1a480 test rdx,rdx; je got=4885d20f84 want=4885d20f84"
+      },
+      {
+        "id": "impl.call_findweak",
+        "ok": true,
+        "detail": "0x144e1a495 call 0x144e19ad0 got=e836f6ffff want=e836f6ffff"
+      },
+      {
+        "id": "impl.queue_lea",
+        "ok": true,
+        "detail": "0x144e1a4b4 lea rsi,[rdi+0xf0] got=488db7f0000000 want=488db7f0000000"
+      },
+      {
+        "id": "impl.weak_encode_actor",
+        "ok": true,
+        "detail": "0x144e1a4fb call 0x141502df0 got=e8f0886efc want=e8f0886efc"
+      },
+      {
+        "id": "impl.dedup_compare",
+        "ok": true,
+        "detail": "0x144e1a51b call 0x144b0b300 got=e8e00dcfff want=e8e00dcfff"
+      },
+      {
+        "id": "impl.queue_grow",
+        "ok": true,
+        "detail": "0x144e1a54f call 0x14113f360 got=e80c4e32fc want=e80c4e32fc"
+      },
+      {
+        "id": "impl.callback_slot_lea",
+        "ok": true,
+        "detail": "0x144e1a569 lea rbx,[rdi+0x100] got=488d9f00010000 want=488d9f00010000"
+      },
+      {
+        "id": "impl.dispatch_lookup",
+        "ok": true,
+        "detail": "0x144e1a57c call 0x142f07690 got=e80fd10efe want=e80fd10efe"
+      },
+      {
+        "id": "impl.dispatch_target",
+        "ok": true,
+        "detail": "0x144e1a58d call 0x142fb0e70 got=e8de6819fe want=e8de6819fe"
+      },
+      {
+        "id": "impl.alloc_callable",
+        "ok": true,
+        "detail": "0x144e1a5a9 call 0x141166460 (ecx=0x28) got=e8b2be34fc want=e8b2be34fc"
+      },
+      {
+        "id": "impl.refcount_call",
+        "ok": true,
+        "detail": "0x144e1a5c0 call 0x141168230 got=e86bdc34fc want=e86bdc34fc"
+      },
+      {
+        "id": "impl.callable_vtable",
+        "ok": true,
+        "detail": "0x144e1a5c9  target=0x14756c100 want=0x14756c100"
+      },
+      {
+        "id": "impl.callable_callback",
+        "ok": true,
+        "detail": "0x144e1a613  target=0x144e1cc10 want=0x144e1cc10"
+      },
+      {
+        "id": "impl.weak_this_encode",
+        "ok": true,
+        "detail": "0x144e1a60e call 0x141502df0 got=e8dd876efc want=e8dd876efc"
+      },
+      {
+        "id": "impl.bind_callable",
+        "ok": true,
+        "detail": "0x144e1a62b call 0x1444d9be0 got=e8b0f56bff want=e8b0f56bff"
+      },
+      {
+        "id": "impl.store_handle",
+        "ok": true,
+        "detail": "0x144e1a633 mov [rbx],rcx -> [this+0x100] got=48890b want=48890b"
+      },
+      {
+        "id": "impl.edge.0x144e19ad0",
+        "ok": true,
+        "detail": "call 0x144e19ad0"
+      },
+      {
+        "id": "impl.edge.0x141502df0",
+        "ok": true,
+        "detail": "call 0x141502df0"
+      },
+      {
+        "id": "impl.edge.0x144b0b300",
+        "ok": true,
+        "detail": "call 0x144b0b300"
+      },
+      {
+        "id": "impl.edge.0x14113f360",
+        "ok": true,
+        "detail": "call 0x14113f360"
+      },
+      {
+        "id": "impl.edge.0x142f07690",
+        "ok": true,
+        "detail": "call 0x142f07690"
+      },
+      {
+        "id": "impl.edge.0x142fb0e70",
+        "ok": true,
+        "detail": "call 0x142fb0e70"
+      },
+      {
+        "id": "impl.edge.0x141166460",
+        "ok": true,
+        "detail": "call 0x141166460"
+      },
+      {
+        "id": "impl.edge.0x141168230",
+        "ok": true,
+        "detail": "call 0x141168230"
+      },
+      {
+        "id": "impl.edge.0x1444d9be0",
+        "ok": true,
+        "detail": "call 0x1444d9be0"
+      },
+      {
+        "id": "impl.edge.0x141179050",
+        "ok": true,
+        "detail": "call 0x141179050"
+      },
+      {
+        "id": "impl.edge.0x1411c4430",
+        "ok": true,
+        "detail": "call 0x1411c4430"
+      },
+      {
+        "id": "impl.callback_addr_imm",
+        "ok": true,
+        "detail": "lea callback ptr"
+      },
+      {
+        "id": "findweak.stride",
+        "ok": true,
+        "detail": "0x144e19af0 lea rcx,[rax+rax*2] got=488d0c40 want=488d0c40"
+      },
+      {
+        "id": "findweak.end_lea",
+        "ok": true,
+        "detail": "0x144e19af4 lea rdi,[rbx+rcx*4] (stride 0xc) got=488d3c8b want=488d3c8b"
+      },
+      {
+        "id": "findweak.call_resolve",
+        "ok": true,
+        "detail": "0x144e19b03 call 0x141504aa0 got=e898af6efc want=e898af6efc"
+      },
+      {
+        "id": "findweak.return_entry",
+        "ok": true,
+        "detail": "0x144e19b2d mov rax,rbx got=488bc3 want=488bc3"
+      },
+      {
+        "id": "cb.clear_handle",
+        "ok": true,
+        "detail": "0x144e1cc2b mov qword[rcx+0x100],0 got=48898100010000 want=48898100010000"
+      },
+      {
+        "id": "cb.load_queue",
+        "ok": true,
+        "detail": "0x144e1cc35 mov r13,[rcx+0xf0] got=4c8ba9f0000000 want=4c8ba9f0000000"
+      },
+      {
+        "id": "cb.zero_queue_ptr",
+        "ok": true,
+        "detail": "0x144e1cc3c mov [rcx+0xf0],0 got=488981f0000000 want=488981f0000000"
+      },
+      {
+        "id": "cb.load_count",
+        "ok": true,
+        "detail": "0x144e1cc43 movsxd rbx,dword[rcx+0xf8] got=486399f8000000 want=486399f8000000"
+      },
+      {
+        "id": "cb.zero_count_cap",
+        "ok": true,
+        "detail": "0x144e1cc4a mov qword[rcx+0xf8],0 got=488981f8000000 want=488981f8000000"
+      },
+      {
+        "id": "cb.vfunc_gate_call",
+        "ok": true,
+        "detail": "0x144e1cc54 call qword[vtable+0x2e8] got=ff90e8020000 want=ff90e8020000"
+      },
+      {
+        "id": "cb.gate_false_jump",
+        "ok": true,
+        "detail": "0x144e1cc5c je 0x144e1cecd got=0f846b020000 want=0f846b020000"
+      },
+      {
+        "id": "cb.weak_resolve",
+        "ok": true,
+        "detail": "0x144e1cca3 call 0x141504aa0 got=e8f87d6efc want=e8f87d6efc"
+      },
+      {
+        "id": "cb.scan_e0",
+        "ok": true,
+        "detail": "0x144e1ccb4 mov rbx,[r14+0xe0] got=498b9ee0000000 want=498b9ee0000000"
+      },
+      {
+        "id": "cb.key_byte",
+        "ok": true,
+        "detail": "0x144e1ccfe movzx r8d,byte[rbx+8] got=440fb64308 want=440fb64308"
+      },
+      {
+        "id": "cb.empty_check",
+        "ok": true,
+        "detail": "0x144e1ccf7 mov eax,[r14+0x110] got=418b8610010000 want=418b8610010000"
+      },
+      {
+        "id": "cb.empty_compare",
+        "ok": true,
+        "detail": "0x144e1cd03 cmp eax,[r14+0x13c] got=413b863c010000 want=413b863c010000"
+      },
+      {
+        "id": "cb.bucket_count",
+        "ok": true,
+        "detail": "0x144e1cd10 mov ecx,[r14+0x150] got=418b8e50010000 want=418b8e50010000"
+      },
+      {
+        "id": "cb.buckets_ptr",
+        "ok": true,
+        "detail": "0x144e1cd1e mov rax,[rdx+8] -> this+0x148 got=488b4208 want=488b4208"
+      },
+      {
+        "id": "cb.elements_ptr",
+        "ok": true,
+        "detail": "0x144e1cd3a mov rdx,[r14+0x108] got=498b9608010000 want=498b9608010000"
+      },
+      {
+        "id": "cb.call_builder",
+        "ok": true,
+        "detail": "0x144e1cd9c call 0x144e13940 got=e89f6bffff want=e89f6bffff"
+      },
+      {
+        "id": "cb.actor_array_lea",
+        "ok": true,
+        "detail": "0x144e1cda5 lea rbx,[rdi+0x378] got=488d9f78030000 want=488d9f78030000"
+      },
+      {
+        "id": "cb.free_old_array",
+        "ok": true,
+        "detail": "0x144e1cdb9 call 0x1411c4430 got=e872763afc want=e872763afc"
+      },
+      {
+        "id": "cb.actor_count",
+        "ok": true,
+        "detail": "0x144e1cdcc mov [rdi+0x380],eax got=898780030000 want=898780030000"
+      },
+      {
+        "id": "cb.actor_cap",
+        "ok": true,
+        "detail": "0x144e1cdd5 mov [rdi+0x384],eax got=898784030000 want=898784030000"
+      },
+      {
+        "id": "cb.free_temp_array_a",
+        "ok": true,
+        "detail": "0x144e1cdec call 0x1411c4430 (temp+0x98) got=e83f763afc want=e83f763afc"
+      },
+      {
+        "id": "cb.free_temp_array_b",
+        "ok": true,
+        "detail": "0x144e1cdfa call 0x1411c4430 (temp+0x88) got=e831763afc want=e831763afc"
+      },
+      {
+        "id": "cb.ftxt_release",
+        "ok": true,
+        "detail": "0x144e1ce0f call [rax+0x10] got=ff5010 want=ff5010"
+      },
+      {
+        "id": "cb.free_old_queue",
+        "ok": true,
+        "detail": "0x144e1cee5 call 0x1411c4430 (r13) got=e846753afc want=e846753afc"
+      },
+      {
+        "id": "cb.edge.0x141504aa0",
+        "ok": true,
+        "detail": "call 0x141504aa0"
+      },
+      {
+        "id": "cb.edge.0x144e13940",
+        "ok": true,
+        "detail": "call 0x144e13940"
+      },
+      {
+        "id": "cb.edge.0x1411c4430",
+        "ok": true,
+        "detail": "call 0x1411c4430"
+      },
+      {
+        "id": "cb.extent",
+        "ok": true,
+        "detail": "terminal byte count (pad at 0x144e1cef5) got=741 want=741"
+      },
+      {
+        "id": "builder.ftxt_ctor_0",
+        "ok": true,
+        "detail": "0x144e1396c call 0x1411e5940"
+      },
+      {
+        "id": "builder.ftxt_ctor_1",
+        "ok": true,
+        "detail": "0x144e13975 call 0x1411e5940"
+      },
+      {
+        "id": "builder.ftxt_ctor_2",
+        "ok": true,
+        "detail": "0x144e1397e call 0x1411e5940"
+      },
+      {
+        "id": "builder.ftxt_ctor_3",
+        "ok": true,
+        "detail": "0x144e13987 call 0x1411e5940"
+      },
+      {
+        "id": "builder.ftxt_ctor_4",
+        "ok": true,
+        "detail": "0x144e13990 call 0x1411e5940"
+      },
+      {
+        "id": "builder.ftxt_ctor_5",
+        "ok": true,
+        "detail": "0x144e13999 call 0x1411e5940"
+      },
+      {
+        "id": "builder.ftxt_ctor_6",
+        "ok": true,
+        "detail": "0x144e139a2 call 0x1411e5940"
+      },
+      {
+        "id": "builder.ftxt_ctor_7",
+        "ok": true,
+        "detail": "0x144e139ab call 0x1411e5940"
+      },
+      {
+        "id": "builder.flags_word",
+        "ok": true,
+        "detail": "0x144e139b2 word[out+0x80]=0x101 got=66c787800000000101 want=66c787800000000101"
+      },
+      {
+        "id": "builder.newobject_msg",
+        "ok": true,
+        "detail": "0x144e139cc lea rdx,L'NewObject with empty' got=488d15ad80b601 want=488d15ad80b601"
+      },
+      {
+        "id": "builder.newobject_msg_ptr",
+        "ok": true,
+        "detail": "0x144e139cc  target=0x14697ba80 want=0x14697ba80"
+      },
+      {
+        "id": "builder.newobject_msg_str",
+        "ok": true,
+        "detail": "0x14697ba80 prefix=\"NewObject with empty name can't be used to create default subobjects (inside of \""
+      },
+      {
+        "id": "builder.newobject_call",
+        "ok": true,
+        "detail": "0x144e139f8 call 0x1414ec840 got=e8438e6dfc want=e8438e6dfc"
+      },
+      {
+        "id": "builder.class_getter",
+        "ok": true,
+        "detail": "0x144e139ff call 0x144d00650 got=e84ccceeff want=e84ccceeff"
+      },
+      {
+        "id": "builder.state_flag_read",
+        "ok": true,
+        "detail": "0x144e139ee movzx eax,byte[rbp+0x59] got=0fb64559 want=0fb64559"
+      },
+      {
+        "id": "builder.state_flag_write",
+        "ok": true,
+        "detail": "0x144e139f2 mov [rdi+0x81],al got=888781000000 want=888781000000"
+      },
+      {
+        "id": "builder.objinit_ctor",
+        "ok": true,
+        "detail": "0x144e13a0c call 0x1414e9aa0 got=e88f606dfc want=e88f606dfc"
+      },
+      {
+        "id": "builder.obj_new",
+        "ok": true,
+        "detail": "0x144e13a1b call 0x1414fdda0 got=e880a36efc want=e880a36efc"
+      },
+      {
+        "id": "builder.param_qword",
+        "ok": true,
+        "detail": "0x144e13a45 mov rax,[rbp+0x30] got=488b4530 want=488b4530"
+      },
+      {
+        "id": "builder.param_qword_store",
+        "ok": true,
+        "detail": "0x144e13a4d mov [rbx+0x60],rax got=48894360 want=48894360"
+      },
+      {
+        "id": "builder.param_xmm",
+        "ok": true,
+        "detail": "0x144e13a55 movups xmm0,[rbp+0x38] got=0f104538 want=0f104538"
+      },
+      {
+        "id": "builder.param_xmm_store",
+        "ok": true,
+        "detail": "0x144e13a59 movups [rbx+0x68],xmm0 got=0f114368 want=0f114368"
+      },
+      {
+        "id": "builder.param_text",
+        "ok": true,
+        "detail": "0x144e13a5d call 0x1412f2cd0 got=e86ef24dfc want=e86ef24dfc"
+      },
+      {
+        "id": "builder.array_grow",
+        "ok": true,
+        "detail": "0x144e13a8c call 0x14113f360 (flags 0x808) got=e8cfb832fc want=e8cfb832fc"
+      },
+      {
+        "id": "builder.array_append",
+        "ok": true,
+        "detail": "0x144e13a9d mov [rcx+rdx*8],rbx got=48891cd1 want=48891cd1"
+      },
+      {
+        "id": "builder.return_out",
+        "ok": true,
+        "detail": "0x144e13ab7 mov rax,rdi got=488bc7 want=488bc7"
+      },
+      {
+        "id": "builder.cookie_check",
+        "ok": true,
+        "detail": "0x144e13ac5 call 0x1467ca450 got=e886699b01 want=e886699b01"
+      },
+      {
+        "id": "builder.end_ret",
+        "ok": true,
+        "detail": "0x144e13ad7 builder terminates at 0x144e13ad7; next func starts 0x144e13ae0 got=c3 want=c3"
+      },
+      {
+        "id": "builder.end_padding",
+        "ok": true,
+        "detail": "0x144e13ad8 int3 pad after builder got=cccccccc want=cccccccc"
+      },
+      {
+        "id": "builder.edge.0x1411e5940",
+        "ok": true,
+        "detail": "call 0x1411e5940"
+      },
+      {
+        "id": "builder.edge.0x1414ec840",
+        "ok": true,
+        "detail": "call 0x1414ec840"
+      },
+      {
+        "id": "builder.edge.0x144d00650",
+        "ok": true,
+        "detail": "call 0x144d00650"
+      },
+      {
+        "id": "builder.edge.0x1414e9aa0",
+        "ok": true,
+        "detail": "call 0x1414e9aa0"
+      },
+      {
+        "id": "builder.edge.0x1414fdda0",
+        "ok": true,
+        "detail": "call 0x1414fdda0"
+      },
+      {
+        "id": "builder.edge.0x1412f2cd0",
+        "ok": true,
+        "detail": "call 0x1412f2cd0"
+      },
+      {
+        "id": "builder.edge.0x14113f360",
+        "ok": true,
+        "detail": "call 0x14113f360"
+      },
+      {
+        "id": "builder.edge.0x1467ca450",
+        "ok": true,
+        "detail": "call 0x1467ca450"
+      },
+      {
+        "id": "builder.edge.ftxt_count",
+        "ok": true,
+        "detail": "got=8 want=8"
+      },
+      {
+        "id": "act.lazy_flag_cmp",
+        "ok": true,
+        "detail": "0x144e1673c cmp byte[rcx+0x158],0 got=80b95801000000 want=80b95801000000"
+      },
+      {
+        "id": "act.lazy_init_call",
+        "ok": true,
+        "detail": "0x144e1674f call 0x144e17e00 got=e8ac160000 want=e8ac160000"
+      },
+      {
+        "id": "act.map_lea",
+        "ok": true,
+        "detail": "0x144e16762 lea r15,[r13+0x108] got=4d8dbd08010000 want=4d8dbd08010000"
+      },
+      {
+        "id": "act.asset_state",
+        "ok": true,
+        "detail": "0x144e16936 movzx ecx,byte[rdi+0x58] got=0fb64f58 want=0fb64f58"
+      },
+      {
+        "id": "act.find_actor_call",
+        "ok": true,
+        "detail": "0x144e16968 call 0x144e19a50 got=e8e3300000 want=e8e3300000"
+      },
+      {
+        "id": "act.actor_flag_check",
+        "ok": true,
+        "detail": "0x144e1697e cmp byte[rax+0x2a9],r12b got=4438a0a9020000 want=4438a0a9020000"
+      },
+      {
+        "id": "act.call_builder",
+        "ok": true,
+        "detail": "0x144e16995 call 0x144e13940 got=e8a6cfffff want=e8a6cfffff"
+      },
+      {
+        "id": "act.copy_package",
+        "ok": true,
+        "detail": "0x144e169a4 call 0x144e14f80 got=e8d7e5ffff want=e8d7e5ffff"
+      },
+      {
+        "id": "act.destroy_temp",
+        "ok": true,
+        "detail": "0x144e169ad call 0x144d12a60 got=e8aec0efff want=e8aec0efff"
+      },
+      {
+        "id": "act.actor_setter",
+        "ok": true,
+        "detail": "0x144e169b7 call 0x144d19c10 got=e85432f0ff want=e85432f0ff"
+      },
+      {
+        "id": "act.array_e0_grow",
+        "ok": true,
+        "detail": "0x144e169db call 0x14113f360 got=e8808932fc want=e8808932fc"
+      },
+      {
+        "id": "act.entry_ctor",
+        "ok": true,
+        "detail": "0x144e16a03 call 0x144e13e60 got=e858d4ffff want=e858d4ffff"
+      },
+      {
+        "id": "act.weak_actor",
+        "ok": true,
+        "detail": "0x144e16a2a call 0x141502df0 got=e8c1c36efc want=e8c1c36efc"
+      },
+      {
+        "id": "act.store_key",
+        "ok": true,
+        "detail": "0x144e16a31 mov [rdi+8],r15b got=44887f08 want=44887f08"
+      },
+      {
+        "id": "act.actor_class",
+        "ok": true,
+        "detail": "0x144e16a35 call 0x144d04390 got=e856d9eeff want=e856d9eeff"
+      },
+      {
+        "id": "act.fname_string",
+        "ok": true,
+        "detail": "0x144e16a58 lea rdx,[rip+..] got=488d15b163b202 want=488d15b163b202"
+      },
+      {
+        "id": "act.fname_string_ptr",
+        "ok": true,
+        "detail": "0x144e16a58  target=0x14793ce10 want=0x14793ce10"
+      },
+      {
+        "id": "act.fname_create",
+        "ok": true,
+        "detail": "0x144e16a64 call 0x141304350 got=e8e7d84efc want=e8e7d84efc"
+      },
+      {
+        "id": "act.bind_delegate",
+        "ok": true,
+        "detail": "0x144e16a76 call 0x144c97f10 got=e89514e8ff want=e89514e8ff"
+      },
+      {
+        "id": "act.try_add_key",
+        "ok": true,
+        "detail": "0x144e16a8b call 0x144e13f10 got=e880d4ffff want=e880d4ffff"
+      },
+      {
+        "id": "act.iter_next",
+        "ok": true,
+        "detail": "0x144e16a9f call 0x141149f80 got=e8dc3433fc want=e8dc3433fc"
+      },
+      {
+        "id": "act.edge.0x144e17e00",
+        "ok": true,
+        "detail": "call 0x144e17e00"
+      },
+      {
+        "id": "act.edge.0x144e19a50",
+        "ok": true,
+        "detail": "call 0x144e19a50"
+      },
+      {
+        "id": "act.edge.0x144e13940",
+        "ok": true,
+        "detail": "call 0x144e13940"
+      },
+      {
+        "id": "act.edge.0x144e14f80",
+        "ok": true,
+        "detail": "call 0x144e14f80"
+      },
+      {
+        "id": "act.edge.0x144d12a60",
+        "ok": true,
+        "detail": "call 0x144d12a60"
+      },
+      {
+        "id": "act.edge.0x144d19c10",
+        "ok": true,
+        "detail": "call 0x144d19c10"
+      },
+      {
+        "id": "act.edge.0x144e13e60",
+        "ok": true,
+        "detail": "call 0x144e13e60"
+      },
+      {
+        "id": "act.edge.0x141502df0",
+        "ok": true,
+        "detail": "call 0x141502df0"
+      },
+      {
+        "id": "act.edge.0x144d04390",
+        "ok": true,
+        "detail": "call 0x144d04390"
+      },
+      {
+        "id": "act.edge.0x141304350",
+        "ok": true,
+        "detail": "call 0x141304350"
+      },
+      {
+        "id": "act.edge.0x144c97f10",
+        "ok": true,
+        "detail": "call 0x144c97f10"
+      },
+      {
+        "id": "act.edge.0x144e13f10",
+        "ok": true,
+        "detail": "call 0x144e13f10"
+      },
+      {
+        "id": "act.edge.0x141149f80",
+        "ok": true,
+        "detail": "call 0x141149f80"
+      },
+      {
+        "id": "act.caller_bylose_r8",
+        "ok": true,
+        "detail": "0x144e15fae got='xor r8d, r8d' want='xor r8d, r8d'"
+      },
+      {
+        "id": "act.caller_bylose_call",
+        "ok": true,
+        "detail": "0x144e15fb8 call 0x144e16720 got=e863070000 want=e863070000"
+      },
+      {
+        "id": "act.caller_bywin_r8",
+        "ok": true,
+        "detail": "0x144e1645e mov r8b,1 got=41b001 want=41b001"
+      },
+      {
+        "id": "act.caller_bywin_call",
+        "ok": true,
+        "detail": "0x144e16468 call 0x144e16720 got=e8b3020000 want=e8b3020000"
+      },
+      {
+        "id": "init.lazy_flag_set",
+        "ok": true,
+        "detail": "0x144e17e22 mov byte[rcx+0x158],1 got=c6815801000001 want=c6815801000001"
+      },
+      {
+        "id": "init.map_lea",
+        "ok": true,
+        "detail": "0x144e17e17 lea rsi,[rcx+0x108] got=488db108010000 want=488db108010000"
+      },
+      {
+        "id": "init.assetregistry_str",
+        "ok": true,
+        "detail": "0x144e17eb6  target=0x146976b50 want=0x146976b50"
+      },
+      {
+        "id": "init.assetregistry_text",
+        "ok": true,
+        "detail": "0x146976b50 got='AssetRegistry' want='AssetRegistry'"
+      },
+      {
+        "id": "init.demo_stub_call",
+        "ok": true,
+        "detail": "0x144e17f83 call 0x144480680 got=e8f88666ff want=e8f88666ff"
+      },
+      {
+        "id": "init.demo_stub_bytes",
+        "ok": true,
+        "detail": "0x144480680 xor al,al; ret got=32c0c3 want=32c0c3"
+      },
+      {
+        "id": "init.class_getter",
+        "ok": true,
+        "detail": "0x144e17ffc call 0x144d01750 got=e84f97eeff want=e84f97eeff"
+      },
+      {
+        "id": "init.asset_enabled",
+        "ok": true,
+        "detail": "0x144e18027 cmp byte[rbx+0x28],r12b got=44386328 want=44386328"
+      },
+      {
+        "id": "init.asset_key_byte",
+        "ok": true,
+        "detail": "0x144e18031 movzx r8d,byte[rbx+0x29] got=440fb64329 want=440fb64329"
+      },
+      {
+        "id": "init.map_add_call",
+        "ok": true,
+        "detail": "0x144e180d9 call 0x144e14100 got=e822c0ffff want=e822c0ffff"
+      },
+      {
+        "id": "init.pack_key_ptr",
+        "ok": true,
+        "detail": "0x144e180bf mov [rsp+0x60],r14 (&asset+0x29) got=4c89742460 want=4c89742460"
+      },
+      {
+        "id": "init.pack_value_ptr",
+        "ok": true,
+        "detail": "0x144e180cc lea r8,[rsp+0x60] got=4c8d442460 want=4c8d442460"
+      },
+      {
+        "id": "init.sort_call",
+        "ok": true,
+        "detail": "0x144e17f40 call 0x144e14a20 got=e8dbcaffff want=e8dbcaffff"
+      },
+      {
+        "id": "init.edge.0x144d01750",
+        "ok": true,
+        "detail": "call 0x144d01750"
+      },
+      {
+        "id": "init.edge.0x144480680",
+        "ok": true,
+        "detail": "call 0x144480680"
+      },
+      {
+        "id": "init.edge.0x144e14a20",
+        "ok": true,
+        "detail": "call 0x144e14a20"
+      },
+      {
+        "id": "init.edge.0x144e14100",
+        "ok": true,
+        "detail": "call 0x144e14100"
+      },
+      {
+        "id": "init.edge.0x14146b420",
+        "ok": true,
+        "detail": "call 0x14146b420"
+      },
+      {
+        "id": "mapadd.copy_key",
+        "ok": true,
+        "detail": "0x144e14145 movzx r8d,byte[rax] got=440fb600 want=440fb600"
+      },
+      {
+        "id": "mapadd.store_key",
+        "ok": true,
+        "detail": "0x144e14149 mov [rsi],r8b got=448806 want=448806"
+      },
+      {
+        "id": "mapadd.store_value",
+        "ok": true,
+        "detail": "0x144e1414f mov [rsi+8],rcx got=48894e08 want=48894e08"
+      },
+      {
+        "id": "mapadd.store_next",
+        "ok": true,
+        "detail": "0x144e14166 mov dword[rsi+0x10],-1 got=c74610ffffffff want=c74610ffffffff"
+      },
+      {
+        "id": "mapadd.stride_check",
+        "ok": true,
+        "detail": "0x144e141b3 lea rcx,[rax+rax*2] (stride 0x18) got=488d0c40 want=488d0c40"
+      },
+      {
+        "id": "setadd.store_key",
+        "ok": true,
+        "detail": "0x144e13f4a mov [rsi],al got=8806 want=8806"
+      },
+      {
+        "id": "setadd.store_next",
+        "ok": true,
+        "detail": "0x144e13f4c mov [rsi+4],r8d(-1) got=44894604 want=44894604"
+      },
+      {
+        "id": "setadd.stride",
+        "ok": true,
+        "detail": "0x144e13fa3 lea rcx,[rax+rax*2] (stride 0xc) got=488d0c40 want=488d0c40"
+      },
+      {
+        "id": "findobj.array_ptr",
+        "ok": true,
+        "detail": "0x144e19a64 mov rdi,[rcx+0xb0] got=488bb9b0000000 want=488bb9b0000000"
+      },
+      {
+        "id": "findobj.count",
+        "ok": true,
+        "detail": "0x144e19a6e movsxd rax,dword[rcx+0xb8] got=486381b8000000 want=486381b8000000"
+      },
+      {
+        "id": "findobj.key_compare",
+        "ok": true,
+        "detail": "0x144e19aa0 cmp byte[rbx+0x2a8],bpl got=4038aba8020000 want=4038aba8020000"
+      },
+      {
+        "id": "pkgcopy.first_ftxt",
+        "ok": true,
+        "detail": "0x144e14fa0 call 0x1411e8530 got=e88b353dfc want=e88b353dfc"
+      },
+      {
+        "id": "pkgcopy.free_old_a",
+        "ok": true,
+        "detail": "0x144e15038 call 0x1411c4430 got=e8f3f33afc want=e8f3f33afc"
+      },
+      {
+        "id": "pkgcopy.free_old_b",
+        "ok": true,
+        "detail": "0x144e15071 call 0x1411c4430 got=e8baf33afc want=e8baf33afc"
+      },
+      {
+        "id": "pkgcopy.ftxt_move_count",
+        "ok": true,
+        "detail": "got=8 want=8"
+      },
+      {
+        "id": "pkgcopy.edge.free",
+        "ok": true,
+        "detail": "call 0x1411c4430"
+      },
+      {
+        "id": "pkgdtor.edge.free",
+        "ok": true,
+        "detail": "call 0x1411c4430"
+      },
+      {
+        "id": "entryctor.stride",
+        "ok": true,
+        "detail": "0x144e13e76 lea rax,[rax+0xc] got=488d400c want=488d400c"
+      },
+      {
+        "id": "entryctor.zero_key",
+        "ok": true,
+        "detail": "0x144e13e74 mov [rax],cl got=8808 want=8808"
+      },
+      {
+        "id": "entryctor.zero_weak",
+        "ok": true,
+        "detail": "0x144e13e70 mov [rax-8],rcx got=488948f8 want=488948f8"
+      },
+      {
+        "id": "actorset.test_world_byte",
+        "ok": true,
+        "detail": "0x144d19c42 test byte[rax+0xd8],0x80 got=f680d800000080 want=f680d800000080"
+      },
+      {
+        "id": "actorset.vfunc_250",
+        "ok": true,
+        "detail": "0x144d19c58 call [r9+0x250] got=41ff9150020000 want=41ff9150020000"
+      },
+      {
+        "id": "actorset.vfunc_750",
+        "ok": true,
+        "detail": "0x144d19c82 jmp [r9+0x750] got=49ffa150070000 want=49ffa150070000"
+      },
+      {
+        "id": "class.BCS_InteractPointDataAsset.lea",
+        "ok": true,
+        "detail": "0x144d0178f  target=0x147912100 want=0x147912100"
+      },
+      {
+        "id": "class.BCS_InteractPointDataAsset.name",
+        "ok": true,
+        "detail": "0x147912100 got='BCS_InteractPointDataAsset' want='BCS_InteractPointDataAsset'"
+      },
+      {
+        "id": "class.BCS_RewardEffect_RunChobiScript.lea",
+        "ok": true,
+        "detail": "0x144d0068f  target=0x147911de0 want=0x147911de0"
+      },
+      {
+        "id": "class.BCS_RewardEffect_RunChobiScript.name",
+        "ok": true,
+        "detail": "0x147911de0 got='BCS_RewardEffect_RunChobiScript' want='BCS_RewardEffect_RunChobiScript'"
+      },
+      {
+        "id": "class.BCS_RewardEffect_AcquireSoul.lea",
+        "ok": true,
+        "detail": "0x144d0077f  target=0x147911e20 want=0x147911e20"
+      },
+      {
+        "id": "class.BCS_RewardEffect_AcquireSoul.name",
+        "ok": true,
+        "detail": "0x147911e20 got='BCS_RewardEffect_AcquireSoul' want='BCS_RewardEffect_AcquireSoul'"
+      },
+      {
+        "id": "class.BCS_InteractObjectReward.lea",
+        "ok": true,
+        "detail": "0x144d043de  target=0x147910200 want=0x147910200"
+      },
+      {
+        "id": "class.BCS_InteractObjectReward.name",
+        "ok": true,
+        "detail": "0x147910200 got='BCS_InteractObjectReward' want='BCS_InteractObjectReward'"
+      },
+      {
+        "id": "class.module_lea",
+        "ok": true,
+        "detail": "0x144d017a1  target=0x1478458c0 want=0x1478458c0"
+      },
+      {
+        "id": "class.module_string",
+        "ok": true,
+        "detail": "0x1478458c0 got='/Script/Bacchus' want='/Script/Bacchus'"
+      },
+      {
+        "id": "class.ipda_size",
+        "ok": true,
+        "detail": "0x144d017e9 class size 0x78 got=c744242078000000 want=c744242078000000"
+      },
+      {
+        "id": "class.ior_size",
+        "ok": true,
+        "detail": "0x144d0442d class size 0x4a8 got=c7442420a8040000 want=c7442420a8040000"
+      }
+    ]
+  },
+  "function_extents": [
+    {
+      "name": "HandleInteractPointRewardRejected_wrapper",
+      "entry": "0x144d22580",
+      "pdata_rows": [
+        [
+          "0x144d22580",
+          "0x144d22605"
+        ]
+      ],
+      "terminal_ret": "0x144d22604",
+      "note": "UFUNCTION wrapper"
+    },
+    {
+      "name": "HandleInteractPointRewardRejected_impl",
+      "entry": "0x144e1a480",
+      "pdata_rows": [
+        [
+          "0x144e1a480",
+          "0x144e1a4aa"
+        ]
+      ],
+      "terminal_ret": "0x144e1a691",
+      "note": "pdata row truncated; real body to ret"
+    },
+    {
+      "name": "RewardRejected_delegate_callback",
+      "entry": "0x144e1cc10",
+      "pdata_rows": [
+        [
+          "0x144e1cc10",
+          "0x144e1cc21"
+        ]
+      ],
+      "terminal_ret": "0x144e1cef4",
+      "note": "pdata row truncated; next func 0x144e1cf00"
+    },
+    {
+      "name": "FindWeakEntry",
+      "entry": "0x144e19ad0",
+      "pdata_rows": [
+        [
+          "0x144e19ad0",
+          "0x144e19b3b"
+        ]
+      ],
+      "terminal_ret": "0x144e19b3a",
+      "note": "stride-0xc weak scan"
+    },
+    {
+      "name": "BuildInteractRewardPackage",
+      "entry": "0x144e13940",
+      "pdata_rows": [
+        [
+          "0x144e13940",
+          "0x144e13ad8"
+        ]
+      ],
+      "terminal_ret": "0x144e13ad7",
+      "note": "0xb8-byte reward package builder"
+    },
+    {
+      "name": "ApplyInteractPointRewards",
+      "entry": "0x144e16720",
+      "pdata_rows": [
+        [
+          "0x144e16720",
+          "0x144e16adf"
+        ]
+      ],
+      "terminal_ret": "0x144e16ade",
+      "note": "win/lose reward activation"
+    },
+    {
+      "name": "FindInteractObject",
+      "entry": "0x144e19a50",
+      "pdata_rows": [
+        [
+          "0x144e19a50",
+          "0x144e19ace"
+        ]
+      ],
+      "terminal_ret": "0x144e19ac8",
+      "note": "actor lookup by actor+0x2a8; second ret path follows"
+    },
+    {
+      "name": "InteractPointCache_lazy_init",
+      "entry": "0x144e17e00",
+      "pdata_rows": [
+        [
+          "0x144e17e00",
+          "0x144e17e0f"
+        ]
+      ],
+      "terminal_ret": "0x144e18192",
+      "note": "pdata truncated; asset scan init"
+    },
+    {
+      "name": "InteractPointCache_map_add",
+      "entry": "0x144e14100",
+      "pdata_rows": [
+        [
+          "0x144e14100",
+          "0x144e1429a"
+        ]
+      ],
+      "terminal_ret": "0x144e14299",
+      "note": "TMap<uint8, asset*> add"
+    },
+    {
+      "name": "InteractPointRewardKeySet_add",
+      "entry": "0x144e13f10",
+      "pdata_rows": [
+        [
+          "0x144e13f10",
+          "0x144e13f1e"
+        ]
+      ],
+      "terminal_ret": "0x144e140f0",
+      "note": "pdata truncated; TSet<uint8> add"
+    },
+    {
+      "name": "RewardPackage_move_assign",
+      "entry": "0x144e14f80",
+      "pdata_rows": [
+        [
+          "0x144e14f80",
+          "0x144e150c7"
+        ]
+      ],
+      "terminal_ret": null,
+      "note": "0xb8-byte package move assign"
+    },
+    {
+      "name": "RewardPackage_destructor",
+      "entry": "0x144d12a60",
+      "pdata_rows": [
+        [
+          "0x144d12a60",
+          "0x144d12b30"
+        ]
+      ],
+      "terminal_ret": null,
+      "note": "0xb8-byte package destructor"
+    },
+    {
+      "name": "SearchModeSubsystem_ctor",
+      "entry": "0x144d11ba0",
+      "pdata_rows": [
+        [
+          "0x144d11ba0",
+          "0x144d11e6a"
+        ]
+      ],
+      "terminal_ret": null,
+      "note": "vtable + map + gate init"
+    },
+    {
+      "name": "SearchModeSubsystem_dtor",
+      "entry": "0x144d13750",
+      "pdata_rows": [
+        [
+          "0x144d13750",
+          "0x144d13903"
+        ]
+      ],
+      "terminal_ret": null,
+      "note": "vtable write"
+    },
+    {
+      "name": "ActorRewardSetter",
+      "entry": "0x144d19c10",
+      "pdata_rows": [
+        [
+          "0x144d19c10",
+          "0x144d19c89"
+        ]
+      ],
+      "terminal_ret": null,
+      "note": "vfunc +0x250 or tail jmp +0x750"
+    },
+    {
+      "name": "GateAccessor_slot2e8",
+      "entry": "0x144af5f60",
+      "pdata_rows": [],
+      "terminal_ret": "0x144af5f64",
+      "note": "no pdata row; 5-byte leaf"
+    }
+  ],
+  "class_getters": [
+    {
+      "name": "BCS_InteractPointDataAsset",
+      "static_class_getter": "0x144d01750",
+      "name_string_va": "0x147912100",
+      "lea_site": "0x144d0178f"
+    },
+    {
+      "name": "BCS_RewardEffect_RunChobiScript",
+      "static_class_getter": "0x144d00650",
+      "name_string_va": "0x147911de0",
+      "lea_site": "0x144d0068f"
+    },
+    {
+      "name": "BCS_RewardEffect_AcquireSoul",
+      "static_class_getter": "0x144d00740",
+      "name_string_va": "0x147911e20",
+      "lea_site": "0x144d0077f"
+    },
+    {
+      "name": "BCS_InteractObjectReward",
+      "static_class_getter": "0x144d04390",
+      "name_string_va": "0x147910200",
+      "lea_site": "0x144d043de"
+    }
+  ],
+  "native_table": {
+    "name": "HandleInteractPointRewardRejected",
+    "table_va": "0x14791b300",
+    "count": 26,
+    "rejected_slot_va": "0x14791b398",
+    "wrapper": "0x144d22580",
+    "name_ptr": "0x1478f1d18",
+    "delegate_bind_name_va": "0x14793ce10"
+  },
+  "vtable": {
+    "va": "0x14790c3e0",
+    "slot_2e8": "0x144af5f60",
+    "gate_instruction": "0f b6 41 58 c3 (movzx eax, byte ptr [rcx+0x58]; ret)",
+    "ctor_vtable_write": "0x144d11c5b",
+    "ctor_gate_clear": "0x144d11c58",
+    "dtor_vtable_write": "0x144d13768"
+  },
+  "limitations": [
+    "Static disassembly / byte checks only; no runtime/console execution.",
+    "Direct call edges are E8 rel32; calls through vtable slots or registers are listed only where checked explicitly.",
+    "Function extents for truncated pdata rows were resolved by terminal ret plus int3 padding from raw disassembly (see function_extents).",
+    "Symbolic names for asset fields +0x28/+0x29/+0x30..+0x59 and asset enum +0x58 values 0/1/2 are not recovered here; only offsets and observed branch logic are confirmed."
+  ]
+}

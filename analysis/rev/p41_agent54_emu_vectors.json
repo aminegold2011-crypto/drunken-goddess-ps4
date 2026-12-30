@@ -1,0 +1,1183 @@
+{
+  "schema": "dgps4.rev.p41_agent54_emu_vectors/1",
+  "task": "p41",
+  "agent": "agent-54 (helper)",
+  "generated_utc": "2026-12-30T11:08:27.706684+00:00",
+  "source_of_truth": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe": {
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "image_base": "0x140000000"
+  },
+  "summary": {
+    "vectors": 17,
+    "checks_total": 80,
+    "checks_passed": 80,
+    "checks_failed": 0,
+    "all_passed": true
+  },
+  "stub_boundaries": [
+    "0x141502df0 weak encode (identity qword)",
+    "0x141504aa0 weak resolve (identity qword, 0 if null)",
+    "0x144b0b300 weak compare (identity qword equality)",
+    "0x14113f360 TArray grow helper",
+    "0x141166460 stack allocator header helper",
+    "0x141179050 realloc/free helper",
+    "0x1411c4430 free (recorded, no-op)",
+    "0x142f07690 world resolver (vector-controlled)",
+    "0x142fb0e70 dispatcher getter (vector-controlled)",
+    "0x1444d9be0 delegate bind (captures callable fields, returns handle)",
+    "0x1411e5940 FText default ctor (zeroes 16 bytes)",
+    "0x1414ec840 NewObject context (recorded, no-op)",
+    "0x144d00650 BCS_RewardEffect_RunChobiScript::StaticClass getter (sentinel)",
+    "0x1414e9aa0 object init context (zero + class ptr)",
+    "0x1414fdda0 NewObject (returns zeroed 0x98 object sentinel)",
+    "0x1412f2cd0 FText copy (16 bytes)",
+    "0x1467ca450 stack cookie check (no-op)",
+    "0x14141a2a0 GC keep (no-op)",
+    "0x14149e3e0/0x1414d5550/0x1414d5580 UFUNCTION wrapper param resolution (vector-controlled)",
+    "0x1411e8530 FText move-assign (qword+dword move)"
+  ],
+  "limitations": [
+    "Unicorn micro-emulation only; not a full game runtime, not a PS4 console test.",
+    "Engine helpers listed in stub_boundaries are synthetic; only the game bodies in 'vectors' execute from original exe bytes.",
+    "0x144e16720 (ActivateInteractPoints), 0x144e17e00 (lazy cache init), 0x144d19c10 (actor reward setter) are statically verified by tools/rev/p41_agent54_probe.py but not emulated here.",
+    "Weak pointers are treated as opaque identity qwords between the encode/resolve/compare stubs."
+  ],
+  "vectors": [
+    {
+      "id": "v01_gate_accessor",
+      "entry": "0x144af5f60",
+      "description": "vtable slot +0x2e8 leaf movzx eax,byte[rcx+0x58]; ret",
+      "checks": [
+        {
+          "name": "gate=false returns 0",
+          "ok": true,
+          "detail": "{'byte_0x58': 0, 'ret': 0, 'calls': 0}"
+        },
+        {
+          "name": "gate=true returns 1",
+          "ok": true,
+          "detail": "{'byte_0x58': 1, 'ret': 1, 'calls': 0}"
+        }
+      ],
+      "observed": [
+        {
+          "byte_0x58": 0,
+          "ret": 0,
+          "calls": 0
+        },
+        {
+          "byte_0x58": 1,
+          "ret": 1,
+          "calls": 0
+        }
+      ]
+    },
+    {
+      "id": "v02_find_weak_entry",
+      "entry": "0x144e19ad0",
+      "description": "FindWeakEntry scans this+0xe0 stride 0xc via weak-resolve stub",
+      "checks": [
+        {
+          "name": "second entry returns base+0xc",
+          "ok": true,
+          "detail": "hit=0x2000100c want=0x2000100c"
+        },
+        {
+          "name": "absent actor returns NULL",
+          "ok": true,
+          "detail": "miss=0x0"
+        },
+        {
+          "name": "only weak-resolve stub called",
+          "ok": true,
+          "detail": "['0x141504aa0 weak_resolve', '0x141504aa0 weak_resolve', '0x141504aa0 weak_resolve', '0x141504aa0 weak_resolve']"
+        }
+      ],
+      "observed": {
+        "tracked_base": "0x20001000",
+        "hit_entry": "0x2000100c",
+        "miss_result": "0x0",
+        "resolve_calls": 4
+      }
+    },
+    {
+      "id": "v03_find_interact_object",
+      "entry": "0x144e19a50",
+      "description": "FindInteractObject scans this+0xb0 actor list, compares byte[actor+0x2a8]",
+      "checks": [
+        {
+          "name": "matching actor returned",
+          "ok": true,
+          "detail": "hit=0x20001c20 want=0x20001c20"
+        },
+        {
+          "name": "no match returns NULL",
+          "ok": true,
+          "detail": "miss=0x0"
+        },
+        {
+          "name": "no stubs invoked",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "observed": {
+        "actor1": "0x20001720",
+        "actor2": "0x20001c20",
+        "hit": "0x20001c20",
+        "miss": "0x0"
+      }
+    },
+    {
+      "id": "v04_impl_null_actor",
+      "entry": "0x144e1a480",
+      "description": "impl early-out when rdx actor is NULL",
+      "checks": [
+        {
+          "name": "pending queue pointer unchanged (0)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "pending queue count unchanged (0)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "delegate handle unchanged (0)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no stubs called on NULL actor",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "observed": {
+        "calls": []
+      }
+    },
+    {
+      "id": "v05_impl_no_tracked_match",
+      "entry": "0x144e1a480",
+      "description": "impl returns early when FindWeakEntry finds no tracked entry",
+      "checks": [
+        {
+          "name": "no queue append when actor not in tracked this+0xe0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no delegate created",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "tracked scan is empty (no resolve calls)",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "observed": {
+        "calls": []
+      }
+    },
+    {
+      "id": "v06_impl_append_and_bind",
+      "entry": "0x144e1a480",
+      "description": "impl appends actor to this+0xf0 and creates/binds delegate callback 0x144e1cc10",
+      "checks": [
+        {
+          "name": "one weak actor appended to this+0xf0",
+          "ok": true,
+          "detail": "ptr=0x20003640 count=1 cap=4"
+        },
+        {
+          "name": "queue[0] equals encoded actor (stub identity)",
+          "ok": true,
+          "detail": "q[0]=0x20003130 actor=0x20003130"
+        },
+        {
+          "name": "delegate handle stored at this+0x100",
+          "ok": true,
+          "detail": "handle=0x68a0b1c2d3e4f501"
+        },
+        {
+          "name": "callable allocated with size 0x28",
+          "ok": true,
+          "detail": "[{'stub': '0x141166460 stack_alloc_hdr', 'size': 40, 'header': '0x701fefc0', 'blocks': 3, 'returned': 'ptr_0x20003670'}]"
+        },
+        {
+          "name": "delegate bind called once",
+          "ok": true,
+          "detail": "[{'stub': '0x1444d9be0 delegate_bind', 'dispatcher': 'dispatcher_sentinel', 'weak_this_slot': '0x701ff010', 'weak_this': 'actor_1', 'callable_holder': '0x701fefc0', 'callable': 'ptr_0x20003670', 'callable_vtable': '0x14756c100', 'callable_0x10': '0x4242', 'callable_0x18': 'subsystem_0', 'callable_0x20': '0x144e1cc10', 'handle_written': '0x68a0b1c2d3e4f501'}]"
+        },
+        {
+          "name": "bind receives dispatcher from 0x142fb0e70",
+          "ok": true,
+          "detail": "[{'stub': '0x1444d9be0 delegate_bind', 'dispatcher': 'dispatcher_sentinel', 'weak_this_slot': '0x701ff010', 'weak_this': 'actor_1', 'callable_holder': '0x701fefc0', 'callable': 'ptr_0x20003670', 'callable_vtable': '0x14756c100', 'callable_0x10': '0x4242', 'callable_0x18': 'subsystem_0', 'callable_0x20': '0x144e1cc10', 'handle_written': '0x68a0b1c2d3e4f501'}]"
+        },
+        {
+          "name": "callable vtable 0x14756c100",
+          "ok": true,
+          "detail": "[{'stub': '0x1444d9be0 delegate_bind', 'dispatcher': 'dispatcher_sentinel', 'weak_this_slot': '0x701ff010', 'weak_this': 'actor_1', 'callable_holder': '0x701fefc0', 'callable': 'ptr_0x20003670', 'callable_vtable': '0x14756c100', 'callable_0x10': '0x4242', 'callable_0x18': 'subsystem_0', 'callable_0x20': '0x144e1cc10', 'handle_written': '0x68a0b1c2d3e4f501'}]"
+        },
+        {
+          "name": "callable callback pointer at +0x20 == 0x144e1cc10",
+          "ok": true,
+          "detail": "[{'stub': '0x1444d9be0 delegate_bind', 'dispatcher': 'dispatcher_sentinel', 'weak_this_slot': '0x701ff010', 'weak_this': 'actor_1', 'callable_holder': '0x701fefc0', 'callable': 'ptr_0x20003670', 'callable_vtable': '0x14756c100', 'callable_0x10': '0x4242', 'callable_0x18': 'subsystem_0', 'callable_0x20': '0x144e1cc10', 'handle_written': '0x68a0b1c2d3e4f501'}]"
+        },
+        {
+          "name": "callable +0x18 weak-encodes this (subsystem_0)",
+          "ok": true,
+          "detail": "[{'stub': '0x1444d9be0 delegate_bind', 'dispatcher': 'dispatcher_sentinel', 'weak_this_slot': '0x701ff010', 'weak_this': 'actor_1', 'callable_holder': '0x701fefc0', 'callable': 'ptr_0x20003670', 'callable_vtable': '0x14756c100', 'callable_0x10': '0x4242', 'callable_0x18': 'subsystem_0', 'callable_0x20': '0x144e1cc10', 'handle_written': '0x68a0b1c2d3e4f501'}]"
+        }
+      ],
+      "observed": {
+        "queue_ptr": "0x20003640",
+        "queue_count": 1,
+        "queue_cap": 4,
+        "handle": "0x68a0b1c2d3e4f501",
+        "stub_calls": [
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "tracked_e0_2",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x141502df0 weak_encode",
+            "dst": "ptr_0x701ff008",
+            "src_obj": "actor_1",
+            "written": "0x20003130"
+          },
+          {
+            "stub": "0x14113f360 array_grow",
+            "flags": "0x408",
+            "elem_size": 8,
+            "arr": "0x20003020",
+            "old_count": 0,
+            "old_cap": 0,
+            "new_cap": 4,
+            "buffer": "grown_array_3",
+            "returned_index": 0
+          },
+          {
+            "stub": "0x142f07690 world_resolve",
+            "this": "subsystem_0",
+            "result": "world_sentinel"
+          },
+          {
+            "stub": "0x142fb0e70 dispatcher_get",
+            "world": "world_sentinel",
+            "result": "dispatcher_sentinel"
+          },
+          {
+            "stub": "0x141166460 stack_alloc_hdr",
+            "size": 40,
+            "header": "0x701fefc0",
+            "blocks": 3,
+            "returned": "ptr_0x20003670"
+          },
+          {
+            "stub": "0x141502df0 weak_encode",
+            "dst": "ptr_0x20003688",
+            "src_obj": "subsystem_0",
+            "written": "0x20002f30"
+          },
+          {
+            "stub": "0x1444d9be0 delegate_bind",
+            "dispatcher": "dispatcher_sentinel",
+            "weak_this_slot": "0x701ff010",
+            "weak_this": "actor_1",
+            "callable_holder": "0x701fefc0",
+            "callable": "ptr_0x20003670",
+            "callable_vtable": "0x14756c100",
+            "callable_0x10": "0x4242",
+            "callable_0x18": "subsystem_0",
+            "callable_0x20": "0x144e1cc10",
+            "handle_written": "0x68a0b1c2d3e4f501"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v07_impl_dedup",
+      "entry": "0x144e1a480",
+      "description": "impl skips append when weak compare finds actor already queued",
+      "checks": [
+        {
+          "name": "queue unchanged (dedup hit: no append)",
+          "ok": true,
+          "detail": "ptr=0x20003db0 count=1"
+        },
+        {
+          "name": "weak compare reported equal",
+          "ok": true,
+          "detail": "[{'stub': '0x144b0b300 weak_compare', 'a': 'actor_1', 'b': 'actor_1', 'equal': True}]"
+        },
+        {
+          "name": "dedup skips queue growth and delegate creation (handle already set)",
+          "ok": true,
+          "detail": "[{'stub': '0x141504aa0 weak_resolve', 'weak_ptr': 'tracked_e0_2', 'result': 'actor_1'}, {'stub': '0x141502df0 weak_encode', 'dst': 'ptr_0x701ff008', 'src_obj': 'actor_1', 'written': '0x200038a0'}, {'stub': '0x144b0b300 weak_compare', 'a': 'actor_1', 'b': 'actor_1', 'equal': True}]"
+        }
+      ],
+      "observed": {
+        "queue_ptr": "0x20003db0",
+        "queue_after_count": 1,
+        "calls": [
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "tracked_e0_2",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x141502df0 weak_encode",
+            "dst": "ptr_0x701ff008",
+            "src_obj": "actor_1",
+            "written": "0x200038a0"
+          },
+          {
+            "stub": "0x144b0b300 weak_compare",
+            "a": "actor_1",
+            "b": "actor_1",
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "v08_impl_existing_handle",
+      "entry": "0x144e1a480",
+      "description": "impl appends actor but skips delegate rebind when this+0x100 is already set",
+      "checks": [
+        {
+          "name": "actor still appended",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "existing handle untouched",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no delegate creation when this+0x100 nonnull",
+          "ok": true,
+          "detail": "[{'stub': '0x141504aa0 weak_resolve', 'weak_ptr': 'tracked_e0_2', 'result': 'actor_1'}, {'stub': '0x141502df0 weak_encode', 'dst': 'ptr_0x701ff008', 'src_obj': 'actor_1', 'written': '0x20003fc0'}, {'stub': '0x14113f360 array_grow', 'flags': '0x408', 'elem_size': 8, 'arr': '0x20003eb0', 'old_count': 0, 'old_cap': 0, 'new_cap': 4, 'buffer': 'grown_array_3', 'returned_index': 0}]"
+        }
+      ],
+      "observed": {
+        "calls": [
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "tracked_e0_2",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x141502df0 weak_encode",
+            "dst": "ptr_0x701ff008",
+            "src_obj": "actor_1",
+            "written": "0x20003fc0"
+          },
+          {
+            "stub": "0x14113f360 array_grow",
+            "flags": "0x408",
+            "elem_size": 8,
+            "arr": "0x20003eb0",
+            "old_count": 0,
+            "old_cap": 0,
+            "new_cap": 4,
+            "buffer": "grown_array_3",
+            "returned_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "v09_impl_no_world",
+      "entry": "0x144e1a480",
+      "description": "impl queues actor but skips delegate when 0x142f07690 returns NULL",
+      "checks": [
+        {
+          "name": "actor appended before world resolution",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no handle stored when world resolver returns NULL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no dispatcher lookup or bind without world",
+          "ok": true,
+          "detail": "[{'stub': '0x141504aa0 weak_resolve', 'weak_ptr': 'tracked_e0_2', 'result': 'actor_1'}, {'stub': '0x141502df0 weak_encode', 'dst': 'ptr_0x701ff008', 'src_obj': 'actor_1', 'written': '0x20004700'}, {'stub': '0x14113f360 array_grow', 'flags': '0x408', 'elem_size': 8, 'arr': '0x200045f0', 'old_count': 0, 'old_cap': 0, 'new_cap': 4, 'buffer': 'grown_array_3', 'returned_index': 0}, {'stub': '0x142f07690 world_resolve', 'this': 'subsystem_0', 'result': 'NULL'}]"
+        }
+      ],
+      "observed": {
+        "calls": [
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "tracked_e0_2",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x141502df0 weak_encode",
+            "dst": "ptr_0x701ff008",
+            "src_obj": "actor_1",
+            "written": "0x20004700"
+          },
+          {
+            "stub": "0x14113f360 array_grow",
+            "flags": "0x408",
+            "elem_size": 8,
+            "arr": "0x200045f0",
+            "old_count": 0,
+            "old_cap": 0,
+            "new_cap": 4,
+            "buffer": "grown_array_3",
+            "returned_index": 0
+          },
+          {
+            "stub": "0x142f07690 world_resolve",
+            "this": "subsystem_0",
+            "result": "NULL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v10_wrapper_to_impl_path_a",
+      "entry": "0x144d22580",
+      "description": "UFUNCTION wrapper resolves object param via 0x1414d5550 and calls impl 0x144e1a480",
+      "checks": [
+        {
+          "name": "wrapper calls 0x14149e3e0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "wrapper takes path A ([rdx+0x20]!=0 -> 0x1414d5550)",
+          "ok": true,
+          "detail": "[{'stub': '0x14149e3e0 resolve_ufunc', 'rcx': 'subsystem_0', 'rdx': 'ptr_0x20005350'}, {'stub': '0x1414d5550 resolve_param_obj_a', 'frame': 'ptr_0x20005350', 'param18': 'ptr_0x50009990', 'out_slot': '0x701ff008', 'resolved': 'actor_1'}, {'stub': '0x141504aa0 weak_resolve', 'weak_ptr': 'tracked_e0_2', 'result': 'actor_1'}, {'stub': '0x141502df0 weak_encode', 'dst': 'ptr_0x701fefd8', 'src_obj': 'actor_1', 'written': '0x20004e40'}]"
+        },
+        {
+          "name": "wrapper adjusts param+0x20 refcount 2 -> 3",
+          "ok": true,
+          "detail": "after=3"
+        },
+        {
+          "name": "resolved actor reached impl and was queued",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "impl stored delegate handle",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "observed": {
+        "frame_0x20_after": 3,
+        "calls": [
+          {
+            "stub": "0x14149e3e0 resolve_ufunc",
+            "rcx": "subsystem_0",
+            "rdx": "ptr_0x20005350"
+          },
+          {
+            "stub": "0x1414d5550 resolve_param_obj_a",
+            "frame": "ptr_0x20005350",
+            "param18": "ptr_0x50009990",
+            "out_slot": "0x701ff008",
+            "resolved": "actor_1"
+          },
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "tracked_e0_2",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x141502df0 weak_encode",
+            "dst": "ptr_0x701fefd8",
+            "src_obj": "actor_1",
+            "written": "0x20004e40"
+          },
+          {
+            "stub": "0x14113f360 array_grow",
+            "flags": "0x408",
+            "elem_size": 8,
+            "arr": "0x20004d30",
+            "old_count": 0,
+            "old_cap": 0,
+            "new_cap": 4,
+            "buffer": "grown_array_3",
+            "returned_index": 0
+          },
+          {
+            "stub": "0x142f07690 world_resolve",
+            "this": "subsystem_0",
+            "result": "world_sentinel"
+          },
+          {
+            "stub": "0x142fb0e70 dispatcher_get",
+            "world": "world_sentinel",
+            "result": "dispatcher_sentinel"
+          },
+          {
+            "stub": "0x141166460 stack_alloc_hdr",
+            "size": 40,
+            "header": "0x701fef90",
+            "blocks": 3,
+            "returned": "ptr_0x20005480"
+          },
+          {
+            "stub": "0x141502df0 weak_encode",
+            "dst": "ptr_0x20005498",
+            "src_obj": "subsystem_0",
+            "written": "0x20004c40"
+          },
+          {
+            "stub": "0x1444d9be0 delegate_bind",
+            "dispatcher": "dispatcher_sentinel",
+            "weak_this_slot": "0x701fefe0",
+            "weak_this": "actor_1",
+            "callable_holder": "0x701fef90",
+            "callable": "ptr_0x20005480",
+            "callable_vtable": "0x14756c100",
+            "callable_0x10": "0x4242",
+            "callable_0x18": "subsystem_0",
+            "callable_0x20": "0x144e1cc10",
+            "handle_written": "0x68a0b1c2d3e4f509"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v11_builder_direct",
+      "entry": "0x144e13940",
+      "description": "reward package builder 0x144e13940 populates 0xb8 package and RunChobiScript effect object",
+      "checks": [
+        {
+          "name": "builder returns rdx out pointer",
+          "ok": true,
+          "detail": "ret=0x20005540 out=0x20005540"
+        },
+        {
+          "name": "out+0x80 == 1 and out+0x81 copied from asset+0x59",
+          "ok": true,
+          "detail": "bytes=0x1,0x77 asset59=0x77"
+        },
+        {
+          "name": "out+0x88 TArray has one element = new effect object",
+          "ok": true,
+          "detail": "ptr=0x20005ba0 count=1 cap=4 elem=0x20005b00 obj=0x20005b00"
+        },
+        {
+          "name": "effect object +0x60 = asset+0x30 qword",
+          "ok": true,
+          "detail": "0x1122334455667788"
+        },
+        {
+          "name": "effect object +0x68..+0x77 = asset+0x38..0x47",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "effect object +0x78..+0x87 = asset+0x48..0x57 (FText copy)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "8 FText default-ctor calls at out+0x00..0x70",
+          "ok": true,
+          "detail": "count=8"
+        },
+        {
+          "name": "new UObject outer == actor",
+          "ok": true,
+          "detail": "[{'stub': '0x1414fdda0 NewObject', 'ctx': 'ptr_0x701fef40', 'class_ptr': 'class_RunChobiScript', 'outer': 'actor_1', 'returned': 'effect_obj_2', 'returned_hex': '0x20005b00'}]"
+        },
+        {
+          "name": "class getter 0x144d00650 supplies RunChobiScript class",
+          "ok": true,
+          "detail": "[{'stub': '0x144d00650 StaticClass_RunChobiScript', 'returned': 'class_RunChobiScript'}]"
+        }
+      ],
+      "observed": {
+        "out": "0x20005540",
+        "asset": "0x200054c0",
+        "effect_object": "effect_obj_2",
+        "calls": [
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x20005540",
+            "dst_hex": "0x20005540"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x20005550",
+            "dst_hex": "0x20005550"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x20005560",
+            "dst_hex": "0x20005560"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x20005570",
+            "dst_hex": "0x20005570"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x20005580",
+            "dst_hex": "0x20005580"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x20005590",
+            "dst_hex": "0x20005590"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x200055a0",
+            "dst_hex": "0x200055a0"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x200055b0",
+            "dst_hex": "0x200055b0"
+          },
+          {
+            "stub": "0x1414ec840 NewObject_ctx",
+            "outer": "actor_1",
+            "message": "NewObject with empty name..."
+          },
+          {
+            "stub": "0x144d00650 StaticClass_RunChobiScript",
+            "returned": "class_RunChobiScript"
+          },
+          {
+            "stub": "0x1414e9aa0 obj_init_ctx",
+            "ctx": "ptr_0x701fef40",
+            "class_ptr": "class_RunChobiScript"
+          },
+          {
+            "stub": "0x1414fdda0 NewObject",
+            "ctx": "ptr_0x701fef40",
+            "class_ptr": "class_RunChobiScript",
+            "outer": "actor_1",
+            "returned": "effect_obj_2",
+            "returned_hex": "0x20005b00"
+          },
+          {
+            "stub": "0x1412f2cd0 FText_copy",
+            "dst": "ptr_0x20005b78",
+            "src": "ptr_0x20005508",
+            "bytes": "a8a7a6a5a4a3a2a1b8b7b6b5b4b3b2b1"
+          },
+          {
+            "stub": "0x14113f360 array_grow",
+            "flags": "0x808",
+            "elem_size": 8,
+            "arr": "0x200055c8",
+            "old_count": 0,
+            "old_cap": 0,
+            "new_cap": 4,
+            "buffer": "grown_array_3",
+            "returned_index": 0
+          },
+          {
+            "stub": "0x1467ca450 stack_cookie_check"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v12_callback_gate_false",
+      "entry": "0x144e1cc10",
+      "description": "callback clears handle and queue, then vfunc gate false skips all actor work",
+      "checks": [
+        {
+          "name": "callback clears this+0x100",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "callback drains/zeroes pending queue ptr+count/cap",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "old queue array freed via 0x1411c4430",
+          "ok": true,
+          "detail": "[{'stub': '0x1411c4430 free', 'ptr': 'pending_queue_5', 'ptr_hex': '0x200063a0'}]"
+        },
+        {
+          "name": "gate false: builder not invoked",
+          "ok": true,
+          "detail": "[{'stub': '0x1411c4430 free', 'ptr': 'pending_queue_5', 'ptr_hex': '0x200063a0'}]"
+        },
+        {
+          "name": "gate false: actor+0x378 effects array untouched",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "observed": {
+        "calls": [
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pending_queue_5",
+            "ptr_hex": "0x200063a0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v13_callback_apply_effects",
+      "entry": "0x144e1cc10",
+      "description": "callback gate true resolves actor, looks up map key, builds package, moves effects array into actor+0x378",
+      "checks": [
+        {
+          "name": "handle cleared",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "queue zeroed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "old queue freed",
+          "ok": true,
+          "detail": "[{'stub': '0x1411c4430 free', 'ptr': 'old_actor_effects', 'ptr_hex': '0x20006bc0'}, {'stub': '0x1411c4430 free', 'ptr': 'pending_queue_5', 'ptr_hex': '0x20006bb0'}]"
+        },
+        {
+          "name": "old actor+0x378 array freed",
+          "ok": true,
+          "detail": "[{'stub': '0x1411c4430 free', 'ptr': 'old_actor_effects', 'ptr_hex': '0x20006bc0'}, {'stub': '0x1411c4430 free', 'ptr': 'pending_queue_5', 'ptr_hex': '0x20006bb0'}]"
+        },
+        {
+          "name": "actor+0x378 replaced with builder effects array (count 1)",
+          "ok": true,
+          "detail": "ptr=0x20006c80 count=1 cap=4"
+        },
+        {
+          "name": "actor effects array element 0 is new RunChobiScript object",
+          "ok": true,
+          "detail": "elem=0x20006be0 obj=0x20006be0"
+        },
+        {
+          "name": "pkg word/flag copied into effect build",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "effect object carries asset +0x30/+0x38/+0x48 fields",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "map entry key=5 found and used",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "effect object outer is tracked actor",
+          "ok": true,
+          "detail": "[{'stub': '0x1414fdda0 NewObject', 'ctx': 'ptr_0x701fee00', 'class_ptr': 'class_RunChobiScript', 'outer': 'actor_1', 'returned': 'effect_obj_6', 'returned_hex': '0x20006be0'}]"
+        }
+      ],
+      "observed": {
+        "old_actor_array": "0x20006bc0",
+        "new_actor_array": "0x20006c80",
+        "count": 1,
+        "cap": 4,
+        "effect_obj": "0x20006be0",
+        "frees": [
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "old_actor_effects",
+            "ptr_hex": "0x20006bc0"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pending_queue_5",
+            "ptr_hex": "0x20006bb0"
+          }
+        ],
+        "calls": [
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "pending_queue_5",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "tracked_e0_3",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x701feef0",
+            "dst_hex": "0x701feef0"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x701fef00",
+            "dst_hex": "0x701fef00"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x701fef10",
+            "dst_hex": "0x701fef10"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x701fef20",
+            "dst_hex": "0x701fef20"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x701fef30",
+            "dst_hex": "0x701fef30"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x701fef40",
+            "dst_hex": "0x701fef40"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x701fef50",
+            "dst_hex": "0x701fef50"
+          },
+          {
+            "stub": "0x1411e5940 FText_ctor",
+            "dst": "ptr_0x701fef60",
+            "dst_hex": "0x701fef60"
+          },
+          {
+            "stub": "0x1414ec840 NewObject_ctx",
+            "outer": "actor_1",
+            "message": "NewObject with empty name..."
+          },
+          {
+            "stub": "0x144d00650 StaticClass_RunChobiScript",
+            "returned": "class_RunChobiScript"
+          },
+          {
+            "stub": "0x1414e9aa0 obj_init_ctx",
+            "ctx": "ptr_0x701fee00",
+            "class_ptr": "class_RunChobiScript"
+          },
+          {
+            "stub": "0x1414fdda0 NewObject",
+            "ctx": "ptr_0x701fee00",
+            "class_ptr": "class_RunChobiScript",
+            "outer": "actor_1",
+            "returned": "effect_obj_6",
+            "returned_hex": "0x20006be0"
+          },
+          {
+            "stub": "0x1412f2cd0 FText_copy",
+            "dst": "ptr_0x20006c58",
+            "src": "ptr_0x20006b28",
+            "bytes": "a8a7a6a5a4a3a2a1b8b7b6b5b4b3b2b1"
+          },
+          {
+            "stub": "0x14113f360 array_grow",
+            "flags": "0x808",
+            "elem_size": 8,
+            "arr": "0x701fef78",
+            "old_count": 0,
+            "old_cap": 0,
+            "new_cap": 4,
+            "buffer": "grown_array_7",
+            "returned_index": 0
+          },
+          {
+            "stub": "0x1467ca450 stack_cookie_check"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "old_actor_effects",
+            "ptr_hex": "0x20006bc0"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pending_queue_5",
+            "ptr_hex": "0x20006bb0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v14_callback_map_miss",
+      "entry": "0x144e1cc10",
+      "description": "callback gate true with empty TMap skips builder and actor write, still frees queue",
+      "checks": [
+        {
+          "name": "actor effects untouched on empty map",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "builder not invoked on empty map",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "queue still freed",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "observed": {
+        "calls": [
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "pending_queue_4",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "tracked_e0_2",
+            "result": "actor_1"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pending_queue_4",
+            "ptr_hex": "0x20007400"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v15_callback_weak_unresolved",
+      "entry": "0x144e1cc10",
+      "description": "callback skips unresolved weak actor entry",
+      "checks": [
+        {
+          "name": "actor untouched when weak entry unresolved",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "builder not invoked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "one weak resolve attempt",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "observed": {
+        "calls": [
+          {
+            "stub": "0x141504aa0 weak_resolve",
+            "weak_ptr": "pending_queue_5",
+            "result": "NULL"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pending_queue_5",
+            "ptr_hex": "0x20007c00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v16_pkg_copy_assign",
+      "entry": "0x144e14f80",
+      "description": "0xb8 reward package move/copy-assign used by ActivateInteractPoints",
+      "checks": [
+        {
+          "name": "copy-assign returns dst",
+          "ok": true,
+          "detail": "ret=0x20007cf0"
+        },
+        {
+          "name": "dst+0x88 TArray steals src ptr/count/cap",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "src+0x88 TArray zeroed after move",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "dst+0x98 TArray steals src ptr/count/cap",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "src+0x98 TArray zeroed after move",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "flags +0x80/+0x81 copied",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "tail dword +0xa8 and qword +0xac copied (qword spans +0xac..+0xb3)",
+          "ok": true,
+          "detail": "a8=0x12345678 ac=0x102030405060708 b0=0x1020304"
+        },
+        {
+          "name": "8 FText move-assign calls",
+          "ok": true,
+          "detail": "count=8"
+        },
+        {
+          "name": "old dst array pointers released via 0x1411c4430",
+          "ok": true,
+          "detail": "[{'stub': '0x1411c4430 free', 'ptr': 'old_dst_array_88', 'ptr_hex': '0x20007e30'}, {'stub': '0x1411c4430 free', 'ptr': 'old_dst_array_98', 'ptr_hex': '0x20007e70'}]"
+        }
+      ],
+      "observed": {
+        "dst": "0x20007cf0",
+        "src": "0x20007c30",
+        "frees": [
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "old_dst_array_88",
+            "ptr_hex": "0x20007e30"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "old_dst_array_98",
+            "ptr_hex": "0x20007e70"
+          }
+        ],
+        "calls": [
+          {
+            "stub": "0x1411e8530 FText_move_assign",
+            "dst": "ptr_0x20007cf0",
+            "src": "ptr_0x20007c30",
+            "qword": "0x1000",
+            "dword": 32
+          },
+          {
+            "stub": "0x1411e8530 FText_move_assign",
+            "dst": "ptr_0x20007d00",
+            "src": "ptr_0x20007c40",
+            "qword": "0x1010",
+            "dword": 33
+          },
+          {
+            "stub": "0x1411e8530 FText_move_assign",
+            "dst": "ptr_0x20007d10",
+            "src": "ptr_0x20007c50",
+            "qword": "0x1020",
+            "dword": 34
+          },
+          {
+            "stub": "0x1411e8530 FText_move_assign",
+            "dst": "ptr_0x20007d20",
+            "src": "ptr_0x20007c60",
+            "qword": "0x1030",
+            "dword": 35
+          },
+          {
+            "stub": "0x1411e8530 FText_move_assign",
+            "dst": "ptr_0x20007d30",
+            "src": "ptr_0x20007c70",
+            "qword": "0x1040",
+            "dword": 36
+          },
+          {
+            "stub": "0x1411e8530 FText_move_assign",
+            "dst": "ptr_0x20007d40",
+            "src": "ptr_0x20007c80",
+            "qword": "0x1050",
+            "dword": 37
+          },
+          {
+            "stub": "0x1411e8530 FText_move_assign",
+            "dst": "ptr_0x20007d50",
+            "src": "ptr_0x20007c90",
+            "qword": "0x1060",
+            "dword": 38
+          },
+          {
+            "stub": "0x1411e8530 FText_move_assign",
+            "dst": "ptr_0x20007d60",
+            "src": "ptr_0x20007ca0",
+            "qword": "0x1070",
+            "dword": 39
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "old_dst_array_88",
+            "ptr_hex": "0x20007e30"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "old_dst_array_98",
+            "ptr_hex": "0x20007e70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v17_pkg_destructor",
+      "entry": "0x144d12a60",
+      "description": "0xb8 reward package destructor releases TArray storage (FText fields zeroed)",
+      "checks": [
+        {
+          "name": "frees +0x98 TArray pointer first",
+          "ok": true,
+          "detail": "[{'stub': '0x1411c4430 free', 'ptr': 'pkg_array_98', 'ptr_hex': '0x20007fa0'}, {'stub': '0x1411c4430 free', 'ptr': 'pkg_array_88', 'ptr_hex': '0x20007f70'}]"
+        },
+        {
+          "name": "frees +0x88 TArray pointer second",
+          "ok": true,
+          "detail": "[{'stub': '0x1411c4430 free', 'ptr': 'pkg_array_98', 'ptr_hex': '0x20007fa0'}, {'stub': '0x1411c4430 free', 'ptr': 'pkg_array_88', 'ptr_hex': '0x20007f70'}]"
+        },
+        {
+          "name": "no FText helpers invoked for zeroed FText fields",
+          "ok": true,
+          "detail": "[{'stub': '0x1411c4430 free', 'ptr': 'pkg_array_98', 'ptr_hex': '0x20007fa0'}, {'stub': '0x1411c4430 free', 'ptr': 'pkg_array_88', 'ptr_hex': '0x20007f70'}]"
+        }
+      ],
+      "observed": {
+        "frees": [
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pkg_array_98",
+            "ptr_hex": "0x20007fa0"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pkg_array_88",
+            "ptr_hex": "0x20007f70"
+          }
+        ],
+        "calls": [
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pkg_array_98",
+            "ptr_hex": "0x20007fa0"
+          },
+          {
+            "stub": "0x1411c4430 free",
+            "ptr": "pkg_array_88",
+            "ptr_hex": "0x20007f70"
+          }
+        ]
+      }
+    }
+  ]
+}
