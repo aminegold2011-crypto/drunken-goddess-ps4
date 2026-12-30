@@ -1,0 +1,580 @@
+{
+ "schema": "dgps4.p93.agent17-launch-failfast/1",
+ "tool": "tools/ps4/p93/agent17/audit_launch_failfast.py",
+ "source_hashes": {
+  "src/ps4_app/ps4_entry.cpp": {
+   "bytes": 20352,
+   "sha256": "11e2f27b2295f319bc2d259c04182680d118d22ada689150c619a97abeee0032"
+  },
+  "src/ps4_app/runtime_engine.h": {
+   "bytes": 10205,
+   "sha256": "2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29"
+  },
+  "src/ps4_app/runtime_engine.cpp": {
+   "bytes": 37888,
+   "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37"
+  },
+  "src/ps4_app/ps4_runtime_ports.cpp": {
+   "bytes": 34250,
+   "sha256": "808a9a4fd3da18b403dac2645713e2cec0dbc02885ef6ab954296b694aa1547b"
+  },
+  "src/ps4_app/runtime_entry_flow.cpp": {
+   "bytes": 3667,
+   "sha256": "044a12ec41329139d976e779af20610de2d1e44dc80e24f74e985b30146e7b6d"
+  },
+  "src/ui/runtime/ui_catalog.cpp": {
+   "bytes": 17570,
+   "sha256": "8e0d13b37849ea6c54037dcc41a9d4fae61a16a1c49f85a6b3d32ac9b40443e5"
+  },
+  "src/ui/flow/ui_flow_runtime.cpp": {
+   "bytes": 58999,
+   "sha256": "d0647724cd517b3b7af8eb21669776f4d64ff9da69da8bcbd546dbb07fa5b65e"
+  },
+  "src/render/ps4/ps4_gnm_device.h": {
+   "bytes": 14422,
+   "sha256": "29ebea005bff289cdfbfe34ba2f876d2b114270cead790c7b689e883b223b2d5"
+  },
+  "src/render/ps4/ps4_gnm_backend.cpp": {
+   "bytes": 20996,
+   "sha256": "8f802d96fc6bf4b272c1fcfcfc8cd28b41c96a2f3a901be89464cf281bed5e99"
+  },
+  "src/render/ps4/ps4_gnm_device_ps4.cpp": {
+   "bytes": 38925,
+   "sha256": "961d984c2531cf9f0f80d7aec746f40eacf0206c3e6868bba2c128e572116e99"
+  },
+  "src/runtime/video_catalog.cpp": {
+   "bytes": 14997,
+   "sha256": "af870f9dc8bcfd510666734ce6d8d418cb5f8afc144aec8623cd15787075b612"
+  },
+  "src/runtime/video_service.cpp": {
+   "bytes": 36115,
+   "sha256": "0c59187dafccd6c867f5a7827030a112888862d23c07c5b04d7e0483922e1285"
+  }
+ },
+ "summary": {
+  "verdict": "PASS",
+  "checks_passed": 21,
+  "checks_total": 21,
+  "failed": [],
+  "observations": 2
+ },
+ "checks": [
+  {
+   "id": "entry.default_repo_root",
+   "ok": true,
+   "detail": "kDefaultRepoRoot == \"/app0\"",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 52,
+     "text": "constexpr const char* kDefaultRepoRoot = \"/app0\";"
+    }
+   ]
+  },
+  {
+   "id": "entry.default_asset_root",
+   "ok": true,
+   "detail": "kDefaultAssetRoot == \"/app0/assets\"",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 53,
+     "text": "constexpr const char* kDefaultAssetRoot = \"/app0/assets\";"
+    }
+   ]
+  },
+  {
+   "id": "entry.launch_options",
+   "ok": true,
+   "detail": "all 6 runtime options parsed (replay, save-root, asset-root, repo-root, movies-manifest, language) with --name=value support",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 98,
+     "text": "return name == \"replay\" || name == \"save-root\" || name == \"asset-root\" ||"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 98,
+     "text": "return name == \"replay\" || name == \"save-root\" || name == \"asset-root\" ||"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 98,
+     "text": "return name == \"replay\" || name == \"save-root\" || name == \"asset-root\" ||"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 99,
+     "text": "name == \"repo-root\" || name == \"movies-manifest\" ||"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 99,
+     "text": "name == \"repo-root\" || name == \"movies-manifest\" ||"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 100,
+     "text": "name == \"language\";"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 138,
+     "text": "const std::size_t equals = arg.find('=');"
+    }
+   ]
+  },
+  {
+   "id": "entry.movies_manifest_probe_order",
+   "ok": true,
+   "detail": "probe order: /app0/movies -> <asset_root> -> /app0/prepared -> <repo_root>/analysis/video",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 168,
+     "text": "if (!launch.movies_manifest_path.empty()) {"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 172,
+     "text": "\"/app0/movies/prepared_movies_manifest.json\","
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 173,
+     "text": "asset_root + \"/prepared_movies_manifest.json\","
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 174,
+     "text": "\"/app0/prepared_movies_manifest.json\","
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 175,
+     "text": "launch.repo_root + \"/analysis/video/prepared_movies_manifest.json\","
+    }
+   ]
+  },
+  {
+   "id": "entry.allow_missing_assets_false",
+   "ok": true,
+   "detail": "engine_config.allow_missing_assets = false (full input required)",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 382,
+     "text": "engine_config.allow_missing_assets = false;"
+    }
+   ]
+  },
+  {
+   "id": "entry.failfast_facade_start",
+   "ok": true,
+   "detail": "facade.start failure -> log + return 1",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 457,
+     "text": "if (!facade.start(ports, &runtime_error)) {"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 462,
+     "text": "return 1;"
+    }
+   ]
+  },
+  {
+   "id": "entry.failfast_engine_initialize",
+   "ok": true,
+   "detail": "engine.initialize failure -> log + return 1",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 481,
+     "text": "if (!engine.initialize(&engine_error)) {"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 488,
+     "text": "return 1;"
+    }
+   ]
+  },
+  {
+   "id": "entry.failfast_engine_start",
+   "ok": true,
+   "detail": "engine.start failure -> log + return 1",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 491,
+     "text": "if (!engine.start(&engine_error)) {"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 498,
+     "text": "return 1;"
+    }
+   ]
+  },
+  {
+   "id": "entry.final_exit_code",
+   "ok": true,
+   "detail": "run failure returns exit code 1, clean quit 0",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 543,
+     "text": "return run_failed ? 1 : 0;"
+    }
+   ]
+  },
+  {
+   "id": "runtime.engine_path_anchors",
+   "ok": true,
+   "detail": "all 8 RuntimeEngine /app0 path literals present",
+   "evidence": [
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 346,
+     "text": "join_path(config.repo_root, \"analysis/fonts/font_atlas_manifest.json\");",
+     "path": "analysis/fonts/font_atlas_manifest.json"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 348,
+     "text": "join_path(config.repo_root, \"data/ui/font_manifest.json\");",
+     "path": "data/ui/font_manifest.json"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 350,
+     "text": "join_path(config.repo_root, \"analysis/fonts/atlas\");",
+     "path": "analysis/fonts/atlas"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 366,
+     "text": "join_path(config.repo_root, \"analysis/ui/runtime/ui_texture_index.json\");",
+     "path": "analysis/ui/runtime/ui_texture_index.json"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 388,
+     "text": "join_path(config.repo_root, \"analysis/ui/runtime/p18_flow_bindings.json\");",
+     "path": "analysis/ui/runtime/p18_flow_bindings.json"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 422,
+     "text": "join_path(config.repo_root, \"analysis/gameplay/story_bundle.json\");",
+     "path": "analysis/gameplay/story_bundle.json"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 491,
+     "text": "join_path(config.repo_root, \"data/audio/audio_cue_manifest.json\");",
+     "path": "data/audio/audio_cue_manifest.json"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 516,
+     "text": "\"analysis/video/prepared_movies_manifest.json\")",
+     "path": "analysis/video/prepared_movies_manifest.json"
+    }
+   ]
+  },
+  {
+   "id": "runtime.fail_closed_gates",
+   "ok": true,
+   "detail": "all 10 fail-closed init gates present (allow_missing_assets=false path)",
+   "evidence": [
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 319,
+     "text": "return fail(error, \"asset registry mount failed: \" + mount_status.message);",
+     "gate": "assets"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 358,
+     "text": "return fail(error, \"font atlas open failed: \" + font_error);",
+     "gate": "fonts"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 374,
+     "text": "return fail(error, \"texture library open failed: \" + texture_error);",
+     "gate": "textures"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 384,
+     "text": "return fail(error, \"ui widget catalog load failed: \" + ui_error);",
+     "gate": "ui_catalog"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 390,
+     "text": "return fail(error, \"ui flow bindings load failed: \" + ui_error);",
+     "gate": "ui_flow_bindings"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 429,
+     "text": "return fail(error, \"story library load failed: \" + loaded.error().message);",
+     "gate": "story"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 497,
+     "text": "return fail(error, \"audio manifest load failed: \" + audio_error);",
+     "gate": "audio_manifest"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 503,
+     "text": "return fail(error, \"audio controller init failed: \" + audio_error);",
+     "gate": "audio_controller"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 529,
+     "text": "return fail(error, \"video manifest load failed: \" + video_error);",
+     "gate": "video_manifest"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 411,
+     "text": "return fail(error, status.last_error);",
+     "gate": "boot_scenario"
+    }
+   ]
+  },
+  {
+   "id": "runtime.allow_missing_assets_field",
+   "ok": true,
+   "detail": "RuntimeEngineConfig.allow_missing_assets field present (struct default true, entry overrides false)",
+   "evidence": [
+    {
+     "file": "src/ps4_app/runtime_engine.h",
+     "line": 183,
+     "text": "bool allow_missing_assets = true;"
+    }
+   ]
+  },
+  {
+   "id": "ui.nav_rules_optional_sibling",
+   "ok": true,
+   "detail": "UiFlowRuntime derives sibling analysis/ui/inputs/p44/ui_nav_rules.json; missing rules keep geometric fallback",
+   "evidence": [
+    {
+     "file": "src/ui/flow/ui_flow_runtime.cpp",
+     "line": 701,
+     "text": "bindings_path_.substr(0, pos) + \"analysis/ui/inputs/p44/ui_nav_rules.json\";"
+    }
+   ]
+  },
+  {
+   "id": "ports.video_app0_root",
+   "ok": true,
+   "detail": "Ps4RuntimePorts VideoService config sets paths.app0Root = kApp0Root = \"/app0\"",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_runtime_ports.cpp",
+     "line": 41,
+     "text": "constexpr const char* kApp0Root = \"/app0\";"
+    },
+    {
+     "file": "src/ps4_app/ps4_runtime_ports.cpp",
+     "line": 420,
+     "text": "video_config.paths.app0Root = kApp0Root;"
+    }
+   ]
+  },
+  {
+   "id": "ports.video_manifest_candidates",
+   "ok": true,
+   "detail": "Ps4RuntimePorts manifest candidates /app0/movies -> /app0/assets -> /app0/prepared",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_runtime_ports.cpp",
+     "line": 42,
+     "text": "constexpr const char* kDefaultMoviesManifest ="
+    },
+    {
+     "file": "src/ps4_app/ps4_runtime_ports.cpp",
+     "line": 43,
+     "text": "\"/app0/movies/prepared_movies_manifest.json\";"
+    },
+    {
+     "file": "src/ps4_app/ps4_runtime_ports.cpp",
+     "line": 454,
+     "text": "\"/app0/assets/prepared_movies_manifest.json\");"
+    },
+    {
+     "file": "src/ps4_app/ps4_runtime_ports.cpp",
+     "line": 455,
+     "text": "candidates.push_back(\"/app0/prepared_movies_manifest.json\");"
+    }
+   ]
+  },
+  {
+   "id": "ports.video_fail_closed",
+   "ok": true,
+   "detail": "ports init fails (returns false) when no prepared movie manifest loads",
+   "evidence": [
+    {
+     "file": "src/ps4_app/ps4_runtime_ports.cpp",
+     "line": 488,
+     "text": "return false;"
+    }
+   ]
+  },
+  {
+   "id": "ui.catalog_paths",
+   "ok": true,
+   "detail": "WidgetCatalog load_repo anchors all under repo_root and fails when layouts cannot load",
+   "evidence": [
+    {
+     "file": "src/ui/runtime/ui_catalog.cpp",
+     "line": 272,
+     "text": "const std::string layouts = join_path(repo_root, \"analysis/ui/layouts\");"
+    },
+    {
+     "file": "src/ui/runtime/ui_catalog.cpp",
+     "line": 277,
+     "text": "if (!load_inventory(join_path(repo_root, \"analysis/ui/widget_inventory.json\"), &inv_error)) {"
+    },
+    {
+     "file": "src/ui/runtime/ui_catalog.cpp",
+     "line": 281,
+     "text": "if (!load_text_tables(join_path(repo_root, \"analysis/gameplay/extracted/text\"),"
+    },
+    {
+     "file": "src/ui/runtime/ui_catalog.cpp",
+     "line": 286,
+     "text": "const std::string combined = join_path(repo_root, \"data/localization/localization.json\");"
+    },
+    {
+     "file": "src/ui/runtime/ui_catalog.cpp",
+     "line": 40,
+     "text": "static const std::string kPrefix = \"DA_LocalizeTextData_\";"
+    },
+    {
+     "file": "src/ui/runtime/ui_catalog.cpp",
+     "line": 273,
+     "text": "if (!load_layouts(layouts, error)) {"
+    }
+   ]
+  },
+  {
+   "id": "render.shader_dir_default",
+   "ok": true,
+   "detail": "GNM shader_dir defaults to /app0/assets/shaders",
+   "evidence": [
+    {
+     "file": "src/render/ps4/ps4_gnm_device.h",
+     "line": 30,
+     "text": "inline constexpr const char* kDefaultPs4ShaderDir = \"/app0/assets/shaders\";"
+    }
+   ]
+  },
+  {
+   "id": "render.gnm_init_shader_loads",
+   "ok": true,
+   "detail": "GNM device init loads clear.frag.sb + dg_2d.vert.sb + dg_2d.frag.sb from shader_dir",
+   "evidence": [
+    {
+     "file": "src/render/ps4/ps4_gnm_device_ps4.cpp",
+     "line": 425,
+     "text": "if (!load_stage(config.shader_dir + \"/clear.frag.sb\", false, &clear_ps_, &stage_error) ||"
+    },
+    {
+     "file": "src/render/ps4/ps4_gnm_device_ps4.cpp",
+     "line": 426,
+     "text": "!load_stage(config.shader_dir + \"/dg_2d.vert.sb\", true, &vs_, &stage_error) ||"
+    },
+    {
+     "file": "src/render/ps4/ps4_gnm_device_ps4.cpp",
+     "line": 427,
+     "text": "!load_stage(config.shader_dir + \"/dg_2d.frag.sb\", false, &ps_, &stage_error) ||"
+    }
+   ]
+  },
+  {
+   "id": "video.resolve_requires_app0_root",
+   "ok": true,
+   "detail": "resolvePreparedMoviePath joins VideoPathConfig.app0Root + output_relpath and fails when app0Root is empty",
+   "evidence": [
+    {
+     "file": "src/runtime/video_catalog.cpp",
+     "line": 449,
+     "text": "const std::string root = trimCopy(config.app0Root);"
+    },
+    {
+     "file": "src/runtime/video_catalog.cpp",
+     "line": 452,
+     "text": "\"video payload root is not configured (VideoPathConfig.app0Root is \""
+    },
+    {
+     "file": "src/runtime/video_catalog.cpp",
+     "line": 481,
+     "text": "out.filesystemPath = joinedNorm;"
+    }
+   ]
+  },
+  {
+   "id": "video.preload_no_payload_hash_check",
+   "ok": true,
+   "detail": "VideoService preloadImpl resolves path + opens decoder; it does not compare payload sha256/bytes",
+   "evidence": []
+  }
+ ],
+ "observations": [
+  {
+   "id": "engine.video_service_empty_config",
+   "status": "latent_defect_observed",
+   "detail": "RuntimeEngine::Impl::initialize constructs its own dg::runtime::VideoService with VideoServiceConfig{} (empty paths.app0Root) and never calls setPathConfig/sets paths.app0Root; loadManifest succeeds, but any preload/play through this engine-owned service would fail in resolvePreparedMoviePath with 'video payload root is not configured'. Ps4RuntimePorts creates a separate VideoService with paths.app0Root=/app0. No .play()/->play() call exists in src/ps4_app, so playback is not currently invoked from the PS4 entry.",
+   "evidence": [
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 519,
+     "text": "dg::runtime::VideoServiceConfig{});"
+    },
+    {
+     "file": "src/ps4_app/runtime_engine.cpp",
+     "line": 522,
+     "text": "if (service->loadManifest(manifest_path, &report, &video_error)) {"
+    },
+    {
+     "file": "src/ps4_app/ps4_runtime_ports.cpp",
+     "line": 420,
+     "text": "video_config.paths.app0Root = kApp0Root;"
+    }
+   ],
+   "set_path_config_called_in_runtime_engine": false,
+   "play_call_files_in_src_ps4_app": []
+  },
+  {
+   "id": "runtime.engine_config_default_true_overridden_in_entry",
+   "status": "observed",
+   "detail": "RuntimeEngineConfig.allow_missing_assets defaults to true in runtime_engine.h; ps4_entry.cpp explicitly sets engine_config.allow_missing_assets = false before engine.initialize, so the packaged PS4 entry is fail-closed.",
+   "evidence": [
+    {
+     "file": "src/ps4_app/runtime_engine.h",
+     "line": 183,
+     "text": "bool allow_missing_assets = true;"
+    },
+    {
+     "file": "src/ps4_app/ps4_entry.cpp",
+     "line": 382,
+     "text": "engine_config.allow_missing_assets = false;"
+    }
+   ]
+  }
+ ]
+}
