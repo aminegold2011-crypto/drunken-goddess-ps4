@@ -202,7 +202,7 @@ DG_TEST(difficulty_select_normal_and_hard)
     ui::ScreenRuntime rt;
     DG_CHECK(load(rt, sui::screens::kDifficultySelect));
     const std::uint64_t default_hash = render_and_log(rt, "WB_DifficultySelect default");
-    DG_CHECK_EQ(default_hash, 0x1C39E09591ACDF34ULL);  // localized/promoted text snapshot
+    DG_CHECK_EQ(default_hash, 0xD55F12C1C99A5A97ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
     sui::ScoringUiBinder binder(cat());
     const std::string body = "Root/PanelOverlay/Content/Body";
     const std::string left = body + "/LeftPanel";
@@ -292,7 +292,7 @@ DG_TEST(difficulty_select_normal_and_hard)
 
     const std::uint64_t normal_hash = render_and_log(rt, "WB_DifficultySelect normal");
     DG_CHECK(normal_hash != default_hash);
-    DG_CHECK_EQ(normal_hash, 0x8F28054BA7184F0FULL);  // localized/promoted text snapshot
+    DG_CHECK_EQ(normal_hash, 0x76DF9C3324E88FB7ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
 
     // Independent runtime + binder produce the identical bound hash (determinism).
     ui::ScreenRuntime rt_again;
@@ -332,7 +332,7 @@ DG_TEST(difficulty_select_normal_and_hard)
                 std::to_string(hard.gauge.max_level));
     const std::uint64_t hard_hash = render_and_log(rt, "WB_DifficultySelect hard");
     DG_CHECK(hard_hash != normal_hash);
-    DG_CHECK_EQ(hard_hash, 0x1833930D289C79E7ULL);  // localized/promoted text snapshot
+    DG_CHECK_EQ(hard_hash, 0x1B017EC28212A7C3ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
 
     // Raw enum value Hard (1) via bind_difficulty_select matches card selection.
     const auto hard_direct = sui::bind_difficulty_select(rt, binder, 1);
@@ -426,7 +426,7 @@ DG_TEST(game_over_growth_and_choice)
     DG_CHECK(load(rt, sui::screens::kGameOver));
     DG_CHECK(load(choice_rt, sui::screens::kChoice));
     const std::uint64_t default_hash = render_and_log(rt, "WB_GameOver default");
-    DG_CHECK_EQ(default_hash, 0xC91CF415C2647089ULL);  // localized via combined table
+    DG_CHECK_EQ(default_hash, 0x04BCE636A528BF12ULL);  // localized via combined table (p88 sRGB color parse)
     sui::ScoringUiBinder binder(cat());
 
     scoring::GrowthTransitionInput input;
@@ -496,7 +496,7 @@ DG_TEST(game_over_growth_and_choice)
 
     const std::uint64_t bound_hash = render_and_log(rt, "WB_GameOver level-up");
     DG_CHECK(bound_hash != default_hash);
-    DG_CHECK_EQ(bound_hash, 0xC866C7E61C84218FULL);
+    DG_CHECK_EQ(bound_hash, 0x37A2943C9B9DD52CULL);
     // Re-binding replaces the status rows instead of appending duplicates.
     const int nodes_after_first = rt.node_count();
     const auto again = sui::bind_game_over(rt, nullptr, cat(), binder, input);
@@ -653,7 +653,7 @@ DG_TEST(ending_bindings_normal_full_and_invalid)
     ui::ScreenRuntime rt;
     DG_CHECK(load(rt, sui::screens::kEnding));
     const std::uint64_t default_hash = render_and_log(rt, "WB_Ending default");
-    DG_CHECK_EQ(default_hash, 0xBD44E25EC3D874B7ULL);  // promoted HeadingText visible
+    DG_CHECK_EQ(default_hash, 0xA3FF80C9020C4E59ULL);  // promoted HeadingText visible (p88 sRGB color parse)
     sui::ScoringUiBinder binder(cat());
 
     const auto e1 = sui::bind_ending(rt, binder, 1);
@@ -679,7 +679,7 @@ DG_TEST(ending_bindings_normal_full_and_invalid)
     expect_vis(rt, "RootCanvas/FullNameBand", ui::Visibility::Collapsed);
     const std::uint64_t e1_hash = render_and_log(rt, "WB_Ending ending 1 normal");
     DG_CHECK(e1_hash != default_hash);
-    DG_CHECK_EQ(e1_hash, 0x92D472E6BA62D337ULL);
+    DG_CHECK_EQ(e1_hash, 0xBD1E110B81C56779ULL);
 
     // Ending 2: growth retry follow-up, Normal layout still.
     const auto e2 = sui::bind_ending(rt, binder, 2);
@@ -707,7 +707,7 @@ DG_TEST(ending_bindings_normal_full_and_invalid)
     expect_text(rt, "RootCanvas/FullVoiceText", e10.voice_text);
     const std::uint64_t e10_hash = render_and_log(rt, "WB_Ending ending 10 full");
     DG_CHECK(e10_hash != e1_hash);
-    DG_CHECK_EQ(e10_hash, 0x22A0B0CC564BBB1DULL);
+    DG_CHECK_EQ(e10_hash, 0x57539A0495AF1555ULL);
 
     // Ending 11: challenge ending flag comes from g02, layout Full.
     const auto e11 = sui::bind_ending(rt, binder, 11);
