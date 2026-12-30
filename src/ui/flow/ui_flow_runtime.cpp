@@ -904,6 +904,94 @@ bool UiFlowRuntime::apply_scenario(const std::string& scenario_id, std::string* 
             return false;
         }
     }
+    // Wire the recovered runtime content (p88): WB_Setting rows/tabs/language
+    // grid and WB_LanguageSelect language grid are generated at runtime by the
+    // original game, so after the scenario ops compose them with the recorded
+    // original defaults. The active settings tab follows the scenario's own
+    // UINavSwitcher op (Basic 0 / Sound 1 / Language 2).
+    int settings_tab = 0;
+    for (const char* section : {"initial", "steps"}) {
+        const JsonValue* ops = scenario->find(section);
+        if (ops == nullptr || !ops->is_array()) {
+            continue;
+        }
+        for (const JsonValue& op : ops->array_items) {
+            if (op.get_string("op", "") == "set_switcher_index" &&
+                op.get_string("path", "") == kSettingsSwitcherPath) {
+                settings_tab = op.get_int("index", settings_tab);
+            }
+        }
+    }
+    if (settings_tab < 0 || settings_tab >= kSettingsTabCount) {
+        settings_tab = 0;
+    }
+    if (!apply_runtime_content(settings_tab, &err)) {
+        if (error != nullptr) {
+            *error = "scenario '" + scenario_id + "' runtime content: " + err;
+        }
+        return false;
+    }
+    return true;
+}
+
+bool UiFlowRuntime::apply_runtime_content(int settings_tab, std::string* error)
+{
+    if (settings_tab < 0 || settings_tab >= kSettingsTabCount) {
+        if (error != nullptr) {
+            *error = "runtime content: settings tab out of range: " +
+                     std::to_string(settings_tab);
+        }
+        return false;
+    }
+    bool needs_catalog = false;
+    for (const Layer& layer : stack_) {
+        if (layer.asset == kSettingScreenAsset ||
+            layer.asset == kLanguageSelectScreenAsset) {
+            needs_catalog = true;
+            break;
+        }
+    }
+    if (!needs_catalog) {
+        return true;
+    }
+    if (catalog_ == nullptr) {
+        if (error != nullptr) {
+            *error = "runtime content: no WidgetCatalog attached";
+        }
+        return false;
+    }
+    const std::string language = normalize_content_language(language_);
+    for (Layer& layer : stack_) {
+        if (!layer.runtime) {
+            continue;
+        }
+        std::string content_error;
+        if (layer.asset == kSettingScreenAsset) {
+            const SettingsContentState state =
+                recorded_settings_content_state(language, settings_tab);
+            SettingsBindingReport report;
+            if (!apply_settings_content(*layer.runtime, *catalog_, state, &report,
+                                        &content_error)) {
+                if (error != nullptr) {
+                    *error = "runtime content on layer '" + layer.screen_id +
+                             "': " + content_error;
+                }
+                return false;
+            }
+        } else if (layer.asset == kLanguageSelectScreenAsset) {
+            const SettingsContentState state =
+                recorded_settings_content_state(language, 0);
+            LanguageSelectBindingReport report;
+            if (!apply_language_select_content(*layer.runtime, *catalog_, state, &report,
+                                               &content_error)) {
+                if (error != nullptr) {
+                    *error = "runtime content on layer '" + layer.screen_id +
+                             "': " + content_error;
+                }
+                return false;
+            }
+        }
+    }
     return true;
 }
 

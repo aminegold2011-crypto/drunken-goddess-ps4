@@ -334,6 +334,40 @@ std::string normalize_content_language(const std::string& language)
     return out;
 }
 
+SettingsContentState recorded_settings_content_state(const std::string& text_language,
+                                                      int active_tab)
+{
+    SettingsContentState state;
+    state.selected.fill(0);
+    // Values below reproduce the original capture text for every WB_Setting
+    // row (p49 late_flow 082_settings_general / 084 sound / 085 language and
+    // p02 shot 010_settings_from_title).
+    state.selected[static_cast<std::size_t>(kSettingQuality)] = 0;           // LOW
+    state.selected[static_cast<std::size_t>(kSettingWindowMode)] = 2;        // BORDERLESS
+    state.selected[static_cast<std::size_t>(kSettingResolution)] = 0;        // 960x720
+    state.selected[static_cast<std::size_t>(kSettingFrameRate)] = 0;         // 30FPS
+    state.selected[static_cast<std::size_t>(kSettingTextSpeed)] = 1;         // Normal
+    state.selected[static_cast<std::size_t>(kSettingVolumeMaster)] = 100;    // Master Volume
+    state.selected[static_cast<std::size_t>(kSettingVolumeBGM)] = 100;       // Music
+    state.selected[static_cast<std::size_t>(kSettingVolumeSE)] = 100;        // Sound Effects
+    state.selected[static_cast<std::size_t>(kSettingVolumeVoice)] = 100;     // Voice
+    state.selected[static_cast<std::size_t>(kSettingLanguage)] = 0;          // English
+    state.selected[static_cast<std::size_t>(kSettingLookSensitivity)] = 30;  // Camera Sensitivity
+    state.selected[static_cast<std::size_t>(kSettingLookInvert)] = 0;        // Off
+    state.selected[static_cast<std::size_t>(kSettingKeyboardLayout)] = 0;    // QWERTY
+    state.selected[static_cast<std::size_t>(kSettingSpecialScreenEffect)] = 1;  // On
+    state.selected[static_cast<std::size_t>(kSettingSearchFieldOfView)] = 80;   // 80
+    state.selected[static_cast<std::size_t>(kSettingSearchMoveSpeed)] = 100;    // 100%
+    state.active_tab = active_tab;
+    state.quality_level_count = 3;
+    state.text_language = text_language.empty() ? "en" : text_language;
+    // Captured borderless resolution 960x720; the same pair is the only
+    // recorded display-mode entry for the non-borderless list.
+    state.resolution_mode_default = {{960, 720}};
+    state.resolution_mode_two = {{960, 720}};
+    return state;
+}
+
 std::string language_display_name(const LocalizationStore& localization, int language_index,
                                   const std::string& text_language)
 {

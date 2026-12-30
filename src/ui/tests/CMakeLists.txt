@@ -21,6 +21,7 @@ set(DG_UI_TEST_SOURCES
     test_ui_animation.cpp
     test_ui_flow_runtime.cpp
     test_ui_runtime_content.cpp
+    test_ui_p88_runtime_content.cpp
     test_ui_p18_agent43_preconstruct.cpp
 )
 if(DG_UI_D04_AVAILABLE)
