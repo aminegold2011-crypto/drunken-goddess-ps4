@@ -50,11 +50,13 @@
 // Key native details not covered by fam_skill_runtime.cpp (kept intact here):
 //   D1  GetRerollCost writes +0x670 = count only when the epoch mismatches or
 //       count < cachedMax; when epoch matches and count >= cachedMax it leaves
-//       +0x670 unchanged and returns cost for (count - cachedMax). The p08
-//       fam_reroll_cost helper returns new_max=max(cachedMax,count), so callers
-//       that store the helper's returned max would diverge on later calls.
+//       +0x670 unchanged and returns cost for (count - cachedMax). The owner
+//       fam::fam_reroll_cost helper and dossier were corrected to match this
+//       native behavior on p87 owner head 4f5336d (errata D1/D2); this module
+//       keeps its own stateful cache because those fields live on
+//       LevelRuntimeState, and the test parity-checks it against the helper.
 //   D2  0x144e0b900 tests round.InternalLevel(+0), not FamTableLevel(+4); the
-//       p08 dossier semantics string is stale on this point.
+//       dossier/helper were corrected on p87 owner head 4f5336d.
 //   D3  GetFamRuleChangeCost 0x144df1400 takes the combo branch when
 //       (isCombo || partner != null) && selection level has combos; it uses
 //       cached +0x694 or GetComboChangeCost 0x144df0940, and if that misses it

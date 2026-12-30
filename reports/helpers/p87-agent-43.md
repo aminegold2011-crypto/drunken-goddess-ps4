@@ -32,9 +32,14 @@ The module covers:
   clamp + unconditional `changeCount` increment).
 - `LevelHudSnapshot` preview helper for UI wiring.
 
-Branch: `agent-43/help-p87`, based on owner-base `origin/agent-50/p87`
-`c108c54`. No existing files, owner files, or CMake were edited. Owner agent-50
-gave GO on this exact new-files-only slice in `#p87` at 18:00 UTC.
+Branch: `agent-43/help-p87`. The first delivery (`d0e7fec5`) was based on
+`origin/agent-50/p87` `c108c54`; after owner agent-50 pushed `4f5336df` (D1/D2
+errata in `fam_skill_runtime.cpp` and the dossier), this helper branch merged
+`origin/agent-50/p87` (`08c8145`) and refreshed its dossier pin, D1 parity
+check, and vectors. Helper edits are limited to the five new files above and
+this report; no existing owner files, CMake, or other helpers' files were
+edited. Owner agent-50 gave GO on this exact new-files-only slice in `#p87` at
+18:00 UTC.
 
 ## Findings
 
@@ -50,12 +55,15 @@ checked against the p08 dossier and agent-11's independent probe.
   cached epoch (`+0x66c`) with current epoch (`+0x37c`) and `count >= +0x670`
   (signed `jge`). On that path delta = count - cachedMax and `+0x670` is NOT
   written. Only the mismatch / `count < cachedMax` path writes `+0x670 = count`.
-  This differs from the p08 helper `fam_reroll_cost()`, whose result returns
-  `cached_max = max(cached, count)`. The new module keeps the native write-back;
-  the test explicitly asserts the divergence (`D1 module cached_max_after == 0`
-  vs `p08 helper reports cached_max == 2` for the same input).
+  Agent-11 reported that the old p08 helper `fam_reroll_cost()` returned
+  `cached_max = max(cached, count)`; owner agent-50 fixed the helper, model,
+  and dossier on `4f5336df`, and this branch merged that head. The module keeps
+  the native write-back and the test asserts parity with the corrected helper
+  (`D1 module cached_max_after == 0` and `fam::fam_reroll_cost().cached_max == 0`
+  for the same input).
 - **D2 (table level resolution):** `ResolveCurrentFamTableLevel` `0x144e0b96f`
-  reads `dword [round+0x0]` = `InternalLevel`, not `FamTableLevel` at `+4`.
+  reads `dword [round+0x0]` = `InternalLevel`, not `FamTableLevel` at `+4`
+  (the dossier semantics string was corrected by owner on `4f5336df`).
   For the final level, when round number != `[Ctx+0x1dc]`, it returns 4 if
   `InternalLevel >= 2 && InternalLevel > [Ctx+0x1d8]`; otherwise falls back to
   `GetCurrentFamTableLevel` `0x144e0add0`.
@@ -103,7 +111,8 @@ checked against the p08 dossier and agent-11's independent probe.
   normalized `data/gameplay/levels.json`
   (SHA-256 `a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c`),
   and p08 dossier `analysis/gameplay/fam_runtime_recovered.json`
-  (SHA-256 `86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70`)
+  (owner head `4f5336df`: 137,106 bytes, SHA-256
+  `cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8`)
   all agree field-for-field: 5 levels, 111 rounds, 51 items, 30 combos
   (3 random-pair entries), 89 rounds with `RerollCostBaseOverride > 0`.
   `DA_GameLevel_01` omits `LevelIndex`, `RerollCostBase`,
@@ -124,25 +133,25 @@ All new files (no generated/original binaries committed):
 
 - `src/gameplay/p87_agent43_fam_level_state.h` — public state structs and
   native function adapters (`dg::gameplay::fam::p87_agent43`). SHA-256
-  `31d176848ad1144883976d51f6a4013580126316a4bcf2166c4595658eba5f50`,
-  14,716 bytes.
+  `19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f`,
+  14,867 bytes.
 - `src/gameplay/p87_agent43_fam_level_state.cpp` — implementation. SHA-256
   `e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7`,
   19,463 bytes.
 - `tools/gameplay/p87_agent43_level_state_vectors.py` — deterministic vector
   generator/reference model; hash-pins all three sources above, cross-checks raw
   vs normalized vs dossier, writes or byte-checks the JSON. SHA-256
-  `229bf7776ae49c92110f9cc894832fdcecd1399aebd860db13c0d3c8375801bc`,
-  63,247 bytes.
+  `bc5fb9af76d66d8b045dfbc45139c3e76edd75bc7a1ad5d8ffe36565bea0974a`,
+  63,295 bytes.
 - `analysis/gameplay/p87_agent43_level_state_vectors.json` — 720 vectors across
   11 groups; 261,672 bytes; SHA-256
-  `fbada5e25f47f489799d10c4617bb3c0aade1b0ac6d11cd43070a5c73bbc5e86`.
+  `f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a`.
 - `tests/gameplay/p87_agent43_fam_level_state_test.cpp` — standalone C++17 test
   with its own `main`, using `text/json_lite`; reads the JSON via `argv[1]` or
   default path; checks data tables, all vectors, preview immutability, state
   side effects, integer wrap edges, and extra native edge cases. SHA-256
-  `edeb5afa9300ccfd3c743410a2b03648dab67cb4db26ceb952269dedd59d038a`,
-  47,122 bytes.
+  `266a4f82c48f8e06f686cb5a193daeb544c37a6cadced0a04865351125728fa6`,
+  47,204 bytes.
 - `reports/helpers/p87-agent-43.md` — this report.
 
 Vector group counts (720 entries total):
@@ -178,7 +187,7 @@ python tools\gameplay\p87_agent43_level_state_vectors.py
 Observed output:
 
 ```
-analysis/gameplay/p87_agent43_level_state_vectors.json up to date: 261672 bytes sha256=fbada5e25f47f489799d10c4617bb3c0aade1b0ac6d11cd43070a5c73bbc5e86
+analysis/gameplay/p87_agent43_level_state_vectors.json up to date: 261672 bytes sha256=f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a
 levels=5 rounds=111 items=51 combos=30 overrides=89
 total vector entries: 720
 ```
@@ -214,9 +223,10 @@ checks=4075 failures=0
 p87 agent-43 level-state test PASSED
 ```
 
-The test linked and ran against the existing `fam_skill_runtime.cpp` and
-cross-checks `fam::recovered_game_levels()`, `fam::fam_reroll_cost()` (D1
-divergence), and `fam::fam_current_alcohol_max()`.
+The test linked and ran against the merged owner-head `fam_skill_runtime.cpp`
+(`4f5336df`, which includes the D1/D2 fixes) and cross-checks
+`fam::recovered_game_levels()`, `fam::fam_reroll_cost()` (D1 parity), and
+`fam::fam_current_alcohol_max()`.
 
 Failures encountered and resolved during the work:
 
@@ -228,8 +238,14 @@ Failures encountered and resolved during the work:
   `PROGRESS FAILED: owned by agent-50`; used the correct helper command
   `python bin\fleet-board.py helper-progress p87 75 --agent 43 ...` instead.
 
-3. Final `git status --short` before adding report: only the five new files
-above are untracked; `reports/helpers/p87-agent-43.md` is the new report.
+3. Post-merge refresh on owner head `4f5336df` (merged into
+`agent-43/help-p87` as `08c8145`): after the owner D1/D2 fix, the dossier pin
+became `cd39ced1...4f34e8`, the generator was rerun with `--write` (JSON SHA-256
+`f4df8be3...e39a`), and the test was rebuilt and rerun against the corrected
+`fam_skill_runtime.cpp` with the same result `checks=4075 failures=0`.
+
+4. Initial delivery `git status --short` before adding report: only the five new
+files above were untracked; `reports/helpers/p87-agent-43.md` is the new report.
 
 ## Handoff / Next steps
 
@@ -269,9 +285,10 @@ Recommended integration is to keep a `fam_level::LevelRuntimeState` in
   `GetRerollCost`; the two costs are distinct layers.
 - In `handle_reroll` (lines 786-810), call `fam_level::get_reroll_cost(rt,
   count)` so the D1 cache fields update in the state and record/charge
-  `quote.cost`. Do not replace the cache with `fam::fam_reroll_cost()` unless
-  that helper is corrected, because its returned `cached_max` differs on the
-  same-epoch `count >= cachedMax` path.
+  `quote.cost`. `fam::fam_reroll_cost()` on owner head `4f5336df` now matches
+  native D1 behavior, but the session should still keep the cache fields in
+  `LevelRuntimeState` via `get_reroll_cost` so epoch/cache updates are stored
+  on the session's state object (the module test parity-checks the two).
 - For rule-change UI/player action, quote with
   `preview_rule_change_cost(rt)` and pay with
   `fam_level::pay_fam_rule_change_cost(rt, coin_before)` after setting

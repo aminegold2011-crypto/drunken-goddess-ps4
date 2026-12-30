@@ -25,10 +25,11 @@ Native details deliberately pinned by the vectors:
   D1  GetRerollCost 0x144df0c67..0x144df0c8a writes +0x670 (cached max) only
       when the epoch mismatches or count < cached max. When epoch matches and
       count >= cached max, native leaves +0x670 unchanged and computes the
-      cost for (count - cached max). The p08 fam_reroll_cost() helper returns
-      new_max = max(cached_max, count) instead; the module under test keeps the
-      native write-back so repeated calls charge the same delta until the epoch
-      changes or count drops below the baseline.
+      cost for (count - cached max). The module under test keeps the native
+      write-back (parity-checked against fam::fam_reroll_cost on owner head
+      4f5336d, where the old p08 helper/dossier behavior was corrected) so
+      repeated calls charge the same delta until the epoch changes or count
+      drops below the baseline.
   D2  ResolveCurrentFamTableLevel 0x144e0b96f reads dword [round+0], which is
       InternalLevel, not FamTableLevel (+4). It returns 4 when the current
       level is the final level, the round is not the end round, and
@@ -77,7 +78,7 @@ NORMALIZED_REL = "data/gameplay/levels.json"
 OUT_REL = "analysis/gameplay/p87_agent43_level_state_vectors.json"
 
 RAW_SHA256 = "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
-DOSSIER_SHA256 = "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"
+DOSSIER_SHA256 = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
 NORMALIZED_SHA256 = "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
 EXE_SHA256 = "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
 EXE_BYTES = 151393064

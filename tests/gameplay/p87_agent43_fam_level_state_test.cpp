@@ -582,8 +582,9 @@ void check_extra_native_edges() {
   expect_eq(ns::current_fam_alcohol_max(no_mgr), 12,
             "manager absent alcohol max 12");
 
-  // D1 cross-check: the p08 helper returns cached_max = max(cached, count),
-  // while native GetRerollCost leaves +0x670 untouched on the jge path.
+  // D1 cross-check: native GetRerollCost leaves +0x670 untouched on the jge
+  // path; fam::fam_reroll_cost was corrected to match on owner head 4f5336d,
+  // so the module and helper must agree on both cost and cached_max.
   ns::LevelRuntimeState s;
   s.game_level_index = 1;
   s.round_index = 0;
@@ -601,10 +602,10 @@ void check_extra_native_edges() {
   pin.current_epoch = 7;
   pin.cached_max = 0;
   const fam::FamRerollCostResult p = fam::fam_reroll_cost(pin);
-  expect_eq(p.cost, 20, "D1 p08 helper cost matches");
-  expect_eq(p.cached_max, 2, "D1 p08 helper reports cached_max 2");
-  expect(r.cached_max_after != p.cached_max,
-         "D1 documented divergence between native module and p08 helper");
+  expect_eq(p.cost, 20, "D1 fam_reroll_cost cost matches");
+  expect_eq(p.cached_max, 0, "D1 fam_reroll_cost cached_max matches native");
+  expect_eq(r.cached_max_after, p.cached_max,
+            "D1 module and fam_reroll_cost agree on cached_max");
 }
 
 }  // namespace
@@ -635,7 +636,7 @@ int main(int argc, char** argv) {
               std::string("d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"),
               "source.level_data_sha256");
     expect_eq(jstr(member(src, "dossier_sha256")),
-              std::string("86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"),
+              std::string("cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"),
               "source.dossier_sha256");
     expect_eq(jstr(member(src, "levels_data_sha256")),
               std::string("a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"),
