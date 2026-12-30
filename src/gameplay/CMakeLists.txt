@@ -52,6 +52,18 @@ add_library(dg::gameplay::search_native_placement ALIAS dg_search_native_placeme
 target_include_directories(dg_search_native_placement PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_search_native_placement PUBLIC dg_search_collection dg_warnings)
 
+# p16 agent-39 recovered BCS_GameLevelDataAsset draw defaults and
+# EBCS_SearchModeInteractPointID -> cooked map actor spot_short mapping
+# (dependency-free host/PS4; new p16_agent39_* files only).
+add_library(dg_search_p16_agent39 STATIC
+  p16_agent39_level_data.cpp
+)
+add_library(dg::gameplay::p16_agent39 ALIAS dg_search_p16_agent39)
+target_include_directories(dg_search_p16_agent39 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_features(dg_search_p16_agent39 PUBLIC cxx_std_17)
+set_target_properties(dg_search_p16_agent39 PROPERTIES CXX_EXTENSIONS OFF)
+target_link_libraries(dg_search_p16_agent39 PUBLIC dg_warnings)
+
 # r18 search-mode/collection runtime adapter over dg_search_collection + dg_save.
 # Guarded by dg_save so the standalone tests/gameplay build still configures.
 if(TARGET dg_save)
