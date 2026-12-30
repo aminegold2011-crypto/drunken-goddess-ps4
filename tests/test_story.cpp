@@ -2252,8 +2252,17 @@ TEST_CASE("story.typed_command_waits_unknown_generic_and_real_wait_export") {
     CHECK(std::fabs(vm.timer_remaining() - 0.35) < 1e-9);
     const OutputEvent* event = find_event(vm, "command");
     REQUIRE(event != nullptr);
-    CHECK(payload_field(event, "category") == nullptr);
-    CHECK(payload_field(event, "unknown_reason") == nullptr);
+    // p70: unlisted command classes are explicit unknowns too.
+    const Json* category = payload_field(event, "category");
+    CHECK(category != nullptr && category->is_string() &&
+          category->as_string() == "unknown");
+    const Json* schema_mapped = payload_field(event, "schema_mapped");
+    CHECK(schema_mapped != nullptr && schema_mapped->is_bool() &&
+          !schema_mapped->as_bool());
+    const Json* unknown_reason = payload_field(event, "unknown_reason");
+    CHECK(unknown_reason != nullptr && unknown_reason->is_string() &&
+          !unknown_reason->as_string().empty());
+    CHECK_EQ(vm.unknown_command_count(), uint64_t(1));
     CHECK(vm.step(0.35) == VmStatus::Finished);
   }
 }

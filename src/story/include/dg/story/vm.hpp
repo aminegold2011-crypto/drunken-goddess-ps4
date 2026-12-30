@@ -92,6 +92,13 @@ struct VmConfig {
   uint64_t max_commands_per_step = 100000;
   std::size_t max_call_depth = 64;
   bool stop_on_missing_script = false;
+  // Task p70: when true, any command that falls through to the generic
+  // handler (the 4 unmapped BP_ChobiCommand_*_C classes or any class absent
+  // from the generated handler table) faults after emitting its explicit
+  // `command` trace event instead of silently continuing. Default false keeps
+  // the r02/r14 smoke traces unchanged; the trace harness surfaces unknown
+  // command counts/classes and supports --strict-unknown for audits.
+  bool strict_unknown_commands = false;
 };
 
 class ScriptVm {
@@ -131,6 +138,9 @@ class ScriptVm {
   const std::string& wait_reason() const { return wait_reason_; }
   int64_t last_result_index() const { return conditions_.result_index; }
   uint64_t executed_command_count() const { return executed_commands_; }
+  // Number of generic/unmapped command executions in the current run (the
+  // emitted `command` events with schema_mapped=false).
+  uint64_t unknown_command_count() const { return unknown_commands_; }
   const std::vector<OutputEvent>& events() const { return events_; }
   const std::vector<std::string>& diagnostics() const { return diagnostics_; }
   const std::string& last_error() const { return last_error_; }
@@ -212,6 +222,7 @@ class ScriptVm {
   uint64_t rng_state_ = 0;
   uint64_t next_event_sequence_ = 1;
   uint64_t executed_commands_ = 0;
+  uint64_t unknown_commands_ = 0;
 };
 
 }  // namespace story

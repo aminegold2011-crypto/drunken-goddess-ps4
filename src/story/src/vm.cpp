@@ -283,6 +283,7 @@ bool ScriptVm::start(std::string_view script_path_or_alias) {
   rng_state_ = config_.random_seed;
   next_event_sequence_ = 1;
   executed_commands_ = 0;
+  unknown_commands_ = 0;
   current_export_ = nullptr;
 
   if (script == nullptr) {
@@ -805,8 +806,13 @@ ScriptVm::Flow ScriptVm::handle_random(const Export& export_value) {
         }
       }
     } else {
-      // All serialized Weight values in the decoded b04 library are 0.0;
-      // fall back to deterministic uniform selection.
+      // All 475 decoded CBS_Command_Weight exports omit the Weight property.
+      // The native Weight constructor at exe 0x14448f210 (vtable 0x147564d28,
+      // Execute 0x14448e150) initializes the float at +0x80 to 1.0f, so native
+      // candidates effectively have equal default weight 1.0. The native
+      // random draw algorithm is still unrecovered (p09/p38); until then use
+      // the deterministic uniform fallback (payload weight=0.0,
+      // uniform_fallback=true) so the r02/r14 trace oracle stays pinned.
       uniform_fallback = true;
       selected_index =
           static_cast<int>(next_random() % static_cast<uint64_t>(count));
@@ -1255,13 +1261,22 @@ ScriptVm::Flow ScriptVm::apply_wait_if_requested(const Export& export_value) {
 
 ScriptVm::Flow ScriptVm::handle_generic(const Export& export_value,
                                         const CommandHandlerSpec* spec) {
+  ++unknown_commands_;
   Json payload = make_base_payload(export_value);
-  if (spec != nullptr) {
-    payload.set("category", Json(spec->category));
-    payload.set("schema_mapped", Json(false));
-    payload.set("unknown_reason", Json(spec->reason));
-  }
+  // Explicit unknown-command contract (task p70): every generic event carries
+  // category/schema_mapped/unknown_reason, both for the 4 catalogued
+  // BP_ChobiCommand_*_C classes (spec != nullptr) and for unlisted classes.
+  payload.set("category", Json(spec != nullptr ? spec->category : "unknown"));
+  payload.set("schema_mapped", Json(false));
+  payload.set("unknown_reason",
+              Json(spec != nullptr
+                       ? std::string(spec->reason)
+                       : std::string("command class not in decoded handler catalog")));
   emit_command_event("command", export_value, std::move(payload));
+  if (config_.strict_unknown_commands) {
+    fault("unknown command class: " + export_value.class_name);
+    return Flow::Stop;
+  }
   return apply_wait_if_requested(export_value);
 }
 
