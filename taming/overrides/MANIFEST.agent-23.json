@@ -1,0 +1,521 @@
+{
+ "schema": "tam02-slice-manifest-v1",
+ "task": "tam02",
+ "agent": "agent-23",
+ "agent_number": 23,
+ "role": "helper",
+ "helper_branch": "agent-23/help-tam02",
+ "slice": "12 unclaimed zero-error marker-clean Assembly-CSharp scripts (IL-reconstructed; zero markers, zero Roslyn errors)",
+ "baseline": {
+  "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933; recovered IL assembly Assembly-CSharp.dll",
+  "run_id": 52768422933,
+  "artifacts": {
+   "taming-unity-export": 18249570915,
+   "taming-scripts": 18248389564
+  },
+  "dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+  "dll_bytes": 3724800
+ },
+ "harness": "C:\\taming\\tools\\compile_acs.py with dotnet SDK 10.0.405 Roslyn csc.dll, 168 refs, Unity 6000.0.85f1, plugins+aux assemblies",
+ "baseline_compile": {
+  "tree": "diag baseline (388 raw scripts + 3 diag-only parse patches: FertilityCycle ref-expr -> 0; UnityEngine.Animation/AnimationState aliases in FacePartTransitions/SelfActions/BodyPoseController)",
+  "errors": 18453,
+  "files_with_errors": 299
+ },
+ "files": [
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/PoseOutfitMapper.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/PoseOutfitMapper.cs",
+   "action": "replace",
+   "override_bytes": 587,
+   "override_sha256": "78defcd8d7dac197d896d64fc9ecf86220f046018a45e48dc799c0f17e44557f",
+   "raw_export_bytes": 759,
+   "raw_export_sha256": "2701d5803efcbdc6c2ffe9b1ae3c8a2495e37b492e6271e95a6e771efa514bd4",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 1,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "PoseOutfitMapper.BotIsLimited(DanaPose)",
+    "PoseOutfitMapper.MapToPoseValid(DanaPose, OutfitState)"
+   ],
+   "source_basis": "IL 0x11a208: BotIsLimited returns true for pose==6 (C1) or (int)pose-4==0 (B2=4); MapToPoseValid: pose C1/B2 -> current Top1Bot2(0)->Top1Bot1(1), Top0Bot2(3)->Top0Bot1(4), else current. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ShopStateVisibility.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ShopStateVisibility.cs",
+   "action": "replace",
+   "override_bytes": 689,
+   "override_sha256": "34db6ac46179bbc138ef2d33380b20d215e0ba310c088f2ba3c806aa58721d95",
+   "raw_export_bytes": 908,
+   "raw_export_sha256": "e1ec6a17ea1af279df9afc4458f795bdd36562f924041f6790fa90fdc6fd6b3b",
+   "errors_before": 1,
+   "error_codes_before": {
+    "CS0122": 1
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 1,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "ShopStateVisibility.Awake()",
+    "ShopStateVisibility.LateUpdate()"
+   ],
+   "source_basis": "IL 0x19adf4: LateUpdate computes visible = DataManager.instance != null && nowPlayer != null && nowPlayer._shopState - shopState == 0 (inlined public shopState property), then sets _graphic.enabled = visible when _graphic != null and value differs. Awake GetComponent<Graphic>. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+   "action": "replace",
+   "override_bytes": 167,
+   "override_sha256": "4134598e347e8312f6ccfa282594fdeea9dc59ec4eb52f465b7a2c3f3ed0b1b6",
+   "raw_export_bytes": 314,
+   "raw_export_sha256": "e42bda94becb5603641e3d10916461c2b2dffe8b760bfb5d34a46fbf3bc40ed9",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 1,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "SkillPathSet..ctor()"
+   ],
+   "source_basis": "IL ctor: new Sprite[4] stored to paths; trailing Cpp2IL \"Method not found @1803F2F90\" is the dropped base Object..ctor call; represented as field initializer paths = new Sprite[4].",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/SfxManager.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/SfxManager.cs",
+   "action": "replace",
+   "override_bytes": 1151,
+   "override_sha256": "c8049da1fd73cdf56d6d76fc22ab50b229b9db72f1e4e2a09af71105c983346c",
+   "raw_export_bytes": 1292,
+   "raw_export_sha256": "0e16da236d5836246aebea1b1d3db92feefc7c3ef4c5c9e8474b22fb17c7bf06",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 1,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "SfxManager.PlayCursor()",
+    "SfxManager.Awake()",
+    "SfxManager.SetVolume(float)",
+    "SfxManager.PlayConfirm()",
+    "SfxManager.PlayBack()",
+    "SfxManager.Play(AudioClip)"
+   ],
+   "source_basis": "IL Awake/SetVolume/PlayConfirm/PlayBack/Play verified line-by-line. PlayCursor IL body is an unresolved Cpp2IL stub (RVA 0x2654, code size 11, \"Jump target not found in method 0x180486E30\"); reconstructed as Play(cursorMove) matching sibling PlayConfirm->Play(confirm), PlayBack->Play(back) and cursorMove field.",
+   "hypotheses": [
+    "SfxManager.PlayCursor IL body is unresolved (RVA 0x2654, 11-byte stub, jump target 0x180486E30 missing); Play(cursorMove) is inferred from cursorMove field and identical PlayConfirm/PlayBack patterns."
+   ],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuDefinition.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/MenuDefinition.cs",
+   "action": "replace",
+   "override_bytes": 287,
+   "override_sha256": "e583ae1acac47d8072481a0e117099929cb1f7487c15c1f79bd129eedeb527a5",
+   "raw_export_bytes": 390,
+   "raw_export_sha256": "560fdbbdd118eaf1ce8a83668b54d8affe116db58091aaa6f9e1ba9df03f469a",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 1,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "MenuDefinition..ctor(string)"
+   ],
+   "source_basis": "IL ctor: new List<MenuEntry>() -> entries, dropped base Object..ctor (Method not found @1803F2F90), menuId = arg. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+   "action": "replace",
+   "override_bytes": 205,
+   "override_sha256": "4111293dae04ec2024a28c224745872c7c7375aa64519307696638cdf1b84eeb",
+   "raw_export_bytes": 365,
+   "raw_export_sha256": "c762cfe73bc7d1d566a4c23b8cfd83de5c4aa025ec7c430971d6bd8e0925cdba",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 1,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "ChatStageSettings..ctor()"
+   ],
+   "source_basis": "IL ctor: new List<ChatStageCast>() -> chat, trailing dropped base Object..ctor marker; represented as field initializer. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/GameVersion.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/GameVersion.cs",
+   "action": "replace",
+   "override_bytes": 468,
+   "override_sha256": "68b91704fdc6c045b69d6e0b6583e87b44db5437cd0039537e88499ca09774b8",
+   "raw_export_bytes": 605,
+   "raw_export_sha256": "a95c594be231a141b4940e01e744999693662e6ed009635dce09c59789336760",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "GameVersion.get_IsDemo()",
+    "GameVersion.get_Number()",
+    "GameVersion.get_Label()"
+   ],
+   "source_basis": "IL get_Label: version = Application.version; IsNullOrEmpty(\"Demo\") false -> suffix \" Demo\" else \"\"; return \"ver \" + version + suffix. Leading unmanaged-load marker is a Cpp2IL artifact (both branches converge, no semantic effect). IsDemo returns constant true; Number returns Application.version. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+   "action": "replace",
+   "override_bytes": 842,
+   "override_sha256": "2e2c7944c0933100b26b1bbd026f77894cd7c87d9089c57369773615e7e44feb",
+   "raw_export_bytes": 1026,
+   "raw_export_sha256": "3ef74cd02e13b3aa63f24b4569ace6d20db0896a5e0b216f765737a2af46d1aa",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 1,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "CommandDefinition..ctor(string,string,CommandCategory,int,ReactionThreshold,bool)"
+   ],
+   "source_basis": "IL ctor stores id, labelKey, category, isLewd and has Cpp2IL-lost stack loads for costSeconds and reaction; reconstructed by binding each ctor parameter to the same-named field (id,labelKey,costSeconds,category,reaction,isLewd). IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/SimpleScript.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/SimpleScript.cs",
+   "action": "replace",
+   "override_bytes": 781,
+   "override_sha256": "b50dbe437301ad8633473b490f64e8845dcd9aafefe8560a8d93ba2f56b24db8",
+   "raw_export_bytes": 1162,
+   "raw_export_sha256": "88b9bd90b55d266d2950fe5ce08d5fc30a2209e66893921cb82205292847c583",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 2,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0,
+    "method_not_found": 1,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "SimpleScript.Start()",
+    "SimpleScript.Update()"
+   ],
+   "source_basis": "IL Start verified (AddComponent<TextMeshPro>, autoSizeTextContainer=true, fontSize=48, alignment=Center(514), textWrappingMode=NoWrap(0)). IL Update calls m_textMeshPro.SetText(\"The <#0050FF>count is: </color>{0:2}\", m_frame) then m_frame += Time.deltaTime; unmanaged-load/method-not-found markers are Cpp2IL artifacts. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+   "action": "replace",
+   "override_bytes": 239,
+   "override_sha256": "87a96e486efad167511378ebfc3ee7bf5440faf1b2de5f0d9046ee1edbdfa09f",
+   "raw_export_bytes": 481,
+   "raw_export_sha256": "1b2af1de9851107c74e219ca82a2a9188d7b0826942c1447aa191b04ff503692",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 2,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0,
+    "method_not_found": 1,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "ChatStageCast..ctor()"
+   ],
+   "source_basis": "IL ctor: cast = \"\", scale = 1f, offset/boxOffset default zero, trailing dropped base Object..ctor marker; represented as field initializers. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaBikuBlink.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaBikuBlink.cs",
+   "action": "replace",
+   "override_bytes": 1656,
+   "override_sha256": "60e240fa6bd13a0d0d55b738a52c73b2bccf83c7e15e0ac6be03666c50890aaf",
+   "raw_export_bytes": 1999,
+   "raw_export_sha256": "265238896e049fd4efe5ca7e25ce4e3cca37a3e24bf84b794e96480a8ec5dfb8",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 2,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 2,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "DanaBikuBlink.Awake()",
+    "DanaBikuBlink.Update()",
+    "DanaBikuBlink.SetBiku(bool)",
+    "DanaBikuBlink.OnDisable()"
+   ],
+   "source_basis": "IL Awake/Update/SetBiku/OnDisable verified. Unmanaged-load markers in SetBiku/OnDisable are Cpp2IL artifacts around dana.State access; behavior: set bikuOn, if dana.State != null && state.attachments != null -> attachments.Set(\"Biku\", on); OnDisable clears when bikuOn. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+   "action": "replace",
+   "override_bytes": 261,
+   "override_sha256": "166ef063f1db641e01d4073d1a0bb51125b2945c1b1459d58bee8a3576875b43",
+   "raw_export_bytes": 549,
+   "raw_export_sha256": "3d872885239eaa5127ee989c88312268bfc792547e4863cb931bb5dd066ccbd1",
+   "errors_before": 0,
+   "error_codes_before": {},
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 1,
+    "note_decompiler_issue": 2,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0,
+    "method_not_found": 1,
+    "nonempty_stack_warning": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0,
+    "method_not_found": 0,
+    "nonempty_stack_warning": 0
+   },
+   "methods_reconstructed": [
+    "ChatState..ctor()"
+   ],
+   "source_basis": "IL ctor: day = -1, lastFile = \"\", eventDay = -1 (ldc.i8 0xFFFFFFFF -> int32 -1), trailing dropped base Object..ctor marker; represented as field initializers. IL verified.",
+   "hypotheses": [],
+   "compile": "0 errors in file (full-tree Roslyn compile, 388 files, 168 refs, Unity 6000.0.85f1)"
+  }
+ ],
+ "cross_file_effects": {
+  "tree_errors_before": 18453,
+  "tree_errors_after": 18452,
+  "tree_files_with_errors_before": 299,
+  "tree_files_with_errors_after": 298,
+  "slice_errors_before": 1,
+  "slice_errors_after": 0,
+  "regressions": [],
+  "note": "No other file error count changed between diag baseline and diag+12 overrides."
+ },
+ "verification": {
+  "compile_command": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\verify2 --out C:\\taming\\work\\verify2.json --log C:\\taming\\work\\verify2.log --plugins C:\\taming\\scripts\\out\\Assets\\Plugins --aux C:\\taming\\export\\proj\\taming\\AuxiliaryFiles\\GameAssemblies --csc \"C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll\"",
+  "baseline_result": "files=388 refs=168 exit=1 errors=18453 files_with_errors=299",
+  "after_result": "files=388 refs=168 exit=1 errors=18452 files_with_errors=298",
+  "slice_result": "12/12 files 0 errors; 0 markers in all 12 overrides"
+ },
+ "unresolved_and_hypotheses": [
+  "SfxManager.PlayCursor: IL body unresolved (RVA 0x2654, 11-byte stub, missing jump target 0x180486E30); reconstructed as Play(cursorMove) from cursorMove field and sibling PlayConfirm/PlayBack patterns. Confidence: high, not IL-proven.",
+  "Cpp2IL markers \"Method not found @1803F2F90\" in ctor bodies are the dropped base Object..ctor call; represented via C# field initializers/ctors with implicit base call.",
+  "Earlier 10-file slice (DateSkipDebug, DropdownSample, LockerSkill, ScrewView, MassageActionInfo, BodyArmGroup, PoseGroup, ReactionThreshold, AlphaFade, DoorOpen) was reconstructed and verified 0-error/0-marker locally, but owner agent-59 checkpoint 3 (720b2fe) already contains all 10 with 0 errors/0 markers; not pushed to avoid overwriting owner files."
+ ]
+}

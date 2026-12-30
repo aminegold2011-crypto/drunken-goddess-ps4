@@ -1,0 +1,182 @@
+{
+ "agent": "agent-23",
+ "task": "tam02",
+ "baseline": {
+  "errors": 18453,
+  "files_with_errors": 299,
+  "error_codes": {
+   "CS0030": 9195,
+   "CS1061": 2307,
+   "CS0019": 2278,
+   "CS0122": 1103,
+   "CS0266": 1049,
+   "CS0037": 826,
+   "CS0029": 416,
+   "CS0023": 280,
+   "CS0117": 270,
+   "CS0104": 189,
+   "CS1510": 92,
+   "CS1503": 77,
+   "CS0234": 48,
+   "CS1950": 43,
+   "CS0165": 34,
+   "CS1678": 33,
+   "CS0191": 32,
+   "CS1661": 30,
+   "CS0426": 24,
+   "CS0177": 22,
+   "CS0123": 19,
+   "CS0079": 16,
+   "CS0269": 15,
+   "CS0272": 14,
+   "CS0103": 13,
+   "CS0716": 11,
+   "CS0149": 3,
+   "CS8172": 3,
+   "CS0161": 3,
+   "CS0246": 2,
+   "CS0020": 2,
+   "CS0128": 2,
+   "CS8174": 1,
+   "CS1686": 1
+  }
+ },
+ "after": {
+  "errors": 18452,
+  "files_with_errors": 298,
+  "error_codes": {
+   "CS0030": 9195,
+   "CS1061": 2307,
+   "CS0019": 2278,
+   "CS0122": 1102,
+   "CS0266": 1049,
+   "CS0037": 826,
+   "CS0029": 416,
+   "CS0023": 280,
+   "CS0117": 270,
+   "CS0104": 189,
+   "CS1510": 92,
+   "CS1503": 77,
+   "CS0234": 48,
+   "CS1950": 43,
+   "CS0165": 34,
+   "CS1678": 33,
+   "CS0191": 32,
+   "CS1661": 30,
+   "CS0426": 24,
+   "CS0177": 22,
+   "CS0123": 19,
+   "CS0079": 16,
+   "CS0269": 15,
+   "CS0272": 14,
+   "CS0103": 13,
+   "CS0716": 11,
+   "CS0149": 3,
+   "CS8172": 3,
+   "CS0161": 3,
+   "CS0020": 2,
+   "CS0246": 2,
+   "CS0128": 2,
+   "CS8174": 1,
+   "CS1686": 1
+  }
+ },
+ "slice": [
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/PoseOutfitMapper.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 1,
+   "markers_after": 0,
+   "override_sha256": "78defcd8d7dac197d896d64fc9ecf86220f046018a45e48dc799c0f17e44557f"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ShopStateVisibility.cs",
+   "errors_before": 1,
+   "errors_after": 0,
+   "markers_before": 1,
+   "markers_after": 0,
+   "override_sha256": "34db6ac46179bbc138ef2d33380b20d215e0ba310c088f2ba3c806aa58721d95"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 3,
+   "markers_after": 0,
+   "override_sha256": "4134598e347e8312f6ccfa282594fdeea9dc59ec4eb52f465b7a2c3f3ed0b1b6"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/SfxManager.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 3,
+   "markers_after": 0,
+   "override_sha256": "c8049da1fd73cdf56d6d76fc22ab50b229b9db72f1e4e2a09af71105c983346c"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuDefinition.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 3,
+   "markers_after": 0,
+   "override_sha256": "e583ae1acac47d8072481a0e117099929cb1f7487c15c1f79bd129eedeb527a5"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 3,
+   "markers_after": 0,
+   "override_sha256": "4111293dae04ec2024a28c224745872c7c7375aa64519307696638cdf1b84eeb"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/GameVersion.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 3,
+   "markers_after": 0,
+   "override_sha256": "68b91704fdc6c045b69d6e0b6583e87b44db5437cd0039537e88499ca09774b8"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 4,
+   "markers_after": 0,
+   "override_sha256": "2e2c7944c0933100b26b1bbd026f77894cd7c87d9089c57369773615e7e44feb"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/SimpleScript.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 5,
+   "markers_after": 0,
+   "override_sha256": "b50dbe437301ad8633473b490f64e8845dcd9aafefe8560a8d93ba2f56b24db8"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 5,
+   "markers_after": 0,
+   "override_sha256": "87a96e486efad167511378ebfc3ee7bf5440faf1b2de5f0d9046ee1edbdfa09f"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaBikuBlink.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 5,
+   "markers_after": 0,
+   "override_sha256": "60e240fa6bd13a0d0d55b738a52c73b2bccf83c7e15e0ac6be03666c50890aaf"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+   "errors_before": 0,
+   "errors_after": 0,
+   "markers_before": 6,
+   "markers_after": 0,
+   "override_sha256": "166ef063f1db641e01d4073d1a0bb51125b2945c1b1459d58bee8a3576875b43"
+  }
+ ]
+}
