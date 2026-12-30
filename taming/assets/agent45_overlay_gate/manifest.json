@@ -1,0 +1,185 @@
+{
+  "agent": 45,
+  "base_main_commit": "b4cdd43",
+  "branch": "agent-45/help-tam05",
+  "file_count": 31,
+  "files": [
+    {
+      "bytes": 12121,
+      "path": "README.md",
+      "sha256": "dbfd2cd43043c55e283c42f0f79c02813eed25a9677ea485573ff071a0c46ad3"
+    },
+    {
+      "bytes": 4236,
+      "path": "evidence/README.md",
+      "sha256": "be81bb42e5447f1f5360dc291ec0dd268a7df4ade6b1658dc5884960a8d0b83c"
+    },
+    {
+      "bytes": 13099,
+      "path": "evidence/baseline_new_summary.json",
+      "sha256": "236e5641d38de0ee4f82315073f1d3f683b4f18c8ea7a15dae1d0e3135b102ec"
+    },
+    {
+      "bytes": 13099,
+      "path": "evidence/baseline_old_summary.json",
+      "sha256": "d6b3f85ea00b6b03e7006a7c360b9146747810aa3a5ab0895abe842566a17b16"
+    },
+    {
+      "bytes": 4077,
+      "path": "evidence/matrix_summary.json",
+      "sha256": "eea89e0e0f19f4de250b88d0ae1a95253aef867e27ce5a04de1e427b037c5094"
+    },
+    {
+      "bytes": 1417,
+      "path": "evidence/new_flat_aftercheck.json",
+      "sha256": "8c9bbfb898df104d4163c19a82d26cf0babf9ff3ecc4d336965be582c9500bf7"
+    },
+    {
+      "bytes": 5515,
+      "path": "evidence/new_flat_apply.json",
+      "sha256": "e157383a763f7069d773e86f33d47fb1162b7a5ed69ec53c8b28b44c4e2925ef"
+    },
+    {
+      "bytes": 5498,
+      "path": "evidence/new_flat_before.json",
+      "sha256": "00dea264e9fe61260707df78b224b7c98a7637f250fcdeafd4bf703d5ef1805c"
+    },
+    {
+      "bytes": 10253,
+      "path": "evidence/new_flat_gate_slice.json",
+      "sha256": "a50737e8cbae6f448563418ef291a0a2f5e3c739ea5ea4e7e6e6c404e417b2e9"
+    },
+    {
+      "bytes": 1324,
+      "path": "evidence/new_rebased_aftercheck.json",
+      "sha256": "cef10aab7280cba238635f863343768b019079653834bc4197107678ac3db167"
+    },
+    {
+      "bytes": 4578,
+      "path": "evidence/new_rebased_apply.json",
+      "sha256": "b3a37a3f02ec66779ccb20d14d714338a574d79b98173a8513bcd13f98556ddf"
+    },
+    {
+      "bytes": 4561,
+      "path": "evidence/new_rebased_before.json",
+      "sha256": "89d2ad12ce1597ddc514d36bf5c1c725dbd9681b52c9381358302eeb86a8f823"
+    },
+    {
+      "bytes": 8961,
+      "path": "evidence/new_rebased_gate_slice.json",
+      "sha256": "3e4a64b3320dada459ffd6beca71f0d50f9009150ffc5c0fac4c3afbb45347b5"
+    },
+    {
+      "bytes": 1324,
+      "path": "evidence/new_renamed_aftercheck.json",
+      "sha256": "d437f7755f89eb8bc4ed7e96011454ac64b0e5f15c24d7506f93dd34a4f03797"
+    },
+    {
+      "bytes": 3959,
+      "path": "evidence/new_renamed_apply.json",
+      "sha256": "52f378b40b9b1552c3e4ed66d3798a49b3e5fa6d2833c33e37d538809e550271"
+    },
+    {
+      "bytes": 3942,
+      "path": "evidence/new_renamed_before.json",
+      "sha256": "a03109ef361c1e654a5d0d9f497d9a1f838e3931454a689d8061b0ce10a6df2a"
+    },
+    {
+      "bytes": 8961,
+      "path": "evidence/new_renamed_gate_slice.json",
+      "sha256": "7e680226c70fb03a7aff07d42e98256ef49cb06a08472cfe48a384d365a30629"
+    },
+    {
+      "bytes": 1417,
+      "path": "evidence/old_flat_aftercheck.json",
+      "sha256": "f0e5b43c50a9a64a50af0a83770d1c3e1895f240bbdc442697c30c59a0534992"
+    },
+    {
+      "bytes": 6182,
+      "path": "evidence/old_flat_apply.json",
+      "sha256": "a8f0b4f33ea41ef6f0d1e2e803c2ce5cd2876a71d4e7b30be1abb473fe7bbdc3"
+    },
+    {
+      "bytes": 6165,
+      "path": "evidence/old_flat_before.json",
+      "sha256": "931dcb3053f02265bbba9a465b9282a05eeed5248eb11365e5a57bbfbe911b5d"
+    },
+    {
+      "bytes": 10253,
+      "path": "evidence/old_flat_gate_slice.json",
+      "sha256": "a39a885e7e635bd708e54f0df08b2b7401a63fe758de8268c6c516d9180beb65"
+    },
+    {
+      "bytes": 1207,
+      "path": "evidence/owner_new_applied.json",
+      "sha256": "db20067015d70fd1aa89be085558112d7b1c171d622c6e27ff2cb85928fd65c9"
+    },
+    {
+      "bytes": 1415,
+      "path": "evidence/owner_new_fixcheck.json",
+      "sha256": "5b691372183e5e0bf4baedcca59be82a85f5ab16d07f62bcb20c2dbfb4614410"
+    },
+    {
+      "bytes": 10101,
+      "path": "evidence/owner_new_gate_slice.json",
+      "sha256": "740eadce64cf3603cc75bac275c3e5f8af736d00fd3617b98d813c3ba8ba565c"
+    },
+    {
+      "bytes": 9685,
+      "path": "evidence/owner_new_renamed_gate_full.json",
+      "sha256": "0212a3f5108a0584f4a9ddf377220a0750498ba538f072dbed9656c4e9d90e60"
+    },
+    {
+      "bytes": 8814,
+      "path": "evidence/owner_new_renamed_gate_slice.json",
+      "sha256": "7fb89dc44f6815996dd41f76a77f0b3da40bd7df9c220a9eec26f0777a20c105"
+    },
+    {
+      "bytes": 6858,
+      "path": "evidence/shadergraph_contract.json",
+      "sha256": "3e02dc57cddf0b2bfc87e9ec4c68c19d252a0540fc4136379ad70e4f9a08b2e7"
+    },
+    {
+      "bytes": 24151,
+      "path": "fix_srp_shadergraph.py",
+      "sha256": "2edbb18f0df4935e43301ab2887094463f33ae28416ce1be50e2afa7a920cae2"
+    },
+    {
+      "bytes": 30125,
+      "path": "ref_audit.py",
+      "sha256": "35628d79e17284ac76209b9535f5f56348a9a2195949a478026ffa3b4a1f0149"
+    },
+    {
+      "bytes": 15504,
+      "path": "test_agent45_overlay_gate.py",
+      "sha256": "60a8db99c9e56fe122276efdd25d7ea3d3e4424d020cb1da426240f29823f3ce"
+    },
+    {
+      "bytes": 13646,
+      "path": "verify_overlay_gate.py",
+      "sha256": "6a2ae8e6e34601bc1966df70bb8ae97aa1043a75b493692815a9e899a3b89791"
+    }
+  ],
+  "generated_utc": "2026-12-30",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.12.10",
+  "role": "helper",
+  "schema": "taming-tam05-agent45-overlay-gate-manifest/1",
+  "summary": {
+    "deliverables": [
+      "ref_audit.py",
+      "fix_srp_shadergraph.py",
+      "verify_overlay_gate.py",
+      "test_agent45_overlay_gate.py",
+      "README.md"
+    ],
+    "new_export_baseline_dummy_materials": 54,
+    "new_export_baseline_dummy_shaders": 59,
+    "new_export_baseline_errors": 117,
+    "owner_applied_new_export_name_mismatches": 3,
+    "owner_applied_new_export_renamed_slice_gate": "PASS 20/20",
+    "unit_tests": "13/13 OK (python -W error::ResourceWarning -m unittest)",
+    "unity_import_build": "PENDING (no Unity 6000.0.85f1 editor/license)"
+  },
+  "task": "tam05"
+}

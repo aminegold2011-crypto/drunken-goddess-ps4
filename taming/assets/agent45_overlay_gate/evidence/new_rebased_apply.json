@@ -1,0 +1,121 @@
+{
+  "applied": 12,
+  "changes_planned": 12,
+  "current_duplicate_guids": [
+    {
+      "assets": [
+        "Assets/Shader/TMP_SDF-URP Lit.shadergraph",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader"
+      ],
+      "guid": "6fcdda86371d5994b91e1bd378aca5a5"
+    },
+    {
+      "assets": [
+        "Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader"
+      ],
+      "guid": "c377a3cab4227c34895ddd22676675b1"
+    },
+    {
+      "assets": [
+        "Assets/Shader/TMP_SDF-HDRP LIT.shadergraph",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader"
+      ],
+      "guid": "e6420ccd8abdbd5498350958c47228b1"
+    }
+  ],
+  "deletions": [
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta"
+  ],
+  "errors": [],
+  "graphs": [
+    {
+      "generated_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+      "graph_guid": "e6420ccd8abdbd5498350958c47228b1",
+      "shader_name_matches_stub": true,
+      "shadergraph": "Assets/Shader/TMP_SDF-HDRP LIT.shadergraph",
+      "stub_guid": "e6420ccd8abdbd5498350958c47228b1",
+      "stub_shader": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+      "stub_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT"
+    },
+    {
+      "generated_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+      "graph_guid": "c377a3cab4227c34895ddd22676675b1",
+      "shader_name_matches_stub": true,
+      "shadergraph": "Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph",
+      "stub_guid": "c377a3cab4227c34895ddd22676675b1",
+      "stub_shader": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+      "stub_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT"
+    },
+    {
+      "generated_shader_name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+      "graph_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "shader_name_matches_stub": true,
+      "shadergraph": "Assets/Shader/TMP_SDF-URP Lit.shadergraph",
+      "stub_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "stub_shader": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+      "stub_shader_name": "TextMeshPro/SRP/TMP_SDF-URP Lit"
+    }
+  ],
+  "leftover_stub_refs": [],
+  "material_rewrites": [
+    {
+      "new_fileID": -6465566751694194690,
+      "new_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "old_fileID": 4800000,
+      "old_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "path": "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+      "reason": "graph_ref_wrong_fileid"
+    },
+    {
+      "new_fileID": -6465566751694194690,
+      "new_guid": "c377a3cab4227c34895ddd22676675b1",
+      "old_fileID": 4800000,
+      "old_guid": "c377a3cab4227c34895ddd22676675b1",
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+      "reason": "graph_ref_wrong_fileid"
+    },
+    {
+      "new_fileID": -6465566751694194690,
+      "new_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "old_fileID": 4800000,
+      "old_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+      "reason": "graph_ref_wrong_fileid"
+    },
+    {
+      "new_fileID": -6465566751694194690,
+      "new_guid": "c377a3cab4227c34895ddd22676675b1",
+      "old_fileID": 4800000,
+      "old_guid": "c377a3cab4227c34895ddd22676675b1",
+      "path": "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+      "reason": "graph_ref_wrong_fileid"
+    },
+    {
+      "new_fileID": -6465566751694194690,
+      "new_guid": "e6420ccd8abdbd5498350958c47228b1",
+      "old_fileID": 4800000,
+      "old_guid": "e6420ccd8abdbd5498350958c47228b1",
+      "path": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+      "reason": "graph_ref_wrong_fileid"
+    },
+    {
+      "new_fileID": -6465566751694194690,
+      "new_guid": "e6420ccd8abdbd5498350958c47228b1",
+      "old_fileID": 4800000,
+      "old_guid": "e6420ccd8abdbd5498350958c47228b1",
+      "path": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat",
+      "reason": "graph_ref_wrong_fileid"
+    }
+  ],
+  "mode": "apply",
+  "project": "C:\\taming\\work\\final_new_rebased",
+  "remaining_duplicate_guids": [],
+  "schema": "taming-tam05-agent45-srp-migration/1",
+  "warnings": []
+}

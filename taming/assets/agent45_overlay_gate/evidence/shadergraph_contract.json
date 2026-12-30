@@ -1,0 +1,133 @@
+{
+  "expected_generated_shader_name_rule": "GraphData.m_Path + '/' + Path.GetFileNameWithoutExtension(graph asset path)",
+  "graph_materials": [
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "c377a3cab4227c34895ddd22676675b1",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "c377a3cab4227c34895ddd22676675b1",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "e6420ccd8abdbd5498350958c47228b1",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat",
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "e6420ccd8abdbd5498350958c47228b1",
+        "type": 3
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "baseline_stub_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+      "baseline_stub_sha256": "83639a32575814448591c7bce5557988e9d3e1b2cb75dff6065a22ed2a767178",
+      "expected_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+      "generated_shader_name_from_owner_filename": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+      "graph_bytes": 287427,
+      "graph_json_documents": 379,
+      "graph_sha256": "bf68062f68b38b588abd1c354f64e905f824d9a2c47f92ebdd70a32989eb2097",
+      "new_export_stub_guid": "e6420ccd8abdbd5498350958c47228b1",
+      "old_export_stub_guid": "305e453143d270a4b92b5d6d4ce611bc",
+      "old_export_stub_sha256": "83639a32575814448591c7bce5557988e9d3e1b2cb75dff6065a22ed2a767178",
+      "owner_overlay_guid_new_export": "e6420ccd8abdbd5498350958c47228b1",
+      "owner_overlay_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "shader_name_mismatch": true,
+      "upstream_graph_filename": "TMP_SDF-HDRP LIT.shadergraph"
+    },
+    {
+      "baseline_stub_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+      "baseline_stub_sha256": "09e591ed98923c63f6da018248d2b2ba4c35317b1f8b1190245b70389817474d",
+      "expected_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+      "generated_shader_name_from_owner_filename": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+      "graph_bytes": 279909,
+      "graph_json_documents": 368,
+      "graph_sha256": "8a969c2d775079cce4e1c45d5eb6d3964b27d44dc884178363050c74fd5e9742",
+      "new_export_stub_guid": "c377a3cab4227c34895ddd22676675b1",
+      "old_export_stub_guid": "b0e2bf38ea094614aaabfff7dd598afd",
+      "old_export_stub_sha256": "09e591ed98923c63f6da018248d2b2ba4c35317b1f8b1190245b70389817474d",
+      "owner_overlay_guid_new_export": "c377a3cab4227c34895ddd22676675b1",
+      "owner_overlay_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "shader_name_mismatch": true,
+      "upstream_graph_filename": "TMP_SDF-HDRP UNLIT.shadergraph"
+    },
+    {
+      "baseline_stub_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+      "baseline_stub_sha256": "303079f7727397f65a6dd9e4b4135244bd26b427686b4d678f2bcaec7fe43ef2",
+      "expected_shader_name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+      "generated_shader_name_from_owner_filename": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+      "graph_bytes": 283866,
+      "graph_json_documents": 373,
+      "graph_sha256": "e0148ce8e5904232a4e711376a45b7af2a007fb9690c5a69c1cb4952a696cdbf",
+      "new_export_stub_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "old_export_stub_guid": "e498015c88d857a45b09117327015ba6",
+      "old_export_stub_sha256": "303079f7727397f65a6dd9e4b4135244bd26b427686b4d678f2bcaec7fe43ef2",
+      "owner_overlay_guid_new_export": "6fcdda86371d5994b91e1bd378aca5a5",
+      "owner_overlay_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "shader_name_mismatch": true,
+      "upstream_graph_filename": "TMP_SDF-URP Lit.shadergraph"
+    }
+  ],
+  "note": "Derived metadata only (no ShaderGraph bodies). ShaderGraphImporter names the generated shader m_Path + '/' + filename based on Unity Graphics Generator.cs (observed 6000.0/staging line 96; master lines 126-131). Recovered upstream pathnames use original stems, so flattening '/' to '_' in the filename changes the generated shader name.",
+  "owner_branch_review": {
+    "branch": "agent-52/tam05",
+    "commit": "b4bf4545065f7d8910b25e5b69d5a713ef04d051",
+    "file": "taming/assets/verify_overlay.py",
+    "finding": "shader_names_match_stubs computes the graph shader name with manifest provenance graph_stem instead of the on-disk graph filename stem, so it reports PASS even when flattened graph filenames make Unity generate a different shader name.",
+    "lines": "207-214",
+    "observed_on_new_export": "owner verify_overlay.py reported VERIFY PASS (15/15 checks); agent-45 ref_audit reported 3 WARN_SHADERGRAPH_SHADER_NAME_MISMATCH for the same applied project"
+  },
+  "owner_overlay_flattened_name_mismatches": 3,
+  "owner_renamed_gate_slice_passed": true,
+  "schema": "taming-tam05-agent45-srp-contract-evidence/1"
+}

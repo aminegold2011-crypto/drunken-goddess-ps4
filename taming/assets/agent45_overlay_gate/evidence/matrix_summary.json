@@ -1,0 +1,186 @@
+{
+  "new_flat": {
+    "after_check": {
+      "current_duplicate_guids": 0,
+      "deletions": 0,
+      "errors": 0,
+      "exit": 0,
+      "material_rewrites": 0,
+      "warnings": 0
+    },
+    "apply": {
+      "applied": 12,
+      "errors": 0
+    },
+    "audit": {
+      "dummy_shaders": 56,
+      "duplicate_guids": 0,
+      "material_fileid_bad": 0,
+      "material_shader_dummy": 48,
+      "materials": 54,
+      "missing_script_guid_docs": 2,
+      "shadergraph_name_mismatches": 3,
+      "shadergraphs": 3,
+      "unresolved_object_guids": 2
+    },
+    "audit_errors": 108,
+    "audit_warnings": 76,
+    "before": {
+      "current_duplicate_guids": 0,
+      "deletions": 6,
+      "errors": 0,
+      "graphs": 3,
+      "material_rewrites": 6,
+      "reasons": [
+        "stub_guid_to_graph_guid"
+      ],
+      "warnings": 3
+    },
+    "gate": {
+      "exit": 1,
+      "failed_checks": [
+        "audit.no_unexpected_warnings",
+        "audit.shadergraphs_valid_and_named",
+        "audit.no_shadergraph_name_mismatch"
+      ],
+      "passed": false
+    },
+    "overlay_exit": 0
+  },
+  "new_rebased": {
+    "after_check": {
+      "current_duplicate_guids": 0,
+      "deletions": 0,
+      "errors": 0,
+      "exit": 0,
+      "material_rewrites": 0,
+      "warnings": 0
+    },
+    "apply": {
+      "applied": 12,
+      "errors": 0
+    },
+    "audit": {
+      "dummy_shaders": 56,
+      "duplicate_guids": 0,
+      "material_fileid_bad": 0,
+      "material_shader_dummy": 48,
+      "materials": 54,
+      "missing_script_guid_docs": 2,
+      "shadergraph_name_mismatches": 0,
+      "shadergraphs": 3,
+      "unresolved_object_guids": 2
+    },
+    "audit_errors": 108,
+    "audit_warnings": 73,
+    "before": {
+      "current_duplicate_guids": 3,
+      "deletions": 6,
+      "errors": 0,
+      "graphs": 3,
+      "material_rewrites": 6,
+      "reasons": [
+        "graph_ref_wrong_fileid"
+      ],
+      "warnings": 0
+    },
+    "gate": {
+      "exit": 0,
+      "failed_checks": [],
+      "passed": true
+    },
+    "overlay_exit": 0
+  },
+  "new_renamed": {
+    "after_check": {
+      "current_duplicate_guids": 0,
+      "deletions": 0,
+      "errors": 0,
+      "exit": 0,
+      "material_rewrites": 0,
+      "warnings": 0
+    },
+    "apply": {
+      "applied": 12,
+      "errors": 0
+    },
+    "audit": {
+      "dummy_shaders": 56,
+      "duplicate_guids": 0,
+      "material_fileid_bad": 0,
+      "material_shader_dummy": 48,
+      "materials": 54,
+      "missing_script_guid_docs": 2,
+      "shadergraph_name_mismatches": 0,
+      "shadergraphs": 3,
+      "unresolved_object_guids": 2
+    },
+    "audit_errors": 108,
+    "audit_warnings": 73,
+    "before": {
+      "current_duplicate_guids": 0,
+      "deletions": 6,
+      "errors": 0,
+      "graphs": 3,
+      "material_rewrites": 6,
+      "reasons": [
+        "stub_guid_to_graph_guid"
+      ],
+      "warnings": 0
+    },
+    "gate": {
+      "exit": 0,
+      "failed_checks": [],
+      "passed": true
+    },
+    "overlay_exit": 0
+  },
+  "old_flat": {
+    "after_check": {
+      "current_duplicate_guids": 0,
+      "deletions": 0,
+      "errors": 0,
+      "exit": 0,
+      "material_rewrites": 0,
+      "warnings": 0
+    },
+    "apply": {
+      "applied": 12,
+      "errors": 0
+    },
+    "audit": {
+      "dummy_shaders": 56,
+      "duplicate_guids": 0,
+      "material_fileid_bad": 0,
+      "material_shader_dummy": 48,
+      "materials": 54,
+      "missing_script_guid_docs": 2,
+      "shadergraph_name_mismatches": 3,
+      "shadergraphs": 3,
+      "unresolved_object_guids": 2
+    },
+    "audit_errors": 108,
+    "audit_warnings": 20,
+    "before": {
+      "current_duplicate_guids": 3,
+      "deletions": 6,
+      "errors": 0,
+      "graphs": 3,
+      "material_rewrites": 6,
+      "reasons": [
+        "graph_ref_wrong_fileid"
+      ],
+      "warnings": 3
+    },
+    "gate": {
+      "exit": 1,
+      "failed_checks": [
+        "audit.no_unexpected_warnings",
+        "audit.shadergraphs_valid_and_named",
+        "audit.no_shadergraph_name_mismatch"
+      ],
+      "passed": false
+    },
+    "overlay_exit": 0
+  }
+}

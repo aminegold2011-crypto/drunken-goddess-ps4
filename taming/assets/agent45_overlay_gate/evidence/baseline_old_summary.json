@@ -1,0 +1,280 @@
+{
+  "duplicate_guids": {},
+  "missing_script_guid_docs": [
+    {
+      "fileID": 11500000,
+      "guid": "dbbf95a7d8276e45c738f588a71798c2",
+      "line": 20189,
+      "path": "Assets/Scenes/MassageRoom.unity",
+      "type": 3
+    },
+    {
+      "fileID": 11500000,
+      "guid": "b59dea4edaf6998877c99268e575505e",
+      "line": 28468,
+      "path": "Assets/Scenes/MassageRoom.unity",
+      "type": 3
+    }
+  ],
+  "non_material_shader_refs": {
+    "Assets/MonoBehaviour/PostProcessData.asset": [
+      {
+        "count": 1,
+        "guid": "077ae485e2955d64dbbf6b0432db8a70",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader"
+      },
+      {
+        "count": 1,
+        "guid": "0b105b50ba2e78e41be54962db071021",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader"
+      },
+      {
+        "count": 1,
+        "guid": "1f46c949782647c42b7d1db6bd8bf79a",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader"
+      },
+      {
+        "count": 1,
+        "guid": "206579f6f7b4c6c42a0ff0ccf88bcbe0",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader"
+      },
+      {
+        "count": 1,
+        "guid": "3f8763ac72ce65941a835b7733363939",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader"
+      },
+      {
+        "count": 1,
+        "guid": "4707ebcfe2b788642889d2c5dcbdba8c",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader"
+      },
+      {
+        "count": 1,
+        "guid": "4fd3b2163b2ae0d4385d55affec9ee82",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader"
+      },
+      {
+        "count": 1,
+        "guid": "5826e5bf2a80d1c4889d81c999011f13",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader"
+      },
+      {
+        "count": 1,
+        "guid": "5f0c1542f43c6cd4ea22309f9a81e426",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader"
+      },
+      {
+        "count": 1,
+        "guid": "6ba6e462976ffd740a318a9ab85d7a5b",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader"
+      },
+      {
+        "count": 1,
+        "guid": "944ea2da4fe8a9348bfe7d435feb17b8",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader"
+      },
+      {
+        "count": 1,
+        "guid": "95f7b3bd619a19e41b2bf6db645878a0",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader"
+      },
+      {
+        "count": 1,
+        "guid": "c8724f1cbd9ed0546a0431644386409d",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader"
+      },
+      {
+        "count": 1,
+        "guid": "dea7c31e251418945b3f5adca05b712d",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader"
+      },
+      {
+        "count": 1,
+        "guid": "e129d67c6a4e022429d6e822c21c3394",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader"
+      },
+      {
+        "count": 1,
+        "guid": "fedd521761b5d4440a95102b32ddf761",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader"
+      }
+    ],
+    "Assets/MonoBehaviour/Renderer2D.asset": [
+      {
+        "count": 1,
+        "guid": "520da9d64fe605b4dbd6221e20d2a2c2",
+        "shader_path": "Assets/Shader/Hidden_Universal_HDRDebugView.shader"
+      },
+      {
+        "count": 1,
+        "guid": "c75fe1f4b31f3324bb3d2829c5208947",
+        "shader_path": "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader"
+      }
+    ]
+  },
+  "project": "UnityProject",
+  "schema": "taming-tam05-agent45-ref-audit/1",
+  "scriptless_monobehaviour_docs": [
+    {
+      "line": 23220,
+      "path": "Assets/Scenes/MassageRoom.unity"
+    },
+    {
+      "line": 26769,
+      "path": "Assets/Scenes/MassageRoom.unity"
+    },
+    {
+      "line": 29175,
+      "path": "Assets/Scenes/MassageRoom.unity"
+    }
+  ],
+  "shader_names": {
+    "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader": "Hidden/CoreSRP/CoreCopy",
+    "Assets/Shader/Hidden_Core_FallbackError.shader": "Hidden/Core/FallbackError",
+    "Assets/Shader/Hidden_Light2D.shader": "Hidden/Light2D",
+    "Assets/Shader/Hidden_Shader Graph_FallbackError.shader": "Hidden/Shader Graph/FallbackError",
+    "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader": "Hidden/Shadow2DShadowGeometry",
+    "Assets/Shader/Hidden_Shadow2DShadowSprite.shader": "Hidden/Shadow2DShadowSprite",
+    "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader": "Hidden/Shadow2DUnshadowGeometry",
+    "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader": "Hidden/Shadow2DUnshadowSprite",
+    "Assets/Shader/Hidden_ShadowProjected2D.shader": "Hidden/ShadowProjected2D",
+    "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader": "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass",
+    "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader": "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit",
+    "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader": "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass",
+    "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader": "Hidden/Universal Render Pipeline/Bloom",
+    "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader": "Hidden/Universal Render Pipeline/BokehDepthOfField",
+    "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader": "Hidden/Universal Render Pipeline/CameraMotionBlur",
+    "Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader": "Hidden/Universal Render Pipeline/CopyDepth",
+    "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader": "Hidden/Universal Render Pipeline/Debug/DebugReplacement",
+    "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader": "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling",
+    "Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader": "Hidden/Universal Render Pipeline/FallbackError",
+    "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader": "Hidden/Universal Render Pipeline/FinalPost",
+    "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader": "Hidden/Universal Render Pipeline/GaussianDepthOfField",
+    "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader": "Hidden/Universal Render Pipeline/LensFlareDataDriven",
+    "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader": "Hidden/Universal Render Pipeline/LensFlareScreenSpace",
+    "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader": "Hidden/Universal Render Pipeline/LutBuilderHdr",
+    "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader": "Hidden/Universal Render Pipeline/LutBuilderLdr",
+    "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader": "Hidden/Universal Render Pipeline/PaniniProjection",
+    "Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader": "Hidden/Universal Render Pipeline/Sampling",
+    "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader": "Hidden/Universal Render Pipeline/Scaling Setup",
+    "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader": "Hidden/Universal Render Pipeline/Stop NaN",
+    "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader": "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing",
+    "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader": "Hidden/Universal Render Pipeline/TemporalAA",
+    "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader": "Hidden/Universal Render Pipeline/UberPost",
+    "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader": "Hidden/Universal Render Pipeline/XR/XRMirrorView",
+    "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader": "Hidden/Universal Render Pipeline/XR/XRMotionVector",
+    "Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader": "Hidden/Universal Render Pipeline/XR/XROcclusionMesh",
+    "Assets/Shader/Hidden_Universal_BlitHDROverlay.shader": "Hidden/Universal/BlitHDROverlay",
+    "Assets/Shader/Hidden_Universal_CoreBlit.shader": "Hidden/Universal/CoreBlit",
+    "Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader": "Hidden/Universal/CoreBlitColorAndDepth",
+    "Assets/Shader/Hidden_Universal_HDRDebugView.shader": "Hidden/Universal/HDRDebugView",
+    "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader": "Spine/Blend Modes/Skeleton PMA Multiply",
+    "Assets/Shader/Spine_Skeleton.shader": "Spine/Skeleton",
+    "Assets/Shader/Spine_SkeletonGraphic Additive.shader": "Spine/SkeletonGraphic Additive",
+    "Assets/Shader/Spine_SkeletonGraphic Multiply.shader": "Spine/SkeletonGraphic Multiply",
+    "Assets/Shader/Spine_SkeletonGraphic Screen.shader": "Spine/SkeletonGraphic Screen",
+    "Assets/Shader/Spine_SkeletonGraphic.shader": "Spine/SkeletonGraphic",
+    "Assets/Shader/TextMeshPro_Distance Field (Surface).shader": "TextMeshPro/Distance Field (Surface)",
+    "Assets/Shader/TextMeshPro_Distance Field.shader": "TextMeshPro/Distance Field",
+    "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader": "TextMeshPro/Mobile/Distance Field (Surface)",
+    "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader": "TextMeshPro/Mobile/Distance Field - 2 Pass",
+    "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader": "TextMeshPro/Mobile/Distance Field - Masking",
+    "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader": "TextMeshPro/Mobile/Distance Field Overlay",
+    "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": "TextMeshPro/Mobile/Distance Field",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+    "Assets/Shader/TextMeshPro_Sprite.shader": "TextMeshPro/Sprite",
+    "Assets/Shader/UI_HeartSaturation.shader": "UI/HeartSaturation",
+    "Assets/Shader/UI_Multiply.shader": "UI/Multiply",
+    "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader": "Universal Render Pipeline/2D/Sprite-Lit-Default"
+  },
+  "summary": {
+    "error_codes": {
+      "ERR_MATERIAL_SHADER_DUMMY": 54,
+      "ERR_MISSING_SCRIPT_GUID": 2,
+      "ERR_SHADER_DUMMY_STUB": 59,
+      "ERR_UNRESOLVED_GUID": 2
+    },
+    "errors": 117,
+    "stats": {
+      "dummy_shaders": 59,
+      "duplicate_guids": 0,
+      "files_under_assets": 3563,
+      "files_without_meta": {
+        ".cs": 11
+      },
+      "material_fileid_bad": 0,
+      "material_shader_dummy": 54,
+      "material_shader_resolved": 54,
+      "material_tex_refs": 106,
+      "material_tex_unresolved": 0,
+      "materials": 54,
+      "metas_total": 3552,
+      "missing_script_guid_docs": 2,
+      "non_material_shader_ref_edges": 18,
+      "non_material_shader_ref_files": 2,
+      "object_guids_builtin": 83,
+      "object_guids_total": 9362,
+      "render_ref_fields": {
+        "m_Font": {
+          "builtin": 19,
+          "resolved": 798
+        },
+        "m_LightingDataAsset": {
+          "builtin": 9
+        },
+        "m_LightingSettings": {
+          "null_reference": 9
+        }
+      },
+      "resolved_script_guids": 183,
+      "scalar_guids_resolved": {},
+      "scalar_guids_unresolved": {
+        "m_SourceFontFileGUID": 9,
+        "referencedFontAssetGUID": 7,
+        "sourceFontFileGUID": 9
+      },
+      "scriptless_monobehaviour_docs": 3,
+      "shadergraph_name_mismatches": 0,
+      "shadergraphs": 0,
+      "shaders": 59,
+      "unique_guids": 3552,
+      "unresolved_object_guids": 2,
+      "unresolved_object_occurrences": 2,
+      "yaml_files_scanned": 1707
+    },
+    "warning_codes": {
+      "WARN_SCRIPTLESS_MONOBEHAVIOUR": 3,
+      "WARN_SCRIPT_WITHOUT_META": 11,
+      "WARN_TMP_STORED_FONT_GUID_UNRESOLVED": 3
+    },
+    "warnings": 17
+  },
+  "unresolved_object_guids": {
+    "b59dea4edaf6998877c99268e575505e": {
+      "count": 1,
+      "examples": [
+        {
+          "fileID": 11500000,
+          "line": 28468,
+          "path": "Assets/Scenes/MassageRoom.unity",
+          "type": 3
+        }
+      ],
+      "guid": "b59dea4edaf6998877c99268e575505e"
+    },
+    "dbbf95a7d8276e45c738f588a71798c2": {
+      "count": 1,
+      "examples": [
+        {
+          "fileID": 11500000,
+          "line": 20189,
+          "path": "Assets/Scenes/MassageRoom.unity",
+          "type": 3
+        }
+      ],
+      "guid": "dbbf95a7d8276e45c738f588a71798c2"
+    }
+  }
+}
