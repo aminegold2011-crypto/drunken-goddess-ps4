@@ -1,0 +1,510 @@
+{
+  "agent": "agent-38 (helper)",
+  "cache": {
+    "exe": {
+      "bytes": 151393064,
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "pak": {
+      "bytes": 592471391,
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "ucas": {
+      "bytes": 390163568,
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "utoc": {
+      "bytes": 849459,
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    }
+  },
+  "checks": {
+    "cache_exe_sha_matches_pinned": {
+      "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "ok": true
+    },
+    "fresh_exe_sha_pinned": {
+      "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "ok": true
+    },
+    "fresh_status_ok": {
+      "detail": "ok",
+      "ok": true
+    },
+    "fresh_trace_records": {
+      "detail": {
+        "done_records": 217,
+        "trace_lines": 216
+      },
+      "ok": true
+    },
+    "input_sequence_equal": {
+      "detail": {
+        "committed": 11,
+        "fresh": 11
+      },
+      "ok": true
+    },
+    "record_type_multiset_equal": {
+      "detail": {
+        "committed": {
+          "focus": 24,
+          "input": 11,
+          "poll": 32,
+          "process_launch": 1,
+          "process_terminated": 1,
+          "screenshot": 13,
+          "session_end": 1,
+          "session_start": 1,
+          "step_begin": 51,
+          "step_end": 51,
+          "step_result": 13,
+          "userdata_reset": 1,
+          "wait_done": 14,
+          "window_found": 1,
+          "window_positioned": 1
+        },
+        "fresh": {
+          "focus": 24,
+          "input": 11,
+          "poll": 32,
+          "process_launch": 1,
+          "process_terminated": 1,
+          "screenshot": 13,
+          "session_end": 1,
+          "session_start": 1,
+          "step_begin": 51,
+          "step_end": 51,
+          "step_result": 13,
+          "userdata_reset": 1,
+          "wait_done": 14,
+          "window_found": 1,
+          "window_positioned": 1
+        }
+      },
+      "ok": true
+    },
+    "screenshot_tags_states_equal": {
+      "detail": {
+        "committed": 13,
+        "fresh": 13
+      },
+      "ok": true
+    },
+    "step_end_normalized_equal": {
+      "detail": {
+        "committed": 51,
+        "fresh": 51
+      },
+      "ok": true
+    },
+    "step_op_sequence_equal": {
+      "detail": {
+        "committed": 51,
+        "fresh": 51
+      },
+      "ok": true
+    },
+    "step_result_normalized_equal": {
+      "detail": {
+        "committed": 13,
+        "fresh": 13
+      },
+      "ok": true
+    }
+  },
+  "committed_bundle": {
+    "dir": "C:\\dgps4-a38\\work\\p89\\cand\\analysis\\rev\\captures\\p49\\boot_title",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "manifest_trace_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+    "shot_count": 13,
+    "trace": {
+      "bytes": 65469,
+      "counts": {
+        "focus": 24,
+        "input": 11,
+        "poll": 32,
+        "process_launch": 1,
+        "process_terminated": 1,
+        "screenshot": 13,
+        "session_end": 1,
+        "session_start": 1,
+        "step_begin": 51,
+        "step_end": 51,
+        "step_result": 13,
+        "userdata_reset": 1,
+        "wait_done": 14,
+        "window_found": 1,
+        "window_positioned": 1
+      },
+      "records": 216,
+      "sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d"
+    }
+  },
+  "conclusion": {
+    "fresh_real_original_execution": true,
+    "note": "Fresh WARP launch of the pinned original executable reproduced the exact closed-loop input/step/screen sequence (same 11 inputs, 51 step ops, 13 screenshot tags/states), but captured PNG bytes/pixels differ per run (animation/video phase); original goldens are reference-only and screenshot parity needs tolerant/pixel or state-gated comparison.",
+    "pixel_bit_identical_across_runs": false,
+    "semantic_sequence_reproduced": true
+  },
+  "fresh_run": {
+    "capture_method": "screen",
+    "done": {
+      "elapsed_ms": 147858,
+      "error": null,
+      "finished_utc": "2026-12-30T16:42:16.870Z",
+      "out": "C:\\dgps4-a38\\work\\p89\\boot_title_fresh",
+      "records": 217,
+      "shots": 13,
+      "status": "ok",
+      "trace": "C:\\dgps4-a38\\work\\p89\\boot_title_fresh\\trace.jsonl"
+    },
+    "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_bytes": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "fresh_userdata": true,
+    "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+    "host": "runnervm4wwbs",
+    "input_mode": "auto",
+    "out_dir": "C:\\dgps4-a38\\work\\p89\\boot_title_fresh",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "screen": [
+      1024,
+      768
+    ],
+    "trace": {
+      "bytes": 64898,
+      "counts": {
+        "focus": 24,
+        "input": 11,
+        "poll": 32,
+        "process_launch": 1,
+        "process_terminated": 1,
+        "screenshot": 13,
+        "session_end": 1,
+        "session_start": 1,
+        "step_begin": 51,
+        "step_end": 51,
+        "step_result": 13,
+        "userdata_reset": 1,
+        "wait_done": 14,
+        "window_found": 1,
+        "window_positioned": 1
+      },
+      "records": 216,
+      "sha256": "5287fe57a84b2a00e74021c12488473081286680778b27009be63d35385d0d89"
+    },
+    "user": "runneradmin"
+  },
+  "schema": "dgps4.p89_agent38_fresh_capture_audit/1",
+  "scope": "independent fresh real-original execution + comparison against committed p49.boot_title bundle",
+  "semantic_checks_pass": true,
+  "shot_bytes_identical_all": false,
+  "shot_pixels_identical_all": false,
+  "shots": [
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.038669,
+        "differing_pixels": 20046,
+        "max_channel_diff": 227,
+        "mean_abs_diff": 2.611305,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 49269,
+      "png_bytes_fresh": 52718,
+      "png_sha256_committed": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+      "png_sha256_fresh": "a22ed884d19e9d792d5664ad3456af2f723e9ee0698805831c70e7f2a1650084",
+      "state": "lang_select",
+      "tag": "01_lang_select"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.019612,
+        "differing_pixels": 10167,
+        "max_channel_diff": 235,
+        "mean_abs_diff": 1.928255,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 51572,
+      "png_bytes_fresh": 58491,
+      "png_sha256_committed": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+      "png_sha256_fresh": "4cf918604593af30d1edf4c654b53836c428c1c699e1da7740c9948a26b1cc60",
+      "state": "lang_select_hover",
+      "tag": "02_lang_select_confirm_hover"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.018835,
+        "differing_pixels": 9764,
+        "max_channel_diff": 229,
+        "mean_abs_diff": 1.847984,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 31778,
+      "png_bytes_fresh": 34520,
+      "png_sha256_committed": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+      "png_sha256_fresh": "64ec355e78f8b6666be1e767bd37b2c8b7ba8e99f39458a1979019c7132425fa",
+      "state": "legal_notice",
+      "tag": "03_legal_notice"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.035502,
+        "differing_pixels": 18404,
+        "max_channel_diff": 192,
+        "mean_abs_diff": 0.254699,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 64242,
+      "png_bytes_fresh": 63501,
+      "png_sha256_committed": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+      "png_sha256_fresh": "816f1a2be72c1dec35f99a56f34c55ec3fc6e88714bc6caabe3fdee02fa29a7b",
+      "state": "splash_alliance",
+      "tag": "04_splash_alliance"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.055494,
+        "differing_pixels": 28768,
+        "max_channel_diff": 21,
+        "mean_abs_diff": 0.052651,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 432754,
+      "png_bytes_fresh": 433381,
+      "png_sha256_committed": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+      "png_sha256_fresh": "43c70ff562c8243ff304c0711af44418c71df25bf8f6d3ccb47834be050249a1",
+      "state": "boot_video_card",
+      "tag": "04b_boot_video_card"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.455561,
+        "differing_pixels": 236163,
+        "max_channel_diff": 54,
+        "mean_abs_diff": 1.633141,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 564499,
+      "png_bytes_fresh": 556964,
+      "png_sha256_committed": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+      "png_sha256_fresh": "9a47216b5f88f89043713e9fb5d017eeebe5c24415a9c2030f450ead930c9175",
+      "state": "title",
+      "tag": "05_title"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.130019,
+        "differing_pixels": 67402,
+        "max_channel_diff": 252,
+        "mean_abs_diff": 0.188065,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 351459,
+      "png_bytes_fresh": 351389,
+      "png_sha256_committed": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+      "png_sha256_fresh": "d18a39b836d27408996ad0b8a48bc8bf3cd86d4494033550e1dce9e015e7c3e3",
+      "state": "settings_general",
+      "tag": "06_settings_general"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.129226,
+        "differing_pixels": 66991,
+        "max_channel_diff": 85,
+        "mean_abs_diff": 0.197267,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 364474,
+      "png_bytes_fresh": 363313,
+      "png_sha256_committed": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+      "png_sha256_fresh": "083d061b294ada08277063dcee79c6eb3e85663d64effd1bcf7296085010ffba",
+      "state": "settings_sound",
+      "tag": "07_settings_sound"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.168648,
+        "differing_pixels": 87427,
+        "max_channel_diff": 18,
+        "mean_abs_diff": 0.304833,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 407796,
+      "png_bytes_fresh": 407420,
+      "png_sha256_committed": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+      "png_sha256_fresh": "6274520880d443bb03eff0f1792ce271f929973252cd6687aa2e1de5ec743247",
+      "state": "settings_language",
+      "tag": "08_settings_language"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.506258,
+        "differing_pixels": 262444,
+        "max_channel_diff": 146,
+        "mean_abs_diff": 3.275789,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 566782,
+      "png_bytes_fresh": 597092,
+      "png_sha256_committed": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+      "png_sha256_fresh": "dfff6e4b32390f60cee614b7024f3af7de415c47345823a170c803a09ab03dc4",
+      "state": "title",
+      "tag": "09_title_after_settings"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.30734,
+        "differing_pixels": 159325,
+        "max_channel_diff": 60,
+        "mean_abs_diff": 0.328051,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 416749,
+      "png_bytes_fresh": 418350,
+      "png_sha256_committed": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+      "png_sha256_fresh": "bb2e095627a7c6e5e9321eb647c7c5394caa8a156571b51b5a316d6baf4020f3",
+      "state": "difficulty",
+      "tag": "10_difficulty"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.000285,
+        "differing_pixels": 148,
+        "max_channel_diff": 242,
+        "mean_abs_diff": 0.022519,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 315313,
+      "png_bytes_fresh": 315449,
+      "png_sha256_committed": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+      "png_sha256_fresh": "865a8040f0e11d7f1b22b3a31ec534746eaa67032d545f90acec4d1389102fe3",
+      "state": "opening_quote",
+      "tag": "11_opening_quote"
+    },
+    {
+      "bytes_identical": false,
+      "committed_b64_sha_ok": true,
+      "dims": [
+        960,
+        540
+      ],
+      "fresh_trace_records_sha_ok": true,
+      "pixel_delta": {
+        "differing_fraction": 0.000841,
+        "differing_pixels": 436,
+        "max_channel_diff": 96,
+        "mean_abs_diff": 0.007294,
+        "total_pixels": 518400
+      },
+      "pixels_identical": false,
+      "png_bytes_committed": 321853,
+      "png_bytes_fresh": 321861,
+      "png_sha256_committed": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+      "png_sha256_fresh": "2962481e6a84fd4c10ae5f35a3dca6ace9c276731f540cb1cd0b47ffd850ebdb",
+      "state": "opening_cutscene",
+      "tag": "12_opening_cutscene"
+    }
+  ],
+  "task": "p89"
+}

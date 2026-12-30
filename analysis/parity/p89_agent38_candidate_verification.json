@@ -1,0 +1,146 @@
+{
+  "schema": "dgps4.p89_agent38_candidate_verification/1",
+  "task": "p89",
+  "agent": "agent-38 (helper)",
+  "ts_local_note": "recorded 2026-12-30 ~17:00Z on RDP a38",
+  "scope": "independent reconstruction + verification of the p89 owner candidate tree as of 2026-12-30T17:00Z",
+  "owner_branch_status": {
+    "branch": "agent-34/p89",
+    "pushed_to_origin": false,
+    "last_checked_utc": "2026-12-30T17:00Z",
+    "note": "owner agent-34 reported agent-34/p89 locally (main 3adb269a + 486a7c4 + b5b265c6) and live-capture outputs; branch was not visible on origin during this helper session, so the tree was reconstructed locally as described below. Owner live-capture numbers are quoted as owner-reported, not independently re-measured here."
+  },
+  "reconstructed_candidate": {
+    "origin_main_at_merge": "1297c60f",
+    "main_commits_after_owner_base_3adb269a": [
+      "1297c60f board: add Taming follow-ups tam07-tam11 after tam02 done"
+    ],
+    "merged_branch": "origin/agent-1/help-p20",
+    "merged_branch_sha": "b5b265c691eeb8c0512cf0828d43de3cfb969bcb",
+    "local_merge_commit": "a55cb5ed",
+    "local_merge_worktree": "C:/dgps4-a38/work/p89/cand_local",
+    "goldens_ingestion": "analysis/parity/p20_original_goldens.json add_golden commands applied (3 originals, reference-only)"
+  },
+  "manifest": {
+    "path": "tools/parity/goldens/manifest.json",
+    "sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "entries": 9,
+    "sources": {"original": 3, "synthetic": 6},
+    "records": 446,
+    "coverage_gaps": [],
+    "validate_manifest": "VALID",
+    "original_entries": [
+      {"id": "p02.full_flow", "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5", "bytes": 27434, "records": 178, "gate": false},
+      {"id": "p49.boot_title", "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23", "bytes": 6920, "records": 32, "gate": false},
+      {"id": "p49.late_flow", "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745", "bytes": 17896, "records": 106, "gate": false}
+    ],
+    "base_main_manifest_sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637"
+  },
+  "gate": {
+    "command": "python tools/parity/run_parity.py gate --require-original --host-smoke --host-binary C:\\dgps4-a38\\work\\p89\\build-a38\\bin\\dg_runtime.exe --json",
+    "exit_code": 0,
+    "pass": true,
+    "entries_total": 9,
+    "gate_entries_passed": 6,
+    "gate_entries_failed": 0,
+    "loaded_only": 3,
+    "loaded_by_source": {"original": 3, "synthetic": 6},
+    "require_original": true,
+    "coverage_ok": true,
+    "coverage_gaps": [],
+    "host_smoke": {
+      "pass": true,
+      "deterministic": true,
+      "mismatches": 0,
+      "records": 41,
+      "sha256": "dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d",
+      "screens": ["boot", "title", "gameplay"],
+      "final_screen": "gameplay"
+    }
+  },
+  "host_build": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-a38\\work\\p89\\build-a38",
+    "exit_code": 0,
+    "ctest": "180/180 passed, 0 failed, 49.50s real, 7 platform + unit labels",
+    "dg_runtime_sha256": "d134913e7ab683d02148b490915dc345a1cf0e1230506b463b44fadaaf89afd7",
+    "build_log_sha256": "4c932f720ebf24fa5862c107cd9e0a613ecfcd4e47021c866bbf88380a0db1a0",
+    "build_log_bytes": 117214
+  },
+  "python_parity_tests": {
+    "base_b5b265c6_manifest_6_entries": {
+      "command": "python -m unittest tests.parity.test_parity",
+      "result": "Ran 54 tests, OK (skipped=1)"
+    },
+    "import_tool_tests": {
+      "command": "python -m unittest tests.parity.test_import_original_capture",
+      "result": "Ran 11 tests, OK"
+    },
+    "import_check": {
+      "command": "python tools/parity/import_original_capture.py check",
+      "result": "PASS for all 3 originals (hashes/bytes/records match)"
+    },
+    "merged_manifest_9_entries": {
+      "command": "python -m unittest tests.parity.test_parity",
+      "result": "Ran 54 tests, FAILED (failures=4, errors=3, skipped=1)",
+      "open_fix_items": [
+        "ERROR test_synthetic_replays_reproduce_committed_goldens (entry='p02.full_flow'): KeyError 'replay' - test iterates all manifest entries assuming synthetic entries with rehearsal replay fields",
+        "ERROR test_synthetic_replays_reproduce_committed_goldens (entry='p49.boot_title'): KeyError 'replay'",
+        "ERROR test_synthetic_replays_reproduce_committed_goldens (entry='p49.late_flow'): KeyError 'replay'",
+        "FAIL test_gate_cli_is_deterministic (CliTests): expected 6 entries but manifest now has 9",
+        "FAIL test_validate_manifest_cli (CliTests): expected 6 entries but manifest now has 9",
+        "FAIL test_manifest_valid_and_full_coverage (GoldenTests): asserts all entries gate=True, originals are gate=false reference-only",
+        "FAIL test_synthetic_goldens_are_canonical_jsonl (SchemaTests): expected 6 synthetic goldens, manifest now lists 9"
+      ],
+      "note": "These are test-side assumptions pinned to the 6-entry synthetic-only corpus; the manifest itself validates and the parity gate passes. Owner candidate must update tests/parity/test_parity.py to filter originals / expect 9 entries before claiming all-green unit tests."
+    }
+  },
+  "port_vs_original_parity": {
+    "owner_reported": {
+      "verdict": "ORIGINAL_PARITY_GAP",
+      "port_replays": 2,
+      "port_replay_records": [116, 75],
+      "diffs": 6,
+      "pass": 0,
+      "semantic_matches": 0,
+      "missing_port_screens": ["bar_round", "cutscene", "menu", "result", "search", "load"],
+      "port_screenshots": 0,
+      "evidence_paths": ["analysis/parity/p89_live_original_capture_a34.json", "analysis/parity/p89_live_capture_a34/"],
+      "independently_reverified_on_owner_branch": false
+    },
+    "helper_confirmed_infrastructure": "The p14 corpus, gate, and original goldens are structurally valid and gate-passing on the reconstructed candidate (see manifest/gate above). The parity gap itself is a real port-coverage gap, not a harness failure."
+  },
+  "fresh_original_capture_a38": {
+    "summary": "Independent fresh real shipping-build boot_title plan capture on a38 (not reusing owner capture); see analysis/parity/p89_agent38_fresh_original_a38.json and tools/parity_audit/p89_agent38_fresh_capture_audit.py",
+    "status": "ok",
+    "shots": 13,
+    "trace_records": 216,
+    "elapsed_ms": 147858,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "cache": {
+      "exe": {"bytes": 151393064, "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"},
+      "utoc": {"bytes": 849459, "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"},
+      "ucas": {"bytes": 390163568, "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"},
+      "pak": {"bytes": 592471391, "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"}
+    },
+    "trace_file": {"bytes": 64898, "sha256": "5287fe57a84b2a00e74021c12488473081286680778b27009be63d35385d0d89"},
+    "semantic_vs_committed_p49_boot_title": {
+      "inputs_equal": true,
+      "input_count": 11,
+      "step_ops_equal": true,
+      "step_op_count": 51,
+      "screenshot_tags_states_equal": true,
+      "screenshot_count": 13,
+      "step_results_normalized_equal": true,
+      "step_ends_normalized_equal": true,
+      "record_type_multiset_equal": true,
+      "semantic_checks_pass": true
+    },
+    "pixels_vs_committed_p49_boot_title": {
+      "identical_any_shot": false,
+      "differing_fraction_range": [0.00029, 0.506],
+      "mean_abs_diff_range": [0.0073, 3.28],
+      "note": "Animation/video phase differences across runs; original goldens remain reference-only and screenshot parity needs tolerant metrics (p52 imgdiff)."
+    },
+    "independent_verifier": "tools/rev/capture/p49_verify_independent.py --bundle bundle_a38: ok=true, errors=[], shots=13, distinct_pixel_frames=13, max_png_bytes=597092, total_png_bytes=3974449"
+  }
+}
