@@ -1,29 +1,30 @@
-// Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
-// mechanics (task g03).
+// Drunken Goddess Reflux PS4 port - recovered search-mode and collection rules
+// (p06 U01-U21; originally scaffolded as task g03).
 //
-// This module turns the evidence delivered by b10 (search mode and collection
-// research) and b02 (typed DataAsset census / extraction) into executable,
-// host-testable rules:
+// This module implements the recovered search/collection rules over the
+// extracted DataAssets:
 //   * catalog of the extracted search-relevant DataAssets (souls, interact
 //     points, map actors, key items, tips, game levels, search rules, drinks);
 //   * search-mode state model and completion tracking;
 //   * SearchControls evaluation from the IMC_Search mapping table and
 //     DT_TargetPreset_Interact targeting filters;
 //   * interact-object availability, contextual action text and script dispatch;
-//   * soul eligibility / offers / draw pool / acquisition effects / rejection;
-//   * reconstructed event-script flows (search entry, stool, fam talk, bar
+//   * soul eligibility (0x144e2f600) / native draw (0x144e2c080,
+//     0x144e2a3f0) / acquisition (0x144e293e0) / rejection;
+//   * recovered event-script flows (search entry, stool, fam talk, bar
 //     drink and talk-case selection, paintings, rabbits, fam room, door to bar,
 //     tips, key items, key-soul acquisition);
-//   * level progression (advance condition, key item loss/return, win counts).
+//   * level progression (advance condition 0x144e2e820, key item loss/return,
+//     win counts).
 //
 // Evidence conventions:
-//   * Confirmed  - typed field values from analysis/gameplay/extracted/data/*.json
-//                  (b02/e08) or serialized commands/actors reported verbatim by b10.
+//   * Confirmed  - recovered native rule/predicate (exe address and vectors in
+//                  docs/gameplay/search_rules_recovered.md) or typed field
+//                  values from analysis/gameplay/extracted/data/*.json.
 //   * High       - direct projection of verified fields/commands with a simple
 //                  derived mapping (for example fixed-spot soul -> mirror spot).
-//   * Medium     - reference semantics where a script predicate's internals are
-//                  Blueprint/native but its call sites are verified (documented in
-//                  unresolved_mechanics() and replaceable via RuleHooks).
+//   * Medium     - reference semantics bounded by a documented caveat/blocker
+//                  (unresolved_mechanics()) and replaceable via RuleHooks.
 //   * Low/Blocked- ambiguous mechanics isolated behind hooks or reported only.
 //
 // Every emitted SearchEvent carries a rule_id documented in evidence_table();
@@ -298,15 +299,17 @@ struct TargetingPresetDef {
 };
 
 struct PlayerSearchDefaults {
-  double max_walk_speed = 0.0;
+  double max_walk_speed = 0.0; // BP CharacterMovement CDO base = 105
+  double move_speed = 0.0;     // Data_PlayerSearch MoveSpeed = 280.0f (0x438c0000, U13)
+  double camera_rotation_speed_rate = 0.0; // Data_PlayerSearch = 1.5f (0x3fc00000, U13)
   double capsule_half_height = 0.0;
   double camera_relative_z = 0.0;
   double spotlight_outer_cone_angle = 0.0;
   double spotlight_attenuation_radius = 0.0;
   double spotlight_intensity = 0.0;
   bool is_won_cdo = true; // BP_Player_Search CDO "Is Won"
-  bool data_move_speed_known = false;              // Data_PlayerSearch float not decoded
-  bool data_camera_rotation_speed_rate_known = false;
+  bool data_move_speed_known = false;              // recovered: true (U13)
+  bool data_camera_rotation_speed_rate_known = false; // recovered: true (U13)
   std::string_view ui_class;
   std::string_view data_asset;
 };
@@ -359,8 +362,8 @@ struct SearchState {
   bool demo_build = false;  // DemoBuild()
 
   // Room / conversation context.
-  bool fam_in_room = false;           // FamInRoom()
-  bool player_in_fam_room = false;    // SetPlayerInFamRoom / inside LV_Sandbox_SearchMode_Fam
+  bool fam_in_room = false;           // FamInRoom() progress+0x25c (SetFamInRoom, U06)
+  bool player_in_fam_room = false;    // SetPlayerInFamRoom writes sm+0x210 (U06)
   bool fam_room_morning_talk = false; // FamRoomMorningTalk()
   bool bar_drink_used = false;        // BarDrinkUsed()
   int bar_drink_count = 0;
@@ -733,8 +736,10 @@ NativeBuildOutput native_build_search_assignments(
 
 // C09 / p06 U02: seed initialization 0x1444679b0 (fixed branch iff
 // -Deterministic or -FixedSeed; -UseFixedTimeStep alone only affects the
-// copied config byte [rbp+0x1a0]), GuardedRun 0x14132d4e0 (skips its QPC
-// srand reseed iff global 0x1488140b8 != 0), float stream 0x1411a4070
+// copied config byte [rbp+0x1a0]; fixed branch r15d is must-zero on every
+// path -> srand(0) and state 0; default branch uses two QPC low dwords),
+// GuardedRun 0x14132d4e0 (skips its QPC srand reseed iff global
+// 0x1488140b8 != 0), float stream 0x1411a4070
 // (state 0x14880857c, lower 23 bits as mantissa, v - truncf(v)), and the
 // Windows UCRT srand/rand LCG whose vectors were captured from ucrtbase.dll.
 struct NativeSeedInitInput {
@@ -816,6 +821,100 @@ NativeCounterOutcome native_clear_search_count(int& current_search_count);
 bool native_can_resume_from_save(bool save_present, int save_version, bool in_progress);
 // ApproveLevelAdvance 0x144e29b80: sets soul+0x31a approval flag.
 void approve_level_advance(SearchState& state, int level);
+
+// U13 search character speed (Data_PlayerSearch values 280.0f / 1.5f).
+// QuantizeSearchSpeed 0x144db7d20: clamp to [min, min+steps*I], round-half-even
+// grid step /2, cap steps. Defaults min=50, max=130, interval=10.
+int native_quantize_search_speed(double q, int min_value = 50, int max_value = 130,
+                                 int interval = 10);
+struct NativeSearchSpeedOutcome {
+  float value = 0.0f;
+  std::uint32_t bits = 0;
+};
+// 0x144dc229d form: MaxWalkSpeed = 1.0f * base * (float32(pct) * 0.01f), all f32.
+NativeSearchSpeedOutcome native_search_speed(double base, int pct);
+
+// U17/U16 condition comparisons (0x14448d300 compare helper and ctor defaults).
+// Op 0..5 = ==, !=, <, <=, >, >=; invalid op returns false.
+bool native_compare_op(int op, int a, int b);
+// Propertyless condition defaults: Op=0 (Equal), Value=1.
+bool native_cond_default_compare(int current, int op = 0, int value = 1);
+bool native_cond_game_level(int current_level, int op = 0, int value = 1);
+bool native_cond_remain_life(int current, int op = 0, int value = 1);
+bool native_cond_result_index(int current_index, int op = 0, int value = 1);
+bool native_cond_challenge_bgm_level(int current, int op = 0, int value = 1);
+
+// U06 argument semantics for SetFamInRoom / SetPlayerInFamRoom.
+bool native_propertyless_bool_default(); // ctor default false
+struct NativeBoolWriteOutcome {
+  bool value = false;
+  bool mark_dirty = false;
+  bool broadcast = false;
+};
+// 0x144e12aa0: early-returns when prev == new (no write, mark or broadcast);
+// on change writes progress+0x25c, marks +0x41a=1 and broadcasts +0xb0 (if clean).
+NativeBoolWriteOutcome native_set_fam_in_room(bool prev, bool new_value);
+struct NativePlayerInFamRoomOutcome {
+  bool value = false;
+};
+// 0x144e200d0: writes byte[sm+0x210] directly.
+NativePlayerInFamRoomOutcome native_set_player_in_fam_room(bool new_value);
+
+// U10 challenge skip/advance (BCS_GameLevelDataAsset ctor 0x144de6870).
+struct NativeSkipOption {
+  int rounds = 0;
+  int cost = 0;
+};
+struct NativeChallengeRecord {
+  bool enabled = false;
+  int required_wins = 0;
+  bool has_skip_options = false; // false -> ctor-injected (5,400),(10,800)
+  std::vector<NativeSkipOption> skip_options;
+};
+struct NativeChallengeData {
+  int max_level = 0;
+  bool has_cur_level = false;
+  int cur_level = 0;
+  std::map<int, NativeChallengeRecord> records;
+};
+struct NativeChallengePlayer {
+  int level = 0;
+  int win_count = 0;
+  int coins = 0;
+};
+// 0x144e0a690 GetSkipCost: pair scan, -1 when missing.
+int native_get_skip_cost(const NativeChallengeRecord& record, int rounds);
+// Lookup uses cur_level when present, else max_level.
+int native_challenge_lookup_cost(const NativeChallengeData* data, int rounds);
+// 0x144e08170 CanAdvanceChallenge gates.
+bool native_can_advance_challenge(const NativeChallengePlayer& player,
+                                  const NativeChallengeData* data, int rounds);
+struct NativeAdvanceRoundsOutcome {
+  bool ok = false;
+  // "" on success, else the first failed native gate:
+  // no_data / max_level_le_1 / not_max_level / record_missing / disabled /
+  // cost_mismatch / win_plus_one_nonpositive / nonpositive_rounds /
+  // negative_cost / insufficient_coins / required_wins_nonpositive /
+  // exceeds_required_wins.
+  std::string_view reason;
+  int coins = 0;
+  int win_count = 0;
+  int level = 0;
+  int cleared_1dc = 0;
+  int cleared_1e0 = 0;
+  int touched_41a = 0;
+};
+// 0x144e13590 AdvanceChallengeRounds: inlines all CanAdvanceChallenge gates
+// (data, max_level>1, level==max_level, record, enabled, GetSkipCost(N)==cost_arg,
+// win+1>=1, N>0, cost>=0, coins>=cost, required_wins>0, (win+1)+N<=required_wins)
+// before mutating; on success deducts cost, adds N wins, clears +0x1dc/+0x1e0
+// and marks +0x41a=1. Rejects leave player untouched and set reason.
+NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
+                                                            const NativeChallengeData* data,
+                                                            int rounds, int cost_arg);
+// Map the generated DA_GameLevel_* catalog / SearchState onto the native view.
+NativeChallengeData make_native_challenge_data(const Catalog& catalog);
+NativeChallengePlayer make_native_challenge_player(const SearchState& state);
 
 // ---------------------------------------------------------------------------
 // Script references / UI message tokens
@@ -994,15 +1093,19 @@ struct RuleHooks {
   std::function<bool(const InteractSpotDef& spot, const SearchState& state, bool reference)>
       rabbit_reward_allowed;
 
-  // U05: RabbitHasMemo() source is not exported; reference = false.
+  // U05: RabbitHasMemo() recovered at 0x144d92640 -> 0x144e1a340 (runtime
+  // entries sm+0x200); host hook supplies the entry lookup result, default
+  // false when no runtime entry is modeled.
   std::function<bool(const InteractSpotDef& spot, const SearchState& state, bool reference)>
       rabbit_has_memo;
 
-  // U01/U03: CanResumeSearch() reference = state.suspended_search || state.search_active.
+  // U01: CanResumeSearch() host projection = state.suspended_search ||
+  // state.search_active; the native save predicate is native_can_resume_from_save.
   std::function<bool(const SearchState& state, bool reference)> can_resume_search;
 
-  // U10: AdvanceChallengeRounds policy. rounds_requested is 0 for "next round",
-  // 5 for the 5-ahead branch and 10 for the 10-ahead branch.
+  // U10: AdvanceChallengeRounds policy override. rounds_requested is 0 for
+  // "next round", 5/10 for the advance branches; the default policy uses the
+  // recovered ctor skip table (5 -> 400, 10 -> 800) and native mutation.
   std::function<ChallengeAdvancePolicy(const SearchState& state, int rounds_requested,
                                        const ChallengeAdvancePolicy& reference)>
       challenge_advance;
@@ -1270,7 +1373,7 @@ struct BarDrinkResult {
   int glass_drink_id = 10;
   bool already_used_before = false;
   int bar_drink_count = 0;
-  std::string_view unresolved_glass_label; // Base FText placeholder token from b10
+  std::string_view glass_label; // U16: literal "1" (sole Base FText source_string)
   std::vector<SearchEvent> events;
 };
 BarDrinkResult perform_bar_drink(const Catalog& catalog, SearchState& state);
@@ -1381,7 +1484,7 @@ ItemGetResult resolve_key_spot(const Catalog& catalog, const SearchState& state,
 
 struct DoorToBarResult {
   bool ok = false;
-  int remain_life_case = 0; // 0: ==0, 1: inferred ==1, 2: >=2
+  int remain_life_case = 0; // 0: ==0, 1: propertyless default ==1, 2: >=2 (U17)
   bool end05_script = false;
   std::string_view end05_script_name;
   double camera_offset_x = 90.0;

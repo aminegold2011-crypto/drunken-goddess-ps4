@@ -764,7 +764,7 @@
  },
  "generator": "tools/gameplay/p06_search_rules_oracle.py",
  "schema": "dgps4.gameplay.p06_search_rules_vectors/1",
- "vector_count": 267,
+ "vector_count": 281,
  "vectors": [
   {
    "expected": false,
@@ -2106,7 +2106,7 @@
   {
    "expected": {
     "broadcast": false,
-    "mark_dirty": true,
+    "mark_dirty": false,
     "value": true
    },
    "id": "U06_set_fam_no_change",
@@ -3069,6 +3069,479 @@
      "coins": 1000,
      "level": 5,
      "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "no_data"
+    }
+   },
+   "id": "U10_advance_no_data",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": null,
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 1,
+     "win_count": 0
+    },
+    "result": {
+     "ok": false,
+     "reason": "max_level_le_1"
+    }
+   },
+   "id": "U10_advance_max_level_le_1",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 1,
+     "records": {
+      "1": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 1,
+     "win_count": 0
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 4,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "not_max_level"
+    }
+   },
+   "id": "U10_advance_not_max_level",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 4,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "record_missing"
+    }
+   },
+   "id": "U10_advance_record_missing",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {}
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "disabled"
+    }
+   },
+   "id": "U10_advance_disabled",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": false,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 300,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "insufficient_coins"
+    }
+   },
+   "id": "U10_advance_insufficient_coins",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 300,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 95
+    },
+    "result": {
+     "ok": false,
+     "reason": "exceeds_required_wins"
+    }
+   },
+   "id": "U10_advance_exceeds_required_wins",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 95
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "cleared_1dc": 0,
+     "cleared_1e0": 0,
+     "coins": 600,
+     "level": 5,
+     "touched_41a": 1,
+     "win_count": 98
+    },
+    "result": {
+     "coins": 600,
+     "ok": true,
+     "win_count": 98
+    }
+   },
+   "id": "U10_advance_boundary_required_wins",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 93
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": -1
+    },
+    "result": {
+     "ok": false,
+     "reason": "win_plus_one_nonpositive"
+    }
+   },
+   "id": "U10_advance_win_plus_one_nonpositive",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": -1
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "nonpositive_rounds"
+    }
+   },
+   "id": "U10_advance_nonpositive_rounds",
+   "input": {
+    "N": 0,
+    "cost_arg": 0,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99,
+       "skip_options": {
+        "0": 0
+       }
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "negative_cost"
+    }
+   },
+   "id": "U10_advance_negative_cost",
+   "input": {
+    "N": 5,
+    "cost_arg": -5,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99,
+       "skip_options": {
+        "5": -5
+       }
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "required_wins_nonpositive"
+    }
+   },
+   "id": "U10_advance_required_wins_nonpositive",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 0
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "negative_cost"
+    }
+   },
+   "id": "U10_advance_missing_skip_negative_cost",
+   "input": {
+    "N": 7,
+    "cost_arg": -1,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 2147483647
+    },
+    "result": {
+     "ok": false,
+     "reason": "win_plus_one_nonpositive"
+    }
+   },
+   "id": "U10_advance_integer_overflow_win_plus_one",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 2147483647
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 2147483647
     }
    },
    "rule": "advance_challenge_rounds",
@@ -5395,7 +5868,7 @@
   "U06": 4,
   "U08": 24,
   "U09": 21,
-  "U10": 12,
+  "U10": 26,
   "U11": 5,
   "U12": 5,
   "U13": 23,

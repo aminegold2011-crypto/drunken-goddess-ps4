@@ -760,3 +760,53 @@ DG_TEST(r15_pause_menu_block_and_open) {
         DG_CHECK(!ctx.menu_blocked);
     }
 }
+
+DG_TEST(p86_recovered_victory_coin_default_in_session) {
+    // No ScoringHooks override: BustBartender uses the recovered p07 U08
+    // CalcVictoryCoinReward default through scoring::evaluate_victory_coin_reward.
+    {
+        // 20 alcohol, excess 12 >= margin 10: base = 2*20 + 5*12 = 100.
+        // Rule 1 (MultiplyCostCoin x2) and Miser soul (x2) -> 400.
+        Rig rig;
+        rig.progress->set_coin(5);
+        rig.ctx().battle_alcohol_score = 20;
+        rig.ctx().overkill_excess = 12;
+        rig.ctx().active_fam_rule_id = 1;
+        rig.ctx().has_miser_soul = true;
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
+                           "base=100 coins=400 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBartender",
+                           "amount=400 coin=5->405"));
+        DG_CHECK_EQ(rig.progress->coin(), 405);
+        DG_CHECK_EQ(ctx.last_coin_delta, 400);
+        DG_CHECK(ctx.last_fam_busted);
+    }
+    {
+        // 20 alcohol, excess 3 < margin 10: base = 2*20 = 40; no rule/miser.
+        Rig rig;
+        rig.progress->set_coin(0);
+        rig.ctx().battle_alcohol_score = 20;
+        rig.ctx().overkill_excess = 3;
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
+                           "base=40 coins=40 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBartender",
+                           "amount=40 coin=0->40"));
+        DG_CHECK_EQ(rig.progress->coin(), 40);
+        DG_CHECK_EQ(ctx.last_coin_delta, 40);
+    }
+}

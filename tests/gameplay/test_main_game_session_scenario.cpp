@@ -90,8 +90,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     // from the integrated agent-44/p20 host trace; CLI file 33,232 bytes LF
     // SHA-256 f4abcb962a96ecba974d50810266e755032118f7c9da77b0fe340e68dcfc5f87.
     // (p15 alone hash 1b08c7f87df23b21; p16 alone 5ec7854c0be48da2.)
-    DG_CHECK_EQ(first.trace_hash, std::string("18ab32864d7c9869"));
-    DG_CHECK_EQ(second.trace_hash, first.trace_hash);
+    DG_CHECK_EQ(first.trace_hash, std::string("18ab32864d7c9869"));    DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
     DG_CHECK_EQ(first.visited_states, expected_visited_states());
@@ -162,7 +161,9 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "transition", "Cheer",
                           "to=BustBartender T21 (K2Node_Select Busted)"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
-                          "base=100 coins=200 resolved=true"));
+                          "base=0 coins=0 resolved=true"));
+    DG_CHECK(scenario_has(first, "add_coin", "BustBartender",
+                          "amount=0 coin=0->0"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
@@ -189,8 +190,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(559));
     // p20 merged golden seed 12345 (p15 alone 2e1c9e514393f1cd; p16 alone
     // 7d6438dfb5e33dd7).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("54a8aa941ffbae8a"));
-    DG_CHECK(other_seed.trace_hash != first.trace_hash);
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("54a8aa941ffbae8a"));    DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed_again.trace_hash, other_seed.trace_hash);

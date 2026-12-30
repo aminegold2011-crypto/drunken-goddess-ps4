@@ -138,9 +138,9 @@ class RepoIntegrationTests(unittest.TestCase):
         self.assertTrue(payload["passed"])
         self.assertEqual(payload["violations"], [])
         tree = payload["tree"]
-        # Wave 5 expanded the board beyond the original 140 tasks (225 at the
-        # time of p78); keep a lower bound so board growth does not break CI.
-        self.assertGreaterEqual(tree["board_tasks"], 140)
+        board = json.loads((REPO_ROOT / "board/tasks.json").read_text(encoding="utf-8"))
+        self.assertEqual(tree["board_tasks"], len(board["tasks"]))
+        self.assertGreaterEqual(tree["board_tasks"], 247)
         self.assertGreaterEqual(tree["task_reports_checked"], 82)
         self.assertGreaterEqual(tree["report_attachments_checked"], 1)
         self.assertGreater(tree["ios_references_checked"], 900)
@@ -262,6 +262,101 @@ class IosAndPolicyUnitTests(unittest.TestCase):
         ]
         for path, text in cases:
             self.assertEqual(ar.scan_ios_references(path, text), [], msg=(path, text))
+
+    def test_taming_workstream_scope_allows_sanctioned_ios_references(self):
+        scoped = [
+            (
+                "docs/taming/RDP_RECOMPILE.md",
+                "# Taming Massage Parlor - iOS Unity recompile on fleet RDP agents\n"
+                "git clone https://example.invalid/MyDystopianRobotGirlfriend-Unity-iOS.git\n",
+            ),
+            (
+                "taming/ci/files/scripts/taming/iOSBuild.cs",
+                'var ipa = "Taming-unsigned.ipa"; // xcodebuild + Info.plist\n',
+            ),
+            (
+                "reports/taming/tam06.md",
+                "Taming iOS Unsigned IPA validation via xcodebuild.\n",
+            ),
+        ]
+        for path, text in scoped:
+            self.assertEqual(ar.scan_ios_references(path, text), [], msg=(path, text))
+
+    def test_taming_board_entry_exempt_but_other_entries_still_flagged(self):
+        text = "\n".join(
+            [
+                '    "tasks": [',
+                "    {",
+                '      "id": "tam06",',
+                '      "title": "Taming: prepare CI compile/build fixes and validation for unsigned iOS IPA",',
+                '      "area": "taming",',
+                '      "report": "reports/taming/tam06.md",',
+                "    },",
+                "    {",
+                '      "id": "p86",',
+                '      "title": "Replace modules targeting iOS only",',
+                '      "area": "gameplay",',
+                '      "report": "reports/tasks/p86.md",',
+                "    },",
+                "    ]",
+            ]
+        ) + "\n"
+        hits = ar.scan_ios_references("board/tasks.json", text)
+        flagged_lines = {line for _, line in hits}
+        self.assertNotIn(4, flagged_lines)
+        self.assertIn(10, flagged_lines)
+        # Same Taming text outside the sanctioned scope stays flagged.
+        self.assertNotEqual(
+            ar.scan_ios_references("board/other.json", text),
+            [],
+        )
+
+    def test_taming_board_task_schema_and_report_gate(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / ".gitignore").write_bytes((REPO_ROOT / ".gitignore").read_bytes())
+            (root / ".gitattributes").write_bytes(
+                (REPO_ROOT / ".gitattributes").read_bytes()
+            )
+            board = {
+                "schema": "dgps4.task-board.v1",
+                "generated": "2026-12-30",
+                "wave": "test",
+                "description": "injected taming board",
+                "tasks": [
+                    {
+                        "id": "tam01",
+                        "title": "Taming: assemble compilable Unity project",
+                        "area": "taming",
+                        "priority": 48,
+                        "deps": [],
+                        "mode": "build",
+                        "report": "reports/taming/tam01.md",
+                        "brief": "brief",
+                        "acceptance": "accept",
+                    },
+                ],
+            }
+            (root / "board").mkdir()
+            with (root / "board/tasks.json").open("w", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps(board))
+            (root / "reports/taming").mkdir(parents=True)
+            (root / "reports/taming/tam01.md").write_bytes(
+                b"# tam01\n\n## Summary\n\nToo short and unchecked:\n\n- [ ] do work\n"
+            )
+            code, out = run_cli(["--root", str(root), "--skip-history", "--json"])
+            self.assertEqual(code, 1)
+            payload = json.loads(out)
+            violations = payload["violations"]
+            board_msgs = [v["message"] for v in violations if v["kind"] == "board"]
+            report_msgs = [v["message"] for v in violations if v["kind"] == "report"]
+            self.assertEqual(board_msgs, [])
+            self.assertTrue(any("too short" in m for m in report_msgs), report_msgs)
+            self.assertTrue(any("unchecked" in m for m in report_msgs), report_msgs)
+            self.assertTrue(
+                any(v["path"] == "reports/taming/tam01.md" for v in violations),
+                violations,
+            )
 
     def test_gitattributes_policy_and_line_endings(self):
         text = (REPO_ROOT / ".gitattributes").read_text(encoding="utf-8")

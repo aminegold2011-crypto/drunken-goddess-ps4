@@ -19,8 +19,8 @@ Results at a glance:
 
 | Result | Detail |
 | --- | --- |
-| Recovered | U01, U02, U03, U04, U06, U08, U09, U10, U13, U14, U15, U16, U20 |
-| Recovered with explicit caveats | U05, U11, U12, U17, U18, U19, U21 |
+| Recovered | U01, U02, U03, U04, U06, U08, U09, U10, U13, U14, U15, U16, U17, U20 |
+| Recovered with explicit caveats | U05, U11, U12, U18, U19, U21 |
 | Blocker | U07 (cooked IMC/InputAction modifier parameters are data-driven; no exe-native modifier math) |
 | Missing packages | `CS_EVENT_060_00` **absent and unreachable as shipped**; `T_SRS_G_NoGradient` **present and resolved** |
 | Console status | Host-side verification only; PS4/Orbis hardware execution is console-PENDING and not claimed |
@@ -42,15 +42,15 @@ python tools/rev/p06_search_rules_probe.py --check --expect-json analysis/rev/p0
 python -m pytest tests/gameplay/test_p06_search_rules.py -q
 ```
 
-Observed owner verification:
+Observed verification (owner baseline + agent-52 closure):
 
 - `p06_search_rules_oracle.py --check`: `evidence: PASS pins=12 facts_groups=13`,
-  `vectors: 267 total`, `CHECK OK`.
+  `vectors: 281 total`, `CHECK OK`.
 - `p06_search_rules_probe.py --check --expect-json ...`: generated JSON matches
-  `analysis/rev/p06_search_rules_probe.json` (`37,533` bytes), `checks 128/128
+  `analysis/rev/p06_search_rules_probe.json` (`37,727` bytes), `checks 128/128
   passed; failed=0`.
 - Vector distribution: U01 7, U02 32, U03 2, U04 21, U05 5, U06 4, U08 24, U09
-  21, U10 12, U11 5, U12 5, U13 23, U14 7, U15 10, U16 10, U17 35, U18 16, U19
+  21, U10 26, U11 5, U12 5, U13 23, U14 7, U15 10, U16 10, U17 35, U18 16, U19
   6, U20 9, U21 13 (no vectors for blocked U07).
 
 Conventions: VAs are absolute; field offsets are `+0xNN` from the named object.
@@ -193,9 +193,14 @@ Addresses:
 - `0x144e2c9a8` — LCG step inside `DrawSearchAssignments`:
   `imul ebx, [rdi+4], 0x0bb38435; add ebx, 0x3619636b`; at `0x144e2c9bd`
   `or eax, 0x3f800000` builds the `[1,2)` float before subtracting 1.
-- `0x144468878` — game-code `srand(low32(QPC1))` after config `FixedSeed`
-  check (UTF-16 string at `0x147553c98`); `srand` IAT `0x1468f2e40`;
-  `rand` IAT `0x1468f2e28`; second QPC low32 -> `0x1411a40c0`.
+- `0x144468878` — process seeding in `0x1444679b0`; `srand` IAT
+  `0x1468f2e40`, `rand` IAT `0x1468f2e28`. Default branch seeds
+  `srand(low32(QPC1))` and stores `low32(QPC2)` via `0x1411a40c0` to global
+  `0x14880857c` (float stream state). Fixed branch (wide flags
+  `Deterministic` at `0x147553c50`,
+  `UseFixedTimeStep` at `0x147553c70`, `FixedSeed` at `0x147553c98`, parsed by
+  `0x1412d38c0`) sets `byte[0x1488140b8] = 1` and passes `r15d`, which is
+  must-zero on every path: `srand(0)` and global store `0`.
 - `0x144e2f820` — category-A grouped uniform pick.
 
 Pseudocode:
@@ -252,11 +257,47 @@ finalizes the assignment state through `0x144e30f80`, and reapplies the
 previous assignment through `0x144e33a40` (ref-counted 0x20-byte keys only, no
 float math; agent-18).
 
-Process seeding: game code calls `srand(low32(QueryPerformanceCounter #1))`
-at `0x144468878` unless config `FixedSeed` selects a fixed branch; the low
-dword of a second QPC read is stored at `0x1411a40c0`. Caveat C09: the
-`FixedSeed` source register (`r15d`) and whether the shipped config sets it
-remain unresolved.
+Caller-chain provenance for `param3` (static probe
+`tools/rev/p16_agent28_search_provenance_probe.py`, 81/81 checks): the only
+call to `BuildSearchAssignments 0x144e2a3f0` is from `0x144e2e4e0` at
+`0x144e2e762`; it forwards its own `dl` argument (`0x144e2e4e3` saves,
+`0x144e2e6d8` reloads, `0x144e2e756` sets `r8b`). `0x144e2e4e0` is called by
+`0x144e175b0` at `0x144e176cf` (forwarding its `dl` saved at `0x144e175ca`)
+and by Blueprint thunk `0x144d22860` at `0x144d228d2` (`setne dl` from the
+popped bool arg at `0x144d228cf`). `0x144e175b0` is entered by `ByWin
+0x144e16190` with `mov dl,1` (`0x144e164ac`, call `0x144e164b1`) and by
+`ByLose 0x144e15ce0` with `xor edx,edx` (`0x144e15fcb`, call `0x144e15fd0`).
+When the resumed flag `byte[sm+0x1f0] != 0` (guard `0x144e17695`),
+`0x144e175b0` instead calls `0x144e357c0` at `0x144e176c1` (restore from
+save) and never rebuilds assignments. `Start 0x144e200f0` is called by
+`ResumeFromSave 0x144e1e040` with `r8d=0` (`0x144e1e2e8`, call
+`0x144e1e302`) and by Blueprint thunk `0x144d2a550` with `r8b = (popped bool
+arg2 != 0)` (`0x144d2a606`, call `0x144d2a60a`). Thus for every fresh
+Win/Lose result build, `param3 = bIsWon`: Win -> 1 (pass 1+2 normal pool),
+Lose -> 0 (pass 1 only / Lose pool). The host adapter's
+`last_result == Lose ? 0 : 1` matches this for fresh results; the host state
+has no resumed flag, so the resumed restore path (`0x144e357c0`) is not
+modeled by `param3`.
+
+Process seeding (function `0x1444679b0`, same static probe): flags
+`Deterministic` (`0x147553c50`), `UseFixedTimeStep` (`0x147553c70`) and
+`FixedSeed` (`0x147553c98`) are parsed by `0x1412d38c0` at
+`0x144468760/0x14446877b/0x14446883e`. Fixed branch `0x144468869` is entered
+when `Deterministic` parses true (`0x144468821`), cached byte `0x1488140b9`
+is nonzero (`0x144468826/0x14446882d`), or `FixedSeed` parses true
+(`0x144468843/0x144468845`); it writes `byte[0x1488140b8] = 1`, then calls
+`srand(r15d)` at `0x144468878` and `0x1411a40c0(r15d)` at `0x144468880`.
+Must-zero CFG dataflow over the reachable body of `0x1444679b0`
+(0x1444679b0..0x14446b000, 2,684 instructions) proves `r15d == 0` at
+`0x144468760/0x144468821/0x144468869/0x144468870/0x144468873/0x144468878`,
+so fixed mode is `srand(0)` and dword `[0x14880857c] = 0`. Default branch
+reads `QueryPerformanceCounter` twice (IAT `0x1468f1b40` at `0x144468851`
+and `0x14446885e`): `low32(QPC1) -> ebx -> srand`, `low32(QPC2) -> edi ->
+0x1411a40c0`, then jumps to `0x144468876` skipping the fixed branch.
+`-UseFixedTimeStep` alone only affects a copied config byte, not the fixed
+branch. Caveat C09: loose `Config\` contains no INI setting
+`FixedSeed`/`Deterministic`; whether packaged/cooked config or launch
+arguments enable the fixed branch remains unverified.
 
 ### U03 — Omitted Soul `AppearOn` default and fixed-spot wiring
 
@@ -408,10 +449,12 @@ bFound}`; runtime entries are 0x20 bytes at `sm+0x200` (agent-58).
 **Status:** recovered. **Vectors:** 4 (`propertyless_bool_default`,
 `set_fam_in_room`, `set_player_in_fam_room`).
 
-- `0x144d73c80` — `BCS_ChobiCommand_SetFamInRoom`: flag = `byte[cmd+0x98]`.
-  Calls `0x144e12aa0(progress, flag)`: writes `progress+0x25c`, marks
-  `+0x41a = 1`, broadcasts `0x142302eb0(progress+0xb0, &{1})` only on change.
-  Getter `0x144e0c520`.
+- `0x144d73c80` - `BCS_ChobiCommand_SetFamInRoom`: flag = `byte[cmd+0x98]`.
+  Calls `0x144e12aa0(progress, flag)`: `cmp byte[rcx+0x25c], dl; je ret` at
+  `0x144e12aaa`, so an unchanged value is a complete no-op (no write, no
+  `+0x41a` dirty mark, no broadcast). On change it writes `progress+0x25c`;
+  only when `byte[progress+0x41a] == 0` does it set `+0x41a = 1` and broadcast
+  `0x142302eb0(progress+0xb0, &{1})`. Getter `0x144e0c520`.
 - `0x144d74720` — `BCS_ChobiCommand_SetPlayerInFamRoom`: flag =
   `byte[cmd+0x98]`, calls `0x144e200d0(sm, flag)`, writes `byte[sm+0x210]`.
 - Both are property-driven; constructor default is `false/0` for propertyless
@@ -552,8 +595,10 @@ Save-side clamp of `sm+0x27c + sm+0x278` is `[0, 5]`.
 
 ### U10 — Challenge skip/advance rounds, coin costs, and gates
 
-**Status:** recovered. **Vectors:** 12 (`can_advance_challenge`,
-`advance_challenge_rounds`).
+**Status:** recovered. **Vectors:** 26 (`can_advance_challenge`,
+`advance_challenge_rounds`; 14 advance vectors cover success, cost mismatch,
+every inline gate reject with zero mutation, the missing-skip `-1` equality
+pass-through, the 32-bit `win+1` wrap at `INT_MAX`, and the `win=93` boundary).
 
 Addresses:
 
@@ -563,7 +608,15 @@ Addresses:
 - `0x144e0a690` — `GetSkipCost(rec, N)` scans 8-byte pairs `[rec+0x40]` count
   `[rec+0x48]`, returns paired cost or `-1`.
 - `0x144e08170` — `CanAdvanceChallenge(progress, N)`.
-- `0x144e13590` — `AdvanceChallengeRounds(progress, N, costArg)`.
+- `0x144e13590` - `AdvanceChallengeRounds(progress, N, costArg)`: inlines the
+  gate sequence and jumps to `0x144e136a7` (`xor al, al; ret`) on any failure;
+  success returns `al = 1` at `0x144e136a3`.
+- `0x144e12a30` - `SetLevelWinCount`: clamps negative to 0, early-returns when
+  unchanged, writes `progress+0x274`, recomputes
+  `record+0x1a0 = (CurrentRound % 10 == 0)`, and marks/broadcasts `+0x41a`/
+  `+0xb0` only when `byte[progress+0x41a] == 0`.
+- `0x144e0d290` - dirty-mark/broadcast helper called after the mutation: sets
+  `byte[progress+0x41a] = 1` and broadcasts `+0xb0` `{1}` only if it was 0.
 - `0x144d72540` wrapper / `0x144d72570` body — `AdvanceChallengeRounds`
   script command; default `Count = 5` at `cmd+0x98`; calls `GetSkipCost` then
   `AdvanceChallengeRounds`; always returns false (command event result).
@@ -588,18 +641,30 @@ CanAdvanceChallenge(progress, N):
   return (win + 1 + N) <= threshold
 
 AdvanceChallengeRounds(progress, N, costArg):
-  if GetSkipCost(finalRec, N) != costArg: return false
-  coins -= cost
-  SetLevelWinCount(progress, win + N)       # also rec+0x1a0 = (CurrentRound % 10 == 0)
-  clear progress+0x1dc, progress+0x1e0
-  mark progress+0x41a = 1
-  broadcast progress+0x40 and progress+0xb0
+  if DemoBuild(): return false              # 0x144480680 = xor al,al; ret (dead)
+  if data == null: return false
+  if cfg+0x120 <= 1 or currentLevel != cfg+0x120: return false
+  rec = record for currentLevel; if rec == null: return false
+  if !byte[rec+0x90] (enabled): return false
+  if GetSkipCost(rec, N) != costArg: return false   # -1 when N missing
+  win = s32[progress+0x274]
+  if s32(win + 1) < 1: return false         # 32-bit inc; INT_MAX wraps
+  if N <= 0: return false
+  if costArg < 0: return false
+  if coins[progress+0x238] < costArg: return false
+  if s32[rec+0xa8] <= 0: return false
+  if int64(win + 1) + int64(N) > int64(rec+0xa8): return false
+  coins -= costArg                          # broadcast +0x40 {old,new} if changed
+  SetLevelWinCount(progress, win + N)       # clamp 0; rec+0x1a0 = (CurrentRound % 10 == 0)
+  clear progress+0x1dc dword, progress+0x1e0 byte
+  if byte[progress+0x41a] == 0: progress+0x41a = 1; broadcast progress+0xb0 {1}
   return true
 ```
 
-`AdvanceChallengeRounds` only verifies that the provided cost matches the
-lookup; the full gate is evaluated separately by the `ChallengeCanAdvance5/10`
-script conditions. `ChallengeMode` requires `[subA+0x2d0] != 0`,
+Gates are checked in the order above; any failure returns false without
+touching the player. `ChallengeCanAdvance5/10` remain separate script
+conditions, but `AdvanceChallengeRounds` does not rely on them: it re-evaluates
+the same conditions inline. `ChallengeMode` requires `[subA+0x2d0] != 0`,
 `cfg+0x120 > 1`, and `currentLevel == cfg+0x120`.
 
 Script occurrences: `CS_Search_FamTalk_Normal` exports 0 and 2 are propertyless
@@ -835,13 +900,17 @@ verbatim and do not emit `@text:Base:<hash>` placeholders.
 
 ### U17 — `ResultIndex` condition and propertyless defaults
 
-**Status:** recovered with caveat C03. **Vectors:** 35 (`compare_op`,
+**Status:** recovered (C03 resolved). **Vectors:** 35 (`compare_op`,
 `cond_game_level`, `cond_result_index`).
 
 Addresses:
 
 - `0x14448d300` — compare helper: ops `0..5` = `==, !=, <, <=, >, >=`;
   invalid op returns false.
+- `0x14448f6f0` — `CBS_Condition_ResultIndex` constructor: `c6 43 38 00`
+  writes `Op` (`byte[obj+0x38]`) = 0 (Equal) and `c7 43 3c 01 00 00 00` writes
+  `Value` (`dword[obj+0x3c]`) = 1. (`0x144479600` is only the UClass
+  registration thunk, not the constructor.)
 - `0x14448f730` — `CBS_Condition_ResultIndex` execute: compares the current
   1-based result/choice index against `Value` using the compare helper.
 - `0x144d91930` (`GameLevel`), `0x144d92740` (`RemainLife`),
@@ -868,8 +937,10 @@ ResultIndex:
 
 `ResultIndex` is `CBS_Condition_ResultIndex` with `Value` IntProperty:
 70 total occurrences, 19 propertyless. Explicit `Value = 2/3` are proven from
-serialized assets; omitted `Value = 1` is high-confidence inference pending
-disassembly of ctor `0x144479600` (caveat C03, agent-39 pending).
+serialized assets; omitted `Value = 1` and `Op = 0` are confirmed by the real
+constructor `0x14448f6f0` (`c6433800` / `c7433c01000000`), covered by the
+`U17_result_index_default_current1` and `U17_result_index_default_current2`
+vectors. `0x144479600` is the UClass registration thunk. C03 is resolved.
 
 Propertyless occurrence counts (total / propertyless):
 
@@ -1058,11 +1129,11 @@ selection order/counts/localization exactness.
 | K05 | Once-per-rabbit guard assumed | `CS_Search_Rabbit` pays +50 unconditionally; no guard in script/BP; memo popup `!ChallengeMode && RabbitHasMemo`. |
 | K06 | Hardcoded enter/exit mapping | Both commands read serialized `bInRoom` at `cmd+0x98` (ctor default false). |
 | K07 | U09 only constants | OnUpdateAlcohol formula; ReduceSearchCount no lower clamp; ForceEndSearch broadcasts +0x80/+0xa0. |
-| K08 | U10 inferred 5/10 rounds, 400/800 coins | Costs hard-coded in level-asset ctor `+0x40`; full CanAdvanceChallenge gates; AdvanceChallengeRounds verifies lookup only; command default Count=5, returns false. |
+| K08 | U10 inferred 5/10 rounds, 400/800 coins | Costs hard-coded in level-asset ctor `+0x40`; full CanAdvanceChallenge gates; AdvanceChallengeRounds `0x144e13590` inlines the same gates before mutating (no mutation on reject); command default Count=5, returns false. |
 | K09 | U13 only defaults | MoveSpeed 280.0f, camera rate 1.5f; base * quantized(percent 50..130 step 10) * 0.01f. |
 | K10 | Both `CS_EVENT_060_00` and `T_SRS_G_NoGradient` missing | 060_00 absent + unreachable (DemoBuild false); NoGradient present 512x1 PNG, iostore + materials bound. |
 | K11 | Base FText placeholders unresolved | Sole Base FText is literal `"1"` (key `c4ca4238...`) in `CS_Search_BarDrink` export 31. |
-| K12 | Default first-result semantics for propertyless switches | Op=0/Value=1 defaults proven for GameLevel/RemainLife/ChallengeBGMLevel; ResultIndex compares 1-based index to Value (default 1 inferred). |
+| K12 | Default first-result semantics for propertyless switches | Op=0/Value=1 defaults proven for GameLevel/RemainLife/ChallengeBGMLevel and confirmed for ResultIndex by ctor `0x14448f6f0`; compares 1-based index to Value. |
 | K13 | No-DataAsset rewards -> BlueprintOnly/unhandled | Shared `BP_InteractObjectReward` flow gated by RewardEffects + bIsSpendSearchCost; native reward slots mapped; rabbit uses `CS_Search_Rabbit`. |
 | K14 | U19 data only, no consumer | `NotifyFamDefeatedBySkillItem 0x144e2f190` scans TSet +0x370, matches resolved `+0x34`, calls GrantKeyItem per match OR-accumulated. |
 | K15 | U20 key loss/return timing only | Group index formula, +0xe8 queue, in-place removal, L3 strip Silver+Gold on entry, return at 3 wins. |
@@ -1078,13 +1149,13 @@ selection order/counts/localization exactness.
 | B02 | `T_SRS_G_NoGradient` | Resolved present (512x1 PNG, package `ac42cb88106d1c54`). | Renderer sampling (console-PENDING). |
 | C01 | U07 IMC modifiers | **Blocker** | Decode cooked `IMC_Search`/`IA_*` modifier assets; agent-56 pending. |
 | C02 | U04 eligibility `obj+0x124` challenge branch | Resolved by agent-46 (C02/B01) | `native_soul_eligibility` + `native_count_unique_special_drinks`; agent-29 strict 73/73. |
-| C03 | U17 `ResultIndex` ctor `0x144479600` | Default Value=1 inferred | Agent-39 claimed; disassemble ctor and add vector. |
+| C03 | U17 `ResultIndex` ctor `0x14448f6f0` (not `0x144479600`, UClass thunk) | Default Op=0/Value=1 inferred | **Resolved by agent-52:** real ctor writes `byte[+0x38]=0` (Op) and `dword[+0x3c]=1` (Value); full 55-byte function pinned in raw-PE probe; covered by U17 default vectors. |
 | C04 | U05/U18 rabbit repeatability | No once-per-rabbit guard found | Agent-35/48: trace interact consumption/reward cleanup on repeat interaction. |
 | C05 | U11 effect combination math | Data/predicate recovered; numeric effect math pending | Agent-44/54: battle/drink effect consumption vectors. |
 | C06 | U18 native effect bodies | 10 slots mapped; rest unmapped | Agent-35/50/54 effect execution vectors. |
 | C07 | U21 Weight hidden RNG | Explicit candidate index only | Emulate `CBS_Command_Weight` selection over 178 candidates. |
 | C08 | U19 reflection-name binding `+0x34/+0x2c` | High-confidence inference | Verify reflected property definitions in cooked class schemas. |
-| C09 | U02 FixedSeed branch | Source resolved by agent-46; process-wide CRT `rand()` call order residual | Shipped config has no FixedSeed/DemoBuild flag; callers pass observed `crt_rand_value`. |
+| C09 | U02 FixedSeed branch | Fixed branch source statically resolved (agent-28: `r15d` must-zero -> `srand(0)`, global `[0x14880857c]=0`); process-wide CRT `rand()` call order residual | Loose `Config\` has no FixedSeed/DemoBuild flag; packaged/cooked config + launch args unverified; callers pass observed `crt_rand_value`. |
 | C10 | U08 trace ignore bits `+0x170 & 4` | Inferred | Emulate trace task with flag bits and collision channel matrix. |
 | C11 | Save/persistence field maps | Recovered by agent-58/60 interim | Integrate into port save/load schema. |
 | C12 | U01 Start wrapper/rollback virtual | Agent-27 interim facts | Push/verify agent-27 emulation vectors. |
@@ -1111,13 +1182,21 @@ committed artifacts (12/12 pins, 13 fact groups):
 | `analysis/iostore/packages.jsonl` | 2,347,718 | `1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18` |
 | `analysis/extraction/manifest.part-001.jsonl` | 4,193,793 | `9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1` |
 
-Owner raw-PE probe (`tools/rev/p06_search_rules_probe.py`): 128/128 checks
-pass; JSON `analysis/rev/p06_search_rules_probe.json` (37,533 bytes, SHA-256
-`05b937b1cfc5879704288952dca713d6ec850c2379a8285ab5567b9d74518ff4`).
+Raw-PE probe (`tools/rev/p06_search_rules_probe.py`): 128/128 checks
+pass; JSON `analysis/rev/p06_search_rules_probe.json` (37,727 bytes, SHA-256
+`a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35`).
+
+Static provenance probe (`tools/rev/p16_agent28_search_provenance_probe.py`):
+81/81 checks pass against the original exe (byte anchors, rel32 calls, IAT
+imports, UTF-16 flag strings, CFG must-zero); JSON
+`analysis/rev/p16_agent28_search_provenance_probe.json` (24,249 bytes,
+SHA-256 `600c5e0d13f55acf142a2ab020c7e1ec4621d629b69309fab53e25a09ef38f47`).
+It records the `param3 = bIsWon` caller chain and the C09 FixedSeed
+`srand(0)`/global-0 proof.
 
 Deterministic oracle: `analysis/gameplay/p06_search_rules_vectors.json`
-(91,870 bytes, SHA-256
-`e5abadb98f273a4c76db14ff39f97098d4cb7145640f2ec7d02a3bdec40d3ea4`, 267
+(99,604 bytes, SHA-256
+`f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868`, 281
 vectors). `--check` regenerates and compares byte-for-byte.
 
 ## 8. Helper inputs

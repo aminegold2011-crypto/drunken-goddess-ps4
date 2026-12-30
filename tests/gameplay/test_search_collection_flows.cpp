@@ -373,10 +373,13 @@ DG_TEST(fam_talk_choice_execution_and_hooks) {
     DG_CHECK(events_have_known_rules(choice.events));
     hooks.challenge_advance = nullptr;
 
-    // Advance 5 reference policy: 5 rounds for 400 coins.
+    // Advance 5 reference policy: 5 rounds for 400 coins at the final level
+    // (AdvanceChallengeRounds 0x144e13590 gates require level == max_level).
     state = active_state(catalog);
     state.challenge_mode = true;
     state.challenge_can_advance5 = true;
+    state.game_level = 5;
+    state.level_win_count = 0;
     state.coins = 400;
     choice = execute_fam_talk_choice(catalog, state, FamTalkChoice::ChallengeAdvance5, hooks);
     DG_CHECK(choice.ok);
@@ -384,6 +387,7 @@ DG_TEST(fam_talk_choice_execution_and_hooks) {
     DG_CHECK_EQ(choice.coins_spent, 400);
     DG_CHECK_EQ(choice.rounds_advanced, 5);
     DG_CHECK_EQ(state.coins, 0);
+    DG_CHECK_EQ(state.level_win_count, 5);
     DG_CHECK_EQ(state.challenge_rounds_advanced, 5);
     DG_CHECK(!state.search_active);
     const SearchEvent* spent = first_event(choice.events, EventType::CoinSpent);
@@ -415,16 +419,50 @@ DG_TEST(fam_talk_choice_execution_and_hooks) {
     DG_CHECK_EQ(state.challenge_rounds_advanced, 0);
     DG_CHECK(state.search_active);
 
+    // Inline native gates reject outside the final level with no mutation and
+    // expose the failed gate reason.
+    state = active_state(catalog);
+    state.challenge_mode = true;
+    state.challenge_can_advance5 = true;
+    state.game_level = 4;
+    state.coins = 400;
+    choice = execute_fam_talk_choice(catalog, state, FamTalkChoice::ChallengeAdvance5, hooks);
+    DG_CHECK(!choice.ok);
+    DG_CHECK(choice.action == FlowAction::AdvanceRounds);
+    DG_CHECK(choice.error.find("not_max_level") != std::string::npos);
+    DG_CHECK(choice.events.empty());
+    DG_CHECK_EQ(state.coins, 400);
+    DG_CHECK_EQ(state.level_win_count, 0);
+    DG_CHECK_EQ(state.challenge_rounds_advanced, 0);
+    DG_CHECK(state.search_active);
+
+    // Win-count gate: (win+1)+N <= required_wins (99).
+    state = active_state(catalog);
+    state.challenge_mode = true;
+    state.challenge_can_advance5 = true;
+    state.game_level = 5;
+    state.level_win_count = 95;
+    state.coins = 400;
+    choice = execute_fam_talk_choice(catalog, state, FamTalkChoice::ChallengeAdvance5, hooks);
+    DG_CHECK(!choice.ok);
+    DG_CHECK(choice.error.find("exceeds_required_wins") != std::string::npos);
+    DG_CHECK_EQ(state.coins, 400);
+    DG_CHECK_EQ(state.level_win_count, 95);
+    DG_CHECK(state.search_active);
+
     // Advance 10 reference policy and hook override.
     state = active_state(catalog);
     state.challenge_mode = true;
     state.challenge_can_advance10 = true;
+    state.game_level = 5;
+    state.level_win_count = 0;
     state.coins = 800;
     choice = execute_fam_talk_choice(catalog, state, FamTalkChoice::ChallengeAdvance10, hooks);
     DG_CHECK(choice.ok);
     DG_CHECK_EQ(choice.coins_spent, 800);
     DG_CHECK_EQ(choice.rounds_advanced, 10);
     DG_CHECK_EQ(state.coins, 0);
+    DG_CHECK_EQ(state.level_win_count, 10);
     DG_CHECK_EQ(state.challenge_rounds_advanced, 10);
 
     state = active_state(catalog);
@@ -558,14 +596,14 @@ DG_TEST(bar_talk_cases_and_drink) {
     state.acquired_tips.push_back("LustSoul");
     DG_CHECK_EQ(select_bar_talk_case(catalog, state), 1);
 
-    // Bar drink updates state, emits trace events, and keeps the Base label.
+    // Bar drink updates state, emits trace events, and preserves the recovered
+    // literal glass label "1" (sole Base FText source_string, U16).
     state = make_initial_state(catalog);
     BarDrinkResult drink = perform_bar_drink(catalog, state);
     DG_CHECK_EQ(drink.glass_drink_id, 10);
     DG_CHECK(!drink.already_used_before);
     DG_CHECK_EQ(drink.bar_drink_count, 1);
-    DG_CHECK_EQ(drink.unresolved_glass_label,
-                "@text:Base:c4ca4238a0b923820dcc509a6f75849b");
+    DG_CHECK_EQ(drink.glass_label, "1");
     DG_CHECK(state.bar_drink_used);
     DG_CHECK_EQ(state.bar_drink_count, 1);
     const SearchEvent* consumed = first_event(drink.events, EventType::BarDrinkConsumed);

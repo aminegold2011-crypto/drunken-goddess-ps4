@@ -9,6 +9,7 @@ cmake_minimum_required(VERSION 3.16)
 add_library(dg_ps4_app STATIC
   runtime_engine.cpp
   runtime_facade.cpp
+  runtime_entry_flow.cpp
   device_markers.cpp
   replay_runtime_input.cpp
   runtime_state_telemetry.cpp

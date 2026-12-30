@@ -41,12 +41,12 @@ DEFAULT_EXE = Path(
 
 EXPECTED_BY_U = {
     "U01": 7, "U02": 32, "U03": 2, "U04": 21, "U05": 5, "U06": 4,
-    "U08": 24, "U09": 21, "U10": 12, "U11": 5, "U12": 5, "U13": 23,
+    "U08": 24, "U09": 21, "U10": 26, "U11": 5, "U12": 5, "U13": 23,
     "U14": 7, "U15": 10, "U16": 10, "U17": 35, "U18": 16, "U19": 6,
     "U20": 9, "U21": 13,
 }
 ALL_U = [f"U{i:02d}" for i in range(1, 22)]
-VECTORS_SHA256 = "e5abadb98f273a4c76db14ff39f97098d4cb7145640f2ec7d02a3bdec40d3ea4"
+VECTORS_SHA256 = "f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868"
 
 
 def load_oracle():
@@ -78,10 +78,10 @@ class TestOracleEvidence(unittest.TestCase):
             self.assertTrue(pin.get("ok"), rel)
 
     def test_vectors_count_and_distribution(self):
-        self.assertEqual(self.doc["vector_count"], 267)
+        self.assertEqual(self.doc["vector_count"], 281)
         self.assertEqual(self.doc["vectors_by_u"], EXPECTED_BY_U)
         self.assertNotIn("U07", self.doc["vectors_by_u"])
-        self.assertEqual(sum(self.doc["vectors_by_u"].values()), 267)
+        self.assertEqual(sum(self.doc["vectors_by_u"].values()), 281)
         self.assertEqual(self.doc["schema"], "dgps4.gameplay.p06_search_rules_vectors/1")
         self.assertEqual(self.doc["generator"], "tools/gameplay/p06_search_rules_oracle.py")
 
@@ -105,7 +105,7 @@ class TestOracleEvidence(unittest.TestCase):
             self.assertNotIn(v["id"], ids)
             ids.add(v["id"])
             rules_by_u.setdefault(v["u"], set()).add(v["rule"])
-        self.assertEqual(len(ids), 267)
+        self.assertEqual(len(ids), 281)
         self.assertEqual(sum(len(r) for r in rules_by_u.values()) > 0, True)
 
 
@@ -317,7 +317,8 @@ class TestRuleSemantics(unittest.TestCase):
         o = self.o
         self.assertFalse(o.propertyless_bool_default())
         self.assertEqual(o.set_fam_in_room(False, True), {"value": True, "broadcast": True, "mark_dirty": True})
-        self.assertEqual(o.set_fam_in_room(True, True), {"value": True, "broadcast": False, "mark_dirty": True})
+        # 0x144e12aaa: prev == new returns before write, +0x41a mark, +0xb0 broadcast.
+        self.assertEqual(o.set_fam_in_room(True, True), {"value": True, "broadcast": False, "mark_dirty": False})
         self.assertEqual(o.set_fam_in_room(True, False), {"value": False, "broadcast": True, "mark_dirty": True})
         self.assertEqual(o.set_player_in_fam_room(True), {"value": True})
         self.assertEqual(o.set_player_in_fam_room(False), {"value": False})
@@ -408,6 +409,56 @@ class TestRuleSemantics(unittest.TestCase):
         self.assertEqual(bad["reason"], "cost_mismatch")
         self.assertEqual(pl2["coins"], 1000)
         self.assertEqual(pl2["win_count"], 5)
+
+        # 0x144e13590 inlines every CanAdvanceChallenge gate; each reject
+        # leaves the player untouched and reports the first failed gate.
+        def adv(player, data, n, cost_arg, reason):
+            snapshot = dict(player)
+            res = o.advance_challenge_rounds(player, data, n, cost_arg)
+            self.assertFalse(res["ok"])
+            self.assertEqual(res["reason"], reason)
+            self.assertEqual(player, snapshot)
+            self.assertNotIn("cleared_1dc", player)
+
+        adv({"coins": 1000, "win_count": 5, "level": 5}, None, 5, 400, "no_data")
+        adv({"coins": 1000, "win_count": 0, "level": 1},
+            {"max_level": 1, "records": {"1": {"enabled": True, "required_wins": 99}}},
+            5, 400, "max_level_le_1")
+        adv({"coins": 1000, "win_count": 5, "level": 4}, l5, 5, 400, "not_max_level")
+        adv({"coins": 1000, "win_count": 5, "level": 5},
+            {"max_level": 5, "records": {}}, 5, 400, "record_missing")
+        adv({"coins": 1000, "win_count": 5, "level": 5},
+            {"max_level": 5, "records": {"5": {"enabled": False, "required_wins": 99}}},
+            5, 400, "disabled")
+        adv({"coins": 300, "win_count": 5, "level": 5}, l5, 5, 400, "insufficient_coins")
+        adv({"coins": 1000, "win_count": 95, "level": 5}, l5, 5, 400, "exceeds_required_wins")
+        adv({"coins": 1000, "win_count": -1, "level": 5}, l5, 5, 400, "win_plus_one_nonpositive")
+        adv({"coins": 1000, "win_count": 5, "level": 5},
+            {"max_level": 5, "records": {"5": {"enabled": True, "required_wins": 99,
+                                               "skip_options": {"0": 0}}}},
+            0, 0, "nonpositive_rounds")
+        adv({"coins": 1000, "win_count": 5, "level": 5},
+            {"max_level": 5, "records": {"5": {"enabled": True, "required_wins": 99,
+                                               "skip_options": {"5": -5}}}},
+            5, -5, "negative_cost")
+        adv({"coins": 1000, "win_count": 5, "level": 5},
+            {"max_level": 5, "records": {"5": {"enabled": True, "required_wins": 0}}},
+            5, 400, "required_wins_nonpositive")
+        # Missing skip entry returns -1, which equals cost_arg == -1, so the
+        # cost gate passes and the later cost_arg >= 0 gate rejects.
+        adv({"coins": 1000, "win_count": 5, "level": 5}, l5, 7, -1, "negative_cost")
+        # 32-bit inc of win_count at player+0x274 wraps INT_MAX to INT_MIN < 1.
+        adv({"coins": 1000, "win_count": 2147483647, "level": 5},
+            {"max_level": 5, "records": {"5": {"enabled": True, "required_wins": 2147483647}}},
+            5, 400, "win_plus_one_nonpositive")
+
+        # Boundary: (93+1)+5 == 99 succeeds and advances coins/win_count only.
+        okb = {"coins": 1000, "win_count": 93, "level": 5}
+        resb = o.advance_challenge_rounds(okb, l5, 5, 400)
+        self.assertTrue(resb["ok"])
+        self.assertEqual((resb["coins"], resb["win_count"]), (600, 98))
+        self.assertEqual(okb["win_count"], 98)
+        self.assertEqual((okb["cleared_1dc"], okb["cleared_1e0"], okb["touched_41a"]), (0, 0, 1))
 
     # U11
     def test_u11_recall_escape(self):
@@ -778,7 +829,7 @@ class TestRecoveredArtifacts(unittest.TestCase):
                              len([v for v in self.vec["vectors"] if v["u"] == u]), u)
 
     def test_vectors_summary_matches_doc(self):
-        self.assertEqual(self.vec["vector_count"], 267)
+        self.assertEqual(self.vec["vector_count"], 281)
         self.assertEqual(self.vec["vectors_by_u"], EXPECTED_BY_U)
         self.assertTrue(self.vec["evidence"]["ok"])
         doc = self.doc
@@ -802,7 +853,7 @@ class TestRawPEProbe(unittest.TestCase):
         text = PROBE_JSON_PATH.read_text(encoding="utf-8")
         self.assertEqual(
             hashlib.sha256(text.encode("utf-8")).hexdigest(),
-            "05b937b1cfc5879704288952dca713d6ec850c2379a8285ab5567b9d74518ff4",
+            "a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35",
         )
 
     def test_probe_replay_against_original_exe(self):

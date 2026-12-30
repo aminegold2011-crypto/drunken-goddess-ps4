@@ -15,7 +15,8 @@ tasks, p52 screenshot diff and CI. Normative documentation:
 | `runner.py` | replay specs (`dg-parity-replay-v1`) and producers: `synthetic-vector`, `dg-runtime` (real host runtime adapter), `command` (external JSONL emitter) |
 | `run_parity.py` | CLI (`schema`, `validate`, `validate-manifest`, `add-golden`, `diff`, `replay`, `host-smoke`, `gate`) |
 | `make_synthetic_goldens.py` | deterministic generator for the synthetic unit-vector seed corpus |
-| `goldens/manifest.json` | committed golden index (currently 6 synthetic unit vectors, 130 records, original: 0) |
+| `goldens/manifest.json` | committed golden index: 3 original reference captures (`gate: false`) + 6 synthetic unit vectors (`gate: true`), 9 entries / 446 records; sha256 `accc66b5...f3f8400` |
+| `goldens/originals/*/*.jsonl` | real original reference traces transcribed from committed raw capture evidence (p02.full_flow, p49.boot_title, p49.late_flow); shipping exe SHA-256 pinned |
 | `goldens/synthetic/*.jsonl` | clearly labelled synthetic unit vectors — harness fixtures, **not** game evidence |
 | `goldens/replays/*.replay.json` | replay specs for the synthetic seed (and future port/original replay specs) |
 
@@ -30,7 +31,7 @@ python tools/parity/run_parity.py validate-manifest --manifest tools/parity/gold
 python tools/parity/run_parity.py diff --golden G.jsonl --actual A.jsonl --profile runtime --json
 python tools/parity/run_parity.py replay --replay tools/parity/goldens/replays/synthetic.settings.replay.json --out out.jsonl
 python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json
-python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json --host-smoke   # needs built dg_runtime
+python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json --require-original --host-smoke   # needs built dg_runtime
 python -m unittest discover -s tests/parity -p "test_*.py" -v
 ```
 

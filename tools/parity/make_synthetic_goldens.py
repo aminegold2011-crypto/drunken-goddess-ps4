@@ -438,9 +438,17 @@ def main() -> int:
     replays_dir = GOLDENS_DIR / "replays"
     replays_dir.mkdir(parents=True, exist_ok=True)
     specs = build_specs()
-    # Start from a clean manifest and deterministic entry order.
+    # Rebuild the synthetic entries with deterministic order, but preserve any
+    # non-synthetic entries (e.g. source=original reference captures). Running
+    # this generator must never drop real captures from the unified manifest.
     if MANIFEST_PATH.exists():
-        MANIFEST_PATH.unlink()
+        existing = parity_goldens.load_manifest(MANIFEST_PATH)
+        existing["entries"] = [
+            e for e in existing["entries"] if e.get("source") != "synthetic"
+        ]
+        MANIFEST_PATH.write_bytes(
+            parity_goldens.canonical_manifest_text(existing).encode("utf-8")
+        )
     for spec in specs:
         entry_id = spec["id"]
         replay_rel = f"replays/{entry_id}.replay.json"

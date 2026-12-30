@@ -25,14 +25,14 @@
     {
       "path": "analysis/gameplay/search_rules_recovered.json",
       "kind": "search_rules_recovered",
-      "sha256": "00c27d5b6a7bb44ac7fb0a3acb575313924e042fb6a78c9d1bb71878550e2d03",
-      "bytes": 71379
+      "sha256": "e83403799235707d7496d655d6f12aa9b1836087945d88b2fd19f4202a84d9eb",
+      "bytes": 73709
     },
     {
       "path": "analysis/gameplay/scoring_recovered.json",
       "kind": "scoring_recovered",
-      "sha256": "9306add63b7ed35570fcc47fd7434b8928e5ed9cd2cd8301ea0024d84fce1cf4",
-      "bytes": 81192
+      "sha256": "4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341",
+      "bytes": 80687
     },
     {
       "path": "analysis/gameplay/fam_runtime_recovered.json",
@@ -227,27 +227,27 @@
       "unresolved_table": 41
     },
     "by_severity": {
-      "high": 74,
+      "high": 77,
       "info": 5,
       "low": 27,
-      "medium": 125
+      "medium": 122
     },
     "by_action": {
-      "keep_explicit_blocker": 49,
+      "keep_explicit_blocker": 48,
       "remove_clean_room": 10,
-      "replace_with_recovered": 55,
-      "update_stale_fact": 78,
+      "replace_with_recovered": 58,
+      "update_stale_fact": 76,
       "verify_against_recovered": 39
     },
     "by_recovered_status": {
       "20 gaps surveyed (7 resolved, 5 partial, 8 blocked)": 5,
       "blocked_engine_loop_default": 2,
       "blocker": 13,
-      "partial": 35,
-      "recovered": 41,
+      "partial": 31,
+      "recovered": 44,
       "recovered_missing_asset_resolved": 3,
-      "recovered_with_caveats": 24,
-      "resolved": 44,
+      "recovered_with_caveats": 21,
+      "resolved": 48,
       "resolved_disabled_placeholder": 2,
       "unmapped": 62
     },
@@ -1011,11 +1011,11 @@
       "symbol": "unresolved_mechanics U17",
       "summary": "U17: ResultIndex and propertyless condition defaults",
       "recovered_rule": "p06:U17",
-      "recovered_status": "recovered_with_caveats",
+      "recovered_status": "recovered",
       "recovered_title": "ResultIndex condition and propertyless condition defaults",
-      "severity": "medium",
-      "action": "update_stale_fact",
-      "resolution": "p0: U17 is recovered_with_caveats: update unresolved text to recovered semantics and keep only the documented caveat (ResultIndex condition and propertyless condition defaults).",
+      "severity": "high",
+      "action": "replace_with_recovered",
+      "resolution": "p0: U17 is recovered: remove entry from clean-room unresolved table and implement recovered behavior (ResultIndex condition and propertyless condition defaults).",
       "next_probe": "See recovered dossier blocker catalog and next_probe."
     },
     {
@@ -1287,7 +1287,7 @@
       "symbol": "DoorToBar remaining-life branch",
       "summary": "RemainLife branch result assigned from inferred default.",
       "recovered_rule": "p06:U17",
-      "recovered_status": "recovered_with_caveats",
+      "recovered_status": "recovered",
       "recovered_title": "ResultIndex condition and propertyless condition defaults",
       "severity": "medium",
       "action": "replace_with_recovered",
@@ -1494,7 +1494,7 @@
       "symbol": "DoorToBarResult::remain_life_case",
       "summary": "RemainLife branch marked inferred ==1.",
       "recovered_rule": "p06:U17",
-      "recovered_status": "recovered_with_caveats",
+      "recovered_status": "recovered",
       "recovered_title": "ResultIndex condition and propertyless condition defaults",
       "severity": "medium",
       "action": "replace_with_recovered",
@@ -2230,7 +2230,7 @@
       "symbol": "evidence_table kRuleGrowthLp",
       "summary": "Evidence table says LP column interpretation unresolved.",
       "recovered_rule": "p07:U05",
-      "recovered_status": "partial",
+      "recovered_status": "resolved",
       "recovered_title": "LP column interpretation (0/1/2/3 vs base lives delta)",
       "severity": "medium",
       "action": "keep_explicit_blocker",
@@ -2621,11 +2621,11 @@
       "symbol": "unresolved_mechanics U05",
       "summary": "U05: LP column interpretation",
       "recovered_rule": "p07:U05",
-      "recovered_status": "partial",
+      "recovered_status": "resolved",
       "recovered_title": "LP column interpretation (0/1/2/3 vs base lives delta)",
-      "severity": "medium",
-      "action": "update_stale_fact",
-      "resolution": "p0: U05 is partial: update unresolved text to recovered semantics and keep only the documented caveat (LP column interpretation (0/1/2/3 vs base lives delta)).",
+      "severity": "high",
+      "action": "replace_with_recovered",
+      "resolution": "p0: U05 is resolved: remove entry from clean-room unresolved table and implement recovered behavior (LP column interpretation (0/1/2/3 vs base lives delta)).",
       "next_probe": "See recovered dossier blocker catalog and next_probe."
     },
     {
@@ -3219,7 +3219,7 @@
       "symbol": "LpResolution::resolved",
       "summary": "LP resolution result defaults unresolved because LP column vs base lives is untraced.",
       "recovered_rule": "p07:U05",
-      "recovered_status": "partial",
+      "recovered_status": "resolved",
       "recovered_title": "LP column interpretation (0/1/2/3 vs base lives delta)",
       "severity": "medium",
       "action": "keep_explicit_blocker",
@@ -3426,11 +3426,11 @@
       "symbol": "generated hypothesis H5",
       "summary": "H5: LP column interpretation",
       "recovered_rule": "p07:H5",
-      "recovered_status": "partial",
+      "recovered_status": "resolved",
       "recovered_title": "LP column interpretation and level-up carry",
-      "severity": "medium",
-      "action": "keep_explicit_blocker",
-      "resolution": "p07 H5 is partial (LP column interpretation and level-up carry): replace hypothesis narrative with recovered partial facts and keep only the explicit blocker.",
+      "severity": "high",
+      "action": "replace_with_recovered",
+      "resolution": "p07 H5 is resolved (LP column interpretation and level-up carry): remove clean-room hypothesis and implement recovered behavior.",
       "next_probe": "See p07 scoring_recovered.json item details/vectors."
     },
     {
@@ -5692,6 +5692,34 @@
       {
         "name": "no_invented_fallback",
         "regex": "never invents a fallback"
+      },
+      {
+        "name": "splitmix64_host_test_stream",
+        "regex": "SplitMix64.*host-only|host-only.*SplitMix64|SplitMix64.*host[- ]test|host[- ]only.*SplitMix64"
+      },
+      {
+        "name": "search_runtime_signed_idiv_note",
+        "regex": "truncation toward zero matches the signed idiv input assumption"
+      },
+      {
+        "name": "search_runtime_recent_fallback_note",
+        "regex": "recent-list fallback"
+      },
+      {
+        "name": "search_runtime_b02_host_policy_note",
+        "regex": "placement mapping remains host policy"
+      },
+      {
+        "name": "scoring_ui_cdo_placeholder_comment",
+        "regex": "\"\\+28\"\\s+placeholder"
+      },
+      {
+        "name": "scoring_ui_u13_duration_comment",
+        "regex": "U13 fallback|B_BOARD_DURATION|recovered U13 fallback|recovered 1\\.0 fallback"
+      },
+      {
+        "name": "session_host_policy_bridge",
+        "regex": "continue/blocked flags are host policy|weighted pick\\. This bridge is isolated here and documented as a host policy"
       }
     ],
     "total_marker_lines": 192,

@@ -76,6 +76,15 @@ target_compile_definitions(dg_search_p16_agent46_vectors_tests PRIVATE
 target_link_libraries(dg_search_p16_agent46_vectors_tests PRIVATE
   dg_search_collection dg_gameplay_data dg_warnings)
 
+# p16 agent-17 recovered search catalog slices: 98 p06 oracle vectors covering
+# U06 (4), U10 (26), U13 (23), U16 (10), U17 (35) plus catalog/flow checks.
+add_executable(dg_search_p16_agent17_tests test_p16_agent17_search_catalog.cpp)
+target_include_directories(dg_search_p16_agent17_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_search_p16_agent17_tests PRIVATE
+  "DG_P16_AGENT17_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p06_search_rules_vectors.json\"")
+target_link_libraries(dg_search_p16_agent17_tests PRIVATE
+  dg_search_collection dg_gameplay_data dg_warnings)
+
 # r18 search-mode/collection runtime adapter tests (requires dg_save from root).
 if(TARGET dg_search_runtime)
   add_executable(dg_search_runtime_tests test_search_runtime.cpp)
@@ -287,6 +296,17 @@ if(TARGET dg_search_native_placement AND TARGET dg_search_p16_agent39)
     dg_warnings)
 endif()
 
+# p16 agent-28 search_runtime soul-assignment rebind parity tests (additive
+# file only; links the rebinding runtime + recovered native placement bridge).
+if(TARGET dg_search_runtime)
+  add_executable(dg_search_p16_agent28_rebind_tests
+    test_p16_agent28_search_runtime_rebind.cpp)
+  target_include_directories(dg_search_p16_agent28_rebind_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_search_p16_agent28_rebind_tests PRIVATE
+    dg_search_runtime dg_search_native_placement dg_save dg_warnings)
+endif()
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
@@ -296,6 +316,7 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.search_collection COMMAND dg_search_collection_tests)
   add_test(NAME gameplay.search_p06_vectors COMMAND dg_search_p06_vectors_tests)
   add_test(NAME gameplay.search_p16_agent46_vectors COMMAND dg_search_p16_agent46_vectors_tests)
+  add_test(NAME gameplay.p16_agent17_search_catalog COMMAND dg_search_p16_agent17_tests)
   if(TARGET dg_p16_agent53_count_drinks_tests)
     add_test(NAME gameplay.p16_agent53_count_drinks_tests
       COMMAND dg_p16_agent53_count_drinks_tests)
@@ -313,6 +334,10 @@ if(NOT DG_TARGET_PS4)
   endif()
   if(TARGET dg_search_runtime_tests)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
+  endif()
+  if(TARGET dg_search_p16_agent28_rebind_tests)
+    add_test(NAME gameplay.search_p16_agent28_rebind
+      COMMAND dg_search_p16_agent28_rebind_tests)
   endif()
   add_test(NAME gameplay.scoring COMMAND dg_scoring_tests)
   add_test(NAME gameplay.scoring_recovered COMMAND dg_scoring_recovered_tests)
@@ -352,6 +377,12 @@ if(NOT DG_TARGET_PS4)
         tests.gameplay.test_p16_agent45_signed_number
       WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
     set_tests_properties(gameplay.p16_agent45_signed_number PROPERTIES
+      ENVIRONMENT "PYTHONUTF8=1")
+    add_test(NAME gameplay.p16_agent20_p89_search_trace
+      COMMAND "${Python3_EXECUTABLE}" -m unittest
+        tests.gameplay.test_p16_agent20_p89_search_trace
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+    set_tests_properties(gameplay.p16_agent20_p89_search_trace PROPERTIES
       ENVIRONMENT "PYTHONUTF8=1")
   endif()
   if(TARGET dg_p16_agent32_fam_conformance)

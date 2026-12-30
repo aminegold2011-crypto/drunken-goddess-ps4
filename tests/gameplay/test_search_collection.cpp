@@ -71,8 +71,11 @@ DG_TEST(catalog_defaults_and_lookups) {
     DG_CHECK_NEAR(catalog.player.max_walk_speed, 105.0, 1e-9);
     DG_CHECK_NEAR(catalog.player.camera_relative_z, 65.0, 1e-9);
     DG_CHECK(catalog.player.is_won_cdo);
-    DG_CHECK(!catalog.player.data_move_speed_known);
-    DG_CHECK(!catalog.player.data_camera_rotation_speed_rate_known);
+    // U13 recovered Data_PlayerSearch floats.
+    DG_CHECK(catalog.player.data_move_speed_known);
+    DG_CHECK(catalog.player.data_camera_rotation_speed_rate_known);
+    DG_CHECK_NEAR(catalog.player.move_speed, 280.0, 1e-9);
+    DG_CHECK_NEAR(catalog.player.camera_rotation_speed_rate, 1.5, 1e-9);
     DG_CHECK_EQ(catalog.player.ui_class, "WB_SearchMode");
     DG_CHECK_EQ(catalog.player.data_asset, "Data_PlayerSearch");
 
@@ -189,7 +192,8 @@ DG_TEST(unresolved_mechanics_table) {
     DG_CHECK(find_unresolved("U00") == nullptr);
     DG_CHECK(find_unresolved("U22") == nullptr);
     DG_CHECK(find_unresolved("U10") != nullptr);
-    DG_CHECK_EQ(find_unresolved("U10")->title, "AdvanceChallengeRounds count and coin cost");
+    DG_CHECK_EQ(find_unresolved("U10")->title,
+                "Challenge skip/advance rounds, coin costs, and gates");
     DG_CHECK_EQ(std::string_view(confidence_name(Confidence::Confirmed)), "Confirmed");
     DG_CHECK_EQ(std::string_view(confidence_name(Confidence::Blocked)), "Blocked");
     DG_CHECK_EQ(std::string_view(soul_category_name(SoulCategory::Special)), "Special");

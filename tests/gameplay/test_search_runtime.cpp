@@ -29,6 +29,7 @@ namespace {
 
 namespace search = dg::gameplay::search;
 namespace sr = dg::gameplay::search_runtime;
+namespace sp = dg::gameplay::search_placement;
 namespace sv = dg::save;
 
 // ---------------------------------------------------------------------------
@@ -131,7 +132,19 @@ sv::ProfileSave rich_profile(const search::Catalog& catalog) {
     p.search.max_search_count = 5;
     p.search.lock_drink = "30";
     p.search.reset_glass_location = true;
-    p.search.soul_assignments = sr::build_soul_assignments(catalog);
+    // Recovered placement for this profile's state: gameLevel 2 / 4 wins,
+    // in_progress + win=false (Lose -> pass 1 only) -> guaranteed Gold01 plus
+    // AppearOn=Lose Ice01..03.
+    search::SearchState assignment_state = search::make_initial_state(catalog);
+    assignment_state.game_level = p.game_level;
+    assignment_state.level_win_count = p.level_win_count;
+    assignment_state.last_result = search::SearchResult::Lose;
+    assignment_state.is_won = false;
+    assignment_state.lose_search = true;
+    assignment_state.unlocked_drinks = {10, 20, 30, 50};
+    assignment_state.set_acquired_soul_count("SOULS_UNIQUE_HOPE01", 2);
+    assignment_state.set_acquired_soul_count("SOULS_UNIQUE_ENVY01", 1);
+    p.search.soul_assignments = sr::build_soul_assignments(catalog, assignment_state);
     p.search.rabbit_spot_name = "RabbitBarTable";
     p.search.rabbit_found = true;
     p.search.rabbit_assignments = sr::build_rabbit_assignments(catalog);
@@ -176,65 +189,102 @@ struct TempDir {
 DG_TEST(assignment_policy_builders_are_deterministic) {
     const search::Catalog& catalog = search::default_catalog();
 
-    const std::vector<std::string> plain = sr::plain_soul_placement_spots(catalog);
-    const std::vector<std::string> expected_plain = {
-        "Gramophone", "GramophoneBox", "PaintingRight", "PaintingLeft",
-        "Armor",       "CounterShelf",   "FamWallet"};
-    DG_CHECK(plain == expected_plain);
-
-    const auto souls_default = sr::build_soul_assignments(catalog);
-    DG_CHECK_EQ(souls_default.size(), static_cast<std::size_t>(12));
+    // Recovered placement (p06 U02/U03; B02 resolved by agent-2/39): default
+    // state level 1 / phase 0 / idle None (normal Win pool) with the default
+    // replay seed low32(0x5245475231380001) = 0x31380001 draws 3 weighted
+    // Unique souls across the cooked level candidate bytes {8,7,3,9}.
+    const search::SearchState default_state = search::make_initial_state(catalog);
+    const auto souls_default = sr::build_soul_assignments(catalog, default_state);
+    DG_CHECK_EQ(souls_default.size(), static_cast<std::size_t>(3));
     DG_CHECK(sr::validate_soul_assignments(catalog, souls_default).empty());
-    const auto souls_again = sr::build_soul_assignments(catalog, default_policy());
+    const auto souls_again =
+        sr::build_soul_assignments(catalog, default_state, default_policy());
     DG_CHECK(souls_default.size() == souls_again.size());
     for (std::size_t i = 0; i < souls_default.size() && i < souls_again.size(); ++i) {
         DG_CHECK_EQ(souls_default[i].spot_id, souls_again[i].spot_id);
         DG_CHECK_EQ(souls_default[i].soul_id, souls_again[i].soul_id);
     }
-
-    // Fixed-spot souls (catalog order) followed by 7 weighted non-fixed souls on
-    // the plain placement spots in catalog order.
-    const char* expected_spots[12] = {
-        "WallMirror",  "WallMirror",   "ToiletMirror", "ToiletMirror", "ToiletMirror",
-        "Gramophone",  "GramophoneBox", "PaintingRight", "PaintingLeft", "Armor",
-        "CounterShelf", "FamWallet"};
-    // Recovered NativeLcg32 Fisher-Yates draw of weighted non-fixed souls.
-    const char* expected_souls[12] = {
-        "SOULS_SPECIAL_GOLD01",    "SOULS_SPECIAL_SILVER01",
-        "SOULS_UNIQUE_ICE01",      "SOULS_UNIQUE_ICE02",
-        "SOULS_UNIQUE_ICE03",      "SOULS_UNIQUE_PRIDE03",
-        "SOULS_UNIQUE_ORDER01",    "SOULS_UNIQUE_LUST03",
-        "SOULS_UNIQUE_GLUTTONY02", "SOULS_UNIQUE_ENVY01",
-        "SOULS_UNIQUE_GREED04",    "SOULS_UNIQUE_ENVY03"};
-    for (std::size_t i = 0; i < souls_default.size() && i < 12; ++i) {
-        DG_CHECK_EQ(souls_default[i].spot_id, std::string(expected_spots[i]));
-        DG_CHECK_EQ(souls_default[i].soul_id, std::string(expected_souls[i]));
+    const char* expected_default_spots[3] = {"PaintingRight", "PaintingLeft", "Armor"};
+    const char* expected_default_souls[3] = {
+        "SOULS_UNIQUE_GREED01", "SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_CHARITY01"};
+    for (std::size_t i = 0; i < souls_default.size() && i < 3; ++i) {
+        DG_CHECK_EQ(souls_default[i].spot_id, std::string(expected_default_spots[i]));
+        DG_CHECK_EQ(souls_default[i].soul_id, std::string(expected_default_souls[i]));
     }
 
-    // Policy limits and include_fixed_souls.
-    sr::AssignmentPolicy fixed_only;
-    fixed_only.max_non_fixed_souls = 0;
-    const auto fixed = sr::build_soul_assignments(catalog, fixed_only);
-    DG_CHECK_EQ(fixed.size(), static_cast<std::size_t>(5));
-    DG_CHECK(sr::validate_soul_assignments(catalog, fixed).empty());
+    // Context mapping: seed low32, level/phase, recovered enum map + cooked
+    // CDO level defaults.
+    const sp::CatalogDrawContext ctx =
+        sr::make_recovered_draw_context(catalog, default_state, default_policy());
+    DG_CHECK_EQ(ctx.level, 1);
+    DG_CHECK_EQ(ctx.phase, 0);
+    DG_CHECK_EQ(ctx.param3_byte, static_cast<std::uint8_t>(1));
+    DG_CHECK_EQ(ctx.seed_state, 0x31380001u);
+    DG_CHECK_EQ(ctx.spot_by_enum.size(), 29u);
+    DG_CHECK_EQ(ctx.level_data.soul_drop_count, 3);
+    DG_CHECK_EQ(ctx.level_data.unique_soul_draw_rate, 80);
+    DG_CHECK(ctx.level_data.soul_spot_candidates ==
+             (std::vector<std::uint8_t>{8, 7, 3, 9}));
 
-    sr::AssignmentPolicy no_fixed;
-    no_fixed.include_fixed_souls = false;
-    const auto non_fixed = sr::build_soul_assignments(catalog, no_fixed);
-    DG_CHECK_EQ(non_fixed.size(), static_cast<std::size_t>(7));
-    DG_CHECK(sr::validate_soul_assignments(catalog, non_fixed).empty());
-    for (std::size_t i = 0; i < non_fixed.size() && i < 7; ++i) {
-        DG_CHECK_EQ(non_fixed[i].spot_id, plain[i]);
-        DG_CHECK_EQ(non_fixed[i].soul_id, std::string(expected_souls[5 + i]));
+    // Recovered Win pool: level 1 phase 3 places guaranteed Silver01 at
+    // WallMirror (no RNG) + 3 weighted Uniques; no Ice soul appears.
+    search::SearchState silver_state = default_state;
+    silver_state.level_win_count = 3;
+    silver_state.last_result = search::SearchResult::Win;
+    silver_state.is_won = true;
+    const auto silver_souls = sr::build_soul_assignments(catalog, silver_state);
+    DG_CHECK_EQ(silver_souls.size(), static_cast<std::size_t>(4));
+    DG_CHECK(sr::validate_soul_assignments(catalog, silver_souls).empty());
+    DG_CHECK_EQ(silver_souls[0].spot_id, std::string("WallMirror"));
+    DG_CHECK_EQ(silver_souls[0].soul_id, std::string("SOULS_SPECIAL_SILVER01"));
+    for (const auto& assignment : silver_souls) {
+        DG_CHECK(assignment.soul_id.find("_ICE") == std::string::npos);
     }
 
-    sr::AssignmentPolicy two_plain;
-    two_plain.include_fixed_souls = false;
-    two_plain.max_non_fixed_souls = 2;
-    const auto limited_souls = sr::build_soul_assignments(catalog, two_plain);
-    DG_CHECK_EQ(limited_souls.size(), static_cast<std::size_t>(2));
-    DG_CHECK_EQ(limited_souls[0].spot_id, std::string("Gramophone"));
-    DG_CHECK_EQ(limited_souls[1].spot_id, std::string("GramophoneBox"));
+    // Recovered Lose pool (param3 == 0): pass 1 only -> Ice01..03 at
+    // ToiletMirror, no weighted Win draw.
+    search::SearchState lose_state = default_state;
+    lose_state.last_result = search::SearchResult::Lose;
+    lose_state.is_won = false;
+    lose_state.lose_search = true;
+    const auto lose_souls = sr::build_soul_assignments(catalog, lose_state);
+    DG_CHECK_EQ(lose_souls.size(), static_cast<std::size_t>(3));
+    DG_CHECK(sr::validate_soul_assignments(catalog, lose_souls).empty());
+    const char* expected_lose_souls[3] = {
+        "SOULS_UNIQUE_ICE01", "SOULS_UNIQUE_ICE02", "SOULS_UNIQUE_ICE03"};
+    for (std::size_t i = 0; i < lose_souls.size() && i < 3; ++i) {
+        DG_CHECK_EQ(lose_souls[i].spot_id, std::string("ToiletMirror"));
+        DG_CHECK_EQ(lose_souls[i].soul_id, std::string(expected_lose_souls[i]));
+    }
+
+    // Level 2 / phase 3 Win with every Unique acquired and 4 special drinks
+    // unlocked, seed 0x12345678: pinned recovered outcome parity with agent-2 /
+    // owner integration context (Gold01 fixed + 3 weighted draws).
+    search::SearchState full_state = default_state;
+    full_state.game_level = 2;
+    full_state.level_win_count = 3;
+    full_state.last_result = search::SearchResult::Win;
+    full_state.is_won = true;
+    full_state.final_flag_satisfied = true;
+    for (const auto& soul : catalog.souls) {
+        if (soul.category == search::SoulCategory::Unique) {
+            full_state.set_acquired_soul_count(soul.soul_id, 1);
+        }
+    }
+    full_state.unlocked_drinks = {50, 60, 70, 80};
+    sr::AssignmentPolicy seeded;
+    seeded.soul_seed = 0x12345678ULL;
+    const auto full_souls = sr::build_soul_assignments(catalog, full_state, seeded);
+    DG_CHECK_EQ(full_souls.size(), static_cast<std::size_t>(4));
+    DG_CHECK(sr::validate_soul_assignments(catalog, full_souls).empty());
+    DG_CHECK_EQ(full_souls[0].spot_id, std::string("WallMirror"));
+    DG_CHECK_EQ(full_souls[0].soul_id, std::string("SOULS_SPECIAL_GOLD01"));
+    DG_CHECK_EQ(full_souls[1].spot_id, std::string("Gramophone"));
+    DG_CHECK_EQ(full_souls[1].soul_id, std::string("SOULS_UNIQUE_GREED01"));
+    DG_CHECK_EQ(full_souls[2].spot_id, std::string("Armor"));
+    DG_CHECK_EQ(full_souls[2].soul_id, std::string("SOULS_UNIQUE_WRATH02"));
+    DG_CHECK_EQ(full_souls[3].spot_id, std::string("PaintingLeft"));
+    DG_CHECK_EQ(full_souls[3].soul_id, std::string("SOULS_UNIQUE_WRATH03"));
 
     // Rabbit assignments: 8 rabbit spots in catalog order with Memo* tips.
     const auto rabbits_default = sr::build_rabbit_assignments(catalog);
@@ -268,29 +318,26 @@ DG_TEST(assignment_policy_builders_are_deterministic) {
     }
 
     // Different seeds still produce valid deterministic assignments.
-    sr::AssignmentPolicy seeded;
-    seeded.soul_seed = 0x1234567890ABCDEFULL;
-    seeded.rabbit_seed = 0x0FEDCBA987654321ULL;
-    const auto souls_seeded_a = sr::build_soul_assignments(catalog, seeded);
-    const auto souls_seeded_b = sr::build_soul_assignments(catalog, seeded);
-    DG_CHECK_EQ(souls_seeded_a.size(), static_cast<std::size_t>(12));
+    sr::AssignmentPolicy seeded_other;
+    seeded_other.soul_seed = 0x1234567890ABCDEFULL;
+    seeded_other.rabbit_seed = 0x0FEDCBA987654321ULL;
+    const auto souls_seeded_a = sr::build_soul_assignments(catalog, default_state, seeded_other);
+    const auto souls_seeded_b = sr::build_soul_assignments(catalog, default_state, seeded_other);
+    DG_CHECK_EQ(souls_seeded_a.size(), static_cast<std::size_t>(3));
     DG_CHECK(sr::validate_soul_assignments(catalog, souls_seeded_a).empty());
     for (std::size_t i = 0; i < souls_seeded_a.size(); ++i) {
         DG_CHECK_EQ(souls_seeded_a[i].soul_id, souls_seeded_b[i].soul_id);
     }
     // Low 32 bits of 0x1234567890ABCDEF seed the recovered NativeLcg32 shuffle.
-    const char* seeded_expected[7] = {
-        "SOULS_UNIQUE_DAREKA02", "SOULS_UNIQUE_JUSTICE01", "SOULS_UNIQUE_ENVY04",
-        "SOULS_UNIQUE_DAREKA03", "SOULS_UNIQUE_COURAGE01", "SOULS_UNIQUE_SLOTH03",
-        "SOULS_UNIQUE_WRATH04"};
-    if (souls_seeded_a.size() == 12) {
-        for (std::size_t i = 0; i < 7; ++i) {
-            DG_CHECK_EQ(souls_seeded_a[5 + i].soul_id,
-                        std::string(seeded_expected[i]));
-        }
+    const char* seeded_expected_spots[3] = {"PaintingLeft", "PaintingRight", "Armor"};
+    const char* seeded_expected_souls[3] = {
+        "SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_SLOTH01", "SOULS_UNIQUE_GREED01"};
+    for (std::size_t i = 0; i < souls_seeded_a.size() && i < 3; ++i) {
+        DG_CHECK_EQ(souls_seeded_a[i].spot_id, std::string(seeded_expected_spots[i]));
+        DG_CHECK_EQ(souls_seeded_a[i].soul_id, std::string(seeded_expected_souls[i]));
     }
-    const auto rabbits_seeded_a = sr::build_rabbit_assignments(catalog, seeded);
-    const auto rabbits_seeded_b = sr::build_rabbit_assignments(catalog, seeded);
+    const auto rabbits_seeded_a = sr::build_rabbit_assignments(catalog, seeded_other);
+    const auto rabbits_seeded_b = sr::build_rabbit_assignments(catalog, seeded_other);
     DG_CHECK_EQ(rabbits_seeded_a.size(), static_cast<std::size_t>(8));
     DG_CHECK(sr::validate_rabbit_assignments(catalog, rabbits_seeded_a).empty());
     for (std::size_t i = 0; i < rabbits_seeded_a.size(); ++i) {
@@ -301,7 +348,8 @@ DG_TEST(assignment_policy_builders_are_deterministic) {
 DG_TEST(assignment_validators_reject_bad_entries) {
     const search::Catalog& catalog = search::default_catalog();
 
-    const auto valid_souls = sr::build_soul_assignments(catalog);
+    const auto valid_souls =
+        sr::build_soul_assignments(catalog, search::make_initial_state(catalog));
     DG_CHECK(sr::validate_soul_assignments(catalog, valid_souls).empty());
     const auto valid_rabbits = sr::build_rabbit_assignments(catalog);
     DG_CHECK(sr::validate_rabbit_assignments(catalog, valid_rabbits).empty());
@@ -400,13 +448,26 @@ DG_TEST(default_runtime_seeds_initial_state) {
     DG_CHECK(!state.fam_in_room);
     DG_CHECK(state.endings_achieved.empty());
 
-    DG_CHECK_EQ(runtime.soul_assignments().size(), static_cast<std::size_t>(12));
+    DG_CHECK_EQ(runtime.soul_assignments().size(), static_cast<std::size_t>(3));
     DG_CHECK_EQ(runtime.rabbit_assignments().size(), static_cast<std::size_t>(8));
-    const auto assigned = runtime.assigned_souls_at("WallMirror");
-    DG_CHECK_EQ(assigned.size(), static_cast<std::size_t>(2));
-    if (assigned.size() == 2) {
-        DG_CHECK_EQ(assigned[0], std::string("SOULS_SPECIAL_GOLD01"));
-        DG_CHECK_EQ(assigned[1], std::string("SOULS_SPECIAL_SILVER01"));
+    // Default state (level 1 / phase 0 / None -> normal Win pool) recovers the
+    // 3-soul weighted Unique draw; no Gold/Silver fixed spawn is eligible.
+    DG_CHECK(runtime.assigned_souls_at("WallMirror").empty());
+    DG_CHECK(runtime.assigned_souls_at("ToiletMirror").empty());
+    const auto painting_right = runtime.assigned_souls_at("PaintingRight");
+    const auto painting_left = runtime.assigned_souls_at("PaintingLeft");
+    const auto armor = runtime.assigned_souls_at("Armor");
+    DG_CHECK_EQ(painting_right.size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(painting_left.size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(armor.size(), static_cast<std::size_t>(1));
+    if (painting_right.size() == 1) {
+        DG_CHECK_EQ(painting_right[0], std::string("SOULS_UNIQUE_GREED01"));
+    }
+    if (painting_left.size() == 1) {
+        DG_CHECK_EQ(painting_left[0], std::string("SOULS_UNIQUE_PRIDE01"));
+    }
+    if (armor.size() == 1) {
+        DG_CHECK_EQ(armor[0], std::string("SOULS_UNIQUE_CHARITY01"));
     }
     DG_CHECK(runtime.assigned_souls_at("NoSuchSpot").empty());
     const sv::RabbitAssignment* rabbit = runtime.rabbit_assignment_for_spot("RabbitBarTable");
@@ -424,7 +485,7 @@ DG_TEST(default_runtime_seeds_initial_state) {
     DG_CHECK_EQ(progress.wins_total, 0);
     DG_CHECK_EQ(progress.soul_acquisitions_total, 0);
     DG_CHECK_EQ(progress.endings_achieved, 0);
-    DG_CHECK_EQ(progress.soul_assignments, 12);
+    DG_CHECK_EQ(progress.soul_assignments, 3);
     DG_CHECK_EQ(progress.rabbit_assignments, 8);
     DG_CHECK_EQ(progress.max_search_count, catalog.main.max_search_available_count);
     DG_CHECK_EQ(progress.remaining_search_count, catalog.main.max_search_available_count);
@@ -517,7 +578,20 @@ DG_TEST(profile_import_export_roundtrip_preserves_fields) {
     DG_CHECK(state.visited_rabbits.size() == 1);
     DG_CHECK(contains_sv(state.visited_rabbits, "RabbitBarTable"));
 
-    DG_CHECK_EQ(runtime.assigned_souls_at("WallMirror").size(), static_cast<std::size_t>(2));
+    // Rich profile: gameLevel 2 / 4 wins, in_progress + Lose -> guaranteed
+    // Gold01 at WallMirror plus pass-1 Lose souls Ice01..03 at ToiletMirror.
+    const auto wall_mirror = runtime.assigned_souls_at("WallMirror");
+    DG_CHECK_EQ(wall_mirror.size(), static_cast<std::size_t>(1));
+    if (wall_mirror.size() == 1) {
+        DG_CHECK_EQ(wall_mirror[0], std::string("SOULS_SPECIAL_GOLD01"));
+    }
+    const auto toilet_mirror = runtime.assigned_souls_at("ToiletMirror");
+    DG_CHECK_EQ(toilet_mirror.size(), static_cast<std::size_t>(3));
+    if (toilet_mirror.size() == 3) {
+        DG_CHECK_EQ(toilet_mirror[0], std::string("SOULS_UNIQUE_ICE01"));
+        DG_CHECK_EQ(toilet_mirror[1], std::string("SOULS_UNIQUE_ICE02"));
+        DG_CHECK_EQ(toilet_mirror[2], std::string("SOULS_UNIQUE_ICE03"));
+    }
     const sv::RabbitAssignment* rabbit = runtime.rabbit_assignment_for_spot("RabbitBarTable");
     DG_CHECK(rabbit != nullptr && !rabbit->face_down);
 
@@ -573,7 +647,7 @@ DG_TEST(profile_import_export_roundtrip_preserves_fields) {
     DG_CHECK_EQ(s.max_search_count, 5);
     DG_CHECK_EQ(s.lock_drink, std::string("30"));
     DG_CHECK(s.reset_glass_location);
-    DG_CHECK_EQ(s.soul_assignments.size(), static_cast<std::size_t>(12));
+    DG_CHECK_EQ(s.soul_assignments.size(), static_cast<std::size_t>(4));
     DG_CHECK_EQ(s.rabbit_spot_name, std::string("RabbitBarTable"));
     DG_CHECK(s.rabbit_found);
     DG_CHECK_EQ(s.rabbit_assignments.size(), static_cast<std::size_t>(8));
@@ -629,7 +703,7 @@ DG_TEST(profile_import_export_roundtrip_preserves_fields) {
     DG_CHECK_EQ(target.level_win_count, 4);
     DG_CHECK(target.search.in_progress);
     DG_CHECK_EQ(target.search.rabbit_spot_name, std::string("RabbitBarTable"));
-    DG_CHECK_EQ(target.search.soul_assignments.size(), static_cast<std::size_t>(12));
+    DG_CHECK_EQ(target.search.soul_assignments.size(), static_cast<std::size_t>(4));
 
     // JSON roundtrip through r04 profile_to_json/profile_from_json.
     const sv::Json json = sv::profile_to_json(exported);
@@ -698,7 +772,8 @@ DG_TEST(import_clamps_and_regenerates_invalid_data) {
     DG_CHECK(state.last_result == search::SearchResult::None);
     DG_CHECK(!state.search_active);
     DG_CHECK(!state.lose_search);
-    DG_CHECK_EQ(runtime.soul_assignments().size(), static_cast<std::size_t>(12));
+    // Clamped to level 5 / phase 0 / None -> Win pool: 3 drawn Uniques.
+    DG_CHECK_EQ(runtime.soul_assignments().size(), static_cast<std::size_t>(3));
     DG_CHECK_EQ(runtime.rabbit_assignments().size(), static_cast<std::size_t>(8));
     // Recovered rule: only acquired_soul_counts > 0 confers ownership; the
     // recent list never does (HOPE01 here has count 0/absent; GHOST unknown).
@@ -1920,7 +1995,8 @@ DG_TEST(persistence_service_roundtrip_and_update_profile) {
     DG_CHECK_EQ(saved.search.max_search_count, 4);
     DG_CHECK_EQ(saved.search.lock_drink, std::string("50"));
     DG_CHECK(saved.search.reset_glass_location);
-    DG_CHECK_EQ(saved.search.soul_assignments.size(), static_cast<std::size_t>(12));
+    // Imported at level 1 / phase 3 / Win: guaranteed Silver01 + 3 draws.
+    DG_CHECK_EQ(saved.search.soul_assignments.size(), static_cast<std::size_t>(4));
     DG_CHECK_EQ(saved.search.rabbit_assignments.size(), static_cast<std::size_t>(8));
     DG_CHECK_EQ(saved.search.rabbit_spot_name, std::string("RabbitBarTable"));
     DG_CHECK(saved.search.rabbit_found);
@@ -1983,7 +2059,7 @@ DG_TEST(persistence_service_roundtrip_and_update_profile) {
     DG_CHECK(contains_str(updated.value.unlocked_drink_ids, "120"));
     DG_CHECK(updated.value.search.rabbit_found);
     DG_CHECK_EQ(updated.value.search.soul_assignments.size(),
-                static_cast<std::size_t>(12));
+                static_cast<std::size_t>(4));
 }
 #endif
 

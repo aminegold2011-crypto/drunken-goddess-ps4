@@ -523,11 +523,11 @@
    "va": "0x144d92740"
   },
   {
-   "actual_hex": "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03",
-   "expected_hex": "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03",
+   "actual_hex": "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03c6433800488903488bc3c7433c010000004883c4205bc3",
+   "expected_hex": "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03c6433800488903488bc3c7433c010000004883c4205bc3",
    "id": "u17_resultindex_ctor",
    "kind": "bytes",
-   "note": "ResultIndex ctor head; writes +0x38/+0x3c=1",
+   "note": "ResultIndex ctor 0x14448f6f0 writes Op byte[+0x38]=0 (c6433800) / Value dword[+0x3c]=1 (c7433c01000000); 0x144479600 is UClass registration thunk",
    "ok": true,
    "va": "0x14448f6f0"
   },

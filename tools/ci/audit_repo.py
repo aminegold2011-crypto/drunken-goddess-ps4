@@ -254,7 +254,7 @@ BOARD_REQUIRED_FIELDS = (
     "brief",
     "acceptance",
 )
-BOARD_AREAS = {"analysis", "assets", "core", "extraction", "gameplay", "ps4"}
+BOARD_AREAS = {"analysis", "assets", "core", "extraction", "gameplay", "ps4", "taming"}
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
 TASK_REPORT_HEADINGS = (
@@ -267,7 +267,10 @@ TASK_REPORT_HEADINGS = (
 HELPER_REPORT_HEADINGS = ("## Summary", "## Verification")
 _UNCHECKED_RE = re.compile(r"(?m)^\s*-\s*\[ \]\s+")
 _REPORT_HEADING_RE = re.compile(r"(?m)^#{1,3}\s+\S")
-_TASK_ID_RE = re.compile(r"^[a-z][0-9]{2}$")
+# Drunken Goddess tasks use pXX/qXX/etc.; Taming workstream tasks use tamNN.
+_TASK_ID_RE = re.compile(r"^(?:[a-z][0-9]{2}|tam[0-9]{2})$")
+_TAMING_TASK_ID_PREFIX = "tam"
+_TAMING_REPORT_PREFIX = "reports/taming/"
 
 # Wave3 directories that must be visibly covered by the scanner/tests
 # (including runtime/story/gameplay, asset compilers and analysis metadata).
@@ -1082,6 +1085,32 @@ _IOS_POLICY_DOC_PREFIXES = (
     "agent-kit/AGENTS.md",
     "tools/ci/README.md",
 )
+# The Taming Massage Parlor Unity-iOS recompile (tam01-tam11) is an explicitly
+# sanctioned, board-tracked separate workstream (not Drunken Goddess and not the
+# forbidden Drunken Goddess iOS port).  Its docs, text deliverables and board
+# entries legitimately name iOS/Xcode/IPA tooling.
+_TAMING_SCOPE_PREFIXES = (
+    "docs/taming/",
+    "taming/",
+    "reports/taming/",
+)
+_TAMING_BOARD_TASK_RE = re.compile(r'^"id"\s*:\s*"tam[0-9]{2}"')
+_TAMING_BOARD_AREA_RE = re.compile(r'^"area"\s*:\s*"taming"')
+
+
+def _taming_board_line_indexes(text: str) -> set:
+    """Line indexes (0-based) that belong to a Taming board task object."""
+    flags: set = set()
+    in_taming = False
+    for idx, line in enumerate(text.splitlines()):
+        stripped = line.strip()
+        if _TAMING_BOARD_TASK_RE.match(stripped) or _TAMING_BOARD_AREA_RE.match(stripped):
+            in_taming = True
+        elif stripped in ("{", "},", "}"):
+            in_taming = False
+        if in_taming:
+            flags.add(idx)
+    return flags
 
 
 def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
@@ -1089,16 +1118,28 @@ def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
 
     Explicit clean-room prohibition statements (for example "never use the iOS
     port"), C++ ``std::ios``, Unreal platform metadata enum values (``"IOS"``)
-    and third-party platform comments (``Mac/iOS``) are allowed.  Returns
-    ``(rule, line_number)`` pairs without echoing the full line.
+    and third-party platform comments (``Mac/iOS``) are allowed.  Text in the
+    separate Taming workstream scope (``docs/taming/``, ``taming/``,
+    ``reports/taming/``) and Taming task entries in ``board/tasks.json`` is
+    exempt because that sanctioned Unity-iOS recompile is not the forbidden
+    Drunken Goddess iOS port.  Returns ``(rule, line_number)`` pairs without
+    echoing the full line.
     """
     posix_path = path.replace("\\", "/")
     if posix_path in _IOS_SELF_SCAN_EXEMPT or posix_path in _IOS_VENDOR_SCAN_EXEMPT:
         return []
     policy_doc = posix_path.startswith(_IOS_POLICY_DOC_PREFIXES)
+    taming_scope = posix_path.startswith(_TAMING_SCOPE_PREFIXES)
+    taming_board_lines = (
+        _taming_board_line_indexes(text)
+        if posix_path == BOARD_PATH and not taming_scope
+        else set()
+    )
     hits: List[Tuple[str, int]] = []
     lines = text.splitlines()
     for idx, line in enumerate(lines):
+        if taming_scope or idx in taming_board_lines:
+            continue
         low = line.lower()
         if not any(tok in low for tok in _IOS_QUICK_TOKENS):
             continue
@@ -1400,7 +1441,10 @@ def validate_board_and_reports(
                         deps = []
                     dep_records.append((str(tid), list(deps)))
                     report = task.get("report")
-                    expected_report = f"reports/tasks/{tid}.md"
+                    if isinstance(tid, str) and tid.startswith(_TAMING_TASK_ID_PREFIX):
+                        expected_report = f"{_TAMING_REPORT_PREFIX}{tid}.md"
+                    else:
+                        expected_report = f"reports/tasks/{tid}.md"
                     if report != expected_report:
                         result.tree_violations.append(
                             Finding(
@@ -1434,12 +1478,18 @@ def validate_board_and_reports(
         data_by_path[rel].decode("utf-8", "replace")
         for rel in sorted(data_by_path)
         if rel.endswith(".md")
-        and (rel.startswith("reports/tasks/") or rel.startswith("reports/helpers/"))
+        and (
+            rel.startswith("reports/tasks/")
+            or rel.startswith("reports/helpers/")
+            or rel.startswith(_TAMING_REPORT_PREFIX)
+        )
     ]
     for rel in sorted(data_by_path):
         if not rel.startswith("reports/"):
             continue
-        if rel.endswith(".md") and rel.startswith("reports/tasks/"):
+        if rel.endswith(".md") and (
+            rel.startswith("reports/tasks/") or rel.startswith(_TAMING_REPORT_PREFIX)
+        ):
             raw = data_by_path[rel]
             stem = PurePosixPath(rel).stem
             if board_ids and stem not in board_ids:
@@ -1459,7 +1509,9 @@ def validate_board_and_reports(
                 result.tree_violations.append(Finding("report", rel, msg))
             result.helper_reports_checked += 1
         elif not rel.endswith(".md") and (
-            rel.startswith("reports/tasks/") or rel.startswith("reports/helpers/")
+            rel.startswith("reports/tasks/")
+            or rel.startswith("reports/helpers/")
+            or rel.startswith(_TAMING_REPORT_PREFIX)
         ):
             # Non-Markdown attachments (e.g. timing evidence) must be referenced
             # by a sibling Markdown report.

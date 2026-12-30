@@ -98,7 +98,7 @@ if(TARGET dg_save)
   target_include_directories(dg_search_runtime PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
   target_compile_features(dg_search_runtime PUBLIC cxx_std_17)
   set_target_properties(dg_search_runtime PROPERTIES CXX_EXTENSIONS OFF)
-  target_link_libraries(dg_search_runtime PUBLIC dg_search_collection dg_save dg_warnings)
+  target_link_libraries(dg_search_runtime PUBLIC dg_search_native_placement dg_search_collection dg_save dg_warnings)
 endif()
 
 # g02 scoring, difficulty and result-screen logic (dependency-free host/PS4;

@@ -67,31 +67,6 @@ bool soul_fixed_at(const search::SoulDef& soul, std::string_view spot_short) {
          soul.fixed_spots.end();
 }
 
-bool is_fixed_spot_target(const search::Catalog& catalog, std::string_view spot_short) {
-  for (const auto& soul : catalog.souls) {
-    if (soul_fixed_at(soul, spot_short)) return true;
-  }
-  return false;
-}
-
-bool is_plain_soul_spot(const search::Catalog& catalog, const search::InteractSpotDef& spot) {
-  if (spot.is_rabbit) return false;
-  if (spot.actor_class != search::InteractActorClass::Reward) return false;
-  if (!spot.default_enabled || spot.inside_fam_room) return false;
-  if (!spot.script.empty()) return false;
-  if (is_fixed_spot_target(catalog, spot.spot_short)) return false;
-  return true;
-}
-
-std::vector<const search::InteractSpotDef*> plain_soul_spot_defs(
-    const search::Catalog& catalog) {
-  std::vector<const search::InteractSpotDef*> spots;
-  for (const auto& spot : catalog.spots) {
-    if (is_plain_soul_spot(catalog, spot)) spots.push_back(&spot);
-  }
-  return spots;
-}
-
 void shuffle_views(std::vector<std::string_view>& values, search::DeterministicRng& rng) {
   for (std::size_t i = values.size(); i > 1; --i) {
     const std::uint32_t j = rng.uniform(static_cast<std::uint32_t>(i));
@@ -123,62 +98,66 @@ bool has_morning_exit_event(const std::vector<search::SearchEvent>& events) {
 // Assignment builders and validators
 // ---------------------------------------------------------------------------
 
-std::vector<std::string> plain_soul_placement_spots(const search::Catalog& catalog) {
-  std::vector<std::string> out;
-  for (const auto* spot : plain_soul_spot_defs(catalog)) {
-    out.emplace_back(spot->spot_short);
+search_placement::CatalogDrawContext make_recovered_draw_context(
+    const search::Catalog& catalog, const search::SearchState& state,
+    const AssignmentPolicy& policy) {
+  search_placement::CatalogDrawContext ctx;
+  ctx.level = state.game_level;
+  ctx.phase = state.level_win_count;  // progress+0x274 CurrentLevelWinCount
+  ctx.final_level_flag = state.final_level_flag;
+  ctx.is_challenge_mode = state.challenge_mode;
+  ctx.progress_present = true;
+  ctx.flag_satisfied = state.final_flag_satisfied;
+  for (const auto& drink : catalog.drinks) {
+    if (!state.owns_drink(drink.drink_id)) continue;
+    search::NativeDrinkElement element;
+    element.present = true;
+    element.drink_id = drink.drink_id;
+    element.enabled = drink.enabled;
+    element.is_special = drink.is_special;
+    element.draw_only_by_transform = drink.draw_only_by_transform;
+    ctx.unlocked_drinks.push_back(element);
+  }
+  for (const auto& soul : catalog.souls) {
+    const int count = state.acquired_soul_count(soul.soul_id);
+    if (count != 0) ctx.acquired_soul_counts[std::string(soul.soul_id)] = count;
+  }
+  ctx.seed_state = static_cast<std::uint32_t>(policy.soul_seed);
+  // Recovered DrawSearchAssignments mode matrix (p06 U02): byte 0 selects the
+  // Lose pool (AppearOn=Lose pass 1 only), nonzero selects the Win/normal
+  // pass 1+2 pool. Idle/None state uses the normal pool. Native provenance
+  // (agent-28 probe 81/81): fresh-result builds pass bIsWon as param3 through
+  // ByWin 0x144e16190 (dl=1) / ByLose 0x144e15ce0 (dl=0) -> 0x144e175b0 ->
+  // 0x144e2e4e0 -> BuildSearchAssignments 0x144e2a3f0 -> DrawSearchAssignments
+  // 0x144e2c080; resumed search (sm+0x1f0 != 0) restores via 0x144e357c0 and
+  // does not rebuild (host state has no resumed flag).
+  ctx.param3_byte = state.last_result == search::SearchResult::Lose ? 0 : 1;
+  search_placement::apply_recovered_catalog_defaults(ctx, state.game_level);
+  return ctx;
+}
+
+std::vector<dg::save::SoulAssignment> build_soul_assignments(
+    const search::Catalog& catalog,
+    const search_placement::CatalogDrawContext& ctx) {
+  const search_placement::PlacementResult placed =
+      search_placement::place_catalog_souls(catalog, ctx);
+  std::vector<dg::save::SoulAssignment> out;
+  out.reserve(placed.assignments.size());
+  for (const auto& assignment : placed.assignments) {
+    if (out.size() >= dg::save::kMaxAssignments) break;
+    dg::save::SoulAssignment entry;
+    entry.spot_id = assignment.spot_short;
+    entry.soul_id = assignment.soul_id;
+    out.push_back(std::move(entry));
   }
   return out;
 }
 
 std::vector<dg::save::SoulAssignment> build_soul_assignments(
-    const search::Catalog& catalog, const AssignmentPolicy& policy) {
-  std::vector<dg::save::SoulAssignment> out;
-
-  if (policy.include_fixed_souls) {
-    for (const auto& soul : catalog.souls) {
-      if (soul.fixed_spots.empty()) continue;
-      for (const auto fixed_spot : soul.fixed_spots) {
-        const auto* spot = catalog.find_spot(fixed_spot);
-        if (spot != nullptr && !spot->is_rabbit) {
-          dg::save::SoulAssignment assignment;
-          assignment.spot_id = std::string(spot->spot_short);
-          assignment.soul_id = std::string(soul.soul_id);
-          out.push_back(std::move(assignment));
-          break;
-        }
-      }
-    }
-  }
-
-  std::vector<std::string_view> pool;
-  for (const auto& soul : catalog.souls) {
-    if (!soul.fixed_spots.empty()) continue;
-    if (soul.draw_weight <= 0) continue;
-    pool.push_back(soul.soul_id);
-  }
-
-  search::DeterministicRng rng(policy.soul_seed);
-  shuffle_views(pool, rng);
-
-  const auto spots = plain_soul_spot_defs(catalog);
-  std::size_t limit = spots.size();
-  if (policy.max_non_fixed_souls >= 0 &&
-      static_cast<std::size_t>(policy.max_non_fixed_souls) < limit) {
-    limit = static_cast<std::size_t>(policy.max_non_fixed_souls);
-  }
-  if (limit > pool.size()) limit = pool.size();
-
-  for (std::size_t i = 0; i < limit; ++i) {
-    dg::save::SoulAssignment assignment;
-    assignment.spot_id = std::string(spots[i]->spot_short);
-    assignment.soul_id = std::string(pool[i]);
-    out.push_back(std::move(assignment));
-  }
-  if (out.size() > dg::save::kMaxAssignments) {
-    out.resize(dg::save::kMaxAssignments);
-  }
-  return out;
+    const search::Catalog& catalog, const search::SearchState& state,
+    const AssignmentPolicy& policy) {
+  return build_soul_assignments(catalog,
+                                make_recovered_draw_context(catalog, state, policy));
 }
 
 std::vector<dg::save::RabbitAssignment> build_rabbit_assignments(
@@ -334,7 +313,7 @@ void SearchRuntime::reset_draw_rng(std::uint64_t seed) {
 }
 
 void SearchRuntime::regenerate_assignments() {
-  soul_assignments_ = build_soul_assignments(*catalog_, options_.assignments);
+  soul_assignments_ = build_soul_assignments(*catalog_, state_, options_.assignments);
   rabbit_assignments_ = build_rabbit_assignments(*catalog_, options_.assignments);
 }
 
@@ -641,9 +620,9 @@ ImportReport SearchRuntime::import_profile(const dg::save::ProfileSave& profile)
   state_.fam_room_morning_talk = sanitized.fam_room_morning_talk_pending;
 
   // ---- derived g03 session predicate fields ----
-  // Save stores only bInProgress + bWin (no "None"); when not in progress and
-  // win == false the reference mapping is last_result = None (never played /
-  // idle), not Lose (host policy; see r18 report Unknowns).
+  // Save stores only bInProgress + bWin (no "None"); adapter mapping: when not
+  // in progress and win == false, last_result = None (never played / idle)
+  // rather than Lose (r18 report Unknowns; no native None-state encoding).
   const auto& ps = sanitized.search;
   state_.search_active = ps.in_progress;
   state_.suspended_search = false;
@@ -693,41 +672,6 @@ ImportReport SearchRuntime::import_profile(const dg::save::ProfileSave& profile)
     }
   }
   rabbit_found_ = ps.rabbit_found;
-
-  // ---- assignments: keep when valid, regenerate deterministic host policy ----
-  soul_assignments_.clear();
-  if (ps.soul_assignments.empty()) {
-    soul_assignments_ = build_soul_assignments(*catalog_, options_.assignments);
-    report.soul_assignments_regenerated = true;
-  } else {
-    const auto errors = validate_soul_assignments(*catalog_, ps.soul_assignments);
-    if (errors.empty()) {
-      soul_assignments_ = ps.soul_assignments;
-    } else {
-      report.dropped_soul_assignments = static_cast<int>(ps.soul_assignments.size());
-      soul_assignments_ = build_soul_assignments(*catalog_, options_.assignments);
-      report.soul_assignments_regenerated = true;
-      report.warnings.push_back("soulAssignments invalid (" + errors.front() +
-                                "); regenerated");
-    }
-  }
-
-  rabbit_assignments_.clear();
-  if (ps.rabbit_assignments.empty()) {
-    rabbit_assignments_ = build_rabbit_assignments(*catalog_, options_.assignments);
-    report.rabbit_assignments_regenerated = true;
-  } else {
-    const auto errors = validate_rabbit_assignments(*catalog_, ps.rabbit_assignments);
-    if (errors.empty()) {
-      rabbit_assignments_ = ps.rabbit_assignments;
-    } else {
-      report.dropped_rabbit_assignments = static_cast<int>(ps.rabbit_assignments.size());
-      rabbit_assignments_ = build_rabbit_assignments(*catalog_, options_.assignments);
-      report.rabbit_assignments_regenerated = true;
-      report.warnings.push_back("rabbitAssignments invalid (" + errors.front() +
-                                "); regenerated");
-    }
-  }
 
   // ---- adapter-owned acquisition maps / lists ----
   each_round_win_counts_ = sanitized.each_round_win_counts;
@@ -787,6 +731,44 @@ ImportReport SearchRuntime::import_profile(const dg::save::ProfileSave& profile)
     }
     for (const auto& token : recent_valid) {
       state_.recent_acquired_soul_ids.push_back(intern(token));
+    }
+  }
+
+  // ---- assignments: keep when valid, regenerate via recovered native placement ----
+  // Soul regeneration needs the populated SearchState context (level, win
+  // count, acquired counts, unlocked drinks, result pool), so it runs after
+  // the state fields above are authoritative.
+  soul_assignments_.clear();
+  if (ps.soul_assignments.empty()) {
+    soul_assignments_ = build_soul_assignments(*catalog_, state_, options_.assignments);
+    report.soul_assignments_regenerated = true;
+  } else {
+    const auto errors = validate_soul_assignments(*catalog_, ps.soul_assignments);
+    if (errors.empty()) {
+      soul_assignments_ = ps.soul_assignments;
+    } else {
+      report.dropped_soul_assignments = static_cast<int>(ps.soul_assignments.size());
+      soul_assignments_ = build_soul_assignments(*catalog_, state_, options_.assignments);
+      report.soul_assignments_regenerated = true;
+      report.warnings.push_back("soulAssignments invalid (" + errors.front() +
+                                "); regenerated");
+    }
+  }
+
+  rabbit_assignments_.clear();
+  if (ps.rabbit_assignments.empty()) {
+    rabbit_assignments_ = build_rabbit_assignments(*catalog_, options_.assignments);
+    report.rabbit_assignments_regenerated = true;
+  } else {
+    const auto errors = validate_rabbit_assignments(*catalog_, ps.rabbit_assignments);
+    if (errors.empty()) {
+      rabbit_assignments_ = ps.rabbit_assignments;
+    } else {
+      report.dropped_rabbit_assignments = static_cast<int>(ps.rabbit_assignments.size());
+      rabbit_assignments_ = build_rabbit_assignments(*catalog_, options_.assignments);
+      report.rabbit_assignments_regenerated = true;
+      report.warnings.push_back("rabbitAssignments invalid (" + errors.front() +
+                                "); regenerated");
     }
   }
 
@@ -1035,12 +1017,16 @@ search::SoulSpotOffers SearchRuntime::souls_available_at_spot(std::string_view s
 }
 
 search::SoulPoolResult SearchRuntime::build_soul_draw_pool() {
+  // Legacy host-level pool helper (not the native DrawSearchAssignments spot
+  // draw); retained for explicit diagnostic queries only.
   auto out = search::build_soul_draw_pool(*catalog_, state_, rule_hooks_);
   record(out.events);
   return out;
 }
 
 search::SoulDrawResult SearchRuntime::draw_souls(int count) {
+  // Legacy host diagnostic weighted sampler; no SearchRuntime flow calls this.
+  // Recovered soul placement is build_soul_assignments().
   auto out = search::draw_souls(*catalog_, state_, count, draw_rng_, rule_hooks_);
   record(out.events);
   return out;
@@ -1200,8 +1186,8 @@ search::LevelWinResult SearchRuntime::record_level_win() {
   auto result = search::record_level_win(*catalog_, state_);
   record(result.events);
   if (catalog_->find_level(result.level) != nullptr) {
-    // Host policy: g03 increments level_win_count only for known levels; mirror
-    // the win into eachRoundWinCounts keyed by decimal current round index.
+    // Adapter mapping: g03 increments level_win_count only for known levels;
+    // mirror the win into r04 eachRoundWinCounts keyed by decimal round index.
     int& count = each_round_win_counts_[std::to_string(round_key)];
     if (count < kMaxCounter) ++count;
   }

@@ -165,8 +165,8 @@ class CommittedInventoryTests(unittest.TestCase):
         self.assertEqual(by_id["SCOR-UNRES-U18"]["recovered_status"], "resolved")
         self.assertEqual(by_id["SCOR-UNRES-U18"]["action"], "replace_with_recovered")
         self.assertEqual(by_id["SCOR-EV-NUMBER"]["recovered_status"], "resolved")
-        self.assertEqual(by_id["SCOR-HYPO-H5"]["recovered_status"], "partial")
-        self.assertEqual(by_id["SCOR-HYPO-H5"]["action"], "keep_explicit_blocker")
+        self.assertEqual(by_id["SCOR-HYPO-H5"]["recovered_status"], "resolved")
+        self.assertEqual(by_id["SCOR-HYPO-H5"]["action"], "replace_with_recovered")
         for f in inv["findings"]:
             rule = f["recovered_rule"]
             if not rule:
@@ -351,8 +351,8 @@ class SyntheticFixtureTests(unittest.TestCase):
         self.assertIn("SCOR-UNRES-U05", ids)
         self.assertEqual(ids["SCOR-HYPO-H1"]["recovered_status"], "resolved")
         self.assertEqual(ids["SCOR-HYPO-H1"]["action"], "replace_with_recovered")
-        self.assertEqual(ids["SCOR-HYPO-H5"]["recovered_status"], "partial")
-        self.assertEqual(ids["SCOR-HYPO-H5"]["action"], "keep_explicit_blocker")
+        self.assertEqual(ids["SCOR-HYPO-H5"]["recovered_status"], "resolved")
+        self.assertEqual(ids["SCOR-HYPO-H5"]["action"], "replace_with_recovered")
         self.assertTrue(ids["SESS-T06"]["anchor_found"])
         self.assertEqual(inv["summary"]["anchor_missing"], len(TOOL.CATALOG) - 1)
         # The stub search_collection.h has no catalogued lines and no generic
