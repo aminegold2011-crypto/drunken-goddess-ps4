@@ -1,0 +1,126 @@
+{
+  "schema": "tam02-slice-manifest-v1",
+  "task": "tam02",
+  "agent": 1,
+  "role": "helper",
+  "helper_branch": "agent-1/help-tam02",
+  "status": "partial-in-progress",
+  "slice_scope": {
+    "claimed": [
+      "TimeGaugeUI.cs",
+      "ArinSlapManager.cs",
+      "Reception/Utils/PlayerDebugUI.cs",
+      "Reception/Utils/DanaDebugUI.cs"
+    ],
+    "delivered_so_far": [
+      "TimeGaugeUI.cs"
+    ],
+    "note": "Partial push requested by owner agent-59 at 15:29Z. ArinSlapManager, PlayerDebugUI and DanaDebugUI are being reconstructed next on the same branch."
+  },
+  "baseline": {
+    "description": "NEW IL-recovery export from GitHub Actions run 52768422933 (Cpp2IL 1.0.11 + ILSpy 11.3), applied on top of owner baseline tree newpass7 (388 .cs files).",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "scripts_root": "Assets/Scripts/Assembly-CSharp",
+    "raw_source_count": 388,
+    "recovered_assembly": {
+      "path": "AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+      "bytes": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "baseline_tree": "C:\\taming\\newpass7 (owner agent-59 baseline; 388 .cs files)",
+    "baseline_compile_total": {
+      "errors": 17031,
+      "files_with_errors": 282,
+      "refs": 168,
+      "sources": 388
+    }
+  },
+  "harness": {
+    "compiler": "dotnet SDK 10.0.405 Roslyn csc.dll via C:\\taming\\tools37\\compile_acs.py",
+    "refs": "C:\\Unity6000\\Editor\\Data\\Managed + NetStandard 2.1 refs + C:\\taming\\scripts\\x\\Assets\\Plugins + C:\\taming\\export\\x\\taming\\AuxiliaryFiles\\GameAssemblies + real C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll (168 refs)",
+    "baseline_command": "python C:\\taming\\tools37\\compile_acs.py --src C:\\taming\\newpass7 --out C:\\taming\\work\\baseline_newpass7.json --log C:\\taming\\work\\baseline_newpass7.log --plugins C:\\taming\\scripts\\x\\Assets\\Plugins --aux C:\\taming\\export\\x\\taming\\AuxiliaryFiles\\GameAssemblies --csc \"C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll\"",
+    "override_command": "same harness on C:\\taming\\testtree (copy of newpass7 + overridden files)"
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/TimeGaugeUI.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TimeGaugeUI.cs",
+      "action": "replace",
+      "status": "repaired_verified_with_lossy_reconstruction",
+      "errors_before": 8,
+      "error_codes_before": {
+        "CS0030": 5,
+        "CS0019": 2,
+        "CS1061": 1
+      },
+      "errors_after": 0,
+      "warnings_after": 0,
+      "raw_baseline": {
+        "path": "C:\\taming\\newpass7\\TimeGaugeUI.cs",
+        "bytes": 17955,
+        "sha256": "447e2da4cc73920c0511c2b98c848137d6d721b8801c07e8be4e720a38adb13f",
+        "lines": 728,
+        "markers": {
+          "cpp2il_helpers": 20,
+          "il_comments": 19,
+          "note_decompiler": 20,
+          "method_not_found": 11
+        }
+      },
+      "override": {
+        "bytes": 5745,
+        "sha256": "d0c40012019f033e7f5ed479cdafde467d1840161a53e59f1a01637689958c7b",
+        "lines": 256,
+        "markers": {
+          "cpp2il_helpers": 0,
+          "il_comments": 0,
+          "note_decompiler": 0,
+          "method_not_found": 0
+        }
+      },
+      "methods_reconstructed": [
+        "Awake",
+        "Start",
+        "Reserve",
+        "CountAffordable",
+        "ClearPreview",
+        "Commit",
+        "Drain",
+        "DrainRoutine",
+        "ConsumeRealtime",
+        "Consume",
+        "Refresh",
+        "UpdateNumber",
+        "SetFill",
+        "AnimateFill",
+        "Shake",
+        "ShakeRoutine"
+      ],
+      "il_evidence": "C:\\taming\\work\\il\\TimeGaugeUI.il (class extracted from Cpp2IL dump of recovered Assembly-CSharp.dll sha 2b28d301...). Exact IL-verified behavior: Reserve shakes when time-preview-committed <= 0.0001f then adds previewMinutes and Refresh(false); CountAffordable uses Math.Ceiling((time-committed-0.0001f)/minutesEach) clamped to 0..count; ClearPreview zeroes preview and Refresh(false); Commit adds committedMinutes, zeroes preview, Refresh(false); DrainRoutine integrates timer (paused when static Paused is true), Consume(current-applied) per frame, and Consume(minutes-applied) at end; Consume subtracts minutes from state.time and committedMinutes with floor 0 then Refresh(true); Refresh formats {0:00}:{1:00} and computes previewFill percent = state.time/totalTime*100 and mainFill percent = (state.time-previewMinutes-committedMinutes)/totalTime*100; SetFill stops prior coroutine, clamps percent/100 to 0..1, immediate writes fillAmount else AnimateFill; AnimateFill lerps fillAmount over fillDuration=0.3s; ShakeRoutine runs for shakeDuration=0.35s with multiplier 70 and amplitude 12 and restores shakeOrigin at end.",
+      "hypotheses_or_uncertainty": [
+        "ConsumeRealtime(float seconds): IL body is entirely unrecovered (method header says Code size 21, only marker 'Invalid instruction: 2 Invalid Jump target not found in method: 0x1805D1300'). It is not called anywhere in the recovered 388 scripts. Reconstructed as Consume(seconds / 60f) because the gate is minute-based (MassageState.time in minutes, actionCostSeconds/60f passed to Reserve/Commit/Drain) and Consume is the only consumer; unverified.",
+        "Number formatting in Refresh/UpdateNumber: IL preserves float seconds = state.time*60f, format string \"{0:00}:{1:00}\", two il2cpp_value_box/format args and two marker 'Not implemented instruction: imul edi' (constant-divisor magic multiply, consistent with /60 and %60), but loses the floor/convert call @1803EDE40. Reconstructed as int total = Mathf.FloorToInt(state.time*60f); total/60, total%60. Rounding vs truncation unverified (non-negative times make floor and truncation identical).",
+        "ShakeRoutine: IL preserves timer += Time.deltaTime, timer*70f, unresolved call @1803B1560 (same missing import used where Mathf.Sin is expected in ArinMood/RageReaction/DemoShowcase), anchoredPosition assignment and reset to shakeOrigin, but loses the Vector2 construction. Reconstructed as shakeOrigin + new Vector2(Mathf.Sin(timer*70f)*shakeAmplitude*(1f-timer/shakeDuration), 0f); exact axis/decay formula unverified.",
+        "Awake: IL shows transform null/type check and RectTransform anchoredPosition read, but decompiler emits missing method @18032B9E0 around the failed cast check. Reconstructed as rectTransform = transform as RectTransform; if (rectTransform != null) shakeOrigin = rectTransform.anchoredPosition.",
+        "SetFill/Refresh: Cpp2IL loses the bool immediate argument in the SetFill calls (uninitialized local 29) and represents the immediate branch through an unassigned object local 9. Reconstructed as standard immediate direct-set vs coroutine animation, consistent with Refresh(true) callers Start/Consume and Refresh(false) callers Reserve/ClearPreview/Commit.",
+        "Refresh percent-to-fill mapping follows IL call order: previewFill receives state.time/totalTime*100, mainFill receives (state.time-previewMinutes-committedMinutes)/totalTime*100, even though the names appear swapped; this is what the recovered IL literally passes at IL_019d/IL_01b5."
+      ],
+      "confidence": "high for control flow and arithmetic in Reserve/CountAffordable/ClearPreview/Commit/Drain/Consume/Refresh percent computations; medium for formatting helper; low for ConsumeRealtime and ShakeRoutine exact expression",
+      "verification": {
+        "overlay_compile_total": {
+          "errors": 17023,
+          "files_with_errors": 281,
+          "refs": 168,
+          "sources": 388
+        },
+        "file_errors_after": 0,
+        "markers_after": 0,
+        "errors_resolved": 8
+      }
+    }
+  ]
+}
