@@ -1,0 +1,51 @@
+{
+ "tool": "agent-48 tam04 helper slice",
+ "task": "tam04",
+ "role": "helper",
+ "agent": 48,
+ "source_export": {
+  "artifact_name": "taming-unity-export",
+  "artifact_id": 18249570915,
+  "workflow_run_id": 52768422933,
+  "outer_zip_bytes": 271248264,
+  "outer_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+  "inner_zip_name": "taming-unity-export.zip",
+  "inner_zip_bytes": 268010617,
+  "inner_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02",
+  "export_prefix": "taming/ExportedProject/"
+ },
+ "ci_repo": {
+  "slug": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+  "baseline_commit": "8a37e22",
+  "baseline_prepare_project_stdout": [
+   "Prepared UnityProject: 387 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1",
+   "prepare_project OK: extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False"
+  ],
+  "probe_head_commit": "4fcdb10",
+  "probe_prepare_project_stdout": [
+   "Prepared UnityProject: 386 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1",
+   "prepare_project OK: extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False"
+  ],
+  "head_delta": "4fcdb10 adds Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs to prepare_project.py DROP_FILES and adds the .cs + .cs.meta paths to validate_taming_project.py DROPPED_FILES"
+ },
+ "owner_overlay": {
+  "branch": "agent-56/tam04",
+  "commit": "a794459a0000219a6783af2b0c034406849584d4",
+  "overlay_root": "taming/project",
+  "manifest_sha256": "3f2f7f9e0eea67b5f9ddee9295ea2f20599c7bc375d4b9fa34f5a14b3847b0be",
+  "files": 96,
+  "bytes": 927819,
+  "replace": 28,
+  "add": 68,
+  "delete": 0,
+  "apply_manifest_sha256": "93f7adae827b49258e9142d10deb842e6876f7524bf0555eede6666bc5ab3a4e"
+ },
+ "expected_hashes": {
+  "baseline_ProjectSettings_asset_sha256": "852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e",
+  "post_ProjectSettings_asset_sha256": "6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca",
+  "baseline_ProjectVersion_txt_sha256": "727158df9c30d6c5e6c248e55c937b06249dea33fabdd1434f9b600e6e92a640",
+  "post_ProjectVersion_txt_sha256": "5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77",
+  "baseline_MassageRoom_unity_sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+  "post_MassageRoom_unity_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c"
+ }
+}

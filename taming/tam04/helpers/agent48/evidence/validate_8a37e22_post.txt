@@ -1,0 +1,7 @@
+[preflight] Unity 6000.0.85f1 scripts=387 firstpass=9 plugin_dlls=24 scenes=9
+[preflight] hard_marker_files=6 hard_marker_occurrences=18 dummy_cs=0 zero_byte=1 missing_cs_meta=0 dummy_shaders=59
+[preflight] WARN: 1 zero-byte C# file(s): Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs
+[preflight] WARN: 59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs
+[preflight] FAIL: 6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs
+[preflight] RESULT: FAILED (1 error(s), 2 warning(s))
+EXIT_CODE=1

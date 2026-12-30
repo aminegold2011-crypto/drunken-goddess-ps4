@@ -1,0 +1,767 @@
+{
+ "baseline_8a37e22": {
+  "cs_count": 397,
+  "cs_meta_files": 329,
+  "cs_meta_present": 329,
+  "cs_missing_meta": 68,
+  "dll_list": [
+   "DOTween.dll",
+   "System.Runtime.CompilerServices.Unsafe.dll",
+   "Unity.2D.Animation.Runtime.dll",
+   "Unity.2D.Common.Runtime.dll",
+   "Unity.2D.SpriteShape.Runtime.dll",
+   "Unity.Burst.Unsafe.dll",
+   "Unity.Burst.dll",
+   "Unity.Collections.LowLevel.ILSupport.dll",
+   "Unity.Collections.dll",
+   "Unity.InputSystem.ForUI.dll",
+   "Unity.InputSystem.dll",
+   "Unity.InternalAPIEngineBridge.001.dll",
+   "Unity.Mathematics.dll",
+   "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+   "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+   "Unity.RenderPipelines.Core.Runtime.dll",
+   "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "__Generated.dll",
+   "spine-csharp.dll",
+   "spine-unity.dll"
+  ],
+  "m_script_cs": 504,
+  "m_script_dll": 2178,
+  "m_script_other": 2,
+  "m_script_total": 2687,
+  "m_script_unresolved": 5,
+  "meta_distinct_guids": 3552,
+  "meta_duplicate_guids": [],
+  "meta_files": 3552,
+  "orphan_cs_metas": [],
+  "referenced_dlls_any": [
+   "DOTween.dll",
+   "Unity.InputSystem.dll",
+   "Unity.RenderPipelines.Core.Runtime.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "spine-unity.dll"
+  ],
+  "referenced_dlls_scene": [
+   "Unity.InputSystem.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "spine-unity.dll"
+  ],
+  "refs_by_extension": {
+   "DOTween.dll": {
+    "asset": 1,
+    "other": 0,
+    "prefab": 0,
+    "total": 1,
+    "unity": 0
+   },
+   "System.Runtime.CompilerServices.Unsafe.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.Animation.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.Common.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.SpriteShape.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Burst.Unsafe.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Burst.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Collections.LowLevel.ILSupport.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Collections.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.InputSystem.ForUI.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.InputSystem.dll": {
+    "asset": 12,
+    "other": 0,
+    "prefab": 0,
+    "total": 21,
+    "unity": 9
+   },
+   "Unity.InternalAPIEngineBridge.001.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Mathematics.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipeline.Universal.ShaderLibrary.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Core.Runtime.Shared.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Core.Runtime.dll": {
+    "asset": 2,
+    "other": 0,
+    "prefab": 127,
+    "total": 129,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.GPUDriven.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll": {
+    "asset": 1,
+    "other": 0,
+    "prefab": 0,
+    "total": 2,
+    "unity": 1
+   },
+   "Unity.RenderPipelines.Universal.Runtime.dll": {
+    "asset": 21,
+    "other": 0,
+    "prefab": 0,
+    "total": 29,
+    "unity": 8
+   },
+   "Unity.TextMeshPro.dll": {
+    "asset": 18,
+    "other": 0,
+    "prefab": 0,
+    "total": 33,
+    "unity": 15
+   },
+   "UnityEngine.UI.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 516,
+    "total": 2632,
+    "unity": 2116
+   },
+   "__Generated.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "spine-csharp.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "spine-unity.dll": {
+    "asset": 26,
+    "other": 0,
+    "prefab": 0,
+    "total": 55,
+    "unity": 29
+   }
+  },
+  "refs_total_all_ext": 2902,
+  "refs_total_asset": 81,
+  "refs_total_prefab": 643,
+  "refs_total_unity": 2178,
+  "scene_dll_refs": {
+   "Unity.InputSystem.dll": 9,
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll": 1,
+   "Unity.RenderPipelines.Universal.Runtime.dll": 8,
+   "Unity.TextMeshPro.dll": 15,
+   "UnityEngine.UI.dll": 2116,
+   "spine-unity.dll": 29
+  },
+  "scene_list": [
+   "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+   "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+   "Assets/Scenes/DateSkip.unity",
+   "Assets/Scenes/Lobby.unity",
+   "Assets/Scenes/MassageRoom.unity",
+   "Assets/Scenes/Opening.unity",
+   "Assets/Scenes/OpeningTitle.unity",
+   "Assets/Scenes/Reception.unity",
+   "Assets/Scenes/StartMenu.unity"
+  ],
+  "scenes": 9,
+  "scriptless": 3
+ },
+ "post_overlay_a794459_4fcdb10": {
+  "cs_count": 396,
+  "cs_meta_files": 397,
+  "cs_meta_present": 396,
+  "cs_missing_meta": 0,
+  "dll_list": [
+   "DOTween.dll",
+   "System.Runtime.CompilerServices.Unsafe.dll",
+   "Unity.2D.Animation.Runtime.dll",
+   "Unity.2D.Common.Runtime.dll",
+   "Unity.2D.SpriteShape.Runtime.dll",
+   "Unity.Burst.Unsafe.dll",
+   "Unity.Burst.dll",
+   "Unity.Collections.LowLevel.ILSupport.dll",
+   "Unity.Collections.dll",
+   "Unity.InputSystem.ForUI.dll",
+   "Unity.InputSystem.dll",
+   "Unity.InternalAPIEngineBridge.001.dll",
+   "Unity.Mathematics.dll",
+   "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+   "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+   "Unity.RenderPipelines.Core.Runtime.dll",
+   "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "__Generated.dll",
+   "spine-csharp.dll",
+   "spine-unity.dll"
+  ],
+  "m_script_cs": 504,
+  "m_script_dll": 2178,
+  "m_script_other": 0,
+  "m_script_total": 2682,
+  "m_script_unresolved": 0,
+  "meta_distinct_guids": 3620,
+  "meta_duplicate_guids": [],
+  "meta_files": 3620,
+  "orphan_cs_metas": [
+   "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+  ],
+  "referenced_dlls_any": [
+   "DOTween.dll",
+   "Unity.InputSystem.dll",
+   "Unity.RenderPipelines.Core.Runtime.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "spine-unity.dll"
+  ],
+  "referenced_dlls_scene": [
+   "Unity.InputSystem.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "spine-unity.dll"
+  ],
+  "refs_by_extension": {
+   "DOTween.dll": {
+    "asset": 1,
+    "other": 0,
+    "prefab": 0,
+    "total": 1,
+    "unity": 0
+   },
+   "System.Runtime.CompilerServices.Unsafe.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.Animation.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.Common.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.SpriteShape.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Burst.Unsafe.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Burst.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Collections.LowLevel.ILSupport.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Collections.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.InputSystem.ForUI.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.InputSystem.dll": {
+    "asset": 12,
+    "other": 0,
+    "prefab": 0,
+    "total": 21,
+    "unity": 9
+   },
+   "Unity.InternalAPIEngineBridge.001.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Mathematics.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipeline.Universal.ShaderLibrary.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Core.Runtime.Shared.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Core.Runtime.dll": {
+    "asset": 2,
+    "other": 0,
+    "prefab": 127,
+    "total": 129,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.GPUDriven.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll": {
+    "asset": 1,
+    "other": 0,
+    "prefab": 0,
+    "total": 2,
+    "unity": 1
+   },
+   "Unity.RenderPipelines.Universal.Runtime.dll": {
+    "asset": 21,
+    "other": 0,
+    "prefab": 0,
+    "total": 29,
+    "unity": 8
+   },
+   "Unity.TextMeshPro.dll": {
+    "asset": 18,
+    "other": 0,
+    "prefab": 0,
+    "total": 33,
+    "unity": 15
+   },
+   "UnityEngine.UI.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 516,
+    "total": 2632,
+    "unity": 2116
+   },
+   "__Generated.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "spine-csharp.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "spine-unity.dll": {
+    "asset": 26,
+    "other": 0,
+    "prefab": 0,
+    "total": 55,
+    "unity": 29
+   }
+  },
+  "refs_total_all_ext": 2902,
+  "refs_total_asset": 81,
+  "refs_total_prefab": 643,
+  "refs_total_unity": 2178,
+  "scene_dll_refs": {
+   "Unity.InputSystem.dll": 9,
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll": 1,
+   "Unity.RenderPipelines.Universal.Runtime.dll": 8,
+   "Unity.TextMeshPro.dll": 15,
+   "UnityEngine.UI.dll": 2116,
+   "spine-unity.dll": 29
+  },
+  "scene_list": [
+   "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+   "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+   "Assets/Scenes/DateSkip.unity",
+   "Assets/Scenes/Lobby.unity",
+   "Assets/Scenes/MassageRoom.unity",
+   "Assets/Scenes/Opening.unity",
+   "Assets/Scenes/OpeningTitle.unity",
+   "Assets/Scenes/Reception.unity",
+   "Assets/Scenes/StartMenu.unity"
+  ],
+  "scenes": 9,
+  "scriptless": 0
+ },
+ "post_overlay_a794459_8a37e22": {
+  "cs_count": 397,
+  "cs_meta_files": 397,
+  "cs_meta_present": 397,
+  "cs_missing_meta": 0,
+  "dll_list": [
+   "DOTween.dll",
+   "System.Runtime.CompilerServices.Unsafe.dll",
+   "Unity.2D.Animation.Runtime.dll",
+   "Unity.2D.Common.Runtime.dll",
+   "Unity.2D.SpriteShape.Runtime.dll",
+   "Unity.Burst.Unsafe.dll",
+   "Unity.Burst.dll",
+   "Unity.Collections.LowLevel.ILSupport.dll",
+   "Unity.Collections.dll",
+   "Unity.InputSystem.ForUI.dll",
+   "Unity.InputSystem.dll",
+   "Unity.InternalAPIEngineBridge.001.dll",
+   "Unity.Mathematics.dll",
+   "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+   "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+   "Unity.RenderPipelines.Core.Runtime.dll",
+   "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "__Generated.dll",
+   "spine-csharp.dll",
+   "spine-unity.dll"
+  ],
+  "m_script_cs": 504,
+  "m_script_dll": 2178,
+  "m_script_other": 0,
+  "m_script_total": 2682,
+  "m_script_unresolved": 0,
+  "meta_distinct_guids": 3620,
+  "meta_duplicate_guids": [],
+  "meta_files": 3620,
+  "orphan_cs_metas": [],
+  "referenced_dlls_any": [
+   "DOTween.dll",
+   "Unity.InputSystem.dll",
+   "Unity.RenderPipelines.Core.Runtime.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "spine-unity.dll"
+  ],
+  "referenced_dlls_scene": [
+   "Unity.InputSystem.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "Unity.TextMeshPro.dll",
+   "UnityEngine.UI.dll",
+   "spine-unity.dll"
+  ],
+  "refs_by_extension": {
+   "DOTween.dll": {
+    "asset": 1,
+    "other": 0,
+    "prefab": 0,
+    "total": 1,
+    "unity": 0
+   },
+   "System.Runtime.CompilerServices.Unsafe.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.Animation.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.Common.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.2D.SpriteShape.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Burst.Unsafe.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Burst.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Collections.LowLevel.ILSupport.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Collections.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.InputSystem.ForUI.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.InputSystem.dll": {
+    "asset": 12,
+    "other": 0,
+    "prefab": 0,
+    "total": 21,
+    "unity": 9
+   },
+   "Unity.InternalAPIEngineBridge.001.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.Mathematics.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipeline.Universal.ShaderLibrary.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Core.Runtime.Shared.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Core.Runtime.dll": {
+    "asset": 2,
+    "other": 0,
+    "prefab": 127,
+    "total": 129,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.GPUDriven.Runtime.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll": {
+    "asset": 1,
+    "other": 0,
+    "prefab": 0,
+    "total": 2,
+    "unity": 1
+   },
+   "Unity.RenderPipelines.Universal.Runtime.dll": {
+    "asset": 21,
+    "other": 0,
+    "prefab": 0,
+    "total": 29,
+    "unity": 8
+   },
+   "Unity.TextMeshPro.dll": {
+    "asset": 18,
+    "other": 0,
+    "prefab": 0,
+    "total": 33,
+    "unity": 15
+   },
+   "UnityEngine.UI.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 516,
+    "total": 2632,
+    "unity": 2116
+   },
+   "__Generated.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "spine-csharp.dll": {
+    "asset": 0,
+    "other": 0,
+    "prefab": 0,
+    "total": 0,
+    "unity": 0
+   },
+   "spine-unity.dll": {
+    "asset": 26,
+    "other": 0,
+    "prefab": 0,
+    "total": 55,
+    "unity": 29
+   }
+  },
+  "refs_total_all_ext": 2902,
+  "refs_total_asset": 81,
+  "refs_total_prefab": 643,
+  "refs_total_unity": 2178,
+  "scene_dll_refs": {
+   "Unity.InputSystem.dll": 9,
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll": 1,
+   "Unity.RenderPipelines.Universal.Runtime.dll": 8,
+   "Unity.TextMeshPro.dll": 15,
+   "UnityEngine.UI.dll": 2116,
+   "spine-unity.dll": 29
+  },
+  "scene_list": [
+   "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+   "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+   "Assets/Scenes/DateSkip.unity",
+   "Assets/Scenes/Lobby.unity",
+   "Assets/Scenes/MassageRoom.unity",
+   "Assets/Scenes/Opening.unity",
+   "Assets/Scenes/OpeningTitle.unity",
+   "Assets/Scenes/Reception.unity",
+   "Assets/Scenes/StartMenu.unity"
+  ],
+  "scenes": 9,
+  "scriptless": 0
+ },
+ "tool": "verify_agent48.py --scan"
+}

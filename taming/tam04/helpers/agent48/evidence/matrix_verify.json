@@ -1,0 +1,173 @@
+{
+ "tool": "verify_agent48.py",
+ "checks_total": 33,
+ "checks_passed": 33,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "raw.dll_count_25",
+   "ok": true,
+   "detail": "25"
+  },
+  {
+   "name": "raw.categories_19_upm_1_empty_1_generated_3_thirdparty_1_engine",
+   "ok": true,
+   "detail": "{('third_party', 'keep'): 3, ('empty_stub', 'delete_recommended'): 1, ('upm_package', 'delete'): 19, ('engine_module', 'delete'): 1, ('il2cpp_generated', 'delete_recommended'): 1}"
+  },
+  {
+   "name": "raw.metas_single_template_all_editor_0_any_1",
+   "ok": true,
+   "detail": "{'normalized_template_count': 1, 'template_hashes': ['f07b41a83b3e9f95208c8029d76003ca6c03169b20612be91d4f87b0253f5de9'], 'dlls_missing_meta': [], 'distinct_guids': 25}"
+  },
+  {
+   "name": "raw.guid_formula_25_of_25",
+   "ok": true,
+   "detail": "25"
+  },
+  {
+   "name": "raw.assemblyinfo_2_identical_files_130B_AssemblyVersion_only",
+   "ok": true,
+   "detail": "{'files': [{'path': 'Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs', 'bytes': 130, 'attributes': ['AssemblyVersion'], 'sha256': 'd22a60bf5ec1732d361798e77474f1fe3a190c6d75fbf587c6ca31b6c1bad488'}, {'path': 'Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs', 'bytes': 130, 'attributes': ['AssemblyVersion'], 'sha256': 'd22a60bf5ec1732d361798e77474f1fe3a190c6d75fbf587c6ca31b6c1bad488'}], 'assembly_attribute_sites': [{'path': 'Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs', 'attribute': 'AssemblyVersion', 'args': '(\"0.0.0.0\")'}, {'path': 'Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs', 'attribute': 'AssemblyVersion', 'args': '(\"0.0.0.0\")'}], 'duplicate_attribute_names': {'AssemblyVersion': ['Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs', 'Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs']}}"
+  },
+  {
+   "name": "raw.consent_module_present_dll_and_meta",
+   "ok": true,
+   "detail": "{'dll_present': True, 'meta_present': True}"
+  },
+  {
+   "name": "prepared.dll_count_24",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "prepared.categories_19_upm_1_empty_1_generated_3_thirdparty",
+   "ok": true,
+   "detail": "{('third_party', 'keep'): 3, ('empty_stub', 'delete_recommended'): 1, ('upm_package', 'delete'): 19, ('il2cpp_generated', 'delete_recommended'): 1}"
+  },
+  {
+   "name": "prepared.assemblyinfo_dropped_0_files_0_attrs",
+   "ok": true,
+   "detail": "(0, 0)"
+  },
+  {
+   "name": "prepared.consent_module_absent",
+   "ok": true,
+   "detail": "{'dll_present': False, 'meta_present': False}"
+  },
+  {
+   "name": "prepared.all_24_metas_editor_1_any_1_no_missing",
+   "ok": true,
+   "detail": "{'normalized_template_count': 1, 'template_hashes': ['2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a'], 'dlls_missing_meta': [], 'distinct_guids': 24}"
+  },
+  {
+   "name": "prepared.guid_formula_24_of_24",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "prepared.equals_raw_minus_consent_bytes_and_guid",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "prepared.pre_checks_5_of_5",
+   "ok": true,
+   "detail": "[('prep_project_ran_editor_enabled_for_all_plugins', True), ('prep_duplicate_assemblyinfo_dropped', True), ('prep_unity_consent_module_dropped', True), ('no_missing_plugin_metas', True), ('plugin_meta_template_uniform', True)]"
+  },
+  {
+   "name": "post.dll_count_24_same_set",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "post.all_dll_bytes_and_guids_identical_to_prepared",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "post.all_24_metas_editor_1_any_1_and_same_template",
+   "ok": true,
+   "detail": "(['2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a'], 1)"
+  },
+  {
+   "name": "post.refs_identical_to_prepared",
+   "ok": true,
+   "detail": "2902"
+  },
+  {
+   "name": "post.assemblyinfo_and_consent_absent",
+   "ok": true,
+   "detail": "(0, {'dll_present': False, 'meta_present': False})"
+  },
+  {
+   "name": "post.pre_checks_5_of_5",
+   "ok": true,
+   "detail": "[('prep_project_ran_editor_enabled_for_all_plugins', True), ('prep_duplicate_assemblyinfo_dropped', True), ('prep_unity_consent_module_dropped', True), ('no_missing_plugin_metas', True), ('plugin_meta_template_uniform', True)]"
+  },
+  {
+   "name": "refs.total_2902_upm_2846_kept_56_stubs_0",
+   "ok": true,
+   "detail": "(2902, 2846, 56, 0)"
+  },
+  {
+   "name": "refs.8_dlls_referenced_projectwide",
+   "ok": true,
+   "detail": "['DOTween.dll', 'Unity.InputSystem.dll', 'Unity.RenderPipelines.Core.Runtime.dll', 'Unity.RenderPipelines.Universal.2D.Runtime.dll', 'Unity.RenderPipelines.Universal.Runtime.dll', 'Unity.TextMeshPro.dll', 'UnityEngine.UI.dll', 'spine-unity.dll']"
+  },
+  {
+   "name": "refs.0_unmapped_fileID_types_in_plugin_ref_types",
+   "ok": true,
+   "detail": "94"
+  },
+  {
+   "name": "scan.baseline_8a37e22_397cs_3552metas_68_missing_cs_meta",
+   "ok": true,
+   "detail": "(397, 3552, 68)"
+  },
+  {
+   "name": "scan.baseline_scene_m_script_2687_2178dll_504cs_5unresolved_3scriptless",
+   "ok": true,
+   "detail": "(2687, 2178, 504, 5, 3)"
+  },
+  {
+   "name": "scan.post_8a37e22_397cs_3620metas_0_missing_0_orphan_meta",
+   "ok": true,
+   "detail": "(397, 3620, 0, [])"
+  },
+  {
+   "name": "scan.post_scene_m_script_2682_2178dll_504cs_0_unresolved",
+   "ok": true,
+   "detail": "(2682, 2178, 504, 0, 0)"
+  },
+  {
+   "name": "scan.post_refs_ext_2902_2178_643_81",
+   "ok": true,
+   "detail": "(2902, 2178, 643, 81)"
+  },
+  {
+   "name": "scan.post_6_dll_guids_referenced_in_scenes",
+   "ok": true,
+   "detail": "['Unity.InputSystem.dll', 'Unity.RenderPipelines.Universal.2D.Runtime.dll', 'Unity.RenderPipelines.Universal.Runtime.dll', 'Unity.TextMeshPro.dll', 'UnityEngine.UI.dll', 'spine-unity.dll']"
+  },
+  {
+   "name": "proof.deleting_5_scene_referenced_upm_dlls_orphans_2149_scene_m_script",
+   "ok": true,
+   "detail": "2149"
+  },
+  {
+   "name": "proof.remaining_plugin_dlls_after_delete_19_is_5_below_min20",
+   "ok": true,
+   "detail": "(5, 20)"
+  },
+  {
+   "name": "proof.remaining_plugin_dlls_after_delete_19_plus_2_is_3_below_min20",
+   "ok": true,
+   "detail": "(3, 20)"
+  },
+  {
+   "name": "scan.post_4fcdb10_396cs_orphan_meta_present_ci_drift",
+   "ok": true,
+   "detail": "(396, ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta'])"
+  }
+ ]
+}

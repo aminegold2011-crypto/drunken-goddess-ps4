@@ -1,0 +1,12 @@
+== project C:\taming\new-UnityProject-post-a48: 24 DLLs, 1 distinct meta templates, 24 distinct guids
+   empty_stub/delete_recommended      1
+   il2cpp_generated/delete_recommended 1
+   third_party/keep                   3
+   upm_package/delete                 19
+   AssemblyInfo files=0 attrs=0 duplicates={} consent_dll=False consent_meta=False
+   [PASS] prep_project_ran_editor_enabled_for_all_plugins - dlls=24 editor_enabled=24
+   [PASS] prep_duplicate_assemblyinfo_dropped - files=0 attrs=0
+   [PASS] prep_unity_consent_module_dropped - {'dll_present': False, 'meta_present': False}
+   [PASS] no_missing_plugin_metas - []
+   [PASS] plugin_meta_template_uniform - templates=1
+CHECKS OK: 5/5

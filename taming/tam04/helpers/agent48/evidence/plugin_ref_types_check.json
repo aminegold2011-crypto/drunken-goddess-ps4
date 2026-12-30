@@ -1,0 +1,66 @@
+{
+ "tool": "agent48 plugin_ref_types check",
+ "dlls": {
+  "DOTween.dll": {
+   "guid": "9684ab7ac98f2cc8be57bb5146ddf8ea",
+   "fileids": 1,
+   "type_refs": 1,
+   "found_in_typedefs": 1,
+   "missing": []
+  },
+  "Unity.InputSystem.dll": {
+   "guid": "a7c8ed169960a6d09f38393641221f85",
+   "fileids": 3,
+   "type_refs": 3,
+   "found_in_typedefs": 3,
+   "missing": []
+  },
+  "Unity.RenderPipelines.Core.Runtime.dll": {
+   "guid": "57c9a3e5193e26c4b968cc86e528416d",
+   "fileids": 35,
+   "type_refs": 35,
+   "found_in_typedefs": 35,
+   "missing": []
+  },
+  "Unity.RenderPipelines.Universal.2D.Runtime.dll": {
+   "guid": "841024f847a9ee126ccc5cbf660ee0d4",
+   "fileids": 2,
+   "type_refs": 2,
+   "found_in_typedefs": 2,
+   "missing": []
+  },
+  "Unity.RenderPipelines.Universal.Runtime.dll": {
+   "guid": "c88ab7b37c4f350242674d2efd621c19",
+   "fileids": 22,
+   "type_refs": 22,
+   "found_in_typedefs": 22,
+   "missing": []
+  },
+  "Unity.TextMeshPro.dll": {
+   "guid": "67dfb1fdfb2b407222eda8e23ac8b724",
+   "fileids": 6,
+   "type_refs": 6,
+   "found_in_typedefs": 6,
+   "missing": []
+  },
+  "UnityEngine.UI.dll": {
+   "guid": "d3e719b59ab71ba3f6b398058c866280",
+   "fileids": 21,
+   "type_refs": 21,
+   "found_in_typedefs": 21,
+   "missing": []
+  },
+  "spine-unity.dll": {
+   "guid": "ebe353a9e51fc6708625f16edcb81e06",
+   "fileids": 4,
+   "type_refs": 4,
+   "found_in_typedefs": 4,
+   "missing": []
+  }
+ },
+ "total_type_refs": 94,
+ "found_in_typedefs": 94,
+ "missing": [],
+ "dll_count": 8,
+ "all_found": true
+}

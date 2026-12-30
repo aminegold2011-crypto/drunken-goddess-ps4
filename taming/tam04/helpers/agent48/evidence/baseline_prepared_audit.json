@@ -1,0 +1,1987 @@
+{
+ "tool": "audit_plugins.py",
+ "ref_types_loaded": 8,
+ "project": {
+  "kind": "project",
+  "path": "C:\\taming\\new-UnityProject-8a37e22",
+  "dll_count": 24,
+  "dlls": [
+   {
+    "file": "DOTween.dll",
+    "bytes": 587264,
+    "sha256": "cb2f772540c7005673b792aa86fc4922959494b71c65378f8d2fa7eb264a08ff",
+    "guid": "9684ab7ac98f2cc8be57bb5146ddf8ea",
+    "meta": {
+     "guid": "9684ab7ac98f2cc8be57bb5146ddf8ea",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "third_party",
+    "recommended_action": "keep",
+    "package": null,
+    "package_version": null,
+    "asmdef": null,
+    "assembly": "DOTween",
+    "provider": "Demigiant DOTween (commercial/asset-store DLL); NOT included in Unity 6000.0.85f1 install",
+    "notes": "BLOCKER: metadata-only stub (66 'Method not found @' strings, 22/1150 empty/ret-only methods). 1 m_Script ref (DOTweenSettings.asset) + Assembly-CSharp-firstpass DOTweenModule*.cs compile against DOTween API. Real DOTween.dll (and DOTweenModuleUI etc. if any) must be sourced from the original project.",
+    "stub": {
+     "typedefs": 203,
+     "methods": 1196,
+     "il_methods": 1151,
+     "empty_or_ret_only": 23,
+     "method_not_found_strings": 44,
+     "assembly_version": "1.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 1,
+     "files": [
+      "Assets/Resources/DOTweenSettings.asset"
+     ],
+     "file_count": 1,
+     "fileids": [
+      {
+       "fileID": 16995157,
+       "count": 1,
+       "types": [
+        "DG.Tweening.Core.DOTweenSettings"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "file": "System.Runtime.CompilerServices.Unsafe.dll",
+    "bytes": 1536,
+    "sha256": "eac4d9bf423b035e2936b89fde48c51122afcad44bbc398c33f746550d430e7b",
+    "guid": "8f5abbffcf2903ce2a87297afbb7b1fc",
+    "meta": {
+     "guid": "8f5abbffcf2903ce2a87297afbb7b1fc",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "empty_stub",
+    "recommended_action": "delete_recommended",
+    "package": null,
+    "package_version": null,
+    "asmdef": null,
+    "assembly": "System.Runtime.CompilerServices.Unsafe",
+    "provider": "Unity editor/runtime BCL (editor Data has real System.Runtime.CompilerServices.Unsafe.dll: NetStandard/EditorExtensions 18,024 B, il2cpp/build/deploy 16,160 B, MonoBleedingEdge ...; mscorlib exposes Unsafe)",
+    "notes": "EMPTY STUB: 1,536 B, 0 IL methods, only <Module> typedef + [assembly: AssemblyVersion(\"4.0.0.0\")]; provides no Unsafe type. 4 scripts use System.Runtime.CompilerServices.Unsafe.Unsafe; original Assembly-CSharp.dll does not reference an assembly named System.Runtime.CompilerServices.Unsafe.",
+    "stub": {
+     "typedefs": 1,
+     "methods": 0,
+     "il_methods": 0,
+     "empty_or_ret_only": 0,
+     "method_not_found_strings": 0,
+     "assembly_version": "4.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.2D.Animation.Runtime.dll",
+    "bytes": 38400,
+    "sha256": "01e434e95b6cb6d68e645204cae0c815c3d35da7934e75b0fda94bd0235d576f",
+    "guid": "f68e4d9210748575b7313c5ba1460876",
+    "meta": {
+     "guid": "f68e4d9210748575b7313c5ba1460876",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.2d.animation",
+    "package_version": "10.2.3",
+    "asmdef": "Runtime/Unity.2D.Animation.Runtime.asmdef",
+    "assembly": "Unity.2D.Animation.Runtime",
+    "provider": "bundled tgz com.unity.2d.animation-10.2.3.tgz",
+    "notes": "Pulled transitively by com.unity.feature.2d in stock templates; list explicitly.",
+    "stub": {
+     "typedefs": 91,
+     "methods": 473,
+     "il_methods": 444,
+     "empty_or_ret_only": 205,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.2D.Common.Runtime.dll",
+    "bytes": 17408,
+    "sha256": "73aa9aef5ac32cd8a45a70a7e4e7b45afce6cf5dce8a2521ed9959fb3420e6d7",
+    "guid": "d462138d8923d273fcf1412cc352d456",
+    "meta": {
+     "guid": "d462138d8923d273fcf1412cc352d456",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.2d.common",
+    "package_version": "9.1.2",
+    "asmdef": "Runtime/Unity.2D.Common.Runtime.asmdef",
+    "assembly": "Unity.2D.Common.Runtime",
+    "provider": "bundled tgz com.unity.2d.common-9.1.2.tgz",
+    "notes": "2D shared runtime.",
+    "stub": {
+     "typedefs": 39,
+     "methods": 147,
+     "il_methods": 146,
+     "empty_or_ret_only": 51,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.2D.SpriteShape.Runtime.dll",
+    "bytes": 39936,
+    "sha256": "dad9dc73302183c2a24df9e73f615423b298917b5eb7163108bf1a0422735603",
+    "guid": "12831dbd5a9e24fd92fe9a125c26ccae",
+    "meta": {
+     "guid": "12831dbd5a9e24fd92fe9a125c26ccae",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.2d.spriteshape",
+    "package_version": "10.1.1",
+    "asmdef": "Runtime/Unity.2D.SpriteShape.Runtime.asmdef",
+    "assembly": "Unity.2D.SpriteShape.Runtime",
+    "provider": "bundled tgz com.unity.2d.spriteshape-10.1.1.tgz",
+    "notes": "SpriteShape runtime.",
+    "stub": {
+     "typedefs": 65,
+     "methods": 502,
+     "il_methods": 482,
+     "empty_or_ret_only": 196,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.Burst.Unsafe.dll",
+    "bytes": 5120,
+    "sha256": "153848291a448f98b596d7a93bacc3f3ab4c38d4df001e8f7ff9ba69bc11ef3f",
+    "guid": "f3e57126236932925e5621371b4cd0c2",
+    "meta": {
+     "guid": "f3e57126236932925e5621371b4cd0c2",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.burst",
+    "package_version": "1.8.30",
+    "asmdef": null,
+    "assembly": "Unity.Burst.Unsafe",
+    "provider": "bundled tgz com.unity.burst-1.8.30.tgz (prebuilt package DLL 5,632 B, referenced by Unity.Burst.asmdef precompiledReferences)",
+    "notes": "Package ships the real prebuilt DLL at package root; stub is 5,120 B metadata-only copy. Not an asmdef-built assembly.",
+    "stub": {
+     "typedefs": 5,
+     "methods": 38,
+     "il_methods": 38,
+     "empty_or_ret_only": 14,
+     "method_not_found_strings": 0,
+     "assembly_version": "4.0.5.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.Burst.dll",
+    "bytes": 317440,
+    "sha256": "7cf00b8d471d5b527ed3e9126a1db8fa4767b4ccc5cfe2d5d742d56034f0c4ad",
+    "guid": "f9e6ab31de7e28f8ee6d8bccbf68c30b",
+    "meta": {
+     "guid": "f9e6ab31de7e28f8ee6d8bccbf68c30b",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.burst",
+    "package_version": "1.8.30",
+    "asmdef": "Runtime/Unity.Burst.asmdef",
+    "assembly": "Unity.Burst",
+    "provider": "bundled tgz com.unity.burst-1.8.30.tgz",
+    "notes": "Dependency of collections, mathematics users and SRP Core.",
+    "stub": {
+     "typedefs": 97,
+     "methods": 3666,
+     "il_methods": 3649,
+     "empty_or_ret_only": 162,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.Collections.LowLevel.ILSupport.dll",
+    "bytes": 3584,
+    "sha256": "8933f3579b4a219850b9247d68073a8d4cc05521bb1e98f552df2e444c63e4af",
+    "guid": "c88e9feb8b93381fbd709693297e0021",
+    "meta": {
+     "guid": "c88e9feb8b93381fbd709693297e0021",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.collections",
+    "package_version": "2.7.1",
+    "asmdef": null,
+    "assembly": "Unity.Collections.LowLevel.ILSupport",
+    "provider": "bundled tgz com.unity.collections-2.7.1.tgz (prebuilt package DLL 5,120 B at Unity.Collections.LowLevel.ILSupport/)",
+    "notes": "Package ships the real prebuilt DLL; stub is 3,584 B metadata-only copy.",
+    "stub": {
+     "typedefs": 8,
+     "methods": 5,
+     "il_methods": 5,
+     "empty_or_ret_only": 1,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.Collections.dll",
+    "bytes": 252416,
+    "sha256": "c521518ac538fa2b3b054f8805f7d87a7e4598145d36d9abd7baf72d542e7f92",
+    "guid": "1e2cd6865d5432b3da74f10a8513ff92",
+    "meta": {
+     "guid": "1e2cd6865d5432b3da74f10a8513ff92",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.collections",
+    "package_version": "2.7.1",
+    "asmdef": "Unity.Collections/Unity.Collections.asmdef",
+    "assembly": "Unity.Collections",
+    "provider": "bundled tgz com.unity.collections-2.7.1.tgz",
+    "notes": "Pulled by com.unity.render-pipelines.core 17.0.4.",
+    "stub": {
+     "typedefs": 339,
+     "methods": 3550,
+     "il_methods": 3483,
+     "empty_or_ret_only": 1019,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.InputSystem.ForUI.dll",
+    "bytes": 6656,
+    "sha256": "2bc85a0a0414f99d23bbc175bbc66ebf7374588202dfee018eb743d54463dd03",
+    "guid": "c445df69fc7778a003d6dd4a335bd0d4",
+    "meta": {
+     "guid": "c445df69fc7778a003d6dd4a335bd0d4",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.inputsystem",
+    "package_version": "1.20.0",
+    "asmdef": "InputSystem/Runtime/Plugins/InputForUI/InputSystemForUI.asmdef",
+    "assembly": "Unity.InputSystem.ForUI",
+    "provider": "bundled tgz com.unity.inputsystem-1.20.0.tgz",
+    "notes": "asmdef name is Unity.InputSystem.ForUI (file InputSystemForUI.asmdef).",
+    "stub": {
+     "typedefs": 5,
+     "methods": 47,
+     "il_methods": 47,
+     "empty_or_ret_only": 28,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.InputSystem.dll",
+    "bytes": 531456,
+    "sha256": "1d9e183c43e45fda60dc5d080cea17ae97cf4416a7b132babc440c6784eef21c",
+    "guid": "a7c8ed169960a6d09f38393641221f85",
+    "meta": {
+     "guid": "a7c8ed169960a6d09f38393641221f85",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.inputsystem",
+    "package_version": "1.20.0",
+    "asmdef": "InputSystem/Unity.InputSystem.asmdef",
+    "assembly": "Unity.InputSystem",
+    "provider": "bundled tgz com.unity.inputsystem-1.20.0.tgz (InputSystem/)",
+    "notes": "Stub assembly version is 1.20.0.0, matching Unity 6000.0.85f1 bundled inputsystem 1.20.0.",
+    "stub": {
+     "typedefs": 656,
+     "methods": 5941,
+     "il_methods": 5822,
+     "empty_or_ret_only": 1559,
+     "method_not_found_strings": 0,
+     "assembly_version": "1.20.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 21,
+     "files": [
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/MonoBehaviour/DefaultInputActions.asset",
+      "Assets/MonoBehaviour/InputSystem_Actions.asset",
+      "Assets/MonoBehaviour/UI_Cancel.asset",
+      "Assets/MonoBehaviour/UI_Click.asset",
+      "Assets/MonoBehaviour/UI_MiddleClick.asset",
+      "Assets/MonoBehaviour/UI_Navigate.asset",
+      "Assets/MonoBehaviour/UI_Point.asset",
+      "Assets/MonoBehaviour/UI_RightClick.asset",
+      "Assets/MonoBehaviour/UI_ScrollWheel.asset",
+      "Assets/MonoBehaviour/UI_Submit.asset",
+      "Assets/MonoBehaviour/UI_TrackedDeviceOrientation.asset",
+      "Assets/MonoBehaviour/UI_TrackedDevicePosition.asset",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/StartMenu.unity"
+     ],
+     "file_count": 21,
+     "fileids": [
+      {
+       "fileID": -1472958050,
+       "count": 10,
+       "types": [
+        "UnityEngine.InputSystem.InputActionReference"
+       ]
+      },
+      {
+       "fileID": 1101929608,
+       "count": 9,
+       "types": [
+        "UnityEngine.InputSystem.UI.InputSystemUIInputModule"
+       ]
+      },
+      {
+       "fileID": 330670497,
+       "count": 2,
+       "types": [
+        "UnityEngine.InputSystem.InputActionAsset"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "file": "Unity.InternalAPIEngineBridge.001.dll",
+    "bytes": 3584,
+    "sha256": "7f5ce027a475d86dd64f54e5834bde0c56df82acc2ef06fad6ac55e2096484be",
+    "guid": "2f92b61a7e05d70dfa91c2dffdda434e",
+    "meta": {
+     "guid": "2f92b61a7e05d70dfa91c2dffdda434e",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.2d.common",
+    "package_version": "9.1.2",
+    "asmdef": "Runtime/InternalBridge/InternalBridgeDef.asmdef",
+    "assembly": "Unity.InternalAPIEngineBridge.001",
+    "provider": "bundled tgz com.unity.2d.common-9.1.2.tgz (Runtime/InternalBridge)",
+    "notes": "asmdef name is Unity.InternalAPIEngineBridge.001.",
+    "stub": {
+     "typedefs": 4,
+     "methods": 16,
+     "il_methods": 16,
+     "empty_or_ret_only": 7,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.Mathematics.dll",
+    "bytes": 520704,
+    "sha256": "c1fd6ee34327a72e296bac8c1ad949a857d07dc1389dc72f4eb60a7b59602771",
+    "guid": "602fd9348eb91a11ff8b03dba11afd47",
+    "meta": {
+     "guid": "602fd9348eb91a11ff8b03dba11afd47",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.mathematics",
+    "package_version": "1.3.2",
+    "asmdef": "Unity.Mathematics/Unity.Mathematics.asmdef",
+    "assembly": "Unity.Mathematics",
+    "provider": "bundled tgz com.unity.mathematics-1.3.2.tgz",
+    "notes": "Required by burst, collections, 2d.common, SRP Core.",
+    "stub": {
+     "typedefs": 100,
+     "methods": 9426,
+     "il_methods": 9426,
+     "empty_or_ret_only": 495,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+    "bytes": 6144,
+    "sha256": "e1d255c6c0c5059ec73941ed64601fbb9f084f4a93b8151a8e715d8df7b7d374",
+    "guid": "63b56368cfda4a6094baf9123f30bd22",
+    "meta": {
+     "guid": "63b56368cfda4a6094baf9123f30bd22",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.render-pipelines.universal",
+    "package_version": "17.0.4",
+    "asmdef": "ShaderLibrary/Unity.RenderPipelines.Universal.ShaderLibrary.asmdef",
+    "assembly": "Unity.RenderPipeline.Universal.ShaderLibrary",
+    "provider": "BuiltInPackages/com.unity.render-pipelines.universal/ShaderLibrary",
+    "notes": "asmdef name intentionally Unity.RenderPipeline.* (no 's' after Render).",
+    "stub": {
+     "typedefs": 20,
+     "methods": 1,
+     "il_methods": 1,
+     "empty_or_ret_only": 1,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+    "bytes": 2560,
+    "sha256": "bb63f39953496ec10084d0fa258b44eccc56bb9ef64d33850531174d0dfaa6d8",
+    "guid": "c30d19b0196f9d14d49f7f9ec4cc25a0",
+    "meta": {
+     "guid": "c30d19b0196f9d14d49f7f9ec4cc25a0",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.render-pipelines.core",
+    "package_version": "17.0.4",
+    "asmdef": "Runtime-PrivateShared/Unity.RenderPipelines.Core.Runtime.Shared.asmdef",
+    "assembly": "Unity.RenderPipelines.Core.Runtime.Shared",
+    "provider": "BuiltInPackages/com.unity.render-pipelines.core/Runtime-PrivateShared",
+    "notes": "Referenced by URP/Core asmdefs via GUID.",
+    "stub": {
+     "typedefs": 3,
+     "methods": 2,
+     "il_methods": 2,
+     "empty_or_ret_only": 1,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.RenderPipelines.Core.Runtime.dll",
+    "bytes": 413184,
+    "sha256": "2c631ae70865da49eba86c16dc4f42d0948eb5f2af0742f5b40884f519e11a3b",
+    "guid": "57c9a3e5193e26c4b968cc86e528416d",
+    "meta": {
+     "guid": "57c9a3e5193e26c4b968cc86e528416d",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.render-pipelines.core",
+    "package_version": "17.0.4",
+    "asmdef": "Runtime/Unity.RenderPipelines.Core.Runtime.asmdef",
+    "assembly": "Unity.RenderPipelines.Core.Runtime",
+    "provider": "BuiltInPackages/com.unity.render-pipelines.core/Runtime",
+    "notes": "SRP Core runtime; 35 distinct fileIDs (debug UI, VolumeProfile, ProbeVolumesOptions).",
+    "stub": {
+     "typedefs": 720,
+     "methods": 4960,
+     "il_methods": 4561,
+     "empty_or_ret_only": 2118,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 129,
+     "files": [
+      "Assets/GameObject/DebugUIBitField.prefab",
+      "Assets/GameObject/DebugUIButton.prefab",
+      "Assets/GameObject/DebugUIColor.prefab",
+      "Assets/GameObject/DebugUIEnumField.prefab",
+      "Assets/GameObject/DebugUIEnumHistory.prefab",
+      "Assets/GameObject/DebugUIFloatField.prefab",
+      "Assets/GameObject/DebugUIFoldout.prefab",
+      "Assets/GameObject/DebugUIGroup.prefab",
+      "Assets/GameObject/DebugUIHBox.prefab",
+      "Assets/GameObject/DebugUIHandlerRenderingLayerField.prefab",
+      "Assets/GameObject/DebugUIIntField.prefab",
+      "Assets/GameObject/DebugUIMessageBox.prefab",
+      "Assets/GameObject/DebugUIObject.prefab",
+      "Assets/GameObject/DebugUIObjectList.prefab",
+      "Assets/GameObject/DebugUIObjectPopupField.prefab",
+      "Assets/GameObject/DebugUIPanel.prefab",
+      "Assets/GameObject/DebugUIProgressBar.prefab",
+      "Assets/GameObject/DebugUIRow.prefab",
+      "Assets/GameObject/DebugUIToggle.prefab",
+      "Assets/GameObject/DebugUIToggleHistory.prefab",
+      "Assets/GameObject/DebugUIUIntField.prefab",
+      "Assets/GameObject/DebugUIVBox.prefab",
+      "Assets/GameObject/DebugUIValue.prefab",
+      "Assets/GameObject/DebugUIValuePersistent.prefab",
+      "Assets/GameObject/DebugUIValueTuple.prefab",
+      "Assets/GameObject/DebugUIVector2.prefab",
+      "Assets/GameObject/DebugUIVector3.prefab",
+      "Assets/GameObject/DebugUIVector4.prefab",
+      "Assets/MonoBehaviour/DefaultVolumeProfile.asset",
+      "Assets/MonoBehaviour/ProbeVolumesOptions.asset",
+      "Assets/Resources/DebugUICanvas.prefab",
+      "Assets/Resources/DebugUIPersistentCanvas.prefab"
+     ],
+     "file_count": 32,
+     "fileids": [
+      {
+       "fileID": -1298775899,
+       "count": 64,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerIndirectToggle"
+       ]
+      },
+      {
+       "fileID": -874900598,
+       "count": 13,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerIndirectFloatField"
+       ]
+      },
+      {
+       "fileID": -1244478167,
+       "count": 12,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerContainer"
+       ]
+      },
+      {
+       "fileID": 1584280941,
+       "count": 8,
+       "types": [
+        "UnityEngine.Rendering.UI.UIFoldout"
+       ]
+      },
+      {
+       "fileID": 786239023,
+       "count": 2,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerValue"
+       ]
+      },
+      {
+       "fileID": 1461880871,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerBitField"
+       ]
+      },
+      {
+       "fileID": 1971800143,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerButton"
+       ]
+      },
+      {
+       "fileID": 841238517,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerColor"
+       ]
+      },
+      {
+       "fileID": -1967957788,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerEnumField"
+       ]
+      },
+      {
+       "fileID": 1252061853,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerEnumHistory"
+       ]
+      },
+      {
+       "fileID": -947882065,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerFloatField"
+       ]
+      },
+      {
+       "fileID": 908903843,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerFoldout"
+       ]
+      },
+      {
+       "fileID": 1991480869,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerGroup"
+       ]
+      },
+      {
+       "fileID": 1395669578,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerRenderingLayerField"
+       ]
+      },
+      {
+       "fileID": -2094448278,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerHBox"
+       ]
+      },
+      {
+       "fileID": -1500305735,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerIntField"
+       ]
+      },
+      {
+       "fileID": -604948099,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerMessageBox"
+       ]
+      },
+      {
+       "fileID": 710982576,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerObject"
+       ]
+      },
+      {
+       "fileID": -783771462,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerObjectList"
+       ]
+      },
+      {
+       "fileID": 837809467,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerObjectPopupField"
+       ]
+      },
+      {
+       "fileID": 1896559392,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerPanel"
+       ]
+      },
+      {
+       "fileID": -299163931,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerProgressBar"
+       ]
+      },
+      {
+       "fileID": -1009444461,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerRow"
+       ]
+      },
+      {
+       "fileID": 1740881597,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerToggle"
+       ]
+      },
+      {
+       "fileID": -1593630288,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerToggleHistory"
+       ]
+      },
+      {
+       "fileID": 1559174154,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerUIntField"
+       ]
+      },
+      {
+       "fileID": 859163855,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerValueTuple"
+       ]
+      },
+      {
+       "fileID": -1326230830,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerVBox"
+       ]
+      },
+      {
+       "fileID": 473584849,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerVector2"
+       ]
+      },
+      {
+       "fileID": -1774521519,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerVector3"
+       ]
+      },
+      {
+       "fileID": -1704656213,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerVector4"
+       ]
+      },
+      {
+       "fileID": 250344640,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.VolumeProfile"
+       ]
+      },
+      {
+       "fileID": -312380539,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.ProbeVolumesOptions"
+       ]
+      },
+      {
+       "fileID": -455843761,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerCanvas"
+       ]
+      },
+      {
+       "fileID": -1551053277,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.UI.DebugUIHandlerPersistentCanvas"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "file": "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+    "bytes": 100352,
+    "sha256": "b847e8fcaa2216bc1e316e248ee62a5b9b0c5097f406c69f6016f99cc5ee9b64",
+    "guid": "ccf74b6c97a7d75659a966dc3e4add10",
+    "meta": {
+     "guid": "ccf74b6c97a7d75659a966dc3e4add10",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.render-pipelines.core",
+    "package_version": "17.0.4",
+    "asmdef": "Runtime/GPUDriven/Unity.RenderPipelines.GPUDriven.Runtime.asmdef",
+    "assembly": "Unity.RenderPipelines.GPUDriven.Runtime",
+    "provider": "BuiltInPackages/com.unity.render-pipelines.core/Runtime/GPUDriven",
+    "notes": "GPUResidentDrawer runtime dependency of URP.",
+    "stub": {
+     "typedefs": 237,
+     "methods": 952,
+     "il_methods": 896,
+     "empty_or_ret_only": 418,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+    "bytes": 93184,
+    "sha256": "a1a0f48607d21a691f66a6b3a1be6cda220fa624c7b52285677bceae95b01146",
+    "guid": "841024f847a9ee126ccc5cbf660ee0d4",
+    "meta": {
+     "guid": "841024f847a9ee126ccc5cbf660ee0d4",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.render-pipelines.universal",
+    "package_version": "17.0.4",
+    "asmdef": "Runtime/2D/Unity.RenderPipelines.Universal.2D.Runtime.asmdef",
+    "assembly": "Unity.RenderPipelines.Universal.2D.Runtime",
+    "provider": "BuiltInPackages/com.unity.render-pipelines.universal/Runtime/2D",
+    "notes": "Renderer2DData + Light2D (2 refs).",
+    "stub": {
+     "typedefs": 187,
+     "methods": 1063,
+     "il_methods": 994,
+     "empty_or_ret_only": 402,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 2,
+     "files": [
+      "Assets/MonoBehaviour/Renderer2D.asset",
+      "Assets/Scenes/OpeningTitle.unity"
+     ],
+     "file_count": 2,
+     "fileids": [
+      {
+       "fileID": 1561790554,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.Renderer2DData"
+       ]
+      },
+      {
+       "fileID": 796348501,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.Light2D"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "file": "Unity.RenderPipelines.Universal.Runtime.dll",
+    "bytes": 335360,
+    "sha256": "435e4d7bc6af767333d1abeace9f66803eacfe62ff155f54f8ac7eaca8c13080",
+    "guid": "c88ab7b37c4f350242674d2efd621c19",
+    "meta": {
+     "guid": "c88ab7b37c4f350242674d2efd621c19",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.render-pipelines.universal",
+    "package_version": "17.0.4",
+    "asmdef": "Runtime/Unity.RenderPipelines.Universal.Runtime.asmdef",
+    "assembly": "Unity.RenderPipelines.Universal.Runtime",
+    "provider": "BuiltInPackages/com.unity.render-pipelines.universal/Runtime",
+    "notes": "URP runtime (UniversalRP.asset, Renderer2D/URP global settings, 17 volume overrides); 22 distinct fileIDs.",
+    "stub": {
+     "typedefs": 560,
+     "methods": 3193,
+     "il_methods": 3175,
+     "empty_or_ret_only": 1258,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 29,
+     "files": [
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/MonoBehaviour/Bloom.asset",
+      "Assets/MonoBehaviour/ChannelMixer.asset",
+      "Assets/MonoBehaviour/ChromaticAberration.asset",
+      "Assets/MonoBehaviour/ColorAdjustments.asset",
+      "Assets/MonoBehaviour/ColorCurves.asset",
+      "Assets/MonoBehaviour/ColorLookup.asset",
+      "Assets/MonoBehaviour/DepthOfField.asset",
+      "Assets/MonoBehaviour/FilmGrain.asset",
+      "Assets/MonoBehaviour/LensDistortion.asset",
+      "Assets/MonoBehaviour/LiftGammaGain.asset",
+      "Assets/MonoBehaviour/MotionBlur.asset",
+      "Assets/MonoBehaviour/PaniniProjection.asset",
+      "Assets/MonoBehaviour/PostProcessData.asset",
+      "Assets/MonoBehaviour/ScreenSpaceLensFlare.asset",
+      "Assets/MonoBehaviour/ShadowsMidtonesHighlights.asset",
+      "Assets/MonoBehaviour/SplitToning.asset",
+      "Assets/MonoBehaviour/Tonemapping.asset",
+      "Assets/MonoBehaviour/UniversalRP.asset",
+      "Assets/MonoBehaviour/UniversalRenderPipelineGlobalSettings.asset",
+      "Assets/MonoBehaviour/Vignette.asset",
+      "Assets/MonoBehaviour/WhiteBalance.asset",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/StartMenu.unity"
+     ],
+     "file_count": 29,
+     "fileids": [
+      {
+       "fileID": 938447500,
+       "count": 8,
+       "types": [
+        "UnityEngine.Rendering.Universal.UniversalAdditionalCameraData"
+       ]
+      },
+      {
+       "fileID": 464656391,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.Bloom"
+       ]
+      },
+      {
+       "fileID": -1142122322,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.ChannelMixer"
+       ]
+      },
+      {
+       "fileID": 456897975,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.ChromaticAberration"
+       ]
+      },
+      {
+       "fileID": -1728269046,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.ColorAdjustments"
+       ]
+      },
+      {
+       "fileID": 1948069495,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.ColorCurves"
+       ]
+      },
+      {
+       "fileID": 257616187,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.ColorLookup"
+       ]
+      },
+      {
+       "fileID": -2085558323,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.DepthOfField"
+       ]
+      },
+      {
+       "fileID": -534242816,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.FilmGrain"
+       ]
+      },
+      {
+       "fileID": -1562019045,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.LensDistortion"
+       ]
+      },
+      {
+       "fileID": 282247082,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.LiftGammaGain"
+       ]
+      },
+      {
+       "fileID": 224828655,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.MotionBlur"
+       ]
+      },
+      {
+       "fileID": -1302714509,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.PaniniProjection"
+       ]
+      },
+      {
+       "fileID": 304953222,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.PostProcessData"
+       ]
+      },
+      {
+       "fileID": 421016351,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.ScreenSpaceLensFlare"
+       ]
+      },
+      {
+       "fileID": 815276277,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights"
+       ]
+      },
+      {
+       "fileID": -1771661620,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.SplitToning"
+       ]
+      },
+      {
+       "fileID": 640956576,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.Tonemapping"
+       ]
+      },
+      {
+       "fileID": 474283971,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings"
+       ]
+      },
+      {
+       "fileID": -549186028,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset"
+       ]
+      },
+      {
+       "fileID": 565963466,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.Vignette"
+       ]
+      },
+      {
+       "fileID": -1094021734,
+       "count": 1,
+       "types": [
+        "UnityEngine.Rendering.Universal.WhiteBalance"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "file": "Unity.TextMeshPro.dll",
+    "bytes": 135680,
+    "sha256": "acdcb8310ec949497b4699758f4c844ea1006783d29517dd0cfb56b2e2f43dc7",
+    "guid": "67dfb1fdfb2b407222eda8e23ac8b724",
+    "meta": {
+     "guid": "67dfb1fdfb2b407222eda8e23ac8b724",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.ugui",
+    "package_version": "2.0.0",
+    "asmdef": "Runtime/TMP/Unity.TextMeshPro.asmdef",
+    "assembly": "Unity.TextMeshPro",
+    "provider": "BuiltInPackages/com.unity.ugui/Runtime/TMP",
+    "notes": "TMP is merged into com.unity.ugui 2.0.0 in Unity 6; com.unity.textmeshpro 5.0.0 is only a shim depending on ugui 2.0.0.",
+    "stub": {
+     "typedefs": 194,
+     "methods": 1822,
+     "il_methods": 1805,
+     "empty_or_ret_only": 877,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 33,
+     "files": [
+      "Assets/MonoBehaviour/Moneygraphy-Rounded SDF.asset",
+      "Assets/Resources/TMP Settings.asset",
+      "Assets/Resources/color gradient presets/Blue to Purple - Vertical.asset",
+      "Assets/Resources/color gradient presets/Dark to Light Green - Vertical.asset",
+      "Assets/Resources/color gradient presets/Light to Dark Green - Vertical.asset",
+      "Assets/Resources/color gradient presets/Yellow to Orange - Vertical.asset",
+      "Assets/Resources/fonts & materials/Anton SDF.asset",
+      "Assets/Resources/fonts & materials/Bangers SDF.asset",
+      "Assets/Resources/fonts & materials/Electronic Highway Sign SDF.asset",
+      "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+      "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+      "Assets/Resources/fonts & materials/Oswald Bold SDF.asset",
+      "Assets/Resources/fonts & materials/Roboto-Bold SDF.asset",
+      "Assets/Resources/fonts & materials/Unity SDF.asset",
+      "Assets/Resources/sprite assets/Default Sprite Asset.asset",
+      "Assets/Resources/sprite assets/DropCap Numbers.asset",
+      "Assets/Resources/sprite assets/EmojiOne.asset",
+      "Assets/Resources/style sheets/Default Style Sheet.asset",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity"
+     ],
+     "file_count": 20,
+     "fileids": [
+      {
+       "fileID": 1453722849,
+       "count": 15,
+       "types": [
+        "TMPro.TextMeshProUGUI"
+       ]
+      },
+      {
+       "fileID": -667331979,
+       "count": 9,
+       "types": [
+        "TMPro.TMP_FontAsset"
+       ]
+      },
+      {
+       "fileID": 2108210716,
+       "count": 4,
+       "types": [
+        "TMPro.TMP_ColorGradient"
+       ]
+      },
+      {
+       "fileID": 2019389346,
+       "count": 3,
+       "types": [
+        "TMPro.TMP_SpriteAsset"
+       ]
+      },
+      {
+       "fileID": -395462249,
+       "count": 1,
+       "types": [
+        "TMPro.TMP_Settings"
+       ]
+      },
+      {
+       "fileID": -1936749209,
+       "count": 1,
+       "types": [
+        "TMPro.TMP_StyleSheet"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "file": "UnityEngine.UI.dll",
+    "bytes": 118784,
+    "sha256": "f88ad0784b7d232f509b54d70a124b6249332ab6a48bf4f2d6575fdad39c66ed",
+    "guid": "d3e719b59ab71ba3f6b398058c866280",
+    "meta": {
+     "guid": "d3e719b59ab71ba3f6b398058c866280",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "upm_package",
+    "recommended_action": "delete",
+    "package": "com.unity.ugui",
+    "package_version": "2.0.0",
+    "asmdef": "Runtime/UGUI/UnityEngine.UI.asmdef",
+    "assembly": "UnityEngine.UI",
+    "provider": "BuiltInPackages/com.unity.ugui/Runtime/UGUI",
+    "notes": "UGUI runtime; 21 distinct script fileIDs referenced by scenes/prefabs/assets.",
+    "stub": {
+     "typedefs": 202,
+     "methods": 1909,
+     "il_methods": 1814,
+     "empty_or_ret_only": 898,
+     "method_not_found_strings": 0,
+     "assembly_version": "1.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 2632,
+     "files": [
+      "Assets/GameObject/DebugUIBitField.prefab",
+      "Assets/GameObject/DebugUIButton.prefab",
+      "Assets/GameObject/DebugUIColor.prefab",
+      "Assets/GameObject/DebugUIEnumField.prefab",
+      "Assets/GameObject/DebugUIEnumHistory.prefab",
+      "Assets/GameObject/DebugUIFloatField.prefab",
+      "Assets/GameObject/DebugUIFoldout.prefab",
+      "Assets/GameObject/DebugUIGroup.prefab",
+      "Assets/GameObject/DebugUIHBox.prefab",
+      "Assets/GameObject/DebugUIHandlerRenderingLayerField.prefab",
+      "Assets/GameObject/DebugUIIntField.prefab",
+      "Assets/GameObject/DebugUIMessageBox.prefab",
+      "Assets/GameObject/DebugUIObject.prefab",
+      "Assets/GameObject/DebugUIObjectList.prefab",
+      "Assets/GameObject/DebugUIObjectPopupField.prefab",
+      "Assets/GameObject/DebugUIPanel.prefab",
+      "Assets/GameObject/DebugUIProgressBar.prefab",
+      "Assets/GameObject/DebugUIRow.prefab",
+      "Assets/GameObject/DebugUIToggle.prefab",
+      "Assets/GameObject/DebugUIToggleHistory.prefab",
+      "Assets/GameObject/DebugUIUIntField.prefab",
+      "Assets/GameObject/DebugUIVBox.prefab",
+      "Assets/GameObject/DebugUIValue.prefab",
+      "Assets/GameObject/DebugUIValuePersistent.prefab",
+      "Assets/GameObject/DebugUIValueTuple.prefab",
+      "Assets/GameObject/DebugUIVector2.prefab",
+      "Assets/GameObject/DebugUIVector3.prefab",
+      "Assets/GameObject/DebugUIVector4.prefab",
+      "Assets/GameObject/LogText.prefab",
+      "Assets/GameObject/MenuOption.prefab",
+      "Assets/GameObject/SaveLoadWindow.prefab",
+      "Assets/GameObject/SaveSlot.prefab",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/Resources/DebugUICanvas.prefab",
+      "Assets/Resources/DebugUIPersistentCanvas.prefab",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/StartMenu.unity"
+     ],
+     "file_count": 43,
+     "fileids": [
+      {
+       "fileID": -765806418,
+       "count": 1280,
+       "types": [
+        "UnityEngine.UI.Image"
+       ]
+      },
+      {
+       "fileID": 708705254,
+       "count": 817,
+       "types": [
+        "UnityEngine.UI.Text"
+       ]
+      },
+      {
+       "fileID": 1392445389,
+       "count": 219,
+       "types": [
+        "UnityEngine.UI.Button"
+       ]
+      },
+      {
+       "fileID": 2109663825,
+       "count": 77,
+       "types": [
+        "UnityEngine.UI.Toggle"
+       ]
+      },
+      {
+       "fileID": -900027084,
+       "count": 72,
+       "types": [
+        "UnityEngine.UI.Outline"
+       ]
+      },
+      {
+       "fileID": 1297475563,
+       "count": 34,
+       "types": [
+        "UnityEngine.UI.VerticalLayoutGroup"
+       ]
+      },
+      {
+       "fileID": 1741964061,
+       "count": 33,
+       "types": [
+        "UnityEngine.UI.ContentSizeFitter"
+       ]
+      },
+      {
+       "fileID": 1301386320,
+       "count": 22,
+       "types": [
+        "UnityEngine.UI.GraphicRaycaster"
+       ]
+      },
+      {
+       "fileID": 1980459831,
+       "count": 11,
+       "types": [
+        "UnityEngine.UI.CanvasScaler"
+       ]
+      },
+      {
+       "fileID": 1679637790,
+       "count": 10,
+       "types": [
+        "UnityEngine.UI.LayoutElement"
+       ]
+      },
+      {
+       "fileID": -619905303,
+       "count": 9,
+       "types": [
+        "UnityEngine.EventSystems.EventSystem"
+       ]
+      },
+      {
+       "fileID": -113659843,
+       "count": 9,
+       "types": [
+        "UnityEngine.UI.Slider"
+       ]
+      },
+      {
+       "fileID": -146154839,
+       "count": 8,
+       "types": [
+        "UnityEngine.UI.RectMask2D"
+       ]
+      },
+      {
+       "fileID": -2061169968,
+       "count": 7,
+       "types": [
+        "UnityEngine.UI.Scrollbar"
+       ]
+      },
+      {
+       "fileID": 1367256648,
+       "count": 6,
+       "types": [
+        "UnityEngine.UI.ScrollRect"
+       ]
+      },
+      {
+       "fileID": -405508275,
+       "count": 5,
+       "types": [
+        "UnityEngine.UI.HorizontalLayoutGroup"
+       ]
+      },
+      {
+       "fileID": 1573420865,
+       "count": 4,
+       "types": [
+        "UnityEngine.UI.Shadow"
+       ]
+      },
+      {
+       "fileID": -1200242548,
+       "count": 3,
+       "types": [
+        "UnityEngine.UI.Mask"
+       ]
+      },
+      {
+       "fileID": -1862395651,
+       "count": 2,
+       "types": [
+        "UnityEngine.EventSystems.EventTrigger"
+       ]
+      },
+      {
+       "fileID": -2095666955,
+       "count": 2,
+       "types": [
+        "UnityEngine.UI.GridLayoutGroup"
+       ]
+      },
+      {
+       "fileID": -1184210157,
+       "count": 2,
+       "types": [
+        "UnityEngine.UI.ToggleGroup"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "file": "__Generated.dll",
+    "bytes": 2048,
+    "sha256": "121c669deea028806a6a6062643a90d67d3fe07e55d893e6f1f3f7c2795da48f",
+    "guid": "cc7e543252cb63203527c9e973a2c818",
+    "meta": {
+     "guid": "cc7e543252cb63203527c9e973a2c818",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "il2cpp_generated",
+    "recommended_action": "delete_recommended",
+    "package": null,
+    "package_version": null,
+    "asmdef": null,
+    "assembly": "__Generated",
+    "provider": "not supplied by Unity or any package (AssetRipper/Cpp2IL IL2CPP support shim)",
+    "notes": "2,048 B, 6 typedefs (System.__Il2CppComObject, __Il2CppComDelegate, Unity.IL2CPP.Metadata.__Il2CppFullySharedGeneric*Type, IActivationFactory); 0 project references; original Assembly-CSharp.dll does not reference __Generated.",
+    "stub": {
+     "typedefs": 7,
+     "methods": 4,
+     "il_methods": 2,
+     "empty_or_ret_only": 1,
+     "method_not_found_strings": 0,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "spine-csharp.dll",
+    "bytes": 692224,
+    "sha256": "3f8e2c78daf9fa1205b96b645f344754ddc8b1a42847fda26d9454ca1b4e07ec",
+    "guid": "64d63b0eb7497faf6b2257eeb6a1a632",
+    "meta": {
+     "guid": "64d63b0eb7497faf6b2257eeb6a1a632",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "third_party",
+    "recommended_action": "keep",
+    "package": null,
+    "package_version": null,
+    "asmdef": null,
+    "assembly": "spine-csharp",
+    "provider": "Esoteric Software spine-csharp runtime (NOT included in Unity 6000.0.85f1 install)",
+    "notes": "BLOCKER: metadata-only stub (50 'Method not found @' strings). Assembly-CSharp.dll references spine-csharp. Real spine-csharp.dll must be sourced from the original project.",
+    "stub": {
+     "typedefs": 136,
+     "methods": 1348,
+     "il_methods": 1304,
+     "empty_or_ret_only": 1,
+     "method_not_found_strings": 48,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 0,
+     "files": [],
+     "file_count": 0,
+     "fileids": []
+    }
+   },
+   {
+    "file": "spine-unity.dll",
+    "bytes": 636416,
+    "sha256": "76cf5ab147d209f0ec17a03b4480a7fbdd58443933bdf2111d2584f946e12f1f",
+    "guid": "ebe353a9e51fc6708625f16edcb81e06",
+    "meta": {
+     "guid": "ebe353a9e51fc6708625f16edcb81e06",
+     "platform_any_enabled": 1,
+     "platform_editor_enabled": 1,
+     "platform_iphone_present": false,
+     "platform_iphone_enabled": null,
+     "platform_keys": [
+      "Any",
+      "Editor",
+      "  settings"
+     ],
+     "normalized_sha256": "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a",
+     "has_default_value_initialized": true
+    },
+    "classification": "third_party",
+    "recommended_action": "keep",
+    "package": null,
+    "package_version": null,
+    "asmdef": null,
+    "assembly": "spine-unity",
+    "provider": "Esoteric Software spine-unity runtime (NOT included in Unity 6000.0.85f1 install)",
+    "notes": "BLOCKER: metadata-only stub (52 'Method not found @' strings); 55 m_Script refs across 4 types (SkeletonGraphic 24, SpineAtlasAsset 13, SkeletonDataAsset 13, SkeletonSubmeshGraphic 5). Real spine-unity.dll must be sourced from the original project.",
+    "stub": {
+     "typedefs": 131,
+     "methods": 974,
+     "il_methods": 874,
+     "empty_or_ret_only": 6,
+     "method_not_found_strings": 42,
+     "assembly_version": "0.0.0.0"
+    },
+    "refs": {
+     "guid_refs_total": 55,
+     "files": [
+      "Assets/MonoBehaviour/Onani_Atlas.asset",
+      "Assets/MonoBehaviour/Onani_SkeletonData.asset",
+      "Assets/MonoBehaviour/Sleep_Body1_Atlas.asset",
+      "Assets/MonoBehaviour/Sleep_Body1_SkeletonData.asset",
+      "Assets/MonoBehaviour/Sleep_Body2-1_Boobs_Atlas.asset",
+      "Assets/MonoBehaviour/Sleep_Body2-1_Boobs_SkeletonData.asset",
+      "Assets/MonoBehaviour/Sleep_Body2-1_Face_Atlas.asset",
+      "Assets/MonoBehaviour/Sleep_Body2-1_Face_SkeletonData.asset",
+      "Assets/MonoBehaviour/arin_1_Atlas.asset",
+      "Assets/MonoBehaviour/arin_1_SkeletonData.asset",
+      "Assets/MonoBehaviour/arin_2-1_Atlas.asset",
+      "Assets/MonoBehaviour/arin_2-1_SkeletonData.asset",
+      "Assets/MonoBehaviour/arin_2-2_Atlas.asset",
+      "Assets/MonoBehaviour/arin_2-2_SkeletonData.asset",
+      "Assets/MonoBehaviour/arin_3_Atlas.asset",
+      "Assets/MonoBehaviour/arin_3_SkeletonData.asset",
+      "Assets/MonoBehaviour/arin_Hand_Atlas.asset",
+      "Assets/MonoBehaviour/arin_Hand_SkeletonData.asset",
+      "Assets/MonoBehaviour/arin_title_Atlas.asset",
+      "Assets/MonoBehaviour/arin_title_SkeletonData.asset",
+      "Assets/MonoBehaviour/cut_4_Atlas.asset",
+      "Assets/MonoBehaviour/cut_4_SkeletonData.asset",
+      "Assets/MonoBehaviour/cut_face2_Atlas.asset",
+      "Assets/MonoBehaviour/cut_face2_Atlas_0.asset",
+      "Assets/MonoBehaviour/cut_face2_SkeletonData.asset",
+      "Assets/MonoBehaviour/cut_face2_SkeletonData_0.asset",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/StartMenu.unity"
+     ],
+     "file_count": 29,
+     "fileids": [
+      {
+       "fileID": 24781309,
+       "count": 24,
+       "types": [
+        "Spine.Unity.SkeletonGraphic"
+       ]
+      },
+      {
+       "fileID": 1497261852,
+       "count": 13,
+       "types": [
+        "Spine.Unity.SpineAtlasAsset"
+       ]
+      },
+      {
+       "fileID": 106799970,
+       "count": 13,
+       "types": [
+        "Spine.Unity.SkeletonDataAsset"
+       ]
+      },
+      {
+       "fileID": -510174475,
+       "count": 5,
+       "types": [
+        "Spine.Unity.SkeletonSubmeshGraphic"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "meta": {
+   "normalized_template_count": 1,
+   "template_hashes": [
+    "2070e5d80f09006827ba873e81170b79fab5b386510198519876d1e74ba3d18a"
+   ],
+   "dlls_missing_meta": [],
+   "distinct_guids": 24
+  },
+  "assembly_info": {
+   "files": [],
+   "assembly_attribute_sites": [],
+   "duplicate_attribute_names": {}
+  },
+  "consent_module": {
+   "dll_present": false,
+   "meta_present": false
+  },
+  "missing_cs_meta": {
+   "count": 68,
+   "files": [
+    "Assets/Editor/iOSBuild.cs",
+    "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+    "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+    "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+    "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+    "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+    "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+    "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+    "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+    "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+    "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+    "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs",
+    "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs",
+    "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+    "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+    "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+    "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs",
+    "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs",
+    "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+    "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs",
+    "Assets/Scripts/Assembly-CSharp/StatusRow.cs",
+    "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs",
+    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+    "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs",
+    "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs",
+    "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs",
+    "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs",
+    "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs",
+    "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs"
+   ]
+  },
+  "checks": [
+   {
+    "name": "prep_project_ran_editor_enabled_for_all_plugins",
+    "ok": true,
+    "detail": "dlls=24 editor_enabled=24"
+   },
+   {
+    "name": "prep_duplicate_assemblyinfo_dropped",
+    "ok": true,
+    "detail": "files=0 attrs=0"
+   },
+   {
+    "name": "prep_unity_consent_module_dropped",
+    "ok": true,
+    "detail": "{'dll_present': False, 'meta_present': False}"
+   },
+   {
+    "name": "no_missing_plugin_metas",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "plugin_meta_template_uniform",
+    "ok": true,
+    "detail": "templates=1"
+   }
+  ]
+ }
+}

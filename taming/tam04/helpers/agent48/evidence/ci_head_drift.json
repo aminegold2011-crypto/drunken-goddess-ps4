@@ -1,0 +1,75 @@
+{
+ "tool": "agent-48 tam04 helper independent reproduction",
+ "finding": "owner overlay taming/project (agent-56/tam04 a794459) built for CI 8a37e22 is incompatible with CI main 4fcdb10",
+ "independently_also_reported_by": ["agent-15", "agent-34"],
+ "source_export": {
+  "artifact_id": 18249570915,
+  "run_id": 52768422933,
+  "outer_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+  "inner_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02"
+ },
+ "ci_baseline_8a37e22": {
+  "prepare_stdout": "Prepared UnityProject: 387 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1 / prepare_project OK: extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False",
+  "post_overlay_apply": "overlay OK: files=96 bytes=927819 dry_run=False",
+  "validate_taming_project_exit": 1,
+  "validate_preflight": {
+   "scripts": 387,
+   "plugin_dlls": 24,
+   "scenes": 9,
+   "hard_marker_files": 6,
+   "hard_marker_occurrences": 18,
+   "zero_byte": 1,
+   "missing_cs_meta": 0,
+   "dummy_shaders": 59,
+   "errors": 1,
+   "warnings": 2,
+   "error_detail": "FAIL: 6 C# file(s) contain unrecovered IL markers that cannot compile (upstream tam02)",
+   "warnings_detail": ["WARN: 1 zero-byte C# file(s): Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs", "WARN: 59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs"]
+  },
+  "owner_verify_project_exit": 0,
+  "owner_verify_stdout": "tam04 verify: PASS (95 checks, 0 failures, cs=397 plugin_dlls=24 scenes=9)"
+ },
+ "ci_head_4fcdb10": {
+  "commit": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+  "commit_date": "2026-12-30 14:32:05 +0000",
+  "commit_subject": "Taming decompile guard: ignore/remove empty generated _PrivateImplementationDetails_.cs",
+  "delta": {
+   "prepare_project.py DROP_FILES adds": "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+   "validate_taming_project.py DROPPED_FILES adds": ["Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs", "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"]
+  },
+  "prepare_stdout": "Prepared UnityProject: 386 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1 / prepare_project OK: extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False",
+  "baseline_counts": {"cs": 396, "metas": 3552, "missing_cs_meta": 67, "plugin_dlls": 24},
+  "post_overlay_apply": "overlay OK: files=96 bytes=927819 dry_run=False",
+  "post_overlay_counts": {"cs": 396, "metas": 3620, "cs_meta_files": 397, "orphan_cs_metas": ["Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"]},
+  "validate_taming_project_exit": 1,
+  "validate_preflight": {
+   "scripts": 386,
+   "firstpass": 9,
+   "plugin_dlls": 24,
+   "scenes": 9,
+   "hard_marker_files": 6,
+   "zero_byte": 0,
+   "missing_cs_meta": 0,
+   "dummy_shaders": 59,
+   "errors": 2,
+   "warnings": 1,
+   "extra_error": "FAIL: duplicate exported file must be dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+  },
+  "owner_verify_project_exit": 1,
+  "owner_verify_stdout": ["FAIL: scripts.zero_byte_has_meta: None", "tam04 verify: FAIL (95 checks, 1 failures, cs=396 plugin_dlls=24 scenes=9)"],
+  "overlay_orphan_meta": {
+   "path": "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+   "bytes": 278,
+   "sha256": "14b79ed9eac7768a858f2d783b5ddb95cc27ac94bf1c841e24c24e653e7145d4"
+  }
+ },
+ "suggested_fix": "Either pin CI/prepare_project to 8a37e22 or rebase overlay to 4fcdb10: remove that one .cs.meta from taming/project (96->95 files, 927819->927541 B, 68->67 add), update manifest/README/verify_project expectations from 397/68 to 396/67, and make the applier skip the meta when the target .cs is absent. agent-15/34 are delivering the rebase proposal; agent-48 matrix is unaffected because it audits DLL/meta/reference invariants (identical on both baselines).",
+ "evidence_logs": [
+  "evidence/prepare_8a37e22.log",
+  "evidence/prepare_4fcdb10.log",
+  "evidence/validate_8a37e22_post.txt",
+  "evidence/verify_owner_8a37e22_post.txt",
+  "evidence/validate_4fcdb10_post.txt",
+  "evidence/verify_owner_4fcdb10_post.txt"
+ ]
+}
