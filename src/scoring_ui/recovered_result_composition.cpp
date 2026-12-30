@@ -1,7 +1,10 @@
 // Recovered result-screen composition (task p16, helper agent-48).
 //
-// Mirrors the p07 reference model (tools/gameplay/p07_scoring_model.py) and
-// the recovered vectors in analysis/gameplay/scoring_vectors.json.
+// Native-exactness fixes by agent-7 cross-checked against the independent
+// agent-4 oracle/vectors (analysis/gameplay/p16_agent4_result_ui_vectors.json)
+// in tests/scoring_ui/test_p16_agent7_result_ui_crosscheck.cpp. Tick mirrors
+// the native SSE instruction order/precision; trigger-adapter tests continue
+// to run the p07 vectors in analysis/gameplay/scoring_vectors.json.
 
 #include "scoring_ui/recovered_result_composition.h"
 
@@ -113,15 +116,39 @@ float f32_div(float a, float b)
     return r;
 }
 
-float clamp_unit(float v)
+// Explicit double precision helpers (SSE2 subsd/mulsd/addsd rounding points)
+// so an FMA-capable target (e.g. PS4 Jaguar) cannot contract the fade
+// interpolation into a fused multiply-add. Native Tick 0x144e761a7..1ee emits
+// separate subsd/mulsd/addsd instructions.
+double f64_add(double a, double b)
 {
-    if (v < 0.0f) {
-        return 0.0f;
-    }
-    if (v > 1.0f) {
-        return 1.0f;
-    }
-    return v;
+    volatile double r = a + b;
+    return r;
+}
+
+double f64_sub(double a, double b)
+{
+    volatile double r = a - b;
+    return r;
+}
+
+double f64_mul(double a, double b)
+{
+    volatile double r = a * b;
+    return r;
+}
+
+// x86 MINSS/MAXSS operand semantics: if either operand is NaN the result is
+// the second operand (src). This is why a NaN dt becomes alpha=1.0 after
+// `minss alpha, 1.0; maxss alpha, 0.0` in native Overkill_Tick.
+float minss(float a, float b)
+{
+    return (a < b) ? a : b;
+}
+
+float maxss(float a, float b)
+{
+    return (a > b) ? a : b;
 }
 
 }  // namespace
@@ -248,8 +275,8 @@ void OverkillWidgetState::show_start()
     state_word_ = 0x0001u;
     elapsed_ = 0.0f;
     opacity_ = 0.0f;
-    x_ = slide_offset_x_;
-    y_ = 0.0f;
+    x_ = static_cast<double>(slide_offset_x_);
+    y_ = 0.0;
     removed_ = false;
 }
 
@@ -270,29 +297,41 @@ void OverkillWidgetState::tick(float dt)
 {
     const float step = dt;
     if (slide_active()) {
+        // 0x144e76229: addss elapsed; comiss duration,0; jbe -> alpha=1.0;
+        // else divss/minss(1.0)/maxss(0.0).
         elapsed_ = f32_add(elapsed_, step);
         float alpha = 1.0f;
         if (slide_duration_ > 0.0f) {
-            alpha = clamp_unit(f32_div(elapsed_, slide_duration_));
+            alpha = maxss(minss(f32_div(elapsed_, slide_duration_), 1.0f), 0.0f);
         }
         opacity_ = alpha;
-        x_ = f32_mul(slide_offset_x_, f32_sub(1.0f, alpha));
-        y_ = 0.0f;
+        // 0x144e7627a: movaps xmm0, offset; mulss xmm0, alpha;
+        // subss offset, xmm0; cvtps2pd -> double translation.
+        x_ = static_cast<double>(
+            f32_sub(slide_offset_x_, f32_mul(slide_offset_x_, alpha)));
+        y_ = 0.0;
         if (alpha >= 1.0f) {
-            state_word_ = 0;
+            state_word_ &= ~0x00FFu;
         }
     } else if (fade_active()) {
+        // 0x144e76165: addss elapsed; divss by fadeDuration; minss(1.0);
+        // maxss(0.0) unconditionally (NaN/fade<=0 resolve through SSE order).
         elapsed_ = f32_add(elapsed_, step);
-        float progress = 1.0f;
-        if (fade_duration_ > 0.0f) {
-            progress = clamp_unit(f32_div(elapsed_, fade_duration_));
-        }
-        opacity_ = f32_mul(saved_opacity_, f32_sub(1.0f, progress));
-        const float dx = f32_sub(slide_offset_x_, saved_x_);
-        x_ = f32_add(f32_mul(dx, progress), saved_x_);
-        y_ = f32_mul(saved_y_, f32_sub(1.0f, progress));
-        if (progress >= 1.0f) {
-            state_word_ = 0;
+        const float alpha =
+            maxss(minss(f32_div(elapsed_, fade_duration_), 1.0f), 0.0f);
+        // 0x144e76197: mulss(savedOpacity, alpha); subss(savedOpacity, product).
+        opacity_ = f32_sub(saved_opacity_, f32_mul(saved_opacity_, alpha));
+        // 0x144e761ca..dd: cvtss2sd alpha; translation interpolation in double
+        // precision: x = (offset - savedX) * alpha + savedX; y = savedY - savedY * alpha.
+        const double alpha_d = static_cast<double>(alpha);
+        const double offset_d = static_cast<double>(slide_offset_x_);
+        const double saved_x = saved_x_;
+        const double saved_y = saved_y_;
+        const double dx = f64_sub(offset_d, saved_x);
+        x_ = f64_add(f64_mul(dx, alpha_d), saved_x);
+        y_ = f64_sub(saved_y, f64_mul(saved_y, alpha_d));
+        if (alpha >= 1.0f) {
+            state_word_ &= ~0xFF00u;
             removed_ = true;
         }
     }
@@ -485,10 +524,15 @@ const CoinAnimationConstants& coin_animation_constants()
 
 double board_count_up_play_rate(double count_up_length, double end_time, double duration)
 {
-    if (!(duration > 0.0)) {
+    // Native U13: operands are float32 (mulss/divss). The non-positive
+    // Duration fallback is `duration <= 0.0`; NaN is not <= 0 and propagates.
+    const float d = static_cast<float>(duration);
+    if (d <= 0.0f) {
         return 1.0;
     }
-    return count_up_length * end_time / duration;
+    const float length = static_cast<float>(count_up_length);
+    const float numerator = f32_mul(length, static_cast<float>(end_time));
+    return static_cast<double>(f32_div(numerator, d));
 }
 
 // ---- H10 / U14 / U15 / U16 result-screen scripts --------------------------
