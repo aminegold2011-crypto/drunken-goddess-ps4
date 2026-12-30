@@ -1,0 +1,72 @@
+{
+ "schema": "dgps4.p07_agent4_probe/1",
+ "ok": true,
+ "exe_checked": true,
+ "checks": [
+  {
+   "name": "event_flow_rederive",
+   "ok": true,
+   "skipped": false,
+   "info": {
+    "source_files": 9,
+    "assets": 127,
+    "detail_scripts": 24,
+    "result_classes": 29,
+    "event_data_sha256": "b007ff9d3b27e6217b02c1693d4532137df67f2930beff398ff198c53aa55424",
+    "exact_rederivation": true
+   },
+   "failures": []
+  },
+  {
+   "name": "bp_flow_artifact",
+   "ok": true,
+   "skipped": false,
+   "info": {
+    "packages": 16,
+    "detail_packages": 7,
+    "summary_packages": 9,
+    "statements": 875,
+    "bp_data_sha256": "70139fddc607ba70d7232bc7223aca8875294de1382bce648cdcc6d6bdff7fb0"
+   },
+   "failures": []
+  },
+  {
+   "name": "bp_raw_dumps",
+   "ok": true,
+   "skipped": false,
+   "info": {
+    "bpdump_all.json": {
+     "bytes": 1894321,
+     "sha256": "ff59c8ed173ae984b1d30e56810325f94d9946655b8e67cb089e2a9a5d9f7e50"
+    },
+    "dump_wbmaingame.json": {
+     "bytes": 12333,
+     "sha256": "ee24efdb55f10eb27d4c206baffb95da4e287a36c88a7180d35227117bd8d5ae"
+    }
+   },
+   "failures": []
+  },
+  {
+   "name": "native_anchors",
+   "ok": true,
+   "skipped": false,
+   "info": {
+    "functions": 23,
+    "pdata_functions": 19,
+    "pdata_ranges": 22,
+    "call_sites": 106,
+    "landmarks": 50,
+    "strings": 4,
+    "vtables": 2,
+    "exception_entries": 458625,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+   },
+   "failures": []
+  }
+ ],
+ "totals": {
+  "checks": 4,
+  "failed": 0,
+  "skipped": 0
+ }
+}

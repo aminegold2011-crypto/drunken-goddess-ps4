@@ -1,0 +1,1154 @@
+{
+ "schema": "dgps4.p07_agent4_native_anchors/1",
+ "title": "p07 agent-4 native exe anchors for result-screen commands/widgets and coin reward",
+ "exe": {
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "bytes": 151393064,
+  "image_base": 5368709120,
+  "image_size": 155049984
+ },
+ "generator": "one-time pefile 2024.8.26 + capstone 5.0.7 disassembly; verified stdlib-only by tools/rev/p07_agent4_probe.py",
+ "notes": [
+  "pdata_ranges lists exact IMAGE_DIRECTORY_ENTRY_EXCEPTION RUNTIME_FUNCTION ranges; entries after the first in a function are chained unwind records (UNW_FLAG_CHAININFO).",
+  "StatusCheckButton_* names follow owner doc scoring_recovered.md lines 357-359; the executable has no symbol names, so names are labels attached to verified byte-level anchors (HandleClicked phase==3 branch to OpenHandCheck else OpenStatusCheck)."
+ ],
+ "functions": [
+  {
+   "name": "ShowOverkillBonus",
+   "va": 5450015376,
+   "end": 5450015942,
+   "size": 566,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450015376,
+     5450015942
+    ]
+   ],
+   "sha256": "3364d60147b9380bd3f5944bac702da5f751291891befb3bf7a988b5f67d567b",
+   "call_sites": [
+    {
+     "va": 5450015391,
+     "target": 5449376144
+    },
+    {
+     "va": 5450015411,
+     "target": 5389608464
+    },
+    {
+     "va": 5450015440,
+     "target": 5447765856
+    },
+    {
+     "va": 5450015465,
+     "target": 5449850720
+    },
+    {
+     "va": 5450015520,
+     "target": 5387029520
+    },
+    {
+     "va": 5450015545,
+     "target": 5449850720
+    },
+    {
+     "va": 5450015560,
+     "target": 5387338800
+    },
+    {
+     "va": 5450015584,
+     "target": 5433450656
+    },
+    {
+     "va": 5450015672,
+     "target": 5389787808
+    },
+    {
+     "va": 5450015707,
+     "target": 5449850176
+    },
+    {
+     "va": 5450015722,
+     "target": 5449490752
+    },
+    {
+     "va": 5450015805,
+     "target": 5389787808
+    },
+    {
+     "va": 5450015840,
+     "target": 5449850000
+    },
+    {
+     "va": 5450015855,
+     "target": 5449490752
+    },
+    {
+     "va": 5450015900,
+     "target": 5449849792
+    },
+    {
+     "va": 5450015912,
+     "target": 5450982080
+    },
+    {
+     "va": 5450015927,
+     "target": 5450982272
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450015450,
+     "len": 7,
+     "bytes_hex": "4c8d05c7f3ba02"
+    },
+    {
+     "va": 5450015816,
+     "len": 6,
+     "bytes_hex": "ff9070010000"
+    },
+    {
+     "va": 5450015912,
+     "len": 5,
+     "bytes_hex": "e813be0e00"
+    },
+    {
+     "va": 5450015927,
+     "len": 5,
+     "bytes_hex": "e8c4be0e00"
+    }
+   ],
+   "strings": [
+    {
+     "va": 5495821992,
+     "text": "ShowOverkillBonus"
+    }
+   ]
+  },
+  {
+   "name": "HideOverkillBonus",
+   "va": 5450015232,
+   "end": 5450015368,
+   "size": 136,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450015232,
+     5450015368
+    ]
+   ],
+   "sha256": "5247ad4f0a8c0a2ad16bc663286a3e9af3f6ae2c496cb5f6cbe14111e436edbe",
+   "call_sites": [
+    {
+     "va": 5450015243,
+     "target": 5449490752
+    },
+    {
+     "va": 5450015270,
+     "target": 5389787808
+    },
+    {
+     "va": 5450015302,
+     "target": 5449850176
+    },
+    {
+     "va": 5450015317,
+     "target": 5449490752
+    },
+    {
+     "va": 5450015355,
+     "target": 5450982176
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450015290,
+     "len": 7,
+     "bytes_hex": "4c8d058ff4ba02"
+    },
+    {
+     "va": 5450015355,
+     "len": 5,
+     "bytes_hex": "e8a0c00e00"
+    }
+   ],
+   "strings": [
+    {
+     "va": 5495822032,
+     "text": "HideOverkillBonus"
+    }
+   ]
+  },
+  {
+   "name": "ShowGrowthScreen",
+   "va": 5450002224,
+   "end": 5450003077,
+   "size": 853,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450002224,
+     5450003077
+    ]
+   ],
+   "sha256": "1f221fe597f06f54b433972b2bc0bfab90cadf5b0f92f2d9aa96fc3804e78655",
+   "call_sites": [
+    {
+     "va": 5450002237,
+     "target": 5450002080
+    },
+    {
+     "va": 5450002251,
+     "target": 5449376144
+    },
+    {
+     "va": 5450002271,
+     "target": 5389608464
+    },
+    {
+     "va": 5450002300,
+     "target": 5447765856
+    },
+    {
+     "va": 5450002325,
+     "target": 5449850720
+    },
+    {
+     "va": 5450002380,
+     "target": 5387029520
+    },
+    {
+     "va": 5450002405,
+     "target": 5449850720
+    },
+    {
+     "va": 5450002420,
+     "target": 5387338800
+    },
+    {
+     "va": 5450002452,
+     "target": 5433450656
+    },
+    {
+     "va": 5450002565,
+     "target": 5389787808
+    },
+    {
+     "va": 5450002588,
+     "target": 5449850000
+    },
+    {
+     "va": 5450002607,
+     "target": 5449448288
+    },
+    {
+     "va": 5450002662,
+     "target": 5389787808
+    },
+    {
+     "va": 5450002679,
+     "target": 5450915664
+    },
+    {
+     "va": 5450002694,
+     "target": 5450915680
+    },
+    {
+     "va": 5450002720,
+     "target": 5449802704
+    },
+    {
+     "va": 5450002742,
+     "target": 5449849792
+    },
+    {
+     "va": 5450002768,
+     "target": 5449850848
+    },
+    {
+     "va": 5450002920,
+     "target": 5449850848
+    },
+    {
+     "va": 5450002960,
+     "target": 5449431616
+    },
+    {
+     "va": 5450002985,
+     "target": 5389787808
+    },
+    {
+     "va": 5450002999,
+     "target": 5449431616
+    },
+    {
+     "va": 5450003054,
+     "target": 5418021600
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450002310,
+     "len": 7,
+     "bytes_hex": "4c8d058b24bb02"
+    },
+    {
+     "va": 5450002667,
+     "len": 12,
+     "bytes_hex": "33d24889bba8000000488bcf"
+    },
+    {
+     "va": 5450002679,
+     "len": 5,
+     "bytes_hex": "e854ee0d00"
+    },
+    {
+     "va": 5450002694,
+     "len": 5,
+     "bytes_hex": "e855ee0d00"
+    },
+    {
+     "va": 5450002708,
+     "len": 6,
+     "bytes_hex": "ff90e8020000"
+    },
+    {
+     "va": 5450002725,
+     "len": 7,
+     "bytes_hex": "488d15ec22bb02"
+    },
+    {
+     "va": 5450002742,
+     "len": 5,
+     "bytes_hex": "e885aafdff"
+    }
+   ],
+   "strings": [
+    {
+     "va": 5495821336,
+     "text": "ShowGrowthScreen"
+    }
+   ]
+  },
+  {
+   "name": "ShowLevelUp",
+   "va": 5450010800,
+   "end": 5450011350,
+   "size": 550,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450010800,
+     5450011350
+    ]
+   ],
+   "sha256": "027975bc528a70e08a3624160f4838b925bfd1c04d0844e07d41bf2e4c2c86d1",
+   "call_sites": [
+    {
+     "va": 5450010818,
+     "target": 5450010384
+    },
+    {
+     "va": 5450010826,
+     "target": 5449803104
+    },
+    {
+     "va": 5450010847,
+     "target": 5449376144
+    },
+    {
+     "va": 5450010867,
+     "target": 5389608464
+    },
+    {
+     "va": 5450010908,
+     "target": 5448959040
+    },
+    {
+     "va": 5450010933,
+     "target": 5449850720
+    },
+    {
+     "va": 5450010988,
+     "target": 5387029520
+    },
+    {
+     "va": 5450011013,
+     "target": 5449850720
+    },
+    {
+     "va": 5450011028,
+     "target": 5387338800
+    },
+    {
+     "va": 5450011057,
+     "target": 5433450656
+    },
+    {
+     "va": 5450011170,
+     "target": 5389787808
+    },
+    {
+     "va": 5450011193,
+     "target": 5449850000
+    },
+    {
+     "va": 5450011212,
+     "target": 5449448288
+    },
+    {
+     "va": 5450011267,
+     "target": 5389787808
+    },
+    {
+     "va": 5450011284,
+     "target": 5450915664
+    },
+    {
+     "va": 5450011314,
+     "target": 5440559936
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450010918,
+     "len": 7,
+     "bytes_hex": "4c8d05cb04bb02"
+    },
+    {
+     "va": 5450011272,
+     "len": 12,
+     "bytes_hex": "b2014889b3a0000000488bce"
+    },
+    {
+     "va": 5450011284,
+     "len": 5,
+     "bytes_hex": "e8b7cc0d00"
+    }
+   ],
+   "strings": [
+    {
+     "va": 5495821816,
+     "text": "ShowLevelUp"
+    }
+   ]
+  },
+  {
+   "name": "ShowGrowthScreenLeftOnly_vfunc",
+   "va": 5450003136,
+   "end": 5450003174,
+   "size": 38,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450003136,
+     5450003174
+    ]
+   ],
+   "sha256": "7df41d223ee741cb125865f797cd8ed2c1e18d705c7cacfc4c773e6831038464",
+   "call_sites": [
+    {
+     "va": 5450003145,
+     "target": 5387583104
+    },
+    {
+     "va": 5450003156,
+     "target": 5450915680
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450003156,
+     "len": 5,
+     "bytes_hex": "e887ec0d00"
+    },
+    {
+     "va": 5450003161,
+     "len": 7,
+     "bytes_hex": "c6834003000001"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "GrowthScreenWidget_parent_slot_2e8",
+   "va": 5440510000,
+   "end": 5440510003,
+   "size": 3,
+   "pdata": false,
+   "pdata_ranges": [],
+   "sha256": "b6cbececf1b07e74f37d57710c68c31f0b92cb08d51093252b321b07542e177b",
+   "call_sites": [],
+   "landmarks": [
+    {
+     "va": 5440510000,
+     "len": 3,
+     "bytes_hex": "c20000"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "GrowthScreenWidget_SetIsLevelUpOnly",
+   "va": 5450915664,
+   "end": 5450915671,
+   "size": 7,
+   "pdata": false,
+   "pdata_ranges": [],
+   "sha256": "b06bfb091774f797835d4ab8c2b320b5a23543b36eced2737c35ebb0b818c9d4",
+   "call_sites": [],
+   "landmarks": [
+    {
+     "va": 5450915664,
+     "len": 7,
+     "bytes_hex": "889128030000c3"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "GrowthScreenWidget_SetRetryText",
+   "va": 5450915680,
+   "end": 5450915783,
+   "size": 103,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450915680,
+     5450915783
+    ]
+   ],
+   "sha256": "6af5c439ecb05b13d1bace7c7d0222107466ac637b4cf7ff2ae925ce831c6fdf",
+   "call_sites": [],
+   "landmarks": [
+    {
+     "va": 5450915716,
+     "len": 7,
+     "bytes_hex": "48898b30030000"
+    },
+    {
+     "va": 5450915766,
+     "len": 6,
+     "bytes_hex": "898338030000"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "ResolveRetryButtonText",
+   "va": 5450915520,
+   "end": 5450915654,
+   "size": 134,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450915520,
+     5450915654
+    ]
+   ],
+   "sha256": "0e88aff1cca44b1be5801edd4d386f2cbd7d68432ab27bdab09267f7e47b3b9b",
+   "call_sites": [
+    {
+     "va": 5450915550,
+     "target": 5387583104
+    },
+    {
+     "va": 5450915594,
+     "target": 5387607344
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450915535,
+     "len": 7,
+     "bytes_hex": "80b94003000000"
+    },
+    {
+     "va": 5450915584,
+     "len": 7,
+     "bytes_hex": "488db930030000"
+    },
+    {
+     "va": 5450915608,
+     "len": 4,
+     "bytes_hex": "480f45fe"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "IsLevelUpOnly_exec",
+   "va": 5449595552,
+   "end": 5449595584,
+   "size": 32,
+   "pdata": false,
+   "pdata_ranges": [],
+   "sha256": "bb3641445e79fd8eb181c9028f914bdc82b18bc1d22f57dda93f9df53782e0d5",
+   "call_sites": [],
+   "landmarks": [
+    {
+     "va": 5449595573,
+     "len": 8,
+     "bytes_hex": "0fb6812803000041"
+    },
+    {
+     "va": 5449595580,
+     "len": 3,
+     "bytes_hex": "418800"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "SetupChallengeGameOver_exec",
+   "va": 5449620752,
+   "end": 5449620795,
+   "size": 43,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5449620752,
+     5449620795
+    ]
+   ],
+   "sha256": "991486d27a6566b724df058d3189190ac91b92deb9bf4d54c536b90a9429713d",
+   "call_sites": [
+    {
+     "va": 5449620782,
+     "target": 5450915792
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5449620782,
+     "len": 5,
+     "bytes_hex": "e89dc21300"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "CalcVictoryCoinReward",
+   "va": 5450420912,
+   "end": 5450421220,
+   "size": 308,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450420912,
+     5450421220
+    ]
+   ],
+   "sha256": "12c2e6ad3bb7872a08a2200307188f45d5394385a4bbcf66df46e0b496e14c38",
+   "call_sites": [
+    {
+     "va": 5450421017,
+     "target": 5450438624
+    },
+    {
+     "va": 5450421030,
+     "target": 5450541184
+    },
+    {
+     "va": 5450421072,
+     "target": 5450442416
+    },
+    {
+     "va": 5450421095,
+     "target": 5450147024
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450421072,
+     "len": 5,
+     "bytes_hex": "e85b530000"
+    },
+    {
+     "va": 5450421167,
+     "len": 8,
+     "bytes_hex": "f20f5d15d9cdb601"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "IsFamOverkill",
+   "va": 5450442416,
+   "end": 5450442635,
+   "size": 219,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450442416,
+     5450442635
+    ]
+   ],
+   "sha256": "21052aaa00b161cb5a1f0ce575d6e82c36c5037bba9af380f5881753b3be4a26",
+   "call_sites": [
+    {
+     "va": 5450442472,
+     "target": 5389787808
+    },
+    {
+     "va": 5450442485,
+     "target": 5450147024
+    }
+   ],
+   "landmarks": [],
+   "strings": []
+  },
+  {
+   "name": "AddCoin_thunk",
+   "va": 5449560848,
+   "end": 5449561015,
+   "size": 167,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5449560848,
+     5449561015
+    ]
+   ],
+   "sha256": "ef1ba113e60ff0b4993f8400c7f409fca9ca9c9c02caeb960b3dac096781916b",
+   "call_sites": [
+    {
+     "va": 5449560875,
+     "target": 5390327040
+    },
+    {
+     "va": 5449560898,
+     "target": 5390554448
+    },
+    {
+     "va": 5449560928,
+     "target": 5390554496
+    },
+    {
+     "va": 5449560994,
+     "target": 5450573840
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5449560994,
+     "len": 5,
+     "bytes_hex": "e869740f00"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "SetCoin_wrapper",
+   "va": 5450573840,
+   "end": 5450573856,
+   "size": 16,
+   "pdata": false,
+   "pdata_ranges": [],
+   "sha256": "19f86ef4e3d48ea74f780a677e6c04217a6cb5541239e2bdcd34f72903891e62",
+   "call_sites": [],
+   "landmarks": [
+    {
+     "va": 5450573840,
+     "len": 8,
+     "bytes_hex": "41b001e908000000"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "AddCoinHelper",
+   "va": 5450573856,
+   "end": 5450573971,
+   "size": 115,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450573856,
+     5450573971
+    ]
+   ],
+   "sha256": "ab66257bcf900410bc5a762cbd40b3dc0395117702097bc751e539e5a378ac19",
+   "call_sites": [
+    {
+     "va": 5450573950,
+     "target": 5405421232
+    },
+    {
+     "va": 5450573958,
+     "target": 5418014640
+    }
+   ],
+   "landmarks": [],
+   "strings": []
+  },
+  {
+   "name": "OverkillBonus_show_impl",
+   "va": 5450982080,
+   "end": 5450982161,
+   "size": 81,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450982080,
+     5450982161
+    ]
+   ],
+   "sha256": "b6eead455235353482309697bbdaf28a2f821b71edcfcdfd39c088ce8d4751cd",
+   "call_sites": [
+    {
+     "va": 5450982111,
+     "target": 5433320208
+    },
+    {
+     "va": 5450982150,
+     "target": 5433320720
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450982089,
+     "len": 9,
+     "bytes_hex": "66c781a00400000100"
+    },
+    {
+     "va": 5450982101,
+     "len": 10,
+     "bytes_hex": "c7818804000000000000"
+    },
+    {
+     "va": 5450982116,
+     "len": 8,
+     "bytes_hex": "f30f108374040000"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "OverkillBonus_hide_impl",
+   "va": 5450982176,
+   "end": 5450982272,
+   "size": 96,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450982176,
+     5450982272
+    ]
+   ],
+   "sha256": "1d9995896ab4ab1a4a4544f0141d7f1b5b7d1c1d769eca9ae61feaab414240d2",
+   "call_sites": [
+    {
+     "va": 5450982204,
+     "target": 5433229184
+    },
+    {
+     "va": 5450982220,
+     "target": 5392746784
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5450982185,
+     "len": 9,
+     "bytes_hex": "66c781a00400000001"
+    },
+    {
+     "va": 5450982253,
+     "len": 6,
+     "bytes_hex": "ff90c0020000"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "OverkillBonus_set_text_impl",
+   "va": 5450982272,
+   "end": 5450982303,
+   "size": 31,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5450982272,
+     5450982303
+    ]
+   ],
+   "sha256": "ffdac2d6499398f9058e7413994fdff7bb0e82ef921a5cb3915107ece11ff166",
+   "call_sites": [],
+   "landmarks": [
+    {
+     "va": 5450982282,
+     "len": 7,
+     "bytes_hex": "488b9980040000"
+    },
+    {
+     "va": 5450982292,
+     "len": 3,
+     "bytes_hex": "4885db"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "StatusCheckButton_HandleClicked",
+   "va": 5451058944,
+   "end": 5451059111,
+   "size": 167,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5451058944,
+     5451058977
+    ],
+    [
+     5451058977,
+     5451059068
+    ],
+    [
+     5451059068,
+     5451059105
+    ],
+    [
+     5451059105,
+     5451059111
+    ]
+   ],
+   "sha256": "1a504409ed14a9b00eb9b72997ac90b41e9fe0c611f596fab3d99626b071cb6e",
+   "call_sites": [
+    {
+     "va": 5451058991,
+     "target": 5450252064
+    },
+    {
+     "va": 5451059039,
+     "target": 5389787808
+    },
+    {
+     "va": 5451059052,
+     "target": 5451077280
+    },
+    {
+     "va": 5451059082,
+     "target": 5389787808
+    },
+    {
+     "va": 5451059095,
+     "target": 5451080112
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5451059004,
+     "len": 7,
+     "bytes_hex": "80bb3803000003"
+    },
+    {
+     "va": 5451059052,
+     "len": 5,
+     "bytes_hex": "e82f470000"
+    },
+    {
+     "va": 5451059095,
+     "len": 5,
+     "bytes_hex": "e814520000"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "StatusCheckButton_OpenHandCheck",
+   "va": 5451077280,
+   "end": 5451077553,
+   "size": 273,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5451077280,
+     5451077553
+    ]
+   ],
+   "sha256": "3adc06db4cdcf8ab6f25d5f38530b44a51ec9fa695e01eb4d376c376b486760d",
+   "call_sites": [
+    {
+     "va": 5451077304,
+     "target": 5451063552
+    },
+    {
+     "va": 5451077341,
+     "target": 5418022544
+    },
+    {
+     "va": 5451077361,
+     "target": 5418708112
+    },
+    {
+     "va": 5451077391,
+     "target": 5451070144
+    },
+    {
+     "va": 5451077417,
+     "target": 5451075776
+    },
+    {
+     "va": 5451077429,
+     "target": 5451073776
+    },
+    {
+     "va": 5451077441,
+     "target": 5451070144
+    },
+    {
+     "va": 5451077454,
+     "target": 5450829008
+    },
+    {
+     "va": 5451077466,
+     "target": 5451070432
+    },
+    {
+     "va": 5451077498,
+     "target": 5389787808
+    },
+    {
+     "va": 5451077514,
+     "target": 5451077568
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5451077405,
+     "len": 7,
+     "bytes_hex": "80b8f005000000"
+    },
+    {
+     "va": 5451077503,
+     "len": 4,
+     "bytes_hex": "41b00348"
+    },
+    {
+     "va": 5451077514,
+     "len": 5,
+     "bytes_hex": "e831000000"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "StatusCheckButton_OpenStatusCheck",
+   "va": 5451080112,
+   "end": 5451080241,
+   "size": 129,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5451080112,
+     5451080241
+    ]
+   ],
+   "sha256": "feea5ac13fb4298c3784efc36d4d6c96d9411576dd307f7afcbdb6c0127a4ba9",
+   "call_sites": [
+    {
+     "va": 5451080136,
+     "target": 5451063552
+    },
+    {
+     "va": 5451080151,
+     "target": 5451068864
+    },
+    {
+     "va": 5451080185,
+     "target": 5389787808
+    },
+    {
+     "va": 5451080202,
+     "target": 5451077568
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5451080146,
+     "len": 5,
+     "bytes_hex": "b201488bce"
+    },
+    {
+     "va": 5451080190,
+     "len": 12,
+     "bytes_hex": "440fb6c7488d542440488bce"
+    }
+   ],
+   "strings": []
+  },
+  {
+   "name": "StatusCheckButton_IsHandCheckAvailable",
+   "va": 5451076480,
+   "end": 5451076596,
+   "size": 116,
+   "pdata": true,
+   "pdata_ranges": [
+    [
+     5451076480,
+     5451076596
+    ]
+   ],
+   "sha256": "711b90c170ff119e76917387d773ccca9b004784b1c1a5471aba9ada25966314",
+   "call_sites": [
+    {
+     "va": 5451076505,
+     "target": 5418022544
+    },
+    {
+     "va": 5451076521,
+     "target": 5418708112
+    },
+    {
+     "va": 5451076543,
+     "target": 5451070144
+    },
+    {
+     "va": 5451076565,
+     "target": 5451075776
+    }
+   ],
+   "landmarks": [
+    {
+     "va": 5451076490,
+     "len": 6,
+     "bytes_hex": "80796100488b"
+    },
+    {
+     "va": 5451076562,
+     "len": 8,
+     "bytes_hex": "488bcbe8e6fcffff"
+    },
+    {
+     "va": 5451076570,
+     "len": 2,
+     "bytes_hex": "3401"
+    }
+   ],
+   "strings": []
+  }
+ ],
+ "vtables": [
+  {
+   "name": "BCS_GrowthScreenWidget",
+   "vtable_va": 5495104136,
+   "slots_below_2e8": 93,
+   "slots_below_2e8_sha256": "67a49139bd5fe1728f1b29cc8575e9e11267a9137ca0522ae8b22062bb014280",
+   "slot_2d8": 5440538240,
+   "slot_2e0": 5449803520,
+   "slot_2e8": 5440510000,
+   "slot_2f0": 0
+  },
+  {
+   "name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+   "vtable_va": 5495104968,
+   "slots_below_2e8": 93,
+   "slots_below_2e8_sha256": "67a49139bd5fe1728f1b29cc8575e9e11267a9137ca0522ae8b22062bb014280",
+   "slot_2d8": 5440538240,
+   "slot_2e0": 5449803520,
+   "slot_2e8": 5450003136,
+   "slot_2f0": 0
+  }
+ ]
+}
