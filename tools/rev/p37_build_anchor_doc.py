@@ -152,6 +152,11 @@ def render(doc: dict, pins: dict, json_bytes: bytes) -> str:
                 f"`{f['end']}` | {f['size']:,} | {f['fragments']} | {md_cell(f['source'])} |"
             )
         add("")
+        add(
+            "`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded "
+            "function with no `.pdata` entry (see `Source`)."
+        )
+        add("")
         add("#### Claims")
         add("")
         add("| Claim id | Confidence | Status | Statement | Evidence | Notes / next probe |")

@@ -1,0 +1,238 @@
+{
+  "schema": "dgps4.evidence-ledger.v1",
+  "ledger_id": "p37-ue-runtime-anchors",
+  "title": "Evidence ledger for the UE5.8 runtime and reflection anchor map (p37)",
+  "task": "p37",
+  "agent": 8,
+  "generated_by": "tools/rev/ue_runtime_anchors.py",
+  "notes": "Companion ledger hash-pinning analysis/rev/ue_runtime_anchors.json, docs/rev/ue_runtime_anchors.md and tools/rev/pseudocode_excerpts.json. The anchor map JSON has schema dgps4.ue-runtime-anchors.v1 and is not itself an evidence ledger. The anchor map was generated from the original Windows shipping executable (151,393,064 bytes, sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082), which is never committed; its bytes are re-verified by running `python -X utf8 tools/rev/ue_runtime_anchors.py --check` with the original executable present.",
+  "claims": [
+    {
+      "id": "ANCHOR-MAP-001",
+      "statement": "analysis/rev/ue_runtime_anchors.json (154,057 bytes, sha256 8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f) uses schema dgps4.ue-runtime-anchors.v1 and contains 13 anchors, 50 functions, 43 claims (42 confirmed, 1 probable), 31 inline Ghidra 12.2 pseudocode excerpts, 2026 static assertions and a per-anchor confidence_counts object.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "xref",
+          "from": "tools/rev/ue_runtime_anchors.py",
+          "to": "analysis/rev/ue_runtime_anchors.json",
+          "kind": "generated-by",
+          "excerpt": "build_document() emits schema dgps4.ue-runtime-anchors.v1 with summary anchor_count=13, function_count=50, claim_count=43, excerpt_count=31, checks_passed=2026; anchor_confidence_counts={confirmed:12, probable:1}; claim_confidence_counts={confirmed:42, probable:1}; each anchor carries confidence_counts.",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        }
+      ],
+      "verification": {
+        "command": "python -X utf8 tools/rev/ue_runtime_anchors.py --check",
+        "sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f",
+        "artifact": "analysis/rev/ue_runtime_anchors.json",
+        "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f",
+        "expected_output": "OK: analysis/rev/ue_runtime_anchors.json is byte-identical (154057 bytes, sha256 8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f)",
+        "notes": "Requires the original shipping executable at the default cache path (or --exe); the executable is never committed."
+      }
+    },
+    {
+      "id": "ANCHOR-DOC-001",
+      "statement": "docs/rev/ue_runtime_anchors.md (124,163 bytes, sha256 9e27f345721123b209ca9ac009c34056f22e333d6b7bbaef670e4dd49f6b682a) is rendered deterministically from the anchor JSON by tools/rev/p37_build_anchor_doc.py and embeds the JSON payload size and sha256 8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f, per-anchor evidence, claims, function tables, excerpts and reproduction commands.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "xref",
+          "from": "tools/rev/p37_build_anchor_doc.py",
+          "to": "docs/rev/ue_runtime_anchors.md",
+          "kind": "rendered-from",
+          "excerpt": "render(doc, pins, json_bytes) writes the metadata table 'JSON payload | 154,057 bytes, sha256 8f14fe...' and the deterministic reproduction summary; --check compares the existing Markdown with a fresh render byte-for-byte.",
+          "artifact": "docs/rev/ue_runtime_anchors.md",
+          "artifact_sha256": "9e27f345721123b209ca9ac009c34056f22e333d6b7bbaef670e4dd49f6b682a"
+        }
+      ],
+      "verification": {
+        "command": "python -X utf8 tools/rev/p37_build_anchor_doc.py --check",
+        "sha256": "9e27f345721123b209ca9ac009c34056f22e333d6b7bbaef670e4dd49f6b682a",
+        "artifact": "docs/rev/ue_runtime_anchors.md",
+        "artifact_sha256": "9e27f345721123b209ca9ac009c34056f22e333d6b7bbaef670e4dd49f6b682a",
+        "expected_output": "OK: ue_runtime_anchors.md is byte-identical (124163 bytes, sha256 9e27f345721123b209ca9ac009c34056f22e333d6b7bbaef670e4dd49f6b682a)"
+      }
+    },
+    {
+      "id": "ANCHOR-PROCESS-EVENT-001",
+      "statement": "UObject::ProcessEvent is the single .pdata function 0x1414cf160-0x1414cf580, is UObject vtable 0x146978150 slot 74 at 0x1469783a0 (+0x250), constructs an FFrame via 0x1414c3280 at 0x1414cf397, and calls UFunction::Invoke 0x1413ee620 at 0x1414cf496.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "address",
+          "address": "0x1414cf160",
+          "binary": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "function": "UObject::ProcessEvent",
+          "rva": "0x14cf160",
+          "excerpt": "ProcessEvent bounds 0x1414cf160-0x1414cf580; vtable slot 0x146978150+0x250=0x1469783a0; call FFrame ctor 0x1414c3280 at 0x1414cf397; call UFunction::Invoke 0x1413ee620 at 0x1414cf496.",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        },
+        {
+          "type": "xref",
+          "from": "0x1414cf496",
+          "to": "0x1413ee620",
+          "kind": "call",
+          "excerpt": "direct call from ProcessEvent to UFunction::Invoke",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        }
+      ],
+      "verification": {
+        "command": "python -X utf8 tools/rev/ue_runtime_anchors.py --check",
+        "sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f",
+        "artifact": "analysis/rev/ue_runtime_anchors.json",
+        "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+      }
+    },
+    {
+      "id": "ANCHOR-GNATIVES-001",
+      "statement": "On disk the GNatives table at 0x148650550 has 255 slots (opcodes 0..254) all containing default handler 0x1414bfa10 and slot 255 contains non-pointer 0x800000000f4240; 91 exact 41-byte registration stubs at 0x140fa48e0-0x140fa6be0 encode 91 opcodes and 84 unique handlers, each compares its slot with default, writes its handler to the slot unconditionally, and skips the 0x14891b8a8 error write when the prior slot was default; the VM dispatch loop 0x1414c0670-0x1414c0712 loads GNatives 0x148650550 at 0x1414c067d and dispatches via 'mov r9,[rdi+r9*8]; call r9' at 0x1414c06fe/0x1414c0702.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "address",
+          "address": "0x148650550",
+          "binary": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "function": "GNatives",
+          "excerpt": "255 qwords equal 0x1414bfa10; slot 255 qword is 0x800000000f4240; default handler 0x1414bfa10-0x1414bfb41; 91 stubs each load default 0x1414bfa10, compare their slot, unconditionally store their handler, and conditionally write opcode mismatch to 0x14891b8a8 when the prior slot was not default.",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        },
+        {
+          "type": "xref",
+          "from": "0x1414c067d",
+          "to": "0x148650550",
+          "kind": "lea-rip-relative",
+          "excerpt": "lea rdi, [rip+...] loads GNatives table address 0x148650550",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        }
+      ],
+      "verification": {
+        "command": "python -X utf8 tools/rev/ue_runtime_anchors.py --check",
+        "sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f",
+        "artifact": "analysis/rev/ue_runtime_anchors.json",
+        "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+      }
+    },
+    {
+      "id": "ANCHOR-GNATIVES-002",
+      "statement": "Installing the 91 stub-encoded handlers as the effective runtime GNatives entries is probable but not runtime-observed: on disk all 255 slots equal default 0x1414bfa10, each stub unconditionally writes its handler to its slot and skips only the 0x14891b8a8 error write when the prior slot was default, and startup execution of the 91 stubs has not been traced.",
+      "confidence": "probable",
+      "status": "open",
+      "next_probe": "Attach a debugger to the original shipping executable, break at stub 0x140fa48e0, dump GNatives 0x148650550 after startup initializers run, or identify the CRT initializer table entry that references the 0x1468f4e90 stub-pointer cluster.",
+      "sources": [
+        {
+          "type": "pseudocode",
+          "function": "GNatives registration stub 0x140fa48e0",
+          "decompiler": "capstone 5.0.7 linear disassembly (stub template checked on all 91 stubs)",
+          "excerpt": "lea rax,[rip+default]; cmp qword ptr [rip+slot],rax; lea rax,[rip+handler]; mov qword ptr [rip+slot],rax (unconditional); je stub+0x28 (skip error write when prior slot == default); mov dword ptr [rip+0x14891b8a8],opcode; ret",
+          "address": "0x140fa48e0",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        },
+        {
+          "type": "address",
+          "address": "0x148650550",
+          "binary": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "function": "GNatives",
+          "excerpt": "all 255 slots on disk are 0x1414bfa10",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        }
+      ],
+      "verification": {
+        "command": "python -X utf8 tools/rev/ue_runtime_anchors.py --check",
+        "sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f",
+        "artifact": "analysis/rev/ue_runtime_anchors.json",
+        "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+      }
+    },
+    {
+      "id": "ANCHOR-UMG-001",
+      "statement": "Seven /Script/UMG class registration stubs call wrapper 0x1413ec640: UUserWidget (0x143dbe0a0-0x143dbe181, size 0x328, flags 0x10000001, 67 native functions), UWidget (0x143d5b4c0-0x143d5b5a1, 0x178, 0x10000001, 57), UPanelWidget (0x143d62ad0-0x143d62bb1, 0x190, 0x10000001, 10), UWidgetTree (0x143dba210-0x143dba2e6, 0x88, 0x10000000, no native table), UWidgetBlueprintGeneratedClass (0x143dbb8f0-0x143dbb9cd, 0x3e0, 0x10000000, no native table), UWidgetBlueprintLibrary (0x143dbb0a0-0x143dbb181, 0x28, 0x10000000, 54), and UCanvasPanelSlot (0x143ce0180-0x143ce0261, 0x88, 0x10000000, 18); the five classes with native tables bind them via 0x1413eff20.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "address",
+          "address": "0x143dbe0a0",
+          "binary": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "function": "UUserWidget class registration stub",
+          "rva": "0x3dbe0a0",
+          "excerpt": "Stub 0x143dbe0a0-0x143dbe181 references module wide string /Script/UMG (0x14736ca50), class name wide string UserWidget (0x1473ca3c0), cache global 0x148abc1e8, flags 0x10000001 at 0x143dbe12d, alignment 8 at 0x143dbe135, size 0x328 at 0x143dbe13d, callback 0x143ddf410, wrapper call 0x1413ec640 at 0x143dbe145, and alt-register call 0x1414edc40 at 0x143dbe170.",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        },
+        {
+          "type": "xref",
+          "from": "0x143ddf442",
+          "to": "0x1413eff20",
+          "kind": "call",
+          "excerpt": "UUserWidget init callback calls native binder 0x1413eff20 with count 0x43 and table 0x1473ca430",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        }
+      ],
+      "verification": {
+        "command": "python -X utf8 tools/rev/ue_runtime_anchors.py --check",
+        "sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f",
+        "artifact": "analysis/rev/ue_runtime_anchors.json",
+        "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+      }
+    },
+    {
+      "id": "ANCHOR-EXCERPTS-001",
+      "statement": "tools/rev/pseudocode_excerpts.json (28,752 bytes, sha256 2c6b6a8f9df34b890b9c739e8c9c2b5b66f1d89aa69618f21bcbb8026e2b13c4) uses schema dgps4.pseudocode-excerpts.v1 and contains 31 curated Ghidra 12.2 excerpts covering all 13 anchor ids; analysis/rev/ue_runtime_anchors.json records this exact sha256 in excerpts_source.sha256 and embeds all 31 excerpts inline.",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "xref",
+          "from": "analysis/rev/ue_runtime_anchors.json",
+          "to": "tools/rev/pseudocode_excerpts.json",
+          "kind": "excerpts_source",
+          "excerpt": "excerpts_source.path=tools/rev/pseudocode_excerpts.json; schema=dgps4.pseudocode-excerpts.v1; sha256=2c6b6a8f9df34b890b9c739e8c9c2b5b66f1d89aa69618f21bcbb8026e2b13c4; excerpt_count=31.",
+          "artifact": "tools/rev/pseudocode_excerpts.json",
+          "artifact_sha256": "2c6b6a8f9df34b890b9c739e8c9c2b5b66f1d89aa69618f21bcbb8026e2b13c4"
+        }
+      ],
+      "verification": {
+        "command": "python -X utf8 tools/rev/ue_runtime_anchors.py --check",
+        "sha256": "2c6b6a8f9df34b890b9c739e8c9c2b5b66f1d89aa69618f21bcbb8026e2b13c4",
+        "artifact": "tools/rev/pseudocode_excerpts.json",
+        "artifact_sha256": "2c6b6a8f9df34b890b9c739e8c9c2b5b66f1d89aa69618f21bcbb8026e2b13c4",
+        "notes": "The 2c6b6a8f... (excerpts) and 8f14fe79... (anchor map) digests are independently recomputed by the p76 validator against the committed files."
+      }
+    },
+    {
+      "id": "ANCHOR-DETERMINISM-001",
+      "statement": "Running the anchor generator with --check re-reads the original shipping executable, recomputes all 2026 assertions and the curated excerpts digest, and verifies the committed analysis/rev/ue_runtime_anchors.json is byte-identical (154,057 bytes, sha256 8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f).",
+      "confidence": "confirmed",
+      "status": "resolved",
+      "sources": [
+        {
+          "type": "pseudocode",
+          "function": "tools/rev/ue_runtime_anchors.py main",
+          "decompiler": "Python 3 source",
+          "excerpt": "The --check path calls build_document(binary, excerpts), serializes with canonical_json (indent=2, ensure_ascii=False, sort_keys=True, trailing LF), and raises CheckError when the existing bytes differ from the regenerated bytes; otherwise it prints the byte-identical OK line with sha256.",
+          "artifact": "analysis/rev/ue_runtime_anchors.json",
+          "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f"
+        }
+      ],
+      "verification": {
+        "command": "python -X utf8 tools/rev/ue_runtime_anchors.py --check",
+        "sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f",
+        "artifact": "analysis/rev/ue_runtime_anchors.json",
+        "artifact_sha256": "8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f",
+        "expected_output": "anchors=13 functions=50 claims=43 excerpts=31 checks=2026"
+      }
+    }
+  ]
+}

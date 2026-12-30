@@ -443,7 +443,7 @@ class Ctx:
                 "start": hx(va),
                 "end": hx(end),
                 "size": end - va,
-                "fragments": 1,
+                "fragments": 0,
                 "pdata_chained": False,
                 "source": "linear decode (no .pdata entry)",
                 "role": role,
@@ -926,8 +926,8 @@ def build_gnatives_script_vm(b: Binary) -> tuple[dict, Ctx]:
         "script_vm",
         0x1414C0670,
         "probable",
-        "The VM dispatch loop, on-disk GNatives table contents, default handler and 91 registration stub bodies are directly observed and confirmed in the binary. The effective post-static-initialization handler table is marked probable because the stubs are conditionally skipped when the slot already equals the default handler and no runtime/static-initializer execution trace has been captured.",
-        "The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20, dispatches opcodes 0..254 through GNatives at 0x148650550 with a special inline path for opcode 0x71, and calls the selected handler via 'mov r9,[rdi+r9*8]; call r9'. On disk all 255 slots contain the default handler 0x1414bfa10; slot 255 is not a pointer. 91 seven-instruction registration stubs in .text (0x140fa48e0-0x140fa6be0, non-uniform spacing, 84 unique handlers) conditionally install opcode handlers when the slot still equals the default, writing the opcode to 0x14891b8a8 on mismatch. A .rdata pointer cluster contains 91 stub pointers in 96 positions (5 intervening non-stub pointers).",
+        "The VM dispatch loop, on-disk GNatives table contents, default handler and 91 registration stub bodies are directly observed and confirmed in the binary. The effective post-static-initialization handler table is marked probable because the runtime execution of the static-initializer stubs has not been traced; each stub writes its handler to its slot and only skips the mismatch-opcode write when the prior slot value equals the default.",
+        "The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20, dispatches opcodes 0..254 through GNatives at 0x148650550 with a special inline path for opcode 0x71, and calls the selected handler via 'mov r9,[rdi+r9*8]; call r9'. On disk all 255 slots contain the default handler 0x1414bfa10; slot 255 is not a pointer. Each of the 91 seven-instruction registration stubs in .text (0x140fa48e0-0x140fa6be0, non-uniform spacing, 84 unique handlers) compares its GNatives slot against default 0x1414bfa10, writes its handler to the slot unconditionally, and writes the opcode to 0x14891b8a8 only if the prior slot value was not default (the 'je +0xa' skips that error write). A .rdata pointer cluster contains 91 stub pointers in 96 positions (5 intervening non-stub pointers).",
     )
     ext = b.function_extent(0x1414C0670)
     c.req(ext is not None and ext["end"] == 0x1414C0712 and len(ext["fragments"]) == 1, "VM dispatch extent mismatch")
@@ -1034,7 +1034,7 @@ def build_gnatives_script_vm(b: Binary) -> tuple[dict, Ctx]:
     c.req(stub_entries[0] == {"opcode": 92, "stub": "0x140fa48e0", "slot": hx(table + 8 * 92), "handler": "0x1414d7600"}, "first stub mismatch")
     c.req(sum(gaps.values()) == 90 and gaps.get(0x60, 0) < 90, f"unexpected stub spacing: {dict(gaps)}")
     # Spacing summary as observed: 91 stubs are NOT uniformly 0x60 apart.
-    c.ev("pattern", 0x140FA48E0, "91 exact 41-byte registration stubs 0x140fa48e0-0x140fa6be0 (92 unique opcodes -> 84 unique handlers); template lea default; cmp slot; lea handler; mov slot; je +0xa; mov [0x14891b8a8], opcode; ret")
+    c.ev("pattern", 0x140FA48E0, "91 exact 41-byte registration stubs 0x140fa48e0-0x140fa6be0 (91 opcodes -> 84 unique handlers); template lea default; cmp slot; lea handler; mov slot (unconditional); je +0xa (skip error write when prior slot == default); mov [0x14891b8a8], opcode; ret")
     c.ev("table", 0x148650550, "91 opcodes covered: " + ",".join(str(x) for x in opcodes))
     c.ev("bytes", 0x141148E30, "handler for opcodes 11, 74, 106, 115 is 0x141148e30: bytes c2 00 00 (ret 0), no .pdata entry")
 
@@ -1110,15 +1110,16 @@ def build_gnatives_script_vm(b: Binary) -> tuple[dict, Ctx]:
         ),
         c.claim(
             "registration-stubs",
-            "91 exact 41-byte registration stubs at 0x140fa48e0-0x140fa6be0 encode opcode, GNatives slot and handler (84 unique handlers, opcodes [0,1,2,6,7,9,11,12,15,17-20,22,23,25-47,49,51-57,59,61,63,65-70,72,74-85,90-101,103-109,112-115]); each compares the slot against default 0x1414bfa10, conditionally writes its handler, and on mismatch writes the opcode to 0x14891b8a8.",
+            "91 exact 41-byte registration stubs at 0x140fa48e0-0x140fa6be0 encode opcode, GNatives slot and handler (84 unique handlers, opcodes [0,1,2,6,7,9,11,12,15,17-20,22,23,25-47,49,51-57,59,61,63,65-70,72,74-85,90-101,103-109,112-115]); each compares the slot against default 0x1414bfa10, unconditionally writes its handler to the slot, and writes the opcode to 0x14891b8a8 only when the prior slot value was not default ('je +0xa' at stub+0x1c skips that error write).",
             "confirmed", ["0x140fa48e0", "0x140fa6be0", "0x14891b8a8"],
             notes="Stubs are not uniformly spaced; they were found by exact byte-pattern scan. 91 of 96 contiguous .rdata pointer positions point to stubs.",
         ),
         c.claim(
             "effective-handler-map",
-            "Installing the stub-encoded handlers as the effective runtime GNatives entries is inferred from static registration stubs; because every on-disk slot already equals the default handler, the 'je +0xa' at stub+0x1c would skip the immediate store unless an earlier static initializer runs the stubs.",
+            "Installing the stub-encoded handlers as the effective runtime GNatives entries is inferred from static registration stubs; on disk every slot equals default 0x1414bfa10 and each stub would write its handler when run (skipping only the 0x14891b8a8 error write when the prior slot was default), but startup execution of the 91 stubs is not runtime-observed.",
             "probable", ["0x140fa48e0", "0x140fa48fc", "0x148650550", "0x14891b8a8"],
             notes="Static-initializer execution order / runtime slot values were not observed; effective handler mapping depends on the stubs being invoked during startup.",
+            status="open",
             next_probe="Trace the startup static initializer / breakpoint at 0x140fa48e0 and dump GNatives 0x148650550 after initialization (or identify the CRT initializer table entry referencing the 0x1468f4e90 stub pointer cluster).",
         ),
         c.claim(
@@ -2134,6 +2135,9 @@ def build_document(binary: Binary, excerpts_path: Path) -> tuple[dict, int]:
         seen_anchor_ids.add(anchor_id)
         anchor["checks_passed"] = ctx.checks
         anchor["evidence"] = ctx.evidence
+        anchor["confidence_counts"] = dict(
+            sorted(Counter(cl["confidence"] for cl in anchor["claims"]).items())
+        )
         total_checks += ctx.checks
         exs = by_anchor.get(anchor_id, [])
         if not exs:

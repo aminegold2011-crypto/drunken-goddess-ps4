@@ -12,7 +12,7 @@ Deterministic, byte-verified anchor map of the UE5.8 runtime and reflection entr
 | Executable SHA-256 | `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082` |
 | Image base / entry RVA / entry VA | `0x140000000` / `0x67cb628` / `0x1467cb628` |
 | PE TimeDateStamp / .pdata entries | `0x8ed99cff` / 458,625 |
-| JSON payload | 152,872 bytes, sha256 `f20efa93acd9af43c7927c2d43a06e0e9d0ede2cd6c8243394277b7b9642825d` |
+| JSON payload | 154,057 bytes, sha256 `8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f` |
 | Excerpts source sha256 | `2c6b6a8f9df34b890b9c739e8c9c2b5b66f1d89aa69618f21bcbb8026e2b13c4` |
 | Anchors | 13 ({'confirmed': 12, 'probable': 1}) |
 | Claims / functions / excerpts / checks | 43 / 50 / 31 / 2,026 |
@@ -63,6 +63,8 @@ The PE entry stub runs the CRT startup at 0x1467d4bbc, then tail-jumps to CRT ma
 | GuardedMain | startup | `0x144464d10` | `0x144464eb9` | 425 | 1 | .pdata |
 | guarded startup path | startup | `0x1444639e0` | `0x144463a14` | 52 | 1 | .pdata |
 | LaunchEngineLoop | startup | `0x1444636c0` | `0x1444639da` | 794 | 1 | .pdata |
+
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
 
 #### Claims
 
@@ -152,6 +154,8 @@ LaunchEngineLoop 0x1444636c0 drives PreInitPre (0x1444679b0, with helper 0x14446
 | FEngineLoop::Init | engine init | `0x144463a20` | `0x144464263` | 2,115 | 1 | .pdata |
 | FEngineLoop::Tick | engine tick | `0x14446b0a0` | `0x14446c3c4` | 4,900 | 13 | .pdata (UNW_FLAG_CHAININFO merged) |
 | engine exit routine | engine shutdown | `0x144462f70` | `0x1444632e5` | 885 | 1 | .pdata |
+
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
 
 #### Claims
 
@@ -308,6 +312,8 @@ ProcessEvent 0x1414cf160-0x1414cf580 is UObject vtable slot 74 (vtable 0x1469781
 | UFunction::Invoke | script/native invoke | `0x1413ee620` | `0x1413ee6ca` | 170 | 1 | .pdata |
 | FFrame constructor | FFrame setup | `0x1414c3280` | `0x1414c3375` | 245 | 1 | .pdata |
 
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
+
 #### Claims
 
 | Claim id | Confidence | Status | Statement | Evidence | Notes / next probe |
@@ -424,6 +430,8 @@ UFunction::Invoke 0x1413ee620-0x1413ee6ca loads [UFunction+0x20] at 0x1413ee63a,
 | --- | --- | --- | --- | ---: | ---: | --- |
 | UFunction::Invoke | reflection invoke | `0x1413ee620` | `0x1413ee6ca` | 170 | 1 | .pdata |
 
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
+
 #### Claims
 
 | Claim id | Confidence | Status | Statement | Evidence | Notes / next probe |
@@ -492,11 +500,11 @@ void FUN_1413ee620(longlong param_1,undefined8 param_2,longlong param_3,undefine
 
 - **Category:** script_vm
 - **Primary address:** `0x1414c0670` (RVA `0x14c0670`)
-- **Confidence:** `probable` — The VM dispatch loop, on-disk GNatives table contents, default handler and 91 registration stub bodies are directly observed and confirmed in the binary. The effective post-static-initialization handler table is marked probable because the stubs are conditionally skipped when the slot already equals the default handler and no runtime/static-initializer execution trace has been captured.
+- **Confidence:** `probable` — The VM dispatch loop, on-disk GNatives table contents, default handler and 91 registration stub bodies are directly observed and confirmed in the binary. The effective post-static-initialization handler table is marked probable because the runtime execution of the static-initializer stubs has not been traced; each stub writes its handler to its slot and only skips the mismatch-opcode write when the prior slot value equals the default.
 - **Verified checks:** 1,194
 - **Function bounds (.pdata):** `0x1414c0670`–`0x1414c0712` (162 bytes, 1 fragment(s), source: .pdata)
 
-The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20, dispatches opcodes 0..254 through GNatives at 0x148650550 with a special inline path for opcode 0x71, and calls the selected handler via 'mov r9,[rdi+r9*8]; call r9'. On disk all 255 slots contain the default handler 0x1414bfa10; slot 255 is not a pointer. 91 seven-instruction registration stubs in .text (0x140fa48e0-0x140fa6be0, non-uniform spacing, 84 unique handlers) conditionally install opcode handlers when the slot still equals the default, writing the opcode to 0x14891b8a8 on mismatch. A .rdata pointer cluster contains 91 stub pointers in 96 positions (5 intervening non-stub pointers).
+The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20, dispatches opcodes 0..254 through GNatives at 0x148650550 with a special inline path for opcode 0x71, and calls the selected handler via 'mov r9,[rdi+r9*8]; call r9'. On disk all 255 slots contain the default handler 0x1414bfa10; slot 255 is not a pointer. Each of the 91 seven-instruction registration stubs in .text (0x140fa48e0-0x140fa6be0, non-uniform spacing, 84 unique handlers) compares its GNatives slot against default 0x1414bfa10, writes its handler to the slot unconditionally, and writes the opcode to 0x14891b8a8 only if the prior slot value was not default (the 'je +0xa' skips that error write). A .rdata pointer cluster contains 91 stub pointers in 96 positions (5 intervening non-stub pointers).
 
 #### Functions
 
@@ -504,7 +512,9 @@ The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20
 | --- | --- | --- | --- | ---: | ---: | --- |
 | GNatives VM dispatch loop | script VM | `0x1414c0670` | `0x1414c0712` | 162 | 1 | .pdata |
 | default GNatives handler | script VM default | `0x1414bfa10` | `0x1414bfb41` | 305 | 1 | .pdata |
-| ret 0 placeholder handler | script VM handler stub | `0x141148e30` | `0x141148e33` | 3 | 1 | linear decode (no .pdata entry) |
+| ret 0 placeholder handler | script VM handler stub | `0x141148e30` | `0x141148e33` | 3 | 0 | linear decode (no .pdata entry) |
+
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
 
 #### Claims
 
@@ -512,8 +522,8 @@ The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20
 | --- | --- | --- | --- | --- | --- |
 | `p37.gnatives_script_vm.vm-dispatch` | confirmed | resolved | The VM dispatch loop 0x1414c0670-0x1414c0712 loads GNatives 0x148650550 at 0x1414c067d, reads the opcode via [rdx+0x20] at 0x1414c0693, branches on opcode 0x71 at 0x1414c069f, and dispatches via 'mov r9,[rdi+r9*8]; call r9' at 0x1414c06fe/0x1414c0702. | `0x1414c067d`, `0x1414c0693`, `0x1414c069f`, `0x1414c06fe`, `0x1414c0702` |  |
 | `p37.gnatives_script_vm.ondisk-default-table` | confirmed | resolved | On disk, GNatives 0x148650550 slots 0..254 (255 slots) all contain 0x1414bfa10, and slot 255 contains the non-pointer value 0x800000000f4240; default handler 0x1414bfa10-0x1414bfb41 calls ten helpers. | `0x148650550`, `0x1414bfa10`, `0x1414bfb41` |  |
-| `p37.gnatives_script_vm.registration-stubs` | confirmed | resolved | 91 exact 41-byte registration stubs at 0x140fa48e0-0x140fa6be0 encode opcode, GNatives slot and handler (84 unique handlers, opcodes [0,1,2,6,7,9,11,12,15,17-20,22,23,25-47,49,51-57,59,61,63,65-70,72,74-85,90-101,103-109,112-115]); each compares the slot against default 0x1414bfa10, conditionally writes its handler, and on mismatch writes the opcode to 0x14891b8a8. | `0x140fa48e0`, `0x140fa6be0`, `0x14891b8a8` | Stubs are not uniformly spaced; they were found by exact byte-pattern scan. 91 of 96 contiguous .rdata pointer positions point to stubs. |
-| `p37.gnatives_script_vm.effective-handler-map` | probable | resolved | Installing the stub-encoded handlers as the effective runtime GNatives entries is inferred from static registration stubs; because every on-disk slot already equals the default handler, the 'je +0xa' at stub+0x1c would skip the immediate store unless an earlier static initializer runs the stubs. | `0x140fa48e0`, `0x140fa48fc`, `0x148650550`, `0x14891b8a8` | Static-initializer execution order / runtime slot values were not observed; effective handler mapping depends on the stubs being invoked during startup. Next probe: Trace the startup static initializer / breakpoint at 0x140fa48e0 and dump GNatives 0x148650550 after initialization (or identify the CRT initializer table entry referencing the 0x1468f4e90 stub pointer cluster). |
+| `p37.gnatives_script_vm.registration-stubs` | confirmed | resolved | 91 exact 41-byte registration stubs at 0x140fa48e0-0x140fa6be0 encode opcode, GNatives slot and handler (84 unique handlers, opcodes [0,1,2,6,7,9,11,12,15,17-20,22,23,25-47,49,51-57,59,61,63,65-70,72,74-85,90-101,103-109,112-115]); each compares the slot against default 0x1414bfa10, unconditionally writes its handler to the slot, and writes the opcode to 0x14891b8a8 only when the prior slot value was not default ('je +0xa' at stub+0x1c skips that error write). | `0x140fa48e0`, `0x140fa6be0`, `0x14891b8a8` | Stubs are not uniformly spaced; they were found by exact byte-pattern scan. 91 of 96 contiguous .rdata pointer positions point to stubs. |
+| `p37.gnatives_script_vm.effective-handler-map` | probable | open | Installing the stub-encoded handlers as the effective runtime GNatives entries is inferred from static registration stubs; on disk every slot equals default 0x1414bfa10 and each stub would write its handler when run (skipping only the 0x14891b8a8 error write when the prior slot was default), but startup execution of the 91 stubs is not runtime-observed. | `0x140fa48e0`, `0x140fa48fc`, `0x148650550`, `0x14891b8a8` | Static-initializer execution order / runtime slot values were not observed; effective handler mapping depends on the stubs being invoked during startup. Next probe: Trace the startup static initializer / breakpoint at 0x140fa48e0 and dump GNatives 0x148650550 after initialization (or identify the CRT initializer table entry referencing the 0x1468f4e90 stub pointer cluster). |
 | `p37.gnatives_script_vm.rdata-stub-cluster` | confirmed | resolved | The .rdata stub pointer cluster 0x1468f4e90-0x1468f5480 holds 91 stub pointers and 5 intervening non-stub pointers (0x140fa5180, 0x140fa5460, 0x140fa61a0, 0x140fa5860, 0x140fa61e0) separated by 89 0x10 steps and one 0x60 gap (0x1468f53d0 -> 0x1468f5430). | `0x1468f4e90`, `0x1468f5480`, `0x1468f53d0`, `0x1468f5430`, `0x1468f53e0` |  |
 
 #### Instruction / table evidence
@@ -526,7 +536,7 @@ The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20
 | table | `0x148650550` | GNatives table 0x148650550: 255 slots (opcodes 0..254) all contain default handler 0x1414bfa10 on disk; adjacent slot 255 contains non-pointer 0x800000000f4240 |
 | table | `0x14891b8a8` | GNatives mismatch/registration opcode dword 0x14891b8a8 written by registration stubs when slot != default |
 | insn | `0x1414bfa53` | default handler 0x1414bfa10-0x1414bfb41 calls 10 helpers: 0x1411f2530, 0x1411756b0, 0x1411fdc50, 0x1411f0880, 0x1411e5ad0, 0x14115a730, 0x1411c4430, 0x141151540, 0x1411ffd00, 0x1412d20c0 |
-| pattern | `0x140fa48e0` | 91 exact 41-byte registration stubs 0x140fa48e0-0x140fa6be0 (92 unique opcodes -> 84 unique handlers); template lea default; cmp slot; lea handler; mov slot; je +0xa; mov [0x14891b8a8], opcode; ret |
+| pattern | `0x140fa48e0` | 91 exact 41-byte registration stubs 0x140fa48e0-0x140fa6be0 (91 opcodes -> 84 unique handlers); template lea default; cmp slot; lea handler; mov slot (unconditional); je +0xa (skip error write when prior slot == default); mov [0x14891b8a8], opcode; ret |
 | table | `0x148650550` | 91 opcodes covered: 0,1,2,6,7,9,11,12,15,17,18,19,20,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,51,52,53,54,55,56,57,59,61,63,65,66,67,68,69,70,72,74,75,76,77,78,79,80,81,82,83,84,85,90,91,92,93,94,95,96,97,98,99,100,101,103,104,105,106,107,108,109,112,113,114,115 |
 | bytes | `0x141148e30` | handler for opcodes 11, 74, 106, 115 is 0x141148e30: bytes c2 00 00 (ret 0), no .pdata entry |
 | table | `0x1468f4e90` | .rdata stub pointer cluster 0x1468f4e90-0x1468f5480: 91 stub pointers plus 5 intervening 16-byte non-stub pointers at 0x1468f53e0-0x1468f5420 (values 0x140fa5180, 0x140fa5460, 0x140fa61a0, 0x140fa5860, 0x140fa61e0); one 0x60 gap between 0x1468f53d0 and 0x1468f5430, 89 transitions at 0x10 |
@@ -1362,6 +1372,8 @@ FFrame constructor 0x1414c3280-0x1414c3375 calls 0x1412c1900 at 0x1414c32a1, ins
 | --- | --- | --- | --- | ---: | ---: | --- |
 | FFrame constructor | reflection frame setup | `0x1414c3280` | `0x1414c3375` | 245 | 1 | .pdata |
 
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
+
 #### Claims
 
 | Claim id | Confidence | Status | Statement | Evidence | Notes / next probe |
@@ -1450,6 +1462,8 @@ FName ANSI constructor 0x1413027a0-0x141302937 enforces length <= 0x400, lowerca
 | FName wide constructor | FName construction | `0x141302940` | `0x141302b4a` | 522 | 3 | .pdata (UNW_FLAG_CHAININFO merged) |
 | FNamePool lookup/insert | name pool | `0x141312450` | `0x14131259d` | 333 | 1 | .pdata |
 | FName name-conversion wrapper | name conversion | `0x141304350` | `0x141304492` | 322 | 1 | .pdata |
+
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
 
 #### Claims
 
@@ -1619,6 +1633,8 @@ Hardcoded-name initializer 0x141304920-0x141307e36 calls FNamePool lookup 0x1413
 | --- | --- | --- | --- | ---: | ---: | --- |
 | UnrealNames hardcoded-name initializer | hardcoded names | `0x141304920` | `0x141307e36` | 13,590 | 1 | .pdata |
 
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
+
 #### Claims
 
 | Claim id | Confidence | Status | Statement | Evidence | Notes / next probe |
@@ -1716,11 +1732,13 @@ UObject deleting destructor 0x1413912e0-0x141391338 installs vtable 0x146978150,
 | Name | Role | Start | End | Size (bytes) | Fragments | Source |
 | --- | --- | --- | --- | ---: | ---: | --- |
 | UObject deleting destructor | uobject destruction | `0x1413912e0` | `0x141391338` | 88 | 1 | .pdata |
-| secondary vtable install leaf | uobject destruction | `0x1414c4f90` | `0x1414c4f9b` | 11 | 1 | linear decode (no .pdata entry) |
-| ret 0 deallocation callback | deallocation stub | `0x141148e30` | `0x141148e33` | 3 | 1 | linear decode (no .pdata entry) |
-| free dispatch helper | deallocation dispatch | `0x144d37880` | `0x144d378a3` | 35 | 1 | linear decode (no .pdata entry) |
+| secondary vtable install leaf | uobject destruction | `0x1414c4f90` | `0x1414c4f9b` | 11 | 0 | linear decode (no .pdata entry) |
+| ret 0 deallocation callback | deallocation stub | `0x141148e30` | `0x141148e33` | 3 | 0 | linear decode (no .pdata entry) |
+| free dispatch helper | deallocation dispatch | `0x144d37880` | `0x144d378a3` | 35 | 0 | linear decode (no .pdata entry) |
 | NewObject wrapper | object allocation | `0x14138b180` | `0x14138b263` | 227 | 1 | .pdata |
 | static construction helper | object construction | `0x1414fdda0` | `0x1414fdf1d` | 381 | 1 | .pdata |
+
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
 
 #### Claims
 
@@ -1851,6 +1869,8 @@ StaticFindObjectFast wrapper 0x141500380-0x141500436 checks serializing/GC guard
 | --- | --- | --- | --- | ---: | ---: | --- |
 | StaticFindObjectFast wrapper | object lookup | `0x141500380` | `0x141500436` | 182 | 1 | .pdata |
 | StaticFindObjectFast internal implementation | object lookup | `0x1415004e0` | `0x141500a30` | 1,360 | 3 | .pdata (UNW_FLAG_CHAININFO merged) |
+
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
 
 #### Claims
 
@@ -2000,6 +2020,8 @@ Class registration wrapper 0x1413ec640-0x1413ec6d4 calls implementation 0x1413e1
 | class registration wrapper | class registration | `0x1413ec640` | `0x1413ec6d4` | 148 | 1 | .pdata |
 | class registration implementation | class registration | `0x1413e1240` | `0x1413e14de` | 670 | 1 | .pdata |
 
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
+
 #### Claims
 
 | Claim id | Confidence | Status | Statement | Evidence | Notes / next probe |
@@ -2118,6 +2140,8 @@ Native function registration 0x1413efeb0-0x1413eff1b converts an FName via 0x141
 | --- | --- | --- | --- | ---: | ---: | --- |
 | native function registration | UClass function table | `0x1413efeb0` | `0x1413eff1b` | 107 | 1 | .pdata |
 | native function table binder | UClass function table | `0x1413eff20` | `0x1413f00ea` | 458 | 3 | .pdata (UNW_FLAG_CHAININFO merged) |
+
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
 
 #### Claims
 
@@ -2251,6 +2275,8 @@ Seven UMG class registration stubs in /Script/UMG (0x14736ca50) call the class r
 | UPanelWidget native init callback | UMG native binding | `0x143da6fe0` | `0x143da701c` | 60 | 1 | .pdata |
 | UWidgetBlueprintLibrary native init callback | UMG native binding | `0x143ddf450` | `0x143ddf48c` | 60 | 1 | .pdata |
 | UCanvasPanelSlot native init callback | UMG native binding | `0x143d494b0` | `0x143d494ec` | 60 | 1 | .pdata |
+
+`Fragments` counts merged `.pdata` fragments; `0` marks a linear-decoded function with no `.pdata` entry (see `Source`).
 
 #### Claims
 
@@ -2626,7 +2652,7 @@ Observed results of that reproduction on 2026-12-30:
 
 - `DecompileAnchors.java` reported `DecompileAnchors done: 58`; all 58 manifest rows are `ok`.
 - `p37_extract_pseudocode_excerpts.py` wrote 31 excerpts from 58 decompile files; the regenerated `tools/rev/pseudocode_excerpts.json` is byte-identical to the committed file (sha256 `2c6b6a8f9df34b890b9c739e8c9c2b5b66f1d89aa69618f21bcbb8026e2b13c4`).
-- `ue_runtime_anchors.py` wrote 152,872 bytes (sha256 `f20efa93acd9af43c7927c2d43a06e0e9d0ede2cd6c8243394277b7b9642825d`) with anchors=13 functions=50 claims=43 excerpts=31 checks=2026; `--check` reported the committed JSON byte-identical.
+- `ue_runtime_anchors.py` wrote 154,057 bytes (sha256 `8f14fe793a2f12c6a3e0cc80325a75e085d828f84f3a7f7e5cd27d64d4653e7f`) with anchors=13 functions=50 claims=43 excerpts=31 checks=2026; `--check` reported the committed JSON byte-identical.
 - No original executable, decompile dump, or Ghidra project is committed to git.
 
 ## Confidence and limitations

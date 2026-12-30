@@ -46,6 +46,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 3
+      },
       "confidence_rationale": "Entry chain is directly encoded in the PE header and consecutive call/jmp instructions; every address below is checked against the shipping binary bytes.",
       "details": {
         "entry_rva": "0x67cb628",
@@ -269,6 +272,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 4
+      },
       "confidence_rationale": "All call targets, global references and string checkpoints are directly present in the disassembly of the shipping binary; function bounds include chained .pdata fragments for Tick.",
       "details": {
         "exit_flag_byte": "0x148842dd8",
@@ -537,6 +543,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 3
+      },
       "confidence_rationale": "Function bounds, vtable slot, call-site count, flag masks and all call targets are directly read from the shipping binary; no runtime execution is claimed.",
       "details": {
         "fframe_ctor_call_site": "0x1414cf397",
@@ -717,6 +726,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 2
+      },
       "confidence_rationale": "Short leaf function fully decoded from .pdata bytes; every instruction reference is asserted.",
       "details": {
         "call_pointer_offset": "0xd8 (from rbp, presumably UFunction)",
@@ -815,7 +827,7 @@
           ],
           "id": "p37.gnatives_script_vm.registration-stubs",
           "notes": "Stubs are not uniformly spaced; they were found by exact byte-pattern scan. 91 of 96 contiguous .rdata pointer positions point to stubs.",
-          "statement": "91 exact 41-byte registration stubs at 0x140fa48e0-0x140fa6be0 encode opcode, GNatives slot and handler (84 unique handlers, opcodes [0,1,2,6,7,9,11,12,15,17-20,22,23,25-47,49,51-57,59,61,63,65-70,72,74-85,90-101,103-109,112-115]); each compares the slot against default 0x1414bfa10, conditionally writes its handler, and on mismatch writes the opcode to 0x14891b8a8.",
+          "statement": "91 exact 41-byte registration stubs at 0x140fa48e0-0x140fa6be0 encode opcode, GNatives slot and handler (84 unique handlers, opcodes [0,1,2,6,7,9,11,12,15,17-20,22,23,25-47,49,51-57,59,61,63,65-70,72,74-85,90-101,103-109,112-115]); each compares the slot against default 0x1414bfa10, unconditionally writes its handler to the slot, and writes the opcode to 0x14891b8a8 only when the prior slot value was not default ('je +0xa' at stub+0x1c skips that error write).",
           "status": "resolved"
         },
         {
@@ -829,8 +841,8 @@
           "id": "p37.gnatives_script_vm.effective-handler-map",
           "next_probe": "Trace the startup static initializer / breakpoint at 0x140fa48e0 and dump GNatives 0x148650550 after initialization (or identify the CRT initializer table entry referencing the 0x1468f4e90 stub pointer cluster).",
           "notes": "Static-initializer execution order / runtime slot values were not observed; effective handler mapping depends on the stubs being invoked during startup.",
-          "statement": "Installing the stub-encoded handlers as the effective runtime GNatives entries is inferred from static registration stubs; because every on-disk slot already equals the default handler, the 'je +0xa' at stub+0x1c would skip the immediate store unless an earlier static initializer runs the stubs.",
-          "status": "resolved"
+          "statement": "Installing the stub-encoded handlers as the effective runtime GNatives entries is inferred from static registration stubs; on disk every slot equals default 0x1414bfa10 and each stub would write its handler when run (skipping only the 0x14891b8a8 error write when the prior slot was default), but startup execution of the 91 stubs is not runtime-observed.",
+          "status": "open"
         },
         {
           "confidence": "confirmed",
@@ -847,7 +859,11 @@
         }
       ],
       "confidence": "probable",
-      "confidence_rationale": "The VM dispatch loop, on-disk GNatives table contents, default handler and 91 registration stub bodies are directly observed and confirmed in the binary. The effective post-static-initialization handler table is marked probable because the stubs are conditionally skipped when the slot already equals the default handler and no runtime/static-initializer execution trace has been captured.",
+      "confidence_counts": {
+        "confirmed": 4,
+        "probable": 1
+      },
+      "confidence_rationale": "The VM dispatch loop, on-disk GNatives table contents, default handler and 91 registration stub bodies are directly observed and confirmed in the binary. The effective post-static-initialization handler table is marked probable because the runtime execution of the static-initializer stubs has not been traced; each stub writes its handler to its slot and only skips the mismatch-opcode write when the prior slot value equals the default.",
       "details": {
         "default_handler": "0x1414bfa10",
         "default_handler_slot_count": 255,
@@ -1665,7 +1681,7 @@
         },
         {
           "address": "0x140fa48e0",
-          "detail": "91 exact 41-byte registration stubs 0x140fa48e0-0x140fa6be0 (92 unique opcodes -> 84 unique handlers); template lea default; cmp slot; lea handler; mov slot; je +0xa; mov [0x14891b8a8], opcode; ret",
+          "detail": "91 exact 41-byte registration stubs 0x140fa48e0-0x140fa6be0 (91 opcodes -> 84 unique handlers); template lea default; cmp slot; lea handler; mov slot (unconditional); je +0xa (skip error write when prior slot == default); mov [0x14891b8a8], opcode; ret",
           "kind": "pattern"
         },
         {
@@ -1718,7 +1734,7 @@
         },
         {
           "end": "0x141148e33",
-          "fragments": 1,
+          "fragments": 0,
           "name": "ret 0 placeholder handler",
           "pdata_chained": false,
           "role": "script VM handler stub",
@@ -1739,7 +1755,7 @@
         }
       ],
       "rva": "0x14c0670",
-      "summary": "The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20, dispatches opcodes 0..254 through GNatives at 0x148650550 with a special inline path for opcode 0x71, and calls the selected handler via 'mov r9,[rdi+r9*8]; call r9'. On disk all 255 slots contain the default handler 0x1414bfa10; slot 255 is not a pointer. 91 seven-instruction registration stubs in .text (0x140fa48e0-0x140fa6be0, non-uniform spacing, 84 unique handlers) conditionally install opcode handlers when the slot still equals the default, writing the opcode to 0x14891b8a8 on mismatch. A .rdata pointer cluster contains 91 stub pointers in 96 positions (5 intervening non-stub pointers).",
+      "summary": "The script VM loop 0x1414c0670-0x1414c0712 reads a bytecode byte via FFrame+0x20, dispatches opcodes 0..254 through GNatives at 0x148650550 with a special inline path for opcode 0x71, and calls the selected handler via 'mov r9,[rdi+r9*8]; call r9'. On disk all 255 slots contain the default handler 0x1414bfa10; slot 255 is not a pointer. Each of the 91 seven-instruction registration stubs in .text (0x140fa48e0-0x140fa6be0, non-uniform spacing, 84 unique handlers) compares its GNatives slot against default 0x1414bfa10, writes its handler to the slot unconditionally, and writes the opcode to 0x14891b8a8 only if the prior slot value was not default (the 'je +0xa' skips that error write). A .rdata pointer cluster contains 91 stub pointers in 96 positions (5 intervening non-stub pointers).",
       "title": "GNatives script VM dispatch and registration stubs"
     },
     {
@@ -1778,6 +1794,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 2
+      },
       "confidence_rationale": "Single .pdata function fully decoded; vtable, field offsets, TLS index and linked-list manipulation instructions are asserted directly.",
       "details": {
         "fields": {
@@ -1924,6 +1943,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 4
+      },
       "confidence_rationale": "All four functions are decoded from .pdata bytes (including the three-fragment wide constructor composite); call targets, globals, limits, hash helper and index masking are asserted directly.",
       "details": {
         "hash_helper": "0x1411bd530",
@@ -2139,6 +2161,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 3
+      },
       "confidence_rationale": "Full 0x141304920-0x141307e36 function decoded (3037 instructions); call histogram, unique string references, wide strings and table offset are computed and asserted.",
       "details": {
         "ascii_string_ref_count": 241,
@@ -2305,6 +2330,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 4
+      },
       "confidence_rationale": "Function bounds and every call/store are read from the binary; 0x141148e30 is verified as bytes c2 00 00 (ret 0, 3 bytes) with no .pdata entry and 0x144d37880 is linearly decoded (no .pdata entry).",
       "details": {
         "deallocation_helpers": {
@@ -2394,7 +2422,7 @@
         },
         {
           "end": "0x1414c4f9b",
-          "fragments": 1,
+          "fragments": 0,
           "name": "secondary vtable install leaf",
           "pdata_chained": false,
           "role": "uobject destruction",
@@ -2404,7 +2432,7 @@
         },
         {
           "end": "0x141148e33",
-          "fragments": 1,
+          "fragments": 0,
           "name": "ret 0 deallocation callback",
           "pdata_chained": false,
           "role": "deallocation stub",
@@ -2414,7 +2442,7 @@
         },
         {
           "end": "0x144d378a3",
-          "fragments": 1,
+          "fragments": 0,
           "name": "free dispatch helper",
           "pdata_chained": false,
           "role": "deallocation dispatch",
@@ -2527,6 +2555,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 3
+      },
       "confidence_rationale": "Both functions are decoded from .pdata bytes, including the three-fragment implementation composite; guards, source-line constants, helper calls and string refs are asserted.",
       "details": {
         "cookie": "0x1467ca450",
@@ -2704,6 +2735,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 3
+      },
       "confidence_rationale": "Wrapper and implementation are decoded in full from .pdata bytes; allocation size/type, vtable, field init and callback calls are asserted.",
       "details": {
         "allocation_size": "0x210",
@@ -2867,6 +2901,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 3
+      },
       "confidence_rationale": "Registration function and three-fragment binder composite are decoded from .pdata bytes; vector field offsets, growth helper, row stride and append stores are asserted.",
       "details": {
         "binder_fragments": [
@@ -3055,6 +3092,9 @@
         }
       ],
       "confidence": "confirmed",
+      "confidence_counts": {
+        "confirmed": 4
+      },
       "confidence_rationale": "All seven stubs and five init callbacks are decoded in full from .pdata bytes; class-name strings, module string, cache globals, registration flags/sizes, wrapper calls and native function table rows are asserted directly.",
       "details": {
         "alt_reregister_function": "0x1414edc40",
