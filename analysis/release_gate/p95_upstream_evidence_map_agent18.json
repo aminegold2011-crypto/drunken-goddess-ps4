@@ -1,0 +1,2960 @@
+{
+  "schema": "dgps4.p95.upstream-evidence-map.v1",
+  "tool": "tools/ps4/release_gate/p95_upstream_evidence_map_agent18.py",
+  "generated_utc": "2026-12-30T18:50:34Z",
+  "repo": "C:\\dgps4-a18\\repo",
+  "base_ref": "origin/agent-4/help-p95",
+  "base_sha": "44a4132a0c6881549f7fb37f3314ce802859e364",
+  "baseline_preflight": {
+    "path": "analysis/release_gate/p95_slice_preflight_44401792_agent18.json",
+    "generated_utc": "2026-12-30T18:15:33Z",
+    "candidate_head": "4440179280568a1768b338911d043c0b0d7c4d22",
+    "slice_summary": {
+      "READY_DONE": 1,
+      "READY_CLAIMED": 0,
+      "CONFLICT": 4,
+      "INCOMPLETE": 4,
+      "MISSING": 4,
+      "total": 13
+    }
+  },
+  "refresh_preflight": {
+    "path": "analysis/release_gate/p95_slice_preflight_refresh_agent18.json",
+    "generated_utc": "2026-12-30T18:50:21Z",
+    "candidate_head": "44a4132a0c6881549f7fb37f3314ce802859e364",
+    "slice_summary": {
+      "READY_DONE": 3,
+      "READY_CLAIMED": 0,
+      "CONFLICT": 8,
+      "INCOMPLETE": 2,
+      "MISSING": 0,
+      "total": 13
+    }
+  },
+  "slice_map": [
+    {
+      "id": "p16",
+      "owner_ref": "refs/remotes/origin/agent-60/p16",
+      "head": "5a820621175c23d5402cbf2f92e7d5d2a93b5670",
+      "upstream_ready": true,
+      "candidate_resolved": false,
+      "status": "UPSTREAM_EVIDENCE_READY",
+      "current_status": "CONFLICT",
+      "current_issues": [
+        "merge conflict with base (2 paths)"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": false,
+        "rc": 1,
+        "conflicts": [
+          "docs/gameplay/p16_agent57_cleanroom_audit.md",
+          "tests/gameplay/test_p16_agent45_signed_number.py"
+        ],
+        "error": ""
+      },
+      "merge_conflict_count": 2,
+      "divergence": {
+        "ok": true,
+        "merge_base": "b6fd9a2fa41c34737db946899b5e10552dcc1b32",
+        "divergent_from_base": true,
+        "ahead_commits": 13,
+        "behind_commits": 106,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 12,
+            "M": 30,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 12,
+          "modified_count": 30,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/gameplay/p16_agent20_p89_search_trace.json",
+            "analysis/rev/p16_agent28_search_provenance_probe.json",
+            "reports/helpers/p16-agent-17.md",
+            "reports/helpers/p16-agent-20.md",
+            "reports/helpers/p16-agent-28.md",
+            "reports/tasks/p16.md",
+            "tests/gameplay/test_p16_agent17_search_catalog.cpp",
+            "tests/gameplay/test_p16_agent20_p89_search_trace.py"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 12,
+            "M": 176,
+            "D": 843,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 843,
+          "added_count": 12,
+          "modified_count": 176,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/av_cues_exe_verification.json",
+            "analysis/gameplay/bar_rule_vectors.json"
+          ],
+          "added_sample": [
+            "analysis/gameplay/p16_agent20_p89_search_trace.json",
+            "analysis/rev/p16_agent28_search_provenance_probe.json",
+            "reports/helpers/p16-agent-17.md",
+            "reports/helpers/p16-agent-20.md",
+            "reports/helpers/p16-agent-28.md",
+            "reports/tasks/p16.md",
+            "tests/gameplay/test_p16_agent17_search_catalog.cpp",
+            "tests/gameplay/test_p16_agent20_p89_search_trace.py"
+          ]
+        },
+        "base_paths_missing_in_branch": 843
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 843,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p16 report valid",
+          "gate": true,
+          "ok": true,
+          "detail": "bytes=14526 sha256=72fbbd15b7352513 valid=True missing=[] unchecked=0",
+          "report": {
+            "present": true,
+            "bytes": 14526,
+            "sha256": "72fbbd15b73525136e690e0c13932c1f784f828c9da4f7a8bba5b0a5db41ef03",
+            "min_bytes": 900,
+            "size_ok": true,
+            "headings": {
+              "Summary": true,
+              "Findings": true,
+              "Changes": true,
+              "Verification": true,
+              "Handoff/Next steps": true
+            },
+            "missing_headings": [],
+            "unchecked_boxes": 0,
+            "valid": true,
+            "path": "reports/tasks/p16.md"
+          }
+        },
+        {
+          "kind": "done",
+          "label": "done/p16 marker",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/done/p16 @8a5ee48b agent=60 branch=agent-60/p16 status=done report=reports/tasks/p16.md note=Search p16 slice delivered on agent-60/p16 @5a820621: helper merges a17/a52/a28/a20 + recovered search cleanup/docs/audit refresh; full ctest 162/162, p06 oracl",
+          "sha": "8a5ee48b660b5bec944c4c725491c1e9f2f91707",
+          "fleet": {
+            "agent": 60,
+            "branch": "agent-60/p16",
+            "note": "Search p16 slice delivered on agent-60/p16 @5a820621: helper merges a17/a52/a28/a20 + recovered search cleanup/docs/audit refresh; full ctest 162/162, p06 oracle 281, probe 128/128, agent50 40/40+10+12, agent29 STRICT 88/88, agent51 200/200, agent53 15/15, agent28 provenance 81/81, agent20 p89 trace 14 tests; U07/C01 (a52 WIP) + explicit residuals/PS4 console-PENDING documented in reports/tasks/p16.md",
+            "progress": 100,
+            "report": "reports/tasks/p16.md",
+            "status": "done",
+            "task": "p16",
+            "ts": "2026-12-30T18:22:50Z"
+          }
+        },
+        {
+          "kind": "any_path",
+          "label": "search runtime source present",
+          "gate": true,
+          "ok": true,
+          "detail": "pattern=src/gameplay/search_runtime* matches=['src/gameplay/search_runtime.cpp', 'src/gameplay/search_runtime.h']"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents search scope",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='(?i)search' matched=True"
+        }
+      ],
+      "failed_gate_probes": [],
+      "failed_caveat_probes": [],
+      "residual_gaps": [
+        "merge conflict with base (2 paths)"
+      ],
+      "resolution": "Merge agent-60/p16 @5a820621 resolving 2 conflicts (docs/gameplay/p16_agent57_cleanroom_audit.md, tests/gameplay/test_p16_agent45_signed_number.py); report + done/p16 now present.",
+      "title": "Search recovered logic conformance & closure",
+      "baseline_status": "INCOMPLETE",
+      "baseline_issues": [
+        "owner report reports/tasks/p16.md missing on branch",
+        "contract check failed: report documents search scope (regex='(?i)search')"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T18:21:13Z",
+      "head_subject": "p16 owner: merge agent-28 U02 param3/C09 FixedSeed provenance and update closure report",
+      "ahead_of_base": 13,
+      "already_in_base": false
+    },
+    {
+      "id": "p86",
+      "owner_ref": "refs/remotes/origin/agent-5/p86",
+      "head": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+      "upstream_ready": true,
+      "candidate_resolved": false,
+      "status": "UPSTREAM_EVIDENCE_READY",
+      "current_status": "CONFLICT",
+      "current_issues": [
+        "merge conflict with base (5 paths)"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": false,
+        "rc": 1,
+        "conflicts": [
+          "docs/gameplay/session_controller.md",
+          "src/gameplay/main_game_session.cpp",
+          "tests/gameplay/test_main_game_session_scenario.cpp",
+          "tests/gameplay/test_p16_agent45_signed_number.py",
+          "tests/scoring_ui/test_scoring_ui.cpp"
+        ],
+        "error": ""
+      },
+      "merge_conflict_count": 5,
+      "divergence": {
+        "ok": true,
+        "merge_base": "2e3b70549add8ee72c51abb781e0e40715624bf2",
+        "divergent_from_base": true,
+        "ahead_commits": 6,
+        "behind_commits": 105,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 3,
+            "M": 15,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 3,
+          "modified_count": 15,
+          "deleted_sample": [],
+          "added_sample": [
+            "reports/helpers/p86-agent-29.md",
+            "reports/tasks/p86.md",
+            "tests/scoring_ui/test_p16_agent29_scoring_ui_conformance.cpp"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 3,
+            "M": 156,
+            "D": 841,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 841,
+          "added_count": 3,
+          "modified_count": 156,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/av_cues_exe_verification.json",
+            "analysis/gameplay/bar_rule_vectors.json"
+          ],
+          "added_sample": [
+            "reports/helpers/p86-agent-29.md",
+            "reports/tasks/p86.md",
+            "tests/scoring_ui/test_p16_agent29_scoring_ui_conformance.cpp"
+          ]
+        },
+        "base_paths_missing_in_branch": 841
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 841,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p86 report valid",
+          "gate": true,
+          "ok": true,
+          "detail": "bytes=9993 sha256=80ac03a84df47eac valid=True missing=[] unchecked=0",
+          "report": {
+            "present": true,
+            "bytes": 9993,
+            "sha256": "80ac03a84df47eac3938e07a221fc3ec01604f81ab06416168e967970073b476",
+            "min_bytes": 900,
+            "size_ok": true,
+            "headings": {
+              "Summary": true,
+              "Findings": true,
+              "Changes": true,
+              "Verification": true,
+              "Handoff/Next steps": true
+            },
+            "missing_headings": [],
+            "unchecked_boxes": 0,
+            "valid": true,
+            "path": "reports/tasks/p86.md"
+          }
+        },
+        {
+          "kind": "done",
+          "label": "done/p86 marker",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/done/p86 @5293a4c4 agent=5 branch=agent-5/p86 status=done report=reports/tasks/p86.md note=p86 delivered @3249452b: scoring facade+scoring_ui recovered bindings merged (a47+a29), synthetic coin hook removed, scenario/vector/evidence pins refreshed; ct",
+          "sha": "5293a4c45fdd9a4547d9dae565b16e15cea43564",
+          "fleet": {
+            "agent": 5,
+            "branch": "agent-5/p86",
+            "note": "p86 delivered @3249452b: scoring facade+scoring_ui recovered bindings merged (a47+a29), synthetic coin hook removed, scenario/vector/evidence pins refreshed; ctest 161/161, p07_validate --exe PASS, conformance 414/414+72/72, audit resolved=74 new=0",
+            "progress": 100,
+            "report": "reports/tasks/p86.md",
+            "status": "done",
+            "task": "p86",
+            "ts": "2026-12-30T17:45:51Z"
+          }
+        },
+        {
+          "kind": "path",
+          "label": "scoring.cpp present",
+          "gate": true,
+          "ok": true,
+          "detail": "src/gameplay/scoring.cpp bytes=112331 sha256=80140c59a9625863"
+        },
+        {
+          "kind": "path",
+          "label": "scoring_recovered.cpp present",
+          "gate": true,
+          "ok": true,
+          "detail": "src/gameplay/scoring_recovered.cpp bytes=66343 sha256=e67b79066ce3a268"
+        },
+        {
+          "kind": "any_path",
+          "label": "scoring UI tests present",
+          "gate": true,
+          "ok": true,
+          "detail": "pattern=tests/scoring_ui/* matches=['tests/scoring_ui/CMakeLists.txt', 'tests/scoring_ui/test_p16_agent29_scoring_ui_conformance.cpp', 'tests/scoring_ui/test_p16_agent48_result_composition.cpp', 'tests/scoring_ui/test_p16_agent7_result_ui_crosscheck.cpp', 'tests/scoring_ui/test_scoring_ui.cpp']"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents scoring scope",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='(?i)scoring' matched=True"
+        }
+      ],
+      "failed_gate_probes": [],
+      "failed_caveat_probes": [],
+      "residual_gaps": [
+        "merge conflict with base (5 paths)"
+      ],
+      "resolution": "Merge agent-5/p86 @3249452b resolving 5 conflicts (session_controller.md, main_game_session.cpp, test_main_game_session_scenario.cpp, test_p16_agent45_signed_number.py, test_scoring_ui.cpp); owner a2's local 3f8cc1ff is not on origin.",
+      "title": "Scoring, result & session-controller conformance",
+      "baseline_status": "CONFLICT",
+      "baseline_issues": [
+        "merge conflict with base (5 paths)"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T17:44:16Z",
+      "head_subject": "p86 owner: remove synthetic victory coin hook, refresh trace/vector pins, align scoring evidence with p07",
+      "ahead_of_base": 6,
+      "already_in_base": false
+    },
+    {
+      "id": "p87",
+      "owner_ref": "refs/remotes/origin/agent-50/p87",
+      "head": "4f5336df57f5e4889df6f811ba21dad248d8487c",
+      "upstream_ready": false,
+      "candidate_resolved": false,
+      "status": "REMAINING",
+      "current_status": "CONFLICT",
+      "current_issues": [
+        "merge conflict with base (2 paths)",
+        "owner report reports/tasks/p87.md missing on branch",
+        "contract check failed: report documents Fam scope (regex='(?i)fam')"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": false,
+        "rc": 1,
+        "conflicts": [
+          "analysis/gameplay/p87_fam_level_conformance.json",
+          "tools/gameplay/p87_fam_level_conformance.py"
+        ],
+        "error": ""
+      },
+      "merge_conflict_count": 2,
+      "divergence": {
+        "ok": true,
+        "merge_base": "c108c543e0efdf735ae3db858076a084a1d36599",
+        "divergent_from_base": true,
+        "ahead_commits": 4,
+        "behind_commits": 105,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 7,
+            "M": 20,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 7,
+          "modified_count": 20,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/gameplay/p87_agent11_level_cost_disasm.json",
+            "analysis/gameplay/p87_fam_level_conformance.json",
+            "reports/helpers/p87-agent-11.md",
+            "reports/helpers/p87-agent-41.md",
+            "tools/gameplay/p87_agent41_verify.py",
+            "tools/gameplay/p87_fam_level_conformance.py",
+            "tools/rev/p87_agent11_level_cost_probe.py"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 2,
+            "M": 158,
+            "D": 837,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 837,
+          "added_count": 2,
+          "modified_count": 158,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/av_cues_exe_verification.json",
+            "analysis/gameplay/bar_rule_vectors.json"
+          ],
+          "added_sample": [
+            "reports/helpers/p87-agent-41.md",
+            "tools/gameplay/p87_agent41_verify.py"
+          ]
+        },
+        "base_paths_missing_in_branch": 837
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 837,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p87 report valid",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p87.md missing on 4f5336df57f5e4889df6f811ba21dad248d8487c"
+        },
+        {
+          "kind": "done",
+          "label": "done/p87 marker",
+          "gate": true,
+          "ok": false,
+          "detail": "refs/remotes/origin/done/p87 absent"
+        },
+        {
+          "kind": "any_path",
+          "label": "fam skill tests present",
+          "gate": true,
+          "ok": true,
+          "detail": "pattern=tests/*fam* matches=['tests/fam_test_support.h', 'tests/fixtures/manifest_builder/source/textures/chara_fam_albedo.bin', 'tests/gameplay/p16_agent12_fam_session_test.cpp', 'tests/gameplay/p16_agent32_fam_conformance.cpp', 'tests/gameplay/p16_agent37_fam_session_test.cpp', 'tests/gameplay/p16_agent59/p16_agent59_fam_conformance.cpp']"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents Fam scope",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p87.md missing"
+        }
+      ],
+      "failed_gate_probes": [
+        "p87 report valid",
+        "done/p87 marker",
+        "report documents Fam scope"
+      ],
+      "failed_caveat_probes": [],
+      "residual_gaps": [
+        "p87 report valid",
+        "done/p87 marker",
+        "report documents Fam scope",
+        "merge conflict with base (2 paths)",
+        "owner report reports/tasks/p87.md missing on branch",
+        "contract check failed: report documents Fam scope (regex='(?i)fam')"
+      ],
+      "resolution": "Owner agent-50/p87 @4f5336df still has no reports/tasks/p87.md and no done/p87; 2 conflicts (analysis/gameplay/p87_fam_level_conformance.json, tools/gameplay/p87_fam_level_conformance.py); helper a41 @f7585ba3 verified 501/501 build + 7 host suites + 11744 vectors on 4f5336df, but wiring of p87_agent43 module into main_game_session.cpp is still absent on owner head.",
+      "title": "Fam/skill runtime & level-data conformance",
+      "baseline_status": "INCOMPLETE",
+      "baseline_issues": [
+        "owner report reports/tasks/p87.md missing on branch",
+        "contract check failed: report documents Fam scope (regex='(?i)fam')"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T18:13:39Z",
+      "head_subject": "p87 owner: align agent59 edge oracle/vectors with D1 native GetRerollCost no-store",
+      "ahead_of_base": 4,
+      "already_in_base": false
+    },
+    {
+      "id": "p20",
+      "owner_ref": "refs/remotes/origin/agent-44/p20",
+      "head": "a35c7023701aaa897cc45cf5ca6028448c33b73b",
+      "upstream_ready": false,
+      "candidate_resolved": false,
+      "status": "REMAINING",
+      "current_status": "CONFLICT",
+      "current_issues": [
+        "merge conflict with base (1 paths)",
+        "owner report reports/tasks/p20.md missing on branch",
+        "contract check failed: report documents deterministic trace (regex='(?i)trace')"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": false,
+        "rc": 1,
+        "conflicts": [
+          "CMakeLists.txt"
+        ],
+        "error": ""
+      },
+      "merge_conflict_count": 1,
+      "divergence": {
+        "ok": true,
+        "merge_base": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+        "divergent_from_base": true,
+        "ahead_commits": 1,
+        "behind_commits": 49,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 28,
+            "M": 1,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 28,
+          "modified_count": 1,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/parity/p20_agent21_reference_flow_evidence.json",
+            "analysis/parity/p20_agent7_trace_tool_evidence.json",
+            "analysis/parity/p20_av_cue_table.json",
+            "analysis/parity/p20_full_playthrough.trace.jsonl",
+            "analysis/parity/p20_original_goldens.json",
+            "analysis/parity/p20_trace_golden.json",
+            "docs/parity_playthrough.md",
+            "reports/helpers/p20-agent-1.md"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 28,
+            "M": 74,
+            "D": 239,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 239,
+          "added_count": 28,
+          "modified_count": 74,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/p87_agent11_level_cost_disasm.json",
+            "analysis/gameplay/p87_fam_level_conformance.json"
+          ],
+          "added_sample": [
+            "analysis/parity/p20_agent21_reference_flow_evidence.json",
+            "analysis/parity/p20_agent7_trace_tool_evidence.json",
+            "analysis/parity/p20_av_cue_table.json",
+            "analysis/parity/p20_full_playthrough.trace.jsonl",
+            "analysis/parity/p20_original_goldens.json",
+            "analysis/parity/p20_trace_golden.json",
+            "docs/parity_playthrough.md",
+            "reports/helpers/p20-agent-1.md"
+          ]
+        },
+        "base_paths_missing_in_branch": 239
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 239,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p20 report valid",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p20.md missing on a35c7023701aaa897cc45cf5ca6028448c33b73b"
+        },
+        {
+          "kind": "done",
+          "label": "done/p20 marker",
+          "gate": true,
+          "ok": false,
+          "detail": "refs/remotes/origin/done/p20 absent"
+        },
+        {
+          "kind": "path",
+          "label": "playthrough parity doc committed",
+          "gate": true,
+          "ok": true,
+          "detail": "docs/parity_playthrough.md bytes=18798 sha256=3fa7a054552ba7f4"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents deterministic trace",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p20.md missing"
+        }
+      ],
+      "failed_gate_probes": [
+        "p20 report valid",
+        "done/p20 marker",
+        "report documents deterministic trace"
+      ],
+      "failed_caveat_probes": [],
+      "residual_gaps": [
+        "p20 report valid",
+        "done/p20 marker",
+        "report documents deterministic trace",
+        "merge conflict with base (1 paths)",
+        "owner report reports/tasks/p20.md missing on branch",
+        "contract check failed: report documents deterministic trace (regex='(?i)trace')"
+      ],
+      "resolution": "agent-44/p20 @a35c7023 (WIP snapshot, 1 ahead) now has docs/parity_playthrough.md but 1 conflict (CMakeLists.txt), no reports/tasks/p20.md, no done/p20; helper a49 reports docs/parity_playthrough.md is stale vs actual trace (730 rec/98170 B vs 732 rec/99117 B sha ad0fbdb6) and owner's local 6ff4cc7 (p86 merge + fixes) is not pushed.",
+      "title": "Host full-playthrough core flow & deterministic trace",
+      "baseline_status": "INCOMPLETE",
+      "baseline_issues": [
+        "owner report reports/tasks/p20.md missing on branch",
+        "contract check failed: playthrough parity doc committed (docs/parity_playthrough.md)",
+        "contract check failed: report documents deterministic trace (regex='(?i)trace')"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T18:28:54Z",
+      "head_subject": "p20 WIP snapshot: host playthrough composition + trace, helper a7/a21/agent-1 artifacts, av cue table",
+      "ahead_of_base": 1,
+      "already_in_base": false
+    },
+    {
+      "id": "p88",
+      "owner_ref": "refs/remotes/origin/agent-33/p88",
+      "head": "b9c4a2427139fa1deb8a254f97e8cb8e217a3a86",
+      "upstream_ready": true,
+      "candidate_resolved": true,
+      "status": "READY_TO_MERGE",
+      "current_status": "READY_DONE",
+      "current_issues": [],
+      "merge": {
+        "checked": true,
+        "clean": true,
+        "rc": 0,
+        "conflicts": [],
+        "error": ""
+      },
+      "merge_conflict_count": 0,
+      "divergence": {
+        "ok": true,
+        "merge_base": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+        "divergent_from_base": true,
+        "ahead_commits": 10,
+        "behind_commits": 49,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 18,
+            "M": 17,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 18,
+          "modified_count": 17,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/ui/runtime/p88_agent56_runtime_content.json",
+            "analysis/ui/runtime/p88_capture_harness.json",
+            "analysis/ui/runtime/p88_parity.json",
+            "analysis/ui/runtime/p88_shot_mapping.json",
+            "docs/ui/p18_agent12_title_state.md",
+            "reports/helpers/p18-agent-12.md",
+            "reports/helpers/p88-agent-19.md",
+            "reports/helpers/p88-agent-22.md"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 18,
+            "M": 91,
+            "D": 239,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 239,
+          "added_count": 18,
+          "modified_count": 91,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/p87_agent11_level_cost_disasm.json",
+            "analysis/gameplay/p87_fam_level_conformance.json"
+          ],
+          "added_sample": [
+            "analysis/ui/runtime/p88_agent56_runtime_content.json",
+            "analysis/ui/runtime/p88_capture_harness.json",
+            "analysis/ui/runtime/p88_parity.json",
+            "analysis/ui/runtime/p88_shot_mapping.json",
+            "docs/ui/p18_agent12_title_state.md",
+            "reports/helpers/p18-agent-12.md",
+            "reports/helpers/p88-agent-19.md",
+            "reports/helpers/p88-agent-22.md"
+          ]
+        },
+        "base_paths_missing_in_branch": 239
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 239,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p88 report valid",
+          "gate": true,
+          "ok": true,
+          "detail": "bytes=17376 sha256=0915112e9e984ee6 valid=True missing=[] unchecked=0",
+          "report": {
+            "present": true,
+            "bytes": 17376,
+            "sha256": "0915112e9e984ee634ac2fab59c33d3086e8a20209e076bdd9749aa465528afe",
+            "min_bytes": 900,
+            "size_ok": true,
+            "headings": {
+              "Summary": true,
+              "Findings": true,
+              "Changes": true,
+              "Verification": true,
+              "Handoff/Next steps": true
+            },
+            "missing_headings": [],
+            "unchecked_boxes": 0,
+            "valid": true,
+            "path": "reports/tasks/p88.md"
+          }
+        },
+        {
+          "kind": "done",
+          "label": "done/p88 marker",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/done/p88 @9aed765c agent=33 branch=agent-33/p88 status=done report=reports/tasks/p88.md note=p88 DONE: 66 verified originals, 57 compared (4 UI_NEAR_MATCH/53 UI_RESIDUAL, 0/57 full-frame PASS - no live background), real sRGB/hex color fix (FF005A labels",
+          "sha": "9aed765ce4535183db5eea3d04f1cecdb5fa07fe",
+          "fleet": {
+            "agent": 33,
+            "branch": "agent-33/p88",
+            "note": "p88 DONE: 66 verified originals, 57 compared (4 UI_NEAR_MATCH/53 UI_RESIDUAL, 0/57 full-frame PASS - no live background), real sRGB/hex color fix (FF005A labels), title has_save state, settings content wiring, capture harness, 124/124 tests; explicit U+00D7 atlas/WB_Setting overlay/disabled-title/version blockers; report reports/tasks/p88.md @b9c4a242",
+            "progress": 100,
+            "report": "reports/tasks/p88.md",
+            "status": "done",
+            "task": "p88",
+            "ts": "2026-12-30T18:31:09Z"
+          }
+        },
+        {
+          "kind": "path",
+          "label": "p88 parity evidence committed",
+          "gate": true,
+          "ok": true,
+          "detail": "analysis/ui/runtime/p88_parity.json bytes=571117 sha256=9ad5c993273db9b5"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents screenshot parity",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='(?i)(screenshot|original)' matched=True"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents 57 compared pairs",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='57' matched=True"
+        },
+        {
+          "kind": "p88_parity",
+          "label": "p88 parity json: 66 originals / 57 compared / 0 full-frame PASS",
+          "gate": true,
+          "ok": true,
+          "detail": "entries_total=66 compared=57 full_frame_pass=0 near_match=4 expected_total=66 expected_compared=57"
+        },
+        {
+          "kind": "p88_parity",
+          "label": "p88 full-frame PASS > 0 (true screenshot parity closure)",
+          "gate": false,
+          "ok": false,
+          "detail": "entries_total=66 compared=57 full_frame_pass=0 -> ORIGINAL_PARITY_GAP (0 full-frame PASS; standalone host has no live 3D/movie background)"
+        }
+      ],
+      "failed_gate_probes": [],
+      "failed_caveat_probes": [
+        "p88 full-frame PASS > 0 (true screenshot parity closure)"
+      ],
+      "residual_gaps": [],
+      "resolution": "READY_DONE: owner agent-33/p88 @b9c4a242 merges clean (10 ahead, 0 conflicts), reports/tasks/p88.md + done/p88 @9aed765c; 66 originals verified, 57 compared = 4 UI_NEAR_MATCH / 53 UI_RESIDUAL / 0 full-frame PASS (no live 3D/movie background in standalone host), 124 UI tests; residual blockers U+00D7 atlas/WB_Setting overlay/disabled-title/version. Does NOT close B03/B04/B15 (p89 original goldens remain gate=false).",
+      "title": "Host UI & real original screenshot parity",
+      "baseline_status": "MISSING",
+      "baseline_issues": [
+        "no owner branch agent-N/p88 on origin"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T18:29:19Z",
+      "head_subject": "p88 owner agent-33: final task report (real original-vs-port pairs, N=57 UI_NEAR_MATCH=4, color fix evidence, blockers/handoff)",
+      "ahead_of_base": 10,
+      "already_in_base": false
+    },
+    {
+      "id": "p89",
+      "owner_ref": "refs/remotes/origin/agent-34/p89",
+      "head": "890d7b8bceefdf1aeaf585f7be9f4bef2dd9d792",
+      "upstream_ready": true,
+      "candidate_resolved": true,
+      "status": "READY_TO_MERGE",
+      "current_status": "READY_DONE",
+      "current_issues": [
+        "66 captured-image evidence file(s) under analysis/rev/captures/ (37072338 B total) - policy review: keep only if accepted as small derived evidence"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": true,
+        "rc": 0,
+        "conflicts": [],
+        "error": ""
+      },
+      "merge_conflict_count": 0,
+      "divergence": {
+        "ok": true,
+        "merge_base": "1297c60f10b3fec65565cb0f0a762b38254ef6d9",
+        "divergent_from_base": true,
+        "ahead_commits": 8,
+        "behind_commits": 45,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 810,
+            "M": 112,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 810,
+          "modified_count": 112,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/gameplay/av_cues_exe_verification.json",
+            "analysis/gameplay/bar_rule_vectors.json",
+            "analysis/gameplay/bar_rules_blueprints.json",
+            "analysis/gameplay/bar_rules_recovered.json",
+            "analysis/gameplay/bar_state_machine_recovered.json",
+            "analysis/gameplay/bcs_family_recovered.json",
+            "analysis/gameplay/cbs_control_recovered.json",
+            "analysis/gameplay/eventscript_handler_contract.json"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 22,
+            "M": 75,
+            "D": 239,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 239,
+          "added_count": 22,
+          "modified_count": 75,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/p87_agent11_level_cost_disasm.json",
+            "analysis/gameplay/p87_fam_level_conformance.json"
+          ],
+          "added_sample": [
+            "analysis/parity/p20_original_goldens.json",
+            "analysis/parity/p89_gate_report.json",
+            "analysis/parity/p89_live_capture_a34/agent_done.json",
+            "analysis/parity/p89_live_capture_a34/bundle_verify.json",
+            "analysis/parity/p89_live_capture_a34/env.json",
+            "analysis/parity/p89_live_capture_a34/run_config.json",
+            "analysis/parity/p89_live_capture_a34/trace.jsonl",
+            "analysis/parity/p89_live_original_capture_a34.json"
+          ]
+        },
+        "base_paths_missing_in_branch": 239
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 239,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p89 report valid",
+          "gate": true,
+          "ok": true,
+          "detail": "bytes=23711 sha256=6929e604e51221e8 valid=True missing=[] unchecked=0",
+          "report": {
+            "present": true,
+            "bytes": 23711,
+            "sha256": "6929e604e51221e8fb3214c3aa181ad55fbd5476e10cf2344038d14604a1f3e5",
+            "min_bytes": 900,
+            "size_ok": true,
+            "headings": {
+              "Summary": true,
+              "Findings": true,
+              "Changes": true,
+              "Verification": true,
+              "Handoff/Next steps": true
+            },
+            "missing_headings": [],
+            "unchecked_boxes": 0,
+            "valid": true,
+            "path": "reports/tasks/p89.md"
+          }
+        },
+        {
+          "kind": "done",
+          "label": "done/p89 marker",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/done/p89 @5c7c7aba agent=34 branch=agent-34/p89 status=done report=reports/tasks/p89.md note=p89 complete @890d7b8b: p14+originals integrated (9 entries/446 recs/3 original, manifest accc66b5..), fresh real a34 boot_title capture (13 shots/218 trace lin",
+          "sha": "5c7c7aba87a0cb5081bad4df3945b1add97b0d71",
+          "fleet": {
+            "agent": 34,
+            "branch": "agent-34/p89",
+            "note": "p89 complete @890d7b8b: p14+originals integrated (9 entries/446 recs/3 original, manifest accc66b5..), fresh real a34 boot_title capture (13 shots/218 trace lines/110529 ms, 23/23 evidence checks), gate --require-original --host-smoke PASS, 175 parity tests OK (skipped=2), 180/180 ctest, port-vs-original verdict ORIGINAL_PARITY_GAP (0/6 exact/runtime/semantic; missing 8 screens + screenshots; tick cap) documented in reports/tasks/p89.md",
+            "progress": 100,
+            "report": "reports/tasks/p89.md",
+            "status": "done",
+            "task": "p89",
+            "ts": "2026-12-30T17:28:03Z"
+          }
+        },
+        {
+          "kind": "path",
+          "label": "p14 parity tool merged",
+          "gate": true,
+          "ok": true,
+          "detail": "tools/parity/run_parity.py bytes=29686 sha256=53aead20570409ae"
+        },
+        {
+          "kind": "json_original_goldens",
+          "label": "golden manifest has >=1 original entry",
+          "gate": true,
+          "ok": true,
+          "detail": "original_entries=3 gate_true=0 entries_total=9"
+        },
+        {
+          "kind": "json_original_goldens",
+          "label": "original goldens are gate=true (true parity closure)",
+          "gate": false,
+          "ok": false,
+          "detail": "original_entries=3 gate_true=0 ids=['p02.full_flow', 'p49.boot_title', 'p49.late_flow'] -> ORIGINAL_PARITY_GAP (reference-only, gate=false)"
+        }
+      ],
+      "failed_gate_probes": [],
+      "failed_caveat_probes": [
+        "original goldens are gate=true (true parity closure)"
+      ],
+      "residual_gaps": [],
+      "resolution": "Merged READY_DONE (clean, 0 conflicts); parity caveat: 3 original goldens are reference-only gate=false (ORIGINAL_PARITY_GAP), 66 captured-image files 37,072,338 B need policy review.",
+      "title": "Original-golden parity harness (p14) integration & proof",
+      "baseline_status": "READY_DONE",
+      "baseline_issues": [
+        "66 captured-image evidence file(s) under analysis/rev/captures/ (37072338 B total) - policy review: keep only if accepted as small derived evidence"
+      ],
+      "baseline_blocker": false,
+      "head_commit_date": "2026-12-30T17:26:12Z",
+      "head_subject": "p89: live original capture evidence, port-vs-original deltas, docs and report",
+      "ahead_of_base": 8,
+      "already_in_base": false
+    },
+    {
+      "id": "p90",
+      "owner_ref": "refs/remotes/origin/agent-12/p90",
+      "head": "15c9459ad55e170e7e3a9649c23bbb14205fed41",
+      "upstream_ready": false,
+      "candidate_resolved": false,
+      "status": "REMAINING",
+      "current_status": "INCOMPLETE",
+      "current_issues": [
+        "owner report reports/tasks/p90.md missing on branch",
+        "contract check failed: report documents strict scan (regex='(?i)(strict|no[_-]?placeholder)')",
+        "contract check failed: report documents before/after findings (regex='(?i)(before|after|findings)')"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": true,
+        "rc": 0,
+        "conflicts": [],
+        "error": ""
+      },
+      "merge_conflict_count": 0,
+      "divergence": {
+        "ok": true,
+        "merge_base": "4440179280568a1768b338911d043c0b0d7c4d22",
+        "divergent_from_base": true,
+        "ahead_commits": 6,
+        "behind_commits": 2,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 14,
+            "M": 87,
+            "D": 4,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 4,
+          "added_count": 14,
+          "modified_count": 87,
+          "deleted_sample": [
+            "src/ui/bitmap_fallback_font.cpp",
+            "src/ui/bitmap_fallback_font.h",
+            "src/ui/tests/test_bitmap_font.cpp",
+            "tests/replay/golden/placeholder_demo.replay.json"
+          ],
+          "added_sample": [
+            "docs/ps4/video_backend_v2.md",
+            "reports/helpers/p90-agent-32.md",
+            "reports/helpers/p90-agent-42.md",
+            "reports/helpers/p90-agent-53.md",
+            "scripts/ps4/ci/build-openh264.sh",
+            "scripts/ps4/ci/build_openh264.py",
+            "scripts/ps4/ci/fetch-openh264-ci.sh",
+            "src/platform/window_ps4.h"
+          ]
+        },
+        "branch_deletes_files": true,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 14,
+            "M": 87,
+            "D": 7,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 7,
+          "added_count": 14,
+          "modified_count": 87,
+          "deleted_sample": [
+            "reports/helpers/p95-agent-4.md",
+            "src/ui/bitmap_fallback_font.cpp",
+            "src/ui/bitmap_fallback_font.h",
+            "src/ui/tests/test_bitmap_font.cpp",
+            "tests/ps4/test_p95_refresh_final_evidence_agent4.py",
+            "tests/replay/golden/placeholder_demo.replay.json",
+            "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py"
+          ],
+          "added_sample": [
+            "docs/ps4/video_backend_v2.md",
+            "reports/helpers/p90-agent-32.md",
+            "reports/helpers/p90-agent-42.md",
+            "reports/helpers/p90-agent-53.md",
+            "scripts/ps4/ci/build-openh264.sh",
+            "scripts/ps4/ci/build_openh264.py",
+            "scripts/ps4/ci/fetch-openh264-ci.sh",
+            "src/platform/window_ps4.h"
+          ]
+        },
+        "base_paths_missing_in_branch": 7
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": true,
+      "base_paths_missing_in_branch": 7,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p90 report valid",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p90.md missing on 15c9459ad55e170e7e3a9649c23bbb14205fed41"
+        },
+        {
+          "kind": "done",
+          "label": "done/p90 marker",
+          "gate": true,
+          "ok": false,
+          "detail": "refs/remotes/origin/done/p90 absent"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents strict scan",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p90.md missing"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents before/after findings",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p90.md missing"
+        }
+      ],
+      "failed_gate_probes": [
+        "p90 report valid",
+        "done/p90 marker",
+        "report documents strict scan",
+        "report documents before/after findings"
+      ],
+      "failed_caveat_probes": [],
+      "residual_gaps": [
+        "p90 report valid",
+        "done/p90 marker",
+        "report documents strict scan",
+        "report documents before/after findings",
+        "owner report reports/tasks/p90.md missing on branch",
+        "contract check failed: report documents strict scan (regex='(?i)(strict|no[_-]?placeholder)')",
+        "contract check failed: report documents before/after findings (regex='(?i)(before|after|findings)')"
+      ],
+      "resolution": "agent-12/p90 @15c9459a merges clean (6 ahead) but has no reports/tasks/p90.md and no done/p90; owner follow-up on regressed UI/runtime ctest expectations pending.",
+      "title": "Strict wave-5 no-placeholder cleanup",
+      "baseline_status": "INCOMPLETE",
+      "baseline_issues": [
+        "owner report reports/tasks/p90.md missing on branch",
+        "contract check failed: report documents strict scan (regex='(?i)(strict|no[_-]?placeholder)')",
+        "contract check failed: report documents before/after findings (regex='(?i)(before|after|findings)')"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T17:51:59Z",
+      "head_subject": "p90: merge helper agent-53 video/render strict cleanup + real OpenH264/MP4 decode path (p95 candidate base)",
+      "ahead_of_base": 6,
+      "already_in_base": false
+    },
+    {
+      "id": "p28",
+      "owner_ref": "refs/remotes/origin/agent-13/p28",
+      "head": "5b7ab1b07b5f04fcf86195ee2310b7a5bc1a377f",
+      "upstream_ready": true,
+      "candidate_resolved": false,
+      "status": "UPSTREAM_EVIDENCE_READY",
+      "current_status": "CONFLICT",
+      "current_issues": [
+        "merge conflict with base (17 paths)"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": false,
+        "rc": 1,
+        "conflicts": [
+          "docs/parity.md",
+          "docs/ps4/device_run_checklist.md",
+          "docs/ps4/device_testing.md",
+          "docs/ps4/packaging.md",
+          "docs/ps4/runtime_entry.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/ci/build-ps4-gnm.sh",
+          "scripts/ps4/package_full.py",
+          "src/core/cli.cpp",
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_runtime_ports.cpp",
+          "src/render/ps4/ps4_video_smoke_main.cpp",
+          "src/runtime/runtime_app.cpp",
+          "tests/render/CMakeLists.txt",
+          "tools/ci/host_test_inventory.py",
+          "tools/ci/validate_repo.py",
+          "tools/rev/capture/run_in_session.ps1"
+        ],
+        "error": ""
+      },
+      "merge_conflict_count": 17,
+      "divergence": {
+        "ok": true,
+        "merge_base": "b4cdd43c996259a14821763893b747446bc8d85f",
+        "divergent_from_base": true,
+        "ahead_commits": 3,
+        "behind_commits": 184,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 435,
+            "M": 116,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 435,
+          "modified_count": 116,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/gameplay/av_cues_exe_verification.json",
+            "analysis/gameplay/bcs_family_recovered.json",
+            "analysis/gameplay/cbs_control_recovered.json",
+            "analysis/gameplay/eventscript_handler_contract.json",
+            "analysis/gameplay/eventscript_vm_inputs.json",
+            "analysis/gameplay/eventscript_vm_recovered.json",
+            "analysis/gameplay/input_recovered.json",
+            "analysis/gameplay/p17_agent24_bp.json"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 88,
+            "M": 157,
+            "D": 680,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 680,
+          "added_count": 88,
+          "modified_count": 157,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/bar_rule_vectors.json",
+            "analysis/gameplay/bar_rules_blueprints.json"
+          ],
+          "added_sample": [
+            "analysis/ps4/p27_input_save_smoke.json",
+            "analysis/rendering/p23_captures/parity_vs_p02.json",
+            "analysis/rendering/p23_captures/sha256sums.txt",
+            "analysis/rendering/p23_captures/shader_manifest_base.json",
+            "analysis/rendering/p23_captures/stats/bar_fam_standby_f0.gnm_plan.json",
+            "analysis/rendering/p23_captures/stats/bar_fam_standby_f0.json",
+            "analysis/rendering/p23_captures/stats/bar_fam_standby_f3.gnm_plan.json",
+            "analysis/rendering/p23_captures/stats/bar_fam_standby_f3.json"
+          ]
+        },
+        "base_paths_missing_in_branch": 680
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 680,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p28 report valid",
+          "gate": true,
+          "ok": true,
+          "detail": "bytes=11758 sha256=d3843680d9e6ae0b valid=True missing=[] unchecked=0",
+          "report": {
+            "present": true,
+            "bytes": 11758,
+            "sha256": "d3843680d9e6ae0bd1efaf01115017132167343ba354a7b941f1368726671e0c",
+            "min_bytes": 900,
+            "size_ok": true,
+            "headings": {
+              "Summary": true,
+              "Findings": true,
+              "Changes": true,
+              "Verification": true,
+              "Handoff/Next steps": true
+            },
+            "missing_headings": [],
+            "unchecked_boxes": 0,
+            "valid": true,
+            "path": "reports/tasks/p28.md"
+          }
+        },
+        {
+          "kind": "done",
+          "label": "done/p28 marker",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/done/p28 @2da81ef7 agent=13 branch=agent-13/p28 status=done report=reports/tasks/p28.md note=RuntimeEngine core + host real-flow integration delivered @ agent-13/p28 5b7ab1b0 (host ctest 164/164 PASS, verify_p28 source 13/13, strict 7/10 - remaining 3 a",
+          "sha": "2da81ef79e1b529990ee0e82a0f1bafce7c94556",
+          "fleet": {
+            "agent": 13,
+            "branch": "agent-13/p28",
+            "note": "RuntimeEngine core + host real-flow integration delivered @ agent-13/p28 5b7ab1b0 (host ctest 164/164 PASS, verify_p28 source 13/13, strict 7/10 - remaining 3 are p91 entry/doc); a9 real-flow test + a6 harness integrated; report reports/tasks/p28.md",
+            "progress": 100,
+            "report": "reports/tasks/p28.md",
+            "status": "done",
+            "task": "p28",
+            "ts": "2026-12-30T17:30:33Z"
+          }
+        },
+        {
+          "kind": "file_sha256",
+          "label": "runtime_engine.h pinned sha256",
+          "gate": true,
+          "ok": true,
+          "detail": "src/ps4_app/runtime_engine.h sha256=2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29 bytes=10205 exact"
+        },
+        {
+          "kind": "file_sha256",
+          "label": "runtime_engine.cpp pinned sha256",
+          "gate": true,
+          "ok": true,
+          "detail": "src/ps4_app/runtime_engine.cpp sha256=fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37 bytes=37888 exact"
+        },
+        {
+          "kind": "path",
+          "label": "test_runtime_real_flow.cpp present",
+          "gate": true,
+          "ok": true,
+          "detail": "tests/ps4_app/test_runtime_real_flow.cpp bytes=23764 sha256=40c2b49eb9ce2e25"
+        },
+        {
+          "kind": "path",
+          "label": "test_runtime_engine.cpp present",
+          "gate": true,
+          "ok": true,
+          "detail": "tests/ps4_app/test_runtime_engine.cpp bytes=10975 sha256=3de2b9d1d49f9bbd"
+        },
+        {
+          "kind": "path",
+          "label": "tools/ps4/p28/verify_p28.py present",
+          "gate": true,
+          "ok": true,
+          "detail": "tools/ps4/p28/verify_p28.py bytes=59829 sha256=e6601c4b3c4af473"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents RuntimeEngine",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='(?i)RuntimeEngine' matched=True"
+        }
+      ],
+      "failed_gate_probes": [],
+      "failed_caveat_probes": [],
+      "residual_gaps": [
+        "merge conflict with base (17 paths)"
+      ],
+      "resolution": "Do NOT merge 5b7ab1b0 wholesale: divergent from old main (17 conflicts; branch tree predates 182 base commits and lacks 677 base paths). Additive path: p91 @6d4211a already carries runtime_engine.{h,cpp} + tests on p95 base (clean); cherry-pick reports/tasks/p28.md + tools/ps4/p28/* + GNM-ON scripts as needed.",
+      "title": "RuntimeEngine core & host real-flow integration",
+      "baseline_status": "CONFLICT",
+      "baseline_issues": [
+        "merge conflict with base (17 paths)"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T17:28:55Z",
+      "head_subject": "p28: add task report reports/tasks/p28.md (strict 7/10, 164/164 ctest, p91 handoff)",
+      "ahead_of_base": 3,
+      "already_in_base": false
+    },
+    {
+      "id": "p91",
+      "owner_ref": "refs/remotes/origin/agent-23/p91",
+      "head": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+      "upstream_ready": true,
+      "candidate_resolved": true,
+      "status": "READY_TO_MERGE",
+      "current_status": "READY_DONE",
+      "current_issues": [],
+      "merge": {
+        "checked": true,
+        "clean": true,
+        "rc": 0,
+        "conflicts": [],
+        "error": ""
+      },
+      "merge_conflict_count": 0,
+      "divergence": {
+        "ok": true,
+        "merge_base": "4440179280568a1768b338911d043c0b0d7c4d22",
+        "divergent_from_base": true,
+        "ahead_commits": 3,
+        "behind_commits": 2,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 13,
+            "M": 5,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 13,
+          "modified_count": 5,
+          "deleted_sample": [],
+          "added_sample": [
+            "docs/ps4/runtime_entry_v2.md",
+            "reports/tasks/p91.md",
+            "src/ps4_app/replay_runtime_input.cpp",
+            "src/ps4_app/replay_runtime_input.hpp",
+            "src/ps4_app/runtime_engine.cpp",
+            "src/ps4_app/runtime_engine.h",
+            "src/ps4_app/runtime_state_telemetry.cpp",
+            "src/ps4_app/runtime_state_telemetry.h"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 13,
+            "M": 5,
+            "D": 3,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 3,
+          "added_count": 13,
+          "modified_count": 5,
+          "deleted_sample": [
+            "reports/helpers/p95-agent-4.md",
+            "tests/ps4/test_p95_refresh_final_evidence_agent4.py",
+            "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py"
+          ],
+          "added_sample": [
+            "docs/ps4/runtime_entry_v2.md",
+            "reports/tasks/p91.md",
+            "src/ps4_app/replay_runtime_input.cpp",
+            "src/ps4_app/replay_runtime_input.hpp",
+            "src/ps4_app/runtime_engine.cpp",
+            "src/ps4_app/runtime_engine.h",
+            "src/ps4_app/runtime_state_telemetry.cpp",
+            "src/ps4_app/runtime_state_telemetry.h"
+          ]
+        },
+        "base_paths_missing_in_branch": 3
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 3,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p91 report valid",
+          "gate": true,
+          "ok": true,
+          "detail": "bytes=10218 sha256=3d4df0f8dd0d13ac valid=True missing=[] unchecked=0",
+          "report": {
+            "present": true,
+            "bytes": 10218,
+            "sha256": "3d4df0f8dd0d13ac0ab54cb52e52094279cc536db4a981a7ee99a31ef8db5346",
+            "min_bytes": 900,
+            "size_ok": true,
+            "headings": {
+              "Summary": true,
+              "Findings": true,
+              "Changes": true,
+              "Verification": true,
+              "Handoff/Next steps": true
+            },
+            "missing_headings": [],
+            "unchecked_boxes": 0,
+            "valid": true,
+            "path": "reports/tasks/p91.md"
+          }
+        },
+        {
+          "kind": "done",
+          "label": "done/p91 marker",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/done/p91 @90b41732 agent=23 branch=agent-23/p91 status=done report=reports/tasks/p91.md note=p91 real-flow entry wiring delivered @6d4211a: RuntimeEngine boot/title/menu/bar/search/result/pause/settings/save_load, state telemetry 9/9 verified, docs/runt",
+          "sha": "90b417325b784a099fbb7b75cf0811fa61452d5c",
+          "fleet": {
+            "agent": 23,
+            "branch": "agent-23/p91",
+            "note": "p91 real-flow entry wiring delivered @6d4211a: RuntimeEngine boot/title/menu/bar/search/result/pause/settings/save_load, state telemetry 9/9 verified, docs/runtime_entry_v2.md, host ctest 16/16 ps4, clang PS4 -Werror clean; PS4 GNM ELF/package hw PENDING",
+            "progress": 100,
+            "report": "reports/tasks/p91.md",
+            "status": "done",
+            "task": "p91",
+            "ts": "2026-12-30T18:13:12Z"
+          }
+        },
+        {
+          "kind": "file_sha256",
+          "label": "runtime_engine.h pinned sha256 (p28 core)",
+          "gate": true,
+          "ok": true,
+          "detail": "src/ps4_app/runtime_engine.h sha256=2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29 bytes=10205 exact"
+        },
+        {
+          "kind": "file_sha256",
+          "label": "runtime_engine.cpp pinned sha256 (p28 core)",
+          "gate": true,
+          "ok": true,
+          "detail": "src/ps4_app/runtime_engine.cpp sha256=fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37 bytes=37888 exact"
+        },
+        {
+          "kind": "content_regex",
+          "label": "ps4_entry.cpp wires RuntimeEngine",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='RuntimeEngine' matched=True"
+        },
+        {
+          "kind": "path",
+          "label": "runtime_entry_v2.md committed",
+          "gate": true,
+          "ok": true,
+          "detail": "docs/ps4/runtime_entry_v2.md bytes=14105 sha256=8d5ea5d93ff91672"
+        },
+        {
+          "kind": "path",
+          "label": "test_runtime_real_flow.cpp present",
+          "gate": true,
+          "ok": true,
+          "detail": "tests/ps4_app/test_runtime_real_flow.cpp bytes=23991 sha256=59701e61de5e2d9b"
+        },
+        {
+          "kind": "path",
+          "label": "test_entry_real_flow.cpp present",
+          "gate": true,
+          "ok": true,
+          "detail": "tests/ps4_app/test_entry_real_flow.cpp bytes=10150 sha256=4095c360e40f5da3"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents RuntimeEngine",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='(?i)RuntimeEngine' matched=True"
+        }
+      ],
+      "failed_gate_probes": [],
+      "failed_caveat_probes": [],
+      "residual_gaps": [],
+      "resolution": "READY_DONE: clean merge (3 ahead, 0 conflicts), report 10,218 B + done/p91; ps4_entry.cpp wires RuntimeEngine, runtime_entry_v2.md present, engine hashes match p28 pinned values.",
+      "title": "PS4 entry real-flow wiring & runtime_entry_v2.md",
+      "baseline_status": "MISSING",
+      "baseline_issues": [
+        "no owner branch agent-N/p91 on origin"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T18:12:10Z",
+      "head_subject": "p91: wire PS4 entry to RuntimeEngine real flow, real state telemetry, GNM D04 overlay, runtime_entry_v2.md + host flow test",
+      "ahead_of_base": 3,
+      "already_in_base": false
+    },
+    {
+      "id": "p92",
+      "owner_ref": "refs/remotes/origin/agent-48/p92",
+      "head": "078516f5b2bb18b582b5f602115b110b82889f88",
+      "upstream_ready": true,
+      "candidate_resolved": false,
+      "status": "UPSTREAM_EVIDENCE_READY",
+      "current_status": "CONFLICT",
+      "current_issues": [
+        "merge conflict with base (18 paths)"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": false,
+        "rc": 1,
+        "conflicts": [
+          "docs/parity.md",
+          "docs/ps4/device_run_checklist.md",
+          "docs/ps4/device_testing.md",
+          "docs/ps4/packaging.md",
+          "docs/ps4/runtime_entry.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/ci/build-ps4-gnm.sh",
+          "scripts/ps4/package_full.py",
+          "src/core/cli.cpp",
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.cpp",
+          "src/render/ps4/ps4_video_smoke_main.cpp",
+          "src/runtime/runtime_app.cpp",
+          "tests/render/CMakeLists.txt",
+          "tools/ci/host_test_inventory.py",
+          "tools/ci/validate_repo.py",
+          "tools/rev/capture/run_in_session.ps1"
+        ],
+        "error": ""
+      },
+      "merge_conflict_count": 18,
+      "divergence": {
+        "ok": true,
+        "merge_base": "b4cdd43c996259a14821763893b747446bc8d85f",
+        "divergent_from_base": true,
+        "ahead_commits": 6,
+        "behind_commits": 184,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 463,
+            "M": 116,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 463,
+          "modified_count": 116,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/gameplay/av_cues_exe_verification.json",
+            "analysis/gameplay/bcs_family_recovered.json",
+            "analysis/gameplay/cbs_control_recovered.json",
+            "analysis/gameplay/eventscript_handler_contract.json",
+            "analysis/gameplay/eventscript_vm_inputs.json",
+            "analysis/gameplay/eventscript_vm_recovered.json",
+            "analysis/gameplay/input_recovered.json",
+            "analysis/gameplay/p17_agent24_bp.json"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 116,
+            "M": 157,
+            "D": 680,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 680,
+          "added_count": 116,
+          "modified_count": 157,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/bar_rule_vectors.json",
+            "analysis/gameplay/bar_rules_blueprints.json"
+          ],
+          "added_sample": [
+            "analysis/ps4/p27_input_save_smoke.json",
+            "analysis/rendering/p23_captures/parity_vs_p02.json",
+            "analysis/rendering/p23_captures/sha256sums.txt",
+            "analysis/rendering/p23_captures/shader_manifest_base.json",
+            "analysis/rendering/p23_captures/stats/bar_fam_standby_f0.gnm_plan.json",
+            "analysis/rendering/p23_captures/stats/bar_fam_standby_f0.json",
+            "analysis/rendering/p23_captures/stats/bar_fam_standby_f3.gnm_plan.json",
+            "analysis/rendering/p23_captures/stats/bar_fam_standby_f3.json"
+          ]
+        },
+        "base_paths_missing_in_branch": 680
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 680,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p92 report valid",
+          "gate": true,
+          "ok": true,
+          "detail": "bytes=10946 sha256=b12934295f8b8433 valid=True missing=[] unchecked=0",
+          "report": {
+            "present": true,
+            "bytes": 10946,
+            "sha256": "b12934295f8b843340a1ead6be47b16fbc93094a81cf2d55fcd123598da898a2",
+            "min_bytes": 900,
+            "size_ok": true,
+            "headings": {
+              "Summary": true,
+              "Findings": true,
+              "Changes": true,
+              "Verification": true,
+              "Handoff/Next steps": true
+            },
+            "missing_headings": [],
+            "unchecked_boxes": 0,
+            "valid": true,
+            "path": "reports/tasks/p92.md"
+          }
+        },
+        {
+          "kind": "done",
+          "label": "done/p92 marker",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/done/p92 @a58cd458 agent=48 branch=agent-48/p92 status=done report=reports/tasks/p92.md note=GNM-ON PS4 ELF 7,950,664B sha256 d6942f9a...; host ctest 165/165; strict entry audit source 10/10, elf 7/7, state 5/5; hardware+console payload PENDING",
+          "sha": "a58cd458c4819303cb6f3bb182812bf7c207e419",
+          "fleet": {
+            "agent": 48,
+            "branch": "agent-48/p92",
+            "note": "GNM-ON PS4 ELF 7,950,664B sha256 d6942f9a...; host ctest 165/165; strict entry audit source 10/10, elf 7/7, state 5/5; hardware+console payload PENDING",
+            "progress": 100,
+            "report": "reports/tasks/p92.md",
+            "status": "done",
+            "task": "p92",
+            "ts": "2026-12-30T18:16:34Z"
+          }
+        },
+        {
+          "kind": "report_regex",
+          "label": "report records final ELF sha256",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35' matched=True"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report records ELF bytes 7,950,664",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='7,950,664|7950664' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "build-info elf_sha256",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='^elf_sha256=d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35$' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "build-info elf_bytes",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='^elf_bytes=7950664$' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "build-info GNM ON",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='^render_ps4_gnm=ON$' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "build-info opengnm backend",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='^gnm_backend=opengnm$' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "build-info shader manifest sha256",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='^shader_manifest_sha256=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2$' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "build-info 7 shaders",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='^shader_sb_count=7$' matched=True"
+        },
+        {
+          "kind": "sha256sums",
+          "label": "SHA256SUMS manifest verified (CRLF-aware)",
+          "gate": true,
+          "ok": true,
+          "detail": "entries=21 present_in_tree=9 exact=6 crlf_normalized=['drunken_goddess.readelf-header.txt', 'cmake-build.log', 'shader-manifest.json'] not_committed=12 mismatches=0 required_listed_ok=True",
+          "sums": {
+            "present": true,
+            "manifest_sha256": "171c107c630611246b8caf0bad93c53ba02f2e96427f9a6be2d6f5f94a60b24a",
+            "entries_total": 21,
+            "present_in_tree": 9,
+            "exact": 6,
+            "crlf_normalized": [
+              "drunken_goddess.readelf-header.txt",
+              "cmake-build.log",
+              "shader-manifest.json"
+            ],
+            "missing_not_committed": [
+              "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+              "drunken_goddess.elf",
+              "drunken_goddess.oelf",
+              "drunken_goddess.eboot.bin",
+              "drunken_goddess.pkg-build.txt",
+              "create-fself.log",
+              "icon.log",
+              "app0/assets/shaders/clear.frag.sb",
+              "app0/assets/shaders/dg_2d.vert.sb",
+              "app0/assets/shaders/dg_2d.frag.sb",
+              "app0/assets/shaders/tri_static.vert.sb",
+              "app0/assets/shaders/tri_static.frag.sb"
+            ],
+            "mismatches": [],
+            "ok": true,
+            "details": [
+              {
+                "name": "drunken_goddess.readelf-header.txt",
+                "status": "crlf_normalized",
+                "sha256": "196e58d2f2d27063c61836013a8518a37b9689dd1b66f8e424dbfdef607cb055",
+                "blob_sha256": "bc6080940400e616f3dc9eae0b8bdb3c62ac83adcc50c8f94239cb6d1ed1dc6e"
+              },
+              {
+                "name": "drunken_goddess.oelf-header.txt",
+                "status": "exact",
+                "sha256": "2d19c2a6284b76aac9f0691665289edf949806422c5d70a6af521f17fe253d57"
+              },
+              {
+                "name": "drunken_goddess.imports.txt",
+                "status": "exact",
+                "sha256": "5eae8acd3d6e523b14464ef698391b129e61a4b87bc0019ce1169d16abcc6b1c"
+              },
+              {
+                "name": "build-info.txt",
+                "status": "exact",
+                "sha256": "90a2660e19391a94f3cc9bc135dbc4babd499ca8e5643075c00b53be2882cce3"
+              },
+              {
+                "name": "cmake-configure.log",
+                "status": "exact",
+                "sha256": "685333dc899ac86f8a9a7cc4456b59728891ffe5663ef12e3b92ebd251ff6e30"
+              },
+              {
+                "name": "cmake-build.log",
+                "status": "crlf_normalized",
+                "sha256": "138ceb12002bc0aa8f6eac442b89289687e4fb945e7179b9965ba3f4bd27f4bd",
+                "blob_sha256": "5c4139040cef7aa5536f6b1a09c00860430323eb33a6c07cde557a9976b0fe3f"
+              },
+              {
+                "name": "shader-manifest.json",
+                "status": "crlf_normalized",
+                "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+                "blob_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073"
+              },
+              {
+                "name": "psbc-build-info.txt",
+                "status": "exact",
+                "sha256": "78f58107feaf52bb472f0252b5844d3f1d7de2b8522e6cf3504ae4903dd5164b"
+              },
+              {
+                "name": "opengnm-ps4-build-info.txt",
+                "status": "exact",
+                "sha256": "8e0869cf4ab04746886b7c607a9d6fd38ecca939694faef56d4988287b4ff1fe"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "shader_manifest",
+          "label": "shader-manifest.json 7 shaders + pinned CRLF sha",
+          "gate": true,
+          "ok": true,
+          "detail": "shaders=7 names=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] raw_sha=456d857f33c8ecf9 crlf_sha=8cfd506e4228032e pinned=8cfd506e4228032e sha_ok=True count_ok=True"
+        },
+        {
+          "kind": "audit_json",
+          "label": "strict source audit 10/10",
+          "gate": true,
+          "ok": true,
+          "detail": "passed=True checks=10/10 expected=10/10"
+        },
+        {
+          "kind": "audit_json",
+          "label": "strict ELF audit 7/7",
+          "gate": true,
+          "ok": true,
+          "detail": "passed=True checks=7/7 expected=7/7"
+        },
+        {
+          "kind": "audit_json",
+          "label": "strict state audit 5/5",
+          "gate": true,
+          "ok": true,
+          "detail": "passed=True checks=5/5 expected=5/5"
+        },
+        {
+          "kind": "audit_json",
+          "label": "combined verify 22/22",
+          "gate": true,
+          "ok": true,
+          "detail": "passed=True checks=22/22 expected=22/22"
+        },
+        {
+          "kind": "audit_json",
+          "label": "p91 verifier 19/19",
+          "gate": true,
+          "ok": true,
+          "detail": "passed=True checks=19/19 expected=19/19"
+        },
+        {
+          "kind": "content_regex",
+          "label": "host ctest 165/165",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='100% tests passed, 0 tests failed out of 165' matched=True"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents GNM-ON",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='(?i)gnm' matched=True"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents strict entry audit",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='(?i)audit' matched=True"
+        }
+      ],
+      "failed_gate_probes": [],
+      "failed_caveat_probes": [],
+      "residual_gaps": [
+        "merge conflict with base (18 paths)"
+      ],
+      "resolution": "Do NOT merge 078516f5 wholesale: p28-chain branch divergent from old main (18 conflicts; lacks 677 base paths). ELF d6942f9a (7,950,664 B) is verified via evidence (build-info GNM ON/opengnm, SHA256SUMS CRLF-aware, 7-shader manifest, audits 10/10+7/7+5/5+verify 22/22, p91 verifier 19/19, ctest 165/165); p92 report is PENDING on PS4 hardware. Caveat: ELF was built from the p28 chain (old data/config). Integration branches: agent-54/help-p92 @b19544d5 and agent-45/help-p92 @e114d4ce both build GNM-ON ELF 931aa31a (8,424,032 B, 7 shaders); a51 integration @ef7b95f + input_flow patch builds be81fbd2 (8,424,520 B) but a54/a16 flag ef7b95f is missing 5 p28 GNM files (a16 rebuilt identical be81fbd2 after adding them). Candidate needs the full GNM tree + input-driven runtime_entry_flow + evidence, not the divergent owner chain.",
+      "title": "GNM-ON PS4 ELF build, build-path tests & strict entry audit",
+      "baseline_status": "MISSING",
+      "baseline_issues": [
+        "no owner branch agent-N/p92 on origin"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T18:15:19Z",
+      "head_subject": "p92: commit host ctest + telemetry state logs as evidence (gitignored *.log)",
+      "ahead_of_base": 6,
+      "already_in_base": false
+    },
+    {
+      "id": "p93",
+      "owner_ref": "refs/remotes/origin/agent-51/p93",
+      "head": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+      "upstream_ready": false,
+      "candidate_resolved": false,
+      "status": "REMAINING",
+      "current_status": "CONFLICT",
+      "current_issues": [
+        "merge conflict with base (1 paths)",
+        "owner report reports/tasks/p93.md missing on branch",
+        "contract check failed: report documents PKG v2.1 (regex='(?i)v2\\\\.1')",
+        "contract check failed: report contains a new artifact sha256 (not v2.0 pkg/p21 elf) (new_sha256_found=0)"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": false,
+        "rc": 1,
+        "conflicts": [
+          "tools/ci/validate_repo.py"
+        ],
+        "error": ""
+      },
+      "merge_conflict_count": 1,
+      "divergence": {
+        "ok": true,
+        "merge_base": "1297c60f10b3fec65565cb0f0a762b38254ef6d9",
+        "divergent_from_base": true,
+        "ahead_commits": 3,
+        "behind_commits": 180,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 38,
+            "M": 7,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 38,
+          "modified_count": 7,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "docs/assets/bundle_v2_plan.md",
+            "reports/evidence/p93/audit_elf.json"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 17,
+            "M": 154,
+            "D": 1006,
+            "R": 1,
+            "T": 0
+          },
+          "deleted_count": 1006,
+          "added_count": 17,
+          "modified_count": 154,
+          "deleted_sample": [
+            "analysis/gameplay/av_cues_exe_verification.json",
+            "analysis/gameplay/bar_rule_vectors.json",
+            "analysis/gameplay/bar_rules_blueprints.json",
+            "analysis/gameplay/bar_rules_recovered.json",
+            "analysis/gameplay/bar_state_machine_recovered.json",
+            "analysis/gameplay/bcs_family_recovered.json",
+            "analysis/gameplay/cbs_control_recovered.json",
+            "analysis/gameplay/eventscript_handler_contract.json"
+          ],
+          "added_sample": [
+            "reports/evidence/p93/audit_elf.json",
+            "reports/evidence/p93/audit_source_elfsrc.json",
+            "reports/evidence/p93/build_final_candidate.sh",
+            "reports/evidence/p93/final_elf_build_info.json",
+            "reports/evidence/p93/input_driven_entry_patch.diff",
+            "reports/evidence/p93/p91_verify_elf.json",
+            "reports/evidence/p93/release_metadata/SHA256SUMS.txt",
+            "reports/evidence/p93/release_metadata/build-info.txt"
+          ]
+        },
+        "base_paths_missing_in_branch": 1006
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 1006,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p93 report valid",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p93.md missing on a8fc9f2a99a2a44a6eb0f12235395ec40e551abf"
+        },
+        {
+          "kind": "done",
+          "label": "done/p93 marker",
+          "gate": true,
+          "ok": false,
+          "detail": "refs/remotes/origin/done/p93 absent"
+        },
+        {
+          "kind": "tag_exists",
+          "label": "release tag ps4-fake-pkg-v2.1 published",
+          "gate": true,
+          "ok": false,
+          "detail": "tag ps4-fake-pkg-v2.1 present=False sha=-"
+        },
+        {
+          "kind": "path",
+          "label": "v2.1 release metadata manifest committed",
+          "gate": true,
+          "ok": true,
+          "detail": "reports/evidence/p93/release_metadata/release-manifest.json bytes=1758 sha256=38375f7563c86f2c"
+        },
+        {
+          "kind": "content_regex",
+          "label": "v2.1 release manifest PKG sha256 50899a05...",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "v2.1 build-info GNM ON + ELF be81fbd2... 8,424,520 B",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='^elf_bytes=8424520$' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "v2.1 build-info elf_sha256 be81fbd2...",
+          "gate": true,
+          "ok": true,
+          "detail": "regex='^elf_sha256=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8$' matched=True"
+        },
+        {
+          "kind": "content_regex",
+          "label": "v2.1 ELF equals p92 pinned d6942f9a (divergence check)",
+          "gate": false,
+          "ok": false,
+          "detail": "regex='^elf_sha256=d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35$' matched=False"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report documents PKG v2.1",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p93.md missing"
+        },
+        {
+          "kind": "report_new_sha256",
+          "label": "report contains a new artifact sha256 (not v2.0 pkg/p21 elf)",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p93.md missing"
+        }
+      ],
+      "failed_gate_probes": [
+        "p93 report valid",
+        "done/p93 marker",
+        "release tag ps4-fake-pkg-v2.1 published",
+        "report documents PKG v2.1",
+        "report contains a new artifact sha256 (not v2.0 pkg/p21 elf)"
+      ],
+      "failed_caveat_probes": [
+        "v2.1 ELF equals p92 pinned d6942f9a (divergence check)"
+      ],
+      "residual_gaps": [
+        "p93 report valid",
+        "done/p93 marker",
+        "release tag ps4-fake-pkg-v2.1 published",
+        "report documents PKG v2.1",
+        "report contains a new artifact sha256 (not v2.0 pkg/p21 elf)",
+        "merge conflict with base (1 paths)",
+        "owner report reports/tasks/p93.md missing on branch",
+        "contract check failed: report documents PKG v2.1 (regex='(?i)v2\\\\.1')",
+        "contract check failed: report contains a new artifact sha256 (not v2.0 pkg/p21 elf) (new_sha256_found=0)"
+      ],
+      "resolution": "agent-51/p93 @a8fc9f2a: 1 conflict (tools/ci/validate_repo.py); v2.1 evidence committed (reports/evidence/p93/release_metadata: PKG 2,578,644,992 B sha256 50899a05..., ELF be81fbd2 8,424,520 B; verify_p30_release_v21_artifact.json verdict PASS with pkg_validate 28/0 + pkg_extract 108/108) but NO reports/tasks/p93.md, NO done/p93, NO ps4-fake-pkg-v2.1 tag or GitHub release; ELF be81fbd2 != p92 d6942f9a (divergence caveat); committed release_metadata/build-info.txt (2547 B) differs from the SHA256SUMS-pinned release copy (21026ceb..., 2575 B) and package-report.json + pkg parts are not committed. Final PKG v2.1 publication still required.",
+      "title": "PKG v2.1 repack with final runtime & release verifier",
+      "baseline_status": "CONFLICT",
+      "baseline_issues": [
+        "merge conflict with base (1 paths)",
+        "owner report reports/tasks/p93.md missing on branch",
+        "contract check failed: report documents PKG v2.1 (regex='(?i)v2\\\\.1')",
+        "contract check failed: report contains a new artifact sha256 (not v2.0 pkg/p21 elf) (new_sha256_found=0)"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T18:39:05Z",
+      "head_subject": "p93: final v2.1 ELF build evidence, artifact verifier PASS 161/161, live v2.1 verifier + 9 tests",
+      "ahead_of_base": 3,
+      "already_in_base": false
+    },
+    {
+      "id": "p94",
+      "owner_ref": "refs/remotes/origin/agent-35/p94",
+      "head": "b4b9ec5624387b9de6a8acc46826305d808022c2",
+      "upstream_ready": true,
+      "candidate_resolved": false,
+      "status": "UPSTREAM_EVIDENCE_READY",
+      "current_status": "CONFLICT",
+      "current_issues": [
+        "merge conflict with base (11 paths)"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": false,
+        "rc": 1,
+        "conflicts": [
+          "README.md",
+          "docs/RELEASE_GAPS.md",
+          "docs/RELEASE_NOTES.md",
+          "docs/project_status.md",
+          "docs/ps4/packaging.md",
+          "docs/ps4/real_port_plan.md",
+          "docs/ps4/release_signoff.md",
+          "docs/ps4/runtime_constraints.md",
+          "tools/ci/test_audit_repo.py",
+          "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "tools/ps4/release_gate/test_audit_p85_blockers_agent25.py"
+        ],
+        "error": ""
+      },
+      "merge_conflict_count": 11,
+      "divergence": {
+        "ok": true,
+        "merge_base": "1297c60f10b3fec65565cb0f0a762b38254ef6d9",
+        "divergent_from_base": true,
+        "ahead_commits": 3,
+        "behind_commits": 180,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 61,
+            "M": 17,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 61,
+          "modified_count": 17,
+          "deleted_sample": [],
+          "added_sample": [
+            "analysis/release_gate/final/branch_heads.json",
+            "analysis/release_gate/final/bundle_release_verification_agent56.json",
+            "analysis/release_gate/final/components.json",
+            "analysis/release_gate/final/device_evaluator_evidence.json",
+            "analysis/release_gate/final/device_evaluator_evidence_agent58.json",
+            "analysis/release_gate/final/device_evaluator_gate_final.json",
+            "analysis/release_gate/final/device_evaluator_negatives_agent16.json",
+            "analysis/release_gate/final/device_evaluator_negatives_agent16.txt"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 9,
+            "M": 151,
+            "D": 975,
+            "R": 6,
+            "T": 0
+          },
+          "deleted_count": 975,
+          "added_count": 9,
+          "modified_count": 151,
+          "deleted_sample": [
+            "analysis/bundle/bundle_v2_plan.json",
+            "analysis/bundle_v2/SHA256SUMS",
+            "analysis/bundle_v2/bundle_lock.json",
+            "analysis/bundle_v2/manifest.json",
+            "analysis/bundle_v2/reference.json",
+            "analysis/bundle_v2/sha256_index.json",
+            "analysis/gameplay/av_cues_exe_verification.json",
+            "analysis/gameplay/bar_rule_vectors.json"
+          ],
+          "added_sample": [
+            "analysis/release_gate/p94_p85_snapshot/README.md",
+            "analysis/release_gate/p94_p85_snapshot/docs/ps4/release_signoff.md",
+            "analysis/release_gate/p94_p85_snapshot/release_gaps_wave5.json",
+            "analysis/release_gate/p94_p85_snapshot/release_gaps_wave5_reconciliation.md",
+            "analysis/release_gate/p94_p85_snapshot/release_signoff.md",
+            "analysis/release_gate/p94_p85_snapshot/reports/tasks/p30.md",
+            "analysis/release_gate/p94_p85_snapshot/reports/tasks/p85.md",
+            "analysis/release_gate/p94_p85_snapshot/src/ps4_app/device_markers.cpp"
+          ]
+        },
+        "base_paths_missing_in_branch": 975
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 975,
+      "probes": [
+        {
+          "kind": "report",
+          "label": "p94 report valid",
+          "gate": true,
+          "ok": true,
+          "detail": "bytes=24193 sha256=9baaa7ae8c0a6b0a valid=True missing=[] unchecked=0",
+          "report": {
+            "present": true,
+            "bytes": 24193,
+            "sha256": "9baaa7ae8c0a6b0ae52b55e01ccc0933efba02d8ab28d4f67764c2c69e3c84ca",
+            "min_bytes": 900,
+            "size_ok": true,
+            "headings": {
+              "Summary": true,
+              "Findings": true,
+              "Changes": true,
+              "Verification": true,
+              "Handoff/Next steps": true
+            },
+            "missing_headings": [],
+            "unchecked_boxes": 0,
+            "valid": true,
+            "path": "reports/tasks/p94.md"
+          }
+        },
+        {
+          "kind": "done",
+          "label": "done/p94 marker",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/done/p94 @14fb9657 agent=35 branch=agent-35/p94 status=done report=reports/tasks/p94.md note=Reconciled docs to p85 BLOCKED truth (15/15 blockers OPEN_BLOCKED, 12/12 console PENDING); v2.0 verified/v2.1 repack pending; 0 stale, links 405/0 missing, audi",
+          "sha": "14fb9657f7201392c03cac4d0c367b743b921b1a",
+          "fleet": {
+            "agent": 35,
+            "branch": "agent-35/p94",
+            "note": "Reconciled docs to p85 BLOCKED truth (15/15 blockers OPEN_BLOCKED, 12/12 console PENDING); v2.0 verified/v2.1 repack pending; 0 stale, links 405/0 missing, audit_repo 0 violations; branch agent-35/p94 @ b4b9ec56",
+            "progress": 100,
+            "report": "reports/tasks/p94.md",
+            "status": "done",
+            "task": "p94",
+            "ts": "2026-12-30T17:28:05Z"
+          }
+        },
+        {
+          "kind": "path",
+          "label": "p94 blocker audit evidence committed",
+          "gate": true,
+          "ok": true,
+          "detail": "analysis/release_gate/p94_p85_blocker_audit.json bytes=95608 sha256=f3b4a3286c36565d"
+        },
+        {
+          "kind": "path",
+          "label": "RELEASE_GAPS.md present",
+          "gate": true,
+          "ok": true,
+          "detail": "docs/RELEASE_GAPS.md bytes=83018 sha256=3f21ad71cdc9aeab"
+        },
+        {
+          "kind": "path",
+          "label": "release_signoff.md present",
+          "gate": true,
+          "ok": true,
+          "detail": "docs/ps4/release_signoff.md bytes=12125 sha256=f40e13b3e0d8303b"
+        },
+        {
+          "kind": "absent_regex",
+          "label": "no stale host_build_tests.json citation in project_status.md",
+          "gate": false,
+          "ok": false,
+          "detail": "regex='host_build_tests\\\\.json' hits at lines=[449]"
+        },
+        {
+          "kind": "absent_regex",
+          "label": "no stale host_build_tests.json citation in RELEASE_NOTES.md",
+          "gate": false,
+          "ok": false,
+          "detail": "regex='host_build_tests\\\\.json' hits at lines=[311]"
+        }
+      ],
+      "failed_gate_probes": [],
+      "failed_caveat_probes": [
+        "no stale host_build_tests.json citation in project_status.md",
+        "no stale host_build_tests.json citation in RELEASE_NOTES.md"
+      ],
+      "residual_gaps": [
+        "merge conflict with base (11 paths)"
+      ],
+      "resolution": "Merge agent-35/p94 @b4b9ec56 resolving 11 docs/tools conflicts; report 24,193 B + done/p94; fix the 2 stale host_build_tests.json citations flagged by a47 (docs/project_status.md:449, docs/RELEASE_NOTES.md:311) before merge.",
+      "title": "Docs/claims reconciliation & release evidence audit",
+      "baseline_status": "CONFLICT",
+      "baseline_issues": [
+        "merge conflict with base (11 paths)"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T17:26:19Z",
+      "head_subject": "p94: reconcile docs to p85 truth, audit 15 blockers, freeze evidence",
+      "ahead_of_base": 3,
+      "already_in_base": false
+    },
+    {
+      "id": "p95",
+      "owner_ref": "refs/remotes/origin/agent-2/p95",
+      "head": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+      "upstream_ready": false,
+      "candidate_resolved": false,
+      "status": "REMAINING",
+      "current_status": "INCOMPLETE",
+      "current_issues": [
+        "owner report reports/tasks/p95.md missing on branch",
+        "contract check failed: report states truthful gate verdict (regex='(?i)(BLOCKED|RELEASE_READY|PENDING)')"
+      ],
+      "merge": {
+        "checked": true,
+        "clean": true,
+        "rc": 0,
+        "conflicts": [],
+        "error": ""
+      },
+      "merge_conflict_count": 0,
+      "divergence": {
+        "ok": true,
+        "merge_base": "4440179280568a1768b338911d043c0b0d7c4d22",
+        "divergent_from_base": true,
+        "ahead_commits": 3,
+        "behind_commits": 2,
+        "branch_vs_merge_base": {
+          "ok": true,
+          "counts": {
+            "A": 13,
+            "M": 5,
+            "D": 0,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 0,
+          "added_count": 13,
+          "modified_count": 5,
+          "deleted_sample": [],
+          "added_sample": [
+            "docs/ps4/runtime_entry_v2.md",
+            "reports/tasks/p91.md",
+            "src/ps4_app/replay_runtime_input.cpp",
+            "src/ps4_app/replay_runtime_input.hpp",
+            "src/ps4_app/runtime_engine.cpp",
+            "src/ps4_app/runtime_engine.h",
+            "src/ps4_app/runtime_state_telemetry.cpp",
+            "src/ps4_app/runtime_state_telemetry.h"
+          ]
+        },
+        "branch_deletes_files": false,
+        "base_vs_branch": {
+          "ok": true,
+          "counts": {
+            "A": 13,
+            "M": 5,
+            "D": 3,
+            "R": 0,
+            "T": 0
+          },
+          "deleted_count": 3,
+          "added_count": 13,
+          "modified_count": 5,
+          "deleted_sample": [
+            "reports/helpers/p95-agent-4.md",
+            "tests/ps4/test_p95_refresh_final_evidence_agent4.py",
+            "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py"
+          ],
+          "added_sample": [
+            "docs/ps4/runtime_entry_v2.md",
+            "reports/tasks/p91.md",
+            "src/ps4_app/replay_runtime_input.cpp",
+            "src/ps4_app/replay_runtime_input.hpp",
+            "src/ps4_app/runtime_engine.cpp",
+            "src/ps4_app/runtime_engine.h",
+            "src/ps4_app/runtime_state_telemetry.cpp",
+            "src/ps4_app/runtime_state_telemetry.h"
+          ]
+        },
+        "base_paths_missing_in_branch": 3
+      },
+      "divergent_from_base": true,
+      "branch_deletes_files": false,
+      "base_paths_missing_in_branch": 3,
+      "probes": [
+        {
+          "kind": "ref_exists",
+          "label": "owner branch agent-2/p95 pushed",
+          "gate": true,
+          "ok": true,
+          "detail": "refs/remotes/origin/agent-2/p95 exists=True sha=6d4211a677f8",
+          "sha": "6d4211a677f80b335d576c0be6a12a5e36df1bd3"
+        },
+        {
+          "kind": "report",
+          "label": "p95 report valid",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p95.md missing on 6d4211a677f80b335d576c0be6a12a5e36df1bd3"
+        },
+        {
+          "kind": "done",
+          "label": "done/p95 marker",
+          "gate": true,
+          "ok": false,
+          "detail": "refs/remotes/origin/done/p95 absent"
+        },
+        {
+          "kind": "report_regex",
+          "label": "report states truthful gate verdict",
+          "gate": true,
+          "ok": false,
+          "detail": "reports/tasks/p95.md missing"
+        }
+      ],
+      "failed_gate_probes": [
+        "p95 report valid",
+        "done/p95 marker",
+        "report states truthful gate verdict"
+      ],
+      "failed_caveat_probes": [],
+      "residual_gaps": [
+        "p95 report valid",
+        "done/p95 marker",
+        "report states truthful gate verdict",
+        "owner report reports/tasks/p95.md missing on branch",
+        "contract check failed: report states truthful gate verdict (regex='(?i)(BLOCKED|RELEASE_READY|PENDING)')"
+      ],
+      "resolution": "Owner agent-2/p95 now pushed @6d4211a6 = candidate 44401792 + p91 only (3 ahead, clean merge); no reports/tasks/p95.md, no done/p95, no merged p86/p16/p90/p92/p93/p94/p88/p87/p20; candidate still carries the stale p85 evidence bundle (freshness fail) and 15 BLOCKED blockers. Push merged candidate + report and rerun preflight + this map.",
+      "title": "Final release-gate rerun & truthful signoff refresh",
+      "baseline_status": "MISSING",
+      "baseline_issues": [
+        "no owner branch agent-N/p95 on origin"
+      ],
+      "baseline_blocker": true,
+      "head_commit_date": "2026-12-30T18:12:10Z",
+      "head_subject": "p91: wire PS4 entry to RuntimeEngine real flow, real state telemetry, GNM D04 overlay, runtime_entry_v2.md + host flow test",
+      "ahead_of_base": 3,
+      "already_in_base": false
+    }
+  ],
+  "mapping_summary": {
+    "baseline_total": 12,
+    "baseline_by_status": {
+      "INCOMPLETE": 4,
+      "CONFLICT": 4,
+      "MISSING": 4
+    },
+    "ready_to_merge": [
+      "p88",
+      "p91"
+    ],
+    "upstream_evidence_ready": [
+      "p16",
+      "p86",
+      "p28",
+      "p92",
+      "p94"
+    ],
+    "remaining": [
+      "p87",
+      "p20",
+      "p90",
+      "p93",
+      "p95"
+    ],
+    "all_slices_by_status": {
+      "UPSTREAM_EVIDENCE_READY": 5,
+      "REMAINING": 5,
+      "READY_TO_MERGE": 3
+    }
+  },
+  "pkg_v21": {
+    "tag": "ps4-fake-pkg-v2.1",
+    "tag_state": "absent",
+    "tag_present": false,
+    "github_release": {
+      "checked": true,
+      "http": 404,
+      "state": "absent",
+      "tag": "ps4-fake-pkg-v2.1"
+    },
+    "published": false
+  },
+  "facts": {
+    "p92_elf_verified": true,
+    "p92_audit_pass": true,
+    "p93_pkg_published": false,
+    "console_12_pass": false,
+    "p89_tool_present": true,
+    "p89_original_gate_true": false,
+    "p90_ready": false,
+    "strict_live_rc_zero": false,
+    "p28_report_done": true,
+    "p91_entry_wired": true,
+    "p30_in_main": false,
+    "candidate_on_main": false,
+    "p94_docs_ready": false,
+    "p88_full_frame_pass": false
+  },
+  "release_blockers": {
+    "total": 15,
+    "closed": 0,
+    "remaining": 15,
+    "upstream_evidence_ready": 4,
+    "upstream_evidence_ready_ids": [
+      "B06",
+      "B07",
+      "B08",
+      "B09"
+    ],
+    "upstream_evidence_missing_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15"
+    ],
+    "rows": [
+      {
+        "id": "B01",
+        "component": "release_artifacts",
+        "upstream_slices": [
+          "p92",
+          "p93"
+        ],
+        "requires": "v2.1 repack with final ELF/PKG artifact evidence (new pkg + elf sha256, final_runtime_packaged=true)",
+        "facts": {
+          "p92_elf_verified": true,
+          "p93_pkg_published": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "p93_pkg_published"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:release_artifacts: component release_artifacts status=BLOCKED",
+          "new_artifact_evidence: final_runtime_packaged is not true in evidence details; pkg sha256 missing or still old v2.0 (9fa31ab52e22); no elf sha256 recorded in evidence details"
+        ],
+        "baseline_blocker": "[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required"
+      },
+      {
+        "id": "B02",
+        "component": "release_artifacts",
+        "upstream_slices": [],
+        "requires": "12/12 PS4 console hardware sign-off gates PASS with verified run dir",
+        "facts": {
+          "console_12_pass": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "console_12_pass"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "console_12_pass: console gates pass=0 pending=12 fail=0 run_dir_verified=False record_complete=False"
+        ],
+        "baseline_blocker": "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)"
+      },
+      {
+        "id": "B03",
+        "component": "parity_original",
+        "upstream_slices": [
+          "p89"
+        ],
+        "requires": "original golden traces / original-vs-port screenshot pairs that actually gate (not reference-only)",
+        "facts": {
+          "p89_original_gate_true": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "p89_original_gate_true"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:parity_original: component parity_original status=BLOCKED",
+          "original_goldens_positive: original_goldens=0 (tools/parity/goldens/manifest.json)"
+        ],
+        "baseline_blocker": "[parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass"
+      },
+      {
+        "id": "B04",
+        "component": "parity_original",
+        "upstream_slices": [
+          "p89"
+        ],
+        "requires": "p14 parity tool merged into candidate AND original goldens gate=true",
+        "facts": {
+          "p89_tool_present": true,
+          "p89_original_gate_true": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "p89_original_gate_true"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:parity_original: component parity_original status=BLOCKED",
+          "original_goldens_positive: original_goldens=0 (tools/parity/goldens/manifest.json)"
+        ],
+        "baseline_blocker": "[parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host"
+      },
+      {
+        "id": "B05",
+        "component": "no_placeholder",
+        "upstream_slices": [
+          "p90"
+        ],
+        "requires": "strict wave-5 placeholder scan rc=0 (0 blockers / 0 findings) on candidate",
+        "facts": {
+          "p90_ready": false,
+          "strict_live_rc_zero": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "p90_ready",
+          "strict_live_rc_zero"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:no_placeholder: component no_placeholder status=FAIL",
+          "strict_live_ok: live strict rc=1 blockers=45 findings=81"
+        ],
+        "baseline_blocker": "[no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)"
+      },
+      {
+        "id": "B06",
+        "component": "p28_runtime",
+        "upstream_slices": [
+          "p28"
+        ],
+        "requires": "reports/tasks/p28.md present on candidate",
+        "facts": {
+          "p28_report_done": true
+        },
+        "upstream_evidence_ready": true,
+        "missing_upstream_facts": [],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:p28_runtime: component p28_runtime status=BLOCKED",
+          "p28_report: reports/tasks/p28.md missing on candidate"
+        ],
+        "baseline_blocker": "[p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md"
+      },
+      {
+        "id": "B07",
+        "component": "p28_runtime",
+        "upstream_slices": [
+          "p91",
+          "p92"
+        ],
+        "requires": "ps4_entry.cpp wires RuntimeEngine + entry/p92 strict audit evidence PASS",
+        "facts": {
+          "p91_entry_wired": true,
+          "p92_audit_pass": true
+        },
+        "upstream_evidence_ready": true,
+        "missing_upstream_facts": [],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:p28_runtime: component p28_runtime status=BLOCKED",
+          "p28_entry_wired: ps4_entry.cpp does not reference RuntimeEngine",
+          "p28_entry_audit_evidence: no entry/p92/strict audit evidence JSON reporting PASS in evidence bundle"
+        ],
+        "baseline_blocker": "[p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)"
+      },
+      {
+        "id": "B08",
+        "component": "p28_runtime",
+        "upstream_slices": [
+          "p28",
+          "p91"
+        ],
+        "requires": "src/ps4_app/runtime_engine.{h,cpp} present on candidate (pinned hashes)",
+        "facts": {
+          "p91_entry_wired": true
+        },
+        "upstream_evidence_ready": true,
+        "missing_upstream_facts": [],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:p28_runtime: component p28_runtime status=BLOCKED",
+          "p28_modules: missing: src/ps4_app/runtime_engine.h, src/ps4_app/runtime_engine.cpp"
+        ],
+        "baseline_blocker": "[p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree"
+      },
+      {
+        "id": "B09",
+        "component": "p28_runtime",
+        "upstream_slices": [
+          "p28",
+          "p91"
+        ],
+        "requires": "runtime_engine.* + docs/ps4/runtime_entry_v2.md + test_runtime_real_flow.cpp on candidate",
+        "facts": {
+          "p91_entry_wired": true
+        },
+        "upstream_evidence_ready": true,
+        "missing_upstream_facts": [],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:p28_runtime: component p28_runtime status=BLOCKED",
+          "p28_modules: missing: src/ps4_app/runtime_engine.h, src/ps4_app/runtime_engine.cpp",
+          "p28_runtime_entry_doc: docs/ps4/runtime_entry_v2.md missing",
+          "p28_real_flow_test: test_runtime_real_flow.cpp missing"
+        ],
+        "baseline_blocker": "[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated"
+      },
+      {
+        "id": "B10",
+        "component": "p30_release",
+        "upstream_slices": [
+          "p92",
+          "p93"
+        ],
+        "requires": "v2.1 PKG repack with final p29+p28 runtime",
+        "facts": {
+          "p92_elf_verified": true,
+          "p93_pkg_published": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "p93_pkg_published"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:p30_release: component p30_release status=BLOCKED",
+          "new_artifact_evidence: final_runtime_packaged is not true in evidence details; pkg sha256 missing or still old v2.0 (9fa31ab52e22); no elf sha256 recorded in evidence details"
+        ],
+        "baseline_blocker": "[p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)"
+      },
+      {
+        "id": "B11",
+        "component": "p30_release",
+        "upstream_slices": [
+          "p30"
+        ],
+        "requires": "p30 tip 75e58829 ancestor of origin/main",
+        "facts": {
+          "p30_in_main": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "p30_in_main"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "p30_in_main: p30 tip 75e58829e1 ancestor of origin/main f585f5dc9a: False"
+        ],
+        "baseline_blocker": "[p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97"
+      },
+      {
+        "id": "B12",
+        "component": "docs_claims",
+        "upstream_slices": [],
+        "requires": "12/12 console gates PASS with hardware evidence",
+        "facts": {
+          "console_12_pass": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "console_12_pass"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:docs_claims: component docs_claims status=BLOCKED",
+          "console_12_pass: console gates pass=0 pending=12 fail=0 run_dir_verified=False record_complete=False"
+        ],
+        "baseline_blocker": "[docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence"
+      },
+      {
+        "id": "B13",
+        "component": "docs_claims",
+        "upstream_slices": [
+          "p95"
+        ],
+        "requires": "candidate head ancestor of origin/main (p95 merged to main)",
+        "facts": {
+          "candidate_on_main": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "candidate_on_main"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:docs_claims: component docs_claims status=BLOCKED",
+          "candidate_on_main: candidate head 44a4132a0c ancestor of origin/main f585f5dc9a: False"
+        ],
+        "baseline_blocker": "[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims"
+      },
+      {
+        "id": "B14",
+        "component": "docs_claims",
+        "upstream_slices": [
+          "p94"
+        ],
+        "requires": "p94 docs reconciliation merged on candidate (reports/tasks/p94.md + p94 audit + reconciled docs)",
+        "facts": {
+          "p94_docs_ready": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "p94_docs_ready"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:docs_claims: component docs_claims status=BLOCKED",
+          "docs_reconciled: missing docs/p94 evidence on candidate: reports/tasks/p94.md"
+        ],
+        "baseline_blocker": "[docs_claims] 66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending"
+      },
+      {
+        "id": "B15",
+        "component": "docs_claims",
+        "upstream_slices": [
+          "p89",
+          "p90"
+        ],
+        "requires": "wave-5 parity (original gate=true) AND no-placeholder strict scan rc=0",
+        "facts": {
+          "p89_original_gate_true": false,
+          "strict_live_rc_zero": false
+        },
+        "upstream_evidence_ready": false,
+        "missing_upstream_facts": [
+          "p89_original_gate_true",
+          "strict_live_rc_zero"
+        ],
+        "gate_closure_status": "REMAINING",
+        "gate_closure_reasons": [
+          "fresh_evidence_bundle: evidence bundle stale/unverified: closure cannot be claimed",
+          "component_pass:parity_original: component parity_original status=BLOCKED",
+          "original_goldens_positive: original_goldens=0 (tools/parity/goldens/manifest.json)",
+          "component_pass:no_placeholder: component no_placeholder status=FAIL",
+          "strict_live_ok: live strict rc=1 blockers=45 findings=81"
+        ],
+        "baseline_blocker": "[docs_claims] wave-5 parity vs original and no-placeholder criteria unmet"
+      }
+    ]
+  },
+  "closure_audit": {
+    "source": "refresh_preflight.closure",
+    "closed": 0,
+    "remaining": 15,
+    "fresh_ok": false,
+    "gate_live_rc": 2,
+    "gate_live_status": "BLOCKED",
+    "gate_blockers": 15,
+    "truth_live_rc": 3,
+    "strict_live_rc": 1,
+    "strict_live_summary": {
+      "strict": true,
+      "status": "FAIL",
+      "rules": 10,
+      "rules_triggered": 10,
+      "blockers": 45,
+      "warnings": 36,
+      "findings": 81,
+      "files_scanned": 273
+    },
+    "candidate_head": "44a4132a0c6881549f7fb37f3314ce802859e364",
+    "candidate_head_in_refresh": "44a4132a0c6881549f7fb37f3314ce802859e364",
+    "pkg_v21_published": false,
+    "truthful_verdict": "BLOCKED",
+    "release_ready_claim_valid": false,
+    "truthfulness_violations": [],
+    "note": "Upstream evidence readiness is informational only; closure requires fresh candidate evidence + real release_gate exit 0."
+  },
+  "signoff": {
+    "verdict_status": "BLOCKED",
+    "verdict_exit_code": 2,
+    "verdict_blockers": 15,
+    "live_gate_rc": 2,
+    "expected_status_from_exit": "BLOCKED",
+    "exit_consistent": true,
+    "status_consistent": true,
+    "host_all_pass": false,
+    "console_12_pass": false,
+    "closure_closed": 0,
+    "closure_total": 15,
+    "recommendation": "BLOCKED",
+    "issues": [],
+    "note": "Only an actual release_gate.py exit code 0 yields RELEASE_READY; otherwise truthful BLOCKED."
+  },
+  "map_clean": false,
+  "tool_exit_code": 2
+}
