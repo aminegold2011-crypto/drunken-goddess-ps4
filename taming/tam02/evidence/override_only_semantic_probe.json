@@ -1,0 +1,11 @@
+{
+ "note": "raw388 + delivered 228 overrides + 4 parse-fixture files from integ3 (FertilityCycle.cs L400 syntax workaround and Spine Animation aliases in FacePartTransitions/SelfActions/BodyPoseController); no wip_partial overlay",
+ "tree_sources": 388,
+ "override_files": 228,
+ "override_files_with_errors": {
+  "LockerMiniGame/LockerHotspot.cs": 14
+ },
+ "total_errors": 15293,
+ "files_with_errors": 141,
+ "cross_file_dependency_note": "LockerHotspot.cs and StatusHeartsUI.cs compile 0 errors in the integrated tree but need access widenings present only in wip_partial (LockerCutscene, HeartGauge)."
+}

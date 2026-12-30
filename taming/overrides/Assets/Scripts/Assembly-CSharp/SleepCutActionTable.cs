@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Cpp2ILInjected;
 using UnityEngine;
 
 public static class SleepCutActionTable
@@ -13,13 +11,13 @@ public static class SleepCutActionTable
 		EnsureLoaded();
 		if (actionsByCut != null)
 		{
-			if (((Dictionary<object, object>)(object)actionsByCut).TryGetValue((object)cutId, out object value))
+			if (actionsByCut.TryGetValue(cutId, out List<SleepCutAction> value))
 			{
-				return (List<SleepCutAction>)value;
+				return value;
 			}
 			return new List<SleepCutAction>();
 		}
-		return (List<SleepCutAction>)(object)new NullReferenceException();
+		return null;
 	}
 
 	public static void EnsureLoaded()
@@ -28,54 +26,33 @@ public static class SleepCutActionTable
 		{
 			return;
 		}
-		Dictionary<string, List<SleepCutAction>> dictionary = new Dictionary<string, List<SleepCutAction>>();
-		actionsByCut = dictionary;
+		actionsByCut = new Dictionary<string, List<SleepCutAction>>();
 		TextAsset textAsset = Resources.Load<TextAsset>("SleepCutActions");
 		if (textAsset != null)
 		{
 			string text = textAsset.text;
 			List<List<string>> list = LanguageManager.ParseCsv(text);
-			object value = null;
-			int num = 1;
-			for (int num2 = 1; num2 < list.Count; num2 = num)
+			for (int i = 1; i < list.Count; i++)
 			{
-				List<string> list2 = list[num];
-				if (list2.Count >= 7)
+				List<string> list2 = list[i];
+				if (list2.Count < 7 || string.IsNullOrWhiteSpace(list2[0]))
 				{
-					string value2 = list2[0];
-					if (!string.IsNullOrWhiteSpace(value2))
-					{
-						string text2 = list2[0];
-						string key = text2.Trim();
-						if (!((Dictionary<object, object>)(object)actionsByCut).TryGetValue((object)key, out value))
-						{
-							List<SleepCutAction> list3 = new List<SleepCutAction>();
-							((Dictionary<object, object>)(object)actionsByCut)[(object)key] = list3;
-							value = list3;
-						}
-						SleepCutAction sleepCutAction = new SleepCutAction();
-						string text3 = list2[1];
-						string key2 = text3.Trim();
-						sleepCutAction.key = key2;
-						string text4 = list2[2];
-						string animation = text4.Trim();
-						sleepCutAction.animation = animation;
-						string text5 = list2[3];
-						SleepCutActionMode mode = ParseMode(text5);
-						sleepCutAction.mode = mode;
-						string text6 = list2[4];
-						string after = text6.Trim();
-						sleepCutAction.after = after;
-						string text7 = list2[5];
-						float relaxation = ParseFloat(text7);
-						sleepCutAction.relaxation = relaxation;
-						string text8 = list2[6];
-						float arousal = ParseFloat(text8);
-						sleepCutAction.arousal = arousal;
-						((List<SleepCutAction>)value).Add(sleepCutAction);
-					}
+					continue;
 				}
-				num++;
+				string key = list2[0].Trim();
+				if (!actionsByCut.TryGetValue(key, out List<SleepCutAction> value))
+				{
+					value = new List<SleepCutAction>();
+					actionsByCut[key] = value;
+				}
+				SleepCutAction sleepCutAction = new SleepCutAction();
+				sleepCutAction.key = list2[1].Trim();
+				sleepCutAction.animation = list2[2].Trim();
+				sleepCutAction.mode = ParseMode(list2[3]);
+				sleepCutAction.after = list2[4].Trim();
+				sleepCutAction.relaxation = ParseFloat(list2[5]);
+				sleepCutAction.arousal = ParseFloat(list2[6]);
+				value.Add(sleepCutAction);
 			}
 		}
 		else
@@ -86,40 +63,23 @@ public static class SleepCutActionTable
 
 	private static SleepCutActionMode ParseMode(string text)
 	{
-		// Reconstructed from Assembly-CSharp.dll IL (ParseMode @ RVA 0x9f024):
-		// null text/trimmed-text paths throw NullReferenceException (original Cpp2IL
-		// emitted `new NullReferenceException(); ret`); "hold"->1, "braoff"->2,
-		// "braon"->3 (neg & 3), anything else->0 (Loop).
-		if (text == null)
-		{
-			throw new NullReferenceException();
-		}
-		string text2 = text.Trim();
-		if (text2 == null)
-		{
-			throw new NullReferenceException();
-		}
-		string text3 = text2.ToLowerInvariant();
-		if (text3 == "hold")
+		string text2 = text.Trim().ToLowerInvariant();
+		if (text2 == "hold")
 		{
 			return SleepCutActionMode.Hold;
 		}
-		if (text3 == "braoff")
+		if (text2 == "braoff")
 		{
 			return SleepCutActionMode.BraOff;
 		}
-		if (text3 == "braon")
-		{
-			return SleepCutActionMode.BraOn;
-		}
-		return SleepCutActionMode.Loop;
+		return (text2 == "braon") ? SleepCutActionMode.BraOn : SleepCutActionMode.Loop;
 	}
 
 	private static float ParseFloat(string text)
 	{
 		string s = text.Trim();
 		CultureInfo invariantCulture = CultureInfo.InvariantCulture;
-		if (float.TryParse(s, NumberStyles.Float, invariantCulture, out var result))
+		if (float.TryParse(s, NumberStyles.Float, invariantCulture, out float result))
 		{
 			return result;
 		}

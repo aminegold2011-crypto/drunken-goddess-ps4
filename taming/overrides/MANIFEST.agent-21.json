@@ -1,0 +1,534 @@
+{
+  "agent": 21,
+  "baseline": {
+    "il_dump_tool": "ilspycmd 11.3.0.10298 (full C:\\taming\\out\\acs.il; per-type C:\\taming\\out\\<Type>.il.txt)",
+    "note": "Overrides authored from the NEW export baseline run 52768422933 and recovered Assembly-CSharp.dll IL, verified on top of owner checkpoint 3 (720b2fe) with the shared compile_real.py Roslyn harness. 8 of the 12 files had stale partial WIP copies in taming/tam02/wip_partial at checkpoint 3; these overrides supersede them (owner build_deliverables.py regenerates overrides/wip from the integrated tree).",
+    "owner_baseline_integrated_compile": {
+      "errors": 16424,
+      "files_with_errors": 265,
+      "files_zero_error": 123,
+      "files_zero_error_zero_markers": 94,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "owner_checkpoint": "720b2fe tam02 checkpoint 3",
+    "raw_source_count": 388,
+    "recovered_dll": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "run_id": 52768422933,
+    "scripts_root": "Assets/Scripts/Assembly-CSharp",
+    "taming_scripts_artifact_id": 18248389564,
+    "taming_unity_export_artifact_id": 18249570915
+  },
+  "files": [
+    {
+      "baseline_cp3_changed_from_raw": false,
+      "baseline_cp3_sha256": "faf4680f62f0e6615838bfead074b1e9af5481a95af26da96ee31ad220d459d4",
+      "confidence": "medium for ctor/pose table; UNRESOLVED for Get effects table",
+      "error_codes_before": {
+        "CS0019": 3
+      },
+      "errors_after": 0,
+      "errors_before": 3,
+      "il_evidence": [
+        "OutfitTurnEffects.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "TurnEffect..ctor: exposureArousal = exposureA and exposureObedience = exposureO (raw recovered IL loads uninitialized locals 4/5 instead of the exposureA/exposureO arguments; direct parameter assignment is the only coherent reconstruction).",
+        "GetPoseSuspicionMultiplier: sequential equality chain reconstructed because Cpp2IL lost the compare opcodes on locals 9/11/12. B/B1/B2 -> 2f; A/A1 -> 1f; C/C1: Top1Bot2(0)/Top1Bot1(1) -> 1f, Top1Bot0(2) -> 3f, Top0Bot2(3) -> 3f, Top0Bot1(4) -> 4f, Top0Bot0(5) -> 5f, Off(6) -> 10f; all other combinations -> 1f.",
+        "UNRESOLVED: OutfitTurnEffects.Get(outfit, tier) original per-outfit switch jump table was lost by Cpp2IL (Unmanaged memory load [v43 @ rdx_v1+481130+outfit*4] + Indirect jump v45). Range guard (outfit > OutfitState.Off -> null) is preserved and null is the only reachable return in recovered IL; callers treat null as neutral (no outfit turn effect: arousal +0, orgasm multiplier 1f). This is NOT a recovered effects table."
+      ],
+      "markers_after": 0,
+      "markers_before": 14,
+      "methods_reconstructed": [
+        "TurnEffect..ctor",
+        "OutfitTurnEffects.Get",
+        "OutfitTurnEffects.GetPoseSuspicionMultiplier"
+      ],
+      "notes": "Baseline raw contained 3 CS0019 errors and 14 markers (lost switch table, indirect call/jump notes, uninitialized temporaries). File compiles clean (0 errors/0 markers) and preserves the recovered range guard and pose suspicion table, but OutfitTurnEffects.Get effect rows remain blocked on the original native IL2CPP binary (not available locally). Do not present Get as faithful effects data.",
+      "override_bytes": 1939,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTurnEffects.cs",
+      "override_sha256": "60b50a90f6a808a0232c31e167b316fc57497d1279a18fb25f8b2c92ef0051bf",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTurnEffects.cs",
+      "raw_export_bytes": 3205,
+      "raw_export_sha256": "faf4680f62f0e6615838bfead074b1e9af5481a95af26da96ee31ad220d459d4",
+      "status": "repaired_compile_clean_logic_unresolved"
+    },
+    {
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_sha256": "5452808b18ef68fbca6238bbe2fc330bc704bdd90a60d33db8b5d5062d58aeee",
+      "confidence": "high",
+      "error_codes_before": {
+        "CS0019": 2
+      },
+      "errors_after": 0,
+      "errors_before": 2,
+      "il_evidence": [
+        "LangManager.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Action invoke target in Awake/LoadLanguageFromPrefs/SetLanguage was an indirect call in recovered IL; reconstructed as m_OnLanguageChanged?.Invoke().",
+        "FindData: recovered IL contained a NoteDecompilerIssue for @18101C140 and an unmanaged memory load for LanguageData.language; reconstructed as List<LanguageData> scan comparing language.language == lang and non-null entries.",
+        "No PlayerPrefs.SetInt exists in recovered IL SetLanguage (language persistence is handled elsewhere); only PlayerPrefs.GetInt(\"Language\", (int)defaultLanguage) is called in Awake/LoadLanguageFromPrefs, matching IL."
+      ],
+      "markers_after": 0,
+      "markers_before": 31,
+      "methods_reconstructed": [
+        "Awake",
+        "LoadLanguageFromPrefs",
+        "SetLanguage",
+        "FindData",
+        "Get",
+        "T",
+        ".ctor",
+        "OnLanguageChanged.add",
+        "OnLanguageChanged.remove"
+      ],
+      "notes": "Reconstructed from LangManager.il.txt (new IL 1.0.11 run): singleton guard Destroy(gameObject), PlayerPrefs.GetInt(\"Language\", default), FindData with warning string \"[LangManager] '{0}' No langauage data. Trying default setting.\" (typo preserved from IL), defaultLanguage fallback, RebuildCache, OnLanguageChanged invoke, Get fallback \"[\"+key+\"]\", T trims key and falls back. Event accessors use Delegate.Combine/Remove per IL.",
+      "override_bytes": 3514,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/LangManager.cs",
+      "override_sha256": "c930175d9736677f35ac3765bdac923acb6c7c7d13aef3df0075b0a10ec189d6",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/LangManager.cs",
+      "raw_export_bytes": 7991,
+      "raw_export_sha256": "b68fc78a890740ca8db9344a4ca5e77f18d908ce06dc91ca542ca96aed11cb48",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": false,
+      "baseline_cp3_sha256": "6842fec98bf8077b435b39f905d864efe5e74249631be58408a31d641ba056df",
+      "confidence": "high",
+      "error_codes_before": {
+        "CS0030": 11
+      },
+      "errors_after": 0,
+      "errors_before": 11,
+      "il_evidence": [
+        "ExpressionTokens.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Ctor: Cpp2IL emitted default(T) assignments for mouth/blush/despise instead of parameter stores; recovered IL assigns all six parameters directly.",
+        "HeadOnly: raw unsafe block had lost native int/pointer conversions (Expected native int or pointer, but got VT); reconstructed as new ExpressionTokens(head, null, null, null, null, null), matching recovered IL return value."
+      ],
+      "markers_after": 0,
+      "markers_before": 11,
+      "methods_reconstructed": [
+        ".ctor",
+        "HeadOnly"
+      ],
+      "notes": "All 11 CS0030 errors and 11 markers were Cpp2IL VT/native-pointer corruption in HeadOnly and default(T) reads in the ctor. Public API/field layout unchanged.",
+      "override_bytes": 617,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionTokens.cs",
+      "override_sha256": "4c0d51fc9a38b9dee3f9e721dcd8ff9139853e4fc34d6fc2609c63338eb01944",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionTokens.cs",
+      "raw_export_bytes": 2567,
+      "raw_export_sha256": "6842fec98bf8077b435b39f905d864efe5e74249631be58408a31d641ba056df",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_sha256": "8c1cfd3685e6fc44891306727b71571a95d418265d0ec2f11e81f90d9d117719",
+      "confidence": "high for defaults/pulse/alpha; medium for explicit hovering=true store",
+      "error_codes_before": {
+        "CS0030": 5
+      },
+      "errors_after": 0,
+      "errors_before": 5,
+      "il_evidence": [
+        "HoverHintIcon.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Update: missing call target @1803B1560 reconstructed as Mathf.Sin in the attract pulse t=(sin(Time.time*2*pi/cycle)+1)*0.5.",
+        "OnPointerEnter: hovering = true inferred; recovered IL only shows the attractDone store (ldc.i4 257 packed bool) and no explicit hovering=true store, but hovering is tested in Update/OnPointerExit and never otherwise set true, so the store was lost by Cpp2IL."
+      ],
+      "markers_after": 0,
+      "markers_before": 8,
+      "methods_reconstructed": [
+        "Start",
+        "Update",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnDisable",
+        "ApplyIdleColor"
+      ],
+      "notes": "Defaults reconstructed from serialized scene values in Reception.unity (lines 71943-71946): normalAlpha=0.45, hoverAlpha=1, attractColor={r:1,g:0.85,b:0.3,a:1}, attractCycleSeconds=1.2. Start auto-finds Graphic, caches baseColor, hides hintRoot, applies normalAlpha. Update pulses only while !attractDone && !hovering. OnPointerExit restores idle alpha; OnDisable hides hintRoot.",
+      "override_bytes": 2293,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/HoverHintIcon.cs",
+      "override_sha256": "8b11d9c64345cf6f112afb252134142eefbf1aed7db2143a43d3ba397414c735",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/HoverHintIcon.cs",
+      "raw_export_bytes": 3001,
+      "raw_export_sha256": "efdb10d20028aac73a8dc769238b93b07cf84057831136e46d5e13d096d8a3ef",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_sha256": "14e14a80576524b79583a903f683f2db62812a66ea86d42dcbe38769dc6dbe32",
+      "confidence": "high; medium for exact missing targets/axis order",
+      "error_codes_before": {
+        "CS0019": 1,
+        "CS0030": 2,
+        "CS1510": 1
+      },
+      "errors_after": 0,
+      "errors_before": 4,
+      "il_evidence": [
+        "HintBubble.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Update fade snap threshold missing call target @181F44CD0 reconstructed as Mathf.Abs(diff).",
+        "Update swing sine missing call target @1803B1560 reconstructed as Mathf.Sin(phase).",
+        "Quaternion.Euler(0f, 0f, z) axis order inferred (raw Quaternion struct construction lost; z-axis is the UI sway).",
+        "dialogueBlocker hides target while activeInHierarchy (raw branch lost the activeInHierarchy test; tooltip says blocker is active while dialogue runs).",
+        "Done for Condition.LockerFound: lockerFoundDay >= 0 reconstructed from shr 31/xor 1 signed compare pattern."
+      ],
+      "markers_after": 0,
+      "markers_before": 10,
+      "methods_reconstructed": [
+        "get_Player",
+        "get_Done",
+        "Awake",
+        "OnDestroy",
+        "MarkSeen",
+        "Update"
+      ],
+      "notes": "Field defaults seenKey=\"hint.lobby.hall_door\", swingAngle=8f, swingPeriod=0.9f, fadeTime=0.15f reconstructed from raw baseline and IL. Awake forces CanvasGroup alpha=0/blocksRaycasts=false/interactable=false and registers MarkSeen onClick listener only for SeenKey; OnDestroy removes listener; MarkSeen adds seenKey to player.seenTutorials and calls DataManager.instance.AutoSave(). Update only targets alpha 1 when Player!=null && !Done && (requireActive==null || activeInHierarchy) && dialogueBlocker not active; Time.unscaledDeltaTime based fade with 0.01 min fadeTime; swing uses unscaledTime and PI*2 swing period min 0.05.",
+      "override_bytes": 3077,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/HintBubble.cs",
+      "override_sha256": "37a529ff66b817d52418af136ea84e98cbed317cd38bd2549d35606ef206ef3f",
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/HintBubble.cs",
+      "raw_export_bytes": 5462,
+      "raw_export_sha256": "458c680d0f7af59e5c20be6d540de5563e2326e288e261854b3f99c8e04ebbca",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_sha256": "8a75e21c52857c2e4bf7b3665d246b53f20001f30f149bba7183bc82e2d9fc87",
+      "confidence": "high for control flow; medium for AudioSource.set_clip target binding",
+      "error_codes_before": {
+        "CS0030": 5
+      },
+      "errors_after": 0,
+      "errors_before": 5,
+      "il_evidence": [
+        "OpeningManager.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "OpeningDialogue: BGM clip assignment target @181B31120 reconstructed as AudioSource.set_clip; recovered IL/raw show soundManager.BGM and bgmClips[0]/bgmClips[1] followed by Play(), matching AudioSource.clip = clip + Play().",
+        "Iterator state machines for PlayDoorOpenSE and FadeInImage were regenerated as clean C# iterators; state transitions (doorOpenSEDelay WaitForSeconds, SE/soundManager.SE fallback, PlayOneShot(doorOpenSE); elapsedTime += Time.deltaTime while duration > elapsedTime then SetImageAlpha(1f)) match recovered IL MoveNext."
+      ],
+      "markers_after": 0,
+      "markers_before": 20,
+      "methods_reconstructed": [
+        "Start",
+        "OpeningDialogue",
+        "PlayDoorOpenSE",
+        "LoadLobbyScene",
+        "FadeInImage",
+        "SetImageAlpha",
+        "_003CPlayDoorOpenSE_003Ed__17.MoveNext",
+        "_003CFadeInImage_003Ed__19.MoveNext"
+      ],
+      "notes": "Rewrote corrupted nested iterator classes and method bodies from OpeningManager.il.txt + raw fields. Start ensures OpeningCuts (GetComponent or AddComponent), builds cuts with fadeInOut.transform/soundManager, invokes OpeningDialogue after 1f when !playIntro, otherwise stops BGM and ensures/plays OpeningIntro with callback OpeningDialogue. OpeningDialogue wires dialogueManager.OnDialogueLineStart: intro.OnDialogueLine + cuts.OnLine + line 0 starts BGM clip[0] if BGM!=null && !isPlaying; line 4 StartCoroutine(fadeInOut.FadeIn()); line 23 sets BGM clip[1] and Play(). OnDialogueEnd activates cut_4, animates Spine SetAnimation(0,\"animation\",false), starts PlayDoorOpenSE when doorOpenSE != null, Invoke LoadLobbyScene after lobbyLoadDelay. Serialized fields and types preserved.",
+      "override_bytes": 7050,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/OpeningManager.cs",
+      "override_sha256": "722b0d5a16629dfa38d2b904ae1190d9b2e0e1b2d5eb7a6e156a822009ceec6c",
+      "path": "Assets/Scripts/Assembly-CSharp/OpeningManager.cs",
+      "raw_export_bytes": 9977,
+      "raw_export_sha256": "353bc54c7a62c67a1d90b16d771b3913ce60b7673de0a049cb75a7ee151b3c97",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": false,
+      "baseline_cp3_sha256": "84f95c8d2f7de351db409ce228ac149ad54d9fe977b5c579d8e762240fe0e245",
+      "confidence": "high for sorting/face priority; medium-high for F face branch",
+      "error_codes_before": {
+        "CS0023": 4,
+        "CS0030": 2,
+        "CS0266": 4
+      },
+      "errors_after": 0,
+      "errors_before": 10,
+      "il_evidence": [
+        "GuestStep3FaceOverlay.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Update: gender == GuestGender.F selects GuestFace_wtf_F. Raw recovered branch assigned null for F; IL retains the GuestFace_wtf_F string in a dead/corrupted branch and the exported Reception.unity Guest_step3 object has child GuestFace_wtf_F (all 6 face children match AllFaces), so explicit F -> GuestFace_wtf_F is the intended recovered behavior."
+      ],
+      "markers_after": 0,
+      "markers_before": 16,
+      "methods_reconstructed": [
+        "Awake",
+        "ApplyFaceSortingAll",
+        "Update",
+        "SetFace",
+        ".ctor"
+      ],
+      "notes": "All 10 errors (CS0023 4, CS0030 2, CS0266 4) were Cpp2IL pointer/cast corruption. Logic cross-checked against raw Update and IL: Awake auto-finds GameObject.Find(\"Guest_step3\") when step3Root null and calls ApplyFaceSortingAll (sortingOrder 1101 on all SpriteRenderers of the 6 AllFaces children). Update picks first occupied GuestGameState with route1Status==AtCounter; resets prevStep3Slot=-1/prevExposedAtStep3=false when none; on slot change caches exposed and wtfUntil=-1; on new exposure sets wtfUntil=Time.time+3f; face priority: gender F -> GuestFace_wtf_F, pendingReturnAfterMyDick -> GuestFace_Cum, isInBlowjob||isBlowjobInProgress -> GuestFace_Bj, actionState==MyDick -> GuestFace_MyDick, isAfterOrgasm||vibeMeltdown -> GuestFace_wtf, isExposed -> (wtfUntil>Time.time ? GuestFace_wtf : GuestFace_hot), else null. SetFace toggles activeSelf for matching face children, re-applies sortingOrder 1101 when activated, logs \"[Step3Face] \" + child.name + \" ON\".",
+      "override_bytes": 4143,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestStep3FaceOverlay.cs",
+      "override_sha256": "29128e81034262dfd9f7ee80870f4e0267896ae925f60f228354de28322c1690",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestStep3FaceOverlay.cs",
+      "raw_export_bytes": 6702,
+      "raw_export_sha256": "84f95c8d2f7de351db409ce228ac149ad54d9fe977b5c579d8e762240fe0e245",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_sha256": "24337ec105feb1d36551c0b229ff31a7fca1e441d48c4f0ef3f2eea52ed3c626",
+      "confidence": "high",
+      "error_codes_before": {
+        "CS0019": 3,
+        "CS0030": 5
+      },
+      "errors_after": 0,
+      "errors_before": 8,
+      "il_evidence": [
+        "LobbyPhaseDisplay.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "UnityEngine.Object.FindFirstObjectByType<LobbyUIManager>() fully qualified to resolve CS0104 between System.Object and UnityEngine.Object (keeps the same Unity API call seen in IL)."
+      ],
+      "markers_after": 0,
+      "markers_before": 12,
+      "methods_reconstructed": [
+        "Awake",
+        "get_Ref",
+        "Left",
+        "Right",
+        "CenterX",
+        "MoveX",
+        "Capture",
+        "FollowCalendar",
+        "LateUpdate"
+      ],
+      "notes": "Reconstructed from raw + IL; 8 errors (CS0019 3, CS0030 5) and 12 markers removed. Preserves PhaseKeys {lobby.phase.open, lobby.phase.closing, lobby.phase.after}, auto-wiring dateText/visitText from LobbyUIManager and line4 from Line/4, world-corner Left/Right relative to phaseText.transform.parent.parent, gap capture/follow math, visitGap field, chapterText horizontal overflow and scale-to-fit (rect.width/preferredWidth when too wide), phase font size fit floor(baseSize*rect.width/preferredWidth) with min 10, DataManager.nowPlayer._shopState clamp to phase key range, PlayerPrefs \"Language\" cache invalidation, LockerTexts.Get lookup and DataManager.GetCurrentFont font application.",
+      "override_bytes": 7543,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyPhaseDisplay.cs",
+      "override_sha256": "575c2b0b3db23a51d4f1ddddbb3d3954494470f2ccbf5ea43d1437c98044dce5",
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyPhaseDisplay.cs",
+      "raw_export_bytes": 10371,
+      "raw_export_sha256": "9fbe6e69ca57dad895bbbbbd3ffc4525d2d357d5114e344a4f55ddf1dda933db",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_sha256": "e2e62a890a26f318cc7d9c9f7ddba6383a7e62c6e681b093581eee851d89f03f",
+      "confidence": "high for setup/pulse; medium for bottom=rect.yMin",
+      "error_codes_before": {
+        "CS0019": 1,
+        "CS0030": 1,
+        "CS0165": 3,
+        "CS0266": 3,
+        "CS1061": 2
+      },
+      "errors_after": 0,
+      "errors_before": 10,
+      "il_evidence": [
+        "MapBreathing.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Update: bottom argument passed to BreathingMesh.Set(_rt, bottom, factor) reconstructed as rect.yMin (raw local/argument was lost; IL shows _rt.rect and yMin access)."
+      ],
+      "markers_after": 0,
+      "markers_before": 4,
+      "methods_reconstructed": [
+        "Awake",
+        "Update",
+        "OnDisable",
+        ".ctor"
+      ],
+      "notes": "Defaults amplitude=0.01f, period=3.5f, exclude list; Awake caches _rt=transform as RectTransform, _phase=Random.value, GetComponentsInChildren<Graphic>(true) excluding exclude entries, get-or-add BreathingMesh on each remaining Graphic, collects _parts. Update returns when _rt==null or period<=0; angle=2*PI*(Time.time/period+_phase), factor=sin(angle)*(amplitude*0.5)+1; calls Set(_rt, rect.yMin, factor) for non-null parts. OnDisable resets parts with Set(_rt,0f,1f). Note: WRMY/Lobby/BreathingMesh.cs itself is raw Cpp2IL-corrupted outside this slice and was not modified.",
+      "override_bytes": 2032,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapBreathing.cs",
+      "override_sha256": "2fecbdaab2b8d676273191d8649170322d0ff117be24d7ba9062601ab734981c",
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapBreathing.cs",
+      "raw_export_bytes": 3461,
+      "raw_export_sha256": "47943d214c2a470820e2c0f98510cc583025ee918d3574b42b6e97a64e89fd07",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": false,
+      "baseline_cp3_sha256": "b213b9f45c3669957fa78d84a599c17761697b8edc33f9f623c6f328ef07a337",
+      "confidence": "high",
+      "error_codes_before": {
+        "CS0019": 1,
+        "CS0023": 2,
+        "CS0030": 2,
+        "CS0266": 8
+      },
+      "errors_after": 0,
+      "errors_before": 13,
+      "il_evidence": [
+        "DialogueSideLayout.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [],
+      "markers_after": 0,
+      "markers_before": 12,
+      "methods_reconstructed": [
+        "Begin",
+        "End",
+        "Setup",
+        "LateUpdate",
+        "Apply",
+        "Restore"
+      ],
+      "notes": "Reconstructed from raw + IL; 13 errors (CS0019 1, CS0023 2, CS0030 2, CS0266 8) and 12 markers removed. Parts {ArinBox, NormalBox, NarrationBox, NameText}, DefaultBoxShift=170f; Begin adds/reuses component and Setup; Setup caches anchoredPosition of each found part and DialogueText x, disables DialogueBlocker/Key_setsumei guide (remembering _guideWasOn), applies shift; LateUpdate re-applies when active; Apply shifts part x by _shift and text x by _textBaseX+shift; Restore restores cached positions, re-enables guide if previously on; End restores and Destroy(component).",
+      "override_bytes": 2928,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DialogueSideLayout.cs",
+      "override_sha256": "1b1c0fc2fa2c954647377556dfa49ee8e2082edfe3228f53c715780ff9256c63",
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DialogueSideLayout.cs",
+      "raw_export_bytes": 5962,
+      "raw_export_sha256": "b213b9f45c3669957fa78d84a599c17761697b8edc33f9f623c6f328ef07a337",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_sha256": "988188a311e233e69d09492c45f72131234813bf3155efe3c051688dcb4eb9ba",
+      "confidence": "high",
+      "error_codes_before": {
+        "CS0019": 4,
+        "CS0030": 1
+      },
+      "errors_after": 0,
+      "errors_before": 5,
+      "il_evidence": [
+        "TeleType.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Cpp2IL invalid casts/field accesses removed; TMP sample behavior reconstructed from recovered IL (ForceMeshUpdate, characterCount, visibleCount = counter % (totalVisibleCharacters+1), 1s/1s/1s waits around label02/label01 swap, 0.05s cadence) and exact label01/label02 strings preserved from raw ctor."
+      ],
+      "markers_after": 0,
+      "markers_before": 22,
+      "methods_reconstructed": [
+        "Awake",
+        "Start",
+        ".ctor"
+      ],
+      "notes": "Raw file had 5 errors (CS0019 4, CS0030 1) and 22 markers from Cpp2IL corruption. Awake gets TMP_Text, sets label01, TextWrappingModes.Normal, TextAlignmentOptions.Top. Start is a real iterator (previously broken generated iterator class); ctor assigns exact TMP sample strings.",
+      "override_bytes": 1567,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TeleType.cs",
+      "override_sha256": "a2e36bb86ec66484263367417da4f0db663a444fd83ab844519f025f22ff666b",
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TeleType.cs",
+      "raw_export_bytes": 6475,
+      "raw_export_sha256": "cb66e4c54cd9bf8be8fe84a23d726169be93c12297f44fe4864a470da7e80e01",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_changed_from_raw": true,
+      "baseline_cp3_sha256": "838c0276cee090afdac9ef4b60cc0374f27a835b438ac63a07c75705758a48f4",
+      "confidence": "high",
+      "error_codes_before": {
+        "CS0019": 3,
+        "CS0030": 2
+      },
+      "errors_after": 0,
+      "errors_before": 5,
+      "il_evidence": [
+        "TextConsoleSimulator.il.txt"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Cpp2IL invalid casts removed; behavior reconstructed from recovered IL and canonical TMP sample: TEXT_CHANGED_EVENT add/remove, ON_TEXT_CHANGED sets hasTextChanged, RevealCharacters loops with hasTextChanged refresh, visibleCount > totalVisibleCharacters -> wait 1s/reset, maxVisibleCharacters, wait null; RevealWords uses wordInfo[currentWord-1].lastCharacterIndex+1 and 0.1s cadence with 1s end pause."
+      ],
+      "markers_after": 0,
+      "markers_before": 25,
+      "methods_reconstructed": [
+        "Awake",
+        "Start",
+        "OnEnable",
+        "OnDisable",
+        "ON_TEXT_CHANGED",
+        "RevealCharacters",
+        "RevealWords"
+      ],
+      "notes": "Raw file had 5 errors (CS0019 3, CS0030 2) and 25 markers. Public method/field names preserved (including ON_TEXT_CHANGED uppercase).",
+      "override_bytes": 2175,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextConsoleSimulator.cs",
+      "override_sha256": "62c432f44c85d37aabd6031757538cc9ed8ceb07b78f1d313e6ec2e7db3a5b5b",
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextConsoleSimulator.cs",
+      "raw_export_bytes": 9481,
+      "raw_export_sha256": "3be9890c051c799250a8d9de9fc6b233a139ff28a8f52d42c2d1cf5edc84db89",
+      "status": "repaired_verified"
+    }
+  ],
+  "harness": {
+    "command": "python taming\\tam02\\compile_real.py --src C:\\taming\\integ --log C:\\taming\\out\\integ_a21_2.log --json C:\\taming\\out\\integ_a21_2.json --out-dll C:\\taming\\out\\integ_a21_2.dll --refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "compiler": "Roslyn via taming/tam02/compile_real.py",
+    "delta_note": "The 12-file slice removes all 81 of its baseline errors (cp3 16,424 -> 16,343 total) and moves 12 files to 0 errors/0 markers (123->135 zero-error, 94->107 zero-error+zero-marker). Intermediate compile a21_1 (16368 errors, 259 files with errors, 129 zero-error, 101 zero-error+zero-marker) already had the first batch of these repairs in place; a21_2 added the remaining repairs.",
+    "integrated_compile_after_a21_2": {
+      "errors": 16343,
+      "files_with_errors": 253,
+      "files_zero_error": 135,
+      "files_zero_error_zero_markers": 107,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "integrated_compile_before_cp3": {
+      "errors": 16424,
+      "files_with_errors": 265,
+      "files_zero_error": 123,
+      "files_zero_error_zero_markers": 94,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "integrated_compile_intermediate_a21_1": {
+      "errors": 16368,
+      "files_with_errors": 259,
+      "files_zero_error": 129,
+      "files_zero_error_zero_markers": 101,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "integrated_tree": "C:\\taming\\integ (raw 388 .cs + repo overrides + repo wip_partial + 12 agent-21 repairs; sha_mismatch=0 vs cp3 manifest rows for all untouched files)",
+    "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "refs_dir": "C:\\taming\\unityrefs\\refs2 (239 references: Unity 6000.0.85f1 modules + project/firstpass DLLs)"
+  },
+  "helper_branch": "agent-21/help-tam02",
+  "residual_risks": [
+    "OutfitTurnEffects.Get per-outfit table unresolved (see unresolved).",
+    "HoverHintIcon.OnPointerEnter hovering=true store inferred (needed for state gating; IL store lost).",
+    "MapBreathing bottom=rect.yMin inferred (raw local lost).",
+    "Missing call targets reconstructed from surrounding IL/context: Mathf.Sin @1803B1560 (HoverHintIcon.Update, HintBubble.Update), Mathf.Abs @181F44CD0 (HintBubble.Update), AudioSource.set_clip @181B31120 (OpeningManager.OpeningDialogue), Quaternion.Euler z-axis (HintBubble.Update).",
+    "GuestStep3FaceOverlay gender F branch -> GuestFace_wtf_F inferred from IL literal + Reception.unity Guest_step3 children.",
+    "All 12 files compile 0 errors/0 markers in the shared harness; runtime behavior was not exercised in Unity (no Unity Editor/player run in this slice)."
+  ],
+  "schema": "tam02-slice-manifest-v1",
+  "slice_scope": {
+    "claimed_files": [
+      "Reception/Controllers/OutfitTurnEffects.cs",
+      "Reception/Controllers/LangManager.cs",
+      "Reception/Data/ExpressionTokens.cs",
+      "Reception/UI/HoverHintIcon.cs",
+      "LockerMiniGame/HintBubble.cs",
+      "OpeningManager.cs",
+      "Reception/Controllers/GuestStep3FaceOverlay.cs",
+      "WRMY/Lobby/LobbyPhaseDisplay.cs",
+      "WRMY/Lobby/MapBreathing.cs",
+      "WRMY/Lobby/DialogueSideLayout.cs",
+      "TMPro/Examples/TeleType.cs",
+      "TMPro/Examples/TextConsoleSimulator.cs"
+    ],
+    "excluded_to_avoid_overlap": [
+      "MenuButton/LockerHotspot/PoseGroupParser/GameObjectUtils/LanguageData/TutorialPopup/ConfirmWindowManager/ChapterTitle/LockerHotspot/PointerInput/SystemLogEntry/LobbyLanguageManager (owner agent-59)",
+      "ExpressionTokens/PoseGroupParser overlap: agent-1 dropped ExpressionTokens at 15:23:50Z; agent-45 yielded ExpressionTokens/OutfitTurnEffects at 15:24:33Z; agent-21 kept ExpressionTokens/OutfitTurnEffects",
+      "SoundManager/BlockedSpotLink/GuestDebugUI (owner)",
+      "OutfitHelper/StrainResolver (agent-34)",
+      "TMPro/Examples/Benchmark04/TMP_FrameRateCounter/TMP_TextSelector_A etc. (agent-45)",
+      "0-byte Hstatus2Manager/DemoShowcase and other ILSpy-failed files (agent-6/33)"
+    ],
+    "not_modified_neighbor": "WRMY/Lobby/BreathingMesh.cs (raw corrupted, outside slice; MapBreathing uses its existing Set(RectTransform,float,float) API)"
+  },
+  "task": "tam02",
+  "unresolved": [
+    {
+      "current_behavior": "Range guard outfit > OutfitState.Off returns null; otherwise returns null (the only return path present in recovered IL). Callers treat null as neutral (arousal +0, orgasm multiplier 1f), matching the null fallback path, but non-null per-outfit effects (arousalPerTurn/orgasmMultiplier/suspicionMultiplier/exposureArousal/exposureObedience) are NOT recovered.",
+      "file": "Reception/Controllers/OutfitTurnEffects.cs",
+      "method": "public static TurnEffect Get(OutfitState outfit, int tier)",
+      "next_probe": "Obtain matching native binary or original game Assembly-CSharp.dll/global-metadata (Unity 6000.0.85f1) and decompile the switch jump table at the address noted in C:\\taming\\out\\OutfitTurnEffects.il.txt; alternatively capture runtime TurnEffect returns for each OutfitState/tier in the original build.",
+      "reason": "Cpp2IL lost the per-outfit switch jump table (Unmanaged memory load [v43 @ rdx_v1+481130+outfit*4] + Indirect jump v45); raw file contains the placeholder object value 6442450944L and NoteDecompilerIssue. No original native IL2CPP binary (PUKEY equivalent / Windows player) is available in the local artifacts (export has AuxiliaryFiles/GameExportedProject only), so the outfit->TurnEffect rows cannot be recovered from the recovered DLL alone.",
+      "status": "compile_clean_logic_unresolved"
+    }
+  ]
+}

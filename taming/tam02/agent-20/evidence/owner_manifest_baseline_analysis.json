@@ -1,0 +1,381 @@
+{
+ "baseline_used_for_compile_and_error_counts": "C:\\taming\\newpass7 (scripts artifact 18248389564, 388 files, 17031 errors / 282 files with errors)",
+ "tree_matching_manifest_sha256_raw_for_196_rows": "C:\\taming\\raw20 = export artifact extracted ExportedProject\\Assets\\Scripts\\Assembly-CSharp",
+ "raw_mismatch_rows_count": 196,
+ "manifest_override_files": 123,
+ "manifest_changed_rows": 213,
+ "overrides_identical_to_newpass7_total": 106,
+ "overrides_identical_to_newpass7_but_manifest_changed": 15,
+ "overrides_genuinely_different_from_newpass7": 17,
+ "wip_partial_identical_to_newpass7": 117,
+ "mislabeled_repaired_zero_error_but_identical_to_baseline": [
+  {
+   "path": "AlphaFade.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "ArinBlinkController.cs",
+   "manifest_status": "repaired_zero_error_with_markers"
+  },
+  {
+   "path": "ArinBlinkControllerSC.cs",
+   "manifest_status": "repaired_zero_error_with_markers"
+  },
+  {
+   "path": "DateSkipDebug.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "DoorOpen.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "DropdownSample.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "LockerMiniGame/LockerSkill.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "LockerMiniGame/ScrewView.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "MassageActionInfo.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "Reception/Data/BodyArmGroup.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "Reception/Data/PoseGroup.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "Reception/Data/ReactionThreshold.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "StartManager.cs",
+   "manifest_status": "repaired_zero_error_with_markers"
+  },
+  {
+   "path": "WRMY/Lobby/PropHover.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  },
+  {
+   "path": "WRMY/Lobby/ShopStateVisibility.cs",
+   "manifest_status": "repaired_zero_error_clean"
+  }
+ ],
+ "genuine_zero_error_repairs_vs_newpass7": [
+  {
+   "path": "ChapterTitle.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "ConfirmWindowManager.cs",
+   "status": "repaired_zero_error_with_markers",
+   "manifest_markers": 5
+  },
+  {
+   "path": "DialogueMarkup.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "InteractionOptionButton.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "LobbyLanguageManager.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "LobbyMenuButton.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "LocalizedText.cs",
+   "status": "repaired_zero_error_with_markers",
+   "manifest_markers": 2
+  },
+  {
+   "path": "LockerMiniGame/LockerHotspot.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "LockerMiniGame/PointerInput.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "MenuButton.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "PlayerData.cs",
+   "status": "repaired_zero_error_with_markers",
+   "manifest_markers": 13
+  },
+  {
+   "path": "Reception/Data/LanguageData.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "Reception/UI/SystemLogEntry.cs",
+   "status": "repaired_zero_error_with_markers",
+   "manifest_markers": 2
+  },
+  {
+   "path": "Reception/Utils/GameObjectUtils.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "Reception/Utils/PoseGroupParser.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "SleepCutActionTable.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  },
+  {
+   "path": "TutorialPopup.cs",
+   "status": "repaired_zero_error_clean",
+   "manifest_markers": 0
+  }
+ ],
+ "genuine_zero_error_repairs_count": 17,
+ "genuine_zero_error_clean_count": 13,
+ "genuine_zero_error_with_markers_count": 4,
+ "genuine_wip_changes_count": 64,
+ "genuine_modified_files_total_vs_newpass7": 81,
+ "wip_untouched_examples": [
+  "ActionEntryButton.cs",
+  "ArinHonorific.cs",
+  "ArinIdleTalk.cs",
+  "ArinNextPanel.cs",
+  "ArinSlapManager.cs",
+  "BraPeekSlider.cs",
+  "ButtonLabelDim.cs",
+  "EnvMapAnimator.cs",
+  "FacePartTransitions.cs",
+  "FaceZoom.cs",
+  "GambleRoulette.cs",
+  "GaugeBar.cs",
+  "LanguageManager.cs",
+  "LineFormat.cs",
+  "Lobby/DateSkip/DateSkipController.cs"
+ ],
+ "wip_untouched_count": 117,
+ "raw_mismatch_rows": [
+  "ActionEntryButton.cs",
+  "ActionListPanel.cs",
+  "ActionOrderManager.cs",
+  "AlphaFade.cs",
+  "ArinBlinkController.cs",
+  "ArinBlinkControllerSC.cs",
+  "ArinHonorific.cs",
+  "ArinIdleTalk.cs",
+  "ArinMood.cs",
+  "ArinNextPanel.cs",
+  "ArinRequest.cs",
+  "ArinSlapManager.cs",
+  "BodyPoseController.cs",
+  "BraPeekSlider.cs",
+  "BubbleLine.cs",
+  "ButtonHoverScale.cs",
+  "ButtonLabelDim.cs",
+  "CharacterInteractionMenu.cs",
+  "ConfirmWindowManager.cs",
+  "DataManager.cs",
+  "DateSkipDebug.cs",
+  "DemoShowcase.cs",
+  "DialogueManager.cs",
+  "DialogueMarkup.cs",
+  "DialogueTrigger.cs",
+  "DoorOpen.cs",
+  "DropdownSample.cs",
+  "EnvMapAnimator.cs",
+  "FaceController.cs",
+  "FacePartTransitions.cs",
+  "FaceZoom.cs",
+  "FadeInOut.cs",
+  "GambleRoulette.cs",
+  "GaugeBar.cs",
+  "InteractionOptionButton.cs",
+  "LanguageManager.cs",
+  "Letterbox16x9.cs",
+  "LineFormat.cs",
+  "Lobby/DateSkip/CalendarGridUI.cs",
+  "Lobby/DateSkip/DateSkipController.cs",
+  "Lobby/DateSkip/DateSkipSidePanel.cs",
+  "LocalizedText.cs",
+  "LockerMiniGame/ArinFaceScript.cs",
+  "LockerMiniGame/ArinLobbyFlow.cs",
+  "LockerMiniGame/ChangingRoomManager.cs",
+  "LockerMiniGame/ComicCutPopup.cs",
+  "LockerMiniGame/FitOneLine.cs",
+  "LockerMiniGame/HintBubble.cs",
+  "LockerMiniGame/LobbyLockerDoors.cs",
+  "LockerMiniGame/LockerCutscene.cs",
+  "LockerMiniGame/LockerEntryDoor.cs",
+  "LockerMiniGame/LockerGameManager.cs",
+  "LockerMiniGame/LockerLobbyReturn.cs",
+  "LockerMiniGame/LockerOutOfOrderSign.cs",
+  "LockerMiniGame/LockerSkill.cs",
+  "LockerMiniGame/LockerTexts.cs",
+  "LockerMiniGame/MazePath.cs",
+  "LockerMiniGame/ScrewView.cs",
+  "LockerMiniGame/TimerGauge.cs",
+  "LockerMiniGame/WomenRoomGate.cs",
+  "LogSystem.cs",
+  "LogoVoice.cs",
+  "M1Massage.cs",
+  "MRouteMassage.cs",
+  "MSGInfoController.cs",
+  "MTimingBar.cs",
+  "MapManager.cs",
+  "MassageActionInfo.cs",
+  "MassageActionTable.cs",
+  "MassageEnding.cs",
+  "MassageGaugeUI.cs",
+  "MassageModeUI.cs",
+  "MassageTutorial.cs",
+  "ModeRuleHint.cs",
+  "OpeningManager.cs",
+  "OptionButtons.cs",
+  "PCPowerToggle.cs",
+  "PainFlash.cs",
+  "PartCondition.cs",
+  "PlaybackSpeedButton.cs",
+  "PlayerData.cs",
+  "PlayerManager.cs",
+  "PointerOver2.cs",
+  "PointerOver3.cs",
+  "PointerOver4.cs",
+  "PoseChangeTalk.cs",
+  "RageReaction.cs",
+  "Reception/Controllers/CommandExecutor.cs",
+  "Reception/Controllers/DanaAssShakeVisual.cs",
+  "Reception/Controllers/DanaController.cs",
+  "Reception/Controllers/DanaWorkVibrate.cs",
+  "Reception/Controllers/GuestController.cs",
+  "Reception/Controllers/GuestRoutineController.cs",
+  "Reception/Controllers/LangManager.cs",
+  "Reception/Controllers/OngoingCommandRunner.cs",
+  "Reception/Controllers/PlayerActionSequencer.cs",
+  "Reception/Controllers/PlayerController.cs",
+  "Reception/Data/BodyArmGroup.cs",
+  "Reception/Data/LanguageData.cs",
+  "Reception/Data/PoseGroup.cs",
+  "Reception/Data/ReactionThreshold.cs",
+  "Reception/UI/ChoiceButton.cs",
+  "Reception/UI/ChoiceUI.cs",
+  "Reception/UI/CommandBox.cs",
+  "Reception/UI/CommandButton.cs",
+  "Reception/UI/HoverHintIcon.cs",
+  "Reception/UI/SystemLog.cs",
+  "Reception/UI/TopInfoUI.cs",
+  "Reception/Utils/BlinkLoop.cs",
+  "Reception/Utils/DanaVoiceManager.cs",
+  "Reception/Utils/GameObjectUtils.cs",
+  "Reception/Utils/MultiToggle.cs",
+  "Reception/Utils/PingPongLoop.cs",
+  "Reception/Utils/ReceptionBgmManager.cs",
+  "Reception/Utils/ReceptionSfxManager.cs",
+  "Reception/Utils/Sequence.cs",
+  "Reception/Utils/SingleSlot.cs",
+  "ResultPanel.cs",
+  "S1Massage.cs",
+  "SMChoiceIcon.cs",
+  "SMMassage.cs",
+  "SMPointsBox.cs",
+  "SRouteMassage.cs",
+  "SaveLoadPanel.cs",
+  "SaveSlot.cs",
+  "SelfActions.cs",
+  "SleepCutController.cs",
+  "SpineClipRaycastFilter.cs",
+  "StartManager.cs",
+  "SubPoseTogglePill.cs",
+  "TMPro/Examples/Benchmark01.cs",
+  "TMPro/Examples/Benchmark01_UGUI.cs",
+  "TMPro/Examples/CameraController.cs",
+  "TMPro/Examples/ObjectSpin.cs",
+  "TMPro/Examples/ShaderPropAnimator.cs",
+  "TMPro/Examples/SkewTextExample.cs",
+  "TMPro/Examples/TMP_TextSelector_A.cs",
+  "TMPro/Examples/TMP_TextSelector_B.cs",
+  "TMPro/Examples/TeleType.cs",
+  "TMPro/Examples/TextConsoleSimulator.cs",
+  "TMPro/Examples/TextMeshProFloatingText.cs",
+  "TMPro/Examples/VertexColorCycler.cs",
+  "TMPro/Examples/VertexJitter.cs",
+  "TMPro/Examples/VertexShakeA.cs",
+  "TMPro/Examples/VertexShakeB.cs",
+  "TMPro/Examples/VertexZoom.cs",
+  "TMPro/Examples/WarpTextExample.cs",
+  "TargetGroupFader.cs",
+  "TargetManager.cs",
+  "TimeGaugeUI.cs",
+  "TipToast.cs",
+  "UIManager.cs",
+  "UISlideController.cs",
+  "UIText.cs",
+  "VibrationAnimation.cs",
+  "VoiceReferenceReel.cs",
+  "WRMY/Legal/BuyFullVersionMenu.cs",
+  "WRMY/Legal/CreditsMenu.cs",
+  "WRMY/Legal/LicenseMenu.cs",
+  "WRMY/Legal/TitleLanguageSelector.cs",
+  "WRMY/Lobby/AnalPulse.cs",
+  "WRMY/Lobby/BlockedSpot.cs",
+  "WRMY/Lobby/ChatStageBox.cs",
+  "WRMY/Lobby/ChoiceOverlay.cs",
+  "WRMY/Lobby/DanaLaundryDay.cs",
+  "WRMY/Lobby/EEPRoomTooltip.cs",
+  "WRMY/Lobby/EroUnlocks.cs",
+  "WRMY/Lobby/FertilityCycle.cs",
+  "WRMY/Lobby/FertilityIcon.cs",
+  "WRMY/Lobby/FertilityPage.cs",
+  "WRMY/Lobby/HStatus.cs",
+  "WRMY/Lobby/HStatusPage.cs",
+  "WRMY/Lobby/HintTooltip.cs",
+  "WRMY/Lobby/LaundryBasketTalk.cs",
+  "WRMY/Lobby/LobbyCuts.cs",
+  "WRMY/Lobby/LobbyEasterEggs.cs",
+  "WRMY/Lobby/LobbyPhaseDisplay.cs",
+  "WRMY/Lobby/LobbyToast.cs",
+  "WRMY/Lobby/MapBreathing.cs",
+  "WRMY/Lobby/MeasureDatabasePage.cs",
+  "WRMY/Lobby/MeasureDetailPage.cs",
+  "WRMY/Lobby/OpeningStageScript.cs",
+  "WRMY/Lobby/ProfileArinLook.cs",
+  "WRMY/Lobby/PropHover.cs",
+  "WRMY/Lobby/SecretCodeWindow.cs",
+  "WRMY/Lobby/SensitivityPage.cs",
+  "WRMY/Lobby/ShopStateVisibility.cs",
+  "WRMY/Lobby/SpeakerFocus.cs",
+  "WRMY/Lobby/StandingFace.cs",
+  "WRMY/Lobby/StartButtonGlow.cs",
+  "WRMY/Lobby/TimeSlotCard.cs",
+  "WRMY/Lobby/XwitterFeed.cs",
+  "WRMY/Lobby/XwitterPage.cs",
+  "WRMY/Opening/OpeningCuts.cs",
+  "WRMY/Opening/OpeningIntro.cs",
+  "WRMY/Opening/PlayerNameEntry.cs"
+ ]
+}

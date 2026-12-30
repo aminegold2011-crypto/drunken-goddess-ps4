@@ -1,0 +1,78 @@
+{
+  "agent": "agent-10",
+  "task": "tam02",
+  "file": "GaugeBar.cs",
+  "tool_versions": {
+    "dotnet_sdk": "10.0.405",
+    "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+    "ilspycmd": "11.3.0.10298",
+    "python": "local"
+  },
+  "commands": [
+    "C:\\taming\\tools\\ilspycmd\\ilspycmd.cmd -il -t GaugeBar C:\\taming\\asms\\Assembly-CSharp.dll > C:\\taming\\GaugeBar.il",
+    "python C:\\taming\\compile_acs.py --src C:\\taming\\newpass7_a10 --out C:\\taming\\agent10_after.json --log C:\\taming\\agent10_after.log --plugins C:\\taming\\scripts_extracted\\Assets\\Plugins --aux C:\\taming\\asms"
+  ],
+  "baseline_compile": {
+    "src": "C:\\taming\\newpass7 (owner checkpoint7 tree, 388 files)",
+    "errors": 17031,
+    "files_with_errors": 282,
+    "source": "agent-1 work\\baseline_newpass7.json reproduced with agent-10 compile_acs.py"
+  },
+  "after_compile": {
+    "src": "C:\\taming\\newpass7_a10 (newpass7 with GaugeBar.cs override)",
+    "errors": 17005,
+    "files_with_errors": 281,
+    "exit_code": 1,
+    "seconds": 3.0
+  },
+  "delta": {
+    "errors": -26,
+    "files_with_errors": -1,
+    "removed_from_error_files": [
+      "GaugeBar.cs"
+    ],
+    "new_error_files": [],
+    "other_files_diagnostic_changes": 0
+  },
+  "per_file": {
+    "GaugeBar.cs": {
+      "before": {
+        "total": 26,
+        "codes": {
+          "CS0019": 13,
+          "CS0030": 12,
+          "CS1061": 1
+        }
+      },
+      "after": {
+        "total": 0,
+        "codes": {}
+      }
+    }
+  },
+  "override": {
+    "bytes": 2734,
+    "sha256": "ffcf0415c19647d6ddd7a6872085b11f337645067c146a799acacbabeb807ba9",
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GaugeBar.cs"
+  },
+  "raw_baseline": {
+    "bytes": 14994,
+    "sha256": "beca7a550666ab3a0573cb30b5bccba1a05d29e872adce905568a9543327a0a2",
+    "markers": {
+      "il_warn": 51,
+      "note_decompiler_issue": 26,
+      "method_not_found": 4,
+      "dummy_class": 0,
+      "stack_underflow": 0
+    }
+  },
+  "override_markers": {
+    "il_warn": 0,
+    "note_decompiler_issue": 0,
+    "method_not_found": 0,
+    "dummy_class": 0,
+    "stack_underflow": 0
+  },
+  "api_surface": "public: SetValueImmediate(float), SetValue(float), SetValue(float,float), Punch(); serialized private fields fillImage (Image) and fillDuration (float, default 0.3f) preserved unchanged; private fields fillCoroutine/punchRoutine/restScale/restFillColor preserved with same types/names.",
+  "console_pending": "Unity 6000.0.85f1 editor import/compile and on-device behaviour not run locally (no Unity editor/license); Roslyn semantic compile vs real Unity 6000.0.85f1 refs is the basis."
+}

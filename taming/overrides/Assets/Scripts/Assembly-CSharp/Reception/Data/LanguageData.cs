@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Cpp2ILInjected;
 using UnityEngine;
 
 namespace Reception.Data
@@ -35,35 +34,29 @@ namespace Reception.Data
 			}
 			if (cache != null)
 			{
-				bool flag = ((Dictionary<object, object>)(object)cache).TryGetValue((object)key, out object value);
-				bool flag2 = !flag;
-				object result = null;
-				if (!flag2)
+				if (cache.TryGetValue(key, out string value))
 				{
-					result = value;
+					return value;
 				}
-				return (string)result;
+				return null;
 			}
-			return (string)(object)new NullReferenceException();
+			return null;
 		}
 
 		private void BuildCache()
 		{
-			// Reconstructed from Assembly-CSharp.dll IL (BuildCache @ RVA 0xe03b0):
-			// cache = new Dictionary<string,string>(entries.Count); foreach (Entry item in entries)
-			// if (!string.IsNullOrEmpty(item.key)) cache[item.key.Trim()] = item.value ?? "";
-			// (Cpp2IL lost the Entry field loads from the enumerator local; its
-			// NullReferenceException blocks are the inlined null derefs of item.key.)
 			List<Entry> list = entries;
-			cache = new Dictionary<string, string>(list.Count);
-			foreach (Entry item in list)
+			Dictionary<string, string> dictionary = new Dictionary<string, string>(list.Count);
+			cache = dictionary;
+			foreach (Entry item in entries)
 			{
-				if (!string.IsNullOrEmpty(item.key))
+				if (item == null || string.IsNullOrEmpty(item.key))
 				{
-					string key = item.key.Trim();
-					string value = item.value ?? "";
-					cache[key] = value;
+					continue;
 				}
+				string key = item.key.Trim();
+				string value = item.value ?? "";
+				cache[key] = value;
 			}
 		}
 
@@ -74,8 +67,7 @@ namespace Reception.Data
 
 		public LanguageData()
 		{
-			List<Entry> list = new List<Entry>();
-			entries = list;
+			entries = new List<Entry>();
 		}
 	}
 }

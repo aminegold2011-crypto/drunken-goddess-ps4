@@ -1,0 +1,31 @@
+{
+  "baseline": "origin/agent-59/tam02 checkpoint 3 (720b2fe) integrated tree, 388 sources",
+  "harness": "compile_acs.py Roslyn 10.0.405 C#9, Unity 6000.0.85f1 refs + real Unsafe",
+  "before": {
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 16412,
+    "files_with_errors": 265
+  },
+  "after": {
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 16385,
+    "files_with_errors": 264
+  },
+  "slice_file_before": {
+    "total": 27,
+    "codes": {
+      "CS0030": 25,
+      "CS0029": 1,
+      "CS0266": 1
+    }
+  },
+  "slice_file_after": {
+    "total": 0
+  },
+  "regressions": [],
+  "removed_error_files": [
+    "SMPointsBox.cs"
+  ]
+}

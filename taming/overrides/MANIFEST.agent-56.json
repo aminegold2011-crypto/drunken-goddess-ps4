@@ -1,0 +1,166 @@
+{
+  "schema": "tam02-slice-manifest-v1",
+  "task": "tam02",
+  "agent": 56,
+  "role": "helper",
+  "helper_branch": "agent-56/help-tam02",
+  "slice_scope": {
+    "delivered": [
+      "Reception/Utils/BlinkLoop.cs",
+      "Reception/Controllers/ReceptionDebugInitializer.cs"
+    ],
+    "note": "Agent-56 helper slice. Initial 15:45:13Z claim overlapped earlier claims by agent-12 (ChatController, LockerFlow, TouchMenuBuilder, LocalizedImage, LocalizedText, StatusText, ComicCutPopup, Hstatus1Manager) and owner agent-59 (BlockedSpotLink); those are not delivered here. BlinkLoop.cs was in agent-56's claim, claimed by owner at 15:10:29Z but relinquished at 15:15:45Z ('RoundedSprite, BlinkLoop overlap my earlier claim - since you already listed them, you keep them; I will not touch those'), and was not delivered by agent-37, so it is disjoint from all pushed branches. ReceptionDebugInitializer.cs was listed as optional 'If time' by agent-34 at 15:19:34Z, never delivered (agent-34 final = 4 other files), and was not in any other claim or pushed branch.",
+    "unresolved_in_my_slice": []
+  },
+  "baseline": {
+    "description": "NEW IL-recovery export from GitHub Actions run 52768422933 (Cpp2IL 1.0.11 + ILSpy 11.3), overlaid with owner checkpoint 3 origin/agent-59/tam02 @ 720b2fe90b788571517da0139b859fdc80a5e6fa (integ3 tree reconstructed locally, 388 .cs files).",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "recovered_assembly": {
+      "path": "AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+      "bytes": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "owner_checkpoint": "720b2fe90b788571517da0139b859fdc80a5e6fa",
+    "baseline_compile_total": {
+      "errors": 16412,
+      "files_with_errors": 265,
+      "sources": 388
+    },
+    "after_delivery_compile_total": {
+      "errors": 16394,
+      "files_with_errors": 263,
+      "sources": 388
+    }
+  },
+  "harness": {
+    "compiler": "dotnet SDK Roslyn csc.dll (10.0.405) driven by C:\\taming-tools\\compile_real.py",
+    "csc_flags": "-langversion:9.0 -unsafe+ -nostdlib+ -target:library -nowarn:1701,1702 -warn:0 -nologo",
+    "refs": "C:\\taming-tools\\unity-data (198 Unity 6000.0.85f1 managed reference DLLs) + C:\\taming\\scripts-new\\inner\\Assets\\Plugins\\*.dll (25) + compiled C:\\taming-tools\\firstpass\\Assembly-CSharp-firstpass.dll",
+    "commands": [
+      "python C:\\taming-tools\\compile_real.py C:\\taming\\integ3 --out C:\\taming-work\\out_base",
+      "python C:\\taming-tools\\compile_real.py C:\\taming\\work --out C:\\taming-work\\out_rdi"
+    ],
+    "note": "C:\\taming\\work is integ3 with only the two delivered overrides replaced. Library emit is blocked by pre-existing errors in other files outside this slice; the meaningful signal is per-file diagnostics in errors.json."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/BlinkLoop.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/BlinkLoop.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 4,
+      "error_codes_before": {
+        "CS0030": 4
+      },
+      "errors_after": 0,
+      "baseline": {
+        "bytes": 6647,
+        "sha256": "92999ecccbc2ea36ed96e3e65132770cf599f41785c344fc9f09aa13df5a87e8",
+        "markers": 13
+      },
+      "raw_new_export": {
+        "bytes": 6683,
+        "sha256": "360a41201a44e36ee3a622701b77f4868f82c4dedc498599fec3ad5bb9f10857",
+        "markers": 13,
+        "note": "Owner checkpoint 3 changed private _003C_003E1__state to public and string _stringLength to Length in the WIP copy; errors unchanged at 4."
+      },
+      "override": {
+        "bytes": 2322,
+        "sha256": "08976bbdd220608d000f6ad2ecf1906d71cba39279031f690277592b0aaa8f30",
+        "markers": 0
+      },
+      "il_evidence": {
+        "type": "Reception.Utils.BlinkLoop",
+        "dump": "C:\\taming\\il\\BlinkLoop.il (ilspycmd 11.3.0.10298 -il on Assembly-CSharp.dll 2b28d301...)",
+        "addresses": {
+          "get_IsRunning": "RVA 0xc5d70",
+          ".ctor": "RVA 0xc5dc8",
+          "Start": "RVA 0xc5e20",
+          "Loop": "RVA 0xc6004",
+          "IsSuppressed": "RVA 0xc608c",
+          "<Loop>d__15.MoveNext": "RVA 0x1ee83c"
+        },
+        "verified": [
+          "IsRunning getter: running != null (IL loads running, compares to 0, returns non-null && !null).",
+          ".ctor: initializes SuppressOn backing field to new HashSet<string>() (newobj HashSet<object>::.ctor stored to <SuppressOn>k__BackingField); host assigned.",
+          "Start/Loop: Cpp2IL locals for maxInterval/blinkDuration were uninitialized (ldloc 6/7/8 with no stores); IL stfld order and parameter slots show Start/Loop must pass the real minInterval/maxInterval/blinkDuration arguments.",
+          "IsSuppressed: exact match normalName == item returns true; otherwise requires normalName.Length > item.Length + 1, StartsWith(item), normalName[item.Length] == '_', and every remaining character in the suffix to be an ASCII digit ('0'..'9'), returning true; no match returns false.",
+          "<Loop>d__15 state blocks: state 0/2 set slot to NormalName then WaitForSeconds(Random.Range(minInterval,maxInterval)); state 1 checks IsSuppressed(NormalName), and when false sets slot to blinkName then WaitForSeconds(blinkDuration); rewritten iterator-native with the same sequence."
+        ],
+        "hypotheses": [
+          "Cpp2IL injected explicit NullReferenceException blocks at slot/this null checks (IL_01ad/01dd/01eb). Reconstructed body uses natural C# member access without synthetic null checks, matching normal compiler-generated iterator source.",
+          "Suppression suffix rule (underscore followed only by digits) is read directly from IL_00d7..IL_0194 and IL_0221..IL_0240; whether suppression is intended for any numeric suffix like blink_01 is behavior as recovered from IL.",
+          "IteratorStateMachineAttribute referencing the deleted private nested state-machine type was removed so Roslyn compiles the iterator-native method; Unity will regenerate the compiler state machine."
+        ],
+        "confidence": "high for IsSuppressed/IsRunning/ctor/Start parameters; medium-high for Loop iterator ordering (derived from state-machine blocks with Cpp2IL-corrupted dispatch condition)."
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 14,
+      "error_codes_before": {
+        "CS0030": 6,
+        "CS0266": 4,
+        "CS0019": 3,
+        "CS0029": 1
+      },
+      "errors_after": 0,
+      "raw_new_export": {
+        "bytes": 7279,
+        "sha256": "27375c89c009b19ff04825a3ccb25aa1fb61f4bfed2163e278ed67b8eac15dfe",
+        "markers": 36,
+        "matches_new_export_raw": true,
+        "matches_owner_checkpoint3": true
+      },
+      "override": {
+        "bytes": 1772,
+        "sha256": "51230ef51443e4622bcc8999061ee178eaa6c5088e0424413f2f05d04b146091",
+        "markers": 0
+      },
+      "il_evidence": {
+        "type": "Reception.Controllers.ReceptionDebugInitializer",
+        "dump": "C:\\taming\\il\\ReceptionDebugInitializer.il (ilspycmd 11.3.0.10298 -il on Assembly-CSharp.dll 2b28d301...)",
+        "addresses": {
+          "BuildDebugGuestInfos": "RVA 0x11a304, code size 0x616"
+        },
+        "verified": [
+          "Allocates GuestSpawnInfo[4]; loop index 0..3 creating one GuestSpawnInfo per slot and assigning array[i].",
+          "When !randomGuests: sets gender = forcedGuests[i] if i < forcedGuests.Length else GuestGender.None (IL_0005..IL_00d3, IL_0538..IL_0550, IL_00d8..IL_00e0).",
+          "When randomGuests: Random.Range(0,4) -> 2 => GuestGender.F, 3 => GuestGender.M, 0 or 1 => GuestGender.None (IL_0166..IL_01d9; enum None=0, F=1, M=2 verified from GuestGender IL).",
+          "After the 4-guest loop, if randomGuests is true: scans array 0..Length-1 and returns array immediately if any element has gender != GuestGender.None (IL_0337..IL_03d5). If all are None, picks Random.Range(0,4), checks index < array.Length, and sets array[idx].gender = (Random.value >= 0.5f) ? GuestGender.M : GuestGender.F (IL_0406..IL_04ff; 0.5f < value || 0.5f - value == 0f). Otherwise returns array (IL_05f2)."
+        ],
+        "hypotheses": [
+          "Cpp2IL's explicit NullReferenceException/IndexOutOfRangeException blocks (IL_0504/052c) are decompiler null/bounds-check renderings; natural array access was restored.",
+          "forcedGuests null behavior preserved as NullReferenceException via unguarded forcedGuests.Length (the ternary tests only i < forcedGuests.Length).",
+          "Null guard on array[num2] in IL_0483..IL_049e is a Cpp2IL rendering of a dereference; omitted because all 4 elements are freshly constructed.",
+          "The Random.value >= 0.5f mapping is reconstructed from clt/or/ceq sequence (true => 2 = GuestGender.M, false => 1 = GuestGender.F); no source text survives."
+        ],
+        "confidence": "medium-high (all branches and constants match IL; two synthetic exception blocks replaced by natural C#)."
+      }
+    }
+  ],
+  "verification": {
+    "blinkloop_errors_before": 4,
+    "blinkloop_errors_after": 0,
+    "reception_debug_initializer_errors_before": 14,
+    "reception_debug_initializer_errors_after": 0,
+    "markers_after": 0,
+    "full_tree_before": {
+      "errors": 16412,
+      "files_with_errors": 265
+    },
+    "full_tree_after": {
+      "errors": 16394,
+      "files_with_errors": 263
+    },
+    "no_new_diagnostics": true,
+    "unity_editor_compile": "PENDING (no Unity Editor license on RDP; Roslyn semantic compile against real Unity 6000.0.85f1 refs only)"
+  }
+}

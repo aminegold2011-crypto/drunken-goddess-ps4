@@ -8,7 +8,7 @@ Inputs:
   --repo       repo root (writes taming/overrides and taming/tam02/evidence)
 
 Outputs:
-  taming/overrides/Assets/Scripts/Assembly-CSharp/**.cs   (every 0-error script in the integrated tree)
+  taming/overrides/Assets/Scripts/Assembly-CSharp/**.cs   (0-error scripts, except raw unmodified files that still contain Cpp2IL decompiler markers: those are listed as raw_zero_error_with_markers and are not shipped as overrides)
   taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/**.cs  (changed files that still have errors; WIP, not overrides)
   taming/tam02/evidence/manifest.json                      (per-file status for all 388 scripts)
   taming/tam02/evidence/manifest.csv
@@ -74,11 +74,11 @@ def main():
         if rel in notes:
             row["note"] = notes[rel]
         rows.append(row)
-        if e == 0:
+        if e == 0 and status != "raw_zero_error_with_markers":
             dst = ov_root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(pp, dst)
-        elif not same:
+        elif e > 0 and not same:
             dst = wip_root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(pp, dst)
@@ -97,7 +97,7 @@ def main():
                                          "files_zero_error", "files_zero_error_zero_markers", "per_code")
                     if k in comp},
         "counts": counts,
-        "override_files": sorted(r["path"] for r in rows if r["errors"] == 0),
+        "override_files": sorted(r["path"] for r in rows if r["errors"] == 0 and r["status"] != "raw_zero_error_with_markers"),
         "wip_partial_files": sorted(r["path"] for r in rows if r["errors"] > 0 and r["changed"]),
         "files": rows,
     }

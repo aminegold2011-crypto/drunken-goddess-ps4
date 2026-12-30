@@ -1,0 +1,153 @@
+{
+  "schema": "tam02-helper-compile-evidence-v1",
+  "agent": 29,
+  "task": "tam02",
+  "branch": "agent-29/help-tam02",
+  "baseline": {
+    "run_id": 52768422933,
+    "scripts_artifact": 18248389564,
+    "export_artifact": 18249570915,
+    "assembly_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "sources": 388,
+    "raw_compile": {
+      "errors": 18376,
+      "files_with_errors": 299,
+      "top_codes": {
+        "CS0030": 9196,
+        "CS1061": 2287,
+        "CS0019": 2278,
+        "CS0122": 1103,
+        "CS0266": 1049,
+        "CS0037": 826,
+        "CS0029": 378,
+        "CS0023": 280,
+        "CS0117": 270,
+        "CS0104": 189,
+        "CS1510": 92,
+        "CS1503": 77,
+        "CS0234": 48,
+        "CS1950": 43,
+        "CS0165": 34,
+        "CS1678": 33,
+        "CS0191": 32,
+        "CS1661": 30,
+        "CS0177": 22,
+        "CS0123": 19,
+        "CS0079": 16,
+        "CS0269": 15,
+        "CS0272": 14,
+        "CS0103": 13,
+        "CS0716": 11,
+        "CS0426": 4,
+        "CS0149": 3,
+        "CS8172": 3,
+        "CS0161": 3,
+        "CS0020": 2,
+        "CS0246": 2,
+        "CS0128": 2,
+        "CS1686": 1,
+        "CS8174": 1
+      }
+    },
+    "note": "Raw export tree with two mechanical fixes outside this slice: WRMY/Lobby/FertilityCycle.cs decompiler artifact line replaced from agent-37 newpass7, and Animation/AnimationState using aliases added to FacePartTransitions.cs, SelfActions.cs, BodyPoseController.cs. Before MenuRegistry.cs/IntensityBadge.cs edits the same tree reported errors=18376 files_with_errors=299."
+  },
+  "after_delivery": {
+    "compile": {
+      "errors": 18237,
+      "files_with_errors": 297,
+      "top_codes": {
+        "CS0030": 9155,
+        "CS0019": 2278,
+        "CS1061": 2207,
+        "CS0122": 1103,
+        "CS0266": 1048,
+        "CS0037": 813,
+        "CS0029": 374,
+        "CS0023": 280,
+        "CS0117": 270,
+        "CS0104": 189,
+        "CS1510": 92,
+        "CS1503": 77,
+        "CS0234": 48,
+        "CS1950": 43,
+        "CS0165": 34,
+        "CS1678": 33,
+        "CS0191": 32,
+        "CS1661": 30,
+        "CS0177": 22,
+        "CS0123": 19,
+        "CS0079": 16,
+        "CS0269": 15,
+        "CS0272": 14,
+        "CS0103": 13,
+        "CS0716": 11,
+        "CS0426": 4,
+        "CS0149": 3,
+        "CS8172": 3,
+        "CS0161": 3,
+        "CS0246": 2,
+        "CS0020": 2,
+        "CS0128": 2,
+        "CS1686": 1,
+        "CS8174": 1
+      }
+    },
+    "note": "Locally replaced IntensityBadge.cs (delivered) and Reception/Controllers/MenuRegistry.cs (independent local reconstruction, not delivered because agent-52 pushed the same file first)."
+  },
+  "file": {
+    "path": "Assets/Scripts/Assembly-CSharp/IntensityBadge.cs",
+    "before": {
+      "errors": {
+        "total": 59,
+        "codes": {
+          "CS0030": 41,
+          "CS0037": 13,
+          "CS0029": 4,
+          "CS0266": 1
+        }
+      },
+      "markers": {
+        "il_comments": 61,
+        "NoteDecompilerIssue": 23,
+        "warning_lines": 0,
+        "lines": 441
+      },
+      "sha256": "b06614bd814577986ebeb6dd5b01602a4be554cd93a801d9200bf895dd97dee2",
+      "bytes": 15017
+    },
+    "after": {
+      "errors": null,
+      "markers": {
+        "il_comments": 0,
+        "NoteDecompilerIssue": 0,
+        "warning_lines": 0,
+        "lines": 89
+      },
+      "sha256": "53d3e77283beb06e57af238c9ed8aebe66246fc5228dd0e71388818d4e8494f1",
+      "bytes": 2655
+    }
+  },
+  "il_methods": {
+    "ColorFor": {
+      "rva": "0x60fd0",
+      "size": "0xea"
+    },
+    "Create": {
+      "rva": "0x610c8",
+      "size": "0xab2"
+    },
+    "Set": {
+      "rva": "0x61b88",
+      "size": "0x1f6"
+    },
+    ".cctor": {
+      "rva": "0x61d8c",
+      "size": "0x21"
+    }
+  },
+  "commands": [
+    "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\src --out C:\\taming\\work\\raw.json --log C:\\taming\\work\\raw.log",
+    "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\src --out C:\\taming\\work\\after2.json --log C:\\taming\\work\\after2.log",
+    "Select-String -Path C:\\taming\\work\\after2.log -Pattern 'IntensityBadge.cs.*error '  # 0 matches"
+  ]
+}

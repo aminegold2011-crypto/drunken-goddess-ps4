@@ -1,0 +1,51 @@
+{
+  "agent": 40,
+  "task": "tam02",
+  "branch": "agent-40/help-tam02",
+  "tool_versions": {
+    "ilspycmd": "11.3.0.10298",
+    "roslyn": "10.0.405",
+    "unsafe": "6.0.0 netstandard2.0 (18024 B)",
+    "unity_refs": "6000.0.85f1 (239 refs)"
+  },
+  "baseline": {
+    "errors": 15964,
+    "files_with_errors": 223,
+    "zero_error_files": 165,
+    "zero_error_zero_markers": 136
+  },
+  "after": {
+    "errors": 15872,
+    "files_with_errors": 220,
+    "zero_error_files": 168,
+    "zero_error_zero_markers": 139
+  },
+  "per_file": {
+    "SMPointsBox.cs": {
+      "errors_before": 27,
+      "errors_after": 0,
+      "bytes": 1888,
+      "sha256": "6b275e2fcae62f2c05bcd0fa9ddc5cb09cbba5aed0c868c6a895dcda81e30ff4"
+    },
+    "LobbyUIManager.cs": {
+      "errors_before": 24,
+      "errors_after": 0,
+      "bytes": 3950,
+      "sha256": "cfbbc50226babcbe1314da7d0f0c554175842ee07e4b5ae7a8843cd3ed4ad633"
+    },
+    "LogSystem.cs": {
+      "errors_before": 41,
+      "errors_after": 0,
+      "markers_before": 75,
+      "markers_after": 0,
+      "bytes": 4496,
+      "sha256": "a719e6023cc6a938fbabcd3900bac1d9deab8825eb06d595bb9fa1fd62078342"
+    }
+  },
+  "other_files_changed_diagnostics": 0,
+  "compile_runs": {
+    "baseline": "cur.log: 15964/223/165/136",
+    "after_two": "cur2.log: 15913/221/167/138",
+    "after_logsystem": "cur4.log: 15872/220/168/139"
+  }
+}

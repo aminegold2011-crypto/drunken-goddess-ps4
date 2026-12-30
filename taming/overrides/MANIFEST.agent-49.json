@@ -1,0 +1,73 @@
+{
+  "task": "tam02",
+  "agent": "agent-49",
+  "role": "helper",
+  "branch": "agent-49/help-tam02",
+  "status": "partial_pushed_continuing",
+  "slice": "Reception UI: CommandButton.cs, SystemLog.cs (delivered); ChoiceUI.cs and TopInfoUI.cs dropped after agent-19/agent-24 pushed them; DanaExpressionRotator.cs still under investigation.",
+  "baseline": {
+    "scripts_artifact": "taming-scripts 18248389564 (newpass7, 388 .cs)",
+    "recovered_assembly_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "harness": "Roslyn 10.0.405 csc.dll via C:\\taming\\tools\\compile_real.py (388 sources, 239 refs: Unity 6000.0.85f1 refs2 + real System.Runtime.CompilerServices.Unsafe.dll 19256 B)",
+    "tree": "C:\\taming\\test49 = newpass7 + origin/agent-59/tam02 taming/overrides + taming/tam02/wip_partial, with this helper's overrides applied",
+    "integrated_before": {"errors": 16424, "files_with_errors": 265, "files_zero_error": 123, "files_zero_error_zero_markers": 95},
+    "integrated_after": {"errors": 16367, "files_with_errors": 263, "files_zero_error": 125, "files_zero_error_zero_markers": 97},
+    "delta": {"errors": -57, "files_with_errors": -2, "files_zero_error": 2, "files_zero_error_zero_markers": 2},
+    "note": "Only CommandButton.cs and SystemLog.cs differ from the integrated baseline tree; no new diagnostics in any other file."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/CommandButton.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/CommandButton.cs",
+      "action": "replace",
+      "raw_bytes": 15208,
+      "raw_sha256": "50f6adeb75cc0024aa530e8f3c57157b54254761cc6d8c84b3e9013bc71d49e5",
+      "bytes": 5467,
+      "sha256": "d79636298677e0082e5e431cac88a355279181ded28f000349875b551e83ed95",
+      "errors_before": 33,
+      "errors_after": 0,
+      "markers_before": 90,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "confidence": "medium-high",
+      "source_basis": "Full Cpp2IL IL for Reception.UI.CommandButton (RVA 0xd5e80..0xd6dd8+) in Assembly-CSharp.il (recovered DLL 2B28D301). Reconstructed Awake/OnEnable/OnDisable/Start/TrySubscribeLanguageEvent/SetData/RefreshLabels/SetSelected/ApplyVisual/TriggerClick/OnDestroy + ctor.",
+      "inferred_or_reconstructed_details": [
+        "RefreshLabels: CostDiag Debug.Log format string preserved exactly; lost nint/object-conversion artifacts removed; RectTransform cast and rect.size Vector2 used in the log call (matching surviving fields).",
+        "SetSelected: IL saves !hasAppliedOnce into local before setting hasAppliedOnce=true; ApplyVisual(selected, instant) only when isSelected changed or !hasAppliedOnce (IL_0033/IL_0043 branch).",
+        "ApplyVisual: DOTween extension module (firstpass, DOTweenModuleUI) is not in the 239-ref set, so background.DOColor -> DOTween.To(() => background.color, c => background.color = c, target, shiftDuration) (same core TweenerCore<Color,Color,ColorOptions> the extension wraps). contentRoot shift tween uses recovered DOGetter/DOSetter and Ease.OutQuad.",
+        "Constructor: IL loads normalBgColor/selectedBgColor defaults from lost constant structs (unmanaged memory load 181F44DE0/181F44E00); both are public Unity-serialized fields supplied by prefabs, left at default. Scalar defaults selectedShiftX=8f, shiftDuration=0.1f survived in IL."
+      ]
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLog.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLog.cs",
+      "action": "replace",
+      "raw_bytes": 11917,
+      "raw_sha256": "8715161566c8152e77bf05144770edce4f38e61544f0c58fe9a1aa4c8b393a5d",
+      "bytes": 6557,
+      "sha256": "128bc742ca682bd6da0cb7b72121c6afc301c1a4ef42048404647c12f60766ff",
+      "errors_before": 24,
+      "errors_after": 0,
+      "markers_before": 35,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "confidence": "medium (logic) / low (stack layout arithmetic)",
+      "source_basis": "Full Cpp2IL IL for Reception.UI.SystemLog (get_HasPendingLogs 0xdcab0, Awake 0xdcb20, Update 0xdcc00, Add 0xdd1b0, ShowNow 0xdd2c8, Log 0xdd6d8, LogKey 0xdd720, ctor) plus SystemLogEntry IL/raw.",
+      "inferred_or_reconstructed_details": [
+        "HasPendingLogs: IL lost List+0x18 count load (List _size) -> Instance != null && Instance.pendingLogs.Count > 0.",
+        "Update interval: pendingLogs.Count >= 5 -> 1f, >= 2 -> 1.5f, <= 0 -> skip, else 2.5f (surviving clt/brtrue chain).",
+        "Priority pick: loop i=1..Count-1 (List get_Item @181007A10 is a stripped call); IL_0178 continues when !(priority[i] < priority[best]) is false, i.e. takes i when priority[i] >= priority[best]; text captured before RemoveAt(index).",
+        "Cleanup loop: for i=Count-1..0 remove entries that are null or destroyed (IL destroyed<0/==0 artifacts -> !destroyed; null entry: Destroy skipped, RemoveAt still runs).",
+        "Stack layout loop: IL_039b..IL_05e8 retains loop bounds, GetComponent<RectTransform>, preferredHeight vs entryHeight comparison, i != Count-1 branch, get_pivot/get_anchoredPosition/set_anchoredPosition but Cpp2IL lost all float/Vector2 arithmetic and constants. Hypothesis: newest entry (index Count-1) at top y=0, older entries stacked downward with entrySpacing between them, height = max(entryHeight, text.preferredHeight). Marked HYPOTHESIS; purely presentational.",
+        "Add: List<PendingLog>.Add(new PendingLog { priority = priority, text = text }) (Cpp2IL lost field stores/AddWithResize inline).",
+        "ShowNow: caps at 5 entries (destroy [0] + RemoveAt(0)), Instantiate template under logContainer, SetActive(true), SystemLogEntry init (text, age=0, fading=false, alpha=0), Dana voice logs (<color=#FFA8B0>) get an Outline. Outline effectDistance/effectColor constants lost (struct locals); effectDistance left default, effectColor = Color.black (HYPOTHESIS for readability).",
+        "LogKey: strips NoteDecompilerIssue [1829A6989] artifact; wraps 'dana.' keys in <color=#FFA8B0>...</color>; adds when Instance != null."
+      ]
+    }
+  ],
+  "dropped_overlaps": [
+    {"path": "Reception/UI/ChoiceUI.cs", "reason": "pushed by origin/agent-19/help-tam02 while this helper was working"},
+    {"path": "Reception/UI/TopInfoUI.cs", "reason": "pushed by origin/agent-24/help-tam02 while this helper was working"}
+  ],
+  "remaining": ["Reception/Controllers/DanaExpressionRotator.cs (analysis only so far; heavy lost delegate/struct/pointer IL)"]
+}

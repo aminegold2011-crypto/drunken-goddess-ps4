@@ -11,42 +11,28 @@
   "errors": 329,
   "markers": 534,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 329 errors; raw/partial only."
  },
  {
   "path": "ActionOrderManager.cs",
   "errors": 264,
   "markers": 400,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "ArinController.cs",
-  "errors": 11,
-  "markers": 27,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "ArinHonorific.cs",
-  "errors": 14,
-  "markers": 28,
-  "changed": true,
-  "note": ""
+  "note": "Unresolved: 264 errors; raw/partial only."
  },
  {
   "path": "ArinIdleTalk.cs",
-  "errors": 2,
+  "errors": 5,
   "markers": 34,
-  "changed": true,
-  "note": ""
+  "changed": false,
+  "note": "Reverted to raw in quality pass: helper override had 34 Cpp2IL placeholder markers (NoteDecompilerIssue/unmanaged load); needs full IL reconstruction."
  },
  {
   "path": "ArinMood.cs",
   "errors": 177,
   "markers": 361,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 177 errors; raw/partial only."
  },
  {
   "path": "ArinNextPanel.cs",
@@ -60,14 +46,7 @@
   "errors": 374,
   "markers": 873,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "ArinSlapManager.cs",
-  "errors": 9,
-  "markers": 46,
-  "changed": true,
-  "note": ""
+  "note": "Unresolved: 374 errors; raw/partial only."
  },
  {
   "path": "BodyPoseController.cs",
@@ -98,25 +77,18 @@
   "note": ""
  },
  {
-  "path": "ButtonLabelDim.cs",
-  "errors": 11,
-  "markers": 20,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "CharacterInteractionMenu.cs",
   "errors": 71,
   "markers": 103,
   "changed": true,
-  "note": ""
+  "note": "Unresolved partial only: 71 errors / 103 markers remain."
  },
  {
-  "path": "ChatController.cs",
-  "errors": 2,
-  "markers": 8,
+  "path": "ConfirmWindowManager.cs",
+  "errors": 8,
+  "markers": 6,
   "changed": false,
-  "note": ""
+  "note": "Reverted to raw in quality pass: helper override had 5 placeholder markers and non-compiling m_OnClick/iterator artifacts; needs full IL reconstruction."
  },
  {
   "path": "CustomerManager.cs",
@@ -126,18 +98,11 @@
   "note": ""
  },
  {
-  "path": "DataManager.cs",
-  "errors": 12,
-  "markers": 28,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "DemoShowcase.cs",
   "errors": 575,
   "markers": 679,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: largest error file (575 errors); raw/partial only."
  },
  {
   "path": "DialogueManager.cs",
@@ -154,13 +119,6 @@
   "note": ""
  },
  {
-  "path": "EnvMapAnimator.cs",
-  "errors": 9,
-  "markers": 17,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "FaceController.cs",
   "errors": 108,
   "markers": 185,
@@ -172,7 +130,7 @@
   "errors": 423,
   "markers": 446,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 423 errors; IL-loss across state machines."
  },
  {
   "path": "FaceZoom.cs",
@@ -193,21 +151,7 @@
   "errors": 2,
   "markers": 20,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "GameCalendar.cs",
-  "errors": 14,
-  "markers": 21,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "GaugeBar.cs",
-  "errors": 26,
-  "markers": 81,
-  "changed": true,
-  "note": ""
+  "note": "IL-loss blocker: Roll coroutine jump table/state machine missing in recovered IL (helper-confirmed); remaining 2 errors + 20 markers."
  },
  {
   "path": "Hstatus1Manager.cs",
@@ -217,37 +161,9 @@
   "note": ""
  },
  {
-  "path": "Hstatus2Manager.cs",
-  "errors": 1,
-  "markers": 4,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "IntensityBadge.cs",
-  "errors": 59,
-  "markers": 97,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "LanguageManager.cs",
   "errors": 36,
   "markers": 54,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "LanguageSettings.cs",
-  "errors": 3,
-  "markers": 30,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Letterbox16x9.cs",
-  "errors": 106,
-  "markers": 165,
   "changed": true,
   "note": ""
  },
@@ -263,7 +179,7 @@
   "errors": 287,
   "markers": 476,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 287 errors; raw/partial only."
  },
  {
   "path": "Lobby/DateSkip/DateSkipController.cs",
@@ -280,13 +196,6 @@
   "note": ""
  },
  {
-  "path": "LobbyUIManager.cs",
-  "errors": 24,
-  "markers": 68,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "LockerMiniGame/ArinFaceScript.cs",
   "errors": 26,
   "markers": 30,
@@ -295,7 +204,7 @@
  },
  {
   "path": "LockerMiniGame/ArinLobbyFlow.cs",
-  "errors": 61,
+  "errors": 60,
   "markers": 146,
   "changed": true,
   "note": ""
@@ -312,28 +221,7 @@
   "errors": 422,
   "markers": 825,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "LockerMiniGame/ComicCutPopup.cs",
-  "errors": 1,
-  "markers": 13,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "LockerMiniGame/FitOneLine.cs",
-  "errors": 5,
-  "markers": 13,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "LockerMiniGame/HintBubble.cs",
-  "errors": 4,
-  "markers": 10,
-  "changed": true,
-  "note": ""
+  "note": "Unresolved: 422 errors; raw/partial only."
  },
  {
   "path": "LockerMiniGame/LobbyLockerDoors.cs",
@@ -357,51 +245,16 @@
   "note": ""
  },
  {
-  "path": "LockerMiniGame/LockerFlow.cs",
-  "errors": 2,
-  "markers": 7,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "LockerMiniGame/LockerGameManager.cs",
   "errors": 197,
   "markers": 536,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 197 errors; raw/partial only."
  },
  {
   "path": "LockerMiniGame/LockerLobbyReturn.cs",
   "errors": 6,
   "markers": 37,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "LockerMiniGame/LockerOutOfOrderSign.cs",
-  "errors": 2,
-  "markers": 6,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "LockerMiniGame/LockerTexts.cs",
-  "errors": 4,
-  "markers": 7,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "LockerMiniGame/LockerUiFx.cs",
-  "errors": 4,
-  "markers": 10,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "LockerMiniGame/MazePath.cs",
-  "errors": 37,
-  "markers": 104,
   "changed": true,
   "note": ""
  },
@@ -417,21 +270,7 @@
   "errors": 42,
   "markers": 77,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "LogSystem.cs",
-  "errors": 41,
-  "markers": 75,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "LogoVoice.cs",
-  "errors": 2,
-  "markers": 11,
-  "changed": true,
-  "note": ""
+  "note": "Unresolved partial only: 42 errors / 77 markers remain."
  },
  {
   "path": "M1Massage.cs",
@@ -448,18 +287,11 @@
   "note": ""
  },
  {
-  "path": "MSGInfoController.cs",
-  "errors": 3,
-  "markers": 7,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "MTimingBar.cs",
   "errors": 278,
   "markers": 357,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 278 errors; raw/partial only."
  },
  {
   "path": "MapManager.cs",
@@ -490,23 +322,9 @@
   "note": ""
  },
  {
-  "path": "MassageLevelEffects.cs",
-  "errors": 16,
-  "markers": 29,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "MassageModeUI.cs",
   "errors": 53,
   "markers": 73,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "MassageProgress.cs",
-  "errors": 16,
-  "markers": 13,
   "changed": true,
   "note": ""
  },
@@ -518,44 +336,16 @@
   "note": ""
  },
  {
-  "path": "MassageState.cs",
-  "errors": 13,
-  "markers": 25,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "MassageStateManager.cs",
-  "errors": 5,
-  "markers": 2,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "MassageTutorial.cs",
   "errors": 329,
   "markers": 639,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "MeasureManager.cs",
-  "errors": 1,
-  "markers": 11,
-  "changed": false,
-  "note": ""
+  "note": "Unresolved: 329 errors; raw/partial only."
  },
  {
   "path": "ModeRuleHint.cs",
   "errors": 103,
   "markers": 180,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "OpeningManager.cs",
-  "errors": 5,
-  "markers": 20,
   "changed": true,
   "note": ""
  },
@@ -570,13 +360,6 @@
   "path": "OrderSlotDrag.cs",
   "errors": 60,
   "markers": 125,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "PCPowerToggle.cs",
-  "errors": 4,
-  "markers": 14,
   "changed": true,
   "note": ""
  },
@@ -602,60 +385,11 @@
   "note": ""
  },
  {
-  "path": "PlayerManager.cs",
-  "errors": 19,
-  "markers": 54,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "PointerOver.cs",
-  "errors": 6,
-  "markers": 5,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "PointerOver2.cs",
-  "errors": 5,
-  "markers": 5,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "PointerOver3.cs",
-  "errors": 22,
-  "markers": 28,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "PointerOver4.cs",
-  "errors": 6,
-  "markers": 5,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "PoseChangeTalk.cs",
   "errors": 10,
   "markers": 53,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "ProfileManager.cs",
-  "errors": 3,
-  "markers": 18,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "PussyCutNarration.cs",
-  "errors": 14,
-  "markers": 37,
-  "changed": false,
-  "note": ""
+  "note": "Unresolved partial only: 10 errors / 53 markers remain."
  },
  {
   "path": "RageReaction.cs",
@@ -666,17 +400,17 @@
  },
  {
   "path": "Reception/Controllers/CommandExecutor.cs",
-  "errors": 412,
+  "errors": 408,
   "markers": 1480,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 408 errors / large IL-loss surface; raw/partial only."
  },
  {
   "path": "Reception/Controllers/CommandRegistry.cs",
   "errors": 46,
   "markers": 186,
   "changed": false,
-  "note": ""
+  "note": "Unresolved: 46 errors / 186 markers; raw file, no verified full override delivered."
  },
  {
   "path": "Reception/Controllers/DanaArmSelector.cs",
@@ -687,7 +421,7 @@
  },
  {
   "path": "Reception/Controllers/DanaAssShakeVisual.cs",
-  "errors": 12,
+  "errors": 10,
   "markers": 25,
   "changed": true,
   "note": ""
@@ -697,7 +431,7 @@
   "errors": 45,
   "markers": 57,
   "changed": true,
-  "note": ""
+  "note": "Unresolved partial only: 45 errors / 57 markers remain."
  },
  {
   "path": "Reception/Controllers/DanaExpressionRotator.cs",
@@ -707,18 +441,11 @@
   "note": ""
  },
  {
-  "path": "Reception/Controllers/DanaWorkVibrate.cs",
-  "errors": 9,
-  "markers": 19,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "Reception/Controllers/ExpressionResolver.cs",
   "errors": 288,
   "markers": 543,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 288 errors; raw/partial only."
  },
  {
   "path": "Reception/Controllers/GameStateManager.cs",
@@ -742,60 +469,11 @@
   "note": ""
  },
  {
-  "path": "Reception/Controllers/GuestStep3FaceOverlay.cs",
-  "errors": 10,
-  "markers": 16,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/LangManager.cs",
-  "errors": 2,
-  "markers": 31,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/MenuRegistry.cs",
-  "errors": 80,
-  "markers": 0,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/OngoingCommandRunner.cs",
-  "errors": 3,
-  "markers": 7,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "Reception/Controllers/OrderMenuBuilder.cs",
   "errors": 3,
   "markers": 29,
   "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/OutfitCoverRules.cs",
-  "errors": 9,
-  "markers": 27,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/OutfitTransitionRules.cs",
-  "errors": 4,
-  "markers": 16,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/OutfitTurnEffects.cs",
-  "errors": 3,
-  "markers": 14,
-  "changed": false,
-  "note": ""
+  "note": "Reverted to raw in quality pass: helper override had 29 placeholder markers; needs full IL reconstruction."
  },
  {
   "path": "Reception/Controllers/PlayerActionSequencer.cs",
@@ -812,30 +490,9 @@
   "note": ""
  },
  {
-  "path": "Reception/Controllers/ReceptionDebugInitializer.cs",
-  "errors": 14,
-  "markers": 31,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/ReceptionInitializer.cs",
-  "errors": 17,
-  "markers": 45,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "Reception/Controllers/StrainResolver.cs",
   "errors": 11,
   "markers": 38,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/SuspicionCalc.cs",
-  "errors": 8,
-  "markers": 34,
   "changed": false,
   "note": ""
  },
@@ -844,26 +501,12 @@
   "errors": 2,
   "markers": 8,
   "changed": false,
-  "note": ""
+  "note": "Unresolved: Build IL has invalid jump targets/truncated body (agent-58 analysis); 2 errors / 8 markers remain."
  },
  {
   "path": "Reception/Controllers/TouchRefuseCoverRules.cs",
   "errors": 2,
   "markers": 48,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Controllers/TurnManager.cs",
-  "errors": 10,
-  "markers": 101,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Data/ExpressionTokens.cs",
-  "errors": 11,
-  "markers": 11,
   "changed": false,
   "note": ""
  },
@@ -875,94 +518,17 @@
   "note": ""
  },
  {
-  "path": "Reception/Data/OutfitHelper.cs",
-  "errors": 11,
-  "markers": 22,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Data/WeltsCalculator.cs",
-  "errors": 1,
-  "markers": 12,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/UI/ChoiceButton.cs",
-  "errors": 10,
-  "markers": 12,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/UI/ChoiceUI.cs",
-  "errors": 21,
-  "markers": 28,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "Reception/UI/CommandBox.cs",
   "errors": 70,
   "markers": 144,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/UI/CommandButton.cs",
-  "errors": 33,
-  "markers": 90,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/UI/ExpFullPulse.cs",
-  "errors": 3,
-  "markers": 4,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/UI/GuestInfoRow.cs",
-  "errors": 14,
-  "markers": 53,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/UI/GuestInfoTable.cs",
-  "errors": 5,
-  "markers": 5,
-  "changed": false,
-  "note": ""
+  "note": "Unresolved partial only: 70 errors remain; depends on ChoiceUI.isActive (widened public in delivered override)."
  },
  {
   "path": "Reception/UI/HeartGauge.cs",
   "errors": 1,
   "markers": 12,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/UI/HoverHintIcon.cs",
-  "errors": 5,
-  "markers": 8,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/UI/LocalizedImage.cs",
-  "errors": 2,
-  "markers": 4,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/UI/LocalizedText.cs",
-  "errors": 2,
-  "markers": 5,
-  "changed": false,
   "note": ""
  },
  {
@@ -973,46 +539,11 @@
   "note": ""
  },
  {
-  "path": "Reception/UI/SystemLog.cs",
-  "errors": 24,
-  "markers": 35,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/UI/TopInfoUI.cs",
-  "errors": 13,
-  "markers": 40,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/UI/TransparencyToggle.cs",
-  "errors": 9,
-  "markers": 11,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/BlinkLoop.cs",
-  "errors": 4,
-  "markers": 13,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/DanaDebugUI.cs",
-  "errors": 24,
-  "markers": 47,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "Reception/Utils/DanaVoiceManager.cs",
-  "errors": 8,
+  "errors": 9,
   "markers": 23,
-  "changed": true,
-  "note": ""
+  "changed": false,
+  "note": "Reverted to raw in quality pass: helper override had 9 placeholder markers; needs full IL reconstruction."
  },
  {
   "path": "Reception/Utils/GuestDebugUI.cs",
@@ -1022,95 +553,11 @@
   "note": ""
  },
  {
-  "path": "Reception/Utils/LangTester.cs",
-  "errors": 1,
-  "markers": 2,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/MultiToggle.cs",
-  "errors": 9,
-  "markers": 2,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/PingPongLoop.cs",
-  "errors": 2,
-  "markers": 6,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/PlayerDebugUI.cs",
-  "errors": 15,
-  "markers": 24,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/ReceptionBgmManager.cs",
-  "errors": 24,
-  "markers": 49,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/ReceptionSfxManager.cs",
-  "errors": 11,
-  "markers": 21,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/Sequence.cs",
-  "errors": 44,
-  "markers": 30,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/SequenceDemo.cs",
-  "errors": 2,
-  "markers": 14,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/SingleSlot.cs",
-  "errors": 13,
-  "markers": 11,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/SystemLogTester.cs",
-  "errors": 1,
-  "markers": 3,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "Reception/Utils/TurnManagerDebugUI.cs",
-  "errors": 8,
-  "markers": 27,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "ResultPanel.cs",
   "errors": 211,
   "markers": 338,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "RoundedSprite.cs",
-  "errors": 4,
-  "markers": 6,
-  "changed": false,
-  "note": ""
+  "note": "Unresolved: 211 errors; raw/partial only."
  },
  {
   "path": "S1Massage.cs",
@@ -1120,30 +567,9 @@
   "note": ""
  },
  {
-  "path": "SMBarController.cs",
-  "errors": 8,
-  "markers": 23,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "SMChoiceIcon.cs",
-  "errors": 11,
-  "markers": 20,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "SMMassage.cs",
   "errors": 77,
   "markers": 174,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "SMPointsBox.cs",
-  "errors": 27,
-  "markers": 63,
   "changed": true,
   "note": ""
  },
@@ -1176,18 +602,11 @@
   "note": ""
  },
  {
-  "path": "SensitivesManager.cs",
-  "errors": 7,
-  "markers": 19,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "SleepCutController.cs",
   "errors": 207,
   "markers": 391,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 207 errors; raw/partial only (SleepCutActionTable helper override compiles clean but does not fix controller state-machine IL loss)."
  },
  {
   "path": "SoundManager.cs",
@@ -1197,23 +616,9 @@
   "note": ""
  },
  {
-  "path": "SpineClipRaycastFilter.cs",
-  "errors": 42,
-  "markers": 46,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "StatusPageBuilder.cs",
   "errors": 89,
   "markers": 168,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "StatusText.cs",
-  "errors": 2,
-  "markers": 7,
   "changed": false,
   "note": ""
  },
@@ -1225,13 +630,6 @@
   "note": ""
  },
  {
-  "path": "TMPro/Examples/Benchmark01.cs",
-  "errors": 28,
-  "markers": 98,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "TMPro/Examples/Benchmark01_UGUI.cs",
   "errors": 18,
   "markers": 79,
@@ -1239,65 +637,9 @@
   "note": ""
  },
  {
-  "path": "TMPro/Examples/Benchmark02.cs",
-  "errors": 13,
-  "markers": 21,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/Benchmark03.cs",
-  "errors": 12,
-  "markers": 12,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "TMPro/Examples/Benchmark04.cs",
   "errors": 6,
   "markers": 12,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/CameraController.cs",
-  "errors": 43,
-  "markers": 107,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/ObjectSpin.cs",
-  "errors": 11,
-  "markers": 20,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/ShaderPropAnimator.cs",
-  "errors": 2,
-  "markers": 7,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/SkewTextExample.cs",
-  "errors": 123,
-  "markers": 232,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/TMP_ExampleScript_01.cs",
-  "errors": 3,
-  "markers": 5,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/TMP_FrameRateCounter.cs",
-  "errors": 6,
-  "markers": 18,
   "changed": false,
   "note": ""
  },
@@ -1309,13 +651,6 @@
   "note": ""
  },
  {
-  "path": "TMPro/Examples/TMP_TextSelector_B.cs",
-  "errors": 252,
-  "markers": 634,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "TMPro/Examples/TMP_UiFrameRateCounter.cs",
   "errors": 1,
   "markers": 10,
@@ -1323,116 +658,11 @@
   "note": ""
  },
  {
-  "path": "TMPro/Examples/TMPro_InstructionOverlay.cs",
-  "errors": 4,
-  "markers": 8,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/TeleType.cs",
-  "errors": 5,
-  "markers": 22,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/TextConsoleSimulator.cs",
-  "errors": 5,
-  "markers": 25,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/TextMeshProFloatingText.cs",
-  "errors": 38,
-  "markers": 103,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/TextMeshSpawner.cs",
-  "errors": 5,
-  "markers": 4,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/VertexColorCycler.cs",
-  "errors": 10,
-  "markers": 31,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/VertexJitter.cs",
-  "errors": 80,
-  "markers": 192,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/VertexShakeA.cs",
-  "errors": 88,
-  "markers": 227,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/VertexShakeB.cs",
-  "errors": 109,
-  "markers": 362,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/VertexZoom.cs",
-  "errors": 125,
-  "markers": 315,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/Examples/WarpTextExample.cs",
-  "errors": 117,
-  "markers": 206,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TMPro/TMP_DigitValidator.cs",
-  "errors": 3,
-  "markers": 3,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "TMPro/TMP_TextEventHandler.cs",
-  "errors": 17,
-  "markers": 50,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "TargetGroupFader.cs",
-  "errors": 2,
-  "markers": 17,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "TargetManager.cs",
   "errors": 386,
   "markers": 672,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "TimeGaugeUI.cs",
-  "errors": 8,
-  "markers": 50,
-  "changed": true,
-  "note": ""
+  "note": "Unresolved: 386 errors; raw/partial only."
  },
  {
   "path": "TipToast.cs",
@@ -1446,7 +676,7 @@
   "errors": 248,
   "markers": 440,
   "changed": false,
-  "note": ""
+  "note": "Unresolved: 248 errors; raw/partial only."
  },
  {
   "path": "UIManager.cs",
@@ -1456,46 +686,18 @@
   "note": ""
  },
  {
-  "path": "UISlideController.cs",
-  "errors": 4,
-  "markers": 18,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "UIText.cs",
-  "errors": 15,
-  "markers": 31,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "VibrationAnimation.cs",
-  "errors": 2,
-  "markers": 9,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "VoiceReferenceReel.cs",
   "errors": 202,
   "markers": 310,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "WRMY/Achievements.cs",
-  "errors": 29,
-  "markers": 57,
-  "changed": false,
-  "note": ""
+  "note": "Unresolved: 202 errors; raw/partial only."
  },
  {
   "path": "WRMY/Legal/BuyFullVersionMenu.cs",
   "errors": 252,
   "markers": 395,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 252 errors; raw/partial only."
  },
  {
   "path": "WRMY/Legal/CreditsMenu.cs",
@@ -1512,13 +714,6 @@
   "note": ""
  },
  {
-  "path": "WRMY/Legal/TitleLanguageSelector.cs",
-  "errors": 3,
-  "markers": 18,
-  "changed": true,
-  "note": ""
- },
- {
   "path": "WRMY/Lobby/AnalPulse.cs",
   "errors": 44,
   "markers": 126,
@@ -1529,34 +724,6 @@
   "path": "WRMY/Lobby/ArinChat.cs",
   "errors": 22,
   "markers": 25,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/BlockedSpot.cs",
-  "errors": 23,
-  "markers": 60,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/BlockedSpotLink.cs",
-  "errors": 1,
-  "markers": 6,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/BreathingMesh.cs",
-  "errors": 18,
-  "markers": 28,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/ChatStage.cs",
-  "errors": 18,
-  "markers": 11,
   "changed": false,
   "note": ""
  },
@@ -1582,24 +749,10 @@
   "note": ""
  },
  {
-  "path": "WRMY/Lobby/ChoiceRowHover.cs",
-  "errors": 1,
-  "markers": 3,
-  "changed": false,
-  "note": ""
- },
- {
   "path": "WRMY/Lobby/DanaLaundryDay.cs",
   "errors": 34,
   "markers": 71,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/DialogueSideLayout.cs",
-  "errors": 13,
-  "markers": 12,
-  "changed": false,
   "note": ""
  },
  {
@@ -1656,14 +809,14 @@
   "errors": 195,
   "markers": 413,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 195 errors; raw/partial only."
  },
  {
   "path": "WRMY/Lobby/HintTooltip.cs",
   "errors": 75,
   "markers": 167,
   "changed": true,
-  "note": ""
+  "note": "Unresolved partial only: 75 errors / 167 markers remain."
  },
  {
   "path": "WRMY/Lobby/LaundryBasketTalk.cs",
@@ -1684,33 +837,12 @@
   "errors": 52,
   "markers": 119,
   "changed": true,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/LobbyPhaseDisplay.cs",
-  "errors": 8,
-  "markers": 12,
-  "changed": true,
-  "note": ""
+  "note": "Unresolved partial only: 52 errors / 119 markers remain; IL-loss in several methods."
  },
  {
   "path": "WRMY/Lobby/LobbyToast.cs",
   "errors": 134,
   "markers": 267,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/LockedHint.cs",
-  "errors": 20,
-  "markers": 67,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/MapBreathing.cs",
-  "errors": 10,
-  "markers": 4,
   "changed": true,
   "note": ""
  },
@@ -1747,21 +879,21 @@
   "errors": 394,
   "markers": 717,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 394 errors; raw/partial only."
  },
  {
   "path": "WRMY/Lobby/OpeningStageScript.cs",
   "errors": 263,
   "markers": 627,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 263 errors; raw/partial only."
  },
  {
   "path": "WRMY/Lobby/ProfileArinLook.cs",
   "errors": 178,
   "markers": 302,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 178 errors; raw/partial only."
  },
  {
   "path": "WRMY/Lobby/SecretCodeWindow.cs",
@@ -1803,26 +935,12 @@
   "errors": 196,
   "markers": 311,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 196 errors; raw/partial only."
  },
  {
   "path": "WRMY/Lobby/XwitterFeed.cs",
   "errors": 130,
   "markers": 162,
-  "changed": true,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/XwitterIconBadge.cs",
-  "errors": 29,
-  "markers": 66,
-  "changed": false,
-  "note": ""
- },
- {
-  "path": "WRMY/Lobby/XwitterPage.cs",
-  "errors": 57,
-  "markers": 111,
   "changed": true,
   "note": ""
  },
@@ -1845,13 +963,13 @@
   "errors": 252,
   "markers": 393,
   "changed": true,
-  "note": ""
+  "note": "Unresolved: 252 errors; raw/partial only."
  },
  {
   "path": "WRMY/VersionLabel.cs",
   "errors": 32,
   "markers": 47,
   "changed": false,
-  "note": ""
+  "note": "Unresolved: Color constants lost in recovered IL; 32 errors / 47 markers remain."
  }
 ]

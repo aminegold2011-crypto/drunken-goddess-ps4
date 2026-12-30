@@ -1,0 +1,195 @@
+{
+  "task": "tam02",
+  "agent": "agent-34",
+  "role": "helper",
+  "slice": "Reception gameplay/UI batch: OutfitHelper, SingleSlot, ChoiceButton, ReceptionBgmManager (4 files)",
+  "branch": "agent-34/help-tam02",
+  "baseline": {
+    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933 (taming-unity-export 18249570915, taming-scripts 18248389564); supersedes old run 52746669712 / old corrupted ILSpy output. Later run 52770793666 differs in 4 files and is not used.",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "recovered_assembly": {
+      "Assembly-CSharp.dll": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+      "cpp2il_version": "1.0.11",
+      "note": "Lossy recovery; IL inspected from Cpp2IL IL dump (Assembly-CSharp.il) and raw extracted C# (raw-new/Assembly-CSharp)."
+    },
+    "baseline_compile": {
+      "harness": "Roslyn 10.0.405 csc.dll via local compile_acs.py: 388 Assembly-CSharp .cs files, 168 refs (Unity 6000.0.85f1 GameAssemblies + NuGet netstandard + 24 Assets/Plugins DLLs + real System.Runtime.CompilerServices.Unsafe.dll)",
+      "errors": 17031,
+      "files_with_errors": 282
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitHelper.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitHelper.cs",
+      "action": "replace",
+      "bytes": 1667,
+      "sha256": "b31ffa05c1c214b25adf452e3f31bd96ee664b052af126f6ad3c0e98922a0816",
+      "source_basis": "Recovered IL (Cpp2IL dump) for ToIndices/FromIndices/IsTopExposed/IsBotSlightlyExposed/IsBotFullyExposed/IsBotExposed; rewritten as a clean switch/if chain. No unresolved IL markers remain.",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitHelper.cs",
+        "bytes": 3456,
+        "sha256": "cffed1368ff45812aacb93e39891c1a9c202eca03551b10eac5e030f0a6e1832",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 19,
+          "method_not_found": 0,
+          "note_decompiler_issue": 3,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "compile": {
+        "errors_before": 11,
+        "errors_after": 0,
+        "warnings_after": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SingleSlot.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/SingleSlot.cs",
+      "action": "replace",
+      "bytes": 3093,
+      "sha256": "54e9b23365a51859ace0cef619716e515a79c7fe18b5a3c8c733c2f63ead1b0b",
+      "source_basis": "Recovered IL for ctor, WithExclude, IsExcluded, Set, NameMatches, Clear, DetectCurrent, GetAllNames; semantics checked against IL (excluded children skipped in Set/Clear/DetectCurrent, not in GetAllNames; Set warns and leaves CurrentName unchanged if target missing; NameMatches accepts exact name or prefix_<digits>). Null parent derives to NullReferenceException on childCount, matching the original IL guard drop.",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Utils/SingleSlot.cs",
+        "bytes": 6572,
+        "sha256": "8052c798b66c25f5d36ad85ffbd4ed40199d99af05a805b3a60747407bd5cc29",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 9,
+          "method_not_found": 1,
+          "note_decompiler_issue": 1,
+          "throw_null": 2
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "compile": {
+        "errors_before": 13,
+        "errors_after": 0,
+        "warnings_after": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceButton.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceButton.cs",
+      "action": "replace",
+      "bytes": 2351,
+      "sha256": "75187e7c1cb6806d9dce59694f809506080983b7c413c0f20d61b1f7ece5c49a",
+      "source_basis": "Recovered IL for all 14 methods (SetLabel, SetLabelText, SetEnabled, SetSelected, TriggerClick, RefreshLabel, OnEnable, OnDisable, OnDestroy, TrySubscribe, IsEnabled, ctor). SetEnabled background = enabled ? normalBgColor : disabledBgColor, raycastTarget = enabled, label = enabled ? Color.white : disabledTextColor; SetSelected returns early if unchanged, kills prior tween, DOColor(selected ? selectedBgColor : normalBgColor, 0.1f); TriggerClick = OnClick?.Invoke(); RefreshLabel = LangManager.T(labelKey).",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceButton.cs",
+        "bytes": 3664,
+        "sha256": "44638dd5b520c8350c29086881e3034158a824b385068db123963032caa682d7",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 7,
+          "method_not_found": 0,
+          "note_decompiler_issue": 5,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "compile": {
+        "errors_before": 10,
+        "errors_after": 0,
+        "warnings_after": 0
+      },
+      "unresolved_notes": [
+        "The recovered .ctor contains four 'Unmanaged memory load' constants (default initializers for normalBgColor/selectedBgColor/disabledBgColor/disabledTextColor, 0x181... addresses) that Cpp2IL emitted as IntPtrs/casts and could not be recovered. The explicit ctor was omitted (implicit public parameterless ctor has identical metadata signature); the four Color fields default to zero until Unity deserializes the scene/prefab values.",
+        "SetEnabled's enabled-label color is a missing constant (Cpp2IL 'Unmanaged memory load'); inferred as Color.white from the only serialized ChoiceButton instance in Assets/Scenes/Reception.unity (guid c48a8eb932afca58d195b4830a829135, labelText m_Color = {1,1,1,1}).",
+        "For reference, the same serialized Reception.unity instance holds normalBgColor {0,0,0,0.7}, selectedBgColor {0.4,0.4,0.4,0.85}, disabledBgColor {0.2,0.2,0.2,0.5}, disabledTextColor {0.5,0.5,0.5,1}; these override the runtime values at scene load and are NOT hardcoded into the source."
+      ]
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionBgmManager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionBgmManager.cs",
+      "action": "replace",
+      "bytes": 3816,
+      "sha256": "11322734e9964efce9e6f06a4a442bea9fd36b9a15fc1f36dcfc990d8ddfb4c0",
+      "source_basis": "Recovered IL for Awake, Start, Update, GetAverageSuspicion, SetVolume, ctor. Awake: creates per-tier sources + ambience source, loops array configuring loop/playOnAwake/spatialBlend/volume, assigns clips, w[0]=1f (IL ldc.i4 0x3F800000 rendered as float bits 1.0653532E9 in raw C#), w[1]=w[2]=0, srcs[0].volume=bgmVolume. Update: average suspicion over occupied guests, 90/50 tier fallback when clip unwired, Mathf.MoveTowards 5s crossfade, ambience ramp (avg-50)/40 clamped 0..1 * bgmVolume * ambienceVolumeScale.",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionBgmManager.cs",
+        "bytes": 8125,
+        "sha256": "1f13c09373e77f175421f2301603ae26d6115ace6efb230fd9de11463fc2dafe",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 40,
+          "method_not_found": 4,
+          "note_decompiler_issue": 5,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "compile": {
+        "errors_before": 24,
+        "errors_after": 0,
+        "warnings_after": 0
+      },
+      "unresolved_notes": [
+        "Four 'Method not found @181B31120' sites in Awake follow 'ldarg.0; ldfld srcs; stloc N' inside the four 'clip != null' blocks. They are the AudioSource.clip setter calls (srcs[0].clip = bgmClip, srcs[1].clip = bgmTense50, srcs[2].clip = bgmDanger90, ambienceSrc.clip = ambienceClip); Cpp2IL failed to resolve the Unity AudioSource::set_clip call. Reconstructed from the surrounding ldfld/non-null guard and field names.",
+        "Update's first-instruction guard 'GameStateManager.Instance == null' repurposes the IL2CPP null-check throw guard; original returns early when Instance or State is null."
+      ]
+    }
+  ],
+  "summary": {
+    "files_delivered": 4,
+    "errors_before": 58,
+    "errors_after": 0,
+    "files_with_errors_before": 4,
+    "files_with_errors_after": 0,
+    "work_tree_compile": {
+      "errors": 16973,
+      "files_with_errors": 278,
+      "delta_errors": -58,
+      "delta_files": -4,
+      "note": "Global counts from the agent-34 work tree (baseline 17,031 errors / 282 files minus these 4 files); full tree still has the remaining corrupted files, only the 4 overrides here are claimed as verified zero-error."
+    },
+    "unity_editor_compile": "PENDING: no Unity 6000.0.85f1 editor on agent-34; compile verified with Roslyn 10.0.405 against recovered Unity 6000.0.85f1 reference DLLs. Owner/CI must run the real Unity 6000.0.85f1 import."
+  },
+  "skipped_overlap": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+      "reason": "Claimed by agent-45 at 15:19:09Z (25 s before agent-34's list); agent-34 yielded this file to agent-45 and did not modify or deliver it."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
+      "reason": "Not delivered: heavily corrupted in Cpp2IL output (61 IL/NoteDecompilerIssue markers, 508 lines); left unresolved for owner/reassignment rather than guessing."
+    }
+  ],
+  "integration_notes": [
+    "Overlay layout mirrors ExportedProject: copy taming/overrides/Assets/** over UnityProject/Assets/** (replace existing files). Do not copy MANIFEST.agent-34.json into the CI overlay root.",
+    "OutfitHelper.cs overlaps with agent-45's initial claim; resolution posted in #tam02: agent-34 keeps OutfitHelper.cs (already repaired and IL-verified), agent-45 keeps StrainResolver.cs.",
+    "All four files are self-contained replacements; no new files or meta GUID changes."
+  ]
+}

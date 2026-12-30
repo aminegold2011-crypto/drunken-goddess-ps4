@@ -1,0 +1,81 @@
+{
+  "agent": 40,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-40/help-tam02",
+  "status": "partial",
+  "baseline": {
+    "export_run": "52768422933",
+    "export_artifact": "18249570915",
+    "scripts_artifact": "18248389564",
+    "raw_source_count": 388,
+    "recovered_dll": "Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "compile_harness": "C:\\taming\\compile_real.py (Roslyn csc 10.0.405, C# 9, 239 refs: Unity 6000.0.85f1 + GameAssemblies + Plugins + Unsafe 6.0.0)"
+  },
+  "tree_verification": {
+    "base": "checkpoint-3 integration + 9 pushed helper branches through 15:52Z",
+    "before_errors": 15964,
+    "before_files_with_errors": 223,
+    "before_zero_error_files": 165,
+    "before_zero_error_zero_markers": 136,
+    "after_errors": 15872,
+    "after_files_with_errors": 220,
+    "after_zero_error_files": 168,
+    "after_zero_error_zero_markers": 139,
+    "other_files_changed_diagnostics": 0
+  },
+  "overrides": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/SMPointsBox.cs",
+      "source_rel": "SMPointsBox.cs",
+      "bytes": 1888,
+      "sha256": "6b275e2fcae62f2c05bcd0fa9ddc5cb09cbba5aed0c868c6a895dcda81e30ff4",
+      "errors_before": 27,
+      "errors_after": 0,
+      "markers_after": 0,
+      "evidence": "ILSpy IL type SMPointsBox (RVA 0x1be48 family): Awake creates Image/Points(Text), RoundedSprite.Apply, Text config, subscribes Refresh to LanguageManager.OnLanguageChanged; OnDestroy unsubscribes; SetPoints stores and refreshes; Refresh uses LanguageManager.GetCurrentFont and $\\\"{points} pt\\\".",
+      "hypotheses": [
+        "RectTransform insets reconstructed with serialized textPadding (20 default) because lifted IL shares one zero Vector2 local across anchor/offset setters.",
+        "Serialized Color defaults lost in ctor; left to Unity serialization/struct defaults."
+      ]
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs",
+      "source_rel": "LobbyUIManager.cs",
+      "bytes": 3950,
+      "sha256": "cfbbc50226babcbe1314da7d0f0c554175842ee07e4b5ae7a8843cd3ed4ad633",
+      "errors_before": 24,
+      "errors_after": 0,
+      "markers_after": 0,
+      "evidence": "ILSpy IL type LobbyUIManager: Start/UpdateAllUI call OnBarChanged+OnCalendarChanged and load BGM/SE/Voice prefs (default 0.5) into sliders; SoundSliderUpdate loads same prefs; OnBarChanged computes affection level, Lv.{n}, clamps floored progress to [0,span], sets fillAmount and {0}/{1} or Max; FitToWidth scales font down to floor 8; OnCalendarChanged applies languageFonts[lang]/GetCurrentFont fallback, LockerTexts.Format(\\\"lobby.visit\\\", arinVisitCount), FitToWidth(dayText), and UIText ui.date.month_day with ui.month.<currentMonth> and currentDay.",
+      "hypotheses": [
+        "Boxed numeric operand types for {0}/{1} were lost; integral double values render identically with integer operands.",
+        "FitToWidth inlined by Cpp2IL in OnCalendarChanged; reconstructed as the same private helper call."
+      ]
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LogSystem.cs",
+      "source_rel": "LogSystem.cs",
+      "bytes": 4496,
+      "sha256": "a719e6023cc6a938fbabcd3900bac1d9deab8825eb06d595bb9fa1fd62078342",
+      "errors_before": 41,
+      "errors_after": 0,
+      "markers_after": 0,
+      "evidence": "ILSpy IL type LogSystem: LogEntry ctor stores obj/text/Time.time/index; Awake destroys duplicate gameObject or assigns instance; LogIncrease/LogDecrease/LogSpecial guard instance and call AddLog/AddSpecialLog; AddLog builds \"log_\"+statName+(\"_increase\"/\"_decrease\"), LanguageManager.GetText formatted with {VALUE}, \"<color=#{0}>{1}</color>\" via ColorUtility.ToHtmlStringRGB(isIncrease?increaseColor:decreaseColor) and rounded value, Replace({VALUE}), Instantiate(logTextPrefab, logContainer), Text.text, list add, maxLogCount overflow -> ForceRemoveTopLog, StartCoroutine(RemoveLogAfterTime); AddSpecialLog does string.Format(LanguageManager.GetText(logKey), args) then same add/coroutine path; ForceRemoveTopLog removes index 0 and Destroy(logObject); iterator fields in <RemoveLogAfterTime>d__17/<RemoveTopLog>d__18 pin WaitForSeconds(logLifetime), Contains polling every 0.1s, StartCoroutine(RemoveTopLog), CanvasGroup Get/AddComponent, fade timer with Clamp01, alpha=1-t, conditional RemoveAt(0), Destroy, WaitForSeconds(0.1); ctor defaults logLifetime=20, fadeSpeed=2, maxLogCount=8, new List<LogEntry>().",
+      "hypotheses": [
+        "LogDecrease transform reconstructed as Mathf.Abs(value): lifted IL applies a sign-clearing mask with a lost constant (unmanaged memory load [181F44CD0]) and passes isIncrease=false to red decrease log.",
+        "increaseColor/decreaseColor ctor defaults are lost unmanaged Color loads ([181F44E30]/[181F44E20]); used Color.green/Color.red as conventional defaults; any serialized scene/prefab values override them.",
+        "Cpp2IL inlined the LogEntry constructor into AddLog/AddSpecialLog and emitted NullReferenceException throw blocks for captured-local null checks; reconstructed with new LogEntry(...) plus equivalent null guards.",
+        "Rounded value reconstructed as Mathf.RoundToInt from lifted +/-0.5 branch and cvttss2si; format string \"<color=#{0}>{1}</color>\" is IL-pinned."
+      ]
+    }
+  ],
+  "markers_checked": [
+    "NoteDecompilerIssue",
+    "//IL_",
+    "Cpp2IL",
+    "Method not found",
+    "Unmanaged memory"
+  ]
+}

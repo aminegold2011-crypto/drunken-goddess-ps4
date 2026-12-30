@@ -1,0 +1,278 @@
+{
+  "agent": 21,
+  "baseline": {
+    "il_dump_tool": "ilspycmd 11.3.0.10298 (full C:\\taming\\out\\acs.il; per-type C:\\taming\\out\\<Type>.il.txt)",
+    "note": "Overrides authored from the NEW export baseline run 52768422933 and recovered Assembly-CSharp.dll IL, verified on top of owner checkpoint 3 (720b2fe) with the shared compile_real.py Roslyn harness. 8 of the 12 files had stale partial WIP copies in taming/tam02/wip_partial at checkpoint 3; these overrides supersede them (owner build_deliverables.py regenerates overrides/wip from the integrated tree).",
+    "owner_baseline_integrated_compile": {
+      "errors": 16424,
+      "files_with_errors": 265,
+      "files_zero_error": 123,
+      "files_zero_error_zero_markers": 94,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "owner_checkpoint": "720b2fe tam02 checkpoint 3",
+    "raw_source_count": 388,
+    "recovered_dll": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "run_id": 52768422933,
+    "scripts_root": "Assets/Scripts/Assembly-CSharp",
+    "taming_scripts_artifact_id": 18248389564,
+    "taming_unity_export_artifact_id": 18249570915
+  },
+  "compile_json_paths": [
+    "C:\\taming\\out\\integ_cp3.json",
+    "C:\\taming\\out\\integ_a21_1.json",
+    "C:\\taming\\out\\integ_a21_2.json"
+  ],
+  "compile_log_paths": [
+    "C:\\taming\\out\\integ_cp3.log",
+    "C:\\taming\\out\\integ_a21_1.log",
+    "C:\\taming\\out\\integ_a21_2.log"
+  ],
+  "full_compile_summaries": {
+    "a21_1": {
+      "errors": 16368,
+      "files_with_errors": 259,
+      "files_zero_error": 129,
+      "files_zero_error_zero_markers": 101,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "a21_2": {
+      "errors": 16343,
+      "files_with_errors": 253,
+      "files_zero_error": 135,
+      "files_zero_error_zero_markers": 107,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "cp3": {
+      "errors": 16424,
+      "files_with_errors": 265,
+      "files_zero_error": 123,
+      "files_zero_error_zero_markers": 94,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    }
+  },
+  "harness": {
+    "command": "python taming\\tam02\\compile_real.py --src C:\\taming\\integ --log C:\\taming\\out\\integ_a21_2.log --json C:\\taming\\out\\integ_a21_2.json --out-dll C:\\taming\\out\\integ_a21_2.dll --refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "compiler": "Roslyn via taming/tam02/compile_real.py",
+    "delta_note": "The 12-file slice removes all 81 of its baseline errors (cp3 16,424 -> 16,343 total) and moves 12 files to 0 errors/0 markers (123->135 zero-error, 94->107 zero-error+zero-marker). Intermediate compile a21_1 (16368 errors, 259 files with errors, 129 zero-error, 101 zero-error+zero-marker) already had the first batch of these repairs in place; a21_2 added the remaining repairs.",
+    "integrated_compile_after_a21_2": {
+      "errors": 16343,
+      "files_with_errors": 253,
+      "files_zero_error": 135,
+      "files_zero_error_zero_markers": 107,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "integrated_compile_before_cp3": {
+      "errors": 16424,
+      "files_with_errors": 265,
+      "files_zero_error": 123,
+      "files_zero_error_zero_markers": 94,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "integrated_compile_intermediate_a21_1": {
+      "errors": 16368,
+      "files_with_errors": 259,
+      "files_zero_error": 129,
+      "files_zero_error_zero_markers": 101,
+      "rc": 1,
+      "refs": 239,
+      "sources": 388
+    },
+    "integrated_tree": "C:\\taming\\integ (raw 388 .cs + repo overrides + repo wip_partial + 12 agent-21 repairs; sha_mismatch=0 vs cp3 manifest rows for all untouched files)",
+    "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "refs_dir": "C:\\taming\\unityrefs\\refs2 (239 references: Unity 6000.0.85f1 modules + project/firstpass DLLs)"
+  },
+  "il_evidence_dir": "C:\\taming\\out",
+  "il_files": [
+    "OutfitTurnEffects.il.txt",
+    "LangManager.il.txt",
+    "ExpressionTokens.il.txt",
+    "HoverHintIcon.il.txt",
+    "HintBubble.il.txt",
+    "OpeningManager.il.txt",
+    "GuestStep3FaceOverlay.il.txt",
+    "LobbyPhaseDisplay.il.txt",
+    "MapBreathing.il.txt",
+    "DialogueSideLayout.il.txt",
+    "TeleType.il.txt",
+    "TextConsoleSimulator.il.txt"
+  ],
+  "per_file": [
+    {
+      "baseline_cp3_sha256": "faf4680f62f0e6615838bfead074b1e9af5481a95af26da96ee31ad220d459d4",
+      "errors_after": 0,
+      "errors_before": 3,
+      "markers_after": 0,
+      "markers_before": 14,
+      "override_bytes": 1939,
+      "override_sha256": "60b50a90f6a808a0232c31e167b316fc57497d1279a18fb25f8b2c92ef0051bf",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTurnEffects.cs",
+      "raw_export_sha256": "faf4680f62f0e6615838bfead074b1e9af5481a95af26da96ee31ad220d459d4",
+      "status": "repaired_compile_clean_logic_unresolved"
+    },
+    {
+      "baseline_cp3_sha256": "5452808b18ef68fbca6238bbe2fc330bc704bdd90a60d33db8b5d5062d58aeee",
+      "errors_after": 0,
+      "errors_before": 2,
+      "markers_after": 0,
+      "markers_before": 31,
+      "override_bytes": 3514,
+      "override_sha256": "c930175d9736677f35ac3765bdac923acb6c7c7d13aef3df0075b0a10ec189d6",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/LangManager.cs",
+      "raw_export_sha256": "b68fc78a890740ca8db9344a4ca5e77f18d908ce06dc91ca542ca96aed11cb48",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "6842fec98bf8077b435b39f905d864efe5e74249631be58408a31d641ba056df",
+      "errors_after": 0,
+      "errors_before": 11,
+      "markers_after": 0,
+      "markers_before": 11,
+      "override_bytes": 617,
+      "override_sha256": "4c0d51fc9a38b9dee3f9e721dcd8ff9139853e4fc34d6fc2609c63338eb01944",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionTokens.cs",
+      "raw_export_sha256": "6842fec98bf8077b435b39f905d864efe5e74249631be58408a31d641ba056df",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "8c1cfd3685e6fc44891306727b71571a95d418265d0ec2f11e81f90d9d117719",
+      "errors_after": 0,
+      "errors_before": 5,
+      "markers_after": 0,
+      "markers_before": 8,
+      "override_bytes": 2293,
+      "override_sha256": "8b11d9c64345cf6f112afb252134142eefbf1aed7db2143a43d3ba397414c735",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/HoverHintIcon.cs",
+      "raw_export_sha256": "efdb10d20028aac73a8dc769238b93b07cf84057831136e46d5e13d096d8a3ef",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "14e14a80576524b79583a903f683f2db62812a66ea86d42dcbe38769dc6dbe32",
+      "errors_after": 0,
+      "errors_before": 4,
+      "markers_after": 0,
+      "markers_before": 10,
+      "override_bytes": 3077,
+      "override_sha256": "37a529ff66b817d52418af136ea84e98cbed317cd38bd2549d35606ef206ef3f",
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/HintBubble.cs",
+      "raw_export_sha256": "458c680d0f7af59e5c20be6d540de5563e2326e288e261854b3f99c8e04ebbca",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "8a75e21c52857c2e4bf7b3665d246b53f20001f30f149bba7183bc82e2d9fc87",
+      "errors_after": 0,
+      "errors_before": 5,
+      "markers_after": 0,
+      "markers_before": 20,
+      "override_bytes": 7050,
+      "override_sha256": "722b0d5a16629dfa38d2b904ae1190d9b2e0e1b2d5eb7a6e156a822009ceec6c",
+      "path": "Assets/Scripts/Assembly-CSharp/OpeningManager.cs",
+      "raw_export_sha256": "353bc54c7a62c67a1d90b16d771b3913ce60b7673de0a049cb75a7ee151b3c97",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "84f95c8d2f7de351db409ce228ac149ad54d9fe977b5c579d8e762240fe0e245",
+      "errors_after": 0,
+      "errors_before": 10,
+      "markers_after": 0,
+      "markers_before": 16,
+      "override_bytes": 4143,
+      "override_sha256": "29128e81034262dfd9f7ee80870f4e0267896ae925f60f228354de28322c1690",
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestStep3FaceOverlay.cs",
+      "raw_export_sha256": "84f95c8d2f7de351db409ce228ac149ad54d9fe977b5c579d8e762240fe0e245",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "24337ec105feb1d36551c0b229ff31a7fca1e441d48c4f0ef3f2eea52ed3c626",
+      "errors_after": 0,
+      "errors_before": 8,
+      "markers_after": 0,
+      "markers_before": 12,
+      "override_bytes": 7543,
+      "override_sha256": "575c2b0b3db23a51d4f1ddddbb3d3954494470f2ccbf5ea43d1437c98044dce5",
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyPhaseDisplay.cs",
+      "raw_export_sha256": "9fbe6e69ca57dad895bbbbbd3ffc4525d2d357d5114e344a4f55ddf1dda933db",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "e2e62a890a26f318cc7d9c9f7ddba6383a7e62c6e681b093581eee851d89f03f",
+      "errors_after": 0,
+      "errors_before": 10,
+      "markers_after": 0,
+      "markers_before": 4,
+      "override_bytes": 2032,
+      "override_sha256": "2fecbdaab2b8d676273191d8649170322d0ff117be24d7ba9062601ab734981c",
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapBreathing.cs",
+      "raw_export_sha256": "47943d214c2a470820e2c0f98510cc583025ee918d3574b42b6e97a64e89fd07",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "b213b9f45c3669957fa78d84a599c17761697b8edc33f9f623c6f328ef07a337",
+      "errors_after": 0,
+      "errors_before": 13,
+      "markers_after": 0,
+      "markers_before": 12,
+      "override_bytes": 2928,
+      "override_sha256": "1b1c0fc2fa2c954647377556dfa49ee8e2082edfe3228f53c715780ff9256c63",
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DialogueSideLayout.cs",
+      "raw_export_sha256": "b213b9f45c3669957fa78d84a599c17761697b8edc33f9f623c6f328ef07a337",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "988188a311e233e69d09492c45f72131234813bf3155efe3c051688dcb4eb9ba",
+      "errors_after": 0,
+      "errors_before": 5,
+      "markers_after": 0,
+      "markers_before": 22,
+      "override_bytes": 1567,
+      "override_sha256": "a2e36bb86ec66484263367417da4f0db663a444fd83ab844519f025f22ff666b",
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TeleType.cs",
+      "raw_export_sha256": "cb66e4c54cd9bf8be8fe84a23d726169be93c12297f44fe4864a470da7e80e01",
+      "status": "repaired_verified"
+    },
+    {
+      "baseline_cp3_sha256": "838c0276cee090afdac9ef4b60cc0374f27a835b438ac63a07c75705758a48f4",
+      "errors_after": 0,
+      "errors_before": 5,
+      "markers_after": 0,
+      "markers_before": 25,
+      "override_bytes": 2175,
+      "override_sha256": "62c432f44c85d37aabd6031757538cc9ed8ceb07b78f1d313e6ec2e7db3a5b5b",
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextConsoleSimulator.cs",
+      "raw_export_sha256": "3be9890c051c799250a8d9de9fc6b233a139ff28a8f52d42c2d1cf5edc84db89",
+      "status": "repaired_verified"
+    }
+  ],
+  "residual_risks": [
+    "OutfitTurnEffects.Get per-outfit table unresolved (see unresolved).",
+    "HoverHintIcon.OnPointerEnter hovering=true store inferred (needed for state gating; IL store lost).",
+    "MapBreathing bottom=rect.yMin inferred (raw local lost).",
+    "Missing call targets reconstructed from surrounding IL/context: Mathf.Sin @1803B1560 (HoverHintIcon.Update, HintBubble.Update), Mathf.Abs @181F44CD0 (HintBubble.Update), AudioSource.set_clip @181B31120 (OpeningManager.OpeningDialogue), Quaternion.Euler z-axis (HintBubble.Update).",
+    "GuestStep3FaceOverlay gender F branch -> GuestFace_wtf_F inferred from IL literal + Reception.unity Guest_step3 children.",
+    "All 12 files compile 0 errors/0 markers in the shared harness; runtime behavior was not exercised in Unity (no Unity Editor/player run in this slice)."
+  ],
+  "task": "tam02",
+  "unresolved": [
+    {
+      "current_behavior": "Range guard outfit > OutfitState.Off returns null; otherwise returns null (the only return path present in recovered IL). Callers treat null as neutral (arousal +0, orgasm multiplier 1f), matching the null fallback path, but non-null per-outfit effects (arousalPerTurn/orgasmMultiplier/suspicionMultiplier/exposureArousal/exposureObedience) are NOT recovered.",
+      "file": "Reception/Controllers/OutfitTurnEffects.cs",
+      "method": "public static TurnEffect Get(OutfitState outfit, int tier)",
+      "next_probe": "Obtain matching native binary or original game Assembly-CSharp.dll/global-metadata (Unity 6000.0.85f1) and decompile the switch jump table at the address noted in C:\\taming\\out\\OutfitTurnEffects.il.txt; alternatively capture runtime TurnEffect returns for each OutfitState/tier in the original build.",
+      "reason": "Cpp2IL lost the per-outfit switch jump table (Unmanaged memory load [v43 @ rdx_v1+481130+outfit*4] + Indirect jump v45); raw file contains the placeholder object value 6442450944L and NoteDecompilerIssue. No original native IL2CPP binary (PUKEY equivalent / Windows player) is available in the local artifacts (export has AuxiliaryFiles/GameExportedProject only), so the outfit->TurnEffect rows cannot be recovered from the recovered DLL alone.",
+      "status": "compile_clean_logic_unresolved"
+    }
+  ]
+}

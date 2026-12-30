@@ -1,0 +1,88 @@
+{
+  "schema": "tam02-slice-manifest-v1",
+  "task": "tam02",
+  "agent": 29,
+  "role": "helper",
+  "helper_branch": "agent-29/help-tam02",
+  "slice_scope": {
+    "delivered": [
+      "IntensityBadge.cs"
+    ],
+    "note": "Agent-29 helper slice. IntensityBadge.cs was unclaimed in owner checkpoint 3 manifest, all pushed helper branches and chat at 15:54:21Z claim time (no STOP received). Reception/Controllers/MenuRegistry.cs was independently IL-reconstructed on this VM (80 -> 0 errors) but is NOT included in this slice because agent-52 pushed an override for the same file at 15:54:17Z before agent-29's claim; yielded to avoid duplicate delivery. Earlier candidate files (PussyCutNarration, WRMY/Lobby/ArinChat, WRMY/Lobby/LaundryBasketTalk, LobbyLockerDoors, PainFlash, WRMY/VersionLabel, LanguageManager, LogSystem) were yielded on seeing claims by agents 5/43/46 and agent-3.",
+    "unresolved_in_my_slice": []
+  },
+  "baseline": {
+    "description": "NEW IL-recovery export from GitHub Actions run 52768422933 (Cpp2IL 1.0.11 + ILSpy 11.3), 388 Assembly-CSharp .cs sources from artifact 18248389564; no owner overrides applied in the local tree used for compile evidence.",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "recovered_assembly": {
+      "path": "AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "baseline_compile_total": {
+      "errors": 18376,
+      "files_with_errors": 299,
+      "sources": 388,
+      "note": "Raw export tree after two mechanical fixes outside this slice (FertilityCycle.cs decompiler-artifact line from agent-37 newpass7 and three Spine/UnityEngine 'Animation'/'AnimationState' using aliases); same tree before and after this slice's override."
+    },
+    "after_delivery_compile_total": {
+      "errors": 18237,
+      "files_with_errors": 297,
+      "sources": 388,
+      "note": "After replacing only the two local working files IntensityBadge.cs and Reception/Controllers/MenuRegistry.cs (the latter yielded to agent-52, kept locally only). Delivered slice alone accounts for -59 errors / -1 error file."
+    }
+  },
+  "harness": {
+    "compiler": "dotnet SDK 10.0.405 Roslyn",
+    "tool": "C:\\taming\\tools\\compile_acs.py (agent-37 harness), csc flags standard tam02 harness (-langversion:9.0, -unsafe, -nostdlib, Unity 6000.0.85f1 Managed/NetStandard refs + 25 plugin DLLs + System.Runtime.CompilerServices.Unsafe.dll)",
+    "commands": [
+      "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\src --out C:\\taming\\work\\raw.json --log C:\\taming\\work\\raw.log",
+      "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\src --out C:\\taming\\work\\after2.json --log C:\\taming\\work\\after2.log"
+    ],
+    "note": "Library emit is blocked by pre-existing errors in other files outside this slice; per-file Roslyn diagnostics in raw.json/after2.json are the signal."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/IntensityBadge.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/IntensityBadge.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 59,
+      "error_codes_before": {
+        "CS0030": 41,
+        "CS0037": 13,
+        "CS0029": 4,
+        "CS0266": 1
+      },
+      "errors_after": 0,
+      "markers_before": {
+        "il_comments": 61,
+        "NoteDecompilerIssue": 23,
+        "total": 84
+      },
+      "markers_after": 0,
+      "original_sha256": "b06614bd814577986ebeb6dd5b01602a4be554cd93a801d9200bf895dd97dee2",
+      "original_bytes": 15017,
+      "override_sha256": "53d3e77283beb06e57af238c9ed8aebe66246fc5228dd0e71388818d4e8494f1",
+      "override_bytes": 2655,
+      "confidence": "medium",
+      "il_evidence": "Recovered DLL IL (Cpp2IL 1.0.11 output, dumped via C:\\taming\\work\\Assembly-CSharp.il): fields Mild/Edge/Hot (static readonly Color); ColorFor(int) RVA 0x60fd0 code size 0xea; Create(Transform,float,Font) RVA 0x610c8 code size 0xab2; Set(RectTransform,int) RVA 0x61b88 code size 0x1f6; .cctor RVA 0x61d8c code size 0x21.",
+      "confirmed_from_il": [
+        "ColorFor branches: level <= 3 -> Mild; level >= 7 -> Hot; 4..6 computes (level-4)/3 and clamps to 0..1 before assigning color.r.",
+        "Create builds GameObject('IntensityBadge', typeof(RectTransform), typeof(Image)), parents to argument transform with worldPositionStays=false, sets sizeDelta from size, calls RoundedSprite.Apply(image, size*0.5f, false), sets image.raycastTarget=false.",
+        "Create builds child GameObject('Number', typeof(RectTransform), typeof(Text), typeof(Outline)), parents to badge, configures Text: font or Resources.GetBuiltinResource<Font>('LegacyRuntime.ttf'), fontSize from size*0.66f, FontStyle.Bold (1), TextAnchor.MiddleCenter (4), HorizontalWrapMode.Overflow (1), VerticalWrapMode.Overflow (1), raycastTarget=false; Outline effectColor and effectDistance set; badge SetActive(false); returns badge RectTransform.",
+        "Set: null badge returns; SetActive based on level > 0 (IL boolean identity from sign/zero checks); level <= 0 returns; sets Image.color from ColorFor(level) path; sets child Text.text to level.ToString()."
+      ],
+      "inferred_or_lost_in_il": [
+        "Static Color palette values Mild/Edge/Hot are absent from recovered IL (static ctor loads zeroed defaults): chosen to match semantic names (mild cool, edge amber, hot red) with alpha 1; NOT bit-exact original constants.",
+        "ColorFor 4..6 interpolation endpoints lost: IL shows only color.r assignment from a local float; implemented as Color.Lerp(Edge, Hot, t).",
+        "Create call at IL_0769 'Method not found @1803EDE40' lost its target: implemented as Mathf.RoundToInt(size * 0.66f) for fontSize.",
+        "Vector2 constants for badge sizeDelta/Number anchors/offsets and Color/effect values for Text/Outline were flattened to default zero structs by Cpp2IL: implemented as square sizeDelta, stretch anchors (0,0)-(1,1), zero offsets, white text and dark outline.",
+        "Set active condition IL boolean identity collapsed to level > 0; ColorFor(level) used for background color."
+      ]
+    }
+  ]
+}

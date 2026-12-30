@@ -22,11 +22,8 @@ public class TutorialPopup : MonoBehaviour, IPointerClickHandler, IEventSystemHa
 
 	public bool HasBeenSeen()
 	{
-		// IL reconstruction: Cpp2IL emitted `new NullReferenceException(); ret` for
-		// the null-guard fallback (HasBeenSeen IL_0073-IL_0080); the only valid bool
-		// return there is false.
 		DataManager instance = DataManager.instance;
-		if ((object)DataManager.instance != null)
+		if (DataManager.instance != null)
 		{
 			PlayerData nowPlayer = instance.nowPlayer;
 			if (instance.nowPlayer != null && nowPlayer.seenTutorials != null)
@@ -60,10 +57,8 @@ public class TutorialPopup : MonoBehaviour, IPointerClickHandler, IEventSystemHa
 	{
 		DataManager instance = DataManager.instance;
 		PlayerData nowPlayer = instance.nowPlayer;
-		// Cpp2IL inlined List<string>.Add (version bump, resize, items[size]=value,
-		// size++); the 16 removed diagnostics were exactly that inlined Add body.
 		List<string> seenTutorials = nowPlayer.seenTutorials;
-		if (!seenTutorials.Contains(tutorialKey))
+		if (!nowPlayer.seenTutorials.Contains(tutorialKey))
 		{
 			seenTutorials.Add(tutorialKey);
 			DataManager.instance.AutoSave();
@@ -78,7 +73,7 @@ public class TutorialPopup : MonoBehaviour, IPointerClickHandler, IEventSystemHa
 		DataManager instance = DataManager.instance;
 		PlayerData nowPlayer = instance.nowPlayer;
 		List<string> seenTutorials = nowPlayer.seenTutorials;
-		if (!seenTutorials.Contains(tutorialKey))
+		if (!nowPlayer.seenTutorials.Contains(tutorialKey))
 		{
 			seenTutorials.Add(tutorialKey);
 			DataManager.instance.AutoSave();

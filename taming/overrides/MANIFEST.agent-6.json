@@ -1,0 +1,157 @@
+{
+  "task": "tam02",
+  "agent": "agent-6",
+  "role": "helper",
+  "slice": "IL-recovery repair batch (incremental): Hstatus2Manager.cs, WRMY/Lobby/XwitterPage.cs, Hstatus1Manager.cs; remaining assigned files in progress (DemoShowcase, LockerMiniGame/ChangingRoomManager, WRMY/Lobby/MeasureDatabasePage, WRMY/Lobby/MeasureDetailPage)",
+  "branch": "agent-6/help-tam02",
+  "baseline": {
+    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933; integrated tree = owner checkpoint 3 (720b2fe) + merged helper overrides, 16,412 errors / 265 files (raw slice: Hstatus2 1 err, Hstatus1 4, DemoShowcase 575, ChangingRoom 422, MeasureDatabase 126, MeasureDetail 394, Xwitter 57).",
+    "run_id": 52768422933,
+    "recovered_assembly": {
+      "Assembly-CSharp.dll": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+      "cpp2il_version": "1.0.11"
+    },
+    "baseline_compile": {
+      "harness": "Roslyn 10.0.405 via C:\\taming\\tools\\compile_acs.py: 388 files, 168 refs (Unity 6000.0.85f1 GameAssemblies + netstandard + Assets/Plugins + Unsafe)",
+      "errors": 16412,
+      "files_with_errors": 265
+    }
+  },
+  "integrated_after_agent6_overrides": {
+    "errors": 16350,
+    "files_with_errors": 262,
+    "delta_errors": -62,
+    "delta_files": -3,
+    "note": "Measured on integ3 = integ baseline + these overrides only (Hstatus2 -1, Xwitter -57, Hstatus1 -4)."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+      "action": "replace",
+      "bytes": 10451,
+      "sha256": "66b7de4ea09488b9962574a7c612f0585fb7f43cab4e499d1ee36840072462f7",
+      "source_basis": "Recovered IL (Cpp2IL dump Hstatus2Manager.il) for CollectRows (@06000171), AddSexTables (@06000172) and captured local functions g__Add|26_0 / g__T|27_0 / g__N|27_1 / g__Section|27_2 / g__Cols|27_3; converted to private methods Add/Cols and static AddSexTables. Real localized string keys (hstatus2.label.fetishism, hs.col.first/recent/total/count/amount, hs.oral/sex/anal/orgasm/orgasm.recent, hs.cum.mouth/pussy/anal/skin, ml), real PlayerData fields (unlockedFetishes, oralCount, sexCount, analExperience, orgasms, hsCumCount, hsCumMl), RVA float arrays (140,230,190,110,110) and (170,140,120,120,120) read from recovered DLL FieldRVA table. Dropped Cpp2IL NoteDecompilerIssue noise in those methods. Rest of file unchanged from raw export.",
+      "hypotheses": [
+        "CollectRows obtains PlayerData via DataManager.instance.nowPlayer (IL player-load operands were replaced by 'Unmanaged memory load' noise).",
+        "Fetish loop fallback language column is index 2 when label[lang] is empty; dedup via HashSet<int> corresponds to IL HashSet<int> local.",
+        "Title markup '<color=#E0538E><size=26>' + title + '</size></color>' reconstructs the two string.Concat sequences and FetishTitleColor const.",
+        "Table widths: first table cell = (590 - label1 - 100) / 2; second table recent = 590 - label2 - 100; third table half = (590 - label2) / 2.",
+        "Third table row amount formats as hsCumMl[i] + \"ml\"; recent orgasm string is UIText.Get(\"hs.orgasm.recent\", lang) when orgasms > 0 else \"-\"."
+      ],
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+        "bytes": 9863,
+        "sha256": "93a6149b86c4c2a173b2df2904b51f7f692139cf728052f234a0b99b14ce053a",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 4,
+          "method_not_found": 0,
+          "note_decompiler_issue": 0,
+          "throw_null": 0,
+          "ilspy_failed": 2
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 4,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0,
+        "ilspy_failed": 0
+      },
+      "compile": {
+        "errors_before": 1,
+        "errors_after": 0,
+        "warnings_after": 0,
+        "harness": "C:\\taming\\tools\\compile_acs.py on integrated tree copy (integ3), 388 files, 168 refs"
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+      "action": "replace",
+      "bytes": 20781,
+      "sha256": "4e0b6c520bd0233a31e73dc3a9bad5c10e837156c026410fb3a4183bc965a1f1",
+      "source_basis": "Rewrote the Cpp2IL-damaged methods from raw export + XwitterPage.il (Cpp2IL dump): Build (child/post loops), CreateScroll, BuildProfile, BuildPost, BuildActions, Action, Icon, IconSprite, Bold, DateText, Avatar, NewRect, NewText, Indented, Fixed (@06000FAD reconstructed from surviving IL: AddComponent<LayoutElement>, minHeight/preferredHeight = height), Stretch, Circle, static cctor. Restored reconstructed behavior: NewText applies its font/color/style parameters; BuildActions passes reactions.replies/reposts/likes/views; DateText uses month/day args; scroll uses ScrollRect public properties content/horizontal/vertical/movementType/scrollSensitivity; XwitterFeed calls and UIText keys preserved; removed all Cpp2ILHelpers.NoteDecompilerIssue/IL warnings from this file.",
+      "hypotheses": [
+        "Static Color constants Back/Card/Ink/Sub/Accent are completely lost in the recovered IL (cctor loads uninitialized local and Cpp2IL emitted no literals); chosen documented dark-theme values (Back 0.07/0.08/0.10, Card 0.13/0.15/0.18, Ink 0.95/0.96/0.97, Sub 0.55/0.60/0.66, Accent 0.16/0.62/0.96). Sub in Icon and Accent in Avatar fallback are IL-confirmed; exact RGBA values are unrecovered.",
+        "All Vector2/RectOffset/float layout literals inside CreateScroll/BuildProfile/BuildPost/Avatar/Indented/Stretch were dropped by Cpp2IL struct-initializer loss; reconstructed standard uGUI layout (stretch scroll rect, 900-wide top-anchored column, 12px scrollbar, 166px avatar ring at bottom-left of banner, 24px side padding, 18/20px post padding, 150/64px avatars, 128px circle texture).",
+        "Fixed sets LayoutElement minHeight/preferredHeight = height and flexibleHeight = 0 (fields at IL offsets +398/+3A0 lost); Icon sets preferredHeight = ActionIcon and flexible widths 0.",
+        "Bold uses Accent for ColorUtility.ToHtmlStringRGB (color load lost); profile/post text colors assigned Ink/Sub by role (all color literals lost).",
+        "Circle math reconstructed as anti-aliased disc: dist=Mathf.Sqrt(dx^2+dy^2), alpha=Clamp01(63.5-dist+0.5), white Color32 with alpha*255, 128x128 RGBA32, sprite pivot (0.5,0.5) ppu 100.",
+        "NewRect implemented as new GameObject(name, typeof(RectTransform)) + GetComponent<RectTransform>() + SetParent(parent,false) per surviving IL type-check structure."
+      ],
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+        "bytes": 35379,
+        "sha256": "601ef7c9f561a73323b396af9746e1a601505fc8deadb959b43dde8531fe8015",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 62,
+          "method_not_found": 12,
+          "note_decompiler_issue": 37,
+          "throw_null": 0,
+          "ilspy_failed": 1
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0,
+        "ilspy_failed": 0
+      },
+      "compile": {
+        "errors_before": 57,
+        "errors_after": 0,
+        "warnings_after": 0,
+        "harness": "C:\\taming\\tools\\compile_acs.py on integrated tree copy (integ3), 388 files, 168 refs"
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+      "action": "replace",
+      "bytes": 11837,
+      "sha256": "416d30079c98b5f3d1c0a79bf6ce2703a767e976cce8d8106c981d7b80ac1ac7",
+      "source_basis": "Reconstructed ILSpy-failed CollectRows (@06000165) and Cpp2IL-corrupted LastMasturbation (@06000166?) from raw Hstatus1Manager.il: real localized keys hstatus1.label.libido/last_masturbation/first_experience/sex_count/orgasm_count/creampie_count/oral_sex_count/oral_cum_count/cum_swallowing_count/anal_sex_count/anal_creampie_count/thoughts_on_sex/masturbation_count, hstatus1.libido_texts.0, hstatus1.sex_thought_texts.0, hstatus1.today_text/one_day_ago_text/days_ago_text/last_masturbation_format/experienced_text/virgin_text, hstatus1.masturbation_places.0/methods.0, status.times; real PlayerData fields (libidoLevel, masturbation, sexCount, orgasms, creampieCount, oralCount, oralCumCount, cumSwallowing, analExperience, analCumCount, sexThoughtStage, daysSinceArinArrived, lastMasturbationDay/Place/Method); clamp ranges, language fallback index 2, topGap 14/12 and local-function Add/Count semantics from IL. Rest of file unchanged from raw export (UpdateHstatus1/BuildRows). Fixed 4 compile errors (CS0161 CollectRows + 3 CS0030 casts).",
+      "hypotheses": [
+        "Add(label,value,paragraph,topGap) maps paragraph=true to StatusRowStyle.Stacked and false to StatusRowStyle.Inline; the struct initializer instructions were dropped by Cpp2IL so the exact style enum values are not present in IL.",
+        "Divider row between anal_creampie_count and thoughts_on_sex gets style=Divider and topGap=12f from surviving constants (ldc.i4 5 / float 12.0) preceding List<StatusRow>.Add.",
+        "LastMasturbation reads p.daysSinceArinArrived - p.lastMasturbationDay directly (the (nint)p < 0 flag is a Cpp2IL null-comparison artifact); today/one-day-ago/days-ago branches and place/method array clamping are per IL.",
+        "Language fallback: description/label arrays use [lang] if non-empty else [2]; Count(n) concatenates n.ToString() + StatusText.S(\"status.times\")[lang] (no fallback in Count IL).",
+        "CollectRows reads PlayerData directly from DataManager.instance.nowPlayer (IL shows ldsfld DataManager.instance -> ldfld nowPlayer with no visible null guard)."
+      ],
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+        "bytes": 11939,
+        "sha256": "1f25128813621e4e1e395318b3703cc082fd60897c64158ca05babe00ed23bb9",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 12,
+          "method_not_found": 0,
+          "note_decompiler_issue": 17,
+          "throw_null": 0,
+          "ilspy_failed": 1
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 4,
+        "method_not_found": 0,
+        "note_decompiler_issue": 6,
+        "throw_null": 0,
+        "ilspy_failed": 0
+      },
+      "compile": {
+        "errors_before": 4,
+        "errors_after": 0,
+        "warnings_after": 0,
+        "harness": "C:\\taming\\tools\\compile_acs.py on integrated tree copy (integ3), 388 files, 168 refs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "agent": 37,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-37/help-tam02",
+  "status": "final",
+  "baseline": {
+    "export_run": "52768422933",
+    "source_dir": "C:\\taming\\scripts\\inner\\Assets\\Scripts\\Assembly-CSharp",
+    "recovered_dll": "Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "working_baseline": "agent-36 newpass7",
+    "compile_harness": "C:\\taming\\tools\\compile_acs.py (Roslyn csc 10.0.405, -langversion:9.0 -unsafe+ -nostdlib+)",
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 17031,
+    "files_with_errors": 282
+  },
+  "harness": {
+    "unity_refs": "C:\\Unity6000\\Editor\\Data\\Managed (Unity 6000.0.85f1)",
+    "plugins": "C:\\taming\\scripts\\inner\\Assets\\Plugins",
+    "aux_assemblies": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "extra_refs": "C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll",
+    "slice_3_result": {
+      "errors": 16960,
+      "files_with_errors": 263,
+      "exit_code": 1,
+      "seconds": 5.8
+    },
+    "slice_4_result": {
+      "src": "C:\\taming\\work\\slice",
+      "errors": 16945,
+      "files_with_errors": 259,
+      "exit_code": 1,
+      "seconds": 10.2
+    },
+    "slice_5_result": {
+      "src": "C:\\taming\\work\\slice",
+      "errors": 16945,
+      "files_with_errors": 259,
+      "exit_code": 1,
+      "seconds": 7.0,
+      "command": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\slice --out C:\\taming\\work\\slice_5.json --log C:\\taming\\work\\slice_5.log --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+      "log_sha256": "4de21e4a66c6f5ee817a0bced6e9f2845daa4e7f0ef2069dbb436e7d72afbf96"
+    }
+  },
+  "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "overrides": [
+    {
+      "file": "LanguageSettings.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "OnLanguageChanged",
+        "SetActiveByLanguage",
+        "LoadLanguageSetting"
+      ],
+      "summary": "Restored bool comparisons for language toggles/menus; SetActiveByLanguage activates passed kr/tw/cn parameters; LoadLanguageSetting restores 5-language sprite selection for titleImage/ConfirmImage/ConfirmImage2/LSImage (20 set_sprite calls in IL) followed by titleImage.SetNativeSize() and LSImage.SetNativeSize().",
+      "evidence_notes": "LSImage.SetNativeSize() inferred from IL_0376-03bd: direct titleImage.SetNativeSize() immediately followed by LSImage load and unresolved Il2CppClass<UnityEngine.UI.Image>+408/+410 indirect jump, identical to the set_sprite->SetNativeSize pattern in CreditsMenu::SetSprite.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LanguageSettings.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LanguageSettings.cs",
+      "sha256": "e8f6f5a38de03f4c56fb87d495bc39fcfd85104a65ec33d90764ec6d73194784",
+      "bytes": 7868
+    },
+    {
+      "file": "LockerMiniGame/FitOneLine.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Add",
+        "LateUpdate"
+      ],
+      "summary": "Restored text width fitting: cache text/font/width with epsilon early-out, resizeTextForBestFit base size, preferredWidth ratio floor and minSize clamp.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/FitOneLine.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/FitOneLine.cs",
+      "sha256": "0de44801772240973397b72ccd9eae5c7af55620cac25d85c399660ac5deac3b",
+      "bytes": 1754
+    },
+    {
+      "file": "LockerMiniGame/LockerOutOfOrderSign.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Refresh"
+      ],
+      "summary": "Restored int arithmetic lockerFoundDay - daysSinceArinArrived, obj < 0 test, xor/bool conjunction from IL.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerOutOfOrderSign.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerOutOfOrderSign.cs",
+      "sha256": "eb878f08872bff8e23c516da8331891b3ffc74d163e205d8af2e2ee7b92e55db",
+      "bytes": 1971
+    },
+    {
+      "file": "LockerMiniGame/LockerTexts.cs",
+      "baseline_errors": 4,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Language",
+        "EnsureLoaded",
+        "Get"
+      ],
+      "summary": "Restored PlayerPrefs 'Language' read, list/table counts, TryGetValue fallback, language column bounds with EnglishColumn fallback, newline unescape.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerTexts.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerTexts.cs",
+      "sha256": "39abc5b5b837dc9691db158f65477d868273e72f72324a35817cc545ad04e82f",
+      "bytes": 2212
+    },
+    {
+      "file": "LockerMiniGame/LockerUiFx.cs",
+      "baseline_errors": 6,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "AddHover"
+      ],
+      "summary": "Restored AddHover: early-out when button null or ButtonHoverScale already present; require RectTransform cast; when pivot offset from (0.5,0.5) has squared length >= 1e-10f, centre pivot and compensate anchoredPosition.y by (0.5 - pivot.y) * rect.height * localScale.y; add ButtonHoverScale and call SetSelectable(button)/SetHoverScale(scale) (IL shows inlined private field stores ButtonHoverScale::selectable/hoverScale).",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerUiFx.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerUiFx.cs",
+      "sha256": "8198622cd1b47e262b001f497bab264b51deb6e891278df87f6ee1b26dfcbb3d",
+      "bytes": 1301
+    },
+    {
+      "file": "LogoVoice.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Awake/PlayIntro coroutine",
+        "Reset"
+      ],
+      "summary": "Restored delay WaitForSeconds(delay) and AudioClip load field use from IL; terminal NullRef -> throw; cleaned Reset.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LogoVoice.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LogoVoice.cs",
+      "sha256": "df154f81122b77a8699239101e9bd5be4689e0a93114e75c929cec06e6e511f1",
+      "bytes": 2589
+    },
+    {
+      "file": "MSGInfoController.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "medium-high (enum switch lowering reconstructed; anchoredPosition uses fixedPosition; direction param unused in recovered IL)",
+      "methods": [
+        "Awake",
+        "Show",
+        "Hide",
+        "GetInfoFor",
+        "SetActiveInfo"
+      ],
+      "summary": "Restored fixedPosition (355,-137), pose-kind switch including head_ special case, Spine animation key 'info/'+actionKey, LocalizedText SetKey('action_'+actionKey,''), active info toggling.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MSGInfoController.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/MSGInfoController.cs",
+      "sha256": "edf7ce3e6b257c2afb2e50ebe7c452d31ea836c45616c7ea44b51eda062cb3fc",
+      "bytes": 2800
+    },
+    {
+      "file": "MassageStateManager.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Awake"
+      ],
+      "summary": "Restored singleton init, new MassageState(), ApplyLateStart() sequence from IL; removed decompiler-injected broken access.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MassageStateManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/MassageStateManager.cs",
+      "sha256": "c98015ee265209f0b6ea8e02c38b5af6b3064c0f3f4db1e517a383bc55dd6fac",
+      "bytes": 1195
+    },
+    {
+      "file": "PointerOver.cs",
+      "baseline_errors": 6,
+      "after_errors": 0,
+      "confidence": "medium-high (hoverScale xref only ctor default 1.2f; struct multiplication reconstructed from IL)",
+      "methods": [
+        "Start",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnDisable"
+      ],
+      "summary": "Restored originalScale = transform.localScale; interactable via Selectable property; hover scales localScale = originalScale * hoverScale; restore on exit/disable.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver.cs",
+      "sha256": "a0520ce64624155a3206b7059e25687ad542017e39f33e850bee175c9a034292",
+      "bytes": 1013
+    },
+    {
+      "file": "PointerOver2.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "medium-high (same pattern as PointerOver.cs)",
+      "methods": [
+        "Start",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnDisable"
+      ],
+      "summary": "Restored originalScale/localScale hover-scale logic and Selectable.interactable check.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver2.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver2.cs",
+      "sha256": "cd28583f94d36b42b620daa3242ce4be03356ba8745c810d0c41a62da32df24b",
+      "bytes": 1064
+    },
+    {
+      "file": "PointerOver4.cs",
+      "baseline_errors": 6,
+      "after_errors": 0,
+      "confidence": "medium-high (same pattern as PointerOver.cs)",
+      "methods": [
+        "Start",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnDisable"
+      ],
+      "summary": "Restored originalScale/localScale hover-scale logic and Selectable.interactable check.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver4.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver4.cs",
+      "sha256": "c4dfc83f047d973778e9f73f7a64cfada195b073158591a2b9b7c45e4e2870fe",
+      "bytes": 1190
+    },
+    {
+      "file": "ProfileManager.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "UpdateProfile",
+        "SetClothes"
+      ],
+      "summary": "Restored bool language set-active comparisons, month->season int mapping (Dec/Jan/Feb => 4; currentMonth-3/6/9 <= 2 => 1/2/3; fallback 1), clothesSprites[num2-1] guarded by num2 <= clothesSprites.Length && clothesImage != null; UpdateProfile keeps ProfileArinLook.Apply(transform), SetClothes does not.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ProfileManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/ProfileManager.cs",
+      "sha256": "a430fc21b074ba647c6c6d1820cbf9d05f29e5f6b56b941678766bddf8e307c0",
+      "bytes": 2189
+    },
+    {
+      "file": "Reception/Controllers/OngoingCommandRunner.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "MoveNext",
+        "Reset",
+        "IsRunning",
+        "StartOngoing",
+        "Stop"
+      ],
+      "summary": "Replaced indirect call with onTick(); Reset -> NotSupportedException; IsRunning/Start/Stop coroutine null checks restored from IL.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OngoingCommandRunner.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OngoingCommandRunner.cs",
+      "sha256": "f5d2cd949895a9ff3f6422f9b45b9c310d04479fb45724ae716d6dc2ec49bf13",
+      "bytes": 3823
+    },
+    {
+      "file": "Reception/UI/GuestInfoTable.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "loop over rows"
+      ],
+      "summary": "Changed loop index local from object to int so indexing/addressing compiles as in IL.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoTable.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoTable.cs",
+      "sha256": "e0e16988d6d0a2c0c0fc8c03fa0a99619e0164b75c4e40d97cb5c1819f8725db",
+      "bytes": 907
+    },
+    {
+      "file": "Reception/Utils/PingPongLoop.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "coroutine loop",
+        "Reset",
+        "IsRunning"
+      ],
+      "summary": "Restored terminal NullRef throw, Reset NotSupportedException, and IsRunning null check; removed IL markers.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/PingPongLoop.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PingPongLoop.cs",
+      "sha256": "655a90e2ce019c66ec8b41e86f6bb97e780e6d18ad33b7c3f6ee23ec208fc8c7",
+      "bytes": 3099
+    },
+    {
+      "file": "TMPro/Examples/ShaderPropAnimator.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL method-by-method",
+      "summary": "Restored stock example using m_Renderer.material.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/ShaderPropAnimator.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/ShaderPropAnimator.cs",
+      "sha256": "aba06c0a33998d99686b7a58a575d57592ff187ce1887a5bb594d8c5f9004b71",
+      "bytes": 766
+    },
+    {
+      "file": "TMPro/Examples/TMP_ExampleScript_01.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL",
+      "summary": "Restored stock example script.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_ExampleScript_01.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_ExampleScript_01.cs",
+      "sha256": "449601c80c18edb897ba8b5e541079398094dd5ef53a29f83b109ee56c6614b8",
+      "bytes": 1187
+    },
+    {
+      "file": "TMPro/Examples/TMPro_InstructionOverlay.cs",
+      "baseline_errors": 4,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL",
+      "summary": "Restored stock TMPro_InstructionOverlay example.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMPro_InstructionOverlay.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMPro_InstructionOverlay.cs",
+      "sha256": "76d8f1c8d17df047bec2a7a9937cf44e5ba7b1e0ce5fadc5816827affafc5f10",
+      "bytes": 2443
+    },
+    {
+      "file": "TMPro/Examples/TextMeshSpawner.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL",
+      "summary": "Restored stock TextMeshSpawner example.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshSpawner.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshSpawner.cs",
+      "sha256": "f5e095007679fe8685b82e8f9c23fc2ca274acd7b2ec76fcbcc86abcb49420c3",
+      "bytes": 1402
+    },
+    {
+      "file": "TMPro/TMP_DigitValidator.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL",
+      "summary": "Restored stock TMP_TextValidator subclass character validation callback.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/TMP_DigitValidator.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_DigitValidator.cs",
+      "sha256": "abafe55a65bd235759faf32c0f167290dca813323107271ad0c10183afe07610",
+      "bytes": 295
+    },
+    {
+      "file": "TargetGroupFader.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "terminal NullRef guards",
+        "Reset"
+      ],
+      "summary": "Replaced NullRef terminal blocks with throw; Reset -> NotSupportedException; removed IL comments/using.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TargetGroupFader.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TargetGroupFader.cs",
+      "sha256": "2c606b9e07cc4629fa19c60c1639f7a1173a8f87e6d554f23e3e5b1f04553ee7",
+      "bytes": 7175
+    },
+    {
+      "file": "VibrationAnimation.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Update-loop modulo/NullRef terminal",
+        "Reset"
+      ],
+      "summary": "Replaced object-modulo artifact with int modulo; restored terminal NullReferenceException throw and cleaned Reset throw/IL markers.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/VibrationAnimation.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/VibrationAnimation.cs",
+      "sha256": "fb117dee903aa658a361f08ee860bbcb534d88bff2fac9da1e657ce39dfb7fe8",
+      "bytes": 3490
+    },
+    {
+      "file": "WRMY/Legal/TitleLanguageSelector.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "Awake",
+        "Update",
+        "Show",
+        "Step",
+        "Select"
+      ],
+      "summary": "Restored left/right button wiring to Step(-1)/Step(1), Update/Show sprite lookup with lower/upper bounds + SetNativeSize, Select/Step toggle reset+set, PlayerPrefs \"Language\" save and DataManager.NotifyLanguageChanged. Step wrap reconstructed as ((num + direction) % 5 + 5) % 5 matching the two lost imul-strength-reduced modulo operations in IL (imul r9d, imul edi).",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/TitleLanguageSelector.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/TitleLanguageSelector.cs",
+      "sha256": "1de2fb7211ac98a025dda42af9f5c3f9db925a43b1221e9f76fcd6db4ef8e580",
+      "bytes": 3031
+    }
+  ],
+  "unresolved_claimed": [
+    "LanguageSettings.cs",
+    "ProfileManager.cs",
+    "WRMY/Legal/TitleLanguageSelector.cs",
+    "LockerMiniGame/LockerUiFx.cs",
+    "Reception/UI/ExpFullPulse.cs",
+    "RoundedSprite.cs",
+    "GambleRoulette.cs"
+  ],
+  "scope_exclusions": [
+    "PointerOver3.cs (not in agent-37 claim slice)",
+    "LanguageManager.cs (owned by another helper per chat)",
+    "Reception/UI/ChoiceButton.cs (not in agent-37 claim slice; same Cpp2IL Color struct-loss pattern observed)",
+    "StartManager, SMBarController, SensitivesManager, PCPowerToggle, UISlideController, ButtonLabelDim, SMChoiceIcon, UIText, MassageProgress (owned by agent-25)"
+  ],
+  "partial_commit": "4164814afe2033e7c01aee4e7ef1bee91a9d2c8e",
+  "target_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "totals": {
+    "resolved_overrides": 23,
+    "baseline_errors_removed": 86,
+    "baseline_errors": 17031,
+    "baseline_files_with_errors": 282,
+    "slice5_errors": 16945,
+    "slice5_files_with_errors": 259,
+    "unresolved_claimed_files": 3,
+    "unresolved_remaining_errors": 9
+  },
+  "unresolved": [
+    {
+      "file": "Reception/UI/ExpFullPulse.cs",
+      "baseline_errors": 3,
+      "remaining_errors_in_slice5": 3,
+      "blocker": "Cpp2IL lost Color struct local and minBrightness usage.",
+      "evidence": [
+        "StartPulse (RVA 0xd71b8) passes uninitialized local 8 (typed object) via ldloca to Graphic::set_color and DOTweenModuleUI::DOColor; minBrightness (field) is never loaded in StartPulse or StopPulse (only assigned default 0.6f in .ctor).",
+        "StopPulse (RVA 0xd72bc) passes uninitialized local 6 (typed object) to Graphic::set_color; method IL ends with \"Warning: Method ends with non empty stack (-38), the output could be wrong!\" and \"Expected VT, but got Ref\" notes."
+      ],
+      "impact": "Cannot recover the darkened base color / pulse target color computation required by the minBrightness tooltip without guessing (would be an invented formula).",
+      "next_probe": "Disassemble original native RVA 0xd71b8 (StartPulse), 0xd72bc (StopPulse), and the .ctor in GameAssembly.dll / re-run Cpp2IL with native ISIL dump to recover the lost Color constants and minBrightness arithmetic."
+    },
+    {
+      "file": "RoundedSprite.cs",
+      "baseline_errors": 4,
+      "remaining_errors_in_slice5": 4,
+      "blocker": "Cpp2IL lost the pixel Color computation and corner-distance math in RoundedSprite::Create.",
+      "evidence": [
+        "Create (RVA 0xb6f08) contains NoteDecompilerIssue(\"Method not found @1804A2640\") inside the pixel loop (same unresolved helper address appears in other rounded-texture generators: PlaybackSpeedButton::MakeRoundedTexture, EEPRoomTooltip::RoundedSprite, FertilityIcon::Disc, HintTooltip::Rounded, XwitterIconBadge::Disc).",
+        "Local 7 is typed object and passed via ldloca to Texture2D::SetPixel as Color; before the call it is set from ldc.i4 1065353216 (0x3F800000 = 1.0f bit pattern) and incorrectly stored through local 13 (TextureFormat).",
+        "Local 21 is typed Vector2 but loaded with conv.r4 as a float in the 32 - distance / ring math; Sprite.Create receives local 34 (typed object) via ldloca for Rect, and the if/else clamp computing local 20/num5 is dead."
+      ],
+      "impact": "The SDF/anti-alias/ring alpha formula cannot be reconstructed faithfully from the recovered IL; compiling would require inventing a rounded-rect shader in C#, which is prohibited.",
+      "next_probe": "Disassemble original native RVA 0xb6f08 and resolve helper 0x1804A2640 (likely Mathf/color helper) from GameAssembly.dll or re-run Cpp2IL with native ISIL output."
+    },
+    {
+      "file": "GambleRoulette.cs",
+      "baseline_errors": 2,
+      "remaining_errors_in_slice5": 2,
+      "blocker": "Entire Roll coroutine state-machine body (switch jump table) was not recovered by Cpp2IL.",
+      "evidence": [
+        "_003CRoll_003Ed__19::MoveNext (RVA 0x1c2ec8, code size 101/0x65) consists only of switch bounds check (state > 5) and NoteDecompilerIssue(\"Unmanaged memory load: [v62 @ rdx_v1+57D1EC+v31 @ rax_v2 (System.Int32)*4]\") + NoteDecompilerIssue(\"Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)\"); states 0..5 bodies are absent.",
+        "GambleRoulette::Awake (RVA 0x603c0) has illegal struct copy: Graphic::get_color -> stloc 2; ldloc 2; ldfld Color::r; stfld Color zoneBaseColor, emitted with \"Method ends with non empty stack (-38)\".",
+        "_003CFade_003Ed__22::MoveNext (RVA 0x1c2e30) has \"return (byte)(int)ex != 0\" from a NullReferenceException local instead of throw."
+      ],
+      "impact": "The animated roulette roll (the class core behavior) cannot be recovered from recovered IL; fixing only Awake/Fade would leave a non-functional Roll stub, which is not acceptable as a completed override.",
+      "next_probe": "Disassemble original native RVA 0x1c2ec8 to recover the switch target table and state bodies, plus RVA 0x603c0 (Awake) and Fade::MoveNext RVA from GameAssembly.dll."
+    }
+  ]
+}

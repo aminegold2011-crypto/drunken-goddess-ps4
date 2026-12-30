@@ -1,0 +1,62 @@
+{
+  "agent": "agent-24",
+  "task": "tam02",
+  "compiler": "dotnet SDK 10.0.405 Roslyn csc.dll",
+  "baseline": {
+    "errors": 17286,
+    "files_with_errors": 266,
+    "files_zero_error": 122,
+    "files_zero_error_zero_markers": 94
+  },
+  "after": {
+    "errors": 17213,
+    "files_with_errors": 259,
+    "files_zero_error": 129,
+    "files_zero_error_zero_markers": 101
+  },
+  "per_file": {
+    "Reception/Controllers/ReceptionDebugInitializer.cs": {
+      "raw_errors": 15,
+      "raw_markers": 31,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/Controllers/TurnManager.cs": {
+      "raw_errors": 10,
+      "raw_markers": 101,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/UI/GuestInfoRow.cs": {
+      "raw_errors": 14,
+      "raw_markers": 53,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/UI/TopInfoUI.cs": {
+      "raw_errors": 13,
+      "raw_markers": 40,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/Utils/ReceptionSfxManager.cs": {
+      "raw_errors": 11,
+      "raw_markers": 21,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/Utils/SequenceDemo.cs": {
+      "raw_errors": 2,
+      "raw_markers": 14,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/Utils/TurnManagerDebugUI.cs": {
+      "raw_errors": 8,
+      "raw_markers": 27,
+      "new_errors": 0,
+      "new_markers": 0
+    }
+  },
+  "unity_editor_status": "PENDING - no Unity 6000.0.85f1 editor on this VM"
+}

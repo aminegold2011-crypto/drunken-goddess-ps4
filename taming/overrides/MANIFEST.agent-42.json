@@ -1,0 +1,92 @@
+{
+  "agent": 42,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-42/help-tam02",
+  "status": "final",
+  "baseline": {
+    "export_run": "52768422933 (helper export used by agent-37; recovered DLL same as 52746669712 artifact)",
+    "recovered_dll": "Assembly-CSharp.dll",
+    "recovered_dll_bytes": 3724800,
+    "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "working_baseline": "C:\\taming\\newpass7 (388 .cs files copied from owner checkpoint-3 state)",
+    "compile_harness": "C:\\taming\\tools\\compile_acs.py (Roslyn csc 10.0.405.0, -langversion:9.0, Unity 6000.0.85f1 refs)",
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 17031,
+    "files_with_errors": 282
+  },
+  "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "overrides": [
+    {
+      "file": "Letterbox16x9.cs",
+      "baseline_errors": 106,
+      "after_errors": 0,
+      "confidence": "medium-high (control flow, signatures, fields and literal constants recovered from IL; several struct-literal/local-initializer regions are corrupted in Cpp2IL output and reconstructed with documented inference)",
+      "methods": [
+        "Boot",
+        "OnSceneLoaded (compiler-generated sceneLoaded handler)",
+        "ContentRoot",
+        "MainCanvas",
+        "LateUpdate",
+        "Scan",
+        "Wrap",
+        "MoveChildren",
+        "Fit",
+        "UpdateViewport",
+        "BuildBars",
+        "NewBar"
+      ],
+      "summary": "Reconstructed full 16:9 letterbox/frame manager from recovered Letterbox16x9 IL: [DefaultExecutionOrder(10000)] BeforeSceneLoad Boot creates persistent 'Letterbox16x9' host, builds 'Bars' overlay canvas (sortingOrder 32767, GraphicRaycaster + two black Image bars) and updates viewport; MainCanvas finds root ScreenSpaceOverlay canvas with CanvasScaler.ScaleWithScreenSize excluding bars canvas; Scan wraps overlay canvases and full-rect cameras, setting camera.rect = viewport; Wrap creates centered 'Frame16x9' RectTransform (pivot/anchors 0.5, layer copied), reparents existing children, caches frame and calls Fit; Fit computes 16:9 sizeDelta from CanvasScaler reference resolution (default width 1920) fitted into canvas rect and resets localScale to one; LateUpdate refreshes camera rects on resolution change, scans, moves late-added children, fits frames and removes dead canvas entries; UpdateViewport computes centered normalize viewport rect and positions barA/barB anchors with zero offsets.",
+      "evidence_notes": [
+        "IL-confirmed: class attribute DefaultExecutionOrder(10000) (0x2710), literal TargetAspect=1.7777778f, all field names/types (readonly Dictionary<Canvas,RectTransform> frames, HashSet<Camera> cameras, List<Canvas> deadCanvases, Canvas barsCanvas, RectTransform barA/barB, Rect viewport, int lastWidth/lastHeight), method names/visibility/signatures and RVAs 0xce10..0xf0e0.",
+        "Boot: new GameObject(\"Letterbox16x9\"), DontDestroyOnLoad, AddComponent<Letterbox16x9>, BuildBars, UpdateViewport, SceneManager.sceneLoaded += cached <>c handler calling instance.Scan() (RVA 0x1b45f4).",
+        "BuildBars/NewBar: 'Bars' GameObject with Type[]{RectTransform, Canvas, GraphicRaycaster}; ScreenSpaceOverlay; sortingOrder 32767; children 'BarA'/'BarB' built with Type[]{RectTransform, Image} under Bars and returned as RectTransform.",
+        "Cpp2IL corruption handled: removed invalid (Letterbox16x9)TargetAspect casts, broken const-assignment/control-flow artifacts, Console.WriteLine(\"Method not found @...\")/Cpp2ILHelpers placeholders and artificial NullReferenceException/IndexOutOfRangeException terminal blocks; none remain in the override.",
+        "Inferred struct literals: Wrap pivot/anchorMax/anchorMin = new Vector2(0.5f, 0.5f) and anchoredPosition = new Vector2(0.5f, 0.5f); Cpp2IL emits uninitialized Vector2 local 43 and a mis-resolved 'call instance Vector2 MousePositionDebug::GetMouseClickPosition(float32)' with literal 0.5f for local 44. The MousePositionDebug target is a Cpp2IL call-resolution artifact (same artifact appears across unrelated scripts for Vector2 constructor/zero patterns) and is not used.",
+        "Inferred struct constants: NewBar Image.color = Color.black; Cpp2IL lost the Color value (local 45 / unmanaged memory loads at Image metadata) but bars on a 16:9 letterbox overlay are black.",
+        "Reconstructed math: Fit sizeDelta fit (scale = min(rect.width/refW, rect.height/refH) represented by the two scale locals and cgt branch, default refW 1920f from ldc.r4 1920, refH = refW / 1.7777778f, localScale = Vector3.one); UpdateViewport aspect clamp (Screen.width/Screen.height, TargetAspect, centered viewport rect, bar anchor ranges left/right vs bottom/top, zero offsets). Fit/UpdateViewport ISIL has heavily corrupted struct/float locals so these bodies are functionally equivalent rather than byte-exact.",
+        "LateUpdate deadCanvases.Clear() and HashSet<Camera>.RemoveWhere(c => c == null) match IL structure (Cpp2IL mangled Clear into unrelated Array.Clear/cancellation-token output)."
+      ],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs",
+      "baseline_sha256": "255C0CBF99843F8ACC8D0E50A36BE1411EF4E12B7CCC0EBDFB0162125E7E2DC7",
+      "sha256": "7A60ABBB0DFF59F0778B1F56525DDCD7CC7ADD3C3A4A7F53E95CFEE43721E246",
+      "bytes": 8011,
+      "markers": 0
+    }
+  ],
+  "totals": {
+    "resolved_overrides": 1,
+    "baseline_errors_removed": 106,
+    "baseline_errors": 17031,
+    "baseline_files_with_errors": 282,
+    "after_errors": 16925,
+    "after_files_with_errors": 281,
+    "after_errors_combined_with_agent37_guest_info_table": 16920,
+    "after_files_with_errors_combined_with_agent37_guest_info_table": 280
+  },
+  "excluded_duplicates": [
+    {
+      "file": "Reception/UI/GuestInfoTable.cs",
+      "baseline_errors": 5,
+      "reason": "Already delivered on origin/agent-37/help-tam02 (commit present before agent-42 delivery). Independently reconstructed and verified in C:\\taming\\work42\\step1.json (17031/282 -> 17026/281, 5 -> 0 errors, 0 diagnostics, 0 markers); matches agent-37 override logic. Not duplicated here."
+    }
+  ],
+  "unresolved_claimed": [
+    {
+      "file": "Reception/UI/ExpFullPulse.cs",
+      "baseline_errors": 3,
+      "blocker": "Cpp2IL lost Color struct local initializers and all uses of minBrightness; exact pulse color math is unrecoverable from recovered IL.",
+      "evidence": [
+        "StartPulse RVA 0xd71b8 (code size 245/0xf5): Color local 8 is never initialized before IL_006e ldloca 8 -> Graphic.set_color and IL_007d ldloca 8 -> DOTweenModuleUI.DOColor; minBrightness field (only default 0.6f in .ctor) is never loaded.",
+        "StopPulse RVA 0xd72bc (code size 183/0xb7): Color local 6 is never initialized before IL_007f ldloca 6 -> Graphic.set_color; IL ends with 'Warning: Method ends with non empty stack (-38), the output could be wrong!'.",
+        "OnDisable RVA 0xd7380 (code size 7) and .ctor RVA 0xd7394 (code size 29) are trivial; no other method supplies the missing Color formula."
+      ],
+      "impact": "Compiling a plausible pulse would require inventing the darkened base color / target color formula, so this file is left unresolved rather than faking real behavior.",
+      "next_probe": "Disassemble native GameAssembly.dll at RVAs 0xd71b8 (StartPulse) and 0xd72bc (StopPulse), or re-run Cpp2IL with native ISIL dump, to recover the Color constants and minBrightness arithmetic."
+    }
+  ],
+  "evidence_path": "taming/tam02/agent-42/compile_evidence.json",
+  "report_path": "reports/helpers/tam02-agent-42.md"
+}

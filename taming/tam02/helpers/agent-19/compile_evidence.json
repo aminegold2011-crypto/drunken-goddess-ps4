@@ -1,0 +1,25 @@
+{
+  "agent": 19,
+  "task": "tam02",
+  "harness": "tools/compile_acs.py (Roslyn, Unity 6000.0.85f1 refs, 167 refs, 388 sources)",
+  "before": {
+    "errors": 17041,
+    "files_with_errors": 282,
+    "per_file": {
+      "Reception/UI/ChoiceUI.cs": 33,
+      "LockerMiniGame/MazePath.cs": 37
+    }
+  },
+  "after": {
+    "errors": 16971,
+    "files_with_errors": 280,
+    "per_file": {
+      "Reception/UI/ChoiceUI.cs": 0,
+      "LockerMiniGame/MazePath.cs": 0
+    }
+  },
+  "markers_after": {
+    "Reception/UI/ChoiceUI.cs": 0,
+    "LockerMiniGame/MazePath.cs": 0
+  }
+}

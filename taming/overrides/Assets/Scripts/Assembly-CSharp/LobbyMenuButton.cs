@@ -1,4 +1,3 @@
-using Cpp2ILInjected;
 using UnityEngine;
 
 public class LobbyMenuButton : MonoBehaviour
@@ -29,16 +28,12 @@ public class LobbyMenuButton : MonoBehaviour
 
 	public void SetActiveTrue()
 	{
-		Transform transform = base.transform;
-		GameObject gameObject = transform.gameObject;
-		gameObject.SetActive(value: true);
+		base.transform.gameObject.SetActive(value: true);
 	}
 
 	public void SetActiveFalse()
 	{
-		Transform transform = base.transform;
-		GameObject gameObject = transform.gameObject;
-		gameObject.SetActive(value: false);
+		base.transform.gameObject.SetActive(value: false);
 	}
 
 	public void OnButtonClick()

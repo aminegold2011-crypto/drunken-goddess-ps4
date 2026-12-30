@@ -1,0 +1,47 @@
+agent-47 Sequence.cs transform log
+Source baseline: newpass7/Reception/Utils/Sequence.cs (44 Roslyn errors: 41 CS1061 + 3 CS0030; 30 Cpp2IL markers)
+Reference IL: C:\taming\slice47\Sequence.il.txt (ilspycmd 11.3.0.10298 -il on Assembly-CSharp.dll sha256 2B28D301...C6C3F8D; 2352 lines)
+Target: taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/Sequence.cs
+
+Fields (from IL fields at Sequence class, lines 1317-1320):
+  private MonoBehaviour host;
+  private List<Func<IEnumerator>> steps;
+  private Coroutine running;
+  public bool IsFinished { get; private set; }   // <IsFinished>k__BackingField
+
+Repairs:
+1. IsRunning getter (IL 1326-1366): baseline compared running with (nint)running < 0 / == null artifacts.
+   Reconstructed as `running != null` (UnityEngine.Object null semantics preserved via Coroutine reference; IL performs managed null check against null).
+2. Wait/WaitRandom/Do/WaitUntil/Yield (IL 1449-2015): each Cpp2IL body inlined List<T>.Add (fields _version/_items/_size, AddWithResize) and materialized lambdas into `nullReference ? new NullReferenceException : stateMachine` expressions.
+   Restored:
+     Wait(seconds)        -> steps.Add(() => WaitStep(seconds)); return this;
+     WaitRandom(min,max)  -> steps.Add(() => WaitStep(UnityEngine.Random.Range(min, max))); return this;
+     Do(action)           -> steps.Add(() => DoStep(action)); return this;
+     WaitUntil(condition) -> steps.Add(() => WaitUntilStep(condition)); return this;
+     Yield(coroutineFactory) -> steps.Add(coroutineFactory); return this;
+   IL confirmation: display-class lambdas <Wait>b__0, <WaitRandom>b__0, <Do>b__0, <WaitUntil>b__0 construct the corresponding state machine; WaitRandom calls UnityEngine.Random.Range(float,float) before constructing WaitStep state machine.
+3. Start (IL 2018-2093): if (running == null) { IsFinished = false; running = host.StartCoroutine(Run()); return this; } return this;
+   Baseline's `return (Sequence)(object)new NullReferenceException()` artifact removed; null host still throws NullReferenceException at host.StartCoroutine.
+   IL confirms state=0, IsFinished=false, StartCoroutine(Run state machine), store running.
+4. Stop (IL 2095-2130): if (running != null) { host.StopCoroutine(running); running = null; } (baseline semantics preserved).
+5. State machines re-expressed as native C# iterators:
+   - private IEnumerator Run(): for (int i = 0; i < steps.Count; i++) yield return host.StartCoroutine(steps[i]()); running = null; IsFinished = true;
+     IL 569-757 confirms loop over steps with i, indirect delegate invoke hole at IL_00cc (`steps[i]()`), host.StartCoroutine result yielded, state=1; finish sets running=null and IsFinished=true.
+   - private IEnumerator WaitStep(float seconds): yield return new WaitForSeconds(seconds);
+     IL 897-981 confirms WaitForSeconds ctor + single yield.
+   - private IEnumerator DoStep(Action action): action?.Invoke(); yield break;
+     IL 372-428 confirms state==0 check, null check on action, unresolved indirect call invoke_impl, then finish.
+   - private IEnumerator WaitUntilStep(Func<bool> condition): while (!condition()) yield return null;
+     IL 1136-1215 confirms condition null-check/indirect call, yield null while false; null condition throws NullReferenceException (IL_009f newobj NRE).
+   Cpp2IL had inlined the iterator factories into lambdas in the baseline; native iterators make the compiler synthesize equivalent state machines.
+6. Static Run(MonoBehaviour host, Action<Sequence> setup) (IL 2280-2339):
+     Sequence sequence = new Sequence(host); if (setup != null) setup(sequence); return sequence.Start();
+   IL confirms new Sequence(host), null check on setup, unresolved indirect setup.invoke_impl, then returns (NRE artifact after Start()). The final `return sequence.Start()` is inferred from the trailing NRE artifact and Sequence's fluent API (same pattern as other builders); indirect setup invocation hole is resolved by the parameter type Action<Sequence>.
+   Confidence: high for members 1-5 (directly in IL); method 6 return expression inferred (Start call not visible as a separate call in IL, only new Sequence + null check + unresolved call + NRE artifact) -- documented as hypothesis.
+7. Removed all Cpp2ILHelpers usage/comments and nested compiler-generated state machine classes; no behavior markers remain.
+
+Verification:
+  Baseline: files=388 refs=168 exit=1 errors=16485 files_with_errors=220 zero_err=168 zero_err_zero_markers=144
+  After:    files=388 refs=168 exit=1 errors=16441 files_with_errors=219 zero_err=169 zero_err_zero_markers=145
+  Sequence.cs: 44 errors (CS1061=41, CS0030=3) / 30 markers -> 0 errors / 0 markers; no other file deltas.
+  Every external caller signature (ctor, Wait, WaitRandom, Do, WaitUntil, Yield, Start, Stop, IsRunning, IsFinished, static Run) unchanged.

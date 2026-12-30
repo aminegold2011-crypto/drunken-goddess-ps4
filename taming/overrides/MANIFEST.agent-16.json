@@ -1,0 +1,111 @@
+{
+  "task": "tam02",
+  "agent": "agent-16",
+  "role": "helper",
+  "status": "partial",
+  "slice": "Assembly-CSharp IL-recovery repair slice (10 claimed files after yielding WRMY/Lobby/LockedHint.cs to earlier claimant agent-4)",
+  "branch": "agent-16/help-tam02",
+  "baseline": {
+    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933; local independent Roslyn 10.0.405 C#9 harness against Unity 6000.0.85f1 refs with owner newpass7 + agent-33/36/25/34/37 helper overrides",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "game_assemblies": {
+      "Assembly-CSharp.dll": {
+        "bytes": 3724800,
+        "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/MassageLevelEffects.cs",
+      "action": "replace",
+      "bytes": 4209,
+      "sha256": "d43547b0acd9f9cbf5002bfa6eaf2dd3c3d6bb8e98bd90848ad90bb18f56ce8a",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x7010c EnsureLoaded, 0x7033c ParseFloat, 0x703ac Get, 0x70460 GetReactionCategory, 0x705f4 GetReactionAnimationName, 0x706f0 Apply): List<T>.Count, LevelEffect struct initialization from CSV columns, effects.TryGetValue fallback struct, integer reaction category thresholds, animation category mapping (2=Unsure,3=Flinch,4=Aroused,5=Reject,default=Normal), Apply effect defaults from Get + PartCondition/ArinMood/DataManager/FertilityCycle logic.",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/MassageLevelEffects.cs",
+        "bytes": 6497,
+        "sha256": "e10e81ab4e2f54fcd9ab6a253fefcedf47900be45be0593b13595893c8941c57",
+        "errors": 16,
+        "recovery_markers": {
+          "il_warn": 28,
+          "method_not_found": 0,
+          "note_decompiler_issue": 1
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors (local Roslyn harness, 388-file tree)"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/MassageState.cs",
+      "action": "replace",
+      "bytes": 5384,
+      "sha256": "1a21c668367f2b79affebfbac97270149d05b8334a9e06692858a37a6af9b1c1",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x737ac get_IsRageOver, 0x7384c get_IsSessionOver, 0x73924 get_IsTimeUp, 0x7399c IsDozingOrAsleep, 0x739c8 GetIdleAnimationName, 0x73c4c GetAffectionLevel, 0x73d4c AffectionLevelStart, 0x73e08 GetUnlockedLevel, 0x73f34 ApplyLevelUps, 0x74240 IsNewAction, 0x742b8 MarkActionSeen, 0x74304 .ctor): comparisons emitted as sign-bit ops -> >= 3 / < 0.5; out parameter return fix; indexer locals as int; MassageProgress.Find(private) replaced with equivalent public MassageProgress.GetLevel; level-up loop materializes $"{part}|{number}" new-action keys; constructor initializes newActions.",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/MassageState.cs",
+        "bytes": 9376,
+        "sha256": "13c113863b977427b7b4c9bb07033f2ee3e19f9e63eec4b6a622c44a2e17b635",
+        "errors": 15,
+        "recovery_markers": {
+          "il_warn": 18,
+          "method_not_found": 2,
+          "note_decompiler_issue": 5
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors (local Roslyn harness, 388-file tree)"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_TextEventHandler.cs",
+      "action": "replace",
+      "bytes": 6031,
+      "sha256": "e6d836d5c5d0a01f81bfd063ce584f7d81bcc6ff50e98b5b2522bbd4f1e3b5a0",
+      "status": "delivered_zero_error",
+      "source_basis": "Reconstructed from recovered Assembly-CSharp.dll IL (Awake, LateUpdate RVA 0xbbe24, SendOn* methods): standard TextMeshPro TMP_TextEventHandler semantics - Awake resolves TMP_Text and Canvas world camera (overlay -> null) else Camera.main; LateUpdate tests rect intersection and character/sprite (elementType), word (wordInfo[index], firstCharacterIndex, characterCount), line (lineInfo[index] char buffer), link (linkInfo[index] GetLinkID/GetLinkText) selections; UnityEvent helper invokes fixed for word/line/link.",
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_TextEventHandler.cs",
+        "bytes": 11348,
+        "sha256": "ac1f5efc4741d9a2e83455d0fc8afb598ee97867c4dfc4de693dd6c15e2eb5a8",
+        "errors": 17,
+        "recovery_markers": {
+          "il_warn": 27,
+          "method_not_found": 5,
+          "note_decompiler_issue": 18
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0
+      },
+      "compile": "0 errors (local Roslyn harness, 388-file tree)"
+    }
+  ],
+  "in_progress": [
+    "ButtonHoverScale.cs",
+    "BubbleLine.cs",
+    "LineFormat.cs",
+    "MassageActionTable.cs",
+    "MassageRejection.cs",
+    "SaveLoadPanel.cs",
+    "FaceZoom.cs"
+  ],
+  "yielded": [
+    "WRMY/Lobby/LockedHint.cs (claimed earlier by agent-4 at 15:27:03Z; not modified by agent-16)"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "agent": 22,
+  "slice": "tam02",
+  "role": "helper",
+  "branch": "agent-22/help-tam02",
+  "baseline": {
+    "recovered_cs_files": 388,
+    "integrated_tree": "raw new-export scripts (run 52768422933) + origin/agent-59/tam02 checkpoint 3 (720b2fe) overrides + wip_partial; Roslyn 16,412 errors / 265 files",
+    "assembly_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "assembly_csharp_dll_bytes": 3724800,
+    "il_dump": "C:\\taming\\work\\il\\Assembly-CSharp.il (27,209,023 bytes, ILSpy 11.3 from recovered Assembly-CSharp.dll)"
+  },
+  "compile": {
+    "harness": "Roslyn csc 10.0.405 (C# 9) via C:\\taming\\tools\\compile_acs.py against real Unity 6000.0.85f1 refs + real System.Runtime.CompilerServices.Unsafe.dll",
+    "command_before": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\integ --out C:\\taming\\work\\integ_check.json --log C:\\taming\\work\\integ_check.log --plugins C:\\taming\\new-scripts\\inner\\Assets\\Plugins --aux C:\\taming\\new-export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "command_after": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\test_a22 --out C:\\taming\\work\\test_a22.json --log C:\\taming\\work\\test_a22.log --plugins C:\\taming\\new-scripts\\inner\\Assets\\Plugins --aux C:\\taming\\new-export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "before_this_slice": {
+      "sources": 388,
+      "refs": 168,
+      "errors": 16412,
+      "files_with_errors": 265,
+      "files_zero_error": 123
+    },
+    "after_this_slice": {
+      "sources": 388,
+      "refs": 168,
+      "errors": 16385,
+      "files_with_errors": 264,
+      "files_zero_error": 124
+    },
+    "regressions": 0,
+    "exit": 1,
+    "note": "exit=1 is expected while the rest of raw tree remains unresolved; the delivered file compiles with 0 errors and 0 decompiler markers."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/SMPointsBox.cs",
+      "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/SMPointsBox.cs",
+      "status": "repaired_zero_error_zero_markers",
+      "errors_before": 27,
+      "errors_after": 0,
+      "markers_before_integrated": 63,
+      "markers_before_raw": 63,
+      "markers_after": 0,
+      "sha256_raw": "6281159ddb1f3c8090b2c8b3bef8e8598ffd2bb68da4d8035709bd09bcdfa3ac",
+      "sha256_integrated_before": "6ce8abf007b2bcad39c8b0b1e21e64ce8c8f9b21c329d59072be4986910442b7",
+      "sha256_repaired": "a09d2dd96acce95737098b4b8a04d802628511b22ac598a2f903ddd92498e9c9",
+      "il_evidence": "IL class SMPointsBox (C:\\taming\\work\\il\\Assembly-CSharp.il; extracted class dump C:\\taming\\work\\SMPointsBox.il, 897 lines): fields (backgroundColor, cornerRadius, fontSize, textColor, alignment [Tooltip], textPadding, private Text text, points), Awake (GetComponent<Image>/AddComponent<Image>, RoundedSprite.Apply(image, cornerRadius, false), color/raycastTarget, new GameObject(\"Points\", typeof(RectTransform), typeof(Text)), SetParent(base.transform, false), zero anchors/offsets, Text setup fontSize/color/alignment/HorizontalWrapMode.Overflow/VerticalWrapMode.Overflow/raycastTarget=false, LanguageManager.OnLanguageChanged += Refresh), OnDestroy (-= Refresh), SetPoints (assign points + Refresh), Refresh (if text != null: current font if non-null; text = string.Format(\"{0} pt\", points)), ctor defaults cornerRadius=12, fontSize=30, alignment=TextAnchor.MiddleRight(5), textPadding=20, zero Colors.",
+      "notes": [
+        "IL-confirmed: all method bodies and field defaults come directly from class SMPointsBox IL dump.",
+        "textPadding is serialized and defaulted to 20f in the IL ctor but is never read by any method in Awake/OnDestroy/SetPoints/Refresh.",
+        "points is kept public (matching recovered source) because S1Massage.cs IL accesses SMPointsBox::points directly; original metadata lists it private but the shipped S1Massage IL stfld requires assembly-visible access.",
+        "RoundedSprite.Apply third argument false is passed explicitly as in Awake IL (ldc.i4.0)."
+      ]
+    }
+  ],
+  "not_delivered": [
+    {
+      "path": "OptionButtons.cs",
+      "reason": "skipped after agent-40 reported an earlier claim (15:57:26Z) for OptionButtons.cs and SMPointsBox.cs"
+    },
+    {
+      "path": "WRMY/Lobby/StartButtonGlow.cs",
+      "errors": 61,
+      "markers": 131,
+      "reason": "IL class has 16 unmanaged memory loads for Color/Vector setup and opaque flattened control flow; zero-marker repair would require inventing constants"
+    },
+    {
+      "path": "Reception/Controllers/PlayerActionSequencer.cs",
+      "errors": 36,
+      "markers": 177,
+      "reason": "corruption spread across many iterator MoveNext state machines; not completed in remaining window"
+    }
+  ],
+  "claim_overlap_note": "agent-40 claimed SMPointsBox.cs at 15:57:26Z before agent-22's 15:59:13Z claim; SMPointsBox override was already reconstructed and pushed at 16:01:04Z before agent-40's overlap note arrived. Both are IL-derived; owner may deduplicate."
+}

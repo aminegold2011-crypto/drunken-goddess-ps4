@@ -1,0 +1,732 @@
+{
+ "schema": "tam02-slice-manifest-v1",
+ "task": "tam02",
+ "agent": "agent-26",
+ "agent_number": 26,
+ "role": "helper",
+ "helper_branch": "agent-26/help-tam02",
+ "slice": "8 top-level Assembly-CSharp scripts: GameCalendar, LobbyMenuButton, ChapterTitle, DataManager, PlayerData, ArinController, ArinBlinkController, ArinBlinkControllerSC",
+ "baseline": {
+  "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933; supersedes old run 52746669712 / Cpp2IL 1.0.9 output",
+  "run_id": 52768422933,
+  "artifacts": {
+   "taming-unity-export": 18249570915,
+   "taming-scripts": 18248389564
+  },
+  "downloaded_artifact_zips": {
+   "new-export.zip": {
+    "bytes": 271248264,
+    "sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30"
+   },
+   "new-scripts.zip": {
+    "bytes": 3028375,
+    "sha256": "51494c8e7be4640d99f81264885f781b2661785f9d38e405707f6d1b28493b8b"
+   }
+  },
+  "inner_export_zip": {
+   "path": "C:\\taming\\new-export\\taming-unity-export.zip",
+   "bytes": 268010617,
+   "sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02"
+  },
+  "game_assemblies": {
+   "Assembly-CSharp.dll": {
+    "bytes": 3724800,
+    "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+   },
+   "Assembly-CSharp-firstpass.dll": {
+    "bytes": 82944,
+    "sha256": "aa9244a8d22ec0a6f9e76040c7ed7c08b1e5ccfaed9b82b19d73a065f595c5aa"
+   }
+  },
+  "scripts_count": 388,
+  "note": "Owner newpass7 (agent-59) already had the 8-slice baseline as raw except PlayerData.cs (minus list._002Ector), DataManager.cs (minus base._002Ector), ArinBlinkController/SC (partial state-machine fixes). Overrides were authored from raw export + DLL IL and verified on the raw baseline tree."
+ },
+ "harness": "Roslyn csc from .NET SDK 10.0.405 (C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll) | -nologo -noconfig -nostdlib+ -target:library -langversion:9.0 -unsafe+ -nowarn:CS0162,CS0168,CS0219,CS0414,CS0649,CS0108,CS0114,CS0618,CS1998,CS0169,CS0067",
+ "references": "Unity 6000.0.85f1 Managed/UnityEngine/*.dll + NetStandard 2.1 ref/shims/Extensions/EditorExtensions + new-export Plugins/*.dll + Assembly-CSharp-firstpass.dll (from run 52768422933)",
+ "baseline_compile": {
+  "files": 387,
+  "errors": 18376,
+  "error_files": 299,
+  "zero_error_files": 88,
+  "by_code": {
+   "CS0030": 9196,
+   "CS1061": 2287,
+   "CS0019": 2278,
+   "CS0122": 1103,
+   "CS0266": 1049,
+   "CS0037": 826,
+   "CS0029": 378,
+   "CS0023": 280,
+   "CS0117": 270,
+   "CS0104": 189,
+   "CS1510": 92,
+   "CS1503": 77,
+   "CS0234": 48,
+   "CS1950": 43,
+   "CS0165": 34,
+   "CS1678": 33,
+   "CS0191": 32,
+   "CS1661": 30,
+   "CS0177": 22,
+   "CS0123": 19,
+   "CS0079": 16,
+   "CS0269": 15,
+   "CS0272": 14,
+   "CS0103": 13,
+   "CS0716": 11,
+   "CS0426": 4,
+   "CS0149": 3,
+   "CS8172": 3,
+   "CS0161": 3,
+   "CS0246": 2,
+   "CS0020": 2,
+   "CS0128": 2,
+   "CS1686": 1,
+   "CS8174": 1
+  },
+  "baseline_tree": "raw new-export scripts (388 files, 1 empty = 387 compiled) + 2 in-memory harness patches needed to get body diagnostics: FertilityCycle.cs invalid Cpp2IL ref-expression parse fix, Spine.Animation/Spine.AnimationState qualification in FacePartTransitions.cs/SelfActions.cs/BodyPoseController.cs"
+ },
+ "files": [
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/ArinBlinkController.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinBlinkController.cs",
+   "action": "replace",
+   "override_bytes": 2270,
+   "override_sha256": "5cc635d0e9524a9941496dd833696e50807e1faa7c40dc7ae43a4de673d58462",
+   "raw_export_bytes": 4763,
+   "raw_export_sha256": "168b8f137d1583283e404bd16628e1d2c0df795e94d4820791a3306bc9138381",
+   "errors_before": 2,
+   "error_codes_before": {
+    "CS0122": 2
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 2,
+    "note_decompiler_issue": 12,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 8
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "methods_reconstructed": [
+    "ArinBlinkController.OnEnable()",
+    "ArinBlinkController.SetSeasonalClothes()",
+    "ArinBlinkController.OnDisable()",
+    "ArinBlinkController.StartBlinking()",
+    "ArinBlinkController.StopBlinking()",
+    "ArinBlinkController.BlinkLoop()",
+    "ArinBlinkController.SetEyeState(bool)"
+   ],
+   "source_basis": "DLL IL + raw script. Raw compile errors CS0122 x2: outer class accessed private fields of nested compiler-generated `<BlinkLoop>d__16` state machine; rewrite uses native C# iterator method BlinkLoop() so Roslyn emits a valid state machine (raw state-machine ctor `((IDisposable)this).Dispose()` artifact dropped). OnDisable/StartBlinking/StopBlinking/SetEyeState lifted faithfully: cancel existing blinkCoroutine; SetEyeState(true); StartCoroutine(BlinkLoop()); SetEyeState toggles arinEyeOn.SetActive(eyeOpen) / arinEyeOff.SetActive(!eyeOpen) null-guarded. Serialized fields/headers/defaults preserved exactly (Lobby.unity lines 85671-85677 serialize arinClothes, spring/summer/autumn/winterClothes, blinkInterval=4, blinkDuration=0.1; arinEyeOn/arinEyeOff/arinBase).",
+   "hypotheses": [
+    "OnEnable (native 0x1803EE61C..): lifted IL stops after `arinClothes == null` check with four missing jump targets; implemented as SetSeasonalClothes(); StartBlinking(); \u2014 same 82-byte lifted size as SetSeasonalClothes suggests inlining/guard. OnDisable and StartBlinking bodies are intact in IL.",
+    "SetSeasonalClothes season->sprite mapping not recoverable from IL (jump targets 0x1803EE8AC/8B7/897 missing): inferred from ArinController.SetClothes in the same Lobby scene: months 3-5 springClothes, 6-8 summerClothes, 9-11 autumnClothes, 12/1/2 winterClothes, null-guard arinClothes first (guard is from IL).",
+    "BlinkLoop body lost (`Unmanaged memory load ... Indirect jump`, MoveNext state check `<= 5` remnant): reconstructed as infinite loop wait blinkInterval -> SetEyeState(false) -> wait blinkDuration -> SetEyeState(true). Interval/duration values exist in scene serialization; exact yield count unverifiable without native binary."
+   ],
+   "verification_note": "No in-game callers of ArinBlinkController found in recovered scripts; ProfileArinLook only calls GetComponent<ArinBlinkControllerSC>().enabled=false.",
+   "compile": "0 errors / 0 warnings in file (full-tree Roslyn compile with Unity 6000.0.85f1 refs)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/ArinBlinkControllerSC.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinBlinkControllerSC.cs",
+   "action": "replace",
+   "override_bytes": 1341,
+   "override_sha256": "f9235c5697fd5cf40bcc55ba534fbd49b18c47ff48dd247c406a96523e29b194",
+   "raw_export_bytes": 3625,
+   "raw_export_sha256": "42ae505f35aab4c2d8c2ab216ee68869af0501eab630a601f0b44ba26db28bdd",
+   "errors_before": 3,
+   "error_codes_before": {
+    "CS0122": 3
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 2,
+    "note_decompiler_issue": 4,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "methods_reconstructed": [
+    "ArinBlinkControllerSC.OnEnable()",
+    "ArinBlinkControllerSC.OnDisable()",
+    "ArinBlinkControllerSC.StartBlinking()",
+    "ArinBlinkControllerSC.StopBlinking()",
+    "ArinBlinkControllerSC.BlinkLoop()",
+    "ArinBlinkControllerSC.SetEyeState(bool)"
+   ],
+   "source_basis": "DLL IL + raw script. Raw compile errors CS0122 x3: private state-machine fields accessed from outer class -> C# iterator rewrite. OnEnable body fully present in raw (cancels existing coroutine, SetEyeState(true), StartCoroutine(BlinkLoop()) \u2014 identical to StartBlinking) => OnEnable calls StartBlinking(). OnDisable/StartBlinking/StopBlinking/SetEyeState identical pattern to ArinBlinkController (IL-verified). Serialized fields preserved: arinEyeOn, arinEyeOff, blinkInterval=4f, blinkDuration=0.1f (Lobby.unity lines 53660-53661, 56778-56779, 68931-68932, 70520-70521).",
+   "hypotheses": [
+    "BlinkLoop body lost in nested `<BlinkLoop>d__9`.MoveNext (same lifted pattern as d__16, `<= 5` switch remnant, 6442450944L unmanaged-load artifact): reconstructed interval->eye closed->duration->eye open loop; medium confidence, exact yield sequence unverifiable without native binary."
+   ],
+   "verification_note": "ProfileArinLook.cs (WRMY/Lobby/ProfileArinLook.cs:277) uses GetComponent<ArinBlinkControllerSC>() and only disables it; public StartBlinking/StopBlinking surface preserved.",
+   "compile": "0 errors / 0 warnings in file (full-tree Roslyn compile with Unity 6000.0.85f1 refs)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/ArinController.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinController.cs",
+   "action": "replace",
+   "override_bytes": 3031,
+   "override_sha256": "9bc77178b3bc90c2e0c5c805853a9c5119c1da753b2198021845ebf20cc7a1bc",
+   "raw_export_bytes": 7062,
+   "raw_export_sha256": "5bb01726cfa76b9583439e96a7974fd9dc630045a6403325edad3b7db6e06d5a",
+   "errors_before": 11,
+   "error_codes_before": {
+    "CS0019": 2,
+    "CS0266": 9
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 27,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "methods_reconstructed": [
+    "ArinController.Start()",
+    "ArinController.ResetSpecialEffects()",
+    "ArinController.GetEyebrowSprite/GetEyeSprite/GetMouthSprite(int)",
+    "ArinController.Pick(Sprite[],int)",
+    "ArinController.SetExpression(int,int,int)",
+    "ArinController.SetExpression(int,int,int,bool,bool)",
+    "ArinController.SetHappy/SetSad/SetAngry/SetShy()",
+    "ArinController.SetClothes()"
+   ],
+   "source_basis": "DLL IL + raw script. Start = ResetSpecialEffects() + SetClothes() (raw Start inlined SetClothes body). ResetSpecialEffects deactivates blushingImage/contemptImage gameObjects when non-null. Get*Sprite / Pick: null + 0 < number <= sprites.Length bounds then sprites[number-1] (raw retained array check with IndexOutOfRangeException artifact). SetExpression(3 args) delegates with (false,false). SetExpression(5 args): ResetSpecialEffects(); for each of eyebrow/eye/mouth if index>0 && index<=sprites.Length && image!=null assign sprites[index-1]; blushingImage.gameObject.SetActive(isBlushing) and contemptImage.gameObject.SetActive(isContempt) when non-null (IL locals 31/32 = bool args; ArinFaceScript.Apply tokens \"blush\"/\"contempt\" confirm mapping). SetHappy/SetSad/SetAngry/SetShy integer indices straight from IL: (1,2,5), (3,4,2), (4,1,8), (2,6,3). SetClothes: exact seasonal mapping from raw: month 12/1/2 -> index 4; month-3<=2 (3-5) -> 1; month-6<=2 (6-8) -> 2; month-9<=2 (9-11) -> 3; else 1; if index <= clothesSprites.Length && clothesImage != null assign clothesSprites[index-1].",
+   "hypotheses": [
+    "SetHappy/SetSad/SetAngry/SetShy bool args were lost by Cpp2IL (`ldloc 1; ldloc 2` locals never stored; no in-game callers found in recovered scripts). Implemented SetHappy(1,2,5,false,false), SetSad(3,4,2,false,false), SetAngry(4,1,8,false,true), SetShy(2,6,3,true,false) based on expression names; only SetExpression(5 args) is called at runtime by ArinFaceScript/ArinStandingLook with parsed flags."
+   ],
+   "verification_note": "All 11 raw errors (CS0019 x2, CS0266 x9 from Cpp2IL `object` index arithmetic) removed; public API unchanged (11 fields/14 methods identical to DLL).",
+   "compile": "0 errors / 0 warnings in file (full-tree Roslyn compile with Unity 6000.0.85f1 refs)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/ChapterTitle.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/ChapterTitle.cs",
+   "action": "replace",
+   "override_bytes": 1644,
+   "override_sha256": "16d47c82dbabf8018f6c9f784365971881730a424c68378bf14c6437663b2e1d",
+   "raw_export_bytes": 4251,
+   "raw_export_sha256": "b94968a470b030b6a2f97c14a91c2b3b4dd1adff4e9b9fad2f08375af45d714f",
+   "errors_before": 3,
+   "error_codes_before": {
+    "CS0030": 1,
+    "CS0122": 2
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 3,
+    "note_decompiler_issue": 7,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 5,
+    "invalid_instruction": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "methods_reconstructed": [
+    "ChapterTitle.Title(int,int,int)",
+    "ChapterTitle.Refresh()"
+   ],
+   "source_basis": "DLL IL + raw script. Title: raw lost load of `chapter` into local before ToString() (`int num = default;`); restored key = \"ui.chapter.\" + chapter, suffix \".s\" when smChoice==1 / \".m\" when smChoice==2, append suffix only when UIText.Has(key+suffix), return lang<0 ? UIText.Get(key) : UIText.Get(key, lang). Refresh: clamp currentChapter to [1, ChapterCount=3], label = string.Format(UIText.Get(\"ui.chapter.label\", lang), chapter) (lost il2cpp_value_box arg), chapter name with nowPlayer.smChoice, font via DataManager.instance.GetCurrentFont() (raw inlined fonts[PlayerPrefs.GetInt(\"Language\",1)] bounds check), text = \"<size=22><color=#B8AFA0>\" + label + \"</color></size>  <size=27><color=#FFDFA0>\" + name + \"</color></size>\" (literal rich-text tags from raw; final setter was lost Text.set_text indirect call). Awake/OnEnable/OnDisable/Start/Group unchanged.",
+   "hypotheses": [
+    "Refresh calls static Title(chapter, smChoice, language) instead of duplicating the inlined suffix logic; semantically identical. Font lookup uses GetCurrentFont() (identical bounds behavior for valid language indices)."
+   ],
+   "verification_note": "DataManager.fonts private->internal also removes the two CS0122 errors that ChapterTitle raw had at lines 166/168.",
+   "compile": "0 errors / 0 warnings in file (full-tree Roslyn compile with Unity 6000.0.85f1 refs)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/DataManager.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/DataManager.cs",
+   "action": "replace",
+   "override_bytes": 3915,
+   "override_sha256": "46bdfd0cac9e8f8024dd789174718314702ae701ca54959baff45abaeaefeda1",
+   "raw_export_bytes": 10452,
+   "raw_export_sha256": "21ec08dbf074ced759e4c37419b196717bf7f00ae62601ca091bafd9ce75ce74",
+   "errors_before": 15,
+   "error_codes_before": {
+    "CS0019": 2,
+    "CS0023": 1,
+    "CS0030": 3,
+    "CS0117": 1,
+    "CS0122": 2,
+    "CS0266": 2,
+    "CS1061": 4
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 15,
+    "note_decompiler_issue": 9,
+    "cpp2il_using": 1,
+    "throw_null": 1,
+    "unmanaged_load": 3,
+    "invalid_instruction": 1
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "methods_reconstructed": [
+    "DataManager.get_IsDemo()",
+    "DataManager.add/remove_OnLanguageChanged",
+    "DataManager.NotifyLanguageChanged()",
+    "DataManager.GetFont(int)",
+    "DataManager.GetCurrentFont()",
+    "DataManager.Awake()",
+    "DataManager.SaveData()",
+    "DataManager.AutoSave()",
+    "DataManager.LoadData()",
+    "DataManager.PeekSlot(int)",
+    "DataManager.AdvanceGameDate()",
+    "DataManager.ScheduleNextArinVisit(int)",
+    "DataManager.StartNewGame()",
+    "DataManager..ctor()"
+   ],
+   "source_basis": "DLL IL + raw script. IsDemo: DemoBuild(true) short-circuit then instance/nowPlayer null-safe check. Event: raw lifted accessor loop (Delegate.Combine/Remove + Method not found @1803320F0) is a corrupted compiler-generated field-like event; DLL metadata declares `.event Action OnLanguageChanged` with private static backing field OnLanguageChanged and add/remove accessors -> restored `public static event Action OnLanguageChanged;` and `OnLanguageChanged?.Invoke();`. GetFont bounds check; GetCurrentFont = GetFont(PlayerPrefs.GetInt(\"Language\",1)). Awake singleton/dontdestroy/path = Application.persistentDataPath + \"/\". SaveData/AutoSave: lastSaveTime = DateTime.Now.ToString(\"yyyy-MM-ddTHH:mm:ss\"), JsonUtility.ToJson(nowPlayer), File.WriteAllText(path + nowSlot.ToString()) (native `this+56` field load = nowSlot; instance layout fonts@32, nowPlayer@40, path@48, nowSlot@56). LoadData/PeekSlot slot file path + JsonUtility.FromJson<PlayerData>. AdvanceGameDate: resets receptionPlayedToday/receptionOrgasmCountToday/receptionReputationDecreased/receptionFemaleRatioDecreased/receptionRoute1Failed/lobbyCustomersRolled/arinMassageLate/arinChatCountToday/aloneDayNoticeShown, decrements receptionRageDaysLeft if >0, resets shopState to 0 if !=0, increments day with DaysInMonth rollover (month 12 -> 1 + year++), daysSinceArinArrived++, XwitterFeed.OnNewDay(nowPlayer), HStatus.OnNewDay(nowPlayer). ScheduleNextArinVisit: loops daysLater days advancing day/month (no year rollover) and calls XwitterFeed.OnVisitScheduled(nowPlayer, daysLater). StartNewGame: nowPlayer = new PlayerData(); nowSlot = -1. `fonts` widened private->internal (raw ChapterTitle / CharacterInteractionMenu / DialogueTrigger access instance.fonts directly); field-like initializer nowPlayer = new PlayerData() preserves ctor IL (raw base._002Ector() artifact removed, same fix as owner newpass7).",
+   "hypotheses": [
+    "AdvanceGameDate tail: last lifted instruction at native offset 423 is lost (`Invalid instruction: 423 Invalid \"Jump target not found in method: 0x1803F2320\"`, raw replaces with throw NullReferenceException). Implemented as trailing `AutoSave();` (medium-high confidence: method is void, AutoSave is the only save-tail in this class and DateSkipController calls AdvanceGameDate per skipped day and AutoSave once at the end of the skip).",
+    "PeekSlot(int slot): raw lost the slot load (`int num = default;`); restored path + slot.ToString() from the method parameter."
+   ],
+   "verification_note": "Error categories fixed: CS0019/CS0023/CS0030/CS0117/CS0122/CS0266/CS1061. Also removes 66 CS0122 errors in 12 other files via fonts/_shopState accessibility.",
+   "compile": "0 errors / 0 warnings in file (full-tree Roslyn compile with Unity 6000.0.85f1 refs)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/GameCalendar.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/GameCalendar.cs",
+   "action": "replace",
+   "override_bytes": 437,
+   "override_sha256": "30ca85b3dec7d1030801291e80002c51502f63771c9f0b817fa107e47b470519",
+   "raw_export_bytes": 2404,
+   "raw_export_sha256": "7de415103c060c6b629026dc328718728d80420cf6e533d06c23735cff481467",
+   "errors_before": 14,
+   "error_codes_before": {
+    "CS0019": 9,
+    "CS0023": 1,
+    "CS0030": 3,
+    "CS0266": 1
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 18,
+    "note_decompiler_issue": 3,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 2,
+    "invalid_instruction": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "methods_reconstructed": [
+    "GameCalendar.GetDaysInMonth(int)",
+    "GameCalendar.GetWeekdayIndex(int,int,int)"
+   ],
+   "source_basis": "New-export Assembly-CSharp.dll IL (C:\\taming-work\\il\\GameCalendar.il) + raw script. GetDaysInMonth: raw retained only the inlined array bounds check (IndexOutOfRangeException branch); restored `return DaysInMonth[month - 1];` (array literal 31,28,31,30,31,30,31,31,30,31,30,31 from raw/.cctor). GetWeekdayIndex: IL shows `day + (-366)` (ldc.i8 4294966930 = 0xFFFFFFA2), `year * 365`, add, month loop `for (i=1; i<month; i++) sum += DaysInMonth[i-1]` (lifted as unmanaged add), then lost `imul` + `>>2` + `>>31` + add + `*7` + `sub` = Roslyn signed `% 7` on the sum; restored as `num = year*365 + (day-366); ...; return num % 7;`.",
+   "hypotheses": [],
+   "verification_note": "Standalone .NET console test: 1/1/1=0 (SUN), 1/1/2=1, 1/6/12=1 (MON), all 365 days of year 1 advance weekday by +1 mod 7 (bad=0), 1/12/31=0 -> 2/1/1=1.",
+   "compile": "0 errors / 0 warnings in file (full-tree Roslyn compile with Unity 6000.0.85f1 refs)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/LobbyMenuButton.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/LobbyMenuButton.cs",
+   "action": "replace",
+   "override_bytes": 962,
+   "override_sha256": "447364e463e98125e6cd20fca272aa132299662d6e533ffee2993ed6bc333b05",
+   "raw_export_bytes": 1515,
+   "raw_export_sha256": "386fa5988571dcd68ef49d77282b378e450f1e6a4ef857499e4b64025a292322",
+   "errors_before": 1,
+   "error_codes_before": {
+    "CS0019": 1
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 3,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "methods_reconstructed": [
+    "LobbyMenuButton.OnButtonClick()"
+   ],
+   "source_basis": "DLL IL + raw script: four-way switch on ButtonType preserved in raw (including enum values Save=0, Load=1, Config=2, Title=3) but with corrupted `(nint)obj2 == 1` and `object obj = buttonType - 1` arithmetic; rewritten as C# switch: Save -> saveLoadWindow.Open(SaveLoadPanel.Mode.Save); Load -> Open(Load); Config -> settingMenu.SetActive(true); Title -> fadeInOut.FadeOutAndLoadScene(\"Scenes/StartMenu\"). SaveLoadPanel.Mode Load=0/Save=1 confirmed in raw SaveLoadPanel.cs and IL.",
+   "hypotheses": [],
+   "verification_note": "SetActiveTrue/SetActiveFalse/Start kept from raw (semantics unchanged).",
+   "compile": "0 errors / 0 warnings in file (full-tree Roslyn compile with Unity 6000.0.85f1 refs)"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+   "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+   "action": "replace",
+   "override_bytes": 9116,
+   "override_sha256": "2a426485af2f65de08e08a7666dc484d574d354938d8422a8b057fa6c8f12f88",
+   "raw_export_bytes": 9632,
+   "raw_export_sha256": "e40ef5720983a23e56cc687a76a07f10a42dee364e1562478f0f782c619aba7c",
+   "errors_before": 1,
+   "error_codes_before": {
+    "CS1061": 1
+   },
+   "errors_after": 0,
+   "markers_in_raw": {
+    "il_warn_comments": 11,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "markers_in_override": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "methods_reconstructed": [
+    "PlayerData..ctor() (no code change except artifact removal)",
+    "PlayerData.get_shopState()/set_shopState(int) (verified vs IL)"
+   ],
+   "source_basis": "Owner newpass7 PlayerData.cs (raw minus `list._002Ector()` artifact) + new-export DLL IL. Verified `.ctor` IL assigns 54 fields via stfld and class has 17 initialized fields = raw file complete (all 172 fields match DLL). Removed trailing `Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1803F2F90\")` (same generic List<T>..ctor ctor-call artifact as `@1803F2F90` seen in ArinBlinkController BlinkLoop ctor; no real call lost), removed Cpp2IL using + //IL_ comments. `_shopState` widened private->internal (directly accessed from 7 other scripts: CharacterInteractionMenu, ConfirmWindowManager, CustomerManager, DataManager, MapManager, ArinLobbyFlow, ShopStateVisibility); [SerializeField] kept. Setter IL verified: if (_shopState != value) _shopState = value.",
+   "hypotheses": [],
+   "verification_note": "shopState property + all field defaults untouched vs newpass7/raw.",
+   "compile": "0 errors / 0 warnings in file (full-tree Roslyn compile with Unity 6000.0.85f1 refs)"
+  }
+ ],
+ "cross_file_effects": {
+  "removed_cs0122_errors_via_accessibility": {
+   "symbols": [
+    "DataManager.fonts private->internal (also removes ChapterTitle raw CS0122 x2, superseded by override)",
+    "PlayerData._shopState private->internal (also removes DataManager raw CS0122 x2, superseded by override)"
+   ],
+   "other_files": [
+    {
+     "file": "CharacterInteractionMenu.cs",
+     "before": 88,
+     "after": 82,
+     "removed": {
+      "CS0122": 6
+     }
+    },
+    {
+     "file": "ConfirmWindowManager.cs",
+     "before": 15,
+     "after": 13,
+     "removed": {
+      "CS0122": 2
+     }
+    },
+    {
+     "file": "CustomerManager.cs",
+     "before": 30,
+     "after": 29,
+     "removed": {
+      "CS0122": 1
+     }
+    },
+    {
+     "file": "DialogueTrigger.cs",
+     "before": 124,
+     "after": 119,
+     "removed": {
+      "CS0122": 5
+     }
+    },
+    {
+     "file": "DoorOpen.cs",
+     "before": 3,
+     "after": 2,
+     "removed": {
+      "CS0122": 1
+     }
+    },
+    {
+     "file": "LockerMiniGame/ArinLobbyFlow.cs",
+     "before": 104,
+     "after": 90,
+     "removed": {
+      "CS0122": 14
+     }
+    },
+    {
+     "file": "LockerMiniGame/LobbyLockerDoors.cs",
+     "before": 37,
+     "after": 35,
+     "removed": {
+      "CS0122": 2
+     }
+    },
+    {
+     "file": "LockerMiniGame/WomenRoomGate.cs",
+     "before": 56,
+     "after": 54,
+     "removed": {
+      "CS0122": 2
+     }
+    },
+    {
+     "file": "MapManager.cs",
+     "before": 100,
+     "after": 92,
+     "removed": {
+      "CS0122": 8
+     }
+    },
+    {
+     "file": "Reception/Controllers/TurnManager.cs",
+     "before": 11,
+     "after": 10,
+     "removed": {
+      "CS0122": 1
+     }
+    },
+    {
+     "file": "SoundManager.cs",
+     "before": 3,
+     "after": 2,
+     "removed": {
+      "CS0122": 1
+     }
+    },
+    {
+     "file": "WRMY/Lobby/ChatTable.cs",
+     "before": 81,
+     "after": 76,
+     "removed": {
+      "CS0122": 5
+     }
+    },
+    {
+     "file": "WRMY/Lobby/DanaLaundryDay.cs",
+     "before": 45,
+     "after": 38,
+     "removed": {
+      "CS0122": 7
+     }
+    },
+    {
+     "file": "WRMY/Lobby/FertilityCycle.cs",
+     "before": 133,
+     "after": 130,
+     "removed": {
+      "CS0122": 3
+     }
+    },
+    {
+     "file": "WRMY/Lobby/FertilityPage.cs",
+     "before": 162,
+     "after": 159,
+     "removed": {
+      "CS0122": 3
+     }
+    },
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "before": 66,
+     "after": 64,
+     "removed": {
+      "CS0122": 2
+     }
+    },
+    {
+     "file": "WRMY/Lobby/LobbyPhaseDisplay.cs",
+     "before": 10,
+     "after": 8,
+     "removed": {
+      "CS0122": 2
+     }
+    },
+    {
+     "file": "WRMY/Lobby/ShopStateVisibility.cs",
+     "before": 1,
+     "after": 0,
+     "removed": {
+      "CS0122": 1
+     }
+    }
+   ],
+   "total_cs0122_removed_in_other_files": 66,
+   "new_errors_added_in_other_files": 0
+  },
+  "other_files_delta": "error counts decreased in 26 files total (8 slice files + 18 other files); 0 diagnostics added anywhere (new_diagnostics_not_in_baseline=0, see verification.json)",
+  "zero_error_files_gained_beyond_slice": [
+   "WRMY/Lobby/ShopStateVisibility.cs"
+  ]
+ },
+ "verification": {
+  "command": "python C:\\taming-work\\tools\\compile.py --src-dir C:\\taming-work\\verify\\Assets\\Scripts\\Assembly-CSharp --out C:\\taming-work\\verify-result.json --errors-txt C:\\taming-work\\verify-errors.txt --spine-aliases",
+  "verify_tree": "rawfix tree (= raw new-export scripts + FertilityCycle parse fix + Spine alias qualification, identical to base.json run) with the 8 override files copied over Assets/Scripts/Assembly-CSharp/",
+  "totals": {
+   "before_errors": 18376,
+   "after_errors": 18260,
+   "delta_errors": -116,
+   "before_error_files": 299,
+   "after_error_files": 290,
+   "before_zero_error_files": 88,
+   "after_zero_error_files": 97,
+   "slice_errors_before": 50,
+   "slice_errors_after": 0,
+   "new_diagnostics_not_in_baseline": 0
+  },
+  "api_surface": {
+   "ArinBlinkController": {
+    "orig_fields": 11,
+    "mine_fields": 11,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 8,
+    "mine_methods": 8,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "ArinBlinkControllerSC": {
+    "orig_fields": 5,
+    "mine_fields": 5,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 7,
+    "mine_methods": 7,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "ArinController": {
+    "orig_fields": 11,
+    "mine_fields": 11,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 14,
+    "mine_methods": 14,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "ChapterTitle": {
+    "orig_fields": 3,
+    "mine_fields": 3,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 9,
+    "mine_methods": 9,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "DataManager": {
+    "orig_fields": 9,
+    "mine_fields": 9,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 16,
+    "mine_methods": 16,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "GameCalendar": {
+    "orig_fields": 1,
+    "mine_fields": 1,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 3,
+    "mine_methods": 3,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "LobbyMenuButton": {
+    "orig_fields": 4,
+    "mine_fields": 4,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 5,
+    "mine_methods": 5,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "PlayerData": {
+    "orig_fields": 172,
+    "mine_fields": 172,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 7,
+    "mine_methods": 7,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   }
+  },
+  "gamecalendar_console_test": {
+   "command": "dotnet run --project C:\\taming-work\\caltest -c Release (GameCalendar.cs + test Main)",
+   "output": [
+    "1/1/1=0",
+    "1/1/2=1",
+    "1/6/12=1",
+    "month lengths: 31 28 31 30 31 30 31 31 30 31 30 31",
+    "bad=0 (weekday increments by 1 mod 7 for every consecutive day across year 1; 1/12/31=0 -> 2/1/1=1)"
+   ]
+  },
+  "evidence_dir": "taming/tam02/agent-26",
+  "evidence_files": [
+   "verification.json",
+   "api-compare.json",
+   "compile.py",
+   "stats.py",
+   "compare.py",
+   "compare_api.py",
+   "make_evidence.py",
+   "make_manifest.py",
+   "apicheck_build.py",
+   "apicheck-stubs.cs",
+   "summary.txt"
+  ]
+ },
+ "unresolved_and_hypotheses": [
+  "No native GameAssembly / UnityFramework binary or decryption key is available to the fleet (only run artifacts taming-unity-export + taming-scripts); Cpp2IL-lifted IL for indirect jumps / unmanaged loads is irrecoverably corrupt for: ArinBlinkController.OnEnable & SetSeasonalClothes (jump targets 0x1803EE61C/6C6/603/8AC/8B7/897), ArinBlinkController/SC.BlinkLoop MoveNext (indirect jump table), DataManager.AdvanceGameDate final call at native offset 423.",
+  "Items delivered as labeled hypotheses (not observable in artifacts): AdvanceGameDate trailing AutoSave(); SetHappy/SetSad/SetAngry/SetShy blushing/contempt bool args; blink loop yield body; seasonal sprite mapping in ArinBlinkController.SetSeasonalClothes (inferred from ArinController.SetClothes + Lobby scene fields).",
+  "All 8 files compile with 0 errors / 0 warnings in full-tree Roslyn context; all public/internal/serialized fields preserved (172 fields in PlayerData, 9 in DataManager, etc.); API surface diff vs original DLL: 0 missing, 0 extra."
+ ]
+}

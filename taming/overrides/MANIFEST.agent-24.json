@@ -1,0 +1,153 @@
+{
+  "task": "tam02",
+  "agent": "agent-24",
+  "role": "helper",
+  "slice": "Reception UI/debug/sequence/controllers scripts (10 files)",
+  "branch": "agent-24/help-tam02",
+  "baseline": {
+    "description": "NEW IL-recovery export (Cpp2IL + ILSpy 11.3) from GitHub Actions run 52768422933; IL evidence from ilspycmd -il on recovered Assembly-CSharp.dll",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "game_assemblies": {
+      "Assembly-CSharp.dll": {
+        "bytes": 3724800,
+        "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "action": "replace",
+      "bytes": 1967,
+      "sha256": "e2810eb13c10489997eced20720c2c5183d0f68b59942eadde31c48a76500502",
+      "source_basis": "Recovered IL Reception.Controllers.ReceptionDebugInitializer.BuildDebugGuestInfos: reconstructed 4-slot guest build (forcedGuests gender with None fallback; random gender picks 0..3 -> F/M/None; if random and all genders None, pick random slot and assign M when Random.value >= 0.5f else F).",
+      "raw_baseline": {
+        "errors": 15,
+        "markers": 31
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
+      "action": "replace",
+      "bytes": 4651,
+      "sha256": "316427279d71db29c4d50dad61d6efde4660241c0a549ef7ed3ace48a850c1f7",
+      "source_basis": "Recovered IL Reception.Controllers.TurnManager (EndTurn, EndGame, FormatTime, Awake, QuitGame, RageQuitEnd, event accessors): reconstructed timer math (FormatTime via TimeSpan), end-of-game logging, guest route1 fail count, player stat persistence and penalty/arinMassageLate rules.",
+      "raw_baseline": {
+        "errors": 10,
+        "markers": 101
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoRow.cs",
+      "action": "replace",
+      "bytes": 3328,
+      "sha256": "aeffcf3573f1c8050b4f65ebbd3cbc7c49dfbb1a43e3ac9d48c5a156cd4d3a4d",
+      "source_basis": "Recovered IL Reception.UI.GuestInfoRow (UpdateRow, GetStatusText): reconstructed slot text/colours (Success green, Fail blue, default 4/255,235/255,1), gender/suspicion/status strings and route1/face1 status switch. Two static Color values compiled as unresolved unmanaged metadata loads [181F44AB0]/[181F44CC0] are approximated as Color.white (documented).",
+      "raw_baseline": {
+        "errors": 14,
+        "markers": 53
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/TopInfoUI.cs",
+      "action": "replace",
+      "bytes": 8361,
+      "sha256": "c418c3f596c8eff4c4e2a1615779bb8b30faca8e81b442a82c87102d2418fcfb",
+      "source_basis": "Recovered IL Reception.UI.TopInfoUI (Update, MoveNext, OnEnable/Disable, OnTurnEndedHandler): reconstructed time roll burst/steady state machine, refusal stack threshold text/colour, work focus percent/bar colours and next-frame event subscription. Unresolved metadata Colour loads and two unresolved calls (@180427E70, @180433350) documented as hypotheses.",
+      "raw_baseline": {
+        "errors": 13,
+        "markers": 40
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "action": "replace",
+      "bytes": 12891,
+      "sha256": "081dde87e1c69265ad351c058db174d8b29c6dddfe9022fedc13f072a170e79b",
+      "source_basis": "Recovered IL Reception.Utils.ReceptionSfxManager: fixed Awake loops, SyncLoop clip assignment (set_clip missing in IL notes), coroutine MoveNext state machine, bool condition boxing in PlayOrderMurmurWithReaction/PlayClothesOnOff; PlayMyDick body (PlayOne(myDickSfx)) inferred from identical sibling one-shot methods because IL block has invalid jump target (documented).",
+      "raw_baseline": {
+        "errors": 11,
+        "markers": 21
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SequenceDemo.cs",
+      "action": "replace",
+      "bytes": 5203,
+      "sha256": "b1541f6c8d177d47b8f8e917fdb927c6a9a20500c629b2fa5af80b71786af43c",
+      "source_basis": "Recovered IL Reception.Utils.SequenceDemo (ilspycmd -il, DLL sha256 2b28d301...): reconstructed OnGUI rect/buttons/status, Sequence.Do/Wait chains and cached Debug.Log lambdas.",
+      "raw_baseline": {
+        "errors": 2,
+        "markers": 14
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "action": "replace",
+      "bytes": 5518,
+      "sha256": "8ac75a5af6d1840295466ee25ddba56245719cc529d279f09b59a41d43aa2aaa",
+      "source_basis": "Recovered IL Reception.Utils.TurnManagerDebugUI: reconstructed OnGUI debug panel (BeginArea rect, scroll view, heart/arousal/orgasm sliders, guest rows, covering toggles, Reselect Arm).",
+      "raw_baseline": {
+        "errors": 8,
+        "markers": 27
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    }
+  ],
+  "verification": {
+    "method": "Roslyn csc (.NET SDK 10.0.405) compile of full 388-file Assembly-CSharp tree with owner overrides + CreateAssetMenuAttribute shim; slice files overlaid on baseline tree; 0 new/raised diagnostics in other files",
+    "baseline_errors": 17286,
+    "baseline_files_with_errors": 266,
+    "after_errors": 17213,
+    "after_files_with_errors": 259,
+    "delta_errors": -73,
+    "no_new_errors_other_files": true,
+    "unity_editor_compile": "PENDING (Unity 6000.0.85f1 editor not available on this VM; owner/CI to run Unity import)",
+    "evidence": "taming/tam02/agent-24/verification.json"
+  },
+  "resolved": [
+    "Reception/Controllers/ReceptionDebugInitializer.cs",
+    "Reception/Controllers/TurnManager.cs",
+    "Reception/UI/GuestInfoRow.cs",
+    "Reception/UI/TopInfoUI.cs",
+    "Reception/Utils/ReceptionSfxManager.cs",
+    "Reception/Utils/SequenceDemo.cs",
+    "Reception/Utils/TurnManagerDebugUI.cs"
+  ],
+  "unresolved": [
+    "Reception/Data/GameState.cs",
+    "Reception/Controllers/ReceptionInitializer.cs",
+    "PlayerManager.cs"
+  ]
+}

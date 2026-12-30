@@ -1,0 +1,125 @@
+{
+  "agent": 53,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-53/help-tam02",
+  "status": "partial_pushed",
+  "baseline": {
+    "export_run": "52768422933",
+    "source_tree": "C:\\taming\\newpass7 (owner baseline, 388 .cs)",
+    "raw_source_count": 388,
+    "recovered_dll": "Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "compile_harness": "C:\\taming\\tools\\compile_acs.py (Roslyn csc 10.0.405, Unity 6000.0.85f1 Managed/NetStandard refs + Plugins + GameAssemblies + Unsafe 6.0.0, 168 refs)",
+    "before_errors": 17031,
+    "before_files_with_errors": 282,
+    "after_errors": 16981,
+    "after_files_with_errors": 277,
+    "other_files_changed_diagnostics": 0
+  },
+  "overrides": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TutorialPopup.cs",
+      "source_rel": "TutorialPopup.cs",
+      "raw_sha256": "849da96925830f241e72bf5ce3a00e4319c8b90ea0473f03176ca824c0df1bbe",
+      "raw_bytes": 3309,
+      "bytes": 2226,
+      "sha256": "08641947a7e5d83e920a281c974334438afecfe86c724623712161e7a7af01be",
+      "errors_before": 17,
+      "errors_after": 0,
+      "markers_before": 1,
+      "markers_after": 0,
+      "confidence": "high",
+      "methods_reconstructed": ["Awake", "HasBeenSeen", "ShowIfNotSeen", "Show", "OnPointerClick", "MarkSeen", "Hide"],
+      "evidence": "Recovered DLL IL (RVA family in C:\\taming\\work\\il\\Assembly-CSharp.il): HasBeenSeen null-guards DataManager.instance/nowPlayer/seenTutorials then calls List<string>.Contains(tutorialKey); ShowIfNotSeen checks Contains and sets CanvasGroup alpha=1, blocksRaycasts/interactable=true; OnPointerClick and MarkSeen use List.Add if not already present followed by DataManager.instance.AutoSave(); Hide zeroes alpha and disables interaction. Baseline CS0030/CS1061 came from Cpp2IL inlining List internals and string.NullReferenceException artifacts.",
+      "hypotheses": [
+        "MarkSeen (private, unreferenced in recovered IL) is kept as a duplicate of the add+AutoSave path seen in OnPointerClick."
+      ]
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/GameObjectUtils.cs",
+      "source_rel": "Reception/Utils/GameObjectUtils.cs",
+      "raw_sha256": "acb8271437ec7ab13d8c19aae08c411db737fc5be2b81fae4f82dafea242bde9",
+      "raw_bytes": 6357,
+      "bytes": 3115,
+      "sha256": "d2ca964f171a4f1e025c472d7ad3fdce61882d53a4eccbdfef1624221a6a240d",
+      "errors_before": 14,
+      "errors_after": 0,
+      "markers_before": 6,
+      "markers_after": 0,
+      "confidence": "high",
+      "methods_reconstructed": ["FindDirectChild", "FindDirectChildStartsWith", "ActivateOnlyChild", "DeactivateAllChildren", "SetChildActive", "GetChildNames", "FindDescendantByName"],
+      "evidence": "IL of Reception.Utils.GameObjectUtils: each helper loops parent.childCount/GetChild(i) (FindDescendantByName uses parent.GetComponentsInChildren<Transform>(includeInactive: true)); FindDirectChildStartsWith accepts exact prefix match or prefix + '_' + all-digit suffix; SetChildActive records the matching child's gameObject and calls SetActive(active) only when found; GetChildNames collects child.name into a List<string>. Baseline 14 errors were Cpp2IL inlined List internals and bogus NullReferenceException returns.",
+      "hypotheses": [
+        "Null/prefix argument guards were added defensively at points where Cpp2IL emitted bare member accesses; they do not change behavior for valid transforms."
+      ]
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MenuButton.cs",
+      "source_rel": "MenuButton.cs",
+      "raw_sha256": "2cc75e7c5ef95709f69b225186cfca76f41e240a3667104bce9e0340d4b69be3",
+      "raw_bytes": 3429,
+      "bytes": 1971,
+      "sha256": "e519e3836080a5791033be33155c58988c60a80139291192388c93b4edbb4b32",
+      "errors_before": 11,
+      "errors_after": 0,
+      "markers_before": 5,
+      "markers_after": 0,
+      "confidence": "medium-high",
+      "methods_reconstructed": ["Start", "OnPointerEnter", "OnPointerExit", "OnButtonClick"],
+      "evidence": "IL of MenuButton.OnButtonClick maps switch on ButtonType: NewGame -> DataManager.instance.StartNewGame(); nowPlayer.opening=false; fadeInOut.FadeOutAndLoadScene(\"Scenes/Opening\"); Continue -> saveLoadWindow Open(Load) path (set mode=Load, background.sprite=loadBackground, PlayerPrefs Language index into confirmSprites for confirmButton.image.sprite, dialog off, contents on, Refresh); Settings -> settingMenu.SetActive(true) + Lang.SetActive(true); Patreon -> Application.OpenURL(\"https://www.patreon.com/c/WMGames/home\"); Exit -> Application.Quit(). Guard on fadeInOut.IsLoading (FadeInOut.IsLoading property) is the block at the top. Start/OnPointerEnter/OnPointerExit toggle normalImage/highlightImage GameObjects.",
+      "hypotheses": [
+        "The Continue case in IL is the inlined body of SaveLoadPanel.Open(Mode.Load); the override calls saveLoadWindow.Open(SaveLoadPanel.Mode.Load) directly, which is behaviorally equivalent because the inlined sequence matches SaveLoadPanel.Open (saveLoadWindow.Refresh() is the tail of Open in the IL; the baseline Open body also has a Cpp2IL lost call after contents.SetActive)."
+      ]
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/LanguageData.cs",
+      "source_rel": "Reception/Data/LanguageData.cs",
+      "raw_sha256": "f8c6af2badaef9fcc20559b55c7d7f9d8a359f57a4ecbdb8f2b4ab9adcc71ed8",
+      "raw_bytes": 2919,
+      "bytes": 1321,
+      "sha256": "50f8fae602d30045c82fb54a755afdf3393b69d3e91c5ba795b9a37fd32bde8c",
+      "errors_before": 4,
+      "errors_after": 0,
+      "markers_before": 23,
+      "markers_after": 0,
+      "confidence": "medium-high",
+      "methods_reconstructed": ["Get", "BuildCache", "RebuildCache", "LanguageData()"],
+      "evidence": "IL of LanguageData.Get calls BuildCache when cache==null, then Dictionary<string,string>.TryGetValue and returns the mapped value or null. BuildCache allocates Dictionary<string,string>(entries.Count), stores it in cache, iterates entries skipping null entries and IsNullOrEmpty(key), trims key (String.Trim), maps null value to empty string, and assigns cache[key]. Constructor initializes entries = new List<Entry>().",
+      "hypotheses": [
+        "Baseline returns null on missing key (IL default(T)/null return preserved); null value -> \"\" reconstructed from the null-coalescing branch in BuildCache IL."
+      ]
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/SleepCutActionTable.cs",
+      "source_rel": "SleepCutActionTable.cs",
+      "raw_sha256": "ea4608c998da213c470324609f414f6d0340fe94792d5a8edd73a3c6dae5fd07",
+      "raw_bytes": 3800,
+      "bytes": 2263,
+      "sha256": "7a1bc69f4c33101d1a6b20bb2505e182a81ebb84b6c3407d9840292e4cac1a19",
+      "errors_before": 4,
+      "errors_after": 0,
+      "markers_before": 11,
+      "markers_after": 0,
+      "confidence": "medium-high",
+      "methods_reconstructed": ["GetActions", "EnsureLoaded", "ParseMode", "ParseFloat"],
+      "evidence": "IL of SleepCutActionTable: EnsureLoaded allocates Dictionary<string,List<SleepCutAction>>, loads Resources.Load<TextAsset>(\"SleepCutActions\"), parses via LanguageManager.ParseCsv, iterates rows from index 1 requiring >=7 columns, groups by trimmed column 0 into SleepCutAction records (key=col1, animation=col2, mode=ParseMode(col3), after=col4, relaxation=ParseFloat(col5), arousal=ParseFloat(col6)); logs Resources/SleepCutActions.csv error when CSV missing. ParseMode trims and lowercases then maps \"hold\"->Hold(1), \"braoff\"->BraOff(2), \"braon\"->BraOn(3), anything else->Loop(0). ParseFloat uses CultureInfo.InvariantCulture NumberStyles.Float TryParse with 0f fallback. GetActions returns an empty List for an unknown cutId.",
+      "hypotheses": [
+        "Missing-CSV log string and empty-list fallback for unknown cutId are reconstructed from the string literals/IL branch shapes; both are observable-only paths and documented here."
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "path": "Reception/Controllers/CommandRegistry.cs",
+      "errors_before": 46,
+      "reason": "IL lost all numeric literal constants (costSeconds, reaction, isLewd, touchCategory, and all SafeSet/Unsafe stack offsets) plus a 'Method not found @18044ED40' call per command; every CommandDefinition value would be invented. Released to owner/other helpers as unresolved."
+    },
+    {
+      "path": "Reception/Controllers/PlayerActionSequencer.cs",
+      "errors_before": 36,
+      "reason": "Reassigned/claimed by agent-22 at 16:01Z before I started work; not modified by agent-53."
+    }
+  ],
+  "markers_checked": ["NoteDecompilerIssue", "//IL_", "Cpp2IL", "Method not found", "Unmanaged memory"]
+}

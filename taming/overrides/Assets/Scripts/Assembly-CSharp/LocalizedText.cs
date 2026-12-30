@@ -1,4 +1,3 @@
-using Cpp2ILInjected;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,16 +41,11 @@ public class LocalizedText : MonoBehaviour
 	{
 		textKey = newKey;
 		suffix = newSuffix;
-		Cpp2ILHelpers.NoteDecompilerIssue("Invalid instruction: 19 Invalid \"Jump target not found in method: 0x18056EEA0\"");
+		UpdateText();
 	}
 
 	public LocalizedText()
 	{
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A71C7]");
-		if ((nint)0 == 0)
-		{
-			_ = 1;
-		}
 		textKey = "";
 		suffix = "";
 	}

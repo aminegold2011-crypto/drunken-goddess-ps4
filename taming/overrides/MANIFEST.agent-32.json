@@ -1,0 +1,97 @@
+{
+  "task": "tam02",
+  "agent": "agent-32",
+  "role": "helper",
+  "schema": "tam02-slice-manifest-v1",
+  "branch": "agent-32/help-tam02",
+  "slice": "TMPro/Examples/Benchmark02.cs and TMPro/Examples/Benchmark03.cs (stock TMP Examples & Extras source, verified against recovered Assembly-CSharp.dll IL and full-tree Roslyn compile)",
+  "baseline": {
+    "description": "Full-tree Roslyn on raw new-export run 52768422933 + owner agent-59 checkpoint3 overrides (720b2fe) + local-only parse fixes in 4 unrelated files; see taming/tam02/agent-32/verification.json",
+    "run_id": 52768422933,
+    "assembly_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "assembly_csharp_dll_bytes": 3724800,
+    "il_dump_sha256": "409cb7dbb327111a62e6f1d88df3ea32aff896ebdb839bf6e0fb0a76db04a2e3",
+    "errors_before": 18163,
+    "files_with_errors_before": 271,
+    "errors_after": 18138,
+    "files_with_errors_after": 269
+  },
+  "files": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark02.cs",
+      "action": "replace",
+      "bytes": 2580,
+      "sha256": "0d72f8b30d6dfb882a3774489a1bb0815e5e417473e96e46f8df0baace6ea9bb",
+      "errors_before": 13,
+      "errors_after": 0,
+      "error_codes_before": {
+        "CS0030": 10,
+        "CS0019": 2,
+        "CS1061": 1
+      },
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark02.cs",
+        "bytes": 6341,
+        "sha256": "9b93e6f2d1256653b96a309bcd9c0dc6a55f645de99b7b6f6758f6bbf6675702",
+        "recovery_markers": {
+          "il_warn": 15,
+          "note_decompiler_issue": 6,
+          "cpp2il_using": 1,
+          "method_not_found": 0,
+          "not_implemented": 0,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "note_decompiler_issue": 0,
+        "cpp2il_using": 0,
+        "method_not_found": 0,
+        "not_implemented": 0,
+        "throw_null": 0
+      },
+      "compile": "0 errors in full 388-file Roslyn tree compile"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs",
+      "action": "replace",
+      "bytes": 2655,
+      "sha256": "0ed3238be41a31c6ef29212d80b6bb15030c19a199915f0ebfdd0244028d0aa8",
+      "errors_before": 12,
+      "errors_after": 0,
+      "error_codes_before": {
+        "CS0030": 7,
+        "CS1061": 3,
+        "CS0019": 2
+      },
+      "raw_baseline": {
+        "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs",
+        "bytes": 4888,
+        "sha256": "637f31914f573ac1b8c6b9da2a9b53892f9e99e80f1920102ff5bad30e825acf",
+        "recovery_markers": {
+          "il_warn": 10,
+          "note_decompiler_issue": 2,
+          "cpp2il_using": 1,
+          "method_not_found": 0,
+          "not_implemented": 0,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "note_decompiler_issue": 0,
+        "cpp2il_using": 0,
+        "method_not_found": 0,
+        "not_implemented": 0,
+        "throw_null": 0
+      },
+      "compile": "0 errors in full 388-file Roslyn tree compile"
+    }
+  ],
+  "unresolved": [],
+  "excluded_to_avoid_overlap": [
+    "WRMY/VersionLabel.cs (claimed by agent-3 at 15:50Z; agent-32 stood down before making edits)",
+    "WRMY/Lobby/ArinChat.cs (claimed by agent-3 at 15:50Z; agent-32 stood down before making edits)"
+  ],
+  "evidence_path": "taming/tam02/agent-32/verification.json"
+}

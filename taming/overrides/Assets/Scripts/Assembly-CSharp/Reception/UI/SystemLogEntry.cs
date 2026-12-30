@@ -4,6 +4,13 @@ using UnityEngine.UI;
 
 namespace Reception.UI
 {
+	// Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0xdd874..0xddc30).
+	// SetOutlineColor: the recovered IL lost the Color argument load (uninitialized
+	// object local passed by address to Shadow.set_effectColor plus Cpp2IL's
+	// "non empty stack" warning); the parameter c is restored as the effectColor.
+	// The Vector2 literal for effectDistance was also lost in IL (default struct);
+	// the AddComponent<Outline>() default (1,-1) is left in place rather than
+	// writing (0,0), which would make the outline invisible.
 	public class SystemLogEntry : MonoBehaviour
 	{
 		public Text textComponent;
@@ -38,35 +45,23 @@ namespace Reception.UI
 			}
 		}
 
-		public unsafe void SetOutlineColor(Color c)
+		public void SetOutlineColor(Color c)
 		{
-				if (textComponent != null)
+			if (textComponent == null)
 			{
-				Outline component = textComponent.GetComponent<Outline>();
-				Outline outline2;
-				if (component == null)
-				{
-					GameObject gameObject = textComponent.gameObject;
-					Outline outline = gameObject.AddComponent<Outline>();
-					// The IL stack for this method ends non-empty (Cpp2IL lost the
-					// effectDistance constant and the `c` argument load); effectColor
-					// definitely comes from the Color c parameter. effectDistance is
-					// left at its recorded default rather than inventing a constant.
-					Vector2 effectDistance = default;
-					outline.effectDistance = effectDistance;
-					outline2 = outline;
-				}
-				else
-				{
-					outline2 = component;
-				}
-				outline2.effectColor = c;
+				return;
 			}
+			Outline outline = textComponent.GetComponent<Outline>();
+			if (outline == null)
+			{
+				outline = textComponent.gameObject.AddComponent<Outline>();
+			}
+			outline.effectColor = c;
 		}
 
 		private void Update()
 		{
-				if (destroyed)
+			if (destroyed)
 			{
 				return;
 			}

@@ -1,0 +1,25 @@
+tam02 agent-33 raw baseline compile evidence (same harness as override verification)
+Baseline: new export run 52768422933 (taming-unity-export 18249570915 / taming-scripts 18248389564)
+Compiler: dotnet "C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll" (Roslyn 5.x / SDK 10.0.405)
+References: net48 reference assemblies (mscorlib/System/System.Core) + AuxiliaryFiles/GameAssemblies/*.dll
+            (excluding Assembly-CSharp.dll, Assembly-CSharp-firstpass.dll, __Generated.dll)
+Defines: UNITY_6000_0_OR_NEWER;UNITY_6000_0;UNITY_6000;UNITY_5_3_OR_NEWER;UNITY_2017_1_OR_NEWER;
+         UNITY_2018_1_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2021_1_OR_NEWER;
+         UNITY_2022_1_OR_NEWER;UNITY_2023_1_OR_NEWER;NET_4_6;NET_STANDARD_2_0;NET_STANDARD_2_1;NET_STANDARD
+Options: -target:library -langversion:9.0 -nostdlib+ -unsafe+ -nowarn:0618,0219,0414,0169,0649
+
+[Raw firstpass export DG/Tweening 8 files + Cpp2ILInjected/Cpp2ILHelpers.cs + Properties/AssemblyInfo.cs]
+exit=1, error lines=590, files with errors=8/8
+CS0030=434 CS0122=46 CS0234=38 CS0019=31 CS0117=17 CS1061=9 CS0023=4 CS0103=3 CS0037=2 CS0144=2
+
+[Raw Assembly-CSharp/InteractionOptionButton.cs]
+exit=1, error lines=24
+CS0030=11 CS0433=4 CS0122=3 CS1061=3 CS0037=2 CS0117=1
+
+[With agent-33 overrides (see verification.json)]
+firstpass: exit=0, errors=0, warnings=0 (10 sources)
+InteractionOptionButton: exit=0, errors=0, warnings=0 (1 source)
+API surface diff (metadump, non-compiler-generated members):
+  Assembly-CSharp-firstpass: 149 vs 149 lines, diff=2 (only Cpp2ILInjected.Cpp2ILHelpers base-type token:
+    recovered original has nil base type, source-compiled override has System.Object)
+  InteractionOptionButton: 14 vs 14 lines, diff=0

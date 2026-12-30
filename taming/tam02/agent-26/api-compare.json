@@ -1,0 +1,252 @@
+{
+ "ArinBlinkController": {
+  "orig_fields": 11,
+  "mine_fields": 11,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 8,
+  "mine_methods": 8,
+  "methods_missing_in_mine": [],
+  "methods_extra_in_mine": [],
+  "orig_method_list": [
+   ".ctor()",
+   "BlinkLoop()",
+   "OnDisable()",
+   "OnEnable()",
+   "SetEyeState()",
+   "SetSeasonalClothes()",
+   "StartBlinking()",
+   "StopBlinking()"
+  ],
+  "mine_method_list": [
+   ".ctor()",
+   "BlinkLoop()",
+   "OnDisable()",
+   "OnEnable()",
+   "SetEyeState()",
+   "SetSeasonalClothes()",
+   "StartBlinking()",
+   "StopBlinking()"
+  ]
+ },
+ "ArinBlinkControllerSC": {
+  "orig_fields": 5,
+  "mine_fields": 5,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 7,
+  "mine_methods": 7,
+  "methods_missing_in_mine": [],
+  "methods_extra_in_mine": [],
+  "orig_method_list": [
+   ".ctor()",
+   "BlinkLoop()",
+   "OnDisable()",
+   "OnEnable()",
+   "SetEyeState()",
+   "StartBlinking()",
+   "StopBlinking()"
+  ],
+  "mine_method_list": [
+   ".ctor()",
+   "BlinkLoop()",
+   "OnDisable()",
+   "OnEnable()",
+   "SetEyeState()",
+   "StartBlinking()",
+   "StopBlinking()"
+  ]
+ },
+ "ArinController": {
+  "orig_fields": 11,
+  "mine_fields": 11,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 14,
+  "mine_methods": 14,
+  "methods_missing_in_mine": [],
+  "methods_extra_in_mine": [],
+  "orig_method_list": [
+   ".ctor()",
+   "GetEyeSprite()",
+   "GetEyebrowSprite()",
+   "GetMouthSprite()",
+   "Pick()",
+   "ResetSpecialEffects()",
+   "SetAngry()",
+   "SetClothes()",
+   "SetExpression()",
+   "SetExpression()",
+   "SetHappy()",
+   "SetSad()",
+   "SetShy()",
+   "Start()"
+  ],
+  "mine_method_list": [
+   ".ctor()",
+   "GetEyeSprite()",
+   "GetEyebrowSprite()",
+   "GetMouthSprite()",
+   "Pick()",
+   "ResetSpecialEffects()",
+   "SetAngry()",
+   "SetClothes()",
+   "SetExpression()",
+   "SetExpression()",
+   "SetHappy()",
+   "SetSad()",
+   "SetShy()",
+   "Start()"
+  ]
+ },
+ "ChapterTitle": {
+  "orig_fields": 3,
+  "mine_fields": 3,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 9,
+  "mine_methods": 9,
+  "methods_missing_in_mine": [],
+  "methods_extra_in_mine": [],
+  "orig_method_list": [
+   ".ctor()",
+   "Awake()",
+   "OnDisable()",
+   "OnEnable()",
+   "Refresh()",
+   "Start()",
+   "Title()",
+   "get_Group()",
+   "set_Group()"
+  ],
+  "mine_method_list": [
+   ".ctor()",
+   "Awake()",
+   "OnDisable()",
+   "OnEnable()",
+   "Refresh()",
+   "Start()",
+   "Title()",
+   "get_Group()",
+   "set_Group()"
+  ]
+ },
+ "DataManager": {
+  "orig_fields": 9,
+  "mine_fields": 9,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 16,
+  "mine_methods": 16,
+  "methods_missing_in_mine": [],
+  "methods_extra_in_mine": [],
+  "orig_method_list": [
+   ".cctor()",
+   ".ctor()",
+   "AdvanceGameDate()",
+   "AutoSave()",
+   "Awake()",
+   "GetCurrentFont()",
+   "GetFont()",
+   "LoadData()",
+   "NotifyLanguageChanged()",
+   "PeekSlot()",
+   "SaveData()",
+   "ScheduleNextArinVisit()",
+   "StartNewGame()",
+   "add_OnLanguageChanged()",
+   "get_IsDemo()",
+   "remove_OnLanguageChanged()"
+  ],
+  "mine_method_list": [
+   ".cctor()",
+   ".ctor()",
+   "AdvanceGameDate()",
+   "AutoSave()",
+   "Awake()",
+   "GetCurrentFont()",
+   "GetFont()",
+   "LoadData()",
+   "NotifyLanguageChanged()",
+   "PeekSlot()",
+   "SaveData()",
+   "ScheduleNextArinVisit()",
+   "StartNewGame()",
+   "add_OnLanguageChanged()",
+   "get_IsDemo()",
+   "remove_OnLanguageChanged()"
+  ]
+ },
+ "GameCalendar": {
+  "orig_fields": 1,
+  "mine_fields": 1,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 3,
+  "mine_methods": 3,
+  "methods_missing_in_mine": [],
+  "methods_extra_in_mine": [],
+  "orig_method_list": [
+   ".cctor()",
+   "GetDaysInMonth()",
+   "GetWeekdayIndex()"
+  ],
+  "mine_method_list": [
+   ".cctor()",
+   "GetDaysInMonth()",
+   "GetWeekdayIndex()"
+  ]
+ },
+ "LobbyMenuButton": {
+  "orig_fields": 4,
+  "mine_fields": 4,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 5,
+  "mine_methods": 5,
+  "methods_missing_in_mine": [],
+  "methods_extra_in_mine": [],
+  "orig_method_list": [
+   ".ctor()",
+   "OnButtonClick()",
+   "SetActiveFalse()",
+   "SetActiveTrue()",
+   "Start()"
+  ],
+  "mine_method_list": [
+   ".ctor()",
+   "OnButtonClick()",
+   "SetActiveFalse()",
+   "SetActiveTrue()",
+   "Start()"
+  ]
+ },
+ "PlayerData": {
+  "orig_fields": 172,
+  "mine_fields": 172,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 7,
+  "mine_methods": 7,
+  "methods_missing_in_mine": [],
+  "methods_extra_in_mine": [],
+  "orig_method_list": [
+   ".ctor()",
+   "AddM()",
+   "AddS()",
+   "CanEnterReceptionToday()",
+   "get_SMMax()",
+   "get_shopState()",
+   "set_shopState()"
+  ],
+  "mine_method_list": [
+   ".ctor()",
+   "AddM()",
+   "AddS()",
+   "CanEnterReceptionToday()",
+   "get_SMMax()",
+   "get_shopState()",
+   "set_shopState()"
+  ]
+ }
+}

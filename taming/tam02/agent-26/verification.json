@@ -1,0 +1,705 @@
+{
+ "tool": "Roslyn csc from .NET SDK 10.0.405 (C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll)",
+ "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:9.0 -unsafe+ -nowarn:CS0162,CS0168,CS0219,CS0414,CS0649,CS0108,CS0114,CS0618,CS1998,CS0169,CS0067",
+ "refs": "Unity 6000.0.85f1 Managed/UnityEngine/*.dll + NetStandard 2.1 ref/shims/Extensions/EditorExtensions + new-export Plugins/*.dll + Assembly-CSharp-firstpass.dll (from run 52768422933)",
+ "baseline_tree": "raw new-export scripts (388 files, 1 empty = 387 compiled) + 2 in-memory harness patches needed to get body diagnostics: FertilityCycle.cs invalid Cpp2IL ref-expression parse fix, Spine.Animation/Spine.AnimationState qualification in FacePartTransitions.cs/SelfActions.cs/BodyPoseController.cs",
+ "baseline_json": {
+  "files": 387,
+  "errors": 18376,
+  "error_files": 299,
+  "zero_error_files": 88,
+  "by_code": {
+   "CS0030": 9196,
+   "CS1061": 2287,
+   "CS0019": 2278,
+   "CS0122": 1103,
+   "CS0266": 1049,
+   "CS0037": 826,
+   "CS0029": 378,
+   "CS0023": 280,
+   "CS0117": 270,
+   "CS0104": 189,
+   "CS1510": 92,
+   "CS1503": 77,
+   "CS0234": 48,
+   "CS1950": 43,
+   "CS0165": 34,
+   "CS1678": 33,
+   "CS0191": 32,
+   "CS1661": 30,
+   "CS0177": 22,
+   "CS0123": 19,
+   "CS0079": 16,
+   "CS0269": 15,
+   "CS0272": 14,
+   "CS0103": 13,
+   "CS0716": 11,
+   "CS0426": 4,
+   "CS0149": 3,
+   "CS8172": 3,
+   "CS0161": 3,
+   "CS0246": 2,
+   "CS0020": 2,
+   "CS0128": 2,
+   "CS1686": 1,
+   "CS8174": 1
+  }
+ },
+ "with_agent26_overrides": {
+  "files": 387,
+  "errors": 18260,
+  "error_files": 290,
+  "zero_error_files": 97,
+  "by_code": {
+   "CS0030": 9189,
+   "CS1061": 2282,
+   "CS0019": 2264,
+   "CS0266": 1037,
+   "CS0122": 1028,
+   "CS0037": 826,
+   "CS0029": 378,
+   "CS0023": 278,
+   "CS0117": 269,
+   "CS0104": 189,
+   "CS1510": 92,
+   "CS1503": 77,
+   "CS0234": 48,
+   "CS1950": 43,
+   "CS0165": 34,
+   "CS1678": 33,
+   "CS0191": 32,
+   "CS1661": 30,
+   "CS0177": 22,
+   "CS0123": 19,
+   "CS0079": 16,
+   "CS0269": 15,
+   "CS0272": 14,
+   "CS0103": 13,
+   "CS0716": 11,
+   "CS0426": 4,
+   "CS0149": 3,
+   "CS8172": 3,
+   "CS0161": 3,
+   "CS0020": 2,
+   "CS0246": 2,
+   "CS0128": 2,
+   "CS8174": 1,
+   "CS1686": 1
+  }
+ },
+ "delta": {
+  "errors": -116,
+  "error_files": -9,
+  "zero_error_files": 9
+ },
+ "slice_before": 50,
+ "slice_after": 0,
+ "new_diagnostics_not_in_baseline": 0,
+ "new_diagnostics_sample": [],
+ "files_with_changed_error_counts": [
+  {
+   "file": "ArinBlinkController.cs",
+   "before": 2,
+   "after": 0,
+   "delta": -2,
+   "removed_codes": {
+    "CS0122": 2
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "ArinBlinkControllerSC.cs",
+   "before": 3,
+   "after": 0,
+   "delta": -3,
+   "removed_codes": {
+    "CS0122": 3
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "ArinController.cs",
+   "before": 11,
+   "after": 0,
+   "delta": -11,
+   "removed_codes": {
+    "CS0019": 2,
+    "CS0266": 9
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "ChapterTitle.cs",
+   "before": 3,
+   "after": 0,
+   "delta": -3,
+   "removed_codes": {
+    "CS0122": 2,
+    "CS0030": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "CharacterInteractionMenu.cs",
+   "before": 88,
+   "after": 82,
+   "delta": -6,
+   "removed_codes": {
+    "CS0122": 6
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "ConfirmWindowManager.cs",
+   "before": 15,
+   "after": 13,
+   "delta": -2,
+   "removed_codes": {
+    "CS0122": 2
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "CustomerManager.cs",
+   "before": 30,
+   "after": 29,
+   "delta": -1,
+   "removed_codes": {
+    "CS0122": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "DataManager.cs",
+   "before": 15,
+   "after": 0,
+   "delta": -15,
+   "removed_codes": {
+    "CS0122": 2,
+    "CS0266": 2,
+    "CS1061": 4,
+    "CS0117": 1,
+    "CS0019": 2,
+    "CS0030": 3,
+    "CS0023": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "DialogueTrigger.cs",
+   "before": 124,
+   "after": 119,
+   "delta": -5,
+   "removed_codes": {
+    "CS0122": 5
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "DoorOpen.cs",
+   "before": 3,
+   "after": 2,
+   "delta": -1,
+   "removed_codes": {
+    "CS0122": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "GameCalendar.cs",
+   "before": 14,
+   "after": 0,
+   "delta": -14,
+   "removed_codes": {
+    "CS0023": 1,
+    "CS0030": 3,
+    "CS0019": 9,
+    "CS0266": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "LobbyMenuButton.cs",
+   "before": 1,
+   "after": 0,
+   "delta": -1,
+   "removed_codes": {
+    "CS0019": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "LockerMiniGame/ArinLobbyFlow.cs",
+   "before": 104,
+   "after": 90,
+   "delta": -14,
+   "removed_codes": {
+    "CS0122": 14
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "LockerMiniGame/LobbyLockerDoors.cs",
+   "before": 37,
+   "after": 35,
+   "delta": -2,
+   "removed_codes": {
+    "CS0122": 2
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "LockerMiniGame/WomenRoomGate.cs",
+   "before": 56,
+   "after": 54,
+   "delta": -2,
+   "removed_codes": {
+    "CS0122": 2
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "MapManager.cs",
+   "before": 100,
+   "after": 92,
+   "delta": -8,
+   "removed_codes": {
+    "CS0122": 8
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "PlayerData.cs",
+   "before": 1,
+   "after": 0,
+   "delta": -1,
+   "removed_codes": {
+    "CS1061": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "Reception/Controllers/TurnManager.cs",
+   "before": 11,
+   "after": 10,
+   "delta": -1,
+   "removed_codes": {
+    "CS0122": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "SoundManager.cs",
+   "before": 3,
+   "after": 2,
+   "delta": -1,
+   "removed_codes": {
+    "CS0122": 1
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "WRMY/Lobby/ChatTable.cs",
+   "before": 81,
+   "after": 76,
+   "delta": -5,
+   "removed_codes": {
+    "CS0122": 5
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "WRMY/Lobby/DanaLaundryDay.cs",
+   "before": 45,
+   "after": 38,
+   "delta": -7,
+   "removed_codes": {
+    "CS0122": 7
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "WRMY/Lobby/FertilityCycle.cs",
+   "before": 133,
+   "after": 130,
+   "delta": -3,
+   "removed_codes": {
+    "CS0122": 3
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "WRMY/Lobby/FertilityPage.cs",
+   "before": 162,
+   "after": 159,
+   "delta": -3,
+   "removed_codes": {
+    "CS0122": 3
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "before": 66,
+   "after": 64,
+   "delta": -2,
+   "removed_codes": {
+    "CS0122": 2
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "WRMY/Lobby/LobbyPhaseDisplay.cs",
+   "before": 10,
+   "after": 8,
+   "delta": -2,
+   "removed_codes": {
+    "CS0122": 2
+   },
+   "added_codes": {}
+  },
+  {
+   "file": "WRMY/Lobby/ShopStateVisibility.cs",
+   "before": 1,
+   "after": 0,
+   "delta": -1,
+   "removed_codes": {
+    "CS0122": 1
+   },
+   "added_codes": {}
+  }
+ ],
+ "slice_files": [
+  {
+   "file": "ArinBlinkController.cs",
+   "raw_bytes": 4763,
+   "raw_sha256": "168b8f137d1583283e404bd16628e1d2c0df795e94d4820791a3306bc9138381",
+   "override_bytes": 2270,
+   "override_sha256": "5cc635d0e9524a9941496dd833696e50807e1faa7c40dc7ae43a4de673d58462",
+   "errors_before": 2,
+   "error_codes_before": {
+    "CS0122": 2
+   },
+   "errors_after": 0,
+   "raw_markers": {
+    "il_warn_comments": 2,
+    "note_decompiler_issue": 12,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 8
+   },
+   "override_markers": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   }
+  },
+  {
+   "file": "ArinBlinkControllerSC.cs",
+   "raw_bytes": 3625,
+   "raw_sha256": "42ae505f35aab4c2d8c2ab216ee68869af0501eab630a601f0b44ba26db28bdd",
+   "override_bytes": 1341,
+   "override_sha256": "f9235c5697fd5cf40bcc55ba534fbd49b18c47ff48dd247c406a96523e29b194",
+   "errors_before": 3,
+   "error_codes_before": {
+    "CS0122": 3
+   },
+   "errors_after": 0,
+   "raw_markers": {
+    "il_warn_comments": 2,
+    "note_decompiler_issue": 4,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0
+   },
+   "override_markers": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   }
+  },
+  {
+   "file": "ArinController.cs",
+   "raw_bytes": 7062,
+   "raw_sha256": "5bb01726cfa76b9583439e96a7974fd9dc630045a6403325edad3b7db6e06d5a",
+   "override_bytes": 3031,
+   "override_sha256": "9bc77178b3bc90c2e0c5c805853a9c5119c1da753b2198021845ebf20cc7a1bc",
+   "errors_before": 11,
+   "error_codes_before": {
+    "CS0019": 2,
+    "CS0266": 9
+   },
+   "errors_after": 0,
+   "raw_markers": {
+    "il_warn_comments": 27,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "override_markers": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   }
+  },
+  {
+   "file": "ChapterTitle.cs",
+   "raw_bytes": 4251,
+   "raw_sha256": "b94968a470b030b6a2f97c14a91c2b3b4dd1adff4e9b9fad2f08375af45d714f",
+   "override_bytes": 1644,
+   "override_sha256": "16d47c82dbabf8018f6c9f784365971881730a424c68378bf14c6437663b2e1d",
+   "errors_before": 3,
+   "error_codes_before": {
+    "CS0030": 1,
+    "CS0122": 2
+   },
+   "errors_after": 0,
+   "raw_markers": {
+    "il_warn_comments": 3,
+    "note_decompiler_issue": 7,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 5,
+    "invalid_instruction": 0
+   },
+   "override_markers": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   }
+  },
+  {
+   "file": "DataManager.cs",
+   "raw_bytes": 10452,
+   "raw_sha256": "21ec08dbf074ced759e4c37419b196717bf7f00ae62601ca091bafd9ce75ce74",
+   "override_bytes": 3915,
+   "override_sha256": "46bdfd0cac9e8f8024dd789174718314702ae701ca54959baff45abaeaefeda1",
+   "errors_before": 15,
+   "error_codes_before": {
+    "CS0019": 2,
+    "CS0023": 1,
+    "CS0030": 3,
+    "CS0117": 1,
+    "CS0122": 2,
+    "CS0266": 2,
+    "CS1061": 4
+   },
+   "errors_after": 0,
+   "raw_markers": {
+    "il_warn_comments": 15,
+    "note_decompiler_issue": 9,
+    "cpp2il_using": 1,
+    "throw_null": 1,
+    "unmanaged_load": 3,
+    "invalid_instruction": 1
+   },
+   "override_markers": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   }
+  },
+  {
+   "file": "GameCalendar.cs",
+   "raw_bytes": 2404,
+   "raw_sha256": "7de415103c060c6b629026dc328718728d80420cf6e533d06c23735cff481467",
+   "override_bytes": 437,
+   "override_sha256": "30ca85b3dec7d1030801291e80002c51502f63771c9f0b817fa107e47b470519",
+   "errors_before": 14,
+   "error_codes_before": {
+    "CS0019": 9,
+    "CS0023": 1,
+    "CS0030": 3,
+    "CS0266": 1
+   },
+   "errors_after": 0,
+   "raw_markers": {
+    "il_warn_comments": 18,
+    "note_decompiler_issue": 3,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 2,
+    "invalid_instruction": 0
+   },
+   "override_markers": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   }
+  },
+  {
+   "file": "LobbyMenuButton.cs",
+   "raw_bytes": 1515,
+   "raw_sha256": "386fa5988571dcd68ef49d77282b378e450f1e6a4ef857499e4b64025a292322",
+   "override_bytes": 962,
+   "override_sha256": "447364e463e98125e6cd20fca272aa132299662d6e533ffee2993ed6bc333b05",
+   "errors_before": 1,
+   "error_codes_before": {
+    "CS0019": 1
+   },
+   "errors_after": 0,
+   "raw_markers": {
+    "il_warn_comments": 3,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 1,
+    "invalid_instruction": 0
+   },
+   "override_markers": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   }
+  },
+  {
+   "file": "PlayerData.cs",
+   "raw_bytes": 9632,
+   "raw_sha256": "e40ef5720983a23e56cc687a76a07f10a42dee364e1562478f0f782c619aba7c",
+   "override_bytes": 9116,
+   "override_sha256": "2a426485af2f65de08e08a7666dc484d574d354938d8422a8b057fa6c8f12f88",
+   "errors_before": 1,
+   "error_codes_before": {
+    "CS1061": 1
+   },
+   "errors_after": 0,
+   "raw_markers": {
+    "il_warn_comments": 11,
+    "note_decompiler_issue": 1,
+    "cpp2il_using": 1,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   },
+   "override_markers": {
+    "il_warn_comments": 0,
+    "note_decompiler_issue": 0,
+    "cpp2il_using": 0,
+    "throw_null": 0,
+    "unmanaged_load": 0,
+    "invalid_instruction": 0
+   }
+  }
+ ],
+ "api_surface_compare": {
+  "method": "Compiled the 8 override files with stubs.cs (stub external project types) to agent26-subset.dll (22016 B, sha256 e15e1e3aaa32af67def051b2bdae9f5b14ef2288e86aeba22de0e161731446f4) and compared outer-level .field / .method metadata lines from ilspycmd -il against original new Assembly-CSharp.dll per type.",
+  "result": {
+   "ArinBlinkController": {
+    "orig_fields": 11,
+    "mine_fields": 11,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 8,
+    "mine_methods": 8,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "ArinBlinkControllerSC": {
+    "orig_fields": 5,
+    "mine_fields": 5,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 7,
+    "mine_methods": 7,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "ArinController": {
+    "orig_fields": 11,
+    "mine_fields": 11,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 14,
+    "mine_methods": 14,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "ChapterTitle": {
+    "orig_fields": 3,
+    "mine_fields": 3,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 9,
+    "mine_methods": 9,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "DataManager": {
+    "orig_fields": 9,
+    "mine_fields": 9,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 16,
+    "mine_methods": 16,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "GameCalendar": {
+    "orig_fields": 1,
+    "mine_fields": 1,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 3,
+    "mine_methods": 3,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "LobbyMenuButton": {
+    "orig_fields": 4,
+    "mine_fields": 4,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 5,
+    "mine_methods": 5,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   },
+   "PlayerData": {
+    "orig_fields": 172,
+    "mine_fields": 172,
+    "fields_missing_in_mine": [],
+    "fields_extra_in_mine": [],
+    "orig_methods": 7,
+    "mine_methods": 7,
+    "methods_missing_in_mine": [],
+    "methods_extra_in_mine": []
+   }
+  },
+  "notes": "No missing or extra fields/methods in any of the 8 classes. Deliberate visibility widenings: DataManager.fonts private->internal, PlayerData._shopState private->internal (fixes 66 CS0122 errors in 12 other files). Compiler-generated nested iterator state machines are re-emitted by Roslyn and excluded from outer-level comparison."
+ },
+ "gamecalendar_console_test": {
+  "command": "dotnet run --project C:\\taming-work\\caltest -c Release (GameCalendar.cs + test Main)",
+  "output": [
+   "1/1/1=0",
+   "1/1/2=1",
+   "1/6/12=1",
+   "month lengths: 31 28 31 30 31 30 31 31 30 31 30 31",
+   "bad=0 (weekday increments by 1 mod 7 for every consecutive day across year 1; 1/12/31=0 -> 2/1/1=1)"
+  ]
+ }
+}

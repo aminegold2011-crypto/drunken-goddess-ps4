@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Cpp2ILInjected;
 using UnityEngine;
 using WRMY.Lobby;
 
@@ -39,7 +38,7 @@ public class PlayerData
 	public int visitDecayApplied;
 
 	[SerializeField]
-	public int _shopState;
+	internal int _shopState;
 
 	[Header("Demo")]
 	public bool isDemo;
@@ -471,17 +470,6 @@ public class PlayerData
 
 	public PlayerData()
 	{
-		//IL_04d1: Expected I4, but got I8
-		//IL_0522: Expected I4, but got I8
-		//IL_0054: Expected I4, but got I8
-		//IL_0084: Expected I4, but got I8
-		//IL_009e: Expected I4, but got I8
-		//IL_00ad: Expected I4, but got I8
-		//IL_00f3: Expected I4, but got I8
-		//IL_0367: Expected I4, but got I8
-		//IL_03ad: Expected I4, but got I8
-		//IL_03bc: Expected I4, but got I8
-		//IL_03e1: Expected I4, but got I8
 		List<int> list = new List<int>();
 		unlockedFetishes = list;
 		receptionObedienceLevel = 1;
@@ -544,6 +532,5 @@ public class PlayerData
 		arinTolerance = list10;
 		List<string> list11 = new List<string>();
 		seenTutorials = list11;
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803F2F90");
 	}
 }

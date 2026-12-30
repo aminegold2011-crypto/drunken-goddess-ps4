@@ -1,0 +1,142 @@
+{
+  "agent": 19,
+  "task": "tam02",
+  "branch": "agent-19/help-tam02",
+  "status": "final_pushed",
+  "baseline": {
+    "scripts_root": "Assets/Scripts/Assembly-CSharp",
+    "raw_source_count": 388,
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "source_tree": "agent-37 newpass7 copy (388 .cs) compiled locally with tools/compile_acs.py + Unity 6000.0.85f1 refs (167 refs)",
+    "local_before": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 17041,
+      "files_with_errors": 282
+    },
+    "local_after": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 16970,
+      "files_with_errors": 279
+    },
+    "delta": {
+      "errors": -71,
+      "files_with_errors": -3
+    }
+  },
+  "slice_note": "Original 6-file claim was Reception/UI/ChoiceUI.cs, Reception/UI/CommandButton.cs, Reception/Controllers/DanaController.cs, LockerMiniGame/MazePath.cs, LockerMiniGame/WomenRoomGate.cs, SpineClipRaycastFilter.cs. ChoiceButton was already delivered on origin/agent-34/help-tam02 (dropped to avoid duplicate path); SpineClipRaycastFilter was already delivered on origin/agent-38/help-tam02 (dropped to avoid duplicate path). Remaining active slice: DanaController.cs / WomenRoomGate.cs (continuing).",
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceUI.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceUI.cs",
+      "raw_export_sha256": "7cbe4d283a9c31445298990c80e103a71cfba6ee8e247aa48fe89637be2e48d3",
+      "override_sha256": "659679aaa2740822e8b0bd6d28eae06fe3ab158f926377419ead7093a54ffdfa",
+      "raw_export_bytes": 10990,
+      "override_bytes": 7379,
+      "errors_before": 33,
+      "errors_after": 0,
+      "markers_before": 28,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "confidence": "medium-high; public API and branch structure recovered from IL (RVA 0xd15f0..0xd26d5)",
+      "methods_reconstructed": [
+        "Awake",
+        "Update",
+        "ShowChoice",
+        "Hide",
+        "ClearButtons",
+        "Move",
+        "Confirm",
+        "OnButtonClicked",
+        "ApplySelection",
+        "ShowChoiceItems",
+        "AdjustPanelSize"
+      ],
+      "il_evidence": [
+        "C:\\\\taming\\\\work\\\\il_ChoiceUI.txt (full Reception.UI.ChoiceUI IL from recovered Assembly-CSharp.dll sha256 2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d)",
+        "Reception.UI.ChoiceButton / ChoiceItem IL dumps used for inlined SetLabel/SetSelected/struct fields"
+      ],
+      "inferred_or_reconstructed_details": [
+        "ClearButtons: unresolved call at IL_0005 is activeButtons.GetEnumerator() driving foreach (destroy each activeButton.gameObject); the trailing broken m_CancellationTokenSource store is the inlined List<T>.Clear() body.",
+        "ShowChoice: onSelected callback assignment is dropped by Cpp2IL at start of method (IL_0005..IL_0120); restored onSelected = onSelectedCallback.",
+        "ShowChoice inlines ChoiceButton.SetLabel/SetEnabled; per-item click delegate captures loop index i and calls OnButtonClicked(i).",
+        "OnButtonClicked: recovered IL captures onSelected into a local before clearing buttons/hiding panel and nulling the field; the trailing null-checked call is on that captured local -> action?.Invoke(index).",
+        "ApplySelection: Cpp2IL lost Color operands in the inlined ChoiceButton.SetSelected body; reconstructed as activeButtons[i].SetSelected(i == selectedIndex).",
+        "ShowChoiceItems: unmanaged-load offsets on ChoiceItem struct map to public fields label (+0) and enabled (+1); uses SetLabelText(items[i].label), SetEnabled(items[i].enabled), and selects first enabled item (or 0).",
+        "AdjustPanelSize: lost Vector2.y operand reconstructed as height = max(300f, buttonCount * 300f + 80f) applied with existing sizeDelta.x, then LayoutRebuilder.ForceRebuildLayoutImmediate(panel).",
+        "Update key handling: Left/Right move; Return/KeypadEnter/Z confirm when selectedIndex >= 0 and enabled."
+      ],
+      "notes": "No Cpp2ILHelpers markers, //IL_ annotations or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/MazePath.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/MazePath.cs",
+      "raw_export_sha256": "3c786d186abe4f39a0c02931a74b4e6c86c623344b4b9bdc1fe6d123029628d2",
+      "override_sha256": "a4f4400c12eca6019800154f89cab836e5cf7a0497d9d4f3058ff59fa3a08e0c",
+      "raw_export_bytes": 17200,
+      "override_bytes": 6146,
+      "errors_before": 37,
+      "errors_after": 0,
+      "markers_before": 104,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "confidence": "high for EDT algorithm (standard Felzenszwalb-Huttenlocher squared distance transform) and field/API surface; medium for inferred Mathf.RoundToInt call target",
+      "methods_reconstructed": [
+        "get_Rect",
+        "get_LocalUnitsPerPixel",
+        "Build",
+        "IsSafe",
+        "GoalLocal",
+        "DistanceField",
+        "Intersect",
+        "Edt1D"
+      ],
+      "il_evidence": [
+        "C:\\\\taming\\\\work\\\\il_MazePath.txt (full LockerMiniGame.MazePath IL, RVA 0x141ec4..0x1432c0)"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Build: unresolved native call @1803EDE40 (6 call sites) inferred to be Mathf.RoundToInt(float): textureRect.width/height -> _texW/_texH, textureRect.x/y -> pixel offsets (used as (row+yOff)*texture.width + xOff + col), alphaThreshold*255f -> threshold clamped manually to [1,254].",
+        "Build: unmanaged load [Color32[]+23+idx*4] is pixels[idx].a (alpha byte at offset 3 of Color32); f = 0 when alpha <= threshold else 1e20, with top row, bottom row and rightmost column forced to 0 (IL confirms y==0 || x==_texW-1 || y==_texH-1 skipped; x==0 is not skipped).",
+        "Rect property: exact-type/GetType pattern is Cpp2IL rendering of Transform as RectTransform (returns null and leaves _rt unset when cast fails).",
+        "IsSafe: board.TransformPoint(boardLocal) then Rect.InverseTransformPoint; u=(local.x-rect.xMin)/rect.width, v=(local.y-rect.yMin)/rect.height; pixel = floor(u*_texW), floor(v*_texH); out-of-bounds returns false; returns !(_dist[py*_texW+px] < radiusPx).",
+        "GoalLocal: returns (Vector2) local xy of goal.position transformed into board space, or Vector2.zero when goal/board null.",
+        "DistanceField/Edt1D/Intersect: two-pass 1D squared EDT: n=max(w,h); buffers tmp[n], d[n], v[n], z[n+1]; first pass columns with length h, second pass rows with length w; final result[i]=(float)Math.Sqrt(f[i]). z sentinels are -1e30/+1e30 (exact i8 constants 0xc6293e5939a08cea / 0x46293e5939a08cea). Output-loop advance condition reconstructed as z[k+1] <= i; the recovered IL comparison is a negated cgt (<=), equivalent to the standard < at exact intersection boundaries."
+      ],
+      "notes": "No Cpp2ILHelpers markers, //IL_ annotations or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLogEntry.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLogEntry.cs",
+      "raw_export_sha256": "0379043a2e848e68125f7141500c8b145c40662287ed8d68c7cd965f4833585d",
+      "override_sha256": "182840f6c312be4b05482b43af30bc61c8d5b633ba5f08aca85b0519af5cdb16",
+      "raw_export_bytes": 2129,
+      "override_bytes": 2312,
+      "errors_before": 1,
+      "errors_after": 0,
+      "markers_before": 2,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "confidence": "high for SetText/Update (direct IL); medium for SetOutlineColor argument restoration",
+      "methods_reconstructed": [
+        "get_IsExpired",
+        "SetText",
+        "SetOutlineColor",
+        "Update",
+        ".ctor"
+      ],
+      "il_evidence": [
+        "C:\\\\taming\\\\work\\\\il_SysLogEntry.txt (full Reception.UI.SystemLogEntry IL, RVA 0xdd874..0xddc30)"
+      ],
+      "inferred_or_reconstructed_details": [
+        "SetOutlineColor: recovered IL never loads arg c; it loads an uninitialized object local by address into Shadow.set_effectColor and ends with Cpp2IL non-empty-stack warning (-38). Restored effectColor = c (only semantic use of the Color parameter).",
+        "SetOutlineColor: the Vector2 literal assigned to outline.effectDistance was lost to default(Vector2) in Cpp2IL output. Writing (0,0) would make the new Outline invisible; the AddComponent<Outline>() default (1,-1) is kept by omitting the lost assignment. Visual-only hypothesis.",
+        "Update/SetText: direct match to recovered IL branches (fade-in spawnFadeDuration, hold displayDuration, linear fade-out fadeOutDuration, destroyed at >=1; alpha 0..1 clamp on spawn)."
+      ],
+      "notes": "No Cpp2ILHelpers markers, //IL_ annotations, unsafe code or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
+    }
+  ],
+  "batch2_note": "Follow-up commit adds Reception/UI/SystemLogEntry.cs (1->0 err, 2->0 markers); tree 16971/280 -> 16970/279."
+}

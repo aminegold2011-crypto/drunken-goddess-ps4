@@ -6,11 +6,11 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IEventSystemHandl
 {
 	public enum ButtonType
 	{
-		NewGame = 0,
-		Continue = 1,
-		Settings = 2,
-		Patreon = 3,
-		Exit = 4
+		NewGame,
+		Continue,
+		Settings,
+		Patreon,
+		Exit
 	}
 
 	[SerializeField]
@@ -38,13 +38,11 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IEventSystemHandl
 	{
 		if (normalImage != null)
 		{
-			GameObject gameObject = normalImage.gameObject;
-			gameObject.SetActive(value: true);
+			normalImage.gameObject.SetActive(value: true);
 		}
 		if (highlightImage != null)
 		{
-			GameObject gameObject2 = highlightImage.gameObject;
-			gameObject2.SetActive(value: false);
+			highlightImage.gameObject.SetActive(value: false);
 		}
 	}
 
@@ -52,13 +50,11 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IEventSystemHandl
 	{
 		if (normalImage != null)
 		{
-			GameObject gameObject = normalImage.gameObject;
-			gameObject.SetActive(value: false);
+			normalImage.gameObject.SetActive(value: false);
 		}
 		if (highlightImage != null)
 		{
-			GameObject gameObject2 = highlightImage.gameObject;
-			gameObject2.SetActive(value: true);
+			highlightImage.gameObject.SetActive(value: true);
 		}
 	}
 
@@ -66,59 +62,30 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IEventSystemHandl
 	{
 		if (normalImage != null)
 		{
-			GameObject gameObject = normalImage.gameObject;
-			gameObject.SetActive(value: true);
+			normalImage.gameObject.SetActive(value: true);
 		}
 		if (highlightImage != null)
 		{
-			GameObject gameObject2 = highlightImage.gameObject;
-			gameObject2.SetActive(value: false);
+			highlightImage.gameObject.SetActive(value: false);
 		}
 	}
 
 	public void OnButtonClick()
 	{
-		// Reconstructed from MenuButton.OnButtonClick IL: the decompiler erased the
-		// per-case comparisons into chained `object obj = buttonType - N` temporaries.
-		// Case mapping verified against the ButtonType enum and branch bodies.
-		if (this.fadeInOut != null)
+		if (fadeInOut != null && fadeInOut.IsLoading)
 		{
-			FadeInOut fadeInOut = this.fadeInOut;
-			if (fadeInOut.isLoading)
-			{
-				return;
-			}
+			return;
 		}
 		switch (buttonType)
 		{
 		case ButtonType.NewGame:
 			DataManager.instance.StartNewGame();
-			DataManager instance = DataManager.instance;
-			PlayerData nowPlayer = instance.nowPlayer;
-			nowPlayer.opening = false;
-			this.fadeInOut.FadeOutAndLoadScene("Scenes/Opening");
+			DataManager.instance.nowPlayer.opening = false;
+			fadeInOut.FadeOutAndLoadScene("Scenes/Opening");
 			break;
 		case ButtonType.Continue:
-		{
-			SaveLoadPanel saveLoadPanel = saveLoadWindow;
-			saveLoadPanel.mode = SaveLoadPanel.Mode.Load;
-			saveLoadPanel.background.sprite = saveLoadPanel.loadBackground;
-			int num = PlayerPrefs.GetInt("Language", 1);
-			if (num >= 0)
-			{
-				Sprite[] confirmSprites = saveLoadPanel.confirmSprites;
-				if (num < confirmSprites.Length && confirmSprites[num] != null)
-				{
-					Image image = saveLoadPanel.confirmButton.image;
-					Sprite[] confirmSprites2 = saveLoadPanel.confirmSprites;
-					image.sprite = confirmSprites2[num];
-				}
-			}
-			saveLoadPanel.dialog.SetActive(value: false);
-			saveLoadPanel.contents.SetActive(value: true);
-			saveLoadPanel.Refresh();
+			saveLoadWindow.Open(SaveLoadPanel.Mode.Load);
 			break;
-		}
 		case ButtonType.Settings:
 			settingMenu.SetActive(value: true);
 			Lang.SetActive(value: true);

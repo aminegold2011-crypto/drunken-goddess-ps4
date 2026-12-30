@@ -1,0 +1,232 @@
+{
+  "agent": 46,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-46/help-tam02",
+  "status": "partial",
+  "baseline": {
+    "working_baseline": "agent-36 newpass7 (388 .cs)",
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 17031,
+    "files_with_errors": 282
+  },
+  "harness": {
+    "compile_acs": "C:\\taming\\tools\\compile_acs.py",
+    "unity_refs": "C:\\Unity6000\\Editor\\Data\\Managed (Unity 6000.0.85f1)",
+    "plugins": "C:\\taming\\scripts\\inner\\Assets\\Plugins",
+    "aux_assemblies": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "il": "C:\\taming\\work\\il\\Assembly-CSharp.il (Cpp2IL dump)",
+    "note": "local full-tree compile of newpass7 with overrides overlaid: 16843 errors / 270 files (warnings CS0436 ignored)"
+  },
+  "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "overrides": [
+    {
+      "file": "Reception/Controllers/TurnManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "OnTurnEnded",
+        "OnGameEnded",
+        "EndTurn",
+        "EndGame",
+        "FormatTime"
+      ],
+      "summary": "Restored compiler-generated event add/remove accessors (m_OnTurnEnded/m_OnGameEnded +=/-= value); EndTurn now logs TurnNumber and remaining mm:ss computed from GameState.timeLeftSeconds and invokes m_OnTurnEnded(secondsToConsume); EndGame bool/null/obfuscated sign-bit expressions reduced to direct equivalents; shopState uses public property.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
+      "sha256": "fff2df114f71722cf627ba3316eaae0ff4bf857c9910a98b45804485915e2f61",
+      "bytes": 12464
+    },
+    {
+      "file": "Reception/Utils/DanaVoiceManager.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Awake",
+        "PlayRandomCustomerTouch",
+        "SyncFellatioLoop"
+      ],
+      "summary": "Awake rebuilds clipMap from voiceClips entries and collects keys starting with 'dana.customer_touch' into customerTouchKeys (loop over entries); PlayRandomCustomerTouch uses list.Count; SyncFellatioLoop assigns loopSrc.clip (unresolved native setter @181B31120) and clears it when no clip.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "sha256": "9f78ba204bb101b58ecb7bf78e2a58b4e887ad5cc8ee33e9f1cee06e5d89a770",
+      "bytes": 6056
+    },
+    {
+      "file": "Reception/Utils/TurnManagerDebugUI.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "OnGUI"
+      ],
+      "summary": "Restored early-return when Screen.height-20 < 700; BeginArea uses screen-inset Rect (Cpp2IL lost Rect literal); labels interpolate TurnManager.Instance.TurnNumber / IsEnded / obedienceLevel / obedienceExp / arousal; sliders cast to int; 4-slot guest loop restored with Slot n/Empty/gender cycle, sus+10 and Face1State increment.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "sha256": "3f415c92edeff8179ffb725d01ab8a67c607cf8484233b3390ba0709bd2bd59d",
+      "bytes": 7672
+    },
+    {
+      "file": "Reception/Utils/ReceptionSfxManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Awake",
+        "orderReactionCo.MoveNext"
+      ],
+      "summary": "Awake loop over vibeSrc/actionSrc/timeSrc sets playOnAwake/loop/spatialBlend/volume from loopVolumeScale; touchClips loop fills touchMap keyed by commandId; reaction coroutine MoveNext returns false on destroyed owner instead of throwing NullReferenceException artifact.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "sha256": "9917e655b2695a6d596008ac5872ab76e85157802823d35d8046a4b49b726c84",
+      "bytes": 14141
+    },
+    {
+      "file": "Reception/Data/GameState.cs",
+      "baseline_errors": 17,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "HasGuestAtCounter",
+        "GetTier",
+        "GetExpProgress01",
+        "TryLevelUpOnOrgasm",
+        "AddExp",
+        "FormatOrgasm",
+        "ApplyWaitDecay",
+        "GetGuest",
+        "ChangeArousal"
+      ],
+      "summary": "Restored loop bounds for route1 slots (for i<4, slotIndex=i+1, route1TriggerTime=-1), HasGuestAtCounter hypothesis route1Status==AtCounter; GetTier >25 maps to Tier6; orgasm-level caps 20 demo / 30 full; AddExp clamps at 100 and returns when level>=cap; FormatOrgasm uses F1%; ApplyWaitDecay uses RoundToInt(num2)-arousal (hypothesis for lost native call @180405B20); GetGuest guards (uint)(slotIndex-1)<=3u; ChangeArousal clamps 0..100 and calls CheckArousalThreshold(prev,num).",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/GameState.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GameState.cs",
+      "sha256": "5aef6dd40ba35fd858089627bacb3dd4fa5d75a9fdcf1bb3d90b9734b10bab00",
+      "bytes": 11516
+    },
+    {
+      "file": "Reception/UI/GuestInfoRow.cs",
+      "baseline_errors": 14,
+      "after_errors": 0,
+      "confidence": "medium",
+      "methods": [
+        "UpdateRow",
+        "GetStatusText"
+      ],
+      "summary": "UpdateRow sets slot number, color per route1 state/outcome (Color literals lost by Cpp2IL: yellow pending (1,235/255,4/255), green Success, red Fail, white default - hypothesis), gender/suspicion/status labels via LangManager keys; GetStatusText maps isExposed/route1Status/face1State to guest.status.* keys and empty string otherwise.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoRow.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoRow.cs",
+      "sha256": "6609dcf72491cae525ff132d1f858c52cb49c09626f1bb5793640128478f1597",
+      "bytes": 3214
+    },
+    {
+      "file": "Reception/Utils/SequenceDemo.cs",
+      "baseline_errors": 14,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "OnGUI",
+        "StartDanaFaceSequence",
+        "StartGuestSuspicionSequence"
+      ],
+      "summary": "Replaced inaccessible private Sequence.running/host inspections with public Sequence.Stop()/IsRunning/IsFinished; restored OnGUI debug panel with lost Rect literal hypothesized as bottom-left (10, height-180, 360, 170); removed Cpp2IL null-check noise in step lambdas.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/SequenceDemo.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SequenceDemo.cs",
+      "sha256": "c58202e41b5f7d98049a55aa05fa1545ce22a68939e43da3d7ff5d4ebfd2375a",
+      "bytes": 5309
+    },
+    {
+      "file": "WRMY/Lobby/LockedHint.cs",
+      "baseline_errors": 20,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "Icons",
+        "Add",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnDisable",
+        "Boot",
+        "OnSceneLoaded"
+      ],
+      "summary": "Restored the 5x2 icon->unlock-key table from .cctor ldstr pairs (Sensitivity_X/ero_secret, H-status_X/h_status1, H-status_O/h_status1, H-status2_X/h_status2, Fertility/fertility); OnSceneLoaded scans Lobby-scene transforms under parent 'Icons' and attaches LockedHint via Add; tooltip uses UIText.Get('ero.hint.'+id) and HintTooltip.Show/Hide when EroUnlocks.IsUnlocked(id) is false.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LockedHint.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LockedHint.cs",
+      "sha256": "1e187ef99ee0a106fce79c1f19304f3f75dcf41f8fcfe5f866e0e1d71a823b4c",
+      "bytes": 2839
+    },
+    {
+      "file": "WRMY/Lobby/BlockedSpot.cs",
+      "baseline_errors": 24,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "OnPointerClick",
+        "ClickRoutine",
+        "MarkSeen",
+        "Today"
+      ],
+      "summary": "Restored speaker/click coroutine (ShowPlayer(spotKey), WaitUntilArrived, first/again dialogue via DialogueManager.ShowDialogue, busy flag reset); uses public DialogueManager.IsOpen instead of inaccessible isDialogue; MarkSeen resets seenToday hash when date (yyyymmdd from nowPlayer) changes; default againDialogue from .ctor literal 'Map/not_yet' (hypothesis on which field).",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
+      "sha256": "bc974614802279b07da1c1aa11a4d63fdd8a1afaef29f4bc8ccbf975af2cb5b5",
+      "bytes": 2137
+    },
+    {
+      "file": "PointerOver3.cs",
+      "baseline_errors": 22,
+      "after_errors": 0,
+      "confidence": "medium",
+      "methods": [
+        "Awake",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnDisable",
+        "Start"
+      ],
+      "summary": "Awake builds targetObjects (defaults to own transform when list empty) and captures original localScales; OnPointerEnter scales to originalScale*hoverScale (HYPOTHESIS: Vector3 op_Multiply lost in Cpp2IL; hoverScale field unused in IL); OnPointerExit/OnDisable restore original scale; Start sets alphaHitTestMinimumThreshold=0.01f when sprite texture is readable.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
+      "sha256": "d8f64660787e2bdd78dcc3f11b0e20c343ad2abdc391ed8361a504e291f3f8c9",
+      "bytes": 1997
+    },
+    {
+      "file": "PussyCutNarration.cs",
+      "baseline_errors": 18,
+      "after_errors": 0,
+      "confidence": "medium",
+      "methods": [
+        "Update",
+        "Build",
+        "RefreshText",
+        "ResolveState"
+      ],
+      "summary": "Build creates the narration Text child under arinText.rectTransform (GameObject 'PussyNarration' with RectTransform/CanvasGroup/Text), copies fontSize/alignment/richText/wrap/color, raycastTarget=false; Update fades CanvasGroup alpha via MoveTowards step Time.deltaTime*6 (HYPOTHESIS for lost compare @181F44CD0), target 1 when PussyShown && ArinText empty && !RageReaction.IsPlaying && !IsChangingPose; RefreshText uses fontSize*0.8f size tag around italic title (HYPOTHESIS lost call @1803EDE40); ResolveState uses public PartCondition.AnyInPain and state.lastActionRejected/rageCount/relaxation thresholds -> angry/flinch/wet2/wet1/relaxed/dry.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
+      "sha256": "cfc7b8aed408db9af17f5ed2abed22b87fc2de464eee843deb66f7847507bab8",
+      "bytes": 5010
+    },
+    {
+      "file": "PlayerManager.cs",
+      "baseline_errors": 19,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "Start",
+        "InitializePlayers",
+        "ShowPlayer",
+        "WaitUntilArrived",
+        "FinishFade",
+        "FadeTransition"
+      ],
+      "summary": "InitializePlayers loops playerList into players dict by key (playerImage, SetActive(true)); ShowPlayer holds MapClickGuard for fadeDuration+0.05s, stops pending fade via FinishFade, plays SE and starts FadeTransition when key exists; FadeTransition crossfades alpha (Color fields lost by Cpp2IL; white default for no active player, 1f-t / t hypothesis); FinishFade snaps old alpha 0 / new alpha 1 (hypothesis for lost literals); WaitUntilArrived yields until currentFadeCoroutine null.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+      "sha256": "f8f33bb1d4950d34a8fdcf41d48600d5c06be7687656a3e7d6ae1ef35f6103b1",
+      "bytes": 4824
+    }
+  ]
+}
