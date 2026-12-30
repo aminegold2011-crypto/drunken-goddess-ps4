@@ -1,0 +1,78 @@
+{
+  "schema": "dgps4.gameplay.boot-flow-trace/1",
+  "name": "28_title_credits_open",
+  "description": "Button_Credits calls OpenCreditsDialog(WB_Credits_C, 120); dialog return path is open (p03_o1).",
+  "initial": {
+    "world_options": "",
+    "boot_flow": {
+      "played_flag": 0,
+      "saved_token": null,
+      "dev_token": null
+    },
+    "settings": {
+      "no_language_select": false,
+      "saved_culture": null,
+      "boot_notice_autoadvance": false,
+      "culture": "en"
+    },
+    "save": {
+      "data_exists": false,
+      "challenge_exists": false,
+      "continue_prepare_ok": false,
+      "challenge_continue_prepare_ok": false
+    }
+  },
+  "events": [
+    {
+      "event": "language_decided",
+      "index": 0
+    },
+    {
+      "event": "natural_end"
+    },
+    {
+      "event": "credits"
+    }
+  ],
+  "expected": {
+    "states": [
+      "engine_preinit",
+      "boot_beginplay",
+      "language_select",
+      "boot_notice_logo",
+      "title_wait_delay",
+      "title_menu",
+      "title_credits_dialog"
+    ],
+    "transitions": [
+      "t_engine_to_boot_map",
+      "t_boot_begin_gate_true",
+      "t_lang_decided",
+      "t_notice_natural_end",
+      "t_title_show",
+      "t_title_credits"
+    ],
+    "final": {
+      "state": "title_credits_dialog",
+      "culture": "en",
+      "boot_logo_variant": "EN",
+      "title_logo_index": 0,
+      "boot_flow_played_flag": 1,
+      "save_data_exists": false,
+      "continue_enabled_at_construct": false,
+      "language_deleted_on_save_clear": false,
+      "main_game_options": null,
+      "main_game_options_source": null,
+      "quit_called": false,
+      "urls_launched": [],
+      "open_flags": [],
+      "difficulty_selected": null,
+      "inferred_transitions_taken": [],
+      "open_transitions_taken": [],
+      "language_selected_index": 0,
+      "boot_notice_shown": true,
+      "language_select_shown": true,
+      "title_entered": true
+    }
+  }
+}

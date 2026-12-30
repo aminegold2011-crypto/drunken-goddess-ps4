@@ -1,0 +1,61 @@
+{
+  "schema": "dgps4.gameplay.boot-flow-trace/1",
+  "name": "07_gate_from_menu_case_insensitive",
+  "description": "World option From=mEnu matches case-insensitively via option extractor + stricmp: ShouldPlayBootFlow returns false before touching the played flag; direct ShowTitle path. played_flag remains 0.",
+  "initial": {
+    "world_options": "From=mEnu?Foo=Bar",
+    "boot_flow": {
+      "played_flag": 0,
+      "saved_token": null,
+      "dev_token": null
+    },
+    "settings": {
+      "no_language_select": false,
+      "saved_culture": null,
+      "boot_notice_autoadvance": false,
+      "culture": "en"
+    },
+    "save": {
+      "data_exists": false,
+      "challenge_exists": false,
+      "continue_prepare_ok": false,
+      "challenge_continue_prepare_ok": false
+    }
+  },
+  "events": [],
+  "expected": {
+    "states": [
+      "engine_preinit",
+      "boot_beginplay",
+      "title_wait_delay",
+      "title_menu"
+    ],
+    "transitions": [
+      "t_engine_to_boot_map",
+      "t_boot_begin_gate_false",
+      "t_title_show"
+    ],
+    "final": {
+      "state": "title_menu",
+      "culture": "en",
+      "boot_logo_variant": null,
+      "title_logo_index": 0,
+      "boot_flow_played_flag": 0,
+      "save_data_exists": false,
+      "continue_enabled_at_construct": false,
+      "language_deleted_on_save_clear": false,
+      "main_game_options": null,
+      "main_game_options_source": null,
+      "quit_called": false,
+      "urls_launched": [],
+      "open_flags": [],
+      "difficulty_selected": null,
+      "inferred_transitions_taken": [],
+      "open_transitions_taken": [],
+      "language_selected_index": null,
+      "boot_notice_shown": false,
+      "language_select_shown": false,
+      "title_entered": true
+    }
+  }
+}

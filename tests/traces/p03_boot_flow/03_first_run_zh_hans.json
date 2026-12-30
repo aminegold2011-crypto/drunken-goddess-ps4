@@ -1,0 +1,73 @@
+{
+  "schema": "dgps4.gameplay.boot-flow-trace/1",
+  "name": "03_first_run_zh_hans",
+  "description": "First boot, user selects zh-Hans (index 2): StartsWith('zh-Hans', ignore-case) -> SC boot logo; WB_Title_Logo switcher index 2.",
+  "initial": {
+    "world_options": "",
+    "boot_flow": {
+      "played_flag": 0,
+      "saved_token": null,
+      "dev_token": null
+    },
+    "settings": {
+      "no_language_select": false,
+      "saved_culture": null,
+      "boot_notice_autoadvance": false,
+      "culture": "en"
+    },
+    "save": {
+      "data_exists": false,
+      "challenge_exists": false,
+      "continue_prepare_ok": false,
+      "challenge_continue_prepare_ok": false
+    }
+  },
+  "events": [
+    {
+      "event": "language_decided",
+      "index": 2
+    },
+    {
+      "event": "natural_end"
+    }
+  ],
+  "expected": {
+    "states": [
+      "engine_preinit",
+      "boot_beginplay",
+      "language_select",
+      "boot_notice_logo",
+      "title_wait_delay",
+      "title_menu"
+    ],
+    "transitions": [
+      "t_engine_to_boot_map",
+      "t_boot_begin_gate_true",
+      "t_lang_decided",
+      "t_notice_natural_end",
+      "t_title_show"
+    ],
+    "final": {
+      "state": "title_menu",
+      "culture": "zh-Hans",
+      "boot_logo_variant": "SC",
+      "title_logo_index": 2,
+      "boot_flow_played_flag": 1,
+      "save_data_exists": false,
+      "continue_enabled_at_construct": false,
+      "language_deleted_on_save_clear": false,
+      "main_game_options": null,
+      "main_game_options_source": null,
+      "quit_called": false,
+      "urls_launched": [],
+      "open_flags": [],
+      "difficulty_selected": null,
+      "inferred_transitions_taken": [],
+      "open_transitions_taken": [],
+      "language_selected_index": 2,
+      "boot_notice_shown": true,
+      "language_select_shown": true,
+      "title_entered": true
+    }
+  }
+}

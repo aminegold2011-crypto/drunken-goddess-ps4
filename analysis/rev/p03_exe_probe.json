@@ -1,0 +1,2512 @@
+{
+  "schema": "dgps4.rev.boot-flow-exe-probe.v1",
+  "task": "p03",
+  "agent": "agent-10",
+  "generator": "tools/rev/p03_boot_flow_probe.py",
+  "exe": {
+    "file_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "entry_rva": "0x67cb628",
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": "0x1000",
+        "virtual_size": "0x68efbac",
+        "raw_pointer": "0x600",
+        "raw_size": "0x68efc00"
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": "0x68f1000",
+        "virtual_size": "0x1d3adec",
+        "raw_pointer": "0x68f0200",
+        "raw_size": "0x1d3ae00"
+      },
+      {
+        "name": ".data",
+        "virtual_address": "0x862c000",
+        "virtual_size": "0x5478e8",
+        "raw_pointer": "0x862b000",
+        "raw_size": "0x1cb600"
+      },
+      {
+        "name": ".pdata",
+        "virtual_address": "0x8b74000",
+        "virtual_size": "0x53fa0c",
+        "raw_pointer": "0x87f6600",
+        "raw_size": "0x53fc00"
+      },
+      {
+        "name": ".msvcjmc",
+        "virtual_address": "0x90b4000",
+        "virtual_size": "0x8",
+        "raw_pointer": "0x8d36200",
+        "raw_size": "0x200"
+      },
+      {
+        "name": "_RDATA",
+        "virtual_address": "0x90b5000",
+        "virtual_size": "0x5d410",
+        "raw_pointer": "0x8d36400",
+        "raw_size": "0x5d600"
+      },
+      {
+        "name": ".rsrc",
+        "virtual_address": "0x9113000",
+        "virtual_size": "0x8c6ec",
+        "raw_pointer": "0x8d93a00",
+        "raw_size": "0x8c800"
+      },
+      {
+        "name": ".reloc",
+        "virtual_address": "0x91a0000",
+        "virtual_size": "0x23d218",
+        "raw_pointer": "0x8e20200",
+        "raw_size": "0x23d400"
+      }
+    ]
+  },
+  "scan_method": {
+    "call_sites": "linear byte scan of .text for 0xE8/0xE9 rel32 resolving exactly to a listed target VA",
+    "ref_sites": "linear byte scan of .text for REX.W 0x8D RIP-relative LEA resolving exactly to a listed string/function VA",
+    "pdata_entries": 458625
+  },
+  "strings": [
+    {
+      "id": "class_bootflow_utf16",
+      "va": "0x14785cbd0",
+      "encoding": "utf-16-le",
+      "text": "BCS_BootFlowSubsystem",
+      "byte_length": 42,
+      "sha256": "15ee8263550c99447efa5b3eb25e3416c7189a722696cb84f70fc56d79a68a76"
+    },
+    {
+      "id": "class_bootnotice_utf16",
+      "va": "0x14785d168",
+      "encoding": "utf-16-le",
+      "text": "BCS_BootNoticeWidget",
+      "byte_length": 40,
+      "sha256": "8652bdd135f15e5fb504776ef8aa67b61aac4b23fbe0e263dbb6501e0d4b498b"
+    },
+    {
+      "id": "class_langselect_utf16",
+      "va": "0x147913100",
+      "encoding": "utf-16-le",
+      "text": "BCS_LanguageSelectWidget",
+      "byte_length": 48,
+      "sha256": "8a122402ed1f9747469a7d9e2bd85efd22febebf0debbf8eae4f8f01ea38c761"
+    },
+    {
+      "id": "class_langselect_utf16_alt",
+      "va": "0x1478ef8a2",
+      "encoding": "utf-16-le",
+      "text": "BCS_LanguageSelectWidget",
+      "byte_length": 48,
+      "sha256": "8a122402ed1f9747469a7d9e2bd85efd22febebf0debbf8eae4f8f01ea38c761"
+    },
+    {
+      "id": "fname_handle_lang_decided",
+      "va": "0x14793dab0",
+      "encoding": "ascii",
+      "text": "HandleLanguageDecided",
+      "byte_length": 21,
+      "sha256": "2345d4e9c26264ebbf564783479c34a754f7de883be9961f3d8833283143543d"
+    },
+    {
+      "id": "fname_handle_lang_decided_alt",
+      "va": "0x14784f1f0",
+      "encoding": "ascii",
+      "text": "HandleLanguageDecided",
+      "byte_length": 21,
+      "sha256": "2345d4e9c26264ebbf564783479c34a754f7de883be9961f3d8833283143543d"
+    },
+    {
+      "id": "delegate_on_lang_decided_sig",
+      "va": "0x1478ee4a4",
+      "encoding": "ascii",
+      "text": "OnLanguageDecided__DelegateSignature",
+      "byte_length": 36,
+      "sha256": "6d03e4974bc7c482a9437e37d390809281fba273f340ef7e6d7836a0c2f9c23f"
+    },
+    {
+      "id": "name_on_lang_decided",
+      "va": "0x1478eee20",
+      "encoding": "ascii",
+      "text": "OnLanguageDecided",
+      "byte_length": 17,
+      "sha256": "2fcc213d6c16fd69e952954d00ddce29e7c648c4036353dfd6366386b02f7203"
+    },
+    {
+      "id": "name_decide_button",
+      "va": "0x1478eee60",
+      "encoding": "ascii",
+      "text": "DecideButton",
+      "byte_length": 12,
+      "sha256": "b59e0388be076a2ae6d264c1ceae43c798150283631c9105cbdd8cc0d0eb00fc"
+    },
+    {
+      "id": "fname_set_lang_index",
+      "va": "0x14792a848",
+      "encoding": "ascii",
+      "text": "SetLanguageByIndex",
+      "byte_length": 18,
+      "sha256": "a7317d5b01aadd3e8dca8906aab78124ed221df2463b1458b63c10d9e22e7a50"
+    },
+    {
+      "id": "name_menu_utf16",
+      "va": "0x14793dac8",
+      "encoding": "utf-16-le",
+      "text": "Menu",
+      "byte_length": 8,
+      "sha256": "3b1eeb6ac1931a24c9d9914c2360029c94bf7a29ab8fd0296e352d96ec1ae3ba"
+    },
+    {
+      "id": "name_from_utf16",
+      "va": "0x146964608",
+      "encoding": "utf-16-le",
+      "text": "From",
+      "byte_length": 8,
+      "sha256": "6012643094a4eb06837b0a4e70c96ebbd1ba1df75a5c40dcd98fac8864779779"
+    },
+    {
+      "id": "name_no_language_select_utf16",
+      "va": "0x14793abc0",
+      "encoding": "utf-16-le",
+      "text": "NoLanguageSelect",
+      "byte_length": 32,
+      "sha256": "3eae77df8c4f9edd9cc186ea57a02bbd52e08158f6e9860a16ba69f3887d6b61"
+    },
+    {
+      "id": "name_boot_notice_autoadvance_utf16",
+      "va": "0x14793db58",
+      "encoding": "utf-16-le",
+      "text": "BootNoticeAutoAdvance",
+      "byte_length": 42,
+      "sha256": "d9238feef246af656894202e8c638b5b151e6df03854fb2bc6de8c16980739f5"
+    },
+    {
+      "id": "fname_handle_logo_movie_end",
+      "va": "0x14793dad8",
+      "encoding": "ascii",
+      "text": "HandleLogoMovieEndReached",
+      "byte_length": 25,
+      "sha256": "6fe7d22d30ac78484b01e15958af8fc970ed1da21e33640859cdfab6b4af2764"
+    },
+    {
+      "id": "lang_ja_utf16",
+      "va": "0x14719cfd4",
+      "encoding": "utf-16-le",
+      "text": "ja",
+      "byte_length": 4,
+      "sha256": "3e60d7dbbcea439b9245d13e4d331df988578d5d470b61b216feabedd2b1c17d"
+    },
+    {
+      "id": "lang_zh_hans_utf16",
+      "va": "0x14793aac0",
+      "encoding": "utf-16-le",
+      "text": "zh-Hans",
+      "byte_length": 14,
+      "sha256": "ff65567ca16dfb3217589936d1debe6478c43d80135556b19f20c37e7c90ccf0"
+    },
+    {
+      "id": "lang_zh_cn_utf16",
+      "va": "0x14793db88",
+      "encoding": "utf-16-le",
+      "text": "zh-CN",
+      "byte_length": 10,
+      "sha256": "ffd380ed9b8eba9541aa87bb65c467265db54e6d1c2866a197473fb79fbd487e"
+    },
+    {
+      "id": "lang_zh_sg_utf16",
+      "va": "0x14793db98",
+      "encoding": "utf-16-le",
+      "text": "zh-SG",
+      "byte_length": 10,
+      "sha256": "4df48c3a2c3f13d7c1fc8e80b00ce21e1e995bb75b9acf4f174db0955f15c098"
+    },
+    {
+      "id": "name_system_data_utf16",
+      "va": "0x14793aa88",
+      "encoding": "utf-16-le",
+      "text": "SystemData",
+      "byte_length": 20,
+      "sha256": "e04e757df620979ee4f5ca14ed9f1ce54e852deeaf6872a7d2ef248f0c3251b0"
+    },
+    {
+      "id": "name_startup_movies_ascii",
+      "va": "0x14716d4d8",
+      "encoding": "ascii",
+      "text": "StartupMovies",
+      "byte_length": 13,
+      "sha256": "89ac3c598af4cb6758426e3060b2566bd4db00971ea894e360aa2a55fe16abc9"
+    }
+  ],
+  "functions": [
+    {
+      "id": "bootflow_static_class",
+      "symbol": "BCS_BootFlowSubsystem::StaticClass",
+      "va": "0x144cc4200",
+      "size": 225,
+      "code_sha256": "f70839d4a77f701c38e8a78e69f670db9544313b2cf0c56e550fc78bf51171b7",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144cc4200",
+          "0x144cc42e1"
+        ]
+      ]
+    },
+    {
+      "id": "bootnotice_static_class",
+      "symbol": "BCS_BootNoticeWidget::StaticClass",
+      "va": "0x144cc4710",
+      "size": 225,
+      "code_sha256": "a817503e09633575fbefa5e460ebe02add90511ecbcd5d946c50118e09d14fd3",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144cc4710",
+          "0x144cc47f1"
+        ]
+      ]
+    },
+    {
+      "id": "bootnotice_cdo_ctor",
+      "symbol": "BCS_BootNoticeWidget::CDOConstructor",
+      "va": "0x144cc9220",
+      "size": 171,
+      "code_sha256": "fbad251096b45e32e2f5f39852bc41c5c50858424ce0f9755c17800e08b18673",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144cc9220",
+          "0x144cc92cb"
+        ]
+      ]
+    },
+    {
+      "id": "bootnotice_finish_helper",
+      "symbol": "BCS_BootNoticeWidget::FinishHelper_144CCC4C0",
+      "va": "0x144ccc4c0",
+      "size": 55,
+      "code_sha256": "811aa05065823e2435918c5166ef761d595414628bfc0db3b4de55daec5d546c",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144ccc4c0",
+          "0x144ccc4f7"
+        ]
+      ]
+    },
+    {
+      "id": "bootnotice_begin_thunk",
+      "symbol": "BCS_BootNoticeWidget::BeginLogoMovie_thunk",
+      "va": "0x144ccd5a0",
+      "size": 133,
+      "code_sha256": "82b9e59e0600f4aa1be3c819dd302bf5445787f2235166c5031e012ed1eed6c7",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144ccd5a0",
+          "0x144ccd625"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_decided_thunk",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::HandleLanguageDecided_thunk",
+      "va": "0x144ccf200",
+      "size": 26,
+      "code_sha256": "6aa283d7b6efb00103c53d06c77d4e8ec3d21a3d413caa995a573473445be87e",
+      "pdata_entry": false,
+      "pdata_chunks": []
+    },
+    {
+      "id": "bootnotice_end_thunk",
+      "symbol": "BCS_BootNoticeWidget::HandleLogoMovieEndReached_thunk",
+      "va": "0x144ccf220",
+      "size": 26,
+      "code_sha256": "b36e51a2e8d22643e6522ba7d9404af79c75abc1c0074042b73f54a96fca0f4e",
+      "pdata_entry": false,
+      "pdata_chunks": []
+    },
+    {
+      "id": "bootflow_has_played_thunk",
+      "symbol": "BCS_BootFlowSubsystem::HasPlayedBootFlow_thunk",
+      "va": "0x144ccf540",
+      "size": 29,
+      "code_sha256": "8f4cb520b92816bad3ba662aabc115b92bad68322710fbbf7a53e4544e042382",
+      "pdata_entry": false,
+      "pdata_chunks": []
+    },
+    {
+      "id": "bootflow_should_thunk",
+      "symbol": "BCS_BootFlowSubsystem::ShouldPlayBootFlow_thunk",
+      "va": "0x144cd22d0",
+      "size": 132,
+      "code_sha256": "c1f1595f8d60b875a989a6ff1b98523a2850f6ed1a31eb16aa86007ac68db9c9",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144cd22d0",
+          "0x144cd2354"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_show_thunk",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::ShowFirstLanguageSelectIfNeeded",
+      "va": "0x144cd2360",
+      "size": 284,
+      "code_sha256": "03bd6ecd64d6d38704ff3e0524e9c5ba253cc72e6b5eb2f2212918550ec98fe2",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144cd2360",
+          "0x144cd247c"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_class",
+      "symbol": "BCS_LanguageSelectWidget::StaticClass",
+      "va": "0x144d05fa0",
+      "size": 221,
+      "code_sha256": "f4f0a102794561d22c982fe55173f3e8cf7ba6a4a1638b01379d4dfea351c9f3",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144d05fa0",
+          "0x144d0607d"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_ctor",
+      "symbol": "BCS_LanguageSelectWidget::ctor",
+      "va": "0x144d0ed30",
+      "size": 161,
+      "code_sha256": "142b78fa893bf05d4eb039ea9ace886359985cf8e7c3266b70a273c098259fce",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144d0ed30",
+          "0x144d0edd1"
+        ]
+      ]
+    },
+    {
+      "id": "settings_find_culture",
+      "symbol": "BCS_UserSettingsSubsystem::FindCultureIndex_144DB3C30",
+      "va": "0x144db3c30",
+      "size": 173,
+      "code_sha256": "25b64b7a2085b43c602d8ffb9f4704059bbd2c702c6e5d607ea991607cb88aa7",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144db3c30",
+          "0x144db3cdd"
+        ]
+      ]
+    },
+    {
+      "id": "settings_delete_lang",
+      "symbol": "BCS_UserSettingsSubsystem::DeleteSavedLanguage",
+      "va": "0x144dbd7d0",
+      "size": 118,
+      "code_sha256": "2841b7f4fc8cfe581589f25ccd155aedabd6dafb4e88fb6b26cdce1552c27054",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dbd7d0",
+          "0x144dbd846"
+        ]
+      ]
+    },
+    {
+      "id": "settings_get",
+      "symbol": "BCS_UserSettingsSubsystem::Get_144DBDC30",
+      "va": "0x144dbdc30",
+      "size": 152,
+      "code_sha256": "af1b2303c18479bf2a917dccc331c35959c9fb7197f8e5d14a3d79c182d977d7",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dbdc30",
+          "0x144dbdcc8"
+        ]
+      ]
+    },
+    {
+      "id": "settings_get_cur_lang",
+      "symbol": "BCS_UserSettingsSubsystem::GetCurrentLanguageIndex",
+      "va": "0x144dbdcd0",
+      "size": 209,
+      "code_sha256": "4cee8035111f5d73cba80d0bf600791de26e129c141a13ee9ecd30e989d06042",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dbdcd0",
+          "0x144dbdcf1"
+        ],
+        [
+          "0x144dbdcf1",
+          "0x144dbdd4c"
+        ],
+        [
+          "0x144dbdd4c",
+          "0x144dbdda1"
+        ]
+      ]
+    },
+    {
+      "id": "settings_default_culture",
+      "symbol": "BCS_UserSettingsSubsystem::GetDefaultCulture",
+      "va": "0x144dbddb0",
+      "size": 2161,
+      "code_sha256": "a128a15d383b6d0bf5e9c5de14883e99f3b2e708f5dab83ff58c37f6b511b2f1",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dbddb0",
+          "0x144dbdec0"
+        ],
+        [
+          "0x144dbdec0",
+          "0x144dbdf7a"
+        ],
+        [
+          "0x144dbdf7a",
+          "0x144dbe143"
+        ],
+        [
+          "0x144dbe143",
+          "0x144dbe5f7"
+        ],
+        [
+          "0x144dbe5f7",
+          "0x144dbe608"
+        ],
+        [
+          "0x144dbe608",
+          "0x144dbe621"
+        ]
+      ]
+    },
+    {
+      "id": "settings_candidate_list",
+      "symbol": "BCS_UserSettingsSubsystem::GetCandidateList_144DBF460",
+      "va": "0x144dbf460",
+      "size": 179,
+      "code_sha256": "9902111d690f321411d8ef8a5ff7eff1fd1103cb2dc7941a9e14f2831dc6ade3",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dbf460",
+          "0x144dbf513"
+        ]
+      ]
+    },
+    {
+      "id": "settings_needs_lang",
+      "symbol": "BCS_UserSettingsSubsystem::NeedsFirstLanguageSelect",
+      "va": "0x144dc0750",
+      "size": 54,
+      "code_sha256": "9b24a56d1df90a337b5a86819598de2a83e4b97c1342880768df606c1063f9a4",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dc0750",
+          "0x144dc0786"
+        ]
+      ]
+    },
+    {
+      "id": "settings_apply_lang_entry",
+      "symbol": "BCS_UserSettingsSubsystem::ApplyLanguageEntry_144DC1920",
+      "va": "0x144dc1920",
+      "size": 151,
+      "code_sha256": "a6a702e203658a37dd9f846c723f08aaa150c3058a8a5d8467838f796089f0c6",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dc1920",
+          "0x144dc19b7"
+        ]
+      ]
+    },
+    {
+      "id": "settings_save_lang",
+      "symbol": "BCS_UserSettingsSubsystem::SaveCurrentLanguageIfNotSaved",
+      "va": "0x144dc19c0",
+      "size": 345,
+      "code_sha256": "ea1929b0d71844a561d8a03b8424ff7276790630e16e21799da343b8b0a2a384",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dc19c0",
+          "0x144dc19d5"
+        ],
+        [
+          "0x144dc19d5",
+          "0x144dc1a36"
+        ],
+        [
+          "0x144dc1a36",
+          "0x144dc1a3b"
+        ],
+        [
+          "0x144dc1a3b",
+          "0x144dc1a96"
+        ],
+        [
+          "0x144dc1a96",
+          "0x144dc1b0e"
+        ],
+        [
+          "0x144dc1b0e",
+          "0x144dc1b13"
+        ],
+        [
+          "0x144dc1b13",
+          "0x144dc1b19"
+        ]
+      ]
+    },
+    {
+      "id": "settings_set_lang",
+      "symbol": "BCS_UserSettingsSubsystem::SetLanguageByIndex",
+      "va": "0x144dc1ef0",
+      "size": 120,
+      "code_sha256": "3f495630e0a5b1d32f74868e7f2a679513dd85cd0a5b3b77ae846565176f8d76",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144dc1ef0",
+          "0x144dc1f68"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_validate_class",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::ValidateClass_144E47750",
+      "va": "0x144e47750",
+      "size": 96,
+      "code_sha256": "3e6b6558246b474a01ca2c3c1152cfbafa9fd7a39c5d2c367e15e399597a3deb",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e47750",
+          "0x144e477b0"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_activate",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::Activate",
+      "va": "0x144e477b0",
+      "size": 598,
+      "code_sha256": "f39b5c761bb53f29dbde3ab26126c9f1c6a70a2958d37b930c2eb60049b5ad21",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e477b0",
+          "0x144e477b7"
+        ],
+        [
+          "0x144e477b7",
+          "0x144e477c8"
+        ],
+        [
+          "0x144e477c8",
+          "0x144e47898"
+        ],
+        [
+          "0x144e47898",
+          "0x144e479cc"
+        ],
+        [
+          "0x144e479cc",
+          "0x144e47a06"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_complete",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::Complete_144E47A10",
+      "va": "0x144e47a10",
+      "size": 85,
+      "code_sha256": "f9470eca7656f25906e3b63cb8de352906929d87c8ff9a5365ae9bd48906c49c",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e47a10",
+          "0x144e47a65"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_decided_impl",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::HandleLanguageDecided_impl",
+      "va": "0x144e47a70",
+      "size": 90,
+      "code_sha256": "fea9d387c0115934fec98855c2001cd74e92182c142edb05e1a071056330d754",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e47a70",
+          "0x144e47aca"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_cleanup",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::Cleanup_144E47AD0",
+      "va": "0x144e47ad0",
+      "size": 121,
+      "code_sha256": "7d34a8e0d8df16389f91024b22d7d13709e8b697f03f576406d62357a7d8b01a",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e47ad0",
+          "0x144e47b49"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_unbind",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::Unbind_144E47B50",
+      "va": "0x144e47b50",
+      "size": 260,
+      "code_sha256": "791060264a62a40a126043610b4a1be9b73ad583e9edc21ac24059a83e4d97dd",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e47b50",
+          "0x144e47b68"
+        ],
+        [
+          "0x144e47b68",
+          "0x144e47c4c"
+        ],
+        [
+          "0x144e47c4c",
+          "0x144e47c54"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_show_impl",
+      "symbol": "BCS_AsyncAction_FirstLanguageSelect::ShowFirstLanguageSelectIfNeeded_impl",
+      "va": "0x144e47c60",
+      "size": 266,
+      "code_sha256": "eecdd0379604fc8afe23144184222f023c197ffc14588988951f8cf3bb85c9bf",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e47c60",
+          "0x144e47d6a"
+        ]
+      ]
+    },
+    {
+      "id": "bootflow_gate",
+      "symbol": "BCS_BootFlowSubsystem::ShouldPlayBootFlow_gate",
+      "va": "0x144e47d70",
+      "size": 757,
+      "code_sha256": "5b7dff387d163e99cd498bb11150501143a42921cd6c28d45bb9c5b8fb9918be",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e47d70",
+          "0x144e48065"
+        ]
+      ]
+    },
+    {
+      "id": "bootflow_should_impl",
+      "symbol": "BCS_BootFlowSubsystem::ShouldPlayBootFlow_impl",
+      "va": "0x144e481b0",
+      "size": 221,
+      "code_sha256": "29049d9303bad876ab3c1d1f8a0f190b3a008a14d37b7f9a73e7ef95326414c6",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e481b0",
+          "0x144e481f6"
+        ],
+        [
+          "0x144e481f6",
+          "0x144e4826b"
+        ],
+        [
+          "0x144e4826b",
+          "0x144e4828d"
+        ]
+      ]
+    },
+    {
+      "id": "bootnotice_begin_impl",
+      "symbol": "BCS_BootNoticeWidget::BeginLogoMovie_impl",
+      "va": "0x144e48530",
+      "size": 576,
+      "code_sha256": "294c261e31bd1ab5e48277bd4908b3f722a149bc632b2e7626b105c76e51d093",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e48530",
+          "0x144e48558"
+        ],
+        [
+          "0x144e48558",
+          "0x144e48619"
+        ],
+        [
+          "0x144e48619",
+          "0x144e48691"
+        ],
+        [
+          "0x144e48691",
+          "0x144e486d5"
+        ],
+        [
+          "0x144e486d5",
+          "0x144e48742"
+        ],
+        [
+          "0x144e48742",
+          "0x144e48753"
+        ],
+        [
+          "0x144e48753",
+          "0x144e48769"
+        ],
+        [
+          "0x144e48769",
+          "0x144e48770"
+        ]
+      ]
+    },
+    {
+      "id": "bootnotice_common_finish",
+      "symbol": "BCS_BootNoticeWidget::CommonFinish_144E48770",
+      "va": "0x144e48770",
+      "size": 317,
+      "code_sha256": "3dee9c4f67229eb578b0ae63b942780507e98201f81e620fa93233fd8c3c78d4",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e48770",
+          "0x144e4878c"
+        ],
+        [
+          "0x144e4878c",
+          "0x144e487a8"
+        ],
+        [
+          "0x144e487a8",
+          "0x144e48875"
+        ],
+        [
+          "0x144e48875",
+          "0x144e48892"
+        ],
+        [
+          "0x144e48892",
+          "0x144e488ad"
+        ]
+      ]
+    },
+    {
+      "id": "bootnotice_localized_movie",
+      "symbol": "BCS_BootNoticeWidget::GetLocalizedLogoMovie",
+      "va": "0x144e488c0",
+      "size": 347,
+      "code_sha256": "e203c0894651d0707ec5467483ebe5c3ab105f9fd9c46e330d1d14c6846df220",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e488c0",
+          "0x144e48a1b"
+        ]
+      ]
+    },
+    {
+      "id": "bootnotice_end_impl",
+      "symbol": "BCS_BootNoticeWidget::HandleLogoMovieEndReached_impl",
+      "va": "0x144e48af0",
+      "size": 14,
+      "code_sha256": "8abcd977cebbfa6f39569d6cf34ced6dfb1ff568f6ed8a9d91d1cc2b3a92ba64",
+      "pdata_entry": false,
+      "pdata_chunks": []
+    },
+    {
+      "id": "bootnotice_skip_handler",
+      "symbol": "BCS_BootNoticeWidget::SkipHandler",
+      "va": "0x144e48b80",
+      "size": 24,
+      "code_sha256": "71378c99970f15779e098877ba2c58781c3c3236f74a0bd247a97b84e2df13a1",
+      "pdata_entry": false,
+      "pdata_chunks": []
+    },
+    {
+      "id": "bootnotice_init",
+      "symbol": "BCS_BootNoticeWidget::Init",
+      "va": "0x144e48c80",
+      "size": 517,
+      "code_sha256": "8ba72d132954ebe6fd0a92f09cacaae629e7634f2cd0de51514b06802087808a",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e48c80",
+          "0x144e48d59"
+        ],
+        [
+          "0x144e48d59",
+          "0x144e48d70"
+        ],
+        [
+          "0x144e48d70",
+          "0x144e48dac"
+        ],
+        [
+          "0x144e48dac",
+          "0x144e48dfc"
+        ],
+        [
+          "0x144e48dfc",
+          "0x144e48e3c"
+        ],
+        [
+          "0x144e48e3c",
+          "0x144e48e7e"
+        ],
+        [
+          "0x144e48e7e",
+          "0x144e48e85"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_construct_tail",
+      "symbol": "BCS_LanguageSelectWidget::Construct_tail_144E493D0",
+      "va": "0x144e493d0",
+      "size": 761,
+      "code_sha256": "13d8f21d632832eb1a707011480caddc7ad522b0b77de1c9df879e86350c40ac",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e493d0",
+          "0x144e49409"
+        ],
+        [
+          "0x144e49409",
+          "0x144e496bd"
+        ],
+        [
+          "0x144e496bd",
+          "0x144e496c9"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_commit",
+      "symbol": "BCS_LanguageSelectWidget::CommitLanguage_144E49730",
+      "va": "0x144e49730",
+      "size": 137,
+      "code_sha256": "9ef822981161f2f8120dafbb6129f475a3e6e46873dacf52d5d3dc99ab62d154",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e49730",
+          "0x144e497b9"
+        ]
+      ]
+    },
+    {
+      "id": "langselect_construct_bind",
+      "symbol": "BCS_LanguageSelectWidget::Construct_bind_144E49B60",
+      "va": "0x144e49b60",
+      "size": 95,
+      "code_sha256": "235c5d60c37575165149225652f322dd2e532a75430f7ed37d66c31b690417cf",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e49b60",
+          "0x144e49bbf"
+        ]
+      ]
+    },
+    {
+      "id": "skip_set_available",
+      "symbol": "BCS_SkipButton::SetSkipAvailable_impl",
+      "va": "0x144e5bca0",
+      "size": 748,
+      "code_sha256": "9c5b816eb09d8894e8ab308b671d93c0add08050123d963915264d0bbc5ae2b0",
+      "pdata_entry": true,
+      "pdata_chunks": [
+        [
+          "0x144e5bca0",
+          "0x144e5bdc0"
+        ],
+        [
+          "0x144e5bdc0",
+          "0x144e5bdcb"
+        ],
+        [
+          "0x144e5bdcb",
+          "0x144e5bdd3"
+        ],
+        [
+          "0x144e5bdd3",
+          "0x144e5be2f"
+        ],
+        [
+          "0x144e5be2f",
+          "0x144e5bedf"
+        ],
+        [
+          "0x144e5bedf",
+          "0x144e5bef5"
+        ],
+        [
+          "0x144e5bef5",
+          "0x144e5bf2e"
+        ],
+        [
+          "0x144e5bf2e",
+          "0x144e5bf7e"
+        ],
+        [
+          "0x144e5bf7e",
+          "0x144e5bf8c"
+        ]
+      ]
+    }
+  ],
+  "immediate_checks": [
+    {
+      "id": "cdo_hold_time_store",
+      "function": "bootnotice_cdo_ctor",
+      "va": "0x144cc9244",
+      "bytes_hex": "c783380300000000a040",
+      "meaning": "mov dword ptr [rbx+0x338], 0x40a00000 (float 5.0)"
+    },
+    {
+      "id": "cdo_fade_in_end_store",
+      "function": "bootnotice_cdo_ctor",
+      "va": "0x144cc92b1",
+      "bytes_hex": "c7833c0300000000003f",
+      "meaning": "mov dword ptr [rbx+0x33c], 0x3f000000 (float 0.5)"
+    },
+    {
+      "id": "cdo_min_input_time_store",
+      "function": "bootnotice_cdo_ctor",
+      "va": "0x144cc92bb",
+      "bytes_hex": "c783400300000000003f",
+      "meaning": "mov dword ptr [rbx+0x340], 0x3f000000 (float 0.5)"
+    },
+    {
+      "id": "needs_lang_culture_len_check",
+      "function": "settings_needs_lang",
+      "va": "0x144dc0779",
+      "bytes_hex": "837b70010f9ec0",
+      "meaning": "cmp dword ptr [rbx+0x70], 1 ; setle al  (SavedCulture.Len() < 2)"
+    },
+    {
+      "id": "langselect_commit_index_check",
+      "function": "langselect_commit",
+      "va": "0x144e49762",
+      "bytes_hex": "8b8bb0050000",
+      "meaning": "mov ecx, dword ptr [rbx+0x5b0] (selected language index)"
+    }
+  ],
+  "call_sites": [
+    {
+      "from": "0x143ce4266",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x143ce73cb",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x143dc6ef4",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x143dc6f8d",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144b39a07",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144c9baf5",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144c9bb2d",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144c9f46d",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144c9f4ad",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144c9f4ed",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144ca2c52",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144ca3b2d",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144ca60c0",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144ca60f3",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144cadb77",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144cadf4a",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144cb5c70",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144cb5ca3",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144cb76a2",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144cb7bbb",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144cb812a",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144cbc490",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144ccd076",
+      "kind": "call_rel32",
+      "target": "0x144cc4200",
+      "target_id": "bootflow_static_class"
+    },
+    {
+      "from": "0x144ccd0b6",
+      "kind": "call_rel32",
+      "target": "0x144cc4710",
+      "target_id": "bootnotice_static_class"
+    },
+    {
+      "from": "0x144ccd610",
+      "kind": "call_rel32",
+      "target": "0x144e48530",
+      "target_id": "bootnotice_begin_impl"
+    },
+    {
+      "from": "0x144cce4be",
+      "kind": "call_rel32",
+      "target": "0x144e488c0",
+      "target_id": "bootnotice_localized_movie"
+    },
+    {
+      "from": "0x144ccf215",
+      "kind": "jmp_rel32",
+      "target": "0x144e47a70",
+      "target_id": "langselect_decided_impl"
+    },
+    {
+      "from": "0x144ccf235",
+      "kind": "jmp_rel32",
+      "target": "0x144e48af0",
+      "target_id": "bootnotice_end_impl"
+    },
+    {
+      "from": "0x144cd233d",
+      "kind": "call_rel32",
+      "target": "0x144e481b0",
+      "target_id": "bootflow_should_impl"
+    },
+    {
+      "from": "0x144cd246c",
+      "kind": "call_rel32",
+      "target": "0x144e47c60",
+      "target_id": "langselect_show_impl"
+    },
+    {
+      "from": "0x144d299c2",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144d34805",
+      "kind": "jmp_rel32",
+      "target": "0x144dbd7d0",
+      "target_id": "settings_delete_lang"
+    },
+    {
+      "from": "0x144d349ae",
+      "kind": "call_rel32",
+      "target": "0x144dbdcd0",
+      "target_id": "settings_get_cur_lang"
+    },
+    {
+      "from": "0x144d34b65",
+      "kind": "call_rel32",
+      "target": "0x144dbddb0",
+      "target_id": "settings_default_culture"
+    },
+    {
+      "from": "0x144d35a9e",
+      "kind": "call_rel32",
+      "target": "0x144dc0750",
+      "target_id": "settings_needs_lang"
+    },
+    {
+      "from": "0x144d36615",
+      "kind": "jmp_rel32",
+      "target": "0x144dc19c0",
+      "target_id": "settings_save_lang"
+    },
+    {
+      "from": "0x144d36c2e",
+      "kind": "call_rel32",
+      "target": "0x144dc1ef0",
+      "target_id": "settings_set_lang"
+    },
+    {
+      "from": "0x144d57ec1",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144d5936b",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144d5a4a6",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144d5baa0",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d5bacc",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d5c34e",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144d5c490",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144d5de47",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144d60a08",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144d60fb3",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144d61068",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144d610e6",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144d610f4",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144d61bcb",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144d61d18",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144d67561",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d6758a",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d6a579",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d6a59d",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d6b661",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d6c800",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d7cbd5",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d7cbf8",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d7e091",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d7e7a8",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144d7e838",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144d81a45",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d81a6c",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d863e4",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144d86826",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144d87ed8",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d89598",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d895f8",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144d8a005",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144d8ad9c",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d8b4a4",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d8bb3d",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d9236e",
+      "kind": "call_rel32",
+      "target": "0x144dbdcd0",
+      "target_id": "settings_get_cur_lang"
+    },
+    {
+      "from": "0x144d95732",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d95a67",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144d96eb5",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144d983ef",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144d990f1",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d99111",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144d9ab4d",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144d9b4fd",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144d9b55c",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144d9bc51",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144d9bf77",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144db9ea8",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144dbbcf9",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144dbcb1d",
+      "kind": "call_rel32",
+      "target": "0x144dbf460",
+      "target_id": "settings_candidate_list"
+    },
+    {
+      "from": "0x144dbcbfc",
+      "kind": "call_rel32",
+      "target": "0x144dbddb0",
+      "target_id": "settings_default_culture"
+    },
+    {
+      "from": "0x144dbdcdb",
+      "kind": "call_rel32",
+      "target": "0x144dbf460",
+      "target_id": "settings_candidate_list"
+    },
+    {
+      "from": "0x144dbdd60",
+      "kind": "call_rel32",
+      "target": "0x144db3c30",
+      "target_id": "settings_find_culture"
+    },
+    {
+      "from": "0x144dbddd7",
+      "kind": "call_rel32",
+      "target": "0x144dbf460",
+      "target_id": "settings_candidate_list"
+    },
+    {
+      "from": "0x144dc0cfd",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144dc1037",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144dc1a00",
+      "kind": "call_rel32",
+      "target": "0x144dbf460",
+      "target_id": "settings_candidate_list"
+    },
+    {
+      "from": "0x144dc1aaa",
+      "kind": "call_rel32",
+      "target": "0x144db3c30",
+      "target_id": "settings_find_culture"
+    },
+    {
+      "from": "0x144dc1b04",
+      "kind": "call_rel32",
+      "target": "0x144dc1920",
+      "target_id": "settings_apply_lang_entry"
+    },
+    {
+      "from": "0x144dc1f53",
+      "kind": "call_rel32",
+      "target": "0x144dc1920",
+      "target_id": "settings_apply_lang_entry"
+    },
+    {
+      "from": "0x144dcaf67",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144dcc9f5",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144de7c1e",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144df250a",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144df252a",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144df254a",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144df256a",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144df258a",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144df25ad",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144df25d0",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144dfb346",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144dfb400",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144e0323d",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e036e5",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e1254b",
+      "kind": "call_rel32",
+      "target": "0x144dc19c0",
+      "target_id": "settings_save_lang"
+    },
+    {
+      "from": "0x144e203d1",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144e24c81",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144e38181",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e3aee3",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e3af51",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144e3af74",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144e3b177",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e47767",
+      "kind": "call_rel32",
+      "target": "0x144d05fa0",
+      "target_id": "langselect_class"
+    },
+    {
+      "from": "0x144e47808",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e4789b",
+      "kind": "call_rel32",
+      "target": "0x144dc0750",
+      "target_id": "settings_needs_lang"
+    },
+    {
+      "from": "0x144e478ac",
+      "kind": "call_rel32",
+      "target": "0x144e47750",
+      "target_id": "langselect_validate_class"
+    },
+    {
+      "from": "0x144e4791d",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e4792c",
+      "kind": "call_rel32",
+      "target": "0x144d05fa0",
+      "target_id": "langselect_class"
+    },
+    {
+      "from": "0x144e47999",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144e479a5",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144e479b1",
+      "kind": "call_rel32",
+      "target": "0x144e47b50",
+      "target_id": "langselect_unbind"
+    },
+    {
+      "from": "0x144e479fa",
+      "kind": "call_rel32",
+      "target": "0x144e47a10",
+      "target_id": "langselect_complete"
+    },
+    {
+      "from": "0x144e47a79",
+      "kind": "call_rel32",
+      "target": "0x144e47b50",
+      "target_id": "langselect_unbind"
+    },
+    {
+      "from": "0x144e47b0a",
+      "kind": "call_rel32",
+      "target": "0x144e47b50",
+      "target_id": "langselect_unbind"
+    },
+    {
+      "from": "0x144e481fb",
+      "kind": "call_rel32",
+      "target": "0x144cc4200",
+      "target_id": "bootflow_static_class"
+    },
+    {
+      "from": "0x144e48222",
+      "kind": "call_rel32",
+      "target": "0x144cc4200",
+      "target_id": "bootflow_static_class"
+    },
+    {
+      "from": "0x144e4827b",
+      "kind": "jmp_rel32",
+      "target": "0x144e47d70",
+      "target_id": "bootflow_gate"
+    },
+    {
+      "from": "0x144e485fe",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144e486c9",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144e48755",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144e4875f",
+      "kind": "call_rel32",
+      "target": "0x144ccc4c0",
+      "target_id": "bootnotice_finish_helper"
+    },
+    {
+      "from": "0x144e48894",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144e488a0",
+      "kind": "call_rel32",
+      "target": "0x144ccc4c0",
+      "target_id": "bootnotice_finish_helper"
+    },
+    {
+      "from": "0x144e48af9",
+      "kind": "jmp_rel32",
+      "target": "0x144e48770",
+      "target_id": "bootnotice_common_finish"
+    },
+    {
+      "from": "0x144e48b92",
+      "kind": "jmp_rel32",
+      "target": "0x144e48770",
+      "target_id": "bootnotice_common_finish"
+    },
+    {
+      "from": "0x144e48bce",
+      "kind": "call_rel32",
+      "target": "0x144cc4710",
+      "target_id": "bootnotice_static_class"
+    },
+    {
+      "from": "0x144e48d10",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e48d1e",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144e4977e",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e49798",
+      "kind": "call_rel32",
+      "target": "0x144dc1ef0",
+      "target_id": "settings_set_lang"
+    },
+    {
+      "from": "0x144e49a19",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e49a2b",
+      "kind": "call_rel32",
+      "target": "0x144dbddb0",
+      "target_id": "settings_default_culture"
+    },
+    {
+      "from": "0x144e49a9e",
+      "kind": "call_rel32",
+      "target": "0x144db3c30",
+      "target_id": "settings_find_culture"
+    },
+    {
+      "from": "0x144e49bad",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e49bba",
+      "kind": "jmp_rel32",
+      "target": "0x144e493d0",
+      "target_id": "langselect_construct_tail"
+    },
+    {
+      "from": "0x144e52977",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e52a1d",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e531ac",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e59c07",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e5dcdd",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e5e0af",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e5e8bf",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e5e95e",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e5fc89",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e6072e",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e60c31",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e60cf7",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e60e1a",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e66d1d",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e67030",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e672ca",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144e673f0",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e69da1",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144e6ab4d",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e6ee87",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e71342",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e71640",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144e7273c",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e7658d",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144e78b30",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e7a54c",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e7ae0a",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e7cc22",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144e7d59d",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144e7d7b9",
+      "kind": "call_rel32",
+      "target": "0x144e5bca0",
+      "target_id": "skip_set_available"
+    },
+    {
+      "from": "0x144e803ad",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e80671",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e80b5d",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e81001",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144e815be",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e815fd",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e81f4d",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e82331",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e86d9b",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e8b0ef",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e8d0cd",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e8d457",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e8d89f",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144e8e0dd",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e8e12a",
+      "kind": "call_rel32",
+      "target": "0x143dc4f40",
+      "target_id": "engine::SetWidgetTimeout"
+    },
+    {
+      "from": "0x144e8ebdd",
+      "kind": "call_rel32",
+      "target": "0x144b38a20",
+      "target_id": "engine::BindDynamicDelegate"
+    },
+    {
+      "from": "0x144e94030",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144e94a87",
+      "kind": "call_rel32",
+      "target": "0x144c9b3c0",
+      "target_id": "engine::AddDelegateToMulticast"
+    },
+    {
+      "from": "0x144e951f8",
+      "kind": "call_rel32",
+      "target": "0x144dbdc30",
+      "target_id": "settings_get"
+    },
+    {
+      "from": "0x144e95c98",
+      "kind": "call_rel32",
+      "target": "0x144dc1ef0",
+      "target_id": "settings_set_lang"
+    },
+    {
+      "from": "0x144e97a28",
+      "kind": "call_rel32",
+      "target": "0x144dbdcd0",
+      "target_id": "settings_get_cur_lang"
+    },
+    {
+      "from": "0x144e97ad2",
+      "kind": "call_rel32",
+      "target": "0x144dbddb0",
+      "target_id": "settings_default_culture"
+    },
+    {
+      "from": "0x144e97add",
+      "kind": "call_rel32",
+      "target": "0x144db3c30",
+      "target_id": "settings_find_culture"
+    },
+    {
+      "from": "0x144fbb33d",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144fddf50",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x144ffe402",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    },
+    {
+      "from": "0x14500200d",
+      "kind": "call_rel32",
+      "target": "0x143dc77f0",
+      "target_id": "engine::CreateWidget"
+    }
+  ],
+  "ref_sites": [
+    {
+      "from": "0x141118961",
+      "kind": "lea_rip_rel",
+      "target": "0x14719cfd4",
+      "target_id": "lang_ja_utf16"
+    },
+    {
+      "from": "0x14131020c",
+      "kind": "lea_rip_rel",
+      "target": "0x146964608",
+      "target_id": "name_from_utf16"
+    },
+    {
+      "from": "0x143181b7b",
+      "kind": "lea_rip_rel",
+      "target": "0x14719cfd4",
+      "target_id": "lang_ja_utf16"
+    },
+    {
+      "from": "0x144cc424e",
+      "kind": "lea_rip_rel",
+      "target": "0x14785cbd0",
+      "target_id": "class_bootflow_utf16"
+    },
+    {
+      "from": "0x144cc475e",
+      "kind": "lea_rip_rel",
+      "target": "0x14785d168",
+      "target_id": "class_bootnotice_utf16"
+    },
+    {
+      "from": "0x144d05fdf",
+      "kind": "lea_rip_rel",
+      "target": "0x147913100",
+      "target_id": "class_langselect_utf16"
+    },
+    {
+      "from": "0x144dbd7e1",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aa88",
+      "target_id": "name_system_data_utf16"
+    },
+    {
+      "from": "0x144dbd814",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aa88",
+      "target_id": "name_system_data_utf16"
+    },
+    {
+      "from": "0x144dbe44a",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aac0",
+      "target_id": "lang_zh_hans_utf16"
+    },
+    {
+      "from": "0x144dbf777",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aa88",
+      "target_id": "name_system_data_utf16"
+    },
+    {
+      "from": "0x144dbf7aa",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aa88",
+      "target_id": "name_system_data_utf16"
+    },
+    {
+      "from": "0x144dbf88c",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aa88",
+      "target_id": "name_system_data_utf16"
+    },
+    {
+      "from": "0x144dc04ab",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aac0",
+      "target_id": "lang_zh_hans_utf16"
+    },
+    {
+      "from": "0x144dc0761",
+      "kind": "lea_rip_rel",
+      "target": "0x14793abc0",
+      "target_id": "name_no_language_select_utf16"
+    },
+    {
+      "from": "0x144dc1950",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aa88",
+      "target_id": "name_system_data_utf16"
+    },
+    {
+      "from": "0x144e47868",
+      "kind": "lea_rip_rel_funcptr",
+      "target": "0x144e47ad0",
+      "target_id": "langselect_cleanup"
+    },
+    {
+      "from": "0x144e4797b",
+      "kind": "lea_rip_rel",
+      "target": "0x14793dab0",
+      "target_id": "fname_handle_lang_decided"
+    },
+    {
+      "from": "0x144e479d9",
+      "kind": "lea_rip_rel_funcptr",
+      "target": "0x144e47a10",
+      "target_id": "langselect_complete"
+    },
+    {
+      "from": "0x144e47b6d",
+      "kind": "lea_rip_rel",
+      "target": "0x14793dab0",
+      "target_id": "fname_handle_lang_decided"
+    },
+    {
+      "from": "0x144e47ea1",
+      "kind": "lea_rip_rel",
+      "target": "0x146964608",
+      "target_id": "name_from_utf16"
+    },
+    {
+      "from": "0x144e47ff6",
+      "kind": "lea_rip_rel",
+      "target": "0x14793dac8",
+      "target_id": "name_menu_utf16"
+    },
+    {
+      "from": "0x144e48582",
+      "kind": "lea_rip_rel",
+      "target": "0x14793dad8",
+      "target_id": "fname_handle_logo_movie_end"
+    },
+    {
+      "from": "0x144e4863a",
+      "kind": "lea_rip_rel",
+      "target": "0x14793dad8",
+      "target_id": "fname_handle_logo_movie_end"
+    },
+    {
+      "from": "0x144e487ad",
+      "kind": "lea_rip_rel",
+      "target": "0x14793dad8",
+      "target_id": "fname_handle_logo_movie_end"
+    },
+    {
+      "from": "0x144e488b0",
+      "kind": "lea_rip_rel",
+      "target": "0x14785d168",
+      "target_id": "class_bootnotice_utf16"
+    },
+    {
+      "from": "0x144e48959",
+      "kind": "lea_rip_rel",
+      "target": "0x14719cfd4",
+      "target_id": "lang_ja_utf16"
+    },
+    {
+      "from": "0x144e48983",
+      "kind": "lea_rip_rel",
+      "target": "0x14793aac0",
+      "target_id": "lang_zh_hans_utf16"
+    },
+    {
+      "from": "0x144e489ad",
+      "kind": "lea_rip_rel",
+      "target": "0x14793db88",
+      "target_id": "lang_zh_cn_utf16"
+    },
+    {
+      "from": "0x144e489c8",
+      "kind": "lea_rip_rel",
+      "target": "0x14793db98",
+      "target_id": "lang_zh_sg_utf16"
+    },
+    {
+      "from": "0x144e48ca5",
+      "kind": "lea_rip_rel",
+      "target": "0x14793db58",
+      "target_id": "name_boot_notice_autoadvance_utf16"
+    },
+    {
+      "from": "0x144e48ce1",
+      "kind": "lea_rip_rel_funcptr",
+      "target": "0x144e48b80",
+      "target_id": "bootnotice_skip_handler"
+    },
+    {
+      "from": "0x144e48ed2",
+      "kind": "lea_rip_rel",
+      "target": "0x14793dad8",
+      "target_id": "fname_handle_logo_movie_end"
+    },
+    {
+      "from": "0x144e49b82",
+      "kind": "lea_rip_rel_funcptr",
+      "target": "0x144e49730",
+      "target_id": "langselect_commit"
+    },
+    {
+      "from": "0x144e8f113",
+      "kind": "lea_rip_rel",
+      "target": "0x14719cfd4",
+      "target_id": "lang_ja_utf16"
+    },
+    {
+      "from": "0x14500b079",
+      "kind": "lea_rip_rel",
+      "target": "0x14793dac8",
+      "target_id": "name_menu_utf16"
+    },
+    {
+      "from": "0x145999c9e",
+      "kind": "lea_rip_rel",
+      "target": "0x146964608",
+      "target_id": "name_from_utf16"
+    }
+  ]
+}

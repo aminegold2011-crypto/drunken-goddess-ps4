@@ -1,0 +1,89 @@
+{
+  "schema": "dgps4.gameplay.boot-flow-trace/1",
+  "name": "19_delete_save_confirm",
+  "description": "Save exists: Delete Save Data opens ConfirmDialog request 'DeleteSaveData'; confirmed handler deletes saved language and clears save data (ordering open p48_o3), returns to title_menu.",
+  "initial": {
+    "world_options": "",
+    "boot_flow": {
+      "played_flag": 0,
+      "saved_token": null,
+      "dev_token": null
+    },
+    "settings": {
+      "no_language_select": false,
+      "saved_culture": null,
+      "boot_notice_autoadvance": false,
+      "culture": "en"
+    },
+    "save": {
+      "data_exists": true,
+      "challenge_exists": false,
+      "continue_prepare_ok": true,
+      "challenge_continue_prepare_ok": false
+    }
+  },
+  "events": [
+    {
+      "event": "language_decided",
+      "index": 0
+    },
+    {
+      "event": "natural_end"
+    },
+    {
+      "event": "delete_save"
+    },
+    {
+      "event": "confirm_result",
+      "confirmed": true,
+      "request_id": "DeleteSaveData"
+    }
+  ],
+  "expected": {
+    "states": [
+      "engine_preinit",
+      "boot_beginplay",
+      "language_select",
+      "boot_notice_logo",
+      "title_wait_delay",
+      "title_menu",
+      "title_confirm_dialogs",
+      "title_menu"
+    ],
+    "transitions": [
+      "t_engine_to_boot_map",
+      "t_boot_begin_gate_true",
+      "t_lang_decided",
+      "t_notice_natural_end",
+      "t_title_show",
+      "t_title_delete_save",
+      "t_confirm_delete_save"
+    ],
+    "final": {
+      "state": "title_menu",
+      "culture": "en",
+      "boot_logo_variant": "EN",
+      "title_logo_index": 0,
+      "boot_flow_played_flag": 1,
+      "save_data_exists": false,
+      "continue_enabled_at_construct": true,
+      "language_deleted_on_save_clear": true,
+      "main_game_options": null,
+      "main_game_options_source": null,
+      "quit_called": false,
+      "urls_launched": [],
+      "open_flags": [
+        "p48_o3_delete_save_order_open"
+      ],
+      "difficulty_selected": null,
+      "inferred_transitions_taken": [
+        "t_confirm_delete_save"
+      ],
+      "open_transitions_taken": [],
+      "language_selected_index": 0,
+      "boot_notice_shown": true,
+      "language_select_shown": true,
+      "title_entered": true
+    }
+  }
+}

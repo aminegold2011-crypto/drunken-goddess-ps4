@@ -1,0 +1,71 @@
+{
+  "schema": "dgps4.gameplay.boot-flow-trace/1",
+  "name": "06_zh_hant_falls_back_to_en",
+  "description": "NoLanguageSelect bypass with culture zh-Hant: neither ja prefix, zh-Hans prefix, nor zh-CN/zh-SG aliases match -> EN boot logo; title switcher default index 0.",
+  "initial": {
+    "world_options": "",
+    "boot_flow": {
+      "played_flag": 0,
+      "saved_token": null,
+      "dev_token": null
+    },
+    "settings": {
+      "no_language_select": true,
+      "saved_culture": null,
+      "boot_notice_autoadvance": false,
+      "culture": "zh-Hant"
+    },
+    "save": {
+      "data_exists": false,
+      "challenge_exists": false,
+      "continue_prepare_ok": false,
+      "challenge_continue_prepare_ok": false
+    }
+  },
+  "events": [
+    {
+      "event": "natural_end"
+    }
+  ],
+  "expected": {
+    "states": [
+      "engine_preinit",
+      "boot_beginplay",
+      "language_select",
+      "boot_notice_logo",
+      "title_wait_delay",
+      "title_menu"
+    ],
+    "transitions": [
+      "t_engine_to_boot_map",
+      "t_boot_begin_gate_true",
+      "t_lang_bypass_immediate",
+      "t_notice_natural_end",
+      "t_title_show"
+    ],
+    "final": {
+      "state": "title_menu",
+      "culture": "zh-Hant",
+      "boot_logo_variant": "EN",
+      "title_logo_index": 0,
+      "boot_flow_played_flag": 1,
+      "save_data_exists": false,
+      "continue_enabled_at_construct": false,
+      "language_deleted_on_save_clear": false,
+      "main_game_options": null,
+      "main_game_options_source": null,
+      "quit_called": false,
+      "urls_launched": [],
+      "open_flags": [],
+      "difficulty_selected": null,
+      "inferred_transitions_taken": [
+        "t_lang_bypass_immediate"
+      ],
+      "open_transitions_taken": [],
+      "language_selected_index": null,
+      "boot_notice_shown": true,
+      "language_select_shown": true,
+      "title_entered": true
+    }
+  }
+}

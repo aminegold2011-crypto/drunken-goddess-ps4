@@ -1,0 +1,945 @@
+{
+ "schema": "dgps4.rev.p48-derived-facts/1",
+ "task": "p03",
+ "note": "Compact derived extract of p48 boot/title evidence (analysis/rev/boot_functions.json on branch agent-21/p48). Committed so p03 model/code can build offline from main without reading the original exe or another branch. Contains no raw binary or media.",
+ "source": {
+  "branch": "agent-21/p48",
+  "commit": "a12b6a99c443401282b88d4422f0a2e58792d2c3",
+  "path": "analysis/rev/boot_functions.json",
+  "bytes": 168669,
+  "sha256": "a1b90aabd2827f5b4e2537a976d15fa184ad392c06180945d312815d8232a642",
+  "schema": "dgps4.boot_functions/1",
+  "tool": {
+   "name": "tools/rev/p48_boot_probe.py",
+   "python": "3.12",
+   "pefile": "2024.8.26",
+   "capstone": "5.0.7"
+  },
+  "inputs": {
+   "exe": {
+    "file": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "bytes": 151393064,
+    "image_base": "0x140000000",
+    "pe_machine": "x86-64"
+   },
+   "kismet_dump": {
+    "input_file": "kismet_boot.json",
+    "input_sha256": "1b03f2a40ce2b8c03b14b2c73862e9426803aa16b79aa611635afdaec3b82785",
+    "input_bytes": 106247,
+    "tool": "tools/rev/ui_kismet_dump",
+    "cue4parse_version": "1.2.2.202612",
+    "engine": "GAME_UE5_8",
+    "packages_scanned": 4201,
+    "packages_matched": 7,
+    "packages_with_functions": 5,
+    "functions_with_bytecode": 84,
+    "note": "Raw kismet dump is a derived extract of cooked .uasset bytecode and is not committed; only this compact summary and the input hash are stored."
+   },
+   "p02_trace": {
+    "file": "trace.jsonl (p02 golden capture)",
+    "sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620",
+    "bytes": 304001,
+    "records": 1292,
+    "session_utc": "2026-12-30T01:03:13.853Z..2026-12-30T02:07:37.705Z",
+    "launch_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+    "source_report": "reports/tasks/p02.md / analysis/rev/captures/"
+   }
+  },
+  "counts": {
+   "functions_probed": 43,
+   "strings_checked": 18,
+   "assertions": 100,
+   "assertions_failed": 0,
+   "strings": 18,
+   "wb_title_handlers": 16,
+   "kismet_packages": 5,
+   "kismet_functions": 84
+  },
+  "kismet": {
+   "input_file": "kismet_boot.json",
+   "input_sha256": "1b03f2a40ce2b8c03b14b2c73862e9426803aa16b79aa611635afdaec3b82785",
+   "input_bytes": 106247,
+   "tool": "tools/rev/ui_kismet_dump",
+   "cue4parse_version": "1.2.2.202612",
+   "engine": "GAME_UE5_8",
+   "packages_scanned": 4201,
+   "packages_matched": 7,
+   "packages_with_functions": 5,
+   "functions_with_bytecode": 84,
+   "note": "Raw kismet dump is a derived extract of cooked .uasset bytecode and is not committed; only this compact summary and the input hash are stored."
+  }
+ },
+ "functions": [
+  {
+   "va": "0x144cd22d0",
+   "id": "bootflow_should_thunk",
+   "name": "ShouldPlayBootFlow (exec thunk)",
+   "class": "BCS_BootFlowSubsystem",
+   "insn_count": 34,
+   "summary": "Parses FFrame, calls 0x144e481b0, writes bool result to [r8].",
+   "entry32_sha256": "056a95e0f716e6294bdf927b314a1c61a5b3ace5e611940720e55db556007707"
+  },
+  {
+   "va": "0x144e481b0",
+   "id": "bootflow_should_impl",
+   "name": "ShouldPlayBootFlow (impl)",
+   "class": "BCS_BootFlowSubsystem",
+   "insn_count": 63,
+   "summary": "Loads GEngine (global 0x1489a1348), calls 0x14304a500(GEngine, ctx, 1) (GetWorldFromContextObject), reads [world+0x228], resolves BCS_BootFlowSubsystem class (0x144cc4200), looks up the subsystem through 0x142f072e0([inst+0x100], class), then tail-jumps 0x144e47d70(subsystem, world). Returns false if any lookup is null.",
+   "entry32_sha256": "ffb0d03b2a7d806622d2b9a5458d1b013cde037dec2fa6de4ac9b592c3382f58"
+  },
+  {
+   "va": "0x144e47d70",
+   "id": "bootflow_gate",
+   "name": "ShouldPlayBootFlow (gate body)",
+   "class": "BCS_BootFlowSubsystem",
+   "insn_count": 211,
+   "summary": "Reads option string [[ctx+0x1a8]+0x2a8/+0x2b0], extracts query option 'From' (0x142892fb0), reads FName from UBCS_DeveloperSettings_UserSettings (0x144cec630 -> [+0x118] -> [+0x270]) via FName::ToString (0x1413126a0), compares against saved FString [+0x38]/[+0x40] case-insensitively (0x1411a8eb0), then compares 'From' value with L\"Menu\": equal -> return false; else if [+0x48]==0 or token matches -> [+0x48]=1, return true; else return false.",
+   "entry32_sha256": "f0620656de5db4c5c2d66c4402fc55927119f47238f9bff85ae44cbea5899bce"
+  },
+  {
+   "va": "0x144ccf540",
+   "id": "bootflow_has_played",
+   "name": "HasPlayedBootFlow (exec thunk)",
+   "class": "BCS_BootFlowSubsystem",
+   "insn_count": 9,
+   "summary": "Returns byte [this+0x48] (boot-flow played flag) via [r8]; no separate impl body.",
+   "entry32_sha256": "3cae398b1459ad9bf1ab751a0a3bdbf22e669ccecb9ed9513e3fcc36f6b6123e"
+  },
+  {
+   "va": "0x144cc4200",
+   "id": "bootflow_class",
+   "name": "StaticClass (UClass accessor)",
+   "class": "BCS_BootFlowSubsystem",
+   "insn_count": 42,
+   "summary": "GetPrivateStaticClass for /Script/Bacchus.BCS_BootFlowSubsystem.",
+   "entry32_sha256": "394f05ba8840aed06614acdb3bfb1df2157111c2461033cfe8bad026cdc08490"
+  },
+  {
+   "va": "0x144cd2360",
+   "id": "langselect_show_thunk",
+   "name": "ShowFirstLanguageSelectIfNeeded (exec thunk)",
+   "class": "BCS_AsyncAction_FirstLanguageSelect",
+   "insn_count": 72,
+   "summary": "Parses FFrame (widget class/object + timeout int) and calls impl 0x144e47c60.",
+   "entry32_sha256": "50378456229628ea493f52e168972bd403f28837300f2b52eb5166191fb220c5"
+  },
+  {
+   "va": "0x144e47c60",
+   "id": "langselect_show_impl",
+   "name": "ShowFirstLanguageSelectIfNeeded (impl)",
+   "class": "BCS_AsyncAction_FirstLanguageSelect",
+   "insn_count": 66,
+   "summary": "Spawns UBCS_AsyncAction_FirstLanguageSelect (class accessor 0x144cc65a0, size 0x70), stores widget/world context at +0x40, class/arg at +0x58, timeout at +0x68, calls virtual [+0x2b0] (Activate path) and returns the async action object.",
+   "entry32_sha256": "702484b38833333e15ed41dd04fac3b6e6eca41997fd3154202191168fab3d01"
+  },
+  {
+   "va": "0x144cc65a0",
+   "id": "langselect_class",
+   "name": "StaticClass (UClass accessor)",
+   "class": "BCS_AsyncAction_FirstLanguageSelect",
+   "insn_count": 42,
+   "summary": "GetPrivateStaticClass for /Script/Bacchus.BCS_AsyncAction_FirstLanguageSelect.",
+   "entry32_sha256": "fcaa9dca3f7d00fb674cc7791e6eaac7549b5b73a9d8d6bd2d885122b7d4daa3"
+  },
+  {
+   "va": "0x144ccf200",
+   "id": "langselect_decided_thunk",
+   "name": "HandleLanguageDecided (exec thunk)",
+   "class": "BCS_AsyncAction_FirstLanguageSelect",
+   "insn_count": 7,
+   "summary": "Parses FFrame and calls impl 0x144e47a70.",
+   "entry32_sha256": "0d9598e4830941bc6051456f3d74ecf50825c7bf80fc173a7dcd27e5076b7667"
+  },
+  {
+   "va": "0x144e47a70",
+   "id": "langselect_decided_impl",
+   "name": "HandleLanguageDecided (impl)",
+   "class": "BCS_AsyncAction_FirstLanguageSelect",
+   "insn_count": 24,
+   "summary": "Guard [+0x6c]: unbind delegate subobject at +0x60 (0x144e47b50 removes 'HandleLanguageDecided' from source+0x560 and calls virtual [+0x2c0]), release [+0x50], clear timer [+0x30] via 0x144c98020, set [+0x6c]=1, tail-call virtual [+0x2b8].",
+   "entry32_sha256": "411dc4d99f78c348d73dfd3d241f14861be671b96910728de83d91bd80631274"
+  },
+  {
+   "va": "0x144e47b50",
+   "id": "langselect_unbind",
+   "name": "UnbindLanguageDecided helper",
+   "class": "BCS_AsyncAction_FirstLanguageSelect",
+   "insn_count": 73,
+   "summary": "If [this+0x60]!=0: removes 'HandleLanguageDecided' from source+0x560, calls source virtual [+0x2c0], clears [this+0x60]. (pdata lists only the 0x18-byte first chunk; body extends past it.)",
+   "entry32_sha256": "c8bd0a1de2cafb1b6b4aff9e360958a3396dd1414b4a3d76e057c8358331bb29"
+  },
+  {
+   "va": "0x144d35a80",
+   "id": "settings_needs_lang_thunk",
+   "name": "NeedsFirstLanguageSelect (exec thunk)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 14,
+   "summary": "Calls impl 0x144dc0750 and writes bool to [r8].",
+   "entry32_sha256": "cf7a66dd8720005f6e53c8d677ca58f26b58f8c1768ed43408b988c9d4d2f441"
+  },
+  {
+   "va": "0x144dc0750",
+   "id": "settings_needs_lang_impl",
+   "name": "NeedsFirstLanguageSelect (impl)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 18,
+   "summary": "0x1412842c0 returns config/settings object; 0x1412d38c0 reads bool 'NoLanguageSelect' (0x14793abc0): true -> return false. Otherwise return ([this+0x70] <= 1).",
+   "entry32_sha256": "0a4407d9d43bd0d0f1405fb68cd86f6830fb9a7b4d495a636e3bbea907d15a68"
+  },
+  {
+   "va": "0x144d34b40",
+   "id": "settings_default_culture_thunk",
+   "name": "GetDefaultCulture (exec thunk)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 35,
+   "summary": "Calls impl 0x144dbddb0 and copies FString result.",
+   "entry32_sha256": "003c4ee02747a9c6469f1f15a2d0cec656f4487bec04744c8826cacb22878cf1"
+  },
+  {
+   "va": "0x144dbddb0",
+   "id": "settings_default_culture_impl",
+   "name": "GetDefaultCulture (impl)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 422,
+   "summary": "Collects saved language candidates (0x144dbf460), reads config ('epiclocale='), maps Hant -> zh-Hant and es-419 aliases; returns culture FString.",
+   "entry32_sha256": "856f6f12445296ec1e2316f2086ba5f433d0c7adbb15dbfe6642ed2427d6673f"
+  },
+  {
+   "va": "0x144d34990",
+   "id": "settings_cur_lang_thunk",
+   "name": "GetCurrentLanguageIndex (exec thunk)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 14,
+   "summary": "Calls impl 0x144dbdcd0 and stores int result.",
+   "entry32_sha256": "274164140f2c927c720d2b2fce4d9fae4bf60c529a9592c778faf3d01552a239"
+  },
+  {
+   "va": "0x144dbdcd0",
+   "id": "settings_cur_lang_impl",
+   "name": "GetCurrentLanguageIndex (impl)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 53,
+   "summary": "Resolves saved-language candidate array (0x144dbf460) and returns the active index.",
+   "entry32_sha256": "b0780db90c36c0513a021f87a1aeeb5bcb964f1691ad42b212abaf56e4664f1a"
+  },
+  {
+   "va": "0x144d36bc0",
+   "id": "settings_set_lang_thunk",
+   "name": "SetLanguageByIndex (exec thunk)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 34,
+   "summary": "Parses int index and calls impl 0x144dc1ef0.",
+   "entry32_sha256": "2673f3175195ace377083987a77949d4805b2c15cd5564c948b223d494f71fd3"
+  },
+  {
+   "va": "0x144dc1ef0",
+   "id": "settings_set_lang_impl",
+   "name": "SetLanguageByIndex (impl)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 32,
+   "summary": "Applies language index: developer settings (0x144cec630), culture mapping helper, apply-culture call (0x14297b170), in-memory update helper 0x144dc1920.",
+   "entry32_sha256": "722358bc0b3f3472c037045e0c6b9f5289017c41772d4ebda2fd503a8c20c40e"
+  },
+  {
+   "va": "0x144d36600",
+   "id": "settings_save_lang_thunk",
+   "name": "SaveCurrentLanguageIfNotSaved (exec thunk)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 7,
+   "summary": "Parses FFrame and jumps/calls impl 0x144dc19c0.",
+   "entry32_sha256": "3379a99aed34fb29824e4a53b404731b4f58f6709d484ff397d9356318cc6886"
+  },
+  {
+   "va": "0x144dc19c0",
+   "id": "settings_save_lang_impl",
+   "name": "SaveCurrentLanguageIfNotSaved (impl)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 86,
+   "summary": "Returns immediately if [this+0x70] > 1. Otherwise reads UBCS_DeveloperSettings_UserSettings subobject +0x118, queries the saved-culture candidate via 0x144dbf460; if non-empty, resolves a language index with 0x144db3c30(keyed by current culture from 0x1411fe200/0x1411c7b60) and, when -1 < index < [inst+0x210], calls 0x144dc1920(this, entry at [inst+0x208]+index*0x30) to persist the language.",
+   "entry32_sha256": "f5ba1659163fcd2afd532f6e4018f2ae74847b62c492cade8d3ae4155144eec7"
+  },
+  {
+   "va": "0x144d347f0",
+   "id": "settings_delete_lang_thunk",
+   "name": "DeleteSavedLanguage (exec thunk)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 7,
+   "summary": "Parses FFrame and calls impl 0x144dbd7d0.",
+   "entry32_sha256": "f2f1c065b060f7fb7cb2886086621efcf62fdd33716a76c7053e6f8538ef0a0b"
+  },
+  {
+   "va": "0x144dbd7d0",
+   "id": "settings_delete_lang_impl",
+   "name": "DeleteSavedLanguage (impl)",
+   "class": "BCS_UserSettingsSubsystem",
+   "insn_count": 31,
+   "summary": "Removes the saved-language entry: builds key strings incl. 'SystemData' and invokes the save-map removal helpers 0x14287c260 / 0x14287b720.",
+   "entry32_sha256": "32069d3630aed7507df8bbf6176f1f544b9fe69172c21a928c204774f006de70"
+  },
+  {
+   "va": "0x144ccd5a0",
+   "id": "bootnotice_begin_thunk",
+   "name": "BeginLogoMovie (exec thunk)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 34,
+   "summary": "Parses media source arg and calls impl 0x144e48530.",
+   "entry32_sha256": "fff9429ca13adf1c6a46b4121f1ad279e337f182f7c4240d55c6b2f65a014fc6"
+  },
+  {
+   "va": "0x144e48530",
+   "id": "bootnotice_begin_impl",
+   "name": "BeginLogoMovie (impl)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 225,
+   "summary": "Guards [+0x37c] (entry latch; already 1 -> return) and sets +0x37c=1. Stores the media player arg at +0x360, reads BootNoticeAutoAdvance from +0x379, binds HandleLogoMovieEndReached (0x14793dad8) on player+0x30 (0x144c97f10), invokes this virtual +0x2c8 and the returned object's virtual +0xd40, then SkipButton (0x144e5bca0) SetSkipAvailable(true). If BootNoticeAutoAdvance is true and +0x37d==0 it unlinks the delegate, closes the player (0x143c25730), disables skip and dispatches the finish event 0x144ccc4c0(this, 1). A null player dispatches 0x144ccc4c0(this, 0) once (+0x37d).",
+   "entry32_sha256": "c8a05e45cc597941a25eb3ccba6976bc566520fd618b3973d1b171890099bedc"
+  },
+  {
+   "va": "0x144cce4a0",
+   "id": "bootnotice_localized_thunk",
+   "name": "GetLocalizedLogoMovie (exec thunk)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 14,
+   "summary": "Calls impl 0x144e488c0 and stores the returned object.",
+   "entry32_sha256": "a4eb437bab35635ff32e03faa86e40c518b7dea2b159e4366652948f956dd816"
+  },
+  {
+   "va": "0x144e488c0",
+   "id": "bootnotice_localized_impl",
+   "name": "GetLocalizedLogoMovie (impl)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 85,
+   "summary": "Copies current culture string (0x1411fe200 -> 0x1411c7b60). If StartsWith('ja', ignore case) -> [+0x348] (JP). Else if StartsWith('zh-Hans') OR Stricmp=='zh-CN' OR Stricmp=='zh-SG' -> [+0x358] (SC). Else [+0x350] (EN). Null result falls back to [+0x350].",
+   "entry32_sha256": "af846e34da84f9b272adb4baaebb89882c165c18a78c679271bba6c9db8efe4e"
+  },
+  {
+   "va": "0x144ccf220",
+   "id": "bootnotice_end_thunk",
+   "name": "HandleLogoMovieEndReached (exec thunk)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 7,
+   "summary": "Delegate target; calls 0x144e48af0 (which invokes common finish 0x144e48770 with skipped=0).",
+   "entry32_sha256": "9de5c9d6eff6601b164a5f0e62e0734642bb379d1cc1bcc2dd1476d1b3eae210"
+  },
+  {
+   "va": "0x144e48af0",
+   "id": "bootnotice_end_impl",
+   "name": "HandleLogoMovieEndReached (impl)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 3,
+   "summary": "Lea r8=pointer to UTF-16 'End' (0x1469d5f00), zero dl, tail-jumps to common finish 0x144e48770 (dl=0 = natural end; r8 is not read by 0x144e48770).",
+   "entry32_sha256": "91d206b8bfaf534055f3b7177c0483a958960bd830922101275ac39e457da95f"
+  },
+  {
+   "va": "0x144e48b80",
+   "id": "bootnotice_skip_handler",
+   "name": "SkipButton handler (0x144e48b80)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 6,
+   "summary": "If +0x37c!=0, sets r8=pointer to UTF-16 'Skip' (0x146962c60), dl=1, and tail-jumps to common finish 0x144e48770; otherwise returns (r8 is not read by 0x144e48770).",
+   "entry32_sha256": "69aeac313d4c43105fd858da3a9b3f5806a4ce8a8f280cbf98cbe61dff08b79a"
+  },
+  {
+   "va": "0x144e48770",
+   "id": "bootnotice_finish",
+   "name": "Common finish (0x144e48770)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 85,
+   "summary": "If guard +0x37d==0: mark +0x37d=1; unbind HandleLogoMovieEndReached from player+0x30; if dl!=0 close the player (0x143c25730); SetSkipAvailable(false) on SkipButton; dispatch 0x144ccc4c0(this, dl) (UFUNCTION dispatch by dynamic FName lookup 0x1414ca620 + vtable +0x250). Callers: 0x144e48af0 (HandleLogoMovieEndReached: dl=0, r8='End'); 0x144e48b80 (SkipButton handler: +0x37c!=0 -> dl=1, r8='Skip' @0x146962c60).",
+   "entry32_sha256": "e0c8fcd1861cd25c37add4270913a37f134eca771d63b59b301694e20a69fcb6"
+  },
+  {
+   "va": "0x144e48c80",
+   "id": "bootnotice_init",
+   "name": "Widget init (0x144e48c80)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 108,
+   "summary": "Sets +0x37a=0 and +0x360=0; reads BootNoticeAutoAdvance via 0x1412842c0/0x1412d38c0 into +0x379; calls 0x143dcf130; if SkipButton ([+0x330]) exists: binds its delegate to the skip handler 0x144e48b80 via 0x144b38a20, calls SetSkipAvailable(false) (0x144e5bca0) and 0x144e5baf0; remainder of the body wires the embedded auto-advance wait delegate (+0x328/+0x368) when +0x379==0.",
+   "entry32_sha256": "b5ec8e1f674ca781e4a4dd14341e3620b6eb31f10fe885218db934d5eefd3ce4"
+  },
+  {
+   "va": "0x144ccd0b0",
+   "id": "bootnotice_class_init",
+   "name": "UFunctions init (0x144ccd0b0)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 13,
+   "summary": "Registers BeginLogoMovie etc. via 0x1413eff20.",
+   "entry32_sha256": "4753bcac1f86aac51a3f831eaf141a51b33bb7d9dce87470eeae6dbc659cb635"
+  },
+  {
+   "va": "0x144cc4710",
+   "id": "bootnotice_class",
+   "name": "StaticClass (UClass accessor)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 42,
+   "summary": "GetPrivateStaticClass for /Script/Bacchus.BCS_BootNoticeWidget; passes class ctor 0x144cc9220 (CDO float defaults), init callback 0x144ccd0b0, class size 0x380.",
+   "entry32_sha256": "cd0c6d977acbb7eb9fdfb5d409643e42e9988686bada327f330a2190c07f9974"
+  },
+  {
+   "va": "0x144cc9220",
+   "id": "bootnotice_cdo_ctor",
+   "name": "CDO constructor (0x144cc9220)",
+   "class": "BCS_BootNoticeWidget",
+   "insn_count": 31,
+   "summary": "UObject CDO ctor: writes +0x338=5.0f (HoldTime), +0x33c=0.5f (FadeInEndTime), +0x340=0.5f (MinInputTime); zeroes +0x348..+0x370 (logo movie/media player refs), +0x378 dword, +0x37c word (guards).",
+   "entry32_sha256": "5abc9c66440e5761100b21819934be8ad940f33471190b66757dee693f3d2a81"
+  },
+  {
+   "va": "0x144d29950",
+   "id": "skip_set_available_thunk",
+   "name": "SetSkipAvailable (exec thunk)",
+   "class": "BCS_SkipButton",
+   "insn_count": 35,
+   "summary": "Parses bool availability and calls impl 0x144e5bca0.",
+   "entry32_sha256": "3fcf0b34b7d4d4c0229b31d0247cea4ceb91916b78052ad0a4ff5d28ae2566d8"
+  },
+  {
+   "va": "0x144e5bca0",
+   "id": "skip_set_available_impl",
+   "name": "SetSkipAvailable (impl)",
+   "class": "BCS_SkipButton",
+   "insn_count": 173,
+   "summary": "Updates skip button availability widget state (called with true when logo movie starts, false when the notice/logo phase finishes).",
+   "entry32_sha256": "51a23505dafd768ba73df6e5116b0ab449b5fc7839eecc675c3776f298230141"
+  },
+  {
+   "va": "0x1411a8eb0",
+   "id": "helper_stricmp",
+   "name": "Case-insensitive TCHAR string compare",
+   "class": "Engine",
+   "insn_count": 36,
+   "summary": "Compare two NUL-terminated UTF-16 strings; ASCII letters folded via table 0x14693a280. Returns 0 on case-insensitive equality (used for 'Menu', 'zh-CN', 'zh-SG' and token compare).",
+   "entry32_sha256": "a71357ce4fe94879af0753f028c6a12cfeaf06a6c4cc6b9930e663e4e8aa81dd"
+  },
+  {
+   "va": "0x14117b870",
+   "id": "helper_startswith",
+   "name": "FString prefix compare (StartsWith)",
+   "class": "Engine",
+   "insn_count": 32,
+   "summary": "Args (FString* this, TCHAR* prefix, int count, int mode): mode==1 -> case-insensitive N-char compare via 0x1411a9210; otherwise case-sensitive via [0x1468f2d98]; returns true when equal. Used for 'ja' (2) and 'zh-Hans' (7) prefix tests.",
+   "entry32_sha256": "fcf38b0babed03e4f731b69f49f5f6eb0a21c152863845ec2e74314a0567d36d"
+  },
+  {
+   "va": "0x142892fb0",
+   "id": "helper_option_extract",
+   "name": "Query-style option extractor (0x142892fb0)",
+   "class": "Engine",
+   "insn_count": 184,
+   "summary": "Scans an option string for '?Key=Value' entries (segment splitter 0x1428861e0 uses '?', '=' search 0x141167500, key compare via 0x1411a8eb0), returns the value for key 'From'.",
+   "entry32_sha256": "aa1e7b1dde9905d1464238dcf8483ba0b68bbca92ad8af099c4725f6c1eaace0"
+  },
+  {
+   "va": "0x1413126a0",
+   "id": "helper_fname_tostring",
+   "name": "FName -> FString (0x1413126a0)",
+   "class": "Engine",
+   "insn_count": 90,
+   "summary": "Resolves FName (ComparisonIndex/Number) through the global name pool into an FString; called on [[UBCS_DeveloperSettings_UserSettings+0x118]+0x270] by the BootFlow gate.",
+   "entry32_sha256": "758bf6038084837c90e94720442e78df33e5bac69c9b0283580cb498dfdacfd9"
+  },
+  {
+   "va": "0x14115ec10",
+   "id": "helper_fstring_from_cstr",
+   "name": "FString copy from TCHAR* (0x14115ec10)",
+   "class": "Engine",
+   "insn_count": 55,
+   "summary": "Builds a local FString copy of a TCHAR* constant; used to materialise 'From' in the gate.",
+   "entry32_sha256": "01a50ed9a3ab387a133ac73e751ec98dc47463b9fc7676d0611a5de4d0bff076"
+  },
+  {
+   "va": "0x144cec630",
+   "id": "helper_devsettings_get",
+   "name": "GetDefault<UBCS_DeveloperSettings_UserSettings>",
+   "class": "Engine",
+   "insn_count": 42,
+   "summary": "Static CDO accessor for /Script/Bacchus.BCS_DeveloperSettings_UserSettings (size 0x340).",
+   "entry32_sha256": "8e78a60ba4d065761060326f9c75093b09f04401b857f2b7c21cdab7cf2b6d44"
+  }
+ ],
+ "strings": [
+  {
+   "va": "0x146964608",
+   "encoding": "utf16",
+   "value": "From",
+   "role": "BootFlow gate option key (query-style option string)"
+  },
+  {
+   "va": "0x14793dac8",
+   "encoding": "utf16",
+   "value": "Menu",
+   "role": "BootFlow gate: From=Menu returns false"
+  },
+  {
+   "va": "0x14719cfd4",
+   "encoding": "utf16",
+   "value": "ja",
+   "role": "GetLocalizedLogoMovie prefix -> LogoMovieJP (+0x348)"
+  },
+  {
+   "va": "0x14793aac0",
+   "encoding": "utf16",
+   "value": "zh-Hans",
+   "role": "GetLocalizedLogoMovie prefix -> LogoMovieSC (+0x358)"
+  },
+  {
+   "va": "0x14793db88",
+   "encoding": "utf16",
+   "value": "zh-CN",
+   "role": "GetLocalizedLogoMovie exact -> LogoMovieSC (+0x358)"
+  },
+  {
+   "va": "0x14793db98",
+   "encoding": "utf16",
+   "value": "zh-SG",
+   "role": "GetLocalizedLogoMovie exact -> LogoMovieSC (+0x358)"
+  },
+  {
+   "va": "0x14793abc0",
+   "encoding": "utf16",
+   "value": "NoLanguageSelect",
+   "role": "UserSettings setting forcing NeedsFirstLanguageSelect=false"
+  },
+  {
+   "va": "0x14793db58",
+   "encoding": "utf16",
+   "value": "BootNoticeAutoAdvance",
+   "role": "UserSettings setting read into BootNoticeWidget +0x379"
+  },
+  {
+   "va": "0x14793dad8",
+   "encoding": "ascii",
+   "value": "HandleLogoMovieEndReached",
+   "role": "media-player delegate bound by BeginLogoMovie"
+  },
+  {
+   "va": "0x14793dab0",
+   "encoding": "ascii",
+   "value": "HandleLanguageDecided",
+   "role": "widget delegate unbound by HandleLanguageDecided"
+  },
+  {
+   "va": "0x14785d168",
+   "encoding": "utf16",
+   "value": "BCS_BootNoticeWidget",
+   "role": "native class name"
+  },
+  {
+   "va": "0x1478590e0",
+   "encoding": "utf16",
+   "value": "BCS_AsyncAction_FirstLanguageSelect",
+   "role": "native class name"
+  },
+  {
+   "va": "0x1478bc100",
+   "encoding": "utf16",
+   "value": "BCS_DeveloperSettings_UserSettings",
+   "role": "developer settings class read by BootFlow gate"
+  },
+  {
+   "va": "0x14784c3d0",
+   "encoding": "ascii",
+   "value": "HoldTime",
+   "role": "BCS_BootNoticeWidget float property metadata"
+  },
+  {
+   "va": "0x14784c3e0",
+   "encoding": "ascii",
+   "value": "FadeInEndTime",
+   "role": "BCS_BootNoticeWidget float property metadata"
+  },
+  {
+   "va": "0x14784c3f0",
+   "encoding": "ascii",
+   "value": "MinInputTime",
+   "role": "BCS_BootNoticeWidget float property metadata"
+  },
+  {
+   "va": "0x14784b280",
+   "encoding": "ascii",
+   "value": "ShouldPlayBootFlow",
+   "role": "BootFlow UFunction name"
+  },
+  {
+   "va": "0x147869dd0",
+   "encoding": "ascii",
+   "value": "SkipBootFlow",
+   "role": "adjacent config/console token (semantics unresolved)"
+  }
+ ],
+ "helper_semantics": [
+  {
+   "va": "0x1411a8eb0",
+   "semantics": "case-insensitive NUL-terminated UTF-16 compare (stricmp); 0 == equal",
+   "evidence": "ASCII fold via table 0x14693a280 when both chars < 0x80"
+  },
+  {
+   "va": "0x14117b870",
+   "semantics": "StartsWith(FString, TCHAR*, count, mode); mode==1 case-insensitive via 0x1411a9210, other mode case-sensitive via [0x1468f2d98]; true when equal",
+   "evidence": "cmp r9d,1 / test r8d / call 0x1411a9210 / test eax,eax / setz"
+  },
+  {
+   "va": "0x142892fb0",
+   "semantics": "query-style option extractor: scans '?Key=Value' segments (split 0x1428861e0 on '?', find '=' 0x141167500), case-insensitive key match via 0x1411a8eb0; returns empty when absent",
+   "evidence": "call graph + UTF-16 '?' and '=' string constants"
+  },
+  {
+   "va": "0x1413126a0",
+   "semantics": "FName::ToString using global FName pool (0x14884db00); FName index in low 32 bits, Number high 32 bits",
+   "evidence": "chunk lookup [pool + (index>>16)*8 + 0x10] + (index&0xffff)*2"
+  },
+  {
+   "va": "0x14115ec10",
+   "semantics": "FString copy from NUL-terminated TCHAR*",
+   "evidence": "strlen 0x1467d65fb, alloc 0x1411400d0, copy 0x14113f800/0x14119e000"
+  },
+  {
+   "va": "0x144cec630",
+   "semantics": "GetDefault<UBCS_DeveloperSettings_UserSettings> CDO accessor (class size 0x340)",
+   "evidence": "GetPrivateStaticClass 0x1413ec640 with '/Script/Bacchus' + 'BCS_DeveloperSettings_UserSettings'"
+  },
+  {
+   "va": "0x144cc4200",
+   "semantics": "StaticClass accessor for UBCS_BootFlowSubsystem",
+   "evidence": "called from ShouldPlayBootFlow impl 0x144e481b0 as subsystem lookup key"
+  },
+  {
+   "va": "0x144cc65a0",
+   "semantics": "StaticClass accessor for UBCS_AsyncAction_FirstLanguageSelect",
+   "evidence": "called from ShowFirstLanguageSelectIfNeeded impl 0x144e47c60; object size 0x70"
+  }
+ ],
+ "cdo_defaults": {
+  "class": "UBCS_BootNoticeWidget",
+  "ctor_va": "0x144cc9220",
+  "fields": {
+   "HoldTime": {
+    "offset": "0x338",
+    "value": 5.0,
+    "expected": 5.0,
+    "insn_va": "0x144cc9244",
+    "raw_imm": "0x40a00000"
+   },
+   "FadeInEndTime": {
+    "offset": "0x33c",
+    "value": 0.5,
+    "expected": 0.5,
+    "insn_va": "0x144cc92b1",
+    "raw_imm": "0x3f000000"
+   },
+   "MinInputTime": {
+    "offset": "0x340",
+    "value": 0.5,
+    "expected": 0.5,
+    "insn_va": "0x144cc92bb",
+    "raw_imm": "0x3f000000"
+   }
+  }
+ },
+ "boot_umap_graph": {
+  "source": "Boot.umap ExecuteUbergraph_Boot (127 bytecode; kismet summary below) + WB_Boot / WB_Title",
+  "entry": "Boot map BeginPlay -> ExecuteUbergraph_Boot(1229) -> ShouldPlayBootFlow(self)",
+  "nodes": [
+   {
+    "state": "Boot.BeginPlay",
+    "evidence": "Boot.umap ReceiveBeginPlay -> ExecuteUbergraph_Boot(1229); ShouldPlayBootFlow call @1229",
+    "transitions": [
+     {
+      "guard": "ShouldPlayBootFlow == true",
+      "next": "FirstLanguageSelectIfNeeded",
+      "evidence": "@1250 if (!ret) goto @1269 else goto @575"
+     },
+     {
+      "guard": "ShouldPlayBootFlow == false",
+      "next": "ShowTitle",
+      "evidence": "@1269 CallLocalVirtual Show Title()"
+     }
+    ]
+   },
+   {
+    "state": "FirstLanguageSelectIfNeeded",
+    "evidence": "ExecuteUbergraph_Boot @575 ShowFirstLanguageSelectIfNeeded(self, WB_LanguageSelect_C, 10000); bind OnFinished -> @560 Start Boot Flow; @713 Activate(); handler OnFinished calls ExecuteUbergraph_Boot(560)",
+    "native": "BCS_AsyncAction_FirstLanguageSelect::ShowFirstLanguageSelectIfNeeded (thunk 0x144cd2360 -> 0x144e47c60); NeedsFirstLanguageSelect (thunk 0x144d35a80 -> 0x144dc0750)",
+    "timeout_ms": 10000,
+    "transitions": [
+     {
+      "guard": "OnFinished (language decided or 10 s timeout)",
+      "next": "StartBootFlow",
+      "evidence": "OnFinished_EC93AC... -> ExecuteUbergraph_Boot(560) -> @939 Start Boot Flow()"
+     }
+    ]
+   },
+   {
+    "state": "StartBootFlow",
+    "evidence": "ExecuteUbergraph_Boot @1355: SetActorTickEnabled(false); GetPlayerController(0)->bShowMouseCursor=true; Create(WB_Boot_C); bind WB_Boot.OnFinishFadeOut -> Show Title; AddToPlayerScreen(10000); @484 IsValid(WB_Boot) -> @523 RequestStart(); DevelopmentBuild debug keys @1784/@1789/@1794/@1799",
+    "transitions": [
+     {
+      "guard": "WB_Boot.OnFinishFadeOut",
+      "next": "ShowTitle",
+      "evidence": "delegate bound @1512-1535 to 'Show Title'"
+     }
+    ]
+   },
+   {
+    "state": "WB_Boot.RequestStart",
+    "evidence": "WB_Boot ExecuteUbergraph @787: loop IsPlaying(FamMediaPlayer) -> true: NewPlayAnimationProxyObject(Start) (@627, Finished -> ExecuteUbergraph_WB_Boot(73)); false: OpenSource(T_FAM_STANDBY_A_TYPEC_07) -> @627. @73: FamMediaPlayer.Close(); Play LogoMovie -> @120 OpenSourceLatent(GetLocalizedLogoMovie(), Tracks {0,-1,-1,-1,-1,-1,0}, TrackSelection=1, SeekTimeType=1, PlayOnOpen=0, Loop=0). PreConstruct @15: SetVisibility(AA_logo,3); BeginLogoMovie(MediaPlayer). BCS_BootNoticeWidget begins localized logo + wait/skip; natural end -> HandleLogoMovieEndReached -> 0x144e48af0 -> 0x144e48770(skipped=0); skip -> 0x144e48b80 -> 0x144e48770(skipped=1). OnLogoMovieFinished -> ExecuteUbergraph_WB_Boot(904) -> @607 CallDelegate OnFinishFadeOut.",
+    "timers": {
+     "HoldTime_default_s": 5.0,
+     "FadeInEndTime_default_s": 0.5,
+     "MinInputTime_default_s": 0.5,
+     "start_anim_ticks": "0/30000/300000/330000 @60000 ticks/s = 0/0.5/5.0/5.5 s",
+     "evidence": "CDO ctor 0x144cc9220 (+0x338/+0x33c/+0x340); Start_INST timeline reported by b18"
+    },
+    "transitions": [
+     {
+      "guard": "OnFinishFadeOut",
+      "next": "ShowTitle",
+      "evidence": "WB_Boot @607 -> Boot ExecuteUbergraph @1729"
+     }
+    ]
+   },
+   {
+    "state": "ShowTitle",
+    "evidence": "ExecuteUbergraph_Boot @1729 Delay(0.2s) -> @15: RemoveFromParent(WB_Boot); Create(WB_Title_C); AddToPlayerScreen(0); @193 Bind; @216 LoadAsset(LV_Sandbox_MainGame) -> OnLoaded @1114 PrintString 'Loaded MainGame Level'. The same offset-sorted ubergraph also contains @379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, '') and DevelopmentBuild @1285 r.SetRes 1920x1080f, but p02 observed the Title menu still displayed at +240.6 s; @379 is therefore not unconditional ShowTitle behavior and its exact latent/DevelopmentBuild block chaining is open (p48_o3).",
+    "title_widget": "WB_Title: PreConstruct sets Version text, branches by game edition and opens T_PRERENDER_TITLE media source; Construct plays FadeInV2 1.0 s, sets Button_Continue enabled=DoesSaveDataExist, SetBGM(0, bgm010) and RefreshChallengeButton(); NewGame/Continue open LV_Sandbox_MainGame with 'From=NewGame?' / 'From=Continue?'; Exit confirm runs CS_Title_Exit -> QuitGame",
+    "transitions": [
+     {
+      "guard": "NewGame + difficulty selected",
+      "next": "LV_Sandbox_MainGame (From=NewGame?)",
+      "evidence": "WB_Title @1935 OpenLevelBySoftObjectPtr(..., 'From=NewGame?'); OnDifficultySelected @8185 StartNewGameWithDifficulty -> Start New Game -> CS_Title_NewGame"
+     },
+     {
+      "guard": "Continue",
+      "next": "LV_Sandbox_MainGame (From=Continue?)",
+      "evidence": "WB_Title @3968 PrepareNormalContinueFromTitle; @2120 OpenLevelBySoftObjectPtr(..., 'From=Continue?')"
+     },
+     {
+      "guard": "Exit confirmed",
+      "next": "QuitGame",
+      "evidence": "WB_Title @2306 QuitGame(self, NoObject, 0, false); CS_Title_Exit @1503"
+     }
+    ]
+   }
+  ]
+ },
+ "wb_title_handlers": [
+  {
+   "widget": "Button_NewGame",
+   "ubergraph_offset": 6681,
+   "direct_actions": [
+    "goto @2342: DoesSaveDataExist?",
+    "true -> @2428 OpenConfirmDialog(WB_Setting_Confirm_C, NewGameConfirmMessage, 'NewGame', 120)",
+    "false -> @2475 OpenDifficultySelect(WB_DifficultySelect_C, 120)"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @6681, @2342-@2499"
+  },
+  {
+   "widget": "Button_NewGame_1",
+   "ubergraph_offset": 6912,
+   "direct_actions": [
+    "OpenConfirmDialog(WB_Setting_Confirm_C, DeleteSaveConfirmMessage, 'DeleteSaveData', 120)"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @6912"
+  },
+  {
+   "widget": "Button_Continue",
+   "ubergraph_offset": 6686,
+   "direct_actions": [
+    "goto @3938: PrepareNormalContinueFromTitle(); false -> pop-flow (return)",
+    "true -> @4020 SetMenuInputLocked(true); @4031 FadeInV2 1.5 s (bind Finished_D779... -> @6680); @4224 bStartNewGame=false; @4257 Play Movie OpenDoor; goto @727: StopAllBGM(3f), WB_Common_Frame.Play FadeOut, RunScriptAsync(CS_Title_Continue) @928",
+    "OnCompleted_83CD... (@2101) -> @2120 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, 'From=Continue?')"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @6686, @3938-@4271, @727-@930, @2101-@2120"
+  },
+  {
+   "widget": "Button_Challenge",
+   "ubergraph_offset": 8271,
+   "direct_actions": [
+    "goto @4918: BCS_PlayerProgressSubsystem::MarkChallengeSeen; ChallengeNewBadge.SetVisibility(1); goto @4810",
+    "@4810 DoesChallengeSaveExist? false -> @4901 SetMenuInputLocked(true); goto @3611 bStartNewGame=false; goto @3345 StartChallengeFromTitle; true -> @3431 FadeInV2 1.5 s (Finished_01AD... -> @2684), @2685 AsyncSaveData, @2757 Play Movie OpenDoor, @2972 RunScriptAsync(CS_Title_Continue), OnCompleted_640F... (@3719) -> @3768 GetChallengeStartMapOptions -> @3818 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, options); StartChallengeFromTitle false -> @3599 SetMenuInputLocked(false)",
+    "@4810 true -> goto @4542 GetChallengeContinueLabel + TextConst SYS_05BTN_TTL_000 -> @4695 OpenChoiceDialog(WB_ChoiseSimple_C, [label, SYS_05BTN_TTL_000], 'ChallengeChoice', 120)"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @8271, @4810-@5033, @4542-@4695, @3345-@3818, @2685-@3308"
+  },
+  {
+   "widget": "Button_Setting",
+   "ubergraph_offset": 6691,
+   "direct_actions": [
+    "goto @5970: OpenSettingMenu(GetOwningPlayer(), false) @6024; RunSettingMenuScript(self, CS_Title_Settings) @6106"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @6691, @5970-@6106"
+  },
+  {
+   "widget": "Button_Exit",
+   "ubergraph_offset": 6696,
+   "direct_actions": [
+    "@6696 OpenConfirmDialog(WB_Setting_Confirm_C, ExitConfirmMessage, 'Exit', 120)",
+    "OnConfirmDialogResult bConfirmed && RequestId=='Exit' -> @8144 Start Quit -> @8179 goto @7747: SetMenuInputLocked(true), FadeInV2 1.5 s (Finished_2173... -> @1301), @1302 StopAllBGM(3f), WB_Common_Frame.Play FadeOut, @1503 RunScriptAsync(CS_Title_Exit); OnCompleted_3252... (@2287) -> @2306 QuitGame(self, NoObject, 0, false)"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @6696, @7926-@8144, @8179, @7747-@7921, @1302-@1503, @2287-@2306"
+  },
+  {
+   "widget": "Button_Credits",
+   "ubergraph_offset": 8276,
+   "direct_actions": [
+    "OpenCreditsDialog(WB_Credits_C, 120)"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @8276"
+  },
+  {
+   "widget": "Button_QQ",
+   "ubergraph_offset": 6809,
+   "direct_actions": [
+    "LaunchURL('https://x.com/pukeygoddess')"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @6809"
+  },
+  {
+   "widget": "Button_Discord",
+   "ubergraph_offset": 6743,
+   "direct_actions": [
+    "LaunchURL('https://alliance-arts.co.jp/redirect/whoyou_discord/ ')"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @6743 (URL string carries a trailing space in bytecode)"
+  },
+  {
+   "widget": "Button_X",
+   "ubergraph_offset": 6848,
+   "direct_actions": [
+    "LaunchURL('https://steamcommunity.com/app/4150720/discussions/')"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @6848"
+  },
+  {
+   "widget": "Button_StreamGuide",
+   "ubergraph_offset": 8716,
+   "direct_actions": [
+    "LaunchURL('https://alliance-arts.co.jp/news-detail/2793/')"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @8716"
+  },
+  {
+   "widget": "OnDifficultySelected",
+   "ubergraph_offset": 8185,
+   "direct_actions": [
+    "@8185 BCS_PlayerProgressSubsystem::StartNewGameWithDifficulty(Difficulty); goto @8164 Start New Game; goto @7731 SetMenuInputLocked(true); goto @5033: PlayManagedSE(DoorBell), @5180 AsyncSaveData, @5252 bStartNewGame=true, @5286 FadeInV2 1.5 s, @5449 Play Movie OpenDoor, @5463 WB_Common_Frame.Play FadeOut, @5597 RunScriptAsync(CS_Title_NewGame); OnCompleted_FCE6... (@1916) -> @1935 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, 'From=NewGame?')"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @8185-@8266, @8159-@8179, @7731, @5033-@5597, @1916-@1935"
+  },
+  {
+   "widget": "OnConfirmDialogResult",
+   "ubergraph_offset": 7926,
+   "direct_actions": [
+    "if !bConfirmed -> return",
+    "RequestId 'ChallengeNewGame' -> @7992 StartChallengeNewGame -> @8301 goto @4901 (lock input, bStartNewGame=false, StartChallengeFromTitle path)",
+    "RequestId 'NewGame' -> @8063 OpenDifficultySelect(WB_DifficultySelect_C, 120)",
+    "RequestId 'Exit' -> @8144 Start Quit (CS_Title_Exit -> QuitGame)",
+    "any other RequestId (DeleteSaveData) -> @2501 GetGameInstanceSubsystem(BCS_UserSettingsSubsystem).DeleteSavedLanguage() @2531; @2563 Clear SaveData() (DeleteSaveData -> refresh Button_Continue + RefreshChallengeButton); @2607 PlayManagedSE(ClickButton_Important, 'None')"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @7926-@8158, @2501-@2683; Clear SaveData function"
+  },
+  {
+   "widget": "OnChoiceDialogResult",
+   "ubergraph_offset": 8429,
+   "direct_actions": [
+    "RequestId 'ChallengeChoice' else return",
+    "ChoiceIndex==1 -> @8529 StartChallengeContinue -> @8306 PlayManagedSE(DoorBell), @8412 SetMenuInputLocked(true), goto @4742 bStartNewGame=false, goto @4276 PrepareChallengeContinueFromTitle; false -> @4530 SetMenuInputLocked(false); true -> @4362 FadeInV2 1.5 s (Finished_21F4... -> @4917), goto @2757 Play Movie OpenDoor, @2972 RunScriptAsync(CS_Title_Continue) with OnCompleted_640F... -> GetChallengeStartMapOptions -> OpenLevel options",
+    "ChoiceIndex==2 -> @8588 MakeLiteralText(SYS_05BTN_TTL_081) -> @8669 OpenConfirmDialog(WB_Setting_Confirm_C, text, 'ChallengeNewGame', 120)"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @8429-@8669, @8306-@8423, @4276-@4530, @2757-@3308"
+  },
+  {
+   "widget": "Construct",
+   "ubergraph_offset": 7348,
+   "direct_actions": [
+    "@7348 FadeInV2 1.0 s (bind Finished_3392... -> @8184); @7541 DoesSaveDataExist -> @7583 Button_Continue.SetIsEnabled; @7628 GetGameInstanceSubsystem(BCS_AudioSubsystem); @7658 SetBGM(0, bgm010); @7711 RefreshChallengeButton()"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @7348-@7726"
+  },
+  {
+   "widget": "PreConstruct",
+   "ubergraph_offset": 7726,
+   "direct_actions": [
+    "goto @6959: @7149 Version.SetText(IsDemoBuild ? SYS_VERSION_DEMO_000 : SYS_VERSION_000); @7238 BranchByGameEdition: edition 0 -> @337, edition 1 -> @175 (Overlay_Issue + Box_StreamGuide SetVisibility(1); Button_Discord/Button_Credits explicit navigation), other -> pop-flow; @337/@175 -> @628 OpenSourceLatent(MediaPlayer, T_PRERENDER_TITLE, Tracks {0,-1,-1,-1,-1,-1,0}, TrackSelection=1, SeekTimeType=1, PlayOnOpen=1, Loop=1)"
+   ],
+   "evidence": "WB_Title ExecuteUbergraph @7726, @6959-@7347, @175-@726"
+  }
+ ],
+ "wb_title_other_facts": {
+  "title_background_video": "OpenSourceLatent(self, MediaPlayerOptions{TrackSelection=1, SeekTimeType=1, PlayOnOpen=1, Loop=1}, Object<T_PRERENDER_TITLE>) @628",
+  "door_open_video": "OpenSourceLatent(..., Object<T_PRERENDER_DOOR_OPEN>) @6526 (Start New Game / Continue path)",
+  "newgame_script": "RunScriptAsync(self, CS_Title_NewGame, self, ...) @5597",
+  "continue_script": "RunScriptAsync(self, CS_Title_Continue, ...) @928 and @2972",
+  "exit_script": "RunScriptAsync(self, CS_Title_Exit, ...) @1503",
+  "setting_script": "RunSettingMenuScript(self, CS_Title_Settings) @6106",
+  "title_logo_switch": "WB_Title_Logo Update Image: NotEqual_StriStri culture 'en'->0, 'ja'->1, 'zh-Hans'->2, default->0 (Source: WB_Title_Logo kismet dump; matches b18 u5)",
+  "bp_playercontroller_boot": "OnRootWidgetAdded @306: bShowMouseCursor=true; SetIgnoreLookInput(true); SetIgnoreMoveInput(true); SetInputMode_GameAndUIEx(self, ActiveWidget, 1, true, false). OnRootWidgetRemoved @420: bShowMouseCursor=false; ignores false; SetInputMode_GameOnly(self,false). IA_ToggleDebugMenu @10 -> BCS_ImGuiEditorSubsystem::ToggleDebugMenu."
+ },
+ "b15_b18_corrections": [
+  {
+   "id": "order_language_vs_notice_logo",
+   "b15_b18_claim": "First-run flow: BCS_BootFlowSubsystem -> boot notice/logo sequence -> WB_LanguageSelect -> WB_Title (docs/gameplay/boot_sequence.md section 1 item 5 and section 8; boot_state_machine.md loading -> boot_notice -> boot_logo -> language_select)",
+   "recovered": "Boot.umap BeginPlay calls ShouldPlayBootFlow; when true it FIRST calls ShowFirstLanguageSelectIfNeeded(self, WB_LanguageSelect_C, 10000) and only on OnFinished calls Start Boot Flow (WB_Boot notice/splash + localized logo). p02 observed the same order: Language Select (~96.8 s) -> confirm -> Alliance Arts splash (~143.0 s) -> 'A Request from Hell's Bar' notice (~183.7 s) -> Reflux logo (~190.4 s) -> Title (~240.6 s).",
+   "confidence": "confirmed (static bytecode) + p02_observed"
+  },
+  {
+   "id": "boot_flow_gate",
+   "b15_b18_claim": "Exact branch logic of ShouldPlayBootFlow/HasPlayedBootFlow hypothesis (u5); HasPlayedBootFlow persisted flag assumed",
+   "recovered": "HasPlayedBootFlow returns byte [+0x48] only (runtime flag, not loaded from a save in this function). ShouldPlayBootFlow extracts 'From' from the world/startup option string, returns false when From=='Menu' (ignore case); otherwise returns true and sets [+0x48]=1 when [+0x48]==0 or when saved token FString ([+0x38]/[+0x40]) equals the UBCS_DeveloperSettings_UserSettings token (FName->FString). No save-file read happens in this path.",
+   "confidence": "confirmed code; persistence mechanism of +0x38 open"
+  },
+  {
+   "id": "notice_timer_defaults",
+   "b15_b18_claim": "BCS_BootNoticeWidget HoldTime/FadeInEndTime/MinInputTime CDO defaults unresolved (u2); host timings synthetic",
+   "recovered": "CDO constructor 0x144cc9220 writes +0x338=5.0f (HoldTime), +0x33c=0.5f (FadeInEndTime), +0x340=0.5f (MinInputTime). The b18 Start_INST opacity keys are at ticks 0/30000/300000/330000 = 0/0.5/5.0/5.5 s (0.5 s fade-in, 4.5 s hold, 0.5 s fade-out). FadeInEndTime and MinInputTime match 0.5 s, but HoldTime (5.0 s) is 0.5 s longer than the 4.5 s animation hold; whether HoldTime counts from fade-in end or beginning is unresolved (p48_o2).",
+   "confidence": "confirmed (values + property names); exact property-offset pairing high confidence; HoldTime/timeline 0.5 s relation open"
+  },
+  {
+   "id": "logo_asset_selection",
+   "b15_b18_claim": "b15 checklist item 9: localized logo 'SC for zh-Hans/zh-Hant'; b18 says WB_Boot b18 u7 logo phase uses MP4 or texture logo unresolved",
+   "recovered": "GetLocalizedLogoMovie (0x144e488c0): culture StartsWith('ja') -> LogoMovieJP [+0x348]; StartsWith('zh-Hans') OR stricmp 'zh-CN' OR 'zh-SG' -> LogoMovieSC [+0x358]; all others incl. zh-Hant -> LogoMovieEN [+0x350]. WB_Boot opens the selected FileMediaSource with MediaPlayer OpenSourceLatent (Tracks {0,-1,-1,-1,-1,-1,0}, TrackSelection=1, SeekTimeType=1, PlayOnOpen=0, Loop=0) and plays T_FAM_STANDBY_A_TYPEC_07 on FamMediaPlayer first.",
+   "confidence": "confirmed code + kismet; zh-Hant exclusion is explicit"
+  },
+  {
+   "id": "title_actions",
+   "b15_b18_claim": "b15 title menu actions limited to New Game / Continue / Settings / Exit; Continue availability unverified",
+   "recovered": "WB_Title has 11 button handlers: NewGame (save-exists confirm -> difficulty select, else difficulty select), NewGame_1 (delete save confirm), Continue (enabled iff BCS_PlayerProgressSubsystem::DoesSaveDataExist), Challenge (challenge flow/choice dialog), Setting (OpenSettingMenu + RunSettingMenuScript(CS_Title_Setting)), Exit (confirm -> CS_Title_Exit -> QuitGame), Credits (OpenCreditsDialog WB_Credits_C), QQ/X/Discord/StreamGuide (LaunchURL). NewGame/Continue load LV_Sandbox_MainGame with From=NewGame? / From=Continue?.",
+   "confidence": "confirmed kismet handlers; some block chaining inferred"
+  },
+  {
+   "id": "splash",
+   "b15_b18_claim": "b15 host splash is optional/clean-room, synthetic 0.10 s, not linked to Boot.umap",
+   "recovered": "The visible splash/branding during boot comes from WB_Boot: FamMediaPlayer opens T_FAM_STANDBY_A_TYPEC_07 then MediaPlayer plays the localized T_PRERENDER_OP_* logo clip while BCS_BootNoticeWidget shows the notice and skip UI. The engine Windows splash (-nosplash) is separate (FPlatformSplash::Show 0x75534b0).",
+   "confidence": "confirmed kismet + p02_observed screenshots"
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "p48_o1",
+   "question": "Source and persistence of BCS_BootFlowSubsystem [+0x38] saved token FString and what [[UBCS_DeveloperSettings_UserSettings+0x118]+0x270] FName names (candidate name for the skip config: 'SkipBootFlow' @0x147869dd0).",
+   "next_probe": "Find writes to [+0x38]/[+0x40] and the CDO initializer of BCS_DeveloperSettings_UserSettings (0x144db1f30 / 0x144cec630 class layout); xrefs to 0x147869dd0 via VTable/property registration."
+  },
+  {
+   "id": "p48_o2",
+   "question": "Exact semantics of BCS_BootNoticeWidget +0x379/+0x37a/+0x37b/+0x37c/+0x37d state flags, 0x144e48290 input gating, and how CDO HoldTime=5.0 s composes with the b18 Start_INST 4.5 s animation hold.",
+   "next_probe": "Decompile 0x144e48290/0x144e48c80 and 0x144e48290's wait/timeline consumers and BCS_WaitDelayOrInputDelegate to map each byte flag and timer."
+  },
+  {
+   "id": "p48_o3",
+   "question": "Exact WB_Title/Boot ubergraph block chaining for the CS_Title_NewGame/Continue/Exit scripts, the DeleteSaveData -> DeleteSavedLanguage -> AsyncSaveData sequence, and the Boot.umap ShowTitle latent/DevelopmentBuild blocks @379 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, '') / @1285 r.SetRes 1920x1080f (p02 shows Title remains displayed at +240.6 s, so @379 is not unconditional ShowTitle behavior).",
+   "next_probe": "Lift the Boot/WB_Title ubergraph CFG with jump targets (push/pop-flow continuation stack) or run a live title capture using the p02/ueintrospect harness."
+  },
+  {
+   "id": "p48_o4",
+   "question": "The 10 s timeout in ShowFirstLanguageSelectIfNeeded: exact auto-decided language when no input arrives.",
+   "next_probe": "Decompile the async action virtual +0x2b0/+0x2b8 and the timer set at +0x30 in 0x144e47c60/0x144e47a70."
+  },
+  {
+   "id": "p48_o5",
+   "question": "WB_LanguageSelect internal widget flow is not covered by the hash-pinned kismet dump: the dump scanned 4201 packages, matched 7, has functions for 5 packages (Boot, WB_Boot, WB_Title, WB_Title_Logo, BP_PlayerController_Boot) and contains no WB_LanguageSelect package; only p02 screenshot 002 (15 language buttons + Confirm) and the native UserSettings/Culture helpers are confirmed.",
+   "next_probe": "Dump /Game/Bacchus/.../WB_LanguageSelect bytecode with tools/rev/ui_kismet_dump (extend the package filter) and lift its Construct/handlers and OnFinished dispatch."
+  }
+ ]
+}

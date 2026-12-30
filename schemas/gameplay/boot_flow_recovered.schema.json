@@ -1,0 +1,1391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess-ps4.invalid/schemas/gameplay/boot_flow_recovered.schema.json",
+  "title": "Drunken Goddess Reflux recovered boot/title flow",
+  "description": "Recovered boot, language-select, boot-notice/logo and title-menu state machine from the original Windows UE 5.8 shipping build. Every state/transition cites original-exe evidence and committed data evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task",
+    "agent",
+    "title",
+    "generator",
+    "provenance",
+    "confidence_legend",
+    "recovered_flow",
+    "states",
+    "transitions",
+    "guards",
+    "timers",
+    "events",
+    "native_functions",
+    "strings",
+    "logo_selection",
+    "title_handlers",
+    "title_other_facts",
+    "event_scripts",
+    "data_assets",
+    "input_gating",
+    "runtime_trace_p02",
+    "legacy_corrections",
+    "open_items",
+    "counts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "dgps4.gameplay.boot-flow-recovered/1"
+    },
+    "task": {
+      "const": "p03"
+    },
+    "agent": {
+      "const": "agent-10"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 10
+    },
+    "generator": {
+      "const": "tools/rev/p03_boot_flow_model.py"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "exe",
+        "method",
+        "repo_inputs",
+        "external_refs",
+        "p48_compact_facts_source",
+        "p03_probe_summary",
+        "id_disambiguation",
+        "determinism"
+      ],
+      "properties": {
+        "exe": {
+          "type": "object",
+          "required": [
+            "file_name",
+            "bytes",
+            "sha256",
+            "image_base",
+            "entry_rva",
+            "pe_machine"
+          ],
+          "properties": {
+            "file_name": {
+              "const": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+            },
+            "bytes": {
+              "const": 151393064
+            },
+            "sha256": {
+              "const": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+            },
+            "image_base": {
+              "type": "string",
+              "pattern": "^0x[0-9a-f]+$"
+            },
+            "entry_rva": {
+              "type": "string",
+              "pattern": "^0x[0-9a-f]+$"
+            },
+            "pe_machine": {
+              "type": "string"
+            }
+          }
+        },
+        "method": {
+          "type": "string",
+          "minLength": 40
+        },
+        "repo_inputs": {
+          "type": "array",
+          "minItems": 10,
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "bytes",
+              "sha256",
+              "role"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "external_refs": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "branch",
+              "commit",
+              "path",
+              "bytes",
+              "sha256",
+              "role"
+            ],
+            "properties": {
+              "branch": {
+                "type": "string"
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "path": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "p48_compact_facts_source": {
+          "type": "object"
+        },
+        "p03_probe_summary": {
+          "type": "object"
+        },
+        "id_disambiguation": {
+          "type": "object"
+        },
+        "determinism": {
+          "type": "string"
+        }
+      }
+    },
+    "confidence_legend": {
+      "type": "object",
+      "required": [
+        "confirmed",
+        "inferred",
+        "open",
+        "confirmed_code_default_open"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "recovered_flow": {
+      "type": "array",
+      "minItems": 17,
+      "items": {
+        "type": "object",
+        "required": [
+          "step",
+          "state",
+          "phase",
+          "summary"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "$ref": "#/$defs/state"
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "$ref": "#/$defs/transition"
+      }
+    },
+    "guards": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "$ref": "#/$defs/guard"
+      }
+    },
+    "timers": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "$ref": "#/$defs/timer"
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "event",
+          "type",
+          "description"
+        ],
+        "properties": {
+          "event": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "type": {
+            "enum": [
+              "auto",
+              "external"
+            ]
+          },
+          "payload": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "native_functions": {
+      "type": "array",
+      "minItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "va",
+          "source",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 2
+          },
+          "probe_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "p48_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "va": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]+$"
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "insn_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "p48_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "p48_class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "probe_code_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pdata_entry": {
+            "type": [
+              "boolean",
+              "string",
+              "null"
+            ]
+          },
+          "p48_entry32_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "enum": [
+              "p03_probe+p48",
+              "p03_probe_only",
+              "p48_only"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "strings": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "va",
+          "encoding",
+          "text",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "va": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]+$"
+          },
+          "encoding": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "p03_probe",
+              "p48"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "logo_selection": {
+      "type": "object",
+      "required": [
+        "boot_logo_rules",
+        "boot_logo_assets",
+        "title_logo_switcher",
+        "language_matrix",
+        "language_matrix_notes",
+        "evidence"
+      ],
+      "properties": {
+        "boot_logo_rules": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "order",
+              "rule_id",
+              "predicate",
+              "result",
+              "evidence"
+            ],
+            "properties": {
+              "order": {
+                "type": "integer"
+              },
+              "rule_id": {
+                "type": "string"
+              },
+              "predicate": {
+                "type": "string"
+              },
+              "result": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              }
+            }
+          }
+        },
+        "boot_logo_assets": {
+          "type": "object"
+        },
+        "title_logo_switcher": {
+          "type": "object",
+          "required": [
+            "rule",
+            "widget_switcher",
+            "children",
+            "evidence",
+            "confidence"
+          ],
+          "properties": {
+            "rule": {
+              "type": "string"
+            },
+            "widget_switcher": {
+              "type": "string"
+            },
+            "children": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": [
+                  "index",
+                  "name",
+                  "asset"
+                ],
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "asset": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              }
+            },
+            "confidence": {
+              "type": "string"
+            }
+          }
+        },
+        "language_matrix": {
+          "type": "array",
+          "minItems": 15,
+          "items": {
+            "type": "object",
+            "required": [
+              "culture",
+              "boot_logo_variant",
+              "boot_logo_rule",
+              "title_logo_switcher_index",
+              "config_expected_boot_variant"
+            ],
+            "properties": {
+              "culture": {
+                "type": "string"
+              },
+              "boot_logo_variant": {
+                "enum": [
+                  "EN",
+                  "JP",
+                  "SC"
+                ]
+              },
+              "boot_logo_rule": {
+                "type": "string"
+              },
+              "title_logo_switcher_index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "config_expected_boot_variant": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "language_matrix_notes": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "title_handlers": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "id",
+          "widget",
+          "ubergraph_offset",
+          "direct_actions",
+          "evidence",
+          "transition_ids",
+          "source"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string"
+          },
+          "widget": {
+            "type": "string"
+          },
+          "ubergraph_offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "direct_actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "transition_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "title_other_facts": {
+      "type": "object",
+      "minProperties": 10
+    },
+    "event_scripts": {
+      "type": "object",
+      "required": [
+        "CS_Title_NewGame",
+        "CS_Title_Continue",
+        "CS_Title_Exit",
+        "CS_Title_Settings",
+        "source"
+      ],
+      "properties": {
+        "CS_Title_NewGame": {
+          "$ref": "#/$defs/event_script"
+        },
+        "CS_Title_Continue": {
+          "$ref": "#/$defs/event_script"
+        },
+        "CS_Title_Exit": {
+          "$ref": "#/$defs/event_script"
+        },
+        "CS_Title_Settings": {
+          "$ref": "#/$defs/event_script"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "data_assets": {
+      "type": "object",
+      "required": [
+        "layouts",
+        "localized_texts",
+        "boot_config",
+        "boot_umap_graph",
+        "wb_boot_cdo",
+        "native_helpers",
+        "title_widget_layout_facts"
+      ],
+      "properties": {
+        "layouts": {
+          "type": "object",
+          "required": [
+            "WB_Boot",
+            "WB_LanguageSelect",
+            "WB_Title",
+            "WB_Title_Logo"
+          ],
+          "properties": {
+            "WB_Boot": {
+              "$ref": "#/$defs/layout"
+            },
+            "WB_LanguageSelect": {
+              "$ref": "#/$defs/layout"
+            },
+            "WB_Title": {
+              "$ref": "#/$defs/layout"
+            },
+            "WB_Title_Logo": {
+              "$ref": "#/$defs/layout"
+            }
+          }
+        },
+        "localized_texts": {
+          "type": "object"
+        },
+        "boot_config": {
+          "type": "object"
+        },
+        "boot_umap_graph": {
+          "type": "object",
+          "required": [
+            "source",
+            "entry",
+            "nodes"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "entry": {
+              "type": "string"
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "wb_boot_cdo": {
+          "type": "object"
+        },
+        "native_helpers": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object"
+          }
+        },
+        "title_widget_layout_facts": {
+          "type": "object"
+        }
+      }
+    },
+    "input_gating": {
+      "type": "object",
+      "minProperties": 5
+    },
+    "runtime_trace_p02": {
+      "type": "object",
+      "required": [
+        "source",
+        "launch",
+        "window",
+        "events",
+        "observed_order",
+        "termination",
+        "initial_run_evidence",
+        "evidence"
+      ],
+      "properties": {
+        "source": {
+          "type": "object",
+          "required": [
+            "branch",
+            "commit",
+            "path",
+            "bytes",
+            "sha256",
+            "record_count",
+            "record_types"
+          ],
+          "properties": {
+            "bytes": {
+              "const": 304001
+            },
+            "sha256": {
+              "const": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620"
+            },
+            "record_count": {
+              "const": 1292
+            }
+          }
+        },
+        "launch": {
+          "type": "object"
+        },
+        "window": {
+          "type": "object"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object"
+          }
+        },
+        "observed_order": {
+          "type": "array",
+          "minItems": 10,
+          "items": {
+            "type": "object"
+          }
+        },
+        "termination": {
+          "type": "object"
+        },
+        "initial_run_evidence": {
+          "type": "object"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "legacy_corrections": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "b15_b18_claim",
+          "recovered",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "p48",
+              "p03"
+            ]
+          },
+          "b15_b18_claim": {
+            "type": "string"
+          },
+          "recovered": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        }
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "minItems": 9,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "next_probe",
+          "impact",
+          "confidence",
+          "source",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 20
+          },
+          "next_probe": {
+            "type": "string",
+            "minLength": 20
+          },
+          "impact": {
+            "type": "string"
+          },
+          "confidence": {
+            "const": "open"
+          },
+          "source": {
+            "enum": [
+              "p48",
+              "p03"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "states",
+        "transitions",
+        "guards",
+        "timers",
+        "events",
+        "native_functions",
+        "native_functions_probe",
+        "native_functions_probe_only",
+        "native_functions_p48_only",
+        "native_functions_overlap",
+        "strings",
+        "strings_probe",
+        "title_handlers",
+        "event_scripts",
+        "logo_matrix_rows",
+        "open_items",
+        "legacy_corrections",
+        "p02_screens"
+      ],
+      "properties": {
+        "native_functions_probe": {
+          "const": 41
+        },
+        "native_functions_probe_only": {
+          "const": 14
+        },
+        "native_functions_p48_only": {
+          "const": 16
+        },
+        "native_functions_overlap": {
+          "const": 27
+        },
+        "strings_probe": {
+          "const": 21
+        },
+        "title_handlers": {
+          "const": 16
+        },
+        "event_scripts": {
+          "const": 4
+        },
+        "logo_matrix_rows": {
+          "const": 15
+        },
+        "p02_screens": {
+          "const": 6
+        }
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "exe_function",
+            "exe_instruction",
+            "exe_string",
+            "exe_string_va",
+            "pseudocode",
+            "bytecode",
+            "p48",
+            "layout",
+            "config",
+            "event_script",
+            "localized_text",
+            "trace",
+            "b18_evidence",
+            "boot_sequence",
+            "report"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "phase",
+        "owner",
+        "confidence",
+        "summary",
+        "entry_evidence",
+        "data_fields",
+        "guards",
+        "timers",
+        "exits",
+        "open_items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 4
+        },
+        "phase": {
+          "enum": [
+            "engine",
+            "boot",
+            "title",
+            "title_dialog",
+            "title_transition",
+            "terminal"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 3
+        },
+        "confidence": {
+          "enum": [
+            "confirmed",
+            "inferred",
+            "open"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 40
+        },
+        "entry_evidence": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "data_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "guards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "timers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_state",
+        "to_state",
+        "trigger",
+        "event",
+        "guard",
+        "guards",
+        "action",
+        "confidence",
+        "evidence",
+        "open_items",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^t_[a-z0-9_]+$"
+        },
+        "from_state": {
+          "type": "string"
+        },
+        "to_state": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 3
+        },
+        "event": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "guard": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "guards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "action": {
+          "type": "string",
+          "minLength": 5
+        },
+        "confidence": {
+          "enum": [
+            "confirmed",
+            "inferred",
+            "open"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "guard": {
+      "type": "object",
+      "required": [
+        "id",
+        "expression",
+        "kind",
+        "description",
+        "evaluated_in",
+        "guards_combined",
+        "confidence",
+        "evidence",
+        "open_items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^g_[a-z0-9_]+$"
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 3
+        },
+        "kind": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20
+        },
+        "evaluated_in": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "guards_combined": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timer": {
+      "type": "object",
+      "required": [
+        "id",
+        "owner",
+        "kind",
+        "confidence",
+        "evidence",
+        "open_items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^timer_[a-z0-9_]+$"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 3
+        },
+        "kind": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "package",
+        "file",
+        "asset_name",
+        "counts",
+        "class_hierarchy",
+        "root_widget",
+        "screens",
+        "widgets",
+        "text_keys",
+        "animations",
+        "asset_refs",
+        "defaults",
+        "unresolved_refs",
+        "issues"
+      ],
+      "properties": {
+        "package": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "asset_name": {
+          "type": "string"
+        },
+        "counts": {
+          "type": "object"
+        },
+        "class_hierarchy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "root_widget": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "screens": {
+          "type": "object"
+        },
+        "widgets": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "text_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "animations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "asset_refs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "defaults": {
+          "type": "object"
+        },
+        "unresolved_refs": {
+          "type": "array"
+        },
+        "issues": {
+          "type": "array"
+        }
+      }
+    },
+    "event_script": {
+      "type": "object",
+      "required": [
+        "asset_path",
+        "event_script_relative_path",
+        "event_script_category",
+        "root_export_index",
+        "root_command_refs",
+        "execution_order_names",
+        "commands",
+        "source"
+      ],
+      "properties": {
+        "asset_path": {
+          "type": "string"
+        },
+        "event_script_relative_path": {
+          "type": "string"
+        },
+        "event_script_category": {
+          "type": "string"
+        },
+        "root_export_index": {
+          "type": "integer"
+        },
+        "root_command_refs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "execution_order_names": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "commands": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object"
+          }
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
