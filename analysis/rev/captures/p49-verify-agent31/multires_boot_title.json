@@ -1,0 +1,1471 @@
+{
+  "schema": "p49.agent31.multires_boot_title.v1",
+  "task": "p49 helper agent-31",
+  "generated_by": "agent-31 on C:\\dgps4-a31 (runnermv4wwbs)",
+  "worker_version": "1.2",
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "tooling_sha256": {
+    "DgCapture.cs": "cd7a465e69efcd6d84b095ad5b513777fb7cfe854d0606c75fa9b2f8f55803cf",
+    "run_capture.py": "edb9f174471613fda705dae6e18804411c8c8969222689443a5be5bb54b1f0d1",
+    "pngpack.py": "da70b7df8284d6d449518073a73fe365f6c8ace603a0de7a471196f6badf69fe",
+    "make_sig.py": "88ea914b0ae7f9ff0a900d0127d699aa4de8e948f69ad8275fbd376dc569fea7",
+    "decode_evidence.py": "d772aa09ced50f32d1d1d763a60868eef6c83b7439abf36879d3f2e49e5d9657",
+    "validate_evidence.py": "bf893d5165d9e37c8920e39084034aeff6be205e6fc0cf32272ca532ef630ef4",
+    "README.md": "e6ac015f84505f7e810178cc4d2229894877beb9941815ea4d5563044c153fe9",
+    "scenarios/boot_title.dsl": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a",
+    "scenarios/full_flow.dsl": "ceebcbe36bc224d36b6a65a00ccdaa4cf4512d57c71c6c946a5198879a766bbd",
+    "built_DgCapture.exe": "ee1308ed4443fe6942534d18f40aa4e338db5c4a964c5c590dfe075ef59d035c"
+  },
+  "display": {
+    "console_session": 2,
+    "default_desktop": "1024x768",
+    "available_modes": [
+      "640x480",
+      "800x600",
+      "1024x600",
+      "1024x768",
+      "1152x864",
+      "1280x768",
+      "1280x800",
+      "1280x1024",
+      "1366x768",
+      "1440x900",
+      "1600x768",
+      "1600x900",
+      "1600x1200",
+      "1680x1050",
+      "1856x1392",
+      "1920x1080",
+      "1920x1200",
+      "2560x1600"
+    ],
+    "mode_1280x720_available": false,
+    "temporary_change": {
+      "method": "ChangeDisplaySettingsEx(..., flags=0) in console session 2 via one-shot scheduled task",
+      "set_1600x900": {
+        "ok": true,
+        "after": "1600x900"
+      },
+      "restored_1024x768": {
+        "ok": true,
+        "after": "1024x768"
+      }
+    }
+  },
+  "bundles": {
+    "owner_a37_1024x576": {
+      "manifest_schema": "dg.original.capture.manifest.v2",
+      "manifest_sha256": "c6d6da70cd6eb259e547206dc01681bca0b7d358cc85062b73fd60051c31c734",
+      "partial": false,
+      "run_screens_total": 9,
+      "trace_sha256": "164314c3cb894e9f968540851a86c77707b13fcb137ee011c5aa7c3a2dcfee2a",
+      "scenario_sha256": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a",
+      "pre_run_sha256_manifest": "be7e9bc5792f0b7dd1e13bbde88bb6a1d05e162fd8d3a87741f0fcaeee8288b8",
+      "pre_run_sha256_actual": "5f4760f42cff976c746c73b9eb999a2d34c05536902d88bf1bac450f4dd81fa7",
+      "pre_run_sha256_matches": false,
+      "fresh_userdata_reset": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-cache\\capture_runs\\boot_title\\userdata_backup",
+        "files": [],
+        "removed": [],
+        "pristine_before_run": true
+      },
+      "omitted_screens": [],
+      "result": {
+        "status": "ok",
+        "steps": 48,
+        "failures": 0,
+        "last_error": "",
+        "elapsed_ms": 122024,
+        "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1024 -ResY=576 -WinX=0 -WinY=0",
+        "attach": false,
+        "screens": [
+          "01_lang_select",
+          "02_legal_notice",
+          "03_splash_alliance",
+          "04_title",
+          "05_settings_general",
+          "06_settings_sound",
+          "07_settings_language",
+          "08_back_to_title",
+          "09_difficulty"
+        ]
+      },
+      "screens": [
+        {
+          "name": "01_lang_select",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 56609,
+          "stored_sha256": "fb393c4d97b88df16f5b35f76ea108966fae372fb85ae5e95d27a461128bba97",
+          "raw_bytes": 56609,
+          "raw_sha256": "fb393c4d97b88df16f5b35f76ea108966fae372fb85ae5e95d27a461128bba97",
+          "pixel_sha256": "cd76bfbce79b47b515e69c8065ab1f0a9f5dff8445e4578e7ed239d94f84aeb3",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "02_legal_notice",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 39516,
+          "stored_sha256": "9462cf5730945fd264c444ea4c1acfb8241dcc847d4caed6f9006b1ef726e5e2",
+          "raw_bytes": 39516,
+          "raw_sha256": "9462cf5730945fd264c444ea4c1acfb8241dcc847d4caed6f9006b1ef726e5e2",
+          "pixel_sha256": "d9fddf3eb8795a3ba9c800a1e3cb1d6b9dbf60bd1ebe2bc6140d1ca994f63939",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "03_splash_alliance",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 86673,
+          "stored_sha256": "0780cd01cb91aa5ba18e454bcd12d3fbc42634a3b8fde21873536854890331cc",
+          "raw_bytes": 86673,
+          "raw_sha256": "0780cd01cb91aa5ba18e454bcd12d3fbc42634a3b8fde21873536854890331cc",
+          "pixel_sha256": "32953126a3f55d9f95ad0c1a7ade5cf89702a6ff27eead66ee1ef3ebe69e9f64",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "04_title",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 743451,
+          "stored_sha256": "13b649e353d42e966c5406aee0b48c88237898bce3811c715bbca066fda27bb1",
+          "raw_bytes": 743451,
+          "raw_sha256": "13b649e353d42e966c5406aee0b48c88237898bce3811c715bbca066fda27bb1",
+          "pixel_sha256": "19de45212ac9978732f9372c16461c52fd0ba78ad0180882c71c4a4f16416f9e",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "05_settings_general",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 460043,
+          "stored_sha256": "8630ad50856b8ef5066386fddd2a4f91949f9a17e1e79e55e3b1832ee1546891",
+          "raw_bytes": 460043,
+          "raw_sha256": "8630ad50856b8ef5066386fddd2a4f91949f9a17e1e79e55e3b1832ee1546891",
+          "pixel_sha256": "593be1f83ea4bfdbfcf84e0ab650940fbe4ddd0fca65d0cc64197a64713ffc93",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "06_settings_sound",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 490000,
+          "stored_sha256": "b22b1f2da101db840503764038b07d25dc0e91dcab06517df2117fb11393a095",
+          "raw_bytes": 490000,
+          "raw_sha256": "b22b1f2da101db840503764038b07d25dc0e91dcab06517df2117fb11393a095",
+          "pixel_sha256": "497c01bc0098639575882a3495b889aa9e42867a50c8bc7c7bb3a2529e088781",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "07_settings_language",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 543838,
+          "stored_sha256": "a60424fbfebe50470e8e5aabcdc354a8848ed13b532245e52f67f12f2c13a02b",
+          "raw_bytes": 543838,
+          "raw_sha256": "a60424fbfebe50470e8e5aabcdc354a8848ed13b532245e52f67f12f2c13a02b",
+          "pixel_sha256": "cf79bd579aa87bd3377d215d2316361664ed41df2170f4e0088782ecdb0f6fd0",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "08_back_to_title",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 752932,
+          "stored_sha256": "bd3d2a385b0330eb5fd275a7b011d8615f600ec422943ecbcaa2f30c3d0b77f8",
+          "raw_bytes": 752932,
+          "raw_sha256": "bd3d2a385b0330eb5fd275a7b011d8615f600ec422943ecbcaa2f30c3d0b77f8",
+          "pixel_sha256": "f434a5f184a568ee10e602931f626783df7f8909c6ca0713829573d353f14aae",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "09_difficulty",
+          "width": 1024,
+          "height": 576,
+          "stored_bytes": 543504,
+          "stored_sha256": "7ec57757ef1dcf59a1a99ef2344e3b05028bdb521292c48b6d5e43b0b934e8f4",
+          "raw_bytes": 543504,
+          "raw_sha256": "7ec57757ef1dcf59a1a99ef2344e3b05028bdb521292c48b6d5e43b0b934e8f4",
+          "pixel_sha256": "1fecb4dd5ec99cf4bb03b7c1c3217e8283ab89af9a9a2ebf1ef7a4737a624f7c",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        }
+      ]
+    },
+    "a31_960x540": {
+      "manifest_schema": "dg.original.capture.manifest.v2",
+      "manifest_sha256": "8535d25e412a24376fc603410efe339f16ca56b9599377b2ca1e958ac527a7c9",
+      "partial": false,
+      "run_screens_total": 9,
+      "trace_sha256": "cd6b60d2ac7166e8686dbe03e988145a0776cb66b8dffd5ef09247986d0dcf5b",
+      "scenario_sha256": "bf301379880482e705b2826fff077d88b87c0e8e79f4fe9048678056e4918aed",
+      "pre_run_sha256_manifest": "2c307ecf8b688d2756e4fcdef24d7fac52d9f8bf91d7747d900b05de6bdf6013",
+      "pre_run_sha256_actual": "2c307ecf8b688d2756e4fcdef24d7fac52d9f8bf91d7747d900b05de6bdf6013",
+      "pre_run_sha256_matches": true,
+      "fresh_userdata_reset": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_960x540\\userdata_backup",
+        "files": [],
+        "removed": [],
+        "pristine_before_run": true
+      },
+      "omitted_screens": [],
+      "result": {
+        "status": "ok",
+        "steps": 48,
+        "failures": 0,
+        "last_error": "",
+        "elapsed_ms": 107797,
+        "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0",
+        "attach": false,
+        "screens": [
+          "01_lang_select",
+          "02_legal_notice",
+          "03_splash_alliance",
+          "04_title",
+          "05_settings_general",
+          "06_settings_sound",
+          "07_settings_language",
+          "08_back_to_title",
+          "09_difficulty"
+        ]
+      },
+      "screens": [
+        {
+          "name": "01_lang_select",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 65380,
+          "stored_sha256": "eb5ff41fe04ddea6ec39434f9847321dd7385ba69e7a9c3f25b6d0f2cf3098f7",
+          "raw_bytes": 65380,
+          "raw_sha256": "eb5ff41fe04ddea6ec39434f9847321dd7385ba69e7a9c3f25b6d0f2cf3098f7",
+          "pixel_sha256": "f96c143e962008454cfea1d8dec6c233563263198c21434b50acea88dfa8b123",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "02_legal_notice",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 40605,
+          "stored_sha256": "02ac0540fafdd3d3482f1ec50df6bc6cdfcd7cdcec9cf20a6d19723a48273359",
+          "raw_bytes": 40605,
+          "raw_sha256": "02ac0540fafdd3d3482f1ec50df6bc6cdfcd7cdcec9cf20a6d19723a48273359",
+          "pixel_sha256": "1dd7a9a3de70967f2203e06a727433d312a4589515f7570e72fc91df0f9de0e5",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "03_splash_alliance",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 76063,
+          "stored_sha256": "6e3e4d043c286adafa49cdc8561de953c27a2da43593bb0dc5c602bd341a678f",
+          "raw_bytes": 76063,
+          "raw_sha256": "6e3e4d043c286adafa49cdc8561de953c27a2da43593bb0dc5c602bd341a678f",
+          "pixel_sha256": "352b5ce765bd302de583c8efe69057686c955a4527109cc0ef55b286276ebf74",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "04_title",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 625841,
+          "stored_sha256": "7355ad4c5286a3c9424b5ca9086a06323bf9e58a647fc78a51dffecc6d7bab91",
+          "raw_bytes": 625841,
+          "raw_sha256": "7355ad4c5286a3c9424b5ca9086a06323bf9e58a647fc78a51dffecc6d7bab91",
+          "pixel_sha256": "a74974dce3f5e85ad56f8c1c643f9854532b222c87fe106efb73e2be084bb376",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "05_settings_general",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 395748,
+          "stored_sha256": "9719228215c9903fd4ec463e769b97511e216c114fadef6a83a6b3b0835691d5",
+          "raw_bytes": 395748,
+          "raw_sha256": "9719228215c9903fd4ec463e769b97511e216c114fadef6a83a6b3b0835691d5",
+          "pixel_sha256": "afda9ab82dc99c349c943b8ab37a77f972002b75fad77adcd1340ace14c76311",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "06_settings_sound",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 421281,
+          "stored_sha256": "61aa1ad71c03e1839b89ad1c88709afc7cc6ea512e0f6c7363afeca948731794",
+          "raw_bytes": 421281,
+          "raw_sha256": "61aa1ad71c03e1839b89ad1c88709afc7cc6ea512e0f6c7363afeca948731794",
+          "pixel_sha256": "99d533608b3d72f092e6632e397879900d15b5ca0f9c3cb3d9a08d2e4da96f38",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "07_settings_language",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 468315,
+          "stored_sha256": "66a59981a2075d0ccdbc4c3f388267fc7f81bca419118c9f661608e9b133fb4d",
+          "raw_bytes": 468315,
+          "raw_sha256": "66a59981a2075d0ccdbc4c3f388267fc7f81bca419118c9f661608e9b133fb4d",
+          "pixel_sha256": "eeeb03ad7887692e261e7f3e65e10d57d9555a25dc84a116a81a57c782d32527",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "08_back_to_title",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 598254,
+          "stored_sha256": "a8d66e435cc9c05586dcafb7ce36f5102da0320cc4a44d9b225569cbc8af3849",
+          "raw_bytes": 598254,
+          "raw_sha256": "a8d66e435cc9c05586dcafb7ce36f5102da0320cc4a44d9b225569cbc8af3849",
+          "pixel_sha256": "0bc693551941cf35792bd18ca6e750fdaa0f68abf650bddaddb5b982d09f38ee",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "09_difficulty",
+          "width": 960,
+          "height": 540,
+          "stored_bytes": 472164,
+          "stored_sha256": "b6ac5f63d5827d49bbbf9d83cd4349bdfbf60cc60758f8e69c66ed8fd6296569",
+          "raw_bytes": 472164,
+          "raw_sha256": "b6ac5f63d5827d49bbbf9d83cd4349bdfbf60cc60758f8e69c66ed8fd6296569",
+          "pixel_sha256": "b8d9eef453820428a9e1798d86c4a3abd8f0185bd4e5282fc6677e0559c0c9c0",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        }
+      ]
+    },
+    "a31_1600x900_partial": {
+      "manifest_schema": "dg.original.capture.manifest.v2",
+      "manifest_sha256": "83bd43d9d0a413a7d46ff611470e6372bc5a13c53b65f9a5402f5291eb2c33e4",
+      "partial": true,
+      "run_screens_total": 9,
+      "trace_sha256": "50880a6d0c971eff1cba6ed294f1901ca93bdadc8013191a16cb5acd8ce30339",
+      "scenario_sha256": "e134420b44b6f6225ed5a536e288c01b6c035d21958abebb622062308abd6078",
+      "pre_run_sha256_manifest": "2137337950c6d31c5beb2b6e8b934fab38449cdbedeca410cd8a6fbab5b348a0",
+      "pre_run_sha256_actual": "2137337950c6d31c5beb2b6e8b934fab38449cdbedeca410cd8a6fbab5b348a0",
+      "pre_run_sha256_matches": true,
+      "fresh_userdata_reset": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1600x900\\userdata_backup",
+        "files": [],
+        "removed": [],
+        "pristine_before_run": true
+      },
+      "omitted_screens": [
+        "04_title",
+        "08_back_to_title"
+      ],
+      "result": {
+        "status": "ok",
+        "steps": 48,
+        "failures": 0,
+        "last_error": "",
+        "elapsed_ms": 63426,
+        "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1600 -ResY=900 -WinX=0 -WinY=0",
+        "attach": false,
+        "screens": [
+          "01_lang_select",
+          "02_legal_notice",
+          "03_splash_alliance",
+          "04_title",
+          "05_settings_general",
+          "06_settings_sound",
+          "07_settings_language",
+          "08_back_to_title",
+          "09_difficulty"
+        ]
+      },
+      "screens": [
+        {
+          "name": "01_lang_select",
+          "width": 1600,
+          "height": 900,
+          "stored_bytes": 114515,
+          "stored_sha256": "7643e18f24a775bdfd83152b91446e17c6113349085d04cc6e5d0cfe0c704c47",
+          "raw_bytes": 114515,
+          "raw_sha256": "7643e18f24a775bdfd83152b91446e17c6113349085d04cc6e5d0cfe0c704c47",
+          "pixel_sha256": "f3e772860d7f4e2919dc15c46ef8be5b82b3b4fe70ed1bf13ba18fa29bd982c3",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "02_legal_notice",
+          "width": 1600,
+          "height": 900,
+          "stored_bytes": 69090,
+          "stored_sha256": "13cd26f5cb45e3239708f6f80d01ab3795a512ba82b527a37307ea988cfc85e4",
+          "raw_bytes": 69090,
+          "raw_sha256": "13cd26f5cb45e3239708f6f80d01ab3795a512ba82b527a37307ea988cfc85e4",
+          "pixel_sha256": "6d284b97b960b7c9278a7dc966f0999599a2a795ef4ab966b37f636bc1b60ca1",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "03_splash_alliance",
+          "width": 1600,
+          "height": 900,
+          "stored_bytes": 191428,
+          "stored_sha256": "8e2d2967b5cffd4f85b595b8e5baf1b61f1c52a259618abc9904840e259d9656",
+          "raw_bytes": 191428,
+          "raw_sha256": "8e2d2967b5cffd4f85b595b8e5baf1b61f1c52a259618abc9904840e259d9656",
+          "pixel_sha256": "1240a2150e1e44fc7458da32bc33be52ef4db125e6d704814759e23dc5e1fc0c",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "05_settings_general",
+          "width": 1600,
+          "height": 900,
+          "stored_bytes": 943370,
+          "stored_sha256": "a1755fc5832129c48dc20d97da6a39c06f2b7cdb8a1c3b3df99c56f1d94da38a",
+          "raw_bytes": 943370,
+          "raw_sha256": "a1755fc5832129c48dc20d97da6a39c06f2b7cdb8a1c3b3df99c56f1d94da38a",
+          "pixel_sha256": "535eadaa75e5820ca3c67074cc0b8357130dc0b8f65084fdfcde6d4f5018b67a",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "06_settings_sound",
+          "width": 1600,
+          "height": 900,
+          "stored_bytes": 1017323,
+          "stored_sha256": "db2e3309f113feddd2e99d53f4a6a1d7e05c3ffed74686f302125e2e741fd1ef",
+          "raw_bytes": 1017323,
+          "raw_sha256": "db2e3309f113feddd2e99d53f4a6a1d7e05c3ffed74686f302125e2e741fd1ef",
+          "pixel_sha256": "688740dde13bf533e471e99350c5eff9be88c95ed18cdb397f830dcb79ec5b4a",
+          "lossless_repack": false,
+          "sha_file_matches": true
+        },
+        {
+          "name": "07_settings_language",
+          "width": 1600,
+          "height": 900,
+          "stored_bytes": 953859,
+          "stored_sha256": "6e0187207c2e1f07118dddfa36332b4d7eeba2f5d2c7b74dab600f0b7da7223e",
+          "raw_bytes": 1113688,
+          "raw_sha256": "711bb9b8072c83047ee133e15d3f1ac7ca206352a14bcc6e75fc92ea1c861806",
+          "pixel_sha256": "acfeaf8968b6c40b24133d541387f886a75809ef5dd61f73a27d52dbb27c9dab",
+          "lossless_repack": true,
+          "sha_file_matches": true
+        },
+        {
+          "name": "09_difficulty",
+          "width": 1600,
+          "height": 900,
+          "stored_bytes": 929171,
+          "stored_sha256": "77d2bde481552777adbfee8884650606ac2c9d83c937ee39f4ac0de3ce088d9a",
+          "raw_bytes": 1145392,
+          "raw_sha256": "648bfe012098cb512ad6b9f1e08fa15c1913812e49876eb465d0300691a2462f",
+          "pixel_sha256": "e30d73670427bfc9abdfff739f0a8c61c79d2e7e75a09e3e2b8b9625f1dd52f0",
+          "lossless_repack": true,
+          "sha_file_matches": true
+        }
+      ]
+    }
+  },
+  "raw_runs": {
+    "a31_960x540": {
+      "path": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_960x540",
+      "result": {
+        "schema": "dg.original.capture.result.v1",
+        "status": "ok",
+        "message": "",
+        "scenario": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_960x540\\scenario.dsl",
+        "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+        "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0",
+        "attach": false,
+        "steps": 48,
+        "failures": 0,
+        "last_error": "",
+        "elapsed_ms": 107797,
+        "screens": [
+          "01_lang_select",
+          "02_legal_notice",
+          "03_splash_alliance",
+          "04_title",
+          "05_settings_general",
+          "06_settings_sound",
+          "07_settings_language",
+          "08_back_to_title",
+          "09_difficulty"
+        ]
+      },
+      "pre_run": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_960x540\\userdata_backup",
+        "files": [],
+        "removed": [],
+        "pristine_before_run": true
+      },
+      "trace": {
+        "trace_sha256": "cd6b60d2ac7166e8686dbe03e988145a0776cb66b8dffd5ef09247986d0dcf5b",
+        "events": 59,
+        "event_counts": {
+          "click": 7,
+          "coords": 1,
+          "env": 1,
+          "focus": 10,
+          "hover": 1,
+          "key": 1,
+          "kill": 1,
+          "launch": 1,
+          "marker": 5,
+          "run_end": 1,
+          "screenshot": 9,
+          "set": 1,
+          "sleep": 11,
+          "wait_color": 1,
+          "wait_screen": 7,
+          "window_found": 1
+        },
+        "screenshot_events": [
+          "01_lang_select",
+          "02_legal_notice",
+          "03_splash_alliance",
+          "04_title",
+          "05_settings_general",
+          "06_settings_sound",
+          "07_settings_language",
+          "08_back_to_title",
+          "09_difficulty"
+        ],
+        "input_events": 9,
+        "sync_events": 8,
+        "launch_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 4,
+          "t_ms": 403,
+          "event": "launch",
+          "pid": 980,
+          "args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0",
+          "cwd": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+          "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+        },
+        "env_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 1,
+          "t_ms": 198,
+          "event": "env",
+          "host": "runnervm4wwbs",
+          "user": "runneradmin",
+          "session": 2,
+          "os": "Microsoft Windows NT 6.2.9200.0",
+          "clr": "4.0.30319.42000",
+          "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "scenario": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_960x540\\scenario.dsl",
+          "attach": false,
+          "worker_version": "1.2"
+        },
+        "hover_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 9,
+          "t_ms": 42189,
+          "event": "hover",
+          "x": 420,
+          "y": 391,
+          "client_x": 394,
+          "client_y": 367,
+          "screen_x": 394,
+          "screen_y": 367,
+          "title_after": "Drunken Goddess Reflux"
+        },
+        "wait_screen_events": [
+          {
+            "sig": "lang_select",
+            "max_mad": 6,
+            "mad": 2.375,
+            "ok": true,
+            "elapsed_ms": 39752,
+            "samples": 37,
+            "mean_luma": 5.578,
+            "nonblack_pct": 5.2685
+          },
+          {
+            "sig": "legal_notice",
+            "max_mad": 6,
+            "mad": 2.8333,
+            "ok": true,
+            "elapsed_ms": 141,
+            "samples": 1,
+            "mean_luma": 7.2012,
+            "nonblack_pct": 4.75
+          },
+          {
+            "sig": "splash_alliance",
+            "max_mad": 10,
+            "mad": 0.1667,
+            "ok": true,
+            "elapsed_ms": 3067,
+            "samples": 4,
+            "mean_luma": 248.9195,
+            "nonblack_pct": 100
+          },
+          {
+            "sig": "title",
+            "max_mad": 6,
+            "mad": 3.0069,
+            "ok": true,
+            "elapsed_ms": 4092,
+            "samples": 3,
+            "mean_luma": 40.2042,
+            "nonblack_pct": 92.0123
+          },
+          {
+            "sig": "settings",
+            "max_mad": 8,
+            "mad": 1.8264,
+            "ok": true,
+            "elapsed_ms": 843,
+            "samples": 1,
+            "mean_luma": 35.1186,
+            "nonblack_pct": 63.6327
+          },
+          {
+            "sig": "title",
+            "max_mad": 6,
+            "mad": 3.9514,
+            "ok": true,
+            "elapsed_ms": 1316,
+            "samples": 1,
+            "mean_luma": 41.2182,
+            "nonblack_pct": 92.0247
+          },
+          {
+            "sig": "difficulty",
+            "max_mad": 6,
+            "mad": 3.4722,
+            "ok": true,
+            "elapsed_ms": 1035,
+            "samples": 1,
+            "mean_luma": 35.1964,
+            "nonblack_pct": 66.8241
+          }
+        ],
+        "run_end": {
+          "schema": "dg.original.capture.v1",
+          "seq": 59,
+          "t_ms": 107796,
+          "event": "run_end",
+          "status": "ok",
+          "steps": 48,
+          "failures": 0,
+          "elapsed_ms": 107797
+        }
+      },
+      "raw_screens": [
+        {
+          "name": "01_lang_select",
+          "raw_bytes": 65380,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "eb5ff41fe04ddea6ec39434f9847321dd7385ba69e7a9c3f25b6d0f2cf3098f7",
+          "pixel_sha256": "f96c143e962008454cfea1d8dec6c233563263198c21434b50acea88dfa8b123"
+        },
+        {
+          "name": "02_legal_notice",
+          "raw_bytes": 40605,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "02ac0540fafdd3d3482f1ec50df6bc6cdfcd7cdcec9cf20a6d19723a48273359",
+          "pixel_sha256": "1dd7a9a3de70967f2203e06a727433d312a4589515f7570e72fc91df0f9de0e5"
+        },
+        {
+          "name": "03_splash_alliance",
+          "raw_bytes": 76063,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "6e3e4d043c286adafa49cdc8561de953c27a2da43593bb0dc5c602bd341a678f",
+          "pixel_sha256": "352b5ce765bd302de583c8efe69057686c955a4527109cc0ef55b286276ebf74"
+        },
+        {
+          "name": "04_title",
+          "raw_bytes": 625841,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "7355ad4c5286a3c9424b5ca9086a06323bf9e58a647fc78a51dffecc6d7bab91",
+          "pixel_sha256": "a74974dce3f5e85ad56f8c1c643f9854532b222c87fe106efb73e2be084bb376"
+        },
+        {
+          "name": "05_settings_general",
+          "raw_bytes": 395748,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "9719228215c9903fd4ec463e769b97511e216c114fadef6a83a6b3b0835691d5",
+          "pixel_sha256": "afda9ab82dc99c349c943b8ab37a77f972002b75fad77adcd1340ace14c76311"
+        },
+        {
+          "name": "06_settings_sound",
+          "raw_bytes": 421281,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "61aa1ad71c03e1839b89ad1c88709afc7cc6ea512e0f6c7363afeca948731794",
+          "pixel_sha256": "99d533608b3d72f092e6632e397879900d15b5ca0f9c3cb3d9a08d2e4da96f38"
+        },
+        {
+          "name": "07_settings_language",
+          "raw_bytes": 468315,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "66a59981a2075d0ccdbc4c3f388267fc7f81bca419118c9f661608e9b133fb4d",
+          "pixel_sha256": "eeeb03ad7887692e261e7f3e65e10d57d9555a25dc84a116a81a57c782d32527"
+        },
+        {
+          "name": "08_back_to_title",
+          "raw_bytes": 598254,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "a8d66e435cc9c05586dcafb7ce36f5102da0320cc4a44d9b225569cbc8af3849",
+          "pixel_sha256": "0bc693551941cf35792bd18ca6e750fdaa0f68abf650bddaddb5b982d09f38ee"
+        },
+        {
+          "name": "09_difficulty",
+          "raw_bytes": 472164,
+          "width": 960,
+          "height": 540,
+          "raw_sha256": "b6ac5f63d5827d49bbbf9d83cd4349bdfbf60cc60758f8e69c66ed8fd6296569",
+          "pixel_sha256": "b8d9eef453820428a9e1798d86c4a3abd8f0185bd4e5282fc6677e0559c0c9c0"
+        }
+      ],
+      "raw_pngs_gt_1mib": [],
+      "raw_pngs_over_1mib_after_lossless_repack": []
+    },
+    "a31_1280x720_failed": {
+      "path": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1280x720",
+      "result": {
+        "schema": "dg.original.capture.result.v1",
+        "status": "error",
+        "message": "wait-color timeout: at 420,391 rgb=0,0,0 target=224,27,97 tol=45",
+        "scenario": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1280x720\\scenario.dsl",
+        "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+        "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1280 -ResY=720 -WinX=0 -WinY=0",
+        "attach": false,
+        "steps": 8,
+        "failures": 1,
+        "last_error": "wait-color timeout: at 420,391 rgb=0,0,0 target=224,27,97 tol=45",
+        "elapsed_ms": 23023,
+        "screens": []
+      },
+      "pre_run": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1280x720\\userdata_backup",
+        "files": [
+          {
+            "name": "SystemData.sav",
+            "bytes": 1866,
+            "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+          }
+        ],
+        "removed": [
+          "SystemData.sav"
+        ],
+        "pristine_before_run": false
+      },
+      "trace": {
+        "trace_sha256": "4e59a70ef1dca85bb46abd8b51c34b69097a49a3e04d53fbbfba4e5d86e208e9",
+        "events": 13,
+        "event_counts": {
+          "coords": 1,
+          "env": 1,
+          "focus": 2,
+          "game_kill": 1,
+          "hover": 1,
+          "launch": 1,
+          "run_end": 1,
+          "set": 1,
+          "step_error": 1,
+          "wait_color": 1,
+          "wait_screen": 1,
+          "window_found": 1
+        },
+        "screenshot_events": [],
+        "input_events": 1,
+        "sync_events": 2,
+        "launch_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 4,
+          "t_ms": 399,
+          "event": "launch",
+          "pid": 7832,
+          "args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1280 -ResY=720 -WinX=0 -WinY=0",
+          "cwd": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+          "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+        },
+        "env_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 1,
+          "t_ms": 189,
+          "event": "env",
+          "host": "runnervm4wwbs",
+          "user": "runneradmin",
+          "session": 2,
+          "os": "Microsoft Windows NT 6.2.9200.0",
+          "clr": "4.0.30319.42000",
+          "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "scenario": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1280x720\\scenario.dsl",
+          "attach": false,
+          "worker_version": "1.2"
+        },
+        "hover_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 9,
+          "t_ms": 2717,
+          "event": "hover",
+          "x": 420,
+          "y": 391,
+          "client_x": 350,
+          "client_y": 434,
+          "screen_x": 350,
+          "screen_y": 434,
+          "title_after": "Drunken Goddess Reflux"
+        },
+        "wait_screen_events": [
+          {
+            "sig": "lang_select",
+            "max_mad": 6,
+            "mad": 5.5278,
+            "ok": true,
+            "elapsed_ms": 675,
+            "samples": 2,
+            "mean_luma": 4.7927,
+            "nonblack_pct": 4.4889
+          }
+        ],
+        "run_end": {
+          "schema": "dg.original.capture.v1",
+          "seq": 13,
+          "t_ms": 23022,
+          "event": "run_end",
+          "status": "error",
+          "steps": 8,
+          "failures": 1,
+          "elapsed_ms": 23023
+        }
+      },
+      "raw_screens": [],
+      "raw_pngs_gt_1mib": [],
+      "raw_pngs_over_1mib_after_lossless_repack": [],
+      "failure_analysis": {
+        "result_status": "error",
+        "last_error": "wait-color timeout: at 420,391 rgb=0,0,0 target=224,27,97 tol=45",
+        "elapsed_ms": 23023,
+        "wait_color_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 10,
+          "t_ms": 22829,
+          "event": "wait_color",
+          "x": 420,
+          "y": 391,
+          "target": [
+            224,
+            27,
+            97
+          ],
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "tol": 45,
+          "radius": 4,
+          "ok": false,
+          "elapsed_ms": 20085,
+          "samples": 56
+        },
+        "inferred_live_client_rect": {
+          "width_consistent_with": [
+            852,
+            853,
+            854,
+            855
+          ],
+          "height_consistent_with": [
+            638,
+            639,
+            640,
+            641
+          ],
+          "most_likely": {
+            "width": 853,
+            "height": 640,
+            "note": "853x640 == 1024x768 * 5/6 (4:3, the default console desktop aspect); not 1280x720"
+          },
+          "method": "MapPoint: client_x = round(x * clientW / coordW), client_y = round(y * clientH / coordH); hover (420,391) logged client (350,434) with coords 1024x576"
+        },
+        "expected_live_client_rect_at_1280x720": {
+          "width": 1280,
+          "height": 720
+        },
+        "conclusion": "windowed -ResX=1280 -ResY=720 on a 1024x768 console desktop is clamped to an approximately 853x640 client (4:3), so the 16:9 UI target at (420,391) misses the pink Confirm button and wait-color times out; no 1280x720 display mode exists on this VM. Raising console session 2 to 1600x900 gave an exact 1600x900 client (hover mapped to 656,611 = round(420*1600/1024), round(391*900/576)) and the full boot_title scenario passed 9/9 screens."
+      }
+    },
+    "a31_1600x900": {
+      "path": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1600x900",
+      "result": {
+        "schema": "dg.original.capture.result.v1",
+        "status": "ok",
+        "message": "",
+        "scenario": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1600x900\\scenario.dsl",
+        "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+        "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1600 -ResY=900 -WinX=0 -WinY=0",
+        "attach": false,
+        "steps": 48,
+        "failures": 0,
+        "last_error": "",
+        "elapsed_ms": 63426,
+        "screens": [
+          "01_lang_select",
+          "02_legal_notice",
+          "03_splash_alliance",
+          "04_title",
+          "05_settings_general",
+          "06_settings_sound",
+          "07_settings_language",
+          "08_back_to_title",
+          "09_difficulty"
+        ]
+      },
+      "pre_run": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1600x900\\userdata_backup",
+        "files": [],
+        "removed": [],
+        "pristine_before_run": true
+      },
+      "trace": {
+        "trace_sha256": "50880a6d0c971eff1cba6ed294f1901ca93bdadc8013191a16cb5acd8ce30339",
+        "events": 59,
+        "event_counts": {
+          "click": 7,
+          "coords": 1,
+          "env": 1,
+          "focus": 10,
+          "hover": 1,
+          "key": 1,
+          "kill": 1,
+          "launch": 1,
+          "marker": 5,
+          "run_end": 1,
+          "screenshot": 9,
+          "set": 1,
+          "sleep": 11,
+          "wait_color": 1,
+          "wait_screen": 7,
+          "window_found": 1
+        },
+        "screenshot_events": [
+          "01_lang_select",
+          "02_legal_notice",
+          "03_splash_alliance",
+          "04_title",
+          "05_settings_general",
+          "06_settings_sound",
+          "07_settings_language",
+          "08_back_to_title",
+          "09_difficulty"
+        ],
+        "input_events": 9,
+        "sync_events": 8,
+        "launch_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 4,
+          "t_ms": 408,
+          "event": "launch",
+          "pid": 4516,
+          "args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1600 -ResY=900 -WinX=0 -WinY=0",
+          "cwd": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+          "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+        },
+        "env_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 1,
+          "t_ms": 200,
+          "event": "env",
+          "host": "runnervm4wwbs",
+          "user": "runneradmin",
+          "session": 2,
+          "os": "Microsoft Windows NT 6.2.9200.0",
+          "clr": "4.0.30319.42000",
+          "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "scenario": "C:\\dgps4-cache\\capture_runs\\a31_boot_title_1600x900\\scenario.dsl",
+          "attach": false,
+          "worker_version": "1.2"
+        },
+        "hover_event": {
+          "schema": "dg.original.capture.v1",
+          "seq": 9,
+          "t_ms": 3761,
+          "event": "hover",
+          "x": 420,
+          "y": 391,
+          "client_x": 656,
+          "client_y": 611,
+          "screen_x": 656,
+          "screen_y": 611,
+          "title_after": "Drunken Goddess Reflux"
+        },
+        "wait_screen_events": [
+          {
+            "sig": "lang_select",
+            "max_mad": 6,
+            "mad": 3.1181,
+            "ok": true,
+            "elapsed_ms": 1323,
+            "samples": 2,
+            "mean_luma": 6.5446,
+            "nonblack_pct": 5.5289
+          },
+          {
+            "sig": "legal_notice",
+            "max_mad": 6,
+            "mad": 1.7222,
+            "ok": true,
+            "elapsed_ms": 747,
+            "samples": 2,
+            "mean_luma": 6.1696,
+            "nonblack_pct": 3.9956
+          },
+          {
+            "sig": "splash_alliance",
+            "max_mad": 10,
+            "mad": 0.1806,
+            "ok": true,
+            "elapsed_ms": 3546,
+            "samples": 5,
+            "mean_luma": 248.8275,
+            "nonblack_pct": 100
+          },
+          {
+            "sig": "title",
+            "max_mad": 6,
+            "mad": 2.9306,
+            "ok": true,
+            "elapsed_ms": 1860,
+            "samples": 2,
+            "mean_luma": 39.6016,
+            "nonblack_pct": 91.8044
+          },
+          {
+            "sig": "settings",
+            "max_mad": 8,
+            "mad": 1.9236,
+            "ok": true,
+            "elapsed_ms": 1012,
+            "samples": 1,
+            "mean_luma": 34.6617,
+            "nonblack_pct": 63.9389
+          },
+          {
+            "sig": "title",
+            "max_mad": 6,
+            "mad": 2.5139,
+            "ok": true,
+            "elapsed_ms": 838,
+            "samples": 1,
+            "mean_luma": 40.4733,
+            "nonblack_pct": 91.8911
+          },
+          {
+            "sig": "difficulty",
+            "max_mad": 6,
+            "mad": 2.6528,
+            "ok": true,
+            "elapsed_ms": 1821,
+            "samples": 1,
+            "mean_luma": 34.9697,
+            "nonblack_pct": 68.2978
+          }
+        ],
+        "run_end": {
+          "schema": "dg.original.capture.v1",
+          "seq": 59,
+          "t_ms": 63425,
+          "event": "run_end",
+          "status": "ok",
+          "steps": 48,
+          "failures": 0,
+          "elapsed_ms": 63426
+        }
+      },
+      "raw_screens": [
+        {
+          "name": "01_lang_select",
+          "raw_bytes": 114515,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "7643e18f24a775bdfd83152b91446e17c6113349085d04cc6e5d0cfe0c704c47",
+          "pixel_sha256": "f3e772860d7f4e2919dc15c46ef8be5b82b3b4fe70ed1bf13ba18fa29bd982c3"
+        },
+        {
+          "name": "02_legal_notice",
+          "raw_bytes": 69090,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "13cd26f5cb45e3239708f6f80d01ab3795a512ba82b527a37307ea988cfc85e4",
+          "pixel_sha256": "6d284b97b960b7c9278a7dc966f0999599a2a795ef4ab966b37f636bc1b60ca1"
+        },
+        {
+          "name": "03_splash_alliance",
+          "raw_bytes": 191428,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "8e2d2967b5cffd4f85b595b8e5baf1b61f1c52a259618abc9904840e259d9656",
+          "pixel_sha256": "1240a2150e1e44fc7458da32bc33be52ef4db125e6d704814759e23dc5e1fc0c"
+        },
+        {
+          "name": "04_title",
+          "raw_bytes": 1627337,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "dac42867f67a1984234f5fa3f57e07a927dd857fc386f9c6d7dcd31bb900b597",
+          "pixel_sha256": "405c24f96b8ce4068ee23ef5f1fe126b8f174c3e1aea2c67d5d696f77ed2b8f1",
+          "lossless_repack_bytes": 1234068,
+          "lossless_repack_sha256": "62d2c7e0572491009714a63d692a10bed2c24859b7d885e3898cda5970e81fa3",
+          "lossless_repack_pixel_sha256_matches": true,
+          "lossless_repack_under_1mib": false
+        },
+        {
+          "name": "05_settings_general",
+          "raw_bytes": 943370,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "a1755fc5832129c48dc20d97da6a39c06f2b7cdb8a1c3b3df99c56f1d94da38a",
+          "pixel_sha256": "535eadaa75e5820ca3c67074cc0b8357130dc0b8f65084fdfcde6d4f5018b67a"
+        },
+        {
+          "name": "06_settings_sound",
+          "raw_bytes": 1017323,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "db2e3309f113feddd2e99d53f4a6a1d7e05c3ffed74686f302125e2e741fd1ef",
+          "pixel_sha256": "688740dde13bf533e471e99350c5eff9be88c95ed18cdb397f830dcb79ec5b4a"
+        },
+        {
+          "name": "07_settings_language",
+          "raw_bytes": 1113688,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "711bb9b8072c83047ee133e15d3f1ac7ca206352a14bcc6e75fc92ea1c861806",
+          "pixel_sha256": "acfeaf8968b6c40b24133d541387f886a75809ef5dd61f73a27d52dbb27c9dab",
+          "lossless_repack_bytes": 953859,
+          "lossless_repack_sha256": "6e0187207c2e1f07118dddfa36332b4d7eeba2f5d2c7b74dab600f0b7da7223e",
+          "lossless_repack_pixel_sha256_matches": true,
+          "lossless_repack_under_1mib": true
+        },
+        {
+          "name": "08_back_to_title",
+          "raw_bytes": 1481202,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "0da49d583c5de8febedb9f9f97462b8ef6f25819e29793cd49f2eb82ca05ebc0",
+          "pixel_sha256": "ca28d02cec3d070f754cc8461cd07661f84690b7b8e53f0a08893522105e47c7",
+          "lossless_repack_bytes": 1144926,
+          "lossless_repack_sha256": "ea692e491676c3103d82270b93aec752c955fc8cec8335eef4d4e1bba8d4bcbe",
+          "lossless_repack_pixel_sha256_matches": true,
+          "lossless_repack_under_1mib": false
+        },
+        {
+          "name": "09_difficulty",
+          "raw_bytes": 1145392,
+          "width": 1600,
+          "height": 900,
+          "raw_sha256": "648bfe012098cb512ad6b9f1e08fa15c1913812e49876eb465d0300691a2462f",
+          "pixel_sha256": "e30d73670427bfc9abdfff739f0a8c61c79d2e7e75a09e3e2b8b9625f1dd52f0",
+          "lossless_repack_bytes": 929171,
+          "lossless_repack_sha256": "77d2bde481552777adbfee8884650606ac2c9d83c937ee39f4ac0de3ce088d9a",
+          "lossless_repack_pixel_sha256_matches": true,
+          "lossless_repack_under_1mib": true
+        }
+      ],
+      "raw_pngs_gt_1mib": [
+        "04_title",
+        "07_settings_language",
+        "08_back_to_title",
+        "09_difficulty"
+      ],
+      "raw_pngs_over_1mib_after_lossless_repack": [
+        "04_title",
+        "08_back_to_title"
+      ]
+    }
+  },
+  "cross_resolution_grid_mad": {
+    "owner_a37_1024x576 vs a31_960x540": {
+      "common_screens": 9,
+      "missing_in_a": [],
+      "missing_in_b": [],
+      "mad_min": 0.0208,
+      "mad_max": 2.4583,
+      "mad_mean": 1.1574,
+      "per_screen": [
+        {
+          "screen": "01_lang_select",
+          "grid_mad_16x9": 1.9583,
+          "mean_luma_a": 7.451,
+          "mean_luma_b": 8.09,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        },
+        {
+          "screen": "02_legal_notice",
+          "grid_mad_16x9": 1.6875,
+          "mean_luma_a": 6.59,
+          "mean_luma_b": 7.028,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        },
+        {
+          "screen": "03_splash_alliance",
+          "grid_mad_16x9": 0.0208,
+          "mean_luma_a": 248.861,
+          "mean_luma_b": 248.868,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        },
+        {
+          "screen": "04_title",
+          "grid_mad_16x9": 0.7708,
+          "mean_luma_a": 41.396,
+          "mean_luma_b": 41.125,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        },
+        {
+          "screen": "05_settings_general",
+          "grid_mad_16x9": 0.9375,
+          "mean_luma_a": 34.84,
+          "mean_luma_b": 35.153,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        },
+        {
+          "screen": "06_settings_sound",
+          "grid_mad_16x9": 0.6458,
+          "mean_luma_a": 38.16,
+          "mean_luma_b": 37.944,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        },
+        {
+          "screen": "07_settings_language",
+          "grid_mad_16x9": 0.6389,
+          "mean_luma_a": 41.424,
+          "mean_luma_b": 41.41,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        },
+        {
+          "screen": "08_back_to_title",
+          "grid_mad_16x9": 2.4583,
+          "mean_luma_a": 38.889,
+          "mean_luma_b": 39.764,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        },
+        {
+          "screen": "09_difficulty",
+          "grid_mad_16x9": 1.2986,
+          "mean_luma_a": 34.528,
+          "mean_luma_b": 34.507,
+          "dims_a": "1024x576",
+          "dims_b": "960x540"
+        }
+      ]
+    },
+    "owner_a37_1024x576 vs a31_1600x900_partial": {
+      "common_screens": 7,
+      "missing_in_a": [],
+      "missing_in_b": [
+        "04_title",
+        "08_back_to_title"
+      ],
+      "mad_min": 0.0347,
+      "mad_max": 1.8403,
+      "mad_mean": 0.8204,
+      "per_screen": [
+        {
+          "screen": "01_lang_select",
+          "grid_mad_16x9": 0.5764,
+          "mean_luma_a": 7.451,
+          "mean_luma_b": 7.028,
+          "dims_a": "1024x576",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "02_legal_notice",
+          "grid_mad_16x9": 1.8403,
+          "mean_luma_a": 6.59,
+          "mean_luma_b": 6.542,
+          "dims_a": "1024x576",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "03_splash_alliance",
+          "grid_mad_16x9": 0.0347,
+          "mean_luma_a": 248.861,
+          "mean_luma_b": 248.882,
+          "dims_a": "1024x576",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "05_settings_general",
+          "grid_mad_16x9": 0.8472,
+          "mean_luma_a": 34.84,
+          "mean_luma_b": 34.965,
+          "dims_a": "1024x576",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "06_settings_sound",
+          "grid_mad_16x9": 0.75,
+          "mean_luma_a": 38.16,
+          "mean_luma_b": 37.826,
+          "dims_a": "1024x576",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "07_settings_language",
+          "grid_mad_16x9": 0.5764,
+          "mean_luma_a": 41.424,
+          "mean_luma_b": 41.056,
+          "dims_a": "1024x576",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "09_difficulty",
+          "grid_mad_16x9": 1.1181,
+          "mean_luma_a": 34.528,
+          "mean_luma_b": 34.993,
+          "dims_a": "1024x576",
+          "dims_b": "1600x900"
+        }
+      ]
+    },
+    "a31_960x540 vs a31_1600x900_partial": {
+      "common_screens": 7,
+      "missing_in_a": [],
+      "missing_in_b": [
+        "04_title",
+        "08_back_to_title"
+      ],
+      "mad_min": 0.0278,
+      "mad_max": 2.0972,
+      "mad_mean": 1.1429,
+      "per_screen": [
+        {
+          "screen": "01_lang_select",
+          "grid_mad_16x9": 2.0764,
+          "mean_luma_a": 8.09,
+          "mean_luma_b": 7.028,
+          "dims_a": "960x540",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "02_legal_notice",
+          "grid_mad_16x9": 2.0972,
+          "mean_luma_a": 7.028,
+          "mean_luma_b": 6.542,
+          "dims_a": "960x540",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "03_splash_alliance",
+          "grid_mad_16x9": 0.0278,
+          "mean_luma_a": 248.868,
+          "mean_luma_b": 248.882,
+          "dims_a": "960x540",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "05_settings_general",
+          "grid_mad_16x9": 1.0764,
+          "mean_luma_a": 35.153,
+          "mean_luma_b": 34.965,
+          "dims_a": "960x540",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "06_settings_sound",
+          "grid_mad_16x9": 0.6458,
+          "mean_luma_a": 37.944,
+          "mean_luma_b": 37.826,
+          "dims_a": "960x540",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "07_settings_language",
+          "grid_mad_16x9": 0.5903,
+          "mean_luma_a": 41.41,
+          "mean_luma_b": 41.056,
+          "dims_a": "960x540",
+          "dims_b": "1600x900"
+        },
+        {
+          "screen": "09_difficulty",
+          "grid_mad_16x9": 1.4861,
+          "mean_luma_a": 34.507,
+          "mean_luma_b": 34.993,
+          "dims_a": "960x540",
+          "dims_b": "1600x900"
+        }
+      ]
+    }
+  },
+  "publish_findings": {
+    "1600x900_full_publish": {
+      "attempted": true,
+      "status": "refused",
+      "error": "04_title.png: 1234068 bytes still exceeds 1 MiB after lossless repack",
+      "screens_over_1mib_after_repack": [
+        "04_title",
+        "08_back_to_title"
+      ]
+    },
+    "1600x900_curated_pick_publish": {
+      "picked": [
+        "01_lang_select",
+        "02_legal_notice",
+        "03_splash_alliance",
+        "05_settings_general",
+        "06_settings_sound",
+        "07_settings_language",
+        "09_difficulty"
+      ],
+      "omitted": [
+        "04_title",
+        "08_back_to_title"
+      ],
+      "stored_png_bytes_total": 4218756,
+      "repacked_screens": [
+        "07_settings_language",
+        "09_difficulty"
+      ],
+      "decode_evidence_rc": 0,
+      "validate_evidence_rc": 0,
+      "validate_summary": "screens=7 of 9 (curated subset; 2 omitted, hashes in manifest) inputs=9 syncs=7 trace_events=59 errors=0 OK"
+    },
+    "pre_run_sha256_note": "Fresh a31 publishes (960 and 1600) have manifest.pre_run_sha256 matching pre_run.json; owner boot_title copy pulled from a37 shows manifest=be7e9bc5... vs actual=5f4760f4... (independently confirms agent-9 finding; decode/validate do not check this field)."
+  }
+}
