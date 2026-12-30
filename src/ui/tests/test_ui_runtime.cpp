@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "test_framework.h"
+#include "test_helpers.h"
 #include "ui/runtime/ui_json.h"
 #include "ui/runtime/ui_screen_renderer.h"
 #include "ui/runtime/ui_screen_runtime.h"
@@ -19,6 +20,11 @@ namespace {
 
 bool load_syn(ScreenRuntime& rt, const std::string& json, std::string* err = nullptr)
 {
+    // There is no 5x7 fallback: load the deterministic synthetic fixture faces
+    // so text measurement/wrapping and glyph rendering are exercised.
+    if (rt.fonts().empty()) {
+        rt.fonts() = testhelpers::make_fixture_stack();
+    }
     std::string local;
     const bool ok = rt.load_synthetic(json, &local);
     if (err) {
@@ -972,4 +978,192 @@ TEST_CASE("r06_renderer_placeholders_and_text_colors")
     CHECK_EQ(sink.fnv1a64(), hash_focused);
     rt.release_textures(sink);
     rt_b.release_textures(sink_b);
+}
+
+
+TEST_CASE("r06_fit_textblock_solver_passes_and_culture")
+{
+    const char* json = R"json(
+    {"schema":"dgps4.ui_screen/1","name":"fit","design_size":[400,120],
+     "root":{"type":"CanvasPanel","name":"Root","children":[
+      {"type":"TextBlock","name":"Fit","text":"ABCDEFGHIJKLMNOPQRST","font_size":24,
+       "fit_text":true,
+       "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[0,0,300,25.25],
+               "alignment":[0,0]}}
+    ]}})json";
+    ScreenRuntime rt;
+    std::string err;
+    CHECK_MSG(load_syn(rt, json, &err), err);
+    rt.set_viewport(400.0f, 120.0f);
+    const int idx = rt.find_node("Root/Fit");
+    CHECK(idx >= 0);
+    CHECK_EQ(rt.language(), std::string("en"));
+
+    FitLayout f = rt.layout().fits[static_cast<std::size_t>(idx)];
+    CHECK(f.solved);
+    CHECK(f.ok);
+    CHECK(f.has_mode);
+    CHECK_EQ(f.mode, 1);  // pass0 (lower 25.6) cannot fit height 24.25 -> pass1 wrap
+    CHECK(f.wrap);
+    CHECK_NEAR(f.scale_px, 24.0f, 1e-4f);
+    CHECK_NEAR(f.wrap_width, 299.0f, 1e-4f);
+
+    // Culture in NoWrapPreferredLanguages ("ja", "zh" default) deepens pass0
+    // to MinScale (19.2 px), so no-wrap succeeds at the same 24 px in mode 0.
+    rt.set_language("ja");
+    f = rt.layout().fits[static_cast<std::size_t>(idx)];
+    CHECK(f.solved && f.ok);
+    CHECK_EQ(rt.model().nodes[static_cast<std::size_t>(idx)].path, std::string("Root/Fit"));
+    CHECK_EQ(f.mode, 0);
+    CHECK(!f.wrap);
+    CHECK_NEAR(f.scale_px, 24.0f, 1e-4f);
+
+    rt.set_language("zh-Hans");
+    f = rt.layout().fits[static_cast<std::size_t>(idx)];
+    CHECK_EQ(f.mode, 0);
+    CHECK(!f.wrap);
+
+    rt.set_language("th");
+    f = rt.layout().fits[static_cast<std::size_t>(idx)];
+    CHECK_EQ(f.mode, 1);
+    CHECK(f.wrap);
+
+    rt.set_language("en");
+    f = rt.layout().fits[static_cast<std::size_t>(idx)];
+    CHECK_EQ(f.mode, 1);
+
+    // Per-widget language override adds "th" to the no-wrap preference list.
+    const char* json_th = R"json(
+    {"schema":"dgps4.ui_screen/1","name":"fit_th","design_size":[400,120],
+     "root":{"type":"CanvasPanel","name":"Root","children":[
+      {"type":"TextBlock","name":"Fit","text":"ABCDEFGHIJKLMNOPQRST","font_size":24,
+       "fit_text":true,"no_wrap_preferred_languages":["th"],
+       "no_wrap_min_scale":0.8,"fit_min_scale":0.6,
+       "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[0,0,300,25.25],
+               "alignment":[0,0]}}
+    ]}})json";
+    ScreenRuntime rt_th;
+    CHECK_MSG(load_syn(rt_th, json_th, &err), err);
+    rt_th.set_viewport(400.0f, 120.0f);
+    const WidgetNode& tn = rt_th.model().nodes[static_cast<std::size_t>(rt_th.find_node("Root/Fit"))];
+    CHECK_EQ(tn.text.fit_no_wrap_preferred_languages.size(), static_cast<std::size_t>(1));
+    CHECK_EQ(tn.text.fit_no_wrap_preferred_languages[0], std::string("th"));
+    rt_th.set_language("th");
+    CHECK_EQ(rt_th.layout().fits[static_cast<std::size_t>(rt_th.find_node("Root/Fit"))].mode, 0);
+    rt_th.set_language("ja");
+    CHECK_EQ(rt_th.layout().fits[static_cast<std::size_t>(rt_th.find_node("Root/Fit"))].mode, 1);
+
+    // line_height 0.8 shrinks line boxes so pass0 fits at 29.5 px, no wrap.
+    const char* json_lh = R"json(
+    {"schema":"dgps4.ui_screen/1","name":"fit_lh","design_size":[400,120],
+     "root":{"type":"CanvasPanel","name":"Root","children":[
+      {"type":"TextBlock","name":"Fit","text":"ABCDEFGHIJKLMNOPQRST","font_size":24,
+       "fit_text":true,"line_height":0.8,
+       "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[0,0,300,25.25],
+               "alignment":[0,0]}}
+    ]}})json";
+    ScreenRuntime rt_lh;
+    CHECK_MSG(load_syn(rt_lh, json_lh, &err), err);
+    rt_lh.set_viewport(400.0f, 120.0f);
+    const FitLayout flh = rt_lh.layout().fits[static_cast<std::size_t>(rt_lh.find_node("Root/Fit"))];
+    CHECK(flh.solved && flh.ok);
+    CHECK_EQ(flh.mode, 0);
+    CHECK(!flh.wrap);
+    CHECK_NEAR(flh.scale_px, 29.5f, 1e-4f);
+}
+
+TEST_CASE("r06_fit_textblock_justify_vertical_alignment_and_no_fit")
+{
+    // Justify: centered single-line fit shifts glyphs right by ~30 px.
+    const auto render_first_quad_x = [](const char* justify) {
+        const std::string json = std::string(R"json(
+        {"schema":"dgps4.ui_screen/1","name":"fit_j","design_size":[400,120],
+         "root":{"type":"CanvasPanel","name":"Root","children":[
+          {"type":"TextBlock","name":"Fit","text":"ABCDEFGHIJKLMNOPQRST","font_size":24,
+           "fit_text":true,"justify":")json") + justify + R"json(",
+           "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[0,0,300,25.25],
+                   "alignment":[0,0]}}
+        ]}})json";
+        ScreenRuntime rt;
+        std::string err;
+        CHECK_MSG(load_syn(rt, json, &err), err);
+        rt.set_viewport(400.0f, 120.0f);
+        SoftwareQuadSink inner(400, 120, 0x000000FFu);
+        testhelpers::RecordingSink rec(inner);
+        ScreenRenderer renderer(rec);
+        RenderOptions opts;
+        opts.draw_focus_outline = false;
+        CHECK(renderer.render(rt, opts));
+        CHECK(!rec.quads.empty());
+        const float x = rec.quads.front().x;
+        rt.release_textures(inner);
+        return x;
+    };
+    const float left_x = render_first_quad_x("left");
+    const float center_x = render_first_quad_x("center");
+    CHECK_NEAR(center_x - left_x, 30.0f, 2.0f);
+
+    // FitVerticalAlignment: default 2 = Center; VAlign_Top (0) moves text up by
+    // (80 - 32) / 2 = 24 px for a 32 px block in an 80 px box.
+    const auto render_first_quad_y = [](const char* fit_align_json) {
+        const std::string json = std::string(R"json(
+        {"schema":"dgps4.ui_screen/1","name":"fit_v","design_size":[400,120],
+         "root":{"type":"CanvasPanel","name":"Root","children":[
+          {"type":"TextBlock","name":"Fit","text":"AB","font_size":24,
+           "fit_text":true)json") + fit_align_json + R"json(,
+           "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[0,0,300,80],
+                   "alignment":[0,0]}}
+        ]}})json";
+        ScreenRuntime rt;
+        std::string err;
+        CHECK_MSG(load_syn(rt, json, &err), err);
+        rt.set_viewport(400.0f, 120.0f);
+        const FitLayout f = rt.layout().fits[static_cast<std::size_t>(rt.find_node("Root/Fit"))];
+        CHECK(f.solved && f.ok);
+        CHECK_EQ(f.mode, 0);
+        CHECK_NEAR(f.scale_px, 32.0f, 1e-4f);
+        SoftwareQuadSink inner(400, 120, 0x000000FFu);
+        testhelpers::RecordingSink rec(inner);
+        ScreenRenderer renderer(rec);
+        RenderOptions opts;
+        opts.draw_focus_outline = false;
+        CHECK(renderer.render(rt, opts));
+        CHECK(!rec.quads.empty());
+        const float y = rec.quads.front().y;
+        rt.release_textures(inner);
+        return y;
+    };
+    const float default_y = render_first_quad_y("");
+    const float top_y = render_first_quad_y(R"(,"fit_vertical_alignment":"VAlign_Top")");
+    CHECK_NEAR(default_y - top_y, 24.0f, 2.0f);
+
+    // No-fit fallback: 2 px tall box -> solver fails mode 2; renderer still
+    // draws at base size wrapped to the box width (documented hypothesis).
+    const char* json_nofit = R"json(
+    {"schema":"dgps4.ui_screen/1","name":"fit_nofit","design_size":[400,120],
+     "root":{"type":"CanvasPanel","name":"Root","children":[
+      {"type":"TextBlock","name":"Fit","text":"ABCDEFGHIJKLMNOPQRST","font_size":24,
+       "fit_text":true,
+       "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[0,0,300,2],
+               "alignment":[0,0]}}
+    ]}})json";
+    ScreenRuntime rt;
+    std::string err;
+    CHECK_MSG(load_syn(rt, json_nofit, &err), err);
+    rt.set_viewport(400.0f, 120.0f);
+    const int idx = rt.find_node("Root/Fit");
+    const FitLayout f = rt.layout().fits[static_cast<std::size_t>(idx)];
+    CHECK(f.solved);
+    CHECK(!f.ok);
+    CHECK(f.has_mode);
+    CHECK_EQ(f.mode, 2);
+    CHECK(!f.remeasured);
+    SoftwareQuadSink inner(400, 120, 0x000000FFu);
+    testhelpers::RecordingSink rec(inner);
+    ScreenRenderer renderer(rec);
+    RenderOptions opts;
+    opts.draw_focus_outline = false;
+    CHECK(renderer.render(rt, opts));
+    CHECK(!rec.quads.empty());
+    rt.release_textures(inner);
 }

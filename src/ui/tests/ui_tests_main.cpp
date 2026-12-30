@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <cstring>
 #include <exception>
+#include <filesystem>
 #include <string>
 
 #include "test_framework.h"
@@ -13,6 +14,8 @@ int main(int argc, char** argv)
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--out-dir") == 0 && i + 1 < argc) {
             testfw::out_dir() = argv[++i];
+            std::error_code ec;
+            std::filesystem::create_directories(testfw::out_dir(), ec);
         } else if (std::strcmp(argv[i], "--filter") == 0 && i + 1 < argc) {
             filter = argv[++i];
         } else if (std::strcmp(argv[i], "--list") == 0) {

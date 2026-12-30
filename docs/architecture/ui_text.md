@@ -5,17 +5,20 @@ Status: host implementation complete and verified on Windows with MinGW GCC
 wired into the root CMake project (C++17 and C++20), with the d04 renderer
 adapter enabled (d04 is merged on `main`, commit `d4d4033`). PS4 execution is
 **not** verified (no PS4 toolchain/hardware on this host); PS4 notes and open
-items are listed in section 12.
+items are listed in section 12. Task p35 (wave 5) replaced the old embedded 5x7
+bitmap fallback with the original composite-font replacement policy and added
+the recovered `BCS_FitTextBlock` solver (see `docs/text/fit_textblock.md`).
 
 ## 1. Scope
 
-`src/ui/` provides a self-contained, clean-room 2D text pipeline for the PS4
-port:
+`src/ui/` provides the host-tested 2D text pipeline for the PS4 port:
 
 - strict UTF-8 decoding/encoding (invalid input becomes U+FFFD);
 - TrueType/OpenType/TTC face loading and glyph rasterization via the vendored
   public-domain/MIT `stb_truetype.h` v1.28 (`third_party/stb/`);
-- an ordered font fallback stack with a built-in 5x7 bitmap last resort;
+- an ordered font fallback stack implementing the original composite-font
+  missing-glyph policy (per-face replacement codepoint or `.notdef` missing
+  box); there is no synthetic 5x7 bitmap fallback font;
 - a dynamically packed, alpha8 glyph atlas with size quantization;
 - Unicode-aware line layout (paragraphs, tabs, letter spacing, kerning, word
   wrapping, CJK per-glyph breaking, combining-mark clustering, alignment);
@@ -25,27 +28,36 @@ port:
 - a host sample renderer producing a PPM (or PNG through d04) frame, plus
   unit/integration tests and Unicode coverage reporting.
 
-No original game fonts or other game assets are committed. Host tests and the
-sample use operating-system fonts discovered at runtime and degrade to the
-embedded 5x7 bitmap font when none are available.
+No original game fonts or other game assets are committed. Host tests, the
+demo and the golden frames use deterministic synthetic test-only TrueType
+fixture faces generated at build time by `tools/text/gen_test_fixture_font.py`
+(`dg_fixture_primary.ttf`, `dg_fixture_question.ttf`,
+`dg_fixture_notdef.ttf` under `${CMAKE_CURRENT_BINARY_DIR}/dg_fixture_fonts`,
+exposed as `DG_UI_FIXTURE_FONT_DIR`; only
+`tests/fixtures/fonts/manifest.json` is committed). Host system fonts remain
+available through `system_fonts.cpp`, env overrides and the demo's
+`--font-system` option. An empty `FontStack` renders no glyphs; it does not
+fall back to a synthetic font.
 
 ## 2. Files
 
 | Path | Purpose |
 | --- | --- |
 | `src/ui/utf8.{h,cpp}` | Strict UTF-8 decode/encode, U+FFFD replacement, progress guarantee |
-| `src/ui/bitmap_fallback_font.{h,cpp}` | Hand-authored 5x7 ASCII 0x20..0x7E bitmap font + integer scaling |
-| `src/ui/font_face.{h,cpp}` | `FontFace` (stb_truetype wrapper, TTF/OTF/TTC from memory/file, metrics, rasterize, kerning) |
-| `src/ui/font_stack.{h,cpp}` | `FontStack` fallback chain, primary metrics, same-face kerning |
-| `src/ui/glyph_atlas.{h,cpp}` | Shelf packer, step-1/4 px size quantization, glyph cache, page revisions/epoch |
+| `src/ui/font_face.{h,cpp}` | `FontFace` (stb_truetype wrapper, TTF/OTF/TTC from memory/file, metrics, rasterize by codepoint or glyph index incl. `.notdef`, kerning) |
+| `src/ui/font_stack.{h,cpp}` | `FontStack` ordered fallback chain, per-face `FontReplacementPolicy`, primary metrics, same-face kerning |
+| `src/ui/glyph_atlas.{h,cpp}` | Shelf packer, step-1/4 px size quantization, glyph cache, replacement/`.notdef` slots, page revisions/epoch |
 | `src/ui/text_renderer.{h,cpp}` | Layout, measurement, quad emission, texture sync/release |
+| `src/ui/runtime/fit_text_block.{h,cpp}` | Recovered `BCS_FitTextBlock` three-pass scale-to-box solver |
 | `src/ui/render_sink.h` | `RenderSink` / `TextQuad` seam to the rendering layer |
 | `src/ui/software_quad_sink.{h,cpp}` | Reference RGBA8 CPU sink, alpha textures, PPM writer, FNV-1a 64 |
 | `src/ui/d04_render_sink.{h,cpp}` | `RenderSink` adapter over `dg::render::Renderer` (built when d04 is present) |
 | `src/ui/system_fonts.{h,cpp}` | Host-only OS font discovery (env overrides, Windows/Linux/macOS paths); excluded from PS4 builds |
-| `src/ui/demo/text_demo.cpp` | Sample scene renderer (`--backend software|d04|auto`, `--out`, `--list-fonts`) |
-| `src/ui/tests/*` | 29 host tests (+2 d04 integration tests when `dg_render` is linked), CTest wrappers |
-| `src/ui/CMakeLists.txt` | Standalone/`add_subdirectory` CMake build for `dg_ui` |
+| `src/ui/demo/text_demo.cpp` | Sample scene renderer (`--backend software|d04|auto`, `--font-system`, `--out`, `--list-fonts`) |
+| `src/ui/tests/*` | 63 host test cases (+ d04 integration tests when `dg_render` is linked), CTest wrappers |
+| `src/ui/CMakeLists.txt` | Standalone/`add_subdirectory` CMake build for `dg_ui`, build-time fixture font generation (`dg_ui_fixture_fonts`) |
+| `tools/text/gen_test_fixture_font.py` | Deterministic generator/checker for the synthetic fixture faces and manifest |
+| `tools/text/probe_fit_textblock.py` | Recovered `BCS_FitTextBlock` evidence probe and `--check` validator |
 | `third_party/stb/stb_truetype.h` | Vendored v1.28, SHA-256 `428cfe93...b67ec5f` (see `third_party/stb/README.md`) |
 
 ## 3. Data flow
@@ -57,7 +69,7 @@ UTF-8 string
        -> FontStack::resolve(cp)           fallback chain (section 5)
        -> GlyphAtlas::ensure(stack, cp, pixel_size)
             -> quantize size to 1/4 px     (section 6)
-            -> rasterize via stb_truetype / built-in bitmap
+            -> rasterize via stb_truetype (direct, replacement or .notdef glyph 0)
             -> shelf-pack coverage into alpha8 pages
        -> cluster -> line layout -> alignment offsets
   -> TextRenderer::sync_textures(sink)     create/update GPU pages for changed revisions
@@ -92,34 +104,49 @@ sinks without `release_textures()` first.
 `FontFace` loads the whole TTF/OTF/TTC into memory and stores a
 `stbtt_fontinfo`. For TTC files, `face_index` selects a face (out-of-range
 indices clamp to face 0; `face_index()` reports the actual face). `FontStack`
-tries faces in insertion order (`index 0` is primary).
+tries faces in insertion order (`index 0` is primary). Each `FontStackEntry`
+also carries a per-face `FontReplacementPolicy` (`explicit_policy`,
+`has_replacement`, `replacement_codepoint`).
 
-Resolution order for a codepoint `cp` (`FontStack::resolve`):
+Resolution order for a codepoint `cp` (`FontStack::resolve`), matching the
+original composite-font policy:
 
-1. **First TrueType face in the stack whose cmap contains `cp`** (in insertion
-   order). Rendering uses that face's glyph at the quantized pixel size.
-2. **Embedded 5x7 bitmap font** for printable ASCII `0x20..0x7E`
-   (`kBitmapFaceIndex = 0xFFFF`). This makes the renderer work with an empty
-   stack or with fonts lacking basic Latin.
-3. **U+FFFD from the first TrueType face that has it** (replacement glyph,
-   `missing = true`, `via_bitmap = false`).
-4. **`?` from the embedded bitmap font** (`missing = true`,
-   `via_bitmap = true`, `kBitmapFaceIndex`). This is the final fallback and
-   still produces a visible quad.
+1. **First face in the stack whose cmap contains `cp`** (in insertion order).
+   Rendering uses that face's glyph at the quantized pixel size
+   (`missing = false`).
+2. **Fallback face**: the first stack face whose cmap contains `cp` (matching
+   the baked planner, where a cmap-present codepoint may lack a baked glyph
+   record), otherwise the first stack face. That face draws:
+   - its **replacement codepoint** when available: an explicit policy from the
+     original atlas manifest (`replacement_policy` in
+     `analysis/fonts/font_atlas_manifest.json`; `null`/`false` means the face
+     has no replacement), or, when no explicit policy was supplied, the bake
+     candidate order U+FFFD then ASCII `?`;
+   - otherwise its **`.notdef` missing box** (glyph index 0, rasterized through
+     `FontFace::rasterize_glyph(0, ...)`).
+   The result reports `missing = true` plus `replacement = true` or
+   `notdef = true` respectively.
+3. **Empty stack**: no glyph is available (`face_index = kInvalidFaceIndex`,
+   `missing = true`); measurement/layout emits no quads and zero metrics.
+
+There is no synthetic/bitmap fallback font; every drawn quad comes from a real
+sfnt face in the stack.
 
 Important behaviors:
 
-- A codepoint's missing/`via_bitmap` flags report whether the **original**
-  codepoint was found, while `render_codepoint` is the glyph actually drawn
-  (U+FFFD or `?` on miss). `TextRenderer` counts these in
-  `missing_glyph_count` and `bitmap_fallback_count`.
-- Whitespace glyphs (`space`, empty bitmap) get advance but no atlas rect/quad.
+- `missing` reports whether the **original** codepoint had no direct glyph in
+  the stack, while `render_codepoint` is the glyph actually drawn (the
+  replacement codepoint, or 0 for `.notdef`). `TextRenderer` counts missing
+  codepoints in `missing_glyph_count`, missing codepoints drawn with the face
+  replacement in `replacement_glyph_count`, and those drawn with `.notdef` in
+  `notdef_glyph_count`.
+- Whitespace glyphs (`space`, no bitmap) get advance but no atlas rect/quad.
 - Kerning (`stbtt_GetGlyphKernAdvance`, legacy `kern` table) is applied only
   when consecutive atoms resolve to the same TrueType face. Cross-face pairs
-  and bitmap glyphs use zero kerning. `style.kerning = false` disables it.
+  use zero kerning. `style.kerning = false` disables it.
 - `FontStack::primary_metrics()` returns the primary (index 0) face's metrics,
-  or the embedded bitmap metrics when the stack has no TrueType faces. Line
-  height therefore comes from the primary font, not from fallback fonts.
+  or zero metrics when the stack is empty. Line height therefore comes from
+  the primary font, not from fallback fonts.
 
 Production font mapping (not bundled): `analysis/pak/pak_entries.tsv` lists
 47 font entries in the original pak (32 `.ufont`, 15 `.ttf`), including game
@@ -151,10 +178,8 @@ is read by `src/ui/` itself.
 - Layout line height is `max(1, primary.line_height * line_height_scale)` where
   `line_height_scale <= 0` is treated as `1`. `TextMetrics.ascent/descent`
   expose the primary face metrics at the effective size.
-- The built-in bitmap font scales by integer steps:
-  `scale = max(1, round(pixel_size / 8))` (glyph 7 px tall, cell 5x7 glyph,
-  6x9 cell -> bitmap `5*scale x 7*scale`, advance `6*scale`, line height
-  `9*scale`). Its raster is nearest-scaled crisp pixels.
+- With an empty stack, `primary_metrics()` is all zeros; `TextRenderer`
+  clamps the layout line height to at least 1 px and draws no glyphs.
 - `snap_to_pixels` (default true) rounds each quad's top-left to whole pixels
   after layout; advances/metrics remain fractional. Disable for subpixel
   positioning or non-integer scale animations.
@@ -170,10 +195,13 @@ is read by `src/ui/` itself.
   shelf, leaving transparent gutters on all four sides (including page edges).
   The first page with room is reused; otherwise a new page is appended up to
   `max_pages`. Placement is deterministic in request order.
-- **Cache key:** `(face_index, size_q4, render_codepoint)`. Repeated requests
-  hit the cache and return a copy of the slot with `from_cache = true` (the
-  caller's original `codepoint`/`missing` flags are refreshed so U+FFFD and `?`
-  representations resolve correctly).
+- **Cache key:** `(face_index, size_q4, render_codepoint)`; `.notdef` slots use
+  the sentinel key codepoint `0xFFFFFFFF` so glyph 0 cannot collide with a
+  direct U+0000 glyph. Repeated requests hit the cache and return a copy of the
+  slot with `from_cache = true` (the caller's original `codepoint`/`missing`
+  and `replacement`/`notdef` flags are refreshed so fallback representations
+  resolve correctly). If a replacement codepoint fails to rasterize, the slot
+  falls back to `.notdef` glyph 0.
 - **UVs:** normalized `u0 = rect.x / page_width`, etc., top-left UV origin, V
   increasing downward.
 - **Oversized/overflow glyphs:** if a glyph does not fit on an empty page or
@@ -212,7 +240,7 @@ is read by `src/ui/` itself.
    `ascent + i * line_height`.
 5. `TextMetrics`: `width` = widest line, `height = line_count * line_height`,
    `quad_count` = visible glyph bitmaps, `glyph_count` = codepoints laid out,
-   missing/bitmap/overflow/upload counters.
+   missing/replacement/notdef/overflow/upload counters.
 6. `draw()` computes quad positions:
    `qx = box.x + h_offset + pen_x + bearing_x`, `qy = block_y + baseline_y -
    bearing_y`, `w/h = slot.rect.w/h`, tint `style.rgba`. Horizontal alignment
@@ -292,9 +320,18 @@ builds) returns candidate lists for `latin`, `bold`, `cjk`, `symbols`:
   MS Gothic, UnDots, VL Gothic, plus a bounded recursive scan of
   `/usr/share/fonts` and `/usr/local/share/fonts` (<= 4000 entries) for
   missing Latin/CJK candidates.
-- If no font is found, the stack stays empty and everything renders with the
-  embedded 5x7 bitmap/`?` fallback. Tests skip TrueType-only assertions and
-  print a `[note]` instead of failing.
+- If no system font is found, the stack stays empty and nothing is drawn; there
+  is no synthetic fallback font.
+
+Deterministic fixtures: `tools/text/gen_test_fixture_font.py` synthesizes the
+three test-only faces (`dg_fixture_primary.ttf`: ASCII + U+FFFD replacement;
+`dg_fixture_question.ttf`: ASCII + `?`; `dg_fixture_notdef.ttf`: ASCII except
+`?`, no replacement so missing codepoints use `.notdef`). The root and
+standalone CMake builds run `--write` into the build directory through the
+`dg_ui_fixture_fonts` target and define `DG_UI_FIXTURE_FONT_DIR` publicly for
+`dg_ui` and its consumers. Tests and the default demo/`ScreenRuntime` stacks
+load these faces; `python tools/text/gen_test_fixture_font.py --check` verifies
+the committed manifest and any generated files.
 
 ## 11. Tests and sample rendering
 
@@ -305,19 +342,25 @@ Test executables (CTest targets): `dg_ui_tests`, `dg_ui_render_sample`,
 Coverage:
 
 - UTF-8 valid/invalid decoding, encoder round trips;
-- bitmap font table, scaling, atlas slots, bitmap-only layout;
-- `FontFace` error paths, system font metrics/scaling/rasterization/kerning,
-  TTC face indices, memory round trip;
-- `FontStack` fallback chain (Latin -> CJK face), missing -> U+FFFD/`?`, empty
-  stack, primary metrics, same-face kerning;
+- `FontFace` error paths, fixture/system font metrics/scaling/rasterization,
+  `rasterize_glyph` by glyph index, TTC face indices, memory round trip;
+- `FontStack` fallback chain (direct -> replacement / `.notdef`), per-face
+  `FontReplacementPolicy` (explicit replacement, explicit none, default U+FFFD
+  then `?`), empty stack, primary metrics, same-face kerning;
 - atlas packing bounds/padding/UVs/no-overlap/determinism, cache hits and
-  quantization, multi-page packing, overflow, reset, missing replacement;
+  quantization, multi-page packing, overflow, reset, replacement and `.notdef`
+  slot caching;
 - layout: single/multi-line, CRLF/trailing newlines, letter spacing, tabs,
   pixel snapping, wrapping (spaces, long words, CJK per-glyph), alignment,
-  tint blending/counters, texture lifecycle (create/update/release/reset);
-- deterministic embedded-bitmap frame with golden FNV-1a64
-  (`0xa0741f41bc73d5e5`), PPM artifacts and sizes;
+  tint blending/counters (`missing`/`replacement`/`notdef`), texture lifecycle
+  (create/update/release/reset);
+- deterministic fixture-font frame with golden FNV-1a64
+  (`0x299d90edd95f47f2`), mixed-script replacement frame (`3` missing
+  CJK codepoints drawn as replacements), PPM artifacts and sizes;
 - Unicode script coverage report (JSON written to the test output directory);
+- `BCS_FitTextBlock` reference vectors (three-pass grid, mode 0/1/2, wrap flag,
+  invalid bounds/font, cache remeasure elision) and culture matching
+  (`ja`/`zh` preferred languages);
 - `D04RenderSink`: validation/error paths, alpha-to-RGBA upload, `updateTexture`,
   exact pixel checks through d04's software backend, texture destroy/reclaim,
   full `TextRenderer` draw + release + re-create determinism, d04 screenshot.
@@ -332,38 +375,42 @@ dg_ui_text_demo --list-fonts
 
 The 960x540 sample layout contains a title, subtitle, Latin/Greek/Cyrillic/
 Japanese/Chinese/Korean/symbol lines, left/center/right aligned labels, wrapped
-text, a bitmap-only fallback line, and a footer. With the d04 adapter enabled,
-the text glyph pixels above the footer are byte-identical to the reference
-`SoftwareQuadSink` output (only the footer label text differs).
+text, a real-sfnt atlas line, and a footer. By default it uses the synthetic
+fixture face (`dg_fixture_primary.ttf`); `--font-system` selects host system
+fonts instead. The d05 sample differs from the pre-p35 5x7 golden: the fresh
+run uses real TrueType outlines and the synthetic fixture's `?` replacement
+(reported as `missing=76 replacement=76 notdef=0`); only the footer label text
+differs between the software and d04 backends.
 
-Verified Unicode coverage on this host (system stack: Arial, YuGothM.ttc, MS
-Gothic, msyh.ttc, SimSun, malgun.ttf, Segoe UI Symbol; 24 px):
+Verified Unicode coverage on this host (24 px, fixture stack
+`dg_fixture_primary.ttf`, `dg_fixture_question.ttf`,
+`dg_fixture_notdef.ttf`; fixture coverage is intentionally ASCII-only so the
+missing/replacement paths are exercised):
 
-| Sample | Codepoints | Glyphs | Quads | Missing | Bitmap fallback | Full coverage |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Latin basic | 54 | 54 | 45 | 0 | 0 | yes |
-| Latin-1 | 37 | 37 | 32 | 0 | 0 | yes |
-| Greek | 33 | 33 | 32 | 0 | 0 | yes |
-| Cyrillic | 24 | 24 | 21 | 0 | 0 | yes |
-| Japanese | 22 | 22 | 18 | 0 | 0 | yes |
-| Chinese Simplified | 15 | 15 | 13 | 0 | 0 | yes |
-| Chinese Traditional | 13 | 13 | 11 | 0 | 0 | yes |
-| Korean | 17 | 17 | 13 | 0 | 0 | yes |
-| Symbols / math | 18 | 18 | 18 | 0 | 0 | yes |
+| Sample | Codepoints | Glyphs | Quads | Missing | Replacement | `.notdef` | Full coverage |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Latin basic | 54 | 54 | 45 | 0 | 0 | 0 | yes |
+| Latin-1 | 37 | 37 | 32 | 12 | 12 | 0 | no |
+| Greek | 33 | 33 | 32 | 32 | 32 | 0 | no |
+| Cyrillic | 24 | 24 | 21 | 21 | 21 | 0 | no |
+| Japanese | 22 | 22 | 18 | 18 | 18 | 0 | no |
+| Chinese Simplified | 15 | 15 | 13 | 13 | 13 | 0 | no |
+| Chinese Traditional | 13 | 13 | 11 | 11 | 11 | 0 | no |
+| Korean | 17 | 17 | 13 | 13 | 13 | 0 | no |
+| Symbols / math | 18 | 18 | 18 | 18 | 18 | 0 | no |
 
-Committed sample artifacts (`docs/artifacts/`), generated on Windows with
-MinGW GCC 14.2 (Release) and the system font stack above:
+Committed sample artifacts (`docs/artifacts/`), regenerated on Windows with
+MinGW GCC 14.2 (Release) for task p35 using the fixture stack above:
 
 | Artifact | Bytes | SHA-256 | Notes |
 | --- | ---: | --- | --- |
-| `d05_sample_text.ppm` | 1,555,215 | `a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0` | 960x540 P6, `SoftwareQuadSink`, `framebuffer_fnv1a64=6823dda28b1be6d0` |
-| `d05_sample_text_d04.ppm` | 1,555,215 | `a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9` | 960x540 P6, `D04RenderSink` + d04 software backend, `framebuffer_fnv1a64=e123de0996dd436e` |
-| `d05_unicode_coverage.json` | 1,632 | `49765a614b24d5ce2c7c57b69cdfa163fe1c50962f5c332f9a06876ea4f92f77` | Machine-readable coverage table written by the test run |
+| `d05_sample_text.ppm` | 1,555,215 | `bc8ef38c2e70770d0f70f53f46893f56413403f21c26bc6a8b41ff8befa650a4` | 960x540 P6, `SoftwareQuadSink`, `framebuffer_fnv1a64=b83477caa9c6495b` |
+| `d05_sample_text_d04.ppm` | 1,555,215 | `2b4dd7e0ea6745d10e1ccca66b2c7516493d33c94b5f2da3bc0c52efc06fc6b8` | 960x540 P6, `D04RenderSink` + d04 software backend, `framebuffer_fnv1a64=240fb5a7d6d6ec82` |
+| `d05_unicode_coverage.json` | 1,632 | `39d6af0a05e249ea2dc2435849ec15a7ebef7bc3b464277eb5284411dd9999f5` | Machine-readable coverage table written by the test run |
 
-Full command lines, test counts and the remaining test-output hashes are in
-`reports/tasks/d05.md`. On this Windows host the sample PPMs, unit PPMs and
-coverage JSON are byte-identical across MinGW GCC 14.2, Clang 20.1.8 and MSVC
-19.44 Release builds (Linux was not run here).
+Earlier pre-p35 hashes and the original system-font run are recorded in
+`reports/tasks/d05.md`; the p35 report (`reports/tasks/p35.md`) records the
+regenerated artifacts. Linux was not re-run for p35.
 
 ### Host build helper scripts
 
@@ -396,18 +443,21 @@ ctest --test-dir build/host -R dg_ui --output-on-failure
 
 ## 12. PS4 considerations and open items
 
-- **No OS dependencies in the core runtime:** `utf8`, `bitmap_fallback_font`,
-  `font_face`, `font_stack`, `glyph_atlas`, `text_renderer`, `software_quad_sink`
-  and `d04_render_sink` are plain C++17 with no OS font APIs, FreeType,
-  fontconfig, exceptions or RTTI requirements beyond the standard library.
+- **No OS dependencies in the core runtime:** `utf8`, `font_face`, `font_stack`,
+  `glyph_atlas`, `text_renderer`, `fit_text_block`, `software_quad_sink` and
+  `d04_render_sink` are plain C++17 with no OS font APIs, FreeType, fontconfig,
+  exceptions or RTTI requirements beyond the standard library.
   `system_fonts.cpp` is host-only and omitted on `CMAKE_SYSTEM_NAME == Orbis` /
   `DG_TARGET_PS4`; PS4 builds must load font bytes from the shipped asset
   pipeline (e.g., via dgpack/manifest or converted `.ufont` files) and pass
   them to `FontFace::from_memory`/`from_file` or insert faces into `FontStack`.
+  No synthetic fixture font is embedded or generated for PS4; `Ui2dScene`
+  requires installed font paths via `Ui2dSceneConfig::font_paths`.
 - **Tests/demo are host-only:** `DG_UI_BUILD_TESTS` defaults to OFF for PS4
-  targets and host tests use system fonts; none of that is linked into the PS4
-  binary. Nothing was compiled or executed with the OpenOrbis toolchain here
-  (the toolchain is not installed on this Windows host).
+  targets and host tests use the build-time synthetic fixture faces (plus a
+  host system TTC for the TTC-face test when present); none of that is linked
+  into the PS4 binary. PS4-target compilation of `dg_ui`/`dg_ps4_ui2d` is
+  verified in CI, but hardware execution was not observed on this host.
 - **Cross-compilation:** `stb_truetype.h` is portable C/C++ and the vendored
   header is compiled once in `font_face.cpp`. Keep `/utf-8` (MSVC) or ASCII
   sources (GCC/Clang) for the test files that contain UTF-8 literals.
@@ -429,14 +479,18 @@ ctest --test-dir build/host -R dg_ui --output-on-failure
 - **R8/RGBA8 and filtering:** quads are pixel-aligned and textured with nearest
   filtering and clamp wrapping; integer glyph rects and 1 px transparent
   gutters avoid bleeding. If linear filtering is added later, keep the gutter.
-- **Font source on PS4:** plan to bundle the extracted/converted original
-  fonts via the asset manifest (see the font names in section 5) and build a
-  `FontStack` for the game's main and heading UI styles with fallback entries
-  for CJK/symbols. `.ufont` entries cannot be read by stb_truetype directly;
-  convert them to TTF/OTF (or bake their atlases) in the asset pipeline. Font
-  files must be loaded once and shared via `std::shared_ptr<FontFace>`; each
-  face keeps its file bytes in memory, so budget for the chosen CJK fonts (full
-  CJK faces are multi-MB).
+- **Font source on PS4:** bundle the extracted/converted original fonts via the
+  asset manifest (`analysis/fonts/font_manifest.json`, see the font names in
+  section 5) and build a `FontStack` for the game's main and heading UI styles
+  with fallback entries for CJK/symbols. `LocUiRuntime::build_ui_font_stack`
+  passes each face's `replacement_policy` from the atlas manifest into
+  `FontStack::add_file`. `.ufont` entries cannot be read by stb_truetype
+  directly; convert them to TTF/OTF (or bake their atlases) in the asset
+  pipeline. Font files must be loaded once and shared via
+  `std::shared_ptr<FontFace>`; each face keeps its file bytes in memory, so
+  budget for the chosen CJK fonts (full CJK faces are multi-MB). The PS4 UI
+  smoke driver reads installed `/app0/assets/fonts/*.ttf` paths
+  (`--font PATH`, default `/app0/assets/fonts/promptfont.ttf`).
 - **Color emoji and complex scripts:** stb_truetype renders monochrome outline
   glyphs only; CBDT/sbix/COLR color emoji and bitmap-only fonts are not
   supported. Monochrome symbols (arrows, stars, math) work via symbol fonts.
@@ -470,7 +524,17 @@ ctest --test-dir build/host -R dg_ui --output-on-failure
 - **Asset pipeline (e02/d02 and font manifest owner):** provide converted
   TrueType/OpenType font files (and/or pre-baked atlases for `.ufont` entries)
   plus the main/heading UI style definitions (font stacks with CJK/symbol
-  fallbacks) to populate `FontStack`.
+  fallbacks) to populate `FontStack`. The atlas manifest's per-face
+  `replacement_policy` feeds `FontReplacementPolicy`; faces with `null` draw
+  their own `.notdef` missing box, matching the original game.
+- **UI runtime (p35):** `ScreenRuntime` parses and applies the recovered
+  `BCS_FitTextBlock` properties (`bFitToBox`, `MinScale`, `NoWrapMinScale`,
+  `NoWrapPreferredLanguages`, `FitVerticalAlignment`) and solves the three-pass
+  scale grid after layout (see `docs/text/fit_textblock.md`). Final visual
+  parity against original runtime captures remains open for the Slate wrap
+  shaping and render-transform application.
 - **PS4 backend owner:** consider an R8 coverage texture format, a safe upload
   sync path and font warmup during loading; test on hardware/emulator when the
-  toolchain is available.
+  toolchain is available. The `dg_ps4_ui2d` package must include the installed
+  font file(s) referenced by `--font`/defaults so text quads and the driver's
+  non-zero quad/missing checks can pass.

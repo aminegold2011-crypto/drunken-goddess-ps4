@@ -3,8 +3,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "ui/bitmap_fallback_font.h"
-
 namespace dg::ui {
 
 std::size_t GlyphAtlas::KeyHash::operator()(const Key& key) const noexcept
@@ -150,79 +148,39 @@ GlyphSlot GlyphAtlas::rasterize_slot(const FontStack& stack, char32_t codepoint,
     slot.codepoint = static_cast<uint32_t>(codepoint);
     slot.render_codepoint = static_cast<uint32_t>(resolved.render_codepoint);
     slot.face_index = resolved.face_index;
-    slot.via_bitmap = resolved.via_bitmap;
+    slot.replacement = resolved.replacement;
+    slot.notdef = resolved.notdef;
     slot.missing = resolved.missing;
     slot.size_q4 = static_cast<uint32_t>(size_q4);
     slot.pixel_size = size_from_q4(size_q4);
 
     if (resolved.face_index == kInvalidFaceIndex) {
-        return slot;  // no glyph available at all
+        return slot;  // no face / no glyph available
+    }
+    const std::shared_ptr<FontFace>& face = stack.face(resolved.face_index);
+    if (!face) {
+        return slot;
     }
     slot.valid = true;
 
-    if (resolved.via_bitmap) {
-        const int scale = bitmap_font::scale_for_pixel_size(slot.pixel_size);
-        const bitmap_font::Metrics bm = bitmap_font::metrics_for_scale(scale);
-        slot.advance = static_cast<float>(bm.advance);
-        slot.bearing_x = static_cast<float>(bm.bearing_x);
-        slot.bearing_y = static_cast<float>(bm.bearing_y);
-        const uint8_t* rows = bitmap_font::glyph_rows(resolved.render_codepoint);
-        if (!rows) {
-            return slot;
-        }
-        bool any = false;
-        for (int r = 0; r < bitmap_font::kGlyphHeight; ++r) {
-            if (rows[r] != 0) {
-                any = true;
-                break;
-            }
-        }
-        if (!any) {
-            return slot;  // whitespace: advance only
-        }
-        AtlasRect rect;
-        if (!pack(static_cast<uint32_t>(bm.width), static_cast<uint32_t>(bm.height), &rect)) {
-            slot.overflow = true;
-            ++overflows_;
-            return slot;
-        }
-        AtlasPage& page = pages_[rect.page];
-        for (int gy = 0; gy < bitmap_font::kGlyphHeight; ++gy) {
-            const uint8_t row_bits = rows[gy];
-            for (int gx = 0; gx < bitmap_font::kGlyphWidth; ++gx) {
-                if ((row_bits & (1u << (4 - gx))) == 0) {
-                    continue;
-                }
-                for (int sy = 0; sy < scale; ++sy) {
-                    const uint32_t py = rect.y + static_cast<uint32_t>(gy * scale + sy);
-                    uint8_t* dst = page.alpha.data() +
-                                   static_cast<std::size_t>(py) * page.width + rect.x +
-                                   static_cast<uint32_t>(gx * scale);
-                    for (int sx = 0; sx < scale; ++sx) {
-                        dst[sx] = 255;
-                    }
-                }
-            }
-        }
-        slot.has_bitmap = true;
-        slot.rect = rect;
-        slot.u0 = static_cast<float>(rect.x) / static_cast<float>(page.width);
-        slot.v0 = static_cast<float>(rect.y) / static_cast<float>(page.height);
-        slot.u1 = static_cast<float>(rect.x + rect.w) / static_cast<float>(page.width);
-        slot.v1 = static_cast<float>(rect.y + rect.h) / static_cast<float>(page.height);
-        page.revision += 1;
-        revision_ += 1;
-        return slot;
-    }
-
-    const std::shared_ptr<FontFace>& face = stack.face(resolved.face_index);
-    if (!face) {
-        slot.valid = false;
-        return slot;
-    }
+    // Original replacement policy (bake_font_atlas.py + font_atlas_manifest):
+    // a face with a replacement codepoint draws that codepoint; a face without
+    // one draws its `.notdef` missing box (glyph index 0).
     RasterGlyph glyph;
-    if (!face->rasterize(resolved.render_codepoint, slot.pixel_size, &glyph)) {
-        // cmap said present but rasterization failed; treat as invalid/overflow.
+    bool rasterized = false;
+    if (resolved.notdef) {
+        rasterized = face->rasterize_glyph(0, slot.pixel_size, &glyph);
+    } else {
+        rasterized = face->rasterize(resolved.render_codepoint, slot.pixel_size, &glyph);
+        if (!rasterized && resolved.replacement) {
+            slot.notdef = true;
+            slot.replacement = false;
+            slot.render_codepoint = 0;
+            rasterized = face->rasterize_glyph(0, slot.pixel_size, &glyph);
+        }
+    }
+    if (!rasterized) {
+        // cmap/index said present but rasterization failed; no quad is emitted.
         slot.valid = false;
         slot.overflow = true;
         ++overflows_;
@@ -273,7 +231,9 @@ GlyphSlot GlyphAtlas::ensure(const FontStack& stack, char32_t codepoint, float p
     Key key;
     key.face_index = resolved.face_index;
     key.size_q4 = static_cast<uint32_t>(size_q4);
-    key.codepoint = static_cast<uint32_t>(resolved.render_codepoint);
+    // Glyph 0 (.notdef) must not collide with a direct U+0000 glyph record.
+    key.codepoint = resolved.notdef ? 0xFFFFFFFFu
+                                    : static_cast<uint32_t>(resolved.render_codepoint);
 
     const auto it = cache_.find(key);
     if (it != cache_.end()) {
@@ -281,6 +241,8 @@ GlyphSlot GlyphAtlas::ensure(const FontStack& stack, char32_t codepoint, float p
         GlyphSlot slot = it->second;
         slot.codepoint = static_cast<uint32_t>(codepoint);
         slot.missing = resolved.missing;
+        slot.replacement = resolved.replacement;
+        slot.notdef = resolved.notdef;
         slot.from_cache = true;
         return slot;
     }

@@ -16,7 +16,7 @@ namespace {
 
 FontStack make_stack()
 {
-    return testhelpers::make_default_stack(discover_system_fonts());
+    return testhelpers::make_fixture_stack();
 }
 
 std::size_t file_size(const std::string& path)
@@ -291,33 +291,55 @@ TEST_CASE("text: tint color blending and alpha")
     CHECK_GT(pure_white, 1000);  // background outside the glyph stays white
 }
 
-TEST_CASE("text: missing glyph and bitmap fallback counters")
+TEST_CASE("text: missing glyph, replacement and .notdef counters")
 {
-    FontStack empty_stack;
-    TextRenderer renderer;
     TextStyle style;
     style.pixel_size = 16.0f;
-    const TextMetrics bm = renderer.measure(empty_stack, "AB\xE4\xB8\xAD", style);
-    CHECK_EQ(bm.glyph_count, 3u);
-    CHECK_EQ(bm.missing_glyph_count, 1u);
-    CHECK_EQ(bm.bitmap_fallback_count, 3u);
-    CHECK_EQ(bm.quad_count, 3u);
 
-    auto face = testhelpers::load_primary();
-    if (face) {
-        FontStack latin;
-        latin.add_face(face, "latin");
-        if (!face->has_codepoint(0x4E2D)) {
-            const TextMetrics lat = renderer.measure(latin, "A\xE4\xB8\xAD" "B", style);
-            CHECK_EQ(lat.glyph_count, 3u);
-            CHECK_EQ(lat.missing_glyph_count, 1u);
-            CHECK_EQ(lat.quad_count, 3u);
-            if (face->has_codepoint(0xFFFD)) {
-                CHECK_EQ(lat.bitmap_fallback_count, 0u);
-            } else {
-                CHECK_EQ(lat.bitmap_fallback_count, 1u);
-            }
-        }
+    // Empty stack: every codepoint is missing and no quad is drawn.
+    {
+        FontStack empty_stack;
+        TextRenderer renderer;
+        const TextMetrics m = renderer.measure(empty_stack, "AB\xE4\xB8\xAD", style);
+        CHECK_EQ(m.glyph_count, 3u);
+        CHECK_EQ(m.missing_glyph_count, 3u);
+        CHECK_EQ(m.replacement_glyph_count, 0u);
+        CHECK_EQ(m.notdef_glyph_count, 0u);
+        CHECK_EQ(m.quad_count, 0u);
+    }
+    // Primary fixture: missing CJK codepoint drawn as U+FFFD replacement.
+    {
+        FontStack primary;
+        CHECK(primary.add_file(testhelpers::fixture_font_path("dg_fixture_primary.ttf")));
+        TextRenderer renderer;
+        const TextMetrics m = renderer.measure(primary, "A\xE4\xB8\xAD" "B", style);
+        CHECK_EQ(m.glyph_count, 3u);
+        CHECK_EQ(m.missing_glyph_count, 1u);
+        CHECK_EQ(m.replacement_glyph_count, 1u);
+        CHECK_EQ(m.notdef_glyph_count, 0u);
+        CHECK_EQ(m.quad_count, 3u);
+    }
+    // Question fixture: derived replacement is ASCII '?'.
+    {
+        FontStack question;
+        CHECK(question.add_file(testhelpers::fixture_font_path("dg_fixture_question.ttf")));
+        TextRenderer renderer;
+        const TextMetrics m = renderer.measure(question, "A\xE4\xB8\xAD" "B", style);
+        CHECK_EQ(m.missing_glyph_count, 1u);
+        CHECK_EQ(m.replacement_glyph_count, 1u);
+        CHECK_EQ(m.notdef_glyph_count, 0u);
+        CHECK_EQ(m.quad_count, 3u);
+    }
+    // Notdef fixture: no replacement candidate -> `.notdef` glyph 0 box.
+    {
+        FontStack notdef;
+        CHECK(notdef.add_file(testhelpers::fixture_font_path("dg_fixture_notdef.ttf")));
+        TextRenderer renderer;
+        const TextMetrics m = renderer.measure(notdef, "A\xE4\xB8\xAD" "B", style);
+        CHECK_EQ(m.missing_glyph_count, 1u);
+        CHECK_EQ(m.replacement_glyph_count, 0u);
+        CHECK_EQ(m.notdef_glyph_count, 1u);
+        CHECK_EQ(m.quad_count, 3u);
     }
 }
 
@@ -352,9 +374,9 @@ TEST_CASE("text: atlas reset forces texture destruction and re-upload")
     renderer.release_textures(rec);
 }
 
-TEST_CASE("text: deterministic embedded-font frame and golden FNV-1a hash")
+TEST_CASE("text: deterministic fixture-font frame and golden FNV-1a hash")
 {
-    FontStack bitmap_only;
+    FontStack fixture = testhelpers::make_fixture_stack();
     TextRenderer renderer;
     TextStyle style;
     style.pixel_size = 24.0f;
@@ -365,24 +387,24 @@ TEST_CASE("text: deterministic embedded-font frame and golden FNV-1a hash")
     SoftwareQuadSink a(480, 120, 0x101828FFu);
     SoftwareQuadSink b(480, 120, 0x101828FFu);
     TextRenderer r2;
-    const TextMetrics ma = renderer.draw(a, bitmap_only, text, style, RectF{12.0f, 14.0f, 0.0f, 0.0f}, opts);
-    r2.draw(b, bitmap_only, text, style, RectF{12.0f, 14.0f, 0.0f, 0.0f}, opts);
+    const TextMetrics ma = renderer.draw(a, fixture, text, style, RectF{12.0f, 14.0f, 0.0f, 0.0f}, opts);
+    r2.draw(b, fixture, text, style, RectF{12.0f, 14.0f, 0.0f, 0.0f}, opts);
     CHECK_EQ(ma.missing_glyph_count, 0u);
-    CHECK_EQ(ma.bitmap_fallback_count, 27u);  // 27 non-space characters
-    CHECK_EQ(ma.quad_count, 27u);
+    CHECK_EQ(ma.replacement_glyph_count, 0u);
+    CHECK_EQ(ma.notdef_glyph_count, 0u);
+    CHECK_EQ(ma.quad_count, 27u);  // 27 non-space characters
     CHECK_EQ(a.fnv1a64(), b.fnv1a64());
     CHECK_EQ(a.pixels(), b.pixels());
 
-    std::printf("         [note] embedded-bitmap frame fnv1a64=%016llx\n",
+    std::printf("         [note] fixture-font frame fnv1a64=%016llx\n",
                 static_cast<unsigned long long>(a.fnv1a64()));
-    // Golden constant for the deterministic embedded bitmap render (see report).
-    const uint64_t golden = 0xA0741F41BC73D5E5ull;  // verified on host (MingGW g++ 14.2, x64)
-    if (golden != 0) {
-        CHECK_EQ(a.fnv1a64(), golden);
-    }
+    // Golden constant for the deterministic synthetic fixture-font render.
+    // Rebased for the no-5x7 fixture stack (see report p35).
+    const uint64_t golden = 0x299D90EDD95F47F2ull;
+    CHECK_EQ(a.fnv1a64(), golden);
 
     if (!testfw::out_dir().empty()) {
-        const std::string ppm = testfw::out_dir() + "/d05_unit_bitmap.ppm";
+        const std::string ppm = testfw::out_dir() + "/d05_unit_font_fixture.ppm";
         CHECK(a.write_ppm(ppm));
         CHECK_EQ(file_size(ppm), static_cast<std::size_t>(480 * 120 * 3 + 15));
         CHECK_GT(file_size(ppm), static_cast<std::size_t>(0));
@@ -390,7 +412,7 @@ TEST_CASE("text: deterministic embedded-font frame and golden FNV-1a hash")
     renderer.release_textures(a);
 }
 
-TEST_CASE("text: deterministic system-font render and PPM artifact")
+TEST_CASE("text: deterministic fixture-font mixed script render and PPM artifact")
 {
     FontStack stack = make_stack();
     TextRenderer renderer;
@@ -405,13 +427,16 @@ TEST_CASE("text: deterministic system-font render and PPM artifact")
     TextRenderer r2;
     r2.draw(b, stack, text, style, RectF{16.0f, 20.0f, 0.0f, 0.0f});
     CHECK_GT(m.quad_count, 10u);
+    CHECK_EQ(m.missing_glyph_count, 3u);  // 3 CJK codepoints absent from fixture stack
+    CHECK_EQ(m.replacement_glyph_count, 3u);
+    CHECK_EQ(m.notdef_glyph_count, 0u);
     CHECK_EQ(a.fnv1a64(), b.fnv1a64());
     CHECK_EQ(a.pixels(), b.pixels());
-    std::printf("         [note] system-font frame fnv1a64=%016llx quads=%u missing=%u pages=%zu\n",
+    std::printf("         [note] fixture mixed frame fnv1a64=%016llx quads=%u missing=%u pages=%zu\n",
                 static_cast<unsigned long long>(a.fnv1a64()), m.quad_count,
                 m.missing_glyph_count, renderer.atlas().pages().size());
     if (!testfw::out_dir().empty()) {
-        const std::string ppm = testfw::out_dir() + "/d05_unit_ttf.ppm";
+        const std::string ppm = testfw::out_dir() + "/d05_unit_font_fixture_mixed.ppm";
         CHECK(a.write_ppm(ppm));
         CHECK_EQ(file_size(ppm), static_cast<std::size_t>(560 * 140 * 3 + 15));
     }

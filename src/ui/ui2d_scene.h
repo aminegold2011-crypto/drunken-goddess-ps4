@@ -7,11 +7,12 @@
 //     between frames (different deterministic palette);
 //   * drawRect() textured quad, drawQuad() with per-corner tints and
 //     drawRect() untextured alpha-blended backdrop;
-//   * dg_ui text rendering through D04RenderSink + TextRenderer using the
-//     embedded 5x7 bitmap fallback font (no system/TrueType font files needed,
-//     so it works on a console with only /app0/assets/shaders). The second
-//     string introduces new glyphs, forcing an alpha-texture update through
-//     the sink on the first frame (create + update uploads).
+//   * dg_ui text rendering through D04RenderSink + TextRenderer using a real
+//     TrueType face loaded from Ui2dSceneConfig::font_paths (on host tests the
+//     synthetic fixture face under tests/fixtures/fonts is used by default;
+//     on PS4 the caller passes the installed /app0/assets/fonts/... path). The
+//     second string introduces new glyphs, forcing an alpha-texture update
+//     through the sink on the first frame (create + update uploads).
 #pragma once
 
 #include <cstdint>
@@ -29,6 +30,11 @@ namespace dg::ui {
 struct Ui2dSceneConfig {
     std::uint32_t width = 1920;
     std::uint32_t height = 1080;
+    // Ordered TrueType/OpenType font faces for the scene text lines. When
+    // empty, the host build loads the build-time synthetic fixture face
+    // (DG_UI_FIXTURE_FONT_DIR/dg_fixture_primary.ttf); console builds must pass
+    // the installed asset paths (e.g. /app0/assets/fonts/...).
+    std::vector<std::string> font_paths;
 };
 
 struct Ui2dFrameMetrics {
@@ -69,6 +75,7 @@ public:
     std::uint32_t texture_uploads_total() const { return texture_uploads_total_; }
     std::uint32_t checker_updates() const { return checker_updates_; }
     std::uint64_t sink_failures() const { return sink_ ? sink_->failure_count() : 0; }
+    const FontStack& font_stack() const { return font_stack_; }
 
     // Fixed scene content/copy (exposed for diagnostics/tests).
     static const char* line1_text();
@@ -82,7 +89,7 @@ private:
     dg::render::PipelineId quad_pipeline_ = dg::render::kInvalidPipeline;
     dg::render::TextureId checker_texture_ = dg::render::kInvalidTexture;
     TextRenderer text_;
-    FontStack font_stack_;  // empty -> embedded bitmap fallback only
+    FontStack font_stack_;  // real sfnt faces loaded in initialize()
     TextStyle line1_style_;
     TextStyle line2_style_;
     std::vector<std::uint8_t> checker_a_;

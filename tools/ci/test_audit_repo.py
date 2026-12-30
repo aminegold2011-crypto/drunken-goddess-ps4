@@ -118,6 +118,36 @@ class RepoIntegrationTests(unittest.TestCase):
                 hashlib.sha256(data).hexdigest(), str(entry["sha256"]), msg=rel
             )
 
+    def test_superseded_allowlist_hash_is_accepted(self):
+        path = "tests/fixtures/fake_superseded_fixture.bin"
+        data = b"superseded synthetic fixture bytes"
+        old = hashlib.sha256(b"older synthetic fixture bytes").hexdigest()
+        new = hashlib.sha256(data).hexdigest()
+        ar.ALLOWED_FIXTURES[path] = {
+            "sha256": new,
+            "superseded_sha256": (old,),
+            "max_bytes": 64,
+            "reason": "test",
+            "generator": "test",
+            "current": True,
+        }
+        try:
+            self.assertEqual(ar._validate_allowance(path, data, len(data)), [])
+            self.assertEqual(
+                ar._validate_allowance(path, b"older synthetic fixture bytes", 30),
+                [],
+            )
+            unknown = b"unexpected synthetic fixture bytes"
+            unknown_digest = hashlib.sha256(unknown).hexdigest()
+            self.assertEqual(
+                ar._validate_allowance(path, unknown, len(unknown)),
+                [
+                    f"sha256 {unknown_digest} not in pinned set {new}, {old}"
+                ],
+            )
+        finally:
+            del ar.ALLOWED_FIXTURES[path]
+
     def test_gitignore_covers_required_samples(self):
         rules = ar.collect_ignore_rules(
             {"": (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")}
@@ -138,7 +168,12 @@ class RepoIntegrationTests(unittest.TestCase):
         self.assertTrue(payload["passed"])
         self.assertEqual(payload["violations"], [])
         tree = payload["tree"]
-        self.assertEqual(tree["board_tasks"], 140)
+        expected_board_tasks = len(
+            json.loads(
+                (REPO_ROOT / "board/tasks.json").read_text(encoding="utf-8")
+            )["tasks"]
+        )
+        self.assertEqual(tree["board_tasks"], expected_board_tasks)
         self.assertGreaterEqual(tree["task_reports_checked"], 82)
         self.assertGreaterEqual(tree["report_attachments_checked"], 1)
         self.assertGreater(tree["ios_references_checked"], 900)

@@ -20,6 +20,10 @@
 #include "ui/system_fonts.h"
 #include "ui/text_renderer.h"
 #include "ui/utf8.h"
+
+#ifndef DG_UI_FIXTURE_FONT_DIR
+#define DG_UI_FIXTURE_FONT_DIR "tests/fixtures/fonts"
+#endif
 #ifdef DG_UI_HAVE_D04_RENDERER
 #include "render/renderer.h"
 #include "ui/d04_render_sink.h"
@@ -55,7 +59,8 @@ struct RenderSummary {
     uint32_t glyphs = 0;
     uint32_t quads = 0;
     uint32_t missing = 0;
-    uint32_t fallback = 0;
+    uint32_t replacement = 0;
+    uint32_t notdef = 0;
     uint32_t overflow = 0;
     uint32_t uploads = 0;
     std::size_t atlas_pages = 0;
@@ -65,7 +70,7 @@ struct RenderSummary {
 template <typename FillRect>
 RenderSummary render_scene(RenderSink& sink, FillRect&& fill_rect, int width, int height,
                            TextRenderer& renderer, const FontStack& body_stack,
-                           const FontStack& heading_stack, const FontStack& bitmap_only_stack,
+                           const FontStack& heading_stack,
                            std::size_t font_count, const char* backend_label)
 {
     const float sx = static_cast<float>(width) / 960.0f;
@@ -84,7 +89,8 @@ RenderSummary render_scene(RenderSink& sink, FillRect&& fill_rect, int width, in
         sum.glyphs += m.glyph_count;
         sum.quads += m.quad_count;
         sum.missing += m.missing_glyph_count;
-        sum.fallback += m.bitmap_fallback_count;
+        sum.replacement += m.replacement_glyph_count;
+        sum.notdef += m.notdef_glyph_count;
         sum.overflow += m.overflow_count;
         sum.uploads += m.texture_upload_count;
     };
@@ -145,11 +151,11 @@ RenderSummary render_scene(RenderSink& sink, FillRect&& fill_rect, int width, in
         "tinted quad per glyph through the d04 renderer sink.",
         wrap_style, RectF{X(48), Y(424), X(470), Y(72)}, wrap_options));
 
-    TextStyle bitmap_style;
-    bitmap_style.pixel_size = 16.0f;  // builtin 5x7 font -> integer scale 2 (12 px cells)
-    bitmap_style.rgba = 0x8FE3B0FFu;
-    accumulate(renderer.draw(sink, bitmap_only_stack, "Builtin 5x7: 0123456789",
-                             bitmap_style, RectF{X(548), Y(430), 0, 0}));
+    TextStyle note_style;
+    note_style.pixel_size = 16.0f;
+    note_style.rgba = 0x8FE3B0FFu;
+    accumulate(renderer.draw(sink, body_stack, "Real sfnt atlas: 0123456789",
+                             note_style, RectF{X(548), Y(430), 0, 0}));
 
     TextStyle footer_style;
     footer_style.pixel_size = 13.0f;
@@ -158,7 +164,8 @@ RenderSummary render_scene(RenderSink& sink, FillRect&& fill_rect, int width, in
         "fonts=" + std::to_string(font_count) +
         " atlas_pages=" + std::to_string(renderer.atlas().pages().size()) +
         " quads=" + std::to_string(sum.quads) + " missing=" + std::to_string(sum.missing) +
-        " bitmap_fallback=" + std::to_string(sum.fallback) + " host_sink=" + backend_label;
+        " replacement=" + std::to_string(sum.replacement) +
+        " notdef=" + std::to_string(sum.notdef) + " host_sink=" + backend_label;
     accumulate(renderer.draw(sink, body_stack, footer, footer_style,
                              RectF{X(48), Y(504), 0, 0}));
 
@@ -184,9 +191,10 @@ void print_fonts_and_stats(const std::string& out_path, int width, int height,
     }
     std::printf("\n");
     std::printf(
-        "  lines=%u glyphs=%u quads=%u missing=%u bitmap_fallback=%u overflow=%u "
+        "  lines=%u glyphs=%u quads=%u missing=%u replacement=%u notdef=%u overflow=%u "
         "texture_uploads=%u atlas_pages=%zu atlas_bytes=%zu draw_calls=%llu%s\n",
-        sum.lines, sum.glyphs, sum.quads, sum.missing, sum.fallback, sum.overflow, sum.uploads,
+        sum.lines, sum.glyphs, sum.quads, sum.missing, sum.replacement, sum.notdef,
+        sum.overflow, sum.uploads,
         sum.atlas_pages, sum.atlas_bytes, static_cast<unsigned long long>(draw_calls),
         extra.c_str());
     std::printf("  framebuffer_fnv1a64=%016llx\n", static_cast<unsigned long long>(hash));
@@ -196,7 +204,11 @@ int usage()
 {
     std::printf(
         "usage: dg_ui_text_demo [--out <file.ppm|file.png>] [--width W] [--height H]\n"
-        "                       [--backend software|d04|auto] [--list-fonts]\n");
+        "                       [--backend software|d04|auto] [--font-system]\n"
+        "                       [--list-fonts]\n"
+        "By default the synthetic test fixture faces in tests/fixtures/fonts are\n"
+        "used (deterministic across machines, real TrueType outlines, no 5x7\n"
+        "fallback). --font-system selects host-installed system fonts instead.\n");
     return 0;
 }
 
@@ -209,6 +221,7 @@ int main(int argc, char** argv)
     int height = 540;
     std::string backend = "software";
     bool list_fonts = false;
+    bool use_system_fonts = false;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--out") == 0 && i + 1 < argc) {
             out_path = argv[++i];
@@ -220,6 +233,8 @@ int main(int argc, char** argv)
             backend = argv[++i];
         } else if (std::strcmp(argv[i], "--list-fonts") == 0) {
             list_fonts = true;
+        } else if (std::strcmp(argv[i], "--font-system") == 0) {
+            use_system_fonts = true;
         } else if (std::strcmp(argv[i], "--help") == 0 || std::strcmp(argv[i], "-h") == 0) {
             return usage();
         } else {
@@ -253,19 +268,40 @@ int main(int argc, char** argv)
 
     FontStack body_stack;
     std::vector<std::string> body_fonts;
-    add_candidates(body_stack, fonts.latin, 1, &body_fonts);
-    add_candidates(body_stack, fonts.cjk, 6, &body_fonts);
-    add_candidates(body_stack, fonts.symbols, 1, &body_fonts);
-
     FontStack heading_stack;
     std::vector<std::string> heading_fonts;
-    add_candidates(heading_stack, fonts.bold, 1, &heading_fonts);
-    if (heading_fonts.empty()) {
-        add_candidates(heading_stack, fonts.latin, 1, &heading_fonts);
+    if (use_system_fonts) {
+        add_candidates(body_stack, fonts.latin, 1, &body_fonts);
+        add_candidates(body_stack, fonts.cjk, 6, &body_fonts);
+        add_candidates(body_stack, fonts.symbols, 1, &body_fonts);
+        add_candidates(heading_stack, fonts.bold, 1, &heading_fonts);
+        if (heading_fonts.empty()) {
+            add_candidates(heading_stack, fonts.latin, 1, &heading_fonts);
+        }
+        add_candidates(heading_stack, fonts.cjk, 2, &heading_fonts);
     }
-    add_candidates(heading_stack, fonts.cjk, 2, &heading_fonts);
-
-    FontStack bitmap_only_stack;  // exercises the embedded 5x7 fallback path
+    // Deterministic default: synthetic test fixture faces (real sfnt outlines,
+    // generated by tools/text/gen_test_fixture_font.py). No 5x7 fallback
+    // exists, so when system fonts are unavailable and the fixture tree is
+    // missing the stack stays empty and nothing is drawn.
+    if (body_stack.empty()) {
+        const std::string fixture =
+            std::string(DG_UI_FIXTURE_FONT_DIR) + "/dg_fixture_primary.ttf";
+        if (body_stack.add_file(fixture, 0)) {
+            body_fonts.push_back(fixture);
+        }
+    }
+    if (heading_stack.empty()) {
+        const std::string fixture =
+            std::string(DG_UI_FIXTURE_FONT_DIR) + "/dg_fixture_primary.ttf";
+        if (heading_stack.add_file(fixture, 0)) {
+            heading_fonts.push_back(fixture);
+        }
+    }
+    if (body_stack.empty()) {
+        std::fprintf(stderr, "no usable fonts found (system fonts or test fixtures)\n");
+        return 1;
+    }
     const std::size_t font_count = body_fonts.size() + heading_fonts.size();
 
     if (backend == "software") {
@@ -277,7 +313,7 @@ int main(int argc, char** argv)
         };
         const RenderSummary sum =
             render_scene(sink, fill, width, height, renderer, body_stack, heading_stack,
-                         bitmap_only_stack, font_count, "SoftwareQuadSink");
+                         font_count, "SoftwareQuadSink");
         if (!sink.write_ppm(out_path)) {
             std::fprintf(stderr, "failed to write %s\n", out_path.c_str());
             return 1;
@@ -344,8 +380,7 @@ int main(int argc, char** argv)
             };
             TextRenderer renderer;
             sum = render_scene(sink, fill, width, height, renderer, body_stack, heading_stack,
-                               bitmap_only_stack, font_count,
-                               "D04RenderSink+d04-SoftwareBackend");
+                               font_count, "D04RenderSink+d04-SoftwareBackend");
             renderer.release_textures(sink);
             if (!d04.endFrame(&error)) {
                 std::fprintf(stderr, "d04 endFrame failed: %s\n", error.c_str());

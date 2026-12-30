@@ -5,6 +5,11 @@
 #include <utility>
 
 #include "gameplay/boot_sequence.h"
+#include "ui/system_fonts.h"
+
+#ifndef DG_UI_FIXTURE_FONT_DIR
+#define DG_UI_FIXTURE_FONT_DIR "tests/fixtures/fonts"
+#endif
 
 namespace dg::app {
 namespace {
@@ -246,6 +251,22 @@ AppScene::AppScene(dg::render::Renderer& renderer, std::uint32_t width,
     last_error_ = "D04RenderSink pipeline creation failed: " + sink_->last_error();
     sink_.reset();
     return;
+  }
+  // Real TrueType stack for the host shell text: deterministic synthetic
+  // fixture face first, then a host system Latin face. Empty stack renders no
+  // glyphs (there is no synthetic bitmap fallback font).
+  {
+    std::string font_error;
+    const std::string fixture =
+        std::string(DG_UI_FIXTURE_FONT_DIR) + "/dg_fixture_primary.ttf";
+    if (!fonts_.add_file(fixture, 0, &font_error)) {
+      const dg::ui::SystemFontSet system = dg::ui::discover_system_fonts();
+      for (const dg::ui::FontCandidate& c : system.latin) {
+        if (fonts_.add_file(c.path, c.face_index, &font_error)) {
+          break;
+        }
+      }
+    }
   }
   ready_ = true;
 }

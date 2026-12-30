@@ -4,10 +4,12 @@
 // WidgetCatalog, runs the ScreenRuntime layout + ScreenRenderer on the host
 // SoftwareQuadSink, writes a PPM and prints layout/render statistics.
 //
-// By default the runtime uses an empty FontStack, i.e. TextRenderer's embedded
-// 5x7 bitmap fallback. That keeps the output byte-for-byte deterministic across
-// machines (used by the r06 golden test). Pass --font-system to load system
-// Latin fonts instead.
+// By default the runtime loads the synthetic test fixture face
+// (DG_UI_FIXTURE_FONT_DIR/dg_fixture_primary.ttf, generated at build time by
+// tools/text/gen_test_fixture_font.py): real TrueType outlines with no game
+// fonts, deterministic across machines (used by the r06 golden test). Pass
+// --font-system to load a host system Latin font instead. There is no 5x7
+// bitmap fallback; an empty FontStack renders no glyphs.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -23,6 +25,9 @@
 
 #ifndef DG_UI_REPO_ROOT
 #define DG_UI_REPO_ROOT "."
+#endif
+#ifndef DG_UI_FIXTURE_FONT_DIR
+#define DG_UI_FIXTURE_FONT_DIR "tests/fixtures/fonts"
 #endif
 
 namespace {
@@ -143,6 +148,14 @@ int main(int argc, char** argv)
                 std::fprintf(stderr, "loaded system font: %s\n", c.path.c_str());
                 break;
             }
+        }
+    } else {
+        std::string font_error;
+        const std::string fixture =
+            std::string(DG_UI_FIXTURE_FONT_DIR) + "/dg_fixture_primary.ttf";
+        if (!runtime.fonts().add_file(fixture, 0, &font_error)) {
+            std::fprintf(stderr, "warning: fixture font %s unavailable: %s\n",
+                         fixture.c_str(), font_error.c_str());
         }
     }
     InstantiateOptions options;

@@ -172,12 +172,29 @@ private:
         const float wrap_scale =
             vt_.mode == ScaleMode::Stretch ? vt_.scale_x : vt_.scale;
 
+        const FitLayout* fit = static_cast<std::size_t>(idx) < layout_->fits.size()
+                                   ? &layout_->fits[static_cast<std::size_t>(idx)]
+                                   : nullptr;
+        const bool fit_solved = node.text.is_fit_text && fit && fit->solved;
+        const bool fit_ok = fit_solved && fit->ok && fit->scale_px > 0.0f;
+        const float base_pixel_size = node.text.font_size * kPointsToPixels;
+        const float design_pixel_size = fit_ok ? fit->scale_px : base_pixel_size;
+
         TextStyle style;
-        style.pixel_size = std::max(1.0f, node.text.font_size * kPointsToPixels * pixel_scale);
+        style.pixel_size = std::max(1.0f, design_pixel_size * pixel_scale);
         style.line_height_scale =
             node.text.line_height_percentage > 0.0f ? node.text.line_height_percentage : 1.0f;
         style.snap_to_pixels = true;
         style.v_align = TextStyle::VAlign::Top;
+        if (fit_solved) {
+            // FitVerticalAlignment mapping hypothesis: 0 = Top (observed
+            // override), constructor default 2 = Center, 3 = Bottom.
+            if (node.text.fit_vertical_alignment == 2) {
+                style.v_align = TextStyle::VAlign::Middle;
+            } else if (node.text.fit_vertical_alignment == 3) {
+                style.v_align = TextStyle::VAlign::Bottom;
+            }
+        }
         switch (node.text.justify) {
         case TextJustify::Center: style.h_align = TextStyle::HAlign::Center; break;
         case TextJustify::Right: style.h_align = TextStyle::HAlign::Right; break;
@@ -186,7 +203,17 @@ private:
         }
 
         TextLayoutOptions text_options;
-        if (node.text.auto_wrap) {
+        if (fit_solved) {
+            if (fit_ok) {
+                if (fit->wrap) {
+                    text_options.max_width = fit->wrap_width * wrap_scale;
+                }
+            } else if (node.text.fit_to_box) {
+                // No candidate fit: documented fallback hypothesis - keep the
+                // base font size and wrap to the box's available width.
+                text_options.max_width = std::max(0.0f, design_rect.w - 1.0f) * wrap_scale;
+            }
+        } else if (node.text.auto_wrap) {
             if (node.text.wrap_text_at > 0.0f) {
                 text_options.max_width = node.text.wrap_text_at * wrap_scale;
             } else {

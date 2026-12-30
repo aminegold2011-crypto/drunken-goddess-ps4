@@ -118,7 +118,12 @@ validate .sb shaders, OpenGNM and PS4 GNM test binaries/packages`), runs
    Each staging dir contains `eboot.bin`, `sce_sys/{param.sfo,icon0.png,about/right.sprx}`,
    `sce_module/{libc.prx,libSceFios2.prx}` and the five `assets/shaders/*.sb`.
    `PkgTool.Core pkg_validate` must report 28 `[OK]` checks and no `[FAIL]`
-   per package (56 total).
+   per package (56 total). Note (p35): `dg_ps4_ui2d` now renders through a real
+   TrueType face and has no embedded bitmap fallback; the staged package must
+   also contain a converted font at `/app0/assets/fonts/promptfont.ttf` (or
+   the run must pass `--font PATH`). The current fake PKG stages shaders only,
+   so this remains an asset-pipeline/CI packaging step before console text
+   verification.
 7. Writes `build-info.txt` + `SHA256SUMS.txt`; the workflow uploads the
    `ps4-gnm-*` artifact with shaders, manifest, ELFs, OELFs, `eboot.bin`,
    fake PKGs, header/dynamic/dynsym dumps, imports, logs and checksums.
@@ -287,8 +292,10 @@ palette; both are presented for one frame each):
   `324 px` at `(0.10w, 0.52h)` = `(192, 561.6)` using the same checker texture;
   per-corner vertex tints top-left `(255,255,255)`, top-right `(160,220,255)`,
   bottom-right `(255,200,120)`, bottom-left `(120,255,160)`.
-* **Text lines** through the embedded 5x7 bitmap fallback font (no font files
-  are shipped; 20 and 22 glyph quads, 0 missing glyphs):
+* **Text lines** through a real TrueType face installed in the package
+  (default `/app0/assets/fonts/promptfont.ttf`, override with `--font PATH`;
+  there is no embedded 5x7 fallback font; 20 and 22 non-space glyph quads
+  required, 0 missing/replacement/`.notdef` glyphs):
   * `DRUNKEN GODDESS REFLUX` at `(0.06w, 0.08h)` = `(115.2, 86.4)`, 28 px,
     colour `0xFFF2C8FF`;
   * `PS4 GNM UI2D 0123456789 !?` at `(0.06w, 0.08h + 39.2)` = `(115.2, 125.6)`,

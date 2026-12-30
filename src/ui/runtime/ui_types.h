@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <string>
 #include <utility>
+#include <vector>
 
 namespace dg::ui {
 
@@ -222,8 +223,17 @@ struct TextSpec {
     Vec2f shadow_offset{0.0f, 0.0f};
     Color shadow_color{0.0f, 0.0f, 0.0f, 0.5f};
     Margin margin{};
+    // BCS_FitTextBlock (recovered widget offsets from the shipping exe; see
+    // docs/text/fit_textblock.md). Regular TextBlocks leave is_fit_text false.
     bool is_fit_text = false;
-    float fit_min_scale = 1.0f;
+    bool fit_to_box = true;                 // +0x348 bFitToBox default true
+    float fit_min_scale = 0.6f;             // +0x350 MinScale default 0.6
+    float fit_no_wrap_min_scale = 0.8f;     // +0x34c NoWrapMinScale default 0.8
+    std::vector<std::string> fit_no_wrap_preferred_languages{"ja", "zh"};  // +0x358
+    // +0x368 FitVerticalAlignment: constructor default 2. Extracted widget
+    // evidence stores VAlign_Top as 0, Center as 2, Bottom as 3; mapping of
+    // unobserved values is a hypothesis (docs/text/fit_textblock.md).
+    int fit_vertical_alignment = 2;
 };
 
 struct RenderTransformData {

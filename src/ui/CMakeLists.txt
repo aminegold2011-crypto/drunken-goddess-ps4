@@ -50,7 +50,6 @@ endif()
 
 set(DG_UI_SOURCES
     utf8.cpp
-    bitmap_fallback_font.cpp
     font_face.cpp
     font_stack.cpp
     glyph_atlas.cpp
@@ -61,6 +60,7 @@ set(DG_UI_SOURCES
     runtime/ui_model.cpp
     runtime/ui_catalog.cpp
     runtime/ui_extracted.cpp
+    runtime/fit_text_block.cpp
     runtime/ui_layout_engine.cpp
     runtime/ui_screen_runtime.cpp
     runtime/ui_screen_renderer.cpp
@@ -79,9 +79,58 @@ endif()
 
 add_library(dg_ui STATIC ${DG_UI_SOURCES})
 
+if(DG_UI_STANDALONE_BUILD)
+    get_filename_component(_dg_ui_repo_root "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+else()
+    get_filename_component(_dg_ui_repo_root "${CMAKE_SOURCE_DIR}" ABSOLUTE)
+endif()
 target_include_directories(dg_ui
     PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../third_party/stb
+)
+# Synthetic test-only TrueType fixtures (never original game fonts).  The
+# .ttf bytes are generated from scratch at build time by
+# tools/text/gen_test_fixture_font.py into the build tree, so no font binaries
+# are committed or distributed; tests find them through
+# DG_UI_FIXTURE_FONT_DIR.  tests/fixtures/fonts/manifest.json records the
+# committed hashes/cmap/replacement policy of those generated fixtures.
+set(DG_UI_FIXTURE_FONT_DIR "${CMAKE_CURRENT_BINARY_DIR}/dg_fixture_fonts")
+if(NOT DG_UI_TARGET_PS4)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        set(DG_UI_FIXTURE_FONT_SCRIPT
+            "${_dg_ui_repo_root}/tools/text/gen_test_fixture_font.py")
+        add_custom_command(
+            OUTPUT
+                "${DG_UI_FIXTURE_FONT_DIR}/dg_fixture_primary.ttf"
+                "${DG_UI_FIXTURE_FONT_DIR}/dg_fixture_question.ttf"
+                "${DG_UI_FIXTURE_FONT_DIR}/dg_fixture_notdef.ttf"
+                "${DG_UI_FIXTURE_FONT_DIR}/manifest.json"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${DG_UI_FIXTURE_FONT_DIR}"
+            COMMAND "${Python3_EXECUTABLE}" "${DG_UI_FIXTURE_FONT_SCRIPT}"
+                    --write --out "${DG_UI_FIXTURE_FONT_DIR}"
+            DEPENDS "${DG_UI_FIXTURE_FONT_SCRIPT}"
+            COMMENT "Generating synthetic UI test fixture fonts"
+            VERBATIM
+        )
+        add_custom_target(dg_ui_fixture_fonts ALL
+            DEPENDS
+                "${DG_UI_FIXTURE_FONT_DIR}/dg_fixture_primary.ttf"
+                "${DG_UI_FIXTURE_FONT_DIR}/dg_fixture_question.ttf"
+                "${DG_UI_FIXTURE_FONT_DIR}/dg_fixture_notdef.ttf"
+                "${DG_UI_FIXTURE_FONT_DIR}/manifest.json"
+        )
+        add_dependencies(dg_ui dg_ui_fixture_fonts)
+    elseif(DG_UI_BUILD_TESTS)
+        message(FATAL_ERROR
+            "dg_ui host tests need Python 3 to generate synthetic fixture fonts")
+    else()
+        message(WARNING
+            "dg_ui: Python 3 not found; synthetic fixture fonts are not generated")
+    endif()
+endif()
+target_compile_definitions(dg_ui PUBLIC
+    DG_UI_FIXTURE_FONT_DIR="${DG_UI_FIXTURE_FONT_DIR}"
 )
 target_compile_features(dg_ui PUBLIC cxx_std_17)
 

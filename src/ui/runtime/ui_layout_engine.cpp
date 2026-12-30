@@ -1,5 +1,7 @@
 #include "ui/runtime/ui_layout_engine.h"
 
+#include "ui/runtime/fit_text_block.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -55,13 +57,16 @@ UIRect aligned_child_rect(const UIRect& parent, const SlotData& slot, const Vec2
 class LayoutEngine {
 public:
     LayoutEngine(const ScreenModel& model, const std::vector<uint8_t>& flags,
-                 const std::vector<float>& opacity, const TextMeasureFn& measure_text)
-        : model_(model), flags_(flags), opacity_(opacity), measure_text_(measure_text)
+                 const std::vector<float>& opacity, const TextMeasureFn& measure_text,
+                 const FitTextMeasureFn& measure_fit, const std::string& culture)
+        : model_(model), flags_(flags), opacity_(opacity), measure_text_(measure_text),
+          measure_fit_(measure_fit), culture_(culture)
     {
         const std::size_t n = model.nodes.size();
         result_.rects.resize(n);
         result_.clips.resize(n);
         result_.desired.assign(n, Vec2f{0.0f, 0.0f});
+        result_.fits.resize(n);
         result_.flags = flags;
         result_.opacity = opacity;
         result_.design_width = model.design_width;
@@ -323,6 +328,32 @@ private:
         result_.rects[static_cast<std::size_t>(idx)] = rect;
         result_.clips[static_cast<std::size_t>(idx)] = inherited_clip;
         const WidgetNode& node = model_.nodes[static_cast<std::size_t>(idx)];
+        if (node.kind == WidgetKind::TextBlock && node.text.is_fit_text &&
+            node.text.fit_to_box && !node.resolved_text.empty() && measure_fit_) {
+            FitLayout& fl = result_.fits[static_cast<std::size_t>(idx)];
+            fl.solved = true;
+            FitTextParams fp;
+            constexpr float kPointsToPixels = 4.0f / 3.0f;
+            fp.font_size_px = node.text.font_size * kPointsToPixels;
+            fp.bound_w = rect.w;
+            fp.bound_h = rect.h;
+            fp.nowrap_min_scale = node.text.fit_no_wrap_min_scale;
+            fp.min_scale = node.text.fit_min_scale;
+            fp.no_wrap_preferred = culture_matches_languages(
+                culture_, node.text.fit_no_wrap_preferred_languages);
+            const FitTextResult res = solve_fit_textblock(
+                fp, [this, &node](float scale_px, bool wrap, float wrap_width_px) {
+                    return measure_fit_(node, node.resolved_text, scale_px,
+                                        wrap ? wrap_width_px : 0.0f);
+                });
+            fl.ok = res.ok;
+            fl.has_mode = res.has_mode;
+            fl.mode = res.mode;
+            fl.scale_px = res.scale_px;
+            fl.wrap = res.wrap;
+            fl.wrap_width = max0(rect.w - 1.0f);
+            fl.remeasured = res.remeasured;
+        }
         const UIRect child_clip =
             node.clip_children ? intersect_rect(inherited_clip, rect) : inherited_clip;
 
@@ -667,6 +698,8 @@ private:
     const std::vector<uint8_t>& flags_;
     const std::vector<float>& opacity_;
     const TextMeasureFn& measure_text_;
+    const FitTextMeasureFn& measure_fit_;
+    std::string culture_;
     LayoutResult result_;
     std::vector<uint8_t> cache_valid_;
     std::vector<float> cache_avail_;
@@ -676,9 +709,11 @@ private:
 
 LayoutResult compute_layout(const ScreenModel& model, const std::vector<uint8_t>& flags,
                             const std::vector<float>& opacity,
-                            const TextMeasureFn& measure_text)
+                            const TextMeasureFn& measure_text,
+                            const FitTextMeasureFn& measure_fit,
+                            const std::string& culture)
 {
-    LayoutEngine engine(model, flags, opacity, measure_text);
+    LayoutEngine engine(model, flags, opacity, measure_text, measure_fit, culture);
     return engine.run();
 }
 

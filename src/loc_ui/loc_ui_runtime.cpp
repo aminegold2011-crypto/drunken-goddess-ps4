@@ -1794,8 +1794,20 @@ LocUiRuntime::FontStackBuildResult LocUiRuntime::build_ui_font_stack(
       out.skipped_faces.push_back(entry.face_id);
       continue;
     }
+    // Original missing-glyph policy (`replacement_policy` in
+    // analysis/fonts/font_atlas_manifest.json): per-face replacement
+    // codepoint, or null for the face's .notdef missing box. Faces without an
+    // atlas record (unbaked faces) keep the derived bake candidate order.
+    dg::ui::FontReplacementPolicy replacement;
+    if (const AtlasFaceRecord* atlas_face = atlas_.find_face(entry.face_id)) {
+      replacement.explicit_policy = true;
+      replacement.has_replacement = atlas_face->has_replacement;
+      replacement.replacement_codepoint =
+          atlas_face->has_replacement ? static_cast<char32_t>(atlas_face->replacement_codepoint)
+                                      : 0;
+    }
     std::string parse_error;
-    if (out.stack.add_file(path, 0, &parse_error)) {
+    if (out.stack.add_file(path, 0, &parse_error, replacement)) {
       ++out.added;
       out.added_faces.push_back(entry.face_id);
     } else {

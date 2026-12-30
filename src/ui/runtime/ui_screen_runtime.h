@@ -56,8 +56,15 @@ public:
     void set_scale_mode(ScaleMode mode);
     ScaleMode scale_mode() const { return scale_mode_; }
 
-    // Font stack used for measurement/rendering. Empty by default, which makes
-    // TextRenderer use its deterministic embedded 5x7 bitmap fallback.
+    // Active UI culture id (e.g. "en", "ja", "zh-Hans"). Used by
+    // BCS_FitTextBlock NoWrapPreferredLanguages matching; load_extracted
+    // initializes it from InstantiateOptions::language.
+    void set_language(const std::string& culture);
+    const std::string& language() const { return language_; }
+
+    // Font stack used for measurement/rendering. Empty by default: there is no
+    // synthetic fallback font, so an empty stack measures/draws no glyphs until
+    // the caller loads real sfnt faces (game fonts or test fixtures).
     FontStack& fonts() { return fonts_; }
     const FontStack& fonts() const { return fonts_; }
     TextRenderer& text_renderer() { return text_renderer_; }
@@ -138,6 +145,8 @@ private:
     int active_switcher_child(const WidgetNode& node) const;
     int resolve_pointer_target(int hit) const;
     Vec2f measure_node_text(const WidgetNode& node, const std::string& text, float max_width);
+    Vec2f measure_node_text_at(const WidgetNode& node, const std::string& text,
+                               float pixel_size, float max_width);
     void trigger_click(int idx, PointerButton button);
     void collect_paint_order(int idx);
 
@@ -147,6 +156,7 @@ private:
     float viewport_w_ = 1920.0f;
     float viewport_h_ = 1080.0f;
     ScaleMode scale_mode_ = ScaleMode::Fit;
+    std::string language_ = "en";
     ViewTransform view_;
     LayoutResult layout_;
     std::unordered_map<std::string, StateValue> state_;

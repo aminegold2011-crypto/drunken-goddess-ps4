@@ -318,6 +318,44 @@ private:
         node.text.wrap_text_at = static_cast<float>(j.get_number("wrap_at", node.text.wrap_text_at));
         node.text.line_height_percentage =
             static_cast<float>(j.get_number("line_height", node.text.line_height_percentage));
+        node.text.is_fit_text = j.get_bool("fit_text", node.text.is_fit_text);
+        node.text.fit_to_box = j.get_bool("fit_to_box", node.text.fit_to_box);
+        node.text.fit_min_scale =
+            static_cast<float>(j.get_number("fit_min_scale", node.text.fit_min_scale));
+        if (const JsonValue* fva = j.find("fit_vertical_alignment")) {
+            if (fva->is_number()) {
+                node.text.fit_vertical_alignment = static_cast<int>(std::llround(fva->number_value));
+            } else if (fva->is_string()) {
+                std::string v = detail::enum_suffix(fva->string_value);
+                if (v.compare(0, 7, "VAlign_") == 0) {
+                    v = v.substr(7);
+                }
+                if (v == "Top" || v == "Fill") {
+                    node.text.fit_vertical_alignment = 0;
+                } else if (v == "Center") {
+                    node.text.fit_vertical_alignment = 2;
+                } else if (v == "Bottom") {
+                    node.text.fit_vertical_alignment = 3;
+                }
+            }
+        }
+        node.text.fit_no_wrap_min_scale = static_cast<float>(
+            j.get_number("no_wrap_min_scale", node.text.fit_no_wrap_min_scale));
+        if (const JsonValue* langs = j.find("no_wrap_preferred_languages")) {
+            if (!langs->is_array()) {
+                fail("no_wrap_preferred_languages must be an array");
+                return -1;
+            }
+            std::vector<std::string> parsed;
+            for (const JsonValue& item : langs->array_items) {
+                if (!item.is_string()) {
+                    fail("no_wrap_preferred_languages entries must be strings");
+                    return -1;
+                }
+                parsed.push_back(item.string_value);
+            }
+            node.text.fit_no_wrap_preferred_languages = std::move(parsed);
+        }
 
         // Brushes.
         if (const JsonValue* brush = j.find("brush")) {

@@ -2,7 +2,8 @@
 //
 // Tests/demos never bundle or require original game fonts: they use a
 // system-installed TrueType font when available (override with DG_UI_FONT_*)
-// and the embedded 5x7 bitmap fallback otherwise.
+// or the synthetic test fixture faces (tests/fixtures/fonts). An empty font
+// stack renders no glyphs; there is no synthetic bitmap fallback font.
 #pragma once
 
 #include <string>

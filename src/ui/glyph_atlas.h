@@ -35,12 +35,13 @@ struct AtlasPage {
 struct GlyphSlot {
     bool valid = false;
     bool has_bitmap = false;
-    bool missing = false;      // original codepoint was not found anywhere
-    bool via_bitmap = false;   // rendered with the embedded 5x7 fallback font
+    bool missing = false;      // original codepoint had no direct glyph in the stack
+    bool replacement = false;  // drawn with the face replacement codepoint
+    bool notdef = false;       // drawn with the face .notdef missing box (glyph 0)
     bool overflow = false;     // bitmap did not fit in the atlas (no quad emitted)
     bool from_cache = false;
 
-    uint32_t face_index = kInvalidFaceIndex;  // kBitmapFaceIndex for embedded font
+    uint32_t face_index = kInvalidFaceIndex;
     uint32_t codepoint = 0;                   // original requested codepoint
     uint32_t render_codepoint = 0;            // glyph actually drawn (replacement on miss)
     uint32_t size_q4 = 0;                     // quantized pixel size (1/4 px units)

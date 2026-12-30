@@ -68,6 +68,11 @@ public:
     // Returns false when the font has no glyph for `codepoint`.
     bool rasterize(char32_t codepoint, float pixel_size, RasterGlyph* out) const;
 
+    // Rasterizes a glyph by raw glyph index. Index 0 is the face's `.notdef`
+    // glyph: the original composite-font fallback policy draws that missing
+    // box when a face has no replacement codepoint (see FontStack).
+    bool rasterize_glyph(uint32_t glyph_index, float pixel_size, RasterGlyph* out) const;
+
     // Kerning in pixels between two codepoints within this face (0 if absent).
     float kerning(char32_t left, char32_t right, float pixel_size) const;
 

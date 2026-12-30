@@ -1,0 +1,970 @@
+{
+ "schema": "dg.probe.fit_textblock/1",
+ "task": "p35",
+ "confidence_legend": {
+  "confirmed": "direct disassembly/constant/layout evidence from original exe or layouts",
+  "hypothesis": "consistent semantic naming inferred from UE 5.8 UMG behavior and caller field copies"
+ },
+ "exe": {
+  "path_hint": "original shipping build; never committed",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "function_vas": {
+   "fit_textblock_ctor": "0x144e8f0f5",
+   "fit_textblock_dtor": "0x144e8fca0",
+   "fit_textblock_descriptor": "0x793f7e0",
+   "measure_helper": "0x144e8f610",
+   "scale_solver": "0x144e8f780",
+   "solver_wrapper": "0x144e901a0",
+   "layout_caller": "0x144e91640",
+   "lang_ja": "0x14719cfd4",
+   "lang_zh": "0x14793aaa0"
+  },
+  "constants": {
+   "solver_eps": {
+    "va": "0x14693de04",
+    "f32": 9.99999993922529e-09
+   },
+   "fit_eps_1e-4": {
+    "va": "0x1469262b8",
+    "f32": 9.999999747378752e-05
+   },
+   "scale_step_0.5": {
+    "va": "0x14692631c",
+    "f32": 0.5
+   },
+   "scale_step_neg0.5": {
+    "va": "0x146926430",
+    "f32": -0.5
+   },
+   "min_size_clamp_4": {
+    "va": "0x1469263ac",
+    "f32": 4.0
+   },
+   "one": {
+    "va": "0x146926338",
+    "f32": 1.0
+   },
+   "abs_mask": {
+    "va": "0x146926520",
+    "bytes": "ffffff7fffffff7fffffff7fffffff7f"
+   }
+  },
+  "checks": [
+   {
+    "name": "sha256",
+    "ok": true,
+    "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+   },
+   {
+    "name": "addr_144e8f820_present",
+    "ok": true,
+    "detail": "0x144e8f820"
+   },
+   {
+    "name": "solver_mode2_branch",
+    "ok": true,
+    "detail": "cmp r13b, 2"
+   },
+   {
+    "name": "addr_144e8f82a_present",
+    "ok": true,
+    "detail": "0x144e8f82a"
+   },
+   {
+    "name": "solver_mode2_step_half",
+    "ok": true,
+    "detail": "movss xmm9, dword ptr [rip + 0x1a96ae9] -> 5478966044"
+   },
+   {
+    "name": "addr_144e8f8e0_present",
+    "ok": true,
+    "detail": "0x144e8f8e0"
+   },
+   {
+    "name": "solver_grid_step_neg_half",
+    "ok": true,
+    "detail": "movss xmm9, dword ptr [rip + 0x1a96b47] -> 5478966320"
+   },
+   {
+    "name": "addr_144e8fb1c_present",
+    "ok": true,
+    "detail": "0x144e8fb1c"
+   },
+   {
+    "name": "solver_fits_flag_store",
+    "ok": true,
+    "detail": "mov byte ptr [rcx + 5], al"
+   },
+   {
+    "name": "addr_144e8fb54_present",
+    "ok": true,
+    "detail": "0x144e8fb54"
+   },
+   {
+    "name": "solver_exhausted_branch",
+    "ok": true,
+    "detail": "jne 0x144e8fbc6"
+   },
+   {
+    "name": "addr_144e8fbc6_present",
+    "ok": true,
+    "detail": "0x144e8fbc6"
+   },
+   {
+    "name": "solver_success_remeasure",
+    "ok": true,
+    "detail": "mov rax, qword ptr [rsp + 0x20]"
+   },
+   {
+    "name": "wrapper_addr_144e90235_present",
+    "ok": true,
+    "detail": "0x144e90235"
+   },
+   {
+    "name": "wrapper_fraction_clamp_one",
+    "ok": true,
+    "detail": "movss xmm0, dword ptr [rip + 0x1a960fb] -> 5478966072"
+   },
+   {
+    "name": "wrapper_addr_144e90249_present",
+    "ok": true,
+    "detail": "0x144e90249"
+   },
+   {
+    "name": "wrapper_bound_inset_sub",
+    "ok": true,
+    "detail": "subss xmm2, xmm0"
+   },
+   {
+    "name": "wrapper_addr_144e9027f_present",
+    "ok": true,
+    "detail": "0x144e9027f"
+   },
+   {
+    "name": "wrapper_min_size_clamp_four",
+    "ok": true,
+    "detail": "minss xmm8, dword ptr [rip + 0x1a96124] -> 5478966188"
+   },
+   {
+    "name": "wrapper_addr_144e902a3_present",
+    "ok": true,
+    "detail": "0x144e902a3"
+   },
+   {
+    "name": "wrapper_select_min_scale_field",
+    "ok": true,
+    "detail": "movss xmm9, dword ptr [rax + rdx]"
+   },
+   {
+    "name": "wrapper_three_solver_calls",
+    "ok": true,
+    "detail": "calls at 0x144e9068d, 0x144e906bb, 0x144e906ed"
+   },
+   {
+    "name": "wrapper_addr_144e90688_present",
+    "ok": true,
+    "detail": "0x144e90688"
+   },
+   {
+    "name": "wrapper_addr_144e90600_present",
+    "ok": true,
+    "detail": "0x144e90600"
+   },
+   {
+    "name": "wrapper_pass0_sil_mode",
+    "ok": true,
+    "detail": "byte ptr [rsp + 0x20], 1 / byte ptr [rsp + 0x28], r12b"
+   },
+   {
+    "name": "wrapper_addr_144e906ac_present",
+    "ok": true,
+    "detail": "0x144e906ac"
+   },
+   {
+    "name": "wrapper_addr_144e906b6_present",
+    "ok": true,
+    "detail": "0x144e906b6"
+   },
+   {
+    "name": "wrapper_pass1_sil_mode",
+    "ok": true,
+    "detail": "byte ptr [rsp + 0x28], 1 / byte ptr [rsp + 0x20], 1"
+   },
+   {
+    "name": "wrapper_addr_144e906d5_present",
+    "ok": true,
+    "detail": "0x144e906d5"
+   },
+   {
+    "name": "wrapper_addr_144e906e3_present",
+    "ok": true,
+    "detail": "0x144e906e3"
+   },
+   {
+    "name": "wrapper_pass2_sil_mode",
+    "ok": true,
+    "detail": "byte ptr [rsp + 0x28], 2 / byte ptr [rsp + 0x20], r12b"
+   },
+   {
+    "name": "wrapper_addr_144e906c8_present",
+    "ok": true,
+    "detail": "0x144e906c8"
+   },
+   {
+    "name": "wrapper_pass2_gate_eps",
+    "ok": true,
+    "detail": "addss xmm0, dword ptr [rip + 0x1a95be8] -> 5478965944"
+   },
+   {
+    "name": "caller_addr_144e918b3_present",
+    "ok": true,
+    "detail": "0x144e918b3"
+   },
+   {
+    "name": "caller_ctx_a8_from_widget_34c",
+    "ok": true,
+    "detail": "movss xmm1, dword ptr [r13 + 0x34c]"
+   },
+   {
+    "name": "caller_addr_144e918bc_present",
+    "ok": true,
+    "detail": "0x144e918bc"
+   },
+   {
+    "name": "caller_ctx_a8_store",
+    "ok": true,
+    "detail": "movss dword ptr [rbp + 0x18], xmm1"
+   },
+   {
+    "name": "caller_addr_144e918c1_present",
+    "ok": true,
+    "detail": "0x144e918c1"
+   },
+   {
+    "name": "caller_ctx_ac_from_widget_350",
+    "ok": true,
+    "detail": "movss xmm0, dword ptr [r13 + 0x350]"
+   },
+   {
+    "name": "caller_addr_144e918ca_present",
+    "ok": true,
+    "detail": "0x144e918ca"
+   },
+   {
+    "name": "caller_ctx_ac_store",
+    "ok": true,
+    "detail": "movss dword ptr [rbp + 0x1c], xmm0"
+   },
+   {
+    "name": "caller_addr_144e918d3_present",
+    "ok": true,
+    "detail": "0x144e918d3"
+   },
+   {
+    "name": "caller_ctx_b1_store_culture_flag",
+    "ok": true,
+    "detail": "mov byte ptr [rbp + 0x21], bl"
+   },
+   {
+    "name": "caller_addr_144e918cf_present",
+    "ok": true,
+    "detail": "0x144e918cf"
+   },
+   {
+    "name": "caller_ctx_b0_store",
+    "ok": true,
+    "detail": "mov byte ptr [rbp + 0x20], sil"
+   },
+   {
+    "name": "caller_addr_144e91934_present",
+    "ok": true,
+    "detail": "0x144e91934"
+   },
+   {
+    "name": "caller_culture_match_sets_flag",
+    "ok": true,
+    "detail": "mov bl, 1"
+   },
+   {
+    "name": "const_solver_eps",
+    "ok": true,
+    "detail": "0x14693de04 -> 9.99999993922529e-09"
+   },
+   {
+    "name": "const_fit_eps_1e-4",
+    "ok": true,
+    "detail": "0x1469262b8 -> 9.999999747378752e-05"
+   },
+   {
+    "name": "const_scale_step_0.5",
+    "ok": true,
+    "detail": "0x14692631c -> 0.5"
+   },
+   {
+    "name": "const_scale_step_neg0.5",
+    "ok": true,
+    "detail": "0x146926430 -> -0.5"
+   },
+   {
+    "name": "const_min_size_clamp_4",
+    "ok": true,
+    "detail": "0x1469263ac -> 4.0"
+   },
+   {
+    "name": "const_one",
+    "ok": true,
+    "detail": "0x146926338 -> 1.0"
+   },
+   {
+    "name": "const_abs_mask",
+    "ok": true,
+    "detail": "ffffff7fffffff7fffffff7fffffff7f"
+   },
+   {
+    "name": "lang_ja",
+    "ok": true,
+    "detail": "6a0061000000"
+   },
+   {
+    "name": "lang_zh",
+    "ok": true,
+    "detail": "7a0068000000"
+   }
+  ]
+ },
+ "recovered": {
+  "fit_textblock_defaults": {
+   "confidence": "confirmed",
+   "fields": {
+    "bFitToBox@widget+0x348": true,
+    "NoWrapMinScale@widget+0x34c": 0.8,
+    "MinScale@widget+0x350": 0.6,
+    "NoWrapPreferredLanguages@widget+0x358": [
+     "ja",
+     "zh"
+    ],
+    "FitVerticalAlignment@widget+0x368": 2,
+    "WS_Top@0x368": 0
+   },
+   "notes": "bFitToBox setter @ 0x144e8efa0; ctor @ 0x144e8f0f5; dtor @ 0x144e8fca0; descriptor @ 0x793f7e0. The layout context passed to the solver wrapper is built by the caller @ 0x144e91640 (wrapper call @ 0x144e91aba); it copies widget[+0x34c]->ctx[+0xa8], widget[+0x350]->ctx[+0xac]; ctx[+0xb1] is set when the current culture matches an entry of widget[+0x358] (NoWrapPreferredLanguages)."
+  },
+  "layout_context_fields": {
+   "confidence": "confirmed",
+   "ctx[+0x58]": "base font size px (must be > 0)",
+   "ctx[+0x9c]": "available width px (must be > 0); inset 1.0 -> avail_w = max(w-1,0)",
+   "ctx[+0xa0]": "available height px (must be > 0); inset 1.0 -> avail_h = max(h-1,0)",
+   "ctx[+0xa8]": "NoWrapMinScale (widget +0x34c), default 0.8",
+   "ctx[+0xac]": "MinScale (widget +0x350), default 0.6",
+   "ctx[+0xb0]": "byte, passed to layout object setter 0x14186c990 (overflows/zeroed here)",
+   "ctx[+0xb1]": "byte, culture in NoWrapPreferredLanguages"
+  },
+  "measure_helper@0x144e8f610": {
+   "confidence": "confirmed",
+   "returns": "measured width/height doubles (from 0x14185cdf0) into out[+8]/out[+0x10]",
+   "fits_flag": "out[+5] = (avail_width >= measured_width && avail_height >= measured_height)"
+  },
+  "scale_solver@0x144e8f780": {
+   "confidence": "confirmed",
+   "inputs": {
+    "ctx[0]": "ptr to base font size px (ctx[+0x58])",
+    "ctx[8]": "measure context struct",
+    "ctx[0x10]": "ptr to out struct: +0 float scale, +4 dl(wrap), +5 fits, +6 mode, +8 double w, +0x10 double h",
+    "ctx[0x18]": "ptr to previous/current scale (re-measure elision)",
+    "ctx[0x20]": "ptr to previous dl flag byte (re-measure elision)",
+    "xmm2": "upper bound (start of grid)",
+    "xmm3": "lower bound",
+    "dl": "wrap flag: 1 -> measure with WrapTextAt=avail width; 0 -> WrapTextAt=0 (no wrap); stored to out+4",
+    "stack arg5 (sil)": "caller [rsp+0x20]; when 0, skip candidate equal to upper and require lower < upper-1e-4 to append lower",
+    "stack arg6 (mode)": "caller [rsp+0x28]; 0/1 = 0.5 px descending grid; 2 = dense grid from first grid point below upper"
+   },
+   "candidate_generation": {
+    "mode_0_1": "if upper < lower-1e-4: fallback append; else append upper, upper-0.5, ... while >= lower-1e-4 (skipping first when sil==0 and |cand-upper|<=1e-8); then append exact lower when lower+1e-4 < last (or array empty and sil==0 and lower < upper-1e-4)",
+    "mode_2": "k0 = ((cvtss2si(((base-upper)*4) - 0.5) >> 1) + 1); candidates = base - k*0.5 for k=k0.. while >= lower-1e-4; then append lower when lower+1e-4 < last and (sil!=0 or lower < upper-1e-4); if the first grid point is already below lower-1e-4, append lower only when sil!=0 or lower < upper-1e-4"
+   },
+   "search": "binary search (lower_bound) over descending candidate array using the measure helper; predicate fits(scale) is true when available width/height >= measured width/height. If none fits: out+6=mode, return false. On success: if abs(prev_scale - chosen) > 1e-8 or prev_flag != dl, re-measure at chosen; out+6=mode; return true.",
+   "constants": "1e-8, 1e-4, 0.5, -0.5, 4.0, 1.0 (see exe.constants)"
+  },
+  "solver_wrapper@0x144e901a0": {
+   "confidence": "confirmed",
+   "early_out": "font (ctx+0x58), bound_w (ctx+0x9c), bound_h (ctx+0xa0) must all be > 0 else zeroed out struct",
+   "available_area": "avail_w = max(bound_w - 1.0, 0), avail_h = max(bound_h - 1.0, 0)",
+   "bounds": "font = ctx[+0x58]; min4 = min(font, 4.0); xmm7 = clamp(clamp(ctx[+0xac],0,1)*font, min4, font) (MinScale px); xmm9 = clamp(clamp(ctx[+0xa8],0,1)*font, min4, font) (NoWrapMinScale px) when ctx[+0xb1]==0, else clamp(ctx[+0xac])*font (MinScale px)",
+   "passes": [
+    {
+     "pass": 0,
+     "mode": 0,
+     "dl_wrap": false,
+     "sil": true,
+     "upper": "font",
+     "lower": "xmm9"
+    },
+    {
+     "pass": 1,
+     "mode": 1,
+     "dl_wrap": true,
+     "sil": true,
+     "upper": "font",
+     "lower": "xmm7 (MinScale px)"
+    },
+    {
+     "pass": 2,
+     "mode": 2,
+     "dl_wrap": true,
+     "sil": false,
+     "upper": "xmm7 (MinScale px)",
+     "lower": "min4",
+     "condition": "xmm7 > min4 + 1e-4"
+    }
+   ],
+   "returned_scale": "chosen candidate in absolute px; out+6 = pass/mode id; on total failure out+6=2",
+   "field_semantics": {
+    "confidence": "hypothesis",
+    "ctx[+0xa8]": "NoWrapMinScale (UE widget default 0.8): pass0 lower bound when culture not in NoWrapPreferredLanguages",
+    "ctx[+0xac]": "MinScale (UE widget default 0.6): pass1 lower bound, and pass0 lower bound when culture matches NoWrapPreferredLanguages",
+    "ctx[+0xb1]": "culture matches NoWrapPreferredLanguages -> let the no-wrap pass shrink further before wrapping"
+   }
+  },
+  "fit_vertical_alignment": {
+   "confidence": "hypothesis",
+   "layout_values": {
+    "VAlign_Top": 0,
+    "FitVerticalAlignment_default": 2
+   },
+   "notes": "Layout loader stores FitVerticalAlignment; Top (0) is the only observed override (1 widget)."
+  }
+ },
+ "reference_vectors": [
+  {
+   "name": "fits_at_full_size_nowrap",
+   "params": {
+    "font_size_px": 24.0,
+    "bound_w": 300.0,
+    "bound_h": 100.0,
+    "nowrap_min": 0.8,
+    "min_scale": 0.6,
+    "no_wrap_pref": false
+   },
+   "width_units_at_scale1": 10.0,
+   "line_height_units_at_scale1": 4.0,
+   "result": {
+    "ok": true,
+    "scale": 24.0,
+    "mode": 0,
+    "pass": "pass0_nowrap",
+    "remeasured": true,
+    "calls": [
+     21.5,
+     23.0,
+     23.5,
+     24.0,
+     24.0
+    ]
+   },
+   "measure_calls": 5
+  },
+  {
+   "name": "shrinks_to_grid_point_nowrap",
+   "params": {
+    "font_size_px": 24.0,
+    "bound_w": 300.0,
+    "bound_h": 401.0,
+    "nowrap_min": 0.8,
+    "min_scale": 0.6,
+    "no_wrap_pref": false
+   },
+   "width_units_at_scale1": 10.0,
+   "line_height_units_at_scale1": 20.0,
+   "result": {
+    "ok": true,
+    "scale": 20.0,
+    "mode": 0,
+    "pass": "pass0_nowrap",
+    "remeasured": true,
+    "calls": [
+     21.5,
+     20.0,
+     20.5,
+     20.0
+    ]
+   },
+   "measure_calls": 4
+  },
+  {
+   "name": "fallback_to_wrap_pass1",
+   "params": {
+    "font_size_px": 24.0,
+    "bound_w": 300.0,
+    "bound_h": 301.0,
+    "nowrap_min": 0.8,
+    "min_scale": 0.6,
+    "no_wrap_pref": false
+   },
+   "width_units_at_scale1": 10.0,
+   "line_height_units_at_scale1": 20.0,
+   "result": {
+    "ok": true,
+    "scale": 15.0,
+    "mode": 1,
+    "pass": "pass1_wrap",
+    "remeasured": true,
+    "calls": [
+     21.5,
+     20.0,
+     19.200000762939453,
+     19.0,
+     16.0,
+     14.5,
+     15.0,
+     15.5,
+     15.0
+    ]
+   },
+   "measure_calls": 9
+  },
+  {
+   "name": "nowrap_pref_deepens_pass0",
+   "params": {
+    "font_size_px": 24.0,
+    "bound_w": 300.0,
+    "bound_h": 301.0,
+    "nowrap_min": 0.8,
+    "min_scale": 0.6,
+    "no_wrap_pref": true
+   },
+   "width_units_at_scale1": 10.0,
+   "line_height_units_at_scale1": 20.0,
+   "result": {
+    "ok": true,
+    "scale": 15.0,
+    "mode": 0,
+    "pass": "pass0_nowrap",
+    "remeasured": true,
+    "calls": [
+     19.0,
+     16.0,
+     14.5,
+     15.0,
+     15.5,
+     15.0
+    ]
+   },
+   "measure_calls": 6
+  },
+  {
+   "name": "dense_fallback_below_min_scale",
+   "params": {
+    "font_size_px": 24.0,
+    "bound_w": 500.0,
+    "bound_h": 200.1,
+    "nowrap_min": 0.8,
+    "min_scale": 0.6,
+    "no_wrap_pref": false
+   },
+   "width_units_at_scale1": 10.0,
+   "line_height_units_at_scale1": 20.0,
+   "result": {
+    "ok": true,
+    "scale": 9.5,
+    "mode": 2,
+    "pass": "pass2_dense_wrap",
+    "remeasured": true,
+    "calls": [
+     21.5,
+     20.0,
+     19.200000762939453,
+     19.0,
+     16.0,
+     14.5,
+     14.40000057220459,
+     9.0,
+     11.5,
+     10.0,
+     9.5,
+     9.5
+    ]
+   },
+   "measure_calls": 12
+  },
+  {
+   "name": "no_fit_sets_mode2",
+   "params": {
+    "font_size_px": 24.0,
+    "bound_w": 500.0,
+    "bound_h": 51.0,
+    "nowrap_min": 0.8,
+    "min_scale": 0.6,
+    "no_wrap_pref": false
+   },
+   "width_units_at_scale1": 10.0,
+   "line_height_units_at_scale1": 20.0,
+   "result": {
+    "ok": false,
+    "scale": null,
+    "mode": 2,
+    "pass": null,
+    "remeasured": false,
+    "calls": [
+     21.5,
+     20.0,
+     19.200000762939453,
+     19.0,
+     16.0,
+     14.5,
+     14.40000057220459,
+     9.0,
+     6.0,
+     4.5,
+     4.0
+    ]
+   },
+   "measure_calls": 11
+  },
+  {
+   "name": "zero_bound_short_circuit",
+   "params": {
+    "font_size_px": 24.0,
+    "bound_w": 0.0,
+    "bound_h": 100.0,
+    "nowrap_min": 0.8,
+    "min_scale": 0.6,
+    "no_wrap_pref": false
+   },
+   "width_units_at_scale1": 10.0,
+   "line_height_units_at_scale1": 4.0,
+   "result": {
+    "ok": false,
+    "scale": null,
+    "mode": null,
+    "pass": null,
+    "remeasured": false,
+    "calls": []
+   },
+   "measure_calls": 0
+  },
+  {
+   "name": "remeasure_elision",
+   "params": {
+    "font_size_px": 24.0,
+    "bound_w": 300.0,
+    "bound_h": 100.0,
+    "nowrap_min": 0.8,
+    "min_scale": 0.6,
+    "no_wrap_pref": false,
+    "current_scale": 24.0,
+    "current_flag": false
+   },
+   "width_units_at_scale1": 10.0,
+   "line_height_units_at_scale1": 4.0,
+   "result": {
+    "ok": true,
+    "scale": 24.0,
+    "mode": 0,
+    "pass": "pass0_nowrap",
+    "remeasured": false,
+    "calls": [
+     21.5,
+     23.0,
+     23.5,
+     24.0
+    ]
+   },
+   "measure_calls": 4
+  }
+ ],
+ "layout_scan": {
+  "layout_files_scanned": 101,
+  "fit_textblock_count": 14,
+  "property_value_counts": {
+   "ColorAndOpacity={\"SpecifiedColor\": {\"a\": 1.0, \"b\": 0.0, \"g\": 0.0, \"hex\": \"000000\", \"r\": 0.0}}": 1,
+   "ColorAndOpacity={\"SpecifiedColor\": {\"a\": 1.0, \"b\": 0.2582, \"g\": 0.8388, \"hex\": \"00EC8B\", \"r\": 0.0}}": 2,
+   "ColorAndOpacity={\"SpecifiedColor\": {\"a\": 1.0, \"b\": 0.75, \"g\": 0.75, \"hex\": \"E1E1E1\", \"r\": 0.75}}": 2,
+   "ColorAndOpacity={\"SpecifiedColor\": {\"a\": 1.0, \"b\": 0.86, \"g\": 0.96, \"hex\": \"FFFBEF\", \"r\": 1.0}}": 1,
+   "FitVerticalAlignment=\"EVerticalAlignment::VAlign_Top\"": 1,
+   "Justification=\"ETextJustify::Center\"": 5,
+   "LineHeightPercentage=0.8": 1,
+   "LineHeightPercentage=0.9": 2,
+   "Margin={\"Left\": 4.0, \"Right\": 4.0}": 1,
+   "Margin={\"Right\": 8.0}": 2,
+   "MinScale=0.5": 6,
+   "NoWrapMinScale=0.5": 4,
+   "NoWrapPreferredLanguages=[\"ja\", \"zh\", \"th\"]": 2,
+   "ShadowColorAndOpacity={\"a\": 0.6, \"b\": 0.0, \"g\": 0.0, \"hex\": \"99000000\", \"r\": 0.0}": 1,
+   "ShadowOffset={\"x\": 3.0, \"y\": 3.0}": 1,
+   "bOverride_Cursor=true": 2
+  },
+  "font_counts": {
+   "Font_Heading:26.0": 1,
+   "Font_Main:14.4": 1,
+   "Font_Main:18.0": 1,
+   "Font_Main:22.0": 2,
+   "Font_Main:23.5": 1,
+   "Font_Main:28.0": 5,
+   "Font_Main:80.0": 1,
+   "Font_Main:None": 2
+  },
+  "widgets": [
+   {
+    "asset": "Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.json",
+    "path": "SizeBox_0/NavButton/NavText",
+    "properties": {
+     "NoWrapMinScale": 0.5,
+     "MinScale": 0.5,
+     "Justification": "ETextJustify::Center",
+     "Margin": {
+      "Left": 4.0,
+      "Right": 4.0
+     }
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": 28.0,
+     "typeface": "Default"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Common/WB_AutoSaveToast.json",
+    "path": "Root/Overlay_Toast/TextBlock_AutoSave",
+    "properties": {
+     "NoWrapMinScale": 0.5,
+     "MinScale": 0.5,
+     "ColorAndOpacity": {
+      "SpecifiedColor": {
+       "r": 0.0,
+       "g": 0.0,
+       "b": 0.0,
+       "a": 1.0,
+       "hex": "000000"
+      }
+     },
+     "Justification": "ETextJustify::Center"
+    },
+    "font": {
+     "name": "Font_Heading",
+     "size": 26.0,
+     "typeface": "Main"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Common/WB_CommonDialogue.json",
+    "path": "Overlay_1/Overlay_16/VerticalBox_110/SizeBox_0/00_Text_Main",
+    "properties": {
+     "ColorAndOpacity": {
+      "SpecifiedColor": {
+       "r": 0.0,
+       "g": 0.8388,
+       "b": 0.2582,
+       "a": 1.0,
+       "hex": "00EC8B"
+      }
+     },
+     "LineHeightPercentage": 0.9,
+     "bOverride_Cursor": true
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": 18.0,
+     "typeface": "Main"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.json",
+    "path": "SizeBox_Root/Overlay_Root/Content/DescriptionText",
+    "properties": {
+     "ColorAndOpacity": {
+      "SpecifiedColor": {
+       "r": 0.0,
+       "g": 0.8388,
+       "b": 0.2582,
+       "a": 1.0,
+       "hex": "00EC8B"
+      }
+     },
+     "LineHeightPercentage": 0.9,
+     "bOverride_Cursor": true
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": 14.4,
+     "typeface": "Main"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Setting/WB_Setting_OptionRow.json",
+    "path": "SizeBox_Root/NavButton/HBox/NavText",
+    "properties": {
+     "NoWrapMinScale": 0.5,
+     "MinScale": 0.5,
+     "ColorAndOpacity": {
+      "SpecifiedColor": {
+       "r": 0.75,
+       "g": 0.75,
+       "b": 0.75,
+       "a": 1.0,
+       "hex": "E1E1E1"
+      }
+     },
+     "Margin": {
+      "Right": 8.0
+     }
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": 22.0,
+     "typeface": "Default"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.json",
+    "path": "SizeBox_Root/Overlay_Root/HBox/Label",
+    "properties": {
+     "NoWrapMinScale": 0.5,
+     "MinScale": 0.5,
+     "ColorAndOpacity": {
+      "SpecifiedColor": {
+       "r": 0.75,
+       "g": 0.75,
+       "b": 0.75,
+       "a": 1.0,
+       "hex": "E1E1E1"
+      }
+     },
+     "Margin": {
+      "Right": 8.0
+     }
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": 22.0,
+     "typeface": "Default"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Title/WB_DifficultyCard.json",
+    "path": "SizeBox_Root/Overlay_Root/CardContent/CardBody/Text_Description",
+    "properties": {
+     "FitVerticalAlignment": "EVerticalAlignment::VAlign_Top",
+     "LineHeightPercentage": 0.8
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": 23.5,
+     "typeface": "Main"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Title/WB_DifficultySelect.json",
+    "path": "Root/PanelOverlay/Content/Body/LeftPanel/Row_AlcoholMax/Row_AlcoholMax_Size/Row_AlcoholMax_Box/Label_AlcoholMax",
+    "properties": {},
+    "font": {
+     "name": "Font_Main",
+     "size": 28.0,
+     "typeface": "Main"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Title/WB_DifficultySelect.json",
+    "path": "Root/PanelOverlay/Content/Body/LeftPanel/Row_HandLimit/Row_HandLimit_Size/Row_HandLimit_Box/Label_HandLimit",
+    "properties": {},
+    "font": {
+     "name": "Font_Main",
+     "size": 28.0,
+     "typeface": "Main"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Title/WB_DifficultySelect.json",
+    "path": "Root/PanelOverlay/Content/Body/LeftPanel/Row_InitialHandCount/Row_InitialHandCount_Size/Row_InitialHandCount_Box/Label_InitialHandCount",
+    "properties": {},
+    "font": {
+     "name": "Font_Main",
+     "size": 28.0,
+     "typeface": "Main"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Title/WB_DifficultySelect.json",
+    "path": "Root/PanelOverlay/Content/Body/LeftPanel/Row_LP/Row_LP_Size/Row_LP_Box/Label_LP",
+    "properties": {},
+    "font": {
+     "name": "Font_Main",
+     "size": 28.0,
+     "typeface": "Main"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Title/WB_Title.json",
+    "path": "Root/Box_StreamGuide/Overlay_StreamGuide/Text_StreamGuide",
+    "properties": {
+     "MinScale": 0.5,
+     "NoWrapPreferredLanguages": [
+      "ja",
+      "zh",
+      "th"
+     ],
+     "Justification": "ETextJustify::Center"
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": null,
+     "typeface": "Default"
+    }
+   },
+   {
+    "asset": "Bacchus/Art/UI/Title/WB_Title.json",
+    "path": "Root/VerticalBox_1/Overlay_Issue/Text_Issue",
+    "properties": {
+     "MinScale": 0.5,
+     "NoWrapPreferredLanguages": [
+      "ja",
+      "zh",
+      "th"
+     ],
+     "Justification": "ETextJustify::Center"
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": null,
+     "typeface": "Default"
+    }
+   },
+   {
+    "asset": "Bacchus/Gameplay/Prop/Glass/WB_GlassLabel.json",
+    "path": "Root/LabelText",
+    "properties": {
+     "ColorAndOpacity": {
+      "SpecifiedColor": {
+       "r": 1.0,
+       "g": 0.96,
+       "b": 0.86,
+       "a": 1.0,
+       "hex": "FFFBEF"
+      }
+     },
+     "ShadowOffset": {
+      "x": 3.0,
+      "y": 3.0
+     },
+     "ShadowColorAndOpacity": {
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 0.6,
+      "hex": "99000000"
+     },
+     "Justification": "ETextJustify::Center"
+    },
+    "font": {
+     "name": "Font_Main",
+     "size": 80.0,
+     "typeface": "Main"
+    }
+   }
+  ]
+ },
+ "open_questions": [
+  "Reference vectors use synthetic linear metrics (width/height proportional to scale) to pin the grid and pass selection; real wrap/line-break shaping lives in Slate and is not reimplemented by this probe.",
+  "Runtime parity is verified against the host text layout used by the port, not an original pixel capture.",
+  "The caller-level application of out.scale/out.mode beyond the wrapper (0x144e91ad2..) needs a pixel capture for end-to-end verification."
+ ]
+}

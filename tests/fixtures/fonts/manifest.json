@@ -1,0 +1,36 @@
+{
+  "schema": "dg.test-fixture-fonts/1",
+  "generator": "tools/text/gen_test_fixture_font.py",
+  "fixture_version": "dg-fixture-font/1",
+  "synthetic": true,
+  "note": "Synthetic test-only TrueType faces generated from scratch; not game assets.",
+  "upem": 1000,
+  "ascent": 800,
+  "descent": -200,
+  "line_gap": 0,
+  "advance": 500,
+  "space_advance": 250,
+  "faces": {
+    "dg_fixture_primary.ttf": {
+      "sha256": "54a19a483375f7c70c3d702e8489b2525e36c4cadb43cb354bfef2b6fe0149dc",
+      "size": 14664,
+      "cmap": "ASCII 0x20..0x7E + U+FFFD",
+      "replacement_codepoint": 65533,
+      "replacement_policy": "derived candidate order picks U+FFFD"
+    },
+    "dg_fixture_question.ttf": {
+      "sha256": "92cde66b8d9ac0d69c1447a756ec549c87789c442ff2b66989d242fa4cefe4ef",
+      "size": 14488,
+      "cmap": "ASCII 0x20..0x7E (includes '?')",
+      "replacement_codepoint": 63,
+      "replacement_policy": "derived candidate order picks '?'"
+    },
+    "dg_fixture_notdef.ttf": {
+      "sha256": "8c1996146e113ea1bbf9df49596740ffbf958cd3f8ab092c2b4852b3ff8951f4",
+      "size": 14344,
+      "cmap": "ASCII except '?' (no U+FFFD)",
+      "replacement_codepoint": null,
+      "replacement_policy": "no replacement candidate -> glyph 0 .notdef box"
+    }
+  }
+}

@@ -8,9 +8,11 @@ Standalone host build of src/ui (CMake target dg_ui, tests and sample demo).
 The optional d04 renderer adapter (D04RenderSink) is enabled automatically when
 src/render/renderer.h exists next to src/ui (i.e. after the d04 branch is
 merged), or when -D04SourceDir points at a checked-out src/render directory.
-No original game files are required; tests and the sample demo discover system
-fonts at runtime (see src/ui/system_fonts.cpp) and fall back to the embedded
-5x7 bitmap font when none are present.
+No original game files are required: CMake generates deterministic synthetic
+test-only TrueType fixture faces at build time
+(tools/text/gen_test_fixture_font.py). Tests and the sample demo use those
+faces; host system fonts remain available via --font-system (see
+src/ui/system_fonts.cpp). There is no embedded 5x7 bitmap fallback font.
 
 .EXAMPLE
 pwsh scripts/build_ui_host.ps1

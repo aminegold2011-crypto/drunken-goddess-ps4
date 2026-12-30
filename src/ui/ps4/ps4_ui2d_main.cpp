@@ -2,14 +2,19 @@
 //
 // Drives the full 2D UI path through dg::render::Renderer on
 // BackendKind::Ps4Gcm: RGBA8 texture create/update, drawRect/drawQuad 2D quads,
-// D04RenderSink + TextRenderer glyph-atlas uploads (create + update) using the
-// embedded 5x7 bitmap fallback font, and frame presentation.
+// D04RenderSink + TextRenderer glyph-atlas uploads (create + update) using a
+// real TrueType face installed under /app0/assets/fonts (pass --font, or rely
+// on the default /app0/assets/fonts/promptfont.ttf), and frame presentation.
 //
 // On a PS4 console the package must provide:
 //   /app0/assets/shaders/clear.frag.sb
 //   /app0/assets/shaders/dg_2d.vert.sb
 //   /app0/assets/shaders/dg_2d.frag.sb
 // (override the directory with --shader-dir DIR or DG_PS4_SHADER_DIR).
+// The UI smoke test renders two text lines with a real shipped font. Pass
+// --font PATH (repeatable) to select installed sfnt files; the default is
+// /app0/assets/fonts/promptfont.ttf. The package must stage the font file(s)
+// under /app0/assets/fonts/ (there is no embedded fallback font).
 //
 // Host builds do not link this target; BackendKind::Ps4Gcm resolves to the
 // nullptr hook there. Exit codes: 0 success, 2 renderer init failed,
@@ -19,6 +24,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <vector>
 
 #include "render/backend.h"
 #include "render/renderer.h"
@@ -39,6 +45,7 @@ int main(int argc, char** argv) {
   std::uint32_t height = 1080;
   int frames = 2;
   const char* shader_dir = nullptr;
+  std::vector<std::string> font_paths;
 
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "--width") == 0 && i + 1 < argc) {
@@ -49,10 +56,12 @@ int main(int argc, char** argv) {
       frames = static_cast<int>(std::strtol(argv[++i], nullptr, 10));
     } else if (std::strcmp(argv[i], "--shader-dir") == 0 && i + 1 < argc) {
       shader_dir = argv[++i];
+    } else if (std::strcmp(argv[i], "--font") == 0 && i + 1 < argc) {
+      font_paths.emplace_back(argv[++i]);
     } else {
       std::printf(
           "usage: dg_ps4_ui2d [--width W] [--height H] [--frames N] "
-          "[--shader-dir DIR]\n");
+          "[--shader-dir DIR] [--font PATH]...\n");
       return 1;
     }
   }
@@ -93,6 +102,13 @@ int main(int argc, char** argv) {
   dg::ui::Ui2dSceneConfig scene_config;
   scene_config.width = width;
   scene_config.height = height;
+  if (font_paths.empty()) {
+    // Shipped font ids are fonts/<id>; the asset pipeline packages them as
+    // .ttf/.otf under /app0/assets/fonts/. promptfont is small and covers the
+    // ASCII smoke-test lines.
+    font_paths.emplace_back("/app0/assets/fonts/promptfont.ttf");
+  }
+  scene_config.font_paths = font_paths;
   if (!scene.initialize(scene_config, &error)) {
     std::printf("ui2d: Ui2dScene::initialize failed: %s\n", error.c_str());
     renderer.shutdown();
@@ -103,22 +119,24 @@ int main(int argc, char** argv) {
     dg::ui::TextRenderer measure_only;
     dg::ui::TextStyle style;
     style.pixel_size = 28.0f;
-    dg::ui::FontStack empty_stack;
-    return measure_only.measure(empty_stack, dg::ui::Ui2dScene::line1_text(), style);
+    return measure_only.measure(scene.font_stack(), dg::ui::Ui2dScene::line1_text(), style);
   }();
   const dg::ui::TextMetrics expected_line2 = [&]() {
     dg::ui::TextRenderer measure_only;
     dg::ui::TextStyle style;
     style.pixel_size = 24.0f;
-    dg::ui::FontStack empty_stack;
-    return measure_only.measure(empty_stack, dg::ui::Ui2dScene::line2_text(), style);
+    return measure_only.measure(scene.font_stack(), dg::ui::Ui2dScene::line2_text(), style);
   }();
   if (expected_line1.quad_count == 0 || expected_line2.quad_count == 0 ||
       expected_line1.missing_glyph_count != 0 || expected_line2.missing_glyph_count != 0 ||
+      expected_line1.replacement_glyph_count != 0 || expected_line2.replacement_glyph_count != 0 ||
+      expected_line1.notdef_glyph_count != 0 || expected_line2.notdef_glyph_count != 0 ||
       expected_line1.overflow_count != 0 || expected_line2.overflow_count != 0) {
-    std::printf("ui2d: embedded bitmap font metrics invalid (quads=%u+%u missing=%u+%u)\n",
+    std::printf("ui2d: font metrics invalid (quads=%u+%u missing=%u+%u repl=%u+%u notdef=%u+%u)\n",
                 expected_line1.quad_count, expected_line2.quad_count,
-                expected_line1.missing_glyph_count, expected_line2.missing_glyph_count);
+                expected_line1.missing_glyph_count, expected_line2.missing_glyph_count,
+                expected_line1.replacement_glyph_count, expected_line2.replacement_glyph_count,
+                expected_line1.notdef_glyph_count, expected_line2.notdef_glyph_count);
     scene.shutdown();
     renderer.shutdown();
     return 3;
@@ -148,8 +166,10 @@ int main(int argc, char** argv) {
         fm.line2.quad_count != expected_line2.quad_count ||
         fm.line1.missing_glyph_count != 0 || fm.line2.missing_glyph_count != 0 ||
         fm.line1.overflow_count != 0 || fm.line2.overflow_count != 0 ||
-        fm.line1.bitmap_fallback_count != expected_line1.bitmap_fallback_count ||
-        fm.line2.bitmap_fallback_count != expected_line2.bitmap_fallback_count) {
+        fm.line1.replacement_glyph_count != expected_line1.replacement_glyph_count ||
+        fm.line2.replacement_glyph_count != expected_line2.replacement_glyph_count ||
+        fm.line1.notdef_glyph_count != expected_line1.notdef_glyph_count ||
+        fm.line2.notdef_glyph_count != expected_line2.notdef_glyph_count) {
       std::printf("ui2d: frame %d text metrics check failed\n", frame);
       scene.shutdown();
       renderer.shutdown();

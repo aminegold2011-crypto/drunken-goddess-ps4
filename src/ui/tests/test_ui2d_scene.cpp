@@ -51,7 +51,7 @@ TEST_CASE("ui2d scene: uninitialized renderer / invalid config fail cleanly")
     renderer.shutdown();
 }
 
-TEST_CASE("ui2d scene: two deterministic frames exercise texture create/update and bitmap text")
+TEST_CASE("ui2d scene: two deterministic frames exercise texture create/update and real font text")
 {
     dg::render::RendererConfig rcfg;
     rcfg.backend = dg::render::BackendKind::Software;
@@ -76,8 +76,10 @@ TEST_CASE("ui2d scene: two deterministic frames exercise texture create/update a
     CHECK_EQ(frame0.frame_index, 1u);
     CHECK_EQ(frame0.line1.quad_count, 20u);
     CHECK_EQ(frame0.line2.quad_count, 22u);
-    CHECK_EQ(frame0.line1.bitmap_fallback_count, 20u);
-    CHECK_EQ(frame0.line2.bitmap_fallback_count, 22u);
+    CHECK_EQ(frame0.line1.replacement_glyph_count, 0u);
+    CHECK_EQ(frame0.line2.replacement_glyph_count, 0u);
+    CHECK_EQ(frame0.line1.notdef_glyph_count, 0u);
+    CHECK_EQ(frame0.line2.notdef_glyph_count, 0u);
     CHECK_EQ(frame0.line1.missing_glyph_count, 0u);
     CHECK_EQ(frame0.line2.missing_glyph_count, 0u);
     CHECK_EQ(frame0.line1.overflow_count, 0u);

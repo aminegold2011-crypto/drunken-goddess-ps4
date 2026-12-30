@@ -4,7 +4,6 @@
 #include <cmath>
 #include <vector>
 
-#include "ui/bitmap_fallback_font.h"
 #include "ui/utf8.h"
 
 namespace dg::ui {
@@ -144,8 +143,10 @@ std::vector<Cluster> build_clusters(const FontStack& stack, GlyphAtlas& atlas,
         if (atom.slot.missing) {
             ++metrics.missing_glyph_count;
         }
-        if (atom.slot.via_bitmap && !atom.is_space) {
-            ++metrics.bitmap_fallback_count;
+        if (atom.slot.replacement) {
+            ++metrics.replacement_glyph_count;
+        } else if (atom.slot.notdef) {
+            ++metrics.notdef_glyph_count;
         }
         if (atom.slot.overflow) {
             ++metrics.overflow_count;

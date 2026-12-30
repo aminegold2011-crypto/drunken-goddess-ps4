@@ -6,6 +6,7 @@
 #pragma once
 
 #include <functional>
+#include <string>
 #include <vector>
 
 #include "ui/runtime/ui_model.h"
@@ -18,19 +19,42 @@ namespace dg::ui {
 using TextMeasureFn = std::function<Vec2f(const WidgetNode& node, const std::string& text,
                                           float max_width)>;
 
+// Measures a node's text at an absolute design-space pixel size
+// (`pixel_size` is already points * 4/3), optionally wrapped to max_width.
+using FitTextMeasureFn = std::function<Vec2f(const WidgetNode& node, const std::string& text,
+                                             float pixel_size, float max_width)>;
+
+// Per-node BCS_FitTextBlock solution produced once the final widget rect is
+// known (see docs/text/fit_textblock.md).
+struct FitLayout {
+    bool solved = false;   // node is an arranged FitTextBlock with a valid box
+    bool ok = false;       // wrapper found a fitting scale
+    bool has_mode = false; // false when wrapper short-circuited (invalid box/font)
+    int mode = 2;          // 0 pass0 nowrap, 1 pass1 wrap, 2 pass2 dense wrap / failure
+    float scale_px = 0.0f; // absolute design-space pixel size (valid when ok)
+    bool wrap = false;     // solver dl flag (wrap at max(rect.w - 1, 0))
+    float wrap_width = 0.0f;
+    bool remeasured = false;
+};
+
 struct LayoutResult {
     std::vector<UIRect> rects;    // design-space widget rects (valid when arranged)
     std::vector<UIRect> clips;    // inherited clip rect in design space
     std::vector<Vec2f> desired;   // measured desired size in design space
     std::vector<uint8_t> flags;   // copied from the runtime flags input
     std::vector<float> opacity;   // effective opacity
+    std::vector<FitLayout> fits;  // per-node FitTextBlock outcome (solved=false otherwise)
     float design_width = 0.0f;
     float design_height = 0.0f;
 };
 
+// `culture` is the active UI culture id (e.g. "en", "ja", "zh-Hans") used for
+// FitTextBlock NoWrapPreferredLanguages matching.
 LayoutResult compute_layout(const ScreenModel& model, const std::vector<uint8_t>& flags,
                             const std::vector<float>& opacity,
-                            const TextMeasureFn& measure_text);
+                            const TextMeasureFn& measure_text,
+                            const FitTextMeasureFn& measure_fit = {},
+                            const std::string& culture = {});
 
 enum class ScaleMode {
     Fit,      // uniform scale, centered letterbox

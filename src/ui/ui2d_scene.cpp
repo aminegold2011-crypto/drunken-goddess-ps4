@@ -2,6 +2,10 @@
 
 #include <algorithm>
 
+#ifndef DG_UI_FIXTURE_FONT_DIR
+#define DG_UI_FIXTURE_FONT_DIR "tests/fixtures/fonts"
+#endif
+
 namespace dg::ui {
 namespace {
 
@@ -14,6 +18,33 @@ using dg::render::Vertex;
 
 constexpr float kLine1PixelSize = 28.0f;
 constexpr float kLine2PixelSize = 24.0f;
+
+bool load_scene_fonts(const Ui2dSceneConfig& config, FontStack* stack, std::string* error)
+{
+    if (config.font_paths.empty()) {
+        const std::string fixture =
+            std::string(DG_UI_FIXTURE_FONT_DIR) + "/dg_fixture_primary.ttf";
+        std::string fixture_error;
+        if (stack->add_file(fixture, 0, &fixture_error)) {
+            return true;
+        }
+        if (error != nullptr) {
+            *error = "Ui2dScene has no font configured (Ui2dSceneConfig::font_paths) and the "
+                     "test fixture could not be loaded: " + fixture_error;
+        }
+        return false;
+    }
+    for (const std::string& path : config.font_paths) {
+        std::string font_error;
+        if (!stack->add_file(path, 0, &font_error)) {
+            if (error != nullptr) {
+                *error = "Ui2dScene failed to load font \"" + path + "\": " + font_error;
+            }
+            return false;
+        }
+    }
+    return !stack->empty();
+}
 
 void fill_checker(std::vector<std::uint8_t>& pixels, std::uint32_t size,
                   Color a, Color b, std::uint32_t tile)
@@ -75,6 +106,11 @@ bool Ui2dScene::initialize(const Ui2dSceneConfig& config, std::string* error)
     }
     width_ = config.width;
     height_ = config.height;
+    font_stack_ = FontStack{};
+    if (!load_scene_fonts(config, &font_stack_, error)) {
+        shutdown();
+        return false;
+    }
 
     fill_checker(checker_a_, kCheckerSize, Color(220, 80, 40, 255), Color(40, 80, 220, 255), 8);
     fill_checker(checker_b_, kCheckerSize, Color(40, 200, 120, 255), Color(230, 210, 60, 255), 8);
@@ -121,8 +157,7 @@ bool Ui2dScene::initialize(const Ui2dSceneConfig& config, std::string* error)
     line1_style_ = TextStyle{};
     line1_style_.pixel_size = kLine1PixelSize;
     line1_style_.rgba = 0xFFF2C8FFu;
-    // Keep the embedded 5x7 fallback path explicit: font_stack_ has no
-    // TrueType faces, so ASCII resolves to the built-in bitmap font.
+    // Both lines resolve directly through the real font stack loaded above.
     line2_style_ = TextStyle{};
     line2_style_.pixel_size = kLine2PixelSize;
     line2_style_.rgba = 0xA8E8FFFFu;
@@ -165,6 +200,7 @@ void Ui2dScene::shutdown()
     // D04RenderSink's destructor releases its pipeline (and any tracked
     // textures) through the renderer while it is still initialized.
     sink_.reset();
+    font_stack_ = FontStack{};
     checker_using_b_ = false;
 }
 
@@ -224,7 +260,7 @@ bool Ui2dScene::renderFrame(int frame_index, Color clear_color, Ui2dFrameMetrics
         return false;
     }
 
-    // 4) Text lines through D04RenderSink + TextRenderer + embedded bitmap font.
+    // 4) Text lines through D04RenderSink + TextRenderer + real sfnt font.
     const float line1_y = h * 0.08f;
     const float line2_y = line1_y + std::max(8.0f, kLine1PixelSize * 1.4f);
     const TextMetrics m1 =

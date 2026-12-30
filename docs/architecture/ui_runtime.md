@@ -144,8 +144,15 @@ unexpanded.
   - `ScrollBox`: stacks children vertically and clips to the scroll rect
     (no scrolling offset yet).
   - Desired text size comes from `TextRenderer::measure` using the runtime
-    `FontStack`; an empty `FontStack` uses the embedded deterministic 5x7
-    bitmap font. Font sizes from UMG points are converted with `px = pt * 4/3`.
+    `FontStack`; an empty `FontStack` measures zero glyphs/no quads (there is
+    no synthetic 5x7 fallback font). Font sizes from UMG points are converted
+    with `px = pt * 4/3`.
+  - After the final widget rect is known, `BCS_FitTextBlock` nodes solve the
+    recovered three-pass `BCS_FitTextBlock` scale-to-box grid
+    (`src/ui/runtime/fit_text_block.*`, `docs/text/fit_textblock.md`) using the
+    active culture (`ScreenRuntime::set_language`, initialized from
+    `InstantiateOptions::language`) for `NoWrapPreferredLanguages` matching.
+    Results are exposed in `LayoutResult::fits`.
 
 `ViewTransform` maps design space to the viewport: `Fit` uses uniform
 `scale = min(vw/dw, vh/dh)` centered with letterbox offsets; `Stretch` uses
@@ -191,8 +198,9 @@ runtime paint order, respects per-node opacity and inherited clips, and draws:
   by `value`), `BackgroundBlur` (translucent black scrim of
   `clamp(strength/40, 0, 0.5)`);
 - text through `TextRenderer::draw` with optional shadow, horizontal
-  justification, wrapping (`wrap_at` or widget width for auto-wrap), line
-  height, and Button default/navigated colors;
+  justification, wrapping (`wrap_at` or widget width for auto-wrap), FitTextBlock
+  solved size/wrap/vertical alignment, line height, and Button
+  default/navigated colors;
 - focus outline as four edge quads in `0xFFD040FF`, thickness
   `max(1, 2 * max(scale_x, scale_y))`;
 - `Unknown` nodes draw nothing.
@@ -200,9 +208,21 @@ runtime paint order, respects per-node opacity and inherited clips, and draws:
 `RenderStats` reports `nodes_visited`, `solid_quads`, `text_blocks`,
 `text_quads`, `placeholder_quads` and `focus_outlines`.
 
-Host font note: `ScreenRuntime::fonts()` starts empty, selecting the
-deterministic 5x7 bitmap fallback (used for the golden frame). The demo's
-`--font-system` option loads a system Latin font for visual inspection only.
+Host font note: `ScreenRuntime::fonts()` starts empty and there is no
+synthetic fallback font, so callers must load real sfnt faces. Tests and the
+`dg_ui_screen_demo` default load the deterministic synthetic fixture face
+`dg_fixture_primary.ttf` generated at build time by
+`tools/text/gen_test_fixture_font.py` (used for the golden frame); the demo's
+`--font-system` option loads a host system Latin font for visual inspection
+instead.
+
+`BCS_FitTextBlock` rendering uses the solved `scale_px` and wrap flag from
+`LayoutResult::fits`: wrap passes wrap at `max(rect.w - 1, 0)`, pass 0/2
+decisions follow the recovered solver, and vertical alignment maps the default
+`FitVerticalAlignment = 2` to middle and `VAlign_Top` override to top (enum
+mapping beyond the observed override is a documented hypothesis). If no
+candidate fits, the renderer keeps the base font size wrapped to the box width
+as a documented fallback hypothesis.
 
 ## Widget coverage vs gaps
 
@@ -222,7 +242,7 @@ Implemented kinds (18) and the extracted classes they cover:
 | UniformGridPanel | `UniformGridPanel` | cols/rows + padding | no | complete |
 | ScrollBox | `ScrollBox` | stacks children + clip | no | no scroll offset/drag/wheel input |
 | Image | `Image` | slot | brush/placeholder | textures are placeholders, not decoded images |
-| TextBlock | `TextBlock`, `BCS_FitTextBlock`, `BCS_ButtonGuideGlyph` | measure/wrap | d05 text renderer | FitTextBlock treated as plain TextBlock; system fonts on host, no shipped fonts loaded yet |
+| TextBlock | `TextBlock`, `BCS_FitTextBlock`, `BCS_ButtonGuideGlyph` | measure/wrap; FitTextBlock three-pass scale-to-box | d05 text renderer | FitTextBlock uses recovered solver + properties (`docs/text/fit_textblock.md`); synthetic fixture fonts on host, no shipped game fonts loaded yet |
 | Spacer | `Spacer` | explicit size or Fill | no | complete |
 | ProgressBar | `ProgressBar` | slot | flat bar | percent parsed, extracted style percent not animated |
 | Slider | `Slider` | slot | bar + handle | approximate look; value not driven by pointer drag |
@@ -236,8 +256,9 @@ Other known gaps / evidence needed:
 - **Animations**: e06 extracted 77 WidgetAnimations across 33 packages; they
   are not evaluated (state is explicit via `set_state`/API calls).
 - **Textures/fonts**: no uasset/PNG decoding in this runtime; `Image` uses
-  hash-colored placeholders and text uses `FontStack` (host system font or 5x7
-  fallback). Shipped font faces are a separate asset-pipeline task.
+  hash-colored placeholders and text uses `FontStack` (host synthetic fixture
+  or system font; an empty stack draws no glyphs — there is no 5x7 fallback).
+  Shipped font faces are a separate asset-pipeline task.
 - **Button events/data binding**: e06 layout JSON omits bound function names;
   extracted buttons emit click events with empty `action` unless the game layer
   maps paths/state itself. `visible_when` bindings are runtime state, not UMG
@@ -259,8 +280,9 @@ ctest --test-dir build/ui-host --output-on-failure
 ```
 
 The build compiles with 0 warnings under `-Wall -Wextra -Wpedantic`;
-`dg_ui_tests` runs 45 cases (31 pre-existing d05 + 14 r06) and CTest runs 7
-tests, including golden PPM dimension and byte-match checks.
+`dg_ui_tests` runs 63 cases (including the p35 `fit_text_block` and FitTextBlock
+runtime/extracted tests) and CTest includes golden PPM dimension and byte-match
+checks.
 
 Screen demo:
 
@@ -271,11 +293,12 @@ Screen demo:
 ```
 
 Golden artifact: `docs/artifacts/r06_title_golden.ppm` is the focused
-`WB_Title` render at 960x540 with the deterministic 5x7 fallback font.
+`WB_Title` render at 960x540 with the deterministic synthetic fixture face
+`dg_fixture_primary.ttf` (generated at build time; no 5x7 fallback).
 
 - File: 1,555,215 bytes, P6 `960 540 255`
-- Pixel buffer FNV-1a 64: `0x03101A30719504E2`
-- File bytes FNV-1a 64: `0x735AA32F805FCE32`
-- SHA-256: `02c3fce4ba0c30d4bd125fae99589c4077916077aa4f47efc2c380b8311e1745`
+- Pixel buffer FNV-1a 64: `0xA95CEB0B0FC132B3`
+- File bytes FNV-1a 64: `0x54D35454682F9D8D`
+- SHA-256: `2e1625354b65037d7b965cd30ef47d909128097251b9762942c32a6dbeb3c433`
 - Render stats: visited 54, solid_quads 17, text_blocks 12, text_quads 119,
   placeholders 14, focus_outlines 1, draw_calls 136

@@ -93,6 +93,7 @@ bool ScreenRuntime::load_synthetic(const std::string& json_text, std::string* er
         return false;
     }
     model_ = std::move(next);
+    language_ = "en";
     reset_transient_state();
     recompute();
     return true;
@@ -106,6 +107,7 @@ bool ScreenRuntime::load_extracted(WidgetCatalog& catalog, const std::string& as
         return false;
     }
     model_ = std::move(next);
+    language_ = options.language.empty() ? "en" : options.language;
     reset_transient_state();
     recompute();
     return true;
@@ -125,6 +127,17 @@ void ScreenRuntime::set_scale_mode(ScaleMode mode)
 {
     scale_mode_ = mode;
     recompute_view();
+}
+
+void ScreenRuntime::set_language(const std::string& culture)
+{
+    if (language_ == culture) {
+        return;
+    }
+    language_ = culture;
+    if (ready()) {
+        recompute();
+    }
 }
 
 void ScreenRuntime::release_textures(RenderSink& sink)
@@ -473,12 +486,17 @@ int ScreenRuntime::active_switcher_child(const WidgetNode& node) const
 Vec2f ScreenRuntime::measure_node_text(const WidgetNode& node, const std::string& text,
                                        float max_width)
 {
+    return measure_node_text_at(node, text, node.text.font_size * kPointsToPixels, max_width);
+}
+
+Vec2f ScreenRuntime::measure_node_text_at(const WidgetNode& node, const std::string& text,
+                                          float pixel_size, float max_width)
+{
     if (text.empty()) {
         return Vec2f{0.0f, 0.0f};
     }
     TextStyle style;
-    style.pixel_size =
-        std::max(1.0f, node.text.font_size * kPointsToPixels);
+    style.pixel_size = std::max(1.0f, pixel_size);
     style.line_height_scale =
         node.text.line_height_percentage > 0.0f ? node.text.line_height_percentage : 1.0f;
     style.rgba = 0xFFFFFFFFu;
@@ -599,7 +617,12 @@ void ScreenRuntime::recompute()
                                          float max_width) {
         return measure_node_text(node, text, max_width);
     };
-    layout_ = compute_layout(model_, flags, opacity, measure);
+    const FitTextMeasureFn fit_measure = [this](const WidgetNode& node,
+                                                const std::string& text, float pixel_size,
+                                                float max_width) {
+        return measure_node_text_at(node, text, pixel_size, max_width);
+    };
+    layout_ = compute_layout(model_, flags, opacity, measure, fit_measure, language_);
 
     paint_order_.clear();
     if (n > 0 && is_drawn(0)) {

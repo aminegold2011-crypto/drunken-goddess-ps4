@@ -2,8 +2,9 @@
 //
 // AppScene owns the d04 renderer presentation helpers for the host shell:
 //   * a dg::ui::D04RenderSink (alpha-blended pixel-space quads)
-//   * a dg::ui::TextRenderer with an empty FontStack (deterministic embedded
-//     bitmap fallback font; no game font binaries are required)
+//   * a dg::ui::TextRenderer with a real TrueType FontStack (the deterministic
+//     synthetic fixture face on host development builds, or a system face when
+//     the fixture tree is absent; no 5x7 bitmap fallback exists)
 //   * solid-rect + text helpers and a state-colored card used for boot states
 //     (via the state-machine render observer) and app states (owned render()).
 //

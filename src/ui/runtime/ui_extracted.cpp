@@ -163,6 +163,44 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
                 node.text.fit_min_scale = static_cast<float>(j->number_value);
             }
         }
+        if (const JsonValue* j = props.find("NoWrapMinScale")) {
+            if (j->is_number()) {
+                node.text.fit_no_wrap_min_scale = static_cast<float>(j->number_value);
+            }
+        }
+        if (const JsonValue* j = props.find("NoWrapPreferredLanguages")) {
+            if (j->is_array()) {
+                std::vector<std::string> langs;
+                for (const JsonValue& item : j->array_items) {
+                    if (item.is_string() && !item.string_value.empty()) {
+                        langs.push_back(item.string_value);
+                    }
+                }
+                node.text.fit_no_wrap_preferred_languages = std::move(langs);
+            }
+        }
+        if (const JsonValue* j = props.find("bFitToBox")) {
+            if (j->is_bool()) {
+                node.text.fit_to_box = j->bool_value;
+            }
+        }
+        if (const JsonValue* j = props.find("FitVerticalAlignment")) {
+            if (j->is_string()) {
+                std::string v = detail::enum_suffix(j->string_value);
+                if (v.compare(0, 7, "VAlign_") == 0) {
+                    v = v.substr(7);
+                }
+                if (v == "Top") {
+                    node.text.fit_vertical_alignment = 0;
+                } else if (v == "Center") {
+                    node.text.fit_vertical_alignment = 2;
+                } else if (v == "Bottom") {
+                    node.text.fit_vertical_alignment = 3;
+                } else if (v == "Fill") {
+                    node.text.fit_vertical_alignment = 0;
+                }
+            }
+        }
     }
 
     if (node.kind == WidgetKind::Image) {

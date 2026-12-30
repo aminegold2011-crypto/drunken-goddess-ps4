@@ -436,10 +436,18 @@ Top-level fields:
 3. **Single-face roles**: `accent` (Amarante), `prompt` (promptfont), and
    `emphasis` (MiSans-Demibold) are direct stacks of one face for the listed
    widget usages.
-4. **Fallback**: if no face in a stack covers a codepoint, d05's built-in
-   5x7 bitmap / U+FFFD / `?` path applies as designed in `docs/architecture/
-   ui_text.md`. `noto_emoji` is monochrome outline (`glyf`), so d05 renders it
-   through the normal alpha atlas (no CBDT color emoji support needed).
+4. **Fallback**: d05 implements the original composite-font missing-glyph
+   policy — direct glyph from the first covering face, otherwise the fallback
+   face's replacement codepoint (per-face `replacement_policy` in
+   `analysis/fonts/font_atlas_manifest.json`, else U+FFFD then `?`) or its
+   `.notdef` missing box when the face has no replacement. Pass each face's
+   `FontReplacementPolicy` when calling `FontStack::add_file` /
+   `add_face`; `LocUiRuntime::build_ui_font_stack` already copies it from the
+   atlas manifest. There is no synthetic 5x7 bitmap fallback and an empty stack
+   draws no glyphs. `noto_emoji` is monochrome outline (`glyf`), so d05 renders
+   it through the normal alpha atlas (no CBDT color emoji support needed).
+   See `docs/architecture/ui_text.md` section 5 and
+   `docs/text/fit_textblock.md` for the recovered UMG text fit solver.
 5. **Manifest regeneration**: the runtime manifest embeds `fragment_sha256`
    and input hashes. Whenever the fragment or localization map changes,
    rerun `convert_fonts.py` and check `--check` so the runtime manifest stays

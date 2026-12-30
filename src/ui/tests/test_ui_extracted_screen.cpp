@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "test_framework.h"
+#include "test_helpers.h"
 #include "ui/runtime/ui_catalog.h"
 #include "ui/runtime/ui_screen_renderer.h"
 #include "ui/runtime/ui_screen_runtime.h"
@@ -283,6 +284,7 @@ TEST_CASE("r06_extracted_wb_title_renders_deterministic_golden")
     CHECK_MSG(load_repo_catalog(catalog, &err), err);
 
     ScreenRuntime rt;
+    rt.fonts() = testhelpers::make_fixture_stack();
     CHECK_MSG(rt.load_extracted(catalog, "WB_Title", InstantiateOptions{}, &err), err);
     rt.set_viewport(960.0f, 540.0f);
     rt.set_scale_mode(ScaleMode::Fit);
@@ -304,7 +306,7 @@ TEST_CASE("r06_extracted_wb_title_renders_deterministic_golden")
     CHECK_EQ(stats_first.text_quads, static_cast<uint32_t>(119));
     CHECK_EQ(stats_first.placeholder_quads, static_cast<uint32_t>(14));
     CHECK_EQ(stats_first.focus_outlines, static_cast<uint32_t>(1));
-    CHECK_EQ(hash_first, static_cast<uint64_t>(0x03101A30719504E2ULL));
+    CHECK_EQ(hash_first, static_cast<uint64_t>(0xA95CEB0B0FC132B3ULL));
 
     // Re-rendering the same runtime produces byte-identical pixels.
     sink.clear(0x101018FFu);
@@ -314,6 +316,7 @@ TEST_CASE("r06_extracted_wb_title_renders_deterministic_golden")
     // A second independently loaded runtime/catalog-free render also matches.
     {
         ScreenRuntime rt2;
+        rt2.fonts() = testhelpers::make_fixture_stack();
         CHECK_MSG(rt2.load_extracted(catalog, "WB_Title", InstantiateOptions{}, &err), err);
         rt2.set_viewport(960.0f, 540.0f);
         CHECK(rt2.focus_first());
@@ -363,6 +366,7 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
     };
     for (const Case& c : cases) {
         ScreenRuntime rt;
+        rt.fonts() = testhelpers::make_fixture_stack();
         std::string load_err;
         CHECK_MSG(rt.load_extracted(catalog, c.asset, InstantiateOptions{}, &load_err),
                   std::string(c.asset) + ": " + load_err);
@@ -398,4 +402,58 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
     CHECK(!rt.load_extracted(catalog, "WB_DoesNotExist", InstantiateOptions{}, &err));
     CHECK(!err.empty());
     CHECK_EQ(rt.node_count(), before);
+}
+
+TEST_CASE("r06_extracted_fit_textblock_properties_and_layout_solution")
+{
+    WidgetCatalog catalog;
+    std::string err;
+    CHECK_MSG(load_repo_catalog(catalog, &err), err);
+
+    // WB_DifficultyCard: FitVerticalAlignment override (Top -> stored 0) and
+    // LineHeightPercentage 0.8; other FitTextBlock fields keep exe defaults.
+    ScreenRuntime card;
+    card.fonts() = testhelpers::make_fixture_stack();
+    CHECK_MSG(card.load_extracted(catalog, "WB_DifficultyCard", InstantiateOptions{}, &err),
+              err);
+    const int desc = card.find_node(
+        "SizeBox_Root/Overlay_Root/CardContent/CardBody/Text_Description");
+    CHECK_MSG(desc >= 0, "missing Text_Description");
+    const WidgetNode& dn = card.model().nodes[static_cast<std::size_t>(desc)];
+    CHECK_EQ(dn.class_name, std::string("BCS_FitTextBlock"));
+    CHECK(dn.text.is_fit_text);
+    CHECK(dn.text.fit_to_box);
+    CHECK_EQ(dn.text.fit_vertical_alignment, 0);
+    CHECK_NEAR(dn.text.line_height_percentage, 0.8f, 1e-6f);
+    CHECK_NEAR(dn.text.fit_min_scale, 0.6f, 1e-6f);
+    CHECK_NEAR(dn.text.fit_no_wrap_min_scale, 0.8f, 1e-6f);
+    CHECK(dn.text.fit_no_wrap_preferred_languages ==
+          std::vector<std::string>({"ja", "zh"}));
+    CHECK(!dn.resolved_text.empty());
+    const FitLayout dfit = card.layout().fits[static_cast<std::size_t>(desc)];
+    CHECK(dfit.solved);
+    CHECK(dfit.has_mode);
+
+    // WB_Title: MinScale 0.5 and NoWrapPreferredLanguages ["ja","zh","th"].
+    ScreenRuntime title;
+    title.fonts() = testhelpers::make_fixture_stack();
+    InstantiateOptions opts;
+    opts.language = "en";
+    CHECK_MSG(title.load_extracted(catalog, "WB_Title", opts, &err), err);
+    CHECK_EQ(title.language(), std::string("en"));
+    const int issue = title.find_node("Root/VerticalBox_1/Overlay_Issue/Text_Issue");
+    CHECK_MSG(issue >= 0, "missing Text_Issue");
+    const WidgetNode& in = title.model().nodes[static_cast<std::size_t>(issue)];
+    CHECK_EQ(in.class_name, std::string("BCS_FitTextBlock"));
+    CHECK(in.text.is_fit_text);
+    CHECK_NEAR(in.text.fit_min_scale, 0.5f, 1e-6f);
+    CHECK_NEAR(in.text.fit_no_wrap_min_scale, 0.8f, 1e-6f);
+    CHECK(in.text.fit_no_wrap_preferred_languages ==
+          std::vector<std::string>({"ja", "zh", "th"}));
+    CHECK_NEAR(in.text.font_size, 24.0f, 1e-6f);
+    CHECK(in.text.justify == TextJustify::Center);
+    CHECK(!in.resolved_text.empty());
+    const FitLayout ifit = title.layout().fits[static_cast<std::size_t>(issue)];
+    CHECK(ifit.solved);
+    CHECK(ifit.has_mode);
 }

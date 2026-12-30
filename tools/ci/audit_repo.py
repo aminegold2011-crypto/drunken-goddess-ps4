@@ -376,9 +376,11 @@ def _allow(
     generator: str,
     *,
     current: bool = True,
+    superseded: Sequence[str] = (),
 ) -> Tuple[str, Dict[str, object]]:
     return path, {
         "sha256": sha256,
+        "superseded_sha256": tuple(str(digest) for digest in superseded),
         "max_bytes": max_bytes,
         "reason": reason,
         "generator": generator,
@@ -505,24 +507,36 @@ ALLOWED_FIXTURES: Dict[str, Dict[str, object]] = dict(
         ),
         _allow(
             "docs/artifacts/d05_sample_text.ppm",
-            "a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
+            "bc8ef38c2e70770d0f70f53f46893f56413403f21c26bc6a8b41ff8befa650a4",
             2000000,
-            _D05_PPM_REASON,
+            _D05_PPM_REASON + " p35 regenerated the golden after replacing the 5x7"
+            " fallback with real composite-font .notdef/fallback glyphs.",
             _D05_PPM_GEN,
+            superseded=(
+                "a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
+            ),
         ),
         _allow(
             "docs/artifacts/d05_sample_text_d04.ppm",
-            "a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
+            "2b4dd7e0ea6745d10e1ccca66b2c7516493d33c94b5f2da3bc0c52efc06fc6b8",
             2000000,
-            _D05_PPM_REASON,
+            _D05_PPM_REASON + " p35 regenerated the golden after replacing the 5x7"
+            " fallback with real composite-font .notdef/fallback glyphs.",
             _D05_PPM_GEN,
+            superseded=(
+                "a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
+            ),
         ),
         _allow(
             "docs/artifacts/r06_title_golden.ppm",
-            "02c3fce4ba0c30d4bd125fae99589c4077916077aa4f47efc2c380b8311e1745",
+            "2e1625354b65037d7b965cd30ef47d909128097251b9762942c32a6dbeb3c433",
             2000000,
-            _R06_PPM_REASON,
+            _R06_PPM_REASON + " p35 regenerated the golden after replacing the 5x7"
+            " fallback with real composite-font .notdef/fallback glyphs.",
             _R06_PPM_GEN,
+            superseded=(
+                "02c3fce4ba0c30d4bd125fae99589c4077916077aa4f47efc2c380b8311e1745",
+            ),
         ),
         _allow(
             "tests/fixtures/manifest_builder/source/audio/bgm_title_theme.bin",
@@ -1749,8 +1763,13 @@ def _validate_allowance(path: str, data: bytes, size: int) -> List[str]:
         problems.append(f"size {size} exceeds allowlist cap {max_bytes}")
     digest = hashlib.sha256(data).hexdigest()
     expected = str(entry["sha256"])
-    if digest != expected:
-        problems.append(f"sha256 {digest} != pinned {expected}")
+    accepted = [expected] + [
+        str(value) for value in entry.get("superseded_sha256", ())
+    ]
+    if digest not in accepted:
+        problems.append(
+            f"sha256 {digest} not in pinned set {', '.join(accepted)}"
+        )
     return problems
 
 

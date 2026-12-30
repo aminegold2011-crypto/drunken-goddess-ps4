@@ -387,8 +387,11 @@ Defaults: 1920×1080, 2 frames. Drives `dg::ui::Ui2dScene` through
 text block backdrop, a textured 32×32 RGBA8 checker panel (updated once to a
 second palette on frame >= 1), a per-corner tinted checker quad, and two lines
 of text (`DRUNKEN GODDESS REFLUX` at 28 px and `PS4 GNM UI2D 0123456789 !?` at
-24 px) rendered through `D04RenderSink` + `TextRenderer` with the embedded 5x7
-bitmap fallback font (two glyph-atlas uploads on frame 0, none afterwards).
+24 px) rendered through `D04RenderSink` + `TextRenderer` with a real TrueType
+face installed in the package (`--font PATH`, default
+`/app0/assets/fonts/promptfont.ttf`; no embedded 5x7 bitmap fallback exists).
+The driver requires all glyphs to resolve directly (0 missing / replacement /
+`.notdef`) and expects two glyph-atlas uploads on frame 0, none afterwards.
 Per frame it issues 45 draw calls / 90 triangles and verifies 2 texture and 2
 pipeline creates/destroys, 0 rejected commands and 0 sink failures. Exit
 codes: 0 success, 1 usage error, 2 renderer init failure, 3 scene/frame/stat
@@ -424,9 +427,12 @@ are packaged as fake PKGs with `/app0/assets/shaders/*.sb` staged.
    `y = 0.2h`, NDC `y = -0.6`, positive viewport `scale.y`), colour/sRGB
    behaviour (`R8G8B8A8_SRGB` target scanned out as `A8B8G8R8_SRGB`),
    flip pacing, and that `dg_ps4_firstlight` prints `RESULT PASS`.
-3. For `dg_ps4_ui2d`, confirm the backdrop, checker panel, tinted quad and two
-   bitmap-font text lines described in `docs/ps4/shaders.md`, and that the
-   driver prints `ui2d: RESULT PASS`.
+3. For `dg_ps4_ui2d`, stage a converted game font in the package (for example
+   `/app0/assets/fonts/promptfont.ttf`, or pass `--font PATH`), then confirm
+   the backdrop, checker panel, tinted quad and two real-font text lines
+   described in `docs/ps4/shaders.md`, and that the driver prints
+   `ui2d: RESULT PASS`. The fake PKG currently stages shaders only, so a
+   console run fails `Ui2dScene::initialize` until a font is added.
 4. First suspects if the screen is wrong: PSBC target flag (`-4` vs `-n`),
    fetch-shader/USER_DATA slot offsets, sRGB encode, and viewport Y sign
    (all documented in `docs/ps4/renderer_plan.md` section 11).

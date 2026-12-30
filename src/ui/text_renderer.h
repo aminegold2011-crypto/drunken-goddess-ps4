@@ -52,8 +52,9 @@ struct TextMetrics {
     uint32_t line_count = 0;
     uint32_t glyph_count = 0;         // codepoints laid out (including spaces)
     uint32_t quad_count = 0;          // quads that would be/ were emitted
-    uint32_t missing_glyph_count = 0; // codepoints missing from every face
-    uint32_t bitmap_fallback_count = 0; // drawn with embedded 5x7 bitmap font
+    uint32_t missing_glyph_count = 0; // codepoints with no direct glyph in the stack
+    uint32_t replacement_glyph_count = 0; // missing codepoints drawn with face replacement
+    uint32_t notdef_glyph_count = 0;  // missing codepoints drawn with face .notdef box
     uint32_t overflow_count = 0;      // glyphs skipped because atlas was full
     uint32_t texture_upload_count = 0; // texture create/update ops during draw()
 };

@@ -52,6 +52,12 @@ using namespace dg::loc_ui;
 
 const std::string kRepoRoot = DG_LOC_UI_REPO_ROOT;
 
+// Synthetic fixture fonts are generated at build time by
+// tools/text/gen_test_fixture_font.py (CMake target dg_ui_fixture_fonts).
+#ifndef DG_UI_FIXTURE_FONT_DIR
+#define DG_UI_FIXTURE_FONT_DIR DG_LOC_UI_REPO_ROOT "/tests/fixtures/fonts"
+#endif
+
 int g_checks = 0;
 int g_failures = 0;
 
@@ -928,6 +934,98 @@ void test_font_stacks() {
                                            : std::string();
       });
   CHECK(unbaked.skipped >= std::size_t{2});
+
+  // p35: d05 font stacks carry the per-face manifest replacement policy
+  // (analysis/fonts/font_atlas_manifest.json replacement_codepoints).
+  const std::string fixture_dir = std::string(DG_UI_FIXTURE_FONT_DIR) + "/";
+  const std::string fixture_primary = fixture_dir + "dg_fixture_primary.ttf";
+  const std::string fixture_question = fixture_dir + "dg_fixture_question.ttf";
+  const std::string fixture_notdef = fixture_dir + "dg_fixture_notdef.ttf";
+  const auto all_fixture = [&](const FontFaceInfo&) { return fixture_primary; };
+  {
+    const auto main_stack = rt.build_ui_font_stack(FontRole::Main, "en", all_fixture);
+    CHECK(main_stack.plan_ok);
+    CHECK(main_stack.errors.empty());
+    CHECK_EQ(main_stack.added, main_stack.plan.entries.size());
+    CHECK_EQ(main_stack.stack.size(), main_stack.plan.entries.size());
+    const auto& oswald = main_stack.stack.entry(0);
+    CHECK_EQ(oswald.name, fixture_primary);
+    CHECK(oswald.replacement.explicit_policy);
+    CHECK(oswald.replacement.has_replacement);
+    CHECK_EQ(oswald.replacement.replacement_codepoint, char32_t{63});
+    const auto& thai = main_stack.stack.entry(2);
+    CHECK(thai.replacement.explicit_policy);
+    CHECK(!thai.replacement.has_replacement);
+    CHECK_EQ(thai.replacement.replacement_codepoint, char32_t{0});
+    // Unbaked faces have no atlas record -> derived candidate policy.
+    const auto& emoji = main_stack.stack.entry(4);
+    CHECK(!emoji.replacement.explicit_policy);
+    const auto& tibetan = main_stack.stack.entry(5);
+    CHECK(!tibetan.replacement.explicit_policy);
+    // Missing codepoint resolves through explicit '?' policy of face 0.
+    const dg::ui::ResolvedCodepoint missing = main_stack.stack.resolve(0x4E00);
+    CHECK(missing.missing);
+    CHECK(missing.replacement);
+    CHECK(!missing.notdef);
+    CHECK_EQ(missing.face_index, uint32_t{0});
+    CHECK_EQ(missing.render_codepoint, char32_t{63});
+
+    const auto heading_stack = rt.build_ui_font_stack(FontRole::Heading, "en", all_fixture);
+    CHECK_EQ(heading_stack.added, heading_stack.plan.entries.size());
+    const auto& noto_black = heading_stack.stack.entry(0);
+    CHECK(noto_black.replacement.explicit_policy);
+    CHECK(noto_black.replacement.has_replacement);
+    CHECK_EQ(noto_black.replacement.replacement_codepoint, char32_t{0xFFFD});
+    CHECK_EQ(heading_stack.stack.entry(1).replacement.replacement_codepoint, char32_t{63});
+
+    const std::pair<FontRole, char32_t> single_roles[] = {
+        {FontRole::Accent, 63},
+        {FontRole::Prompt, 63},
+        {FontRole::Emphasis, 63},
+    };
+    for (const auto& role_cp : single_roles) {
+      const auto single = rt.build_ui_font_stack(role_cp.first, "en", all_fixture);
+      CHECK_EQ(single.added, std::size_t{1});
+      const auto& entry = single.stack.entry(0);
+      CHECK(entry.replacement.explicit_policy);
+      CHECK(entry.replacement.has_replacement);
+      CHECK_EQ(entry.replacement.replacement_codepoint, role_cp.second);
+    }
+  }
+  {
+    // Explicit null policy (mi_sans_thai_demibold) forces .notdef even when
+    // the face itself could provide derived candidates ('?' / U+FFFD).
+    const auto thai_only = rt.build_ui_font_stack(
+        FontRole::Main, "en", [&](const FontFaceInfo& face) {
+          return face.id == "mi_sans_thai_demibold" ? fixture_question : std::string();
+        });
+    CHECK_EQ(thai_only.added, std::size_t{1});
+    CHECK_EQ(thai_only.stack.size(), std::size_t{1});
+    const auto& entry = thai_only.stack.entry(0);
+    CHECK(entry.replacement.explicit_policy);
+    CHECK(!entry.replacement.has_replacement);
+    const dg::ui::ResolvedCodepoint missing = thai_only.stack.resolve(0x4E00);
+    CHECK(missing.missing);
+    CHECK(!missing.replacement);
+    CHECK(missing.notdef);
+    CHECK_EQ(missing.render_codepoint, char32_t{0});
+  }
+  {
+    // Baked-face explicit policy is honored regardless of fixture cmap:
+    // amarante_regular wants '?', noto_serif_black wants U+FFFD.
+    const auto accent = rt.build_ui_font_stack(
+        FontRole::Accent, "en", [&](const FontFaceInfo&) { return fixture_notdef; });
+    CHECK_EQ(accent.added, std::size_t{1});
+    const dg::ui::ResolvedCodepoint a_missing = accent.stack.resolve(0x4E00);
+    CHECK(a_missing.missing && a_missing.replacement && !a_missing.notdef);
+    CHECK_EQ(a_missing.render_codepoint, char32_t{63});
+    const auto heading = rt.build_ui_font_stack(
+        FontRole::Heading, "en", [&](const FontFaceInfo&) { return fixture_notdef; });
+    CHECK_EQ(heading.stack.entry(0).replacement.replacement_codepoint, char32_t{0xFFFD});
+    const dg::ui::ResolvedCodepoint h_missing = heading.stack.resolve(0x4E00);
+    CHECK(h_missing.missing && h_missing.replacement && !h_missing.notdef);
+    CHECK_EQ(h_missing.render_codepoint, char32_t{0xFFFD});
+  }
 }
 
 void test_glyph_planning() {

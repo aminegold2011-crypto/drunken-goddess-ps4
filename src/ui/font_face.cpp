@@ -163,6 +163,22 @@ bool FontFace::rasterize(char32_t codepoint, float pixel_size, RasterGlyph* out)
     if (glyph == 0) {
         return false;
     }
+    return rasterize_glyph(static_cast<uint32_t>(glyph), pixel_size, out);
+}
+
+bool FontFace::rasterize_glyph(uint32_t glyph_index, float pixel_size, RasterGlyph* out) const
+{
+    if (!out) {
+        return false;
+    }
+    *out = RasterGlyph{};
+    if (!impl_->initialized || !(pixel_size > 0.0f)) {
+        return false;
+    }
+    if (glyph_index >= static_cast<uint32_t>(impl_->info.numGlyphs)) {
+        return false;
+    }
+    const int glyph = static_cast<int>(glyph_index);
     const float scale = stbtt_ScaleForPixelHeight(&impl_->info, pixel_size);
     int advance = 0, lsb = 0;
     stbtt_GetGlyphHMetrics(&impl_->info, glyph, &advance, &lsb);

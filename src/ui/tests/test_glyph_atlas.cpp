@@ -87,10 +87,9 @@ TEST_CASE("glyph_atlas: packing, gutter padding, UVs and determinism")
 {
     auto face = testhelpers::load_primary();
     FontStack stack;
+    CHECK(face != nullptr);
     if (face) {
         stack.add_face(face, "primary");
-    } else {
-        std::printf("         [note] no system font; packing test uses embedded bitmap font\n");
     }
     const char* text = "Sphinx of black quartz, judge my vow! 0123456789";
     GlyphAtlas::Config cfg;
@@ -246,22 +245,84 @@ TEST_CASE("glyph_atlas: oversized glyph reports overflow and reset clears cache"
     CHECK_EQ(atlas.pages().size(), static_cast<std::size_t>(1));
 }
 
-TEST_CASE("glyph_atlas: missing codepoint maps to replacement and counts missing")
+TEST_CASE("glyph_atlas: missing codepoint uses face replacement or .notdef box")
 {
-    auto face = testhelpers::load_primary();
-    FontStack stack;
-    if (face) {
-        stack.add_face(face, "primary");
-    }
-    GlyphAtlas atlas;
-    const GlyphSlot missing = atlas.ensure(stack, 0x10FFFF, 20.0f);  // noncharacter never in a cmap
-    CHECK(missing.valid);
-    CHECK(missing.missing);
-    if (face && face->has_codepoint(0xFFFD)) {
-        CHECK(!missing.via_bitmap);
+    // primary fixture => replacement U+FFFD.
+    {
+        FontStack stack;
+        CHECK(stack.add_file(testhelpers::fixture_font_path("dg_fixture_primary.ttf")));
+        GlyphAtlas atlas;
+        const GlyphSlot missing =
+            atlas.ensure(stack, 0x10FFFF, 20.0f);  // noncharacter never in a cmap
+        CHECK(missing.valid);
+        CHECK(missing.missing);
+        CHECK(missing.replacement);
+        CHECK(!missing.notdef);
+        CHECK(missing.has_bitmap);
         CHECK_EQ(missing.render_codepoint, 0xFFFDu);
-    } else {
-        CHECK(missing.via_bitmap);
+        // Cache returns the same slot for a different missing codepoint that
+        // resolves to the same replacement glyph.
+        const GlyphSlot other = atlas.ensure(stack, 0x4E2D, 20.0f);
+        CHECK(other.from_cache);
+        CHECK(other.missing);
+        CHECK(other.replacement);
+        CHECK_EQ(other.render_codepoint, 0xFFFDu);
+        CHECK_EQ(other.codepoint, 0x4E2Du);
+    }
+    // question fixture => replacement '?'.
+    {
+        FontStack stack;
+        CHECK(stack.add_file(testhelpers::fixture_font_path("dg_fixture_question.ttf")));
+        GlyphAtlas atlas;
+        const GlyphSlot missing = atlas.ensure(stack, 0x4E2D, 20.0f);
+        CHECK(missing.valid);
+        CHECK(missing.missing);
+        CHECK(missing.replacement);
+        CHECK(!missing.notdef);
         CHECK_EQ(missing.render_codepoint, static_cast<uint32_t>('?'));
+    }
+    // notdef fixture => `.notdef` glyph 0 hollow box; cache key must not
+    // collide with a direct U+0000 request.
+    {
+        FontStack stack;
+        CHECK(stack.add_file(testhelpers::fixture_font_path("dg_fixture_notdef.ttf")));
+        GlyphAtlas atlas;
+        const GlyphSlot missing = atlas.ensure(stack, 0x4E2D, 20.0f);
+        CHECK(missing.valid);
+        CHECK(missing.missing);
+        CHECK(!missing.replacement);
+        CHECK(missing.notdef);
+        CHECK(missing.has_bitmap);
+        CHECK_EQ(missing.render_codepoint, 0u);
+        CHECK_GT(missing.rect.w, 0u);
+        CHECK_GT(missing.rect.h, 0u);
+        // Verify the bitmap is hollow: center pixel transparent, edge opaque.
+        const AtlasPage& page = atlas.pages()[missing.rect.page];
+        const auto at = [&](uint32_t x, uint32_t y) {
+            return page.alpha[static_cast<std::size_t>(missing.rect.y + y) * page.width +
+                              missing.rect.x + x];
+        };
+        CHECK_GT(at(0, 0), 0);
+        CHECK_EQ(at(missing.rect.w / 2, missing.rect.h / 2), static_cast<uint8_t>(0));
+        // Missing on the same face twice hits the notdef cache entry.
+        const GlyphSlot again = atlas.ensure(stack, 0x65E5, 20.0f);
+        CHECK(again.from_cache);
+        CHECK(again.notdef);
+        CHECK(again.replacement == false);
+        // A direct U+0000 lookup (absent from cmap) also resolves to notdef and
+        // shares the same cache entry; it is not a distinct glyph.
+        const GlyphSlot nul = atlas.ensure(stack, 0, 20.0f);
+        CHECK(nul.from_cache);
+        CHECK(nul.missing);
+        CHECK(nul.notdef);
+    }
+    // Empty stack: no glyph is available, no quads emitted.
+    {
+        FontStack empty;
+        GlyphAtlas atlas;
+        const GlyphSlot none = atlas.ensure(empty, U'A', 20.0f);
+        CHECK(!none.valid);
+        CHECK(none.missing);
+        CHECK(!none.has_bitmap);
     }
 }
