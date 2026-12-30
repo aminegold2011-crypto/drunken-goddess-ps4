@@ -9,13 +9,14 @@
 //
 // Responsibilities:
 //   * deterministic soul/rabbit assignment generation and validation for
-//     BCS_SearchSavedSoulAssignment / BCS_SearchSavedRabbitAssignment. The
-//     RNG is the recovered native 32-bit LCG (NativeLcg32), but placement of
-//     catalog souls/rabbit memos onto catalog spots is still an explicitly
-//     documented host mapping: native BuildSearchAssignments/DrawSearchAssignments
-//     are implemented in search_collection.{h,cpp} and pass 40/40 shipping-exe
-//     vectors, while mapping cooked GameLevelDef +0x58/+0x5c/+0x60/+0x68 fields
-//     to the catalog is blocker B02;
+//     BCS_SearchSavedSoulAssignment / BCS_SearchSavedRabbitAssignment. Soul
+//     placement is the recovered native DrawSearchAssignments pipeline
+//     (p06 U02/U03, 0x144e2c080 / 0x144e2a3f0) through the B02 bridge
+//     (gameplay/search_native_placement.h) with the recovered
+//     EBCS_SearchModeInteractPointID map and cooked BCS_GameLevelDataAsset
+//     draw defaults (p16 agent-2/agent-39: 3 / 80 / {8,7,3,9}); rabbit
+//     memo layout uses the explicit host builder below (p06 U05 covers only
+//     reward/memo gating);
 //   * import_profile()/export_profile()/export_into() mapping every ProfileSave
 //     field g03 tracks. Soul acquired counts, pending-next-round souls and
 //     recent acquired souls are authoritative on SearchState (p06 D06/D10);
@@ -72,53 +73,67 @@
 
 #include "dg/save/gameplay.hpp"
 #include "gameplay/search_collection.h"
+#include "gameplay/search_native_placement.h"
 
 namespace dg::gameplay::search_runtime {
 
 // ---------------------------------------------------------------------------
-// Deterministic assignment policy and validation (recovered native LCG;
-// catalog-to-spot placement remains a documented host mapping pending B02)
+// Recovered native soul placement (p06 U02/U03; B02 resolved by agent-2/39)
+// and explicit host builder for rabbit memo assignments
 // ---------------------------------------------------------------------------
 
 struct AssignmentPolicy {
-  // Seeds for the recovered native 32-bit LCG (NativeLcg32; only the low 32
-  // bits of each seed are used). The original process seed comes from
-  // QPC/CRT srand (p06 D01; FixedSeed source B03), so these fixed seeds define
-  // replayable host layout sequences, not original save layout reproduction.
+  // Native DrawSearchAssignments seed_pair[1] LCG state (only the low 32 bits
+  // are used; NativeLcg32). Native BuildSearchAssignments 0x144e2a3f0 seeds
+  // the pair from one CRT rand() result; the process srand source and exact
+  // CRT call order remain C09/B03 open items. This explicit deterministic
+  // seed drives replayable host placement.
   std::uint64_t soul_seed = 0x5245475231380001ULL;
+  // Rabbit memo generation is outside p06 U05 (reward/memo gating only);
+  // this seed drives the explicit host builder below.
   std::uint64_t rabbit_seed = 0x5242425431380001ULL;
-  // Number of non-fixed weighted souls placed on plain reward spots.
-  // < 0 means all eligible plain reward spots (7 in the default catalog).
-  int max_non_fixed_souls = -1;
   // Number of rabbit spots receiving a memo assignment.
   // < 0 means all rabbit spots (8 in the default catalog).
   int max_rabbit_assignments = -1;
-  // When true, every catalog soul with fixed_spots entries is assigned to its
-  // fixed spot (5 entries in the default catalog: 2 on WallMirror, 3 on
-  // ToiletMirror). Multiple fixed-spot souls may share a fixed spot.
-  bool include_fixed_souls = true;
 };
 
-// Plain soul placement spots (host policy): reward actors that are enabled,
-// outside the Fam room, have no serialized interaction script and are not
-// fixed-spot targets. Default catalog result (catalog order):
-//   Gramophone, GramophoneBox, PaintingRight, PaintingLeft, Armor,
-//   CounterShelf, FamWallet (7).
-std::vector<std::string> plain_soul_placement_spots(const search::Catalog& catalog);
+// Builds the recovered CatalogDrawContext from catalog + SearchState:
+//   level = state.game_level; phase = state.level_win_count (native
+//   progress+0x274 CurrentLevelWinCount); acquired counts from
+//   state.acquired_soul_counts; unlocked drink elements from
+//   state.unlocked_drinks x catalog drinks; final_level_flag/is_challenge_mode
+//   from state; progress_present = true; flag_satisfied =
+//   state.final_flag_satisfied; seed_state = low32(policy.soul_seed);
+//   param3_byte = 0 when state.last_result == Lose else 1 (recovered mode
+//   matrix: 0 accepts AppearOn=Lose pass 1 only, nonzero accepts Win pass
+//   1+2; idle/None uses the normal pool); spot_by_enum + level_data from
+//   apply_recovered_catalog_defaults() (agent-39 enum table + cooked level
+//   CDO defaults 3 / 80 / {8,7,3,9}).
+search_placement::CatalogDrawContext make_recovered_draw_context(
+    const search::Catalog& catalog, const search::SearchState& state,
+    const AssignmentPolicy& policy = {});
 
-// Deterministic host builder: fixed-spot souls at their fixed spots (catalog
-// order) followed by one weighted non-fixed unique soul per plain placement
-// spot (spots in catalog order, souls drawn without replacement after a
-// deterministic Fisher-Yates shuffle of draw_weight > 0 non-fixed souls using
-// NativeLcg32). The placement mapping remains host policy (B02); the native
-// DrawSearchAssignments/BuildSearchAssignments entry points are
-// native_draw_search_assignments/native_build_search_assignments.
+// Recovered native soul assignment builder (B02 resolved): runs
+// place_catalog_souls(catalog, ctx) (eligibility-gated guaranteed Gold01/
+// Silver01 on WallMirror, recovered NativeLcg32 pass 1 Lose Ice01..03 on
+// ToiletMirror, pass 2 Win weighted draw over cooked level candidate bytes)
+// and converts resolved PlacementAssignment records to r04 SoulAssignment
+// entries in native presentation order (guaranteed fixed first, then draw
+// records). Unmapped native records are dropped with no invented spot names.
 std::vector<dg::save::SoulAssignment> build_soul_assignments(
-    const search::Catalog& catalog, const AssignmentPolicy& policy = {});
+    const search::Catalog& catalog,
+    const search_placement::CatalogDrawContext& ctx);
 
-// Deterministic host builder: one assignment per rabbit spot in catalog order
-// with a Memo* tip chosen without replacement after a deterministic Fisher-
-// Yates shuffle using NativeLcg32. Freshly generated rabbits have
+// Convenience overload: builds the context from state + recovered catalog
+// defaults via make_recovered_draw_context() and calls the builder above.
+std::vector<dg::save::SoulAssignment> build_soul_assignments(
+    const search::Catalog& catalog, const search::SearchState& state,
+    const AssignmentPolicy& policy = {});
+
+// Explicit host builder for rabbit assignments (p06 U05 covers only
+// reward/memo gating; native rabbit layout generation remains open): one assignment per
+// rabbit spot in catalog order with a Memo* tip chosen without replacement
+// after a NativeLcg32 Fisher-Yates shuffle. Freshly generated rabbits have
 // face_down = true, the r04 inverse representation of native bFound = false.
 std::vector<dg::save::RabbitAssignment> build_rabbit_assignments(
     const search::Catalog& catalog, const AssignmentPolicy& policy = {});
@@ -145,10 +160,9 @@ std::vector<std::string> validate_rabbit_assignments(
 struct RuntimeOptions {
   AssignmentPolicy assignments;
   // Low 32 bits seed the adapter-owned DeterministicRng (NativeLcg32) used by
-  // draw_souls(). Reset to this seed on every import_profile() so a loaded save
-  // replays deterministically. draw_souls() remains the legacy host weighted
-  // soul-pool sampler; the recovered native spot/byte draw is
-  // native_draw_search_assignments (40/40 vectors; catalog mapping blocked B02).
+  // the legacy host diagnostic draw_souls(); reset on every
+  // import_profile(). No SearchRuntime flow calls draw_souls(); recovered soul
+  // placement uses assignments.soul_seed through build_soul_assignments().
   std::uint64_t draw_seed = 0x4452415731380001ULL;
   // Cap for recentAcquiredSoulIDs. Native AcquireSoul appends the soul id
   // (duplicates kept, oldest dropped) capped at 5 (p06 D06,
@@ -269,7 +283,9 @@ class SearchRuntime {
   bool has_persist_callback() const;
   void reset_draw_rng(std::uint64_t seed);
 
-  // Regenerates both assignment lists from options().assignments.
+  // Regenerates both assignment lists: soul assignments use recovered native
+  // placement from the current state + options().assignments; rabbit
+  // assignments use the explicit host builder.
   void regenerate_assignments();
 
   // Adapter-owned save fields that UI/session layers may update directly.

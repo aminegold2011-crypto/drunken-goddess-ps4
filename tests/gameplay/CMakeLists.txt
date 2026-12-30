@@ -276,6 +276,17 @@ if(TARGET dg_search_native_placement AND TARGET dg_search_p16_agent39)
     dg_warnings)
 endif()
 
+# p16 agent-28 search_runtime soul-assignment rebind parity tests (additive
+# file only; links the rebinding runtime + recovered native placement bridge).
+if(TARGET dg_search_runtime)
+  add_executable(dg_search_p16_agent28_rebind_tests
+    test_p16_agent28_search_runtime_rebind.cpp)
+  target_include_directories(dg_search_p16_agent28_rebind_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_search_p16_agent28_rebind_tests PRIVATE
+    dg_search_runtime dg_search_native_placement dg_save dg_warnings)
+endif()
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
@@ -301,6 +312,10 @@ if(NOT DG_TARGET_PS4)
   endif()
   if(TARGET dg_search_runtime_tests)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
+  endif()
+  if(TARGET dg_search_p16_agent28_rebind_tests)
+    add_test(NAME gameplay.search_p16_agent28_rebind
+      COMMAND dg_search_p16_agent28_rebind_tests)
   endif()
   add_test(NAME gameplay.scoring COMMAND dg_scoring_tests)
   add_test(NAME gameplay.scoring_recovered COMMAND dg_scoring_recovered_tests)
