@@ -1,0 +1,95 @@
+{
+  "schema": "tam02-slice-manifest-v1",
+  "task": "tam02",
+  "agent": 8,
+  "role": "helper",
+  "helper_branch": "agent-8/help-tam02",
+  "slice_scope": {
+    "delivered": [
+      "SoundManager.cs"
+    ],
+    "note": "Agent-8 helper slice. Original claim was 12 files; while decoding them, 11 were delivered first by agent-37 (TMP_DigitValidator, TMP_ExampleScript_01, MSGInfoController, LockerTexts, TMPro_InstructionOverlay, MassageStateManager) and agent-21 (LangManager, OutfitTurnEffects, HoverHintIcon, HintBubble, OpeningManager), so they are NOT duplicated here. Only SoundManager.cs was still undelivered at push time; delivered here at 0 errors / 0 markers.",
+    "unresolved_in_my_slice": []
+  },
+  "baseline": {
+    "description": "NEW IL-recovery export from GitHub Actions run 52768422933 (Cpp2IL 1.0.11 + ILSpy 11.3), owner checkpoint 3 integrated tree C:\\taming\\integ.",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "recovered_assembly": {
+      "path": "AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+      "bytes": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "baseline_tree": "C:\\taming\\integ (raw 388 scripts + owner overrides + owner wip_partial)",
+    "baseline_compile_total": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 239,
+      "errors": 16424,
+      "files_with_errors": 265,
+      "files_zero_error": 123,
+      "files_zero_error_zero_markers": 96
+    }
+  },
+  "harness": {
+    "compiler": "Roslyn csc via C:\\taming\\owner\\taming\\tam02\\compile_real.py",
+    "commands": [
+      "python C:\\taming\\owner\\taming\\tam02\\compile_real.py --src C:\\taming\\integ --log C:\\taming\\work\\integ_base.log --json C:\\taming\\work\\integ_base.json",
+      "python C:\\taming\\owner\\taming\\tam02\\compile_real.py --src C:\\taming\\integ --log C:\\taming\\work\\integ_after.log --json C:\\taming\\work\\integ_after.json"
+    ],
+    "note": "after run: only SoundManager.cs replaced in the owner cp3 integrated tree."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/SoundManager.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/SoundManager.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 2,
+      "error_codes_before": {
+        "CS0019": 1,
+        "CS1510": 1
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 4152,
+        "sha256": "76cd9dcf0d63f12d6d0a45457eff076e75f9460802fae4ce22b333c9651d52f7",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 5,
+          "note_decompiler_issue": 8,
+          "method_not_found": 5,
+          "unmanaged_memory_load": 3
+        }
+      },
+      "override": {
+        "bytes": 2494,
+        "sha256": "a270482c725b4409108ae6d3afb48bf980c334640998d482265168b8f32d5888",
+        "markers": {
+          "il_markers": 0,
+          "note_decompiler_issue": 0,
+          "method_not_found": 0,
+          "unmanaged_memory_load": 0
+        },
+        "lines": 153
+      },
+      "methods_reconstructed": [
+        "Start",
+        "Update",
+        "SetBgmVolume",
+        "PlayBGM(int)",
+        "PlayBGM(AudioClip)",
+        "PlaySE(int)",
+        "OnConfirmButtonClick",
+        "PlayComputerBGM",
+        "PlayLobbyBGM"
+      ],
+      "source_basis": "IL C:\\taming\\work\\SoundManager.il (ilspycmd 11.3.0.10298 -il). Start: PlayerPrefs.GetFloat BGM/SE/Voice default 0.5f assigned to bgmVolume/BGM.volume/SE.volume/Voice.volume. Update: return if BGM==null; Voice!=null&&Voice.isPlaying -> target 0.5, speed 3.3333333 else target 1, speed 1.25; step=Time.unscaledDeltaTime*speed; Mathf.MoveTowards(duck,target,step); BGM.volume=duck*bgmVolume*bgmFade. SetBgmVolume: volume*duck*bgmFade. PlayBGM/PlaySE bounds checks then BGM/SE.clip=clip; Play; PlayComputerBGM Length>7 -> clip=bgmClips[7]; Play; PlayLobbyBGM index=(shopState==2)?1:2; OnConfirmButtonClick PlayerPrefs.SetFloat BGM/SE/Voice + Save.",
+      "hypotheses_or_uncertainty": "(1) Missing call @181B31120 is AudioSource.set_clip; the exact clip operand was dropped by Cpp2IL. In PlayBGM(int)/PlaySE(int) the array local loaded just before the missing call and the enclosing index bounds check establish bgmClips[index]/seClips[index]; PlayBGM(AudioClip) establishes newClip (only parameter); PlayLobbyBGM has computed index local in range; PlayComputerBGM has Length>7 and reloads bgmClips into a local, so bgmClips[7] is inferred (constant index lost). (2) Update Mathf.MoveTowards: IL has step, (target-duck), sign selection and snap-to-target structure; missing target operand load corresponds to Mathf.MoveTowards semantics; no other behavior matches the branch skeleton. (3) PlayLobbyBGM dereferences DataManager.instance/nowPlayer without null guards (matches IL).",
+      "confidence": "high (Start/Update/Set*/Play*/OnConfirmButtonClick); PlayComputerBGM clip index medium-high (inferred from Length>7 + array reload)"
+    }
+  ]
+}

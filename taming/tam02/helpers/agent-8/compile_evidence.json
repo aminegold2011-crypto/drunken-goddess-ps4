@@ -1,0 +1,45 @@
+{
+  "task": "tam02",
+  "agent": 8,
+  "file": "SoundManager.cs",
+  "baseline": {
+    "total_errors": 16424,
+    "files_with_errors": 265,
+    "file_errors": 2,
+    "file_error_codes": [
+      "CS0019"
+    ],
+    "file_markers": {
+      "il_markers": 5,
+      "note_decompiler_issue": 8,
+      "method_not_found": 5,
+      "unmanaged_memory_load": 3
+    }
+  },
+  "after": {
+    "total_errors": 16422,
+    "files_with_errors": 264,
+    "file_errors": 0,
+    "file_markers": {
+      "il_markers": 0,
+      "note_decompiler_issue": 0,
+      "method_not_found": 0,
+      "unmanaged_memory_load": 0
+    }
+  },
+  "delta": {
+    "errors": -2,
+    "files_with_errors": -1
+  },
+  "hashes": {
+    "raw_baseline_sha256": "76cd9dcf0d63f12d6d0a45457eff076e75f9460802fae4ce22b333c9651d52f7",
+    "override_sha256": "a270482c725b4409108ae6d3afb48bf980c334640998d482265168b8f32d5888"
+  },
+  "evidence_files": [
+    "C:\\taming\\work\\integ_base.json",
+    "C:\\taming\\work\\integ_after.json",
+    "C:\\taming\\work\\integ_base.log",
+    "C:\\taming\\work\\integ_after.log",
+    "C:\\taming\\work\\SoundManager.il"
+  ]
+}
