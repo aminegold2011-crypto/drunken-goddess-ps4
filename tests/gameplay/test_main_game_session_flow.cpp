@@ -564,8 +564,9 @@ DG_TEST(r15_selected_glass_both_turn_end_and_cheer_pop) {
         DG_CHECK(trace_has(ctx, "script", "Cheer", "CS_Battle_Judge_Start sync"));
         DG_CHECK(trace_has(ctx, "drink", "Cheer",
                            "actor=Player drink=10 delta=1 outcome=Safe intoxication=1/14"));
+        // p87: default fam_alcohol_max = recovered L1R1 FamAlcoholMax (6).
         DG_CHECK(trace_has(ctx, "drink", "Cheer",
-                           "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14"));
+                           "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6"));
         DG_CHECK(trace_has(ctx, "fam_rule_gauge", "Cheer",
                            "progress=1 trigger_due=false forced_next_turn=false"));
         DG_CHECK(trace_has(ctx, "send_event", "Cheer", "Glass.ReturnToDeck"));

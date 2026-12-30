@@ -9,6 +9,7 @@
 
 #include "gameplay/p16_agent12_fam_session.h"
 #include "gameplay/p16_agent37_fam_session.h"
+#include "gameplay/p87_agent43_fam_level_state.h"
 
 #include <algorithm>
 #include <iomanip>
@@ -20,6 +21,7 @@ namespace dg::gameplay::session {
 
 namespace fam_session = p16_agent12;
 namespace fam_session_a37 = p16_agent37;
+namespace fam_level = dg::gameplay::fam::p87_agent43;
 
 // ---------------------------------------------------------------------------
 // Names / evidence tables
@@ -783,27 +785,97 @@ bool is_bust_outcome(bar::BustOutcome outcome) {
     return outcome == bar::BustOutcome::Busted || outcome == bar::BustOutcome::OverkillBusted;
 }
 
+// p87: recovered BCS_PlayerProgressSubsystem / BCS_GameManager / level data
+// adapter (p87_agent43_fam_level_state.h, native 0x144de6ab0/0x144de6b00/
+// 0x144df0df0/0x144df0c30/0x144e0ab30). SessionContext::round_index is the
+// 1-based round number; native progress+0x274 stores round_index-1 and
+// callers pass +0x274+1 to GetRoundData/GetRoundCostBase.
+fam_level::LevelRuntimeState make_level_runtime_state(const SessionContext& ctx) {
+    fam_level::LevelRuntimeState st;
+    st.game_level_index = ctx.game_level_index;
+    st.round_index = ctx.round_index > 0 ? ctx.round_index - 1 : 0;
+    st.hard_flag =
+        ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;
+    st.manager_present = true;
+    st.manager_level_count = fam_level::kCookedGameLevelCount;
+    st.epoch = ctx.level_epoch;
+    st.price_scale = ctx.price_scale;
+    st.free_reroll_base = ctx.free_reroll_base;
+    st.free_reroll_bonus = ctx.free_reroll_bonus;
+    st.reroll_epoch_cache = ctx.reroll_epoch_cache;
+    st.reroll_cached_max = ctx.reroll_cached_max;
+    return st;
+}
+
+void store_reroll_cache(SessionContext& ctx, const fam_level::LevelRuntimeState& st) {
+    // Native GetRerollCost mutates +0x66c/+0x670 only on the epoch-mismatch or
+    // count < cachedMax reset path (D1: same-epoch count>=cachedMax leaves
+    // +0x670 unchanged).
+    ctx.reroll_epoch_cache = st.reroll_epoch_cache;
+    ctx.reroll_cached_max = st.reroll_cached_max;
+}
+
+void refresh_recovered_level_state(SessionContext& ctx) {
+    fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
+    const dg::gameplay::fam::RecoveredGameLevel* level =
+        fam_level::get_current_game_level(st);
+    const int round_number = ctx.round_index > 0 ? ctx.round_index : 1;
+    ctx.hard_modifiers_active = fam_level::select_active_difficulty(st).hard;
+    ctx.fam_alcohol_max = fam_level::current_fam_alcohol_max(st);
+    ctx.reroll_cost =
+        level != nullptr ? fam_level::get_round_cost_base(*level, round_number)
+                         : fam_level::kLevelRerollFallback;
+    ctx.level_round_count =
+        level != nullptr ? static_cast<int>(level->rounds.size()) : 0;
+    ctx.level_fam_alcohol_max =
+        level != nullptr
+            ? fam_level::get_round_data(*level, round_number).fam_alcohol_max
+            : 0;
+    store_reroll_cache(ctx, st);
+}
+
+void sync_reroll_baseline(SessionContext& ctx) {
+    // Host policy: like a Blueprint HUD query with count=0, seed the native
+    // epoch cache on state entry. On an epoch mismatch GetRerollCost stores
+    // (epoch, count=0) and returns cost 0, so the first paid reroll ordinal 1
+    // is charged the recovered round base cost.
+    fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
+    (void)fam_level::get_reroll_cost(st, 0);
+    store_reroll_cache(ctx, st);
+}
+
 bool handle_reroll(SessionContext& ctx, StateMachine& sm, std::string_view state) {
-    // p16 agent-37: recovered MultiplyCostCoin magnitude through the recovered
-    // CostScaler (0x144decd20) replaces bar::adjust_coin_amount.
+    // p87: recovered GetRerollCost 0x144df0c30 for the upcoming reroll ordinal
+    // (count = reroll_count + 1). Rejected attempts leave the native epoch
+    // cache untouched. The active Fam rule MultiplyCostCoin multiplier is the
+    // same recovered CostScaler layer used by p16 agent-37.
+    fam_level::LevelRuntimeState rt = make_level_runtime_state(ctx);
+    const int ordinal = ctx.reroll_count + 1;
+    const fam_level::RerollCostResult quote =
+        fam_level::preview_reroll_cost(rt, ordinal);
     const int cost =
-        fam_session_a37::fam_session_spend_cost(ctx.reroll_cost, ctx.active_fam_rule_id);
+        fam_session_a37::fam_session_spend_cost(quote.cost, ctx.active_fam_rule_id);
     if (ctx.progress->coin() < cost) {
         ctx.record("reroll_rejected", state, sm.tick_index(),
                    "cost=" + std::to_string(cost) +
                        " coin=" + std::to_string(ctx.progress->coin()));
         return true;
     }
+    // Commit native GetRerollCost cache side effects (+0x66c/+0x670).
+    const fam_level::RerollCostResult applied = fam_level::get_reroll_cost(rt, ordinal);
+    store_reroll_cache(ctx, rt);
+    const int charged =
+        fam_session_a37::fam_session_spend_cost(applied.cost, ctx.active_fam_rule_id);
     const int before_coin = ctx.progress->coin();
-    ctx.progress->add_coin(-cost);
+    ctx.progress->add_coin(-charged);
     const int after_coin = ctx.progress->coin();
     if (ctx.presentation) {
         ctx.presentation->update_coin_display(before_coin, after_coin);
     }
-    ctx.last_coin_delta = -cost;
+    ctx.last_coin_delta = -charged;
     ++ctx.reroll_count;
     ctx.record("reroll", state, sm.tick_index(),
-               "cost=" + std::to_string(cost) + " coin=" + std::to_string(before_coin) +
+               "cost=" + std::to_string(charged) + " coin=" + std::to_string(before_coin) +
                    "->" + std::to_string(after_coin) +
                    " count=" + std::to_string(ctx.reroll_count));
     return true;
@@ -895,6 +967,9 @@ public:
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::Start, sm);
         ctx.round_index += 1;
+        // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
+        // current level and 1-based round (DA_GameLevel_01..05).
+        refresh_recovered_level_state(ctx);
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_MainGame");
         }
@@ -902,6 +977,12 @@ public:
                    "round_index=" + std::to_string(ctx.round_index) +
                        " max_alcohol=" + std::to_string(ctx.player_alcohol_max) +
                        " event_scene=" + bool_text(ctx.b_is_event_scene));
+        ctx.record("level_runtime", name(), sm.tick_index(),
+                   "level=" + std::to_string(ctx.game_level_index) +
+                       " round=" + std::to_string(ctx.round_index) +
+                       " fam_alcohol_max=" + std::to_string(ctx.fam_alcohol_max) +
+                       " round_cost_base=" + std::to_string(ctx.reroll_cost) +
+                       " hard=" + bool_text(ctx.hard_modifiers_active));
         ctx.record("activate_effect", name(), sm.tick_index(), "GA_MainGame_UpdateDrunkEffect");
         if (ctx.b_is_event_scene) {
             ctx.record("run_by_event", name(), sm.tick_index(), "bIsEventScene=true");
@@ -926,7 +1007,10 @@ public:
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::PlayDrinkToBoard, sm);
-        ctx.reroll_cost = state_spec(StateIndex::PlayDrinkToBoard).reroll_cost;
+        // p87: refresh recovered level/round mirrors, then set the state's
+        // RerollCost variable to GetRoundCostBase and seed the D1 reroll cache.
+        refresh_recovered_level_state(ctx);
+        sync_reroll_baseline(ctx);
         ctx.reroll_count = 0;
         ctx.record("variable", name(), sm.tick_index(),
                    "RerollCost=" + std::to_string(ctx.reroll_cost));
@@ -1420,7 +1504,9 @@ public:
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::CustomDeck, sm);
-        ctx.reroll_cost = state_spec(StateIndex::CustomDeck).reroll_cost;
+        // p87: same recovered round base cost / cache seeding as the main path.
+        refresh_recovered_level_state(ctx);
+        sync_reroll_baseline(ctx);
         ctx.record("variable", name(), sm.tick_index(),
                    "RerollCost=" + std::to_string(ctx.reroll_cost));
         setup_drink_deck(ctx, sm, name()); // K[2] @40 SetupDrinkDeck
@@ -2069,6 +2155,15 @@ std::unique_ptr<State> make_state_impl(StateIndex index, std::shared_ptr<Session
 
 } // namespace
 
+int recovered_next_reroll_cost(const SessionContext& context) {
+    fam_level::LevelRuntimeState st = make_level_runtime_state(context);
+    const fam_level::RerollCostResult quote =
+        fam_level::preview_reroll_cost(st, context.reroll_count + 1);
+    // Recovered MultiplyCostCoin rule magnitude through CostScaler 0x144decd20
+    // (rule 0001 x2 / rule 0002 x3; SYS_01RUL_01_01/02_01).
+    return fam_session_a37::fam_session_spend_cost(quote.cost, context.active_fam_rule_id);
+}
+
 std::unique_ptr<dg::core::State> make_state(StateIndex index,
                                             std::shared_ptr<SessionContext> context) {
     return make_state_impl(index, std::move(context));
@@ -2370,7 +2465,6 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
 
     // ---- Turn 4: BustBartender (Fam busted, Player safe) -> ChoiseSkillItem. ----
     ctx.fam_intoxication = 100; // host setup: put Fam near bust to exercise T21/T26 deterministically
-    ctx.fam_alcohol_max = 14;
     ctx.player_intoxication = 0;
     accept_bottles();
     pick_trick();
@@ -2386,7 +2480,6 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
     ctx.player_intoxication = 100;
     ctx.player_alcohol_max = 14;
     ctx.fam_intoxication = 0;
-    ctx.fam_alcohol_max = 14;
     accept_bottles();
     pick_trick();
     pick_player_glass(0, 40); // strong drink busts Player
@@ -2399,7 +2492,6 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
     ctx.player_intoxication = 100;
     ctx.player_alcohol_max = 14;
     ctx.fam_intoxication = 0;
-    ctx.fam_alcohol_max = 14;
     accept_bottles();
     pick_trick();
     pick_player_glass(0, 40);
