@@ -1,0 +1,143 @@
+{
+  "candidate_relation": "Earlier snapshot d580e24c (worktree work\\cand) has no diff vs 890d7b8b in src/, tools/parity/goldens/, tools/parity/{run_parity,runner,replay,schema}.py or tools/rev/; the C++ Release C++20 Ninja build (work\\build-cand) from d580e24c was reused for the pushed tree.",
+  "checks": [
+    {
+      "name": "pushed_branch_present_on_origin",
+      "pass": true
+    },
+    {
+      "name": "tree_clean_at_890d7b8b",
+      "pass": true
+    },
+    {
+      "name": "build_rc0_ctest_180_of_180",
+      "pass": true
+    },
+    {
+      "name": "parity_discover_175_ok_skipped_2",
+      "pass": true
+    },
+    {
+      "name": "committed_artifact_hashes_match_owner_report",
+      "pass": true
+    },
+    {
+      "name": "owner_live_capture_summary_reproduces_23_of_23",
+      "pass": true
+    },
+    {
+      "name": "owner_port_vs_original_reproduces_substantively_identical",
+      "pass": true
+    },
+    {
+      "name": "owner_report_corrects_earlier_222_174_and_116_75_numbers",
+      "pass": true
+    }
+  ],
+  "committed_artifact_hashes": {
+    "analysis/parity/p89_gate_report.json": "391d5b3f20b0bdcf8267c7f6656e9452e08625a6dd1f658a59b65d1cce94062e",
+    "analysis/parity/p89_live_capture_a34/agent_done.json": "be84e960af53f172450075eed7d3c28194d8cabc8ce5d0133d851e985d167be1",
+    "analysis/parity/p89_live_capture_a34/bundle_verify.json": "4c937d6516adff5d2547e653310d8adf978d0f9fbea99ad81e4e5144f9fa7b5f",
+    "analysis/parity/p89_live_capture_a34/env.json": "b3687d659e1b4265c9cd2f8b3a206fca3dd1079ea1b5718653a1329b046d189e",
+    "analysis/parity/p89_live_capture_a34/run_config.json": "f3fb2af3d8afb51584ae950ce4797e1f2172ac5a8367810c996efd824076b562",
+    "analysis/parity/p89_live_capture_a34/trace.jsonl": "22315cab9b30e600e844917963bd0f4337da817ec3a046e6b640d46350db17b0",
+    "analysis/parity/p89_live_original_capture_a34.json": "87b3786983acabb4bdbedeaab6cf471f349c638face1974b5014848e7704e40e",
+    "analysis/parity/p89_port_vs_original.json": "0cbb0cdf12518bde22791439728853e2bb62b3e38630b33edb8c57cbda659b22",
+    "reports/tasks/p89.md": "6929e604e51221e8fb3214c3aa181ad55fbd5476e10cf2344038d14604a1f3e5",
+    "reports/tasks/p89.md_bytes": 23711,
+    "tools/parity/goldens/manifest.json": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400"
+  },
+  "generated_by": "agent-6 (p89 helper)",
+  "git_head": "890d7b8bceefdf1aeaf585f7be9f4bef2dd9d792",
+  "host_build": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File work\\cand\\scripts\\build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir work\\build-cand",
+    "compiler": "GNU 14.2.0 (C:/mingw64/bin/c++.exe)",
+    "ctest": {
+      "failed": 0,
+      "passed": 180,
+      "seconds": 52.37,
+      "tail": "100% tests passed, 0 tests failed out of 180",
+      "tests": 180
+    },
+    "dg_runtime_exe": {
+      "bytes": 4305493,
+      "path": "work\\build-cand\\bin\\dg_runtime.exe",
+      "sha256": "fbcdf83b1ab94776f35166c508ef856d8a694d6718e71bae5b893b943b9658ad"
+    },
+    "exit_code": 0
+  },
+  "ok": true,
+  "owner_live_capture_evidence_repro": {
+    "checks_passed": 23,
+    "checks_total": 23,
+    "command": "python tools\\parity_audit\\p89_live_capture_evidence.py --run-dir <a34_raw> --repo-root . --out-dir .tmp_repro\\a34_live --out-json .tmp_repro\\a34_live.json --bundle-verify-json analysis\\parity\\p89_live_capture_a34\\bundle_verify.json",
+    "committed_summary_sha256": "87b3786983acabb4bdbedeaab6cf471f349c638face1974b5014848e7704e40e",
+    "diff_vs_committed": "10 differences only in artifact/out path strings and derived out_json_sha256; all checks, run counters (218 lines, records 216, elapsed_ms 110529, 13 shots, max_ref_sig_mad 3.4265), artifact hashes and semantic comparison equal. Without --bundle-verify-json the tool reports 21/21 checks (two bundle-verify checks need that input).",
+    "input": "copy of a34 raw run C:\\dgps4-a34\\work\\p89\\boot_title_run (trace.jsonl, env.json, run_config.json, agent_done.json, 13 PNG shots) copied to a6 temp a34_raw",
+    "ok": true,
+    "repro_summary_sha256": "7ddf4abda1d36fbe86c3466ecb49838e3f24be7a2aabcc8895ebf26f9ded70f0",
+    "tool": "tools/parity_audit/p89_live_capture_evidence.py"
+  },
+  "owner_port_compare_repro": {
+    "command": "python tools\\parity_audit\\p89_port_compare.py --repo-root . --host-binary work\\build-cand\\bin\\dg_runtime.exe --replays-dir <temp>\\replays --traces-dir <temp>\\traces --out <temp>\\port_vs_orig.json --generate-replays",
+    "committed_sha256": "0cbb0cdf12518bde22791439728853e2bb62b3e38630b33edb8c57cbda659b22",
+    "diff_categories": {
+      "diffs_exact.results[].command": 6,
+      "diffs_runtime.results[].command": 6,
+      "host_binary.binary_sha256": 1,
+      "port_replays[].command": 2,
+      "port_replays[].spec_path": 2,
+      "port_replays[].trace_path": 2
+    },
+    "diff_vs_committed_count": 19,
+    "host_binary_sha256_committed": "267979867e5c232e68cfb013d514c931ac396fca1fa694b32c7c838556a43e9b",
+    "host_binary_sha256_repro": "fbcdf83b1ab94776f35166c508ef856d8a694d6718e71bae5b893b943b9658ad",
+    "pair_counts": {
+      "exact": {
+        "failed": 6,
+        "passed": 0
+      },
+      "runtime": {
+        "failed": 6,
+        "passed": 0
+      },
+      "semantic": {
+        "failed": 6,
+        "passed": 0
+      }
+    },
+    "port_replay_records": [
+      60,
+      60
+    ],
+    "port_trace_sha256": {
+      "p89.port.p02_full_flow.jsonl": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+      "p89.port.p49_boot_title.jsonl": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54"
+    },
+    "repro_out_sha256": "e9be9038212498dc56430a439b3cd4e040ba6267b60c9ff670693976d6c55f59",
+    "substantive_equal": true,
+    "substantive_equal_detail": "verdict, summary, coverage_gaps, semantic_comparison and all 12 diff results identical excluding command/path strings; command/path strings differ only by temp dir; host_binary sha differs by build",
+    "tool": "tools/parity_audit/p89_port_compare.py",
+    "verdict": "ORIGINAL_PARITY_GAP"
+  },
+  "pushed_branch_tests": {
+    "command": "python -m unittest discover -s tests\\parity",
+    "ran": 175,
+    "result": "OK",
+    "seconds": 152.301,
+    "skipped": 2,
+    "unittest_modules": {
+      "tests.parity.test_import_original_capture": {
+        "ran": 11,
+        "result": "OK"
+      },
+      "tests.parity.test_parity": {
+        "ran": 55,
+        "result": "OK (skipped=1)"
+      }
+    }
+  },
+  "schema": "dgps4.p89_agent6_owner_artifacts_repro/1",
+  "tool": "helper manual reproduction (agent-6): p89_live_capture_evidence.py + p89_port_compare.py + unittest discover",
+  "verified_branch": "origin/agent-34/p89"
+}

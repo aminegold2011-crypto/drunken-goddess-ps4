@@ -1,0 +1,2287 @@
+{
+  "generated_by": "agent-6 (p89 helper)",
+  "original_goldens": [
+    {
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "header_original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "header_source": "original",
+      "id": "p02.full_flow",
+      "key_hold_count": 7,
+      "key_hold_events": 7,
+      "key_holds": [
+        {
+          "key": "W",
+          "tick": 654328
+        },
+        {
+          "key": "W",
+          "tick": 659499
+        },
+        {
+          "key": "W",
+          "tick": 693466
+        },
+        {
+          "key": "W",
+          "tick": 699132
+        },
+        {
+          "key": "W",
+          "tick": 3312425
+        },
+        {
+          "key": "W",
+          "tick": 3342620
+        },
+        {
+          "key": "W",
+          "tick": 3347639
+        }
+      ],
+      "key_press_count": 17,
+      "key_presses": [
+        {
+          "key": "ENTER",
+          "tick": 136524
+        },
+        {
+          "key": "ENTER",
+          "tick": 138695
+        },
+        {
+          "key": "ENTER",
+          "tick": 1238121
+        },
+        {
+          "key": "ENTER",
+          "tick": 1275179
+        },
+        {
+          "key": "ENTER",
+          "tick": 1278590
+        },
+        {
+          "key": "ENTER",
+          "tick": 1282252
+        },
+        {
+          "key": "ENTER",
+          "tick": 1285694
+        },
+        {
+          "key": "ENTER",
+          "tick": 1327948
+        },
+        {
+          "key": "ENTER",
+          "tick": 1332234
+        },
+        {
+          "key": "ENTER",
+          "tick": 1336165
+        },
+        {
+          "key": "ENTER",
+          "tick": 1340099
+        },
+        {
+          "key": "SPACE",
+          "tick": 1436899
+        },
+        {
+          "key": "ESC",
+          "tick": 2764732
+        },
+        {
+          "key": "ESC",
+          "tick": 3044858
+        },
+        {
+          "key": "ESC",
+          "tick": 3274444
+        },
+        {
+          "key": "ESC",
+          "tick": 3335300
+        },
+        {
+          "key": "E",
+          "tick": 3379012
+        }
+      ],
+      "mouse_left_click_count": 98,
+      "mouse_left_clicks": [
+        {
+          "button": "left",
+          "tick": 314767,
+          "x": 479,
+          "y": 387
+        },
+        {
+          "button": "left",
+          "tick": 351154,
+          "x": 479,
+          "y": 157
+        },
+        {
+          "button": "left",
+          "tick": 355484,
+          "x": 744,
+          "y": 157
+        },
+        {
+          "button": "left",
+          "tick": 364084,
+          "x": 811,
+          "y": 449
+        },
+        {
+          "button": "left",
+          "tick": 435357,
+          "x": 479,
+          "y": 322
+        },
+        {
+          "button": "left",
+          "tick": 506422,
+          "x": 461,
+          "y": 425
+        },
+        {
+          "button": "left",
+          "tick": 535552,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 539173,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 542783,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 559957,
+          "x": 815,
+          "y": 441
+        },
+        {
+          "button": "left",
+          "tick": 580645,
+          "x": 479,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 610362,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 615396,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 620470,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 736269,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 742121,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 747459,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 751349,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 774085,
+          "x": 479,
+          "y": 479
+        },
+        {
+          "button": "left",
+          "tick": 802645,
+          "x": 479,
+          "y": 360
+        },
+        {
+          "button": "left",
+          "tick": 808004,
+          "x": 479,
+          "y": 290
+        },
+        {
+          "button": "left",
+          "tick": 840976,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 845102,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 906398,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 908135,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 909961,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 913612,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 915445,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 917158,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 942677,
+          "x": 815,
+          "y": 441
+        },
+        {
+          "button": "left",
+          "tick": 973635,
+          "x": 479,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 1044270,
+          "x": 110,
+          "y": 447
+        },
+        {
+          "button": "left",
+          "tick": 1078248,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 1079956,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 1081657,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 1085401,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 1087213,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 1088900,
+          "x": 480,
+          "y": 480
+        },
+        {
+          "button": "left",
+          "tick": 1119550,
+          "x": 479,
+          "y": 363
+        },
+        {
+          "button": "left",
+          "tick": 1157529,
+          "x": 855,
+          "y": 265
+        },
+        {
+          "button": "left",
+          "tick": 1187642,
+          "x": 680,
+          "y": 323
+        },
+        {
+          "button": "left",
+          "tick": 1192107,
+          "x": 110,
+          "y": 432
+        },
+        {
+          "button": "left",
+          "tick": 1242447,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 1376743,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 1380776,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 1385236,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 1432697,
+          "x": 150,
+          "y": 200
+        },
+        {
+          "button": "left",
+          "tick": 1484669,
+          "x": 870,
+          "y": 441
+        },
+        {
+          "button": "left",
+          "tick": 1530731,
+          "x": 860,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 1589389,
+          "x": 872,
+          "y": 307
+        },
+        {
+          "button": "left",
+          "tick": 1632375,
+          "x": 480,
+          "y": 365
+        },
+        {
+          "button": "left",
+          "tick": 1637359,
+          "x": 480,
+          "y": 285
+        },
+        {
+          "button": "left",
+          "tick": 1687067,
+          "x": 806,
+          "y": 494
+        },
+        {
+          "button": "left",
+          "tick": 1692874,
+          "x": 480,
+          "y": 360
+        },
+        {
+          "button": "left",
+          "tick": 1740552,
+          "x": 480,
+          "y": 285
+        },
+        {
+          "button": "left",
+          "tick": 1801064,
+          "x": 480,
+          "y": 360
+        },
+        {
+          "button": "left",
+          "tick": 1802790,
+          "x": 480,
+          "y": 479
+        },
+        {
+          "button": "left",
+          "tick": 1910835,
+          "x": 860,
+          "y": 265
+        },
+        {
+          "button": "left",
+          "tick": 1954664,
+          "x": 812,
+          "y": 449
+        },
+        {
+          "button": "left",
+          "tick": 1992736,
+          "x": 860,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2064284,
+          "x": 860,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2125057,
+          "x": 480,
+          "y": 245
+        },
+        {
+          "button": "left",
+          "tick": 2129779,
+          "x": 865,
+          "y": 415
+        },
+        {
+          "button": "left",
+          "tick": 2189186,
+          "x": 480,
+          "y": 355
+        },
+        {
+          "button": "left",
+          "tick": 2193166,
+          "x": 480,
+          "y": 479
+        },
+        {
+          "button": "left",
+          "tick": 2322954,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2364149,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2367299,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2371338,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2375800,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2444721,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2521371,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2523484,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2529436,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2531475,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2535713,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2537776,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2655055,
+          "x": 479,
+          "y": 361
+        },
+        {
+          "button": "left",
+          "tick": 2727111,
+          "x": 479,
+          "y": 367
+        },
+        {
+          "button": "left",
+          "tick": 2807136,
+          "x": 640,
+          "y": 263
+        },
+        {
+          "button": "left",
+          "tick": 2829794,
+          "x": 480,
+          "y": 155
+        },
+        {
+          "button": "left",
+          "tick": 2833350,
+          "x": 750,
+          "y": 155
+        },
+        {
+          "button": "left",
+          "tick": 2837268,
+          "x": 810,
+          "y": 450
+        },
+        {
+          "button": "left",
+          "tick": 2859395,
+          "x": 810,
+          "y": 450
+        },
+        {
+          "button": "left",
+          "tick": 3050038,
+          "x": 640,
+          "y": 322
+        },
+        {
+          "button": "left",
+          "tick": 3088901,
+          "x": 479,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 3188493,
+          "x": 479,
+          "y": 356
+        },
+        {
+          "button": "left",
+          "tick": 3278039,
+          "x": 640,
+          "y": 205
+        },
+        {
+          "button": "left",
+          "tick": 3306594,
+          "x": 810,
+          "y": 450
+        },
+        {
+          "button": "left",
+          "tick": 3450783,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 3454869,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 3457813,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 3460217,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 3484146,
+          "x": 479,
+          "y": 476
+        },
+        {
+          "button": "left",
+          "tick": 3488993,
+          "x": 479,
+          "y": 380
+        },
+        {
+          "button": "left",
+          "tick": 3493725,
+          "x": 479,
+          "y": 476
+        },
+        {
+          "button": "left",
+          "tick": 3523257,
+          "x": 479,
+          "y": 476
+        },
+        {
+          "button": "left",
+          "tick": 3528103,
+          "x": 479,
+          "y": 476
+        }
+      ],
+      "mouse_move_hover_count": 0,
+      "path": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+      "records": 178,
+      "screens_observed_unique": [
+        "bar_round",
+        "boot",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings",
+        "title"
+      ],
+      "screenshot_count": 32,
+      "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+      "state_screen_sequence": [
+        {
+          "phase": "enter",
+          "raw": "probe_01",
+          "screen": "boot",
+          "tick": 32399
+        },
+        {
+          "phase": "replace",
+          "raw": "video_05",
+          "screen": "title",
+          "tick": 240554
+        },
+        {
+          "phase": "replace",
+          "raw": "settings_from_title",
+          "screen": "settings",
+          "tick": 319745
+        },
+        {
+          "phase": "replace",
+          "raw": "after_newgame_click",
+          "screen": "menu",
+          "tick": 440732
+        },
+        {
+          "phase": "replace",
+          "raw": "story_a1",
+          "screen": "cutscene",
+          "tick": 538924
+        },
+        {
+          "phase": "replace",
+          "raw": "event_drink_a",
+          "screen": "bar_round",
+          "tick": 880048
+        },
+        {
+          "phase": "replace",
+          "raw": "after_fade",
+          "screen": "result",
+          "tick": 2598109
+        },
+        {
+          "phase": "replace",
+          "raw": "ingame_pause4",
+          "screen": "pause",
+          "tick": 2793087
+        },
+        {
+          "phase": "replace",
+          "raw": "ingame_settings2",
+          "screen": "settings",
+          "tick": 2814719
+        },
+        {
+          "phase": "replace",
+          "raw": "to_title_dlg_b",
+          "screen": "pause",
+          "tick": 3058711
+        },
+        {
+          "phase": "replace",
+          "raw": "title_after_save_b",
+          "screen": "title",
+          "tick": 3100471
+        },
+        {
+          "phase": "replace",
+          "raw": "continue_load2",
+          "screen": "load",
+          "tick": 3196514
+        },
+        {
+          "phase": "replace",
+          "raw": "continue_load3",
+          "screen": "bar_round",
+          "tick": 3201844
+        },
+        {
+          "phase": "replace",
+          "raw": "deception_click_b",
+          "screen": "menu",
+          "tick": 3286117
+        },
+        {
+          "phase": "replace",
+          "raw": "explore_w3",
+          "screen": "search",
+          "tick": 3350537
+        }
+      ],
+      "summary": {
+        "final_screen": "search",
+        "result": "quit",
+        "tick": 3532767
+      }
+    },
+    {
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "header_original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "header_source": "original",
+      "id": "p49.boot_title",
+      "key_hold_count": 0,
+      "key_hold_events": 0,
+      "key_holds": [],
+      "key_press_count": 2,
+      "key_presses": [
+        {
+          "key": "ENTER",
+          "tick": 43536
+        },
+        {
+          "key": "SPACE",
+          "tick": 98124
+        }
+      ],
+      "mouse_left_click_count": 8,
+      "mouse_left_clicks": [
+        {
+          "button": "left",
+          "tick": 40899,
+          "x": 480,
+          "y": 367
+        },
+        {
+          "button": "left",
+          "tick": 61857,
+          "x": 878,
+          "y": 514
+        },
+        {
+          "button": "left",
+          "tick": 67102,
+          "x": 480,
+          "y": 388
+        },
+        {
+          "button": "left",
+          "tick": 71370,
+          "x": 480,
+          "y": 156
+        },
+        {
+          "button": "left",
+          "tick": 75432,
+          "x": 750,
+          "y": 156
+        },
+        {
+          "button": "left",
+          "tick": 79446,
+          "x": 810,
+          "y": 450
+        },
+        {
+          "button": "left",
+          "tick": 84035,
+          "x": 480,
+          "y": 323
+        },
+        {
+          "button": "left",
+          "tick": 87849,
+          "x": 461,
+          "y": 424
+        }
+      ],
+      "mouse_move_hover_count": 1,
+      "path": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+      "records": 32,
+      "screens_observed_unique": [
+        "boot",
+        "cutscene",
+        "menu",
+        "settings",
+        "title"
+      ],
+      "screenshot_count": 13,
+      "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+      "state_screen_sequence": [
+        {
+          "phase": "enter",
+          "raw": "lang_select",
+          "screen": "boot",
+          "tick": 37248
+        },
+        {
+          "phase": "replace",
+          "raw": "title",
+          "screen": "title",
+          "tick": 66506
+        },
+        {
+          "phase": "replace",
+          "raw": "settings_general",
+          "screen": "settings",
+          "tick": 70831
+        },
+        {
+          "phase": "replace",
+          "raw": "title",
+          "screen": "title",
+          "tick": 83408
+        },
+        {
+          "phase": "replace",
+          "raw": "difficulty",
+          "screen": "menu",
+          "tick": 87429
+        },
+        {
+          "phase": "replace",
+          "raw": "opening_quote",
+          "screen": "cutscene",
+          "tick": 97962
+        }
+      ],
+      "summary": {
+        "final_screen": "cutscene",
+        "result": "ok",
+        "tick": 102399
+      }
+    },
+    {
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "header_original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "header_source": "original",
+      "id": "p49.late_flow",
+      "key_hold_count": 3,
+      "key_hold_events": 3,
+      "key_holds": [
+        {
+          "key": "W",
+          "tick": 412574
+        },
+        {
+          "key": "W",
+          "tick": 415677
+        },
+        {
+          "key": "W",
+          "tick": 418760
+        }
+      ],
+      "key_press_count": 5,
+      "key_presses": [
+        {
+          "key": "ENTER",
+          "tick": 144084
+        },
+        {
+          "key": "E",
+          "tick": 333149
+        },
+        {
+          "key": "E",
+          "tick": 421543
+        },
+        {
+          "key": "ESC",
+          "tick": 2796875
+        },
+        {
+          "key": "ESC",
+          "tick": 3763081
+        }
+      ],
+      "mouse_left_click_count": 62,
+      "mouse_left_clicks": [
+        {
+          "button": "left",
+          "tick": 196119,
+          "x": 878,
+          "y": 514
+        },
+        {
+          "button": "left",
+          "tick": 287703,
+          "x": 479,
+          "y": 356
+        },
+        {
+          "button": "left",
+          "tick": 531432,
+          "x": 480,
+          "y": 300
+        },
+        {
+          "button": "left",
+          "tick": 568592,
+          "x": 480,
+          "y": 222
+        },
+        {
+          "button": "left",
+          "tick": 703443,
+          "x": 480,
+          "y": 470
+        },
+        {
+          "button": "left",
+          "tick": 741090,
+          "x": 492,
+          "y": 255
+        },
+        {
+          "button": "left",
+          "tick": 744601,
+          "x": 858,
+          "y": 432
+        },
+        {
+          "button": "left",
+          "tick": 846794,
+          "x": 478,
+          "y": 476
+        },
+        {
+          "button": "left",
+          "tick": 885662,
+          "x": 338,
+          "y": 380
+        },
+        {
+          "button": "left",
+          "tick": 934386,
+          "x": 478,
+          "y": 476
+        },
+        {
+          "button": "left",
+          "tick": 1000265,
+          "x": 338,
+          "y": 385
+        },
+        {
+          "button": "left",
+          "tick": 1004286,
+          "x": 478,
+          "y": 476
+        },
+        {
+          "button": "left",
+          "tick": 1147164,
+          "x": 337,
+          "y": 258
+        },
+        {
+          "button": "left",
+          "tick": 1392705,
+          "x": 333,
+          "y": 375
+        },
+        {
+          "button": "left",
+          "tick": 1396840,
+          "x": 333,
+          "y": 375
+        },
+        {
+          "button": "left",
+          "tick": 1446398,
+          "x": 480,
+          "y": 360
+        },
+        {
+          "button": "left",
+          "tick": 1449919,
+          "x": 480,
+          "y": 479
+        },
+        {
+          "button": "left",
+          "tick": 1485287,
+          "x": 492,
+          "y": 255
+        },
+        {
+          "button": "left",
+          "tick": 1488433,
+          "x": 858,
+          "y": 432
+        },
+        {
+          "button": "left",
+          "tick": 1584399,
+          "x": 858,
+          "y": 432
+        },
+        {
+          "button": "left",
+          "tick": 1644020,
+          "x": 480,
+          "y": 250
+        },
+        {
+          "button": "left",
+          "tick": 1647953,
+          "x": 480,
+          "y": 250
+        },
+        {
+          "button": "left",
+          "tick": 1706093,
+          "x": 480,
+          "y": 375
+        },
+        {
+          "button": "left",
+          "tick": 1710314,
+          "x": 480,
+          "y": 375
+        },
+        {
+          "button": "left",
+          "tick": 1761182,
+          "x": 480,
+          "y": 360
+        },
+        {
+          "button": "left",
+          "tick": 1765009,
+          "x": 480,
+          "y": 479
+        },
+        {
+          "button": "left",
+          "tick": 1822340,
+          "x": 492,
+          "y": 255
+        },
+        {
+          "button": "left",
+          "tick": 1824387,
+          "x": 858,
+          "y": 432
+        },
+        {
+          "button": "left",
+          "tick": 1864390,
+          "x": 858,
+          "y": 432
+        },
+        {
+          "button": "left",
+          "tick": 1925239,
+          "x": 480,
+          "y": 375
+        },
+        {
+          "button": "left",
+          "tick": 1928886,
+          "x": 480,
+          "y": 375
+        },
+        {
+          "button": "left",
+          "tick": 1988927,
+          "x": 480,
+          "y": 360
+        },
+        {
+          "button": "left",
+          "tick": 1990906,
+          "x": 480,
+          "y": 479
+        },
+        {
+          "button": "left",
+          "tick": 2055711,
+          "x": 300,
+          "y": 385
+        },
+        {
+          "button": "left",
+          "tick": 2059399,
+          "x": 858,
+          "y": 450
+        },
+        {
+          "button": "left",
+          "tick": 2110194,
+          "x": 858,
+          "y": 450
+        },
+        {
+          "button": "left",
+          "tick": 2193356,
+          "x": 860,
+          "y": 438
+        },
+        {
+          "button": "left",
+          "tick": 2301718,
+          "x": 425,
+          "y": 245
+        },
+        {
+          "button": "left",
+          "tick": 2305097,
+          "x": 860,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2310735,
+          "x": 860,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2390403,
+          "x": 335,
+          "y": 375
+        },
+        {
+          "button": "left",
+          "tick": 2394574,
+          "x": 335,
+          "y": 375
+        },
+        {
+          "button": "left",
+          "tick": 2448189,
+          "x": 720,
+          "y": 445
+        },
+        {
+          "button": "left",
+          "tick": 2550187,
+          "x": 330,
+          "y": 335
+        },
+        {
+          "button": "left",
+          "tick": 2554340,
+          "x": 330,
+          "y": 335
+        },
+        {
+          "button": "left",
+          "tick": 2600000,
+          "x": 480,
+          "y": 360
+        },
+        {
+          "button": "left",
+          "tick": 2602814,
+          "x": 480,
+          "y": 479
+        },
+        {
+          "button": "left",
+          "tick": 2667174,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2670960,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2675103,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2679188,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2757711,
+          "x": 480,
+          "y": 370
+        },
+        {
+          "button": "left",
+          "tick": 2829830,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2833483,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2837150,
+          "x": 480,
+          "y": 430
+        },
+        {
+          "button": "left",
+          "tick": 2902526,
+          "x": 640,
+          "y": 260
+        },
+        {
+          "button": "left",
+          "tick": 2945306,
+          "x": 482,
+          "y": 156
+        },
+        {
+          "button": "left",
+          "tick": 2948687,
+          "x": 749,
+          "y": 156
+        },
+        {
+          "button": "left",
+          "tick": 3034031,
+          "x": 815,
+          "y": 450
+        },
+        {
+          "button": "left",
+          "tick": 3037449,
+          "x": 815,
+          "y": 450
+        },
+        {
+          "button": "left",
+          "tick": 3066682,
+          "x": 640,
+          "y": 202
+        },
+        {
+          "button": "left",
+          "tick": 3870737,
+          "x": 640,
+          "y": 202
+        }
+      ],
+      "mouse_move_hover_count": 0,
+      "path": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+      "records": 106,
+      "screens_observed_unique": [
+        "bar_round",
+        "cutscene",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings",
+        "title"
+      ],
+      "screenshot_count": 21,
+      "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+      "state_screen_sequence": [
+        {
+          "phase": "enter",
+          "raw": "title_continue_available",
+          "screen": "title",
+          "tick": 212811
+        },
+        {
+          "phase": "replace",
+          "raw": "bar_explore_round2",
+          "screen": "bar_round",
+          "tick": 313391
+        },
+        {
+          "phase": "replace",
+          "raw": "talk_dialogue_bottom",
+          "screen": "search",
+          "tick": 433476
+        },
+        {
+          "phase": "replace",
+          "raw": "challenge_intro_table",
+          "screen": "bar_round",
+          "tick": 575528
+        },
+        {
+          "phase": "replace",
+          "raw": "rule_change_cutin_water_chaser",
+          "screen": "cutscene",
+          "tick": 2201274
+        },
+        {
+          "phase": "replace",
+          "raw": "bar_round_turn4_rule_active",
+          "screen": "bar_round",
+          "tick": 2304704
+        },
+        {
+          "phase": "replace",
+          "raw": "round_end_dialogue",
+          "screen": "result",
+          "tick": 2670537
+        },
+        {
+          "phase": "replace",
+          "raw": "in_game_pause_menu",
+          "screen": "pause",
+          "tick": 2833248
+        },
+        {
+          "phase": "replace",
+          "raw": "settings_general",
+          "screen": "settings",
+          "tick": 2905533
+        },
+        {
+          "phase": "replace",
+          "raw": "drunken_deception_deck",
+          "screen": "menu",
+          "tick": 3875699
+        }
+      ],
+      "summary": {
+        "final_screen": "menu",
+        "result": "quit",
+        "tick": 3875699
+      }
+    }
+  ],
+  "per_golden_gaps": [
+    {
+      "golden_id": "p02.full_flow",
+      "keyboard_holds": 7,
+      "keyboard_presses": 17,
+      "mouse_hover_moves": 0,
+      "mouse_left_clicks": 98,
+      "pointer_driven": true,
+      "pointer_share_of_inputs": 0.8033,
+      "reference_only_gate": false,
+      "screens_in_golden": [
+        "bar_round",
+        "boot",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings",
+        "title"
+      ],
+      "screens_missing_from_port_emitter": [
+        "bar_round",
+        "cutscene",
+        "load",
+        "menu",
+        "result",
+        "search"
+      ]
+    },
+    {
+      "golden_id": "p49.boot_title",
+      "keyboard_holds": 0,
+      "keyboard_presses": 2,
+      "mouse_hover_moves": 1,
+      "mouse_left_clicks": 8,
+      "pointer_driven": true,
+      "pointer_share_of_inputs": 0.8182,
+      "reference_only_gate": false,
+      "screens_in_golden": [
+        "boot",
+        "cutscene",
+        "menu",
+        "settings",
+        "title"
+      ],
+      "screens_missing_from_port_emitter": [
+        "cutscene",
+        "menu"
+      ]
+    },
+    {
+      "golden_id": "p49.late_flow",
+      "keyboard_holds": 3,
+      "keyboard_presses": 5,
+      "mouse_hover_moves": 0,
+      "mouse_left_clicks": 62,
+      "pointer_driven": true,
+      "pointer_share_of_inputs": 0.8857,
+      "reference_only_gate": false,
+      "screens_in_golden": [
+        "bar_round",
+        "cutscene",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings",
+        "title"
+      ],
+      "screens_missing_from_port_emitter": [
+        "bar_round",
+        "cutscene",
+        "menu",
+        "result",
+        "search"
+      ]
+    }
+  ],
+  "port_diffs": {
+    "exact": {
+      "failed": 6,
+      "pairs": 6,
+      "passed": 0,
+      "results": [
+        {
+          "actual_sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 178,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 238,
+            "missing_records": 177,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p02.full_flow",
+          "golden_sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 177
+          },
+          "mismatches_total": 238,
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "exact",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 178,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 238,
+            "missing_records": 177,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p02.full_flow",
+          "golden_sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 177
+          },
+          "mismatches_total": 238,
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "exact",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 32,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 92,
+            "missing_records": 31,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p49.boot_title",
+          "golden_sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 31
+          },
+          "mismatches_total": 92,
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "exact",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 1,
+            "extra_records": 58,
+            "float_fields_compared": 0,
+            "golden_records": 32,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 193,
+            "missing_records": 30,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p49.boot_title",
+          "golden_sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 58,
+            "field_extra": 92,
+            "field_missing": 10,
+            "header_mismatch": 2,
+            "missing_record": 30,
+            "value_mismatch": 1
+          },
+          "mismatches_total": 193,
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "exact",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 106,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 166,
+            "missing_records": 105,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p49.late_flow",
+          "golden_sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 105
+          },
+          "mismatches_total": 166,
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "exact",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 106,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 166,
+            "missing_records": 105,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p49.late_flow",
+          "golden_sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 105
+          },
+          "mismatches_total": 166,
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "exact",
+          "rc": 1
+        }
+      ]
+    },
+    "runtime": {
+      "failed": 6,
+      "pairs": 6,
+      "passed": 0,
+      "results": [
+        {
+          "actual_sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 178,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 238,
+            "missing_records": 177,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p02.full_flow",
+          "golden_sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 177
+          },
+          "mismatches_total": 238,
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "runtime",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 178,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 238,
+            "missing_records": 177,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p02.full_flow",
+          "golden_sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 177
+          },
+          "mismatches_total": 238,
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "runtime",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 32,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 92,
+            "missing_records": 31,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p49.boot_title",
+          "golden_sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 31
+          },
+          "mismatches_total": 92,
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "runtime",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 1,
+            "extra_records": 58,
+            "float_fields_compared": 0,
+            "golden_records": 32,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 193,
+            "missing_records": 30,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p49.boot_title",
+          "golden_sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 58,
+            "field_extra": 92,
+            "field_missing": 10,
+            "header_mismatch": 2,
+            "missing_record": 30,
+            "value_mismatch": 1
+          },
+          "mismatches_total": 193,
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "runtime",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 106,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 166,
+            "missing_records": 105,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p49.late_flow",
+          "golden_sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 105
+          },
+          "mismatches_total": 166,
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "runtime",
+          "rc": 1
+        },
+        {
+          "actual_sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 106,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 166,
+            "missing_records": 105,
+            "numeric_fields_compared": 0
+          },
+          "error": null,
+          "golden_id": "p49.late_flow",
+          "golden_sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 105
+          },
+          "mismatches_total": 166,
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "runtime",
+          "rc": 1
+        }
+      ]
+    }
+  },
+  "port_replay_capability": {
+    "boot_sequence_title_actions_seen": [
+      "Continue",
+      "Exit",
+      "NewGame",
+      "Settings"
+    ],
+    "boot_sequence_title_menu_items_present": true,
+    "input_script_grammar_commands": [
+      "hold",
+      "idle",
+      "keys",
+      "pad",
+      "padhold",
+      "padpress",
+      "press",
+      "stick",
+      "trigger"
+    ],
+    "input_script_mentions_mouse_literal": false,
+    "input_script_path": "src/runtime/input_script.cpp",
+    "input_script_pointer_commands": [],
+    "mouse_pointer_injection_supported": false,
+    "replay_spec_producer_supported_keys": [
+      "script_lines",
+      "extra_args",
+      "width",
+      "height"
+    ],
+    "runner_runtime_app_screen_map": [
+      "gameplay",
+      "pause",
+      "settings",
+      "title"
+    ],
+    "runner_runtime_boot_screen_map": [
+      "boot_checks",
+      "boot_logo",
+      "boot_notice",
+      "error",
+      "language_select",
+      "loading",
+      "splash"
+    ],
+    "runtime_app_title_newgame_continue_direct_to_gameplay": true,
+    "runtime_emittable_canonical_screens": [
+      "boot",
+      "error",
+      "gameplay",
+      "pause",
+      "settings",
+      "title"
+    ]
+  },
+  "port_traces": [
+    {
+      "bytes": 8469,
+      "header": {
+        "capture_tool": "dg_runtime",
+        "scenario": "p89_port_p02_full_flow",
+        "screens": [
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "source": "port"
+      },
+      "input_context": [
+        {
+          "key": "Enter",
+          "same_tick_from": "boot",
+          "same_tick_state": "title",
+          "screen_before_or_at": "title",
+          "state_before_or_at": "title",
+          "tick": 136525
+        },
+        {
+          "key": "Enter",
+          "same_tick_from": "title",
+          "same_tick_state": "gameplay",
+          "screen_before_or_at": "gameplay",
+          "state_before_or_at": "gameplay",
+          "tick": 138696
+        }
+      ],
+      "input_count": 2,
+      "records": 60,
+      "sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+      "state_screens": [
+        "boot",
+        "boot",
+        "boot",
+        "boot",
+        "title",
+        "gameplay"
+      ],
+      "state_sequence": [
+        {
+          "from": null,
+          "raw": "loading",
+          "screen": "boot",
+          "tick": 1
+        },
+        {
+          "from": null,
+          "raw": "boot_notice",
+          "screen": "boot",
+          "tick": 50
+        },
+        {
+          "from": null,
+          "raw": "boot_logo",
+          "screen": "boot",
+          "tick": 800
+        },
+        {
+          "from": null,
+          "raw": "language_select",
+          "screen": "boot",
+          "tick": 41342
+        },
+        {
+          "from": "boot",
+          "raw": "title",
+          "screen": "title",
+          "tick": 136525
+        },
+        {
+          "from": "title",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "tick": 138696
+        }
+      ],
+      "summary": {
+        "final_screen": "gameplay",
+        "result": "ok",
+        "tick": 300000
+      },
+      "trace": "p89.port.p02_full_flow.jsonl"
+    },
+    {
+      "bytes": 8388,
+      "header": {
+        "capture_tool": "dg_runtime",
+        "scenario": "p89_port_p49_boot_title",
+        "screens": [
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "source": "port"
+      },
+      "input_context": [
+        {
+          "key": "Enter",
+          "same_tick_from": "boot",
+          "same_tick_state": "title",
+          "screen_before_or_at": "title",
+          "state_before_or_at": "title",
+          "tick": 43537
+        },
+        {
+          "key": "Space",
+          "same_tick_from": "title",
+          "same_tick_state": "gameplay",
+          "screen_before_or_at": "gameplay",
+          "state_before_or_at": "gameplay",
+          "tick": 98125
+        }
+      ],
+      "input_count": 2,
+      "records": 60,
+      "sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+      "state_screens": [
+        "boot",
+        "boot",
+        "boot",
+        "boot",
+        "title",
+        "gameplay"
+      ],
+      "state_sequence": [
+        {
+          "from": null,
+          "raw": "loading",
+          "screen": "boot",
+          "tick": 1
+        },
+        {
+          "from": null,
+          "raw": "boot_notice",
+          "screen": "boot",
+          "tick": 50
+        },
+        {
+          "from": null,
+          "raw": "boot_logo",
+          "screen": "boot",
+          "tick": 800
+        },
+        {
+          "from": null,
+          "raw": "language_select",
+          "screen": "boot",
+          "tick": 41342
+        },
+        {
+          "from": "boot",
+          "raw": "title",
+          "screen": "title",
+          "tick": 43537
+        },
+        {
+          "from": "title",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "tick": 98125
+        }
+      ],
+      "summary": {
+        "final_screen": "gameplay",
+        "result": "ok",
+        "tick": 102399
+      },
+      "trace": "p89.port.p49_boot_title.jsonl"
+    }
+  ],
+  "replay_specs": [
+    {
+      "dropped_keyboard_press_count": 15,
+      "dropped_keyboard_presses": [
+        "E",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ESC",
+        "ESC",
+        "ESC",
+        "ESC",
+        "SPACE"
+      ],
+      "dropped_mouse_hover_moves": 0,
+      "dropped_mouse_left_clicks": 98,
+      "extra_args": [
+        "--backend=null"
+      ],
+      "golden_final_screen": "search",
+      "golden_holds": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "golden_id": "p02.full_flow",
+      "golden_keyboard_press_count": 17,
+      "golden_keyboard_presses": [
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "SPACE",
+        "ESC",
+        "ESC",
+        "ESC",
+        "ESC",
+        "E"
+      ],
+      "golden_mouse_hover_moves": 0,
+      "golden_mouse_left_clicks": 98,
+      "golden_result": "quit",
+      "golden_summary_tick": 3532767,
+      "height": 90,
+      "id": "p89.port.p02_full_flow",
+      "keyboard_press_sequence_equal": false,
+      "producer": "dg-runtime",
+      "replayed_keyboard_press_count": 2,
+      "replayed_keyboard_presses": [
+        "ENTER",
+        "ENTER"
+      ],
+      "replayed_keys": [
+        "enter",
+        "enter"
+      ],
+      "scenario": "p89_port_p02_full_flow",
+      "script_lines": [
+        "idle 136524",
+        "keys enter",
+        "keys none",
+        "idle 2169",
+        "keys enter",
+        "keys none",
+        "idle 161303"
+      ],
+      "script_ops": [
+        "idle",
+        "keys"
+      ],
+      "spec": "p89.port.p02_full_flow.replay.json",
+      "spec_sha256": "3f8716c5d586f9acd8472f619bc2b8a19228369656be4b54a962da3c871ac168",
+      "tick_rate": 1000,
+      "tick_truncated_vs_golden": true,
+      "ticks": 300000,
+      "width": 160
+    },
+    {
+      "dropped_keyboard_press_count": 0,
+      "dropped_keyboard_presses": [],
+      "dropped_mouse_hover_moves": 1,
+      "dropped_mouse_left_clicks": 8,
+      "extra_args": [
+        "--backend=null"
+      ],
+      "golden_final_screen": "cutscene",
+      "golden_holds": [],
+      "golden_id": "p49.boot_title",
+      "golden_keyboard_press_count": 2,
+      "golden_keyboard_presses": [
+        "ENTER",
+        "SPACE"
+      ],
+      "golden_mouse_hover_moves": 1,
+      "golden_mouse_left_clicks": 8,
+      "golden_result": "ok",
+      "golden_summary_tick": 102399,
+      "height": 90,
+      "id": "p89.port.p49_boot_title",
+      "keyboard_press_sequence_equal": true,
+      "producer": "dg-runtime",
+      "replayed_keyboard_press_count": 2,
+      "replayed_keyboard_presses": [
+        "ENTER",
+        "SPACE"
+      ],
+      "replayed_keys": [
+        "enter",
+        "space"
+      ],
+      "scenario": "p89_port_p49_boot_title",
+      "script_lines": [
+        "idle 43536",
+        "keys enter",
+        "keys none",
+        "idle 54586",
+        "keys space",
+        "keys none",
+        "idle 4273"
+      ],
+      "script_ops": [
+        "idle",
+        "keys"
+      ],
+      "spec": "p89.port.p49_boot_title.replay.json",
+      "spec_sha256": "aee61b98da3295e0e4e09d04a8b4f5fcfd2c59841b710fbf5f3e8c1ae3d680da",
+      "tick_rate": 1000,
+      "tick_truncated_vs_golden": false,
+      "ticks": 102399,
+      "width": 160
+    }
+  ],
+  "root_causes": [
+    "Original goldens' navigation is pointer-driven: all 3 reference captures contain left-click events (p02 98, p49.boot_title 8, p49.late_flow 62) plus hover moves, encoded by import_original_capture.py as capture.mouse event records (not replayable input).",
+    "The p14 port replay grammar (src/runtime/input_script.cpp) supports only idle/keys/pad commands and has no mouse/pointer injection; p89 port replay specs therefore replay only the keyboard key presses (p49.boot_title ENTER,SPACE; p02 first two ENTERs) and drop every mouse click.",
+    "The dg_runtime host state graph lacks the original screens/states: runner.py maps runtime states to canonical screens only for title/gameplay/pause/settings plus boot_checks/splash/loading/boot_notice/boot_logo/language_select -> boot (and error); menu/cutscene/bar_round/search/result/load are not emittable by the host runtime.",
+    "runtime_app.cpp routes TitleAction::NewGame/Continue straight to make_gameplay_state (no difficulty/menu or opening-quote/cutscene states), so the p49.boot_title replay's SPACE at tick 98125 confirms NewGame -> gameplay whereas the original's SPACE at tick 98124 occurs in opening_quote cutscene after 8 mouse-driven transitions (title->settings->title->difficulty->opening_quote).",
+    "The p02 replay is additionally tick-truncated: 300000 ticks vs the original 3532767 ms capture (runner validator cap 1000000 ticks), so only the first two ENTER presses are replayed."
+  ],
+  "schema": "dgps4.p89_agent6_gap_analysis/1",
+  "tool": "tools/parity_audit/p89_agent6_audit.py gaps",
+  "verdict": "ORIGINAL_PARITY_GAP_CONFIRMED_BY_INDEPENDENT_AUDIT"
+}

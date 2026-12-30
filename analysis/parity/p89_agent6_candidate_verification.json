@@ -1,0 +1,279 @@
+{
+  "checks": [
+    {
+      "detail": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+      "name": "manifest_sha256_matches_expected",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "manifest_9_entries_3_original_6_synthetic",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "manifest_records_446",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "originals_reference_only_gate_false",
+      "pass": true
+    },
+    {
+      "detail": [
+        {
+          "bytes": 27434,
+          "expected_sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+          "path": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+          "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+          "sha_matches": true
+        },
+        {
+          "bytes": 6920,
+          "expected_sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+          "path": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+          "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+          "sha_matches": true
+        },
+        {
+          "bytes": 17896,
+          "expected_sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+          "path": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+          "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+          "sha_matches": true
+        }
+      ],
+      "name": "original_golden_files_match_pinned_hashes",
+      "pass": true
+    },
+    {
+      "detail": {
+        "coverage_gaps": [],
+        "entries_total": 9,
+        "gate_entries": 6,
+        "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+        "pass": true,
+        "rc": 0,
+        "records_total": 446,
+        "sources": {
+          "original": 3,
+          "synthetic": 6
+        }
+      },
+      "name": "validate-manifest-cli-pass-9-entries",
+      "pass": true
+    },
+    {
+      "detail": {
+        "rc": 0,
+        "tail": [
+          "OK p02.full_flow sha256=703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5 bytes=27434 records=178",
+          "OK p49.boot_title sha256=9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23 bytes=6920 records=32",
+          "OK p49.late_flow sha256=48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745 bytes=17896 records=106",
+          "RESULT PASS"
+        ]
+      },
+      "name": "import-original-capture-check-pass",
+      "pass": true
+    },
+    {
+      "detail": {
+        "bytes": 4305493,
+        "path": "C:\\dgps4-a6\\work\\build-cand\\bin\\dg_runtime.exe",
+        "sha256": "fbcdf83b1ab94776f35166c508ef856d8a694d6718e71bae5b893b943b9658ad"
+      },
+      "name": "host_binary_present",
+      "pass": true
+    },
+    {
+      "detail": {
+        "coverage_gaps": [],
+        "coverage_ok": true,
+        "entries_total": 9,
+        "gate_entries_failed": 0,
+        "gate_entries_passed": 6,
+        "host_smoke": {
+          "deterministic": true,
+          "final_screen": "gameplay",
+          "mismatches": 0,
+          "pass": true,
+          "records": 41,
+          "screens": [
+            "boot",
+            "title",
+            "gameplay"
+          ],
+          "sha256": "dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d"
+        },
+        "loaded_by_source": {
+          "original": 3,
+          "synthetic": 6
+        },
+        "loaded_only": 3,
+        "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+        "pass": true,
+        "rc": 0,
+        "require_original": true
+      },
+      "name": "gate-require-original-host-smoke-pass",
+      "pass": true
+    },
+    {
+      "detail": {
+        "committed_sha256": "391d5b3f20b0bdcf8267c7f6656e9452e08625a6dd1f658a59b65d1cce94062e",
+        "diff": {},
+        "host_smoke_diff": {}
+      },
+      "name": "gate-result-matches-committed-p89_gate_report",
+      "pass": true
+    },
+    {
+      "detail": {
+        "elapsed_s": 1.57,
+        "rc": 0,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 55 tests in 1.396s",
+          "",
+          "OK (skipped=1)"
+        ]
+      },
+      "name": "unittest-tests.parity.test_parity-pass",
+      "pass": true
+    },
+    {
+      "detail": {
+        "elapsed_s": 3.26,
+        "rc": 0,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 11 tests in 3.130s",
+          "",
+          "OK"
+        ]
+      },
+      "name": "unittest-tests.parity.test_import_original_capture-pass",
+      "pass": true
+    }
+  ],
+  "checks_passed": 12,
+  "checks_total": 12,
+  "gate": {
+    "coverage_gaps": [],
+    "coverage_ok": true,
+    "entries_total": 9,
+    "gate_entries_failed": 0,
+    "gate_entries_passed": 6,
+    "host_smoke": {
+      "deterministic": true,
+      "final_screen": "gameplay",
+      "mismatches": 0,
+      "pass": true,
+      "records": 41,
+      "screens": [
+        "boot",
+        "title",
+        "gameplay"
+      ],
+      "sha256": "dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d"
+    },
+    "loaded_by_source": {
+      "original": 3,
+      "synthetic": 6
+    },
+    "loaded_only": 3,
+    "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "pass": true,
+    "rc": 0,
+    "require_original": true
+  },
+  "generated_by": "agent-6 (p89 helper)",
+  "git_head": "890d7b8bceefdf1aeaf585f7be9f4bef2dd9d792",
+  "git_tracked_dirty": false,
+  "import_original_capture_check": {
+    "rc": 0,
+    "tail": [
+      "OK p02.full_flow sha256=703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5 bytes=27434 records=178",
+      "OK p49.boot_title sha256=9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23 bytes=6920 records=32",
+      "OK p49.late_flow sha256=48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745 bytes=17896 records=106",
+      "RESULT PASS"
+    ]
+  },
+  "manifest": {
+    "entries_original": 3,
+    "entries_synthetic": 6,
+    "entries_total": 9,
+    "original_gate_false_all": true,
+    "original_ids": [
+      "p02.full_flow",
+      "p49.boot_title",
+      "p49.late_flow"
+    ],
+    "records_total": 446,
+    "sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "synthetic_gate_true_all": true
+  },
+  "ok": true,
+  "originals": [
+    {
+      "bytes": 27434,
+      "expected_sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+      "path": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+      "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+      "sha_matches": true
+    },
+    {
+      "bytes": 6920,
+      "expected_sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+      "path": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+      "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+      "sha_matches": true
+    },
+    {
+      "bytes": 17896,
+      "expected_sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+      "path": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+      "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+      "sha_matches": true
+    }
+  ],
+  "schema": "dgps4.p89_agent6_candidate_verification/1",
+  "tool": "tools/parity_audit/p89_agent6_audit.py candidate",
+  "tree": "C:\\dgps4-a6\\work\\pushed",
+  "unittests": {
+    "tests.parity.test_import_original_capture": {
+      "elapsed_s": 3.26,
+      "rc": 0,
+      "tail": [
+        "----------------------------------------------------------------------",
+        "Ran 11 tests in 3.130s",
+        "",
+        "OK"
+      ]
+    },
+    "tests.parity.test_parity": {
+      "elapsed_s": 1.57,
+      "rc": 0,
+      "tail": [
+        "----------------------------------------------------------------------",
+        "Ran 55 tests in 1.396s",
+        "",
+        "OK (skipped=1)"
+      ]
+    }
+  },
+  "validate_manifest": {
+    "coverage_gaps": [],
+    "entries_total": 9,
+    "gate_entries": 6,
+    "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "pass": true,
+    "rc": 0,
+    "records_total": 446,
+    "sources": {
+      "original": 3,
+      "synthetic": 6
+    }
+  }
+}
