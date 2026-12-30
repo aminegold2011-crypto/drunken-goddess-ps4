@@ -48,10 +48,11 @@ evidence `taming/assets/agent25_ref_audit/evidence/baseline_audit_summary.json`)
   (875,343 B, LF-only, no BOM), identical in export-inner and prepared project.
 * **Render-reference fields** (all 9 scenes): `m_LightingDataAsset` = 9 total,
   **9 builtin** (`{fileID: 20201, guid: 0000000000000000f000000000000000,
-  type: 0}`, Unity default resources — not missing); `m_LightingSettings` = 9
+  type: 0}`, `unity_builtin_extra` — not missing); `m_LightingSettings` = 9
   null (`{fileID: 0}`); `m_Font` = 817 total, **798 resolved** to exported
-  Font assets, **19 builtin** (`fileID: 10102` default Arial), **0 unresolved**.
-  12 Font assets exported.
+  Font assets, **19 builtin** (`{fileID: 10102, guid:
+  0000000000000000e000000000000000, type: 0}`, `unity_default_resources`
+  default Arial), **0 unresolved**. 12 Font assets exported.
 * **TMP font assets** (9 total: 2 static, 7 dynamic):
   * Static `LiberationSans SDF.asset` (meta `af8e43fa...`, 250 glyphs / 250
     chars, fallback -> `LiberationSans SDF - Fallback`; atlas
@@ -82,6 +83,20 @@ evidence `taming/assets/agent25_ref_audit/evidence/baseline_audit_summary.json`)
   Sprites.png` 242,247 B, `DropCap Numbers.png` 53,926 B). `TMP Settings.asset`
   all refs resolve (default font `LiberationSans SDF`, default sprite
   `EmojiOne`, default stylesheet, line-breaking assets).
+  **Latent case-sensitivity finding (manual, not currently exercised)**: TMP
+  Settings resource paths are title-case (`Fonts & Materials/`, `Sprite Assets/`,
+  `Color Gradient Presets/`) while actual `Resources/` directories are lowercase
+  (`fonts & materials/`, `sprite assets/`, `color gradient presets/`);
+  `m_StyleSheetsResourcePath` is empty while `style sheets/` exists. TMP
+  3.2.0-pre.15 loads via these paths only for rich-text `<font=...>` (L7407,
+  L7440, L7504), `<gradient=...>` (L7794) and `<sprite=...>` (L7988) in
+  `TMP_Text.cs`; no runtime load reference was found for
+  `styleSheetsResourcePath` (getter `TMP_Settings.cs:376-381`). Full scan found
+  **0** `<font=`, `<sprite=`, `<style=`, `<gradient=` tags in Assets
+  text/scripts; only `<b>` (10) and `<color=...>` (90) in
+  `Resources/localization/MassageTexts.txt`. Latent iOS-only case-sensitivity
+  risk; recommended overlay cleanup is lowercasing the three configured paths
+  (no runtime failure observed on this data).
 * **Placeholder scan**: 898 PNGs, all valid headers, 0 corrupt. 8 one-pixel
   PNGs = 7 dynamic TMP cleared atlases + `Texture2D/White1px.png` (89 B, 1x1
   RGB raw `00ffffff` opaque white, referenced by `Sprite/White1px.asset`;

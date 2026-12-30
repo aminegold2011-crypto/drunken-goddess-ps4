@@ -328,6 +328,15 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(mf["by_status"], {"resolved": 1})
         ld = r["render_ref_fields"]["m_LightingDataAsset"]
         self.assertEqual(ld["by_status"], {"builtin": 1})
+        self.assertEqual(ld["by_target"], {"builtin:builtin:unity_builtin_extra:fileID=20201": 1})
+        self.assertEqual(
+            audit.BUILTIN_GUIDS["0000000000000000e000000000000000"],
+            "builtin:unity_default_resources",
+        )
+        self.assertEqual(
+            audit.BUILTIN_GUIDS["0000000000000000f000000000000000"],
+            "builtin:unity_builtin_extra",
+        )
         ls = r["render_ref_fields"]["m_LightingSettings"]
         self.assertEqual(ls["by_status"], {"null_reference": 1})
         # baseline issues

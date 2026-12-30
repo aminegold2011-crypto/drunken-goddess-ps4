@@ -35,8 +35,8 @@ from collections import defaultdict
 
 SCHEMA = "taming-tam05-agent25-render-audit-v3"
 BUILTIN_GUIDS = {
-    "0000000000000000e000000000000000": "builtin:unity_builtin_extra",
-    "0000000000000000f000000000000000": "builtin:unity_default_resources",
+    "0000000000000000e000000000000000": "builtin:unity_default_resources",
+    "0000000000000000f000000000000000": "builtin:unity_builtin_extra",
     "0000000000000000d000000000000000": "builtin:unity_editor_resources",
 }
 TMP_FONT_SCRIPT_NAMES = {"Unity.TextMeshPro.dll"}

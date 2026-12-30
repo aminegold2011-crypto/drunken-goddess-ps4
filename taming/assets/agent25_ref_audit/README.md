@@ -111,12 +111,13 @@ python -m unittest discover -s taming\assets\agent25_ref_audit -p "test_*.py" -v
   MonoBehaviours above). 0 other unresolved GUIDs.
 * Render fields across all 9 scenes:
   * `m_LightingDataAsset`: 9 total, 9 `builtin` (`{fileID: 20201, guid:
-    0000000000000000f000000000000000, type: 0}`, Unity default resources) — not
+    0000000000000000f000000000000000, type: 0}`, `unity_builtin_extra`) - not
     missing.
   * `m_LightingSettings`: 9 total, 9 null (`{fileID: 0}`).
   * `m_Font`: 817 total, 798 resolved to exported Font assets, 19 `builtin`
-    (`fileID: 10102`, default Arial); 0 unresolved. 12 exported Font assets
-    total.
+    (`{fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}`,
+    `unity_default_resources` default Arial); 0 unresolved. 12 exported Font
+    assets total.
 * Materials/shaders (owner overlay scope, not modified here): 54 materials,
   54 shader GUIDs resolved, 58/58 material texture refs resolved, 20 refs point
   to the 7 intentionally cleared dynamic TMP atlases (classified `INFO`, not
@@ -140,7 +141,18 @@ python -m unittest discover -s taming\assets\agent25_ref_audit -p "test_*.py" -v
   (14/14), `EmojiOne` (16/16) sprite characters/glyphs; materials and 512x512
   sprite-sheet PNGs resolve. `Resources/TMP Settings.asset`: all refs resolve
   (default font `LiberationSans SDF`, sprite `EmojiOne`, stylesheet, line-breaking
-  assets).
+  assets). Manual settings-path audit (latent, not currently exercised): the
+  serialized paths use title case (`Fonts & Materials/`, `Sprite Assets/`,
+  `Color Gradient Presets/`) while the actual `Resources/` directories are
+  lowercase (`fonts & materials/`, `sprite assets/`, `color gradient presets/`);
+  `m_StyleSheetsResourcePath` is empty (actual `style sheets/`). TMP 3.2.0-pre.15
+  `TMP_Text.cs` L7407/7440/7504/7794/7988 uses these settings paths only for
+  rich-text `<font=...>`, `<sprite=...>`, `<gradient=...>` (and material `<font>`)
+  `Resources.Load`; a full scan found **0** occurrences of those resource-loading
+  tags in Assets text/scripts (only `<b>` and `<color=...>` in
+  `localization/MassageTexts.txt`), so this is a latent iOS case-sensitive risk,
+  not a current missing-reference error. Recommended overlay cleanup: lowercase
+  the three settings paths.
 * PNG scan: 898 PNGs, valid headers, 0 corrupted; 8 one-pixel PNGs = 7 dynamic
   TMP cleared atlases + `Texture2D/White1px.png` (89 B, 1x1 RGB opaque white
   `00ffffff`, referenced by `Sprite/White1px.asset`; classified
