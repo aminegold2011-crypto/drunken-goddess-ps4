@@ -33,8 +33,14 @@ struct Ps4RuntimeConfig {
   // /app0/assets/prepared_movies_manifest.json and
   // /app0/prepared_movies_manifest.json.
   std::string movies_manifest_path;
-  // Empty resolves /data/DrunkenGoddessReflux/save on PS4.
+  // Empty resolves /data/DrunkenGoddessReflux on PS4 (the DGRS persistence
+  // layout appends save/... and config/... beneath it).
   std::string save_root_override;
+  // When non-empty, input is replayed from this .dgrp/JSON replay file through
+  // dg::ps4app::ReplayRuntimeInput instead of opening a physical DualShock 4
+  // (console replay / deterministic bring-up, --replay PATH).  Invalid replay
+  // files fail prepareTitle(); reaching the end of the replay requests exit.
+  std::string replay_path;
   // Called after every stepped frame (frame index, observed frame duration).
   std::function<void(std::uint64_t, std::uint64_t)> frame_observer;
 };

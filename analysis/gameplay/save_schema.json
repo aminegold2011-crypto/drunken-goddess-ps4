@@ -9033,11 +9033,11 @@
   ],
   "ps4_storage_plan": {
     "status": "proposed clean-room format; not run on PS4 hardware in b08",
-    "root": "/data/DGR-PS4",
-    "root_notes": "Use the writable per-title homebrew storage area. Path resolution is isolated in one runtime module so the exact mount (/data/DGR-PS4 or a per-title directory) can be confirmed on target hardware. Never read or write original Windows Saved/ paths.",
+    "root": "/data/DrunkenGoddessReflux",
+    "root_notes": "Use the writable per-title homebrew storage area. Path resolution is isolated in one runtime module so the exact mount (/data/DrunkenGoddessReflux or a per-title directory) can be confirmed on target hardware. Never read or write original Windows Saved/ paths.",
     "files": [
       {
-        "path": "/data/DGR-PS4/save/profile.sav",
+        "path": "/data/DrunkenGoddessReflux/save/profile.sav",
         "replaces": "Normal-mode BCS_SaveGame (NormalSaveData) + embedded BCS_SearchSaveState",
         "contents": [
           "SaveDataVersion (schema version)",
@@ -9048,7 +9048,7 @@
         "format": "DGRS binary envelope with JSON payload (UTF-8)"
       },
       {
-        "path": "/data/DGR-PS4/save/challenge.sav",
+        "path": "/data/DrunkenGoddessReflux/save/challenge.sav",
         "replaces": "Challenge-mode BCS_SaveGame (ChallengeSaveData) challenge fields",
         "contents": [
           "SaveDataVersion",
@@ -9062,7 +9062,7 @@
         "format": "DGRS binary envelope with JSON payload (UTF-8)"
       },
       {
-        "path": "/data/DGR-PS4/save/system.sav",
+        "path": "/data/DrunkenGoddessReflux/save/system.sav",
         "replaces": "BCS_SystemSaveGame / SystemData candidate",
         "contents": [
           "schemaVersion",
@@ -9074,7 +9074,7 @@
         "format": "DGRS binary envelope with JSON payload (UTF-8)"
       },
       {
-        "path": "/data/DGR-PS4/config/settings.sav",
+        "path": "/data/DrunkenGoddessReflux/config/settings.sav",
         "replaces": "BCS_GameUserSettings (GameUserSettings.ini equivalent)",
         "contents": [
           "text speed",
@@ -9089,7 +9089,7 @@
         "format": "DGRS binary envelope with JSON payload (UTF-8)"
       },
       {
-        "path": "/data/DGR-PS4/config/achievements.sav",
+        "path": "/data/DrunkenGoddessReflux/config/achievements.sav",
         "replaces": "BCS_AchievementSubsystem local records/stats + pending queue",
         "contents": [
           "records: id -> {unlocked, unlockedAtUtc, pending}",
@@ -9098,7 +9098,7 @@
         "format": "DGRS binary envelope with JSON payload (UTF-8)"
       },
       {
-        "path": "/data/DGR-PS4/config/benchmark_in_progress.txt",
+        "path": "/data/DrunkenGoddessReflux/config/benchmark_in_progress.txt",
         "replaces": "BacchusBenchmarkInProgress.txt",
         "contents": [
           "marker text; removed on clean completion"

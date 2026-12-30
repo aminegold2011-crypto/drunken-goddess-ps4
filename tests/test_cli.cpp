@@ -179,6 +179,20 @@ TEST_CASE("cli.errors_and_passthrough") {
   REQUIRE(dash_positional.ok);
   REQUIRE(dash_positional.options.passthrough.size() == static_cast<std::size_t>(1));
   CHECK_EQ(dash_positional.options.passthrough[0], "-");
+
+  // PS4 runtime pass-through options (task p27).
+  const auto ps4_opts = parse_cli(
+      {"--replay", "run.dgrp", "--save-root=/data/DrunkenGoddessReflux"});
+  REQUIRE(ps4_opts.ok);
+  REQUIRE(ps4_opts.options.passthrough.size() == static_cast<std::size_t>(3));
+  CHECK_EQ(ps4_opts.options.passthrough[0], "--replay");
+  CHECK_EQ(ps4_opts.options.passthrough[1], "run.dgrp");
+  CHECK_EQ(ps4_opts.options.passthrough[2], "--save-root=/data/DrunkenGoddessReflux");
+
+  CHECK(!parse_cli({"--replay"}).ok);
+  CHECK(!parse_cli({"--replay="}).ok);
+  CHECK(!parse_cli({"--save-root"}).ok);
+  CHECK(!parse_cli({"--save-root="}).ok);
 }
 
 TEST_CASE("cli.usage_text") {

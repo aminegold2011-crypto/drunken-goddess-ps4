@@ -6,12 +6,15 @@ cmake_minimum_required(VERSION 3.16)
 # render/runtime/persistence/asset services together behind RuntimePorts.
 add_library(dg_ps4_app STATIC
   runtime_facade.cpp
+  replay_runtime_input.cpp
 )
 add_library(dg::ps4_app ALIAS dg_ps4_app)
 target_include_directories(dg_ps4_app PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_compile_features(dg_ps4_app PUBLIC cxx_std_17)
 set_target_properties(dg_ps4_app PROPERTIES CXX_EXTENSIONS OFF)
-target_link_libraries(dg_ps4_app PUBLIC dg_core PRIVATE dg_warnings)
+# ReplayRuntimeInput (p27) sits on the d07 input pipeline and the r07 replay
+# codec so console replay is host-testable without any PS4 SDK headers.
+target_link_libraries(dg_ps4_app PUBLIC dg_core dg_input dg_replay PRIVATE dg_warnings)
 
 if(DG_TARGET_PS4)
   target_sources(dg_ps4_app PRIVATE ps4_runtime_ports.cpp)

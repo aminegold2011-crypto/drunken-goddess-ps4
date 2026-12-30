@@ -284,6 +284,9 @@ if(DG_BUILD_TESTS)
     dg_ui_text_demo
     dg_boot_slice_tests
     dg_ps4_app_tests
+    dg_replay_runtime_input_tests
+    dg_ps4_paths_tests
+    dg_ps4_window_fallback_tests
     dg_runtime_app_tests
   )
 endif()

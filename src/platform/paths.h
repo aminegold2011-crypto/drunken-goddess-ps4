@@ -99,7 +99,8 @@ struct AppPaths {
 //   Windows: %LOCALAPPDATA%/<app>/save and %LOCALAPPDATA%/<app>/cache
 //   Linux:   $XDG_DATA_HOME/<app>/save (or ~/.local/share/<app>/save)
 //            $XDG_CACHE_HOME/<app>/cache (or ~/.cache/<app>/cache)
-//   PS4:     /data/<app>/save and /temp0/<app>/cache
+//   PS4:     /data/<app> and /temp0/<app>/cache (the application data root;
+//            DGRS layouts add save/... and config/... beneath it)
 AppPaths resolveAppPaths(const AppPathOptions& options = {});
 
 // Calls createDirectories for saveDir, cacheDir and logDir.

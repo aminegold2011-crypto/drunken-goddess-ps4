@@ -161,7 +161,7 @@ OS default directories:
 | --- | --- | --- | --- |
 | Windows | `%LOCALAPPDATA%/<app>/save` | `%LOCALAPPDATA%/<app>/cache` | falls back to `<home>/AppData/Local`; `GetModuleFileNameW` for exe; `TEMP`/`TMP` for temp |
 | Linux | `$XDG_DATA_HOME/<app>/save` or `~/.local/share/<app>/save` | `$XDG_CACHE_HOME/<app>/cache` or `~/.cache/<app>/cache` | relative XDG values ignored; `readlink("/proc/self/exe")`; `$TMPDIR` or `/tmp`; `getpwuid` fallback for home |
-| PS4 | `/data/<app>/save` | `/temp0/<app>/cache` | fixed mount points; absolute `sceKernelStat`/`sceKernelMkdir` (verify mounts on hardware, section 5) |
+| PS4 | `/data/<app>` (p27; DGRS adds `save/` and `config/`) | `/temp0/<app>/cache` | fixed mount points; absolute `sceKernelStat`/`sceKernelMkdir` (verify mounts on hardware, section 5) |
 
 #### 3.3.1 Whole-file reads (`file.h`)
 

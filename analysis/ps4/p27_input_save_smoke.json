@@ -1,0 +1,375 @@
+{
+  "console_pending": [
+    {
+      "area": "input",
+      "check": "Press every DS4 control on hardware and confirm luac/action mapping, deadzones and hold/repeat match analysis/input/ps4_mapping.json",
+      "id": "P27-CON-01"
+    },
+    {
+      "area": "input",
+      "check": "Run the ELF with --replay <file.dgrp> on console and confirm replay frames end the run (exitRequested) and a mismatched replay aborts startup",
+      "id": "P27-CON-02"
+    },
+    {
+      "area": "save",
+      "check": "Confirm /data/DrunkenGoddessReflux is writable on a GoldHEN console and save/load/corrupt-recovery/newer-refusal behave through libkernel",
+      "id": "P27-CON-03"
+    },
+    {
+      "area": "save",
+      "check": "Confirm --save-root override and legacy /data/drunken-goddess-reflux migration lookup on console mounts",
+      "id": "P27-CON-04"
+    },
+    {
+      "area": "window",
+      "check": "Construct a SDK-backed Window on console: sceVideoOutOpen, GetResolutionStatus, equeue flip event, UserService login/logout events",
+      "id": "P27-CON-05"
+    },
+    {
+      "area": "window",
+      "check": "PS-button/system-UI quit and suspend: OpenOrbis v0.5.4 SystemService.h only exposes void placeholders; needs a real system-service API or termination hook on console",
+      "id": "P27-CON-06"
+    },
+    {
+      "area": "recovery",
+      "check": "Re-run p11 (native-exe input mapping), p12/p73 (UE GVAS/MySaveModule format) and p65 PS4 smoke once those branches land; current envelope is clean-room DGRS and mapping is VDF-derived",
+      "id": "P27-CON-07"
+    }
+  ],
+  "host": {
+    "build_dir": "C:\\dgps4-a49\\build\\host",
+    "platform": "Windows",
+    "python": "3.12.10",
+    "status": "PASS",
+    "suites": [
+      {
+        "counts": {
+          "checks": 2698,
+          "failed_checks": 0,
+          "failed_tests": 0,
+          "tests": 72
+        },
+        "ctest_exit": 0,
+        "description": "DS4 -> d07 mapping and scePad/UserService integration against fake SCE",
+        "group": "input",
+        "name": "dg_input_tests",
+        "status": "PASS",
+        "summary": "97: tests=72 failed=0 checks=2698 assertion_failures=0"
+      },
+      {
+        "counts": {
+          "checks": 261,
+          "failed_checks": 0
+        },
+        "ctest_exit": 0,
+        "description": "ReplayRuntimeInput validated replay playback through InputManager",
+        "group": "input",
+        "name": "dg_replay_runtime_input_tests",
+        "status": "PASS",
+        "summary": "136: dg_replay_runtime_input_tests: checks=261 failures=0"
+      },
+      {
+        "counts": {},
+        "ctest_exit": 0,
+        "description": "PS4 runtime lifecycle facade and rollback",
+        "group": "runtime",
+        "name": "dg_ps4_app_tests",
+        "status": "PASS",
+        "summary": ""
+      },
+      {
+        "counts": {
+          "checks": 61,
+          "failed_checks": 0
+        },
+        "ctest_exit": 0,
+        "description": "PS4 path roots compiled with DG_PLATFORM_PS4=1 (no /save/save level)",
+        "group": "save",
+        "name": "dg_ps4_paths_tests",
+        "status": "PASS",
+        "summary": "137: dg_ps4_paths_tests: checks=61 failures=0"
+      },
+      {
+        "counts": {
+          "checks": 1186,
+          "failed_checks": 0,
+          "failed_tests": 0,
+          "tests": 31
+        },
+        "ctest_exit": 0,
+        "description": "DGRS save codec/store round-trip, corruption recovery, newer refusal",
+        "group": "save",
+        "name": "dg_save_tests",
+        "status": "PASS",
+        "summary": "20: Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0"
+      },
+      {
+        "counts": {
+          "checks": 1186,
+          "failed_checks": 0,
+          "failed_tests": 0,
+          "tests": 31
+        },
+        "ctest_exit": 0,
+        "description": "Same save suite compiled for the PS4 path-selection branch",
+        "group": "save",
+        "name": "dg_save_tests_ps4sim",
+        "status": "PASS",
+        "summary": "21: Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0"
+      },
+      {
+        "counts": {
+          "failed_checks": 0,
+          "failed_tests": 0,
+          "tests": 25,
+          "tests_passed": 25
+        },
+        "ctest_exit": 0,
+        "description": "PersistenceService typed saves, quarantine, newer-schema preservation",
+        "group": "save",
+        "name": "dg_persistence_tests",
+        "status": "PASS",
+        "summary": "131: Summary: 25/25 tests passed, 0 failed checks"
+      },
+      {
+        "counts": {
+          "checks": 46,
+          "failed_checks": 0
+        },
+        "ctest_exit": 0,
+        "description": "PS4 Window fallback state machine and native handle contract",
+        "group": "window",
+        "name": "dg_ps4_window_fallback_tests",
+        "status": "PASS",
+        "summary": "138: dg_ps4_window_fallback_tests: checks=46 failures=0"
+      }
+    ]
+  },
+  "input_mapping": {
+    "artifact": "analysis/input/ps4_mapping.json",
+    "cache_regeneration": {
+      "detail": "original SteamInput VDF cache not present; structural checks only",
+      "status": "SKIP"
+    },
+    "checks": [
+      {
+        "detail": "dg-ps4-input-mapping-v1",
+        "name": "schema",
+        "ok": true
+      },
+      {
+        "detail": "GameControls,SearchControls",
+        "name": "action_set_names",
+        "ok": true
+      },
+      {
+        "detail": "10 actions",
+        "name": "GameControls.action_count",
+        "ok": true
+      },
+      {
+        "detail": "mismatch: ",
+        "name": "GameControls.logical_actions",
+        "ok": true
+      },
+      {
+        "detail": "11 actions",
+        "name": "SearchControls.action_count",
+        "ok": true
+      },
+      {
+        "detail": "mismatch: ",
+        "name": "SearchControls.logical_actions",
+        "ok": true
+      },
+      {
+        "detail": "2",
+        "name": "coverage.action_sets",
+        "ok": true
+      },
+      {
+        "detail": "21",
+        "name": "coverage.actions_total",
+        "ok": true
+      },
+      {
+        "detail": "[]",
+        "name": "coverage.actions_uncovered",
+        "ok": true
+      },
+      {
+        "detail": "25",
+        "name": "coverage.bindings_total",
+        "ok": true
+      },
+      {
+        "detail": "25",
+        "name": "coverage.bindings_mapped",
+        "ok": true
+      },
+      {
+        "detail": "[]",
+        "name": "coverage.bindings_unmapped",
+        "ok": true
+      },
+      {
+        "detail": "11 controls",
+        "name": "ds4_controls.count",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_CROSS', '0x00004000', 'PadButton::ButtonA')",
+        "name": "control.button_a",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_CIRCLE', '0x00002000', 'PadButton::ButtonB')",
+        "name": "control.button_b",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_UP', '0x00000010', 'PadButton::DpadNorth')",
+        "name": "control.dpad_north",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_DOWN', '0x00000040', 'PadButton::DpadSouth')",
+        "name": "control.dpad_south",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_RIGHT', '0x00000020', 'PadButton::DpadEast')",
+        "name": "control.dpad_east",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_LEFT', '0x00000080', 'PadButton::DpadWest')",
+        "name": "control.dpad_west",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_L1', '0x00000400', 'PadButton::LeftBumper')",
+        "name": "control.left_bumper",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_R1', '0x00000800', 'PadButton::RightBumper')",
+        "name": "control.right_bumper",
+        "ok": true
+      },
+      {
+        "detail": "actual=('ORBIS_PAD_BUTTON_OPTIONS', '0x00000008', 'PadButton::ButtonEscape')",
+        "name": "control.button_escape",
+        "ok": true
+      },
+      {
+        "detail": "stick",
+        "name": "control.left_stick",
+        "ok": true
+      },
+      {
+        "detail": "stick",
+        "name": "control.right_stick",
+        "ok": true
+      },
+      {
+        "detail": "0.2",
+        "name": "deadzone.inner",
+        "ok": true
+      },
+      {
+        "detail": "0.95",
+        "name": "deadzone.outer",
+        "ok": true
+      },
+      {
+        "detail": "12",
+        "name": "repeat.delay",
+        "ok": true
+      },
+      {
+        "detail": "4",
+        "name": "repeat.interval",
+        "ok": true
+      }
+    ],
+    "sha256": "bf5fc7b252fc914a1cce62bce5fac2ffcfcf64a63afa1af1ce7ba3e0f7a2bd75",
+    "status": "PASS"
+  },
+  "ps4_cross_build": {
+    "bytes": 4163880,
+    "elf": "drunken_goddess",
+    "import_markers": {
+      "sceKernelClose": true,
+      "sceKernelFstat": true,
+      "sceKernelFsync": true,
+      "sceKernelMkdir": true,
+      "sceKernelOpen": true,
+      "sceKernelPread": true,
+      "sceKernelRename": true,
+      "sceKernelStat": true,
+      "sceKernelUnlink": true,
+      "sceKernelWrite": true,
+      "scePadClose": true,
+      "scePadGetControllerInformation": true,
+      "scePadInit": true,
+      "scePadOpen": true,
+      "scePadRead": true,
+      "scePadReadState": true,
+      "sceUserServiceGetForegroundUser": true,
+      "sceUserServiceGetInitialUser": true,
+      "sceUserServiceInitialize": true,
+      "sceUserServiceTerminate": true
+    },
+    "needed_libraries": {
+      "libSceAudioOut.so": true,
+      "libSceGnmDriver.so": true,
+      "libScePad.so": true,
+      "libSceUserService.so": true,
+      "libSceVideoOut.so": true,
+      "libkernel.so": true
+    },
+    "platform_archive": {
+      "bytes": 176604,
+      "sha256": "0d75fd01b5eda9dbc96509e232f32cf3cce76920444dcdecb0495a0c752b8dbf",
+      "status": "PASS",
+      "window_backend_markers": {
+        "createNativeWindowBackend": true,
+        "dg-window-flips": true,
+        "sceKernelCreateEqueue": true,
+        "sceKernelDeleteEqueue": true,
+        "sceUserServiceGetEvent": true,
+        "sceUserServiceGetForegroundUser": true,
+        "sceVideoOutAddFlipEvent": true,
+        "sceVideoOutClose": true,
+        "sceVideoOutGetResolutionStatus": true,
+        "sceVideoOutOpen": true
+      }
+    },
+    "sha256": "038316256b297cf87e223d5cac7957e04ef26508661848000dcb1d84044f2f84",
+    "status": "PASS",
+    "window_backend_linked_in_elf": false
+  },
+  "save_paths": {
+    "cli_override": "--save-root PATH",
+    "covered_by": [
+      "dg_ps4_paths_tests",
+      "dg_save_tests_ps4sim",
+      "dg_persistence_tests"
+    ],
+    "layout": [
+      "<root>/save/profile.sav",
+      "<root>/save/challenge.sav",
+      "<root>/save/system.sav",
+      "<root>/save/slots/slot_<0..15>.sav",
+      "<root>/config/settings.sav",
+      "<root>/config/achievements.sav",
+      "<root>/config/benchmark_in_progress.txt"
+    ],
+    "ps4_legacy_root": "/data/drunken-goddess-reflux",
+    "ps4_root": "/data/DrunkenGoddessReflux"
+  },
+  "schema": "dg-p27-input-save-smoke-v1",
+  "status": "PASS",
+  "task": "p27"
+}

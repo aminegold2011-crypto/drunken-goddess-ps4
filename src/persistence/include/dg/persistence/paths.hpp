@@ -80,15 +80,16 @@ PersistencePaths persistence_paths_for_root(const std::string& root,
 std::string legacy_save_root_for(bool is_ps4);
 
 // Compiled default legacy d09 save root for the current target: PS4 builds
-// return "/data/drunken-goddess-reflux" (proposed, unverified on hardware);
-// host builds return "" so callers opt in explicitly (for example
-// "dg-savedata").
+// return "/data/drunken-goddess-reflux" (non-executable data mount proposed,
+// unverified on hardware); host builds return "" so callers opt in explicitly
+// (for example "dg-savedata").
 std::string default_legacy_save_root();
 
 // Resolves per-platform application paths using dg::platform::resolveAppPaths:
 //   root_override > $DG_SAVE_DIR > portable <exeDir>/save > OS default
 //   (Windows %LOCALAPPDATA%/<app>/save, Linux $XDG_DATA_HOME/<app>/save or
-//   ~/.local/share/<app>/save, PS4 /data/<app>/save).
+//   ~/.local/share/<app>/save, PS4 /data/<app> with the DGRS layout under
+//   <root>/save and <root>/config, e.g. /data/DrunkenGoddessReflux).
 // Does not create directories.
 PersistencePaths resolve_persistence_paths(const PersistencePathOptions& options = {});
 

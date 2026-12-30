@@ -1285,7 +1285,7 @@ TEST_CASE(PathsDefaultsAndEnvOverride) {
     set_env_var("DG_SAVE_DIR", nullptr);
     SavePaths fallback = default_save_paths();
     CHECK(!fallback.root.empty());
-#if !defined(__ORBIS__) && !defined(DG_PLATFORM_PS4)
+#if !defined(__ORBIS__) && !(defined(DG_PLATFORM_PS4) && DG_PLATFORM_PS4)
     CHECK_EQ(fallback.root, std::string("dg-savedata"));
 #else
     CHECK_EQ(fallback.root, std::string("/data/drunken-goddess-reflux"));
@@ -2801,16 +2801,16 @@ TEST_CASE(PathLayoutsAndPs4Selection) {
 
     SavePaths ps4_dgrs = dgrs_save_paths_for(SavePlatform::PS4);
     CHECK_EQ(ps4_dgrs.root, std::string(kPs4DgrsSaveRoot));
-    CHECK_EQ(ps4_dgrs.root, std::string("/data/DGR-PS4"));
-    CHECK_EQ(ps4_dgrs.profile_path(), std::string("/data/DGR-PS4/save/profile.sav"));
-    CHECK_EQ(ps4_dgrs.challenge_path(), std::string("/data/DGR-PS4/save/challenge.sav"));
-    CHECK_EQ(ps4_dgrs.system_path(), std::string("/data/DGR-PS4/save/system.sav"));
+    CHECK_EQ(ps4_dgrs.root, std::string("/data/DrunkenGoddessReflux"));
+    CHECK_EQ(ps4_dgrs.profile_path(), std::string("/data/DrunkenGoddessReflux/save/profile.sav"));
+    CHECK_EQ(ps4_dgrs.challenge_path(), std::string("/data/DrunkenGoddessReflux/save/challenge.sav"));
+    CHECK_EQ(ps4_dgrs.system_path(), std::string("/data/DrunkenGoddessReflux/save/system.sav"));
     CHECK_EQ(ps4_dgrs.game_settings_path(),
-             std::string("/data/DGR-PS4/config/settings.sav"));
+             std::string("/data/DrunkenGoddessReflux/config/settings.sav"));
     CHECK_EQ(ps4_dgrs.achievements_path(),
-             std::string("/data/DGR-PS4/config/achievements.sav"));
+             std::string("/data/DrunkenGoddessReflux/config/achievements.sav"));
     CHECK_EQ(ps4_dgrs.benchmark_marker_path(),
-             std::string("/data/DGR-PS4/config/benchmark_in_progress.txt"));
+             std::string("/data/DrunkenGoddessReflux/config/benchmark_in_progress.txt"));
     SavePaths overridden_dgrs = dgrs_save_paths_for(SavePlatform::PS4, "C:/tmp/dg/");
     CHECK_EQ(overridden_dgrs.root, std::string("C:/tmp/dg"));
     CHECK_EQ(overridden_dgrs.profile_path(), std::string("C:/tmp/dg/save/profile.sav"));
@@ -2823,11 +2823,11 @@ TEST_CASE(PathLayoutsAndPs4Selection) {
 
     SavePaths legacy_default = default_save_paths();
     SavePaths dgrs_default = default_dgrs_save_paths();
-#if defined(__ORBIS__) || defined(DG_PLATFORM_PS4)
+#if defined(__ORBIS__) || (defined(DG_PLATFORM_PS4) && DG_PLATFORM_PS4)
     CHECK_EQ(legacy_default.root, std::string("/data/drunken-goddess-reflux"));
-    CHECK_EQ(dgrs_default.root, std::string("/data/DGR-PS4"));
+    CHECK_EQ(dgrs_default.root, std::string("/data/DrunkenGoddessReflux"));
     CHECK_EQ(dgrs_default.game_settings_path(),
-             std::string("/data/DGR-PS4/config/settings.sav"));
+             std::string("/data/DrunkenGoddessReflux/config/settings.sav"));
 #else
     CHECK_EQ(legacy_default.root, std::string("dg-savedata"));
     CHECK_EQ(dgrs_default.root, std::string("dg-savedata"));

@@ -49,7 +49,7 @@ update or downgrade the console firmware to match a workflow.
 | 18 | Recovery expectations | Hard power cycle/safe mode/re-jailbreak may be needed after a crash | Confirm reboot/recovery is allowed and how to re-apply exploit |
 | 19 | Evidence sharing/privacy rules | Logs/captures may contain IPs, MACs, serials, account names | Agree text summaries + hashes in git vs external raw evidence |
 | 20 | Runtime `<logDir>/telemetry.log` console path | Telemetry is appended to `<paths.logDir>/telemetry.log`; default on PS4 is under `/temp0/...` (**CONFIRM** exact path) | Run once and `ps4_ftp.py ls` probable paths, or rely on Klog echo fallback |
-| 21 | Save directory writability | Proposed fallback save roots `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux` | `ps4_ftp.py mkdir`/`ls` after first run; confirm `sceSaveData` availability |
+| 21 | Save directory writability | Fallback save roots `/data/DrunkenGoddessReflux` (p27) and legacy `/data/drunken-goddess-reflux`, or `--save-root PATH` | `ps4_ftp.py mkdir`/`ls` after first run; confirm `sceSaveData` availability |
 | 22 | Package Installer debug setting | GoldHEN Debug Settings > Package Installer (`/data/pkg` internal install) vs XMB USB install | Confirm exact menu path on console; never enter Debug Settings > System > IDU Mode |
 
 ## 2. Public knowledge, formats and readiness
@@ -155,7 +155,7 @@ requires `process_start`, `platform_ready`, `startup_complete`.
 | Audio (PS4 `sceAudioOut`) | `Ps4AudioRuntime`/`Ps4AudioOutBackend` compiled/linked host smoke (`reports/tasks/s11.md`); verification steps in `docs/audio/ps4_audio_runtime.md` | **PENDING**: wire into PS4 ELF, run 48 kHz stereo tone tests |
 | Video (FFmpeg + `sceVideoOut`) | Host backend building blocks (`docs/ps4/video_backend.md`); needs real Orbis FFmpeg build and integration | **PENDING**: section 7 checklist in `video_backend.md` |
 | DualShock 4 input | Host tests + OpenOrbis compile/link smoke (`docs/input_ps4_hookup.md`); root CMake wiring pending | **PENDING**: wire into PS4 ELF, physical mapping/deadzone test |
-| Saves | Host save store/tests; PS4 roots `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux`; `sceSaveData` mount details unknown | **PENDING**: PS4 save path round-trip/recovery test |
+| Saves | Host save store/tests; PS4 root `/data/DrunkenGoddessReflux` (p27, `sceKernel*` atomic I/O in `save_io.cpp`) and legacy `/data/drunken-goddess-reflux`; `sceSaveData` mount details unknown; p12/p73 GVAS recovered envelope still pending | **PENDING**: PS4 save path round-trip/recovery test (`P27-CON-03`/`04`/`07`) |
 | Console CLI commands | Host CTests for `--version`, `--help`, `--self-test`, `--telemetry-file`, `--no-telemetry`, `--log-file` | **PENDING**: run on console |
 | Standalone device probe (`dg_ps4_probe`) | Host offline mode + fakes + tests; PS4 device backends compiled when targeting Orbis; registered in cross-compile matrix (s15); `probe_run.py` offline/plan/parse/ingest/selftest | **PENDING**: build ELF, deploy, run `--mode device`, capture Klog + screenshot |
 | Capture/cleanup helpers | All helpers + dry-run + verify + workflow offline-tested (90/90 selftests) | **PENDING**: execute on console |
@@ -503,7 +503,7 @@ directions, L1→TabLeft, R1→TabRight, OPTIONS→Menu, left stick D-pad in `Ga
 
 ### 5.6 Save criteria detail
 
-PENDING on hardware: verify `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux` save roots
+PENDING on hardware: verify `/data/DrunkenGoddessReflux` (p27), `--save-root`, and legacy `/data/drunken-goddess-reflux` save roots
 (and `$DG_SAVE_DIR` override) are writable under GoldHEN, `sceSaveData` mount/unmount behavior
 (OpenOrbis struct details partly unknown), atomic temp+rename + CRC32 round-trip, corrupt/old
 save fallback/migration, permissions and recovery, save size <= 1 MiB target (8 MiB cap).
@@ -632,7 +632,7 @@ hardware validation (all **PENDING**, no PS4 was contacted for q06):
    capture.
 9. Wire `src/input` into root PS4 build, resolve user id/Pad module, verify DS4 mapping/deadzones
    and `scePadReadState` vs `scePadRead` analog behavior; record `pad: RESULT PASS`.
-10. Run save/load round-trip + corrupt-save recovery on `/data/DGR-PS4` (and legacy path);
+10. Run save/load round-trip + corrupt-save recovery on `/data/DrunkenGoddessReflux` (p27, and legacy path);
     record `saves: RESULT PASS`.
 11. Run fatal-path check (`dg_telemetry_demo --fatal --out ...`) and console CLI commands; record
     `logs/fatal_injection.log`, `console_commands: RESULT PASS`.

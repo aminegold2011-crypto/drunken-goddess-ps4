@@ -21,6 +21,7 @@
 #include "platform/paths.h"
 #include "platform/platform.h"
 #include "platform/timer.h"
+#include "ps4_app/replay_runtime_input.hpp"
 #include "render/renderer.h"
 #include "runtime/video_service.h"
 #include "video/ps4_videoout.h"
@@ -67,6 +68,8 @@ struct Ps4RuntimePorts::Impl {
   std::unique_ptr<dg::audio::Mixer> mixer;
   std::unique_ptr<dg::audio::Ps4AudioRuntime> audio;
   std::unique_ptr<dg::input::RuntimeInput> input;
+  // Non-owning view of `input` when it is a ReplayRuntimeInput (replay_path).
+  ReplayRuntimeInput* replay_input = nullptr;
 #if defined(DG_PS4_APP_HAVE_VIDEOOUT_ORBIS) && DG_PS4_APP_HAVE_VIDEOOUT_ORBIS
   dg::video::Ps4OrbisVideoClock video_clock;
   dg::video::Ps4OrbisVideoOutDevice video_device;
@@ -228,18 +231,49 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
   }
 
   if (impl_->config.enable_input) {
-    impl_->input = dg::input::make_ps4_runtime_input();
-    if (impl_->input) {
+    if (!impl_->config.replay_path.empty()) {
+      // Console replay path: deterministic input from a recorded .dgrp/JSON
+      // replay instead of the live DualShock 4 pipeline.  A missing/invalid
+      // replay file aborts startup so it is never silently ignored.
+      std::string replay_error;
+      std::unique_ptr<ReplayRuntimeInput> replay =
+          ReplayRuntimeInput::load_from_file(impl_->config.replay_path,
+                                             dg::input::default_keyboard_config(),
+                                             &replay_error);
+      if (!replay) {
+        if (error != nullptr) {
+          *error = "replay input load failed: " + replay_error;
+        }
+        return false;
+      }
+      impl_->replay_input = replay.get();
+      impl_->input = std::move(replay);
       impl_->input_created = true;
       const bool ready = impl_->input->start();
       dg::core::log_info(
           "input",
-          ready ? "PS4 runtime input ready"
-                : "PS4 runtime input started; waiting for user/pad");
+          "PS4 replay input " + std::string(ready ? "ready" : "start failed") +
+              " path=" + impl_->config.replay_path +
+              " frames=" + std::to_string(impl_->replay_input->frame_count()));
+      if (!ready) {
+        if (error != nullptr) *error = "replay input start failed: " +
+                                       impl_->config.replay_path;
+        return false;
+      }
     } else {
-      dg::core::log_warn("input",
-                         "make_ps4_runtime_input returned null (continuing "
-                         "without input)");
+      impl_->input = dg::input::make_ps4_runtime_input();
+      if (impl_->input) {
+        impl_->input_created = true;
+        const bool ready = impl_->input->start();
+        dg::core::log_info(
+            "input",
+            ready ? "PS4 runtime input ready"
+                  : "PS4 runtime input started; waiting for user/pad");
+      } else {
+        dg::core::log_warn("input",
+                           "make_ps4_runtime_input returned null (continuing "
+                           "without input)");
+      }
     }
   }
 
@@ -357,7 +391,14 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
   }
 }
 
-bool Ps4RuntimePorts::exitRequested() const { return false; }
+bool Ps4RuntimePorts::exitRequested() const {
+  if (impl_->replay_input != nullptr) {
+    // End of replay (or a recorded-input consistency error) ends the run.
+    if (impl_->replay_input->finished()) return true;
+    if (!impl_->replay_input->error().empty()) return true;
+  }
+  return false;
+}
 
 void Ps4RuntimePorts::shutdownTitle() {
   if (impl_->video) {
@@ -375,6 +416,7 @@ void Ps4RuntimePorts::shutdownTitle() {
     impl_->input->stop();
     impl_->input.reset();
   }
+  impl_->replay_input = nullptr;
   impl_->input_created = false;
   if (impl_->audio) {
     impl_->audio->stop();

@@ -383,9 +383,10 @@ policy as above:
   **assumed** root `/data/drunken-goddess-reflux` (`settings.json`,
   `saves/slot_<n>.json`; slot 0-based, negative slot returns empty path).
 - b08-reconciled DGRS layout (`default_dgrs_save_paths()`): same
-  `$DG_SAVE_DIR` override, otherwise host `dg-savedata` or PS4 **proposed**
-  root `/data/DGR-PS4` (b08 `ps4_storage_plan.root`; not verified on
-  hardware). Methods: `profile_path()` -> `<root>/save/profile.sav`,
+  `$DG_SAVE_DIR` override, otherwise host `dg-savedata` or PS4 root
+  `/data/DrunkenGoddessReflux` (updated by task p27 from b08's proposed
+  `/data/DGR-PS4` to match `platformDefaultSaveRoot("DrunkenGoddessReflux")`;
+  not verified on hardware). Methods: `profile_path()` -> `<root>/save/profile.sav`,
   `challenge_path()` -> `<root>/save/challenge.sav`, `system_path()` ->
   `<root>/save/system.sav`, `game_settings_path()` ->
   `<root>/config/settings.sav`, `achievements_path()` ->
