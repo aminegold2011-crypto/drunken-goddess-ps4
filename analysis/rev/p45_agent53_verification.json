@@ -1,0 +1,4851 @@
+{
+  "schema": "p45_agent53_verification_v1",
+  "agent": "agent-53",
+  "task": "p45",
+  "generator": "tools/rev/p45_agent53_verify.py",
+  "mode": "full",
+  "started_utc": "2026-12-30T07:58:26Z",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "repo_root": "C:\\dgps4-a53\\repo",
+    "vectors_dir": "C:\\dgps4-a53\\repo\\tests\\rev\\p45_agent53_vectors"
+  },
+  "captures": {
+    "vectors_dir": "C:\\dgps4-a53\\repo\\tests\\rev\\p45_agent53_vectors",
+    "files": {
+      "capture_640x360_GameUserSettings.ini": {
+        "bytes": 1932,
+        "sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7",
+        "logical_line_count": 72,
+        "section_names": [
+          "ScalabilityGroups",
+          "/Script/Bacchus.BCS_GameUserSettings",
+          "/Script/Engine.GameUserSettings",
+          "/Script/Bacchus.BCS_UserSettingsSubsystem"
+        ],
+        "first_line": ";METADATA=(Diff=true, UseCommands=true)",
+        "scalability_key_count": 12,
+        "bcs_section_key_count": 49,
+        "bcs_observed_key_count": 16,
+        "bcs_inherited_engine_key_count": 33,
+        "inherited_key_order": [
+          "bUseVSync",
+          "bUseDynamicResolution",
+          "ResolutionSizeX",
+          "ResolutionSizeY",
+          "LastUserConfirmedResolutionSizeX",
+          "LastUserConfirmedResolutionSizeY",
+          "FullscreenMode",
+          "LastConfirmedFullscreenMode",
+          "PreferredFullscreenMode",
+          "DisplayID",
+          "DisplayIndex",
+          "LastUserConfirmedDisplayID",
+          "LastUserConfirmedDisplayIndex",
+          "Version",
+          "AudioQualityLevel",
+          "LastConfirmedAudioQualityLevel",
+          "FrameRateLimit",
+          "DynamicResolutionFrameTarget",
+          "DesiredScreenWidth",
+          "DesiredScreenHeight",
+          "LastUserConfirmedDesiredScreenWidth",
+          "LastUserConfirmedDesiredScreenHeight",
+          "LastRecommendedScreenWidth",
+          "LastRecommendedScreenHeight",
+          "LastCPUBenchmarkResult",
+          "LastGPUBenchmarkResult",
+          "LastGPUBenchmarkMultiplier",
+          "bUseHDRDisplayOutput",
+          "bUseHDRDisplayCalibration",
+          "HDRDisplayOutputNits",
+          "HDRPaperWhiteNits",
+          "HDRUILuminanceNits",
+          "bIsHDRUILuminanceSeparate"
+        ],
+        "resolution_size": [
+          "640",
+          "360"
+        ]
+      },
+      "capture_1280x720_GameUserSettings.ini": {
+        "bytes": 1932,
+        "sha256": "c9d5053983b93a91342f49416c24c2ed1115ea95cfada1afb656bd09d49fab5f",
+        "logical_line_count": 72,
+        "section_names": [
+          "ScalabilityGroups",
+          "/Script/Bacchus.BCS_GameUserSettings",
+          "/Script/Engine.GameUserSettings",
+          "/Script/Bacchus.BCS_UserSettingsSubsystem"
+        ],
+        "first_line": ";METADATA=(Diff=true, UseCommands=true)",
+        "scalability_key_count": 12,
+        "bcs_section_key_count": 49,
+        "bcs_observed_key_count": 16,
+        "bcs_inherited_engine_key_count": 33,
+        "inherited_key_order": [
+          "bUseVSync",
+          "bUseDynamicResolution",
+          "ResolutionSizeX",
+          "ResolutionSizeY",
+          "LastUserConfirmedResolutionSizeX",
+          "LastUserConfirmedResolutionSizeY",
+          "FullscreenMode",
+          "LastConfirmedFullscreenMode",
+          "PreferredFullscreenMode",
+          "DisplayID",
+          "DisplayIndex",
+          "LastUserConfirmedDisplayID",
+          "LastUserConfirmedDisplayIndex",
+          "Version",
+          "AudioQualityLevel",
+          "LastConfirmedAudioQualityLevel",
+          "FrameRateLimit",
+          "DynamicResolutionFrameTarget",
+          "DesiredScreenWidth",
+          "DesiredScreenHeight",
+          "LastUserConfirmedDesiredScreenWidth",
+          "LastUserConfirmedDesiredScreenHeight",
+          "LastRecommendedScreenWidth",
+          "LastRecommendedScreenHeight",
+          "LastCPUBenchmarkResult",
+          "LastGPUBenchmarkResult",
+          "LastGPUBenchmarkMultiplier",
+          "bUseHDRDisplayOutput",
+          "bUseHDRDisplayCalibration",
+          "HDRDisplayOutputNits",
+          "HDRPaperWhiteNits",
+          "HDRUILuminanceNits",
+          "bIsHDRUILuminanceSeparate"
+        ],
+        "resolution_size": [
+          "853",
+          "640"
+        ]
+      },
+      "capture_UINavigation.ini": {
+        "bytes": 9060,
+        "sha256": "1ebb2aef795b99213497c0bf13880278651fdb5cf1a7bfc27205bd336dd1660d",
+        "logical_line_count": 5,
+        "section_names": [
+          "/Script/UINavigation.UINavDefaultInputSettings"
+        ],
+        "first_line": ";METADATA=(Diff=true, UseCommands=true)",
+        "key_count": 2
+      }
+    },
+    "manifest_schema": "p45_agent53_capture_manifest_v1",
+    "diff_640_vs_1280": [
+      {
+        "line": 35,
+        "from": "ResolutionSizeX=640",
+        "to": "ResolutionSizeX=853"
+      },
+      {
+        "line": 36,
+        "from": "ResolutionSizeY=360",
+        "to": "ResolutionSizeY=640"
+      },
+      {
+        "line": 37,
+        "from": "LastUserConfirmedResolutionSizeX=640",
+        "to": "LastUserConfirmedResolutionSizeX=853"
+      },
+      {
+        "line": 38,
+        "from": "LastUserConfirmedResolutionSizeY=360",
+        "to": "LastUserConfirmedResolutionSizeY=640"
+      }
+    ],
+    "status": "pass"
+  },
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exists": true,
+    "size_bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "pe_sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 110033836,
+        "raw_size": 110033920,
+        "raw_pointer": 1536
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": 110039040,
+        "virtual_size": 30649836,
+        "raw_size": 30649856,
+        "raw_pointer": 110035456
+      },
+      {
+        "name": ".data",
+        "virtual_address": 140689408,
+        "virtual_size": 5535976,
+        "raw_size": 1881600,
+        "raw_pointer": 140685312
+      },
+      {
+        "name": ".pdata",
+        "virtual_address": 146227200,
+        "virtual_size": 5503500,
+        "raw_size": 5504000,
+        "raw_pointer": 142566912
+      },
+      {
+        "name": ".msvcjmc",
+        "virtual_address": 151732224,
+        "virtual_size": 8,
+        "raw_size": 512,
+        "raw_pointer": 148070912
+      },
+      {
+        "name": "_RDATA",
+        "virtual_address": 151736320,
+        "virtual_size": 381968,
+        "raw_size": 382464,
+        "raw_pointer": 148071424
+      },
+      {
+        "name": ".rsrc",
+        "virtual_address": 152121344,
+        "virtual_size": 575212,
+        "raw_size": 575488,
+        "raw_pointer": 148453888
+      },
+      {
+        "name": ".reloc",
+        "virtual_address": 152698880,
+        "virtual_size": 2347544,
+        "raw_size": 2348032,
+        "raw_pointer": 149029376
+      }
+    ],
+    "text_section": {
+      "name": ".text",
+      "virtual_address": 4096,
+      "virtual_size": 110033836,
+      "raw_size": 110033920,
+      "raw_pointer": 1536
+    },
+    "rdata_section": {
+      "name": ".rdata",
+      "virtual_address": 110039040,
+      "virtual_size": 30649836,
+      "raw_size": 30649856,
+      "raw_pointer": 110035456
+    },
+    "anchors": [
+      {
+        "name": "gvas_reader_magic_cmp",
+        "va": "0x142890283",
+        "expected_hex": "817c245047564153",
+        "observed_hex": "817c245047564153",
+        "meaning": "cmp dword ptr [rsp+0x50], 0x53415647 ('GVAS' LE)",
+        "ok": true
+      },
+      {
+        "name": "gvas_reader_file_version_cmp",
+        "va": "0x1428902f1",
+        "expected_hex": "837c245403",
+        "observed_hex": "837c245403",
+        "meaning": "cmp dword ptr [rsp+0x54], 3 (GVAS FileVersion gate)",
+        "ok": true
+      },
+      {
+        "name": "gvas_reader_magic_cmp_2",
+        "va": "0x142890768",
+        "expected_hex": "817c2460475641537411",
+        "observed_hex": "817c2460475641537411",
+        "meaning": "cmp dword ptr [rsp+0x60], 0x53415647; je +0x11",
+        "ok": true
+      },
+      {
+        "name": "gvas_writer_magic_store",
+        "va": "0x14289ae36",
+        "expected_hex": "c744242047564153",
+        "observed_hex": "c744242047564153",
+        "meaning": "mov dword ptr [rsp+0x20], 0x53415647 ('GVAS' LE)",
+        "ok": true
+      },
+      {
+        "name": "gvas_writer_file_version_store",
+        "va": "0x14289ae3e",
+        "expected_hex": "c744242403000000",
+        "observed_hex": "c744242403000000",
+        "meaning": "mov dword ptr [rsp+0x24], 3 (GVAS FileVersion write)",
+        "ok": true
+      },
+      {
+        "name": "gvas_writer_magic_store_2",
+        "va": "0x1428b074b",
+        "expected_hex": "c744245047564153",
+        "observed_hex": "c744245047564153",
+        "meaning": "mov dword ptr [rsp+0x50], 0x53415647 ('GVAS' LE)",
+        "ok": true
+      },
+      {
+        "name": "gvas_writer_file_version_store_2",
+        "va": "0x1428b0753",
+        "expected_hex": "c744245403000000",
+        "observed_hex": "c744245403000000",
+        "meaning": "mov dword ptr [rsp+0x54], 3 (GVAS FileVersion write)",
+        "ok": true
+      },
+      {
+        "name": "save_path_function_entry",
+        "va": "0x1461b1090",
+        "expected_hex": "48895c2408555657488d6c24b9",
+        "observed_hex": "48895c2408555657488d6c24b9",
+        "meaning": "MySaveModule path helper entry (LOCALAPPDATA path composition)",
+        "ok": true
+      },
+      {
+        "name": "save_migration_function_entry",
+        "va": "0x1461b0cf0",
+        "expected_hex": "4055415441564157488d6c24f8",
+        "observed_hex": "4055415441564157488d6c24f8",
+        "meaning": "legacy save migration function entry (LocalLow legacy *.sav scan)",
+        "ok": true
+      }
+    ],
+    "rip_refs": [
+      {
+        "group": "path_helper",
+        "instruction_va": "0x1461b10b9",
+        "expected_target_va": "0x1474c7a78",
+        "observed_target_va": "0x1474c7a78",
+        "string": "LOCALAPPDATA",
+        "observed_string": "LOCALAPPDATA",
+        "ok": true
+      },
+      {
+        "group": "path_helper",
+        "instruction_va": "0x1461b10cc",
+        "expected_target_va": "0x147e4d1e0",
+        "observed_target_va": "0x147e4d1e0",
+        "string": "DrunkenGoddessReflux",
+        "observed_string": "DrunkenGoddessReflux",
+        "ok": true
+      },
+      {
+        "group": "path_helper",
+        "instruction_va": "0x1461b10fc",
+        "expected_target_va": "0x146939da8",
+        "observed_target_va": "0x146939da8",
+        "string": "..",
+        "observed_string": "..",
+        "ok": true
+      },
+      {
+        "group": "path_helper",
+        "instruction_va": "0x1461b1112",
+        "expected_target_va": "0x1474c7ad0",
+        "observed_target_va": "0x1474c7ad0",
+        "string": "LocalLow",
+        "observed_string": "LocalLow",
+        "ok": true
+      },
+      {
+        "group": "path_helper",
+        "instruction_va": "0x1461b112a",
+        "expected_target_va": "0x14793b368",
+        "observed_target_va": "0x14793b368",
+        "string": "AllianceArts",
+        "observed_string": "AllianceArts",
+        "ok": true
+      },
+      {
+        "group": "path_helper",
+        "instruction_va": "0x1461b113c",
+        "expected_target_va": "0x147936a30",
+        "observed_target_va": "0x147936a30",
+        "string": "PUKEY_GODDESS_SHOT_TRICK",
+        "observed_string": "PUKEY_GODDESS_SHOT_TRICK",
+        "ok": true
+      },
+      {
+        "group": "path_helper",
+        "instruction_va": "0x1461b1156",
+        "expected_target_va": "0x147e4d210",
+        "observed_target_va": "0x147e4d210",
+        "string": "%s.sav",
+        "observed_string": "%s.sav",
+        "ok": true
+      },
+      {
+        "group": "migration",
+        "instruction_va": "0x1461b0d95",
+        "expected_target_va": "0x146939da8",
+        "observed_target_va": "0x146939da8",
+        "string": "..",
+        "observed_string": "..",
+        "ok": true
+      },
+      {
+        "group": "migration",
+        "instruction_va": "0x1461b0da0",
+        "expected_target_va": "0x1474c7ad0",
+        "observed_target_va": "0x1474c7ad0",
+        "string": "LocalLow",
+        "observed_string": "LocalLow",
+        "ok": true
+      },
+      {
+        "group": "migration",
+        "instruction_va": "0x1461b0dab",
+        "expected_target_va": "0x14793b368",
+        "observed_target_va": "0x14793b368",
+        "string": "AllianceArts",
+        "observed_string": "AllianceArts",
+        "ok": true
+      },
+      {
+        "group": "migration",
+        "instruction_va": "0x1461b0e74",
+        "expected_target_va": "0x14705fad0",
+        "observed_target_va": "0x14705fad0",
+        "string": "*.sav",
+        "observed_string": "*.sav",
+        "ok": true
+      }
+    ],
+    "ascii_strings": [
+      {
+        "va": "0x1478d28d8",
+        "text": "TextSpeedType",
+        "observed": "TextSpeedType\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d28e8",
+        "text": "SoundVolumeMaster",
+        "observed": "SoundVolumeMaster\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2900",
+        "text": "SoundVolumeBGM",
+        "observed": "SoundVolumeBGM\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2910",
+        "text": "SoundVolumeSE",
+        "observed": "SoundVolumeSE\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2960",
+        "text": "SoundVolumeVoice",
+        "observed": "SoundVolumeVoice\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2988",
+        "text": "LookSensitivityMouse",
+        "observed": "LookSensitivityMouse\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d29a0",
+        "text": "LookSensitivityGamepad",
+        "observed": "LookSensitivityGamepad\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2a20",
+        "text": "bSpecialScreenEffect",
+        "observed": "bSpecialScreenEffect\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478a5413",
+        "text": "SearchFieldOfView",
+        "observed": "SearchFieldOfView\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478a5943",
+        "text": "SearchMoveSpeedPercent",
+        "observed": "SearchMoveSpeedPercent\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2a68",
+        "text": "bInvertLookYMouse",
+        "observed": "bInvertLookYMouse\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2ac0",
+        "text": "bInvertLookYGamepad",
+        "observed": "bInvertLookYGamepad\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x14789faec",
+        "text": "MoveKeyPreset",
+        "observed": "MoveKeyPreset\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2ae8",
+        "text": "BorderlessRenderResolution",
+        "observed": "BorderlessRenderResolution\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2b08",
+        "text": "DialogueTextSpeedScale",
+        "observed": "DialogueTextSpeedScale\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2b78",
+        "text": "bDialogueIgnoreUserTextSpeed",
+        "observed": "bDialogueIgnoreUserTextSpeed\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2c30",
+        "text": "bBacchusDefaultsApplied",
+        "observed": "bBacchusDefaultsApplied\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478d2cc8",
+        "text": "bMoveKeyPresetInitialized",
+        "observed": "bMoveKeyPresetInitialized\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478f5510",
+        "text": "EBCS_TextSpeedType_Slow",
+        "observed": "EBCS_TextSpeedType_Slow\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478f5528",
+        "text": "EBCS_TextSpeedType_Normal",
+        "observed": "EBCS_TextSpeedType_Normal\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478f5548",
+        "text": "EBCS_TextSpeedType_Fast",
+        "observed": "EBCS_TextSpeedType_Fast\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1478f5570",
+        "text": "EBCS_TextSpeedType_Maximum",
+        "observed": "EBCS_TextSpeedType_Maximum\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x14789f720",
+        "text": "EBCS_Difficulty::Normal",
+        "observed": "EBCS_Difficulty::Normal\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x14789f738",
+        "text": "EBCS_Difficulty::Hard",
+        "observed": "EBCS_Difficulty::Hard\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x146956150",
+        "text": "GameUserSettings",
+        "observed": "GameUserSettings\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x146955e74",
+        "text": ".ini",
+        "observed": ".ini\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x146eec070",
+        "text": "/Script/Engine.GameUserSettings",
+        "observed": "/Script/Engine.GameUserSettings\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x146ca5798",
+        "text": "GameUserSettingsClassName",
+        "observed": "GameUserSettingsClassName\u0000",
+        "ok": true
+      },
+      {
+        "va": "0x1476170e7",
+        "text": "SystemData",
+        "observed": "SystemData\u0000",
+        "ok": true
+      }
+    ],
+    "utf16_strings": [
+      {
+        "va": "0x1478d45d2",
+        "text": "BCS_GameUserSettings",
+        "observed_hex_prefix": "4200430053005f00470061006d0065005500730065007200530065007400740069006e00670073000000",
+        "ok": true
+      },
+      {
+        "va": "0x1475557b0",
+        "text": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+        "observed_hex_prefix": "2f005300630072006900700074002f0042006100630063006800750073002e004200430053005f005500730065007200530065007400740069006e006700730053007500620073007900730074006500",
+        "ok": true
+      },
+      {
+        "va": "0x147555870",
+        "text": "LastWindowTitle",
+        "observed_hex_prefix": "4c00610073007400570069006e0064006f0077005400690074006c0065000000",
+        "ok": true
+      },
+      {
+        "va": "0x147e4d268",
+        "text": "MySaveModule",
+        "observed_hex_prefix": "4d00790053006100760065004d006f00640075006c0065000000",
+        "ok": true
+      },
+      {
+        "va": "0x14754ffa0",
+        "text": "SaveGameSystemModule",
+        "observed_hex_prefix": "5300610076006500470061006d006500530079007300740065006d004d006f00640075006c0065000000",
+        "ok": true
+      },
+      {
+        "va": "0x14692b208",
+        "text": "GameData",
+        "observed_hex_prefix": "470061006d00650044006100740061000000",
+        "ok": true
+      },
+      {
+        "va": "0x147919c08",
+        "text": "ChallengeData",
+        "observed_hex_prefix": "4300680061006c006c0065006e006700650044006100740061000000",
+        "ok": true
+      },
+      {
+        "va": "0x147617116",
+        "text": "SystemData",
+        "observed_hex_prefix": "530079007300740065006d0044006100740061000000",
+        "ok": true
+      },
+      {
+        "va": "0x1478fbed2",
+        "text": "BCS_PlayerProgressSubsystem",
+        "observed_hex_prefix": "4200430053005f0050006c006100790065007200500072006f0067007200650073007300530075006200730079007300740065006d000000",
+        "ok": true
+      },
+      {
+        "va": "0x146eec090",
+        "text": "GameUserSettingsClassName",
+        "observed_hex_prefix": "470061006d0065005500730065007200530065007400740069006e006700730043006c006100730073004e0061006d0065000000",
+        "ok": true
+      }
+    ],
+    "absent_strings": [
+      {
+        "text": "EBCS_Difficulty_Normal",
+        "ascii_count": 0,
+        "utf16_count": 0,
+        "ok": true
+      },
+      {
+        "text": "EBCS_Difficulty_Hard",
+        "ascii_count": 0,
+        "utf16_count": 0,
+        "ok": true
+      },
+      {
+        "text": "TextFieldSpeed",
+        "ascii_count": 0,
+        "utf16_count": 0,
+        "ok": true
+      },
+      {
+        "text": "GameUserSettings.ini",
+        "ascii_count": 0,
+        "utf16_count": 0,
+        "ok": true
+      },
+      {
+        "text": "Saved/Config",
+        "ascii_count": 0,
+        "utf16_count": 0,
+        "ok": true
+      },
+      {
+        "text": "Config/Windows",
+        "ascii_count": 0,
+        "utf16_count": 0,
+        "ok": true
+      }
+    ],
+    "status": "pass"
+  },
+  "source_refs": {
+    "p12_ref": "origin/agent-52/p12",
+    "p12_commit": "44d88732056ee871a6e3350112b660eca55e849f",
+    "p73_ref": "origin/agent-51/p73",
+    "p73_commit": "eb2366b15ef2adf6f247cbbcca55e03f253b241f"
+  },
+  "p12": {
+    "root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p12",
+    "gen_save_vectors": {
+      "returncode": 0,
+      "tail": [
+        "20 vectors + manifest.json checked, 0 failure(s), pinned spec hashes 11/11 match"
+      ],
+      "vectors_checked": 20,
+      "failures": 0,
+      "pinned_hashes_match": 11,
+      "pinned_hashes_total": 11
+    },
+    "validate_save_format": {
+      "returncode": 0,
+      "tail": [
+        "OK analysis/gameplay/save_format_recovered.json matches schema + builder; 20 vectors checked (32193 bytes), pinned spec hashes 11/11 match; analysis sha256 e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210"
+      ],
+      "vectors_checked": 20,
+      "vectors_bytes": 32193,
+      "analysis_sha256": "e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210"
+    },
+    "unittest": {
+      "returncode": 0,
+      "tail": [
+        ".........................................................................",
+        "----------------------------------------------------------------------",
+        "Ran 73 tests in 0.077s",
+        "",
+        "OK"
+      ],
+      "tests_run": 73
+    },
+    "module_functions_present": true
+  },
+  "p73": {
+    "root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73",
+    "fixture_check": {
+      "returncode": 0,
+      "fixtures_ok_lines": 14,
+      "summary": "14 fixtures (checked), 0 failure(s)",
+      "failures": 0
+    },
+    "tools": {
+      "python": "3.12.10",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "cmake": "C:\\Program Files\\CMake\\bin\\cmake.EXE",
+      "ctest": "C:\\Program Files\\CMake\\bin\\ctest.EXE",
+      "ninja": "C:\\ProgramData\\Chocolatey\\bin\\ninja.EXE",
+      "cxx": "C:\\mingw64\\bin\\g++.EXE"
+    },
+    "cmake_version": "cmake version 3.31.6",
+    "cxx_version": "g++.EXE (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+    "ninja_version": "1.13.2",
+    "build_returncode": 0,
+    "ctest": {
+      "returncode": 0,
+      "percent": 100,
+      "failed": 0,
+      "total": 4
+    },
+    "test_binaries": [
+      {
+        "target": "dg_save_tests",
+        "returncode": 0,
+        "tests": 31,
+        "checks": 1186,
+        "failed_tests": 0,
+        "failed_checks": 0
+      },
+      {
+        "target": "dg_save_tests_ps4sim",
+        "returncode": 0,
+        "tests": 31,
+        "checks": 1186,
+        "failed_tests": 0,
+        "failed_checks": 0
+      },
+      {
+        "target": "dg_save_bcs_tests",
+        "returncode": 0,
+        "checks": 693,
+        "failures": 0
+      },
+      {
+        "target": "dg_save_bcs_tests_ps4sim",
+        "returncode": 0,
+        "checks": 693,
+        "failures": 0
+      }
+    ],
+    "harness_compiled": true,
+    "harness_exe": "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe",
+    "status": "pass"
+  },
+  "real_capture_codecs": {
+    "p12_defaults": {
+      "TextSpeedType": "Normal",
+      "SoundVolumeMaster": 100,
+      "SoundVolumeBGM": 100,
+      "SoundVolumeSE": 100,
+      "SoundVolumeVoice": 100,
+      "LookSensitivityMouse": 3,
+      "LookSensitivityGamepad": 3,
+      "bSpecialScreenEffect": true,
+      "SearchFieldOfView": 80,
+      "SearchMoveSpeedPercent": 100,
+      "bInvertLookYMouse": false,
+      "bInvertLookYGamepad": false,
+      "MoveKeyPreset": "WASD",
+      "BorderlessRenderResolution": [
+        0,
+        0
+      ],
+      "DialogueTextSpeedScale": 1.0,
+      "bDialogueIgnoreUserTextSpeed": false,
+      "bBacchusDefaultsApplied": true,
+      "bMoveKeyPresetInitialized": true
+    },
+    "p73_defaults": {
+      "TextSpeedType": "Normal",
+      "SoundVolumeMaster": 100,
+      "SoundVolumeBGM": 100,
+      "SoundVolumeSE": 100,
+      "SoundVolumeVoice": 100,
+      "LookSensitivityMouse": 3,
+      "LookSensitivityGamepad": 3,
+      "bSpecialScreenEffect": true,
+      "SearchFieldOfView": 80,
+      "SearchMoveSpeedPercent": 100,
+      "bInvertLookYMouse": false,
+      "bInvertLookYGamepad": false,
+      "MoveKeyPreset": "WASD",
+      "BorderlessRenderResolution": [
+        0,
+        0
+      ],
+      "DialogueTextSpeedScale": 1.0,
+      "bDialogueIgnoreUserTextSpeed": false,
+      "bBacchusDefaultsApplied": true,
+      "bMoveKeyPresetInitialized": true
+    },
+    "p73_enum_spellings": {
+      "gvas_text_speed": [
+        "EBCS_TextSpeedType::Slow",
+        "EBCS_TextSpeedType::Normal",
+        "EBCS_TextSpeedType::Fast",
+        "EBCS_TextSpeedType::Maximum"
+      ],
+      "ini_text_speed": [
+        "EBCS_TextSpeedType_Slow",
+        "EBCS_TextSpeedType_Normal",
+        "EBCS_TextSpeedType_Fast",
+        "EBCS_TextSpeedType_Maximum"
+      ],
+      "gvas_difficulty": [
+        "EBCS_Difficulty::Normal",
+        "EBCS_Difficulty::Hard"
+      ],
+      "ini_difficulty": [
+        "EBCS_Difficulty_Normal",
+        "EBCS_Difficulty_Hard"
+      ]
+    },
+    "640x360": {
+      "p12_roundtrip_identical": true,
+      "p12_unknown_count": 33,
+      "p12_apply_unchanged_identical": true,
+      "p73_parse_roundtrip_identical": true,
+      "p73_typed_ok": true,
+      "p73_unknown_count": 33,
+      "p73_apply_unchanged_identical": true,
+      "p73_changed_len": 1933,
+      "p73_changed_lines": [
+        17,
+        18,
+        24
+      ],
+      "changed_output": {
+        "bytes": 1933,
+        "sha256": "e85a2b64b8362d898ac254be26986a1266500c2407df19dd64e6259803e2cedf",
+        "changed_lines": [
+          17,
+          18,
+          24
+        ],
+        "changes": [
+          {
+            "line": 17,
+            "from": "TextSpeedType=EBCS_TextSpeedType_Normal",
+            "to": "TextSpeedType=EBCS_TextSpeedType_Maximum"
+          },
+          {
+            "line": 18,
+            "from": "SoundVolumeMaster=100",
+            "to": "SoundVolumeMaster=77"
+          },
+          {
+            "line": 24,
+            "from": "bSpecialScreenEffect=True",
+            "to": "bSpecialScreenEffect=False"
+          }
+        ],
+        "p12_equals_p73": true
+      }
+    },
+    "1280x720": {
+      "p12_roundtrip_identical": true,
+      "p12_unknown_count": 33,
+      "p12_apply_unchanged_identical": true,
+      "p73_parse_roundtrip_identical": true,
+      "p73_typed_ok": true,
+      "p73_unknown_count": 33,
+      "p73_apply_unchanged_identical": true,
+      "p73_changed_len": 1933,
+      "p73_changed_lines": [
+        17,
+        18,
+        24
+      ]
+    },
+    "uinavigation": {
+      "p12_sections": [
+        "/Script/UINavigation.UINavDefaultInputSettings"
+      ],
+      "p12_key_count": 2,
+      "p12_roundtrip_identical": true,
+      "p73_parse_roundtrip_identical": true,
+      "p73_sections": [
+        "/Script/UINavigation.UINavDefaultInputSettings"
+      ]
+    }
+  },
+  "paths": {
+    "local_appdata_input": "C:\\Users\\RDP\\AppData\\Local",
+    "pairs": {
+      "ini": {
+        "p12_raw": "C:/Users/RDP/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+        "p73_raw": "C:\\Users\\RDP\\AppData\\Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+        "normalized_equal": true,
+        "normalized": "c:/users/rdp/appdata/local/pukey_goddess_shot_trick/saved/config/windows/gameusersettings.ini"
+      },
+      "save_root": {
+        "p12_raw": "C:/Users/RDP/AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK",
+        "p73_raw": "C:\\Users\\RDP\\AppData\\Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK",
+        "normalized_equal": true,
+        "normalized": "c:/users/rdp/appdata/locallow/alliancearts/pukey_goddess_shot_trick"
+      },
+      "legacy": {
+        "p12_raw": "C:/Users/RDP/AppData/LocalLow/AllianceArts/DrunkenGoddessReflux",
+        "p73_raw": "C:\\Users\\RDP\\AppData\\Local/../LocalLow/AllianceArts/DrunkenGoddessReflux",
+        "normalized_equal": true,
+        "normalized": "c:/users/rdp/appdata/locallow/alliancearts/drunkengoddessreflux"
+      },
+      "game": {
+        "p12_raw": "C:/Users/RDP/AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/GameData.sav",
+        "p73_raw": "C:\\Users\\RDP\\AppData\\Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/GameData.sav",
+        "normalized_equal": true,
+        "normalized": "c:/users/rdp/appdata/locallow/alliancearts/pukey_goddess_shot_trick/gamedata.sav"
+      },
+      "challenge": {
+        "p12_raw": "C:/Users/RDP/AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/ChallengeData.sav",
+        "p73_raw": "C:\\Users\\RDP\\AppData\\Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/ChallengeData.sav",
+        "normalized_equal": true,
+        "normalized": "c:/users/rdp/appdata/locallow/alliancearts/pukey_goddess_shot_trick/challengedata.sav"
+      },
+      "system": {
+        "p12_raw": "C:/Users/RDP/AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/SystemData.sav",
+        "p73_raw": "C:\\Users\\RDP\\AppData\\Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/SystemData.sav",
+        "normalized_equal": true,
+        "normalized": "c:/users/rdp/appdata/locallow/alliancearts/pukey_goddess_shot_trick/systemdata.sav"
+      }
+    },
+    "p12_legacy_candidates_game": [
+      "C:/Users/RDP/AppData/LocalLow/AllianceArts/DrunkenGoddessReflux/GameData.sav",
+      "C:/Users/RDP/AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/GameData.sav"
+    ],
+    "p73_has_legacy_candidates_helper": false,
+    "representation_note": "p12 returns forward-slash paths with '..' normalized away; p73 returns backslash LOCALAPPDATA joined with forward-slash components and keeps 'Local/../LocalLow' literally. After path normalization they agree."
+  },
+  "ini_fixtures": {
+    "fixtures": 7,
+    "rows": [
+      {
+        "fixture": "p12:p12_settings_full.ini",
+        "bytes": 883,
+        "sha256": "50948d5017d3f226eabbc140e9b121255cb4e4b52e1231158560cb5319d2662d",
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Maximum",
+            "SoundVolumeMaster": 80,
+            "SoundVolumeBGM": 70,
+            "SoundVolumeSE": 60,
+            "SoundVolumeVoice": 90,
+            "LookSensitivityMouse": 4,
+            "LookSensitivityGamepad": 5,
+            "bSpecialScreenEffect": false,
+            "SearchFieldOfView": 95,
+            "SearchMoveSpeedPercent": 120,
+            "bInvertLookYMouse": true,
+            "bInvertLookYGamepad": true,
+            "MoveKeyPreset": "IJKL",
+            "BorderlessRenderResolution": [
+              1280,
+              720
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 3,
+          "unknown_keys": [
+            "bUseVSync",
+            "ResolutionSizeX",
+            "FullscreenMode"
+          ],
+          "sha256": "50948d5017d3f226eabbc140e9b121255cb4e4b52e1231158560cb5319d2662d"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Maximum",
+            "SoundVolumeMaster": 80,
+            "SoundVolumeBGM": 70,
+            "SoundVolumeSE": 60,
+            "SoundVolumeVoice": 90,
+            "LookSensitivityMouse": 4,
+            "LookSensitivityGamepad": 5,
+            "bSpecialScreenEffect": false,
+            "SearchFieldOfView": 95,
+            "SearchMoveSpeedPercent": 120,
+            "bInvertLookYMouse": true,
+            "bInvertLookYGamepad": true,
+            "MoveKeyPreset": "IJKL",
+            "BorderlessRenderResolution": [
+              1280,
+              720
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 3,
+          "unknown_keys": [
+            "bUseVSync",
+            "ResolutionSizeX",
+            "FullscreenMode"
+          ]
+        }
+      },
+      {
+        "fixture": "p12:p12_settings_gvas_keys.ini",
+        "bytes": 143,
+        "sha256": "e178208102b0eb9a49e878eff26eee52ab6af5ba1c18ec32c6c82a642ad1bf6e",
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Fast",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 0.75,
+            "bDialogueIgnoreUserTextSpeed": true,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": [],
+          "sha256": "e178208102b0eb9a49e878eff26eee52ab6af5ba1c18ec32c6c82a642ad1bf6e"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Fast",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 0.75,
+            "bDialogueIgnoreUserTextSpeed": true,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "fixture": "p12:p12_settings_malformed.ini",
+        "bytes": 74,
+        "sha256": "9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589",
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI line 3: malformed line 'this line has no equals sign' (expected section, key=value, comment or blank)",
+          "sha256": "9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589"
+        },
+        "p73": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI line missing '=' on line 3"
+        }
+      },
+      {
+        "fixture": "p12:p12_settings_minimal.ini",
+        "bytes": 124,
+        "sha256": "50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85",
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Slow",
+            "SoundVolumeMaster": 55,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": [],
+          "sha256": "50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Slow",
+            "SoundVolumeMaster": 55,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "fixture": "p73:game_user_settings.ini",
+        "bytes": 1386,
+        "sha256": "f0170b0810659efe1bb413205aac73003c869b82082a9c5c92931a77103215ce",
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Fast",
+            "SoundVolumeMaster": 80,
+            "SoundVolumeBGM": 70,
+            "SoundVolumeSE": 60,
+            "SoundVolumeVoice": 90,
+            "LookSensitivityMouse": 4,
+            "LookSensitivityGamepad": 5,
+            "bSpecialScreenEffect": false,
+            "SearchFieldOfView": 95,
+            "SearchMoveSpeedPercent": 120,
+            "bInvertLookYMouse": true,
+            "bInvertLookYGamepad": true,
+            "MoveKeyPreset": "IJKL",
+            "BorderlessRenderResolution": [
+              1280,
+              720
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 11,
+          "unknown_keys": [
+            "bUseVSync",
+            "bUseDynamicResolution",
+            "ResolutionSizeX",
+            "ResolutionSizeY",
+            "LastUserConfirmedResolutionSizeX",
+            "LastUserConfirmedResolutionSizeY",
+            "FullscreenMode",
+            "Version",
+            "FrameRateLimit",
+            "bUseHDRDisplayOutput",
+            "HDRDisplayOutputNits"
+          ],
+          "sha256": "f0170b0810659efe1bb413205aac73003c869b82082a9c5c92931a77103215ce"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Fast",
+            "SoundVolumeMaster": 80,
+            "SoundVolumeBGM": 70,
+            "SoundVolumeSE": 60,
+            "SoundVolumeVoice": 90,
+            "LookSensitivityMouse": 4,
+            "LookSensitivityGamepad": 5,
+            "bSpecialScreenEffect": false,
+            "SearchFieldOfView": 95,
+            "SearchMoveSpeedPercent": 120,
+            "bInvertLookYMouse": true,
+            "bInvertLookYGamepad": true,
+            "MoveKeyPreset": "IJKL",
+            "BorderlessRenderResolution": [
+              1280,
+              720
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 11,
+          "unknown_keys": [
+            "bUseVSync",
+            "bUseDynamicResolution",
+            "ResolutionSizeX",
+            "ResolutionSizeY",
+            "LastUserConfirmedResolutionSizeX",
+            "LastUserConfirmedResolutionSizeY",
+            "FullscreenMode",
+            "Version",
+            "FrameRateLimit",
+            "bUseHDRDisplayOutput",
+            "HDRDisplayOutputNits"
+          ]
+        }
+      },
+      {
+        "fixture": "p73:game_user_settings_corrupt.ini",
+        "bytes": 74,
+        "sha256": "9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589",
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI line 3: malformed line 'this line has no equals sign' (expected section, key=value, comment or blank)",
+          "sha256": "9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589"
+        },
+        "p73": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI line missing '=' on line 3"
+        }
+      },
+      {
+        "fixture": "p73:game_user_settings_minimal.ini",
+        "bytes": 124,
+        "sha256": "50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85",
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Slow",
+            "SoundVolumeMaster": 55,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": [],
+          "sha256": "50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Slow",
+            "SoundVolumeMaster": 55,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      }
+    ]
+  },
+  "ini_matrix": {
+    "cases": 40,
+    "semantic_agreements": 34,
+    "divergences": [
+      {
+        "case": "bom",
+        "detail": "parse_ok differs",
+        "known": true,
+        "summary": "p12 rejects UTF-8 BOM; p73 accepts it and round-trips bytes",
+        "p12": {
+          "parse_ok": false,
+          "typed_ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "parse_ok": true,
+          "typed_ok": true,
+          "error_code": null
+        }
+      },
+      {
+        "case": "bool_1",
+        "detail": "typed_ok differs",
+        "known": true,
+        "summary": "p12 requires True/False; p73 also accepts 1/0",
+        "p12": {
+          "parse_ok": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed"
+        },
+        "p73": {
+          "parse_ok": true,
+          "typed_ok": true,
+          "error_code": null
+        }
+      },
+      {
+        "case": "bool_0",
+        "detail": "typed_ok differs",
+        "known": true,
+        "summary": "p12 requires True/False; p73 also accepts 1/0",
+        "p12": {
+          "parse_ok": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed"
+        },
+        "p73": {
+          "parse_ok": true,
+          "typed_ok": true,
+          "error_code": null
+        }
+      },
+      {
+        "case": "vec_spaces",
+        "detail": "typed_ok differs",
+        "known": true,
+        "summary": "p12 requires canonical (X=int,Y=int); p73 allows whitespace",
+        "p12": {
+          "parse_ok": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed"
+        },
+        "p73": {
+          "parse_ok": true,
+          "typed_ok": true,
+          "error_code": null
+        }
+      },
+      {
+        "case": "vec_lower",
+        "detail": "typed_ok differs",
+        "known": true,
+        "summary": "p12 requires uppercase X=/Y=; p73 also accepts lowercase x=/y=",
+        "p12": {
+          "parse_ok": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed"
+        },
+        "p73": {
+          "parse_ok": true,
+          "typed_ok": true,
+          "error_code": null
+        }
+      },
+      {
+        "case": "invalid_utf8",
+        "detail": "parse_ok differs",
+        "known": true,
+        "summary": "p12 validates UTF-8; p73 operates on raw bytes without UTF-8 validation",
+        "p12": {
+          "parse_ok": false,
+          "typed_ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "parse_ok": true,
+          "typed_ok": true,
+          "error_code": null
+        }
+      }
+    ],
+    "expected_divergence_cases": [
+      "bom",
+      "bool_0",
+      "bool_1",
+      "invalid_utf8",
+      "vec_lower",
+      "vec_spaces"
+    ],
+    "rows": [
+      {
+        "case": "base_valid",
+        "bytes": 104,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "bom",
+        "bytes": 107,
+        "semantically_same": false,
+        "detail": "parse_ok differs",
+        "p12": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI starts with a UTF-8 BOM (not observed in original)"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "no_final_eol",
+        "bytes": 102,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "lf_only",
+        "bytes": 101,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "enum_Maximum_ini",
+        "bytes": 105,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Maximum",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Maximum",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "enum_short",
+        "bytes": 86,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Maximum",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Maximum",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "enum_colon",
+        "bytes": 106,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Maximum",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Maximum",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "enum_numeric",
+        "bytes": 80,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.TextSpeedType: unknown EBCS_TextSpeedType member '3' (allowed: Slow, Normal, Fast, Maximum)"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "/Script/Bacchus.BCS_GameUserSettings.TextSpeedType: unknown EBCS_TextSpeedType member (value \"3\")"
+        }
+      },
+      {
+        "case": "enum_bad",
+        "bytes": 103,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.TextSpeedType: unknown EBCS_TextSpeedType member 'Turbo' (allowed: Slow, Normal, Fast, Maximum)"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "/Script/Bacchus.BCS_GameUserSettings.TextSpeedType: unknown EBCS_TextSpeedType member (value \"EBCS_TextSpeedType_Turbo\")"
+        }
+      },
+      {
+        "case": "enum_wrong_enum_prefix",
+        "bytes": 101,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.TextSpeedType: unknown EBCS_TextSpeedType member 'EBCS_Difficulty_Normal' (allowed: Slow, Normal, Fast, Maximum)"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "/Script/Bacchus.BCS_GameUserSettings.TextSpeedType: unknown EBCS_TextSpeedType member (value \"EBCS_Difficulty_Normal\")"
+        }
+      },
+      {
+        "case": "vol_150",
+        "bytes": 104,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 150,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 150,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "vol_neg",
+        "bytes": 103,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": -1,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": -1,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "vol_float",
+        "bytes": 105,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.SoundVolumeMaster: invalid int value '99.5'"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "/Script/Bacchus.BCS_GameUserSettings.SoundVolumeMaster: expected integer (value \"99.5\")"
+        }
+      },
+      {
+        "case": "vol_plus",
+        "bytes": 104,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 50,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 50,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "vol_spaces",
+        "bytes": 106,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 55,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 55,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "dup_key",
+        "bytes": 126,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "dup_section",
+        "bytes": 166,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "malformed_line",
+        "bytes": 119,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI line 4: malformed line 'not_a_kv_line' (expected section, key=value, comment or blank)"
+        },
+        "p73": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI line missing '=' on line 4"
+        }
+      },
+      {
+        "case": "malformed_section",
+        "bytes": 119,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI line 4: malformed line '[MissingClose' (expected section, key=value, comment or blank)"
+        },
+        "p73": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "malformed INI section header on line 4"
+        }
+      },
+      {
+        "case": "unknown_section",
+        "bytes": 122,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "comment_hash",
+        "bytes": 120,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "comment_semicolon",
+        "bytes": 120,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "bool_True",
+        "bytes": 131,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "bool_true_lower",
+        "bytes": 131,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "bool_1",
+        "bytes": 128,
+        "semantically_same": false,
+        "detail": "typed_ok differs",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.bSpecialScreenEffect: invalid bool value '1' (expected True/False)"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "bool_0",
+        "bytes": 128,
+        "semantically_same": false,
+        "detail": "typed_ok differs",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.bSpecialScreenEffect: invalid bool value '0' (expected True/False)"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": false,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "bool_yes",
+        "bytes": 130,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.bSpecialScreenEffect: invalid bool value 'yes' (expected True/False)"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "/Script/Bacchus.BCS_GameUserSettings.bSpecialScreenEffect: expected True/False (value \"yes\")"
+        }
+      },
+      {
+        "case": "bool_spaces",
+        "bytes": 133,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "vec_spaces",
+        "bytes": 143,
+        "semantically_same": false,
+        "detail": "typed_ok differs",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.BorderlessRenderResolution: invalid IntPoint value '(X=0, Y=0)' (expected (X=<int>,Y=<int>))"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "vec_lower",
+        "bytes": 142,
+        "semantically_same": false,
+        "detail": "typed_ok differs",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.BorderlessRenderResolution: invalid IntPoint value '(x=5,y=7)' (expected (X=<int>,Y=<int>))"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              5,
+              7
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "vec_neg",
+        "bytes": 145,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              -1,
+              720
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              -1,
+              720
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "vec_bad",
+        "bytes": 138,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.BorderlessRenderResolution: invalid IntPoint value '(0,0)' (expected (X=<int>,Y=<int>))"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "/Script/Bacchus.BCS_GameUserSettings.BorderlessRenderResolution: expected (X=<int>,Y=<int>) (value \"(0,0)\")"
+        }
+      },
+      {
+        "case": "float_integer",
+        "bytes": 130,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 2.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 2.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "float_decimal",
+        "bytes": 132,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.5,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.5,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "float_bad",
+        "bytes": 132,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "BCS_GameUserSettings.DialogueTextSpeedScale: invalid float value 'abc'"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": false,
+          "error_code": "ValidationFailed",
+          "error": "/Script/Bacchus.BCS_GameUserSettings.DialogueTextSpeedScale: expected finite float (value \"abc\")"
+        }
+      },
+      {
+        "case": "invalid_utf8",
+        "bytes": 110,
+        "semantically_same": false,
+        "detail": "parse_ok differs",
+        "p12": {
+          "parse_ok": false,
+          "roundtrip_identical": false,
+          "typed_ok": false,
+          "error_code": "ParseError",
+          "error": "INI is not valid UTF-8: 'utf-8' codec can't decode byte 0xff in position 106: invalid start byte"
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "empty",
+        "bytes": 0,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "section_missing",
+        "bytes": 18,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "WASD",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "value_with_equals",
+        "bytes": 123,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "A=B",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "A=B",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      },
+      {
+        "case": "quoted_value",
+        "bytes": 126,
+        "semantically_same": true,
+        "detail": "",
+        "p12": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "\"WASD\"",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        },
+        "p73": {
+          "parse_ok": true,
+          "roundtrip_identical": true,
+          "typed_ok": true,
+          "values": {
+            "TextSpeedType": "Normal",
+            "SoundVolumeMaster": 100,
+            "SoundVolumeBGM": 100,
+            "SoundVolumeSE": 100,
+            "SoundVolumeVoice": 100,
+            "LookSensitivityMouse": 3,
+            "LookSensitivityGamepad": 3,
+            "bSpecialScreenEffect": true,
+            "SearchFieldOfView": 80,
+            "SearchMoveSpeedPercent": 100,
+            "bInvertLookYMouse": false,
+            "bInvertLookYGamepad": false,
+            "MoveKeyPreset": "\"WASD\"",
+            "BorderlessRenderResolution": [
+              0,
+              0
+            ],
+            "DialogueTextSpeedScale": 1.0,
+            "bDialogueIgnoreUserTextSpeed": false,
+            "bBacchusDefaultsApplied": true,
+            "bMoveKeyPresetInitialized": true
+          },
+          "unknown_count": 0,
+          "unknown_keys": []
+        }
+      }
+    ]
+  },
+  "shared_fixtures": {
+    "shared_names": [
+      "bcs_savegame_default.sav",
+      "bcs_savegame_file_version4.sav",
+      "bcs_savegame_future_data_version.sav",
+      "bcs_savegame_map_int_int.sav",
+      "bcs_savegame_map_name_int.sav",
+      "bcs_savegame_scalars.sav",
+      "bcs_savegame_search_state.sav",
+      "bcs_savegame_soul_array.sav",
+      "bcs_savegame_unknown_field.sav",
+      "bcs_system_culture.sav",
+      "bcs_system_default.sav"
+    ],
+    "p12_only_sav": [
+      "p12_file_version2.sav",
+      "p12_savegame_forward_props.sav",
+      "p12_savegame_search_populated.sav",
+      "p12_settings_gvas_nondefault.sav",
+      "p12_system_utf16.sav"
+    ],
+    "p73_only_sav": [],
+    "rows": [
+      {
+        "name": "bcs_savegame_default.sav",
+        "bytes": 1763,
+        "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [],
+        "p73_unknown_paths": [],
+        "p12_save_data_version": 0,
+        "p73_save_data_version": 0
+      },
+      {
+        "name": "bcs_savegame_file_version4.sav",
+        "bytes": 1763,
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": false,
+        "p12_tolerant_ok": true,
+        "p73_ok": false,
+        "p12_unknown_paths": null,
+        "p73_unknown_paths": null,
+        "p12_save_data_version": null,
+        "p73_save_data_version": null
+      },
+      {
+        "name": "bcs_savegame_future_data_version.sav",
+        "bytes": 1812,
+        "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": false,
+        "p12_tolerant_ok": false,
+        "p73_ok": false,
+        "p12_unknown_paths": null,
+        "p73_unknown_paths": null,
+        "p12_save_data_version": null,
+        "p73_save_data_version": null
+      },
+      {
+        "name": "bcs_savegame_map_int_int.sav",
+        "bytes": 1924,
+        "sha256": "a2236f0945be8f70a9bc045b351d531922bb8d4bbc4a43a00c8b6af860e634e4",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [],
+        "p73_unknown_paths": [],
+        "p12_save_data_version": 0,
+        "p73_save_data_version": 0
+      },
+      {
+        "name": "bcs_savegame_map_name_int.sav",
+        "bytes": 1876,
+        "sha256": "128b69d5679e1c5a4e0af62eda892b24c6f80688f14acb1ee0cc54f412d4650e",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [],
+        "p73_unknown_paths": [],
+        "p12_save_data_version": 0,
+        "p73_save_data_version": 0
+      },
+      {
+        "name": "bcs_savegame_scalars.sav",
+        "bytes": 2327,
+        "sha256": "1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [],
+        "p73_unknown_paths": [],
+        "p12_save_data_version": 3,
+        "p73_save_data_version": 3
+      },
+      {
+        "name": "bcs_savegame_search_state.sav",
+        "bytes": 2208,
+        "sha256": "f86d2d3be313ff9e3faa4258ca9bcd5892d34301640d8460e176ba08bba5d2ce",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [],
+        "p73_unknown_paths": [],
+        "p12_save_data_version": 0,
+        "p73_save_data_version": 0
+      },
+      {
+        "name": "bcs_savegame_soul_array.sav",
+        "bytes": 2107,
+        "sha256": "6fda7192c88bef905328602a61baabc5d77a6cc6a33f9855bbbde4534204f92e",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [],
+        "p73_unknown_paths": [],
+        "p12_save_data_version": 0,
+        "p73_save_data_version": 0
+      },
+      {
+        "name": "bcs_savegame_unknown_field.sav",
+        "bytes": 1804,
+        "sha256": "18063dfa9c5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [
+          "BCS_SaveGame.FutureFlag (BoolProperty)"
+        ],
+        "p73_unknown_paths": [
+          "BCS_SaveGame.FutureFlag (BoolProperty)"
+        ],
+        "p12_save_data_version": 0,
+        "p73_save_data_version": 0
+      },
+      {
+        "name": "bcs_system_culture.sav",
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [],
+        "p73_unknown_paths": [],
+        "p12_save_data_version": 3,
+        "p73_save_data_version": 3
+      },
+      {
+        "name": "bcs_system_default.sav",
+        "bytes": 1769,
+        "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+        "p12_equals_p73_bytes": true,
+        "p12_strict_ok": true,
+        "p12_tolerant_ok": true,
+        "p73_ok": true,
+        "p12_unknown_paths": [],
+        "p73_unknown_paths": [],
+        "p12_save_data_version": 0,
+        "p73_save_data_version": 0
+      }
+    ]
+  },
+  "gvas_matrix": {
+    "cases": 37,
+    "p12_strict_and_p73_accept_agree": true,
+    "accepted_count_p12_strict": 13,
+    "accepted_count_p73": 13,
+    "error_code_divergences": [
+      {
+        "case": "class_unknown",
+        "p12": "KindMismatch",
+        "p73": "UnknownClass"
+      }
+    ],
+    "typed_roundtrip_divergences": [
+      "leading_byte_1",
+      "trailer_nonzero"
+    ],
+    "p12_tolerant_only_accepts": [
+      "file_version_4",
+      "file_version_65",
+      "fixture_file_version4",
+      "ue4_521",
+      "ue5_1017"
+    ],
+    "rows": [
+      {
+        "case": "baseline",
+        "description": "p73 fixture baseline (zero-property BCS_SaveGame)",
+        "bytes": 1763,
+        "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 0,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "bad_magic",
+        "description": "mutation: magic",
+        "bytes": 1763,
+        "sha256": "8a5b2b0af634f8ec878c007d86196b5c2eff08603f0046d2946739bca9be7c64",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "InvalidEnvelope",
+          "error": "bad magic b'XVAS' (expected b'GVAS', dword 0x53415647)"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "InvalidEnvelope"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "InvalidEnvelope"
+        }
+      },
+      {
+        "case": "file_version_2",
+        "description": "mutation: FileVersion=2",
+        "bytes": 1763,
+        "sha256": "fc59258cdcb469567997a763cdaf271eb20c4ec4577c09ae04647ca68d4e4ef5",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "FileVersion 2 is older than the recovered v3 layout"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "UnsupportedVersion"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "file_version_4",
+        "description": "mutation: FileVersion=4",
+        "bytes": 1763,
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "FileVersion 4 refused by strict policy (expected 3)"
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "file_version_65",
+        "description": "mutation: FileVersion=65",
+        "bytes": 1763,
+        "sha256": "c84e08c71b331d11b7ee9578b23ae26b7264b0742fb61b5927f5dbb254d11fdc",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "FileVersion 65 refused by strict policy (expected 3)"
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "ue4_521",
+        "description": "mutation: UE4Version=521",
+        "bytes": 1763,
+        "sha256": "79e310a97ebfb4e55429b08feeeff476813ae38035aa2e2c4f8fa97a99940acc",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "UE4Version 521 below strict minimum 522"
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "ue4_523",
+        "description": "mutation: UE4Version=523",
+        "bytes": 1763,
+        "sha256": "d761efe8e989d31cf45f04e6aff93f2f84793e6c1c8a8cb61424a942ee162b50",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 0,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "ue5_1017",
+        "description": "mutation: UE5Version=1017",
+        "bytes": 1763,
+        "sha256": "db36f48c6b29287ef164aa43ec02da6c318ece0ee1b6949f51562d02a3f9dbcd",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "UE5Version 1017 below strict minimum 1018"
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "ue5_1019",
+        "description": "mutation: UE5Version=1019",
+        "bytes": 1763,
+        "sha256": "60c7536f9d300c5ed3d05cc516cdc02be6acf7505c3a4f37ab69cf09faaf653e",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 0,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "custom_fmt_2",
+        "description": "mutation: CustomVersionFormat=2",
+        "bytes": 1763,
+        "sha256": "7f91464d0db2219481c652567c5c16192c5592c3e320fc75838aaaee7b651441",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "CustomVersionFormat 2 not supported (only 3)"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "UnsupportedVersion"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "custom_fmt_4",
+        "description": "mutation: CustomVersionFormat=4",
+        "bytes": 1763,
+        "sha256": "993faac083a9dca3b38235e99a159347f4df74b9c9755fc6e7ee43fee8549434",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "CustomVersionFormat 4 not supported (only 3)"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "UnsupportedVersion"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "custom_count_82",
+        "description": "mutation: custom version count 82",
+        "bytes": 1763,
+        "sha256": "a9362f0191703f6a938615cf79fcd0206f10dc3cba4cdafe7db39b8f2f2aa3b6",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "truncated UTF-16 SaveGameClassName data at offset 1700"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "custom_count_84",
+        "description": "mutation: custom version count 84",
+        "bytes": 1763,
+        "sha256": "b25a250b5799a2e67b222aa6f57f28c53bc41d579cede84e63de6629d97b6401",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "truncated SaveGameClassName data at offset 1740 (need 1599292226, have 23)"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "class_unknown",
+        "description": "mutation: unknown class",
+        "bytes": 1763,
+        "sha256": "753c693ab0c799dabef7f4bcea9444bba0782486c149b450bd86ea7d8126c236",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "KindMismatch",
+          "error": "unrecognized save class '/Script/Bacchus.BCS_EvilGame'; expected one of /Script/Bacchus.BCS_GameUserSettings, /Script/Bacchus.BCS_SaveGame, /Script/Bacchus.BCS_SystemSaveGame"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "KindMismatch"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "typed",
+          "error_code": "UnknownClass",
+          "gvas_roundtrip_identical": true
+        }
+      },
+      {
+        "case": "leading_byte_1",
+        "description": "mutation: class leading byte 0x01",
+        "bytes": 1763,
+        "sha256": "13bbda8d1edc558bafec3e0d170c1d7fb9866ed705bca12218f8d36c33c25a66",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 1
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": false,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 0,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 1
+        }
+      },
+      {
+        "case": "trailer_nonzero",
+        "description": "mutation: trailer last byte 0x01",
+        "bytes": 1763,
+        "sha256": "752022a653c762d419cb80b52eee2724291230520f00f5f48181c08e7957b318",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000001",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": false,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 0,
+          "trailer_hex": "00000001",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "trunc_empty",
+        "description": "mutation: empty",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "InvalidEnvelope",
+          "error": "file shorter than 4-byte magic"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "InvalidEnvelope"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "InvalidEnvelope"
+        }
+      },
+      {
+        "case": "trunc_3",
+        "description": "mutation: 3 bytes",
+        "bytes": 3,
+        "sha256": "448d4114895a32f1300408c345614af12617314829440ae9b4af812a936ed0f5",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "InvalidEnvelope",
+          "error": "file shorter than 4-byte magic"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "InvalidEnvelope"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "InvalidEnvelope"
+        }
+      },
+      {
+        "case": "trunc_10",
+        "description": "mutation: 10 bytes",
+        "bytes": 10,
+        "sha256": "ac8a146c17b9c42ce79d5be65a2372eaaa8a50f86cea5308fff27ccaeec1c7d4",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "truncated UE4Version at offset 8 (need 4, have 2)"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "trunc_header_60",
+        "description": "mutation: 60 bytes",
+        "bytes": 60,
+        "sha256": "d8c7989038bfa1e244d7c9f17065a4e8bafc1dad3f443364db6de8edba5f2350",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "custom version table truncated: count 83 needs 1660 bytes, have 4"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "trunc_class",
+        "description": "mutation: truncated before class",
+        "bytes": 1710,
+        "sha256": "496ff428afd6a96e5f4aed96ab71d3089c153b8098e20797076db0440cbc8478",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "custom version table truncated: count 83 needs 1660 bytes, have 1654"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "trunc_mid_props",
+        "description": "mutation: truncated mid custom table",
+        "bytes": 900,
+        "sha256": "c4b2ecd1241e90e22eb57b82c77a156285fa542c10224ee8feed3fb3db208717",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "custom version table truncated: count 83 needs 1660 bytes, have 844"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "trunc_minus_trailer",
+        "description": "mutation: missing 4-byte trailer",
+        "bytes": 1759,
+        "sha256": "6ecd73db83d60b3e950dfa9e7b5864067ff7d6fd21d00e9d1ef1506cec9e6cbd",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "truncated 4-byte trailer after 'None' terminator (0 bytes left)"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "trunc_minus_none",
+        "description": "mutation: missing None terminator",
+        "bytes": 1754,
+        "sha256": "59d1f7c1d0914bce3c68af563ad2f71e6274ca8359014d85fdc5853971d3aadc",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "truncated property name data at offset 1754 (need 5, have 0)"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "none_corrupt",
+        "description": "mutation: corrupted None terminator",
+        "bytes": 1763,
+        "sha256": "e7908eef01f84d0e1c7d97472f51c7f55eea373e3a4e2f8943447e8d98c49510",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "ParseError",
+          "error": "truncated type child count at offset 1763 (need 4, have 0)"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "ParseError"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "ParseError"
+        }
+      },
+      {
+        "case": "fixture_file_version4",
+        "description": "p73 fixture FileVersion=4",
+        "bytes": 1763,
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "FileVersion 4 refused by strict policy (expected 3)"
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "unknown_field_fixture",
+        "description": "p73 fixture forward BoolProperty",
+        "bytes": 1804,
+        "sha256": "18063dfa9c5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 1,
+          "unknown_paths": [
+            "BCS_SaveGame.FutureFlag (BoolProperty)"
+          ],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 1,
+          "unknown_paths": [
+            "BCS_SaveGame.FutureFlag (BoolProperty)"
+          ],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 1,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "system_default",
+        "description": "p73 fixture system default",
+        "bytes": 1769,
+        "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 0,
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+          "property_count": 0,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "system_culture",
+        "description": "p73 fixture system culture",
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+          "property_count": 2,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "settings_gvas_nondefault",
+        "description": "p12 extra vector: GameUserSettings GVAS nondefault",
+        "bytes": 2458,
+        "sha256": "547e42a5d66035ff90862662e0a11a4d831e6f8de1c6e7c38a494f49dd4255b3",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "class_name": "/Script/Bacchus.BCS_GameUserSettings",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "class_name": "/Script/Bacchus.BCS_GameUserSettings",
+          "property_count": 10,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "p12_forward_props",
+        "description": "p12 extra vector: forward properties",
+        "bytes": 2188,
+        "sha256": "7234d28d6b6154bbb538a215a6ac43b4acbd66aec26018a93e6116f9d74e1ab1",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 3,
+          "unknown_paths": [
+            "BCS_SaveGame.FutureByte (Int8Property)",
+            "BCS_SaveGame.FutureStruct (StructProperty)",
+            "BCS_SaveGame.SearchState.FutureNested (IntProperty)"
+          ],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 3,
+          "unknown_paths": [
+            "BCS_SaveGame.FutureByte (Int8Property)",
+            "BCS_SaveGame.FutureStruct (StructProperty)",
+            "BCS_SaveGame.SearchState.FutureNested (IntProperty)"
+          ],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 5,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "p12_search_populated",
+        "description": "p12 extra vector: populated SearchState",
+        "bytes": 3186,
+        "sha256": "4e05b15ca3370520b92a7f39e02efb73ea8029789a53487e73ce83f6dc9d94a3",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 3,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "p12_system_utf16",
+        "description": "p12 extra vector: UTF-16 culture/string",
+        "bytes": 1871,
+        "sha256": "681964339fd55bec5e6384a3947780d6b4488f14259fd0cb9bcd98c8b47770a7",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+          "property_count": 2,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "p12_file_version2",
+        "description": "p12 extra vector: FileVersion=2",
+        "bytes": 44,
+        "sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "FileVersion 2 is older than the recovered v3 layout"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "UnsupportedVersion"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "gvas",
+          "error_code": "UnsupportedVersion"
+        }
+      },
+      {
+        "case": "future_data_v3",
+        "description": "mutation: future fixture SaveDataVersion=3",
+        "bytes": 1812,
+        "sha256": "8704e6c963918cec822f20153d8f310c573ee5701a1a30d3bb84e469beaf0c41",
+        "p12_strict": {
+          "ok": true,
+          "roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        },
+        "p12_tolerant": {
+          "ok": true,
+          "roundtrip_identical": true
+        },
+        "p73": {
+          "ok": true,
+          "stage": "typed",
+          "gvas_roundtrip_identical": true,
+          "typed_roundtrip_identical": true,
+          "unknown_count": 0,
+          "unknown_paths": [],
+          "save_data_version": 3,
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "property_count": 1,
+          "trailer_hex": "00000000",
+          "class_leading_byte": 0
+        }
+      },
+      {
+        "case": "future_data_v4",
+        "description": "p73 fixture SaveDataVersion=4",
+        "bytes": 1812,
+        "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "BCS_SaveGame.SaveDataVersion 4 is newer than supported 3"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "UnsupportedVersion"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "typed",
+          "error_code": "UnsupportedVersion",
+          "gvas_roundtrip_identical": true
+        }
+      },
+      {
+        "case": "future_data_v5",
+        "description": "mutation: future fixture SaveDataVersion=5",
+        "bytes": 1812,
+        "sha256": "267774e54bd650fecbdf2a9e7b4208c4f64e8ffe5656f2873506dd5d94aba9ac",
+        "p12_strict": {
+          "ok": false,
+          "error_code": "UnsupportedVersion",
+          "error": "BCS_SaveGame.SaveDataVersion 5 is newer than supported 3"
+        },
+        "p12_tolerant": {
+          "ok": false,
+          "error_code": "UnsupportedVersion"
+        },
+        "p73": {
+          "ok": false,
+          "stage": "typed",
+          "error_code": "UnsupportedVersion",
+          "gvas_roundtrip_identical": true
+        }
+      }
+    ]
+  },
+  "command_count": 116,
+  "commands": [
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p12 :: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe tools/gameplay/gen_save_vectors.py --check",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p12 :: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe tools/gameplay/validate_save_format.py",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p12 :: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe tests/gameplay/test_bcs_save_codec.py",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73 :: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe tools/save/gen_bcs_fixtures.py --check",
+    "C:\\Program Files\\CMake\\bin\\cmake.EXE --version",
+    "C:\\mingw64\\bin\\g++.EXE --version",
+    "C:\\ProgramData\\Chocolatey\\bin\\ninja.EXE --version",
+    "C:\\Program Files\\CMake\\bin\\cmake.EXE -S C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save -B C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_build -DCMAKE_BUILD_TYPE=Release -DDG_SAVE_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=C:\\mingw64\\bin\\g++.EXE -G Ninja",
+    "C:\\Program Files\\CMake\\bin\\cmake.EXE --build C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_build",
+    "C:\\Program Files\\CMake\\bin\\ctest.EXE --test-dir C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_build --output-on-failure -C Release",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_build\\dg_save_tests.exe",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_build\\dg_save_tests_ps4sim.exe",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_build\\dg_save_bcs_tests.exe",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_build\\dg_save_bcs_tests_ps4sim.exe",
+    "C:\\mingw64\\bin\\g++.EXE -std=c++17 -O1 -I C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\include C:\\dgps4-a53\\repo\\tools\\rev\\p45_agent53_cpp_harness.cpp C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_build\\libdg_save.a -o C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe defaults",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini C:\\dgps4-a53\\repo\\tests\\rev\\p45_agent53_vectors\\capture_640x360_GameUserSettings.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe apply C:\\dgps4-a53\\repo\\tests\\rev\\p45_agent53_vectors\\capture_640x360_GameUserSettings.ini C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73_changed_capture640.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini C:\\dgps4-a53\\repo\\tests\\rev\\p45_agent53_vectors\\capture_1280x720_GameUserSettings.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\dgps4-a53\\repo\\tests\\rev\\p45_agent53_vectors\\capture_UINavigation.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe paths C:\\Users\\RDP\\AppData\\Local",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p12\\tests\\gameplay\\save_vectors\\p12_settings_full.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p12\\tests\\gameplay\\save_vectors\\p12_settings_gvas_keys.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p12\\tests\\gameplay\\save_vectors\\p12_settings_malformed.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p12\\tests\\gameplay\\save_vectors\\p12_settings_minimal.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\game_user_settings.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\game_user_settings_corrupt.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\game_user_settings_minimal.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\base_valid.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\bom.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\no_final_eol.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\lf_only.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\enum_Maximum_ini.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\enum_short.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\enum_colon.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\enum_numeric.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\enum_bad.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\enum_wrong_enum_prefix.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vol_150.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vol_neg.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vol_float.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vol_plus.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vol_spaces.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\dup_key.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\dup_section.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\malformed_line.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\malformed_section.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\unknown_section.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\comment_hash.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\comment_semicolon.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\bool_True.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\bool_true_lower.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\bool_1.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\bool_0.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\bool_yes.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\bool_spaces.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vec_spaces.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vec_lower.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vec_neg.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\vec_bad.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\float_integer.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\float_decimal.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\float_bad.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\invalid_utf8.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\empty.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\section_missing.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\value_with_equals.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe ini-quiet C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\ini_matrix\\quoted_value.ini",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_default.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_file_version4.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_future_data_version.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_map_int_int.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_map_name_int.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_scalars.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_search_state.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_soul_array.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_savegame_unknown_field.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_system_culture.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p73\\src\\save\\tests\\fixtures\\bcs_system_default.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\baseline.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\bad_magic.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\file_version_2.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\file_version_4.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\file_version_65.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\ue4_521.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\ue4_523.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\ue5_1017.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\ue5_1019.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\custom_fmt_2.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\custom_fmt_4.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\custom_count_82.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\custom_count_84.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\class_unknown.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\leading_byte_1.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trailer_nonzero.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trunc_empty.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trunc_3.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trunc_10.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trunc_header_60.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trunc_class.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trunc_mid_props.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trunc_minus_trailer.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\trunc_minus_none.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\none_corrupt.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\fixture_file_version4.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\unknown_field_fixture.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\system_default.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\system_culture.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\settings_gvas_nondefault.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\p12_forward_props.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\p12_search_populated.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\p12_system_utf16.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\p12_file_version2.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\future_data_v3.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\future_data_v4.sav",
+    "C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\p45_agent53_cpp_harness.exe sav C:\\Users\\RDP\\AppData\\Local\\Temp\\p45_agent53_work_0dupybwu\\gvas_matrix\\future_data_v5.sav"
+  ],
+  "failures": [],
+  "finished_utc": "2026-12-30T07:59:17Z",
+  "elapsed_seconds": 51.22,
+  "summary": {
+    "status": "pass",
+    "failure_count": 0,
+    "ini_matrix_cases": 40,
+    "ini_matrix_divergences": 6,
+    "gvas_matrix_cases": 37,
+    "shared_fixtures": 11,
+    "ini_fixtures": 7
+  }
+}

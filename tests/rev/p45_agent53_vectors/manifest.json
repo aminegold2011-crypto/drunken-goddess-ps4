@@ -1,0 +1,98 @@
+{
+  "schema": "p45_agent53_capture_manifest_v1",
+  "agent": "agent-53",
+  "task": "p45",
+  "kind": "real_original_runtime_config_captures",
+  "provenance": {
+    "source": "Original shipping Windows build launched locally by agent-53; files were written by the shipping exe itself, not synthesized.",
+    "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_size_bytes": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "launch_cwd": "PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64",
+    "launch_command_640x360": [
+      "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "-nullrhi",
+      "-nosound",
+      "-windowed",
+      "-ResX=640",
+      "-ResY=360",
+      "-unattended"
+    ],
+    "launch_command_1280x720": [
+      "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "-nullrhi",
+      "-nosound",
+      "-windowed",
+      "-ResX=1280",
+      "-ResY=720",
+      "-unattended"
+    ],
+    "launch_command_no_res": [
+      "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "-nullrhi",
+      "-nosound",
+      "-windowed",
+      "-unattended"
+    ],
+    "capture_procedure": "Start process, wait 14 s while process is still alive, terminate process, then copy generated config files. Config directory was removed before each run.",
+    "output_config_dir_observed": "%LOCALAPPDATA%\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\Windows",
+    "determinism_observed": {
+      "640x360_run1_vs_run2": "byte-identical (both sha256 f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7)",
+      "1280x720_vs_no_res": "byte-identical (both sha256 c9d5053983b93a91342f49416c24c2ed1115ea95cfada1afb656bd09d49fab5f)",
+      "uinavigation_all_four_runs": "byte-identical (sha256 1ebb2aef795b99213497c0bf13880278651fdb5cf1a7bfc27205bd336dd1660d)"
+    }
+  },
+  "files": {
+    "capture_640x360_GameUserSettings.ini": {
+      "sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7",
+      "bytes": 1932,
+      "line_ending": "CRLF",
+      "logical_lines": 72,
+      "utf8_bom": false,
+      "sections_in_order": [
+        "ScalabilityGroups",
+        "/Script/Bacchus.BCS_GameUserSettings",
+        "/Script/Engine.GameUserSettings",
+        "/Script/Bacchus.BCS_UserSettingsSubsystem"
+      ],
+      "bcs_section_key_count": 49,
+      "bcs_section_bcs_keys": 16,
+      "bcs_section_inherited_engine_keys": 33
+    },
+    "capture_1280x720_GameUserSettings.ini": {
+      "sha256": "c9d5053983b93a91342f49416c24c2ed1115ea95cfada1afb656bd09d49fab5f",
+      "bytes": 1932,
+      "line_ending": "CRLF",
+      "logical_lines": 72,
+      "utf8_bom": false,
+      "diff_vs_640x360": {
+        "changed_line_count": 4,
+        "changed_lines_1_based": [35, 36, 37, 38],
+        "changes": {
+          "35": ["ResolutionSizeX=640", "ResolutionSizeX=853"],
+          "36": ["ResolutionSizeY=360", "ResolutionSizeY=640"],
+          "37": ["LastUserConfirmedResolutionSizeX=640", "LastUserConfirmedResolutionSizeX=853"],
+          "38": ["LastUserConfirmedResolutionSizeY=360", "LastUserConfirmedResolutionSizeY=640"]
+        }
+      }
+    },
+    "capture_UINavigation.ini": {
+      "sha256": "1ebb2aef795b99213497c0bf13880278651fdb5cf1a7bfc27205bd336dd1660d",
+      "bytes": 9060,
+      "line_ending": "CRLF",
+      "logical_lines": 5,
+      "trailing_blank_lines": 1,
+      "utf8_bom": false,
+      "sections_in_order": ["/Script/UINavigation.UINavDefaultInputSettings"],
+      "key_count": 2,
+      "purpose": "Secondary original config-writer sample: confirms the same ;METADATA header, CRLF, no BOM, section/key-value text format."
+    }
+  },
+  "notes": [
+    "The 640x360 and 1280x720 GameUserSettings.ini captures are each 1932 bytes with identical inherited-engine values (DesiredScreenWidth=1280, DesiredScreenHeight=720, LastWindowTitle=Drunken Goddess Reflux, Version=5, etc.); only lines 35-38 differ.",
+    "The value 853x640 on the 1280x720/no-res runs appears to be the shipping build's UE desktop/display clamping on this VM; it is reported verbatim as observed, not interpreted.",
+    "The INI contains no BOM, uses CRLF, starts with ';METADATA=(Diff=true, UseCommands=true)', and has 49 keys in the BCS_GameUserSettings section: 16 BCS keys followed by 33 inherited UGameUserSettings keys.",
+    "The files are generated text configuration comments/values only; no game executable, packed asset, audio/video or original binary is included in this directory."
+  ]
+}
