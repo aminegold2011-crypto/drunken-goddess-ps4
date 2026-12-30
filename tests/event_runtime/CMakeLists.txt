@@ -99,3 +99,21 @@ target_compile_definitions(dg_event_bcs_state_tests PRIVATE
 add_test(NAME event_bcs_state.recovered
          COMMAND dg_event_bcs_state_tests "--filter=p17_agent36")
 add_test(NAME event_bcs_state.all COMMAND dg_event_bcs_state_tests)
+
+# p17 (agent-18 helper) recovered glass/board BCS_ChobiCommand_* handler vectors
+# + exe manifest (9 handlers: AddGlass, ArrangeGlassesSymmetric, BreakAllGlasses,
+# CountUpFamAlcoholMax, HideBoard, RemoveAllGlasses, SetGlassLabel, ShowBoard,
+# ShowBoardPlayerAlcoholMaxPreview).
+add_executable(dg_event_glass_board_tests
+  ../test_main.cpp
+  ../test_framework.cpp
+  test_p17_agent18_glass_board_handlers.cpp
+)
+target_include_directories(dg_event_glass_board_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_event_glass_board_tests PRIVATE dg_story dg_warnings)
+target_compile_definitions(dg_event_glass_board_tests PRIVATE
+  "DG_EVENT_RUNTIME_SOURCE_DIR=\"${DG_EVENT_RUNTIME_REPO_ROOT}\"")
+add_test(NAME event_glass_board.recovered
+         COMMAND dg_event_glass_board_tests "--filter=p17_agent18")
+add_test(NAME event_glass_board.all COMMAND dg_event_glass_board_tests)

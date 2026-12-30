@@ -8,6 +8,7 @@ add_library(dg_story STATIC
   src/recovered_condition_classes.cpp
   src/recovered_vm.cpp
   src/recovered_bcs_state_handlers.cpp
+  src/recovered_bcs_glass_board_handlers.cpp
   src/recovered_cbs_control.cpp
 )
 add_library(dg::story ALIAS dg_story)
