@@ -7,15 +7,22 @@
 #      the binaries (structure, GPU target, stage, PS4 CRC32) with
 #      scripts/ps4/opengnm/validate_sb.py -> shader-manifest.json.
 #   3. Build the pinned OpenGNM Orbis libopengnm.a
-#      (scripts/ps4/opengnm/build_opengnm_ps4.py).
+#      (scripts/ps4/opengnm/build_opengnm_ps4.py) and the pinned OpenH264
+#      v2.6.0 decoder subset Orbis libdg_openh264.a (p25,
+#      scripts/ps4/ci/build_openh264.py --variant orbis) so the video smoke
+#      links the real software decoder.
 #   4. Cross-compile + link dg_ps4_firstlight, dg_ps4_ui2d and
 #      dg_ps4_video_smoke through the repo CMake toolchain
-#      (cmake/toolchains/ps4.cmake) with the real GNM backend, then inspect ELF
-#      headers / DT_NEEDED / undefined imports with readelf.
+#      (cmake/toolchains/ps4.cmake) with the real GNM backend and OpenH264
+#      hook enabled, then inspect ELF headers / DT_NEEDED / undefined imports
+#      with readelf.
 #   5. Wrap each ELF with create-fself (eboot.bin) and package each app as an
 #      unsigned fake PKG with the 5 validated .sb shaders staged under
 #      assets/shaders -> /app0/assets/shaders on console. The video smoke app
-#      (s10) drives Ps4VideoPresenter + the GNM async flip queue.
+#      (s10/p25) drives Ps4VideoPresenter + the GNM async flip queue; when
+#      PS4_VIDEO_SMOKE_MOVIE names a prepared MP4 (e.g. movie_00.mp4), it is
+#      staged as assets/video/movie_00.mp4 -> /app0/assets/video/movie_00.mp4
+#      for `--movie /app0/assets/video/movie_00.mp4` real-decode smoke runs.
 #   6. Write build-info.txt + SHA256SUMS.txt in $PS4_OUT_DIR for upload.
 #
 # No hardware is executed here: running the ELFs on a PS4 console is a
@@ -37,6 +44,15 @@
 #                                      ld.lld-18, llvm-ar-18, llvm-ranlib-18)
 #   PS4_COMPAT_LIBDIR                  optional libssl1.1 compat dir for
 #                                      PkgTool.Core (same as build-ps4-runtime.sh)
+#   OPENH264_SRC                       pinned OpenH264 v2.6.0 source tree
+#                                      (required; fetched by
+#                                      scripts/ps4/ci/fetch-openh264-ci.sh)
+#   OPENH264_ORBIS_LIBRARY             optional prebuilt Orbis
+#                                      libdg_openh264.a (when set, skip the
+#                                      local OpenH264 compile)
+#   PS4_VIDEO_SMOKE_MOVIE              optional prepared MP4 staged into the
+#                                      video smoke PKG at
+#                                      /app0/assets/video/movie_00.mp4
 #   PS4_GNM_SKIP_PKG=1                 skip fake-PKG packaging (debug only)
 set -euo pipefail
 
@@ -319,6 +335,42 @@ LIBOPENGNM="$OPENGNM_PS4/libopengnm.a"
 cp "$OPENGNM_PS4/opengnm-ps4-build-info.txt" "$OUT_DIR/opengnm-ps4-build-info.txt"
 
 # ---------------------------------------------------------------------------
+# 3b. Build the pinned OpenH264 v2.6.0 Orbis decoder subset (p25)
+# ---------------------------------------------------------------------------
+OPENH264_SRC="${OPENH264_SRC:-}"
+OPENH264_ORBIS_LIBRARY="${OPENH264_ORBIS_LIBRARY:-}"
+OPENH264_PS4="$BUILD_ROOT/openh264-orbis"
+LIBOPENH264="$OUT_DIR/libdg_openh264_orbis.a"
+if [[ -z "$OPENH264_SRC" || ! -d "$OPENH264_SRC" ]]; then
+    die "OPENH264_SRC must point to the pinned OpenH264 v2.6.0 source tree (run scripts/ps4/ci/fetch-openh264-ci.sh or pass OPENH264_SRC)"
+fi
+if [[ ! -f "$OPENH264_SRC/codec/api/wels/codec_api.h" ]]; then
+    die "OPENH264_SRC=$OPENH264_SRC does not look like an OpenH264 checkout (missing codec/api/wels/codec_api.h)"
+fi
+if [[ -n "$OPENH264_ORBIS_LIBRARY" ]]; then
+    [[ -s "$OPENH264_ORBIS_LIBRARY" ]] || die "OPENH264_ORBIS_LIBRARY does not exist or is empty: $OPENH264_ORBIS_LIBRARY"
+    cp "$OPENH264_ORBIS_LIBRARY" "$LIBOPENH264"
+    log "using prebuilt OpenH264 Orbis archive: $OPENH264_ORBIS_LIBRARY"
+else
+    log "building OpenH264 v2.6.0 Orbis subset libdg_openh264.a (scripts/ps4/ci/build_openh264.py)"
+    if ! run_logged "$OUT_DIR/openh264-orbis-build.log" \
+        "$PYTHON_BIN" "$REPO_ROOT/scripts/ps4/ci/build_openh264.py" \
+        --variant orbis \
+        --src "$(native "$OPENH264_SRC")" \
+        --out-dir "$(native "$OPENH264_PS4")" \
+        --toolchain "$TOOLCHAIN_NATIVE" \
+        --cxx "$(native "$CXX_BIN")" \
+        --ar "$(native "$AR_BIN")" \
+        --jobs "$JOBS"; then
+        die "OpenH264 Orbis library build failed (log: $OUT_DIR/openh264-orbis-build.log)"
+    fi
+    cp "$OPENH264_PS4/libdg_openh264.a" "$LIBOPENH264"
+    cp "$OPENH264_PS4/openh264-orbis-build-info.txt" "$OUT_DIR/openh264-orbis-build-info.txt"
+fi
+[[ -s "$LIBOPENH264" ]] || die "OpenH264 Orbis archive missing: $LIBOPENH264"
+log "OpenH264 Orbis archive ready: $LIBOPENH264 ($(sha256sum "$LIBOPENH264" | awk '{print $1}'))"
+
+# ---------------------------------------------------------------------------
 # 4. Cross-compile and link the PS4 GNM test binaries with CMake
 # ---------------------------------------------------------------------------
 CMAKE_BUILD="$BUILD_ROOT/cmake-build"
@@ -346,6 +398,9 @@ if ! run_logged "$OUT_DIR/cmake-configure.log" \
     "-DDG_OPENGNM_INCLUDE_DIR=$(native "$PSBC_WORK/opengnm/include")" \
     "-DDG_OPENORBIS_INCLUDE_DIR=$(native "$TOOLCHAIN/include")" \
     "-DDG_OPENGNM_LIBRARY=$(native "$LIBOPENGNM")" \
+    "-DDG_VIDEO_ENABLE_OPENH264=ON" \
+    "-DDG_OPENH264_INCLUDE_DIR=$(native "$OPENH264_SRC/codec/api/wels")" \
+    "-DDG_OPENH264_LIBRARY=$(native "$LIBOPENH264")" \
     "-DDG_PS4_SHADER_DIR=/app0/assets/shaders" \
     "-DPS4_CLANG=$(native "$CLANG_BIN")" \
     "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
@@ -417,6 +472,12 @@ for name in dg_ps4_firstlight dg_ps4_ui2d dg_ps4_video_smoke; do
         grep -aq 'ui_2d: RESULT PASS' "$elf" || die "$name ELF is missing UI2D driver marker"
     elif [[ "$name" == dg_ps4_video_smoke ]]; then
         grep -aq 'video: RESULT PASS' "$elf" || die "$name ELF is missing video smoke driver marker"
+        # p25: the smoke app must link the real software decoder, never a
+        # diagnostic fallback, and must accept --movie PATH.
+        grep -aq 'ps4-openh264-software-decode' "$elf" \
+            || die "$name ELF is missing the OpenH264 software decoder backend marker"
+        grep -aq -- '--movie' "$elf" \
+            || die "$name ELF is missing the --movie real-movie smoke option"
     else
         grep -aq 'first-light: RESULT PASS' "$elf" || die "$name ELF is missing firstlight driver marker"
     fi
@@ -479,6 +540,14 @@ if [[ "$SKIP_PKG" != "1" ]]; then
         "$PYTHON_BIN" "$REPO_ROOT/scripts/ps4/ci/make_ps4_icon.py" \
             --out "$(native "$stage/sce_sys/icon0.png")" > "$OUT_DIR/$name.icon.log"
         cp "$SHADER_SB"/*.sb "$stage/assets/shaders/"
+        if [[ "$name" == dg_ps4_video_smoke && -n "${PS4_VIDEO_SMOKE_MOVIE:-}" ]]; then
+            [[ -s "$PS4_VIDEO_SMOKE_MOVIE" ]] \
+                || die "PS4_VIDEO_SMOKE_MOVIE does not exist or is empty: $PS4_VIDEO_SMOKE_MOVIE"
+            mkdir -p "$stage/assets/video" "$OUT_DIR/app0/assets/video"
+            cp "$PS4_VIDEO_SMOKE_MOVIE" "$stage/assets/video/movie_00.mp4"
+            cp "$PS4_VIDEO_SMOKE_MOVIE" "$OUT_DIR/app0/assets/video/movie_00.mp4"
+            log "staged sample movie assets/video/movie_00.mp4 -> /app0/assets/video/movie_00.mp4"
+        fi
         pkg_out="$BUILD_ROOT/pkg-out-$name"
         mkdir -p "$pkg_out"
         pkg_log="$OUT_DIR/$name.pkg-build.txt"
@@ -547,6 +616,14 @@ glslang_line="$("$GLSLANG_BIN" --version 2>&1 | sed -n '1p')"
     printf 'psbc_sha256=%s\n' "$(sha256sum "$PSBC_BIN" | awk '{print $1}')"
     printf 'libopengnm_bytes=%s\n' "$(size_of "$LIBOPENGNM")"
     printf 'libopengnm_sha256=%s\n' "$(sha256sum "$LIBOPENGNM" | awk '{print $1}')"
+    printf 'libdg_openh264_orbis_bytes=%s\n' "$(size_of "$LIBOPENH264")"
+    printf 'libdg_openh264_orbis_sha256=%s\n' "$(sha256sum "$LIBOPENH264" | awk '{print $1}')"
+    printf 'video_decoder_backend=ps4-openh264-software-decode\n'
+    if [[ -n "${PS4_VIDEO_SMOKE_MOVIE:-}" ]]; then
+        printf 'video_smoke_staged_movie=assets/video/movie_00.mp4\n'
+        printf 'video_smoke_staged_movie_sha256=%s\n' \
+            "$(sha256sum "$OUT_DIR/app0/assets/video/movie_00.mp4" | awk '{print $1}')"
+    fi
     for name in dg_ps4_firstlight dg_ps4_ui2d dg_ps4_video_smoke; do
         printf '%s_elf_bytes=%s\n' "$name" "$(size_of "$OUT_DIR/$name.elf")"
         printf '%s_elf_sha256=%s\n' "$name" "$(sha256sum "$OUT_DIR/$name.elf" | awk '{print $1}')"

@@ -1,8 +1,8 @@
 # PS4 direct GNM backend (OpenGNM + OpenOrbis) source selection.
 #
 # Host builds compile the shared ps4_gnm_backend.cpp/ps4_gnm_device_ps4.cpp
-# (the device translation unit is a nullptr stub without DG_PS4_GNM) and the
-# ps4_gcm_hooks.cpp nullptr hook, so createPs4GcmBackend() stays null on host.
+# (the device translation unit returns nullptr without DG_PS4_GNM) and
+# ps4_gcm_hooks.cpp, so createPs4GcmBackend() stays null on host.
 # PS4 builds (top-level DG_TARGET_PS4 or CMAKE_SYSTEM_NAME == Orbis) default
 # DG_RENDER_PS4_GNM=ON: they replace the hook with ps4_gnm_backend.cpp's
 # createPs4GcmBackend(), compile the real OpenGNM/OpenOrbis device plus the
@@ -72,7 +72,7 @@ if(DG_RENDER_PS4_GNM_BUILD)
       "PS4 GNM backend build requires -DDG_OPENGNM_INCLUDE_DIR=<opengnm/include> "
       "-DDG_OPENORBIS_INCLUDE_DIR=<openorbis/include> "
       "-DDG_OPENGNM_LIBRARY=<libopengnm.a> "
-      "(or pass -DDG_RENDER_PS4_GNM=OFF to keep the nullptr GCM hook stub).")
+      "(or turn DG_RENDER_PS4_GNM off to keep the host GCM hook path).")
   endif()
   target_compile_definitions(dg_render PUBLIC DG_PS4_GNM=1)
   target_compile_definitions(dg_render PRIVATE
@@ -106,5 +106,18 @@ if(DG_RENDER_PS4_GNM_BUILD)
   endif()
   if(DEFINED PS4_EXTRA_LINK_LIBRARIES AND PS4_EXTRA_LINK_LIBRARIES)
     target_link_libraries(dg_ps4_video_smoke PRIVATE ${PS4_EXTRA_LINK_LIBRARIES})
+  endif()
+else()
+  # Host twin of the PS4 video smoke driver (p25): same source, Software
+  # renderer backend (--backend software) and the compiled software decode
+  # hook when DG_VIDEO_ENABLE_OPENH264=ON. Used by host validation/CTest; the
+  # PS4 target above keeps the real GCM backend and the same executable name
+  # as the console artifact.
+  add_executable(dg_ps4_video_smoke_host ps4/ps4_video_smoke_main.cpp)
+  target_link_libraries(dg_ps4_video_smoke_host PRIVATE dg_render)
+  if(MSVC)
+    target_compile_options(dg_ps4_video_smoke_host PRIVATE /W4 /permissive-)
+  else()
+    target_compile_options(dg_ps4_video_smoke_host PRIVATE -Wall -Wextra -Wpedantic)
   endif()
 endif()

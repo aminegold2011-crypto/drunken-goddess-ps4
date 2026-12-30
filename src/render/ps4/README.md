@@ -119,7 +119,7 @@ set(DG_PS4_SHADER_DIR "/app0/assets/shaders" CACHE PATH "...")
 ```
 
 * **Host build** (`DG_TARGET_PS4` off and `CMAKE_SYSTEM_NAME != Orbis`):
-  compiles `ps4_gnm_backend.cpp`, the nullptr stub `ps4_gnm_device_ps4.cpp`,
+  compiles `ps4_gnm_backend.cpp`, the nullptr-returning `ps4_gnm_device_ps4.cpp`,
   `ps4_gcm_hooks.cpp` and `ps4_vulkan_hooks.cpp`. `createPs4GcmBackend()` /
   `createPs4VulkanBackend()` still return `nullptr` on host, so existing
   `dg_render_tests` hook-failure checks remain green.
@@ -445,7 +445,8 @@ are packaged as fake PKGs with `/app0/assets/shaders/*.sb` staged.
 Clean-room prototype for task `c06`: one backend-agnostic renderer interface
 (`renderer.h`) with a host-compilable software reference backend that renders
 the first-frame target scene (full-screen clear + textured triangle +
-alpha-blended UI quad) and deterministic host stubs for the two PS4 backends.
+alpha-blended UI quad) and host builds where the two PS4 backend factories
+return `nullptr` until compiled for PS4.
 The PS4 direct GNM backend source (`gnm_backend.cpp` + `gnm_videoout_ps4.cpp`)
 is isolated from the s06 `dg_render` backend; it is kept for reference and
 compile-checked only.
@@ -455,9 +456,9 @@ compile-checked only.
 | `renderer.h` | `dg::render::IRenderer` abstraction, formats, canonical conventions | compiled, host |
 | `sw_renderer.cpp` | host software rasterizer: clear, perspective-correct textured triangle, alpha UI quad | compiled + tested on host |
 | `host_main.cpp` | driver: renders scene, asserts pixel probes, writes PPM, prints FNV-1a 64 hash | compiled + tested on host |
-| `gnm_backend.cpp` | prototype PS4 GNM backend (OpenGNM + PSBC `.sb`): M1 clear + static vertex-pull triangle; host stub otherwise | host stub tested; `DG_PS4_GNM` path syntax-checked against OpenGNM headers, **not run** |
+| `gnm_backend.cpp` | prototype PS4 GNM backend (OpenGNM + PSBC `.sb`): M1 clear + static vertex-pull triangle; host build returns `nullptr` from `create_ps4_gnm_renderer()` | host build verified; `DG_PS4_GNM` path syntax-checked against OpenGNM headers, **not run** |
 | `gnm_videoout_ps4.h/.cpp` | VideoOut tiled scanout / flip-event shim (OpenOrbis headers); also compiled by s06 PS4 target | compiled for PS4 target (s06); c06 target not linked |
-| `vulkan_backend.cpp` | ps4-kit RADV Vulkan backend placeholder (milestone M3) | init fails with explicit message |
+| `vulkan_backend.cpp` | ps4-kit RADV Vulkan backend (milestone M3); factory returns `nullptr` until M3 | host driver prints the M3 build requirement |
 | `shaders/*.glsl` | GLSL 450 sources (c06 set plus shared `clear.frag`) | SPIR-V compile verified with glslang 16.7.0 |
 | `scripts/compile_shaders.py` | GLSL -> SPIR-V -> PSBC `.sb` build script | tested with glslang on host; PSBC step printed only |
 | `CMakeLists.txt` | c06 standalone prototype build | builds and runs PASS |
