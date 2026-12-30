@@ -1,0 +1,211 @@
+--- a/taming/assets/build_overlay.py
++++ b/taming/assets/build_overlay.py
+@@ -574,7 +574,7 @@
+                   'note': 'ess32 asset byte-identical to official TMP Essential Resources.unitypackage; LF/text policy applied on commit'},
+                  source_sha256=src['asset_sha256'], preimage_sha256=stub['stub_sha256'])
+         elif category == 'tmp_shadergraph':
+-            graph_file = stub['file'][:-len('.shader')] + '.shadergraph'
++            graph_file = Path(src['pathname']).stem + '.shadergraph'
+             target_graph = 'Assets/Shader/' + graph_file
+             emit(target_graph, src['asset'], category, 'SHADER_STUB_TMP_SHADERGRAPH_UPSTREAM',
+                  {'package': 'com.unity.textmeshpro', 'version': TMP_VERSION,
+--- a/taming/assets/verify_overlay.py
++++ b/taming/assets/verify_overlay.py
+@@ -159,13 +159,19 @@
+     current_guid_by_stub_file = {}
+     current_guid_by_shader_name = {}
+     base_guid_matches = 0
++    graph_asset_by_shader_name = {
++        f['provenance']['derived_shader_name']: f['target']
++        for f in manifest['files']
++        if f.get('category') == 'tmp_shadergraph'
++    }
+     for stub in manifest['stubs']:
+         fname = stub['file']
+         if 'Assets/Shader/' + fname in overlay_targets:
+             asset = 'Assets/Shader/' + fname
+         else:
+-            g = fname[:-len('.shader')] + '.shadergraph'
+-            asset = 'Assets/Shader/' + g
++            asset = graph_asset_by_shader_name.get(stub['shader_name'])
++            if not asset:
++                raise SystemExit(f"no shadergraph overlay target for stub {fname}")
+         asset_by_stub_file[fname] = asset
+         meta_rel = asset + '.meta'
+         meta_p = project / meta_rel
+@@ -198,7 +204,6 @@
+ 
+     # ---- 4. shader names match the 59 original stub shader names ----------
+     actual_names = {}
+-    asset_to_rec = {f['target']: f for f in manifest['files']}
+     for stub in manifest['stubs']:
+         asset = asset_by_stub_file[stub['file']]
+         apath = project / asset
+@@ -209,7 +214,10 @@
+             try:
+                 objs = parse_graph_objects(apath.read_text(encoding='utf-8'))
+                 gd = next(o for o in objs if o.get('m_Type') == 'UnityEditor.ShaderGraph.GraphData')
+-                stem = asset_to_rec[asset]['provenance']['graph_stem']
++                # Unity names a ShaderGraph shader m_Path + "/" + graph filename stem.
++                # Use the on-disk asset stem (apath.stem), not manifest provenance, so a
++                # flattened or misnamed graph fails shader_names_match_stubs.
++                stem = apath.stem
+                 actual_names[asset] = f"{gd.get('m_Path')}/{stem}"
+             except Exception as e:
+                 actual_names[asset] = f'<parse error {e}>'
+--- a/taming/assets/test_tam05.py
++++ b/taming/assets/test_tam05.py
+@@ -80,17 +80,24 @@
+         self.assertEqual(len({s['shader_name'] for s in stubs}), 59)
+         # every stub has either a .shader overlay target or a .shadergraph replacement
+         targets = {f['target'] for f in MANIFEST['files']}
++        graph_by_shader_name = {
++            f['provenance']['derived_shader_name']: f['target']
++            for f in MANIFEST['files'] if f['category'] == 'tmp_shadergraph'
++        }
++        stub_by_shader_name = {s['shader_name']: s for s in stubs}
+         for s in stubs:
+             direct = 'Assets/Shader/' + s['file']
+-            graph = 'Assets/Shader/' + s['file'][:-len('.shader')] + '.shadergraph.meta'
+-            self.assertTrue(direct in targets or graph in targets, s['file'])
++            graph = graph_by_shader_name.get(s['shader_name'])
++            self.assertTrue(direct in targets or (graph and graph + '.meta' in targets), s['file'])
+         # shadergraph meta preserves the corresponding stub guid
+-        stub_by_stem = {s['file'][:-len('.shader')]: s for s in stubs}
+         for rec in MANIFEST['files']:
+             if rec['category'] == 'shadergraph_meta':
+-                stem = Path(rec['target']).name[:-len('.shadergraph.meta')]
++                graph_target = rec['target'][:-len('.meta')]
++                graph_rec = next(f for f in MANIFEST['files'] if f['target'] == graph_target)
++                shader_name = graph_rec['provenance']['derived_shader_name']
++                self.assertEqual(Path(graph_target).stem, graph_rec['provenance']['graph_stem'])
+                 meta = (OVERLAY / rec['target']).read_text(encoding='utf-8')
+-                self.assertEqual(L.parse_meta_guid(meta), stub_by_stem[stem]['guid'])
++                self.assertEqual(L.parse_meta_guid(meta), stub_by_shader_name[shader_name]['guid'])
+                 self.assertIn('ScriptedImporter:', meta)
+ 
+     def test_material_patch_preimages_and_agent41_match(self):
+--- a/taming/assets/tam05_manifest.json
++++ b/taming/assets/tam05_manifest.json
+@@ -1456,8 +1456,8 @@
+    "source_sha256": "44c39aabc7e88e7e1feffc1880df754f4adf86b62e9512aa89e9d2d65171aff4"
+   },
+   {
+-   "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+-   "overlay": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
++   "target": "Assets/Shader/TMP_SDF-HDRP LIT.shadergraph",
++   "overlay": "overlay/Assets/Shader/TMP_SDF-HDRP LIT.shadergraph",
+    "category": "tmp_shadergraph",
+    "issue": "SHADER_STUB_TMP_SHADERGRAPH_UPSTREAM",
+    "apply_mode": "file",
+@@ -1478,8 +1478,8 @@
+    "source_sha256": "bf68062f68b38b588abd1c354f64e905f824d9a2c47f92ebdd70a32989eb2097"
+   },
+   {
+-   "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph.meta",
+-   "overlay": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph.meta",
++   "target": "Assets/Shader/TMP_SDF-HDRP LIT.shadergraph.meta",
++   "overlay": "overlay/Assets/Shader/TMP_SDF-HDRP LIT.shadergraph.meta",
+    "category": "shadergraph_meta",
+    "issue": "SHADER_STUB_TMP_SHADERGRAPH_META_REMAP",
+    "apply_mode": "guid_preserving_meta",
+@@ -1498,8 +1498,8 @@
+    "source_sha256": "d1b70558e8b974d918e13c010db6d375fef815ba530bc2421ab031aa3a784ee8"
+   },
+   {
+-   "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+-   "overlay": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
++   "target": "Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph",
++   "overlay": "overlay/Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph",
+    "category": "tmp_shadergraph",
+    "issue": "SHADER_STUB_TMP_SHADERGRAPH_UPSTREAM",
+    "apply_mode": "file",
+@@ -1520,8 +1520,8 @@
+    "source_sha256": "8a969c2d775079cce4e1c45d5eb6d3964b27d44dc884178363050c74fd5e9742"
+   },
+   {
+-   "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph.meta",
+-   "overlay": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph.meta",
++   "target": "Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph.meta",
++   "overlay": "overlay/Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph.meta",
+    "category": "shadergraph_meta",
+    "issue": "SHADER_STUB_TMP_SHADERGRAPH_META_REMAP",
+    "apply_mode": "guid_preserving_meta",
+@@ -1540,8 +1540,8 @@
+    "source_sha256": "8cd498ce8f6ed2e7c0560d605eb912455cd6fdaf09a4d545d9743f63b3426bd0"
+   },
+   {
+-   "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+-   "overlay": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
++   "target": "Assets/Shader/TMP_SDF-URP Lit.shadergraph",
++   "overlay": "overlay/Assets/Shader/TMP_SDF-URP Lit.shadergraph",
+    "category": "tmp_shadergraph",
+    "issue": "SHADER_STUB_TMP_SHADERGRAPH_UPSTREAM",
+    "apply_mode": "file",
+@@ -1562,8 +1562,8 @@
+    "source_sha256": "e0148ce8e5904232a4e711376a45b7af2a007fb9690c5a69c1cb4952a696cdbf"
+   },
+   {
+-   "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph.meta",
+-   "overlay": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph.meta",
++   "target": "Assets/Shader/TMP_SDF-URP Lit.shadergraph.meta",
++   "overlay": "overlay/Assets/Shader/TMP_SDF-URP Lit.shadergraph.meta",
+    "category": "shadergraph_meta",
+    "issue": "SHADER_STUB_TMP_SHADERGRAPH_META_REMAP",
+    "apply_mode": "guid_preserving_meta",
+@@ -2231,43 +2231,43 @@
+    "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+    "sha256": "83639a32575814448591c7bce5557988e9d3e1b2cb75dff6065a22ed2a767178",
+    "bytes": 3076,
+-   "reason": "replaced by TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph (same GUID 305e453143d270a4b92b5d6d4ce611bc)",
+-   "replaced_by": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph"
++   "reason": "replaced by TMP_SDF-HDRP LIT.shadergraph (same GUID 305e453143d270a4b92b5d6d4ce611bc)",
++   "replaced_by": "Assets/Shader/TMP_SDF-HDRP LIT.shadergraph"
+   },
+   {
+    "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+    "sha256": "68dd682238b152a88f07c7942a9899905e9e543aa35a7723ac67d5eefafd0eaf",
+    "bytes": 243,
+-   "reason": "replaced by TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph (same GUID 305e453143d270a4b92b5d6d4ce611bc)",
+-   "replaced_by": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph"
++   "reason": "replaced by TMP_SDF-HDRP LIT.shadergraph (same GUID 305e453143d270a4b92b5d6d4ce611bc)",
++   "replaced_by": "Assets/Shader/TMP_SDF-HDRP LIT.shadergraph"
+   },
+   {
+    "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+    "sha256": "09e591ed98923c63f6da018248d2b2ba4c35317b1f8b1190245b70389817474d",
+    "bytes": 3077,
+-   "reason": "replaced by TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph (same GUID b0e2bf38ea094614aaabfff7dd598afd)",
+-   "replaced_by": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph"
++   "reason": "replaced by TMP_SDF-HDRP UNLIT.shadergraph (same GUID b0e2bf38ea094614aaabfff7dd598afd)",
++   "replaced_by": "Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph"
+   },
+   {
+    "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+    "sha256": "207da43cb5fb20595c1aee773b0b47c3890ac4e7f04b2be2e3c2b78a5641b4eb",
+    "bytes": 243,
+-   "reason": "replaced by TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph (same GUID b0e2bf38ea094614aaabfff7dd598afd)",
+-   "replaced_by": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph"
++   "reason": "replaced by TMP_SDF-HDRP UNLIT.shadergraph (same GUID b0e2bf38ea094614aaabfff7dd598afd)",
++   "replaced_by": "Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph"
+   },
+   {
+    "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+    "sha256": "303079f7727397f65a6dd9e4b4135244bd26b427686b4d678f2bcaec7fe43ef2",
+    "bytes": 3473,
+-   "reason": "replaced by TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph (same GUID e498015c88d857a45b09117327015ba6)",
+-   "replaced_by": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
++   "reason": "replaced by TMP_SDF-URP Lit.shadergraph (same GUID e498015c88d857a45b09117327015ba6)",
++   "replaced_by": "Assets/Shader/TMP_SDF-URP Lit.shadergraph"
+   },
+   {
+    "target": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta",
+    "sha256": "c32799ccff9b97ffbebb63facc854d80850de141f98dba791d3be3e5d6f5814d",
+    "bytes": 243,
+-   "reason": "replaced by TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph (same GUID e498015c88d857a45b09117327015ba6)",
+-   "replaced_by": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
++   "reason": "replaced by TMP_SDF-URP Lit.shadergraph (same GUID e498015c88d857a45b09117327015ba6)",
++   "replaced_by": "Assets/Shader/TMP_SDF-URP Lit.shadergraph"
+   }
+  ],
+  "material_patches": [

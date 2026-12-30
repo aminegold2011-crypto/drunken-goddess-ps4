@@ -1,0 +1,21 @@
+test_apply_idempotent_and_conflict_safe (__main__.TestApplyWithMiniFixture.test_apply_idempotent_and_conflict_safe) ... ok
+test_unexpected_preimage_conflict_blocks_all_writes (__main__.TestApplyWithMiniFixture.test_unexpected_preimage_conflict_blocks_all_writes) ... ok
+test_manifest_counts (__main__.TestOverlayArtifacts.test_manifest_counts) ... ok
+test_material_patch_preimages_and_agent41_match (__main__.TestOverlayArtifacts.test_material_patch_preimages_and_agent41_match) ... ok
+test_no_dummy_markers_in_overlay_shaders (__main__.TestOverlayArtifacts.test_no_dummy_markers_in_overlay_shaders) ... ok
+test_overlay_files_match_manifest_hashes_and_counts (__main__.TestOverlayArtifacts.test_overlay_files_match_manifest_hashes_and_counts) ... ok
+test_patch_material_mat_errors_on_unexpected_text (__main__.TestOverlayArtifacts.test_patch_material_mat_errors_on_unexpected_text) ... ok
+test_stub_guid_set_preserved (__main__.TestOverlayArtifacts.test_stub_guid_set_preserved) ... ok
+test_material_wrong_shader_guid_conflicts_without_writes (__main__.TestPortableGuidRandomized.test_material_wrong_shader_guid_conflicts_without_writes) ... CONFLICTS: 1 (no files written)
+  material_shader_guid: Assets/Material/M.mat: m_Shader guid 44444444444444444444444444444444 != expected graph guid 22222222222222222222222222222222
+ok
+test_portable_apply_preserves_project_guid_and_is_idempotent (__main__.TestPortableGuidRandomized.test_portable_apply_preserves_project_guid_and_is_idempotent) ... ok
+test_component_with_serialized_field_conflicts (__main__.TestScenePrune.test_component_with_serialized_field_conflicts) ... ok
+test_extra_reference_makes_unsafe (__main__.TestScenePrune.test_extra_reference_makes_unsafe) ... ok
+test_resolved_script_is_kept (__main__.TestScenePrune.test_resolved_script_is_kept) ... ok
+test_safe_prune (__main__.TestScenePrune.test_safe_prune) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.051s
+
+OK

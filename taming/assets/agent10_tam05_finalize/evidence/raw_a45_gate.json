@@ -1,0 +1,323 @@
+{
+  "audit_summary": {
+    "error_codes": {},
+    "errors": 0,
+    "stats": {
+      "dummy_shaders": 0,
+      "duplicate_guids": 0,
+      "files_under_assets": 3633,
+      "files_without_meta": {
+        ".cs": 69
+      },
+      "material_fileid_bad": 0,
+      "material_shader_dummy": 0,
+      "material_shader_resolved": 54,
+      "material_tex_refs": 106,
+      "material_tex_unresolved": 0,
+      "materials": 54,
+      "metas_total": 3564,
+      "missing_script_guid_docs": 0,
+      "non_material_shader_ref_edges": 18,
+      "non_material_shader_ref_files": 2,
+      "object_guids_builtin": 83,
+      "object_guids_total": 9360,
+      "render_ref_fields": {
+        "m_Font": {
+          "builtin": 19,
+          "resolved": 798
+        },
+        "m_LightingDataAsset": {
+          "builtin": 9
+        },
+        "m_LightingSettings": {
+          "null_reference": 9
+        }
+      },
+      "resolved_script_guids": 183,
+      "scalar_guids_resolved": {},
+      "scalar_guids_unresolved": {
+        "m_SourceFontFileGUID": 9,
+        "referencedFontAssetGUID": 7,
+        "sourceFontFileGUID": 9
+      },
+      "scriptless_monobehaviour_docs": 3,
+      "shadergraph_name_mismatches": 3,
+      "shadergraphs": 3,
+      "shaders": 56,
+      "unique_guids": 3564,
+      "unresolved_object_guids": 0,
+      "unresolved_object_occurrences": 0,
+      "yaml_files_scanned": 1707
+    },
+    "warning_codes": {
+      "WARN_SCRIPTLESS_MONOBEHAVIOUR": 3,
+      "WARN_SCRIPT_WITHOUT_META": 69,
+      "WARN_SHADERGRAPH_SHADER_NAME_MISMATCH": 3,
+      "WARN_TMP_STORED_FONT_GUID_UNRESOLVED": 3
+    },
+    "warnings": 78
+  },
+  "checks": [
+    {
+      "detail": "expected 3, found 3",
+      "name": "migration.graph_count",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "migration.no_errors",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "migration.no_warnings",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "migration.no_pending_deletions",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "migration.no_pending_material_rewrites",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "migration.no_current_duplicate_guids",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "migration.no_remaining_duplicate_guids",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "migration.no_leftover_stub_refs",
+      "passed": true
+    },
+    {
+      "detail": "0 unexpected error issues: []",
+      "name": "audit.no_unexpected_errors",
+      "passed": true
+    },
+    {
+      "detail": "3 unexpected warning issues: ['WARN_SHADERGRAPH_SHADER_NAME_MISMATCH']",
+      "name": "audit.no_unexpected_warnings",
+      "passed": false
+    },
+    {
+      "detail": "duplicate_guids=0",
+      "name": "audit.no_duplicate_guids",
+      "passed": true
+    },
+    {
+      "detail": "expected 3, found 3",
+      "name": "audit.shadergraph_count",
+      "passed": true
+    },
+    {
+      "detail": "invalid/misnamed graphs: ['Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph', 'Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph', 'Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph']",
+      "name": "audit.shadergraphs_valid_and_named",
+      "passed": false
+    },
+    {
+      "detail": "shadergraph_name_mismatches=3",
+      "name": "audit.no_shadergraph_name_mismatch",
+      "passed": false
+    },
+    {
+      "detail": "expected 6, found 6",
+      "name": "audit.graph_material_count",
+      "passed": true
+    },
+    {
+      "detail": "bad graph materials: []",
+      "name": "audit.graph_materials_bound_correctly",
+      "passed": true
+    },
+    {
+      "detail": "material_fileid_bad=0",
+      "name": "audit.material_fileid_contract",
+      "passed": true
+    },
+    {
+      "detail": "54/54 resolved",
+      "name": "audit.materials_all_resolve_shader",
+      "passed": true
+    },
+    {
+      "detail": "tex_unresolved=0",
+      "name": "audit.material_textures_resolve",
+      "passed": true
+    },
+    {
+      "detail": "leftover sibling stubs: []",
+      "name": "audit.no_sibling_shader_stub",
+      "passed": true
+    }
+  ],
+  "failures": [
+    {
+      "check": "audit.no_unexpected_warnings",
+      "detail": "3 unexpected warning issues: ['WARN_SHADERGRAPH_SHADER_NAME_MISMATCH']"
+    },
+    {
+      "check": "audit.shadergraphs_valid_and_named",
+      "detail": "invalid/misnamed graphs: ['Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph', 'Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph', 'Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph']"
+    },
+    {
+      "check": "audit.no_shadergraph_name_mismatch",
+      "detail": "shadergraph_name_mismatches=3"
+    }
+  ],
+  "graph_materials": [
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+      "shader_dummy": false,
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+      "shader_dummy": false,
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "c377a3cab4227c34895ddd22676675b1",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+      "shader_dummy": false,
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+      "shader_dummy": false,
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "c377a3cab4227c34895ddd22676675b1",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+      "shader_dummy": false,
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "e6420ccd8abdbd5498350958c47228b1",
+        "type": 3
+      }
+    },
+    {
+      "fileid_ok": true,
+      "path": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat",
+      "shader_dummy": false,
+      "shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+      "shader_path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "shader_ref": {
+        "fileID": -6465566751694194690,
+        "guid": "e6420ccd8abdbd5498350958c47228b1",
+        "type": 3
+      }
+    }
+  ],
+  "migration_summary": {
+    "current_duplicate_guids": 0,
+    "deletions": 0,
+    "errors": 0,
+    "graphs": 3,
+    "leftover_stub_refs": 0,
+    "material_rewrites": 0,
+    "remaining_duplicate_guids": 0,
+    "warnings": 0
+  },
+  "mode": "slice-only",
+  "passed": false,
+  "project": "C:\\taming\\a10-tam05\\patched-raw",
+  "schema": "taming-tam05-agent45-overlay-gate/1",
+  "shadergraphs": [
+    {
+      "bytes": 287427,
+      "contract_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+      "graph_json_error": null,
+      "graph_sg_version": 3,
+      "graph_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+      "guid": "e6420ccd8abdbd5498350958c47228b1",
+      "json_documents": 379,
+      "keywords_declared": 0,
+      "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "sha256": "bf68062f68b38b588abd1c354f64e905f824d9a2c47f92ebdd70a32989eb2097",
+      "shader_name_mismatch": true,
+      "suggested_graph_filename": "TMP_SDF-HDRP LIT.shadergraph"
+    },
+    {
+      "bytes": 279909,
+      "contract_shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+      "graph_json_error": null,
+      "graph_sg_version": 3,
+      "graph_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+      "guid": "c377a3cab4227c34895ddd22676675b1",
+      "json_documents": 368,
+      "keywords_declared": 0,
+      "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "sha256": "8a969c2d775079cce4e1c45d5eb6d3964b27d44dc884178363050c74fd5e9742",
+      "shader_name_mismatch": true,
+      "suggested_graph_filename": "TMP_SDF-HDRP UNLIT.shadergraph"
+    },
+    {
+      "bytes": 283866,
+      "contract_shader_name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+      "graph_json_error": null,
+      "graph_sg_version": 3,
+      "graph_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+      "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "json_documents": 373,
+      "keywords_declared": 0,
+      "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "sha256": "e0148ce8e5904232a4e711376a45b7af2a007fb9690c5a69c1cb4952a696cdbf",
+      "shader_name_mismatch": true,
+      "suggested_graph_filename": "TMP_SDF-URP Lit.shadergraph"
+    }
+  ],
+  "thresholds": {
+    "allowed_errors": [
+      "ERR_MATERIAL_SHADER_DUMMY",
+      "ERR_MISSING_SCRIPT_GUID",
+      "ERR_SHADER_DUMMY_STUB",
+      "ERR_UNRESOLVED_GUID"
+    ],
+    "allowed_warnings": [
+      "WARN_SCRIPTLESS_MONOBEHAVIOUR",
+      "WARN_SCRIPT_WITHOUT_META",
+      "WARN_TMP_STORED_FONT_GUID_UNRESOLVED"
+    ],
+    "expect_graph_materials": 6,
+    "expect_graphs": 3
+  }
+}

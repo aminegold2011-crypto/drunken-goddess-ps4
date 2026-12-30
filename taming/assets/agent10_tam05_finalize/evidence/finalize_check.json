@@ -1,0 +1,81 @@
+{
+  "assets_dir": "C:\\taming\\a10-tam05\\assets_final",
+  "conflicts": [],
+  "manifest": {
+    "before_sha256": "00e90ce7b2564c8c5f4a77f89dcd26ba22080ec54a56ac7854901e67bd6356ff",
+    "state": "raw"
+  },
+  "ok": true,
+  "planned_actions": [
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "kind": "rename",
+      "to": "overlay/Assets/Shader/TMP_SDF-HDRP LIT.shadergraph"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph.meta",
+      "kind": "rename",
+      "to": "overlay/Assets/Shader/TMP_SDF-HDRP LIT.shadergraph.meta"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "kind": "rename",
+      "to": "overlay/Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph.meta",
+      "kind": "rename",
+      "to": "overlay/Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph.meta"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "kind": "rename",
+      "to": "overlay/Assets/Shader/TMP_SDF-URP Lit.shadergraph"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph.meta",
+      "kind": "rename",
+      "to": "overlay/Assets/Shader/TMP_SDF-URP Lit.shadergraph.meta"
+    },
+    {
+      "after_sha256": "ba63fd4c515a30dbeaa0b7ba9d3f7185f995e17e226a4c05f01c2961ff41b761",
+      "before_sha256": "00e90ce7b2564c8c5f4a77f89dcd26ba22080ec54a56ac7854901e67bd6356ff",
+      "kind": "patch_manifest",
+      "reason": "rename 3 TMP SRP graph paths"
+    },
+    {
+      "after_sha256": "233fa4c4a3341fb2bc63dcd9b3a9adf96e9e6bdfe89a90e358a4723f3c1d32ab",
+      "before_sha256": "e72de9048b3aff433d7a92839c4bfc883aa5c1b3656be1717a3eeffb71c87516",
+      "file": "build_overlay.py",
+      "kind": "patch_script"
+    },
+    {
+      "after_sha256": "85fea3d86a32eb3f9853babd1faf8fa8300391ad8185f6d7b92789c2ccda9fca",
+      "before_sha256": "99cc5bcc88367117646020254db5c8ff6da2b4349fdb3ea5cb8009c3ead9c1cf",
+      "file": "verify_overlay.py",
+      "kind": "patch_script"
+    },
+    {
+      "after_sha256": "e6c675c75f9bb3bf16b4effa0d4bf18ac82f48964614325ae3491d6ffb362356",
+      "before_sha256": "5d1e8112fa46602613462d6ea64d75dac532303f61a88aadf1e5d9cbb7c2b4a8",
+      "file": "test_tam05.py",
+      "kind": "patch_script"
+    }
+  ],
+  "result": "needs_finalize",
+  "scripts": {
+    "build_overlay.py": {
+      "patches": 1,
+      "state": "raw"
+    },
+    "test_tam05.py": {
+      "patches": 1,
+      "state": "raw"
+    },
+    "verify_overlay.py": {
+      "patches": 2,
+      "state": "raw"
+    }
+  },
+  "state": "raw"
+}

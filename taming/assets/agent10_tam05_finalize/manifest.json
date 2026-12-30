@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "task": "tam05",
+  "agent": "agent-10",
+  "role": "helper",
+  "title": "Finalize owner tam05 overlay with canonical TMP SRP ShaderGraph filenames",
+  "source_package": {
+    "branch": "agent-52/tam05",
+    "commit": "b4bf4545065f7d8910b25e5b69d5a713ef04d051",
+    "manifest_sha256_before": "00e90ce7b2564c8c5f4a77f89dcd26ba22080ec54a56ac7854901e67bd6356ff"
+  },
+  "finalized_manifest_sha256": "ba63fd4c515a30dbeaa0b7ba9d3f7185f995e17e226a4c05f01c2961ff41b761",
+  "renames": [
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "to": "overlay/Assets/Shader/TMP_SDF-HDRP LIT.shadergraph"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph.meta",
+      "to": "overlay/Assets/Shader/TMP_SDF-HDRP LIT.shadergraph.meta"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "to": "overlay/Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph.meta",
+      "to": "overlay/Assets/Shader/TMP_SDF-HDRP UNLIT.shadergraph.meta"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "to": "overlay/Assets/Shader/TMP_SDF-URP Lit.shadergraph"
+    },
+    {
+      "from": "overlay/Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph.meta",
+      "to": "overlay/Assets/Shader/TMP_SDF-URP Lit.shadergraph.meta"
+    }
+  ],
+  "verification": {
+    "new_export_run": "52768422933",
+    "new_export_artifact": "18249570915",
+    "raw_owner": {
+      "owner_verify": "16/16 PASS",
+      "agent45_gate_slice": "FAIL 3/20 (3 graph name mismatches)"
+    },
+    "finalized": {
+      "owner_verify": "16/16 PASS",
+      "agent45_gate_slice": "PASS 20/20",
+      "agent5_strict": "PASS 20/20",
+      "owner_unit_tests": "14 OK",
+      "finalize_unit_tests": "6 OK",
+      "second_apply_writes": 0
+    },
+    "unity_import_compile_render": "PENDING (no Unity 6000.0.85f1 editor/license; not run)"
+  },
+  "files": [
+    {
+      "path": "evidence/apply1.json",
+      "bytes": 1171,
+      "sha256": "5a07724acf9a50506fbe8626eaf2bfd2a89fcc388e3027d80b01611d6fb193bf"
+    },
+    {
+      "path": "evidence/apply2.json",
+      "bytes": 523,
+      "sha256": "c965daf4be7640f77b87aa263143b43327125603075ae384f7965f91a9c95d79"
+    },
+    {
+      "path": "evidence/final_a45_gate.json",
+      "bytes": 8812,
+      "sha256": "61e7a8170370e0fd58925d9a5482c7cc2124d02dc07c110b40851db5251b0cec"
+    },
+    {
+      "path": "evidence/final_a5_verify.json",
+      "bytes": 46602,
+      "sha256": "13bbb2b2bccbc11dbc25607c6e8337722c2f94bf325186ec3885e7ee2a7e9dd7"
+    },
+    {
+      "path": "evidence/final_owner_verify.json",
+      "bytes": 9801,
+      "sha256": "eef96fc33b087b9bc40fdf0bb9f8b3ef4b8e2749ad1f8b78ee975f03b595fbc7"
+    },
+    {
+      "path": "evidence/finalize_apply.json",
+      "bytes": 4605,
+      "sha256": "d009e3295ab19f2dec6d159b66cd689016787ada8dafe971eb6e1892be9212ed"
+    },
+    {
+      "path": "evidence/finalize_check.json",
+      "bytes": 2726,
+      "sha256": "5427023bfbdf7c18107d773da2d153e35a51c66d98c8adccf149d58b29aa0fa2"
+    },
+    {
+      "path": "evidence/finalize_second.json",
+      "bytes": 584,
+      "sha256": "e6b9cbb01b87c6d9bd9c2024b8bb4fa2c283d8fd58bfdae4f46d2cb2ead1ba79"
+    },
+    {
+      "path": "evidence/raw_a45_gate.json",
+      "bytes": 10105,
+      "sha256": "089599ac98b31974ed0958d5414ce583816b0abd3620c85a496d7cad6c6add50"
+    },
+    {
+      "path": "evidence/raw_owner_verify.json",
+      "bytes": 9847,
+      "sha256": "1cc500dc2bb98de45bf50ebfdd1cfde1243d0d7b2bc5b5ebc6ff5b04fea631c6"
+    },
+    {
+      "path": "evidence/README.md",
+      "bytes": 2528,
+      "sha256": "0b8b3c2d3f2685d823d19950c82440a50d2a8586b9149a179a71560443e37100"
+    },
+    {
+      "path": "evidence/tests_finalize.txt",
+      "bytes": 806,
+      "sha256": "c1fc4d9f7ccfec75a7b370cb31d7eb9088b99e2cc91957cac4aa4f92540aaa28"
+    },
+    {
+      "path": "evidence/tests_owner_final.txt",
+      "bytes": 1977,
+      "sha256": "df3c711647d8cc3b41f1468fd45623d6a20336f6b7aab3b4657279cd5af124f7"
+    },
+    {
+      "path": "finalize_tam05.py",
+      "bytes": 22219,
+      "sha256": "6f63792ab9e00313fe376328a790133256e176d67914339cfaf02ebfa876b826"
+    },
+    {
+      "path": "PATCH.diff",
+      "bytes": 11499,
+      "sha256": "98647a6e9ccc04a40da13579fde83c6425be6e6c3d99b8351cb6c7c88dd1e901"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7219,
+      "sha256": "3ffefbe44c73f7d3484c7ae1efdc05f96d0007f1b43cfd28b4e53b8d15445f3a"
+    },
+    {
+      "path": "tests/test_finalize_tam05.py",
+      "bytes": 9235,
+      "sha256": "3594f9d602dd9462da1f4a5539371ca0a193cbee6bac47d017fb881aaaa4560c"
+    }
+  ]
+}

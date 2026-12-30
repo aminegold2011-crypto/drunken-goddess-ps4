@@ -1,0 +1,28 @@
+{
+  "assets_dir": "C:\\taming\\a10-tam05\\assets_final",
+  "conflicts": [],
+  "manifest": {
+    "before_sha256": "ba63fd4c515a30dbeaa0b7ba9d3f7185f995e17e226a4c05f01c2961ff41b761",
+    "state": "final"
+  },
+  "ok": true,
+  "planned_actions": [],
+  "result": "already_final",
+  "scripts": {
+    "build_overlay.py": {
+      "patches": 1,
+      "state": "final"
+    },
+    "test_tam05.py": {
+      "patches": 1,
+      "state": "final"
+    },
+    "verify_overlay.py": {
+      "patches": 2,
+      "state": "final"
+    }
+  },
+  "state": "final",
+  "state_after": "final",
+  "written": []
+}
