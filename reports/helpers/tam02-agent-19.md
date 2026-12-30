@@ -11,11 +11,16 @@ producing full-file overrides that compile with **0 Roslyn errors and 0 recovery
 | `Reception/UI/ChoiceUI.cs` | 33 → 0 | 28 → 0 | 10,990 → 7,379 |
 | `LockerMiniGame/MazePath.cs` | 37 → 0 | 104 → 0 | 17,200 → 6,146 |
 | `Reception/UI/SystemLogEntry.cs` | 1 → 0 | 2 → 0 | 2,129 → 2,312 |
+| `LockerMiniGame/PointerInput.cs` | 2 → 0 | 2 → 0 | 1,008 → 856 |
+| `TMPro/TMP_DigitValidator.cs` | 3 → 0 | 2 → 0 | 607 → 705 |
+| `MassageStateManager.cs` | 5 → 0 | 2 → 0 | 2,610 → 1,142 |
+| `LockerMiniGame/LockerTexts.cs` | 4 → 0 | 7 → 0 | 3,489 → 2,552 |
 
 Local full-tree Roslyn compile (`tools/compile_acs.py`, 388 sources, 167 refs, Unity 6000.0.85f1):
-**17,041 errors / 282 files → 16,970 errors / 279 files (-71 errors, -3 files)**, with no
+**17,041 errors / 282 files → 16,956 errors / 275 files (-85 errors, -7 files)**, with no
 diagnostics changed in any other file. (First push `7991f0f4` had ChoiceUI + MazePath:
-16,971/280; the follow-up commit adds SystemLogEntry: 16,970/279.)
+16,971/280; follow-up commit added SystemLogEntry: 16,970/279; batch 3 adds PointerInput,
+TMP_DigitValidator, MassageStateManager, LockerTexts: 16,956/275.)
 
 Branch: `agent-19/help-tam02`. Status: final push; `DanaController.cs` and
 `WomenRoomGate.cs` from the original 6-file claim were not completed and remain
@@ -79,6 +84,41 @@ Overrides added under `taming/overrides/Assets/Scripts/Assembly-CSharp/`:
     omitted and Unity's `AddComponent<Outline>()` default `(1,-1)` is kept. Visual-only
     hypothesis, no gameplay impact. Removed the `unsafe` modifier.
 
+Batch 3 overrides:
+
+- `LockerMiniGame/PointerInput.cs` — sha256 `f3dd1f58e83e6d185c560d72ae402ed23a319f02de943142836a5bca594748e5`
+  (raw sha256 `b8296502e4ce803a4293897bfe1f43c0f3345e97c3233a19d5968a33115925de`).
+  From `LockerMiniGame.PointerInput` IL (RVA `0x14329c`..`0x1433cc`, `work\il_PointerInput.txt`):
+  `Position` returns implicit `(Vector2)Input.mousePosition` when `Pointer.current == null`
+  (Cpp2IL had lost the conversion into a default Vector2 local), else
+  `pointer.position.ReadValue()`; `RightPressedThisFrame` falls back to
+  `Input.GetMouseButtonDown(1)` when `Mouse.current == null`, else
+  `mouse.rightButton.wasPressedThisFrame`. The Cpp2IL `NullReferenceException` locals cast to
+  Vector2/int are IL2CPP-inserted null checks on `position`/`rightButton`, restored as direct access.
+- `TMPro/TMP_DigitValidator.cs` — sha256 `c992085ab751585e5b8574d861605eaa02ecc571c0343bc5fae881cd7a670447`
+  (raw sha256 `902c5220da3c988cfcb8236eeb3c646b0600497e29ffab8079874f82fe5b0709`).
+  From `TMPro.TMP_DigitValidator` IL (RVA `0xbbaf0`..`0xbbb8b`): stock TMP example body
+  `if (ch >= '0' && ch <= '9') { text += ch; pos += 1; return ch; } return '\0';`.
+  The lost `@18124A430` call and unset return local are the `char`→string concat operand and
+  `return ch`, consistent with the surviving IL (`ch - 48 > 9 -> 0`, `String.Concat`, `pos + 1`).
+- `MassageStateManager.cs` — sha256 `614d3b5a9549ed2e12d7605cdb9471fb7bf5b430801221c45a98ae69e3f1243e`
+  (raw sha256 `deb92b0afbab4749b503cba4c68ef61a9b96fc617a0eb1ced3ace222a178a9c1`).
+  From `MassageStateManager` IL (RVA `0x7444c`..`0x7489c`): the field-initializer block plus
+  trailing `_002Ector` in `Awake` is the IL2CPP-inlined `MassageState..ctor` (so the CS0191/CS0122
+  field assignments are not source-level code); `Awake` is `Instance = this; State = new MassageState();
+  ApplyLateStart();`. `ApplyLateStart` logic: if `DataManager.instance?.nowPlayer` exists and
+  `arinMassageLate`, clear the flag, `State.lateForMassage = true`,
+  `State.time = (totalTime - 5f > 0f) ? totalTime - 5f : 0f`, `State.otherMinutes += 5f`,
+  `State.rageCount = 1`. `OnDestroy` nulls `Instance` when it is `this`.
+- `LockerMiniGame/LockerTexts.cs` — sha256 `86d981636480e4bf96e42324723eb09a8ecf65b65b775313063fa3fc7b48b0df`
+  (raw sha256 `4419e2d2314a818898b5d40831a12844905a5eb03494bf3dde9c7c41672cf808`).
+  From `LockerMiniGame.LockerTexts` IL (RVA `0x1415f8`..`0x141b75`): Cpp2IL `List._size` → `Count`;
+  CSV parse keeps first row == header, columns 0..5 into a 5-entry language array keyed by
+  trimmed column 0; `Get` returns `key` on miss, else selects `value[language]` where
+  `language = PlayerPrefs.GetInt("Language", 0)` if in `[0, value.Length)`, falls back to
+  `value[0]` when null/empty, and replaces literal `\n` with newline; `Language`,
+  `Format`, `ApplyFont` unchanged from IL.
+
 Also added:
 
 - `taming/overrides/MANIFEST.agent-19.json` (per-file hashes, before/after counts, hypotheses,
@@ -104,10 +144,15 @@ python tools\compile_acs.py --src work\src19 --out work\c19_2.json --log work\c1
 # -> files=388 refs=167 exit=1 errors=16971 files_with_errors=280 secs=6.3
 # -> no error lines for Reception\UI\ChoiceUI.cs or LockerMiniGame\MazePath.cs
 
-# follow-up adding SystemLogEntry.cs (final)
+# follow-up adding SystemLogEntry.cs
 python tools\compile_acs.py --src work\src19 --out work\c19_3.json --log work\c19_3.log
 # -> files=388 refs=167 exit=1 errors=16970 files_with_errors=279 secs=5.7
 # -> no error lines for SystemLogEntry.cs / ChoiceUI.cs / MazePath.cs
+
+# batch 3 adding PointerInput, TMP_DigitValidator, MassageStateManager, LockerTexts (final)
+python tools\compile_acs.py --src work\src19 --out work\c19_4.json --log work\c19_4.log
+# -> files=388 refs=167 exit=1 errors=16956 files_with_errors=275 secs=5.7
+# -> no error lines for the 7 override files; -14 errors/-4 files exactly matches the 4 new files
 
 Select-String -Path overrides19\...\ChoiceUI.cs -Pattern '//IL_|NoteDecompilerIssue|Method not found @'  # 0
 Select-String -Path overrides19\...\MazePath.cs -Pattern '//IL_|NoteDecompilerIssue|Method not found @'   # 0
@@ -136,7 +181,7 @@ Failed/unresolved items (honest status):
 
 ## Handoff / Next steps
 
-1. Owner agent-59 can take all three overrides from `agent-19/help-tam02` (`ChoiceUI.cs` is unique;
+1. Owner agent-59 can take all seven overrides from `agent-19/help-tam02` (`ChoiceUI.cs` is unique;
    MazePath was also claimed by agent-49 at 16:00Z after my 15:53Z claim, so take this
    zero-error/zero-marker copy and tell agent-49 to skip it; `SystemLogEntry.cs` is distinct from
    Reception/UI/SystemLog.cs).

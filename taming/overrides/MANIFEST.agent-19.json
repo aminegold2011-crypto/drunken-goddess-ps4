@@ -19,12 +19,12 @@
       "rc": 1,
       "sources": 388,
       "refs": 167,
-      "errors": 16970,
-      "files_with_errors": 279
+      "errors": 16956,
+      "files_with_errors": 275
     },
     "delta": {
-      "errors": -71,
-      "files_with_errors": -3
+      "errors": -85,
+      "files_with_errors": -7
     }
   },
   "slice_note": "Original 6-file claim was Reception/UI/ChoiceUI.cs, Reception/UI/CommandButton.cs, Reception/Controllers/DanaController.cs, LockerMiniGame/MazePath.cs, LockerMiniGame/WomenRoomGate.cs, SpineClipRaycastFilter.cs. ChoiceButton was already delivered on origin/agent-34/help-tam02 (dropped to avoid duplicate path); SpineClipRaycastFilter was already delivered on origin/agent-38/help-tam02 (dropped to avoid duplicate path). Remaining active slice: DanaController.cs / WomenRoomGate.cs (continuing).",
@@ -136,7 +136,121 @@
         "Update/SetText: direct match to recovered IL branches (fade-in spawnFadeDuration, hold displayDuration, linear fade-out fadeOutDuration, destroyed at >=1; alpha 0..1 clamp on spawn)."
       ],
       "notes": "No Cpp2ILHelpers markers, //IL_ annotations, unsafe code or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/PointerInput.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/PointerInput.cs",
+      "raw_export_sha256": "b8296502e4ce803a4293897bfe1f43c0f3345e97c3233a19d5968a33115925de",
+      "override_sha256": "f3dd1f58e83e6d185c560d72ae402ed23a319f02de943142836a5bca594748e5",
+      "raw_export_bytes": 1008,
+      "override_bytes": 856,
+      "errors_before": 2,
+      "errors_after": 0,
+      "markers_before": 2,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "batch": "batch3",
+      "confidence": "high; both properties follow IL branches directly",
+      "methods_reconstructed": [
+        "get_Position",
+        "get_RightPressedThisFrame"
+      ],
+      "il_evidence": [
+        "C:\\taming\\work\\il_PointerInput.txt (RVA 0x14329c..0x1433cc)"
+      ],
+      "inferred_or_reconstructed_details": [
+        "get_Position: fallback branch loads Input.mousePosition (Vector3) then returns a default Vector2 local; restored implicit Vector3->Vector2 conversion return mousePosition.",
+        "Both getters: Cpp2IL rendered IL2CPP null checks on Pointer.position / Mouse.rightButton as NullReferenceException locals cast/returned (CS0030); restored direct pointer.position.ReadValue() / mouse.rightButton.wasPressedThisFrame access so the runtime null check semantics are preserved."
+      ],
+      "notes": "No Cpp2ILHelpers markers, //IL_ annotations, unsafe code or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_DigitValidator.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/TMP_DigitValidator.cs",
+      "raw_export_sha256": "902c5220da3c988cfcb8236eeb3c646b0600497e29ffab8079874f82fe5b0709",
+      "override_sha256": "c992085ab751585e5b8574d861605eaa02ecc571c0343bc5fae881cd7a670447",
+      "raw_export_bytes": 607,
+      "override_bytes": 705,
+      "errors_before": 3,
+      "errors_after": 0,
+      "markers_before": 2,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "batch": "batch3",
+      "confidence": "high for structure; stock TMP example body",
+      "methods_reconstructed": [
+        "Validate"
+      ],
+      "il_evidence": [
+        "C:\\taming\\work\\il_TMP_DigitValidator.txt (RVA 0xbbaf0..0xbbb8b)"
+      ],
+      "inferred_or_reconstructed_details": [
+        "IL checks (ch - 48) > 9 -> return 0, then String.Concat(text, lost string), pos = pos + 1, return lost char local. Restored stock TMPro TMP_DigitValidator body: if (ch >= '0' && ch <= '9') { text += ch; pos += 1; return ch; } return '\\0';",
+        "NoteDecompilerIssue Method not found @18124A430 is inferred to be char.ToString()/Concat operand; return value local was unset in Cpp2IL output and restored as ch."
+      ],
+      "notes": "No Cpp2ILHelpers markers, //IL_ annotations, unsafe code or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/MassageStateManager.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/MassageStateManager.cs",
+      "raw_export_sha256": "deb92b0afbab4749b503cba4c68ef61a9b96fc617a0eb1ced3ace222a178a9c1",
+      "override_sha256": "614d3b5a9549ed2e12d7605cdb9471fb7bf5b430801221c45a98ae69e3f1243e",
+      "raw_export_bytes": 2610,
+      "override_bytes": 1142,
+      "errors_before": 5,
+      "errors_after": 0,
+      "markers_before": 2,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "batch": "batch3",
+      "confidence": "high; IL shows inlined MassageState constructor and inlined ApplyLateStart in Awake",
+      "methods_reconstructed": [
+        "Awake",
+        "ApplyLateStart",
+        "OnDestroy"
+      ],
+      "il_evidence": [
+        "C:\\taming\\work\\il_MassageStateManager.txt (RVA 0x7444c..0x7489c)"
+      ],
+      "inferred_or_reconstructed_details": [
+        "Awake field-initializer block (arinPantyOn=true, totalTime=60, time=60, recentLevels/unlockedLevels/startLevels/newActions allocations, trailing _002Ector call) is the IL2CPP-inlined MassageState constructor; source-level Awake is Instance=this; State=new MassageState(); ApplyLateStart();.",
+        "Awake contains a second copy of the late-start logic identical to private ApplyLateStart (no direct call instruction in Awake IL); reconstructed Awake as calling ApplyLateStart() which is behaviorally identical.",
+        "time clamp: num = totalTime - 5f; flag = !(0f < num); time = 0 else num -> time = num > 0f ? num : 0f."
+      ],
+      "notes": "No Cpp2ILHelpers markers, //IL_ annotations, unsafe code or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerTexts.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerTexts.cs",
+      "raw_export_sha256": "4419e2d2314a818898b5d40831a12844905a5eb03494bf3dde9c7c41672cf808",
+      "override_sha256": "86d981636480e4bf96e42324723eb09a8ecf65b65b775313063fa3fc7b48b0df",
+      "raw_export_bytes": 3489,
+      "override_bytes": 2552,
+      "errors_before": 4,
+      "errors_after": 0,
+      "markers_before": 7,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "batch": "batch3",
+      "confidence": "high for EnsureLoaded/Language/ApplyFont/Format; medium-high for Get fallback flow",
+      "methods_reconstructed": [
+        "get_Language",
+        "EnsureLoaded",
+        "Get",
+        "Format",
+        "ApplyFont"
+      ],
+      "il_evidence": [
+        "C:\\taming\\work\\il_LockerTexts.txt (RVA 0x1415f8..0x141b75)"
+      ],
+      "inferred_or_reconstructed_details": [
+        "EnsureLoaded loop: Cpp2IL List._size fields restored to List<T>.Count; same 6-column parse, Trim, Length != 0, 5-language string[] and _table[key] = value.",
+        "Get: TryGetValue miss returns key; otherwise language index = PlayerPrefs.GetInt(\"Language\", 0); text = value[num] when 0 <= num < value.Length; if IsNullOrEmpty(text) text = value[0]; return text.Replace(\"\\\\n\", \"\\n\"). The IL2CPP null-check blocks on _table/value rendered as NullReferenceException returns were removed as compiler-inserted checks; _table is always non-null after EnsureLoaded.",
+        "get_Language had an unreachable unmanaged-load branch before PlayerPrefs.GetInt(\"Language\", 0); returns the PlayerPrefs value as the recovered IL does."
+      ],
+      "notes": "No Cpp2ILHelpers markers, //IL_ annotations, unsafe code or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
     }
   ],
-  "batch2_note": "Follow-up commit adds Reception/UI/SystemLogEntry.cs (1->0 err, 2->0 markers); tree 16971/280 -> 16970/279."
+  "batch2_note": "Follow-up commit adds Reception/UI/SystemLogEntry.cs (1->0 err, 2->0 markers); tree 16971/280 -> 16970/279.",
+  "batch3_note": "batch3 adds PointerInput.cs (2->0), TMP_DigitValidator.cs (3->0), MassageStateManager.cs (5->0), LockerTexts.cs (4->0); tree 16970/279 -> 16956/275."
 }
