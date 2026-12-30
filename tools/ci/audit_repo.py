@@ -519,7 +519,7 @@ ALLOWED_FIXTURES: Dict[str, Dict[str, object]] = dict(
         ),
         _allow(
             "docs/artifacts/r06_title_golden.ppm",
-            "02c3fce4ba0c30d4bd125fae99589c4077916077aa4f47efc2c380b8311e1745",
+            "995cfefb89cb61425880f03413062b89b025ab8371b5e7358c46f3ea55a35228",
             2000000,
             _R06_PPM_REASON,
             _R06_PPM_GEN,

@@ -129,9 +129,11 @@ TEST_CASE("p18 agent12: WB_Title Button Style DisabledForeground and Disabled br
     CHECK(cont->has_text_default_color);
     CHECK(cont->has_text_nav_color);
     CHECK(cont->has_text_disabled_color);
-    CHECK_NEAR(cont->text_disabled_color.r, 0.5271f, 0.001f);
-    CHECK_NEAR(cont->text_disabled_color.g, 0.5271f, 0.001f);
-    CHECK_NEAR(cont->text_disabled_color.b, 0.5271f, 0.001f);
+    // Parsed as authored sRGB hex C0C0C0 (192/255 = 0.75294), not the raw
+    // linear float 0.5271 which would display as 0x86 grey.
+    CHECK_NEAR(cont->text_disabled_color.r, 192.0f / 255.0f, 0.001f);
+    CHECK_NEAR(cont->text_disabled_color.g, 192.0f / 255.0f, 0.001f);
+    CHECK_NEAR(cont->text_disabled_color.b, 192.0f / 255.0f, 0.001f);
     // Never the class-default design-time placeholder magenta FF00FF
     // (ColorUseRule::UseColor_Foreground is "inherit", not a real color).
     CHECK(!(std::fabs(cont->text_disabled_color.r - 1.0f) < 0.001f &&
@@ -139,18 +141,19 @@ TEST_CASE("p18 agent12: WB_Title Button Style DisabledForeground and Disabled br
             std::fabs(cont->text_disabled_color.b - 1.0f) < 0.001f));
     CHECK_EQ(cont->brush_disabled.resource_name, std::string("Base_Button_Normal_"));
     CHECK(cont->brush_disabled.has_tint);
-    CHECK_NEAR(cont->brush_disabled.tint.r, 0.1f, 0.001f);
-    CHECK_NEAR(cont->brush_disabled.tint.g, 0.1f, 0.001f);
-    CHECK_NEAR(cont->brush_disabled.tint.b, 0.1f, 0.001f);
+    // Authored hex CC595959 = AARRGGBB: alpha 0xCC (0.8), RGB 0x59 (0.349).
+    CHECK_NEAR(cont->brush_disabled.tint.r, 89.0f / 255.0f, 0.001f);
+    CHECK_NEAR(cont->brush_disabled.tint.g, 89.0f / 255.0f, 0.001f);
+    CHECK_NEAR(cont->brush_disabled.tint.b, 89.0f / 255.0f, 0.001f);
     CHECK_NEAR(cont->brush_disabled.tint.a, 0.8f, 0.001f);
 
     // New Game has the same disabled foreground but a brighter disabled brush
-    // tint (0.45,0.45,0.45,0.8).
+    // tint (hex CCB3B3B3: alpha 0.8, RGB 0xB3 = 0.702).
     const WidgetNode* new_game = node_at(rt, "Root/VerticalBox_0/Button_NewGame/NavButton");
     REQUIRE(new_game != nullptr);
     CHECK(new_game->has_text_disabled_color);
     CHECK_EQ(new_game->brush_disabled.resource_name, std::string("Base_Button_Normal_"));
-    CHECK_NEAR(new_game->brush_disabled.tint.r, 0.45f, 0.001f);
+    CHECK_NEAR(new_game->brush_disabled.tint.r, 179.0f / 255.0f, 0.001f);
     CHECK_NEAR(new_game->brush_disabled.tint.a, 0.8f, 0.001f);
 
     // Every expanded button inherits an explicit instance DisabledForeground
@@ -173,7 +176,7 @@ TEST_CASE("p18 agent12: WB_Title Button Style DisabledForeground and Disabled br
     const WidgetNode* del = node_at(rt, kDeleteInner);
     REQUIRE(del != nullptr);
     CHECK(del->has_text_disabled_color);
-    CHECK_NEAR(del->text_disabled_color.r, 0.5271f, 0.001f);
+    CHECK_NEAR(del->text_disabled_color.r, 192.0f / 255.0f, 0.001f);
     CHECK(del->brush_disabled.resource_name.empty());
     CHECK(!del->brush_disabled.has_tint);
 }
@@ -589,8 +592,10 @@ TEST_CASE("p18 agent12: real renderer draws disabled Continue differently while 
         fonts.release_textures(sink);
     }
 
-    // Enabled Continue (has_save=true, matching title_has_save). Compared with
-    // the pre-change baseline WB_Title frame hash 0xCBEC7AA0624A2798.
+    // Enabled Continue (has_save=true, matching title_has_save). The pre-a12
+    // baseline hash was 0xCBEC7AA0624A2798 (linear floats packed directly); the
+    // p88 owner sRGB-hex color fix changed the rendered frame to the value
+    // below (verified against the original capture's FF005A enabled label).
     apply_title_state(rt, TitleStateSnapshot{true, false, false});
     std::uint64_t enabled_hash = 0;
     {
@@ -612,6 +617,6 @@ TEST_CASE("p18 agent12: real renderer draws disabled Continue differently while 
         fonts.release_textures(sink);
     }
     CHECK(enabled_hash != disabled_hash);
-    CHECK_EQ(enabled_hash, static_cast<std::uint64_t>(0xCBEC7AA0624A2798ULL));
+    CHECK_EQ(enabled_hash, static_cast<std::uint64_t>(0x27E00E9446DA95E8ULL));
 }
 #endif  // DG_UI_HAVE_REAL_ASSETS

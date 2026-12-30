@@ -128,6 +128,14 @@ enabled-button regression.
   `DisabledForeground` linear 0.5271 therefore packs as ~134/255 rather than
   sRGB `C0C0C0` (192/255). Fixing that is a global linear-to-sRGB policy change,
   intentionally left out of this helper slice.
+  - **p88 update (agent-33):** this global fix is now implemented in
+    `src/ui/runtime/ui_parse.cpp`: the authored sRGB `hex` is decoded (6-digit
+    RRGGBB with float alpha; 8-digit AARRGGBB alpha-first) and raw linear
+    r/g/b objects fall back to linear-to-sRGB. `C0C0C0` now parses as 192/255.
+    `title_default`/`title_has_save` hashes after the fix are
+    `0xC3521084E0878B53` / `0x27E00E9446DA95E8`; see `reports/tasks/p88.md`.
+    Note the original capture renders disabled Continue as dimmed pink rather
+    than opaque `C0C0C0`; that native disabled-label styling remains a residual.
 - Committed `p18_flow_bindings.json` still declares no `challenge_new` key and no
   scenario sets `challenge_unlocked=true`; the rules are implemented and covered
   by C++ tests via `set_state`, but no existing scenario exercises the unlocked
