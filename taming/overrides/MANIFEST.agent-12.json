@@ -3,7 +3,7 @@
   "task": "tam02",
   "role": "helper",
   "branch": "agent-12/help-tam02",
-  "status": "partial-1",
+  "status": "partial-2",
   "baseline": {
     "artifacts": {
       "taming-unity-export": 18249570915,
@@ -12,8 +12,8 @@
     "reference_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
     "tree": "C:/taming/newpass7 (388 .cs files copied from owner checkpoint-3 state)",
     "roslyn": "files=388 refs=168 exit=1 errors=17031 files_with_errors=282",
-    "with_overrides": "files=388 refs=168 exit=1 errors=17021 files_with_errors=277",
-    "per_file_delta": "only the 5 overridden files changed (-2 errors each); 0 new diagnostics"
+    "with_overrides": "files=388 refs=168 exit=1 errors=17012 files_with_errors=276",
+    "per_file_delta": "6 files dropped to 0 errors (ChatController, LockerFlow, LocalizedImage (Reception.UI), LocalizedText (Reception.UI), StatusText, LockerMiniGame/ComicCutPopup); root LocalizedText cleared 2 errors in MSGInfoController (5->3); ArinLobbyFlow 94->88 via widened ComicCutPopup members; 0 new diagnostics."
   },
   "overrides_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
   "files": [
@@ -71,13 +71,42 @@
         "StatusText.T slot 4 (cn) is loaded in IL through an unrecovered local (ldloc 11, NoteDecompilerIssue) matching the 5th optional parameter cn; reconstructed as cn.",
         "Times string key 'status.times' and Load error text are taken from the baseline Cpp2IL source and IL string operands."
       ]
+    },
+    {
+      "path": "LockerMiniGame/ComicCutPopup.cs",
+      "baseline_errors": 1,
+      "after_errors": 0,
+      "baseline_sha256": "ab722647e0a0210b97efec6ecd9c854be0ee7588df9642b1afab63bf84d01b2e",
+      "override_sha256": "b72dc3f7e908fc96e112e67cf858e4bee50cfdddc0c47fb5fe103ae8795adfa5",
+      "evidence": "Assembly-CSharp.il ComicCutPopup: get_IsShown RVA 0x135450, set_IsShown 0x135464, Init RVA 0x135268 size 476 (transform -> RectTransform as, GetComponent<CanvasGroup>, throws NullReferenceException when _rt null, _rest = _rt.anchoredPosition, _ready = true), MoveNext RVA 0x210070 (blocksRaycasts=false on enter, t += unscaledDeltaTime/max(time,0.01f), alpha interpolation a0+(a1-a0)*t, completion sets alpha=a1, deactivates object when !IsShown, clears _anim and returns false, near-null paths newobj NullReferenceException), Show RVA 0x13547c size 164, Hide RVA 0x13552c size 263, Run RVA 0x135640, Animate RVA 0x13569c, ctor RVA 0x135738. Fixed baseline compile error 'return (byte)(int)ex != 0' (CS0030) -> throw new NullReferenceException(); removed all 13 Cpp2IL markers. Widened Init(), IsShown setter, Animate(), _anim to public so LockerMiniGame/ArinLobbyFlow.cs (lines ~1716-1730) compiles: ArinLobbyFlow 94 -> 88 errors (6 cleared: CS0122/CS0272).",
+      "hypotheses": [
+        "MoveNext interpolation math/IL blocks were destroyed by the IL2CPP->IL round-trip (loc26 Vector2 never assigned; IL_0111/0130 easing block empty; IL_01cf returns empty). Reconstructed as linear Vector2.LerpUnclamped(from,to,t) with alpha a0+(a1-a0)*t and easeOut = 1-(1-t)^2; exact easing curve and unclamped/lerp choice are unverified.",
+        "Show/Hide argument computations were lost in IL (ldloc 2/4/5/6/8/10/11/12 never assigned). Reconstructed from field tooltips and semantics: Show from=_rest+(-enterOffset,0) to=_rest alpha 0->1 time=showTime easeOut=true; Hide from=_rt.anchoredPosition to=_rest+(exitOffset,0) alpha _group.alpha->0 time=hideTime easeOut=true. Exact offsets/easing flag unverified.",
+        "Init cast path implemented as `transform as RectTransform` (matches IL GetType()==typeof(RectTransform) exact-check pattern and _rt null -> new NullReferenceException).",
+        "IL_035f clears _anim after completion; retained. IsShown setter made public (was auto-property private set) rather than introducing a separate method, because IL setter RVA 0x135464 is the auto-property setter and ArinLobbyFlow directly stores true."
+      ]
+    },
+    {
+      "path": "LocalizedText.cs",
+      "baseline_errors": 0,
+      "after_errors": 0,
+      "cross_file_errors_cleared": "MSGInfoController.cs 5 -> 3 (2 x CS0122 on LocalizedText.textKey/suffix)",
+      "baseline_sha256": "89afcdaad4c39a25dac338f91d0119eb04e893172af47e09709598460345e229",
+      "override_sha256": "be2e8b6a787f9f6428aa4e45bf069de6a8afcbef123775aedf821c2c3ae0a151",
+      "evidence": "Assembly-CSharp.il global LocalizedText: Awake RVA 0x64084, Start 0x640ac, UpdateText 0x640c0 size 194 (LanguageManager.GetText(textKey)+suffix -> textComponent.text; GetCurrentFont non-null -> textComponent.font), SetKey 0x64190 size 36 (stores textKey/suffix then an unresolved call at invalid jump target 0x18056EEA0 -> UpdateText()), .ctor 0x641c0 (initializes textKey='' and suffix=''). textKey/suffix widened to public so MSGInfoController.Show (writes localizedText.textKey + suffix then calls UpdateText) compiles; SetKey now calls UpdateText() and markers removed.",
+      "hypotheses": [
+        "The single lost call in SetKey (0x18056EEA0) is UpdateText(); it is the only matching instance method and SetKey's purpose is immediate refresh."
+      ]
     }
   ],
   "unresolved_remaining_claimed_files": [
     "Hstatus1Manager.cs",
     "Reception/Controllers/TouchMenuBuilder.cs",
-    "LockerMiniGame/ComicCutPopup.cs",
     "Reception/UI/StatusHeartsUI.cs",
     "Reception/Controllers/TouchRefuseCoverRules.cs"
+  ],
+  "notes": [
+    "Reception/UI/HeartGauge.cs was claimed by agent-39 after my initial #tam02 message; I did not push an override for it. StatusHeartsUI.cs baseline errors are only 2 x CS0122 (HeartGauge.shownValue); once HeartGauge exposes/widens shownValue it should compile without a StatusHeartsUI override.",
+    "ArinLobbyFlow.cs was not overridden by me; its 6 error reduction comes solely from ComicCutPopup visibility widening."
   ]
 }
