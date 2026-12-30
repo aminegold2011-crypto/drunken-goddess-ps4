@@ -1,0 +1,4955 @@
+{
+  "schema": "dgps4.event_command_handlers/1",
+  "generator": "tools/gameplay/classify_event_commands.py",
+  "source": {
+    "decoded_json": "analysis/gameplay/event_scripts_decoded.json",
+    "decoded_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "schema_json": "analysis/gameplay/event_command_schema.json",
+    "schema_sha256": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+    "command_classes_total": 173,
+    "command_exports_total": 6054
+  },
+  "summary": {
+    "before_r27": {
+      "typed_event_classes": 37,
+      "silent_control_classes": 4,
+      "typed_classes_total": 41,
+      "generic_classes": 132,
+      "generic_exports": 741
+    },
+    "after_r27": {
+      "typed_event_classes": 165,
+      "silent_control_classes": 4,
+      "typed_classes_total": 169,
+      "r27_new_typed_classes": 128,
+      "r27_new_typed_exports": 724,
+      "r27_new_typed_fields": 285,
+      "generic_unknown_classes": 4,
+      "generic_unknown_exports": 17,
+      "generic_unknown_names": [
+        "BP_ChobiCommand_AddCoinBattleWin_C",
+        "BP_ChobiCommand_HideCoinUI_C",
+        "BP_ChobiCommand_HideSelectGlassGuide_C",
+        "BP_ChobiCommand_ShowSelectGlassGuide_C"
+      ]
+    },
+    "categories": {
+      "actor": 4,
+      "animation": 8,
+      "audio": 3,
+      "board": 10,
+      "camera": 10,
+      "comic": 9,
+      "effect": 3,
+      "fade": 6,
+      "flow": 3,
+      "gameplay": 17,
+      "glass": 6,
+      "input": 3,
+      "level": 2,
+      "movie": 7,
+      "save": 9,
+      "system": 1,
+      "ui": 27,
+      "unknown": 4
+    }
+  },
+  "classes": {
+    "BCS_ChobiCommand_AcceptDialogue": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "dialogue",
+      "category": "dialogue",
+      "decoded_exports": 3
+    },
+    "BCS_ChobiCommand_ChoiceDialogue": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "dialogue",
+      "category": "dialogue",
+      "decoded_exports": 1
+    },
+    "BCS_ChobiCommand_Dialogue": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "dialogue",
+      "category": "dialogue",
+      "decoded_exports": 978
+    },
+    "BCS_ChobiCommand_DialogueNoVoice": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "dialogue",
+      "category": "dialogue",
+      "decoded_exports": 42
+    },
+    "BCS_ChobiCommand_FadeIn": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "fade_in",
+      "category": "fade",
+      "decoded_exports": 247
+    },
+    "BCS_ChobiCommand_FadeOut": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "fade_out",
+      "category": "fade",
+      "decoded_exports": 74
+    },
+    "BCS_ChobiCommand_PlayBGM": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "play_bgm",
+      "category": "audio",
+      "decoded_exports": 38
+    },
+    "BCS_ChobiCommand_PlayFamAnim": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "play_fam_anim",
+      "category": "animation",
+      "decoded_exports": 95
+    },
+    "BCS_ChobiCommand_PlayFamAnimKeepCamera": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "play_fam_anim",
+      "category": "animation",
+      "decoded_exports": 2
+    },
+    "BCS_ChobiCommand_PlayFamAnimNoVoice": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "play_fam_anim",
+      "category": "animation",
+      "decoded_exports": 6
+    },
+    "BCS_ChobiCommand_PlaySE": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "play_se",
+      "category": "audio",
+      "decoded_exports": 116
+    },
+    "BCS_ChobiCommand_PlaySearchFamAnim": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "play_fam_anim",
+      "category": "animation",
+      "decoded_exports": 309
+    },
+    "BCS_ChobiCommand_SetBGMVolume": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "set_bgm_volume",
+      "category": "audio",
+      "decoded_exports": 59
+    },
+    "BCS_ChobiCommand_StartMainGame": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "start_main_game",
+      "category": "flow",
+      "decoded_exports": 18
+    },
+    "BCS_ChobiCommand_StartSearchMode": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "start_search_mode",
+      "category": "flow",
+      "decoded_exports": 6
+    },
+    "BCS_ChobiCommand_StopBGM": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "stop_bgm",
+      "category": "audio",
+      "decoded_exports": 24
+    },
+    "BCS_ChobiCommand_StopSE": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "stop_se",
+      "category": "audio",
+      "decoded_exports": 4
+    },
+    "BCS_ChobiCommand_VoiceSyncDialogue": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "dialogue",
+      "category": "dialogue",
+      "decoded_exports": 12
+    },
+    "BCS_ChobiCommand_WaitCameraFade": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_camera_fade",
+      "category": "wait",
+      "decoded_exports": 3
+    },
+    "BCS_ChobiCommand_WaitChoice": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_choice",
+      "category": "wait",
+      "decoded_exports": 22
+    },
+    "BCS_ChobiCommand_WaitChoiceWithHelp": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_choice",
+      "category": "wait",
+      "decoded_exports": 11
+    },
+    "BCS_ChobiCommand_WaitConfirm": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_confirm",
+      "category": "wait",
+      "decoded_exports": 1
+    },
+    "BCS_ChobiCommand_WaitEvent": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_event",
+      "category": "wait",
+      "decoded_exports": 1
+    },
+    "BCS_ChobiCommand_WaitFullscreenMovie": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_fullscreen_movie",
+      "category": "wait",
+      "decoded_exports": 4
+    },
+    "BCS_ChobiCommand_WaitMovieTime": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_movie_time",
+      "category": "wait",
+      "decoded_exports": 2
+    },
+    "BCS_ChobiCommand_WaitNext": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_next",
+      "category": "wait",
+      "decoded_exports": 34
+    },
+    "BCS_ChobiCommand_WaitPickKeyItems": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_pick_key_items",
+      "category": "wait",
+      "decoded_exports": 2
+    },
+    "BCS_ChobiCommand_WaitScriptTime": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_script_time",
+      "category": "wait",
+      "decoded_exports": 12
+    },
+    "BCS_ChobiCommand_WaitSelectGlass": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait_select_glass",
+      "category": "wait",
+      "decoded_exports": 4
+    },
+    "CBS_Command_CallFunction": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "call_function",
+      "category": "control",
+      "decoded_exports": 13
+    },
+    "CBS_Command_Case": {
+      "origin": "r02",
+      "status": "silent_control",
+      "event_kind": null,
+      "category": "control",
+      "decoded_exports": 262,
+      "reason": "silent control-flow node handled by r02 VM dispatch"
+    },
+    "CBS_Command_Comment": {
+      "origin": "r02",
+      "status": "silent_control",
+      "event_kind": null,
+      "category": "control",
+      "decoded_exports": 1547,
+      "reason": "silent control-flow node handled by r02 VM dispatch"
+    },
+    "CBS_Command_If": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "if",
+      "category": "control",
+      "decoded_exports": 71
+    },
+    "CBS_Command_Jump": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "jump",
+      "category": "control",
+      "decoded_exports": 65
+    },
+    "CBS_Command_Label": {
+      "origin": "r02",
+      "status": "silent_control",
+      "event_kind": null,
+      "category": "control",
+      "decoded_exports": 27,
+      "reason": "silent control-flow node handled by r02 VM dispatch"
+    },
+    "CBS_Command_Log": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "log",
+      "category": "control",
+      "decoded_exports": 2
+    },
+    "CBS_Command_Random": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "random",
+      "category": "control",
+      "decoded_exports": 82
+    },
+    "CBS_Command_RunScript": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "run_script",
+      "category": "control",
+      "decoded_exports": 153
+    },
+    "CBS_Command_Switch": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "switch",
+      "category": "control",
+      "decoded_exports": 57
+    },
+    "CBS_Command_Wait": {
+      "origin": "r02",
+      "status": "typed_event",
+      "event_kind": "wait",
+      "category": "control",
+      "decoded_exports": 429
+    },
+    "CBS_Command_Weight": {
+      "origin": "r02",
+      "status": "silent_control",
+      "event_kind": null,
+      "category": "control",
+      "decoded_exports": 475,
+      "reason": "silent control-flow node handled by r02 VM dispatch"
+    },
+    "BCS_ChobiCommand_AchieveEnding": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "achieve_ending",
+      "category": "save",
+      "decoded_exports": 11,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "EndingID",
+          "target": "ending_id",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "number": 11
+          },
+          "example": 1
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 11 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_Achievement": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "achievement",
+      "category": "save",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "AchievementId",
+          "target": "achievement_id",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "str": 2
+          },
+          "example": "TROPHY_01"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_AddCoin": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "add_coin",
+      "category": "gameplay",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Amount",
+          "target": "amount",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 50
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_AddGlass": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "add_glass",
+      "category": "glass",
+      "decoded_exports": 4,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "DrinkID",
+          "target": "drink_id",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "number": 4
+          },
+          "example": 10
+        },
+        {
+          "source": "PlacedBy",
+          "target": "placed_by",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "enum_type": "EBCS_ChobiGlassPlacer"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 4 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_AdvanceChallengeRounds": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "advance_challenge_rounds",
+      "category": "gameplay",
+      "decoded_exports": 4,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Count",
+          "target": "count",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 10
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 4 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ApplyBattleStartBonus": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "apply_battle_start_bonus",
+      "category": "gameplay",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ApproveLevelAdvance": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "approve_level_advance",
+      "category": "gameplay",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ArrangeGlassesSymmetric": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "arrange_glasses_symmetric",
+      "category": "glass",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "SpacingScale",
+          "target": "spacing_scale",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_BoardEndFaceToCamera": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "board_end_face_to_camera",
+      "category": "board",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_BoardFaceToCamera": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "board_face_to_camera",
+      "category": "board",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_BreakAllGlasses": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "break_all_glasses",
+      "category": "glass",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Effect",
+          "target": "effect",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Effect/TrickEffect/Animation/PF_TRICKEFFECT_HAMMER_A.PF_TRICKEFFECT_HAMMER_A"
+              }
+            }
+          }
+        },
+        {
+          "source": "Offset",
+          "target": "offset",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "struct_type": "Vector"
+        },
+        {
+          "source": "Scale",
+          "target": "scale",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_CameraShake": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "camera_shake",
+      "category": "camera",
+      "decoded_exports": 8,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Rig",
+          "target": "rig",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "instanced:Path": 7,
+            "instanced:Tag": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Gameplay/Camera/CameraShake/CR_CameraShake_OnlyAxisY_Slow.CR_CameraShake_OnlyAxisY_Slow"
+              }
+            }
+          }
+        },
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 5,
+          "observed_types": {
+            "number": 5
+          },
+          "example": 3.0
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "CameraManager",
+          "target": "camera_manager",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 8 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ChangeComicImage": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "change_comic_image",
+      "category": "comic",
+      "decoded_exports": 58,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Image",
+          "target": "image",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 58,
+          "observed_types": {
+            "instanced:Path": 58
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/EventScript/Event/EVENT_000/T_EVENT_000_040.T_EVENT_000_040"
+              }
+            }
+          }
+        },
+        {
+          "source": "FullMode",
+          "target": "full_mode",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 52,
+          "observed_types": {
+            "bool": 52
+          },
+          "example": true
+        },
+        {
+          "source": "Transition",
+          "target": "transition",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "enum_type": "EBCS_ChobiComicTransition"
+        },
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 58 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ClearFamRoomMorningTalk": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "clear_fam_room_morning_talk",
+      "category": "gameplay",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ClearVoiceEffect": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "clear_voice_effect",
+      "category": "audio",
+      "decoded_exports": 4,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Fade",
+          "target": "fade",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 4 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ComicBlackOut": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "comic_black_out",
+      "category": "fade",
+      "decoded_exports": 31,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 30,
+          "observed_types": {
+            "number": 30
+          },
+          "example": 0.30000001192092896
+        },
+        {
+          "source": "Color",
+          "target": "color",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "struct_type": "Color"
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "bool": 1
+          },
+          "example": false
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 31 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_CountUpFamAlcoholMax": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "count_up_fam_alcohol_max",
+      "category": "board",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "WaitForFade",
+          "target": "wait_for_fade",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "StepSound",
+          "target": "step_sound",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "instanced:Path": 3
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up.SC_MainGame_Board_Count_Up"
+              }
+            }
+          }
+        },
+        {
+          "source": "MaxStepSounds",
+          "target": "max_step_sounds",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ResolvedStepSound",
+          "target": "resolved_step_sound",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_DestroyActor": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "destroy_actor",
+      "category": "actor",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Name",
+          "target": "name",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "str": 3
+          },
+          "example": "EV000_DrunkEffect"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_DisablePlayerControl": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "disable_player_control",
+      "category": "input",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_EnableDrunkEffect": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "enable_drunk_effect",
+      "category": "gameplay",
+      "decoded_exports": 9,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Enabled",
+          "target": "enabled",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 5,
+          "observed_types": {
+            "bool": 5
+          },
+          "example": true
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 9 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_EnablePlayerControl": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "enable_player_control",
+      "category": "input",
+      "decoded_exports": 5,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 5 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_EndBoardDrinkPreview": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "end_board_drink_preview",
+      "category": "board",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_EndComic": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "end_comic",
+      "category": "comic",
+      "decoded_exports": 4,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 4 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_EndMainGame": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "end_main_game",
+      "category": "flow",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideBoard": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_board",
+      "category": "board",
+      "decoded_exports": 7,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Speed",
+          "target": "speed",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "number": 4
+          },
+          "example": 10.0
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 7 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideComicBlackOut": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_comic_black_out",
+      "category": "fade",
+      "decoded_exports": 11,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 10,
+          "observed_types": {
+            "number": 10
+          },
+          "example": 0.30000001192092896
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "bool": 4
+          },
+          "example": true
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 11 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideDeathCall": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_death_call",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideEnding": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_ending",
+      "category": "ui",
+      "decoded_exports": 11,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "number": 11
+          },
+          "example": 0.30000001192092896
+        },
+        {
+          "source": "KeepBackSeconds",
+          "target": "keep_back_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "number": 11
+          },
+          "example": 0.20000000298023224
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 11 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideFrame": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_frame",
+      "category": "ui",
+      "decoded_exports": 10,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 10 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideFullscreenMovie": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_fullscreen_movie",
+      "category": "movie",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideGlowImages": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_glow_images",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.0
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideInputGuide": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_input_guide",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideNoise": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_noise",
+      "category": "ui",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 0.20000000298023224
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideOverkillBonus": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_overkill_bonus",
+      "category": "ui",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HidePlayerAnim": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_player_anim",
+      "category": "animation",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideScreenImage": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_screen_image",
+      "category": "ui",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 0.0
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideSearchFam": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_search_fam",
+      "category": "gameplay",
+      "decoded_exports": 17,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 17 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideSubLevel": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_sub_level",
+      "category": "level",
+      "decoded_exports": 12,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Level",
+          "target": "level",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 12,
+          "observed_types": {
+            "instanced:Path": 12
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_SearchMode_Fam.LV_Sandbox_SearchMode_Fam"
+              }
+            }
+          }
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 3.0
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 12 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_HideWhiteOut": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "hide_white_out",
+      "category": "fade",
+      "decoded_exports": 8,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "number": 8
+          },
+          "example": 0.30000001192092896
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 8 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_LockInput": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "lock_input",
+      "category": "input",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Seconds",
+          "target": "seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 2.4000000953674316
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_MarkPaintingSeen": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "mark_painting_seen",
+      "category": "save",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "PaintingID",
+          "target": "painting_id",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "str": 3
+          },
+          "example": "BarPainting"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_MarkTipAcquired": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "mark_tip_acquired",
+      "category": "save",
+      "decoded_exports": 4,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "ID",
+          "target": "id",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "str": 4
+          },
+          "example": "LustSoul"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 4 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_MoveComicImage": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "move_comic_image",
+      "category": "comic",
+      "decoded_exports": 6,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Offset",
+          "target": "offset",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 6,
+          "observed_types": {
+            "vec2": 6
+          },
+          "struct_type": "Vector2D",
+          "example": {
+            "x": 0.0,
+            "y": -10.0
+          }
+        },
+        {
+          "source": "Scale",
+          "target": "scale",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "number": 4
+          },
+          "example": 1.2769999504089355
+        },
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 10.0
+        },
+        {
+          "source": "Ease",
+          "target": "ease",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "enum_type": "EBCS_ChobiEase"
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 6 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PauseMovie": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "pause_movie",
+      "category": "movie",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PlayFamTrickCutIn": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "play_fam_trick_cut_in",
+      "category": "animation",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Table",
+          "target": "table",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamTrickCutIn.DA_FamTrickCutIn"
+              }
+            }
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PlayFullscreenFlipbook": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "play_fullscreen_flipbook",
+      "category": "animation",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Flipbook",
+          "target": "flipbook",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Effect/TrickEffect/Animation/PF_TRICKEFFECT_CONFUSE_A.PF_TRICKEFFECT_CONFUSE_A"
+              }
+            }
+          }
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Loop",
+          "target": "loop",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "bool": 1
+          },
+          "example": true
+        },
+        {
+          "source": "Opacity",
+          "target": "opacity",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.800000011920929
+        },
+        {
+          "source": "FadeIn",
+          "target": "fade_in",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.5
+        },
+        {
+          "source": "FadeOut",
+          "target": "fade_out",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.5
+        },
+        {
+          "source": "Height",
+          "target": "height",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 220.0
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PlayFullscreenMovie": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "play_fullscreen_movie",
+      "category": "movie",
+      "decoded_exports": 9,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Movie",
+          "target": "movie",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 9,
+          "observed_types": {
+            "instanced:Path": 9
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.T_FAM_RULE_CUTIN"
+              }
+            }
+          }
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 9,
+          "observed_types": {
+            "bool": 9
+          },
+          "example": false
+        },
+        {
+          "source": "KeepOnEnd",
+          "target": "keep_on_end",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "bool": 3
+          },
+          "example": true
+        },
+        {
+          "source": "ChromaKey",
+          "target": "chroma_key",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 6,
+          "observed_types": {
+            "bool": 6
+          },
+          "example": true
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 9 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PlayMovie": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "play_movie",
+      "category": "movie",
+      "decoded_exports": 13,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Movie",
+          "target": "movie",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 13,
+          "observed_types": {
+            "instanced:Path": 13
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090.DA_ComicMovie_EV010_090"
+              }
+            }
+          }
+        },
+        {
+          "source": "WaitForStart",
+          "target": "wait_for_start",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "AnimationProxy",
+          "target": "animation_proxy",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 13 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PlayPlayerAnim": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "play_player_anim",
+      "category": "animation",
+      "decoded_exports": 11,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Anim",
+          "target": "anim",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "instanced:Path": 11
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Character/Player/Media/T2DArray_Player_Cheer.T2DArray_Player_Cheer"
+              }
+            }
+          }
+        },
+        {
+          "source": "Loop",
+          "target": "loop",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "MaxFrame",
+          "target": "max_frame",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "number": 11
+          },
+          "example": 1
+        },
+        {
+          "source": "AutoRemove",
+          "target": "auto_remove",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "bool": 8
+          },
+          "example": false
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 11 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PlaySequence": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "play_sequence",
+      "category": "animation",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Sequence",
+          "target": "sequence",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/LevelSequence/LS_PukePlayer.LS_PukePlayer"
+              }
+            }
+          }
+        },
+        {
+          "source": "HideHud",
+          "target": "hide_hud",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "HidePlayer",
+          "target": "hide_player",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "SequencePlayer",
+          "target": "sequence_player",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "SequenceActor",
+          "target": "sequence_actor",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PlaySkillMovie": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "play_skill_movie",
+      "category": "movie",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Movie",
+          "target": "movie",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "instanced:Path": 2
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A.T_PLAYER_PUKEYKISS_A"
+              }
+            }
+          }
+        },
+        {
+          "source": "Script",
+          "target": "script",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.CS_Trick_PukeyKiss"
+              }
+            }
+          }
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PlayStaffRoll": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "play_staff_roll",
+      "category": "ui",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Data",
+          "target": "data",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "instanced:Path": 2
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020.DA_StaffRoll_END020"
+              }
+            }
+          }
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "KeepOnEnd",
+          "target": "keep_on_end",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 1.0
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PreloadClass": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "preload_class",
+      "category": "system",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Class",
+          "target": "class",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "instanced:Path": 2
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.GA_MainGameState_Start_C"
+              }
+            }
+          }
+        },
+        {
+          "source": "Hold",
+          "target": "hold",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PreloadFamAnim": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "preload_fam_anim",
+      "category": "animation",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Anim",
+          "target": "anim",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "tag": 2
+          },
+          "struct_type": "GameplayTag",
+          "example": {
+            "TagName": "Bacchus.Anim.Fam.MainGame.Puke"
+          }
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "PreloadProxy",
+          "target": "preload_proxy",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PreloadFamTrickCutIn": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "preload_fam_trick_cut_in",
+      "category": "animation",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Table",
+          "target": "table",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamTrickCutIn.DA_FamTrickCutIn"
+              }
+            }
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PreloadMovie": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "preload_movie",
+      "category": "movie",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Movie",
+          "target": "movie",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "instanced:Path": 2
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090.DA_ComicMovie_EV010_090"
+              }
+            }
+          }
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_PrepareBoardDrinkPreview": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "prepare_board_drink_preview",
+      "category": "board",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_RadialBlur": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "radial_blur",
+      "category": "camera",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Strength",
+          "target": "strength",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Target",
+          "target": "target",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "CenterX",
+          "target": "center_x",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "CenterY",
+          "target": "center_y",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "In",
+          "target": "in",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.3499999940395355
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_RecordOneNight": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "record_one_night",
+      "category": "save",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ReleaseWinCamera": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "release_win_camera",
+      "category": "camera",
+      "decoded_exports": 6,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 6 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_RemoveAllGlasses": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "remove_all_glasses",
+      "category": "glass",
+      "decoded_exports": 8,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 8 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ResetCameraOffset": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "reset_camera_offset",
+      "category": "camera",
+      "decoded_exports": 4,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Ease",
+          "target": "ease",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "enum_type": "EBCS_ChobiEase"
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 4 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ResetDepthOfField": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "reset_depth_of_field",
+      "category": "camera",
+      "decoded_exports": 34,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 34,
+          "observed_types": {
+            "number": 34
+          },
+          "example": 0.0
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 34 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ResetScreenDark": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "reset_screen_dark",
+      "category": "fade",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.0
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ResetVignette": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "reset_vignette",
+      "category": "camera",
+      "decoded_exports": 10,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 5,
+          "observed_types": {
+            "number": 5
+          },
+          "example": 0.30000001192092896
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 10 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_RestartMainGame": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "restart_main_game",
+      "category": "flow",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ResumeSearchMode": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "resume_search_mode",
+      "category": "flow",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_RetryFromLastBattleOnRetry": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "retry_from_last_battle_on_retry",
+      "category": "save",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_RetryFromPreviousSearchOnRetry": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "retry_from_previous_search_on_retry",
+      "category": "save",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_RetryFromSearchOnRetry": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "retry_from_search_on_retry",
+      "category": "save",
+      "decoded_exports": 6,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 6 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetActorTexture": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_actor_texture",
+      "category": "actor",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Name",
+          "target": "name",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "str": 1
+          },
+          "example": "GoddessFragment"
+        },
+        {
+          "source": "Texture",
+          "target": "texture",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Prop/Key/T_KEY_I_02_GoddessKey.T_KEY_I_02_GoddessKey"
+              }
+            }
+          }
+        },
+        {
+          "source": "Parameter",
+          "target": "parameter",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetCameraFOV": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_camera_fov",
+      "category": "camera",
+      "decoded_exports": 6,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FOV",
+          "target": "fov",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "number": 3
+          },
+          "example": 70.0
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 6 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetCameraOffset": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_camera_offset",
+      "category": "camera",
+      "decoded_exports": 65,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Location",
+          "target": "location",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 22,
+          "observed_types": {
+            "vec3": 22
+          },
+          "struct_type": "Vector",
+          "example": {
+            "x": 20.0,
+            "y": 0.0,
+            "z": -20.0
+          }
+        },
+        {
+          "source": "Rotation",
+          "target": "rotation",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "rotator": 2
+          },
+          "struct_type": "Rotator",
+          "example": {
+            "pitch": -60.0,
+            "yaw": 0.0,
+            "roll": 0.0
+          }
+        },
+        {
+          "source": "OverrideLocation",
+          "target": "override_location",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "bool": 2
+          },
+          "example": false
+        },
+        {
+          "source": "OverrideRotation",
+          "target": "override_rotation",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 9,
+          "observed_types": {
+            "number": 9
+          },
+          "example": 0.20000000298023224
+        },
+        {
+          "source": "Ease",
+          "target": "ease",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "enum_type": "EBCS_ChobiEase"
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 65 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetChallengeBGMLevel": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_challenge_bgm_level",
+      "category": "audio",
+      "decoded_exports": 5,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Level",
+          "target": "level",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 5,
+          "observed_types": {
+            "number": 5
+          },
+          "example": 1
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 5 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetComicDialoguePosition": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_comic_dialogue_position",
+      "category": "comic",
+      "decoded_exports": 24,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Position",
+          "target": "position",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 22,
+          "observed_types": {
+            "vec2": 22
+          },
+          "struct_type": "Vector2D",
+          "example": {
+            "x": 50.0,
+            "y": 17.0
+          }
+        },
+        {
+          "source": "Reset",
+          "target": "reset",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "bool": 2
+          },
+          "example": true
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 24 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetDepthOfField": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_depth_of_field",
+      "category": "camera",
+      "decoded_exports": 8,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Target",
+          "target": "target",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "str": 8
+          },
+          "example": "MainGameFam"
+        },
+        {
+          "source": "Fstop",
+          "target": "fstop",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "number": 8
+          },
+          "example": 0.44999998807907104
+        },
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 7,
+          "observed_types": {
+            "number": 7
+          },
+          "example": 0.0
+        },
+        {
+          "source": "Foreground",
+          "target": "foreground",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 8 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetDrunkEffectLevel": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_drunk_effect_level",
+      "category": "gameplay",
+      "decoded_exports": 9,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Level",
+          "target": "level",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "number": 8
+          },
+          "example": 3
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 9 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetFamInRoom": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_fam_in_room",
+      "category": "gameplay",
+      "decoded_exports": 5,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "bInRoom",
+          "target": "in_room",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "bool": 2
+          },
+          "example": true
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 5 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetFamRoomDocumentsRead": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_fam_room_documents_read",
+      "category": "save",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "bRead",
+          "target": "read",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "bool": 1
+          },
+          "example": true
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetGlassLabel": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_glass_label",
+      "category": "glass",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "DrinkID",
+          "target": "drink_id",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "number": 3
+          },
+          "example": 30
+        },
+        {
+          "source": "Text",
+          "target": "text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "ftext": 2,
+            "obj:flags,history_type,key,localized_string,namespace,source_string": 1
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_Event",
+            "key": "EVE_240_CHOICE_CLOSE",
+            "source_string": "",
+            "localized_string": ""
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetGoddessFragmentDisplayHidden": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_goddess_fragment_display_hidden",
+      "category": "gameplay",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Hidden",
+          "target": "hidden",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetKeyItemDisplayHidden": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_key_item_display_hidden",
+      "category": "gameplay",
+      "decoded_exports": 9,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "bHidden",
+          "target": "hidden",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "bool": 3
+          },
+          "example": false
+        },
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.800000011920929
+        },
+        {
+          "source": "FadeMaterial",
+          "target": "fade_material",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Gameplay/MainGame/KeyItem/M_EVE110_KeyFade.M_EVE110_KeyFade"
+              }
+            }
+          }
+        },
+        {
+          "source": "FadeTextureParameter",
+          "target": "fade_texture_parameter",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "FadeOpacityParameter",
+          "target": "fade_opacity_parameter",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 9 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetPlayerInFamRoom": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_player_in_fam_room",
+      "category": "gameplay",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "bInRoom",
+          "target": "in_room",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "bool": 1
+          },
+          "example": true
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetPlayerLocation": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_player_location",
+      "category": "gameplay",
+      "decoded_exports": 10,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Location",
+          "target": "location",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 10,
+          "observed_types": {
+            "vec3": 10
+          },
+          "struct_type": "Vector",
+          "example": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 95.0
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 10 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetPlayerRotation": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_player_rotation",
+      "category": "gameplay",
+      "decoded_exports": 10,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Rotation",
+          "target": "rotation",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 10,
+          "observed_types": {
+            "rotator": 10
+          },
+          "struct_type": "Rotator",
+          "example": {
+            "pitch": 0.0,
+            "yaw": -90.0,
+            "roll": 0.0
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 10 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetPresentationLevel": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_presentation_level",
+      "category": "gameplay",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Level",
+          "target": "level",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetScreenDark": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_screen_dark",
+      "category": "fade",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "DarkAdd",
+          "target": "dark_add",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 1.0
+        },
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.0
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetVignette": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_vignette",
+      "category": "camera",
+      "decoded_exports": 9,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Intensity",
+          "target": "intensity",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 9,
+          "observed_types": {
+            "number": 9
+          },
+          "example": 0.699999988079071
+        },
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "number": 3
+          },
+          "example": 0.0
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 9 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SetVoiceEffect": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "set_voice_effect",
+      "category": "audio",
+      "decoded_exports": 4,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Profile",
+          "target": "profile",
+          "normalization": "raw",
+          "schema_type": "StrProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "str": 4
+          },
+          "example": "Abyss"
+        },
+        {
+          "source": "Fade",
+          "target": "fade",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 4 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowBlackBelt": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_black_belt",
+      "category": "ui",
+      "decoded_exports": 8,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Text",
+          "target": "text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "ftext": 8
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI",
+            "key": "SYS_BAR_SEARCHSTART",
+            "source_string": "",
+            "localized_string": ""
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 8 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowBoard": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_board",
+      "category": "board",
+      "decoded_exports": 5,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Speed",
+          "target": "speed",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 10.0
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 5 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowBoardDrinkPreview": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_board_drink_preview",
+      "category": "board",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowBoardPlayerAlcoholMaxPreview": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_board_player_alcohol_max_preview",
+      "category": "board",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "StepSound",
+          "target": "step_sound",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up.SC_MainGame_Board_Count_Up"
+              }
+            }
+          }
+        },
+        {
+          "source": "MaxStepSounds",
+          "target": "max_step_sounds",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ResolvedStepSound",
+          "target": "resolved_step_sound",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowComicChromaKey": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_comic_chroma_key",
+      "category": "comic",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Image",
+          "target": "image",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "instanced:Path": 3
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Engine/EngineResources/Black.Black"
+              }
+            }
+          }
+        },
+        {
+          "source": "Backdrop",
+          "target": "backdrop",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "str": 3
+          },
+          "enum_type": "EBCS_ComicChromaKeyBackdrop",
+          "example": "EBCS_ComicChromaKeyBackdrop::Black"
+        },
+        {
+          "source": "BackdropImage",
+          "target": "backdrop_image",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "instanced:Path": 2
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/EventScript/Event/EVENT_END02/T_EVENT_030_025.T_EVENT_030_025"
+              }
+            }
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowComicFlipbook": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_comic_flipbook",
+      "category": "comic",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Flipbook",
+          "target": "flipbook",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "instanced:Path": 3
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Character/Ghost/Animation/PF_GHOST_A_01_SpecialTrick_070.PF_GHOST_A_01_SpecialTrick_070"
+              }
+            }
+          }
+        },
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 0.0
+        },
+        {
+          "source": "Center",
+          "target": "center",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "vec2": 3
+          },
+          "struct_type": "Vector2D",
+          "example": {
+            "x": 51.0,
+            "y": 63.0
+          }
+        },
+        {
+          "source": "Height",
+          "target": "height",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "number": 3
+          },
+          "example": 81.0
+        },
+        {
+          "source": "Angle",
+          "target": "angle",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowComicImageOverlay": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_comic_image_overlay",
+      "category": "comic",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Image",
+          "target": "image",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "instanced:Path": 2
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/UI/Common/Bacchus_GUI_28_MessageObi.Bacchus_GUI_28_MessageObi"
+              }
+            }
+          }
+        },
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Center",
+          "target": "center",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "struct_type": "Vector2D"
+        },
+        {
+          "source": "Height",
+          "target": "height",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Angle",
+          "target": "angle",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowDeathCall": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_death_call",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Text",
+          "target": "text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "ftext": 1
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_EndingCall",
+            "key": "END_040",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "Color",
+          "target": "color",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "struct_type": "Color"
+        },
+        {
+          "source": "Sound",
+          "target": "sound",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Audio/SE/Blackout.Blackout"
+              }
+            }
+          }
+        },
+        {
+          "source": "Volume",
+          "target": "volume",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Font",
+          "target": "font",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading"
+              }
+            }
+          }
+        },
+        {
+          "source": "Typeface",
+          "target": "typeface",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Size",
+          "target": "size",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "LetterSpacing",
+          "target": "letter_spacing",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Scale",
+          "target": "scale",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ScaleSeconds",
+          "target": "scale_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Band",
+          "target": "band",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "bool": 1
+          },
+          "example": false
+        },
+        {
+          "source": "BandColor",
+          "target": "band_color",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "struct_type": "Color"
+        },
+        {
+          "source": "BandHeight",
+          "target": "band_height",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Background",
+          "target": "background",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowEnding": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_ending",
+      "category": "ui",
+      "decoded_exports": 11,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Image",
+          "target": "image",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "instanced:Path": 11
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000"
+              }
+            }
+          }
+        },
+        {
+          "source": "Heading",
+          "target": "heading",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "ftext": 11
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_EndingCall",
+            "key": "END_HEADING_BAD",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "Voice",
+          "target": "voice",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "ftext": 11
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_EndingCall",
+            "key": "END_000_VOICE",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "Name",
+          "target": "name",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "ftext": 11
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_EndingCall",
+            "key": "END_000",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 11,
+          "observed_types": {
+            "number": 11
+          },
+          "example": 0.30000001192092896
+        },
+        {
+          "source": "Layout",
+          "target": "layout",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "str": 2
+          },
+          "enum_type": "EBCS_EndingLayout",
+          "example": "EBCS_EndingLayout::Full"
+        },
+        {
+          "source": "Zoom",
+          "target": "zoom",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 1.5499999523162842
+        },
+        {
+          "source": "FocusX",
+          "target": "focus_x",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.4580000042915344
+        },
+        {
+          "source": "FocusY",
+          "target": "focus_y",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "number": 1
+          },
+          "example": 0.42500001192092896
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 11 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowGlowImage": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_glow_image",
+      "category": "ui",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Image",
+          "target": "image",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "instanced:Path": 3
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Prop/Key/T_KEY_I_00_SilverKey.T_KEY_I_00_SilverKey"
+              }
+            }
+          }
+        },
+        {
+          "source": "Position",
+          "target": "position",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "vec2": 3
+          },
+          "struct_type": "Vector2D",
+          "example": {
+            "x": 12.0,
+            "y": 56.0
+          }
+        },
+        {
+          "source": "Height",
+          "target": "height",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "number": 3
+          },
+          "example": 34.0
+        },
+        {
+          "source": "Angle",
+          "target": "angle",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": -8.0
+        },
+        {
+          "source": "GlowColor",
+          "target": "glow_color",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "struct_type": "LinearColor"
+        },
+        {
+          "source": "PulseSeconds",
+          "target": "pulse_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "number": 3
+          },
+          "example": 0.800000011920929
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowGrowthScreen": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_growth_screen",
+      "category": "ui",
+      "decoded_exports": 8,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "RetryText",
+          "target": "retry_text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "ftext": 8
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI",
+            "key": "SYS_05BTN_END_020",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 8 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowGrowthScreenLeftOnly": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_growth_screen_left_only",
+      "category": "ui",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "RetryText",
+          "target": "retry_text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowInputGuide": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_input_guide",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Action",
+          "target": "action",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "enum_type": "EBCS_ButtonGuideAction"
+        },
+        {
+          "source": "Text",
+          "target": "text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "ftext": 1
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI",
+            "key": "SYS_05BTN_MOV_000",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "HideOnMove",
+          "target": "hide_on_move",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "bool": 1
+          },
+          "example": true
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowItemGet": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_item_get",
+      "category": "ui",
+      "decoded_exports": 6,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Title",
+          "target": "title",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 6,
+          "observed_types": {
+            "ftext": 6
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_Item",
+            "key": "SYS_00KEY_03_00",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "Text",
+          "target": "text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 6,
+          "observed_types": {
+            "ftext": 6
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_Item",
+            "key": "SYS_00KEY_03_01",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "Image",
+          "target": "image",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 6,
+          "observed_types": {
+            "instanced:Path": 6
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Prop/Key/T_KEY_I_02_GoddessKey.T_KEY_I_02_GoddessKey"
+              }
+            }
+          }
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 6 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowLevelRoundBanner": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_level_round_banner",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowLevelUp": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_level_up",
+      "category": "ui",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "OkDialog",
+          "target": "ok_dialog",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowMainGameHud": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_main_game_hud",
+      "category": "ui",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Widget",
+          "target": "widget",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "instanced:Path": 2
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C"
+              }
+            }
+          }
+        },
+        {
+          "source": "ZOrder",
+          "target": "z_order",
+          "normalization": "raw",
+          "schema_type": "IntProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "InitFunction",
+          "target": "init_function",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "str": 2
+          },
+          "example": "Initialize"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowNoise": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_noise",
+      "category": "ui",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Opacity",
+          "target": "opacity",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Fps",
+          "target": "fps",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowOverkillBonus": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_overkill_bonus",
+      "category": "ui",
+      "decoded_exports": 3,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Text",
+          "target": "text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 3,
+          "observed_types": {
+            "ftext": 3
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI",
+            "key": "SYS_05BTN_ING_070",
+            "source_string": "",
+            "localized_string": ""
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 3 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowRabbitMemo": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_rabbit_memo",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Title",
+          "target": "title",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Text",
+          "target": "text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ButtonText",
+          "target": "button_text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowScreenImage": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_screen_image",
+      "category": "ui",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Image",
+          "target": "image",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "instanced:Path": 2
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Prop/Key/T_KEY_I_01_GoldKey.T_KEY_I_01_GoldKey"
+              }
+            }
+          }
+        },
+        {
+          "source": "Position",
+          "target": "position",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "vec2": 2
+          },
+          "struct_type": "Vector2D",
+          "example": {
+            "x": 57.79999923706055,
+            "y": 44.400001525878906
+          }
+        },
+        {
+          "source": "Height",
+          "target": "height",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 93.4000015258789
+        },
+        {
+          "source": "Angle",
+          "target": "angle",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 45.0
+        },
+        {
+          "source": "FadeSeconds",
+          "target": "fade_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 0.699999988079071
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowSearchFam": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_search_fam",
+      "category": "gameplay",
+      "decoded_exports": 6,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 6 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowSoulResult": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_soul_result",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveStatusWidget",
+          "target": "active_status_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveTrickWidget",
+          "target": "active_trick_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowSubLevel": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_sub_level",
+      "category": "level",
+      "decoded_exports": 10,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Level",
+          "target": "level",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 10,
+          "observed_types": {
+            "instanced:Path": 10
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame_Light_Event000.LV_Sandbox_MainGame_Light_Event000"
+              }
+            }
+          }
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "bool": 1
+          },
+          "example": false
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "number": 2
+          },
+          "example": 5.0
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 10 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowTipsList": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_tips_list",
+      "category": "ui",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "WidgetClass",
+          "target": "widget_class",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/UI/Tips/WB_TipsList.WB_TipsList_C"
+              }
+            }
+          }
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_ShowTutorial": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "show_tutorial",
+      "category": "ui",
+      "decoded_exports": 6,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Title",
+          "target": "title",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 6,
+          "observed_types": {
+            "ftext": 6
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_Item",
+            "key": "SYS_MEMO_150_TITLE",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "Text",
+          "target": "text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 6,
+          "observed_types": {
+            "ftext": 6
+          },
+          "example": {
+            "flags": 0,
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_Item",
+            "key": "SYS_MEMO_150_TEXT",
+            "source_string": "",
+            "localized_string": ""
+          }
+        },
+        {
+          "source": "ButtonText",
+          "target": "button_text",
+          "normalization": "text",
+          "schema_type": "TextProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "MaxWaitSeconds",
+          "target": "max_wait_seconds",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "ActiveWidget",
+          "target": "active_widget",
+          "normalization": "raw",
+          "schema_type": "ObjectProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 6 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SpawnActor": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "spawn_actor",
+      "category": "actor",
+      "decoded_exports": 5,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "ActorClass",
+          "target": "actor_class",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 5,
+          "observed_types": {
+            "instanced:Path": 5
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/EventScript/Event/EVENT_000/BP_Event000_FamWave.BP_Event000_FamWave_C"
+              }
+            }
+          }
+        },
+        {
+          "source": "Location",
+          "target": "location",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "vec3": 4
+          },
+          "struct_type": "Vector",
+          "example": {
+            "x": 100.0,
+            "y": -133.0,
+            "z": 170.0
+          }
+        },
+        {
+          "source": "Rotation",
+          "target": "rotation",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "rotator": 4
+          },
+          "struct_type": "Rotator",
+          "example": {
+            "pitch": 0.0,
+            "yaw": -90.0,
+            "roll": 0.0
+          }
+        },
+        {
+          "source": "Name",
+          "target": "name",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 5,
+          "observed_types": {
+            "str": 5
+          },
+          "example": "Event000FamWave"
+        },
+        {
+          "source": "Scale",
+          "target": "scale",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "struct_type": "Vector"
+        },
+        {
+          "source": "Collision",
+          "target": "collision",
+          "normalization": "enum_suffix",
+          "schema_type": "EnumProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "enum_type": "ESpawnActorCollisionHandlingMethod"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 5 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_SpawnEffect": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "spawn_effect",
+      "category": "effect",
+      "decoded_exports": 8,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Effect",
+          "target": "effect",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "instanced:Path": 8
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Art/Effect/NS_Firefly_Fam.NS_Firefly_Fam"
+              }
+            }
+          }
+        },
+        {
+          "source": "Location",
+          "target": "location",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "vec3": 8
+          },
+          "struct_type": "Vector",
+          "example": {
+            "x": 0.0,
+            "y": -170.0,
+            "z": 120.0
+          }
+        },
+        {
+          "source": "Rotation",
+          "target": "rotation",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 0,
+          "observed_types": {},
+          "struct_type": "Rotator"
+        },
+        {
+          "source": "Name",
+          "target": "name",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "str": 8
+          },
+          "example": "Firefly"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 8 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_StartComic": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "start_comic",
+      "category": "comic",
+      "decoded_exports": 16,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 16 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_StartComicNoSkip": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "start_comic_no_skip",
+      "category": "comic",
+      "decoded_exports": 2,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 2 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_StopEffect": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "stop_effect",
+      "category": "effect",
+      "decoded_exports": 5,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Name",
+          "target": "name",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 5,
+          "observed_types": {
+            "str": 5
+          },
+          "example": "Firefly"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 5 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_StopEffectImmediate": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "stop_effect_immediate",
+      "category": "effect",
+      "decoded_exports": 4,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Name",
+          "target": "name",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 4,
+          "observed_types": {
+            "str": 4
+          },
+          "example": "Firefly"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 4 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_StopFullscreenFlipbook": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "stop_fullscreen_flipbook",
+      "category": "animation",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "FadeOut",
+          "target": "fade_out",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_StopMovie": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "stop_movie",
+      "category": "movie",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_TiltBoard": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "tilt_board",
+      "category": "board",
+      "decoded_exports": 5,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Reset",
+          "target": "reset",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 2,
+          "observed_types": {
+            "bool": 2
+          },
+          "example": true
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 5 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_UseBarDrink": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "use_bar_drink",
+      "category": "glass",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_VanishActor": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "vanish_actor",
+      "category": "actor",
+      "decoded_exports": 1,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Name",
+          "target": "name",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "str": 1
+          },
+          "example": "GoddessFragment"
+        },
+        {
+          "source": "FrameScales",
+          "target": "frame_scales",
+          "normalization": "raw",
+          "schema_type": "ArrayProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "FrameLifts",
+          "target": "frame_lifts",
+          "normalization": "raw",
+          "schema_type": "ArrayProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "LiftUnit",
+          "target": "lift_unit",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "FrameRate",
+          "target": "frame_rate",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "FadeParameter",
+          "target": "fade_parameter",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "DestroyAtEnd",
+          "target": "destroy_at_end",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        },
+        {
+          "source": "SE",
+          "target": "se",
+          "normalization": "struct_summary",
+          "schema_type": "StructProperty",
+          "observed_count": 1,
+          "observed_types": {
+            "instanced:Path": 1
+          },
+          "struct_type": "InstancedStruct",
+          "example": {
+            "instanced_struct": {
+              "properties": {
+                "Path": "/Game/Bacchus/Audio/SE/SelectGlass.SelectGlass"
+              }
+            }
+          }
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 1 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_WarpPlayer": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "warp_player",
+      "category": "gameplay",
+      "decoded_exports": 5,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Point",
+          "target": "point",
+          "normalization": "raw",
+          "schema_type": "NameProperty",
+          "observed_count": 5,
+          "observed_types": {
+            "str": 5
+          },
+          "example": "OP_EnterBar"
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 5 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BCS_ChobiCommand_WhiteOut": {
+      "origin": "r27",
+      "status": "typed_event",
+      "event_kind": "white_out",
+      "category": "fade",
+      "decoded_exports": 8,
+      "schema_mapped": true,
+      "fields": [
+        {
+          "source": "Duration",
+          "target": "duration",
+          "normalization": "raw",
+          "schema_type": "FloatProperty",
+          "observed_count": 8,
+          "observed_types": {
+            "number": 8
+          },
+          "example": 0.30000001192092896
+        },
+        {
+          "source": "Color",
+          "target": "color",
+          "normalization": "raw",
+          "schema_type": "StructProperty",
+          "observed_count": 7,
+          "observed_types": {
+            "color": 7
+          },
+          "struct_type": "Color",
+          "example": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 255
+          }
+        },
+        {
+          "source": "Wait",
+          "target": "wait",
+          "normalization": "raw",
+          "schema_type": "BoolProperty",
+          "observed_count": 0,
+          "observed_types": {}
+        }
+      ],
+      "evidence": "decoded class name + mapped schema properties (mapped=true) + 8 decoded export(s); event kind and field names are snake_case of the command/property names, normalization follows schema type"
+    },
+    "BP_ChobiCommand_AddCoinBattleWin_C": {
+      "origin": "r27",
+      "status": "generic_unknown",
+      "event_kind": "command",
+      "category": "unknown",
+      "decoded_exports": 4,
+      "schema_mapped": false,
+      "fields": [],
+      "reason": "schema mapped=false and all 4 decoded exports have zero properties; coin-battle-win behavior cannot be grounded from payload evidence",
+      "decoded_context": [
+        "CS_Battle_Draw export 26",
+        "CS_Battle_Win export 125",
+        "CS_EVENT_010_00 export 34",
+        "CS_EVENT_110_00 export 28"
+      ]
+    },
+    "BP_ChobiCommand_HideCoinUI_C": {
+      "origin": "r27",
+      "status": "generic_unknown",
+      "event_kind": "command",
+      "category": "unknown",
+      "decoded_exports": 6,
+      "schema_mapped": false,
+      "fields": [],
+      "reason": "schema mapped=false and all 6 decoded exports have zero properties; hidden coin UI behavior cannot be grounded from payload evidence",
+      "decoded_context": [
+        "CS_Battle_Draw export 27",
+        "CS_Battle_Win export 126",
+        "CS_EVENT_010_00 export 35",
+        "CS_EVENT_010_00 export 36",
+        "CS_Search_GetKey_Gold export 32",
+        "CS_Search_GetKey_Silver export 29"
+      ]
+    },
+    "BP_ChobiCommand_HideSelectGlassGuide_C": {
+      "origin": "r27",
+      "status": "generic_unknown",
+      "event_kind": "command",
+      "category": "unknown",
+      "decoded_exports": 4,
+      "schema_mapped": false,
+      "fields": [],
+      "reason": "schema mapped=false and all 4 decoded exports have zero properties; glass guide hide behavior cannot be grounded from payload evidence",
+      "decoded_context": [
+        "CS_EVENT_000_01 export 75",
+        "CS_EVENT_230_00 export 56",
+        "CS_EVENT_END06_00 export 29",
+        "CS_Search_BarDrink export 40"
+      ]
+    },
+    "BP_ChobiCommand_ShowSelectGlassGuide_C": {
+      "origin": "r27",
+      "status": "generic_unknown",
+      "event_kind": "command",
+      "category": "unknown",
+      "decoded_exports": 3,
+      "schema_mapped": false,
+      "fields": [],
+      "reason": "schema mapped=false and all 3 decoded exports have zero properties; glass guide show behavior cannot be grounded from payload evidence",
+      "decoded_context": [
+        "CS_EVENT_000_01 export 76",
+        "CS_EVENT_230_00 export 57",
+        "CS_Search_BarDrink export 41"
+      ]
+    }
+  }
+}
