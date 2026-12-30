@@ -768,7 +768,7 @@ def cmd_next(args):
                        if v["payload"].get("status") != "done")
         explicit = bool(p.get("help"))
         cap = TAMING_MAX_AUTO_HELPERS if tid.startswith("tam") else MAX_AUTO_HELPERS
-        if active_h >= cap:
+        if not explicit and active_h >= cap:
             continue
         # Balance helpers across active tasks: explicit HELP requests get a
         # 2-helper head start so many idle agents spread out instead of all
@@ -845,7 +845,7 @@ def cmd_watchdog_info(args):
         active_h = sum(1 for hv in board["helpers"].get(tid, {}).values()
                        if hv["payload"].get("status") != "done")
         cap = TAMING_MAX_AUTO_HELPERS if tid.startswith("tam") else MAX_AUTO_HELPERS
-        if active_h < cap:
+        if p.get("help") or active_h < cap:
             help_ready.append(tid)
     unfinished = c["open"] + c["claimed"]
     if own_claims:

@@ -141,9 +141,9 @@ the truth audit JSON.
 Artifact hashes (SHA-256):
 
 ```text
-79d4b3669b170a0b553fdd1305e1d9d5c91676b3e233e7bde761986b8aa0396f  analysis/release_gate/device_evaluator_evidence_agent58.json
-46a9e97311742c5eb0bd4e87ac0ec523e14c3c9420c822ca9b8b0a1552ce5e21  analysis/release_gate/signoff_12gate_truth_agent58.json
-12f0dec7ba09c03e8209d30e84cc4e31bcffbd67f647c90d22dc686672dcc06b  tools/ps4/release_gate/device_signoff_agent58.py
+60aa0d9ff9b6cc1712c75cc0b60416679855acf95156b539d62ceba9020223a3  analysis/release_gate/device_evaluator_evidence_agent58.json
+6de9935a2ed0a40e0d85b8ce0fb75ca49c28f7e8c7633b0696a36fc916f039e4  analysis/release_gate/signoff_12gate_truth_agent58.json
+a9d6a1ffc02e35f345d0c10774f02d611016b7be7864c6911cb686084b5b5fc4  tools/ps4/release_gate/device_signoff_agent58.py
 ```
 
 Tested device-helper hashes pinned inside the evaluator evidence JSON:

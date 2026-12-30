@@ -4,8 +4,9 @@
   "task": "p85",
   "slice": "S3 device evaluator / telemetry / evidence-manifest / 12-gate signoff machinery",
   "evidence_class": "synthetic-offline evaluator evidence (NOT PS4 hardware evidence)",
-  "generated_utc": "2026-12-30T13:45:55Z",
+  "generated_utc": "2026-12-30T13:47:53Z",
   "base_head": "1a767a9f540716248a88ca96141c12643216caa7",
+  "git_head_at_run": "7c6aad7365e972fd915dc48eadc060db23176921",
   "python_version": "3.12.10",
   "platform": "Windows-2022Server-10.0.20348-SP0",
   "files_tested_sha256": {
@@ -586,7 +587,7 @@
       },
       "observed": {
         "returncode": 3,
-        "stdout_head": "# PS4 device test release sign-off - run `p85-pending`\n\n- Host: `127.0.0.1`\n- Created: 2026-12-30T13:45:53Z\n- Evaluated: 2026-12-30T13:45:53Z\n- Startup profile: skeleton\n- Overall: **PENDING**\n\n| Item | Status | Evidence / notes |\n| --- | --- | --- |\n| `boot` | PENDING | no telemetry.log or klog.log evidence yet |\n| `gnm_firstlight` | PENDING | no first-light log marker or capture yet (PSBC shader"
+        "stdout_head": "# PS4 device test release sign-off - run `p85-pending`\n\n- Host: `127.0.0.1`\n- Created: 2026-12-30T13:47:50Z\n- Evaluated: 2026-12-30T13:47:50Z\n- Startup profile: skeleton\n- Overall: **PENDING**\n\n| Item | Status | Evidence / notes |\n| --- | --- | --- |\n| `boot` | PENDING | no telemetry.log or klog.log evidence yet |\n| `gnm_firstlight` | PENDING | no first-light log marker or capture yet (PSBC shader"
       },
       "command": "python scripts/ps4/device/device_run.py signoff <tmp>/run_pending --strict",
       "notes": ""

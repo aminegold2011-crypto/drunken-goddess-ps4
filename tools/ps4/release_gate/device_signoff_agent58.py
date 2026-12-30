@@ -1472,6 +1472,7 @@ def main() -> int:
     passed = sum(1 for c in rec.checks if c["passed"])
     failed = [c["id"] for c in rec.checks if not c["passed"]]
     head = _git_output(["git", "rev-parse", "HEAD"]).strip()
+    base = _git_output(["git", "merge-base", "HEAD", "origin/main"]).strip() or head
     generated_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     files_sha = {}
@@ -1492,7 +1493,8 @@ def main() -> int:
         "slice": "S3 device evaluator / telemetry / evidence-manifest / 12-gate signoff machinery",
         "evidence_class": "synthetic-offline evaluator evidence (NOT PS4 hardware evidence)",
         "generated_utc": generated_utc,
-        "base_head": head,
+        "base_head": base,
+        "git_head_at_run": head,
         "python_version": platform.python_version(),
         "platform": platform.platform(),
         "files_tested_sha256": files_sha,
@@ -1518,7 +1520,8 @@ def main() -> int:
     truth_audit.update(
         {
             "generated_utc": generated_utc,
-            "base_head": head,
+            "base_head": base,
+            "git_head_at_run": head,
             "python_version": platform.python_version(),
             "platform": platform.platform(),
         }
@@ -1528,13 +1531,13 @@ def main() -> int:
     if not out_path.is_absolute():
         out_path = REPO_ROOT / out_path
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     truth_path = Path(args.truth_out)
     if not truth_path.is_absolute():
         truth_path = REPO_ROOT / truth_path
     truth_path.parent.mkdir(parents=True, exist_ok=True)
-    truth_path.write_text(json.dumps(truth_audit, indent=2) + "\n", encoding="utf-8")
+    truth_path.write_text(json.dumps(truth_audit, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     print(
         "P85-AGENT58 device evaluator evidence: "
