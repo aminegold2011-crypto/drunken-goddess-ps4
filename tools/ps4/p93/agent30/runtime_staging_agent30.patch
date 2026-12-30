@@ -1,0 +1,131 @@
+--- a/scripts/ps4/package_full.py
++++ b/scripts/ps4/package_full.py
+@@ -115,7 +115,7 @@
+ 
+ # Wave-5 extra staged files (GNM shaders, prepared movie manifest, ...).
+ EXTRA_STAGE_PATH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
+-ALLOWED_EXTRA_STAGE_PREFIXES = ("assets/", "movies/")
++ALLOWED_EXTRA_STAGE_PREFIXES = ("assets/", "movies/", "analysis/", "data/")
+ APP_STAGE_PATHS = {
+     "eboot.bin",
+     "sce_sys/param.sfo",
+@@ -952,7 +952,7 @@
+         raise PackageError(f"{what} staged path has unsafe segments: {stage_rel!r}")
+     if not rel.startswith(ALLOWED_EXTRA_STAGE_PREFIXES):
+         raise PackageError(
+-            f"{what} staged path must be under assets/ or movies/ (got {rel!r})"
++            f"{what} staged path must be under assets/, movies/, analysis/ or data/ (got {rel!r})"
+         )
+     if rel in APP_STAGE_PATHS:
+         raise PackageError(f"{what} staged path collides with a fixed app file: {rel!r}")
+@@ -994,7 +994,22 @@
+                 }
+             )
+ 
+-    for pair in getattr(args, "extra_file", None) or []:
++    extra_pairs = list(getattr(args, "extra_file", None) or [])
++    extra_list = getattr(args, "extra_file_list", None)
++    if extra_list:
++        list_path = Path(extra_list).expanduser().resolve()
++        if not list_path.is_file():
++            raise PackageError(f"--extra-file-list not found: {list_path}")
++        for lineno, raw in enumerate(list_path.read_text(encoding="utf-8").splitlines(), 1):
++            if not raw.strip() or raw.lstrip().startswith("#"):
++                continue
++            parts = raw.split("\t")
++            if len(parts) != 2 or not parts[0] or not parts[1]:
++                raise PackageError(
++                    f"--extra-file-list {list_path}:{lineno}: expected HOST<TAB>STAGE_REL"
++                )
++            extra_pairs.append((parts[0], parts[1]))
++    for pair in extra_pairs:
+         host_raw, stage_raw = pair
+         rel = _validate_extra_stage_path(stage_raw, what="--extra-file")
+         if rel in seen:
+@@ -1636,6 +1651,10 @@
+         "--extra-file", action="append", nargs=2, metavar=("HOST_PATH", "STAGE_REL"), default=None,
+         help="additional non-bundle file staged at assets/... or movies/... (repeatable)",
+     )
++    parser.add_argument(
++        "--extra-file-list", default=None, metavar="TSV",
++        help="interim: TSV file with HOST<TAB>STAGE_REL lines appended to --extra-file",
++    )
+     parser.add_argument("--out", required=True, help="artifact output dir (PKG, report, logs, GP4)")
+     parser.add_argument(
+         "--work-dir", default=None,
+--- a/scripts/ps4/ci/build-ps4-full-package.sh
++++ b/scripts/ps4/ci/build-ps4-full-package.sh
+@@ -91,6 +91,7 @@
+ SHADER_DIR="${PS4_SHADER_DIR:-}"
+ PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
+ EXTRA_FILES="${PS4_EXTRA_FILES:-}"
++EXTRA_FILE_LIST="${PS4_EXTRA_FILE_LIST:-}"
+ REFERENCE_DIR="${PS4_REFERENCE_DIR:-}"
+ if [[ -n "$REFERENCE_DIR" && ! -d "$REFERENCE_DIR" && -d "$REPO_ROOT/$REFERENCE_DIR" ]]; then
+     # Allow relative CI inputs such as analysis/bundle_v2 regardless of cwd.
+@@ -127,6 +128,9 @@
+         EXTRA_HOSTS+=("$extra_host")
+         EXTRA_STAGES+=("$extra_stage")
+     done <<< "$EXTRA_FILES"
++fi
++if [[ -n "$EXTRA_FILE_LIST" && ! -f "$EXTRA_FILE_LIST" ]]; then
++    die "PS4_EXTRA_FILE_LIST='$EXTRA_FILE_LIST' not found"
+ fi
+ if [[ "$MODE" == full ]]; then
+     [[ -n "$BUNDLE_DIR" ]] || die "PS4_PACKAGE_MODE=full requires PS4_BUNDLE_DIR=<x12 bundle dir>"
+@@ -448,6 +452,9 @@
+         PKG_ARGS+=(--extra-file "$(native "${EXTRA_HOSTS[$i]}")" "${EXTRA_STAGES[$i]}")
+     done
+ fi
++if [[ -n "$EXTRA_FILE_LIST" ]]; then
++    PKG_ARGS+=(--extra-file-list "$(native "$EXTRA_FILE_LIST")")
++fi
+ 
+ log "script: scripts/ps4/package_full.py"
+ set +e
+@@ -569,6 +576,9 @@
+     for i in "${!EXTRA_HOSTS[@]}"; do
+         REPRO_ARGS+=(--extra-file "${EXTRA_HOSTS[$i]}" "${EXTRA_STAGES[$i]}")
+     done
++fi
++if [[ -n "$EXTRA_FILE_LIST" ]]; then
++    REPRO_ARGS+=(--extra-file-list "$EXTRA_FILE_LIST")
+ fi
+ if [[ -s "$OUT_DIR/package-report.json" ]]; then
+     REPRO_ARGS+=(--build-report "$(native "$OUT_DIR/package-report.json")")
+@@ -619,6 +629,10 @@
+     printf 'shader_dir=%s\n' "${SHADER_DIR:-none}"
+     printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
+     printf 'extra_file_count=%s\n' "${#EXTRA_HOSTS[@]}"
++    if [[ -n "$EXTRA_FILE_LIST" ]]; then
++        printf 'extra_file_list=%s\n' "$EXTRA_FILE_LIST"
++        printf 'extra_file_list_count=%s\n' "$(grep -c . "$EXTRA_FILE_LIST" || true)"
++    fi
+     if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
+         for i in "${!EXTRA_HOSTS[@]}"; do
+             printf 'extra_file_%s=%s -> %s\n' "$((i + 1))" "${EXTRA_HOSTS[$i]}" "${EXTRA_STAGES[$i]}"
+--- a/scripts/ps4/ci/write_reproduce.py
++++ b/scripts/ps4/ci/write_reproduce.py
+@@ -122,6 +122,14 @@
+     mode = args.mode
+     dry_run = bool(args.dry_run)
+     extra_files = list(args.extra_file or [])
++    if getattr(args, "extra_file_list", None):
++        for raw in Path(args.extra_file_list).read_text(encoding="utf-8").splitlines():
++            if not raw.strip() or raw.lstrip().startswith("#"):
++                continue
++            parts = raw.split("\t")
++            if len(parts) != 2 or not parts[0] or not parts[1]:
++                raise SystemExit(f"--extra-file-list bad line: {raw!r}")
++            extra_files.append((parts[0], parts[1]))
+     lines: list[str] = []
+     add = lines.append
+ 
+@@ -291,6 +299,7 @@
+     parser.add_argument(
+         "--extra-file", action="append", nargs=2, metavar=("HOST_PATH", "STAGE_REL"), default=None
+     )
++    parser.add_argument("--extra-file-list", default=None, metavar="TSV")
+     parser.add_argument("--split-release", type=int, choices=(0, 1), default=0)
+     parser.add_argument("--split-chunk-bytes", type=int, default=DEFAULT_CHUNK_BYTES)
+     parser.add_argument("--toolchain", required=True)

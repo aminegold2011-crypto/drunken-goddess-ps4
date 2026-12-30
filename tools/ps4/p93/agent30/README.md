@@ -73,3 +73,17 @@ python tools/ps4/p93/agent30/verify_v21_repack.py v21-verify \
 Exit codes: `0` all checks PASS, `2` at least one FAIL (fail-closed), `1`
 usage/IO error. Tests: `python tests/ps4/test_verify_v21_repack_agent30.py -v`
 (10 synthetic tests, no original game content).
+
+## Interim TEST-ONLY FPKG runtime staging (agent-30)
+
+- `collect_interim.py` — rebuilds `interim_evidence.json` from the agent-30
+  work dir (`C:\dgps4-a30\work\p93`): package-report/build-info anchors, kept
+  extract hashes, 47 atlas pages, 85 movie copies, split join.
+- `verify_interim_extract.py` — independent hash audit of a fresh
+  `PkgTool.Core pkg_extract` tree against `package-report.json` plus runtime
+  required paths (`--report`, `--extract`, `--json`).
+- `runtime_staging_agent30.patch` — work-dir patch for `ff5790b`
+  `package_full.py` / `build-ps4-full-package.sh` / `write_reproduce.py`
+  allowing `analysis/` + `data/` extra prefixes and `--extra-file-list` TSV.
+- Evidence: `analysis/release_gate/p93_agent30_interim_evidence.json`,
+  `analysis/release_gate/p93_agent30_interim_staging_manifest.json`.

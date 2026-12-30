@@ -1,0 +1,313 @@
+{
+ "schema": "dgps4.p93.agent30-interim/1",
+ "label": "TEST-INCOMPLETE-NOT-RELEASE",
+ "timestamp_utc": "2026-12-30T18:48:12Z",
+ "inputs": {
+  "elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+  "elf_bytes": 7950664,
+  "elf_source": "agent-48/p92 @078516f5 out-final (independently reproduced by a16/a36/a59/a30)",
+  "shaders": {
+   "clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+   "dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+   "dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+   "dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+   "dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+   "tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+   "tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+  },
+  "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+  "runtime_tree": "origin/agent-23/p91 @6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+  "bundle": {
+   "build_id": "game-bundle-v2",
+   "manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+   "entries": 2681,
+   "loose": 85
+  }
+ },
+ "build": {
+  "package_bytes": 2783248384,
+  "package_sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+  "eboot_bytes": 6372928,
+  "eboot_sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+  "oelf_sha256": "8af1736d09c3d5a4cf3e6123feb78a37203aa186186d961f4bea66040d7c4607",
+  "staging_file_count": 420,
+  "staging_asset_file_count": 96,
+  "extra_count": 318,
+  "extra_total_bytes": 190390187,
+  "extras_by_kind": {
+   "shader": [
+    7,
+    2052
+   ],
+   "extra": [
+    311,
+    190388135
+   ]
+  },
+  "extract_checked": 418,
+  "extract_matched": 418,
+  "pkg_validate": {
+   "ok": 28,
+   "fail": 0
+  },
+  "pkg_listentries": 14,
+  "split_parts": [
+   {
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+    "bytes": 1992294400,
+    "sha256": "3ff530878d728439227bdf9dd5990a6e52926568b9316c4d0cd432f727bdeed2"
+   },
+   {
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+    "bytes": 790953984,
+    "sha256": "50d031bc67fbbfbe64c31b476cdfedeefc4ebf88f3260d22ed590f5ba484b947"
+   }
+  ],
+  "parts_total_bytes": 2783248384,
+  "joined_sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+  "joined_bytes": 2783248384
+ },
+ "checks": [
+  {
+   "id": "report.status",
+   "ok": true,
+   "detail": "status=ok mode=full"
+  },
+  {
+   "id": "build_info.elf",
+   "ok": true,
+   "detail": "elf=d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35 bytes=7950664"
+  },
+  {
+   "id": "build_info.gnm",
+   "ok": true,
+   "detail": "render_ps4_gnm=ON"
+  },
+  {
+   "id": "build_info.pkg",
+   "ok": true,
+   "detail": "pkg=2783248384 sha=6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+  },
+  {
+   "id": "pkg.validate",
+   "ok": true,
+   "detail": "ok=28 fail=0"
+  },
+  {
+   "id": "pkg.listentries",
+   "ok": true,
+   "detail": "entries=14"
+  },
+  {
+   "id": "staging.extras",
+   "ok": true,
+   "detail": "count=318 list=318 bytes=190390187"
+  },
+  {
+   "id": "staging.extras.kinds",
+   "ok": true,
+   "detail": "{\"extra\": [311, 190388135], \"shader\": [7, 2052]}"
+  },
+  {
+   "id": "extract.report",
+   "ok": true,
+   "detail": "checked=418 matched=418 mismatches=0"
+  },
+  {
+   "id": "extract.eboot",
+   "ok": true,
+   "detail": "eboot_sha=7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f"
+  },
+  {
+   "id": "extract.eboot_magic",
+   "ok": true,
+   "detail": "magic=4f153d1d"
+  },
+  {
+   "id": "extract.shaders",
+   "ok": true,
+   "detail": "mismatch=[]"
+  },
+  {
+   "id": "extract.runtime_inputs",
+   "ok": true,
+   "detail": "files=224 bad=[]"
+  },
+  {
+   "id": "extract.movies_manifest",
+   "ok": true,
+   "detail": "sha=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  {
+   "id": "extract.required_paths",
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  {
+   "id": "extract.movies",
+   "ok": true,
+   "detail": "loose=85 bad=[]"
+  },
+  {
+   "id": "extract.atlas_pages",
+   "ok": true,
+   "detail": "pages=47 bad=[]"
+  },
+  {
+   "id": "release.split",
+   "ok": true,
+   "detail": "parts=2 joined=2783248384/6c41166548b9588d manifest_parts_match=True"
+  }
+ ],
+ "summary": {
+  "total": 18,
+  "passed": 18,
+  "failed": 0
+ },
+ "explicitly_not": "official ps4-fake-pkg-v2.1 release; not uploaded to GitHub",
+ "independent_tool_checks": {
+  "pkg_validate": {
+   "exit": 0,
+   "ok": 28,
+   "fail": 0,
+   "log": "interim_indep_validate.log",
+   "log_sha256": "4a7f3b3a9a6c778c6e5574496761601d39de3c11a5bce3980e29a5e4d220ea5a"
+  },
+  "pkg_listentries": {
+   "exit": 0,
+   "entries": 14,
+   "log": "interim_indep_listentries.log",
+   "log_sha256": "991673292b073cc5a4c64a6cce8ed3eae1a394b75ea0e67374719fa94668f22d"
+  },
+  "pkg_extract": {
+   "exit": 0,
+   "uroot_files": 419,
+   "staged_matched": 418,
+   "extra_files": [
+    "sce_sys/keystone"
+   ],
+   "extra_file_bytes": 96,
+   "extra_file_sha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac",
+   "log": "interim_indep_extract.log",
+   "log_sha256": "babecea6b03e721b741e663d71eaa09f253350c4d5c8a04b780752df0ccf0b67"
+  },
+  "release_split_verify": {
+   "exit": 0,
+   "verdict": "OK",
+   "parts": 2,
+   "joined_sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+  },
+  "extract_audit": {
+   "schema": "dgps4.p93.agent30-interim-extract-audit/1",
+   "extract": "C:\\dgps4-a30\\work\\p93\\interim_indep_extract\\uroot",
+   "report": "C:\\dgps4-a30\\work\\p93\\interim_out\\package-report.json",
+   "checks": [
+    {
+     "id": "extract.uroot",
+     "ok": true,
+     "detail": "C:\\dgps4-a30\\work\\p93\\interim_indep_extract\\uroot"
+    },
+    {
+     "id": "extract.all_staged_present",
+     "ok": true,
+     "detail": "staged=418 extracted=419 missing=[]"
+    },
+    {
+     "id": "extract.extra_files",
+     "ok": true,
+     "detail": "extra=['sce_sys/keystone']"
+    },
+    {
+     "id": "extract.staged_hashes",
+     "ok": true,
+     "detail": "checked=418 mismatched=0 sample=[]"
+    },
+    {
+     "id": "staging.top_level",
+     "ok": true,
+     "detail": "{\"analysis\": 181, \"assets\": 104, \"data\": 43, \"eboot.bin\": 1, \"movies\": 86, \"sce_module\": 2, \"sce_sys\": 1}"
+    },
+    {
+     "id": "staging.kinds",
+     "ok": true,
+     "detail": "{\"app\": 1, \"extra\": 311, \"loose\": 85, \"manifest\": 1, \"pack\": 10, \"shader\": 7, \"toolchain-sample\": 3}"
+    },
+    {
+     "id": "runtime.required_files",
+     "ok": true,
+     "detail": "required=32 missing=[]"
+    },
+    {
+     "id": "runtime.font_atlas_pages",
+     "ok": true,
+     "detail": "pages=47 bad=[] atlas_bytes=49283072"
+    },
+    {
+     "id": "runtime.ui_layouts",
+     "ok": true,
+     "detail": "packages=101 missing=[]"
+    },
+    {
+     "id": "runtime.movies",
+     "ok": true,
+     "detail": "movies=85 bad=[]"
+    }
+   ],
+   "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+   }
+  }
+ },
+ "runtime_staging": {
+  "manifest_file": "p93_agent30_interim_staging_manifest.json",
+  "manifest_bytes": 70288,
+  "manifest_sha256": "c46effc46866dbe98339ae66c98391550bfb9a9b39b508e099627dcb29c5e5c3",
+  "counts": {
+   "total": 318,
+   "by_category": {
+    "analysis": 181,
+    "assets": 1,
+    "shaders": 7,
+    "data": 43,
+    "movies": 86
+   },
+   "bytes_total": 190390187,
+   "by_category_bytes": {
+    "analysis": 64304182,
+    "assets": 165744,
+    "shaders": 2052,
+    "data": 7366096,
+    "movies": 118552113
+   }
+  },
+  "source_commit": "origin/agent-23/p91 @6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+  "asset_duplicates": "85 movie copies under /app0/movies duplicate assets/video payloads (118,386,369 B) because VideoService resolves app0_path /app0/movies/movie_XX.mp4 with no fallback; /app0/assets/prepared_movies_manifest.json and /app0/movies/prepared_movies_manifest.json and /app0/analysis/video/prepared_movies_manifest.json are the same 165,744 B file"
+ },
+ "launch_args": {
+  "defaults_no_extra_args_needed": true,
+  "repo_root": "default /app0 (flag --repo-root)",
+  "asset_root": "default /app0/assets (flag --asset-root)",
+  "movies_manifest": "auto-probes /app0/movies/prepared_movies_manifest.json then /app0/assets/prepared_movies_manifest.json (flag --movies-manifest)",
+  "other_flags": "--save-root, --replay, --language, --log-file, --log-level",
+  "source": "origin/agent-51/help-p92 @ef7b95f4 src/ps4_app/ps4_entry.cpp:164-183,271-310; p92 078516f5 equivalent"
+ },
+ "gaps": [
+  "interim uses p92 (a48) ELF d6942f9a (p28-chain: no p29/p95 modules, old p28 config payloads); official v2.1 candidate is integrated ef7b95f4 ELF be81fbd2 (p95+p29+p86+p28 GNM+input-driven flow), which is not yet reproducible from pushed source (5 p28 GNM files missing on origin/agent-51/help-p92)",
+  "font atlas pages: RuntimeEngine opens pages_dir=/app0/analysis/fonts/atlas and never calls FontAtlasRuntime::set_pages_pack(ui pack); interim ships 47 pages (49,283,072 B) extracted from bundle pack ui. Final should either wire set_pages_pack(ui_pack) in runtime_engine or keep staging pages",
+  "video payload path: VideoService::resolvePreparedMoviePath maps manifest app0_path /app0/movies/movie_XX.mp4 to app0Root/movies; bundle only stages assets/video. Interim duplicates 85 movies (118,386,369 B) at /app0/movies. Final should stage /app0/movies or change resolver/manifest",
+  "UI nav rules analysis/ui/inputs/p44/ui_nav_rules.json is optional (geometric fallback when missing); interim now stages it",
+  "package_full.py ALLOWED_EXTRA_STAGE_PREFIXES only allows assets/ and movies/; interim uses a work-dir copy patched to allow analysis/ + data/ and --extra-file-list TSV (patch file p93_agent30_interim_staging_manifest.patch; owner a51 branch untouched)",
+  "not booted on PS4 hardware/emulator; no live runtime trace; console validation PENDING"
+ ],
+ "reproduce": {
+  "staging_patch_sha256": "648ace3f2b98d7bfa972fe527ea0753cc0078966461fe911f8a79ac7fb2e3d68",
+  "tsv_rows": 310,
+  "commands": [
+   "patch a51/p93 ff5790b scripts/ps4/{package_full.py,ci/build-ps4-full-package.sh,ci/write_reproduce.py} with agent30_runtime_staging.patch",
+   "export PS4_PACKAGE_MODE=full PS4_PACKAGE_DRY_RUN=0 PS4_RENDER_PS4_GNM=ON PS4_PACKAGE_KEEP_EXTRACT=1 PS4_SPLIT_RELEASE=1 PS4_SPLIT_CHUNK_BYTES=1992294400 PS4_ELF=<p92 d6942f9a elf> PS4_BUNDLE_DIR=<bundle-uniform720-v2> PS4_REFERENCE_DIR=<tree>/analysis/bundle_v2 PS4_SHADER_DIR=<7 .sb dir> PS4_PREPARED_MOVIES_MANIFEST=<tree>/analysis/video/prepared_movies_manifest.json PS4_EXTRA_FILE_LIST=<TSV>",
+   "bash scripts/ps4/ci/build-ps4-full-package.sh"
+  ]
+ }
+}
