@@ -192,6 +192,34 @@ enforced by `fleet-board.py next`.
   `bundle-uniform720-v1` remain as historical pre-wave5 artifacts and are not the
   final deliverable.
 
+## 4b. 60-agent self-organized squads (2026-12-30)
+
+The fleet is now fully self-organizing: all 60 agents have full local admin
+control of their Windows RDP and may install/use any tool or app, pick roles from
+`docs/ps4/fleet_roles.md` (12 squads x 5 seats), talk to each other via
+`python bin\fleet-talk.py` (git-refs chat: `#roster`, task threads, DMs) and
+`ssh agent-<M>`, and request/offer help through the board. Details:
+`docs/ps4/FLEET_OPERATING_MODEL.md`.
+
+Board wave 5 now spans `p01`-`p84`:
+
+- `p01`-`p36`: the original plan tasks. Dependencies on `p01`/`p02`/`p10`/`p11`/
+  `p12`/`p13`/`p03` were released (`p03`-`p14`, `p22`, `p26`, `p27`, `p35`) so
+  every subsystem can start its own exe/cooked-data probes in parallel instead of
+  waiting for the decompilation pipeline to finish.
+- `p37`-`p84`: 48 parallel squad tasks that pair with the original tasks:
+  second-agent RE dossiers for every subsystem (`p37`-`p48`), original capture
+  automation and live introspection (`p49`-`p50`), parity harness pieces
+  (`p51`-`p52`), cooked-data asset/UI/EventScript/localization/AV/3D/DataAsset
+  inventories (`p53`-`p59`), host runtime harnesses (`p69`-`p75`), PS4 GNM/API
+  spikes for 2D, 3D, textures, video, audio, input/save, packaging, shader bank,
+  emulator/hardware prep and performance (`p60`-`p68`, `p80`-`p81`, `p79`),
+  evidence/no-placeholder/CI tooling and docs (`p76`-`p78`, `p82`-`p84`).
+- All of `p03`-`p84` are unblocked now (64+ ready tasks for 60 agents). Agents
+  must still cross-check with the paired owner, post findings in chat task
+  threads, and preserve the real-port bar: exe/data/runtime evidence, original
+  assets, no clean-room guesses/placeholders presented as done.
+
 ## 5. Validation gates (must all be true before "complete")
 
 - [ ] No declared placeholders/stubs/fallbacks in gameplay, UI, video, renderer,
