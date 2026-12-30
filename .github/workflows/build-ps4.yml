@@ -1,0 +1,706 @@
+name: build-ps4
+
+run-name: "ps4-ci ${{ github.ref_name }} run ${{ github.run_number }}"
+
+# Linux PS4 toolchain CI: verifies a pinned OpenOrbis SDK on ubuntu-latest,
+# builds the upstream hello_world and graphics (first-frame) samples into
+# PS4 ELF/OELF artifacts, builds the clean-room Drunken Goddess runtime
+# (drunken_goddess.elf/.oelf/eboot.bin + fake PKG), cross-compiles every
+# PS4-relevant C++ library/executable through cmake/toolchains/ps4.cmake with
+# per-target logs, symbol/import audits and artifact upload, builds
+# opengnm-psbc + validated GNM .sb shaders + OpenGNM and the PS4 GNM test apps
+# (dg_ps4_firstlight, dg_ps4_ui2d, dg_ps4_video_smoke ELF/OELF/fake PKG with
+# /app0/assets/shaders),
+# builds and validates the full app + asset-bundle fake PKG (fixture mode by
+# default, full mode with a supplied x12 bundle dir), and uploads all artifact
+# sets. No secrets are used.
+on:
+  workflow_dispatch:
+    inputs:
+      upload_artifacts:
+        description: "Upload built PS4 sample, runtime, cross-compile matrix and GNM shader/app artifacts"
+        required: false
+        default: true
+        type: boolean
+      package_mode:
+        description: "ps4-full-package mode: fixture (tiny synthetic bundle, default) or full (needs bundle_dir with x12 payloads)"
+        required: false
+        default: fixture
+        type: choice
+        options:
+          - fixture
+          - full
+      bundle_dir:
+        description: "ps4-full-package: path to a validated x12 bundle directory (required when package_mode=full)"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "ps4-full-package: validate and plan only (no staging/PKG/extract)"
+        required: false
+        default: false
+        type: boolean
+  pull_request:
+    paths:
+      - ".github/workflows/build-ps4.yml"
+      - "scripts/ps4/**"
+      - "CMakeLists.txt"
+      - "cmake/**"
+      - "src/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-ps4.yml"
+      - "scripts/ps4/**"
+      - "CMakeLists.txt"
+      - "cmake/**"
+      - "src/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ps4-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  OPENORBIS_VERSION: "v0.5.4"
+  OPENORBIS_SHA256: "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526"
+  OPENORBIS_URL: "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz"
+  OPENORBIS_ROOT: "/opt/pacbrew/ps4/openorbis"
+  # Static cache key for the verified extracted toolchain (~283 MB uncompressed).
+  # Bump this whenever OPENORBIS_VERSION, OPENORBIS_SHA256 or the archive layout changes.
+  OPENORBIS_CACHE_KEY: "ps4-openorbis-Linux-v0.5.4-llvm18-3c7cd5bb593ca74f"
+  # Ubuntu 18.04 libssl1.1 package extracted privately for PkgTool.Core's
+  # .NET Core 3.0 OpenSSL shim (Ubuntu 22.04+ ships only libssl3). Pinned by
+  # SHA-256 and verified in scripts/ps4/ci/install-pkgtool-compat-ci.sh.
+  LIBSSL11_DEB_URL: "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.0g-2ubuntu4_amd64.deb"
+  LIBSSL11_DEB_SHA256: "82e424d50e144320319414a1964d3a980abde4bc39fc7d8c2885819328cb5cb4"
+  LIBSSL11_ROOT: "/opt/pacbrew/ps4/libssl1.1"
+  # Pinned Khronos glslang release used to compile GLSL -> SPIR-V before PSBC
+  # emits the PS4 GNM .sb files (sha256 verified by install-glslang-ci.sh).
+  GLSLANG_VERSION: "16.7.0"
+  GLSLANG_SHA256: "d0b5b4e5c49555481787cbe609dc1852e5b3c2c077d2ff2c1c1286f2d8697b9c"
+  GLSLANG_URL: "https://github.com/KhronosGroup/glslang/releases/download/16.7.0/glslang-16.7.0-linux-x86_64-release.tar.gz"
+  GLSLANG_ROOT: "/opt/pacbrew/ps4/glslang-16.7.0"
+  PS4_OUT_DIR: "${{ github.workspace }}/artifacts"
+
+jobs:
+  ps4-samples:
+    name: OpenOrbis hello_world + graphics ELF build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18 and lld 18
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends clang-18 lld-18
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+
+      - name: Build hello_world and graphics PS4 samples
+        run: bash scripts/ps4/ci/build-ps4-samples.sh
+
+      - name: Upload PS4 ELF artifacts
+        if: ${{ success() && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-samples-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 sample build (${EVENT_NAME})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- Toolchain cache key: \`${OPENORBIS_CACHE_KEY}\`"
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Artifact checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo '```'
+            else
+              echo ""
+              echo "Build did not produce artifacts; see the build log above."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  ps4-runtime:
+    name: OpenOrbis drunken_goddess runtime ELF + fake PKG build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+          printf 'libssl1.1 compat deb sha256=%s\n' "$LIBSSL11_DEB_SHA256"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18, lld 18 and PkgTool.Core libssl1.1 compat
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends clang-18 lld-18 binutils
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+          readelf --version | sed -n '1p'
+          bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Build drunken_goddess runtime ELF/OELF/eboot and fake PKG
+        id: runtime
+        env:
+          PS4_COMPAT_LIBDIR: ${{ env.LIBSSL11_ROOT }}/usr/lib/x86_64-linux-gnu
+        run: bash scripts/ps4/ci/build-ps4-runtime.sh
+
+      - name: Upload PS4 runtime ELF and PKG artifacts
+        if: ${{ (success() || steps.runtime.outcome == 'failure') && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 runtime build (${EVENT_NAME})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- Toolchain cache key: \`${OPENORBIS_CACHE_KEY}\`"
+            echo "- PkgTool.Core libssl1.1 compat deb: \`${LIBSSL11_DEB_SHA256}\`"
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Artifact checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo '```'
+            else
+              echo ""
+              echo "Runtime build did not produce artifacts; see the build log above."
+            fi
+            if [ -f "${PS4_OUT_DIR}/drunken_goddess.pkg-build.txt" ]; then
+              echo ""
+              echo "### PKG build/validate log (tail)"
+              echo ""
+              echo '```text'
+              tail -n 45 "${PS4_OUT_DIR}/drunken_goddess.pkg-build.txt"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  ps4-cross-compile:
+    name: PS4 cross-compile matrix for all C++ modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18, lld 18, binutils and ninja
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends clang-18 lld-18 binutils ninja-build
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+          readelf --version | sed -n '1p'
+          nm --version | sed -n '1p'
+          ninja --version
+
+      - name: Cross-compile PS4 target matrix and audit symbols/imports
+        id: cross
+        env:
+          OO_PS4_TOOLCHAIN: ${{ env.OPENORBIS_ROOT }}
+        run: bash scripts/ps4/ci/build-ps4-cross-compile.sh
+
+      - name: Upload PS4 cross-compile logs, objects and summary
+        if: ${{ (success() || steps.cross.outcome == 'failure') && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-cross-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 cross-compile matrix (${EVENT_NAME})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- Toolchain cache key: \`${OPENORBIS_CACHE_KEY}\`"
+            if [ -f "${PS4_OUT_DIR}/summary.md" ]; then
+              echo ""
+              cat "${PS4_OUT_DIR}/summary.md"
+            else
+              echo ""
+              echo "Cross-compile matrix did not produce summary.md; see the job log above."
+            fi
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo "### Build info"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Artifact checksums (summary)"
+              echo ""
+              echo '```text'
+              head -n 24 "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo "..."
+              echo '```'
+              echo "Full checksum manifest is in the uploaded \`ps4-cross-*\` artifact."
+            else
+              echo ""
+              echo "Cross-compile matrix did not produce checksums; see the job log above."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  ps4-gnm:
+    name: PSBC + GNM shader .sb build + PS4 GNM test ELF/PKG build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+          printf 'glslang %s sha256=%s\n' "$GLSLANG_VERSION" "$GLSLANG_SHA256"
+          printf 'glslang url=%s\n' "$GLSLANG_URL"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18, lld 18, codegen Python deps and PkgTool.Core libssl1.1 compat
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends \
+            clang-18 lld-18 binutils python3-yaml python3-mako
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+          readelf --version | sed -n '1p'
+          python3 -c 'import yaml, mako; print("PyYAML", yaml.__version__, "Mako", mako.__version__)'
+          bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Install pinned glslang 16.7.0 CLI
+        run: bash scripts/ps4/ci/install-glslang-ci.sh
+
+      - name: Build PSBC, validate .sb shaders, OpenGNM and PS4 GNM test binaries/packages
+        id: gnm
+        env:
+          PS4_COMPAT_LIBDIR: ${{ env.LIBSSL11_ROOT }}/usr/lib/x86_64-linux-gnu
+        run: bash scripts/ps4/ci/build-ps4-gnm.sh
+
+      - name: Upload PS4 GNM shader, ELF, OELF and fake PKG artifacts
+        if: ${{ (success() || steps.gnm.outcome == 'failure') && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-gnm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 GNM renderer/shader build (${EVENT_NAME})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- glslang: \`${GLSLANG_VERSION}\` (sha256 \`${GLSLANG_SHA256}\`)"
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/shader-manifest.json" ]; then
+              echo ""
+              echo "### Validated GNM shader manifest"
+              echo ""
+              echo '```json'
+              cat "${PS4_OUT_DIR}/shader-manifest.json"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Artifact checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo '```'
+            else
+              echo ""
+              echo "PS4 GNM build did not produce artifacts; see the build log above."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  ps4-full-package:
+    name: Full PS4 app + x12 asset bundle fake PKG build (fixture/full)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+          printf 'libssl1.1 compat deb sha256=%s\n' "$LIBSSL11_DEB_SHA256"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18, lld 18, binutils, ninja and PkgTool.Core libssl1.1 compat
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends clang-18 lld-18 binutils ninja-build
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+          readelf --version | sed -n '1p'
+          ninja --version
+          bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Build and validate full PS4 package (app + asset bundle + fake PKG)
+        id: package
+        env:
+          PS4_COMPAT_LIBDIR: ${{ env.LIBSSL11_ROOT }}/usr/lib/x86_64-linux-gnu
+          PS4_PACKAGE_MODE: ${{ inputs.package_mode || 'fixture' }}
+          PS4_BUNDLE_DIR: ${{ inputs.bundle_dir }}
+          PS4_PACKAGE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          PS4_REFERENCE_DIR: ${{ github.workspace }}/analysis/bundle
+        run: bash scripts/ps4/ci/build-ps4-full-package.sh
+
+      - name: Upload full PS4 package artifacts
+        if: ${{ (success() || steps.package.outcome == 'failure') && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-full-package-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+          PACKAGE_MODE: ${{ inputs.package_mode || 'fixture' }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 full package build (${EVENT_NAME}, mode=${PACKAGE_MODE})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- Toolchain cache key: \`${OPENORBIS_CACHE_KEY}\`"
+            echo "- PkgTool.Core libssl1.1 compat deb: \`${LIBSSL11_DEB_SHA256}\`"
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Artifact checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo '```'
+            else
+              echo ""
+              echo "Full package build did not produce checksums; see the build log above."
+            fi
+            if [ -f "${PS4_OUT_DIR}/full-package.pkg-build.txt" ]; then
+              echo ""
+              echo "### PKG build/validate log (tail)"
+              echo ""
+              echo '```text'
+              tail -n 45 "${PS4_OUT_DIR}/full-package.pkg-build.txt"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
