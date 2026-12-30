@@ -1,0 +1,859 @@
+{
+  "schema": "dgps4.p45.save_functions.v1",
+  "task": "p45",
+  "agent": "agent-54",
+  "title": "Save, profile and settings serialization function dossier (BCS_GameUserSettings + GameUserSettings.ini, GVAS container, BCS_SaveGame orchestration and MySaveModule paths)",
+  "date": "2026-12-30",
+  "source_binary": {
+    "name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "format": "PE32+ x86-64"
+  },
+  "probe": {
+    "script": "tools/rev/p45_save_probe.py",
+    "vectors": "tests/rev/p45_vectors/",
+    "manifest": "tests/rev/p45_vectors/manifest.json",
+    "commands": [
+      "python tools/rev/p45_save_probe.py write-vectors --vectors tests/rev/p45_vectors --real-ini <real capture>",
+      "python tools/rev/p45_save_probe.py check --vectors tests/rev/p45_vectors --exe <original exe>",
+      "python -m py_compile tools/rev/p45_save_probe.py"
+    ],
+    "last_check": {
+      "status": "PASS",
+      "checks": 480,
+      "failures": 0,
+      "exe_anchors": {
+        "code_byte_anchors": 99,
+        "string_anchors": 34,
+        "vtable_slot_anchors": 14,
+        "total": 147
+      },
+      "vectors": {
+        "files": 20,
+        "ini": 10,
+        "gvas": 10,
+        "bytes": 33588
+      }
+    },
+    "note": "p45_save_probe.py is stdlib-only at runtime; it parses PE32+ section tables itself, checks pinned raw bytes/strings/vtable slots, and keeps the INI/GVAS vector directories byte-exact via tests/rev/p45_vectors/.gitattributes (* -text -eol)."
+  },
+  "confidence_legend": {
+    "confirmed": "Observed directly in the pinned shipping exe (raw bytes, instruction sequence, string bytes, vtable slot, reflection descriptor) and/or byte-exact committed vector/real capture; deterministic probe check passes.",
+    "confirmed_partial": "Entry point, key constants and selected control flow/branch anchors are byte-verified, but the whole function body was not fully decompiled or live-single-stepped.",
+    "hypothesis": "Plausible explanation/next test, not proven against original runtime.",
+    "blocker": "Cannot be settled from currently captured evidence; explicit next probe is listed."
+  },
+  "scope": {
+    "owner": "p45 (agent-54)",
+    "owned": [
+      "BCS_GameUserSettings + UGameUserSettings settings/profile serialization and GameUserSettings.ini mechanism",
+      "GVAS container header/class/trailer and pure container vectors (tagged-property grammar owned by p12/p73)",
+      "BCS_PlayerProgressSubsystem SaveDataVersion orchestration cross-checks",
+      "MySaveModule active .sav path and legacy migration",
+      "p45 vector generator/checker and dossier"
+    ],
+    "coordination": {
+      "p12_agent_52": "GVAS/BCS_SaveGame tagged-property grammar, save slots and Python codec (origin/agent-52/p12 @ 44d88732056ee871a6e3350112b660eca55e849f).",
+      "p73_agent_51": "Host C++ save codecs under src/save (origin/agent-51/p73 @ eb2366b15ef2adf6f247cbbcca55e03f253b241f).",
+      "helper_agent_53": "Real GameUserSettings.ini capture and p12/p73 differential verification (origin/agent-53/help-p45 @ d91be4c).",
+      "helper_agent_22": "BCS_PlayerProgressSubsystem save/load orchestration, SaveDataVersion=19, ChallengeData class/GameLevel, MySaveModule path/migration (origin/agent-22/help-p45 @ 3fe145c)."
+    },
+    "not_owned": [
+      "Tagged-property wire grammar for non-empty GVAS property lists (p12/p73).",
+      "src/save/* C++ implementation (p73).",
+      "Individual gameplay property schemas outside the save/system/settings classes (other task owners)."
+    ]
+  },
+  "settings": {
+    "config_file": {
+      "name": "GameUserSettings.ini",
+      "runtime_directory": "%LOCALAPPDATA%\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\Windows",
+      "base_config_section": "[/Script/Engine.GameUserSettings]",
+      "bcs_section": "[/Script/Bacchus.BCS_GameUserSettings]",
+      "confidence": "confirmed",
+      "evidence": "Original runtime capture produced by shipping exe (-nullrhi -nosound -windowed -ResX=640 -ResY=360 -unattended): 1932 B, SHA-256 f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7. Config globals init 0x141289590 at 0x141289923 loads wide 'GameUserSettings'; base SaveSettings uses AppendBaseDir 0x1412c9030 at 0x14289b0f4 and '.ini' 0x146955e74."
+    },
+    "config_globals_and_path": {
+      "ini_globals_init": {
+        "va": "0x141289590",
+        "evidence": "0x141289923 lea wide 'GameUserSettings'; 0x141289957 stores FString data pointer into GGameUserSettingsIni globals.",
+        "globals": {
+          "data_ptr": "0x148842fd0",
+          "length": "0x148842fd8",
+          "flags": "0x148842fdc"
+        },
+        "confidence": "confirmed",
+        "note": "0x148842fd0 is in the BSS virtual tail: runtime-initialized, not a file initial value."
+      },
+      "saved_base_dir": {
+        "va": "0x1411947c0",
+        "globals": ["0x14880bc68", "0x14880bc70", "0x14880bc78"],
+        "confidence": "confirmed_partial",
+        "role": "Engine saved-directory helper referenced by config path construction."
+      },
+      "helpers": [
+        {"name": "config_get_string_like", "va": "0x141287620", "confidence": "confirmed_partial"},
+        {"name": "config_get_int_like", "va": "0x141285720", "confidence": "confirmed_partial"},
+        {"name": "config_get_bool_like", "va": "0x141284ab0", "confidence": "confirmed_partial"},
+        {"name": "config_load_file", "va": "0x141457c90", "confidence": "confirmed_partial"},
+        {"name": "config_flush_file", "va": "0x14145e770", "confidence": "confirmed_partial"},
+        {"name": "append_base_dir", "va": "0x1412c9030", "confidence": "confirmed_partial"}
+      ]
+    },
+    "classes": {
+      "UGameUserSettings": {
+        "superclass": "UObject",
+        "size": "0x1a8",
+        "constructor": "0x142869ff0",
+        "vtable": "0x146f10d60",
+        "confidence": "confirmed",
+        "evidence": "BCS superclass thunk 0x144d19d60 -> 0x142865c70; base ctor and vtable slots byte-verified."
+      },
+      "BCS_GameUserSettings": {
+        "package": "/Script/Bacchus",
+        "package_string_va": "0x1478458c0",
+        "class_name": "BCS_GameUserSettings",
+        "class_name_wide_va": ["0x1479067e0", "0x1478d45d2"],
+        "static_class_slot": "0x148afd920",
+        "config_name": "GameUserSettings",
+        "config_name_va": "0x146963618",
+        "constructor": "0x144d0e3f0",
+        "vtable_helper": "0x14447e850",
+        "vtable_helper_bytes": "31c0c3 (xor eax,eax; ret)",
+        "size": "0x208",
+        "alignment": 8,
+        "class_flags": "0x10000004",
+        "native_function_table": "0x1479065f0",
+        "native_register": "0x144d1a030",
+        "native_wrapper_count": 31,
+        "superclass": "UGameUserSettings",
+        "confidence": "confirmed"
+      }
+    },
+    "vtables": {
+      "UGameUserSettings_0x146f10d60": [
+        {"slot": "0x2d8", "function": "0x1428a1f90", "role": "ValidateSettings", "confidence": "confirmed"},
+        {"slot": "0x2e0", "function": "0x142890ae0", "role": "LoadSettings", "confidence": "confirmed"},
+        {"slot": "0x2e8", "function": "0x14289afd0", "role": "SaveSettings", "confidence": "confirmed"},
+        {"slot": "0x2f0", "function": "0x14289a1d0", "role": "base settings hook (exact name unresolved)", "confidence": "confirmed"},
+        {"slot": "0x318", "function": "0x14289c640", "role": "SetToDefaults", "confidence": "confirmed"},
+        {"slot": "0x348", "function": "0x14288e8a0", "role": "base settings hook called by ValidateSettings", "confidence": "confirmed"},
+        {"slot": "0x350", "function": "0x1428a1d50", "role": "base settings hook tail-jumped from ValidateSettings", "confidence": "confirmed"},
+        {"slot": "0x358", "function": "0x142883420", "role": "frame-rate/display query helper (used in 60.0f comparison)", "confidence": "confirmed"}
+      ],
+      "BCS_GameUserSettings_0x147906290": [
+        {"slot": "0x2a0", "function": "0x144d18570", "role": "BCS override entry; full body not decoded", "confidence": "confirmed_partial"},
+        {"slot": "0x2a8", "function": "0x144db6f80", "role": "BCS override entry; full body not decoded", "confidence": "confirmed_partial"},
+        {"slot": "0x2b8", "function": "0x1428791f0", "role": "inherited/shared helper", "confidence": "confirmed"},
+        {"slot": "0x2c0", "function": "0x14289ba50", "role": "quality/apply helper invoked by 0x144db8c90", "confidence": "confirmed"},
+        {"slot": "0x2c8", "function": "0x142884220", "role": "quality fallback helper invoked by GetQualityIndex", "confidence": "confirmed"},
+        {"slot": "0x2d8", "function": "0x144db8e50", "role": "BCS ValidateSettings", "confidence": "confirmed"},
+        {"slot": "0x2e0", "function": "0x142890ae0", "role": "inherited UGameUserSettings LoadSettings", "confidence": "confirmed"},
+        {"slot": "0x2e8", "function": "0x144d19b70", "role": "BCS SaveSettings override (entry bytes verified; body not decoded)", "confidence": "confirmed_partial"},
+        {"slot": "0x2f0", "function": "0x14289a1d0", "role": "inherited base hook", "confidence": "confirmed"},
+        {"slot": "0x318", "function": "0x14289c640", "role": "inherited SetToDefaults", "confidence": "confirmed"},
+        {"slot": "0x348", "function": "0x14288e8a0", "role": "inherited base hook", "confidence": "confirmed"},
+        {"slot": "0x350", "function": "0x1428a1d50", "role": "inherited base hook", "confidence": "confirmed"},
+        {"slot": "0x358", "function": "0x144db75b0", "role": "BCS override entry; full body not decoded", "confidence": "confirmed_partial"}
+      ]
+    },
+    "native_thunks": [
+      {"name": "LoadSettings", "thunk_va": "0x1425d71c0", "dispatch_va": "0x1425d7235", "dispatch_bytes": "ff90e0020000 (call qword ptr [rax+0x2e0])", "confidence": "confirmed"},
+      {"name": "SaveSettings", "thunk_va": "0x1425d7250", "dispatch_va": "0x1425d7268", "dispatch_bytes": "48ffa0e8020000 (jmp qword ptr [rax+0x2e8])", "confidence": "confirmed"},
+      {"name": "SetToDefaults", "thunk_va": "0x1425de050", "dispatch_va": "0x1425de068", "dispatch_bytes": "48ffa018030000 (jmp qword ptr [rax+0x318])", "confidence": "confirmed"},
+      {"name": "ValidateSettings", "thunk_va": "0x14263d370", "dispatch_va": "0x14263d388", "dispatch_bytes": "48ffa0d8020000 (jmp qword ptr [rax+0x2d8])", "confidence": "confirmed"}
+    ],
+    "native_tables": {
+      "UGameUserSettings_0x146f110c0": {
+        "entries": 92,
+        "examples": [
+          {"name": "GetGameUserSettings", "va": "0x1428a9990"},
+          {"name": "ApplySettings", "va": "0x1428a38a0"},
+          {"name": "ConfirmVideoMode", "va": "0x142640390"},
+          {"name": "GetDefaultResolution", "va": "0x1428a9440"}
+        ],
+        "confidence": "confirmed"
+      },
+      "BCS_GameUserSettings_0x1479065f0": {
+        "entries": 31,
+        "confidence": "confirmed",
+        "note": "Names and wrapper VAs listed in the p45 capstone trace and agent-22/helper evidence; representative wrappers are indexed under functions.helpers."
+      }
+    },
+    "functions": {
+      "base": [
+        {
+          "name": "UGameUserSettings::LoadSettings",
+          "va": "0x142890ae0",
+          "confidence": "confirmed_partial",
+          "evidence": "vtable +0x2e0; config load call 0x141457c90 at 0x142890cad; reads r.FullScreenMode (wide 0x14692e7d8) at 0x142890d22; path pieces Windows, '/', GGameUserSettingsIni, '.ini'.",
+          "role": "Inherited settings load (not overridden by BCS)."
+        },
+        {
+          "name": "UGameUserSettings::SaveSettings",
+          "va": "0x14289afd0",
+          "confidence": "confirmed_partial",
+          "evidence": "vtable +0x2e8; config flush 0x14145e770 called at 0x14289b090 with flag 0x4000; AppendBaseDir 0x1412c9030 at 0x14289b0f4; writes WindowPositions and '.ini'.",
+          "role": "Inherited settings save; BCS supplies override 0x144d19b70."
+        },
+        {
+          "name": "UGameUserSettings::SetToDefaults",
+          "va": "0x14289c640",
+          "confidence": "confirmed",
+          "evidence": "vtable +0x318; raw stores/constants verified in disassembly trace.",
+          "defaults": {
+            "resolution_global": "0x14891f288 -> [+0x88,+0x8c] and [+0x90,+0x94]",
+            "field_0x98": -1,
+            "desired_screen_width_height": "[+0x104,+0x10c] = 1280,720; copied to [+0x110,+0x114]",
+            "field_0x118_0x11c": -1.0,
+            "field_0x120_0x124": -1.0,
+            "field_0x148": 1.0,
+            "field_0x150": 1000,
+            "field_0x154_0x158": 203.0,
+            "cleared": ["+0x29", "+0x14c", "+0x15c"],
+            "vtable_hooks": ["+0x320", "+0x340", "+0x350"]
+          }
+        },
+        {
+          "name": "UGameUserSettings::ValidateSettings",
+          "va": "0x1428a1f90",
+          "confidence": "confirmed_partial",
+          "evidence": "vtable +0x2d8; correlated call trace.",
+          "role_sequence": [
+            "call [vtable+0x348] (0x14288e8a0)",
+            "LoadSettings(1)",
+            "call [vtable+0x348] again",
+            "SetToDefaults if needed",
+            "0x141304350('GameUserSettings') + 0x141280120 / 0x14127d890",
+            "reload",
+            "bounds/display reset 0x14289bd50",
+            "copy confirmed fields; 0x1428832a0",
+            "fill defaults; tail-jump [vtable+0x350] (0x1428a1d50)"
+          ]
+        }
+      ],
+      "bcs": [
+        {
+          "name": "BCS_GameUserSettings::BCS_GameUserSettings (ctor)",
+          "va": "0x144d0e3f0",
+          "confidence": "confirmed",
+          "defaults": {
+            "TextSpeedType_+0x1c0": 1,
+            "SoundVolumeMaster_+0x1c4": 100,
+            "SoundVolumeBGM_+0x1c8": 100,
+            "SoundVolumeSE_+0x1cc": 100,
+            "SoundVolumeVoice_+0x1d0": 100,
+            "LookSensitivityMouse_+0x1d4": 5,
+            "LookSensitivityGamepad_+0x1d8": 5,
+            "bSpecialScreenEffect_+0x1dc": true,
+            "SearchFieldOfView_+0x1e0": 80,
+            "SearchMoveSpeedPercent_+0x1e4": 100,
+            "bInvertLookYMouse_+0x1e8": false,
+            "bInvertLookYGamepad_+0x1e9": false,
+            "MoveKeyPreset_+0x1ec": "WASD (FName)",
+            "BorderlessRenderResolution_+0x1f4": "from global 0x14891f288 (capture: (0,0))",
+            "DialogueTextSpeedScale_+0x1fc": 1.0,
+            "bDialogueIgnoreUserTextSpeed_+0x200": false,
+            "bBacchusDefaultsApplied_+0x201": false,
+            "bMoveKeyPresetInitialized_+0x202": false,
+            "byte_+0x203": 0,
+            "byte_+0x204": 0,
+            "TArray_+0x1a8": "max 2 (element/type not fully decoded)"
+          }
+        },
+        {
+          "name": "BCS_GameUserSettings::ValidateSettings",
+          "va": "0x144db8e50",
+          "confidence": "confirmed",
+          "evidence": "vtable +0x2d8; branch/flag/copy anchors 0x144db8f26, 0x144db9034, 0x144db904f, 0x144db913b, 0x144db9176, 0x144db9199; constants 60.0f (0x14694ed94), 1e-8f (0x14693de04), 0.01f (0x1469262c8).",
+          "pseudocode": [
+            "Base_ValidateSettings(this)  // 0x1428a1f90",
+            "if (!this->bMoveKeyPresetInitialized /*+0x202*/) {",
+            "    name = BuildDefaultPresetFName(dwords [0x11,0x1e,0x1f,0x20]) // 0x1468f22a0; lowercase->uppercase",
+            "    this->MoveKeyPreset = ResolveMoveKeyPresetFName(name)    // 0x144db3ce0",
+            "    word[+0x202] = 0x0101  // bMoveKeyPresetInitialized=1, +0x203=1",
+            "}",
+            "if (!this->bBacchusDefaultsApplied /*+0x201*/) {",
+            "    profile = ResolveProfile(0x144cec630)->field_0x118",
+            "    this->difficulty-seeded_mode = 0x14289b550(profile+0xb8)",
+            "    switch (profile+0xbc) { 0: vsync=0, limit=30.0f; 1/other: vsync=1, limit=60.0f; 2: vsync=1, limit=0.0f } // 0x14289c970/0x14289b540",
+            "    this->TextSpeedType(+0x1c0) = clamp(profile+0xd0, 0, 3)",
+            "    this->volumes(+0x1c4..+0x1d0) = profile+0x138..",
+            "    this->LookSensitivityMouse/Gamepad(+0x1d4/+0x1d8) = clamp(profile+0xf8, 1, 10)",
+            "    0x144db8c90(this, profile+0x48)  // apply profile quality selection",
+            "    this->byte[+0x204] = profile->byte[+0x4c]",
+            "    zero this+0x30 via 0x142d90c00",
+            "    this->bBacchusDefaultsApplied = 1",
+            "    this->byte[+0x203] = 1",
+            "} else {",
+            "    frame60 = 0x142883420(this); update this+0x203 by |frame60 - 60.0f| <= 1e-8f",
+            "    defaultState = 0x144db7b40(this); compare with 0x142d800f0(this?); update this+0x30/+0x50 with 0.01f tolerance",
+            "}"
+          ]
+        },
+        {
+          "name": "BCS_GameUserSettings::SaveSettings",
+          "va": "0x144d19b70",
+          "confidence": "confirmed_partial",
+          "evidence": "vtable +0x2e8; entry bytes verified; body not fully mapped in p45.",
+          "role": "BCS override entry for saving to GameUserSettings.ini; exported key set and writer order proven by real runtime capture."
+        },
+        {
+          "name": "BCS override vtable entries",
+          "va": ["0x144d18570", "0x144db6f80", "0x144db75b0"],
+          "confidence": "confirmed_partial",
+          "evidence": "vtable +0x2a0, +0x2a8, +0x358 and entry bytes verified; exact semantics unresolved."
+        }
+      ],
+      "bootstrap_display_helper": {
+        "name": "static engine bootstrap display-settings helper (exact symbol unknown)",
+        "va": "0x142895750",
+        "confidence": "confirmed_partial",
+        "caller": "0x144469513 inside 0x1444692fa (between 'System settings and cvar init' and 'InitScalabilitySystem')",
+        "behavior": [
+          "reads '/Script/Engine.Engine:GameUserSettingsClassName' and resolves config class",
+          "reads integer 'Version' via 0x141285720 (call at 0x142895834)",
+          "gate: cmp dword [rsp+0x54], 5; jne skip at 0x142895841 (only Version==5 proceeds)",
+          "reads bUseDesktopResolution, FullscreenMode (normalizes 0/1/2), ResolutionSizeX/Y, DisplayID, DisplayIndex, bUseHDRDisplayOutput",
+          "applies display mode through 0x14283dca0 / 0x143058c60 / 0x1430570b0 and GEngine vtable +0x78/+0xe0"
+        ],
+        "key_strings": {
+          "GameUserSettingsClassName": "0x146eec090",
+          "Version": "0x146957c18",
+          "bUseDesktopResolution": "0x146f11708",
+          "FullscreenMode": "0x146f11738",
+          "ResolutionSizeX": "0x146f11758",
+          "ResolutionSizeY": "0x146f11778",
+          "DisplayID": "0x146f11798",
+          "DisplayIndex": "0x146f117b0",
+          "bUseHDRDisplayOutput": "0x146f117d0",
+          "r.FullScreenMode": "0x14692e7d8",
+          "r.HDR.EnableHDROutput": "0x146f11800"
+        }
+      },
+      "helpers": [
+        {"name": "GetBacchusUserSettings (wrapper)", "va": "0x144d1e520", "confidence": "confirmed_partial", "evidence": "wraps 0x144db7280 via 0x1430490d0/0x144d09080"},
+        {"name": "GetBacchusUserSettings core", "va": "0x144db7280", "confidence": "confirmed_partial"},
+        {"name": "GetLookSensitivity", "va": "0x144db7870", "confidence": "confirmed", "role": "axis 1 -> +0x1d8, else +0x1d4; clamp 1..10"},
+        {"name": "GetLookSensitivityScale", "va": "0x144db78a0", "confidence": "confirmed", "role": "clamp 1..10 then 0x144db3e00(profile, axis, val)"},
+        {"name": "GetMoveKeyPreset", "va": "0x144db7920", "confidence": "confirmed", "role": "0x144db3da0(profile, this+0x1ec); fallback profile +0x128/+0x130"},
+        {"name": "GetMoveKeyPresetIndex", "va": "0x144db79b0", "confidence": "confirmed_partial"},
+        {"name": "GetQualityIndex", "va": "0x144db7a60", "confidence": "confirmed", "role": "profile +0x40 count; vtable +0x2c8 fallback 0x142d7fff0(this+0x30); matches profile +0x38 table"},
+        {"name": "Default quality helper", "va": "0x144db7b40", "confidence": "confirmed_partial", "role": "calls 0x1428838a0"},
+        {"name": "GetSearchFieldOfView", "va": "0x144db7bc0", "confidence": "confirmed", "role": "snaps +0x1e0 to profile +0x100 min/+0x104 max/+0x108 count with double math and +0.5 (0x146926380)"},
+        {"name": "GetSearchMoveSpeedPercent", "va": "0x144db7d20", "confidence": "confirmed", "role": "uses profile +0x114/+0x118/+0x11c"},
+        {"name": "GetTextRevealIntervalSeconds", "va": "0x144db7e00", "confidence": "confirmed_partial", "role": "global 0x1489a1348, calls 0x144db74a0, reads this+0x1fc; fallback 0.1f"},
+        {"name": "GetTextSpeedParam", "va": "0x144db7f50", "confidence": "confirmed", "role": "profile +0xc0 table count +0xc8, 12-byte entries; fallback 0.1f (0x3dcccccd) with flag 1"},
+        {"name": "Effective text speed helper", "va": "0x144db74a0", "confidence": "confirmed", "role": "if +0x200 != 0 use profile+0xd0 clamp 0..3 else +0x1c0"},
+        {"name": "GetBorderlessRenderResolution", "va": "0x144db7490", "confidence": "confirmed", "role": "returns qword this+0x1f4"},
+        {"name": "GetWindowModeIndex", "va": "0x144db8000", "confidence": "confirmed", "role": "0x1428838a0: 0->1, 1->2, 2/other->0"},
+        {"name": "SetWindowModeIndex", "va": "0x144db8e20", "confidence": "confirmed", "role": "0 -> 0x14289b550(this,2); 1 -> 0; other -> 1"},
+        {"name": "SetFrameRateIndex", "va": "0x144db88b0", "confidence": "confirmed", "role": "0: vsync=false, 30.0f; 1: vsync=true, 60.0f; 2/other: vsync=true, 0.0f"},
+        {"name": "SetMoveKeyPreset", "va": "0x144db89a0", "confidence": "confirmed", "role": "validates FName via 0x144db3da0; updates +0x1ec and globals 0x14874f5a4/0x14874f598"},
+        {"name": "Apply profile quality helper", "va": "0x144db8c90", "confidence": "confirmed", "role": "if index < profile+0x40 count: vtable +0x2c0 with profile+0x38[idx]; this+0x50=profile+0x84; this+0x30=0x144db7b40(this)"},
+        {"name": "SetSearchFieldOfView", "va": "0x144db8d10", "confidence": "confirmed", "role": "store then re-snap via GetSearchFieldOfView"},
+        {"name": "SetSearchMoveSpeedPercent", "va": "0x144db8d30", "confidence": "confirmed", "role": "store then re-snap via GetSearchMoveSpeedPercent"}
+      ],
+      "related_profile_helpers": [
+        {"va": "0x144db3ce0", "role": "resolve MoveKeyPreset FName (called from ValidateSettings)"},
+        {"va": "0x144db3da0", "role": "validate MoveKeyPreset FName (called from Get/SetMoveKeyPreset)"},
+        {"va": "0x144db3e00", "role": "profile sensitivity scale setter (called from GetLookSensitivityScale)"}
+      ]
+    },
+    "bcs_properties": [
+      {"name": "TextSpeedType", "offset": "0x1c0", "type": "EBCS_TextSpeedType (byte)", "flags": "CPF_Config", "ini_key": true, "ini_line": 17, "ctor_default": 1, "observed_value": "EBCS_TextSpeedType_Normal", "confidence": "confirmed"},
+      {"name": "SoundVolumeMaster", "offset": "0x1c4", "type": "int32", "flags": "CPF_Config", "ini_key": true, "ini_line": 18, "ctor_default": 100, "observed_value": 100, "confidence": "confirmed"},
+      {"name": "SoundVolumeBGM", "offset": "0x1c8", "type": "int32", "flags": "CPF_Config", "ini_key": true, "ini_line": 19, "ctor_default": 100, "observed_value": 100, "confidence": "confirmed"},
+      {"name": "SoundVolumeSE", "offset": "0x1cc", "type": "int32", "flags": "CPF_Config", "ini_key": true, "ini_line": 20, "ctor_default": 100, "observed_value": 100, "confidence": "confirmed"},
+      {"name": "SoundVolumeVoice", "offset": "0x1d0", "type": "int32", "flags": "CPF_Config", "ini_key": true, "ini_line": 21, "ctor_default": 100, "observed_value": 100, "confidence": "confirmed"},
+      {"name": "LookSensitivityMouse", "offset": "0x1d4", "type": "int32", "flags": "CPF_Config", "ini_key": true, "ini_line": 22, "ctor_default": 5, "observed_value": 3, "note": "ValidateSettings clamps profile value 1..10 into these fields; ctor 5 is overridden by profile copy 3 in runtime capture.", "confidence": "confirmed"},
+      {"name": "LookSensitivityGamepad", "offset": "0x1d8", "type": "int32", "flags": "CPF_Config", "ini_key": true, "ini_line": 23, "ctor_default": 5, "observed_value": 3, "confidence": "confirmed"},
+      {"name": "bSpecialScreenEffect", "offset": "0x1dc", "type": "bool", "flags": "CPF_Config", "ini_key": true, "ini_line": 24, "ctor_default": true, "observed_value": "True", "confidence": "confirmed"},
+      {"name": "SearchFieldOfView", "offset": "0x1e0", "type": "int32", "flags": "CPF_Config", "ini_key": true, "ini_line": 25, "ctor_default": 80, "observed_value": 80, "confidence": "confirmed"},
+      {"name": "SearchMoveSpeedPercent", "offset": "0x1e4", "type": "int32", "flags": "CPF_Config", "ini_key": true, "ini_line": 26, "ctor_default": 100, "observed_value": 100, "confidence": "confirmed"},
+      {"name": "bInvertLookYMouse", "offset": "0x1e8", "type": "bool", "flags": "CPF_Config", "ini_key": true, "ini_line": 27, "ctor_default": false, "observed_value": "False", "confidence": "confirmed"},
+      {"name": "bInvertLookYGamepad", "offset": "0x1e9", "type": "bool", "flags": "CPF_Config", "ini_key": true, "ini_line": 28, "ctor_default": false, "observed_value": "False", "confidence": "confirmed"},
+      {"name": "MoveKeyPreset", "offset": "0x1ec", "type": "FName", "flags": "CPF_Config", "ini_key": true, "ini_line": 29, "ctor_default": "WASD", "observed_value": "WASD", "confidence": "confirmed"},
+      {"name": "BorderlessRenderResolution", "offset": "0x1f4", "type": "FIntPoint(8 bytes)", "flags": "CPF_Config", "ini_key": true, "ini_line": 30, "ctor_default": "from global 0x14891f288", "observed_value": "(X=0,Y=0)", "confidence": "confirmed"},
+      {"name": "DialogueTextSpeedScale", "offset": "0x1fc", "type": "float32", "flags": "not CPF_Config; GVAS-only", "ini_key": false, "ctor_default": 1.0, "observed_value": "absent from INI; GVAS default 1.0", "confidence": "confirmed"},
+      {"name": "bDialogueIgnoreUserTextSpeed", "offset": "0x200", "type": "bool", "flags": "not CPF_Config; GVAS-only", "ini_key": false, "ctor_default": false, "observed_value": "absent from INI; GVAS default false", "confidence": "confirmed"},
+      {"name": "bBacchusDefaultsApplied", "offset": "0x201", "type": "bool", "flags": "CPF_Config", "ini_key": true, "ini_line": 31, "ctor_default": false, "observed_value": "True", "confidence": "confirmed"},
+      {"name": "bMoveKeyPresetInitialized", "offset": "0x202", "type": "bool", "flags": "CPF_Config", "ini_key": true, "ini_line": 32, "ctor_default": false, "observed_value": "True", "confidence": "confirmed"}
+    ],
+    "ini_serialization": {
+      "real_capture": {
+        "file": "tests/rev/p45_vectors/ini/real_GameUserSettings_640x360.ini",
+        "bytes": 1932,
+        "sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7",
+        "encoding": "UTF-8, no BOM",
+        "line_endings": "CRLF only (72 CRLF, 0 LF, 0 CR)",
+        "logical_lines": 72,
+        "first_line": ";METADATA=(Diff=true, UseCommands=true)",
+        "sections_in_order": [
+          {"name": "ScalabilityGroups", "keys": 12},
+          {"name": "/Script/Bacchus.BCS_GameUserSettings", "keys": 49, "breakdown": "16 BCS keys (lines 17-32) + 33 inherited UGameUserSettings keys (lines 33-65); Version=5 at line 46"},
+          {"name": "/Script/Engine.GameUserSettings", "keys": 1, "key": "bUseDesiredScreenHeight=False"},
+          {"name": "/Script/Bacchus.BCS_UserSettingsSubsystem", "keys": 1, "key": "LastWindowTitle=Drunken Goddess Reflux"}
+        ],
+        "confidence": "confirmed",
+        "provenance": "Captured by agent-53 from the shipping exe run with -nullrhi -nosound -windowed -ResX=640 -ResY=360 -unattended; first-hand duplicate capture at C:\\dgps4-a54\\p45_real_GameUserSettings.ini matched all 1932 bytes and SHA-256."
+      },
+      "bcs_key_order": [
+        "TextSpeedType",
+        "SoundVolumeMaster",
+        "SoundVolumeBGM",
+        "SoundVolumeSE",
+        "SoundVolumeVoice",
+        "LookSensitivityMouse",
+        "LookSensitivityGamepad",
+        "bSpecialScreenEffect",
+        "SearchFieldOfView",
+        "SearchMoveSpeedPercent",
+        "bInvertLookYMouse",
+        "bInvertLookYGamepad",
+        "MoveKeyPreset",
+        "BorderlessRenderResolution",
+        "bBacchusDefaultsApplied",
+        "bMoveKeyPresetInitialized"
+      ],
+      "inherited_engine_key_order": [
+        "bUseVSync",
+        "bUseDynamicResolution",
+        "ResolutionSizeX",
+        "ResolutionSizeY",
+        "LastUserConfirmedResolutionSizeX",
+        "LastUserConfirmedResolutionSizeY",
+        "FullscreenMode",
+        "LastConfirmedFullscreenMode",
+        "PreferredFullscreenMode",
+        "DisplayID",
+        "DisplayIndex",
+        "LastUserConfirmedDisplayID",
+        "LastUserConfirmedDisplayIndex",
+        "Version",
+        "AudioQualityLevel",
+        "LastConfirmedAudioQualityLevel",
+        "FrameRateLimit",
+        "DynamicResolutionFrameTarget",
+        "DesiredScreenWidth",
+        "DesiredScreenHeight",
+        "LastUserConfirmedDesiredScreenWidth",
+        "LastUserConfirmedDesiredScreenHeight",
+        "LastRecommendedScreenWidth",
+        "LastRecommendedScreenHeight",
+        "LastCPUBenchmarkResult",
+        "LastGPUBenchmarkResult",
+        "LastGPUBenchmarkMultiplier",
+        "bUseHDRDisplayOutput",
+        "bUseHDRDisplayCalibration",
+        "HDRDisplayOutputNits",
+        "HDRPaperWhiteNits",
+        "HDRUILuminanceNits",
+        "bIsHDRUILuminanceSeparate"
+      ],
+      "typed_wire_forms": {
+        "enum_text_speed": {
+          "observer_wire": "EBCS_TextSpeedType_Normal",
+          "values": {
+            "EBCS_TextSpeedType_Slow": 0,
+            "EBCS_TextSpeedType_Normal": 1,
+            "EBCS_TextSpeedType_Fast": 2,
+            "EBCS_TextSpeedType_Maximum": 3
+          },
+          "string_va": {
+            "Slow": "0x1478f5510",
+            "Normal": "0x1478f5528",
+            "Fast": "0x1478f5548",
+            "Maximum": "0x1478f5570"
+          },
+          "unknown_member": "Rejected by p45 strict typed parser; never guessed."
+        },
+        "bool": "Writer emits canonical 'True' / 'False'. Hand-edited '1'/'0' acceptance is not exe-probed; p12 strict rejects, p73 accepts.",
+        "int": "Decimal integer; writer emits decimal.",
+        "intpoint": "Canonical '(X=int,Y=int)' observed for BorderlessRenderResolution; hand-edited whitespace/lowercase forms are not exe-probed.",
+        "string": "Raw value after first '='; MoveKeyPreset observed 'WASD'."
+      },
+      "version_gate": {
+        "key": "Version",
+        "observed_value": "5",
+        "line": 46,
+        "location": "inherited UGameUserSettings property inside [/Script/Bacchus.BCS_GameUserSettings]",
+        "bootstrap_gate_va": "0x142895841",
+        "behavior": "cmp dword [rsp+0x54], 5; jne skip (only Version==5 proceeds in static engine bootstrap helper 0x142895750).",
+        "note": "This INI Version=5 is distinct from GVAS FileVersion=3 and BCS_SaveGame.SaveDataVersion=19.",
+        "confidence": "confirmed"
+      },
+      "p45_probe_policy": {
+        "lossless": "Line-preserving parse/serialize with original EOLs; set/edit preserves every other byte exactly.",
+        "strict_rejections": [
+          "UTF-8 BOM (bom_present)",
+          "UTF-16 BOM (utf16_bom)",
+          "invalid UTF-8 (invalid_utf8)",
+          "NUL byte (nul_byte)",
+          "duplicate key (duplicate_key)",
+          "unknown enum member (unknown_enum_member)",
+          "noncanonical bool (noncanonical_bool)",
+          "invalid IntPoint (invalid_intpoint)",
+          "missing required BCS key (missing_keys)"
+        ],
+        "preservation": "Unknown keys and unknown sections are preserved verbatim and reported as unknown_key warnings; they are not dropped.",
+        "policy_label": "p45 strict deterministic verifier policy. Original shipping exe hand-edited reload tolerance for BOM/invalid UTF-8/1|0/IntPoint variants is unprobed (blocker); p12 strict vs p73 tolerant differences are recorded in cross_checks.",
+        "confidence": "confirmed for writer-produced capture; hypothesis+blocker for hand-edited legacy tolerance"
+      },
+      "deterministic_edit": {
+        "changes": {
+          "TextSpeedType": "EBCS_TextSpeedType_Maximum",
+          "SoundVolumeMaster": "77",
+          "bSpecialScreenEffect": "False"
+        },
+        "changed_lines_1based": [17, 18, 24],
+        "bytes": 1933,
+        "sha256": "e85a2b64b8362d898ac254be26986a1266500c2407df19dd64e6259803e2cedf",
+        "cross_check": "Byte-identical output from p12 Python codec and p73 C++ codec/agent-53 harness; inherited keys and all other lines preserved.",
+        "confidence": "confirmed"
+      },
+      "edge_vectors": [
+        {"file": "ini/version_newer_6.ini", "case": "Version=6 newer schema", "expect": "parse/round-trip ok; typed values ok; schema_status=newer; version_gate=skip (static bootstrap only accepts ==5)"},
+        {"file": "ini/version_missing.ini", "case": "Version key removed", "expect": "parse/round-trip ok; missing Version -> schema_status=missing; version_gate=skip"},
+        {"file": "ini/unknown_enum.ini", "case": "TextSpeedType=EBCS_TextSpeedType_Turbo", "expect": "parse/round-trip ok; typed error unknown_enum_member (not guessed)"},
+        {"file": "ini/future_unknown_key.ini", "case": "extra BCS key FutureGameplayToggle=True", "expect": "parse/round-trip ok; key preserved verbatim; unknown_key warning; 50 section keys"},
+        {"file": "ini/bom_utf8.ini", "case": "UTF-8 BOM prefix", "expect": "strict parser error bom_present"},
+        {"file": "ini/invalid_utf8.ini", "case": "trailing 0xFF", "expect": "strict parser error invalid_utf8"},
+        {"file": "ini/truncated_mid_value.ini", "case": "cut inside TextSpeedType value", "expect": "parse succeeds on last partial line; unknown_enum_member + missing keys; no EOL on last line"},
+        {"file": "ini/no_final_crlf.ini", "case": "trailing blank line + final CRLF removed", "expect": "lossless round-trip ok; typed ok; last line lacks EOL"}
+      ]
+    }
+  },
+  "gvas": {
+    "magic": "GVAS",
+    "magic_le_dword": "0x53415647",
+    "writer_file_version": 3,
+    "loader_file_version_rule": {
+      "va": "0x1428902f1",
+      "bytes": "837c2454037c10 (cmp dword [rsp+0x54],3; jl legacy)",
+      "rule": "Signed compare only: FileVersion < 3 branches to legacy path; FileVersion >= 3 takes the v3 layout with no upper-bound refusal.",
+      "live_probe31": "FileVersion=4 accepted by original loader; FileVersion=2 rejected (agent-22 report / p73 probe31).",
+      "confidence": "confirmed"
+    },
+    "header_layout_default_BCS_SaveGame": [
+      {"offset": "0x000", "size": 4, "field": "Magic", "value": "ASCII 'GVAS'", "evidence": "reader cmp 0x142890283 (0x53415647); writer store 0x14289ae36 / slot writer 0x1428b074b"},
+      {"offset": "0x004", "size": 4, "field": "FileVersion", "value": 3, "evidence": "writer store 0x14289ae3e / 0x1428b0753; reader compare 0x1428902f1"},
+      {"offset": "0x008", "size": 4, "field": "UE4Version", "value": 522, "evidence": "FPackageFileVersion serializer 0x1412a15c0"},
+      {"offset": "0x00c", "size": 4, "field": "UE5Version", "value": 1018},
+      {"offset": "0x010", "size": 2, "field": "EngineMajor", "value": 5, "evidence": "FEngineVersion serializer 0x1412a1690"},
+      {"offset": "0x012", "size": 2, "field": "EngineMinor", "value": 8},
+      {"offset": "0x014", "size": 2, "field": "EnginePatch", "value": 4},
+      {"offset": "0x016", "size": 4, "field": "EngineChangelist", "value": 58902052},
+      {"offset": "0x01a", "size": 22, "field": "Branch FString", "value": "'++UE5+Release-5.8' (i32 len 18 incl NUL + 18 bytes)"},
+      {"offset": "0x030", "size": 4, "field": "CustomVersionFormat", "value": 3, "evidence": "reader 0x1428903b4; writer fills 3; FCustomVersionContainer 0x1412fb1f0"},
+      {"offset": "0x034", "size": 4, "field": "CustomVersionCount", "value": 83},
+      {"offset": "0x038", "size": 1660, "field": "CustomVersionTable (83 x 20 B: 16-byte GUID + i32 version)", "value": "embedded in tools/rev/p45_save_probe.py DEFAULT_CUSTOM_VERSIONS_HEX"},
+      {"offset": "0x6b4", "size": 33, "field": "Class FString", "value": "'/Script/Bacchus.BCS_SaveGame' (i32 len 29 incl NUL + 29 bytes)", "evidence": "reader 0x142890426 via 0x14115fda0"},
+      {"offset": "0x6d5", "size": 1, "field": "Post-class leading byte", "value": 0, "note": "observed 0x00 in all runtime captures/default vectors; semantic meaning unresolved"},
+      {"offset": "0x6d6", "size": 9, "field": "Empty property-list terminator", "value": "05 00 00 00 'None' 00", "note": "tagged property grammar is p12/p73 scope"},
+      {"offset": "0x6df", "size": 4, "field": "Trailer", "value": "00 00 00 00", "note": "4 trailing zero bytes; no checksum/compression/envelope; semantic purpose unresolved, preserved verbatim"}
+    ],
+    "header_total_bytes": 1763,
+    "class_variants": {
+      "/Script/Bacchus.BCS_SaveGame": {"default_bytes": 1763, "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2"},
+      "/Script/Bacchus.BCS_GameUserSettings": {"default_bytes": 1771, "sha256": "026bf8f71a170a94a8fb48dc2d9371b2cf7e6c1a560210c8255a725c36ac6e52", "note": "container-only view; Windows settings serialize as GameUserSettings.ini"},
+      "/Script/Bacchus.BCS_SystemSaveGame": {"default_bytes": 1769, "note": "separate class; agent-22 observed subsystem captures with SaveDataVersion=3, not generalized to BCS_SaveGame"}
+    },
+    "functions": [
+      {"name": "LoadGameFromMemory / GVAS loader core", "va": "0x142890130", "confidence": "confirmed_partial", "evidence": "magic cmp 0x142890283; FileVersion <3 branch 0x1428902f1; package serializer 0x1412a15c0; engine serializer 0x1412a1690; custom versions 0x1412fb1f0; class FString 0x14115fda0; object serialize [obj vtable+0xc8] at 0x142890546"},
+      {"name": "FSaveGameHeader serializer", "va": "0x1428a2480", "confidence": "confirmed_partial", "evidence": "called from writer at 0x14289aea1; bidirectional header fields/custom versions/class"},
+      {"name": "SaveGameToMemory core", "va": "0x14289ad60", "confidence": "confirmed_partial", "evidence": "FMemoryWriter ctor 0x1412ec0f0; writes magic/FileVersion=3 at 0x14289ae36/0x14289ae3e; header call 0x14289aea1; object serialize at 0x14289aec0"},
+      {"name": "SaveGameToSlot", "va": "0x1428b0590", "confidence": "confirmed_partial", "evidence": "writes raw GVAS bytes; magic 0x1428b074b, version 3 at 0x1428b0753; no checksum/compression layer"},
+      {"name": "LoadGameFromSlot", "va": "0x1428905b0", "confidence": "confirmed_partial", "evidence": "reads raw slot bytes, delegates to GVAS loader 0x142890130; second magic compare at 0x142890768"}
+    ],
+    "loader_pseudocode": [
+      "magic = read_u32(); if magic != 0x53415647: fail/resolve class path",
+      "file_version = read_i32()",
+      "if file_version < 3: package_version = LegacyMap(read_i32())  // legacy branch",
+      "else: package_version = ReadPackageFileVersion() // UE4 i32 + UE5 i32 via 0x1412a15c0",
+      "engine_version = ReadEngineVersion() // 3 u16 + u32 changelist + branch FString via 0x1412a1690",
+      "archive.vtable[+0x100](package_version); archive.vtable[+0x110](engine_version)",
+      "if file_version >= 2: custom_format = read_i32(); ReadCustomVersions(); archive.vtable[+0x68](container)",
+      "class_name = ReadFString()",
+      "resolve class; if unresolved -> null/fail",
+      "serialize object through [obj vtable+0xc8]",
+      "// no upper-bound check on file_version"
+    ],
+    "writer_pseudocode": [
+      "writer = FMemoryWriter ctor 0x1412ec0f0",
+      "header: magic 'GVAS', FileVersion=3, engine 5.8.4 CL 58902052, branch '++UE5+Release-5.8'",
+      "CustomVersionFormat=3, CustomVersionCount=83, 83 x (GUID, i32 version)",
+      "class FString '/Script/Bacchus.BCS_SaveGame'",
+      "serialize object through [vtable+0xc8]",
+      "// output has no envelope/checksum/compression"
+    ],
+    "vectors": [
+      {"file": "gvas/default_BCS_SaveGame_83.sav", "bytes": 1763, "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2", "case": "default BCS_SaveGame header, 83 custom versions, empty property list; matches p12 pinned vector"},
+      {"file": "gvas/default_BCS_GameUserSettings_83.sav", "bytes": 1771, "sha256": "026bf8f71a170a94a8fb48dc2d9371b2cf7e6c1a560210c8255a725c36ac6e52", "case": "BCS_GameUserSettings class variant"},
+      {"file": "gvas/fileversion_4_83.sav", "bytes": 1763, "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de", "case": "FileVersion=4; parses and round-trips; original loader has no upper bound; matches p12 file_version4 pinned hash"},
+      {"file": "gvas/fileversion_65_83.sav", "bytes": 1763, "sha256": "c84e08c71b331d11b7ee9578b23ae26b7264b0742fb61b5927f5dbb254d11fdc", "case": "FileVersion=65 newer; structural container parses/preserves"},
+      {"file": "gvas/fileversion_2_legacy.sav", "bytes": 44, "sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c", "case": "legacy FileVersion=2 44-byte marker, identical to p12 p12_file_version2.sav; loader enters legacy <3 branch; probe31 observed rejection; p45 rejects legacy_file_version"},
+      {"file": "gvas/bad_magic.sav", "bytes": 1763, "sha256": "97d0ed79571ce094fe1a184ed85f6d32b2fe01d51c9632f05a64e6a7b9ab6d59", "case": "magic XGVS; rejected bad_magic"},
+      {"file": "gvas/truncated_header_1600.sav", "bytes": 1600, "sha256": "c36e959e724a8a515818029c06fb5ea90e9db8707d37416a5cd559fbf52cd927", "case": "truncated inside 83-entry custom version table; rejected truncated"},
+      {"file": "gvas/custom_format_4.sav", "bytes": 1763, "sha256": "993faac083a9dca3b38235e99a159347f4df74b9c9755fc6e7ee43fee8549434", "case": "CustomVersionFormat=4; p45 structural parse warns custom_version_format_not_3; original passes low byte to reader, host p73 refuses !=3"},
+      {"file": "gvas/unknown_class.sav", "bytes": 1766, "sha256": "275916f7e69868d1186d3d0d36b00357c8816b28c883fb9d859f29327ccbc2ec", "case": "unregistered class /Script/Bacchus.BCS_NoSuchClass; container preserved, class resolution fails (p12 KindMismatch vs p73 UnknownClass)"},
+      {"file": "gvas/leading1_trailer_nonzero.sav", "bytes": 1763, "sha256": "6a4df20e536b7a913a2238bf917b54cf3936537da14a53610c83f2211bb7f24f", "case": "post-class leading byte 0x01 and trailer DEADBEEF preserved verbatim; p73 typed save canonicalizes to 0/zeros; p12 preserves"}
+    ],
+    "corrupt_newer_policy": {
+      "structural": "Container-only parser rejects bad magic, truncation, invalid class FString, negative/oversized custom version count. It preserves unusual FileVersion>=3, custom format, unknown class text, nonzero leading byte and nonzero 4-byte trailer with explicit warnings/fields.",
+      "original_loader": "Bad magic/truncation/resolution failure return null; wrong BCS class rejected by BCS_SaveGame cast; no checksum/compression; no upper bound on FileVersion.",
+      "host_policy_divergence": "p12 strict/p73 host strict accept FileVersion==3 only and refuse !=3 as UnsupportedVersion; p12 ORIGINAL_TOLERANT_POLICY accepts FileVersion>=3 with no upper bound. Exe evidence supports tolerance; strict refusal is host policy, not original validation."
+    }
+  },
+  "save_orchestration": {
+    "scope_note": "Cross-checked from helper agent-22 (origin/agent-22/help-p45 @ 3fe145c) and independently re-verified at raw-byte level in p45 probe for SaveDataVersion stores/gates, DemoBuild stub, and MySaveModule path strings.",
+    "SaveDataVersion": {
+      "kind": "IntProperty",
+      "object_offset": "0x28",
+      "descriptor": "0x1478de9e0",
+      "name_ptr": "0x1478e1480 (ASCII 'SaveDataVersion')",
+      "descriptor_flags": "0x0010000001000004",
+      "descriptor_type": 3,
+      "duplicate_registration": "0x1479273c0 (flags 0x0010000001000014)",
+      "reflection_array": "0x1478e0598 (69 entries: method ptr + 68 descriptors = 48 non-template + 20 template)",
+      "writer_value": 19,
+      "confidence": "confirmed"
+    },
+    "writers_stamping_19": [
+      {"function": "0x144e0608a", "store_va": "0x144e06242", "bytes": "c7402813000000"},
+      {"function": "0x144e06510 (cold 0x144e06618)", "store_va": "0x144e06799", "bytes": "c7402813000000"},
+      {"function": "0x144e0f912", "store_va": "0x144e0fc19", "bytes": "c7402813000000"},
+      {"function": "0x144e10844", "store_va": "0x144e10bb1", "bytes": "c7402813000000"},
+      {"function": "0x144e13730", "store_va": "0x144e13740", "bytes": "c7422813000000"}
+    ],
+    "save_entry": {
+      "va": "0x144e06510",
+      "callers": ["0x144e094d3", "0x144e0de47", "0x144e0e063", "tail-jump 0x144e0fccb"],
+      "behavior": "Reuses [subsystem+0x3d8] if non-null; otherwise BCS_SaveGame::StaticClass(0) 0x144d0b220 + NewObject 0x14287b1f0 + cast, stores [subsystem+0x3d8], routes mode 0 -> [subsystem+0x3e0], mode 1 -> [subsystem+0x3e8], populates fields, copies OneNightCount via 0x144e09c70, stamps SaveDataVersion=19. Existing object is always re-populated/re-stamped.",
+      "confidence": "confirmed"
+    },
+    "lower_bound_gates": [
+      {"condition": "save->SaveDataVersion < 1", "va": "0x144e11c44", "bytes": "44397a287d", "effect": "legacy defaults branch"},
+      {"condition": "save->SaveDataVersion < 2", "va": "0x144e11acf", "bytes": "837828027d09", "effect": "legacy Coins cap branch"},
+      {"condition": "save->SaveDataVersion < 3", "va": "0x144e11bcb", "bytes": "837828037c08", "effect": "v<3 derives +0x240 from max(0, AlcoholMax - +0x23c); v>=3 reads +0x1c0"},
+      {"condition": "save->SaveDataVersion < 5", "va": "0x144e12123", "bytes": "837828057d0f", "effect": "calls 0x144e0d030 and sets subsystem+0x41b=1; v>=5 skips"},
+      {"condition": "save->SaveDataVersion >= 19", "va": "0x144e11c06", "bytes": "837a28137c06", "effect": "v<19 skips; v>=19 enables post-19 LP clamp path when flag non-zero"},
+      {"condition": "save->SaveDataVersion < 7 (reset)", "va": "0x144e0de7d", "bytes": "837a28077d6c", "effect": "resets 0x50-byte SearchState at save+0x280 via 0x144e04bc0"},
+      {"condition": "save->SaveDataVersion < 7 (getter)", "va": "0x144e181ba", "bytes": "837828077c10", "effect": "v<7 returns false; v>=7 requires byte save+0x280 != 0"},
+      {"condition": "save->SaveDataVersion < 7 (restore)", "va": "0x144e1e070", "bytes": "837828070f8c09040000", "effect": "legacy early path"},
+      {"condition": "save->SaveDataVersion < 14", "va": "0x144e16c20", "bytes": "837e280e4c8be00f8c", "effect": "v<14 legacy; v>=14 reads search fields save+0x2b8/+0x2c0"}
+    ],
+    "newer_version_rule": {
+      "summary": "All inspected compares are signed lower-bound checks (jl/jge) on [save+0x28]; there is no upper-bound or newer-version refusal branch.",
+      "consequences": {
+        "values_ge_19": "19, 20, 100, 0x7fffffff take identical latest branch",
+        "negative_values": "-1, -2147483648 take all legacy branches",
+        "v4_v5_v6": "take v<5 migration flag and v<7 SearchState reset; not refused"
+      },
+      "confidence": "confirmed static; hypothesis for runtime field-level behavior (not live-single-stepped by p45/agent-22)"
+    },
+    "subsystem_and_slots": {
+      "class": "BCS_PlayerProgressSubsystem",
+      "string_va": "0x1478fbed2",
+      "ctor": "0x144d11460",
+      "vtable": "0x14790b3c0",
+      "fields": {
+        "+0x3d8": "active/general BCS_SaveGame pointer",
+        "+0x3e0": "GameData save slot object cache",
+        "+0x3e8": "ChallengeData save slot object cache",
+        "+0x3f0": "active mode (0/1)",
+        "+0x3f8": "FString slot name 'GameData'",
+        "+0x408": "FString slot name 'ChallengeData'"
+      },
+      "functions": [
+        {"name": "GameData loader", "va": "0x144e0e300", "confidence": "confirmed", "behavior": "DemoBuild gate 0x144480680; guards; reuse [this+0x3e0] or LoadGameFromSlot 0x1428905b0 on 'GameData' at 0x144e0e345; cast BCS_SaveGame::StaticClass 0x144d0b220; reset helper 0x144e0de70; SetActiveSave 0x144e13420(this,0,obj)."},
+        {"name": "ChallengeData loader", "va": "0x144e0df20", "confidence": "confirmed", "behavior": "Gate 0x144e0c3a0 (manager, ending ID present in AchievedEndingIDs save+0x158/+0x160); loads slot 'ChallengeData' via 0x1428905b0; casts via BCS_SaveGame::StaticClass at call site 0x144e0df9e; requires [obj+0x30] == max(1,[manager+0x120]) at 0x144e0dfcb/0x144e0dfd0; reset helper; SetActiveSave(this,1,obj); sets +0x232=1."},
+        {"name": "SetActiveSave", "va": "0x144e13420", "confidence": "confirmed_partial"},
+        {"name": "SaveGameData", "va": "0x144e0d150", "confidence": "confirmed_partial", "behavior": "Picks [this+0x3e0] else [this+0x3d8] when mode==0; requires non-null and byte [obj+0x1b0]==0 (then sets 1); normal path SaveGameToSlot 0x14289af20 on slot 'GameData' at 0x144e0d1f7."},
+        {"name": "Delete/reset saves", "va": "0x144e09660", "confidence": "confirmed_partial"},
+        {"name": "Async refresh", "va": "0x144e13350", "confidence": "confirmed_partial"}
+      ],
+      "demo_build_stub": {
+        "va": "0x144480680",
+        "bytes": "32c0c3cccccccccc (xor al,al; ret; padding)",
+        "return_value": false,
+        "note": "p12/p73 notes claiming this stub returns true are wrong; corrects DemoBuild gating.",
+        "confidence": "confirmed"
+      },
+      "challenge_data_class": {
+        "resolved_class": "/Script/Bacchus.BCS_SaveGame",
+        "note": "ChallengeData slot (+0x408) is BCS_SaveGame, not a separate challenge class; the cast site is 0x144e0df9e and the GameLevel check is 0x144e0dfd0.",
+        "confidence": "confirmed"
+      }
+    },
+    "corrupt_and_default_rules": {
+      "envelope": "No checksum, compression or wrapper envelope; slot writes are raw GVAS bytes.",
+      "bad_magic_truncated_wrong_class": "Generic loader returns null; GameData loader returns false with +0x3e0 null; ChallengeData returns false without setting +0x232; no default object substituted on disk.",
+      "default_creation": "On first save when [subsystem+0x3d8] is null, allocate default BCS_SaveGame via StaticClass(0)+NewObject; defaults are in-memory branches of ApplyLoadedSave (e.g. v<1 legacy defaults), not an on-disk default file.",
+      "confidence": "confirmed_partial"
+    },
+    "my_save_module": {
+      "path_builder": {
+        "va": "0x1461b1090",
+        "confidence": "confirmed",
+        "pseudocode": [
+          "base = getenv('LOCALAPPDATA') or empty FString 0x146922a20",
+          "dir = JoinPath([base, '..', 'LocalLow', 'AllianceArts', 'PUKEY_GODDESS_SHOT_TRICK']) // 0x1412c6290",
+          "filename = Format('%s.sav', slot) // 0x1411756b0",
+          "path = JoinPath(dir, filename)",
+          "run legacy migration 0x1461b0cf0 under critical section 0x148b37c88; store result bool at 0x148b37c84",
+          "return path"
+        ],
+        "resolved_pattern": "%LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\<slot>.sav",
+        "examples": ["%LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\GameData.sav", "%LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\ChallengeData.sav", "%LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\SystemData.sav"],
+        "string_anchors": {
+          "LOCALAPPDATA": "0x1474c7a78",
+          "drunkengoddessreflux": "0x147e4d1e0",
+          "dotdot": "0x146939da8",
+          "LocalLow": "0x1474c7ad0",
+          "AllianceArts": "0x14793b368",
+          "PUKEY_GODDESS_SHOT_TRICK": "0x147936a30",
+          "%s.sav": "0x147e4d210"
+        }
+      },
+      "legacy_migration": {
+        "va": "0x1461b0cf0",
+        "confidence": "confirmed",
+        "active_dir": "%LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "legacy_dir": "%LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\DrunkenGoddessReflux",
+        "pattern": "*.sav (0x14705fad0)",
+        "behavior": "If active dir exists return true; if legacy dir missing return true; enumerate *.sav; copy/move each entry into active dir via platform vtable+0x208; on failures invoke vtable+0x1f8; return true. Does not touch INI files and does not rename/delete legacy dir; lazy one-time through 0x1461b1090.",
+        "guard_globals": {"result": "0x148b37c84", "critical_section": "0x148b37c88"},
+        "desktop_only": true
+      },
+      "slot_strings": {
+        "GameData": "0x14692b208",
+        "ChallengeData": "0x147919c08",
+        "SystemData": "0x147617116 (wide)"
+      }
+    },
+    "ps4_pending": "No PS4/Orbis save-root path exists in these Windows engine functions; console save mount/root is host policy (console-PENDING)."
+  },
+  "cross_checks": {
+    "p12_python_codec": {
+      "ref": "origin/agent-52/p12",
+      "commit": "44d88732056ee871a6e3350112b660eca55e849f",
+      "docs": ["docs/gameplay/save_format_recovered.md", "analysis/gameplay/save_format_recovered.json"],
+      "sha256_analysis_json": "e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210",
+      "agreement": [
+        "Real 640/1280 INI parse and byte-identical round-trip",
+        "Deterministic 3-field edit -> 1933 B SHA e85a2b64... matches byte-for-byte",
+        "Default GVAS 1763 B SHA f447f99c... matches pinned vector",
+        "GVAS 37-case matrix accept/reject agrees with p73 in all 37 cases"
+      ],
+      "divergences": [
+        "INI strict policy rejects BOM, invalid UTF-8, bool 1/0, spaced IntPoint and lowercase x=/y=; p73 tolerant accepts them (6 cases). Writer only emits canonical forms; hand-edited exe reload is unprobed.",
+        "p12 ORIGINAL_TOLERANT_POLICY accepts FileVersion>=3 with no upper bound (matches exe), while p12 strict and p73 strict require FileVersion==3; both strict policies are host policy.",
+        "p12 still applies typed SaveDataVersion 0..3 bound (rejecting >3 as UNSUPPORTED_VERSION); exe writer stamps 19 and loaders have no upper-bound refusal. This is a host-policy divergence that should be documented/corrected for faithful BCS_SaveGame semantics.",
+        "Unknown class naming: p12 emits KindMismatch; p73 emits UnknownClass."
+      ]
+    },
+    "p73_cpp_host_codec": {
+      "ref": "origin/agent-51/p73",
+      "commit": "eb2366b15ef2adf6f247cbbcca55e03f253b241f",
+      "docs": ["docs/gameplay/save_format_host.md", "src/save/*"],
+      "agreement": [
+        "Real INI parse/apply/round-trip and deterministic edit match p12/p45 byte-for-byte",
+        "11 shared .sav fixtures are byte-identical with p12; default BCS_SaveGame matches f447f99c...",
+        "Full host test suite passed (31 tests/1186 checks; bcs_save 693 checks; ctest 4/4) per agent-53 run"
+      ],
+      "divergences": [
+        "Accept/reject differs on FileVersion 4/65 and UE4 521/UE5 1017 relative to p12 tolerant-only; strict host policies refuse them, original loader only checks FileVersion>=3 and has no upper bound.",
+        "Typed save canonicalizes post-class leading byte and trailer to 0x00/00000000 on leading_byte_1 / trailer_nonzero; p12 generic/typed preserve. Preserve both fields for byte-faithful foreign-save round-trip.",
+        "Host SaveDataVersion policy refuses >3 (UNSUPPORTED_VERSION) and treats 0..3 as valid; contradicts exe writer=19 / loaders lower-bound-only.",
+        "Unknown class error name UnknownClass vs p12 KindMismatch (cosmetic).",
+        "p73 INI enum spelling EBCS_Difficulty_Normal/_Hard is unverified/absent from exe (exe has EBCS_Difficulty::Normal/::Hard; capture has no difficulty key)."
+      ]
+    },
+    "agent_53_differential": {
+      "ref": "origin/agent-53/help-p45 @ d91be4c",
+      "evidence": "analysis/rev/p45_agent53_verification.json",
+      "evidence_bytes": 173971,
+      "evidence_sha256": "0cb5166cbe0c8c357d8cf87f8892f9c330ec27d3295b7f81a999f5782547ecf5",
+      "summary": {
+        "status": "pass",
+        "failure_count": 0,
+        "commands": 116,
+        "elapsed_seconds": 51.22,
+        "ini_matrix_cases": 40,
+        "ini_agreements": 34,
+        "ini_divergences": 6,
+        "gvas_matrix_cases": 37,
+        "gvas_both_accepted": 13,
+        "gvas_both_rejected": 24,
+        "shared_fixtures": 11,
+        "ini_fixtures": 7
+      },
+      "important_caveat": "The committed capture copy at analysis/rev/p45_agent53_capture/GameUserSettings.ini is stored as an LF-normalized 1860-byte blob (SHA cbb62c6e...) because the root .gitattributes normalizes text to LF, even though the live capture/report hash is 1932-byte CRLF f438d2f3.... p45's own vector directory adds tests/rev/p45_vectors/.gitattributes (* -text -eol) and preserves the exact 1932-byte capture.",
+      "confidence": "confirmed"
+    },
+    "agent_22_helper": {
+      "ref": "origin/agent-22/help-p45 @ 3fe145c",
+      "report": "reports/helpers/p45-agent-22.md",
+      "evidence": "analysis/rev/p45_agent22_save_orchestration.json",
+      "evidence_bytes": 106050,
+      "evidence_sha256": "95c500103dc2549c6bcb9f9bf921673a6ffdb8f9f35eb883f16c7c7c7479aaf3",
+      "probe": "tools/rev/p45_agent22_probe.py",
+      "probe_sha256": "ff5395b84d98bbb59ef57864a8992133b0955509a6efb262bee75dab5146c059",
+      "findings_adopted": [
+        "SaveDataVersion +0x28, writers stamp 19, loaders lower-bound only, no upper-bound refusal",
+        "ChallengeData slot +0x408 is BCS_SaveGame with GameLevel=max(1,[manager+0x120]) check",
+        "DemoBuild stub 0x144480680 returns false",
+        "MySaveModule path/migration and raw no-checksum GVAS slot writes",
+        "reloaded_scalars.sav v3 provenance is p73 probe17 handcrafted fixture + generic serializer, not subsystem writer"
+      ],
+      "independently_reverified_in_p45_probe": ["SaveDataVersion stores 0x144e06242/0x144e06799/0x144e0fc19/0x144e10bb1/0x144e13740", "all nine lower-bound gates", "DemoBuild stub bytes", "path/migration strings and entries"]
+    }
+  },
+  "open_items": [
+    {
+      "id": "p45-o1",
+      "severity": "blocker",
+      "item": "Original hand-edited INI tolerance for BOM, invalid UTF-8, bool 1/0, spaced/lowercase IntPoint, duplicate keys and noncanonical enum spellings is unprobed in shipping exe.",
+      "next_probe": "Pre-seed GameUserSettings.ini variants, launch shipping exe with -nullrhi -nosound -windowed -unattended, observe whether it rewrites/preserves/rejects and what values GetBcsSettings reports."
+    },
+    {
+      "id": "p45-o2",
+      "severity": "blocker",
+      "item": "Full body of BCS_GameUserSettings::SaveSettings (0x144d19b70), inherited base Load/Save inner branches, and BCS override entries 0x144d18570/0x144db6f80/0x144db75b0 were not fully decompiled.",
+      "next_probe": "Continue capstone/Ghidra or WinDbg breakpoint trace on SaveSettings/LoadSettings, confirming exact key emission order and unknown-key handling."
+    },
+    {
+      "id": "p45-o3",
+      "severity": "open",
+      "item": "Semantics of post-class leading byte (offset 0x6d5) and 4-byte trailer (0x6df) in GVAS files remain unresolved; p45 preserves them verbatim, p73 typed save canonicalizes them to zero.",
+      "next_probe": "Craft non-zero leading/trailer files, run through original loader/subsystem and observe whether ignored, rejected, or normalized on resave."
+    },
+    {
+      "id": "p45-o4",
+      "severity": "open",
+      "item": "Runtime field-level effects of SaveDataVersion in {-1,0,3,4,7,14,19,20} were not live-single-stepped; branch-level static proof shows no newer-version refusal.",
+      "next_probe": "Load crafted BCS_SaveGame GVAS values through 0x144e0e300/0x144e13420 under isolated LOCALAPPDATA and observe fields/restamp."
+    },
+    {
+      "id": "p45-o5",
+      "severity": "policy",
+      "item": "p12/p73 host codecs diverge from exe on SaveDataVersion (writer 19 vs host policy 0..3), FileVersion strictness (strict==3 vs exe no upper bound), and typed GVAS field canonicalization.",
+      "next_probe": "Coordinate with agent-52/agent-51 to document these as host policies and/or align host BCS_SaveGame writer/reader with exe evidence."
+    },
+    {
+      "id": "p45-o6",
+      "severity": "console",
+      "item": "PS4/Orbis save mount/root path, file API mapping and suspend/resume behavior remain console-PENDING; only Windows path/migration is exe-backed.",
+      "next_probe": "Implement PS4 save backend host policy and verify on console CI/hardware; keep Windows path logic behind platform abstraction."
+    },
+    {
+      "id": "p45-o7",
+      "severity": "helper-pending",
+      "item": "Other p45 helpers (11/12/34/44) had not delivered branches at p45 completion time; agent-53 and agent-22 were incorporated.",
+      "next_probe": "Integrator should merge or review any later helper output under disjoint paths and reconcile."
+    }
+  ]
+}

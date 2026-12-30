@@ -1,0 +1,376 @@
+{
+  "schema": "dgps4.p45.vectors.v1",
+  "task": "p45",
+  "agent": "agent-54",
+  "generated_by": "tools/rev/p45_save_probe.py",
+  "source_exe": {
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "real_capture": {
+    "file": "ini/real_GameUserSettings_640x360.ini",
+    "bytes": 1932,
+    "sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7"
+  },
+  "edit_cross_check": {
+    "file": "ini/edit_real_3fields.ini",
+    "bytes": 1933,
+    "sha256": "e85a2b64b8362d898ac254be26986a1266500c2407df19dd64e6259803e2cedf",
+    "matches": "p12 (agent-52) and p73 (agent-51) byte-identical edit output"
+  },
+  "p12_default_gvas": {
+    "file": "gvas/default_BCS_SaveGame_83.sav",
+    "bytes": 1763,
+    "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2"
+  },
+  "files": [
+    {
+      "name": "gvas/bad_magic.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "97d0ed79571ce094fe1a184ed85f6d32b2fe01d51c9632f05a64e6a7b9ab6d59",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "Magic changed to XGVS; original loader compares dword 0x53415647 and rejects.",
+      "expect": {
+        "parse": "error",
+        "error": "bad_magic"
+      }
+    },
+    {
+      "name": "gvas/custom_format_4.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "993faac083a9dca3b38235e99a159347f4df74b9c9755fc6e7ee43fee8549434",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "CustomVersionFormat=4; original passes low byte to custom-version reader (format semantics not modeled), host p73 refuses !=3.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "custom_version_format": 4,
+          "custom_version_count": 83
+        },
+        "warnings": [
+          "custom_version_format_not_3"
+        ]
+      }
+    },
+    {
+      "name": "gvas/default_BCS_GameUserSettings_83.sav",
+      "kind": "gvas",
+      "bytes": 1771,
+      "sha256": "026bf8f71a170a94a8fb48dc2d9371b2cf7e6c1a560210c8255a725c36ac6e52",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "Same header with class /Script/Bacchus.BCS_GameUserSettings (container-only view; Windows settings on disk are GameUserSettings.ini).",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "class_name_text": "/Script/Bacchus.BCS_GameUserSettings",
+          "post_class_leading_byte": 0,
+          "trailer_hex": "00000000",
+          "custom_version_count": 83
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "gvas/default_BCS_SaveGame_83.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "1763-byte BCS_SaveGame header with 83 custom versions, 0 properties; byte-identical to p12 pinned default vector.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "trailer_hex": "00000000"
+        },
+        "warnings": [],
+        "pinned_sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2"
+      }
+    },
+    {
+      "name": "gvas/fileversion_2_legacy.sav",
+      "kind": "gvas",
+      "bytes": 44,
+      "sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "Legacy FileVersion=2 marker (44 B, identical to p12 p12_file_version2.sav); original loader enters the legacy <3 branch; probe31 observed rejection.",
+      "expect": {
+        "parse": "error",
+        "error": "legacy_file_version",
+        "pinned_sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c"
+      }
+    },
+    {
+      "name": "gvas/fileversion_4_83.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "FileVersion=4 header with unchanged body. Original loader has no upper-bound check (p73 probe31 accepted FileVersion=4); p73 host strict refuses !=3.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 4,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "custom_version_count": 83
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "gvas/fileversion_65_83.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "c84e08c71b331d11b7ee9578b23ae26b7264b0742fb61b5927f5dbb254d11fdc",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "FileVersion=65 header; structural container parses/preserves (original loader compares only <3), p12 tolerant accepts, p73 host strict refuses.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 65,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "gvas/leading1_trailer_nonzero.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "6a4df20e536b7a913a2238bf917b54cf3936537da14a53610c83f2211bb7f24f",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "Post-class leading byte 0x01 and non-zero trailer DEADBEEF preserved verbatim (p73 typed round-trip canonicalizes both to 0; p12 preserves).",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "post_class_leading_byte": 1,
+          "trailer_hex": "deadbeef",
+          "file_version": 3
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "gvas/truncated_header_1600.sav",
+      "kind": "gvas",
+      "bytes": 1600,
+      "sha256": "c36e959e724a8a515818029c06fb5ea90e9db8707d37416a5cd559fbf52cd927",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "Cut at 1600 bytes inside the 83-entry custom version table; must reject as truncated.",
+      "expect": {
+        "parse": "error",
+        "error": "truncated"
+      }
+    },
+    {
+      "name": "gvas/unknown_class.sav",
+      "kind": "gvas",
+      "bytes": 1766,
+      "sha256": "275916f7e69868d1186d3d0d36b00357c8816b28c883fb9d859f29327ccbc2ec",
+      "provenance": "synthetic-from-recovered-format",
+      "description": "Unregistered class name; structural container preserves bytes, class resolution would fail (host p73 UnknownClass / p12 KindMismatch).",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "class_name_text": "/Script/Bacchus.BCS_NoSuchClass"
+        },
+        "warnings": [
+          "class_not_registered_in_p45_catalog"
+        ]
+      }
+    },
+    {
+      "name": "ini/bom_utf8.ini",
+      "kind": "ini",
+      "bytes": 1935,
+      "sha256": "b08e358df155352feb09f9d7d88afed0b4940a25935a16e3ba7bfb50c611d960",
+      "provenance": "derived-from-real-capture",
+      "description": "UTF-8 BOM prefix (never emitted by original writer); strict parser rejects.",
+      "expect": {
+        "parse": "error",
+        "error": "bom_present"
+      }
+    },
+    {
+      "name": "ini/edit_real_3fields.ini",
+      "kind": "ini",
+      "bytes": 1933,
+      "sha256": "e85a2b64b8362d898ac254be26986a1266500c2407df19dd64e6259803e2cedf",
+      "provenance": "derived-from-real-capture",
+      "description": "Real capture with TextSpeedType=Maximum, SoundVolumeMaster=77, bSpecialScreenEffect=False; matches p12 and p73 byte-identical output.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "typed_ok": true,
+        "schema_status": "ok",
+        "edited_values": {
+          "TextSpeedType": 3,
+          "SoundVolumeMaster": 77,
+          "bSpecialScreenEffect": false
+        },
+        "changed_lines": [
+          17,
+          18,
+          24
+        ]
+      }
+    },
+    {
+      "name": "ini/future_unknown_key.ini",
+      "kind": "ini",
+      "bytes": 1959,
+      "sha256": "84159684cba234b0c4b450ff7a76fe252fe8ab15c0828b2c363964e50d2d1fe4",
+      "provenance": "derived-from-real-capture",
+      "description": "Forward-compatible unknown key in BCS section: preserved verbatim and reported.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "typed_ok": true,
+        "schema_status": "ok",
+        "unknown_keys": [
+          "FutureGameplayToggle"
+        ],
+        "section_key_count": 50
+      }
+    },
+    {
+      "name": "ini/invalid_utf8.ini",
+      "kind": "ini",
+      "bytes": 1933,
+      "sha256": "4ec2b3ca6a50946cc273a16c3135874d331685a6ec15cc1d5a1e950038648a33",
+      "provenance": "derived-from-real-capture",
+      "description": "Trailing 0xFF byte after final CRLF; strict UTF-8 parser rejects.",
+      "expect": {
+        "parse": "error",
+        "error": "invalid_utf8"
+      }
+    },
+    {
+      "name": "ini/no_final_crlf.ini",
+      "kind": "ini",
+      "bytes": 1928,
+      "sha256": "2e8eac70fab069c2ed4844726c9c9b228f7b58ee1a209f9df615c7cbe843b684",
+      "provenance": "derived-from-real-capture",
+      "description": "Real capture without the trailing blank line and final CRLF; lossless parse/round-trip, flagged by diagnostics.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "typed_ok": true,
+        "schema_status": "ok",
+        "last_line_has_eol": false
+      }
+    },
+    {
+      "name": "ini/real_GameUserSettings_640x360.ini",
+      "kind": "ini",
+      "bytes": 1932,
+      "sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7",
+      "provenance": "original-runtime-capture",
+      "description": "Shipping exe output (%LOCALAPPDATA%\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\Windows) launched with -nullrhi -nosound -windowed -ResX=640 -ResY=360 -unattended.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "typed_ok": true,
+        "schema_status": "ok"
+      }
+    },
+    {
+      "name": "ini/truncated_mid_value.ini",
+      "kind": "ini",
+      "bytes": 425,
+      "sha256": "0936a65ad792023263803fd0b849b187ff10020e01730b24300fac6cbef261eb",
+      "provenance": "derived-from-real-capture",
+      "description": "Truncated inside the TextSpeedType value (no final EOL, later keys absent).",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "typed_ok": false,
+        "schema_status": "missing",
+        "version_gate": "skip",
+        "error_codes": [
+          "unknown_enum_member"
+        ],
+        "last_line_has_eol": false,
+        "missing_keys_min": 1
+      }
+    },
+    {
+      "name": "ini/unknown_enum.ini",
+      "kind": "ini",
+      "bytes": 1931,
+      "sha256": "4bfced1e98795f1b5b255af923da5f4d7341af898a2f5d8135b69ea28d7b67b4",
+      "provenance": "derived-from-real-capture",
+      "description": "Unknown enum member EBCS_TextSpeedType_Turbo; must not be guessed.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "typed_ok": false,
+        "schema_status": "ok",
+        "error_codes": [
+          "unknown_enum_member"
+        ]
+      }
+    },
+    {
+      "name": "ini/version_missing.ini",
+      "kind": "ini",
+      "bytes": 1921,
+      "sha256": "602127d9e787a706eb81c41c71c0206ae317bd207471cd482d8ec91f06ea5e52",
+      "provenance": "derived-from-real-capture",
+      "description": "Version key removed: all 16 BCS keys still parse, schema status missing, gate skipped.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "typed_ok": true,
+        "schema_status": "missing",
+        "version_gate": "skip",
+        "version": null
+      }
+    },
+    {
+      "name": "ini/version_newer_6.ini",
+      "kind": "ini",
+      "bytes": 1932,
+      "sha256": "ca1aebfa924784a0330332a26204aace91d4412b5bb36f88397fc72820a6ac47",
+      "provenance": "derived-from-real-capture",
+      "description": "Version=6 (newer schema): values parse, Version==5 gate is skipped.",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "typed_ok": true,
+        "schema_status": "newer",
+        "version_gate": "skip",
+        "version": 6
+      }
+    }
+  ],
+  "totals": {
+    "files": 20,
+    "bytes": 33588,
+    "ini_files": 10,
+    "ini_bytes": 17829,
+    "gvas_files": 10,
+    "gvas_bytes": 15759
+  }
+}
