@@ -67,11 +67,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 RAW_REL = "analysis/gameplay/extracted/data/game_levels.json"
 RAW_SHA256 = "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
 DOSSIER_REL = "analysis/gameplay/fam_runtime_recovered.json"
-DOSSIER_SHA256 = "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"
+DOSSIER_SHA256 = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
 LEVELS_REL = "data/gameplay/levels.json"
 LEVELS_SHA256 = "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
 MODEL_REL = "tools/gameplay/fam_runtime_model.py"
-MODEL_SHA256 = "be985f23071a3879119b6982264244a1595c03b8be3ff11c04a39a1a4cfffaef"
+MODEL_SHA256 = "3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b"
 
 JSON_REL = "analysis/gameplay/p87_fam_level_conformance.json"
 

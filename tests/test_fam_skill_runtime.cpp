@@ -275,7 +275,7 @@ TEST_CASE("fam.skill_runtime_p08_vectors_json_parity") {
   CHECK_EQ(jstr(member(doc, "source")),
            std::string("analysis/gameplay/fam_runtime_recovered.json"));
   CHECK_EQ(jstr(member(doc, "source_sha256")),
-           std::string("86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"));
+           std::string("cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"));
   CHECK_EQ(jint(member(doc, "total")), 136);
 
   const std::vector<std::string> groups = {

@@ -54,13 +54,13 @@
     },
     "recovered_json": {
       "path": "analysis/gameplay/fam_runtime_recovered.json",
-      "bytes": 136997,
-      "sha256": "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"
+      "bytes": 137106,
+      "sha256": "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
     },
     "model": {
       "path": "tools/gameplay/fam_runtime_model.py",
-      "bytes": 21087,
-      "sha256": "be985f23071a3879119b6982264244a1595c03b8be3ff11c04a39a1a4cfffaef"
+      "bytes": 21229,
+      "sha256": "3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b"
     },
     "source_files": {
       "analysis/gameplay/fam_runtime_manifest.json": {
@@ -140,7 +140,7 @@
       "refs": 49,
       "unique": 44
     },
-    "all_vas_mapped": 154
+    "all_vas_mapped": 158
   },
   "data": {
     "data_evidence_keys": [
@@ -2348,7 +2348,7 @@
       "ok": true,
       "expected": [],
       "actual": [],
-      "detail": "unique=154"
+      "detail": "unique=158"
     },
     {
       "id": "triggers.count",
