@@ -181,6 +181,15 @@ verify 24/30 and strict 7/10 reported FAIL as expected for the unwired entry.
 Outputs: `reports/evidence/p91-agent49/scripttest_a15_f964d46_*` and
 `scripttest_build_*`.
 
+Telemetry on the p95+a15 base: rebuilt `p91_telemetry_probe.cpp` with MSVC
+(`cl /std:c++20 /O2 /MD /EHsc`) against the f964d46 `dg_ps4_app.lib`,
+`dg_core.lib`, `dg_platform.lib`; ran it to produce
+`reports/evidence/p91-agent49/telemetry_probe_f964d46.log` (9 `STATE` records
++ 1 `STATE_SUMMARY`, `coverage=9/9 current=save_load`); verifier `telemetry`
+= `5/5 PASS` (`telemetry_probe_f964d46_audit.json`). Confirms the p28
+`RuntimeStateTelemetry` observer + p95 `AppTelemetry` file log work together on
+the integrated base.
+
 ### Evidence added
 
 `reports/evidence/p91-agent49/`: `baseline_p95_44401792_p95.json`,
