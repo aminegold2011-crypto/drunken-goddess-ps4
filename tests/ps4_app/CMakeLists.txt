@@ -89,3 +89,30 @@ set_target_properties(dg_ps4_state_telemetry_tests PROPERTIES CXX_EXTENSIONS OFF
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_state_telemetry_tests COMMAND dg_ps4_state_telemetry_tests)
 endif()
+
+# p28 helper (agent-9): host real-flow integration test.  Drives the real
+# recovered host runtime modules (BootFlow/BCS persistence, UiFlowRuntime over
+# extracted layouts + p18 bindings, MainGameSession full round, SearchRuntime
+# search/result/profile roundtrip) through all 9 RuntimeFlowState states and
+# asserts RuntimeStateTelemetry emits STATE/STATE_SUMMARY coverage=9/9.
+# Host-only: dg_runtime_app is not built for DG_TARGET_PS4.
+if(NOT DG_TARGET_PS4 AND TARGET dg_runtime_app AND TARGET dg_gameplay_session)
+  add_executable(dg_ps4_runtime_real_flow_tests test_runtime_real_flow.cpp)
+  target_link_libraries(dg_ps4_runtime_real_flow_tests PRIVATE
+    dg_ps4_app
+    dg_runtime_app
+    dg_gameplay_session
+    dg_warnings
+  )
+  target_compile_features(dg_ps4_runtime_real_flow_tests PRIVATE cxx_std_17)
+  set_target_properties(dg_ps4_runtime_real_flow_tests PROPERTIES CXX_EXTENSIONS OFF)
+  target_compile_definitions(dg_ps4_runtime_real_flow_tests PRIVATE
+    DG_RUNTIME_APP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+  )
+  if(MSVC)
+    target_compile_options(dg_ps4_runtime_real_flow_tests PRIVATE /W4 /utf-8)
+  else()
+    target_compile_options(dg_ps4_runtime_real_flow_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  endif()
+  add_test(NAME dg_ps4_runtime_real_flow_tests COMMAND dg_ps4_runtime_real_flow_tests)
+endif()
