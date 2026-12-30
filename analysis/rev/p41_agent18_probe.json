@@ -1,0 +1,1537 @@
+{
+  "schema": "p41_agent18_probe.v1",
+  "generated_utc": "2026-12-30T10:17:09Z",
+  "generator": "tools/rev/p41_agent18_probe.py",
+  "task": "p41",
+  "agent": 18,
+  "role": "helper",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "image_base": "0x140000000"
+  },
+  "deps": {
+    "pefile": "2024.8.26",
+    "capstone": "5.0.7",
+    "unicorn": "2.1.4"
+  },
+  "check": {
+    "exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "size": 151393064,
+      "image_base": "0x140000000",
+      "sha256_expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "size_expected": 151393064,
+      "image_base_expected": "0x140000000"
+    },
+    "identity_checks": {
+      "sha256_match": true,
+      "size_match": true,
+      "image_base_match": true
+    },
+    "functions": [
+      {
+        "name": "SoulSubsystem_ResyncAssignmentKeys",
+        "entry": "0x144e30f80",
+        "end_exclusive": "0x144e319bf",
+        "size": 2623,
+        "note": "key-build + weak-ref resync for one lease assignment; calls 0x144e319c0 first",
+        "fingerprint_prefix16": "405557415541564157488d6c24d04881",
+        "pdata_primary": [
+          {
+            "begin": "0x144e30f80",
+            "end": "0x144e30fca",
+            "size": 74
+          }
+        ],
+        "pdata_entries_inside": 5,
+        "insn_count": 701,
+        "insn_bytes_covered": 2623,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_ReleaseAssignmentKeys",
+        "entry": "0x144e33a40",
+        "end_exclusive": "0x144e33fc9",
+        "size": 1417,
+        "note": "release all key refs held by an old lease assignment",
+        "fingerprint_prefix16": "48894c240855574154488d6c24b94881",
+        "pdata_primary": [
+          {
+            "begin": "0x144e33a40",
+            "end": "0x144e33a70",
+            "size": 48
+          }
+        ],
+        "pdata_entries_inside": 7,
+        "insn_count": 406,
+        "insn_bytes_covered": 1417,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_AddKeyRef",
+        "entry": "0x144e309d0",
+        "end_exclusive": "0x144e30f77",
+        "size": 1447,
+        "note": "add lease ref for key; creates map entry + sequential ID + broadcast on new key",
+        "fingerprint_prefix16": "4055535657488d6c24f84881ec080100",
+        "pdata_primary": [
+          {
+            "begin": "0x144e309d0",
+            "end": "0x144e30a01",
+            "size": 49
+          }
+        ],
+        "pdata_entries_inside": 8,
+        "insn_count": 360,
+        "insn_bytes_covered": 1447,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_RemoveKeyRef",
+        "entry": "0x144e336b0",
+        "end_exclusive": "0x144e33a37",
+        "size": 903,
+        "note": "remove lease ref for key; increments +0x1f0 counter; removes entry on last ref",
+        "fingerprint_prefix16": "4055535641544156488d6c24c94881ec",
+        "pdata_primary": [
+          {
+            "begin": "0x144e336b0",
+            "end": "0x144e33718",
+            "size": 104
+          }
+        ],
+        "pdata_entries_inside": 7,
+        "insn_count": 247,
+        "insn_bytes_covered": 903,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_SweepExpiredRefs",
+        "entry": "0x144e319c0",
+        "end_exclusive": "0x144e31de0",
+        "size": 1056,
+        "note": "scans +0x198 entries/+0x50 TSet, drops expired weak refs via 0x141505fd0",
+        "fingerprint_prefix16": "48895c241848894c2408555657415441",
+        "pdata_primary": [
+          {
+            "begin": "0x144e319c0",
+            "end": "0x144e31de0",
+            "size": 1056
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 308,
+        "insn_bytes_covered": 1056,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_LookupKeyEntry",
+        "entry": "0x144e2cf00",
+        "end_exclusive": "0x144e2cf58",
+        "size": 88,
+        "note": "hash + 0x144e28180 lookup; returns entry+0x20 (ID pointer) or 0",
+        "fingerprint_prefix16": "48895c2408574883ec20488bf9488bda",
+        "pdata_primary": [
+          {
+            "begin": "0x144e2cf00",
+            "end": "0x144e2cf58",
+            "size": 88
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 28,
+        "insn_bytes_covered": 88,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_LookupKeyEntryRaw",
+        "entry": "0x144e28180",
+        "end_exclusive": "0x144e28219",
+        "size": 153,
+        "note": "map hash-table lookup, returns entry index or -1",
+        "fingerprint_prefix16": "48895c240848896c2410488974241857",
+        "pdata_primary": [
+          {
+            "begin": "0x144e28180",
+            "end": "0x144e28219",
+            "size": 153
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 44,
+        "insn_bytes_covered": 153,
+        "linear_decode_complete": true,
+        "last_insn": "jmp 0x144e28200",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_MapAddKeyEntry",
+        "entry": "0x144e27640",
+        "end_exclusive": "0x144e27849",
+        "size": 521,
+        "note": "stride-0xa8 map add returning element index",
+        "fingerprint_prefix16": "48895c24184c894c2420555657415441",
+        "pdata_primary": [
+          {
+            "begin": "0x144e27640",
+            "end": "0x144e27849",
+            "size": 521
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 153,
+        "insn_bytes_covered": 521,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "TSet_AddWeakRef",
+        "entry": "0x144e27a50",
+        "end_exclusive": "0x144e27c71",
+        "size": 545,
+        "note": "stride-0x28 TSet add: 8-byte key at +0, 0x18-byte payload at +0x08, chain next at +0x20",
+        "fingerprint_prefix16": "48895c240848896c241048897424184c",
+        "pdata_primary": [
+          {
+            "begin": "0x144e27a50",
+            "end": "0x144e27c71",
+            "size": 545
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 172,
+        "insn_bytes_covered": 545,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "TSet_RemoveWeakRef",
+        "entry": "0x144e33fd0",
+        "end_exclusive": "0x144e3411a",
+        "size": 330,
+        "note": "stride-0x28 TSet remove by 8-byte weak key",
+        "fingerprint_prefix16": "4883ec288b41084c8bd13b41340f8430",
+        "pdata_primary": [
+          {
+            "begin": "0x144e33fd0",
+            "end": "0x144e33fec",
+            "size": 28
+          }
+        ],
+        "pdata_entries_inside": 3,
+        "insn_count": 107,
+        "insn_bytes_covered": 330,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_MapTakeKeyEntry",
+        "entry": "0x144e34120",
+        "end_exclusive": "0x144e343b3",
+        "size": 659,
+        "note": "moves stride-0xa8 entry out of map and removes hash entry",
+        "fingerprint_prefix16": "4053415641574883ec304c8bf94d8bf0",
+        "pdata_primary": [
+          {
+            "begin": "0x144e34120",
+            "end": "0x144e3415c",
+            "size": 60
+          }
+        ],
+        "pdata_entries_inside": 7,
+        "insn_count": 190,
+        "insn_bytes_covered": 659,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_SettleKeyEntry",
+        "entry": "0x144e2f480",
+        "end_exclusive": "0x144e2f5f1",
+        "size": 369,
+        "note": "post-broadcast settle: lookup key entry; if id matches and +0x48 clear, attach/validate event at +0x28, set +0x48, release +0x38 TArray refs; else 0x144e2bc90",
+        "fingerprint_prefix16": "48895c240848896c2410488974241857",
+        "pdata_primary": [
+          {
+            "begin": "0x144e2f480",
+            "end": "0x144e2f5f1",
+            "size": 369
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 101,
+        "insn_bytes_covered": 369,
+        "linear_decode_complete": true,
+        "last_insn": "jmp 0x141151540",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "MakeSoulIconLeaseObject",
+        "entry": "0x144e291f0",
+        "end_exclusive": "0x144e292d8",
+        "size": 232,
+        "note": "UObject construction thunk for BCS_SoulIconLease (class getter 0x144cff600; class name UTF-16 at 0x147921218)",
+        "fingerprint_prefix16": "48895c2410555657415641574881ecb0",
+        "pdata_primary": [
+          {
+            "begin": "0x144e291f0",
+            "end": "0x144e292d8",
+            "size": 232
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 56,
+        "insn_bytes_covered": 232,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "BuildSearchAssignments",
+        "entry": "0x144e2a3f0",
+        "end_exclusive": "0x144e2a6a1",
+        "size": 689,
+        "note": "draw + assign: new lease 0x144e291f0 outer=this param3=0x40 stored this+0x190; 0x144e30f80(this,new,array,0); 0x144e33a40(this,old)",
+        "fingerprint_prefix16": "488bc45741544883ec78488958104c8b",
+        "pdata_primary": [
+          {
+            "begin": "0x144e2a3f0",
+            "end": "0x144e2a3fa",
+            "size": 10
+          }
+        ],
+        "pdata_entries_inside": 6,
+        "insn_count": 170,
+        "insn_bytes_covered": 689,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "MakeInteractPointRewardData",
+        "entry": "0x144e2ee00",
+        "end_exclusive": "0x144e2f189",
+        "size": 905,
+        "note": "copies soul fields into interact-point reward data + BCS_RewardEffect_AcquireSoul",
+        "fingerprint_prefix16": "48895c24205556574154415541564157",
+        "pdata_primary": [
+          {
+            "begin": "0x144e2ee00",
+            "end": "0x144e2f189",
+            "size": 905
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 247,
+        "insn_bytes_covered": 905,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SearchMode_ActivateInteractPoints",
+        "entry": "0x144e15480",
+        "end_exclusive": "0x144e15cda",
+        "size": 2138,
+        "note": "applies active interact-point records (stride 200) to actors",
+        "fingerprint_prefix16": "48895c2408488974241848897c242055",
+        "pdata_primary": [
+          {
+            "begin": "0x144e15480",
+            "end": "0x144e15cda",
+            "size": 2138
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 546,
+        "insn_bytes_covered": 2138,
+        "linear_decode_complete": true,
+        "last_insn": "jmp 0x144e14ee0",
+        "scalar_float_arith_count": 0,
+        "scalar_float_arith": []
+      },
+      {
+        "name": "SoulSubsystem_ComputeRequiredCoin",
+        "entry": "0x144e2d9e0",
+        "end_exclusive": "0x144e2da78",
+        "size": 152,
+        "note": "RequiredCoin = floor(max(0,soul+0xf0) * multiplier), fallback 1.0",
+        "fingerprint_prefix16": "40534883ec30488bda4885d2750833c0",
+        "pdata_primary": [
+          {
+            "begin": "0x144e2d9e0",
+            "end": "0x144e2da78",
+            "size": 152
+          }
+        ],
+        "pdata_entries_inside": 1,
+        "insn_count": 43,
+        "insn_bytes_covered": 152,
+        "linear_decode_complete": true,
+        "last_insn": "ret ",
+        "scalar_float_arith_count": 8,
+        "scalar_float_arith": [
+          {
+            "va": "0x144e2da24",
+            "op": "cvtps2pd xmm0, xmm6"
+          },
+          {
+            "va": "0x144e2da39",
+            "op": "comiss xmm6, xmm0"
+          },
+          {
+            "va": "0x144e2da49",
+            "op": "cvtps2pd xmm0, xmm6"
+          },
+          {
+            "va": "0x144e2da51",
+            "op": "cvtsi2sd xmm2, ebx"
+          },
+          {
+            "va": "0x144e2da55",
+            "op": "mulsd xmm2, xmm0"
+          },
+          {
+            "va": "0x144e2da62",
+            "op": "minsd xmm3, qword ptr [rip + 0x1b2c726]"
+          },
+          {
+            "va": "0x144e2da6a",
+            "op": "maxsd xmm3, xmm0"
+          },
+          {
+            "va": "0x144e2da6e",
+            "op": "cvttsd2si eax, xmm3"
+          }
+        ]
+      }
+    ],
+    "byte_assertions": [
+      {
+        "va": "0x144e310a1",
+        "expected_hex": "4863b8e8000000",
+        "observed_hex": "4863b8e8000000",
+        "meaning": "flag1: movsxd rdi,[rax+0xe8] (byte count)",
+        "pass": true
+      },
+      {
+        "va": "0x144e310a8",
+        "expected_hex": "4c8bb0e0000000",
+        "observed_hex": "4c8bb0e0000000",
+        "meaning": "flag1: mov r14,[rax+0xe0] (byte buffer ptr)",
+        "pass": true
+      },
+      {
+        "va": "0x144e310b3",
+        "expected_hex": "0f1080d0000000",
+        "observed_hex": "0f1080d0000000",
+        "meaning": "flag1: movups xmm0,[rax+0xd0] (16-byte prefix)",
+        "pass": true
+      },
+      {
+        "va": "0x144e31171",
+        "expected_hex": "4863b8c0000000",
+        "observed_hex": "4863b8c0000000",
+        "meaning": "flag0: movsxd rdi,[rax+0xc0] (byte count)",
+        "pass": true
+      },
+      {
+        "va": "0x144e31178",
+        "expected_hex": "4c8bb0b8000000",
+        "observed_hex": "4c8bb0b8000000",
+        "meaning": "flag0: mov r14,[rax+0xb8] (byte buffer ptr)",
+        "pass": true
+      },
+      {
+        "va": "0x144e31183",
+        "expected_hex": "0f1080a8000000",
+        "observed_hex": "0f1080a8000000",
+        "meaning": "flag0: movups xmm0,[rax+0xa8] (16-byte prefix)",
+        "pass": true
+      },
+      {
+        "va": "0x144e31121",
+        "expected_hex": "e8bab868fc",
+        "observed_hex": "e8bab868fc",
+        "meaning": "0x144e30f80: call 0x1414bc9e0 (TSet add 0x20-byte key) flag1",
+        "pass": true
+      },
+      {
+        "va": "0x144e311f1",
+        "expected_hex": "e8eab768fc",
+        "observed_hex": "e8eab768fc",
+        "meaning": "0x144e30f80: call 0x1414bc9e0 (TSet add 0x20-byte key) flag0",
+        "pass": true
+      },
+      {
+        "va": "0x144e3180a",
+        "expected_hex": "e8a11e0000",
+        "observed_hex": "e8a11e0000",
+        "meaning": "0x144e30f80: call 0x144e336b0 (release old refs)",
+        "pass": true
+      },
+      {
+        "va": "0x144e3192c",
+        "expected_hex": "e89ff0ffff",
+        "observed_hex": "e89ff0ffff",
+        "meaning": "0x144e30f80: call 0x144e309d0 (add new refs)",
+        "pass": true
+      },
+      {
+        "va": "0x144e3101d",
+        "expected_hex": "4863470848899c2478010000488b1f",
+        "observed_hex": "4863470848899c2478010000488b1f",
+        "meaning": "0x144e30f80: key loop starts, rbx=[rdi] soul ptrs",
+        "pass": true
+      },
+      {
+        "va": "0x144e30aab",
+        "expected_hex": "e850c4ffff",
+        "observed_hex": "e850c4ffff",
+        "meaning": "0x144e309d0: call 0x144e2cf00 (lookup key entry)",
+        "pass": true
+      },
+      {
+        "va": "0x144e30c45",
+        "expected_hex": "e8f669ffff",
+        "observed_hex": "e8f669ffff",
+        "meaning": "0x144e309d0: call 0x144e27640 (map add entry) absent-key path",
+        "pass": true
+      },
+      {
+        "va": "0x144e30c4a",
+        "expected_hex": "4c8bb7e8",
+        "observed_hex": "4c8bb7e8",
+        "meaning": "0x144e309d0: load qword [rdi+0x1e8] sequential id",
+        "pass": true
+      },
+      {
+        "va": "0x144e30c55",
+        "expected_hex": "49ffc6",
+        "observed_hex": "49ffc6",
+        "meaning": "0x144e309d0: inc r14 id",
+        "pass": true
+      },
+      {
+        "va": "0x144e30c66",
+        "expected_hex": "4c89b7e8",
+        "observed_hex": "4c89b7e8",
+        "meaning": "0x144e309d0: store qword [rdi+0x1e8] (this+0x1e8)",
+        "pass": true
+      },
+      {
+        "va": "0x144e30c6d",
+        "expected_hex": "4c89740220",
+        "observed_hex": "4c89740220",
+        "meaning": "0x144e309d0: store qword [rdx+rax+0x20] id into entry+0x20",
+        "pass": true
+      },
+      {
+        "va": "0x144e30c13",
+        "expected_hex": "e8386effff",
+        "observed_hex": "e8386effff",
+        "meaning": "0x144e309d0: call 0x144e27a50 existing-key TSet add",
+        "pass": true
+      },
+      {
+        "va": "0x144e30ce4",
+        "expected_hex": "e8676dffff",
+        "observed_hex": "e8676dffff",
+        "meaning": "0x144e309d0: call 0x144e27a50 new-key TSet add (entry+0x50)",
+        "pass": true
+      },
+      {
+        "va": "0x144e30d25",
+        "expected_hex": "e8365733fc",
+        "observed_hex": "e8365733fc",
+        "meaning": "0x144e309d0: call 0x141166460 event/delegate object (0x50)",
+        "pass": true
+      },
+      {
+        "va": "0x144e30e38",
+        "expected_hex": "e8d32ff2ff",
+        "observed_hex": "e8d32ff2ff",
+        "meaning": "0x144e309d0: call 0x144d53e10 broadcast on world+0x238",
+        "pass": true
+      },
+      {
+        "va": "0x144e30ec9",
+        "expected_hex": "e832c0ffff",
+        "observed_hex": "e832c0ffff",
+        "meaning": "0x144e309d0: call 0x144e2cf00 verify entry after broadcast",
+        "pass": true
+      },
+      {
+        "va": "0x144e2cf38",
+        "expected_hex": "488d4920",
+        "observed_hex": "488d4920",
+        "meaning": "0x144e2cf00: lea rcx,[rcx+0x20] -> returns entry+0x20",
+        "pass": true
+      },
+      {
+        "va": "0x144e2cf3c",
+        "expected_hex": "480f45c1",
+        "observed_hex": "480f45c1",
+        "meaning": "0x144e2cf00: cmovne rax,rcx (0 when index==-1)",
+        "pass": true
+      },
+      {
+        "va": "0x144e33892",
+        "expected_hex": "ff03",
+        "observed_hex": "ff03",
+        "meaning": "0x144e336b0: inc dword [rbx] (+0x1f0 map counter at entry+0x28)",
+        "pass": true
+      },
+      {
+        "va": "0x144e338e7",
+        "expected_hex": "0f85fa000000",
+        "observed_hex": "0f85fa000000",
+        "meaning": "0x144e336b0: jne multi-ref path (single ref falls through)",
+        "pass": true
+      },
+      {
+        "va": "0x144e33942",
+        "expected_hex": "e8d9070000",
+        "observed_hex": "e8d9070000",
+        "meaning": "0x144e336b0: call 0x144e34120 (take/remove entry, last ref)",
+        "pass": true
+      },
+      {
+        "va": "0x144e33951",
+        "expected_hex": "e8fa6165ff",
+        "observed_hex": "e8fa6165ff",
+        "meaning": "0x144e336b0: call 0x144489b50 broadcast (last ref)",
+        "pass": true
+      },
+      {
+        "va": "0x144e339f0",
+        "expected_hex": "e8db050000",
+        "observed_hex": "e8db050000",
+        "meaning": "0x144e336b0: call 0x144e33fd0 (remove one TSet weak ref)",
+        "pass": true
+      },
+      {
+        "va": "0x144e339ff",
+        "expected_hex": "e84c6165ff",
+        "observed_hex": "e84c6165ff",
+        "meaning": "0x144e336b0: call 0x144489b50 broadcast (multi ref)",
+        "pass": true
+      },
+      {
+        "va": "0x144e29244",
+        "expected_hex": "e8b763edff",
+        "observed_hex": "e8b763edff",
+        "meaning": "0x144e291f0: call 0x144cff600 (BCS_SoulIconLease class)",
+        "pass": true
+      },
+      {
+        "va": "0x144e2da08",
+        "expected_hex": "e823d1fdff",
+        "observed_hex": "e823d1fdff",
+        "meaning": "0x144e2d9e0: call 0x144e0ab30 multiplier provider",
+        "pass": true
+      },
+      {
+        "va": "0x144e2da51",
+        "expected_hex": "f20f2ad3f20f59d0",
+        "observed_hex": "f20f2ad3f20f59d0",
+        "meaning": "0x144e2d9e0: cvtsi2sd xmm2,ebx; mulsd xmm2,xmm0",
+        "pass": true
+      },
+      {
+        "va": "0x144e2da5c",
+        "expected_hex": "660f3a09da01",
+        "observed_hex": "660f3a09da01",
+        "meaning": "0x144e2d9e0: roundpd xmm3,xmm2,1 (imm=1: floor / toward -inf)",
+        "pass": true
+      },
+      {
+        "va": "0x144e2da62",
+        "expected_hex": "f20f5d1d26c7b201",
+        "observed_hex": "f20f5d1d26c7b201",
+        "meaning": "0x144e2d9e0: minsd xmm3,[0x14695a190]=2147483647.0",
+        "pass": true
+      },
+      {
+        "va": "0x144480680",
+        "expected_hex": "32c0c3cc",
+        "observed_hex": "32c0c3cc",
+        "meaning": "DemoBuild stub: xor al,al; ret; int3 (32 c0 c3 cc), not 33 c0 c3",
+        "pass": true
+      },
+      {
+        "va": "0x144cff600",
+        "expected_hex": "4c8bdc4883ec7884c90f859c00000048",
+        "observed_hex": "4c8bdc4883ec7884c90f859c00000048",
+        "meaning": "BCS_SoulIconLease class getter/registration func",
+        "pass": true
+      },
+      {
+        "va": "0x144d00740",
+        "expected_hex": "4c8bdc4883ec7884c90f85a300000048",
+        "observed_hex": "4c8bdc4883ec7884c90f85a300000048",
+        "meaning": "BCS_RewardEffect_AcquireSoul class getter/registration func",
+        "pass": true
+      },
+      {
+        "va": "0x147921218",
+        "expected_hex": "4200430053005f0053006f0075006c00490063006f006e004c006500610073006500",
+        "observed_hex": "4200430053005f0053006f0075006c00490063006f006e004c006500610073006500",
+        "meaning": "UTF-16 class name 'BCS_SoulIconLease'",
+        "pass": true
+      },
+      {
+        "va": "0x147911e20",
+        "expected_hex": "4200430053005f005200650077006100720064004500660066006500630074005f00410063007100750069007200650053006f0075006c00",
+        "observed_hex": "4200430053005f005200650077006100720064004500660066006500630074005f00410063007100750069007200650053006f0075006c00",
+        "meaning": "UTF-16 class name 'BCS_RewardEffect_AcquireSoul'",
+        "pass": true
+      }
+    ],
+    "call_edges": {
+      "0x144e30f80": {
+        "target_name": "SoulSubsystem_ResyncAssignmentKeys",
+        "count": 4,
+        "sites": [
+          {
+            "site": "0x144e2a643",
+            "pdata_container": {
+              "begin": "0x144e2a631",
+              "end": "0x144e2a667",
+              "size": 54
+            }
+          },
+          {
+            "site": "0x144e359ce",
+            "pdata_container": {
+              "begin": "0x144e357c0",
+              "end": "0x144e35a24",
+              "size": 612
+            }
+          },
+          {
+            "site": "0x144e5f768",
+            "pdata_container": {
+              "begin": "0x144e5f6e0",
+              "end": "0x144e5f79d",
+              "size": 189
+            }
+          },
+          {
+            "site": "0x144e7ea63",
+            "pdata_container": {
+              "begin": "0x144e7e9d5",
+              "end": "0x144e7eeed",
+              "size": 1304
+            }
+          }
+        ]
+      },
+      "0x144e33a40": {
+        "target_name": "SoulSubsystem_ReleaseAssignmentKeys",
+        "count": 4,
+        "sites": [
+          {
+            "site": "0x144e2a66d",
+            "pdata_container": {
+              "begin": "0x144e2a667",
+              "end": "0x144e2a684",
+              "size": 29
+            }
+          },
+          {
+            "site": "0x144e359de",
+            "pdata_container": {
+              "begin": "0x144e357c0",
+              "end": "0x144e35a24",
+              "size": 612
+            }
+          },
+          {
+            "site": "0x144e606d9",
+            "pdata_container": {
+              "begin": "0x144e606a0",
+              "end": "0x144e60760",
+              "size": 192
+            }
+          },
+          {
+            "site": "0x144e7f327",
+            "pdata_container": {
+              "begin": "0x144e7f2f0",
+              "end": "0x144e7f396",
+              "size": 166
+            }
+          }
+        ]
+      },
+      "0x144e309d0": {
+        "target_name": "SoulSubsystem_AddKeyRef",
+        "count": 1,
+        "sites": [
+          {
+            "site": "0x144e3192c",
+            "pdata_container": {
+              "begin": "0x144e31021",
+              "end": "0x144e3197b",
+              "size": 2394
+            }
+          }
+        ]
+      },
+      "0x144e336b0": {
+        "target_name": "SoulSubsystem_RemoveKeyRef",
+        "count": 5,
+        "sites": [
+          {
+            "site": "0x144e2affa",
+            "pdata_container": {
+              "begin": "0x144e2afdf",
+              "end": "0x144e2b028",
+              "size": 73
+            }
+          },
+          {
+            "site": "0x144e3180a",
+            "pdata_container": {
+              "begin": "0x144e31021",
+              "end": "0x144e3197b",
+              "size": 2394
+            }
+          },
+          {
+            "site": "0x144e31d9a",
+            "pdata_container": {
+              "begin": "0x144e319c0",
+              "end": "0x144e31de0",
+              "size": 1056
+            }
+          },
+          {
+            "site": "0x144e3364e",
+            "pdata_container": {
+              "begin": "0x144e33426",
+              "end": "0x144e336a1",
+              "size": 635
+            }
+          },
+          {
+            "site": "0x144e33f8a",
+            "pdata_container": {
+              "begin": "0x144e33f80",
+              "end": "0x144e33fb8",
+              "size": 56
+            }
+          }
+        ]
+      },
+      "0x144e319c0": {
+        "target_name": "SoulSubsystem_SweepExpiredRefs",
+        "count": 4,
+        "sites": [
+          {
+            "site": "0x144e2aa9d",
+            "pdata_container": {
+              "begin": "0x144e2aa86",
+              "end": "0x144e2af70",
+              "size": 1258
+            }
+          },
+          {
+            "site": "0x144e30fb8",
+            "pdata_container": {
+              "begin": "0x144e30f80",
+              "end": "0x144e30fca",
+              "size": 74
+            }
+          },
+          {
+            "site": "0x144e33a5b",
+            "pdata_container": {
+              "begin": "0x144e33a40",
+              "end": "0x144e33a70",
+              "size": 48
+            }
+          },
+          {
+            "site": "0x144e347e0",
+            "pdata_container": {
+              "begin": "0x144e347c0",
+              "end": "0x144e34856",
+              "size": 150
+            }
+          }
+        ]
+      },
+      "0x144e2cf00": {
+        "target_name": "SoulSubsystem_LookupKeyEntry",
+        "count": 2,
+        "sites": [
+          {
+            "site": "0x144e30aab",
+            "pdata_container": {
+              "begin": "0x144e30a5b",
+              "end": "0x144e30c1d",
+              "size": 450
+            }
+          },
+          {
+            "site": "0x144e30ec9",
+            "pdata_container": {
+              "begin": "0x144e30eac",
+              "end": "0x144e30f5b",
+              "size": 175
+            }
+          }
+        ]
+      },
+      "0x144e28180": {
+        "target_name": "SoulSubsystem_LookupKeyEntryRaw",
+        "count": 7,
+        "sites": [
+          {
+            "site": "0x144e27757",
+            "pdata_container": {
+              "begin": "0x144e27640",
+              "end": "0x144e27849",
+              "size": 521
+            }
+          },
+          {
+            "site": "0x144e2bcce",
+            "pdata_container": {
+              "begin": "0x144e2bc90",
+              "end": "0x144e2bce5",
+              "size": 85
+            }
+          },
+          {
+            "site": "0x144e2cf20",
+            "pdata_container": {
+              "begin": "0x144e2cf00",
+              "end": "0x144e2cf58",
+              "size": 88
+            }
+          },
+          {
+            "site": "0x144e2f4b8",
+            "pdata_container": {
+              "begin": "0x144e2f480",
+              "end": "0x144e2f5f1",
+              "size": 369
+            }
+          },
+          {
+            "site": "0x144e332cc",
+            "pdata_container": {
+              "begin": "0x144e3328f",
+              "end": "0x144e33426",
+              "size": 407
+            }
+          },
+          {
+            "site": "0x144e336f4",
+            "pdata_container": {
+              "begin": "0x144e336b0",
+              "end": "0x144e33718",
+              "size": 104
+            }
+          },
+          {
+            "site": "0x144e34143",
+            "pdata_container": {
+              "begin": "0x144e34120",
+              "end": "0x144e3415c",
+              "size": 60
+            }
+          }
+        ]
+      },
+      "0x144e27640": {
+        "target_name": "SoulSubsystem_MapAddKeyEntry",
+        "count": 2,
+        "sites": [
+          {
+            "site": "0x144e30c45",
+            "pdata_container": {
+              "begin": "0x144e30c1d",
+              "end": "0x144e30eac",
+              "size": 655
+            }
+          },
+          {
+            "site": "0x144e3519d",
+            "pdata_container": {
+              "begin": "0x144e349fe",
+              "end": "0x144e3576f",
+              "size": 3441
+            }
+          }
+        ]
+      },
+      "0x144e27a50": {
+        "target_name": "TSet_AddWeakRef",
+        "count": 6,
+        "sites": [
+          {
+            "site": "0x144e30c13",
+            "pdata_container": {
+              "begin": "0x144e30a5b",
+              "end": "0x144e30c1d",
+              "size": 450
+            }
+          },
+          {
+            "site": "0x144e30ce4",
+            "pdata_container": {
+              "begin": "0x144e30c1d",
+              "end": "0x144e30eac",
+              "size": 655
+            }
+          },
+          {
+            "site": "0x144e34c05",
+            "pdata_container": {
+              "begin": "0x144e349fe",
+              "end": "0x144e3576f",
+              "size": 3441
+            }
+          },
+          {
+            "site": "0x144e35274",
+            "pdata_container": {
+              "begin": "0x144e349fe",
+              "end": "0x144e3576f",
+              "size": 3441
+            }
+          },
+          {
+            "site": "0x144e35390",
+            "pdata_container": {
+              "begin": "0x144e349fe",
+              "end": "0x144e3576f",
+              "size": 3441
+            }
+          },
+          {
+            "site": "0x144e35562",
+            "pdata_container": {
+              "begin": "0x144e349fe",
+              "end": "0x144e3576f",
+              "size": 3441
+            }
+          }
+        ]
+      },
+      "0x144e33fd0": {
+        "target_name": "TSet_RemoveWeakRef",
+        "count": 1,
+        "sites": [
+          {
+            "site": "0x144e339f0",
+            "pdata_container": {
+              "begin": "0x144e33835",
+              "end": "0x144e33a0c",
+              "size": 471
+            }
+          }
+        ]
+      },
+      "0x144e34120": {
+        "target_name": "SoulSubsystem_MapTakeKeyEntry",
+        "count": 2,
+        "sites": [
+          {
+            "site": "0x144e2bd71",
+            "pdata_container": {
+              "begin": "0x144e2bd14",
+              "end": "0x144e2bfca",
+              "size": 694
+            }
+          },
+          {
+            "site": "0x144e33942",
+            "pdata_container": {
+              "begin": "0x144e33835",
+              "end": "0x144e33a0c",
+              "size": 471
+            }
+          }
+        ]
+      },
+      "0x144e2f480": {
+        "target_name": "SoulSubsystem_SettleKeyEntry",
+        "count": 4,
+        "sites": [
+          {
+            "site": "0x144e2cdb0",
+            "pdata_container": {
+              "begin": "0x144e2cd60",
+              "end": "0x144e2cdd4",
+              "size": 116
+            }
+          },
+          {
+            "site": "0x144e2ce9d",
+            "pdata_container": {
+              "begin": "0x144e2cde0",
+              "end": "0x144e2cef1",
+              "size": 273
+            }
+          },
+          {
+            "site": "0x144e30f35",
+            "pdata_container": {
+              "begin": "0x144e30eac",
+              "end": "0x144e30f5b",
+              "size": 175
+            }
+          },
+          {
+            "site": "0x144e34d89",
+            "pdata_container": {
+              "begin": "0x144e349fe",
+              "end": "0x144e3576f",
+              "size": 3441
+            }
+          }
+        ]
+      },
+      "0x144e291f0": {
+        "target_name": "MakeSoulIconLeaseObject",
+        "count": 2,
+        "sites": [
+          {
+            "site": "0x144e2a486",
+            "pdata_container": {
+              "begin": "0x144e2a3fa",
+              "end": "0x144e2a5a3",
+              "size": 425
+            }
+          },
+          {
+            "site": "0x144e35843",
+            "pdata_container": {
+              "begin": "0x144e357c0",
+              "end": "0x144e35a24",
+              "size": 612
+            }
+          }
+        ]
+      },
+      "0x144e2a3f0": {
+        "target_name": "BuildSearchAssignments",
+        "count": 2,
+        "sites": [
+          {
+            "site": "0x144d1c861",
+            "pdata_container": {
+              "begin": "0x144d1c7e0",
+              "end": "0x144d1c8b8",
+              "size": 216
+            }
+          },
+          {
+            "site": "0x144e2e762",
+            "pdata_container": {
+              "begin": "0x144e2e709",
+              "end": "0x144e2e789",
+              "size": 128
+            }
+          }
+        ]
+      },
+      "0x144e2ee00": {
+        "target_name": "MakeInteractPointRewardData",
+        "count": 3,
+        "sites": [
+          {
+            "site": "0x144d2453d",
+            "pdata_container": {
+              "begin": "0x144d244b0",
+              "end": "0x144d24673",
+              "size": 451
+            }
+          },
+          {
+            "site": "0x144e1b645",
+            "pdata_container": {
+              "begin": "0x144e1b565",
+              "end": "0x144e1b734",
+              "size": 463
+            }
+          },
+          {
+            "site": "0x144e1d064",
+            "pdata_container": {
+              "begin": "0x144e1cf61",
+              "end": "0x144e1d0c6",
+              "size": 357
+            }
+          }
+        ]
+      },
+      "0x144e15480": {
+        "target_name": "SearchMode_ActivateInteractPoints",
+        "count": 1,
+        "sites": [
+          {
+            "site": "0x144d1aeb1",
+            "pdata_container": {
+              "begin": "0x144d1ade0",
+              "end": "0x144d1af64",
+              "size": 388
+            }
+          }
+        ]
+      },
+      "0x144e2d9e0": {
+        "target_name": "SoulSubsystem_ComputeRequiredCoin",
+        "count": 3,
+        "sites": [
+          {
+            "site": "0x144d1f528",
+            "pdata_container": {
+              "begin": "0x144d1f4b0",
+              "end": "0x144d1f544",
+              "size": 148
+            }
+          },
+          {
+            "site": "0x144e29556",
+            "pdata_container": {
+              "begin": "0x144e29524",
+              "end": "0x144e29ab2",
+              "size": 1422
+            }
+          },
+          {
+            "site": "0x144e2f096",
+            "pdata_container": {
+              "begin": "0x144e2ee00",
+              "end": "0x144e2f189",
+              "size": 905
+            }
+          }
+        ]
+      }
+    },
+    "constants": {
+      "fallback_multiplier_f32_va": "0x146926338",
+      "fallback_multiplier_f32_value": 1.0,
+      "required_coin_max_f64_va": "0x14695a190",
+      "required_coin_max_f64_value": 2147483647.0,
+      "soul_icon_lease_class_registration_call": "0x144cff600 (from 0x144e29244)",
+      "reward_acquire_soul_class_registration_call": "0x144d00740 (from 0x144e2ee00)"
+    },
+    "checks": {
+      "byte_assertions_total": 40,
+      "byte_assertions_passed": 40,
+      "byte_assertions_failed": 0,
+      "functions_decoded": 17,
+      "functions_float_arith": [
+        "SoulSubsystem_ComputeRequiredCoin"
+      ],
+      "note": "Only 0x144e2d9e0 (RequiredCoin) has scalar float arithmetic; the key/ref/entry state pipeline functions have zero scalar float ops."
+    },
+    "ok": true
+  },
+  "emulation": {
+    "ok": true,
+    "tests_total": 5,
+    "tests_passed": 5,
+    "tests": [
+      {
+        "test": "key_build_0x144e30f80",
+        "entry_slice": "0x144e3101d..0x144e31212 (key construction loop; guards skipped by harness)",
+        "description": "Real game code builds 0x20-byte per-soul keys into local TSet. flag!=1 reads soul+0xa8..+0xc7; flag==1 reads soul+0xd0..+0xef.",
+        "modes": [
+          {
+            "flag": 0,
+            "field_offsets_read": "+0xa8 prefix, +0xb8 ptr, +0xc0 count",
+            "tset_inserts": 2,
+            "allocs": 0,
+            "memcpys": 2,
+            "frees": 2,
+            "keys": [
+              {
+                "prefix_hex": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+                "buffer_ptr": "0x20010000",
+                "count": 4,
+                "cap": 0,
+                "buffer_data_hex": "10111213",
+                "expected_prefix": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+                "expected_data": "10111213",
+                "pass": true
+              },
+              {
+                "prefix_hex": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1",
+                "buffer_ptr": "0x20010040",
+                "count": 5,
+                "cap": 0,
+                "buffer_data_hex": "1111121314",
+                "expected_prefix": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1",
+                "expected_data": "1111121314",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "flag": 1,
+            "field_offsets_read": "+0xd0 prefix, +0xe0 ptr, +0xe8 count",
+            "tset_inserts": 2,
+            "allocs": 0,
+            "memcpys": 2,
+            "frees": 2,
+            "keys": [
+              {
+                "prefix_hex": "e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0",
+                "buffer_ptr": "0x20010000",
+                "count": 3,
+                "cap": 0,
+                "buffer_data_hex": "202122",
+                "expected_prefix": "e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0",
+                "expected_data": "202122",
+                "pass": true
+              },
+              {
+                "prefix_hex": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+                "buffer_ptr": "0x20010040",
+                "count": 4,
+                "cap": 0,
+                "buffer_data_hex": "21212223",
+                "expected_prefix": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+                "expected_data": "21212223",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "test": "lookup_helper_0x144e2cf00",
+        "entry_slice": "0x144e2cf00 whole function (0x1414167a0 and 0x144e28180 stubbed)",
+        "description": "Returns entry+0x20 (the entry id field address) for a matching index, 0 if -1.",
+        "cases": [
+          {
+            "lookup_index": 2,
+            "rax": "0x10031170",
+            "expected": "0x10031170",
+            "pass": true
+          },
+          {
+            "lookup_index": -1,
+            "rax": "0x0",
+            "expected": "0x0",
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "test": "add_key_ref_0x144e309d0",
+        "entry_slice": "0x144e309d0 whole function (engine helpers stubbed; FObjectKey class guard uses fake class table)",
+        "description": "Absent key: map add -> id=++this+0x1e8 at entry+0x20 -> ref inserted into entry+0x50 TSet -> event object (vtable 0x14793d2b8, id at +0x48) -> broadcast world+0x238 -> bind/verify. Existing key with empty ref TSet only adds ref.",
+        "cases": [
+          {
+            "case": "new_key",
+            "pass": true,
+            "new_id_this_plus_1e8": 42,
+            "entry_id_at_plus_0x20": 42,
+            "map_add_calls": 1,
+            "tset_add_calls": 1,
+            "tset_add_target": "0x10030050",
+            "event_object_allocated": 1,
+            "event_qwords_0x00_to_0x48": [
+              "0x14793d2b8",
+              "0x0",
+              "0x1234",
+              "0x10003000",
+              "0x10003000",
+              "0x706050403020100",
+              "0xf0e0d0c0b0a0908",
+              "0x10006000",
+              "0x300000003",
+              "0x2a"
+            ],
+            "broadcast_calls": 1,
+            "broadcast_rcx": "0x10070238",
+            "bind_delegate_calls": 1,
+            "bind_delegate_id_r8": 42
+          },
+          {
+            "case": "existing_key_no_ref",
+            "pass": true,
+            "new_id_this_plus_1e8": 41,
+            "map_add_calls": 0,
+            "tset_add_calls": 1,
+            "tset_add_target": "0x10030050",
+            "event_object_allocated": 0,
+            "broadcast_calls": 0
+          }
+        ],
+        "pass": true
+      },
+      {
+        "test": "remove_key_ref_0x144e336b0",
+        "entry_slice": "0x144e336b0 whole function (hash/lookup/counter-map/broadcast stubbed; TSet scan runs on fake entry)",
+        "description": "Increments per-lease counter map (this+0x1f0 -> entry+0x28 int) on every matched ref removal; last live ref (count-free==1) takes whole key entry out of map and broadcasts; multi ref removes one TSet element and broadcasts.",
+        "cases": [
+          {
+            "case": "single_last_ref",
+            "pass": true,
+            "counter_at_this_plus_1f0_entry_plus_0x28": 6,
+            "remove_entry_calls": 1,
+            "remove_tset_elem_calls": 0,
+            "broadcast_calls": 1,
+            "broadcast_args": [
+              {
+                "rcx": "0x10003030",
+                "rdx": "0xaaaa",
+                "r8": "0x0"
+              }
+            ]
+          },
+          {
+            "case": "multi_ref_decrement",
+            "pass": true,
+            "counter_at_this_plus_1f0_entry_plus_0x28": 6,
+            "remove_entry_calls": 0,
+            "remove_tset_elem_calls": 1,
+            "broadcast_calls": 1,
+            "broadcast_args": [
+              {
+                "rcx": "0x10003030",
+                "rdx": "0xaaaa",
+                "r8": "0x0"
+              }
+            ]
+          },
+          {
+            "case": "missing_key",
+            "pass": true,
+            "counter_at_this_plus_1f0_entry_plus_0x28": 5,
+            "remove_entry_calls": 0,
+            "remove_tset_elem_calls": 0,
+            "broadcast_calls": 0,
+            "broadcast_args": []
+          }
+        ],
+        "pass": true
+      },
+      {
+        "test": "required_coin_0x144e2d9e0",
+        "entry_slice": "0x144e2d9e0 whole function (progress provider and __finite call stubbed; real FP math executes)",
+        "description": "RequiredCoin = floor(max(0, (int)soul+0xf0) * mult) via roundpd imm=1; mult = progress->0x144e0ab30->+0x40 f32 or 1.0 fallback; non-finite/negative mult falls back to 1.0; result min(2147483647.0), max(0.0), cvttsd2si.",
+        "cases": [
+          {
+            "case": "fallback_1.0_positive",
+            "progress_present": false,
+            "multiplier_f32": null,
+            "raw_soul_plus_0xf0": 50,
+            "expected": 50,
+            "observed": 50,
+            "pass": true
+          },
+          {
+            "case": "fallback_1.0_negative_source",
+            "progress_present": false,
+            "multiplier_f32": null,
+            "raw_soul_plus_0xf0": -7,
+            "expected": 0,
+            "observed": 0,
+            "pass": true
+          },
+          {
+            "case": "multiplier_1.5_7.5_to_10_floor",
+            "progress_present": true,
+            "multiplier_f32": 1.5,
+            "raw_soul_plus_0xf0": 7,
+            "expected": 10,
+            "observed": 10,
+            "pass": true
+          },
+          {
+            "case": "multiplier_1.5_13.5_to_13_floor",
+            "progress_present": true,
+            "multiplier_f32": 1.5,
+            "raw_soul_plus_0xf0": 9,
+            "expected": 13,
+            "observed": 13,
+            "pass": true
+          },
+          {
+            "case": "multiplier_0.5_0.5_to_0_floor",
+            "progress_present": true,
+            "multiplier_f32": 0.5,
+            "raw_soul_plus_0xf0": 1,
+            "expected": 0,
+            "observed": 0,
+            "pass": true
+          },
+          {
+            "case": "negative_multiplier_guarded_to_1.0",
+            "progress_present": true,
+            "multiplier_f32": -1.5,
+            "raw_soul_plus_0xf0": 10,
+            "expected": 10,
+            "observed": 10,
+            "pass": true
+          },
+          {
+            "case": "clamp_to_int32_max",
+            "progress_present": true,
+            "multiplier_f32": 1.5,
+            "raw_soul_plus_0xf0": 2147483647,
+            "expected": 2147483647,
+            "observed": 2147483647,
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
+    ],
+    "limitations": [
+      "Engine helpers (allocator, hash, weak pointer, TSet add, event factory, 0x144c88440 copy, broadcast, counter-map lookup) are stubbed by hooks.",
+      "0x144e30f80 key loop test starts at 0x144e3101d after the guard block; guards (class flags, this+0x240, assignment ptr) are covered statically.",
+      "Micro-emulation is host verification, not a game/console runtime trace."
+    ]
+  }
+}

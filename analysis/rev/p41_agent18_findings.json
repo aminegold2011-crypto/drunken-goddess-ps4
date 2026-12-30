@@ -1,0 +1,53 @@
+{
+  "scope": "p41 agent-18: U02 residual assignment/interact-point state pipeline",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "image_base": "0x140000000"
+  },
+  "static": {
+    "state_pipeline_functions": {
+      "0x144e30f80": "Resync keys for lease: sweep expired (0x144e319c0) -> build local 0x20-byte key TSet from soul array (+0xa8/+0xb8/+0xc0 for flag!=1, +0xd0/+0xe0/+0xe8 for flag==1) -> release lease refs from all matching entries via 0x144e336b0 -> increment this+0x1f0 lease counter -> add lease refs for each key via 0x144e309d0. No float weights.",
+      "0x144e33a40": "Sweep + release all key refs held by an old assignment object: scan this+0x198 entries whose +0x50 TSet contains old lease weak ptr; copy keys; increment this+0x1f0 lease counter per removed key; call 0x144e336b0 per key. No float weights.",
+      "0x144e309d0": "Add lease ref for one key: guards; lookup this+0x198 via 0x144e2cf00. Absent: 0x144e27640 map add; id = ++*(this+0x1e8) stored at entry+0x20; insert lease weak ref into entry+0x50 TSet (0x144e27a50); allocate 0x50 event object (vtable 0x14793d2b8; weak subsystem pair +0x18..+0x27, key copy +0x28..+0x47, id +0x48); broadcast via 0x144d53e10(world+0x238,...); verify lookup; store event handle at entry+0x28/+0x30; 0x144e2f480 post-broadcast settle. Existing: scan entry+0x50 TSet by lease weak key, return if present, else insert into entry+0x50. No float weights.",
+      "0x144e336b0": "Remove lease ref for one key: lookup; scan entry+0x50 TSet for lease weak key; increment this+0x1f0 counter entry+0x28; resolve delegate object (entry+0x28 -> 0x142ecfbb0 class 0x144c31740); if live refs (count-free)==1 take whole entry out of map (0x144e34120) and broadcast 0x144489b50; else remove one TSet element (0x144e33fd0) and broadcast.",
+      "0x144e319c0": "Sweep this+0x198 entries; for each entry iterate +0x50 TSet, drop elements where 0x141505fd0(weakptr+0x10) reports expired; collect key+weak copies stride 0x28 and call 0x144e336b0 for remaining live refs.",
+      "0x144e2cf00": "Hash key (0x1414167a0) + table lookup (0x144e28180) over stride-0xa8 map at this+0x198; returns entry+0x20 (id field pointer) or 0.",
+      "0x144e291f0": "UObject construction thunk: calls class getter 0x144cff600 whose class name string is 'BCS_SoulIconLease' at 0x147921218, constructs object (outer=param_1, param3=0x40); NOT an array constructor (corrects agent-41)."
+    },
+    "data_layout": {
+      "this+0x198": "TSet/Map (stride 0xa8 entries): +0x00 key (0x20 bytes), +0x20 sequential qword id, +0x28 event/delegate handle/object (qword), +0x30 TArray/struct (0x20 bytes), +0x50 TSet of lease weak refs (0x50-byte TSet, elements stride 0x28: weak key 8 bytes at +0x00/+0x04, 0x18-byte payload at +0x08..+0x1f (weak/pair copies), next int at +0x20), +0xa0 hash chain next int.",
+      "this+0x1e8": "qword next sequential key-entry id (incremented on new entry).",
+      "this+0x1f0": "Map (stride 0x38) keyed by 8-byte lease weak ptr pair at +0/+0x04, int counter at +0x28 incremented per key added/removed/reapplied.",
+      "this+0x240": "byte flag guarding 0x144e30f80 / 0x144e309d0.",
+      "key_0x20": "{16-byte prefix from soul+0xa8 (flag!=1) or +0xd0 (flag==1); byte buffer ptr at +0x10 deep-copied from soul+0xb8 (count +0xc0) or soul+0xe0 (count +0xe8); +0x18 count; +0x1c capacity}. Structurally an FString-like 16-byte prefix + TArray<uint8>-like buffer; exact asset property names not yet mapped (hypothesis: FString/soft tag + byte blob)."
+    },
+    "interact_point_reward_bridge": {
+      "0x144e2ee00": "Copies soul+0x40/+0x48, +0x50/+0x58, +0x60/+0x68, +0x80/+0x88, +0x90/+0x98 into 16-byte ref-counted descriptor pairs at out+0x00.. out+0x78; duplicates soul+0x40/+0x48 into out+0x50; selects soul+0x50 or +0x70 pair by 0x141205d30(soul+0x70) into out+0x60; stores 0x0100 at out+0x80; builds TArray at out+0x88 with new BCS_RewardEffect_AcquireSoul (class reg 0x144d00740) whose +0x60 = qword soul+0x34; out+0xa8 = 0x144e2d9e0 RequiredCoin; out+0xac = qword soul+0x34 (SoulID copy).",
+      "0x144e2d9e0": "RequiredCoin (int) = floor(max(0,(int)soul+0xf0) * mult) via ROUNDPD imm=1; mult from progress->0x144e0ab30+0x40 f32, fallback 1.0 at 0x146926338, guarded finite/>=0, clamped to 2147483647.0 (0x14695a190).",
+      "0x144e15480": "ActivateInteractPoints: resets actor+0x2f0..0x39f fields for all actors at this+0xb0; then for each set bit in stride-200 record TSet, matches actor with *(char*)(actor+0x2a8)==record[0], copies eight 16-byte descriptor pairs (actor+0x2f0..0x36f), byte flags (+0x370/+0x371), TArray at +0x378 (ptr/count/max +0x380/+0x384), qwords +0x388/+0x390 and +0x398 / +0x39c; calls 0x144d19c10(actor).",
+      "0x144d26590": "RefreshSoulInteractPoints: for each search actor record (stride 0x14: weak actor +0, soul id +8, flag +0x10), predicate 0x144e2a800; if eligible resolves soul 0x144e2d440, calls 0x144e2ee00, moves reward effect TArray from temp+0x88 into actor+0x378 (count actor+0x380).",
+      "relation_to_U02": "The assignment state pipeline (0x144e30f80/309d0/336b0/33a40) operates only on 0x20-byte keys, weak refs, ids and integer counters. Reward derivation and RequiredCoin happen later in 0x144e2ee00/0x144e2d9e0 when building interact-point data. No per-soul draw weight is consumed in these functions."
+    },
+    "draw_weight_note": "Cooked soul assets expose DrawWeight (54 assets: 10/5/15/20 values, draw_series_counts), RequiredCoin, bGuaranteedWhenAvailable, FixedSpotCandidates, AppearCondition. DrawWeight is asset-side only; it is not read in the state pipeline; its consumer must be the draw selection path (agent-13 / 0x144e2c080 territory) - not rechecked here.",
+    "dossier_corrections": [
+      "0x144e291f0 is the BCS_SoulIconLease UObject construction thunk (calls 0x144cff600), not an Array constructor.",
+      "0x144e30f80 and 0x144e33a40 are lease key-ref resync/release pipelines over a stride-0xa8 map (+0x198) and per-lease integer counter map (+0x1f0); they do not compute or merge per-soul float weights.",
+      "DemoBuild stub 0x144480680 bytes are 32 c0 c3 cc (xor al,al; ret; int3), not 33 c0 c3.",
+      "Entry+0x50 is the only lease-weak-ref TSet in the stride-0xa8 entry; 0x144e2cf00 returns entry+0x20, so +0x30 offsets relative to that pointer are entry+0x50."
+    ]
+  },
+  "probe": {
+    "check_ok": true,
+    "emulation_ok": true,
+    "emulation_tests_passed": 5,
+    "emulation_tests_total": 5
+  },
+  "limitations": [
+    "Exact cooked-asset property names for soul+0xa8/+0xb8 and +0xd0/+0xe0 are unconfirmed; struct layout and field offsets are statically and dynamically verified.",
+    "Function ranges for 0x144e30f80/0x144e33a40/0x144e309d0/0x144e336b0 come from terminal disassembly; pdata rows cover only leading fragments (recorded in probe JSON).",
+    "Direct call-edge scan cannot see vtable/indirect references.",
+    "No PS4 hardware or runtime capture was performed; this is static + host Unicorn evidence."
+  ]
+}
