@@ -19,10 +19,10 @@
     "before_files_with_errors": 223,
     "before_zero_error_files": 165,
     "before_zero_error_zero_markers": 136,
-    "after_errors": 15913,
-    "after_files_with_errors": 221,
-    "after_zero_error_files": 167,
-    "after_zero_error_zero_markers": 138,
+    "after_errors": 15872,
+    "after_files_with_errors": 220,
+    "after_zero_error_files": 168,
+    "after_zero_error_zero_markers": 139,
     "other_files_changed_diagnostics": 0
   },
   "overrides": [
@@ -53,7 +53,29 @@
         "Boxed numeric operand types for {0}/{1} were lost; integral double values render identically with integer operands.",
         "FitToWidth inlined by Cpp2IL in OnCalendarChanged; reconstructed as the same private helper call."
       ]
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LogSystem.cs",
+      "source_rel": "LogSystem.cs",
+      "bytes": 4496,
+      "sha256": "a719e6023cc6a938fbabcd3900bac1d9deab8825eb06d595bb9fa1fd62078342",
+      "errors_before": 41,
+      "errors_after": 0,
+      "markers_after": 0,
+      "evidence": "ILSpy IL type LogSystem: LogEntry ctor stores obj/text/Time.time/index; Awake destroys duplicate gameObject or assigns instance; LogIncrease/LogDecrease/LogSpecial guard instance and call AddLog/AddSpecialLog; AddLog builds \"log_\"+statName+(\"_increase\"/\"_decrease\"), LanguageManager.GetText formatted with {VALUE}, \"<color=#{0}>{1}</color>\" via ColorUtility.ToHtmlStringRGB(isIncrease?increaseColor:decreaseColor) and rounded value, Replace({VALUE}), Instantiate(logTextPrefab, logContainer), Text.text, list add, maxLogCount overflow -> ForceRemoveTopLog, StartCoroutine(RemoveLogAfterTime); AddSpecialLog does string.Format(LanguageManager.GetText(logKey), args) then same add/coroutine path; ForceRemoveTopLog removes index 0 and Destroy(logObject); iterator fields in <RemoveLogAfterTime>d__17/<RemoveTopLog>d__18 pin WaitForSeconds(logLifetime), Contains polling every 0.1s, StartCoroutine(RemoveTopLog), CanvasGroup Get/AddComponent, fade timer with Clamp01, alpha=1-t, conditional RemoveAt(0), Destroy, WaitForSeconds(0.1); ctor defaults logLifetime=20, fadeSpeed=2, maxLogCount=8, new List<LogEntry>().",
+      "hypotheses": [
+        "LogDecrease transform reconstructed as Mathf.Abs(value): lifted IL applies a sign-clearing mask with a lost constant (unmanaged memory load [181F44CD0]) and passes isIncrease=false to red decrease log.",
+        "increaseColor/decreaseColor ctor defaults are lost unmanaged Color loads ([181F44E30]/[181F44E20]); used Color.green/Color.red as conventional defaults; any serialized scene/prefab values override them.",
+        "Cpp2IL inlined the LogEntry constructor into AddLog/AddSpecialLog and emitted NullReferenceException throw blocks for captured-local null checks; reconstructed with new LogEntry(...) plus equivalent null guards.",
+        "Rounded value reconstructed as Mathf.RoundToInt from lifted +/-0.5 branch and cvttss2si; format string \"<color=#{0}>{1}</color>\" is IL-pinned."
+      ]
     }
   ],
-  "markers_checked": ["NoteDecompilerIssue", "//IL_", "Cpp2IL", "Method not found", "Unmanaged memory"]
+  "markers_checked": [
+    "NoteDecompilerIssue",
+    "//IL_",
+    "Cpp2IL",
+    "Method not found",
+    "Unmanaged memory"
+  ]
 }

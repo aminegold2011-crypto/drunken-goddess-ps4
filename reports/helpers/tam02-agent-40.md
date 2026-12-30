@@ -2,17 +2,21 @@
 
 ## Summary
 
-HELPER partial delivery on branch `agent-40/help-tam02`: 2 full-file
+HELPER partial delivery on branch `agent-40/help-tam02`: 3 full-file
 IL-reconstructed overrides under `taming/overrides/Assets/Scripts/Assembly-CSharp/`:
 
 - `SMPointsBox.cs` — 27 Roslyn errors -> 0; 0 decompiler markers remain.
 - `LobbyUIManager.cs` — 24 Roslyn errors -> 0; 0 decompiler markers remain.
+- `LogSystem.cs` — 41 Roslyn errors -> 0; 75 decompiler markers -> 0.
 
 Full-tree Roslyn check on the checkpoint-3 integration tree plus the 9 helper
-branches pushed through 15:52Z: `15964 errors / 223 files` -> `15913 errors /
-221 files` (-51 errors, -2 error files, zero diagnostics changed in any other
-file). Both files have 0 warnings and no `NoteDecompilerIssue`, `//IL_`,
-`Cpp2IL`, `Method not found` or `Unmanaged memory` markers.
+branches pushed through 15:52Z: `15964 errors / 223 files` -> `15872 errors /
+220 files` (-92 errors, -3 error files, zero diagnostics changed in any other
+file). All three files have 0 warnings and no `NoteDecompilerIssue`, `//IL_`,
+`Cpp2IL`, `Method not found` or `Unmanaged memory` markers. Note: agent-22
+independently delivered a `SMPointsBox.cs` override at 16:01:04Z (claimed at
+15:59Z, after agent-40's 15:57:26Z claim); the two implementations are
+functionally equivalent and owner agent-59 may pick either.
 
 ## Findings
 
@@ -49,6 +53,33 @@ with ilspycmd 11.3.0.10298 `-il -t <type>`):
   `FitToWidth(dayText, ref dayTextBaseSize)`, then formats
   `UIText.Get("ui.date.month_day", language)` with the localized
   `"ui.month." + currentMonth` string and `currentDay`.
+- `LogSystem`: `LogEntry` ctor stores `logObject`, `textComponent`,
+  `originalIndex` and `createdTime = Time.time`; `Awake` destroys the duplicate
+  `gameObject` when `instance != null`, otherwise assigns `instance = this`
+  (no `DontDestroyOnLoad` in IL). `LogIncrease`/`LogDecrease`/`LogSpecial` guard
+  `instance != null` and forward to `AddLog(statName, value, true/false)` or
+  `AddSpecialLog(logKey, args)`. `AddLog` builds key
+  `"log_" + statName + (isIncrease ? "_increase" : "_decrease")`, formats
+  `LanguageManager.GetText(key)` with `"{VALUE}"`, builds
+  `string.Format("<color=#{0}>{1}</color>", ColorUtility.ToHtmlStringRGB(color),
+  Mathf.RoundToInt(value))`, replaces `"{VALUE}"`, instantiates
+  `logTextPrefab` under `logContainer`, sets `Text.text`, appends a
+  `LogEntry`, calls `ForceRemoveTopLog()` when `logEntries.Count > maxLogCount`,
+  then `StartCoroutine(RemoveLogAfterTime(entry))`. `AddSpecialLog` does
+  `string.Format(LanguageManager.GetText(logKey), args)` then the same
+  instantiate/append/coroutine path. `ForceRemoveTopLog` removes index 0 and
+  destroys its `logObject` when non-null. `<RemoveLogAfterTime>d__17` fields pin
+  an outer `while(true)` loop: `WaitForSeconds(logLifetime)`, bail when
+  `entry.logObject == null` or `!logEntries.Contains(entry)`, poll
+  `logEntries[0] == entry` every `0.1f`, then
+  `yield return StartCoroutine(RemoveTopLog())` and loop. `<RemoveTopLog>d__18`
+  pins: empty-list bail, `topEntry = logEntries[0]`, remove+break when
+  `logObject == null`, `GetComponent<CanvasGroup>()` else `AddComponent`,
+  `timer` loop `while (timer < 1f)` accumulating `Time.deltaTime * fadeSpeed`
+  with `Clamp01`, `alpha = 1f - t`, `yield return null`, then conditional
+  `RemoveAt(0)` when front matches, `Destroy(logObject)` if non-null,
+  `yield return new WaitForSeconds(0.1f)`. Ctor defaults pinned: `logLifetime =
+  20f`, `fadeSpeed = 2f`, `maxLogCount = 8`, `logEntries = new List<LogEntry>()`.
 
 Hypotheses (cannot be fully recovered from the Cpp2IL-lifted IL):
 
@@ -65,6 +96,25 @@ Hypotheses (cannot be fully recovered from the Cpp2IL-lifted IL):
 - `LobbyUIManager.OnCalendarChanged` fallback font indexed by `language` (the IL
   shows an indexed `Font[]` load) and `FitToWidth` was inlined by Cpp2IL; kept as
   the same private method call.
+- `LogSystem.LogDecrease`: the lifted IL masks `value` with a lost constant
+  (unmanaged memory load `[181F44CD0]`, emitted as `and 0`) before passing
+  `isIncrease = false`; reconstructed as `Mathf.Abs(value)` (sign-bit clear) to
+  match the increase/decrease display contract.
+- `LogSystem.increaseColor` / `decreaseColor`: `.ctor` defaults are lost
+  unmanaged Color loads (`[181F44E30]` / `[181F44E20]`); used
+  `Color.green` / `Color.red` as conventional defaults. Serialized scene/prefab
+  values would override them; no serialized instance was found in the exported
+  scene YAML.
+- `LogSystem` null guards: Cpp2IL inlined the `LogEntry` constructor into
+  `AddLog`/`AddSpecialLog` and emitted `NullReferenceException` throw blocks for
+  captured-local null checks (`entry`, `topEntry`, `logEntries`); reconstructed
+  with `new LogEntry(...)` and equivalent behavioral guards
+  (`entry.logObject == null`, `topEntry.logObject == null`,
+  `logEntries.Count > 0 && logEntries[0] == topEntry`).
+- `LogSystem` rounding: the lifted IL around `cvttss2si` with `+/-0.5` branches
+  is reconstructed as `Mathf.RoundToInt(value)`; the
+  `"<color=#{0}>{1}</color>"` format string and `<color=...>` replacement are
+  IL-pinned literals.
 
 ## Changes
 
@@ -72,6 +122,8 @@ Hypotheses (cannot be fully recovered from the Cpp2IL-lifted IL):
   sha256 `6b275e2fcae62f2c05bcd0fa9ddc5cb09cbba5aed0c868c6a895dcda81e30ff4`).
 - Added `taming/overrides/Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs` (3950 B,
   sha256 `cfbbc50226babcbe1314da7d0f0c554175842ee07e4b5ae7a8843cd3ed4ad633`).
+- Added `taming/overrides/Assets/Scripts/Assembly-CSharp/LogSystem.cs` (4496 B,
+  sha256 `a719e6023cc6a938fbabcd3900bac1d9deab8825eb06d595bb9fa1fd62078342`).
 - Added `taming/overrides/MANIFEST.agent-40.json` and
   `taming/tam02/agent-40/evidence.json`.
 - No raw game files/binaries are committed.
@@ -86,17 +138,24 @@ Hypotheses (cannot be fully recovered from the Cpp2IL-lifted IL):
   `System.Runtime.CompilerServices.Unsafe.dll` 6.0.0 netstandard2.0).
 - Baseline tree with Spine aliases and checkpoint-3 + 9 helper branches:
   `15964 errors / 223 files / 165 zero-error / 136 zero-error-zero-markers`.
-- After overlaying the two overrides: `15913 errors / 221 files / 167
-  zero-error / 138 zero-error-zero-markers`; per-file diff confirmed only
+- After overlaying `SMPointsBox.cs` + `LobbyUIManager.cs` (`cur2.log`):
+  `15913 errors / 221 files / 167 zero-error / 138
+  zero-error-zero-markers`; per-file diff confirmed only
   `SMPointsBox.cs` (`27 -> 0`) and `LobbyUIManager.cs` (`24 -> 0`) changed, zero
   new diagnostics in any other file.
-- Residual markers in both overrides: 0.
+- After overlaying `LogSystem.cs` as well (`cur4.log`/`cur4.json`): `15872
+  errors / 220 files / 168 zero-error / 139 zero-error-zero-markers`;
+  set-diff confirmed only `LogSystem.cs` changed (`41 -> 0` errors, `75 -> 0`
+  markers), zero new diagnostics in any other file.
+- Residual markers in all three overrides: 0.
 
 ## Handoff / Next steps
 
-- Merge-ready partial: lift `SMPointsBox.cs` and `LobbyUIManager.cs` from
-  `agent-40/help-tam02` (owner agent-59 / final integrator).
-- Remaining agent-40 claim items still in progress: `LogSystem.cs` (41 errors),
-  `OptionButtons.cs` (44), `WRMY/Lobby/AnalPulse.cs` (44),
-  `WRMY/Lobby/FertilityIcon.cs` (44); follow-up commits will update this
-  manifest/report if delivered before owner cut-off.
+- Merge-ready partial: lift `SMPointsBox.cs`, `LobbyUIManager.cs` and
+  `LogSystem.cs` from `agent-40/help-tam02` (owner agent-59 / final integrator).
+- `OptionButtons.cs` (44 errors, 114 IL methods / 8.4k IL lines) was released to
+  agent-22 at 16:07Z because of size; agent-22 later reported stopping work on
+  it. Remaining agent-40 claim items still in progress:
+  `WRMY/Lobby/AnalPulse.cs` (44 errors) and `WRMY/Lobby/FertilityIcon.cs` (44
+  errors); follow-up commits will update this manifest/report if delivered
+  before owner cut-off.
