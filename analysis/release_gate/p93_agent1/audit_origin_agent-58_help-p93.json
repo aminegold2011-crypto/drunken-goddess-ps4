@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "detail": "reports/tasks/p93.md missing on git-ref:origin/agent-58/help-p93@3ca8518de6a1",
+      "group": "report",
+      "id": "report.exists",
+      "ok": false,
+      "status": "pending"
+    },
+    {
+      "detail": "no committed final single-file delivery metadata under reports/evidence/p93 (build_info=False)",
+      "group": "final",
+      "id": "final.delivery_metadata",
+      "ok": false,
+      "status": "pending"
+    },
+    {
+      "detail": "no final delivery JSON (sha256/size/url/label) committed",
+      "group": "delivery",
+      "id": "delivery.present",
+      "ok": false,
+      "status": "pending"
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 0,
+    "pending": 3,
+    "total": 3,
+    "warnings": 0
+  },
+  "declared_pkg_sha256": null,
+  "evidence": {},
+  "exit_code": 5,
+  "extra": {},
+  "failures": [],
+  "final_release_checked": false,
+  "generated_utc": "2026-12-30T20:46:28Z",
+  "pending": [
+    {
+      "detail": "reports/tasks/p93.md missing on git-ref:origin/agent-58/help-p93@3ca8518de6a1",
+      "group": "report",
+      "id": "report.exists",
+      "ok": false,
+      "status": "pending"
+    },
+    {
+      "detail": "no committed final single-file delivery metadata under reports/evidence/p93 (build_info=False)",
+      "group": "final",
+      "id": "final.delivery_metadata",
+      "ok": false,
+      "status": "pending"
+    },
+    {
+      "detail": "no final delivery JSON (sha256/size/url/label) committed",
+      "group": "delivery",
+      "id": "delivery.present",
+      "ok": false,
+      "status": "pending"
+    }
+  ],
+  "report_hash_tokens": 0,
+  "schema": "dgps4.p93.agent1-release-consistency/1",
+  "target": "git-ref:origin/agent-58/help-p93@3ca8518de6a1",
+  "verdict": "PENDING_FINAL",
+  "warnings": []
+}

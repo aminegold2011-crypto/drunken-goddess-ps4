@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "detail": "reports/tasks/p93.md missing on git-ref:origin/agent-51/p93@a8fc9f2a99a2",
+      "group": "report",
+      "id": "report.exists",
+      "ok": false,
+      "status": "pending"
+    },
+    {
+      "detail": "release_metadata/build-info.txt has split_release=1 (split parts, forbidden); release_metadata build-info pkg_sha256=50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e is a stale/superseded PKG (old a51 8-extra split candidate PKG (2,578,644,992 B)); release_metadata build-info extra_asset_file_count=8 != 321 (old minimal staging, not runtime-complete); release_metadata/release-manifest.json lists split parts ['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa', 'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab']; reports/evidence/p93/verify_p30_release_v21_artifact.json: p30 verdict=PASS for stale PKG 50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e (old a51 8-extra split candidate PKG (2,578,644,992 B))",
+      "group": "final",
+      "id": "final.not_published_stale_evidence",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "no final delivery JSON (sha256/size/url/label) committed",
+      "group": "delivery",
+      "id": "delivery.present",
+      "ok": false,
+      "status": "pending"
+    },
+    {
+      "detail": "checked=2 mismatches=['build-info.txt: actual=41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3/2547 manifest=21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4/2575']",
+      "group": "metadata",
+      "id": "release_manifest.file_hashes_match",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "entries=6 checked=3 mismatches=['build-info.txt: actual=41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3 sums=21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4']",
+      "group": "metadata",
+      "id": "sha256sums.match_committed_files",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "missing_in_sums=[]",
+      "group": "metadata",
+      "id": "sha256sums.covers_manifest_files",
+      "ok": true,
+      "status": "ok"
+    }
+  ],
+  "counts": {
+    "failed": 3,
+    "passed": 1,
+    "pending": 2,
+    "total": 6,
+    "warnings": 0
+  },
+  "declared_pkg_sha256": null,
+  "evidence": {},
+  "exit_code": 1,
+  "extra": {},
+  "failures": [
+    {
+      "detail": "release_metadata/build-info.txt has split_release=1 (split parts, forbidden); release_metadata build-info pkg_sha256=50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e is a stale/superseded PKG (old a51 8-extra split candidate PKG (2,578,644,992 B)); release_metadata build-info extra_asset_file_count=8 != 321 (old minimal staging, not runtime-complete); release_metadata/release-manifest.json lists split parts ['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa', 'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab']; reports/evidence/p93/verify_p30_release_v21_artifact.json: p30 verdict=PASS for stale PKG 50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e (old a51 8-extra split candidate PKG (2,578,644,992 B))",
+      "group": "final",
+      "id": "final.not_published_stale_evidence",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "checked=2 mismatches=['build-info.txt: actual=41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3/2547 manifest=21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4/2575']",
+      "group": "metadata",
+      "id": "release_manifest.file_hashes_match",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "entries=6 checked=3 mismatches=['build-info.txt: actual=41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3 sums=21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4']",
+      "group": "metadata",
+      "id": "sha256sums.match_committed_files",
+      "ok": false,
+      "status": "fail"
+    }
+  ],
+  "final_release_checked": false,
+  "generated_utc": "2026-12-30T20:46:22Z",
+  "pending": [
+    {
+      "detail": "reports/tasks/p93.md missing on git-ref:origin/agent-51/p93@a8fc9f2a99a2",
+      "group": "report",
+      "id": "report.exists",
+      "ok": false,
+      "status": "pending"
+    },
+    {
+      "detail": "no final delivery JSON (sha256/size/url/label) committed",
+      "group": "delivery",
+      "id": "delivery.present",
+      "ok": false,
+      "status": "pending"
+    }
+  ],
+  "report_hash_tokens": 0,
+  "schema": "dgps4.p93.agent1-release-consistency/1",
+  "target": "git-ref:origin/agent-51/p93@a8fc9f2a99a2",
+  "verdict": "FAIL",
+  "warnings": []
+}

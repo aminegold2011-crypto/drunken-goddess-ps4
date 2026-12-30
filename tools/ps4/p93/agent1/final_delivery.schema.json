@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "dgps4.p93.final-delivery/1 - final single-file PKG v2.1 host delivery metadata",
+  "type": "object",
+  "required": ["schema", "name", "size", "sha256", "downloadPage"],
+  "properties": {
+    "schema": {"const": "dgps4.p93.final-delivery/1"},
+    "name": {"type": "string", "description": "uploaded single .pkg filename (must end .pkg; no part-aa/part-ab; no TEST-INCOMPLETE/interim)"},
+    "size": {"type": "integer", "minimum": 1, "description": "exact uploaded byte size (also accepted as bytes)"},
+    "bytes": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "streaming SHA-256 of the single uploaded full .pkg"},
+    "md5": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "downloadPage": {"type": "string", "description": "host download page URL (e.g. https://gofile.io/d/XXXXXXXX)"},
+    "directLink": {"type": "string"},
+    "url": {"type": "string", "description": "alias for downloadPage"},
+    "host": {"type": "string"},
+    "label": {"type": "string", "description": "human label; must not contain TEST-INCOMPLETE or interim"},
+    "uploaded_utc": {"type": "string"},
+    "prepared_movies_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "staged uniform720 prepared_movies_manifest.json sha256; must NOT equal stale action-policy 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"},
+    "embedded_elf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "expected final p92 GNM-ON ELF sha256 (be81fbd2... or 277b75e1...)"},
+    "notes": {"type": "string"}
+  }
+}
