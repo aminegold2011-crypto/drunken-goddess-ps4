@@ -1,0 +1,1227 @@
+{
+  "schema": "dgps4.p93.agent58-staging-gaps/1",
+  "tool": "tools/ps4/release_gate/audit_interim_staging_gaps_agent58.py",
+  "generated_utc": "2026-12-30T19:45:18Z",
+  "extract_root": "C:\\dgps4-a58\\work_p93\\interim_gofile\\extract\\uroot",
+  "expect_gaps": "interim",
+  "verdict": "INTERIM_STAGING_GAPS_CONFIRMED",
+  "exit_code": 0,
+  "summary": {
+    "passed": 111,
+    "failed": 0,
+    "total": 111,
+    "groups": {
+      "inputs": {
+        "passed": 1,
+        "failed": 0,
+        "total": 1
+      },
+      "boot_files": {
+        "passed": 5,
+        "failed": 0,
+        "total": 5
+      },
+      "manifest_copies": {
+        "passed": 10,
+        "failed": 0,
+        "total": 10
+      },
+      "movies": {
+        "passed": 95,
+        "failed": 0,
+        "total": 95
+      }
+    }
+  },
+  "gaps": {
+    "missing_boot_files": [
+      "analysis/gameplay/blueprint_probe.json",
+      "analysis/gameplay/extracted/event_scripts/title.json",
+      "analysis/video/video_inventory.json"
+    ],
+    "wrong_boot_files": [],
+    "movies": {
+      "entry_count": 85,
+      "mismatch_indices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        51,
+        68,
+        69,
+        70,
+        83,
+        84
+      ],
+      "manifest_output_bytes": 376766973,
+      "actual_movie_bytes": 118386369,
+      "dims_histogram": {
+        "1280x720": 85
+      }
+    },
+    "manifest_copies": {
+      "copies": [
+        {
+          "relpath": "movies/prepared_movies_manifest.json",
+          "present": true,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "bytes": 165744
+        },
+        {
+          "relpath": "analysis/video/prepared_movies_manifest.json",
+          "present": true,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "bytes": 165744
+        },
+        {
+          "relpath": "assets/prepared_movies_manifest.json",
+          "present": true,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "bytes": 165744
+        }
+      ],
+      "unique_hashes": [
+        "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      ]
+    }
+  },
+  "details": {
+    "manifests": {
+      "copies": [
+        {
+          "relpath": "movies/prepared_movies_manifest.json",
+          "present": true,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "bytes": 165744
+        },
+        {
+          "relpath": "analysis/video/prepared_movies_manifest.json",
+          "present": true,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "bytes": 165744
+        },
+        {
+          "relpath": "assets/prepared_movies_manifest.json",
+          "present": true,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "bytes": 165744
+        }
+      ],
+      "unique_hashes": [
+        "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      ]
+    },
+    "movies": {
+      "manifest_present": true,
+      "manifest_output_bytes": 376766973,
+      "actual_movie_bytes": 118386369,
+      "entry_count": 85,
+      "mismatch_indices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        51,
+        68,
+        69,
+        70,
+        83,
+        84
+      ],
+      "missing_indices": [],
+      "dims_histogram": {
+        "1280x720": 85
+      },
+      "non_uniform_dims_indices": [],
+      "mismatches": [
+        {
+          "index": 0,
+          "relpath": "movies/movie_00.mp4",
+          "filename": "T_EVENT_010_090.mp4",
+          "action": "copy",
+          "claimed_bytes": 1265876,
+          "actual_bytes": 129552,
+          "claimed_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+          "actual_sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+          "claimed_dims": [
+            1320,
+            600
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 2,
+          "relpath": "movies/movie_02.mp4",
+          "filename": "T_PRERENDER_CORRIDO.mp4",
+          "action": "copy",
+          "claimed_bytes": 6482153,
+          "actual_bytes": 452830,
+          "claimed_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+          "actual_sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 3,
+          "relpath": "movies/movie_03.mp4",
+          "filename": "T_PRERENDER_DOOR_OPEN.mp4",
+          "action": "copy",
+          "claimed_bytes": 3223201,
+          "actual_bytes": 424254,
+          "claimed_sha256": "a5c596a9afea5a39257bd16f2add8b0bfb05121419f7ce87eedd17e761d73bcc",
+          "actual_sha256": "ea25d428128f55f78d4d4a8c59b1cb5a6ef0c0e52cb25700c2fecf85f3eb31b6",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 4,
+          "relpath": "movies/movie_04.mp4",
+          "filename": "T_PRERENDER_PAINFUL.mp4",
+          "action": "copy",
+          "claimed_bytes": 21125210,
+          "actual_bytes": 12888287,
+          "claimed_sha256": "1340b9d7fbf1937bc780cc4709266b699ba4a1d9e5315a9da69cf27a1c1b2cc4",
+          "actual_sha256": "1dd796b1bcd66983b9a33a9e6c935a0830f105efb7999a3bdde8a74cc5885117",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 5,
+          "relpath": "movies/movie_05.mp4",
+          "filename": "T_PRERENDER_PUKEY.mp4",
+          "action": "copy",
+          "claimed_bytes": 4305618,
+          "actual_bytes": 702678,
+          "claimed_sha256": "c53ab00dba65f1510b19f4580cc343e9ddf3451c00c564aafd367f60ad5d7717",
+          "actual_sha256": "cecd59f28f7b3da589d58d7ae25d3db874bf812a6c543bba4d43468a68fe0ddd",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 6,
+          "relpath": "movies/movie_06.mp4",
+          "filename": "T_PRERENDER_PUKEY_CORRIDO.mp4",
+          "action": "copy",
+          "claimed_bytes": 4628199,
+          "actual_bytes": 550855,
+          "claimed_sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+          "actual_sha256": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 7,
+          "relpath": "movies/movie_07.mp4",
+          "filename": "T_PRERENDER_TITLE.mp4",
+          "action": "copy",
+          "claimed_bytes": 3344485,
+          "actual_bytes": 491570,
+          "claimed_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+          "actual_sha256": "7a542f91eccf851758c3b8ab56c374a5adf64cff1065fa1fdec6ecc8b665380a",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 8,
+          "relpath": "movies/movie_08.mp4",
+          "filename": "T_PRERENDER_TOILET_STAIRS.mp4",
+          "action": "copy",
+          "claimed_bytes": 8685704,
+          "actual_bytes": 1041513,
+          "claimed_sha256": "05781f159ea251257ec5e1e9b38f2c5264acf8ab35832f99ccefdc1af6888351",
+          "actual_sha256": "62257e1967357393f8fcf05d54d03b262e6dc2bab58365e0e02d1e32250b43d9",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 9,
+          "relpath": "movies/movie_09.mp4",
+          "filename": "T_PRERENDER_TOILET_STAIRS_DEATH.mp4",
+          "action": "copy",
+          "claimed_bytes": 15337586,
+          "actual_bytes": 1951820,
+          "claimed_sha256": "8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7",
+          "actual_sha256": "61da4e667b93d7765722bd84ef00c85048ceacf20083bc25800ce67620636b3b",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 10,
+          "relpath": "movies/movie_10.mp4",
+          "filename": "T_SPECIALART_000.mp4",
+          "action": "copy",
+          "claimed_bytes": 6974345,
+          "actual_bytes": 2892366,
+          "claimed_sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+          "actual_sha256": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 11,
+          "relpath": "movies/movie_11.mp4",
+          "filename": "T_SPECIALART_010.mp4",
+          "action": "copy",
+          "claimed_bytes": 11856031,
+          "actual_bytes": 3106015,
+          "claimed_sha256": "beb0d990c87c7f88661cc75b7b2e37adeb640210919fa5e875d166b69db332c9",
+          "actual_sha256": "f467b5d12e614c3b80f961fbba8756dd6615c55ca5a7204f755b1180dedb2a39",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 12,
+          "relpath": "movies/movie_12.mp4",
+          "filename": "T_SPECIALART_020.mp4",
+          "action": "copy",
+          "claimed_bytes": 11255570,
+          "actual_bytes": 2658101,
+          "claimed_sha256": "cb4b068a8b886f09a56cb8ef6ec5f49c32ec060ed40bb015fc6c0273325ed3e6",
+          "actual_sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 13,
+          "relpath": "movies/movie_13.mp4",
+          "filename": "T_SPECIALART_030.mp4",
+          "action": "copy",
+          "claimed_bytes": 13557218,
+          "actual_bytes": 4968808,
+          "claimed_sha256": "0325a1b54d84ca001fae7d7870f25f4f0e5523361a3f4b9dc54a1f00231ab5e7",
+          "actual_sha256": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 51,
+          "relpath": "movies/movie_51.mp4",
+          "filename": "T_FAM_RULE_CUTIN.mp4",
+          "action": "remux_faststart",
+          "claimed_bytes": 653777,
+          "actual_bytes": 100550,
+          "claimed_sha256": "3592f4097c38249726c718cc1683625483776a4c086aca0db0144d9f2d7ca116",
+          "actual_sha256": "727efba09d16524dfac9f49d299e2d5b47a8e45a3c87c3fc7f6aa1cd72d992ac",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 68,
+          "relpath": "movies/movie_68.mp4",
+          "filename": "T_PRERENDER_OP_EN.mp4",
+          "action": "copy",
+          "claimed_bytes": 83715183,
+          "actual_bytes": 20567661,
+          "claimed_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+          "actual_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 69,
+          "relpath": "movies/movie_69.mp4",
+          "filename": "T_PRERENDER_OP_JP.mp4",
+          "action": "copy",
+          "claimed_bytes": 83685215,
+          "actual_bytes": 20693764,
+          "claimed_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+          "actual_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 70,
+          "relpath": "movies/movie_70.mp4",
+          "filename": "T_PRERENDER_OP_SC.mp4",
+          "action": "copy",
+          "claimed_bytes": 53918832,
+          "actual_bytes": 20171956,
+          "claimed_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+          "actual_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 83,
+          "relpath": "movies/movie_83.mp4",
+          "filename": "T_PRERENDER_CRIME.mp4",
+          "action": "copy",
+          "claimed_bytes": 11957809,
+          "actual_bytes": 2360270,
+          "claimed_sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+          "actual_sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        },
+        {
+          "index": 84,
+          "relpath": "movies/movie_84.mp4",
+          "filename": "T_PRERENDER_PUNISHMENT.mp4",
+          "action": "copy",
+          "claimed_bytes": 11977261,
+          "actual_bytes": 3415819,
+          "claimed_sha256": "2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98",
+          "actual_sha256": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74",
+          "claimed_dims": [
+            1920,
+            1080
+          ],
+          "actual_dims": [
+            1280.0,
+            720.0
+          ],
+          "manifest_sha_ok": false,
+          "manifest_bytes_ok": false,
+          "manifest_dims_ok": false
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "group": "inputs",
+      "name": "inputs.extract_root",
+      "ok": true,
+      "detail": "C:\\dgps4-a58\\work_p93\\interim_gofile\\extract\\uroot"
+    },
+    {
+      "group": "boot_files",
+      "name": "boot.analysis/gameplay/blueprint_probe.json.interim_missing",
+      "ok": true,
+      "detail": "documented interim gap (absent)"
+    },
+    {
+      "group": "boot_files",
+      "name": "boot.analysis/gameplay/extracted/event_scripts/title.json.interim_missing",
+      "ok": true,
+      "detail": "documented interim gap (absent)"
+    },
+    {
+      "group": "boot_files",
+      "name": "boot.analysis/video/video_inventory.json.interim_missing",
+      "ok": true,
+      "detail": "documented interim gap (absent)"
+    },
+    {
+      "group": "boot_files",
+      "name": "boot.missing_set",
+      "ok": true,
+      "detail": "got=['analysis/gameplay/blueprint_probe.json', 'analysis/gameplay/extracted/event_scripts/title.json', 'analysis/video/video_inventory.json'] want=['analysis/gameplay/blueprint_probe.json', 'analysis/gameplay/extracted/event_scripts/title.json', 'analysis/video/video_inventory.json']"
+    },
+    {
+      "group": "boot_files",
+      "name": "boot.wrong_set",
+      "ok": true,
+      "detail": "got=[] want=[]"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.movies/prepared_movies_manifest.json.present",
+      "ok": true,
+      "detail": "165744 B 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.analysis/video/prepared_movies_manifest.json.present",
+      "ok": true,
+      "detail": "165744 B 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.assets/prepared_movies_manifest.json.present",
+      "ok": true,
+      "detail": "165744 B 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.copies_identical",
+      "ok": true,
+      "detail": "unique_hashes=['1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab']"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.movies/prepared_movies_manifest.json.interim_sha",
+      "ok": true,
+      "detail": "got='1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab' want='1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab'"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.analysis/video/prepared_movies_manifest.json.interim_sha",
+      "ok": true,
+      "detail": "got='1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab' want='1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab'"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.assets/prepared_movies_manifest.json.interim_sha",
+      "ok": true,
+      "detail": "got='1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab' want='1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab'"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.movies/prepared_movies_manifest.json.interim_bytes",
+      "ok": true,
+      "detail": "got=165744 want=165744"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.analysis/video/prepared_movies_manifest.json.interim_bytes",
+      "ok": true,
+      "detail": "got=165744 want=165744"
+    },
+    {
+      "group": "manifest_copies",
+      "name": "manifest.assets/prepared_movies_manifest.json.interim_bytes",
+      "ok": true,
+      "detail": "got=165744 want=165744"
+    },
+    {
+      "group": "movies",
+      "name": "movies.manifest_parse",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "movies",
+      "name": "movies.manifest_videos",
+      "ok": true,
+      "detail": "85 entries"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_0.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_00.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_1.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_01.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_2.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_02.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_3.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_03.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_4.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_04.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_5.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_05.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_6.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_06.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_7.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_07.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_8.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_08.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_9.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_09.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_10.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_10.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_11.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_11.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_12.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_12.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_13.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_13.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_14.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_14.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_15.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_15.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_16.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_16.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_17.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_17.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_18.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_18.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_19.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_19.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_20.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_20.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_21.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_21.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_22.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_22.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_23.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_23.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_24.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_24.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_25.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_25.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_26.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_26.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_27.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_27.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_28.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_28.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_29.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_29.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_30.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_30.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_31.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_31.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_32.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_32.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_33.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_33.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_34.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_34.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_35.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_35.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_36.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_36.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_37.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_37.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_38.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_38.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_39.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_39.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_40.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_40.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_41.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_41.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_42.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_42.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_43.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_43.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_44.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_44.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_45.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_45.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_46.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_46.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_47.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_47.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_48.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_48.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_49.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_49.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_50.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_50.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_51.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_51.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_52.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_52.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_53.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_53.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_54.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_54.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_55.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_55.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_56.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_56.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_57.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_57.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_58.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_58.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_59.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_59.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_60.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_60.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_61.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_61.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_62.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_62.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_63.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_63.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_64.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_64.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_65.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_65.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_66.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_66.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_67.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_67.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_68.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_68.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_69.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_69.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_70.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_70.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_71.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_71.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_72.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_72.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_73.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_73.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_74.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_74.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_75.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_75.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_76.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_76.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_77.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_77.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_78.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_78.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_79.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_79.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_80.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_80.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_81.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_81.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_82.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_82.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_83.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_83.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_84.shape",
+      "ok": true,
+      "detail": "relpath='movies/movie_84.mp4'"
+    },
+    {
+      "group": "movies",
+      "name": "movies.entry_count",
+      "ok": true,
+      "detail": "got=85 want=85"
+    },
+    {
+      "group": "movies",
+      "name": "movies.missing_indices",
+      "ok": true,
+      "detail": "got=[] want=[]"
+    },
+    {
+      "group": "movies",
+      "name": "movies.all_staged_uniform720",
+      "ok": true,
+      "detail": "got=[] want=[]"
+    },
+    {
+      "group": "movies",
+      "name": "movies.dims_histogram_uniform_only",
+      "ok": true,
+      "detail": "got=['1280x720'] want=['1280x720']"
+    },
+    {
+      "group": "movies",
+      "name": "movies.interim_manifest_output_bytes",
+      "ok": true,
+      "detail": "got=376766973 want=376766973"
+    },
+    {
+      "group": "movies",
+      "name": "movies.interim_actual_movie_bytes",
+      "ok": true,
+      "detail": "got=118386369 want=118386369"
+    },
+    {
+      "group": "movies",
+      "name": "movies.interim_mismatch_indices",
+      "ok": true,
+      "detail": "got=[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 51, 68, 69, 70, 83, 84] want=[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 51, 68, 69, 70, 83, 84]"
+    },
+    {
+      "group": "movies",
+      "name": "movies.interim_mismatch_count",
+      "ok": true,
+      "detail": "count=19"
+    }
+  ],
+  "failures": []
+}

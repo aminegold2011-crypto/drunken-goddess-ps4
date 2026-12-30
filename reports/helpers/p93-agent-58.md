@@ -2,7 +2,7 @@
 
 ## Summary
 
-**Status: verifier slice COMPLETE and self-tested (40 unit tests; v2.0 live negative control FAIL exit 1; old-ELF fixture OLD_RUNTIME exit 3; owner 7-shader rehearsal preflight PASS 253/253); resume slice COMPLETE - independent audit of agent-30's interim TEST-ONLY FPKG PASS 77/77 checks + 6 negative controls (10 more unit tests -> 50 tests OK); live `ps4-fake-pkg-v2.1` acceptance PENDING / BLOCKED on publication (draft release 504364633 stuck at 2/7 assets, owner VM unreachable, tag 404 at 19:02Z; user directive 19:02Z requires one full `.pkg` on a >3 GiB host, no split parts).**
+**Status: verifier slice COMPLETE and self-tested (40 unit tests; v2.0 live negative control FAIL exit 1; old-ELF fixture OLD_RUNTIME exit 3; owner 7-shader rehearsal preflight PASS 253/253); resume slice COMPLETE - independent audit of agent-30's interim TEST-ONLY FPKG PASS 77/77 checks + 6 negative controls (10 more unit tests -> 50 tests OK); staging-gap audit COMPLETE (12 tests -> 62 total OK; interim mode 111/111); single-file interim delivery slice COMPLETE - agent-58 uploaded the audited interim PKG as ONE file to gofile and re-downloaded it fresh: 2,783,248,384 B sha256 `6c411665...`, PkgTool validate 28/0, extract 419 files, audit 77/77, gap audit 111/111 (9 more tests -> 71 total OK); the uploaded 6c411665 interim does NOT contain the 3 missing boot files; live `ps4-fake-pkg-v2.1` acceptance PENDING / BLOCKED on publication (draft release 504364633 stuck at 2/7 assets, tag 404 at 19:02Z; user directive 19:02Z/19:35Z requires one full `.pkg` on a >3 GiB host, no split parts, and the 3 boot files included in the corrected/final build).**
 
 - Delivered an independent, stdlib-only, fail-closed acceptance verifier for the p93
   `ps4-fake-pkg-v2.1` release:
@@ -42,6 +42,22 @@
   agent-30 to upload as one file, but it is **not** a release: the embedded ELF
   `d6942f9a...` is a48's p92 baseline, not the integrated final candidate
   `be81fbd2...`, and it is not published to GitHub.
+- Single-file delivery slice (19:40-19:45Z): agent-30's session was blocked by a
+  provider free-limit error at 19:19:05Z (retry ~20:21Z) and had not started an
+  upload, so agent-58 uploaded its re-hashed audited copy `joined.pkg` to gofile as
+  **one file** `TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`:
+  download page `https://gofile.io/d/izfkEH6A` (content code `QvtaBV7M`, file id
+  `786d9496-5335-458a-90e4-f586e373f8c4`). A fresh independent download to
+  `work_p93/interim_gofile` (12.2 s) re-hashed to 2,783,248,384 B sha256
+  `6c411665...` md5 `b969116a...`; PkgTool `pkg_validate` 28 OK / 0 FAIL,
+  `pkg_extract` 419 files, `audit_interim_a30_agent58.py` 77/77 PASS,
+  `audit_interim_staging_gaps_agent58.py --expect-gaps interim` 111/111 PASS.
+  The verified bytes are ONE full `.pkg` (not split parts), but they are the
+  pre-fix interim: the 3 hard-required `/app0` boot files are **absent** and the
+  movie manifest is the action-policy `1df0c144...` (19/85 mismatches), and the
+  embedded ELF is `d6942f9a...`. A corrected interim/final that includes the 3
+  boot files + uniform720 manifest will have a **new** sha256/size and must be
+  built and re-verified the same way.
 
 ## Findings
 
@@ -234,6 +250,36 @@
     - Every other check passed: 3 manifest copies present+identical; all 85
       movie files present; dimensions uniform 1280x720 with no non-uniform
       outlier.
+13. **Single-file interim delivery on gofile independently verified (19:41-19:45Z).**
+    - agent-30 diag `C:\dgps4-a30\.agent\diag\limit-message.json` confirms
+      `provider.free-limit` HTTP 429 `FreeUsageLimitError`, `retryAfterMs 3715000`
+      created 19:19:05Z; no upload was running on a30. To satisfy user directive
+      19:02Z/19:35Z ("upload the single full interim TEST-ONLY pkg ... NOW"),
+      agent-58 uploaded `work_p93/interim_live/joined.pkg` (re-hashed immediately
+      before upload: 2,783,248,384 B sha256 `6c411665...`) via
+      `POST https://store-na-phx-1.gofile.io/uploadfile` multipart
+      `filename=TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`; response
+      `status=ok`, `downloadPage https://gofile.io/d/izfkEH6A`, content code
+      `QvtaBV7M`, file id `786d9496-5335-458a-90e4-f586e373f8c4`, `md5`
+      `b969116a7c79717b5c768f4bb501d628`, `size 2783248384`; http 200, upload 57.9 s.
+    - Fresh independent download: gofile web content page loads the file under
+      its label name; `GET store-na-phx-1.gofile.io/download/web/<id>/<name>`
+      with the guest account token / website token returned HTTP 200 with
+      `Content-Disposition: attachment; filename*=UTF-8''TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`
+      and 2,783,248,384 B (12.2 s). `verify_full_file_delivery_agent58.py --mode
+      interim` -> `FULL_FILE_DELIVERY_PASS`, 14/14 checks (size, sha256, md5, PKG
+      magic `7f434e54`, content label in filename, gofile downloadPage/content
+      code, delivery metadata size/md5/label).
+    - The downloaded bytes are NOT a release and do NOT fix the gaps: PkgTool
+      validate 28 OK / 0 FAIL; extract 419 files; `audit_interim_a30_agent58.py`
+      77/77 PASS (all 10 groups); `audit_interim_staging_gaps_agent58.py
+      --expect-gaps interim` 111/111 PASS confirming `missing_boot=3` and
+      `movie_mismatches=19` on the uploaded artifact. Per user directive 19:35Z
+      ("include the 3 missing hard-required /app0 files"), this 6c411665 upload
+      FAILS the inclusion requirement; a17/a30/a51 must produce the corrected
+      runtime-complete full `.pkg` (321 extras + uniform720 prepared manifest),
+      which will have a new sha256, and post its link for the same independent
+      verification.
 
 ## Changes
 
@@ -311,6 +357,28 @@ All files are additive on branch `agent-58/help-p93`; no owner packaging files,
   audit result: `INTERIM_STAGING_GAPS_CONFIRMED`, exit 0, 111/111 checks
   (inputs 1, boot_files 5, manifest_copies 10, movies 95), 3 missing boot files,
   19/85 mismatch indices, 1280x720 histogram 85.
+- `tools/ps4/release_gate/verify_full_file_delivery_agent58.py` - fail-closed
+  audit of a single-full-file delivery download: streams sha256+md5 over the
+  downloaded bytes, checks PKG magic, and in `--mode interim` pins the exact
+  2,783,248,384 B / `6c411665...` / md5 `b969116a...` / `TEST-INCOMPLETE-NOT-RELEASE`
+  filename label and validates delivery metadata (gofile downloadPage, content
+  code, size, md5, optional sha256/label); `--mode generic` checks caller-provided
+  expected sha256/bytes for the final full-file artifact.
+- `tests/ps4/test_verify_full_file_delivery_agent58.py` - 9 synthetic unit tests
+  (interim pass, wrong sha, missing label in filename, metadata md5 mismatch,
+  non-gofile page, non-PKG magic, missing file, generic requires expectations,
+  generic pass).
+- `analysis/release_gate/p93_agent58_interim_gofile_delivery.json` - gofile
+  delivery metadata (page, content code, file id, label name, size 2,783,248,384,
+  md5 `b969116a...`, sha256 `6c411665...`, known gaps, embedded ELF `d6942f9a...`).
+- `analysis/release_gate/p93_agent58_interim_gofile_delivery_verify.json` -
+  `FULL_FILE_DELIVERY_PASS`, exit 0, 14/14 checks on the fresh downloaded bytes.
+- `analysis/release_gate/p93_agent58_interim_gofile_download_audit.json` - re-run
+  of the interim audit against the gofile-downloaded PKG fresh extract:
+  `INTERIM_TEST_ONLY_AUDIT_PASS`, exit 0, 77/77 checks.
+- `analysis/release_gate/p93_agent58_interim_gofile_staging_gaps.json` - gap audit
+  on the gofile-downloaded extract, `--expect-gaps interim`: 111/111,
+  `missing_boot=3`, `movie_mismatches=19`.
 
 ## Verification
 
@@ -447,6 +515,40 @@ Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
     `origin/agent-51/p93`).
     `python -m unittest tests.ps4.test_audit_interim_staging_gaps_agent58 tests.ps4.test_audit_interim_a30_agent58 tests.ps4.test_verify_v21_release_agent58`
     -> `Ran 62 tests in 1.544s` / `OK` (12 new + 10 + 40).
+12. **Gofile single-file interim upload + fresh independent download (19:41-19:45Z):**
+    ```
+    curl.exe -sS -F "file=@C:\dgps4-a58\work_p93\interim_live\joined.pkg;filename=TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg" \
+      -o work_p93\upload_interim\gofile_response.json https://store-na-phx-1.gofile.io/uploadfile
+    # -> status ok, http=200, upload 57.9 s; downloadPage https://gofile.io/d/izfkEH6A, code QvtaBV7M,
+    #    id 786d9496-5335-458a-90e4-f586e373f8c4, md5 b969116a7c79717b5c768f4bb501d628, size 2783248384
+    curl.exe -sS -H "<gofile guest account token + website token headers>" \
+      -o work_p93\interim_gofile\TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg \
+      https://store-na-phx-1.gofile.io/download/web/786d9496-5335-458a-90e4-f586e373f8c4/TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg
+    # -> http=200 size=2783248384 speed=228573431 time=12.176610
+    python tools\ps4\release_gate\verify_full_file_delivery_agent58.py --mode interim \
+      --file work_p93\interim_gofile\TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg \
+      --delivery-json work_p93\interim_gofile\delivery_agent58.json \
+      --json-out work_p93\interim_gofile\delivery_verify_agent58.json --verbose
+    # -> FULL_FILE_DELIVERY_PASS mode=interim bytes=2783248384 sha256=6c411665.. checks=14/14 failed=0
+    PkgTool.Core.exe pkg_validate <downloaded pkg> -> rc0, 28 OK / 0 FAIL
+    PkgTool.Core.exe pkg_listentries <downloaded pkg> -> rc0, 14 entries
+    PkgTool.Core.exe pkg_extract --verbose <downloaded pkg> work_p93\interim_gofile\extract -> rc0, 419 uroot files
+    python tools\ps4\release_gate\audit_interim_a30_agent58.py <same args as item 7, downloaded paths> \
+      --json-out work_p93\interim_gofile\audit_downloaded_agent58.json --verbose
+    # -> verdict=INTERIM_TEST_ONLY_AUDIT_PASS exit=0 checks=77/77 failed=0
+    python tools\ps4\release_gate\audit_interim_staging_gaps_agent58.py \
+      --extract-root work_p93\interim_gofile\extract\uroot --expect-gaps interim \
+      --json-out work_p93\interim_gofile\staging_gaps_downloaded_agent58.json --verbose
+    # -> INTERIM_STAGING_GAPS_CONFIRMED mode=interim checks=111/111 failed=0 missing_boot=3 movie_mismatches=19
+    ```
+    Confirmed the uploaded object is ONE file with matching size/sha256/md5 and
+    label; confirmed it does NOT include the 3 missing `/app0` boot files (the
+    pre-fix 318-extra shape). Evidence copied to
+    `analysis/release_gate/p93_agent58_interim_gofile_*.json`.
+13. **Unit tests (delivery slice):**
+    `python -m unittest tests.ps4.test_verify_full_file_delivery_agent58` and combined run
+    `python -m unittest tests.ps4.test_audit_interim_staging_gaps_agent58 tests.ps4.test_audit_interim_a30_agent58 tests.ps4.test_verify_v21_release_agent58 tests.ps4.test_verify_full_file_delivery_agent58`
+    -> `Ran 71 tests in 1.763s` / `OK` (9 new + 12 + 10 + 40).
 
 ## Handoff / Next steps
 
@@ -484,21 +586,35 @@ Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
    audit, agent-25's claim ledger, and agent-40's bundle-v2 payload check; keep the
    final-ELF choice (p95-based tree vs old p28 chain, input-driven flow wiring)
    explicit in the owner report.
-5. **Interim TEST-ONLY full-file delivery (user directive 19:02Z):** once agent-30
-   posts the single-file host link (gofile/other >3 GiB), download the full PKG to
-   a fresh directory, re-hash it (must equal 2,783,248,384 B sha256
-   `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`), and re-run
-   `audit_interim_a30_agent58.py` (pass the downloaded file as `--joined-pkg` with
-   the same extracted metadata/tree or a fresh extract) to confirm the uploaded
-   bytes match the audited interim. Keep label `TEST-INCOMPLETE-NOT-RELEASE`; it
-   must never be presented as `ps4-fake-pkg-v2.1`.
-6. **Final v2.1 acceptance requirements after the 19:02Z directive:** single full
-   `.pkg` on a >3 GiB host (no split parts); tag/source target must include the 5
-   p28 GNM files (`scripts/ps4/ci/gnm_prepare.sh` `8958e4b7`, `build-ps4-runtime.sh`
-   `36b3823c`, `src/render/ps4/scripts/compile_shaders.py` `81b016a3`,
-   `src/render/ps4/shaders/dg_scene3d.{vert,frag}.glsl` `7c6532a6`/`92c9523e`),
-   runtime-complete staging in the 318-extra shape (analysis/data/movies + 7
-   shaders + prepared manifest), ELF `be81fbd2...` (not `d6942f9a`/`796913c1`),
+5. **Interim TEST-ONLY full-file delivery (user directive 19:02Z/19:35Z):**
+   DONE for the pre-fix `6c411665` artifact: one file on gofile
+   `https://gofile.io/d/izfkEH6A` (content code `QvtaBV7M`), uploaded by agent-58
+   because a30 was provider free-limit-blocked until ~20:21Z; fresh download
+   re-hashed to 2,783,248,384 B sha256 `6c411665...` md5 `b969116a...`, PkgTool
+   validate 28/0 + extract 419 files, audit 77/77, gap audit 111/111. This
+   artifact still lacks the 3 boot files and has the 19/85 movie manifest
+   mismatch; it MUST stay labelled `TEST-INCOMPLETE-NOT-RELEASE` and never be
+   presented as final v2.1. The corrected interim/final (3 boot files +
+   uniform720 manifest, 321 extras) will be a **new** sha256/size: when a17/a30/a51
+   post it, download it fresh and run `verify_full_file_delivery_agent58.py
+   --mode generic --expected-sha256 <new> --expected-bytes <new>`,
+   `audit_interim_staging_gaps_agent58.py --expect-gaps none`, PkgTool
+   validate/extract, and `audit_interim_a30_agent58.py` (identity pins need
+   updating for the new artifact).
+6. **Final v2.1 acceptance requirements after the 19:02Z/19:35Z directive:** single
+   full `.pkg` on a >3 GiB host (no split parts); tag/source target must include
+   the 5 p28 GNM files (`scripts/ps4/ci/gnm_prepare.sh` `8958e4b7`,
+   `build-ps4-runtime.sh` `36b3823c`, `src/render/ps4/scripts/compile_shaders.py`
+   `81b016a3`, `src/render/ps4/shaders/dg_scene3d.{vert,frag}.glsl`
+   `7c6532a6`/`92c9523e`), runtime-complete staging in the **321-extra** shape
+   (318 + the 3 boot-required `/app0` files: `analysis/gameplay/blueprint_probe.json`
+   `f65d1295`, `analysis/gameplay/extracted/event_scripts/title.json` `f393fbe3`,
+   `analysis/video/video_inventory.json` `a706f8b9`) plus a `--policy uniform720`
+   prepared movie manifest whose 85 entries match the staged payloads (not the
+   action-policy `1df0c144...`), ELF `be81fbd2...` (not `d6942f9a`/`796913c1`),
    `reports/tasks/p93.md`, and a clean release gate. Do not claim RELEASE_READY
    while any of these remain open; re-run the independent verifier + audit on the
-   final full-file artifact when published.
+   final full-file artifact when published. `verify_v21_release_agent58.py` still
+   targets the split-asset GitHub shape and 8-extra rehearsal; extend it for the
+   single full-file host asset + 321-extra/runtime-complete staging before the
+   final live run.

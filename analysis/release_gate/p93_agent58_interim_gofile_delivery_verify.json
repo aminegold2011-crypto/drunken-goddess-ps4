@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "detail": "C:\\dgps4-a58\\work_p93\\interim_gofile\\TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+      "group": "file",
+      "name": "file.exists",
+      "ok": true
+    },
+    {
+      "detail": "got='7f434e54' want='7f434e54'",
+      "group": "file",
+      "name": "file.magic",
+      "ok": true
+    },
+    {
+      "detail": "name=TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+      "group": "label",
+      "name": "label.filename",
+      "ok": true
+    },
+    {
+      "detail": "got=2783248384 want=2783248384",
+      "group": "file",
+      "name": "file.bytes",
+      "ok": true
+    },
+    {
+      "detail": "got='6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191' want='6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191'",
+      "group": "file",
+      "name": "file.sha256",
+      "ok": true
+    },
+    {
+      "detail": "C:\\dgps4-a58\\work_p93\\interim_gofile\\delivery_agent58.json",
+      "group": "delivery",
+      "name": "delivery.parse",
+      "ok": true
+    },
+    {
+      "detail": "downloadPage='https://gofile.io/d/izfkEH6A'",
+      "group": "delivery",
+      "name": "delivery.downloadPage",
+      "ok": true
+    },
+    {
+      "detail": "code='QvtaBV7M'",
+      "group": "delivery",
+      "name": "delivery.contentCode",
+      "ok": true
+    },
+    {
+      "detail": "name='TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg'",
+      "group": "delivery",
+      "name": "delivery.name",
+      "ok": true
+    },
+    {
+      "detail": "got=2783248384 want=2783248384",
+      "group": "delivery",
+      "name": "delivery.size",
+      "ok": true
+    },
+    {
+      "detail": "got='b969116a7c79717b5c768f4bb501d628' want='b969116a7c79717b5c768f4bb501d628'",
+      "group": "delivery",
+      "name": "delivery.md5",
+      "ok": true
+    },
+    {
+      "detail": "got='b969116a7c79717b5c768f4bb501d628' want='b969116a7c79717b5c768f4bb501d628'",
+      "group": "delivery",
+      "name": "delivery.md5_pin",
+      "ok": true
+    },
+    {
+      "detail": "got='6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191' want='6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191'",
+      "group": "delivery",
+      "name": "delivery.sha256",
+      "ok": true
+    },
+    {
+      "detail": "label='TEST-INCOMPLETE-NOT-RELEASE (interim TEST-ONLY full .pkg; NOT a release; NOT final v2.1)'",
+      "group": "delivery",
+      "name": "delivery.label_metadata",
+      "ok": true
+    }
+  ],
+  "delivery_metadata": {
+    "contentCode": "QvtaBV7M",
+    "downloadPage": "https://gofile.io/d/izfkEH6A",
+    "embedded_elf_bytes": 7950664,
+    "embedded_elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+    "fileId": "786d9496-5335-458a-90e4-f586e373f8c4",
+    "host": "gofile.io",
+    "known_gaps": [
+      "3 boot-required /app0 inputs absent: analysis/gameplay/blueprint_probe.json f65d1295, analysis/gameplay/extracted/event_scripts/title.json f393fbe3, analysis/video/video_inventory.json a706f8b9",
+      "staged prepared_movies_manifest.json 1df0c144 is action-policy (376766973 B) while staged movies are uniform720 (118386369 B): 19/85 entries mismatch",
+      "embedded ELF d6942f9a is interim/p92 baseline, not final be81fbd2"
+    ],
+    "label": "TEST-INCOMPLETE-NOT-RELEASE (interim TEST-ONLY full .pkg; NOT a release; NOT final v2.1)",
+    "md5": "b969116a7c79717b5c768f4bb501d628",
+    "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "original_local_name": "joined.pkg",
+    "schema": "dgps4.p93.agent58-gofile-delivery/1",
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "size": 2783248384,
+    "subject_label": "TEST-INCOMPLETE-NOT-RELEASE",
+    "uploaded_by": "agent-58 (fallback; agent-30 session was provider free-limit blocked until ~20:21Z)",
+    "uploaded_utc": "2026-12-30T19:41:18Z"
+  },
+  "exit_code": 0,
+  "expected": {
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+  },
+  "failures": [],
+  "generated_utc": "2026-12-30T19:44:24Z",
+  "mode": "interim",
+  "observed": {
+    "bytes": 2783248384,
+    "magic": "7f434e54",
+    "md5": "b969116a7c79717b5c768f4bb501d628",
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+  },
+  "schema": "dgps4.p93.agent58-full-file-delivery/1",
+  "subject_label": "TEST-INCOMPLETE-NOT-RELEASE",
+  "summary": {
+    "failed": 0,
+    "passed": 14,
+    "total": 14
+  },
+  "tool": "tools/ps4/release_gate/verify_full_file_delivery_agent58.py",
+  "verdict": "FULL_FILE_DELIVERY_PASS"
+}
