@@ -225,6 +225,13 @@ if(DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API AND TARGET dg_search_collection)
     dg_search_collection dg_gameplay_data dg_warnings)
 endif()
 
+# p16 agent-2 recovered native search placement bridge tests (B02 catalog
+# placement over native_draw_search_assignments; new files only).
+add_executable(dg_search_p16_agent2_placement_tests test_p16_agent2_native_placement.cpp)
+target_include_directories(dg_search_p16_agent2_placement_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_search_p16_agent2_placement_tests PRIVATE
+  dg_search_native_placement dg_search_collection dg_warnings)
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
@@ -235,6 +242,9 @@ if(NOT DG_TARGET_PS4)
   if(TARGET dg_p16_agent53_count_drinks_tests)
     add_test(NAME gameplay.p16_agent53_count_drinks_tests
       COMMAND dg_p16_agent53_count_drinks_tests)
+  endif()
+  if(TARGET dg_search_p16_agent2_placement_tests)
+    add_test(NAME gameplay.search_p16_agent2_placement COMMAND dg_search_p16_agent2_placement_tests)
   endif()
   if(TARGET dg_search_runtime_tests)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
