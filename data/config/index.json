@@ -1,0 +1,206 @@
+{
+  "build": {
+    "deterministic": true,
+    "embeds_original_game_files": false,
+    "schema_validated": true,
+    "serialization": "UTF-8 JSON, sorted keys, 2-space indent, LF + trailing newline"
+  },
+  "datasets": [
+    {
+      "asset_path": "data/config/input_map",
+      "bytes": 255568,
+      "dataset": "input_map",
+      "payload_file": "data/config/input_map.json",
+      "priority": 12,
+      "residency": "resident",
+      "schema": "dg.config.input_map/1",
+      "schema_file": "schemas/config/input_map.schema.json",
+      "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b"
+    },
+    {
+      "asset_path": "data/config/audio_cues",
+      "bytes": 416091,
+      "dataset": "audio_cues",
+      "payload_file": "data/config/audio_cues.json",
+      "priority": 24,
+      "residency": "preload",
+      "schema": "dg.config.audio_cues/1",
+      "schema_file": "schemas/config/audio_cues.schema.json",
+      "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+    },
+    {
+      "asset_path": "data/config/boot_config",
+      "bytes": 43321,
+      "dataset": "boot_config",
+      "payload_file": "data/config/boot_config.json",
+      "priority": 0,
+      "residency": "resident",
+      "schema": "dg.config.boot_config/1",
+      "schema_file": "schemas/config/boot_config.schema.json",
+      "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+    },
+    {
+      "asset_path": "data/config/save_schema",
+      "bytes": 49914,
+      "dataset": "save_schema",
+      "payload_file": "data/config/save_schema.json",
+      "priority": 8,
+      "residency": "resident",
+      "schema": "dg.config.save_schema/1",
+      "schema_file": "schemas/config/save_schema.schema.json",
+      "sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7"
+    },
+    {
+      "asset_path": "data/config/replay_version",
+      "bytes": 13496,
+      "dataset": "replay_version",
+      "payload_file": "data/config/replay_version.json",
+      "priority": 96,
+      "residency": "ondemand",
+      "schema": "dg.config.replay_version/1",
+      "schema_file": "schemas/config/replay_version.schema.json",
+      "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+    }
+  ],
+  "fragment": "analysis/config/config_fragment.json",
+  "generator": "tools/assets/compile_config_data.py",
+  "generator_version": "1.0.0",
+  "schema": "dg.config.index/1",
+  "sources": [
+    {
+      "bytes": 6583,
+      "path": "CMakeLists.txt",
+      "sha256": "2429d2cfa145945ccb7dc7f7713eaad5d5e03f4541c696de6ba4a00a80af59cc"
+    },
+    {
+      "bytes": 19523,
+      "path": "analysis/gameplay/boot_b18_evidence.json",
+      "sha256": "9707c72560775365e7eb1b3e8edd2e34f9d0bf3be0385b104f7bd4a3737fb3d4"
+    },
+    {
+      "bytes": 40160,
+      "path": "analysis/gameplay/boot_b18_state_probe.json",
+      "sha256": "ae65d9cb28f7041783a19444b16d4363fc73921ea07e661078684eabb99ada26"
+    },
+    {
+      "bytes": 83037,
+      "path": "analysis/gameplay/boot_sequence.json",
+      "sha256": "e2ed7d67c43ed95b1d623d75a95f2d654b364b684d3ca4e7023a7cafa901b108"
+    },
+    {
+      "bytes": 322113,
+      "path": "analysis/gameplay/save_schema.json",
+      "sha256": "c1290a611e45746d7d7ff282b86a97dff98400066a211b3bec1f9cc81579cbf7"
+    },
+    {
+      "bytes": 701169,
+      "path": "analysis/input/input_map.json",
+      "sha256": "26189d1c3826cfc3be2b68d73a665d7c35c1a612a118febadc18308883485add"
+    },
+    {
+      "bytes": 114364,
+      "path": "analysis/input/ps4_mapping.json",
+      "sha256": "bf5fc7b252fc914a1cce62bce5fac2ffcfcf64a63afa1af1ce7ba3e0f7a2bd75"
+    },
+    {
+      "bytes": 125487,
+      "path": "data/audio/audio_cue_manifest.json",
+      "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+    },
+    {
+      "bytes": 18886,
+      "path": "docs/replay_format.md",
+      "sha256": "f4f9684d03587c93c54ff210108ed9a9483b376e20f3e0cb8c2f3716abcd41a5"
+    },
+    {
+      "bytes": 7135,
+      "path": "src/audio/include/dg/audio/cue_manifest.hpp",
+      "sha256": "127ee7266a553014893bf8529c769b062d0b1b8c42f186913672e9162b4a6b86"
+    },
+    {
+      "bytes": 52332,
+      "path": "src/gameplay/boot_sequence.cpp",
+      "sha256": "0d7556e084634623b7140f21868a5e86075c29fcb9ceb45b28e3a7d65357310c"
+    },
+    {
+      "bytes": 19435,
+      "path": "src/gameplay/boot_sequence.h",
+      "sha256": "23c8a0c9823e8ce791181455fcede9db6f025e28214dc41b99dac24ae3c42e17"
+    },
+    {
+      "bytes": 5665,
+      "path": "src/input/actions.cpp",
+      "sha256": "70270489ad2edfda545bbd0890360d826ef93144155b8ffdae8af3ca450cc773"
+    },
+    {
+      "bytes": 3694,
+      "path": "src/input/mappings.hpp",
+      "sha256": "6a08247f437e11eef22707fdaf53f8e0b8951e077a095ce16f8ddcd8b9601538"
+    },
+    {
+      "bytes": 11347,
+      "path": "src/input/steaminput_manifest_generated.hpp",
+      "sha256": "8db6369d96c7afa0d3498105002c2a038887cd9b2f84d441d1aabc734286e7fb"
+    },
+    {
+      "bytes": 1600,
+      "path": "src/replay/include/dg/replay/replay_codec.hpp",
+      "sha256": "e6932b6e6d2c4b4436a2e5ff9dea2f615942043d544935e119aae326e239046b"
+    },
+    {
+      "bytes": 4761,
+      "path": "src/replay/include/dg/replay/replay_types.hpp",
+      "sha256": "ff26bc133c7b0737c92caab187693da99b5f950b8d4f6249aba4480dcbf7065f"
+    },
+    {
+      "bytes": 54567,
+      "path": "src/replay/src/replay_codec.cpp",
+      "sha256": "3e6a3af28ca3692e8fe50d924a2e477734204dd3f53769d7990ea64b914b10d8"
+    },
+    {
+      "bytes": 10419,
+      "path": "src/replay/src/replay_types.cpp",
+      "sha256": "0fa447f95085444fbfb8d013300fb5ca5ae6f57f9313265d2730d678a7d6e675"
+    },
+    {
+      "bytes": 4126,
+      "path": "src/save/include/dg/save/dgrs.hpp",
+      "sha256": "47403c3a836ba0ec9dbb02b76711390e79b68116e11b19b537b86451d6627ee3"
+    },
+    {
+      "bytes": 7684,
+      "path": "src/save/include/dg/save/game_user_settings.hpp",
+      "sha256": "0f92efecb0d1ca9f6c7e82856578f828525bcf084a818a5c8afbe10a2ea368d4"
+    },
+    {
+      "bytes": 11984,
+      "path": "src/save/include/dg/save/gameplay.hpp",
+      "sha256": "6f7dd86e57d16a94f810c27f2813cffb42db187516b2225b35ab7337dc080484"
+    },
+    {
+      "bytes": 2740,
+      "path": "src/save/include/dg/save/paths.hpp",
+      "sha256": "0d4c59324179de65001a61d1d3c79ef453f104b4936f407a96b01a24288788da"
+    },
+    {
+      "bytes": 22973,
+      "path": "src/save/src/dgrs.cpp",
+      "sha256": "c7c742cd8b0ece32b3fe4e21c4cffde7bb1739a0476c3279d70c2a8afb403d22"
+    },
+    {
+      "bytes": 32042,
+      "path": "src/save/src/game_user_settings.cpp",
+      "sha256": "44f3a5b8edbe6ee6cc7d47554d14dd7b4b4b31cbc220a94d5ad1e8b374a1b81d"
+    },
+    {
+      "bytes": 58101,
+      "path": "src/save/src/gameplay.cpp",
+      "sha256": "e1b9957353848561387919d4ebc0350adc4a4c58e6b548c185ad9673c25b3ff3"
+    },
+    {
+      "bytes": 21302,
+      "path": "tools/audio/build_cue_manifest.py",
+      "sha256": "bdbb330de84ca07a71d6246f7cc14e11a486ba7e9022368e0937ff4c7d761d73"
+    }
+  ]
+}
