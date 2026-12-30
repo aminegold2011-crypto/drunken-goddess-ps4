@@ -53,7 +53,7 @@ class P06Agent50ConformanceTests(unittest.TestCase):
 
     def test_host_observations_schema(self) -> None:
         host = self.host
-        self.assertEqual(host["schema"], "dgps4.p06_agent50_host_observations/1")
+        self.assertEqual(host["schema"], "dgps4.p06_agent50_host_observations/2")
         self.assertEqual(host["probe"], "tools/gameplay/p06_agent50_host_probe.cpp")
         self.assertTrue(host["host_checks_ok"])
         self.assertEqual(host["default_catalog"]["souls"], 54)
@@ -65,16 +65,26 @@ class P06Agent50ConformanceTests(unittest.TestCase):
         self.assertEqual(passed, 40)
         self.assertEqual(total, 40)
 
-    def test_rng_comparison_native_lcg_vs_host_splitmix(self) -> None:
+    def test_rng_comparison_native_lcg_vs_host_native_lcg(self) -> None:
         ok, detail = conf.check_rng(self.vectors, self.host)
         self.assertTrue(ok, detail)
         self.assertIn("native_lcg=[58, 86, 47, 67, 30]", detail)
-        self.assertIn("host_splitmix=[35, 67, 99, 69, 4]", detail)
+        self.assertIn("host_native_lcg=[58, 86, 47, 67, 30]", detail)
+        self.assertIn("base_splitmix=[35, 67, 99, 69, 4]", detail)
 
-    def test_host_divergences_empirically_observed(self) -> None:
-        ok, messages, checks = conf.check_host_divergences(self.vectors, self.host)
+    def test_host_conformance_matches_native_model(self) -> None:
+        ok, messages, checks = conf.check_host_conformance(self.vectors, self.host)
         self.assertTrue(ok, "\n".join(messages))
-        self.assertEqual(checks, 8)
+        self.assertEqual(checks, 10)
+
+    def test_historical_divergence_cases_preserved(self) -> None:
+        # The vectors file keeps the 12 base-host divergence cases as history;
+        # the base SplitMix64 stream must still differ from the native LCG.
+        cfg = self.vectors["rng_comparison"]
+        self.assertNotEqual(cfg["host_splitmix_sequence"], cfg["native_lcg_sequence"])
+        severities = {case["id"]: case["severity"] for case in self.vectors["divergence_cases"]}
+        self.assertEqual(len(severities), 12)
+        self.assertEqual(severities["D01_assignment_draw_rng"], "critical")
 
     def test_host_source_anchors(self) -> None:
         ok, count, failures = conf.check_host_source_anchors(verbose=False)

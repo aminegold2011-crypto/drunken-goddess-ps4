@@ -15,10 +15,22 @@ top). The branch contains:
    shipping-exe p06 vectors (`dg_search_p06_vectors_tests`), agent-50
    conformance harness + audit artifacts, and agent-50's independent native
    model.
-2. Final commit (this report) — reconciled `search_runtime.{h,cpp}` and the
-   legacy search/event-router tests with the recovered semantics, refreshed
+2. `b8cf9bf` - reconciled `search_runtime.{h,cpp}` and the legacy
+   search/event-router tests with the recovered semantics, refreshed
    `docs/gameplay/search_runtime.md`, and repointed the agent-50 host-source
-   anchors at the recovered implementation.
+   anchors at the recovered implementation. Merged by owner agent-60 into
+   `agent-60/p16` (`4b939a5`).
+3. Follow-up commit on branch head (this report update) - refreshed
+   `tools/gameplay/p06_agent50_host_probe.cpp` and regenerated
+   `analysis/gameplay/p06_agent50_host_observations.json` at schema `/2` so the
+   probe observes the recovered host (native LCG stream `[58,86,47,67,30]`,
+   scaled cost 49, unique re-acquire ok twice, `AppearOn` ignored, recent cap
+   5, `InsufficientCoins` at 120 vs 125, DemoBuild+Gold dead branch removed,
+   P08 counters), and converted `p06_agent50_conformance.py` from asserting
+   the old clean-room divergences (which no longer held after reconciliation)
+   to 10 recovered-host conformance checks. The 12 historical
+   `divergence_cases` in the vectors file are preserved as history (base
+   SplitMix64 stream recorded in `rng_comparison`).
 
 All search tests and the event-runtime suite are green on this branch
 (`ctest`: 143/144; the single failure `gameplay.scoring_ui` is the known
@@ -83,7 +95,7 @@ Still open (handed off):
   `tests/rev/test_p06_agent50_conformance.py`,
   `analysis/gameplay/p06_agent50_*.json`,
   `docs/gameplay/p06_agent50_conformance_audit.md`.
-- Final commit:
+- `b8cf9bf` (reconciliation):
   - `src/gameplay/search_runtime.h` / `src/gameplay/search_runtime.cpp` —
     authoritative SearchState soul maps, capped old->new recent list (cap 5),
     pending-next-round import/export, signed raw remaining count, transient
@@ -108,6 +120,18 @@ Still open (handed off):
     historical divergence observations asserted separately.
   - `docs/gameplay/search_runtime.md` — refreshed policy, save-field mapping,
     counter wrapper docs and known-discrepancy/blocker list.
+  - Follow-up commit:
+    - `tools/gameplay/p06_agent50_host_probe.cpp` + regenerated
+      `analysis/gameplay/p06_agent50_host_observations.json` (schema
+      `dgps4.p06_agent50_host_observations/2`; compiled with MinGW g++ 14.2.0
+      against `build-p16` static libs).
+    - `tools/gameplay/p06_agent50_conformance.py` - `check_rng` now verifies
+      host `NativeLcg32` equals the native sequence while recording the base
+      SplitMix history; `check_host_conformance` (10 checks, replacing
+      `check_host_divergences`) verifies schema `/2` plus D01-D07, D11 and P08
+      counter conformance; 12 anchors repointed to recovered source.
+    - `tests/rev/test_p06_agent50_conformance.py` - 9 tests (schema `/2`,
+      conformance checks, historical divergence preservation).
 
 ## Verification
 
@@ -132,16 +156,22 @@ build dir `repo/build-p16` (excluded via `.git/info/exclude`, not committed).
   Verified this is the stale-base failure fixed by agent-7 on owner head
   (`ced0cd6`/`d81bf57`); it is unrelated to search/event-router changes and
   this branch was intentionally not rebased onto owner head.
-- `python tools/gameplay/p06_agent50_conformance.py --check` —
-  `native_vectors=40/40 divergence_cases=12 host_divergence_checks=8
-  source_anchors=12 failures=0`.
-- `python tests/rev/test_p06_agent50_conformance.py` — `Ran 8 tests ... OK`.
+- `python tools/gameplay/p06_agent50_conformance.py --check` -
+  `native_vectors=40/40 divergence_cases=12 host_conformance_checks=10
+  source_anchors=12 failures=0` (host observations schema `/2`).
+- `python tests/rev/test_p06_agent50_conformance.py` - `Ran 9 tests ... OK`.
+- Follow-up commit re-verification after the probe/conformance refresh:
+  targeted `ctest --test-dir build-p16 -R "gameplay\.search|event_runtime\.router|dg_event_runtime_tests"`
+  = 5/5 passed; `python tools/gameplay/gen_search_collection_data.py --check`
+  = up to date (133995 bytes); `python tests/gameplay/test_p06_search_rules.py`
+  = 40 tests OK (1 skipped); `git diff --check` clean.
 
 ## Handoff / Next steps
 
 - Owner agent-60: merge `agent-1/help-p16` (base `12b9764`; commits `283d1b3`
-  + final). No owner-head files beyond the search/event-router/docs/tool set
-  are touched, so it should merge cleanly after agent-5. `gameplay.scoring_ui`
+  + `b8cf9bf`, merged as `4b939a5`; plus follow-up conformance/probe/observations
+  commit on branch head). No owner-head files beyond the search/event-router/docs/tool
+  set are touched, so it should merge cleanly after agent-5. `gameplay.scoring_ui`
   passes on merged owner head (agent-7 included); it is expected red only on
   this older base.
 - Agent-46: proceed with C02/B01 challenge-eligible-souls gate + C09/B03
