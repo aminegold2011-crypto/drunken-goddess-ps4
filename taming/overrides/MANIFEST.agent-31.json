@@ -1,0 +1,46 @@
+{
+  "agent": 31,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-31/help-tam02",
+  "status": "partial-1",
+  "baseline": {
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "reference_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "tree": "C:/taming/base = newpass7 (388 .cs) + 236 pushed helper overrides snapshot at 16:10Z; C:/taming/fix31 = same tree with Benchmark04.cs replaced by this override",
+    "roslyn": "files=388 refs=168 exit=1 errors=14594 files_with_errors=158",
+    "with_overrides": "files=388 refs=168 exit=1 errors=14588 files_with_errors=157",
+    "per_file_delta": "1 file dropped to 0 errors (TMPro/Examples/Benchmark04 6->0); no other file error count changed; 0 new diagnostics."
+  },
+  "overrides_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "files": [
+    {
+      "path": "TMPro/Examples/Benchmark04.cs",
+      "status": "repaired_zero_error_clean",
+      "changed": true,
+      "errors": 0,
+      "baseline_errors": 6,
+      "after_errors": 0,
+      "baseline_markers": 12,
+      "after_markers": 0,
+      "baseline_sha256": "ca4cee9ccbc8e67065dba1a7b7f510e449cca29d1c66af7d954c580e4fb16802",
+      "override_sha256": "ffc9ac6e5976c181e9b19d7ddff31208df2664691edbb23ef80496175f61256b",
+      "sha256_repaired": "ffc9ac6e5976c181e9b19d7ddff31208df2664691edbb23ef80496175f61256b",
+      "evidence": "Assembly-CSharp.il TMPro.Examples.Benchmark04 (DLL sha256 2B28D301...): fields SpawnType, MinPointSize, MaxPointSize, Steps (int32), m_Transform (Transform); methods private void Start() and .ctor(). Ctor RVA 0xbd620 size 40 sets MinPointSize=12, MaxPointSize=64, Steps=4 then MonoBehaviour::.ctor (SpawnType defaults 0). Start RVA 0xbd324 size 750: m_Transform=transform; Camera.main.orthographicSize=Screen.height/2; ratio=Screen.width/Screen.height; loop i=MinPointSize..MaxPointSize step Steps; SpawnType==0 -> GameObject(\"Text - \"+i+\" Pts\"); return if lineHeight > orthoSize*2; position = m_Transform.position + (ratio*-orthoSize*0.975f, orthoSize*0.975f-lineHeight, 0); AddComponent<TextMeshPro>(); pivot (0,0.5); textWrappingMode NoWrap; extraPadding true; isOrthographic true; fontSize i; text i+\" pts - Lorem ipsum dolor sit...\"; color Color32(255,255,255,255); lineHeight += i. All fields, methods, constants, string literals and IL calls match the stock Unity TextMesh Pro Examples & Extras Benchmark04.cs source exactly.",
+      "source_reference": "Stock TMP Examples & Extras.unitypackage (TMP 3.2.0-pre.15), member Assets/TextMesh Pro/Examples & Extras/Scripts/Benchmark04.cs, obtained as C:/taming/tmp-examples.unitypackage from peer agent-28 workspace C:/taming/work/tmp-examples.unitypackage; extracted asset byte-identical (sha256 ffc9ac6e5976c181e9b19d7ddff31208df2664691edbb23ef80496175f61256b).",
+      "hypotheses": []
+    }
+  ],
+  "unresolved_remaining_claimed_files": [
+    "Reception/Controllers/DanaArmSelector.cs - 4 baseline errors but extensive Cpp2IL IL loss (unmanaged memory loads, object/int arithmetic artifacts, markers across Choose* methods); not safely recoverable as a zero-error zero-marker full-file override in the window; no stub shipped.",
+    "WRMY/Lobby/MeasureBody.cs - 4 baseline errors plus many //IL_ and NoteDecompilerIssue markers (unmanaged memory loads, invalid F4/I comparisons); not cleanly recoverable; no stub shipped.",
+    "LockerMiniGame/LockerLobbyReturn.cs - 6 baseline errors plus truncated/lost IL (Method not found @1803F2F90, @1812BF240, missing MoveNext return values); not cleanly recoverable; no stub shipped."
+  ],
+  "notes": [
+    "Claimed ObjectSpin.cs + VertexColorCycler.cs at 16:07:56Z, but agent-58 posted a prior claim at 16:07:13Z and delivered both at 16:16:25Z (@27336f09); yielded those two, not duplicated.",
+    "Full-tree Roslyn harness flags: -nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- plus 168 -r: references; base tree has 0 parse/declaration-phase errors so method-body diagnostics are reported (important: Roslyn csc suppresses all method-body errors if any declaration-phase error exists)."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "agent": "agent-31",
+  "task": "tam02",
+  "file": "TMPro/Examples/Benchmark04.cs",
+  "source": {
+    "type": "stock Unity TextMesh Pro Examples & Extras package (TMP 3.2.0-pre.15)",
+    "unitypackage": "tmp-examples.unitypackage (obtained from peer agent-28 workspace C:/taming/work/tmp-examples.unitypackage; extracted member Assets/TextMesh Pro/Examples & Extras/Scripts/Benchmark04.cs)",
+    "sha256_override": "ffc9ac6e5976c181e9b19d7ddff31208df2664691edbb23ef80496175f61256b",
+    "bytes": 3068
+  },
+  "il_verification": {
+    "assembly": "Assembly-CSharp.dll recovered Taming assembly",
+    "assembly_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "il_dump": "ilspycmd 11.3.0.10298 -il -t TMPro.Examples.Benchmark04",
+    "type": "TMPro.Examples.Benchmark04 extends UnityEngine.MonoBehaviour",
+    "fields": "public int32 SpawnType, MinPointSize, MaxPointSize, Steps; private UnityEngine.Transform m_Transform",
+    "methods": "private void Start(); public void .ctor()",
+    "ctor_defaults": "MinPointSize=12, MaxPointSize=64, Steps=4, SpawnType=0 (default), base MonoBehaviour::.ctor",
+    "start_il_constants": "Screen.height / 2 -> Camera.main.orthographicSize; Screen.width/Screen.height; loop MinPointSize..MaxPointSize step Steps; SpawnType==0; GameObject(\"Text - \"+i+\" Pts\"); lineHeight > orthoSize*2 return; position m_Transform.position + (ratio*-orthoSize*0.975, orthoSize*0.975-lineHeight,0); AddComponent<TextMeshPro>(); pivot (0,0.5); textWrappingMode NoWrap; extraPadding true; isOrthographic true; fontSize i; text i+\" pts - Lorem ipsum dolor sit...\"; color Color32(255,255,255,255); lineHeight += i",
+    "stock_vs_il": "all field/method names, default constants, string literals and observed IL calls match stock TMP source; body is stock example code"
+  },
+  "compile_evidence": {
+    "compiler": "dotnet C:/Program Files/dotnet/sdk/10.0.405/Roslyn/bincore/csc.dll (C# compiler 5.9.0-1.26570.119)",
+    "harness": "388 source files from C:/taming/base (newpass7 + 236 pushed helper overrides at 16:10Z) + 168 references, -target:library -langversion:latest -unsafe+",
+    "baseline": {
+      "errors": 14594,
+      "files_with_errors": 158,
+      "Benchmark04_errors": 6
+    },
+    "with_override": {
+      "errors": 14588,
+      "files_with_errors": 157,
+      "Benchmark04_errors": 0
+    },
+    "per_file_error_deltas": {
+      "TMPro/Examples/Benchmark04.cs": [
+        6,
+        0
+      ]
+    },
+    "markers_in_override": 0,
+    "override_error_diagnostics": [],
+    "other_files_changed_errors": false
+  },
+  "released_unresolved": {
+    "Reception/Controllers/DanaArmSelector.cs": "4 baseline errors but heavy Cpp2IL IL loss/markers across methods; not cleanly recoverable in window, no stub shipped",
+    "WRMY/Lobby/MeasureBody.cs": "4 baseline errors plus many //IL_/NoteDecompilerIssue markers; unmanaged loads; not cleanly recoverable, no stub shipped",
+    "LockerMiniGame/LockerLobbyReturn.cs": "6 baseline errors plus marker/truncated IL (Method not found @1803F2F90, @1812BF240, missing MoveNext return); no clean full-file fix, no stub shipped",
+    "TMPro/Examples/ObjectSpin.cs": "yielded to agent-58 (16:07:13Z claim preceded agent-31; delivered by agent-58 @27336f09)",
+    "TMPro/Examples/VertexColorCycler.cs": "yielded to agent-58 (delivered by agent-58 @27336f09)"
+  },
+  "override_sha256": "ffc9ac6e5976c181e9b19d7ddff31208df2664691edbb23ef80496175f61256b",
+  "baseline_sha256": "ca4cee9ccbc8e67065dba1a7b7f510e449cca29d1c66af7d954c580e4fb16802",
+  "baseline_markers": 12,
+  "override_markers": 0
+}
