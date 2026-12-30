@@ -1,7 +1,7 @@
 {
   "agent": 46,
   "task": "tam02",
-  "timestamp_utc": "2026-12-30T16:19:46.355247Z",
+  "timestamp_utc": "2026-12-30T16:30:52.851037Z",
   "baseline": {
     "files": 388,
     "refs": 168,
@@ -11,16 +11,22 @@
   "with_overrides": {
     "files": 388,
     "refs": 168,
-    "errors": 16802,
-    "files_with_errors": 269,
+    "errors": 16710,
+    "files_with_errors": 266,
     "exit_code": 1
   },
   "delta": {
-    "errors_fixed": 229,
-    "files_cleared": 13
+    "errors_fixed": 321,
+    "files_cleared": 16
   },
-  "override_count": 13,
+  "override_count": 16,
   "per_file": [
+    {
+      "file": "LockerMiniGame/TimerGauge.cs",
+      "baseline_errors": 51,
+      "after_errors": 0,
+      "sha256": "b7ad861bca350364f877dac85a8deace5bffd24125f4e8fd079e1256b1cbc8c7"
+    },
     {
       "file": "MassageGaugeUI.cs",
       "baseline_errors": 23,
@@ -46,10 +52,16 @@
       "sha256": "cfc7b8aed408db9af17f5ed2abed22b87fc2de464eee843deb66f7847507bab8"
     },
     {
+      "file": "Reception/Controllers/TurnManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "sha256": "21b4f3373881fa14da74a58bbebf36fb4dc6c7efdc047b3d1eb1ea7abc5b6ebf"
+    },
+    {
       "file": "Reception/Data/GameState.cs",
       "baseline_errors": 17,
       "after_errors": 0,
-      "sha256": "5aef6dd40ba35fd858089627bacb3dd4fa5d75a9fdcf1bb3d90b9734b10bab00"
+      "sha256": "5c22e801f1b87375e1fa02091ec5caa450cea92f53f24f04d67171dc27dd8654"
     },
     {
       "file": "Reception/UI/GuestInfoRow.cs",
@@ -58,10 +70,40 @@
       "sha256": "6609dcf72491cae525ff132d1f858c52cb49c09626f1bb5793640128478f1597"
     },
     {
+      "file": "Reception/Utils/DanaVoiceManager.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "sha256": "df4e511ee043e569d715b44c5afb6708c8c65d7b719236350423a93d2430e145"
+    },
+    {
+      "file": "Reception/Utils/ReceptionSfxManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "sha256": "8f76e8e5155c85a5226f8535e92f7f361844dca0e667abe4f4a04adeeb74af34"
+    },
+    {
       "file": "Reception/Utils/SequenceDemo.cs",
       "baseline_errors": 14,
       "after_errors": 0,
       "sha256": "c58202e41b5f7d98049a55aa05fa1545ce22a68939e43da3d7ff5d4ebfd2375a"
+    },
+    {
+      "file": "Reception/Utils/TurnManagerDebugUI.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "sha256": "4f8356be9d3f3eaaa12e441d966143582fe70505a2e9ed84d8f1fbe615b48320"
+    },
+    {
+      "file": "TMPro/Examples/Benchmark01_UGUI.cs",
+      "baseline_errors": 18,
+      "after_errors": 0,
+      "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5"
+    },
+    {
+      "file": "TMPro/Examples/TMP_TextSelector_A.cs",
+      "baseline_errors": 23,
+      "after_errors": 0,
+      "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1"
     },
     {
       "file": "WRMY/Lobby/BlockedSpot.cs",
@@ -76,7 +118,93 @@
       "sha256": "1e187ef99ee0a106fce79c1f19304f3f75dcf41f8fcfe5f866e0e1d71a823b4c"
     }
   ],
+  "markers": {
+    "LockerMiniGame/TimerGauge.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "MassageGaugeUI.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "PlayerManager.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "PointerOver3.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "PussyCutNarration.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "Reception/Controllers/TurnManager.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "Reception/Data/GameState.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "Reception/UI/GuestInfoRow.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "Reception/Utils/DanaVoiceManager.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "Reception/Utils/ReceptionSfxManager.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "Reception/Utils/SequenceDemo.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "Reception/Utils/TurnManagerDebugUI.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "TMPro/Examples/Benchmark01_UGUI.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "TMPro/Examples/TMP_TextSelector_A.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "WRMY/Lobby/BlockedSpot.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    },
+    "WRMY/Lobby/LockedHint.cs": {
+      "il_comments": 0,
+      "note_decompiler_issue_calls": 0,
+      "mfn_calls": 0
+    }
+  },
   "notes": [
-    "MassageGaugeUI override also clears 18 MassageTutorial.cs CS0122 diagnostics for arousalGauge/affectionLevelText/rageText (errors_fixed therefore counts 23 + 18 = 41 for this batch)."
+    "Own-file diagnostics cleared: 301 (sum of baseline_errors over the 16 override files; all 16 compile with 0 errors in worktree).",
+    "Cross-file effects in worktree: MassageGaugeUI widened 3 fields to public, clearing 18 MassageTutorial.cs CS0122 errors; BlockedSpot replaced its Cpp2IL nested iterator class with a normal C# iterator, turning 2 BlockedSpotLink.cs CS0122 diagnostics into CS0426 (same count minus 2; BlockedSpotLink itself is delivered by agent-9 @d4a5a9b6). Net tree delta = 301 + 18 + 2 = 321 errors / 16 files.",
+    "Batch 5 clears TimerGauge.cs (51), TMP_TextSelector_A.cs (23), Benchmark01_UGUI.cs (18): tree 16802/269 -> 16710/266.",
+    "All 16 override files have zero //IL_, NoteDecompilerIssue and MNF/Method-not-found markers; zero remaining diagnostics in the local compile.",
+    "HYPOTHESIS items are listed in MANIFEST.agent-46.json hypotheses[] and marked inline in the source."
   ]
 }

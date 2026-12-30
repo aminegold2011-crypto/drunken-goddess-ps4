@@ -3,7 +3,7 @@
   "task": "tam02",
   "role": "helper",
   "branch": "agent-46/help-tam02",
-  "status": "partial",
+  "status": "final",
   "baseline": {
     "working_baseline": "agent-36 newpass7 (388 .cs)",
     "file_count": 388,
@@ -17,10 +17,138 @@
     "plugins": "C:\\taming\\scripts\\inner\\Assets\\Plugins",
     "aux_assemblies": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
     "il": "C:\\taming\\work\\il\\Assembly-CSharp.il (Cpp2IL dump)",
-    "note": "local full-tree compile of newpass7 with overrides overlaid: 16802 errors / 269 files (warnings CS0436 ignored)"
+    "note": "local full-tree compile of newpass7 with overrides overlaid: 16710 errors / 266 files (warnings CS0436 ignored)"
   },
   "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
   "overrides": [
+    {
+      "file": "LockerMiniGame/TimerGauge.cs",
+      "baseline_errors": 51,
+      "after_errors": 0,
+      "confidence": "high (layout/colors confirmed against the original exported scene; SetTime loop ordering + fills.Clear are labelled hypotheses)",
+      "methods": [
+        "get_CellCount",
+        "Build",
+        "SetTime",
+        ".ctor"
+      ],
+      "summary": "All 51 compile errors resolved. get_CellCount returns fills.Count (the NRE return was a null-check artifact). SetTime null-guards stageEnds, rebuilds via Build(stageEnds.Length) when fills.Count mismatches or fills[0] is null, then computes each segment fill = Clamp01((elapsed - prev) / max(0.0001f, stageEnds[i] - prev)) and advances prev to stageEnds[i]. Build clears generated children (Destroy in play mode / DestroyImmediate in edit mode), clears and rebuilds fills: Cell1..CellN Images with sprite=fillSprite, Type.Filled, FillMethod.Horizontal, fillOrigin 0, fillAmount 0, raycastTarget false, anchorMin/anchorMax = (i/count, 0)/(i+1/count, 1), zero offsets, color = count>1 ? Color.Lerp(firstCellColor, lastCellColor, i/(count-1)) : firstCellColor; then Divider1..N-1 Images at anchors (x,-0.2)/(x,1.2) with x=(i+1)/count, sizeDelta (dividerWidth,0), anchoredPosition zero, localRotation Quaternion.Euler(0,0, (i&1)!=0 ? -1.5f : 1.5f), color dividerColor, raycastTarget false. All layout/color values match the pre-built Cell1..Cell6 / Divider1..Divider5 in LockerMiniGame.unity (cellArea RectTransform fileID 223, firstCellColor (0.6901961,0.49019608,0.3529412,1), lastCellColor (0.7294118,0.20392157,0.14901961,1), dividerColor (0.9098039,0.78431374,0.61960787,1), dividerWidth 3). HYPOTHESIS: fills.Clear() was an unmanaged-memory artifact but is required before Add; SetTime IL printed num2++ before reading stageEnds[num2] (would read one past the end, since fills.Count == stageEnds.Length), restored to natural read of stageEnds[i] before i++. ctor defaults kept from IL: Color default for the 3 colors (scene supplies real values), dividerWidth 3f, fills = new List<Image>().",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/TimerGauge.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/TimerGauge.cs",
+      "sha256": "b7ad861bca350364f877dac85a8deace5bffd24125f4e8fd079e1256b1cbc8c7",
+      "bytes": 4923,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "MassageGaugeUI.cs",
+      "baseline_errors": 23,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "SetSleepDanger",
+        "Update",
+        "Awake",
+        "Start",
+        "RefreshAll",
+        "IncrementRage",
+        "SetRelaxation",
+        "RelaxationCrossRoutine",
+        "SetTolerance",
+        "AnimateLevelGauge",
+        "LevelGaugeRoutine",
+        "SetGauge",
+        "SetSleepFill",
+        "UpdateRelaxationLabel",
+        "SwapRelaxationLabel",
+        "SetLabelAlpha",
+        "FadeText",
+        "AnimateSleepFill",
+        "ctor"
+      ],
+      "summary": "All 23 compile errors resolved. Serialized defaults/colors recovered from the original ExportedProject scene MassageRoom.unity (sleepDangerColor (1,0.25,0.25,1), relaxationSleepFillDuration 0.3, sleepDangerBlinkSpeed 6, rageRelaxationLoss 20, relaxationLabelFadeDuration 0.4). Fixed fillAmount, Color constructions (SetSleepDanger/Update/SetLabelAlpha/FadeText), nullable relaxationLabelShowsSleep logic, RelaxationCrossRoutine |from-100|/|from-to| split using Mathf.Abs, LevelGaugeRoutine gauge selection (isM ? mGauge : sGauge) and onLevelUp invocation, defaults replaced by parameters in RefreshAll/SetGauge/SetTolerance/AnimateLevelGauge/LevelGaugeRoutine. HYPOTHESIS items marked inline: Mathf.Sin blink phase, rageText numerator clamp/denominator, shownRelaxation prev-value capture, UpdateRelaxationLabel first-call instant path. Also widened arousalGauge / affectionLevelText / rageText to public, clearing 18 MassageTutorial CS0122 errors referencing them.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs",
+      "sha256": "1634654db84cabe1c32a494c51f3f9ea6f0f966fbaecc6f68ff2f30c1f341522",
+      "bytes": 14946,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "PlayerManager.cs",
+      "baseline_errors": 19,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "Start",
+        "InitializePlayers",
+        "ShowPlayer",
+        "WaitUntilArrived",
+        "FinishFade",
+        "FadeTransition"
+      ],
+      "summary": "InitializePlayers loops playerList into players dict by key (playerImage, SetActive(true)); ShowPlayer holds MapClickGuard for fadeDuration+0.05s, stops pending fade via FinishFade, plays SE and starts FadeTransition when key exists; FadeTransition crossfades alpha (Color fields lost by Cpp2IL; white default for no active player, 1f-t / t hypothesis); FinishFade snaps old alpha 0 / new alpha 1 (hypothesis for lost literals); WaitUntilArrived yields until currentFadeCoroutine null.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+      "sha256": "f8f33bb1d4950d34a8fdcf41d48600d5c06be7687656a3e7d6ae1ef35f6103b1",
+      "bytes": 4824,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "PointerOver3.cs",
+      "baseline_errors": 22,
+      "after_errors": 0,
+      "confidence": "medium",
+      "methods": [
+        "Awake",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnDisable",
+        "Start"
+      ],
+      "summary": "Awake builds targetObjects (defaults to own transform when list empty) and captures original localScales; OnPointerEnter scales to originalScale*hoverScale (HYPOTHESIS: Vector3 op_Multiply lost in Cpp2IL; hoverScale field unused in IL); OnPointerExit/OnDisable restore original scale; Start sets alphaHitTestMinimumThreshold=0.01f when sprite texture is readable.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
+      "sha256": "d8f64660787e2bdd78dcc3f11b0e20c343ad2abdc391ed8361a504e291f3f8c9",
+      "bytes": 1997,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "PussyCutNarration.cs",
+      "baseline_errors": 18,
+      "after_errors": 0,
+      "confidence": "medium",
+      "methods": [
+        "Update",
+        "Build",
+        "RefreshText",
+        "ResolveState"
+      ],
+      "summary": "Build creates the narration Text child under arinText.rectTransform (GameObject 'PussyNarration' with RectTransform/CanvasGroup/Text), copies fontSize/alignment/richText/wrap/color, raycastTarget=false; Update fades CanvasGroup alpha via MoveTowards step Time.deltaTime*6 (HYPOTHESIS for lost compare @181F44CD0), target 1 when PussyShown && ArinText empty && !RageReaction.IsPlaying && !IsChangingPose; RefreshText uses fontSize*0.8f size tag around italic title (HYPOTHESIS lost call @1803EDE40); ResolveState uses public PartCondition.AnyInPain and state.lastActionRejected/rageCount/relaxation thresholds -> angry/flinch/wet2/wet1/relaxed/dry.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
+      "sha256": "cfc7b8aed408db9af17f5ed2abed22b87fc2de464eee843deb66f7847507bab8",
+      "bytes": 5010,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
     {
       "file": "Reception/Controllers/TurnManager.cs",
       "baseline_errors": 11,
@@ -38,67 +166,6 @@
       "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
       "sha256": "21b4f3373881fa14da74a58bbebf36fb4dc6c7efdc047b3d1eb1ea7abc5b6ebf",
       "bytes": 8054,
-      "markers": {
-        "il_comments": 0,
-        "note_decompiler_issue_calls": 0,
-        "mfn_calls": 0
-      }
-    },
-    {
-      "file": "Reception/Utils/DanaVoiceManager.cs",
-      "baseline_errors": 8,
-      "after_errors": 0,
-      "confidence": "high",
-      "methods": [
-        "Awake",
-        "PlayRandomCustomerTouch",
-        "SyncFellatioLoop"
-      ],
-      "summary": "Awake rebuilds clipMap from voiceClips entries and collects keys starting with 'dana.customer_touch' into customerTouchKeys (loop over entries); PlayRandomCustomerTouch uses list.Count; SyncFellatioLoop assigns loopSrc.clip (unresolved native setter @181B31120) and clears it when no clip.",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
-      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
-      "sha256": "df4e511ee043e569d715b44c5afb6708c8c65d7b719236350423a93d2430e145",
-      "bytes": 5930,
-      "markers": {
-        "il_comments": 0,
-        "note_decompiler_issue_calls": 0,
-        "mfn_calls": 0
-      }
-    },
-    {
-      "file": "Reception/Utils/TurnManagerDebugUI.cs",
-      "baseline_errors": 8,
-      "after_errors": 0,
-      "confidence": "medium-high",
-      "methods": [
-        "OnGUI"
-      ],
-      "summary": "Restored early-return when Screen.height-20 < 700; BeginArea uses screen-inset Rect (Cpp2IL lost Rect literal); labels interpolate TurnManager.Instance.TurnNumber / IsEnded / obedienceLevel / obedienceExp / arousal; sliders cast to int; 4-slot guest loop restored with Slot n/Empty/gender cycle, sus+10 and Face1State increment.",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
-      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
-      "sha256": "4f8356be9d3f3eaaa12e441d966143582fe70505a2e9ed84d8f1fbe615b48320",
-      "bytes": 7197,
-      "markers": {
-        "il_comments": 0,
-        "note_decompiler_issue_calls": 0,
-        "mfn_calls": 0
-      }
-    },
-    {
-      "file": "Reception/Utils/ReceptionSfxManager.cs",
-      "baseline_errors": 11,
-      "after_errors": 0,
-      "confidence": "high",
-      "methods": [
-        "Awake",
-        "PlayMyDick",
-        "orderReactionCo.MoveNext"
-      ],
-      "summary": "Awake loop over vibeSrc/actionSrc/timeSrc sets playOnAwake/loop/spatialBlend/volume from loopVolumeScale; touchClips loop fills touchMap keyed by commandId; reaction coroutine MoveNext returns false on destroyed owner instead of throwing NullReferenceException artifact. PlayMyDick restored as PlayOne(myDickSfx) (HYPOTHESIS; original IL body lost at 0x180425810, inferred from sibling methods and the otherwise-unused myDickSfx field).",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
-      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
-      "sha256": "8f76e8e5155c85a5226f8535e92f7f361844dca0e667abe4f4a04adeeb74af34",
-      "bytes": 14003,
       "markers": {
         "il_comments": 0,
         "note_decompiler_issue_calls": 0,
@@ -153,6 +220,48 @@
       }
     },
     {
+      "file": "Reception/Utils/DanaVoiceManager.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Awake",
+        "PlayRandomCustomerTouch",
+        "SyncFellatioLoop"
+      ],
+      "summary": "Awake rebuilds clipMap from voiceClips entries and collects keys starting with 'dana.customer_touch' into customerTouchKeys (loop over entries); PlayRandomCustomerTouch uses list.Count; SyncFellatioLoop assigns loopSrc.clip (unresolved native setter @181B31120) and clears it when no clip.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "sha256": "df4e511ee043e569d715b44c5afb6708c8c65d7b719236350423a93d2430e145",
+      "bytes": 5930,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "Reception/Utils/ReceptionSfxManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Awake",
+        "PlayMyDick",
+        "orderReactionCo.MoveNext"
+      ],
+      "summary": "Awake loop over vibeSrc/actionSrc/timeSrc sets playOnAwake/loop/spatialBlend/volume from loopVolumeScale; touchClips loop fills touchMap keyed by commandId; reaction coroutine MoveNext returns false on destroyed owner instead of throwing NullReferenceException artifact. PlayMyDick restored as PlayOne(myDickSfx) (HYPOTHESIS; original IL body lost at 0x180425810, inferred from sibling methods and the otherwise-unused myDickSfx field).",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "sha256": "8f76e8e5155c85a5226f8535e92f7f361844dca0e667abe4f4a04adeeb74af34",
+      "bytes": 14003,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
       "file": "Reception/Utils/SequenceDemo.cs",
       "baseline_errors": 14,
       "after_errors": 0,
@@ -167,6 +276,90 @@
       "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SequenceDemo.cs",
       "sha256": "c58202e41b5f7d98049a55aa05fa1545ce22a68939e43da3d7ff5d4ebfd2375a",
       "bytes": 5309,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "Reception/Utils/TurnManagerDebugUI.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "OnGUI"
+      ],
+      "summary": "Restored early-return when Screen.height-20 < 700; BeginArea uses screen-inset Rect (Cpp2IL lost Rect literal); labels interpolate TurnManager.Instance.TurnNumber / IsEnded / obedienceLevel / obedienceExp / arousal; sliders cast to int; 4-slot guest loop restored with Slot n/Empty/gender cycle, sus+10 and Face1State increment.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "sha256": "4f8356be9d3f3eaaa12e441d966143582fe70505a2e9ed84d8f1fbe615b48320",
+      "bytes": 7197,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "TMPro/Examples/Benchmark01_UGUI.cs",
+      "baseline_errors": 18,
+      "after_errors": 0,
+      "confidence": "high (strings/constants/property setters recovered from IL; 3 lost field stores labelled)",
+      "methods": [
+        "_003CStart_003Ed__10.MoveNext",
+        "Start",
+        ".ctor"
+      ],
+      "summary": "All 18 compile errors resolved. State-machine MoveNext rebuilt from the raw IL (RVA 0x1e2814): initializes on state 0 and increments the loop counter on state 1; BenchmarkType 0 adds TextMeshProUGUI (TMProFont, fontSize 48, alignment TextAlignmentOptions.Center, extraPadding true, m_material01 = font.material, m_material02 = Resources.Load<Material>(\"Fonts & Materials/LiberationSans SDF - BEVEL\")); BenchmarkType 1 adds Text (TextMeshFont, fontSize 48, alignment TextAnchor.MiddleCenter); loop i=0..1000000 sets label01+ (i%1000) on TMP and swaps fontSharedMaterial between m_material01/m_material02 when i%1000==999, or sets label02 + (i%1000) on Text, yielding null each iteration; final yield then false. IL string constants match label01=\"The <#0050FF>count is: </color>\" (TMP) and label02=\"The <color=#0050FF>count is: </color>\" (Text). HYPOTHESIS: Cpp2IL popped the results of AddComponent<TextMeshProUGUI>()/AddComponent<Text>() and font.material/Resources.Load instead of storing them to m_textMeshPro/m_textMesh/m_material01/m_material02; those four stores were restored (subsequent IL reads the fields).",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01_UGUI.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01_UGUI.cs",
+      "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+      "bytes": 4440,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "TMPro/Examples/TMP_TextSelector_A.cs",
+      "baseline_errors": 23,
+      "after_errors": 0,
+      "confidence": "medium-high (IL-reconstructed; lost trailing Awake call and empty link branches hypothesized)",
+      "methods": [
+        "Awake",
+        "LateUpdate",
+        "OnPointerEnter",
+        "OnPointerExit"
+      ],
+      "summary": "All 23 compile errors resolved. Awake caches GetComponent<TextMeshPro>() and Camera.main. LateUpdate reproduces the stock TMP example: hover rect test (TMP_TextUtilities.IsIntersectingRectTransform with Camera.main), character highlight on shift+click (FindIntersectingCharacter, random Color32 on the 4 vertices, mesh.colors32 update), link hover tracking (FindIntersectingLink, linkInfo[id].GetLinkID compared to \"id_01\"/\"id_02\"), and word highlight (FindIntersectingWord, TransformPoint + WorldToScreenPoint, color word vertices). HYPOTHESIS: IL loses the tail of Awake (Unmanaged memory load + Indirect jump) -> m_TextMeshPro.ForceMeshUpdate(); the id_01/id_02 link branches have no calls left in the IL and are kept empty.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_A.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_A.cs",
+      "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+      "bytes": 4067,
+      "markers": {
+        "il_comments": 0,
+        "note_decompiler_issue_calls": 0,
+        "mfn_calls": 0
+      }
+    },
+    {
+      "file": "WRMY/Lobby/BlockedSpot.cs",
+      "baseline_errors": 24,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "OnPointerClick",
+        "ClickRoutine",
+        "MarkSeen",
+        "Today"
+      ],
+      "summary": "Restored speaker/click coroutine (ShowPlayer(spotKey), WaitUntilArrived, first/again dialogue via DialogueManager.ShowDialogue, busy flag reset); uses public DialogueManager.IsOpen instead of inaccessible isDialogue; MarkSeen resets seenToday hash when date (yyyymmdd from nowPlayer) changes; default againDialogue from .ctor literal 'Map/not_yet' (hypothesis on which field).",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
+      "sha256": "bc974614802279b07da1c1aa11a4d63fdd8a1afaef29f4bc8ccbf975af2cb5b5",
+      "bytes": 2137,
       "markers": {
         "il_comments": 0,
         "note_decompiler_issue_calls": 0,
@@ -197,139 +390,11 @@
         "note_decompiler_issue_calls": 0,
         "mfn_calls": 0
       }
-    },
-    {
-      "file": "WRMY/Lobby/BlockedSpot.cs",
-      "baseline_errors": 24,
-      "after_errors": 0,
-      "confidence": "medium-high",
-      "methods": [
-        "OnPointerClick",
-        "ClickRoutine",
-        "MarkSeen",
-        "Today"
-      ],
-      "summary": "Restored speaker/click coroutine (ShowPlayer(spotKey), WaitUntilArrived, first/again dialogue via DialogueManager.ShowDialogue, busy flag reset); uses public DialogueManager.IsOpen instead of inaccessible isDialogue; MarkSeen resets seenToday hash when date (yyyymmdd from nowPlayer) changes; default againDialogue from .ctor literal 'Map/not_yet' (hypothesis on which field).",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
-      "target_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
-      "sha256": "bc974614802279b07da1c1aa11a4d63fdd8a1afaef29f4bc8ccbf975af2cb5b5",
-      "bytes": 2137,
-      "markers": {
-        "il_comments": 0,
-        "note_decompiler_issue_calls": 0,
-        "mfn_calls": 0
-      }
-    },
-    {
-      "file": "PointerOver3.cs",
-      "baseline_errors": 22,
-      "after_errors": 0,
-      "confidence": "medium",
-      "methods": [
-        "Awake",
-        "OnPointerEnter",
-        "OnPointerExit",
-        "OnDisable",
-        "Start"
-      ],
-      "summary": "Awake builds targetObjects (defaults to own transform when list empty) and captures original localScales; OnPointerEnter scales to originalScale*hoverScale (HYPOTHESIS: Vector3 op_Multiply lost in Cpp2IL; hoverScale field unused in IL); OnPointerExit/OnDisable restore original scale; Start sets alphaHitTestMinimumThreshold=0.01f when sprite texture is readable.",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
-      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
-      "sha256": "d8f64660787e2bdd78dcc3f11b0e20c343ad2abdc391ed8361a504e291f3f8c9",
-      "bytes": 1997,
-      "markers": {
-        "il_comments": 0,
-        "note_decompiler_issue_calls": 0,
-        "mfn_calls": 0
-      }
-    },
-    {
-      "file": "PussyCutNarration.cs",
-      "baseline_errors": 18,
-      "after_errors": 0,
-      "confidence": "medium",
-      "methods": [
-        "Update",
-        "Build",
-        "RefreshText",
-        "ResolveState"
-      ],
-      "summary": "Build creates the narration Text child under arinText.rectTransform (GameObject 'PussyNarration' with RectTransform/CanvasGroup/Text), copies fontSize/alignment/richText/wrap/color, raycastTarget=false; Update fades CanvasGroup alpha via MoveTowards step Time.deltaTime*6 (HYPOTHESIS for lost compare @181F44CD0), target 1 when PussyShown && ArinText empty && !RageReaction.IsPlaying && !IsChangingPose; RefreshText uses fontSize*0.8f size tag around italic title (HYPOTHESIS lost call @1803EDE40); ResolveState uses public PartCondition.AnyInPain and state.lastActionRejected/rageCount/relaxation thresholds -> angry/flinch/wet2/wet1/relaxed/dry.",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
-      "target_path": "Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
-      "sha256": "cfc7b8aed408db9af17f5ed2abed22b87fc2de464eee843deb66f7847507bab8",
-      "bytes": 5010,
-      "markers": {
-        "il_comments": 0,
-        "note_decompiler_issue_calls": 0,
-        "mfn_calls": 0
-      }
-    },
-    {
-      "file": "PlayerManager.cs",
-      "baseline_errors": 19,
-      "after_errors": 0,
-      "confidence": "medium-high",
-      "methods": [
-        "Start",
-        "InitializePlayers",
-        "ShowPlayer",
-        "WaitUntilArrived",
-        "FinishFade",
-        "FadeTransition"
-      ],
-      "summary": "InitializePlayers loops playerList into players dict by key (playerImage, SetActive(true)); ShowPlayer holds MapClickGuard for fadeDuration+0.05s, stops pending fade via FinishFade, plays SE and starts FadeTransition when key exists; FadeTransition crossfades alpha (Color fields lost by Cpp2IL; white default for no active player, 1f-t / t hypothesis); FinishFade snaps old alpha 0 / new alpha 1 (hypothesis for lost literals); WaitUntilArrived yields until currentFadeCoroutine null.",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
-      "target_path": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
-      "sha256": "f8f33bb1d4950d34a8fdcf41d48600d5c06be7687656a3e7d6ae1ef35f6103b1",
-      "bytes": 4824,
-      "markers": {
-        "il_comments": 0,
-        "note_decompiler_issue_calls": 0,
-        "mfn_calls": 0
-      }
-    },
-    {
-      "file": "MassageGaugeUI.cs",
-      "baseline_errors": 23,
-      "after_errors": 0,
-      "confidence": "high",
-      "methods": [
-        "SetSleepDanger",
-        "Update",
-        "Awake",
-        "Start",
-        "RefreshAll",
-        "IncrementRage",
-        "SetRelaxation",
-        "RelaxationCrossRoutine",
-        "SetTolerance",
-        "AnimateLevelGauge",
-        "LevelGaugeRoutine",
-        "SetGauge",
-        "SetSleepFill",
-        "UpdateRelaxationLabel",
-        "SwapRelaxationLabel",
-        "SetLabelAlpha",
-        "FadeText",
-        "AnimateSleepFill",
-        "ctor"
-      ],
-      "summary": "All 23 compile errors resolved. Serialized defaults/colors recovered from the original ExportedProject scene MassageRoom.unity (sleepDangerColor (1,0.25,0.25,1), relaxationSleepFillDuration 0.3, sleepDangerBlinkSpeed 6, rageRelaxationLoss 20, relaxationLabelFadeDuration 0.4). Fixed fillAmount, Color constructions (SetSleepDanger/Update/SetLabelAlpha/FadeText), nullable relaxationLabelShowsSleep logic, RelaxationCrossRoutine |from-100|/|from-to| split using Mathf.Abs, LevelGaugeRoutine gauge selection (isM ? mGauge : sGauge) and onLevelUp invocation, defaults replaced by parameters in RefreshAll/SetGauge/SetTolerance/AnimateLevelGauge/LevelGaugeRoutine. HYPOTHESIS items marked inline: Mathf.Sin blink phase, rageText numerator clamp/denominator, shownRelaxation prev-value capture, UpdateRelaxationLabel first-call instant path. Also widened arousalGauge / affectionLevelText / rageText to public, clearing 18 MassageTutorial CS0122 errors referencing them.",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs",
-      "target_path": "Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs",
-      "sha256": "1634654db84cabe1c32a494c51f3f9ea6f0f966fbaecc6f68ff2f30c1f341522",
-      "bytes": 14946,
-      "markers": {
-        "il_comments": 0,
-        "note_decompiler_issue_calls": 0,
-        "mfn_calls": 0
-      }
     }
   ],
   "marker_cleanup": {
     "performed_utc": "2026-12-30T16:22Z",
-    "note": "Removed all standalone //IL_* decompiler comment lines and all Cpp2ILHelpers.NoteDecompilerIssue(...) statement calls from agent-46 overrides (no-op helper; assertion/guard statements removed with them). All 13 delivered overrides are now 0 //IL_ / 0 NoteDecompilerIssue / 0 MNF markers.",
+    "note": "Removed all standalone //IL_* decompiler comment lines and all Cpp2ILHelpers.NoteDecompilerIssue(...) statement calls from agent-46 overrides (no-op helper; assertion/guard statements removed with them). All 16 delivered overrides are now 0 //IL_ / 0 NoteDecompilerIssue / 0 MNF markers.",
     "files_cleaned": [
       "Reception/Controllers/TurnManager.cs",
       "Reception/Data/GameState.cs",
@@ -348,6 +413,33 @@
       "file": "Reception/Utils/ReceptionSfxManager.cs",
       "item": "SyncLoop",
       "detail": "Two lost native calls (@181B31120 / @18032C750) were no-op markers removed during marker cleanup; surrounding logic (clip compare/Play/Stop) is intact."
+    }
+  ],
+  "hypotheses": [
+    {
+      "file": "LockerMiniGame/TimerGauge.cs",
+      "item": "Build fills.Clear",
+      "detail": "IL mangled the list reset to an unmanaged-memory load; clearing cached fills before Add is required to avoid duplication."
+    },
+    {
+      "file": "LockerMiniGame/TimerGauge.cs",
+      "item": "SetTime prev update order",
+      "detail": "IL printed num2++ before reading stageEnds[num2] (out of bounds on last iteration); restored to natural read of stageEnds[i] before i++. Cell/divider layout and colors are scene-confirmed, not guessed."
+    },
+    {
+      "file": "TMPro/Examples/TMP_TextSelector_A.cs",
+      "item": "Awake trailing call",
+      "detail": "IL ends Awake with Unmanaged memory load + Indirect jump; restored m_TextMeshPro.ForceMeshUpdate() (stock TMP example usage)."
+    },
+    {
+      "file": "TMPro/Examples/TMP_TextSelector_A.cs",
+      "item": "Link branches",
+      "detail": "IL only contains the id_01/id_02 comparisons (no calls); branches kept empty."
+    },
+    {
+      "file": "TMPro/Examples/Benchmark01_UGUI.cs",
+      "item": "Lost field stores",
+      "detail": "Cpp2IL popped AddComponent/TextMeshProUGUI/Text/material/Resources.Load results; stores to m_textMeshPro, m_textMesh, m_material01, m_material02 restored because later IL reads those fields."
     }
   ]
 }
