@@ -791,8 +791,18 @@ TEST_CASE("event_p17_agent38.condition_53_class_matrix") {
       condition.properties = Json::object();
       std::string error;
       const bool result = story::evaluate_condition(condition, context, &error);
-      (void)result;
       CHECK(error.empty());
+      if (row.cls == "BCS_ChobiCondition_DemoBuild") {
+        // Native 0x144d90f80 is a 6-byte jump to the always-false leaf
+        // 0x144480680 (32 C0 C3): evaluated by the VM itself, never delegated
+        // to the host BCS state evaluator.
+        CHECK(!result);
+        CHECK_EQ(evaluator.stats().handled, 0);
+        CHECK_EQ(evaluator.stats().unhandled, 0);
+        CHECK(evaluator.stats().handled_by_class.empty());
+        continue;
+      }
+      (void)result;
       CHECK_EQ(evaluator.stats().handled, 1);
       CHECK_EQ(evaluator.stats().unhandled, 0);
       CHECK(evaluator.stats().handled_by_class.count(row.cls) == 1);
@@ -938,88 +948,172 @@ TEST_CASE("event_p17_agent38.real_dangling_run_script_branch") {
   const story::ScriptLibrary& library = real_library();
   const story::Script* confirm = library.find("CS_Serach_ConfirmFinishSearch");
   REQUIRE(confirm != nullptr);
+  REQUIRE(confirm->exports.size() > 44);
+  REQUIRE(confirm->exports[44].class_name == "CBS_Command_RunScript");
+  REQUIRE(confirm->exports[1].class_name == "BCS_ChobiCommand_PlaySE");
 
-  story::ScriptVm vm(library);
-  story::ConditionContext conditions;
-  // Enter the Else branch of the export-43 If (FamInRoom == false), then let
-  // Switch select Case 0 (DemoBuild == true && HasKey(KEY_GOLD) == true), whose
-  // commands include export-44 RunScript -> missing EVENT_060/CS_EVENT_060_00.
-  conditions.evaluator = [](const std::string& class_name,
-                            const story::Json&) -> std::optional<bool> {
-    if (class_name == "BCS_ChobiCondition_FamInRoom") {
-      return false;
-    }
-    return true;
-  };
-  vm.set_condition_context(conditions);
-  REQUIRE(vm.start(confirm->asset_path));
-  for (int i = 0; i < 2000 && !vm.finished() && !vm.faulted(); ++i) {
-    switch (vm.status()) {
-      case story::VmStatus::Running:
-        vm.step(1.0);
-        break;
-      case story::VmStatus::WaitingTimer:
-        vm.step(vm.timer_remaining() > 0.0 ? vm.timer_remaining() : 1.0);
-        break;
-      case story::VmStatus::WaitingAdvance:
-        vm.advance();
-        break;
-      case story::VmStatus::WaitingChoice:
-        vm.choose(1);
-        break;
-      case story::VmStatus::WaitingExternal:
-        vm.resume_external();
-        break;
-      case story::VmStatus::Idle:
-        vm.step(0.0);
-        break;
-      default:
-        break;
-    }
-  }
-
-  CHECK(vm.finished());
-  CHECK(!vm.faulted());
-
-  const story::OutputEvent* missing_event = nullptr;
-  for (const story::OutputEvent& event : vm.events()) {
-    if (event.kind != "run_script" ||
-        event.command_class != "CBS_Command_RunScript") {
-      continue;
-    }
-    const Json* script_path = event.payload.find("script_path");
-    if (script_path != nullptr && script_path->is_string() &&
-        script_path->as_string().find("CS_EVENT_060_00") !=
-            std::string::npos) {
-      missing_event = &event;
-      const Json* resolved = event.payload.find("resolved");
-      CHECK(resolved != nullptr && resolved->is_bool() &&
-            !resolved->as_bool());
-    }
-  }
-  CHECK(missing_event != nullptr);
-
-  bool saw_recovered_diagnostic = false;
-  bool saw_legacy_diagnostic = false;
-  for (const std::string& diagnostic : vm.diagnostics()) {
-    if (diagnostic.find("the script asset could not be resolved") !=
-        std::string::npos) {
-      saw_recovered_diagnostic = true;
-    }
-    if (diagnostic.find("RunScript target not found") != std::string::npos) {
-      saw_legacy_diagnostic = true;
-    }
-  }
-  CHECK(saw_recovered_diagnostic);
-  CHECK(!saw_legacy_diagnostic);
-
-  bool continued_after_missing = false;
-  if (missing_event != nullptr) {
-    for (const story::OutputEvent& event : vm.events()) {
-      if (event.sequence > missing_event->sequence) {
-        continued_after_missing = true;
+  auto drive_vm = [&](story::ScriptVm& vm, const std::string& path) {
+    REQUIRE(vm.start(path));
+    for (int i = 0; i < 2000 && !vm.finished() && !vm.faulted(); ++i) {
+      switch (vm.status()) {
+        case story::VmStatus::Running:
+          vm.step(1.0);
+          break;
+        case story::VmStatus::WaitingTimer:
+          vm.step(vm.timer_remaining() > 0.0 ? vm.timer_remaining() : 1.0);
+          break;
+        case story::VmStatus::WaitingAdvance:
+          vm.advance();
+          break;
+        case story::VmStatus::WaitingChoice:
+          vm.choose(1);
+          break;
+        case story::VmStatus::WaitingExternal:
+          vm.resume_external();
+          break;
+        case story::VmStatus::Idle:
+          vm.step(0.0);
+          break;
+        default:
+          break;
       }
     }
+  };
+
+  {
+    // Export 43 Else -> export 49 Switch. Case 0 (export 20) is guarded by
+    // native BCS_ChobiCondition_DemoBuild (0x144d90f80 -> always-false leaf
+    // 0x144480680) AND HasKey(KEY_GOLD), so export 44 RunScript ->
+    // CS_EVENT_060_00 is a dead branch as shipped: even a permissive host
+    // evaluator that answers true for every other BCS predicate cannot enter
+    // it. No event or diagnostic for the missing target may appear.
+    story::ScriptVm vm(library);
+    story::ConditionContext conditions;
+    conditions.evaluator = [](const std::string& class_name,
+                              const story::Json&) -> std::optional<bool> {
+      if (class_name == "BCS_ChobiCondition_DemoBuild") {
+        return true;  // must be ignored: native fixed false wins
+      }
+      if (class_name == "BCS_ChobiCondition_FamInRoom") {
+        return false;
+      }
+      return true;
+    };
+    vm.set_condition_context(conditions);
+    drive_vm(vm, confirm->asset_path);
+    CHECK(vm.finished());
+    CHECK(!vm.faulted());
+
+    bool reached_missing_target = false;
+    for (const story::OutputEvent& event : vm.events()) {
+      if (event.kind != "run_script" ||
+          event.command_class != "CBS_Command_RunScript") {
+        continue;
+      }
+      const Json* script_path = event.payload.find("script_path");
+      if (script_path != nullptr && script_path->is_string() &&
+          script_path->as_string().find("CS_EVENT_060_00") !=
+              std::string::npos) {
+        reached_missing_target = true;
+      }
+    }
+    CHECK(!reached_missing_target);
+    for (const std::string& diagnostic : vm.diagnostics()) {
+      CHECK(diagnostic.find("the script asset could not be resolved") ==
+            std::string::npos);
+    }
   }
-  CHECK(continued_after_missing);
+
+  {
+    // Missing-target handler contract using the real export-44 RunScript
+    // properties followed by the real export-1 PlaySE command: the missing
+    // target logs the recovered diagnostic, emits run_script resolved=false,
+    // pushes no frame, and the containing frame continues to the next command.
+    story::Script synthetic;
+    synthetic.asset_path = "/Game/Test/CS_DanglingRunScriptMissingTarget";
+    synthetic.category = "test";
+    story::Export run_script;
+    run_script.export_index = 0;
+    run_script.name = "CBS_Command_RunScript_0";
+    run_script.class_name = "CBS_Command_RunScript";
+    run_script.properties = confirm->exports[44].properties;
+    run_script.property_types = confirm->exports[44].property_types;
+    story::Export play_se;
+    play_se.export_index = 1;
+    play_se.name = "BCS_ChobiCommand_PlaySE_0";
+    play_se.class_name = "BCS_ChobiCommand_PlaySE";
+    play_se.properties = confirm->exports[1].properties;
+    play_se.property_types = confirm->exports[1].property_types;
+    story::Export root;
+    root.export_index = 2;
+    root.name = "Root";
+    root.class_name = "CBS_ScriptAsset";
+    Json::Array commands;
+    {
+      Json::Object ref;
+      ref.emplace("package_index", Json(1));
+      ref.emplace("name", Json(run_script.name));
+      commands.push_back(Json(std::move(ref)));
+    }
+    {
+      Json::Object ref;
+      ref.emplace("package_index", Json(2));
+      ref.emplace("name", Json(play_se.name));
+      commands.push_back(Json(std::move(ref)));
+    }
+    root.properties = make_props({{"Commands", Json(std::move(commands))}});
+    synthetic.exports.push_back(std::move(run_script));
+    synthetic.exports.push_back(std::move(play_se));
+    synthetic.exports.push_back(std::move(root));
+    synthetic.root_export_index = 2;
+    synthetic.execution_order = {0, 1};
+    synthetic.rebuild_index();
+
+    story::ScriptLibrary synthetic_library;
+    REQUIRE(synthetic_library.add_script(std::move(synthetic)));
+    story::ScriptVm vm(synthetic_library);
+    drive_vm(vm, "/Game/Test/CS_DanglingRunScriptMissingTarget");
+    CHECK(vm.finished());
+    CHECK(!vm.faulted());
+
+    const story::OutputEvent* missing_event = nullptr;
+    const story::OutputEvent* play_event = nullptr;
+    for (const story::OutputEvent& event : vm.events()) {
+      if (event.kind == "run_script" &&
+          event.command_class == "CBS_Command_RunScript") {
+        const Json* script_path = event.payload.find("script_path");
+        if (script_path != nullptr && script_path->is_string() &&
+            script_path->as_string().find("CS_EVENT_060_00") !=
+                std::string::npos) {
+          missing_event = &event;
+          const Json* resolved = event.payload.find("resolved");
+          CHECK(resolved != nullptr && resolved->is_bool() &&
+                !resolved->as_bool());
+          const Json* frame_pushed = event.payload.find("frame_pushed");
+          CHECK(frame_pushed != nullptr && frame_pushed->is_bool() &&
+                !frame_pushed->as_bool());
+        }
+      }
+      if (event.kind == "play_se") {
+        play_event = &event;
+      }
+    }
+    REQUIRE(missing_event != nullptr);
+    REQUIRE(play_event != nullptr);
+    CHECK(play_event->sequence > missing_event->sequence);
+
+    bool saw_recovered_diagnostic = false;
+    bool saw_legacy_diagnostic = false;
+    for (const std::string& diagnostic : vm.diagnostics()) {
+      if (diagnostic.find("the script asset could not be resolved") !=
+          std::string::npos) {
+        saw_recovered_diagnostic = true;
+      }
+      if (diagnostic.find("RunScript target not found") != std::string::npos) {
+        saw_legacy_diagnostic = true;
+      }
+    }
+    CHECK(saw_recovered_diagnostic);
+    CHECK(!saw_legacy_diagnostic);
+  }
 }

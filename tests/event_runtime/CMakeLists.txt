@@ -42,6 +42,7 @@ add_executable(dg_event_runtime_tests
   test_p17_agent29_vectors.cpp
   test_recovered_vm_agent29.cpp
   test_p17_agent24_bp.cpp
+  test_p17_agent38_conformance.cpp
 )
 target_include_directories(dg_event_runtime_tests PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -70,6 +71,9 @@ add_test(NAME event_runtime.p17_agent29_vectors
          COMMAND dg_event_runtime_tests "--filter=event_p17_agent29_vectors")
 add_test(NAME event_runtime.p17_agent24_bp
          COMMAND dg_event_runtime_tests "--filter=event_p17_agent24_bp")
+# p17 helper agent-38 public-API conformance/golden regression suite.
+add_test(NAME event_runtime.p17_agent38
+         COMMAND dg_event_runtime_tests "--filter=event_p17_agent38")
 if(TARGET dg_eventscript_harness)
   add_test(NAME event_runtime.harness_cli_smoke
            COMMAND dg_eventscript_harness --script CS_Battle_Win)
