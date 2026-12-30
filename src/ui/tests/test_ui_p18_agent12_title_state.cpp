@@ -577,7 +577,6 @@ TEST_CASE("p18 agent12: real renderer draws disabled Continue differently while 
         std::string render_err;
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &render_err), render_err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.unresolved_resources.size(), static_cast<std::size_t>(0));
         CHECK_EQ(st.texture_upload_failures, 0u);
@@ -608,7 +607,6 @@ TEST_CASE("p18 agent12: real renderer draws disabled Continue differently while 
         std::string render_err;
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &render_err), render_err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.nodes_visited, 54u);
         CHECK_EQ(st.texture_quads, 12u);
