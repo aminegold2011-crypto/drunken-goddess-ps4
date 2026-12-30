@@ -153,6 +153,7 @@ std::string app_usage_text(const std::string& program_name) {
      << "  --log-file <file>          append log records to a file\n"
      << "  --telemetry-file <file>    telemetry log path (default platform log dir)\n"
      << "  --no-telemetry             disable AppTelemetry (no fatal handler/log)\n"
+     << "  --perf                     emit PERF_* frame/memory harness records (requires telemetry)\n"
      << "  -v, --verbose              verbose logging + telemetry echo to stderr\n"
      << "  -q, --quiet                only error logs\n"
      << "  --self-test                run core + runtime app smoke checks and exit\n"
@@ -348,6 +349,9 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
       opt.telemetry_enabled = false;
     } else if (arg == "--telemetry-file") {
       if (!take_value(opt.telemetry_file)) return result;
+    } else if (arg == "--perf") {
+      if (reject_inline()) return result;
+      opt.perf_enabled = true;
     } else if (arg == "-v" || arg == "--verbose") {
       if (reject_inline()) return result;
       opt.verbose = true;
