@@ -456,9 +456,9 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Disassemble BP_Player_Search and GA_SearchMode_Player* or instrument pause/resume transitions.",
        {kRuleContinue, kRuleStartLose, kRuleStartWin}},
       {"U02", "Soul draw RNG, pass 1, pass 2 and weighted selection",
-       "Resolved by p06 (U02): DrawSearchAssignments 0x144e2c080 and BuildSearchAssignments 0x144e2a3f0 recovered; process FixedSeed srand source r15d at 0x144468869 remains B03.",
+       "Resolved by p06 (U02): DrawSearchAssignments 0x144e2c080 and BuildSearchAssignments 0x144e2a3f0 recovered; FixedSeed branch r15d at 0x144468869 statically proven 0 (srand(0), global state 0); fresh-result param3 = bIsWon (Win 1 / Lose 0) via 0x144e175b0/0x144e2e4e0.",
        "Native LCG (NativeLcg32), pass1 AppearOn mode matrix, forward Fisher-Yates level bytes, category A grouped/B weighted pools implemented by native_draw_search_assignments/native_build_search_assignments; Build uses CRT rand() per call.",
-       "Remaining B03: trace FixedSeed parsing/global read around 0x144468869 and 0x147553c98 for exact process reproducibility only.",
+       "Residual: exact process-wide CRT rand() call order and whether packaged config enables FixedSeed; callers pass observed crt_rand_value.",
        {kRuleSoulPool, kRuleSoulAvail}},
       {"U03", "Omitted Soul AppearOn default and fixed-spot wiring",
        "Omitted AppearOn serializes no appear restriction (normal pass-2 pool); Ice01-03 are the only explicit Lose entries; fixed spots map Gold/Silver->WallMirror, Ice01-03->ToiletMirror.",
@@ -1246,7 +1246,8 @@ NativeSeedInitOutput native_seed_init(const NativeSeedInitInput& input) {
   out.fixed_time_step_config = input.deterministic || input.use_fixed_time_step;
   out.fixed_branch = input.deterministic || input.fixed_seed;
   if (out.fixed_branch) {
-    // 0x144468869: mov byte [0x1488140b8], 1; r15d proven 0 -> ebx=edi=0.
+    // 0x144468869: mov byte [0x1488140b8], 1; r15d must-zero over the
+    // reachable 0x1444679b0 body (agent-28 probe 81/81) -> ebx=edi=0.
     out.fixed_flag_byte = 1;
     out.crt_srand_seed = 0;
     out.float_stream_seed = 0;

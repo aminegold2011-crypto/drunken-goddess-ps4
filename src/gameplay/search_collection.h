@@ -735,8 +735,10 @@ NativeBuildOutput native_build_search_assignments(
 
 // C09 / p06 U02: seed initialization 0x1444679b0 (fixed branch iff
 // -Deterministic or -FixedSeed; -UseFixedTimeStep alone only affects the
-// copied config byte [rbp+0x1a0]), GuardedRun 0x14132d4e0 (skips its QPC
-// srand reseed iff global 0x1488140b8 != 0), float stream 0x1411a4070
+// copied config byte [rbp+0x1a0]; fixed branch r15d is must-zero on every
+// path -> srand(0) and state 0; default branch uses two QPC low dwords),
+// GuardedRun 0x14132d4e0 (skips its QPC srand reseed iff global
+// 0x1488140b8 != 0), float stream 0x1411a4070
 // (state 0x14880857c, lower 23 bits as mantissa, v - truncf(v)), and the
 // Windows UCRT srand/rand LCG whose vectors were captured from ucrtbase.dll.
 struct NativeSeedInitInput {

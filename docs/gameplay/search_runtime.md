@@ -46,7 +46,7 @@ shipped levels; p16 agent-2 / agent-39 evidence; B02 resolved).
 | `unlocked_drinks` | catalog `DrinkDef` elements for ids in `state.unlocked_drinks` (catalog `enabled`/`is_special`/`draw_only_by_transform`; unknown ids skipped) |
 | `acquired_soul_counts` | `state.acquired_soul_count(soul_id)` for catalog souls with count != 0 |
 | `seed_state` | low 32 bits of `policy.soul_seed` (`AssignmentPolicy.soul_seed`, default `0x5245475231380001` -> `0x31380001`) |
-| `param3_byte` | `0` when `state.last_result == SearchResult::Lose`, else `1` (recovered mode matrix p06 U02: `0` = Lose pool/pass 1 only, nonzero = Win/normal pass 1+2; idle `None` uses the normal pool) |
+| `param3_byte` | `0` when `state.last_result == SearchResult::Lose`, else `1` (recovered mode matrix p06 U02: `0` = Lose pool/pass 1 only, nonzero = Win/normal pass 1+2; idle `None` uses the normal pool). Provenance: fresh-result builds pass native `bIsWon` via `ByWin/ByLose` -> `0x144e175b0` -> `0x144e2e4e0` -> `0x144e2a3f0` -> `0x144e2c080`; the resumed-save branch (`sm+0x1f0 != 0`) calls `0x144e357c0` and skips rebuild (agent-28 probe) |
 | `spot_by_enum` | recovered exe `EBCS_SearchModeInteractPointID` table (29 mapped actor bytes; unmapped bytes omitted, never invented) |
 | `level_data` | cooked `BCS_GameLevelDataAsset` CDO defaults `3 / 80 / {8,7,3,9}` |
 
@@ -82,9 +82,13 @@ Resulting recovered placement behavior:
 
 These fixed seeds give replayable layout sequences. Native
 `BuildSearchAssignments` (`0x144e2a3f0`) seeds its LCG pair from one CRT
-`rand()` result; the process `srand` source / exact CRT call order is residual
-C09/B03, so the runtime passes `soul_seed` directly as the native LCG state and
-does not claim to reproduce original process seeding.
+`rand()` result. C09 process seeding is recovered in `native_seed_init`
+(`0x1444679b0`): default mode is `srand(low32(QPC1))` with float-stream state
+`low32(QPC2)`, and the deterministic/FixedSeed branch is statically proven
+`srand(0)` / state `0` (`r15d` must-zero). Exact process-wide CRT `rand()`
+call order and whether packaged config enables the fixed branch remain
+residual, so the runtime passes `soul_seed` directly as the native LCG state
+and does not claim to reproduce original process seeding.
 
 `validate_soul_assignments` enforces: known reward spot (not rabbit), known
 soul, unique soul id, fixed-spot souls only at a listed fixed spot, unique
@@ -217,16 +221,19 @@ dropping unmapped native records without invention.
   no runtime assignment flow calls them. Rabbit assignment generation is an
   explicitly labelled host fallback because p06 U05 recovered only reward/memo
   gating, not native rabbit layout generation; the runtime passes `soul_seed`
-  directly as the native LCG state (C09/B03 process `srand`/CRT `rand()` call
-  order unresolved).
+  directly as the native LCG state (process-wide CRT `rand()` call order
+  residual, C09).
 - Challenge-eligible-souls gate (C02/B01, `0x144e2f600` + `0x144dcdac0`) and
-  FixedSeed source (C09/B03, `0x1444679b0`/`0x14132d4e0`/`0x1411a4070`) are
+  FixedSeed seeding (C09, `0x1444679b0`/`0x14132d4e0`/`0x1411a4070`) are
   implemented by agent-46 in `search_collection.{h,cpp}` (`native_soul_eligibility`,
   `native_count_unique_special_drinks`, `native_seed_init`,
   `native_guarded_run_seed`, `native_float_stream_fraction`, `native_crt_rand`);
-  remaining g03 items are tracked in `g03.md` / `search_mode.md` and `RuleHooks`
-  defaults are unchanged. Residual C09 limit: exact process-wide CRT `rand()`
-  call order is not captured; callers pass the observed `crt_rand_value`.
+  agent-28's static probe independently proves the fixed branch source `r15d`
+  is zero on every path (`srand(0)`, state `0`), matching `native_seed_init`.
+  Remaining g03 items are tracked in `g03.md` / `search_mode.md` and
+  `RuleHooks` defaults are unchanged. Residual C09 limit: exact process-wide
+  CRT `rand()` call order and packaged-config FixedSeed activation are not
+  captured; callers pass the observed `crt_rand_value`.
 - `clearRoundIndex` clamp policy, `rabbit_has_memo` default `false`,
   search-count seeding (`{0,0} -> {4,4}`) and
   `not in progress && win == false -> last_result = None` are adapter

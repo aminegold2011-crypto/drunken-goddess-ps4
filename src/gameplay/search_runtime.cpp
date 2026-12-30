@@ -125,7 +125,12 @@ search_placement::CatalogDrawContext make_recovered_draw_context(
   ctx.seed_state = static_cast<std::uint32_t>(policy.soul_seed);
   // Recovered DrawSearchAssignments mode matrix (p06 U02): byte 0 selects the
   // Lose pool (AppearOn=Lose pass 1 only), nonzero selects the Win/normal
-  // pass 1+2 pool. Idle/None state uses the normal pool.
+  // pass 1+2 pool. Idle/None state uses the normal pool. Native provenance
+  // (agent-28 probe 81/81): fresh-result builds pass bIsWon as param3 through
+  // ByWin 0x144e16190 (dl=1) / ByLose 0x144e15ce0 (dl=0) -> 0x144e175b0 ->
+  // 0x144e2e4e0 -> BuildSearchAssignments 0x144e2a3f0 -> DrawSearchAssignments
+  // 0x144e2c080; resumed search (sm+0x1f0 != 0) restores via 0x144e357c0 and
+  // does not rebuild (host state has no resumed flag).
   ctx.param3_byte = state.last_result == search::SearchResult::Lose ? 0 : 1;
   search_placement::apply_recovered_catalog_defaults(ctx, state.game_level);
   return ctx;

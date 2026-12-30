@@ -193,9 +193,14 @@ Addresses:
 - `0x144e2c9a8` — LCG step inside `DrawSearchAssignments`:
   `imul ebx, [rdi+4], 0x0bb38435; add ebx, 0x3619636b`; at `0x144e2c9bd`
   `or eax, 0x3f800000` builds the `[1,2)` float before subtracting 1.
-- `0x144468878` — game-code `srand(low32(QPC1))` after config `FixedSeed`
-  check (UTF-16 string at `0x147553c98`); `srand` IAT `0x1468f2e40`;
-  `rand` IAT `0x1468f2e28`; second QPC low32 -> `0x1411a40c0`.
+- `0x144468878` — process seeding in `0x1444679b0`; `srand` IAT
+  `0x1468f2e40`, `rand` IAT `0x1468f2e28`. Default branch seeds
+  `srand(low32(QPC1))` and stores `low32(QPC2)` via `0x1411a40c0` to global
+  `0x14880857c` (float stream state). Fixed branch (wide flags
+  `Deterministic` at `0x147553c50`,
+  `UseFixedTimeStep` at `0x147553c70`, `FixedSeed` at `0x147553c98`, parsed by
+  `0x1412d38c0`) sets `byte[0x1488140b8] = 1` and passes `r15d`, which is
+  must-zero on every path: `srand(0)` and global store `0`.
 - `0x144e2f820` — category-A grouped uniform pick.
 
 Pseudocode:
@@ -252,11 +257,47 @@ finalizes the assignment state through `0x144e30f80`, and reapplies the
 previous assignment through `0x144e33a40` (ref-counted 0x20-byte keys only, no
 float math; agent-18).
 
-Process seeding: game code calls `srand(low32(QueryPerformanceCounter #1))`
-at `0x144468878` unless config `FixedSeed` selects a fixed branch; the low
-dword of a second QPC read is stored at `0x1411a40c0`. Caveat C09: the
-`FixedSeed` source register (`r15d`) and whether the shipped config sets it
-remain unresolved.
+Caller-chain provenance for `param3` (static probe
+`tools/rev/p16_agent28_search_provenance_probe.py`, 81/81 checks): the only
+call to `BuildSearchAssignments 0x144e2a3f0` is from `0x144e2e4e0` at
+`0x144e2e762`; it forwards its own `dl` argument (`0x144e2e4e3` saves,
+`0x144e2e6d8` reloads, `0x144e2e756` sets `r8b`). `0x144e2e4e0` is called by
+`0x144e175b0` at `0x144e176cf` (forwarding its `dl` saved at `0x144e175ca`)
+and by Blueprint thunk `0x144d22860` at `0x144d228d2` (`setne dl` from the
+popped bool arg at `0x144d228cf`). `0x144e175b0` is entered by `ByWin
+0x144e16190` with `mov dl,1` (`0x144e164ac`, call `0x144e164b1`) and by
+`ByLose 0x144e15ce0` with `xor edx,edx` (`0x144e15fcb`, call `0x144e15fd0`).
+When the resumed flag `byte[sm+0x1f0] != 0` (guard `0x144e17695`),
+`0x144e175b0` instead calls `0x144e357c0` at `0x144e176c1` (restore from
+save) and never rebuilds assignments. `Start 0x144e200f0` is called by
+`ResumeFromSave 0x144e1e040` with `r8d=0` (`0x144e1e2e8`, call
+`0x144e1e302`) and by Blueprint thunk `0x144d2a550` with `r8b = (popped bool
+arg2 != 0)` (`0x144d2a606`, call `0x144d2a60a`). Thus for every fresh
+Win/Lose result build, `param3 = bIsWon`: Win -> 1 (pass 1+2 normal pool),
+Lose -> 0 (pass 1 only / Lose pool). The host adapter's
+`last_result == Lose ? 0 : 1` matches this for fresh results; the host state
+has no resumed flag, so the resumed restore path (`0x144e357c0`) is not
+modeled by `param3`.
+
+Process seeding (function `0x1444679b0`, same static probe): flags
+`Deterministic` (`0x147553c50`), `UseFixedTimeStep` (`0x147553c70`) and
+`FixedSeed` (`0x147553c98`) are parsed by `0x1412d38c0` at
+`0x144468760/0x14446877b/0x14446883e`. Fixed branch `0x144468869` is entered
+when `Deterministic` parses true (`0x144468821`), cached byte `0x1488140b9`
+is nonzero (`0x144468826/0x14446882d`), or `FixedSeed` parses true
+(`0x144468843/0x144468845`); it writes `byte[0x1488140b8] = 1`, then calls
+`srand(r15d)` at `0x144468878` and `0x1411a40c0(r15d)` at `0x144468880`.
+Must-zero CFG dataflow over the reachable body of `0x1444679b0`
+(0x1444679b0..0x14446b000, 2,684 instructions) proves `r15d == 0` at
+`0x144468760/0x144468821/0x144468869/0x144468870/0x144468873/0x144468878`,
+so fixed mode is `srand(0)` and dword `[0x14880857c] = 0`. Default branch
+reads `QueryPerformanceCounter` twice (IAT `0x1468f1b40` at `0x144468851`
+and `0x14446885e`): `low32(QPC1) -> ebx -> srand`, `low32(QPC2) -> edi ->
+0x1411a40c0`, then jumps to `0x144468876` skipping the fixed branch.
+`-UseFixedTimeStep` alone only affects a copied config byte, not the fixed
+branch. Caveat C09: loose `Config\` contains no INI setting
+`FixedSeed`/`Deterministic`; whether packaged/cooked config or launch
+arguments enable the fixed branch remains unverified.
 
 ### U03 — Omitted Soul `AppearOn` default and fixed-spot wiring
 
@@ -1114,7 +1155,7 @@ selection order/counts/localization exactness.
 | C06 | U18 native effect bodies | 10 slots mapped; rest unmapped | Agent-35/50/54 effect execution vectors. |
 | C07 | U21 Weight hidden RNG | Explicit candidate index only | Emulate `CBS_Command_Weight` selection over 178 candidates. |
 | C08 | U19 reflection-name binding `+0x34/+0x2c` | High-confidence inference | Verify reflected property definitions in cooked class schemas. |
-| C09 | U02 FixedSeed branch | Source resolved by agent-46; process-wide CRT `rand()` call order residual | Shipped config has no FixedSeed/DemoBuild flag; callers pass observed `crt_rand_value`. |
+| C09 | U02 FixedSeed branch | Fixed branch source statically resolved (agent-28: `r15d` must-zero -> `srand(0)`, global `[0x14880857c]=0`); process-wide CRT `rand()` call order residual | Loose `Config\` has no FixedSeed/DemoBuild flag; packaged/cooked config + launch args unverified; callers pass observed `crt_rand_value`. |
 | C10 | U08 trace ignore bits `+0x170 & 4` | Inferred | Emulate trace task with flag bits and collision channel matrix. |
 | C11 | Save/persistence field maps | Recovered by agent-58/60 interim | Integrate into port save/load schema. |
 | C12 | U01 Start wrapper/rollback virtual | Agent-27 interim facts | Push/verify agent-27 emulation vectors. |
@@ -1144,6 +1185,14 @@ committed artifacts (12/12 pins, 13 fact groups):
 Raw-PE probe (`tools/rev/p06_search_rules_probe.py`): 128/128 checks
 pass; JSON `analysis/rev/p06_search_rules_probe.json` (37,727 bytes, SHA-256
 `a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35`).
+
+Static provenance probe (`tools/rev/p16_agent28_search_provenance_probe.py`):
+81/81 checks pass against the original exe (byte anchors, rel32 calls, IAT
+imports, UTF-16 flag strings, CFG must-zero); JSON
+`analysis/rev/p16_agent28_search_provenance_probe.json` (24,249 bytes,
+SHA-256 `600c5e0d13f55acf142a2ab020c7e1ec4621d629b69309fab53e25a09ef38f47`).
+It records the `param3 = bIsWon` caller chain and the C09 FixedSeed
+`srand(0)`/global-0 proof.
 
 Deterministic oracle: `analysis/gameplay/p06_search_rules_vectors.json`
 (99,604 bytes, SHA-256
