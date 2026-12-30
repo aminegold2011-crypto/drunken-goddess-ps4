@@ -1,0 +1,5755 @@
+{
+ "schema": "p06_agent23_u10_u15_vectors/v1",
+ "task": "p06",
+ "agent": "agent-23",
+ "helper": true,
+ "source": "derived from decoded shipping exe rules; see analysis/rev/p06_agent23_u10_u15.json",
+ "model": "tools/rev/p06_agent23_model.py",
+ "vector_count": 62,
+ "vectors": [
+  {
+   "id": "u10_lookup_default_5",
+   "description": "Level 5 default ChallengeSkipOptions: 5 -> 400",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "lookup_skip_cost",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 400,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_lookup_default_10",
+   "description": "Level 5 default ChallengeSkipOptions: 10 -> 800",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "lookup_skip_cost",
+    "args": {
+     "count": 10
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 800,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_lookup_missing_7",
+   "description": "No pair for 7 -> -1",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "lookup_skip_cost",
+    "args": {
+     "count": 7
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": -1,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_lookup_level4",
+   "description": "Lookup uses current level; works on non-final level 4 -> 400",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "lookup_skip_cost",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 400,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_lookup_data_null",
+   "description": "MainGameRule null -> -1",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": true,
+    "player_null": false
+   },
+   "action": {
+    "op": "lookup_skip_cost",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": -1,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_ok_boundary",
+   "description": "Level 5, 93 wins, 400 coins -> win_count+1+5==99 true",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 400,
+    "win_count": 93,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 5,
+     "coins": 400,
+     "win_count": 93,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_win_cap_fail",
+   "description": "Level 5, 94 wins -> 95+5=100 > 99 false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 400,
+    "win_count": 94,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 400,
+     "win_count": 94,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_coins_fail",
+   "description": "Level 5, 499 coins -> coins<400 false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 399,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 399,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can10_ok_boundary",
+   "description": "Level 5, 88 wins, 800 coins -> 89+10==99 true",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 800,
+    "win_count": 88,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 10
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 5,
+     "coins": 800,
+     "win_count": 88,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can10_win_cap_fail",
+   "description": "Level 5, 89 wins -> 90+10=100 > 99 false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 800,
+    "win_count": 89,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 10
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 800,
+     "win_count": 89,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_nonfinal_fail",
+   "description": "Level 4 is not last level -> false even with coins",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 400,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 4,
+     "coins": 400,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_disabled_fail",
+   "description": "AdvanceCondition.bEnabled false -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99,
+      "enabled": false
+     }
+    ],
+    "level": 5,
+    "coins": 400,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 400,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_demo_fail",
+   "description": "DemoBuild true -> predicate returns false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 400,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": true,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 400,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_no_option_fail",
+   "description": "count 7 has no cost pair -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 1000,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 7
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 1000,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_negative_wins_fail",
+   "description": "win_count=-1 -> win_count+1==0 <1 false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 400,
+    "win_count": -1,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 400,
+     "win_count": -1,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_reqwin_zero_fail",
+   "description": "RequiredLevelWinCount=0 -> req<=0 gate false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 0
+     }
+    ],
+    "level": 5,
+    "coins": 400,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 400,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_can5_single_level_fail",
+   "description": "Game rule with 1 level -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 400,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "can_advance",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 1,
+     "coins": 400,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_advance5_state_update",
+   "description": "AdvanceChallengeRounds 5 cost 400 from 500 coins, 10 wins, round 11",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 500,
+    "win_count": 10,
+    "round": 11,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 7,
+    "b1e0": true,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "advance_challenge_rounds",
+    "args": {
+     "count": 5,
+     "cost": 400
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 5,
+     "coins": 100,
+     "win_count": 15,
+     "round": 11,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [
+      [
+       "coins_changed",
+       500,
+       100
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_advance10_round_multiple10",
+   "description": "AdvanceChallengeRounds 10 cost 800, round 10 sets +0x1a0 true",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 1000,
+    "win_count": 20,
+    "round": 10,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "advance_challenge_rounds",
+    "args": {
+     "count": 10,
+     "cost": 800
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 5,
+     "coins": 200,
+     "win_count": 30,
+     "round": 10,
+     "flag41a": true,
+     "flag1a0": true,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [
+      [
+       "coins_changed",
+       1000,
+       200
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_advance_wrong_cost_fail",
+   "description": "Cost argument must equal lookup result (5->400, given 800) -> false no mutation",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 1000,
+    "win_count": 20,
+    "round": 10,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "advance_challenge_rounds",
+    "args": {
+     "count": 5,
+     "cost": 800
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 1000,
+     "win_count": 20,
+     "round": 10,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_advance_cost_neg1_fail",
+   "description": "count 7 lookup=-1, cost=-1 -> cost<0 gate false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 1000,
+    "win_count": 20,
+    "round": 10,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "advance_challenge_rounds",
+    "args": {
+     "count": 7,
+     "cost": -1
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 1000,
+     "win_count": 20,
+     "round": 10,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_advance_insufficient_coins",
+   "description": "Coins 399 < 400 -> false no mutation",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 399,
+    "win_count": 20,
+    "round": 10,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "advance_challenge_rounds",
+    "args": {
+     "count": 5,
+     "cost": 400
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 399,
+     "win_count": 20,
+     "round": 10,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_cmd_advance_returns_false",
+   "description": "cmd Execute always returns false, but calls 0x144e13590 and mutates state",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 500,
+    "win_count": 10,
+    "round": 11,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 7,
+    "b1e0": true,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "cmd_advance_challenge_rounds",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 100,
+     "win_count": 15,
+     "round": 11,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [
+      [
+       "coins_changed",
+       500,
+       100
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_cmd_advance_no_context",
+   "description": "cmd Execute with missing context returns false and does nothing",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 500,
+    "win_count": 10,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": false,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "cmd_advance_challenge_rounds",
+    "args": {
+     "count": 5
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 500,
+     "win_count": 10,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_challenge_mode_level5",
+   "description": "CurrentGameLevel==5==nlevels -> true",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "challenge_mode",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_challenge_mode_level4",
+   "description": "CurrentGameLevel 4 != 5 -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "challenge_mode",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u10_challenge_mode_demo",
+   "description": "DemoBuild true -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": true,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "challenge_mode",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_l4_below_threshold",
+   "description": "L4 RequiredLevelWinCount=3, win_count=2 add=0 -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 2,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 2,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_l4_meets_threshold",
+   "description": "L4 win_count=3 add=0 -> true (no key items)",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 3,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 3,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_l4_add1_meets",
+   "description": "L4 win_count=2 add=1 -> 3>=3 true",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 2,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 1
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 2,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_l3_requires_approval",
+   "description": "L3 bRequireScriptApproval=true, approval byte 0, win_count=3, owns Goddess -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 3,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     103
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 3,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      103
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_l3_approval_skips_threshold",
+   "description": "L3 approval byte 1 skips win threshold entirely; owns Goddess -> true even win_count=0",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     103
+    ],
+    "approval": true,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": true,
+     "owned": [
+      103
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_l3_missing_item",
+   "description": "L3 approval byte 1, no Goddess -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": true,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": true,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_l1_item_owned",
+   "description": "L1 req win 0, owns Silver(101) -> true",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     101
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      101
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_l1_item_missing",
+   "description": "L1 req win 0, owns nothing -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_item_null_pointer_skipped",
+   "description": "Null item entry (+8==0) skipped; L1 with empty owned -> true",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        0,
+        "nullptr"
+       ]
+      ]
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_item_demo_fail",
+   "description": "DemoBuild true on item entry -> false even if item owned",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "demo"
+       ]
+      ]
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     101
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      101
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_item_unresolved_fail",
+   "description": "Soft ref unresolved -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "unresolved"
+       ]
+      ]
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     101
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      101
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_item_wrongclass_fail",
+   "description": "Resolved object fails KeyItemDataAsset class check -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "wrongclass"
+       ]
+      ]
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     101
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      101
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_item_id0_fail",
+   "description": "KeyItemID at +0x2c == 0 -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        0,
+        "id0"
+       ]
+      ]
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     0
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      0
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_disabled",
+   "description": "L4 bEnabled false -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3,
+      "enabled": false
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 99,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 99,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cond_player_null",
+   "description": "Null player -> 0x144e2e820 returns false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 99,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": true
+   },
+   "action": {
+    "op": "check_advance_condition",
+    "args": {
+     "add": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": null,
+     "coins": null,
+     "win_count": null,
+     "round": null,
+     "flag41a": null,
+     "flag1a0": null,
+     "d1dc": null,
+     "b1e0": null,
+     "approval": false,
+     "owned": [],
+     "progress_events": null,
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_onwin_add1",
+   "description": "L4 win_count=2, ClearedRound=4 < CurrentRound=5 -> add=1 -> true",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 2,
+    "round": 5,
+    "cleared_round": 4,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "advance_condition_met_on_win",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": true,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 2,
+     "round": 5,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_onwin_add0_equal_rounds",
+   "description": "L4 win_count=2, ClearedRound==CurrentRound=5 -> add=0 -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 2,
+    "round": 5,
+    "cleared_round": 5,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "advance_condition_met_on_win",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 2,
+     "round": 5,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_onwin_add0_cleared_ahead",
+   "description": "L4 win_count=2, ClearedRound=6 > CurrentRound=5 -> add=0 -> false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 2,
+    "round": 5,
+    "cleared_round": 6,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "advance_condition_met_on_win",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 2,
+     "round": 5,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cmd_approve_sets_flag_returns_false",
+   "description": "cmd_ApproveLevelAdvance: sets SoulSubsystem +0x31a=1, returns false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "cmd_approve_level_advance",
+    "args": {
+     "found": true
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": true,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_cmd_approve_not_found",
+   "description": "cmd_ApproveLevelAdvance: missing SoulSubsystem entry -> flag unchanged false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "cmd_approve_level_advance",
+    "args": {
+     "found": false
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": false,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_try_l1_to_l2",
+   "description": "TryAdvance L1->L2 with Silver owned; success 1, level 2, win_count reset, flag touched",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 7,
+    "round": 4,
+    "cleared_round": 0,
+    "owned": [
+     101
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 1,
+    "state": {
+     "level": 2,
+     "coins": 0,
+     "win_count": 0,
+     "round": 4,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      101
+     ],
+     "progress_events": [
+      [
+       "level_changed",
+       1,
+       2
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_try_l2_to_l3_strips_silver_gold",
+   "description": "TryAdvance L2->L3 with Silver+Gold+Goddess; L3 lost items strips Silver and Gold, keeps Goddess",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 2,
+    "coins": 0,
+    "win_count": 5,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     101,
+     102,
+     103
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 1,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      103
+     ],
+     "progress_events": [
+      [
+       "level_changed",
+       2,
+       3
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": [
+      [
+       "key_items_changed",
+       [
+        101,
+        102,
+        103
+       ],
+       [
+        102,
+        103
+       ]
+      ],
+      [
+       "key_items_changed",
+       [
+        102,
+        103
+       ],
+       [
+        103
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "u15_try_l3_to_l4_approved",
+   "description": "TryAdvance L3->L4 with approval=1, Goddess owned, win_count=0 (threshold skipped); approval cleared",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     103
+    ],
+    "approval": true,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 1,
+    "state": {
+     "level": 4,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      103
+     ],
+     "progress_events": [
+      [
+       "level_changed",
+       3,
+       4
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_try_l3_without_approval_fail",
+   "description": "TryAdvance L3->L4 approval=0, win_count=3, Goddess owned -> fail 0",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 3,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     103
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 0,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 3,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      103
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_try_l4_to_l5_wins",
+   "description": "TryAdvance L4->L5 win_count=3 -> success 1, level 5, win_count 0",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 4,
+    "coins": 0,
+    "win_count": 3,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 1,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [
+      [
+       "level_changed",
+       4,
+       5
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_try_l5_at_max_fail",
+   "description": "TryAdvance at final level 5 -> fail 0",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 99,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": true,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 0,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 99,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_try_locked_319_fail_clears_approval",
+   "description": "lock byte +0x319 != 0 -> fail and clears approval byte",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     101
+    ],
+    "approval": true,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false,
+    "lock319": 1
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 0,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      101
+     ],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_try_missing_item_fail_clears_approval",
+   "description": "L1 missing Silver -> fail and clears approval",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 1,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": true,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 0,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_try_new_level_record_null_returns1",
+   "description": "set level succeeds but new level record unresolved -> returns 1 without stripping",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     null,
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 2,
+    "coins": 0,
+    "win_count": 0,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [
+     101,
+     102
+    ],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "try_advance_on_round_start",
+    "args": {}
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": 1,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [
+      101,
+      102
+     ],
+     "progress_events": [
+      [
+       "level_changed",
+       2,
+       3
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_set_level_clamp_high",
+   "description": "SetGameLevel 9 clamps to 5; win_count reset 0; flags/events",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 2,
+    "coins": 0,
+    "win_count": 7,
+    "round": 20,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": true,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "set_game_level",
+    "args": {
+     "new_level": 9
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": null,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 20,
+     "flag41a": true,
+     "flag1a0": true,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [
+      [
+       "level_changed",
+       2,
+       5
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_set_level_clamp_low",
+   "description": "SetGameLevel 0 clamps to 1; win_count reset 0",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 4,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "set_game_level",
+    "args": {
+     "new_level": 0
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": null,
+    "state": {
+     "level": 1,
+     "coins": 0,
+     "win_count": 0,
+     "round": 0,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [
+      [
+       "level_changed",
+       3,
+       1
+      ],
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_set_level_same_noop",
+   "description": "SetGameLevel 3 == current 3 -> no change, win_count retained",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 3,
+    "coins": 0,
+    "win_count": 4,
+    "round": 0,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "set_game_level",
+    "args": {
+     "new_level": 3
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": null,
+    "state": {
+     "level": 3,
+     "coins": 0,
+     "win_count": 4,
+     "round": 0,
+     "flag41a": false,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_set_win_count_round20",
+   "description": "SetLevelWinCount 12 at CurrentRound 20 -> +0x1a0 true, +0x41a touched",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 5,
+    "round": 20,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": false,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "set_level_win_count",
+    "args": {
+     "value": 12
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": null,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 12,
+     "round": 20,
+     "flag41a": true,
+     "flag1a0": true,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_set_win_count_round21",
+   "description": "SetLevelWinCount 12 at CurrentRound 21 -> +0x1a0 false",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 5,
+    "round": 21,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": true,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "set_level_win_count",
+    "args": {
+     "value": 12
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": null,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 12,
+     "round": 21,
+     "flag41a": true,
+     "flag1a0": false,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [
+      [
+       "progress_flag_b0",
+       true
+      ]
+     ],
+     "soul_events": []
+    }
+   }
+  },
+  {
+   "id": "u15_set_win_count_clamp_equal_noop",
+   "description": "SetLevelWinCount -3 clamps to 0; already 0 -> no flag/event update",
+   "setup": {
+    "levels": [
+     {
+      "req_items": [
+       [
+        101,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "req_items": [
+       [
+        102,
+        "ok"
+       ]
+      ],
+      "req_win": 0
+     },
+     {
+      "approval": true,
+      "req_items": [
+       [
+        103,
+        "ok"
+       ]
+      ],
+      "req_win": 3,
+      "lost_items": [
+       [
+        101,
+        "ok"
+       ],
+       [
+        102,
+        "ok"
+       ]
+      ]
+     },
+     {
+      "req_win": 3
+     },
+     {
+      "req_win": 99
+     }
+    ],
+    "level": 5,
+    "coins": 0,
+    "win_count": 0,
+    "round": 20,
+    "cleared_round": 0,
+    "owned": [],
+    "approval": false,
+    "flag41a": false,
+    "flag1a0": true,
+    "d1dc": 0,
+    "b1e0": false,
+    "demo": false,
+    "ctx": true,
+    "data_null": false,
+    "player_null": false
+   },
+   "action": {
+    "op": "set_level_win_count",
+    "args": {
+     "value": -3
+    }
+   },
+   "source": "decoded native rules; see analysis/rev/p06_agent23_u10_u15.json",
+   "expect": {
+    "result": null,
+    "state": {
+     "level": 5,
+     "coins": 0,
+     "win_count": 0,
+     "round": 20,
+     "flag41a": false,
+     "flag1a0": true,
+     "d1dc": 0,
+     "b1e0": false,
+     "approval": false,
+     "owned": [],
+     "progress_events": [],
+     "soul_events": []
+    }
+   }
+  }
+ ]
+}

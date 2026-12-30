@@ -1,0 +1,1147 @@
+{
+ "schema": "p06_agent23_u10_u15_evidence/v1",
+ "task": "p06",
+ "agent": "agent-23",
+ "helper": true,
+ "generated": "2026-12-30",
+ "source_of_truth": {
+  "game": "Drunken Goddess Reflux (Windows UE 5.8 shipping build)",
+  "exe_relative_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "original_cache_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size_bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000"
+ },
+ "confidence_legend": {
+  "confirmed": "Directly observed in raw shipping exe bytes/pseudocode or cooked data; reproducible with tools/rev/p06_agent23_probe.py.",
+  "hypothesis": "Inference not required by this slice's claims.",
+  "blocker": "None for the U10/U15 native decision rules; console runtime integration is out of scope for this helper slice."
+ },
+ "tooling": {
+  "probe": "tools/rev/p06_agent23_probe.py",
+  "reference_model": "tools/rev/p06_agent23_model.py",
+  "vectors": "analysis/rev/p06_agent23_u10_u15_vectors.json",
+  "tests": "tests/rev/test_p06_agent23_u10_u15.py",
+  "probe_dependencies": "Python 3 stdlib only (minimal PE + .pdata parser); no capstone/pefile needed"
+ },
+ "property_descriptor_rule": {
+  "rule": "For each reflected property descriptor, bytes [0:8] = pointer to ASCII Name; qword at descriptor+0x30 has low 16 bits 0x0001 and upper 16 bits equal to the native byte offset of the field.",
+  "verified_on": 10,
+  "confidence": "confirmed"
+ },
+ "reflection_fields": [
+  {
+   "owner": "BCS_PlayerProgressSubsystem",
+   "name": "CurrentGameLevel",
+   "offset": "0x19c",
+   "descriptor_va": "0x1478f35b0",
+   "metadata_va": "0x1478f35e0",
+   "metadata_qword": "0x19c0001",
+   "name_string_va": "0x1478f88c0",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_PlayerProgressSubsystem",
+   "name": "CurrentCoins",
+   "offset": "0x238",
+   "descriptor_va": "0x1478f37a0",
+   "metadata_va": "0x1478f37d0",
+   "metadata_qword": "0x2380001",
+   "name_string_va": "0x1478f8d00",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_PlayerProgressSubsystem",
+   "name": "CurrentRound",
+   "offset": "0x26c",
+   "descriptor_va": "0x1478f3af0",
+   "metadata_va": "0x1478f3b20",
+   "metadata_qword": "0x26c0001",
+   "name_string_va": "0x1478f8fc8",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_PlayerProgressSubsystem",
+   "name": "ClearedRound",
+   "offset": "0x270",
+   "descriptor_va": "0x1478f3b28",
+   "metadata_va": "0x1478f3b58",
+   "metadata_qword": "0x2700001",
+   "name_string_va": "0x1478f9070",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_PlayerProgressSubsystem",
+   "name": "CurrentLevelWinCount",
+   "offset": "0x274",
+   "descriptor_va": "0x1478f3b78",
+   "metadata_va": "0x1478f3ba8",
+   "metadata_qword": "0x2740001",
+   "name_string_va": "0x1478f90a8",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_PlayerProgressSubsystem",
+   "name": "MainGameRule",
+   "offset": "0x2d0",
+   "descriptor_va": "0x1478f3de0",
+   "metadata_va": "0x1478f3e10",
+   "metadata_qword": "0x2d00001",
+   "name_string_va": "0x1478e8318",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_SoulSubsystem",
+   "name": "OnKeyItemsChanged",
+   "offset": "0x58",
+   "descriptor_va": "0x1478f6cb0",
+   "metadata_va": "0x1478f6ce0",
+   "metadata_qword": "0x580001",
+   "name_string_va": "0x1478f98c8",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_SoulSubsystem",
+   "name": "OwnedKeyItemIDs",
+   "offset": "0xc8",
+   "descriptor_va": "0x1478f6ef8",
+   "metadata_va": "0x1478f6f28",
+   "metadata_qword": "0xc80001",
+   "name_string_va": "0x1478e2dd8",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_GameLevelDataAsset",
+   "name": "ChallengeSkipOptions",
+   "offset": "0x40",
+   "descriptor_va": "0x1478efd50",
+   "metadata_va": "0x1478efd80",
+   "metadata_qword": "0x400001",
+   "name_string_va": "0x1478f0ae0",
+   "confidence": "confirmed"
+  },
+  {
+   "owner": "BCS_GameLevelDataAsset",
+   "name": "RerollCostBase",
+   "offset": "0x50",
+   "descriptor_va": "0x1478efd88",
+   "metadata_va": "0x1478efdb8",
+   "metadata_qword": "0x500001",
+   "name_string_va": "0x1478f0b70",
+   "confidence": "confirmed"
+  }
+ ],
+ "challenge_skip_options": {
+  "confidence": "confirmed",
+  "summary": "ChallengeSkipOptions is a native TArray<BCS_ChallengeSkipOption> at BCS_GameLevelDataAsset+0x40 (element 8 bytes: int32 Count, int32 Cost). The native instance constructor 0x144de6870 (invoked through ClassConstructor thunk 0x144d0e230 registered by class getter 0x144d0c0f0) initializes the array with {5,400} then {10,800}. Cooked DA_GameLevel_01..05 JSON contains no serialized ChallengeSkipOptions property, so all five assets keep the constructor defaults. This resolves the previously missing 400/800 cost source: values are encoded as immediate stores in ctor instructions, not stored as packed data.",
+  "class": {
+   "name": "BCS_GameLevelDataAsset",
+   "name_va": "0x1479039b0",
+   "class_getter": "0x144d0c0f0",
+   "class_size_bytes": "0x160",
+   "class_size_imm_va": "0x144d0c18d",
+   "ctor_thunk": "0x144d0e230",
+   "ctor_thunk_lea_va": "0x144d0c15f",
+   "native_ctor": "0x144de6870"
+  },
+  "property": {
+   "name": "ChallengeSkipOptions",
+   "name_va": "0x1478f0ae0",
+   "descriptor_va": "0x1478efd50",
+   "metadata_va": "0x1478efd80",
+   "metadata_qword": "0x400001",
+   "offset": "0x40",
+   "property_thunk": "0x144d0c010",
+   "element_struct": "BCS_ChallengeSkipOption",
+   "element_struct_name_va": "0x1478edb88",
+   "element_struct_thunk": "0x144cc25a0",
+   "element_size_bytes": 8,
+   "next_property": {
+    "name": "RerollCostBase",
+    "descriptor_va": "0x1478efd88",
+    "metadata_va": "0x1478efdb8",
+    "metadata_qword": "0x500001",
+    "offset": "0x50"
+   }
+  },
+  "ctor_defaults": {
+   "LevelIndex": {
+    "offset": "0x28",
+    "value": 1
+   },
+   "RerollCostBase": {
+    "offset": "0x50",
+    "value": 10
+   },
+   "VictoryCoinMultiplier": {
+    "offset": "0x54",
+    "value": 2
+   },
+   "SoulDropCount": {
+    "offset": "0x58",
+    "value": 3
+   },
+   "UniqueSoulDrawRate": {
+    "offset": "0x5c",
+    "value": 80
+   },
+   "AdvanceCondition": {
+    "offsets": "0x90..0xa8",
+    "zero_initialized": true
+   },
+   "misc_0x14c": {
+    "offset": "0x14c",
+    "value": 70
+   }
+  },
+  "ctor_array_records": [
+   {
+    "index": 0,
+    "count": 5,
+    "cost": 400,
+    "cost_hex": "0x190",
+    "insn_va": "0x144de69d7",
+    "store_va": "0x144de69df"
+   },
+   {
+    "index": 1,
+    "count": 10,
+    "cost": 800,
+    "cost_hex": "0x320",
+    "insn_va": "0x144de6a10",
+    "store_va": "0x144de6a18"
+   }
+  ],
+  "cooked_asset_cross_check": {
+   "file": "analysis/gameplay/extracted/data/game_levels.json",
+   "asset_count": 5,
+   "challenge_skip_options_present_by_asset": {
+    "DA_GameLevel_01": false,
+    "DA_GameLevel_02": false,
+    "DA_GameLevel_03": false,
+    "DA_GameLevel_04": false,
+    "DA_GameLevel_05": false
+   },
+   "conclusion": "No cooked asset serializes ChallengeSkipOptions; ctor defaults {5:400, 10:800} apply at runtime.",
+   "confidence": "confirmed"
+  }
+ },
+ "demo_build_stub": {
+  "confidence": "confirmed",
+  "va": "0x144480680",
+  "bytes_hex": "32c0c3cc",
+  "disasm": "xor al, al ; ret ; int3",
+  "meaning": "DemoBuild() returns false in the shipping build.",
+  "peer_prose_correction": "Some peer prose wrote 33 c0 c3; raw bytes are 32 c0 c3 cc (xor al,al, not xor eax,eax).",
+  "callers": {
+   "0x144e08170": "if DemoBuild() true -> return false",
+   "0x144e13590": "if DemoBuild() true -> return false",
+   "0x144e0c540": "if DemoBuild() true -> return false",
+   "0x144e2e820": "if DemoBuild(entry+8) true -> id=0 -> return false",
+   "0x144e34710": "if DemoBuild(entry+8) true -> return id 0 (entry skipped)",
+   "0x144d90f80": "jmp 0x144480680 (tail thunk)"
+  }
+ },
+ "functions": [
+  {
+   "name": "U10_ResolveCurrentLevelRecord",
+   "va": "0x144e0aec0",
+   "chunks": [
+    {
+     "va": "0x144e0aec0",
+     "size": 46,
+     "end": "0x144e0aeee",
+     "bytes_sha256": "73eb49a003dc01f78cadd66595794a2a7f487ced9f44dacfd675a43e3fe40319"
+    },
+    {
+     "va": "0x144e0aeee",
+     "size": 134,
+     "end": "0x144e0af74",
+     "bytes_sha256": "8a8d43d0061cce3b6351d3f0d66f2da1494dcdb5c4cf503a56acd1b84a34b89d"
+    },
+    {
+     "va": "0x144e0af74",
+     "size": 7,
+     "end": "0x144e0af7b",
+     "bytes_sha256": "3c78f1b41c4bdbcf62f179b5439779dddea500cb3406038978dc1fdfa8242afb"
+    }
+   ],
+   "size_bytes": 187,
+   "sha256": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Resolve UBCS_GameLevelDataAsset for level: data=[progress+0x2d0]; idx=level-1; bounds 0<=idx<[data+0x120]; soft refs at [data+0x118]+idx*0x28; resolve via 0x1414ae5b0; if null and [entry+8]!=0 call 0x1414d5a90(entry+8,0,0) and resolve again; class check via 0x144d0c0f0 against [obj+0x10] chain."
+  },
+  {
+   "name": "U10_LookupChallengeSkipCost",
+   "va": "0x144e0a690",
+   "chunks": [
+    {
+     "va": "0x144e0a690",
+     "size": 81,
+     "end": "0x144e0a6e1",
+     "bytes_sha256": "752527d3622a7c97a3161dd06079a107fe7cc7b47d29aede7704934a8d40f7d6"
+    }
+   ],
+   "size_bytes": 81,
+   "sha256": "752527d3622a7c97a3161dd06079a107fe7cc7b47d29aede7704934a8d40f7d6",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "rec=Resolve(progress,[progress+0x19c]); scan pairs (int32 key,int32 value) at [rec+0x40] count [rec+0x48] stride 8; return value where key==count else -1."
+  },
+  {
+   "name": "U10_CanAdvanceChallenge",
+   "va": "0x144e08170",
+   "chunks": [
+    {
+     "va": "0x144e08170",
+     "size": 227,
+     "end": "0x144e08253",
+     "bytes_sha256": "7e27c371fa68f12c32bf0cdfc698d6e5707825ce4b60c18559e3810aa6e81886"
+    }
+   ],
+   "size_bytes": 227,
+   "sha256": "7e27c371fa68f12c32bf0cdfc698d6e5707825ce4b60c18559e3810aa6e81886",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Gates: !DemoBuild(0x144480680); data!=0; [data+0x120]>1; CurrentGameLevel==[data+0x120]; rec!=0; pair key==count exists; cost>=0; byte[rec+0x90]!=0; win_count+1>=1; count>0; coins>=cost; dword[rec+0xa8]>0; (win_count+1)+count <= [rec+0xa8]."
+  },
+  {
+   "name": "U10_AdvanceChallengeRounds",
+   "va": "0x144e13590",
+   "chunks": [
+    {
+     "va": "0x144e13590",
+     "size": 302,
+     "end": "0x144e136be",
+     "bytes_sha256": "c9047578c32ed44fa4c6c9055d61f95ccf6f68604f2be501a769864fe33cb2ed"
+    }
+   ],
+   "size_bytes": 302,
+   "sha256": "c9047578c32ed44fa4c6c9055d61f95ccf6f68604f2be501a769864fe33cb2ed",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Same top gates + bEnabled; LookupSkipCost(count)==cost; win_count+1>=1; count>0; cost>=0; coins>=cost; [rec+0xa8]>0; (win_count+1)+count<=[rec+0xa8]; then coins-=cost (+broadcast progress+0x40 if changed); SetLevelWinCount((win_count+1+count)-1); dword[progress+0x1dc]=0; byte[progress+0x1e0]=0; TouchProgress(0x144e0d290); return true."
+  },
+  {
+   "name": "U10_cond_ChallengeCanAdvance5",
+   "va": "0x144d90be0",
+   "chunks": [
+    {
+     "va": "0x144d90be0",
+     "size": 58,
+     "end": "0x144d90c1a",
+     "bytes_sha256": "a92ab999f8fed9c97e9726073b9574368dc85dfbcb34ed3ff78a9839e9d2fca9"
+    }
+   ],
+   "size_bytes": 58,
+   "sha256": "a92ab999f8fed9c97e9726073b9574368dc85dfbcb34ed3ff78a9839e9d2fca9",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Context 0x144d56780 -> progress via 0x144d56d30; call 0x144e08170(progress,5); return bool."
+  },
+  {
+   "name": "U10_cond_ChallengeCanAdvance10",
+   "va": "0x144d90b70",
+   "chunks": [
+    {
+     "va": "0x144d90b70",
+     "size": 58,
+     "end": "0x144d90baa",
+     "bytes_sha256": "5c5fe4ef5b78bd542647ac572494dc6744fb963cbc5c29eb62757a73ad951a5e"
+    }
+   ],
+   "size_bytes": 58,
+   "sha256": "5c5fe4ef5b78bd542647ac572494dc6744fb963cbc5c29eb62757a73ad951a5e",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Same as cond 5 with count=10."
+  },
+  {
+   "name": "U10_cmd_AdvanceChallengeRounds_ctor",
+   "va": "0x144d72540",
+   "chunks": [
+    {
+     "va": "0x144d72540",
+     "size": 43,
+     "end": "0x144d7256b",
+     "bytes_sha256": "cd9a897040bd2729e334125434fe1af6da11cecbd0a5871c0897aefc197c7ef6"
+    }
+   ],
+   "size_bytes": 43,
+   "sha256": "cd9a897040bd2729e334125434fe1af6da11cecbd0a5871c0897aefc197c7ef6",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Calls 0x144d56330(this); sets vtable 0x14785f288; dword [this+0x98]=5 (default Count=5)."
+  },
+  {
+   "name": "U10_cmd_AdvanceChallengeRounds_Execute",
+   "va": "0x144d72570",
+   "chunks": [
+    {
+     "va": "0x144d72570",
+     "size": 22,
+     "end": "0x144d72586",
+     "bytes_sha256": "d90749add8ad5594b9d1dc0288dc462b83b8cf167bf5884885739cb1100fe73e"
+    },
+    {
+     "va": "0x144d72586",
+     "size": 62,
+     "end": "0x144d725c4",
+     "bytes_sha256": "d4bbb30127020167e6616432dea3a5a53f479eac063353d1ca0ebcb3774f25ec"
+    },
+    {
+     "va": "0x144d725c4",
+     "size": 6,
+     "end": "0x144d725ca",
+     "bytes_sha256": "4eeabf8bcdc796d3a19ec782d70470e18a3a52ddfa5cfed7abe03e359a03625d"
+    }
+   ],
+   "size_bytes": 90,
+   "sha256": "3e81edaf3c1286100fcccfeaa0bd47d0783e724ee7b4104ff342d65061bcbc94",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "ctx=0x144d56740(); progress=0x144d56d30(ctx); if null return false; n=[cmd+0x98]; cost=0x144e0a690(progress,n); call 0x144e13590(progress,n,cost); always xor al,al (return false)."
+  },
+  {
+   "name": "U10_ChallengeMode_check",
+   "va": "0x144e0c540",
+   "chunks": [
+    {
+     "va": "0x144e0c540",
+     "size": 65,
+     "end": "0x144e0c581",
+     "bytes_sha256": "a29ab6a132dcae78f806671d0afb2bc2c6cd12f4c8ad261577cbfcc7b0a2c37b"
+    }
+   ],
+   "size_bytes": 65,
+   "sha256": "a29ab6a132dcae78f806671d0afb2bc2c6cd12f4c8ad261577cbfcc7b0a2c37b",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "return !DemoBuild && data!=0 && [data+0x120]>1 && CurrentGameLevel==[data+0x120]."
+  },
+  {
+   "name": "U15_cmd_ApproveLevelAdvance_Execute",
+   "va": "0x144d72660",
+   "chunks": [
+    {
+     "va": "0x144d72660",
+     "size": 38,
+     "end": "0x144d72686",
+     "bytes_sha256": "8ebb3e6babadd4cd78dad7565fd2d5af31b21792f00df0c2bf5b6ff368769fd9"
+    },
+    {
+     "va": "0x144d72686",
+     "size": 117,
+     "end": "0x144d726fb",
+     "bytes_sha256": "bbf0e4acb6b34ad73d363784f1a15ced634839bc08b985d69e9bfb87e988f22a"
+    },
+    {
+     "va": "0x144d726fb",
+     "size": 16,
+     "end": "0x144d7270b",
+     "bytes_sha256": "ab7ba0a54f2bd26299a8d96acdbab544619af259442c032a4986fe87c562068f"
+    }
+   ],
+   "size_bytes": 171,
+   "sha256": "23dd88ff497f5d83fc0ba88d27f481f6105a9dbb768931bbed1a8484bf06d663",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "world=vtable[0x170](); subsys=[world+0x228]; key=class getter 0x144cff6e0(0) (BCS_SoulSubsystem); TMap find 0x142f072e0(subsys+0x100,key); if entry found call 0x144e29b80(entry) setting byte [entry+0x31a]=1; always xor al,al (return false)."
+  },
+  {
+   "name": "U15_AdvanceConditionMetOnWin_cond",
+   "va": "0x144d90820",
+   "chunks": [
+    {
+     "va": "0x144d90820",
+     "size": 42,
+     "end": "0x144d9084a",
+     "bytes_sha256": "5996fe68e13bc18b48e9ceb66a143369cb2a978767445c369767c7cc5c7ba24e"
+    },
+    {
+     "va": "0x144d9084a",
+     "size": 117,
+     "end": "0x144d908bf",
+     "bytes_sha256": "f945c03abeae0589cf191461174edabb8054ac65fda9dfbb036ee6ebd61943c8"
+    },
+    {
+     "va": "0x144d908bf",
+     "size": 21,
+     "end": "0x144d908d4",
+     "bytes_sha256": "304dca319fd38ee8dc831f0c4a6d7aca0fbc6a40b1f4d092f04c41b48f2d7675"
+    }
+   ],
+   "size_bytes": 180,
+   "sha256": "de45fac2a31d1dd7dcd55f832d8b18902d4ecaf8fac392ea1a20339371d855fc",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "world=vtable[0x170](); subsys=[world+0x228]; key=class getter 0x144cff6e0(0) (BCS_SoulSubsystem); TMap find 0x142f072e0(subsys+0x100,key); tail-jump 0x144e35e40(entry); else false."
+  },
+  {
+   "name": "U15_check_advance_condition",
+   "va": "0x144e2e820",
+   "chunks": [
+    {
+     "va": "0x144e2e820",
+     "size": 395,
+     "end": "0x144e2e9ab",
+     "bytes_sha256": "35606ba8d4efb3625336dca391ebaf8d1c87716b1a273d29b679c2f374a737a8"
+    }
+   ],
+   "size_bytes": 395,
+   "sha256": "35606ba8d4efb3625336dca391ebaf8d1c87716b1a273d29b679c2f374a737a8",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "soul(this), player, add: if player null false; max_level=0x144e0b640(player); lvl=min(max_level,CurrentGameLevel); rec=Resolve(player,lvl); if rec null or !bEnabled false; if bRequireScriptApproval then require byte[this+0x31a]!=0 (threshold skipped) else require win_count+add >= RequiredLevelWinCount (signed); loop RequiredKeyItems [rec+0x98]/[rec+0xa0] stride 0x28: skip if entry+8==0; if DemoBuild(entry+8) return false; resolve soft ref 0x1414ae5b0 (retry 0x1414d5a90); null false; class check KeyItemDataAsset 0x144d053b0; id=qword[obj+0x2c]; id==0 false; scan soul OwnedKeyItemIDs [this+0xc8]/[this+0xd0] for id, missing false; end true."
+  },
+  {
+   "name": "U15_advance_condition_add_impl",
+   "va": "0x144e35e40",
+   "chunks": [
+    {
+     "va": "0x144e35e40",
+     "size": 79,
+     "end": "0x144e35e8f",
+     "bytes_sha256": "a5dc1f4b3054938a6469010ff12a09f09271961fe024813bab8976b84926ad46"
+    }
+   ],
+   "size_bytes": 79,
+   "sha256": "a5dc1f4b3054938a6469010ff12a09f09271961fe024813bab8976b84926ad46",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "player=0x144e2dc40(this); if null false; add = (0x144e0a7a0(player) < dword[player+0x26c]) ? 1 : 0 where 0x144e0a7a0 returns [player+0x270]=ClearedRound and [player+0x26c]=CurrentRound; tail-jump 0x144e2e820(this,player,add)."
+  },
+  {
+   "name": "U15_TryAdvanceGameLevelOnRoundStart",
+   "va": "0x144e35b20",
+   "chunks": [
+    {
+     "va": "0x144e35b20",
+     "size": 169,
+     "end": "0x144e35bc9",
+     "bytes_sha256": "a84767bce12855540f880c6241c9ec952e3a7a2f082fb967430c13565945f4f7"
+    },
+    {
+     "va": "0x144e35bc9",
+     "size": 307,
+     "end": "0x144e35cfc",
+     "bytes_sha256": "1c44010ea60f797e01de3fe8cb69daf3d4b3254238bb3e3bd412235bbb82b256"
+    },
+    {
+     "va": "0x144e35cfc",
+     "size": 33,
+     "end": "0x144e35d1d",
+     "bytes_sha256": "6a7ffdb0a07c6200219f5ea3e629a3f2c85c561c90a0c9d52117c6615a29b311"
+    }
+   ],
+   "size_bytes": 509,
+   "sha256": "fd989dd18cc163122f586d2e5377b3a8b844004cbf105f9695719b11a53df904",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "if byte[this+0x319]!=0 -> clear +0x31a, return 0; player=0x144e2dc40(this); if null -> clear, 0; cur=CurrentGameLevel; max=0x144e0b640(player); if cur>=max -> clear,0; if !check_advance(this,player,0) -> clear,0; SetGameLevel(player,cur+1); if CurrentGameLevel==cur -> clear,0; rec=Resolve(player,CurrentGameLevel); if rec null -> clear,1; for each KeyItemsLostOnLevelStart [rec+0x70]/[rec+0x78] stride 0x28: id=0x144e34710(this,&out,entry); if id!=0 and OwnedKeyItemIDs count!=0 remove all matching ids in place (broadcast this+0x58 when any removed); set count; clear +0x31a; return 1."
+  },
+  {
+   "name": "U15_resolveKeyItemEntry",
+   "va": "0x144e34710",
+   "chunks": [
+    {
+     "va": "0x144e34710",
+     "size": 170,
+     "end": "0x144e347ba",
+     "bytes_sha256": "d2ed60dc806009d740532f2b61c65b3e41f221ba720d5f541fbbd81f1705b9c0"
+    }
+   ],
+   "size_bytes": 170,
+   "sha256": "d2ed60dc806009d740532f2b61c65b3e41f221ba720d5f541fbbd81f1705b9c0",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "If [entry+8]==0 return 0; if DemoBuild(entry+8) return 0; resolve soft ref 0x1414ae5b0 (retry 0x1414d5a90); null -> 0; class check 0x144d053b0 (KeyItemDataAsset); return qword[obj+0x2c] else 0."
+  },
+  {
+   "name": "U15_SetGameLevel",
+   "va": "0x144e12940",
+   "chunks": [
+    {
+     "va": "0x144e12940",
+     "size": 122,
+     "end": "0x144e129ba",
+     "bytes_sha256": "22e9a9f499fa78bdc91e38b38a3baded042776326eeb093682601a3673f8abeb"
+    },
+    {
+     "va": "0x144e129ba",
+     "size": 62,
+     "end": "0x144e129f8",
+     "bytes_sha256": "31665355429dfd5b80acb337e11c51962cf2f20bcbcf5db35135b3cbafd1f0f9"
+    },
+    {
+     "va": "0x144e129f8",
+     "size": 49,
+     "end": "0x144e12a29",
+     "bytes_sha256": "ffdefa7311bfb1e5055372a96b582ead4708ba9037a985855fa0b4b3cc09a956"
+    }
+   ],
+   "size_bytes": 233,
+   "sha256": "efcf07c24a8d697622b222a93ee33aab25a80ab5b342c75a72b20573f1e8ee6f",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "max=max([data+0x120],1) (1 if data null); new=clamp(newLevel,1,max); if CurrentGameLevel==new return; old=CurrentGameLevel; CurrentGameLevel=new; CurrentLevelWinCount=0; broadcast 0x142302eb0(progress+0x120,{old,new}); world notify path 0x142f057b0/0x144de9ec0/0x144ddb730; if byte[progress+0x41a]==0 set 1 and broadcast byte 1 at progress+0xb0."
+  },
+  {
+   "name": "U15_SetLevelWinCount",
+   "va": "0x144e12a30",
+   "chunks": [
+    {
+     "va": "0x144e12a30",
+     "size": 110,
+     "end": "0x144e12a9e",
+     "bytes_sha256": "bfdb1a99da91a7e6d963890b7e7fe9f3177dbc5271909d22f5870e742bb4edc8"
+    }
+   ],
+   "size_bytes": 110,
+   "sha256": "bfdb1a99da91a7e6d963890b7e7fe9f3177dbc5271909d22f5870e742bb4edc8",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "value=max(0,value); if CurrentLevelWinCount==value return; win_count=value; byte[progress+0x1a0]=(CurrentRound%10==0); if byte[+0x41a]==0 set 1 and broadcast byte 1 on +0xb0."
+  },
+  {
+   "name": "U15_TouchProgress",
+   "va": "0x144e0d290",
+   "chunks": [
+    {
+     "va": "0x144e0d290",
+     "size": 47,
+     "end": "0x144e0d2bf",
+     "bytes_sha256": "4cc9ca57dd6bf1766a89ace80364faba2b08323033fd129c068a984d91c33bc1"
+    }
+   ],
+   "size_bytes": 47,
+   "sha256": "4cc9ca57dd6bf1766a89ace80364faba2b08323033fd129c068a984d91c33bc1",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "if byte[progress+0x41a]==0: set 1; broadcast byte 1 on progress+0xb0."
+  },
+  {
+   "name": "U15_GetPlayerProgress",
+   "va": "0x144e2dc40",
+   "chunks": [
+    {
+     "va": "0x144e2dc40",
+     "size": 21,
+     "end": "0x144e2dc55",
+     "bytes_sha256": "67e7d097e2b8524d20b8afbd0ccb3da669578b51891de4bf0c9d2278df3845af"
+    },
+    {
+     "va": "0x144e2dc55",
+     "size": 117,
+     "end": "0x144e2dcca",
+     "bytes_sha256": "eb7d3135fe9a563a628afe53e8da0f16aa20af6f59cfc47756a78562c7a67adf"
+    },
+    {
+     "va": "0x144e2dcca",
+     "size": 6,
+     "end": "0x144e2dcd0",
+     "bytes_sha256": "4eeabf8bcdc796d3a19ec782d70470e18a3a52ddfa5cfed7abe03e359a03625d"
+    }
+   ],
+   "size_bytes": 144,
+   "sha256": "a84d4fa5ebeb8aecab8fde66b39b036bcab4176c5a9e1b80005be554479a9005",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "world=0x142f057b0(); subsystem map at world+0x100 keyed by class getter 0x144cfba40 (BCS_PlayerProgressSubsystem); TMap find 0x142f072e0; return entry or null."
+  },
+  {
+   "name": "U15_GetMaxLevel",
+   "va": "0x144e0b640",
+   "chunks": [
+    {
+     "va": "0x144e0b640",
+     "size": 40,
+     "end": "0x144e0b668",
+     "bytes_sha256": "d45f492856ecf118d15c826233a4e8b014d35cbb35f7cd5e8ed8afbfdc9efdf6"
+    }
+   ],
+   "size_bytes": 40,
+   "sha256": "d45f492856ecf118d15c826233a4e8b014d35cbb35f7cd5e8ed8afbfdc9efdf6",
+   "has_pdata": false,
+   "decoded": "confirmed",
+   "notes": "No pdata. data=[progress+0x2d0]; return data ? max([data+0x120],1) : 1."
+  },
+  {
+   "name": "U15_GetClearedRound",
+   "va": "0x144e0a7a0",
+   "chunks": [
+    {
+     "va": "0x144e0a7a0",
+     "size": 7,
+     "end": "0x144e0a7a7",
+     "bytes_sha256": "27daba155afe25aaf4ed54f69e60c24f06aaf8531bd23d3af1d2f212f7b97804"
+    }
+   ],
+   "size_bytes": 7,
+   "sha256": "27daba155afe25aaf4ed54f69e60c24f06aaf8531bd23d3af1d2f212f7b97804",
+   "has_pdata": false,
+   "decoded": "confirmed",
+   "notes": "No pdata. mov eax,[rcx+0x270]; ret (ClearedRound)."
+  },
+  {
+   "name": "U15_SetScriptApprovalByte",
+   "va": "0x144e29b80",
+   "chunks": [
+    {
+     "va": "0x144e29b80",
+     "size": 8,
+     "end": "0x144e29b88",
+     "bytes_sha256": "1367d6bb5744900e906bcdafaf31a5d687019f1aa459bd146681971ccd2ffc68"
+    }
+   ],
+   "size_bytes": 8,
+   "sha256": "1367d6bb5744900e906bcdafaf31a5d687019f1aa459bd146681971ccd2ffc68",
+   "has_pdata": false,
+   "decoded": "confirmed",
+   "notes": "No pdata. mov byte [rcx+0x31a],1; ret."
+  },
+  {
+   "name": "DemoBuild_stub",
+   "va": "0x144480680",
+   "chunks": [
+    {
+     "va": "0x144480680",
+     "size": 4,
+     "end": "0x144480684",
+     "bytes_sha256": "149b18cb33e877e776f05c98821e649edc2e0933a9af7c6a2a528d7bd3c760f2"
+    }
+   ],
+   "size_bytes": 4,
+   "sha256": "149b18cb33e877e776f05c98821e649edc2e0933a9af7c6a2a528d7bd3c760f2",
+   "has_pdata": false,
+   "decoded": "confirmed",
+   "notes": "No pdata. 32 c0 c3 cc = xor al,al; ret; int3. Returns false in shipping. Corrects peer prose typo 33 c0 c3."
+  },
+  {
+   "name": "DemoBuild_tail_jmp_caller",
+   "va": "0x144d90f80",
+   "chunks": [
+    {
+     "va": "0x144d90f80",
+     "size": 5,
+     "end": "0x144d90f85",
+     "bytes_sha256": "cdea7921c8cb5a3a0d4aab478acadb3dfde220e795aea1790fb93ecfb9f64154"
+    }
+   ],
+   "size_bytes": 5,
+   "sha256": "cdea7921c8cb5a3a0d4aab478acadb3dfde220e795aea1790fb93ecfb9f64154",
+   "has_pdata": false,
+   "decoded": "confirmed",
+   "notes": "No pdata. e9 fb f6 6e ff = jmp 0x144480680."
+  },
+  {
+   "name": "GLA_ctor_thunk",
+   "va": "0x144d0e230",
+   "chunks": [
+    {
+     "va": "0x144d0e230",
+     "size": 14,
+     "end": "0x144d0e23e",
+     "bytes_sha256": "3f0feb3bec2734da77071b73626e4dae37f16798dd00f89417cb44e16df638e6"
+    }
+   ],
+   "size_bytes": 14,
+   "sha256": "3f0feb3bec2734da77071b73626e4dae37f16798dd00f89417cb44e16df638e6",
+   "has_pdata": false,
+   "decoded": "confirmed",
+   "notes": "No pdata. mov rcx,[rcx]; test rcx,rcx; jne 0x144de6870; ret. Passed as ClassConstructor by 0x144d0c0f0."
+  },
+  {
+   "name": "GLA_property_thunk_ChallengeSkipOptions",
+   "va": "0x144d0c010",
+   "chunks": [
+    {
+     "va": "0x144d0c010",
+     "size": 103,
+     "end": "0x144d0c077",
+     "bytes_sha256": "e3523458d304e07bc8592eb941d9adf56fb2dc628409fe57efcd92ab1a52d72d"
+    }
+   ],
+   "size_bytes": 103,
+   "sha256": "e3523458d304e07bc8592eb941d9adf56fb2dc628409fe57efcd92ab1a52d72d",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Property accessor thunk for TArray ChallengeSkipOptions; refers struct name VA 0x1478edb88 (BCS_ChallengeSkipOption) via thunk 0x144cc25a0 and class name 0x1479039b0."
+  },
+  {
+   "name": "GLA_class_getter",
+   "va": "0x144d0c0f0",
+   "chunks": [
+    {
+     "va": "0x144d0c0f0",
+     "size": 225,
+     "end": "0x144d0c1d1",
+     "bytes_sha256": "5f96f90e58b3116e02dfbced8c9c69d925f675f2294f8b2b722350c4ec34c1f9"
+    }
+   ],
+   "size_bytes": 225,
+   "sha256": "5f96f90e58b3116e02dfbced8c9c69d925f675f2294f8b2b722350c4ec34c1f9",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Class registration getter for BCS_GameLevelDataAsset (class size 0x160, ctor thunk 0x144d0e230)."
+  },
+  {
+   "name": "GLA_native_ctor",
+   "va": "0x144de6870",
+   "chunks": [
+    {
+     "va": "0x144de6870",
+     "size": 576,
+     "end": "0x144de6ab0",
+     "bytes_sha256": "656a7c44aa4f66874383a7be18c6f2937c863d18f9c7331d0f5ec60b4e18ddce"
+    }
+   ],
+   "size_bytes": 576,
+   "sha256": "656a7c44aa4f66874383a7be18c6f2937c863d18f9c7331d0f5ec60b4e18ddce",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Native ctor for BCS_GameLevelDataAsset instances/CDO. Sets LevelIndex=1 (+0x28), RerollCostBase=10 (+0x50), VictoryCoinMultiplier=2 (+0x54), SoulDropCount=3 (+0x58), UniqueSoulDrawRate=80 (+0x5c), zeroes housekeeping arrays, and appends two 8-byte pairs to TArray at +0x40 via 0x14113f360: {5,400} then {10,800} (instructions 0x144de69d7..0x144de6a69). Also sets dword [rbx+0x14c]=0x46."
+  },
+  {
+   "name": "U15_class_getter_BCS_SoulSubsystem",
+   "va": "0x144cff6e0",
+   "chunks": [
+    {
+     "va": "0x144cff6e0",
+     "size": 225,
+     "end": "0x144cff7c1",
+     "bytes_sha256": "3b4103e615ef84deaad191edd84d29cf4256e976b09578bec1b449b970712526"
+    }
+   ],
+   "size_bytes": 225,
+   "sha256": "3b4103e615ef84deaad191edd84d29cf4256e976b09578bec1b449b970712526",
+   "has_pdata": true,
+   "decoded": "confirmed",
+   "notes": "Class registration getter for BCS_SoulSubsystem (name UTF-16 at 0x1479214f0; class size 0x3c8; ctor 0x144d10420)."
+  }
+ ],
+ "byte_checks": [
+  {
+   "id": "demo_build_stub_bytes",
+   "va": "0x144480680",
+   "length": 4,
+   "bytes_hex": "32c0c3cc",
+   "description": "DemoBuild stub: xor al,al; ret; int3 (returns false in shipping)",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "demo_build_stub_padding",
+   "va": "0x144480684",
+   "length": 4,
+   "bytes_hex": "cccccccc",
+   "description": "int3 padding after DemoBuild stub",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "demo_build_tail_jmp",
+   "va": "0x144d90f80",
+   "length": 5,
+   "bytes_hex": "e9fbf66eff",
+   "description": "jmp rel32 from 0x144d90f80 to 0x144480680",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "challenge_skip_ctor_record_5_400",
+   "va": "0x144de69d7",
+   "length": 16,
+   "bytes_hex": "c744246005000000c744246490010000",
+   "description": "mov dword [rsp+0x60],5; mov dword [rsp+0x64],0x190 (400) before first TArray append",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "challenge_skip_ctor_record_10_800",
+   "va": "0x144de6a10",
+   "length": 16,
+   "bytes_hex": "c74424600a000000c744246420030000",
+   "description": "mov dword [rsp+0x60],10; mov dword [rsp+0x64],0x320 (800) before second TArray append",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "challenge_skip_prop_descriptor_name_ptr",
+   "va": "0x1478efd50",
+   "length": 8,
+   "bytes_hex": "e00a8f4701000000",
+   "description": "ChallengeSkipOptions descriptor Name -> 0x1478f0ae0",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "challenge_skip_prop_descriptor_meta",
+   "va": "0x1478efd80",
+   "length": 8,
+   "bytes_hex": "0100400000000000",
+   "description": "ChallengeSkipOptions metadata qword 0x400001 -> offset +0x40, flag low bits 1",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "reroll_cost_prop_descriptor_name_ptr",
+   "va": "0x1478efd88",
+   "length": 8,
+   "bytes_hex": "700b8f4701000000",
+   "description": "Following descriptor Name -> 0x1478f0b70",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "reroll_cost_prop_descriptor_meta",
+   "va": "0x1478efdb8",
+   "length": 8,
+   "bytes_hex": "0100500000000000",
+   "description": "Following property metadata 0x500001 -> offset +0x50",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "challenge_skip_prop_name",
+   "va": "0x1478f0ae0",
+   "length": 21,
+   "bytes_hex": "4368616c6c656e6765536b69704f7074696f6e7300",
+   "description": "ASCII property name",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "reroll_cost_prop_name",
+   "va": "0x1478f0b70",
+   "length": 15,
+   "bytes_hex": "5265726f6c6c436f73744261736500",
+   "description": "ASCII next property name",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "challenge_skip_struct_name",
+   "va": "0x1478edb88",
+   "length": 48,
+   "bytes_hex": "4200430053005f004300680061006c006c0065006e006700650053006b00690070004f007000740069006f006e000000",
+   "description": "UTF-16 struct name referenced by property thunk 0x144d0c010",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "class_name_game_level_data_asset",
+   "va": "0x1479039b0",
+   "length": 46,
+   "bytes_hex": "4200430053005f00470061006d0065004c006500760065006c004400610074006100410073007300650074000000",
+   "description": "UTF-16 class name used by 0x144d0c0f0",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "class_name_soul_subsystem",
+   "va": "0x1479214f0",
+   "length": 36,
+   "bytes_hex": "4200430053005f0053006f0075006c00530075006200730079007300740065006d000000",
+   "description": "UTF-16 class name used by 0x144cff6e0",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "class_name_player_progress_subsystem",
+   "va": "0x147919bd0",
+   "length": 56,
+   "bytes_hex": "4200430053005f0050006c006100790065007200500072006f0067007200650073007300530075006200730079007300740065006d000000",
+   "description": "UTF-16 class name used by 0x144cfba40",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "gla_ctor_thunk_lea",
+   "va": "0x144d0c15f",
+   "length": 7,
+   "bytes_hex": "488d05ca200000",
+   "description": "lea rax,[rip+0x20ca] -> 0x144d0e230 (ClassConstructor thunk)",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "gla_class_size_imm",
+   "va": "0x144d0c18d",
+   "length": 8,
+   "bytes_hex": "c744242060010000",
+   "description": "mov dword [rsp+0x20],0x160 class size passed to 0x1413ec640",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "set_script_approval_byte",
+   "va": "0x144e29b80",
+   "length": 8,
+   "bytes_hex": "c6811a03000001c3",
+   "description": "mov byte [rcx+0x31a],1; ret",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "get_cleared_round",
+   "va": "0x144e0a7a0",
+   "length": 7,
+   "bytes_hex": "8b8170020000c3",
+   "description": "mov eax,[rcx+0x270]; ret (ClearedRound getter)",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "descriptor_meta_CurrentGameLevel",
+   "va": "0x1478f35e0",
+   "length": 8,
+   "bytes_hex": "01009c0100000000",
+   "description": "BCS_PlayerProgressSubsystem.CurrentGameLevel metadata qword 0x19c0001 -> offset 0x19c",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "descriptor_meta_CurrentCoins",
+   "va": "0x1478f37d0",
+   "length": 8,
+   "bytes_hex": "0100380200000000",
+   "description": "BCS_PlayerProgressSubsystem.CurrentCoins metadata qword 0x2380001 -> offset 0x238",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "descriptor_meta_CurrentRound",
+   "va": "0x1478f3b20",
+   "length": 8,
+   "bytes_hex": "01006c0200000000",
+   "description": "BCS_PlayerProgressSubsystem.CurrentRound metadata qword 0x26c0001 -> offset 0x26c",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "descriptor_meta_ClearedRound",
+   "va": "0x1478f3b58",
+   "length": 8,
+   "bytes_hex": "0100700200000000",
+   "description": "BCS_PlayerProgressSubsystem.ClearedRound metadata qword 0x2700001 -> offset 0x270",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "descriptor_meta_CurrentLevelWinCount",
+   "va": "0x1478f3ba8",
+   "length": 8,
+   "bytes_hex": "0100740200000000",
+   "description": "BCS_PlayerProgressSubsystem.CurrentLevelWinCount metadata qword 0x2740001 -> offset 0x274",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "descriptor_meta_MainGameRule",
+   "va": "0x1478f3e10",
+   "length": 8,
+   "bytes_hex": "0100d00200000000",
+   "description": "BCS_PlayerProgressSubsystem.MainGameRule metadata qword 0x2d00001 -> offset 0x2d0",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "descriptor_meta_OnKeyItemsChanged",
+   "va": "0x1478f6ce0",
+   "length": 8,
+   "bytes_hex": "0100580000000000",
+   "description": "BCS_SoulSubsystem.OnKeyItemsChanged metadata qword 0x580001 -> offset 0x58",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "descriptor_meta_OwnedKeyItemIDs",
+   "va": "0x1478f6f28",
+   "length": 8,
+   "bytes_hex": "0100c80000000000",
+   "description": "BCS_SoulSubsystem.OwnedKeyItemIDs metadata qword 0xc80001 -> offset 0xc8",
+   "confidence": "confirmed"
+  }
+ ],
+ "decoded_rules": {
+  "U10_challenge": {
+   "confidence": "confirmed",
+   "context": "ChallengeMode requires CurrentGameLevel == [MainGameRule+0x120] (last level, count>1), i.e. level 5 with the cooked MainGameRule.GameLevelDatas (5 entries).",
+   "lookup_skip_cost": "0x144e0a690(progress,count): resolve current level record via 0x144e0aec0(progress,CurrentGameLevel); scan ChallengeSkipOptions pairs at [rec+0x40]/[rec+0x48] stride 8; return Cost for Count==count else -1.",
+   "can_advance_gates": [
+    "DemoBuild()==false (0x144480680)",
+    "[progress+0x2d0]!=0 (MainGameRule)",
+    "[data+0x120]>1 (level count)",
+    "[progress+0x19c]==[data+0x120] (CurrentGameLevel is last level)",
+    "resolve current level record via 0x144e0aec0 != null",
+    "ChallengeSkipOptions contains Count==count (lookup != missing)",
+    "cost >= 0",
+    "byte[rec+0x90]!=0 (bEnabled)",
+    "(win_count+1) >= 1 signed (win_count >= 0)",
+    "count > 0",
+    "[progress+0x238] >= cost (CurrentCoins)",
+    "[rec+0xa8] > 0 (RequiredLevelWinCount)",
+    "(win_count+1)+count <= [rec+0xa8]"
+   ],
+   "advance_challenge_rounds_extra_gates": [
+    "LookupSkipCost(progress,count) == cost argument (else false)",
+    "cost >= 0"
+   ],
+   "advance_challenge_rounds_effects": [
+    "CurrentCoins = int32(CurrentCoins - cost); if changed broadcast 0x142302eb0(progress+0x40,{old,new})",
+    "SetLevelWinCount(progress,(win_count+1+count)-1) i.e. win_count+count",
+    "dword[progress+0x1dc]=0; byte[progress+0x1e0]=0",
+    "TouchProgress(progress): if byte[progress+0x41a]==0 set 1 and broadcast byte 1 on progress+0xb0",
+    "return true"
+   ],
+   "command_semantics": "cmd_AdvanceChallengeRounds ctor (0x144d72540) sets Count=5 default at +0x98. Execute (0x144d72570) resolves context/progress, looks up cost for Count, calls AdvanceChallengeRounds(progress,Count,cost), and always returns false regardless of internal result. cond_ChallengeCanAdvance5/10 call CanAdvanceChallenge(progress,5/10).",
+   "cooked_level5_boundaries": {
+    "asset": "DA_GameLevel_05",
+    "AdvanceCondition.bEnabled": true,
+    "AdvanceCondition.RequiredLevelWinCount": 99,
+    "ChallengeSkipOptions_serialized": false,
+    "derived": "Count=5 requires CurrentCoins>=400 and win_count<=93 ((win_count+1)+5<=99); Count=10 requires CurrentCoins>=800 and win_count<=88."
+   }
+  },
+  "U15_advance": {
+   "confidence": "confirmed",
+   "actors": {
+    "soul": "BCS_SoulSubsystem instance (class getter 0x144cff6e0; name at 0x1479214f0; size 0x3c8). Fields: byte +0x31a script approval flag; byte +0x319 lock/prevent flag; OwnedKeyItemIDs TArray at +0xc8/+0xd0; OnKeyItemsChanged broadcast at +0x58.",
+    "player": "BCS_PlayerProgressSubsystem instance obtained by 0x144e2dc40(soul) via world+0x100 subsystem map keyed by class getter 0x144cfba40. Fields: CurrentGameLevel +0x19c, CurrentRound +0x26c, ClearedRound +0x270, CurrentLevelWinCount +0x274, CurrentCoins +0x238, MainGameRule +0x2d0, raw byte +0x41a, raw byte +0x1a0, raw byte +0xb0 broadcast."
+   },
+   "approval_command": "0x144d72660 cmd_ApproveLevelAdvance Execute: resolve world+0x228 -> TMap +0x100 lookup by BCS_SoulSubsystem class; if found call 0x144e29b80 -> mov byte[soul+0x31a],1; always return false.",
+   "condition": "0x144e2e820(soul,player,add): if player null false; max_level=0x144e0b640(player); lvl=min(max_level,CurrentGameLevel); rec=Resolve(player,lvl); if null or bEnabled==0 false. If byte[rec+0x91] (bRequireScriptApproval)!=0: require byte[soul+0x31a]!=0 (numeric win threshold skipped). Else require int32(CurrentLevelWinCount+add) >= int32([rec+0xa8]) signed. Then each RequiredKeyItems entry (0x28 bytes): if [entry+8]==0 skip; if DemoBuild([entry+8]) return false; resolve soft ref; null false; class check KeyItemDataAsset (0x144d053b0); id=qword[obj+0x2c]; id==0 false; require id in soul.OwnedKeyItemIDs (+0xc8/+0xd0). All entries pass -> true.",
+   "condition_on_win": "0x144e35e40(soul): player=0x144e2dc40(soul); if null false; add = ([player+0x270] ClearedRound < [player+0x26c] CurrentRound) ? 1 : 0 (getter 0x144e0a7a0); tail-call 0x144e2e820(soul,player,add). cond_AdvanceConditionMetOnWin (0x144d90820) resolves soul from world subsystem map and tail-jumps 0x144e35e40.",
+   "try_advance": "0x144e35b20(soul): if byte[soul+0x319]!=0 -> clear +0x31a, return 0; player=0x144e2dc40(soul), null->clear,0; cur=CurrentGameLevel; max=0x144e0b640(player); if cur>=max -> clear,0; if !0x144e2e820(soul,player,0) -> clear,0; 0x144e12940(player,cur+1) SetGameLevel; if CurrentGameLevel==cur -> clear,0; rec=Resolve(player,CurrentGameLevel); if rec null -> clear,1; else loop KeyItemsLostOnLevelStart at [rec+0x70]/[rec+0x78] stride 0x28: id=0x144e34710(soul,&out,entry) (0 if null/DemoBuild/unresolved/class fail, else qword[obj+0x2c]); if id!=0 and OwnedKeyItemIDs count!=0 remove every matching id in place via memmove 0x1467d653b and update count, broadcasting 0x142302eb0(soul+0x58,...) if any removed; clear +0x31a; return 1.",
+   "set_game_level": "0x144e12940(player,newLevel): max_level=max([data+0x120],1) (1 if data null); clamp newLevel to [1,max_level]; if equal CurrentGameLevel return; save old; CurrentGameLevel=new; CurrentLevelWinCount=0; broadcast 0x142302eb0(progress+0x120,{old,new}); world notify via 0x142f057b0 -> 0x144de9ec0 -> 0x141304720/0x144ddb730; if byte[progress+0x41a]==0 set 1 and broadcast byte 1 at progress+0xb0.",
+   "set_level_win_count": "0x144e12a30(player,value): value=max(0,value); if unchanged return; CurrentLevelWinCount=value; byte[progress+0x1a0]=(CurrentRound%10==0); TouchProgress (sets +0x41a=1 if 0 and broadcasts byte 1 at +0xb0).",
+   "cooked_level_conditions": {
+    "DA_GameLevel_01": {
+     "bEnabled": true,
+     "bRequireScriptApproval": "omitted(false)",
+     "RequiredLevelWinCount": "omitted(0 from ctor)",
+     "RequiredKeyItems": [
+      "DA_KeyItem_Silver"
+     ],
+     "KeyItemsLostOnLevelStart": []
+    },
+    "DA_GameLevel_02": {
+     "bEnabled": true,
+     "bRequireScriptApproval": "omitted(false)",
+     "RequiredLevelWinCount": "omitted(0)",
+     "RequiredKeyItems": [
+      "DA_KeyItem_Gold"
+     ],
+     "KeyItemsLostOnLevelStart": []
+    },
+    "DA_GameLevel_03": {
+     "bEnabled": true,
+     "bRequireScriptApproval": true,
+     "RequiredLevelWinCount": 3,
+     "RequiredKeyItems": [
+      "DA_KeyItem_GoddessFragment"
+     ],
+     "KeyItemsLostOnLevelStart": [
+      "DA_KeyItem_Silver",
+      "DA_KeyItem_Gold"
+     ]
+    },
+    "DA_GameLevel_04": {
+     "bEnabled": true,
+     "bRequireScriptApproval": "omitted(false)",
+     "RequiredLevelWinCount": 3,
+     "RequiredKeyItems": [],
+     "KeyItemsLostOnLevelStart": []
+    },
+    "DA_GameLevel_05": {
+     "bEnabled": true,
+     "bRequireScriptApproval": "omitted(false)",
+     "RequiredLevelWinCount": 99,
+     "RequiredKeyItems": [],
+     "KeyItemsLostOnLevelStart": []
+    }
+   }
+  }
+ },
+ "unresolved_or_out_of_scope": [
+  "Broadcast/delegate payload structs for 0x142302eb0 at progress+0x40 (coins), progress+0x120/+0xb0 and soul+0x58 are not fully decoded; model records broadcast events only.",
+  "World notification path inside 0x144e12940 (0x142f057b0 -> 0x144de9ec0 -> 0x141304720/0x144ddb730) is recorded as level_changed only; downstream UI/gameplay side effects are outside this helper slice.",
+  "Raw field offsets +0x1dc (dword), +0x1e0 (byte), +0x1a0 (byte), +0x41a (byte), +0x319/+0x31a (bytes) are observed directly in instructions; no reflected property name was matched for them in this slice (not needed for logic)."
+ ]
+}
