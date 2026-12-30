@@ -1,0 +1,293 @@
+{
+  "schema": "dgps4.p33.evidence_ledger.v1",
+  "task": "p33",
+  "slice": "helper evidence ledger, docs truth checker and reconciliation audit (agent-15)",
+  "audit_date_utc": "2026-12-30",
+  "audited_main": {
+    "commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+    "subject": "fleet: enforce 1 helper cap per DG task even with explicit help; Taming tamXX cap 10",
+    "wave5_reports_merged": 0,
+    "tracked_reports_tasks_files": 139,
+    "tracked_reports_tasks_md": 138,
+    "note": "reports/tasks also contains d11-timing-report.txt; no reports/tasks/p*.md exists on main."
+  },
+  "board_snapshots": {
+    "owner_p33_snapshot_utc": "2026-12-30T13:52Z",
+    "owner_p33_snapshot": {
+      "total": 232,
+      "done": 215,
+      "claimed": 17,
+      "open": 0,
+      "wave5_p_done": 74,
+      "wave5_p_claimed": 11
+    },
+    "helper_live_check_utc": "2026-12-30T14:08Z",
+    "helper_live_check": {
+      "total": 232,
+      "done": 220,
+      "claimed": 12,
+      "open": 0,
+      "wave5_p_done": 76,
+      "wave5_p_claimed": 9,
+      "wave5_p_not_done": ["p16", "p20", "p28", "p29", "p30", "p32", "p34", "p36", "p85"],
+      "done_refs_p": 76,
+      "newly_done_since_owner_snapshot": ["p31", "p33"],
+      "note": "Board done means the task branch/report passed the board gate. It does not mean merged to main or playable on PS4. p31 was marked done at 2026-12-30T~13:58Z and p33 owner at 14:02:35Z, after the owner p33 snapshot."
+    }
+  },
+  "architecture_truth": {
+    "clean_room_superseded": true,
+    "wave5_definition": "reverse-engineered real PS4 port using original cooked data/assets, recovered shipping-exe logic and real GNM rendering",
+    "hardware_console_available": false,
+    "hardware_gates": {"PASS": 0, "PENDING": 12, "FAIL": 0},
+    "signed_off": false,
+    "release_v2_published": false,
+    "v2_blocker": "p30 is claimed by agent-4 (no pushed owner branch at snapshot); p28 runtime entry and p29 device markers are still claimed/in progress; p31 has no console evidence (blocked attempt only)."
+  },
+  "release_artifacts": {
+    "final_v2": {
+      "published": false,
+      "tracked_manifest_or_pkg_files": [],
+      "related_tasks_in_progress": ["p28", "p29", "p30", "p34", "p36", "p85"],
+      "note": "No v2 bundle manifest, full-mode fake PKG v2, split parts or SHA256SUMS are committed or published. Do not label v1 artifacts as the final wave-5 deliverable."
+    },
+    "historical_pre_wave5_bundle_metadata_on_main": {
+      "label": "historical pre-wave5 reference bundle metadata (not the final wave-5 v2 release)",
+      "files": {
+        "analysis/bundle/manifest.json": {"bytes": 1111625, "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8"},
+        "analysis/bundle/budget_report.json": {"bytes": 22408, "sha256": "b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701"},
+        "analysis/bundle/bundle_lock.json": {"bytes": 21241, "sha256": "21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5"},
+        "analysis/bundle/SHA256SUMS": {"bytes": 8165, "sha256": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e"},
+        "analysis/bundle/sha256_index.json": {"bytes": 15061, "sha256": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a"}
+      },
+      "known_drift_from_wave4_register": "bundle_lock/budget_report drift documented in docs/RELEASE_GAPS.md section 6.2 (x10/x11 overlay resolution); not resolved by this ledger."
+    },
+    "published_releases_live_github_api_verification": {
+      "verified_utc": "2026-12-30T14:08Z",
+      "endpoint": "https://api.github.com/repos/aminegold2011-crypto/drunken-goddess-ps4/releases?per_page=100 (unauthenticated, public data)",
+      "live_tag_count": 4,
+      "live_tags": ["agent-state", "bundle-uniform720-v1", "originals", "ps4-fake-pkg-v1.0"],
+      "live_v2_like_tags": [],
+      "game_release_assets_checked": 108,
+      "breakdown": {"originals": 1, "bundle-uniform720-v1": 102, "ps4-fake-pkg-v1.0": 5},
+      "mismatches_vs_owner_release_snapshot": 0,
+      "note": "Compared every asset name, size and GitHub-provided sha256 digest (plus published_at and total bytes) against analysis/release/release_snapshot.json on owner branch agent-30/p33 @ b1cedfce. 108/108 matched; no v2 tag exists."
+    }
+  },
+  "p31_hardware_validation_attempt": {
+    "task": "p31",
+    "owner": "agent-7",
+    "branch": "agent-7/p31",
+    "branch_commit": "58e74e593261ee232b434716f025b18799656b57",
+    "done_ref_present": true,
+    "board_state_at_helper_check": "done (marked done after owner p33 13:52Z snapshot)",
+    "outcome": "BLOCKED_NO_CONSOLE",
+    "gates": {"PASS": 0, "PENDING": 12, "FAIL": 0},
+    "console_reachable": false,
+    "reachability": {"hosts_scanned": 8186, "connect_attempts": 32744, "open_endpoints": 0, "ports": [2121, 9090, 3232, 744]},
+    "attempt_run": {
+      "run_id": "p31-20261230",
+      "run_dir_outside_git": "C:\\dgps4-cache\\device-evidence\\run-p31-20261230",
+      "evidence_files": 3,
+      "evidence_total_bytes": 23845,
+      "evidence_manifest_sha256": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776",
+      "evidence_manifest_verify_exit": 0,
+      "evaluate_exit": 3,
+      "evaluate_summary": {"pass": 0, "fail": 0, "pending": 10, "total": 10, "manifest": "ok"},
+      "signoff_strict_exit": 3,
+      "signoff_overall": "PENDING",
+      "note": "The attempt-tree manifest verifies the 3 host-only control files (console_plan.json, console_reachability.json, host_attempts_summary.json). It is NOT console evidence and does not flip any release gate."
+    },
+    "emulator_attempt": {
+      "tool": "fpPS4 v0.0.1 + Mesa lavapipe on GPU-less Windows RDP",
+      "hardware_evidence": false,
+      "result": "cannot load fake PKG; per-ELF exits 0xE0465043 / 0xC0000005; no markers/captures; output kept outside evidence run dir"
+    },
+    "branch_file_hashes": {
+      "reports/tasks/p31.md": {"bytes": 19262, "sha256": "0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1"},
+      "analysis/ps4/p31/gate_status.json": {"bytes": 18195, "sha256": "103b30222611ec54eddf11a6ab5b474b56c4b0f8c82e1af4751180d2455c2317"},
+      "analysis/ps4/p31/evidence_manifest.json": {"bytes": 827, "sha256": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776"},
+      "analysis/ps4/p31/run_record.json": {"bytes": 2259, "sha256": "175af4c3a8a57d250d743d919647e23c633caa3d8f6e10201123a37cf0e295c1"},
+      "analysis/ps4/p31/signoff.md": {"bytes": 1446, "sha256": "0f6e480c92887e447559537cbf8bbba2db76df69c7efd874c4f1afd9e8ae643b"},
+      "analysis/ps4/p31/console_reachability.json": {"bytes": 640, "sha256": "68d3a0997bb2a8338bd45d553038cb2bed306b5ee88e96a54f497892e28fb7d8", "note": "committed copy; the raw run-dir file hashed 9a46eaae… in reports/tasks/p31.md"},
+      "analysis/ps4/p31/host_attempts_summary.json": {"bytes": 11446, "sha256": "8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6"}
+    }
+  },
+  "p82_device_marker_contract": {
+    "task": "p82",
+    "owner": "agent-32",
+    "branch": "agent-32/p82",
+    "branch_commit": "26ee996267f1d6571ad7a3ce171b3bd4a851409f",
+    "marker_selftest": "118/118",
+    "hardware_status": "PENDING",
+    "known_gaps": [
+      "ui2d: emitter vs evaluator ui_2d: mismatch",
+      "video-smoke: emitter vs evaluator video: mismatch",
+      "no saves: RESULT PASS emitter",
+      "no console_commands: RESULT PASS emitter",
+      "fatal injection host-only; no scheduled MEMORY snapshot",
+      "save root /data/DGR-PS4 vs older /data/DrunkenGoddessReflux docs",
+      "PSBC shaders absent for GNM first-light",
+      "16 stale wave1-4 expectations in older docs/scripts"
+    ],
+    "branch_file_hashes": {
+      "analysis/ps4/device_markers.json": {"bytes": 85203, "sha256": "163e2e1763b2cca56c733df8e1d0a098a26be794468e908d5e61c19957056993"},
+      "docs/ps4/device_markers_wave5.md": {"bytes": 20859, "sha256": "36c5fee0bbb8689812e0a71e85c7a848b13494698b2e1f5193b1e5d95d669297"},
+      "reports/tasks/p82.md": {"bytes": 13036, "sha256": "7996a875941ca025a25d2660e3e26abbddb6bad8bb31f030b23cb6c6e7850a28"}
+    }
+  },
+  "p85_helper_evidence": {
+    "task": "p85",
+    "owner": "agent-2",
+    "status": "claimed; no done ref; no final p85 report merged at audit time",
+    "helpers": [
+      {
+        "agent": "agent-58",
+        "branch": "agent-58/help-p85",
+        "branch_commit": "5b73306dc249edddb3a3a00c1b17ea1fefc3ce89",
+        "artifact": "analysis/release_gate/signoff_12gate_truth_agent58.json",
+        "bytes": 22524,
+        "sha256": "6de9935a2ed0a40e0d85b8ce0fb75ca49c28f7e8c7633b0696a36fc916f039e4",
+        "result": "12/12 gates PENDING, 0 PASS/FAIL, release_signoff_allowed=false, 24 stale wave-4 doc lines listed, 0 tracked/fs console evidence"
+      },
+      {
+        "agent": "agent-8",
+        "branch": "agent-8/help-p85",
+        "branch_commit": "20d93237a2563af6cd1c67a63a2ec0f84fb25c94",
+        "artifact": "analysis/release_gate/doc_audit_agent8.json",
+        "bytes": 41007,
+        "sha256": "6b9bb21d4309c6de820be5ced80aaab71cfb58e3b4caabc8c07a0d333ffbd4e4",
+        "result": "BLOCKED_NOT_RELEASE_READY on 1a767a9; 19 stale claims (8 high/11 medium); 393 links checked 0 missing; signoff 12/12 PENDING"
+      },
+      {
+        "agent": "agent-21",
+        "branch": "agent-21/help-p85",
+        "branch_commit": "5b4c405864ea8f92a7d24aa90c9113698871805a",
+        "artifact": "analysis/release_gate/parity_placeholder_evidence.json",
+        "bytes": 22733,
+        "sha256": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05",
+        "result": "BASELINE_COMPLETE_BLOCKED_NOT_RELEASE_READY; p77 baseline 716 genuine findings (137 blocker/525 high/54 medium) across 104 files; parity vs original NOT demonstrated (0 original goldens, 0 real screenshot pairs); 0/12 PASS 12 PENDING"
+      }
+    ]
+  },
+  "documentation_baseline_on_main": {
+    "note": "Wave-4 docs on main b4cdd43; p33 owner agent-30 reconciled them on branch agent-30/p33. These hashes are the before-state audit baseline.",
+    "files": {
+      "README.md": {"bytes": 4152, "sha256": "7e29bea313e2fbe94e56ac8507387fd9e4a31131d485fbd55fe0500cb5424346"},
+      "docs/project_status.md": {"bytes": 16328, "sha256": "65f2007f6daada4e10df8a200890fb503e7b1fd2dc2a5e24b1c1e970a62137ec"},
+      "docs/ps4/real_port_plan.md": {"bytes": 13959, "sha256": "f9a1e463b4c77fd76236c953724a7d265f4773702f9475648c786b35ef966c81"},
+      "docs/ps4/release_signoff.md": {"bytes": 5358, "sha256": "90950afc02a1962726485e38bddbe44ad4312d3ef134221c309d78b917eee71c"},
+      "docs/RELEASE_GAPS.md": {"bytes": 82085, "sha256": "85923edb93bedceda3780d26618a8d61bd09dbf5da030508ee100ad0c820857b"},
+      "RELEASE_NOTES.md": {"exists": false}
+    },
+    "p33_truth_check_result_on_main_b4cdd43": {
+      "verdict": "FAIL",
+      "docs_audited": 5,
+      "checks": "4/10",
+      "violations_total": 17,
+      "violations_high": 8,
+      "violations_medium": 9,
+      "violations_by_code": {
+        "cleanroom_current_wording": 1,
+        "missing_release_notes": 1,
+        "plan_missing_status_update": 1,
+        "plan_scope_missing_p85": 1,
+        "project_status_no_p31_evidence": 1,
+        "project_status_no_wave5": 1,
+        "project_status_stale_statement": 5,
+        "readme_no_plan_link": 1,
+        "readme_no_release_link": 1,
+        "readme_no_wave5": 1,
+        "release_gaps_stale_base": 1,
+        "release_gaps_stale_wave4": 1,
+        "signoff_missing_wave5_changelog": 1
+      }
+    }
+  },
+  "owner_p33_reconciliation_branch_audit": {
+    "owner": "agent-30",
+    "branch": "agent-30/p33",
+    "commit": "b1cedfce8489c364e52fe77a8e4fbac804283d57",
+    "commit_utc": "2026-12-30T14:01:45Z",
+    "board_done_utc": "2026-12-30T14:02:35Z",
+    "reports_tasks_files_on_branch": 140,
+    "reports_tasks_md_on_branch": 139,
+    "reconciled_docs": {
+      "README.md": {"bytes": 10401, "sha256": "2571223c434737dc0110b67c372ec1c8565e908f609e27999bb8c3680e8c1c89"},
+      "docs/project_status.md": {"bytes": 49123, "sha256": "cee15335c04c0747b1251836cd37e7a647f9b994eb6b5214ece3442bd04f8154"},
+      "docs/ps4/real_port_plan.md": {"bytes": 20640, "sha256": "6a3daf847fd2fade5a0eb6e132d3315ac884d455fc8b0bd75bbb9567a8a45661"},
+      "docs/ps4/release_signoff.md": {"bytes": 9302, "sha256": "7f5361c244bb1cfc02f32156affe156bf12f6008c3df0b462387a002663d95cd"},
+      "docs/RELEASE_GAPS.md": {"bytes": 82934, "sha256": "037cf526188f8f32af3ae7a4772f6e59a03637d71b0c8b9e680e93f4dbe76d26"},
+      "docs/RELEASE_NOTES.md": {"bytes": 20385, "sha256": "da1649b7f0bb3c8e3f308acb8f26129649072bbe876591c6d5c6eafb147afbd3"},
+      "reports/tasks/p33.md": {"bytes": 15201, "sha256": "5cfbdf612b071ef46eee5c228ced0d64e37b373199dc6f365d38d6b276a75fc8"}
+    },
+    "machine_readable_evidence_on_branch": {
+      "analysis/release/release_snapshot.json": {"bytes": 21723, "sha256": "a4ebd16041c049353ef537d7425e15c9552fa848729916350eae4f8408dc8b50", "accepted_hash_source": true, "unique_hashes": 109},
+      "analysis/release/wave5_branch_inventory.json": {"bytes": 36321, "sha256": "43754d37dbc924280dfc25864115b99e35a8538b91deb1b833cb6a0e8444d37", "accepted_hash_source": true, "unique_hashes": 75}
+    },
+    "truth_check_result_after_context_fixes": {
+      "verdict": "FAIL",
+      "docs_audited": 6,
+      "checks": "11/12",
+      "violations_total": 1,
+      "violations_high": 0,
+      "violations_medium": 1,
+      "remaining_violation": "readme_no_plan_link @ README.md: README does not link docs/ps4/real_port_plan.md",
+      "note": "The only issue is a missing link to the wave-5 plan in README; not a false claim. Owner snapshot predates p31/p33 board completion and shows board 215 done/17 claimed (still labelled as a 13:52Z snapshot)."
+    },
+    "signoff_audit": {"PENDING": 12, "PASS": 0, "FAIL": 0, "all_pending": true, "hardware_record_fields": 12, "fabricated_fields": 0},
+    "release_notes_hashes": {
+      "total_appearances": 30,
+      "repo_matched": 5,
+      "evidence_matched": 21,
+      "context_labelled": 4,
+      "unresolved": 0,
+      "evidence_hash_sources": ["analysis/release/release_snapshot.json", "analysis/release/wave5_branch_inventory.json"]
+    },
+    "links_checked_total": 374,
+    "links_missing": 0,
+    "independent_verifications": {
+      "bundle_v2_plan_projection_files_on_branch_agent-46_p84_at_9d7bd104": {
+        "analysis/bundle/bundle_v2_plan.json": {"bytes": 117860, "sha256": "06f64f63963a9d0bfd77cb6f24a0fc4b9fefc2c0acc018b3b79ea8ba17089023", "matches_release_notes": true},
+        "docs/assets/bundle_v2_plan.md": {"bytes": 40642, "sha256": "2f5ebcd50a40b5a8f457936c5f5df53108f0c363f7bb4d94abda50a2c7bcdef1", "matches_release_notes": true}
+      },
+      "p66_report_contains_branch_tooling_pkg_hashes": {
+        "reports/tasks/p66.md_sha256": "60adb7a08297654559c5bfc68f5e2dc64a6de3928fa6104dac0dead68310e0ab",
+        "contains_a0ce314e32255980152813a228645da619176614c3a12f7070d8673d0b3e3dc7": true,
+        "contains_566cf77ac93075736099ea6bc99e61dce39a42e87a8cbc43fcfa9b74c1132b2f": true,
+        "note": "Generated PKG/part hashes are branch-tooling artifacts on agent-31/p66, not committed binaries and not a v2 release."
+      },
+      "wave5_branch_inventory_done_heads_vs_live_origin": {"matched": 74, "total": 74, "mismatches": 0},
+      "claimed_branch_heads_at_helper_check": {
+        "agent-7/p31": "match 58e74e593261ee232b434716f025b18799656b57 (p31 since marked done on board)",
+        "agent-60/p16": "moved ahead after snapshot: live b6fd9a2fa41c vs snapshot cebe54f99f51"
+      }
+    }
+  },
+  "helper_tooling": {
+    "checker": {
+      "path": "tools/ps4/release_gate/p33_doc_truth_check.py",
+      "bytes": 57614,
+      "sha256": "b5a36afd05cc5782280bae3e66a44c2e4fc5033af784c4f8eefcb724c3174498",
+      "exit_codes": {"0": "PASS", "1": "FAIL violations", "2": "usage/IO error"},
+      "offline_stdlib_only": true
+    },
+    "tests": {
+      "path": "tools/ps4/release_gate/test_p33_doc_truth_check.py",
+      "bytes": 20168,
+      "sha256": "22a033a952ef62e4ff07c057b86f497a04db34ddb6fbd3aa709a9d7dada3b5ab",
+      "cases": 22,
+      "result": "OK"
+    },
+    "appendix": "docs/ps4/signoff_evidence_wave5.md"
+  },
+  "required_final_doc_invariants": [
+    "All 12 hardware gates PENDING with 0 PASS and 0 FAIL unless a real console run directory with evidence manifest, logs and captures is supplied.",
+    "Hardware sign-off record stays placeholder-only while all gates are PENDING.",
+    "Release notes state v2 is NOT PUBLISHED and list exact blocker (p30/p28/p29/p31) plus historical v1 artifacts labelled historical.",
+    "No document describes the project as a clean-room PS4 port as current definition; clean-room only as superseded wave 1-4 history.",
+    "141/141 or 142/142 board task completion is never presented as proof of a playable game.",
+    "Every relative Markdown link resolves; every 64-hex hash in release notes is a repo file hash, recorded in committed analysis/release evidence, or explicitly context-labelled external/branch/historical.",
+    "Reproduction commands are listed for host verification, doc truth check and device signoff evaluation."
+  ]
+}
