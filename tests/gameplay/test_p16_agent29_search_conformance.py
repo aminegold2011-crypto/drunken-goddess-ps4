@@ -69,18 +69,51 @@ class SearchConformanceToolTests(unittest.TestCase):
 
     def test_translation_counts(self) -> None:
         self.assertEqual(len(self.document["vectors"]), 88)
-        self.assertEqual(len(self.requests), 73)
-        self.assertEqual(len(self.skipped), 15)
-        self.assertEqual(len({r["id"] for r in self.requests}), 73)
-        for skip in self.skipped:
-            self.assertEqual(skip["group"], "count_unlocked_special_drinks")
-            self.assertEqual(skip["reason"], "exe_emulation_only_no_runtime_api")
+        self.assertEqual(len(self.requests), 88)
+        self.assertEqual(len(self.skipped), 0)
+        self.assertEqual(len({r["id"] for r in self.requests}), 88)
         self.assertEqual({r["group"] for r in self.requests},
-                         {"required_coin", "eligibility"})
+                         {"required_coin", "eligibility",
+                          "count_unlocked_special_drinks"})
         groups = {}
         for meta in self.metas:
             groups[meta["group"]] = groups.get(meta["group"], 0) + 1
-        self.assertEqual(groups, {"required_coin": 24, "soul_eligibility": 49})
+        self.assertEqual(groups, {"required_coin": 24, "soul_eligibility": 49,
+                                  "count_unlocked_special_drinks": 15})
+
+    def test_count_special_drinks_translation(self) -> None:
+        req_by_id = {r["id"]: r for r in self.requests}
+        # Duplicate low-dword keys collide; id_hi is dropped.
+        low_only = req_by_id["count_11_key_uses_low_dword_only"]["inputs"]["entries"]
+        self.assertEqual([e["drink_id"] for e in low_only],
+                         ["0x00000007", "0x00000007", "0x00000007"])
+        self.assertTrue(all(e["present"] and e["enabled"] and e["special"]
+                            for e in low_only))
+        self.assertTrue(all(not e["draw_only"] for e in low_only))
+        # Nulls become present=false; 0xffffffff stays exact 32-bit hex.
+        mixed = req_by_id["count_12_null_interleaved"]["inputs"]["entries"]
+        self.assertEqual([e["present"] for e in mixed],
+                         [False, True, False, True, True])
+        boundary = req_by_id["count_13_zero_and_max_dword_keys"]["inputs"]["entries"]
+        self.assertEqual([e["drink_id"] for e in boundary],
+                         ["0x00000000", "0xffffffff"])
+        # Flag overrides (0x0 false, any nonzero byte true) survive translation.
+        flags = req_by_id["count_10_nonzero_byte_values"]["inputs"]["entries"]
+        self.assertEqual([e["enabled"] for e in flags], [True, True, True, True])
+        self.assertEqual([e["special"] for e in flags], [True, True, True, True])
+        self.assertEqual([e["draw_only"] for e in flags], [False, False, True, False])
+        disabled = req_by_id["count_07_disabled_excluded"]["inputs"]["entries"]
+        self.assertEqual([e["enabled"] for e in disabled], [False, True])
+        non_special = req_by_id["count_08_non_special_excluded"]["inputs"]["entries"]
+        self.assertEqual([e["special"] for e in non_special], [False, True])
+        draw_only = req_by_id["count_09_draw_only_excluded"]["inputs"]["entries"]
+        self.assertEqual([e["draw_only"] for e in draw_only], [True, False])
+        hi_bits = req_by_id["count_15_draw_only_zero_and_hi_bits"]["inputs"]["entries"]
+        self.assertEqual([e["drink_id"] for e in hi_bits],
+                         ["0x0000dead", "0x0000beef"])
+        for meta in self.metas:
+            if meta["group"] == "count_unlocked_special_drinks":
+                self.assertEqual(meta["expected_key"], "return_eax")
 
     def test_coin_translation_keeps_exact_f32_bits(self) -> None:
         req_by_id = {r["id"]: r for r in self.requests}
@@ -147,8 +180,8 @@ class SearchConformanceToolTests(unittest.TestCase):
 
     def test_all_matching_transcript_strict_passes(self) -> None:
         ev = self.tool.evaluate_transcript(self._matched_transcript(), self.metas)
-        self.assertEqual(ev["compared"], 73)
-        self.assertEqual(ev["matched"], 73)
+        self.assertEqual(ev["compared"], 88)
+        self.assertEqual(ev["matched"], 88)
         self.assertEqual(ev["known_open"], 0)
         self.assertEqual(ev["unexpected"], 0)
         self.assertEqual(ev["matched_via_stub_coincidence"], 0)
@@ -157,10 +190,12 @@ class SearchConformanceToolTests(unittest.TestCase):
 
     def test_tampered_value_is_unexpected_negative_control(self) -> None:
         lines = self._matched_transcript()
-        tampered = json.loads(lines[0])
+        index = next(i for i, line in enumerate(lines)
+                     if json.loads(line)["id"] == "elig_01_baseline_pass")
+        tampered = json.loads(lines[index])
         self.assertEqual(tampered["id"], "elig_01_baseline_pass")
         tampered["output"]["return_al"] = 0
-        lines[0] = json.dumps(tampered)
+        lines[index] = json.dumps(tampered)
         ev = self.tool.evaluate_transcript(lines, self.metas)
         self.assertEqual(ev["unexpected"], 1)
         self.assertEqual(ev["known_open"], 0)
@@ -193,7 +228,7 @@ class SearchConformanceToolTests(unittest.TestCase):
         ev = self.tool.evaluate_transcript(lines, self.metas, synthetic)
         self.assertEqual(ev["known_open"], 7)
         self.assertEqual(ev["unexpected"], 0)
-        self.assertEqual(ev["matched"], 66)
+        self.assertEqual(ev["matched"], 81)
         self.assertFalse(ev["ok_strict"])
         self.assertTrue(ev["ok_allow_known_open"])
 
@@ -213,9 +248,13 @@ class SearchConformanceToolTests(unittest.TestCase):
 
     def test_missing_error_and_extra_outputs(self) -> None:
         lines = self._matched_transcript()
-        lines.pop(0)  # missing output for elig_01_baseline_pass
+        ids = [json.loads(line)["id"] for line in lines]
+        # missing output for elig_01_baseline_pass
+        lines.pop(ids.index("elig_01_baseline_pass"))
+        ids = [json.loads(line)["id"] for line in lines]
         error_line = json.dumps({"id": "elig_02_disabled_fail", "error": "boom"})
-        lines[0] = error_line  # now elig_02_disabled_fail reports a harness error
+        # now elig_02_disabled_fail reports a harness error
+        lines[ids.index("elig_02_disabled_fail")] = error_line
         extra = json.dumps({"id": "not_a_vector", "output": {"return_eax": 0}})
         lines.append(extra)
         ev = self.tool.evaluate_transcript(lines, self.metas)
@@ -236,8 +275,8 @@ class SearchConformanceToolTests(unittest.TestCase):
             harness = self.tool.compile_harness(src_root, out_dir)
             lines = self.tool.run_harness(harness, self.requests)
             ev = self.tool.evaluate_transcript(lines, self.metas, self.tool.KNOWN_OPEN)
-            self.assertEqual(ev["compared"], 73)
-            self.assertEqual(ev["matched"], 73)
+            self.assertEqual(ev["compared"], 88)
+            self.assertEqual(ev["matched"], 88)
             self.assertEqual(ev["known_open"], 0)
             self.assertEqual(ev["unexpected"], 0, [r for r in ev["results"]
                                                   if r["status"] == "unexpected"])
@@ -250,6 +289,17 @@ class SearchConformanceToolTests(unittest.TestCase):
             bad_ev = self.tool.evaluate_transcript(lines, bad_metas, {})
             self.assertEqual(bad_ev["unexpected"], 1)
             self.assertFalse(bad_ev["ok_strict"])
+            # Negative control specifically on a routed count vector.
+            count_meta = next(m for m in self.metas
+                              if m["id"] == "count_05_distinct_three")
+            count_line = next(line for line in lines
+                              if json.loads(line)["id"] == count_meta["id"])
+            self.assertEqual(json.loads(count_line)["output"]["return_eax"], 3)
+            bad_count = dict(count_meta)
+            bad_count["expected"] = 4
+            bad_count_ev = self.tool.evaluate_transcript(lines, [bad_count], {})
+            self.assertEqual(bad_count_ev["unexpected"], 1)
+            self.assertFalse(bad_count_ev["ok_strict"])
 
 
 if __name__ == "__main__":
