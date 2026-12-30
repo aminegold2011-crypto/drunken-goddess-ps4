@@ -1666,8 +1666,8 @@
     {
       "id": "notice_timer_defaults",
       "b15_b18_claim": "BCS_BootNoticeWidget HoldTime/FadeInEndTime/MinInputTime CDO defaults unresolved (u2); host timings synthetic",
-      "recovered": "CDO constructor 0x144cc9220 writes +0x338=5.0f (HoldTime), +0x33c=0.5f (FadeInEndTime), +0x340=0.5f (MinInputTime). Matches the b18 Start_INST timeline (0.5 s fade-in + 4.5 s hold + 0.5 s fade-out = 5.5 s).",
-      "confidence": "confirmed (values + property names); exact property-offset pairing high confidence"
+      "recovered": "CDO constructor 0x144cc9220 writes +0x338=5.0f (HoldTime), +0x33c=0.5f (FadeInEndTime), +0x340=0.5f (MinInputTime). The b18 Start_INST opacity keys are at ticks 0/30000/300000/330000 = 0/0.5/5.0/5.5 s (0.5 s fade-in, 4.5 s hold, 0.5 s fade-out). FadeInEndTime and MinInputTime match 0.5 s, but HoldTime (5.0 s) is 0.5 s longer than the 4.5 s animation hold; whether HoldTime counts from fade-in end or beginning is unresolved (p48_o2).",
+      "confidence": "confirmed (values + property names); exact property-offset pairing high confidence; HoldTime/timeline 0.5 s relation open"
     },
     {
       "id": "logo_asset_selection",
@@ -1696,8 +1696,8 @@
     },
     {
       "id": "p48_o2",
-      "question": "Exact semantics of BCS_BootNoticeWidget +0x379/+0x37a/+0x37b/+0x37c/+0x37d state flags and 0x144e48290 input gating.",
-      "next_probe": "Decompile 0x144e48290/0x144e48c80 and BCS_WaitDelayOrInputDelegate to map each byte flag."
+      "question": "Exact semantics of BCS_BootNoticeWidget +0x379/+0x37a/+0x37b/+0x37c/+0x37d state flags, 0x144e48290 input gating, and how CDO HoldTime=5.0 s composes with the b18 Start_INST 4.5 s animation hold.",
+      "next_probe": "Decompile 0x144e48290/0x144e48c80 and 0x144e48290's wait/timeline consumers and BCS_WaitDelayOrInputDelegate to map each byte flag and timer."
     },
     {
       "id": "p48_o3",

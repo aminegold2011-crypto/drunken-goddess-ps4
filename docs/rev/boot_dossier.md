@@ -156,11 +156,16 @@ registration callback `0x144ccd0b0`).
 - **SkipButton::SetSkipAvailable** thunk `0x144d29950` -> impl `0x144e5bca0`
   (173 insns), called with true when the logo movie starts and false when
   the notice/logo phase finishes.
-- **Boot timeline**: the CDO values match the `Start_INST` timeline from
-  b18 (`0.5 s` fade-in + `4.5 s` hold + `0.5 s` fade-out = `5.5 s`, ticks
-  `0 / 30000 / 300000 / 330000` at `60000` ticks/s). The clean-room
-  `hold_seconds` value is therefore replaced by the recovered `5.0` s
-  `HoldTime` (with `0.5` s fade-in end and `0.5` s minimum input time).
+- **Boot timeline**: the b18 `Start_INST` opacity keys are at ticks
+  `0 / 30000 / 300000 / 330000` at `60000` ticks/s = `0 / 0.5 / 5.0 / 5.5` s
+  (`0.5 s` fade-in, `4.5 s` hold, `0.5 s` fade-out, `5.5 s` total). The CDO
+  `FadeInEndTime` (`0.5`) and `MinInputTime` (`0.5`) agree with the `0.5 s`
+  fade-in, but `HoldTime` (`5.0`) is `0.5 s` longer than the `4.5 s` animation
+  hold. The relation is not fully resolved (`p48_o2`): the widget may hold
+  for `HoldTime` from fade-in end (or has an extra 0.5 s before/after the
+  animation), while the visible animation itself is 5.5 s. Either way the
+  clean-room `hold_seconds` values (`0.75` in `boot_config.json` and the
+  host's synthetic `4.5`) are not the recovered CDO default `5.0`.
 
 ## 3. WB_Boot and the in-game splash / notice
 
@@ -273,9 +278,12 @@ functions were decompiled. Recovered facts correct them as follows:
 3. **BootNotice timers** — b18 u2 left `HoldTime`/`FadeInEndTime`/
    `MinInputTime` CDO values unresolved and the host used synthetic timings.
    Recovered: CDO ctor `0x144cc9220` writes `5.0f` / `0.5f` / `0.5f` at
-   `+0x338` / `+0x33c` / `+0x340`, matching the b18 `Start_INST` timeline
-   (`0.5 s` fade-in + `4.5 s` hold + `0.5 s` fade-out = `5.5 s`).
-   **Confirmed values and metadata names; offset pairing high confidence.**
+   `+0x338` / `+0x33c` / `+0x340`. The b18 `Start_INST` timeline is
+   `0.5 s` fade-in + `4.5 s` hold + `0.5 s` fade-out = `5.5 s`, so
+   `FadeInEndTime`/`MinInputTime` match the 0.5 s phases while `HoldTime=5.0`
+   is 0.5 s longer than the 4.5 s animation hold; how the two compose is open
+   (`p48_o2`). **Confirmed values and metadata names; offset pairing high
+   confidence; HoldTime/timeline relation open.**
 4. **Localized logo selection** — b15 checklist item 9 said "SC for
    zh-Hans/zh-Hant"; b18 u7 was unsure of the media path. Recovered:
    `GetLocalizedLogoMovie` selects JP (`+0x348`) for `ja*`, SC (`+0x358`)
@@ -341,9 +349,10 @@ timer. The observed sequence matches the static graph in §1.
    CDO initializer of `BCS_DeveloperSettings_UserSettings` (`0x144db1f30` /
    `0x144cec630` layout), xrefs to `0x147869dd0`.
 2. **p48_o2** — Exact semantics of `BCS_BootNoticeWidget` flags
-   `+0x379/+0x37a/+0x37b/+0x37c/+0x37d` and the input gate `0x144e48290`.
-   Next probe: decompile `0x144e48290` / `0x144e48c80` and map
-   `BCS_WaitDelayOrInputDelegate` flags.
+   `+0x379/+0x37a/+0x37b/+0x37c/+0x37d`, the input gate `0x144e48290`, and
+   how `HoldTime=5.0 s` composes with the `Start_INST` 4.5 s animation hold.
+   Next probe: decompile `0x144e48290` / `0x144e48c80` and its wait/timeline
+   consumers, and map `BCS_WaitDelayOrInputDelegate` flags.
 3. **p48_o3** — Exact WB_Title ubergraph block chaining for
    `CS_Title_NewGame`/`Continue`/`Exit` and the `DeleteSaveData` ->
    `DeleteSavedLanguage` -> `AsyncSaveData` sequence. Next probe: lift the
@@ -375,7 +384,7 @@ Observed output of the last regeneration:
 exe sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 bytes=151393064
 functions=42 strings=18 assertions=96 failed=0
 CDO defaults: HoldTime=5.0, FadeInEndTime=0.5, MinInputTime=0.5
-wrote analysis\rev\boot_functions.json (144311 bytes, sha256=6bdadddf15d1a3818e5c4c13c24f4914533d7edf9d63468003dbdddd9dfc1114)
+wrote analysis\rev\boot_functions.json (144710 bytes, sha256=6166e7d138e5836b34d73f912d56500b687e77272cf7d315be9e18da884dfddd)
 ```
 
 `--check` then prints

@@ -867,8 +867,10 @@ def build_document(exe_path: str, kismet_path: str | None, existing: dict | None
             {"id": "notice_timer_defaults",
              "b15_b18_claim": "BCS_BootNoticeWidget HoldTime/FadeInEndTime/MinInputTime CDO defaults unresolved (u2); host timings synthetic",
              "recovered": "CDO constructor 0x144cc9220 writes +0x338=5.0f (HoldTime), +0x33c=0.5f (FadeInEndTime), +0x340=0.5f (MinInputTime). "
-                          "Matches the b18 Start_INST timeline (0.5 s fade-in + 4.5 s hold + 0.5 s fade-out = 5.5 s).",
-             "confidence": "confirmed (values + property names); exact property-offset pairing high confidence"},
+                          "The b18 Start_INST opacity keys are at ticks 0/30000/300000/330000 = 0/0.5/5.0/5.5 s (0.5 s fade-in, 4.5 s hold, 0.5 s fade-out). "
+                          "FadeInEndTime and MinInputTime match 0.5 s, but HoldTime (5.0 s) is 0.5 s longer than the 4.5 s animation hold; whether "
+                          "HoldTime counts from fade-in end or beginning is unresolved (p48_o2).",
+             "confidence": "confirmed (values + property names); exact property-offset pairing high confidence; HoldTime/timeline 0.5 s relation open"},
             {"id": "logo_asset_selection",
              "b15_b18_claim": "b15 checklist item 9: localized logo 'SC for zh-Hans/zh-Hant'; b18 says WB_Boot b18 u7 logo phase uses MP4 or texture logo unresolved",
              "recovered": "GetLocalizedLogoMovie (0x144e488c0): culture StartsWith('ja') -> LogoMovieJP [+0x348]; StartsWith('zh-Hans') OR "
@@ -896,8 +898,9 @@ def build_document(exe_path: str, kismet_path: str | None, existing: dict | None
              "[[UBCS_DeveloperSettings_UserSettings+0x118]+0x270] FName names (candidate name for the skip config: 'SkipBootFlow' @0x147869dd0).",
              "next_probe": "Find writes to [+0x38]/[+0x40] and the CDO initializer of BCS_DeveloperSettings_UserSettings (0x144db1f30 / 0x144cec630 class layout); "
                            "xrefs to 0x147869dd0 via VTable/property registration."},
-            {"id": "p48_o2", "question": "Exact semantics of BCS_BootNoticeWidget +0x379/+0x37a/+0x37b/+0x37c/+0x37d state flags and "
-             "0x144e48290 input gating.", "next_probe": "Decompile 0x144e48290/0x144e48c80 and BCS_WaitDelayOrInputDelegate to map each byte flag."},
+            {"id": "p48_o2", "question": "Exact semantics of BCS_BootNoticeWidget +0x379/+0x37a/+0x37b/+0x37c/+0x37d state flags, "
+             "0x144e48290 input gating, and how CDO HoldTime=5.0 s composes with the b18 Start_INST 4.5 s animation hold.",
+             "next_probe": "Decompile 0x144e48290/0x144e48c80 and 0x144e48290's wait/timeline consumers and BCS_WaitDelayOrInputDelegate to map each byte flag and timer."},
             {"id": "p48_o3", "question": "Exact title ubergraph block chaining for the CS_Title_NewGame/Continue/Exit scripts and the "
              "DeleteSaveData -> DeleteSavedLanguage -> AsyncSaveData sequence.", "next_probe": "Lift WB_Title ubergraph CFG with jump targets or "
              "run a live title capture using the p02/ueintrospect harness."},
