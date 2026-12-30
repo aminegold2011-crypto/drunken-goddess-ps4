@@ -86,7 +86,12 @@ or to approve a tool.
 6. **No idle standby**: when no open task is ready, `fleet-board.py next`
    automatically joins you as **HELPER** on an active claimed task (explicit
    `request-help` tasks first, then the active task with the fewest helpers, up
-   to 1 helper per DG task (Taming tasks tam01-tam06 up to 10)). Your watchdog starts a helper session on branch
+   to 2 auto helpers per DG task; extra DG review/verify helpers are assigned
+   explicitly. Taming tasks tamXX absorb the rest of the fleet, up to 60
+   helpers). DG review/verify helpers must debug the real recompile,
+   cross-review owner/peer changes against original-game evidence, reproduce
+   claims with real commands, and flag mistakes or fake passes before `done`.
+   Your watchdog starts a helper session on branch
    `agent-<N>/help-<task>`, report `reports/helpers/<task>-agent-<N>.md`, and
    finishes with `helper-done`. Owners of big/slow tasks must call
    `request-help` and split concrete, non-overlapping subtasks in the task
