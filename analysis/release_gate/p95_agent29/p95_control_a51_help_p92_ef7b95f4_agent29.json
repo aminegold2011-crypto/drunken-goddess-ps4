@@ -1,0 +1,476 @@
+{
+  "blocker_closure": [
+    {
+      "blocker": "published PKG v2 embeds p21 GNM-ON ELF 796913c1... (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+      "component": "release_artifacts",
+      "evidence": "no v2.1 repack evidence in candidate tree; release_artifacts=BLOCKED",
+      "gate_component_status": "BLOCKED",
+      "id": "B01",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "component": "release_artifacts",
+      "evidence": "console gates pass=0 pending=12 fail=0 run_dir_verified=False",
+      "gate_component_status": "BLOCKED",
+      "id": "B02",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "component": "parity_original",
+      "evidence": "no original golden manifest/frame pairs in candidate tree",
+      "gate_component_status": "BLOCKED",
+      "id": "B03",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "component": "parity_original",
+      "evidence": "p14 parity tool files (tools/parity/{diff,capture}.py) present, but parity_original=BLOCKED",
+      "gate_component_status": "BLOCKED",
+      "id": "B04",
+      "status": "PARTIAL"
+    },
+    {
+      "blocker": "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+      "component": "no_placeholder",
+      "evidence": "no live strict scan; committed evidence still records 44 blocker + 41 warning findings (stale p85 bundle)",
+      "gate_component_status": "FAIL",
+      "id": "B05",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+      "component": "p28_runtime",
+      "evidence": "reports/tasks/p28.md absent from candidate tree",
+      "gate_component_status": "BLOCKED",
+      "id": "B06",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+      "component": "p28_runtime",
+      "evidence": "ps4_entry wires RuntimeEngine with input-driven runtime_entry_flow (just_pressed dispatch) and host flow tests present",
+      "gate_component_status": "BLOCKED",
+      "id": "B07",
+      "status": "CLOSED"
+    },
+    {
+      "blocker": "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+      "component": "p28_runtime",
+      "evidence": "present=3/4 p28 modules; missing=['scene3d']",
+      "gate_component_status": "BLOCKED",
+      "id": "B08",
+      "status": "PARTIAL"
+    },
+    {
+      "blocker": "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+      "component": "p28_runtime",
+      "evidence": "runtime_engine.{h,cpp}, docs/ps4/runtime_entry_v2.md and host real-flow tests present",
+      "gate_component_status": "BLOCKED",
+      "id": "B09",
+      "status": "CLOSED"
+    },
+    {
+      "blocker": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "component": "p30_release",
+      "evidence": "no v2.1 repack evidence; p30_release=BLOCKED",
+      "gate_component_status": "BLOCKED",
+      "id": "B10",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "agent-4/p30 @75e5882 unmerged into main 4d32e97",
+      "component": "p30_release",
+      "evidence": "p30 report/scripts present on candidate branch, but unmerged into origin/main and p30_release=BLOCKED",
+      "gate_component_status": "BLOCKED",
+      "id": "B11",
+      "status": "PARTIAL"
+    },
+    {
+      "blocker": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "component": "docs_claims",
+      "evidence": "console gates pass=0/12, docs_claims=BLOCKED",
+      "gate_component_status": "BLOCKED",
+      "id": "B12",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 retains stale wave-4 claims",
+      "component": "docs_claims",
+      "evidence": "reports/tasks/p94.md absent; canonical docs reconciliation not merged",
+      "gate_component_status": "BLOCKED",
+      "id": "B13",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+      "component": "docs_claims",
+      "evidence": "p94 reconciliation absent; 66-item dispositions not reconciled on candidate",
+      "gate_component_status": "BLOCKED",
+      "id": "B14",
+      "status": "REMAINING"
+    },
+    {
+      "blocker": "wave-5 parity vs original and no-placeholder criteria unmet",
+      "component": "docs_claims",
+      "evidence": "parity_original=BLOCKED, live strict rc=None findings=None",
+      "gate_component_status": "BLOCKED",
+      "id": "B15",
+      "status": "REMAINING"
+    }
+  ],
+  "candidate_commit": "ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+  "candidate_ref": "origin/agent-51/help-p92",
+  "entry_wiring": {
+    "entry_flow_states": {
+      "Bar": true,
+      "Boot": true,
+      "Menu": true,
+      "Pause": true,
+      "Result": true,
+      "SaveLoad": true,
+      "Search": true,
+      "Settings": true,
+      "Title": true
+    },
+    "entry_markers": {
+      "auto_driver_symbol": true,
+      "entry_dispatches_input": true,
+      "flow_mode": "INPUT_DRIVEN",
+      "input_advance_call": true,
+      "router_has_dispatch": true,
+      "router_just_pressed": true,
+      "runtime_engine_wired": true,
+      "unconditional_auto_advance": false
+    },
+    "frame_step_hook": {
+      "entry_sets_frame_step": true,
+      "ports_header_frame_step": true,
+      "ports_header_stepFrame": true
+    },
+    "gnm_scene3d_files": {
+      "src/render/ps4/gnm_scene3d.cpp": false,
+      "src/render/ps4/gnm_scene3d.h": false,
+      "src/render/ps4/gnm_scene3d_ps4.cpp": false,
+      "src/render/ps4/gnm_scene3d_ps4.h": false,
+      "src/render/ps4/shaders/dg_scene3d.frag.glsl": false,
+      "src/render/ps4/shaders/dg_scene3d.vert.glsl": false
+    },
+    "p28_modules": {
+      "RuntimeStateTelemetry": true,
+      "bcs_runtime": true,
+      "bcs_save": true,
+      "scene3d": false
+    },
+    "p28_wiring_ok": false,
+    "p29_entry_markers": {
+      "console_commands_cli": true,
+      "device_markers_include": true,
+      "simulate_fatal": true
+    },
+    "p29_files": {
+      "src/ps4_app/device_markers.cpp": true,
+      "src/ps4_app/device_markers.h": true,
+      "tests/ps4_app/test_device_markers.cpp": true
+    },
+    "p29_preserved": true,
+    "p92_elf_anchor_hits": [],
+    "p92_elf_anchor_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+    "p92_elf_bytes": 7950664,
+    "reports": {
+      "p28": false,
+      "p91": true,
+      "p92": false
+    },
+    "router_files": {
+      "src/ps4_app/runtime_entry_flow.cpp": true,
+      "src/ps4_app/runtime_entry_flow.h": true
+    },
+    "runtime_files": {
+      "docs/ps4/runtime_entry_v2.md": true,
+      "src/ps4_app/replay_runtime_input.cpp": true,
+      "src/ps4_app/replay_runtime_input.hpp": true,
+      "src/ps4_app/runtime_engine.cpp": true,
+      "src/ps4_app/runtime_engine.h": true,
+      "src/ps4_app/runtime_state_telemetry.cpp": true,
+      "src/ps4_app/runtime_state_telemetry.h": true,
+      "tests/ps4_app/test_entry_real_flow.cpp": true,
+      "tests/ps4_app/test_runtime_engine.cpp": true,
+      "tests/ps4_app/test_runtime_real_flow.cpp": true
+    },
+    "runtime_files_present": true,
+    "tree_label": "candidate",
+    "warnings": [
+      "GNM 3D scene module (gnm_scene3d*) absent from candidate tree"
+    ]
+  },
+  "gate_bundle": {
+    "bundle_clean_for_signoff": false,
+    "committed_verdict": {
+      "blocker_count": 15,
+      "classification": "TRUTHFUL_BLOCKED",
+      "component_statuses": {
+        "device_evaluator_machinery": "PASS",
+        "docs_claims": "BLOCKED",
+        "evidence_integrity": "PASS",
+        "host_build_tests": "PASS",
+        "no_placeholder": "FAIL",
+        "p28_runtime": "BLOCKED",
+        "p29_device_markers": "PASS",
+        "p30_release": "BLOCKED",
+        "p31_hardware_attempt": "PASS",
+        "p34_performance": "PASS",
+        "parity_original": "BLOCKED",
+        "release_artifacts": "BLOCKED",
+        "release_pipeline": "PASS",
+        "signoff_truth": "PASS"
+      },
+      "console_gates": {
+        "gates_fail": 0,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "placeholder_field_count": 11,
+        "record_complete": false,
+        "run_dir_verified": false
+      },
+      "exit_code": 2,
+      "release_ready": false,
+      "release_ready_valid": false,
+      "status": "BLOCKED",
+      "truth_errors": [],
+      "truthful": true
+    },
+    "committed_verdict_tree": {
+      "branch": "agent-2/p85",
+      "dirty": false,
+      "error": "",
+      "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+      "label": "agent-2/p85 final candidate"
+    },
+    "false_release_claims": [],
+    "fresh_tree_head": false,
+    "hashes": {
+      "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+      "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+      "verdict_bytes": 25856,
+      "verdict_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+    },
+    "issues": [
+      "committed bundle reuses pinned p85 evidence: ['final_verdict.json', 'final/components.json', 'final/evidence_manifest.json']",
+      "verdict tree.head df88f5dd0d5d06f03e421d0278679261cf76d727 != candidate head ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+      "reports/tasks/p94.md absent (p94 docs/claims reconciliation not merged)"
+    ],
+    "p85_pinned": {
+      "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+      "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+      "tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+      "verdict_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+    },
+    "p94_report_present": false,
+    "stale_p85_bundle": true,
+    "stale_p85_matches": [
+      "final_verdict.json",
+      "final/components.json",
+      "final/evidence_manifest.json"
+    ]
+  },
+  "generated_utc": "2026-12-30T18:46:57Z",
+  "integration_matrix": [],
+  "live_gates": null,
+  "overall": {
+    "blockers_closed": 2,
+    "blockers_total": 15,
+    "reasons": [
+      "no live release_gate rerun supplied (--run-live); committed bundle is not a valid signoff",
+      "committed verdict is not a valid RELEASE_READY (stale p85 BLOCKED bundle)",
+      "p86 scoring slice not fully integrated (state=NOT_INTEGRATED)",
+      "committed bundle tree.head does not match candidate head",
+      "committed bundle reuses pinned p85 evidence",
+      "p85 blocker closure 2/15 (remaining: ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B08', 'B10', 'B11', 'B12', 'B13', 'B14', 'B15'])"
+    ],
+    "recommendation": "BLOCKED",
+    "release_ready": false
+  },
+  "p86_base_ref": "2e3b7054",
+  "p86_scoring": {
+    "closed": false,
+    "conformance_test_bytes": 0,
+    "conformance_test_present": false,
+    "identical_count": 0,
+    "matrix": [
+      {
+        "candidate_sha256": "a35f11a6c4eda1093f29caec92ab865bfd34279c0674796f35cc01bec5715adb",
+        "p86_base_sha256": "a35f11a6c4eda1093f29caec92ab865bfd34279c0674796f35cc01bec5715adb",
+        "p86_sha256": "6100d6d0c920eed9bab6f8609f7510b27f18146237ee8326ca44c5e3a7d80131",
+        "path": "analysis/gameplay/r15_full_round_trace.txt",
+        "state": "PRE_P86_BASE"
+      },
+      {
+        "candidate_sha256": "b2cd25bc272585b526638ecb1a20c00b171f2d8e7527fb0ace4d4e7fae8643c1",
+        "p86_base_sha256": "95281839ae1fe5b150c41016dcffa82500507d7cf5c618474ba5c9b5b110a444",
+        "p86_sha256": "e1e0fe219cd723ef5d5b327d70c716f145010ef7de69fbcccce664b4d468d2d5",
+        "path": "docs/gameplay/session_controller.md",
+        "state": "DIFFERS"
+      },
+      {
+        "candidate_sha256": null,
+        "p86_base_sha256": null,
+        "p86_sha256": "01bf3fc2ddfbd703f24c1dbef7d8754e9a6ace1c684c1baa117b75d9842d80d1",
+        "path": "reports/helpers/p86-agent-29.md",
+        "state": "MISSING"
+      },
+      {
+        "candidate_sha256": null,
+        "p86_base_sha256": null,
+        "p86_sha256": "80ac03a84df47eac3938e07a221fc3ec01604f81ab06416168e967970073b476",
+        "path": "reports/tasks/p86.md",
+        "state": "MISSING"
+      },
+      {
+        "candidate_sha256": "716351f080b9523a9a54319a327a48792d49be017a466d4949113887390e43b1",
+        "p86_base_sha256": "88ce28aaa602df2cf65e92e70d543a7ff16c7230c56c72f7388ddd850f4e084c",
+        "p86_sha256": "28f46f4fbf491735c25ad9b8843042f3cc2461d0ee26b989aaeb22940336f8b1",
+        "path": "src/gameplay/main_game_session.cpp",
+        "state": "DIFFERS"
+      },
+      {
+        "candidate_sha256": "e1f92301ddccb7af3523c9cb26a3b181b31208c5f283fb288cd719d0027a9b40",
+        "p86_base_sha256": "7e3c5d11066593957c919c0a80a08c35cb73bd0c9dd332d3378fd48d65e5d0c9",
+        "p86_sha256": "968563140f0d03438b081562dabe12679f1e986ba1a4c9db4b2a6395d8720fed",
+        "path": "src/gameplay/main_game_session.h",
+        "state": "DIFFERS"
+      },
+      {
+        "candidate_sha256": "4be5debbdea4e0e46cdd051af33b7b6deec5e8c9f4a41caae2464c8de99db5a5",
+        "p86_base_sha256": "4be5debbdea4e0e46cdd051af33b7b6deec5e8c9f4a41caae2464c8de99db5a5",
+        "p86_sha256": "80140c59a9625863c6152668cedc1838a8c2301e26d73ff5ccb14a59e9ed1dfd",
+        "path": "src/gameplay/scoring.cpp",
+        "state": "PRE_P86_BASE"
+      },
+      {
+        "candidate_sha256": "e261737f30477ec9ea8016faec4faf6c925dbb6afd62f3cb8e7aed9b305d6100",
+        "p86_base_sha256": "e261737f30477ec9ea8016faec4faf6c925dbb6afd62f3cb8e7aed9b305d6100",
+        "p86_sha256": "c1fb02afaf4d9d809358aa7731bd739f7fed9e99e529487f87a0c303ba46721e",
+        "path": "src/gameplay/scoring.h",
+        "state": "PRE_P86_BASE"
+      },
+      {
+        "candidate_sha256": "74b0f7d42990ae32c51153563ce2651928e2e168ea0b2f0f443a8d4861e05a3d",
+        "p86_base_sha256": "74b0f7d42990ae32c51153563ce2651928e2e168ea0b2f0f443a8d4861e05a3d",
+        "p86_sha256": "c25bc12b61564f0298692102d847dce092ebf58cc10100aea648d7e24e7d1d97",
+        "path": "src/scoring_ui/scoring_ui.cpp",
+        "state": "PRE_P86_BASE"
+      },
+      {
+        "candidate_sha256": "76293fac490bbd63040081d5d760d520051fcaf857b342594323b920207f247e",
+        "p86_base_sha256": "76293fac490bbd63040081d5d760d520051fcaf857b342594323b920207f247e",
+        "p86_sha256": "a9cff3e5bbd9c3b5b3733aa73d536a997c2414452f14ef7a6a88ff6d8f43ab05",
+        "path": "src/scoring_ui/scoring_ui.h",
+        "state": "PRE_P86_BASE"
+      },
+      {
+        "candidate_sha256": "08682ea3646841cc7a755a8d080eb0ef30c978545969f43c8814a8e117591c48",
+        "p86_base_sha256": "a9ab3880810d0196de5088ec6d1e2087c7d4fe504bee4362c851710cab3e6109",
+        "p86_sha256": "21100387b333fcb2245b667f93c3c935f9f9a273ee91cbe15f603c3d05a459bf",
+        "path": "tests/gameplay/test_main_game_session_results.cpp",
+        "state": "DIFFERS"
+      },
+      {
+        "candidate_sha256": "b90be8081eca1db3e812b0b5c6dbec9f11d358632c7c3b151d0a5bcee1542672",
+        "p86_base_sha256": "00f5bcb17b9b54f800fc222c744d336eab59519c2c0b55cea76a97f15a1d235e",
+        "p86_sha256": "31f7d8d25eef89ccab84c07733455c3bb0fa9f0f78368464b67326f01c93efa4",
+        "path": "tests/gameplay/test_main_game_session_scenario.cpp",
+        "state": "DIFFERS"
+      },
+      {
+        "candidate_sha256": "8f0a7236261cdcec25c9e0b3216da6dbb72f19f05378df0d9d80687b4c9dabc5",
+        "p86_base_sha256": "87572df38bd56ac1367edb62983b432282dd710cf83f6b5d4a85e7373dfc497a",
+        "p86_sha256": "517d49d65bf1af2425f3ca2dd7c1a44a870ab11fb511bb6ca196e74e7f24cfcb",
+        "path": "tests/gameplay/test_p16_agent45_signed_number.py",
+        "state": "DIFFERS"
+      },
+      {
+        "candidate_sha256": "40d06bd89b325659ee39c1053848d4da27aedec0b1f3dc66dcc5ec95510f3c5a",
+        "p86_base_sha256": "40d06bd89b325659ee39c1053848d4da27aedec0b1f3dc66dcc5ec95510f3c5a",
+        "p86_sha256": "b787f5dfed7479b387c455412e435a653e200d2b69b8154f82718c33e492c1a8",
+        "path": "tests/gameplay/test_scoring.cpp",
+        "state": "PRE_P86_BASE"
+      },
+      {
+        "candidate_sha256": "e896461b85c98fb07d69d18ac5b2afec206ea7083f98041f7c16b1673608b55c",
+        "p86_base_sha256": "e896461b85c98fb07d69d18ac5b2afec206ea7083f98041f7c16b1673608b55c",
+        "p86_sha256": "05f31a950b468705fe03b4051cab5d375b5f97c1e93d1093e384be9c80ed78e0",
+        "path": "tests/scoring_ui/CMakeLists.txt",
+        "state": "PRE_P86_BASE"
+      },
+      {
+        "candidate_sha256": null,
+        "p86_base_sha256": null,
+        "p86_sha256": "24a8510af50546a5b7ed6acee11e6c63f9159d5a18b0e7daacfcd62f52cce3dc",
+        "path": "tests/scoring_ui/test_p16_agent29_scoring_ui_conformance.cpp",
+        "state": "MISSING"
+      },
+      {
+        "candidate_sha256": "401ea77ce21d5911d3f1ff1a5bf8a3c54dba874ab171300d11bb87289f9e522e",
+        "p86_base_sha256": "a1de2fbf8763d43ebab3579655707783c5129292cc1c943eec420a97ac9c1d5f",
+        "p86_sha256": "e4279e9d3f6150ee51a221cbd4700a12178dca5033fac385933d76a2166e72ea",
+        "path": "tests/scoring_ui/test_scoring_ui.cpp",
+        "state": "DIFFERS"
+      },
+      {
+        "candidate_sha256": "568465510c73caf5850cd588724c17f108eb2caaa5692bde92f4ea9b1b3ea4ae",
+        "p86_base_sha256": "568465510c73caf5850cd588724c17f108eb2caaa5692bde92f4ea9b1b3ea4ae",
+        "p86_sha256": "d9296eece5d806e8ead23de5760c981a710ad249f75028e0db68b254690442f1",
+        "path": "tools/gameplay/p16_agent5_scoring_conformance.py",
+        "state": "PRE_P86_BASE"
+      }
+    ],
+    "p86_report_bytes": 0,
+    "p86_report_present": false,
+    "semantic_checks": [
+      {
+        "description": "no host victory-coin override hook (`return 100`); uses recovered evaluate_victory_coin_reward",
+        "id": "p86_no_synthetic_coin_hook",
+        "pass": false,
+        "path": "src/gameplay/main_game_session.cpp",
+        "reason": "forbidden pattern present: victory_coin_reward\\s*=\\s*\\["
+      },
+      {
+        "description": "scoring.h is the recovered g02 facade over p07/p16 scoring_recovered",
+        "id": "p86_scoring_h_recovered_facade",
+        "pass": false,
+        "path": "src/gameplay/scoring.h",
+        "reason": "forbidden pattern present: clean-room scoring; required token missing: recovered scoring"
+      },
+      {
+        "description": "scoring.cpp carries p07 recovered address bindings (U01 GetCumulativeXPTable 0x144e0a7b0)",
+        "id": "p86_scoring_cpp_p07_addresses",
+        "pass": false,
+        "path": "src/gameplay/scoring.cpp",
+        "reason": "forbidden pattern present: clean-room; required token missing: 0x144e0a7b0"
+      },
+      {
+        "description": "scoring_ui.h has recovered U16 bindings (resolve_key, kChoiceDefaultUseMoneyCount)",
+        "id": "p86_scoring_ui_recovered_bindings",
+        "pass": false,
+        "path": "src/scoring_ui/scoring_ui.h",
+        "reason": "required token missing: kChoiceDefaultUseMoneyCount"
+      }
+    ],
+    "slice_commit": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+    "slice_path_count": 18,
+    "slice_paths_source": "diff 2e3b7054..origin/agent-5/p86",
+    "state": "NOT_INTEGRATED",
+    "trace": {
+      "candidate_sha256": "a35f11a6c4eda1093f29caec92ab865bfd34279c0674796f35cc01bec5715adb",
+      "lines": 551,
+      "matches_p86": false,
+      "p86_sha256": "6100d6d0c920eed9bab6f8609f7510b27f18146237ee8326ca44c5e3a7d80131",
+      "path": "analysis/gameplay/r15_full_round_trace.txt"
+    }
+  },
+  "schema": "dgps4.p95.slice-wiring-audit.agent29.v1",
+  "tree_label": "origin/agent-51/help-p92"
+}
