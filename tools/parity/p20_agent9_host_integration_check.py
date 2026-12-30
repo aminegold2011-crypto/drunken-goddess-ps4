@@ -22,12 +22,32 @@ modules / committed datasets rather than being a fabricated trace:
     inventory and play/end ticks match its duration;
   * UI provenance: mounted screens exist as extracted layouts, and bound widget
     paths exist in the corresponding extracted layout JSON;
-  * save/load integrity: trace digests/sizes equal the files actually written
-    and the load digests match the save digests; the file magic is recorded
-    honestly (clean-room DGRS vs recovered original GVAS);
+  * save/load integrity + recovered format: trace digests/sizes equal the
+    three files actually written (GameData.sav, SystemData.sav,
+    GameUserSettings.ini), the load digests match the save digests, and the
+    GVAS/INI bytes are parsed independently and checked against the recovered
+    p12/p73 format schema (analysis/gameplay/save_format_recovered.json):
+    GVAS magic, FileVersion 3, UE4 522 / UE5 1018, engine 5.8.4 @ 58902052
+    ++UE5+Release-5.8, custom-version format 3 with the exact 83-entry table,
+    typed class name (/Script/Bacchus.BCS_SaveGame or
+    /Script/Bacchus.BCS_SystemSaveGame), tagged property types/order/values,
+    None terminator, 4-byte zero trailer, plus the 16-key
+    [/Script/Bacchus.BCS_GameUserSettings] INI. Clean-room DGRS files are a
+    hard failure, and SystemData.sav is required to be byte-identical to the
+    recovered fixture src/save/tests/fixtures/bcs_system_culture.sav;
+  * post-p86 scoring/result rows: when the owner tree carries p86 scoring the
+    trace must show merged-p20 post-p86 values (session_trace_hash
+    f142f4eacaa64e57, 559 session entries, result_status_rows 4, result_bound
+    37, victory_coin base=0 coins=0 resolved=true unresolved=, add_coin
+    amount=0 coin=0->0, coin score 0, choice dialog keys). A pre-p86 trace
+    (session_trace_hash 18ab32864d7c9869, 6 status rows) is reported honestly
+    as a gap;
+  * docs consistency: docs/parity_playthrough.md exists and its record counts,
+    trace sha256, save sizes/sha256 and stage descriptions match the trace
+    actually produced (stale pre-GVAS / pre-p86 claims are flagged);
   * module linkage: the built dg_playthrough.exe links the recovered libraries
-    (boot harness, gameplay session, search runtime, scoring UI, persistence,
-    UI, scoring, save) and not the clean-room runtime shell.
+    (boot harness, gameplay session, search runtime, scoring UI, UI, scoring,
+    save) and not the clean-room runtime shell.
 
 This tool only reads the repository and runs the two host binaries into a
 caller-provided work directory; it never edits owner files. Exit code 0 means
@@ -42,12 +62,13 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
-SCHEMA = "dgps4.p20-agent9-host-integration/1"
+SCHEMA = "dgps4.p20-agent9-host-integration/2"
 REQUIRED_SCREENS = [
     "boot",
     "title",
@@ -66,13 +87,57 @@ REQUIRED_LIBS = [
     "libdg_gameplay_session.a",
     "libdg_search_runtime.a",
     "libdg_scoring_ui.a",
-    "libdg_persistence.a",
     "libdg_ui.a",
     "libdg_scoring.a",
     "libdg_save.a",
 ]
 FORBIDDEN_LIBS = ["libdg_runtime.a"]
 TRICK_LIST_FOCUS = "PauseRoot/MainContent/MenuButtons/TrickListButton"
+
+GAME_DATA_CLASS = "/Script/Bacchus.BCS_SaveGame"
+SYSTEM_DATA_CLASS = "/Script/Bacchus.BCS_SystemSaveGame"
+INI_SECTION_LINE = "[/Script/Bacchus.BCS_GameUserSettings]"
+INI_KEYS = [
+    "TextSpeedType",
+    "SoundVolumeMaster",
+    "SoundVolumeBGM",
+    "SoundVolumeSE",
+    "SoundVolumeVoice",
+    "LookSensitivityMouse",
+    "LookSensitivityGamepad",
+    "bSpecialScreenEffect",
+    "SearchFieldOfView",
+    "SearchMoveSpeedPercent",
+    "bInvertLookYMouse",
+    "bInvertLookYGamepad",
+    "MoveKeyPreset",
+    "BorderlessRenderResolution",
+    "bBacchusDefaultsApplied",
+    "bMoveKeyPresetInitialized",
+]
+SAVE_FILES = {
+    "GameData": "save_state/GameData.sav",
+    "SystemData": "save_state/SystemData.sav",
+    "settings": "save_state/GameUserSettings.ini",
+}
+LEGACY_DGRS_FILES = ["save_state/save/profile.sav", "save_state/config/settings.sav"]
+GVAS_FIXTURE = "src/save/tests/fixtures/bcs_savegame_default.sav"
+GVAS_SYSTEM_FIXTURE = "src/save/tests/fixtures/bcs_system_culture.sav"
+# Expected post-p86 values on the merged p20 tree (origin/agent-44/p20 @48388701,
+# which merges origin/agent-5/p86 @3249452b on top of the p20 base with newer
+# p15/p16 gameplay changes). Independently reproduced by a31/a47/a22:
+#   r15 default trace: 559 entries, 32 ticks, hash f142f4eacaa64e57
+#   (p86-only base was 547 entries / 9b591e95711a7b4e; the pre-p86 p20 trace was
+#    559 entries / 18ab32864d7c9869)
+#   tests/gameplay/test_main_game_session_scenario.cpp: victory_coin
+#     "base=0 coins=0 resolved=true unresolved=", add_coin "amount=0 coin=0->0"
+#   tests/scoring_ui/test_scoring_ui.cpp: bind_game_over status_rows==4;
+#     result_bound 37 (was 47 pre-p86)
+P86_SESSION_TRACE_HASH = "f142f4eacaa64e57"
+P86_SESSION_ENTRIES = 559
+P86_RESULT_STATUS_ROWS = 4
+P86_RESULT_BOUND = 37
+PRE_P86_SESSION_TRACE_HASH = "18ab32864d7c9869"
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -596,17 +661,329 @@ def check_ui_provenance(records: list[dict[str, Any]], repo: Path) -> dict[str, 
     }
 
 
+def _i32(data: bytes, off: int) -> tuple[int, int]:
+    if off + 4 > len(data):
+        raise ValueError(f"truncated i32 at offset {off}")
+    return struct.unpack_from("<i", data, off)[0], off + 4
+
+
+def _u32(data: bytes, off: int) -> tuple[int, int]:
+    if off + 4 > len(data):
+        raise ValueError(f"truncated u32 at offset {off}")
+    return struct.unpack_from("<I", data, off)[0], off + 4
+
+
+def _u16(data: bytes, off: int) -> tuple[int, int]:
+    if off + 2 > len(data):
+        raise ValueError(f"truncated u16 at offset {off}")
+    return struct.unpack_from("<H", data, off)[0], off + 2
+
+
+def _read_fstring(data: bytes, off: int) -> tuple[str, int]:
+    """Read a UE FString (p12 save_format_recovered.json fstring_wire)."""
+    length, off = _i32(data, off)
+    if length == 0:
+        return "", off
+    if length > 0:
+        if off + length > len(data):
+            raise ValueError(f"truncated ANSI FString at offset {off}")
+        raw = data[off : off + length]
+        off += length
+        if raw[-1:] != b"\x00":
+            raise ValueError("ANSI FString missing NUL terminator")
+        return raw[:-1].decode("latin-1"), off
+    units = -length
+    if units > 1 << 20 or off + units * 2 > len(data):
+        raise ValueError(f"truncated UTF-16 FString at offset {off}")
+    raw = data[off : off + units * 2]
+    off += units * 2
+    if raw[-2:] != b"\x00\x00":
+        raise ValueError("UTF-16 FString missing NUL terminator")
+    return raw[:-2].decode("utf-16-le"), off
+
+
+def _read_type_tree(data: bytes, off: int, depth: int = 0) -> tuple[dict[str, Any], int]:
+    if depth > 16:
+        raise ValueError("TypeTree nesting too deep")
+    type_name, off = _read_fstring(data, off)
+    if not type_name:
+        raise ValueError("empty TypeTree type name")
+    count, off = _i32(data, off)
+    if count < 0 or count > 64:
+        raise ValueError(f"bad TypeTree child count {count} for {type_name}")
+    children = []
+    for _ in range(count):
+        child, off = _read_type_tree(data, off, depth + 1)
+        children.append(child)
+    return {"type": type_name, "children": children}, off
+
+
+def _schema_type_tree(node: Any) -> dict[str, Any]:
+    if not isinstance(node, dict):
+        return {"type": str(node), "children": []}
+    children: list[dict[str, Any]] = []
+    raw_children = node.get("children")
+    if isinstance(raw_children, list):
+        for child in raw_children:
+            if isinstance(child, dict):
+                children.append(_schema_type_tree(child))
+            elif isinstance(child, str) and child:
+                children.append({"type": child, "children": []})
+    return {"type": str(node.get("type", "")), "children": children}
+
+
+def _decode_tagged_value(prop_type: str, payload: bytes, tag: int) -> Any:
+    if prop_type == "IntProperty":
+        if len(payload) != 4:
+            raise ValueError(f"IntProperty payload size {len(payload)} != 4")
+        return struct.unpack("<i", payload)[0]
+    if prop_type == "BoolProperty":
+        if payload:
+            raise ValueError("BoolProperty carries a non-empty payload")
+        if tag not in (0x00, 0x10):
+            raise ValueError(f"BoolProperty tag 0x{tag:02x} not 0x00/0x10")
+        return tag == 0x10
+    if prop_type in ("StrProperty", "NameProperty", "EnumProperty"):
+        value, end = _read_fstring(payload, 0)
+        if end != len(payload):
+            raise ValueError(f"{prop_type} has trailing payload bytes")
+        return value
+    if prop_type == "FloatProperty":
+        if len(payload) != 4:
+            raise ValueError("FloatProperty payload size != 4")
+        return struct.unpack("<f", payload)[0]
+    if prop_type == "ArrayProperty":
+        count, off = _i32(payload, 0)
+        if count < 0 or count > 1_000_000:
+            raise ValueError(f"bad array count {count}")
+        if off + count * 4 == len(payload):
+            return list(struct.unpack_from(f"<{count}i", payload, off))
+        return {"count": count, "raw_bytes": len(payload)}
+    if prop_type == "MapProperty":
+        field0, off = _i32(payload, 0)
+        count, off = _i32(payload, off)
+        if field0 != 0:
+            raise ValueError(f"MapProperty field0={field0} != 0")
+        if count < 0 or count > 1_000_000:
+            raise ValueError(f"bad map count {count}")
+        if off + count * 8 == len(payload):
+            pairs = [list(struct.unpack_from("<ii", payload, off + i * 8)) for i in range(count)]
+            return {"field0": 0, "count": count, "pairs": pairs}
+        return {"field0": 0, "count": count, "raw_bytes": len(payload)}
+    return {"size": len(payload), "tag": tag}
+
+
+def parse_gvas(data: bytes) -> dict[str, Any]:
+    """Independent GVAS envelope + tagged-property-list parser (stdlib only)."""
+    out: dict[str, Any] = {"ok": False, "errors": []}
+    try:
+        if len(data) < 4:
+            raise ValueError("file shorter than GVAS magic")
+        out["magic"] = data[:4].decode("latin-1")
+        off = 4
+        out["file_version"], off = _i32(data, off)
+        out["ue4_version"], off = _i32(data, off)
+        out["ue5_version"], off = _i32(data, off)
+        out["engine_major"], off = _u16(data, off)
+        out["engine_minor"], off = _u16(data, off)
+        out["engine_patch"], off = _u16(data, off)
+        out["engine_changelist"], off = _u32(data, off)
+        out["engine_branch"], off = _read_fstring(data, off)
+        out["custom_version_format"], off = _i32(data, off)
+        count, off = _i32(data, off)
+        out["custom_version_count"] = count
+        if count < 0 or count > 4096 or off + count * 20 > len(data):
+            raise ValueError(f"bad custom version count {count}")
+        custom_versions = []
+        for _ in range(count):
+            guid = data[off : off + 16].hex()
+            version = struct.unpack_from("<i", data, off + 16)[0]
+            off += 20
+            custom_versions.append([guid, version])
+        out["custom_versions"] = custom_versions
+        out["class_name"], off = _read_fstring(data, off)
+        if off >= len(data):
+            raise ValueError("missing post-class byte")
+        out["post_class_byte"] = data[off]
+        off += 1
+        properties: list[dict[str, Any]] = []
+        while True:
+            name, off = _read_fstring(data, off)
+            if name == "None":
+                break
+            tree, off = _read_type_tree(data, off)
+            size, off = _i32(data, off)
+            if size < 0 or off >= len(data) or off + 1 + size > len(data):
+                raise ValueError(f"bad payload size {size} for property {name}")
+            tag = data[off]
+            off += 1
+            payload = data[off : off + size]
+            off += size
+            value = _decode_tagged_value(tree["type"], payload, tag)
+            properties.append(
+                {
+                    "name": name,
+                    "type": tree["type"],
+                    "type_tree": tree,
+                    "size": size,
+                    "tag": tag,
+                    "value": value,
+                }
+            )
+        out["properties"] = properties
+        if off + 4 > len(data):
+            raise ValueError("missing 4-byte trailer after None terminator")
+        out["trailer"] = data[off : off + 4].hex()
+        off += 4
+        out["end_offset"] = off
+        out["total_bytes"] = len(data)
+        out["ok"] = True
+    except ValueError as exc:
+        out["errors"].append(str(exc))
+    return out
+
+
+def check_gvas_bytes(
+    data: bytes, schema: dict[str, Any], expected_class: str
+) -> dict[str, Any]:
+    parsed = parse_gvas(data)
+    errors: list[str] = list(parsed.get("errors") or [])
+    if not parsed.get("ok"):
+        return {"ok": False, "errors": errors, "parsed": parsed}
+    header = schema.get("gvas_header") or {}
+    defaults = header.get("writer_defaults") or {}
+    for key in (
+        "file_version",
+        "ue4_version",
+        "ue5_version",
+        "engine_major",
+        "engine_minor",
+        "engine_patch",
+        "engine_changelist",
+        "custom_version_format",
+        "custom_version_count",
+    ):
+        if key in defaults and parsed.get(key) != defaults[key]:
+            errors.append(f"{key}={parsed.get(key)} != recovered writer default {defaults[key]}")
+    if parsed.get("engine_branch") != "++UE5+Release-5.8":
+        errors.append(f"engine_branch={parsed.get('engine_branch')!r}")
+    expected_cv = [
+        [str(c.get("guid")), int(c.get("version", 0))]
+        for c in header.get("custom_versions") or []
+    ]
+    if parsed.get("custom_versions") != expected_cv:
+        errors.append("83-entry custom version table differs from recovered p12 schema")
+    if parsed.get("class_name") != expected_class:
+        errors.append(f"class_name={parsed.get('class_name')!r} != {expected_class!r}")
+    if parsed.get("post_class_byte") != 0:
+        errors.append(f"post_class_byte=0x{parsed.get('post_class_byte', -1):02x} != 0x00")
+    if parsed.get("trailer") != "00000000":
+        errors.append(f"trailer={parsed.get('trailer')!r} != '00000000'")
+    if parsed.get("end_offset") != parsed.get("total_bytes"):
+        errors.append(
+            f"parser consumed {parsed.get('end_offset')} of {parsed.get('total_bytes')} bytes"
+        )
+    class_key = expected_class.rsplit(".", 1)[-1]
+    schema_props = ((schema.get("schemas") or {}).get(class_key) or {}).get("properties") or []
+    schema_by_name = {str(p.get("name")): p for p in schema_props if isinstance(p, dict)}
+    schema_order = [str(p.get("name")) for p in schema_props if isinstance(p, dict)]
+    names = [p["name"] for p in parsed["properties"]]
+    unknown = [n for n in names if n not in schema_by_name]
+    if unknown:
+        errors.append(f"unknown properties not in recovered {class_key} schema: {unknown}")
+    known_names = [n for n in names if n in schema_by_name]
+    expected_order = [n for n in schema_order if n in set(known_names)]
+    if known_names != expected_order:
+        errors.append(
+            f"property order {known_names} != recovered schema order subset {expected_order}"
+        )
+    for prop in parsed["properties"]:
+        decl = schema_by_name.get(prop["name"])
+        if decl is None:
+            continue
+        want_tree = _schema_type_tree(decl.get("type_tree"))
+        if prop["type_tree"] != want_tree:
+            errors.append(
+                f"{prop['name']}: TypeTree {json.dumps(prop['type_tree'], sort_keys=True)} "
+                f"!= recovered {json.dumps(want_tree, sort_keys=True)}"
+            )
+    parsed["class_key"] = class_key
+    parsed["property_names"] = names
+    parsed["values"] = {p["name"]: p["value"] for p in parsed["properties"]}
+    parsed["schema_property_count"] = len(schema_props)
+    return {"ok": not errors, "errors": errors, "parsed": parsed}
+
+
+def check_settings_ini(data: bytes) -> dict[str, Any]:
+    errors: list[str] = []
+    if data.startswith(b"\xef\xbb\xbf"):
+        errors.append("GameUserSettings.ini has a UTF-8 BOM")
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return {"ok": False, "errors": [f"GameUserSettings.ini is not UTF-8: {exc}"]}
+    if "\r\n" not in text:
+        errors.append("GameUserSettings.ini has no CRLF line endings")
+    if re.search(r"(?<!\r)\n", text):
+        errors.append("GameUserSettings.ini mixes bare LF with CRLF")
+    lines = [ln.rstrip("\r") for ln in text.split("\n")]
+    if lines and lines[-1] == "":
+        lines.pop()
+    sections = [ln for ln in lines if ln.startswith("[")]
+    if sections != [INI_SECTION_LINE]:
+        errors.append(f"sections={sections} != [{INI_SECTION_LINE!r}]")
+    kv: list[tuple[str, str]] = []
+    for ln in lines:
+        if not ln or ln.startswith("[") or ln.startswith(";") or ln.startswith("#"):
+            continue
+        if "=" not in ln:
+            errors.append(f"malformed INI line {ln!r}")
+            continue
+        key, value = ln.split("=", 1)
+        kv.append((key, value))
+    keys = [k for k, _ in kv]
+    if keys != INI_KEYS:
+        missing = [k for k in INI_KEYS if k not in keys]
+        extra = [k for k in keys if k not in INI_KEYS]
+        errors.append(
+            f"INI keys/order mismatch: missing={missing} extra={extra} order_ok={keys == [k for k in INI_KEYS if k in set(keys)]}"
+        )
+    values = dict(kv)
+    if values.get("SoundVolumeMaster") != "100":
+        errors.append(f"SoundVolumeMaster={values.get('SoundVolumeMaster')!r} != '100'")
+    for key in ("SoundVolumeMaster", "SoundVolumeBGM", "SoundVolumeSE", "SoundVolumeVoice",
+                "LookSensitivityMouse", "LookSensitivityGamepad", "SearchFieldOfView",
+                "SearchMoveSpeedPercent"):
+        if key in values and not re.fullmatch(r"-?\d+", values[key]):
+            errors.append(f"{key}={values[key]!r} is not an integer")
+    for key in ("bSpecialScreenEffect", "bInvertLookYMouse", "bInvertLookYGamepad",
+                "bBacchusDefaultsApplied", "bMoveKeyPresetInitialized"):
+        if key in values and values[key] not in ("True", "False"):
+            errors.append(f"{key}={values[key]!r} is not True/False")
+    if "BorderlessRenderResolution" in values and not re.fullmatch(
+        r"\(X=-?\d+,Y=-?\d+\)", values["BorderlessRenderResolution"]
+    ):
+        errors.append(f"BorderlessRenderResolution={values['BorderlessRenderResolution']!r}")
+    if errors:
+        return {"ok": False, "errors": errors}
+    return {
+        "ok": True,
+        "errors": [],
+        "section": sections[0],
+        "keys": keys,
+        "values": values,
+        "crlf": True,
+    }
+
+
 def check_save_load(
     records: list[dict[str, Any]], run_dir: Path, repo: Path
 ) -> dict[str, Any]:
     errors: list[str] = []
+    warnings: list[str] = []
     body = body_records(records)
     save_root = run_dir / "save_state"
-    files = {
-        "GameData": save_root / "GameData.sav",
-        "SystemData": save_root / "SystemData.sav",
-        "settings": save_root / "GameUserSettings.ini",
-    }
+    files = {slot: run_dir / rel for slot, rel in SAVE_FILES.items()}
     saves: dict[str, dict[str, Any]] = {}
     loads: dict[str, dict[str, Any]] = {}
     for r in body:
@@ -615,33 +992,91 @@ def check_save_load(
                 saves[str(r.get("slot"))] = r
             elif r.get("action") == "load":
                 loads[str(r.get("slot"))] = r
-    file_info: dict[str, dict[str, Any]] = {}
-    ini_section_ok = False
+    for legacy in LEGACY_DGRS_FILES:
+        if (run_dir / legacy).exists():
+            errors.append(f"legacy clean-room DGRS file still written: {legacy}")
+    if save_root.is_dir():
+        actual_files = sorted(
+            p.relative_to(run_dir).as_posix() for p in save_root.rglob("*") if p.is_file()
+        )
+        expected_files = sorted(SAVE_FILES.values())
+        if actual_files != expected_files:
+            errors.append(f"save_state files {actual_files} != expected {expected_files}")
+    else:
+        errors.append(f"save_state directory missing: {save_root}")
+
+    schema_path = repo / "analysis" / "gameplay" / "save_format_recovered.json"
+    schema = load_json(schema_path) if schema_path.is_file() else {}
+    if not schema:
+        errors.append("analysis/gameplay/save_format_recovered.json missing")
+    expected_classes = {"GameData": GAME_DATA_CLASS, "SystemData": SYSTEM_DATA_CLASS}
+
+    file_info: dict[str, Any] = {}
     for slot, path in files.items():
         if not path.is_file():
             errors.append(f"save file missing: {path}")
             continue
+        data = path.read_bytes()
         sha, size = sha256_file(path)
-        raw = path.read_bytes()
-        magic = raw[:4].decode("latin-1")
-        if slot == "settings":
-            text = raw.decode("utf-8", errors="replace")
-            ini_section_ok = "[/Script/Bacchus.BCS_GameUserSettings]" in text
-            if not ini_section_ok:
-                errors.append(
-                    "settings: missing [/Script/Bacchus.BCS_GameUserSettings] section"
-                )
-            kind = "ini"
-        else:
-            kind = "gvas" if magic == "GVAS" else "other"
-        file_info[slot] = {
+        info: dict[str, Any] = {
             "path": path.relative_to(run_dir).as_posix(),
             "sha256": sha,
             "size": size,
-            "magic": magic,
-            "magic_hex": raw[:4].hex(),
-            "kind": kind,
+            "magic": data[:4].decode("latin-1"),
+            "magic_hex": data[:4].hex(),
         }
+        if slot in expected_classes:
+            gvas = check_gvas_bytes(data, schema, expected_classes[slot]) if schema else {
+                "ok": False,
+                "errors": ["no recovered GVAS schema"],
+                "parsed": {},
+            }
+            info["gvas_ok"] = gvas["ok"]
+            info["gvas_errors"] = gvas["errors"]
+            parsed = gvas.get("parsed") or {}
+            if gvas["ok"]:
+                info["class_name"] = parsed.get("class_name")
+                info["file_version"] = parsed.get("file_version")
+                info["ue4_version"] = parsed.get("ue4_version")
+                info["ue5_version"] = parsed.get("ue5_version")
+                info["engine"] = (
+                    f"{parsed.get('engine_major')}.{parsed.get('engine_minor')}."
+                    f"{parsed.get('engine_patch')}@{parsed.get('engine_changelist')}"
+                )
+                info["custom_version_count"] = parsed.get("custom_version_count")
+                info["properties"] = parsed.get("property_names")
+                info["values"] = parsed.get("values")
+            else:
+                errors.extend(f"{slot}: {e}" for e in gvas["errors"])
+            values = parsed.get("values") or {}
+            if slot == "GameData":
+                if values.get("SaveDataVersion") != 3:
+                    errors.append(f"GameData SaveDataVersion={values.get('SaveDataVersion')} != 3")
+                if values.get("Coins") != 50:
+                    errors.append(f"GameData Coins={values.get('Coins')} != 50")
+                if values.get("UnlockedDrinkIDs") != [10, 20]:
+                    errors.append(f"GameData UnlockedDrinkIDs={values.get('UnlockedDrinkIDs')} != [10, 20]")
+                souls = values.get("AcquiredSoulCounts")
+                if not isinstance(souls, dict) or souls.get("count") != 1:
+                    errors.append(f"GameData AcquiredSoulCounts={souls} != 1 soul entry")
+                if "SearchState" not in (parsed.get("property_names") or []):
+                    errors.append("GameData GVAS has no SearchState struct property")
+            if slot == "SystemData":
+                if values.get("SaveDataVersion") != 3:
+                    errors.append(f"SystemData SaveDataVersion={values.get('SaveDataVersion')} != 3")
+                if values.get("CultureName") != "en-US":
+                    errors.append(f"SystemData CultureName={values.get('CultureName')!r} != 'en-US'")
+        else:
+            ini = check_settings_ini(data) if slot == "settings" else {"ok": False, "errors": ["?"]}
+            info["ini_ok"] = ini["ok"]
+            info["ini_errors"] = ini["errors"]
+            if not ini["ok"]:
+                errors.extend(f"settings: {e}" for e in ini["errors"])
+            else:
+                info["section"] = ini["section"]
+                info["keys"] = ini["keys"]
+                info["values"] = ini["values"]
+        file_info[slot] = info
         sv = saves.get(slot)
         ld = loads.get(slot)
         if sv is None:
@@ -660,44 +1095,349 @@ def check_save_load(
                 errors.append(f"{slot}: load record does not match save record")
             if int(ld.get("tick", -1)) <= int((sv or {}).get("tick", -1)):
                 errors.append(f"{slot}: load tick does not follow save tick")
+
+    extra_slots = sorted(set(saves) - set(files))
+    if extra_slots:
+        errors.append(f"trace save records for unknown slots: {extra_slots}")
+
     verified = [r for r in body if r.get("type") == "event" and r.get("name") == "save_load_verified"]
     if not verified:
         errors.append("missing save_load_verified event")
     else:
         data = verified[0].get("data") or {}
-        if (
-            data.get("profile_equal") is not True
-            or data.get("system_equal") is not True
-            or data.get("settings_equal") is not True
+        if data.get("format") != "GVAS+INI":
+            errors.append(f"save_load_verified format={data.get('format')!r} != 'GVAS+INI'")
+        for flag in ("profile_equal", "system_equal", "settings_equal"):
+            if data.get(flag) is not True:
+                errors.append(f"save_load_verified {flag}={data.get(flag)!r} != true")
+        for key, want in (
+            ("save_data_version", 3),
+            ("coins", 50),
+            ("game_level", 1),
+            ("player_level", 1),
+            ("unlocked_drinks", 2),
+            ("acquired_souls", 1),
+            ("has_acquired_rabbit_memo", False),
+            ("culture_name", "en-US"),
+            ("sound_volume_master", 100),
         ):
-            errors.append(f"save_load_verified not equal: {data}")
-    fixture = repo / "src" / "save" / "tests" / "fixtures" / "bcs_savegame_default.sav"
+            if data.get(key) != want:
+                errors.append(f"save_load_verified {key}={data.get(key)!r} != {want!r}")
+
+    summary = records[-1] if records else {}
+    counters = summary.get("counters") or {}
+    for slot, size_key, sha_key in (
+        ("GameData", "save_profile_bytes", "save_profile_sha256"),
+        ("SystemData", "save_system_bytes", "save_system_sha256"),
+        ("settings", "save_settings_bytes", "save_settings_sha256"),
+    ):
+        info = file_info.get(slot)
+        if not info:
+            continue
+        if counters.get(size_key) != info["size"]:
+            errors.append(
+                f"summary {size_key}={counters.get(size_key)} != {slot} file size {info['size']}"
+            )
+        if counters.get(sha_key) != info["sha256"]:
+            errors.append(f"summary {sha_key} != {slot} file sha256")
+
+    fixture = repo / GVAS_FIXTURE
     fixture_magic = fixture.read_bytes()[:4].decode("latin-1") if fixture.is_file() else None
-    recovered_gvas = (
-        bool(file_info)
-        and all(
-            v["kind"] == "gvas" for k, v in file_info.items() if k != "settings"
+    system_fixture = repo / GVAS_SYSTEM_FIXTURE
+    system_fixture_sha = sha256_file(system_fixture)[0] if system_fixture.is_file() else None
+    system_fixture_bytes = system_fixture.stat().st_size if system_fixture.is_file() else None
+    system_matches_fixture = None
+    if fixture_magic is None:
+        errors.append(f"recovered GVAS fixture missing: {GVAS_FIXTURE}")
+    if system_fixture_sha is None:
+        warnings.append(f"recovered fixture missing: {GVAS_SYSTEM_FIXTURE}")
+    elif "SystemData" in file_info:
+        system_matches_fixture = (
+            file_info["SystemData"]["sha256"] == system_fixture_sha
+            and file_info["SystemData"]["size"] == system_fixture_bytes
         )
-        and file_info.get("settings", {}).get("kind") == "ini"
-        and ini_section_ok
-    )
+        if not system_matches_fixture:
+            errors.append(
+                "SystemData.sav is not byte-identical to recovered fixture "
+                f"{GVAS_SYSTEM_FIXTURE} (size {file_info['SystemData']['size']} vs {system_fixture_bytes})"
+            )
+    recovered_gvas = bool(file_info) and all(
+        file_info[s]["magic"] == "GVAS" and file_info[s].get("gvas_ok")
+        for s in ("GameData", "SystemData")
+        if s in file_info
+    ) and "GameData" in file_info and "SystemData" in file_info
     gap = None
     if not recovered_gvas:
         gap = (
-            "playthrough save/load stage does not use the recovered p73 GVAS/INI "
-            f"serializers (files={sorted(file_info)}, "
-            f"magics={sorted({v['magic'] for v in file_info.values()})}); "
-            "the recovered src/save fixture magic is "
-            f"{fixture_magic!r} and settings must use GameUserSettings.ini with "
-            "[/Script/Bacchus.BCS_GameUserSettings]"
+            "playthrough save/load stage is not writing valid recovered GVAS files: "
+            + "; ".join(errors[:6])
         )
     return {
         "pass": not errors,
         "errors": errors,
+        "warnings": warnings,
         "files": file_info,
         "recovered_gvas_format": recovered_gvas,
         "recovered_fixture_magic": fixture_magic,
+        "system_fixture_sha256": system_fixture_sha,
+        "system_data_matches_fixture": system_matches_fixture,
         "gap": gap,
+    }
+
+
+def check_scoring_p86(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Verify post-p86 scoring/result values in the trace (p86 @3249452b)."""
+    body = body_records(records)
+    summary = records[-1] if records else {}
+    counters = summary.get("counters") or {}
+    session_hash = counters.get("session_trace_hash")
+    session_entries = counters.get("session_entries")
+    status_rows = counters.get("result_status_rows")
+    victory = [r for r in body if r.get("type") == "event" and r.get("name") == "victory_coin"]
+    add_coin = [r for r in body if r.get("type") == "event" and r.get("name") == "add_coin"]
+    coin_scores = [
+        r
+        for r in body
+        if r.get("type") == "score"
+        and r.get("target") == "coins"
+        and r.get("reason") == "bust_bartender_victory_coin"
+    ]
+    xp_scores = [
+        r for r in body if r.get("type") == "score" and r.get("target") == "xp.total"
+    ]
+    level_scores = [
+        r for r in body if r.get("type") == "score" and r.get("target") == "player.level"
+    ]
+    result_choice = [
+        r
+        for r in body
+        if r.get("type") == "event"
+        and r.get("name") == "choice_dialog"
+        and isinstance(r.get("data"), dict)
+        and "left_key" in r["data"]
+        and "state" not in r["data"]
+    ]
+    gameover_choice = [
+        r
+        for r in body
+        if r.get("type") == "event"
+        and r.get("name") == "choice_dialog"
+        and isinstance(r.get("data"), dict)
+        and r["data"].get("state") == "GameOver"
+    ]
+    observed = {
+        "session_trace_hash": session_hash,
+        "session_entries": session_entries,
+        "result_status_rows": status_rows,
+        "result_bound": counters.get("result_bound"),
+        "victory_coin_details": [r.get("detail") for r in victory],
+        "add_coin_details": [r.get("detail") for r in add_coin],
+        "coin_score": [(r.get("delta"), r.get("value"), r.get("tick")) for r in coin_scores],
+        "xp_score": [(r.get("delta"), r.get("value")) for r in xp_scores],
+        "level_score": [(r.get("delta"), r.get("value")) for r in level_scores],
+        "result_choice_dialog": result_choice[0].get("data") if result_choice else None,
+        "gameover_choice_detail": gameover_choice[0].get("detail") if gameover_choice else None,
+    }
+    errors: list[str] = []
+    if not victory:
+        errors.append("no victory_coin event in trace")
+    for detail in observed["victory_coin_details"]:
+        if detail != "base=0 coins=0 resolved=true unresolved=":
+            errors.append(f"victory_coin detail {detail!r} != post-p86 'base=0 coins=0 resolved=true unresolved='")
+    if not add_coin:
+        errors.append("no add_coin event in trace")
+    for detail in observed["add_coin_details"]:
+        if detail != "amount=0 coin=0->0":
+            errors.append(f"add_coin detail {detail!r} != post-p86 'amount=0 coin=0->0'")
+    if not coin_scores:
+        errors.append("no bust_bartender_victory_coin score record")
+    for r in coin_scores:
+        if r.get("delta") != 0 or r.get("value") != 0:
+            errors.append(f"coin score delta/value={r.get('delta')}/{r.get('value')} != 0/0")
+    if session_hash != P86_SESSION_TRACE_HASH:
+        errors.append(f"session_trace_hash={session_hash!r} != p86 {P86_SESSION_TRACE_HASH!r}")
+    if session_entries != P86_SESSION_ENTRIES:
+        errors.append(f"session_entries={session_entries!r} != p86 {P86_SESSION_ENTRIES}")
+    if status_rows != P86_RESULT_STATUS_ROWS:
+        errors.append(f"result_status_rows={status_rows!r} != p86 {P86_RESULT_STATUS_ROWS}")
+    result_bound = counters.get("result_bound")
+    if result_bound != P86_RESULT_BOUND:
+        errors.append(f"result_bound={result_bound!r} != p86 {P86_RESULT_BOUND}")
+    if not xp_scores or any(r.get("delta") != 0 or r.get("value") != 0 for r in xp_scores):
+        errors.append(f"growth xp.total score {observed['xp_score']} != (delta 0, value 0)")
+    if not level_scores or any(r.get("delta") != 0 or r.get("value") != 1 for r in level_scores):
+        errors.append(f"growth player.level score {observed['level_score']} != (delta 0, value 1)")
+    if not result_choice:
+        errors.append("no result-stage choice_dialog event")
+    else:
+        data = result_choice[0].get("data") or {}
+        for key, want in (
+            ("left_key", "SYS_05BTN_END_000"),
+            ("right_key", "SYS_05BTN_TTL_000"),
+            ("use_money", False),
+            ("retry_text_resolved", True),
+            ("hide_retry_button", False),
+        ):
+            if data.get(key) != want:
+                errors.append(f"result choice_dialog {key}={data.get(key)!r} != {want!r}")
+    if gameover_choice:
+        detail = str(gameover_choice[0].get("detail", ""))
+        for token in (
+            "left=SYS_05BTN_END_000",
+            "right=SYS_05BTN_TTL_000",
+            "use_money=false",
+            "retry_text_resolved=true",
+        ):
+            if token not in detail:
+                errors.append(f"GameOver choice_dialog detail missing {token!r}: {detail!r}")
+    pre_p86 = (
+        session_hash == PRE_P86_SESSION_TRACE_HASH
+        or status_rows == 6
+        or any("unresolved=U08" in str(d) or "base=100" in str(d) for d in observed["victory_coin_details"])
+    )
+    if pre_p86 and not errors:
+        errors.append("pre-p86 scoring values present (unexpected combination)")
+    return {
+        "pass": not errors,
+        "errors": errors,
+        "scoring_state": "pre_p86" if pre_p86 else ("post_p86" if not errors else "post_p86_mismatch"),
+        "observed": observed,
+        "expected": {
+            "session_trace_hash": P86_SESSION_TRACE_HASH,
+            "session_entries": P86_SESSION_ENTRIES,
+            "result_status_rows": P86_RESULT_STATUS_ROWS,
+            "result_bound": P86_RESULT_BOUND,
+            "victory_coin_detail": "base=0 coins=0 resolved=true unresolved=",
+            "add_coin_detail": "amount=0 coin=0->0",
+            "coin_score_delta": 0,
+        },
+        "provenance": (
+            "origin/agent-44/p20 @48388701 (merges origin/agent-5/p86 @3249452b): "
+            "r15 default trace 559 entries/hash f142f4eacaa64e57 (p20 base carries newer "
+            "p15/p16 changes; p86-only base was 547/9b591e95711a7b4e), victory_coin "
+            "base=0 coins=0 resolved=true, add_coin amount=0 coin=0->0, "
+            "bind_game_over status_rows==4, result_bound 37; independently reproduced "
+            "by helpers a31/a47/a22"
+        ),
+    }
+
+
+def check_docs_consistency(
+    records: list[dict[str, Any]], repo: Path, trace_sha256: str | None = None
+) -> dict[str, Any]:
+    """docs/parity_playthrough.md exists and matches the trace actually emitted."""
+    errors: list[str] = []
+    missing: list[str] = []
+    stale: list[str] = []
+    doc_path = repo / "docs" / "parity_playthrough.md"
+    if not doc_path.is_file():
+        return {
+            "pass": False,
+            "errors": ["docs/parity_playthrough.md missing"],
+            "missing": ["docs/parity_playthrough.md"],
+            "stale_claims": [],
+        }
+    text = doc_path.read_text(encoding="utf-8", errors="replace")
+    if len(text) < 2000:
+        errors.append(f"docs/parity_playthrough.md too short ({len(text)} bytes)")
+    body = body_records(records)
+    summary = records[-1] if records else {}
+    counters = summary.get("counters") or {}
+    total = len(records)
+    body_count = len(body)
+    final_tick = summary.get("tick")
+    saves: dict[str, dict[str, Any]] = {}
+    for r in body:
+        if r.get("type") == "save" and r.get("action") == "save" and r.get("sha256"):
+            saves[str(r.get("slot"))] = r
+
+    def need_token(label: str, token: str) -> None:
+        if token and token not in text:
+            missing.append(label)
+            errors.append(f"doc missing {label} ({token})")
+
+    if not re.search(rf"\b{total}\b", text):
+        need_token("record count", str(total))
+    if not re.search(rf"\b{body_count}\b", text):
+        need_token("body record count", str(body_count))
+    if trace_sha256:
+        short = trace_sha256[:8]
+        if trace_sha256 not in text and short not in text:
+            missing.append("trace sha256")
+            errors.append(f"doc does not mention current trace sha256 {short}...")
+    need_token("GVAS format", "GVAS")
+    if not re.search(rf"records={total}\b", text):
+        missing.append("ctest regex records=<current>")
+        errors.append(f"doc test regex does not show records={total}")
+    for slot, r in saves.items():
+        sha = str(r.get("sha256"))
+        size = str(r.get("size"))
+        if sha[:8] not in text:
+            missing.append(f"{slot} sha256")
+            errors.append(f"doc missing {slot} save sha256 {sha[:8]}...")
+        if not re.search(rf"\b{size}\b", text):
+            missing.append(f"{slot} save size")
+            errors.append(f"doc missing {slot} save size {size}")
+    for token in ("GameData", "SystemData", "GameUserSettings.ini"):
+        if token not in text:
+            missing.append(token)
+            errors.append(f"doc missing save artifact name {token}")
+
+    # Stale claims from the pre-GVAS / pre-p86 stages of this branch. A line
+    # that explicitly marks the old DGRS/PersistenceService format as historical
+    # or no longer used (e.g. a limitations/history note) is not a stale claim.
+    legacy_negations = (
+        "no longer",
+        "not used",
+        "replaced",
+        "earlier",
+        "old ",
+        "previously",
+        "historical",
+        "removed",
+        "obsolete",
+    )
+
+    def stale_line_hit(pattern: str) -> bool:
+        for line in text.splitlines():
+            if not re.search(pattern, line, flags=re.IGNORECASE):
+                continue
+            if any(neg in line.lower() for neg in legacy_negations):
+                continue
+            return True
+        return False
+
+    stale_patterns = [
+        ("DGRS", r"\bDGRS\b"),
+        ("profile.sav", r"save/profile\.sav"),
+        ("settings.sav", r"config/settings\.sav"),
+        ("pre-GVAS trace sha e5c546ee", r"e5c546ee"),
+        ("PersistenceService stage", r"PersistenceService"),
+    ]
+    if total != 730:
+        stale_patterns.append(("pre-GVAS record count 730", r"\brecords=730\b"))
+    if final_tick != 2673:
+        stale_patterns.append(("pre-GVAS final_tick 2673", r"final_tick\s+2673"))
+    for label, pattern in stale_patterns:
+        if stale_line_hit(pattern):
+            stale.append(label)
+            errors.append(f"doc contains stale pre-GVAS/pre-p86 claim: {label}")
+    if (
+        counters.get("result_status_rows") not in (None, 4)
+        and stale_line_hit(r"\b6 status rows\b")
+    ):
+        stale.append("pre-p86 6 status rows")
+        errors.append("doc still claims 6 status rows (pre-p86)")
+    return {
+        "pass": not errors,
+        "errors": errors,
+        "doc": "docs/parity_playthrough.md",
+        "doc_bytes": len(text.encode("utf-8")),
+        "expected_records": total,
+        "expected_body_records": body_count,
+        "expected_trace_sha256": trace_sha256,
+        "missing": missing,
+        "stale_claims": stale,
     }
 
 
@@ -771,7 +1511,10 @@ def source_state(repo: Path) -> dict[str, Any]:
         "src/playthrough/playthrough_main.cpp",
         "src/playthrough/CMakeLists.txt",
         "analysis/parity/p20_av_cue_table.json",
+        "analysis/parity/p20_full_playthrough.trace.jsonl",
         "tools/parity/p20_trace_tool.py",
+        "tests/playthrough/CMakeLists.txt",
+        "docs/parity_playthrough.md",
         "CMakeLists.txt",
     ):
         p = repo / rel
@@ -861,16 +1604,15 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
     if runs[0].get("summary") != runs[1].get("summary"):
         det_errors.append("summary.json differs between runs")
     save_bytes_equal = {}
-    for rel in (
-        "save_state/GameData.sav",
-        "save_state/SystemData.sav",
-        "save_state/GameUserSettings.ini",
-    ):
+    for rel in SAVE_FILES.values():
         p1, p2 = run1_dir / rel, Path(runs[1]["dir"]) / rel
         same = p1.is_file() and p2.is_file() and p1.read_bytes() == p2.read_bytes()
         save_bytes_equal[rel] = same
         if not same:
             det_errors.append(f"{rel} differs between runs")
+    for legacy in LEGACY_DGRS_FILES:
+        if (run1_dir / legacy).exists():
+            det_errors.append(f"legacy clean-room DGRS artifact present: {legacy}")
     checks["determinism"] = {
         "pass": not det_errors,
         "errors": det_errors,
@@ -1020,11 +1762,65 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
     if checks["save_load"].get("gap"):
         evidence["gaps"].append(
             {
-                "id": "save_format_clean_room_dgrs",
+                "id": "save_format_not_recovered_gvas",
                 "severity": "high",
                 "detail": checks["save_load"]["gap"],
             }
         )
+    checks["scoring_p86"] = check_scoring_p86(records1)
+    if checks["scoring_p86"].get("scoring_state") == "pre_p86":
+        evidence["gaps"].append(
+            {
+                "id": "pre_p86_scoring_result_rows",
+                "severity": "medium",
+                "detail": (
+                    "owner tree/trace is pre-p86: session_trace_hash="
+                    f"{checks['scoring_p86']['observed']['session_trace_hash']} "
+                    "and result_status_rows="
+                    f"{checks['scoring_p86']['observed']['result_status_rows']}; "
+                    f"expected post-p86 session hash {P86_SESSION_TRACE_HASH} "
+                    f"({P86_SESSION_ENTRIES} entries) and {P86_RESULT_STATUS_ROWS} status rows"
+                ),
+            }
+        )
+    checks["docs_consistency"] = check_docs_consistency(
+        records1, repo, runs[0].get("trace_sha256")
+    )
+    if not checks["docs_consistency"].get("pass"):
+        evidence["gaps"].append(
+            {
+                "id": "docs_parity_playthrough_stale",
+                "severity": "medium",
+                "detail": "; ".join(checks["docs_consistency"].get("errors") or []),
+            }
+        )
+    committed_trace = repo / "analysis" / "parity" / "p20_full_playthrough.trace.jsonl"
+    if committed_trace.is_file():
+        c_sha, c_size = sha256_file(committed_trace)
+        c_match = c_sha == runs[0].get("trace_sha256")
+        checks["committed_trace"] = {
+            "pass": c_match,
+            "errors": [] if c_match else [
+                f"committed trace sha256={c_sha} != reproduced {runs[0].get('trace_sha256')}"
+            ],
+            "committed_sha256": c_sha,
+            "committed_bytes": c_size,
+            "matches_reproduced": c_match,
+        }
+        if not c_match:
+            evidence["gaps"].append(
+                {
+                    "id": "committed_trace_stale",
+                    "severity": "medium",
+                    "detail": checks["committed_trace"]["errors"][0],
+                }
+            )
+    else:
+        checks["committed_trace"] = {
+            "pass": None,
+            "skipped": True,
+            "reason": "analysis/parity/p20_full_playthrough.trace.jsonl not committed in this tree",
+        }
     if build_dir is not None:
         checks["linkage"] = check_linkage(build_dir, playthrough_exe)
     else:

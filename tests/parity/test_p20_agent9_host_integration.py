@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 import sys
 import tempfile
 import unittest
@@ -309,72 +310,478 @@ class LayoutResolutionTests(unittest.TestCase):
         self.assertFalse(chk.SETTINGS_ROW_PATH_RE.match("SettingsRoot/MainContent/SoundPage/Nope/Prev"))
 
 
+def _fstr(text: str) -> bytes:
+    raw = text.encode("latin-1") + b"\x00"
+    return struct.pack("<i", len(raw)) + raw
+
+
+def _type_tree(type_name: str, children=()) -> bytes:
+    out = _fstr(type_name) + struct.pack("<i", len(children))
+    for child in children:
+        out += _type_tree(*child)
+    return out
+
+
+def _prop(name: str, type_name: str, payload: bytes, tag: int = 0, children=()) -> bytes:
+    return (
+        _fstr(name)
+        + _type_tree(type_name, children)
+        + struct.pack("<i", len(payload))
+        + bytes([tag])
+        + payload
+    )
+
+
+def _gvas_document(class_name: str, props: list[bytes], schema: dict) -> bytes:
+    header = schema["gvas_header"]
+    defaults = header["writer_defaults"]
+    out = bytearray(b"GVAS")
+    out += struct.pack(
+        "<iii", defaults["file_version"], defaults["ue4_version"], defaults["ue5_version"]
+    )
+    out += struct.pack(
+        "<HHH",
+        defaults["engine_major"],
+        defaults["engine_minor"],
+        defaults["engine_patch"],
+    )
+    out += struct.pack("<I", defaults["engine_changelist"])
+    out += _fstr("++UE5+Release-5.8")
+    out += struct.pack("<i", defaults["custom_version_format"])
+    custom = header["custom_versions"]
+    out += struct.pack("<i", len(custom))
+    for entry in custom:
+        out += bytes.fromhex(entry["guid"])
+        out += struct.pack("<i", entry["version"])
+    out += _fstr(class_name)
+    out += b"\x00"
+    for prop in props:
+        out += prop
+    out += _fstr("None")
+    out += b"\x00\x00\x00\x00"
+    return bytes(out)
+
+
+def _gamedata_bytes(schema: dict, coins: int = 50, reverse_order: bool = False) -> bytes:
+    props = [
+        _prop("SaveDataVersion", "IntProperty", struct.pack("<i", 3)),
+        _prop(
+            "UnlockedDrinkIDs",
+            "ArrayProperty",
+            struct.pack("<iii", 2, 10, 20),
+            children=[("IntProperty", ())],
+        ),
+        _prop("Coins", "IntProperty", struct.pack("<i", coins)),
+        _prop(
+            "AcquiredSoulCounts",
+            "MapProperty",
+            struct.pack("<ii", 0, 1) + b"\x01\x02\x03",
+            children=[("NameProperty", ()), ("IntProperty", ())],
+        ),
+        _prop(
+            "SearchState",
+            "StructProperty",
+            b"\x00\x00\x00\x00",
+            children=[("BCS_SearchSaveState", (("/Script/Bacchus", ()),))],
+        ),
+    ]
+    if reverse_order:
+        props = list(reversed(props))
+    return _gvas_document(chk.GAME_DATA_CLASS, props, schema)
+
+
+def _system_bytes(schema: dict, culture: str = "en-US") -> bytes:
+    props = [
+        _prop("SaveDataVersion", "IntProperty", struct.pack("<i", 3)),
+        _prop("CultureName", "StrProperty", _fstr(culture)),
+    ]
+    return _gvas_document(chk.SYSTEM_DATA_CLASS, props, schema)
+
+
+def _ini_bytes() -> bytes:
+    values = [
+        ("TextSpeedType", "EBCS_TextSpeedType_Normal"),
+        ("SoundVolumeMaster", "100"),
+        ("SoundVolumeBGM", "100"),
+        ("SoundVolumeSE", "100"),
+        ("SoundVolumeVoice", "100"),
+        ("LookSensitivityMouse", "3"),
+        ("LookSensitivityGamepad", "3"),
+        ("bSpecialScreenEffect", "True"),
+        ("SearchFieldOfView", "80"),
+        ("SearchMoveSpeedPercent", "100"),
+        ("bInvertLookYMouse", "False"),
+        ("bInvertLookYGamepad", "False"),
+        ("MoveKeyPreset", "WASD"),
+        ("BorderlessRenderResolution", "(X=0,Y=0)"),
+        ("bBacchusDefaultsApplied", "True"),
+        ("bMoveKeyPresetInitialized", "True"),
+    ]
+    lines = [chk.INI_SECTION_LINE] + [f"{k}={v}" for k, v in values]
+    return ("\r\n".join(lines) + "\r\n").encode("utf-8")
+
+
 class SaveLoadTests(unittest.TestCase):
-    def _write(self, root: Path, magic: bytes):
-        save_root = root / "save_state"
-        save_root.mkdir(parents=True)
-        gamedata = save_root / "GameData.sav"
-        system = save_root / "SystemData.sav"
-        settings = save_root / "GameUserSettings.ini"
-        gd = magic + b"payload-gamedata"
-        sy = magic + b"payload-systemdata"
-        ini = b"[/Script/Bacchus.BCS_GameUserSettings]\nSoundVolumeMaster=100\n"
-        gamedata.write_bytes(gd)
-        system.write_bytes(sy)
-        settings.write_bytes(ini)
-        fixture = root / "src/save/tests/fixtures/bcs_savegame_default.sav"
-        fixture.parent.mkdir(parents=True)
-        fixture.write_bytes(b"GVAS" + b"fixture")
-        return (
-            ("GameData", _sha(gd), len(gd)),
-            ("SystemData", _sha(sy), len(sy)),
-            ("settings", _sha(ini), len(ini)),
+    @classmethod
+    def setUpClass(cls):
+        cls.schema = json.loads(
+            (REPO_ROOT / "analysis/gameplay/save_format_recovered.json").read_text(encoding="utf-8")
         )
+        cls.system_fixture = (REPO_ROOT / chk.GVAS_SYSTEM_FIXTURE).read_bytes()
 
-    def _records(self, *slots, fields=True):
+    def _write(self, run_dir: Path, gamedata: bytes, system: bytes, ini: bytes):
+        root = run_dir / "save_state"
+        root.mkdir(parents=True, exist_ok=True)
+        files = {
+            "GameData": root / "GameData.sav",
+            "SystemData": root / "SystemData.sav",
+            "settings": root / "GameUserSettings.ini",
+        }
+        payloads = {"GameData": gamedata, "SystemData": system, "settings": ini}
+        out = {}
+        for slot, path in files.items():
+            path.write_bytes(payloads[slot])
+            out[slot] = (_sha(payloads[slot]), len(payloads[slot]))
+        return out
+
+    def _records(self, stats, fields=True, verified=True, counters=True):
         body = []
-        for tick, (slot, sha, size) in enumerate(slots, start=1):
-            body.append({"type": "save", "tick": tick * 10, "slot": slot, "action": "save",
-                         "sha256": sha if fields else "0" * 64, "size": size})
-            body.append({"type": "save", "tick": tick * 10 + 1, "slot": slot, "action": "load",
-                         "sha256": sha if fields else "0" * 64, "size": size})
-        body.append({"type": "event", "tick": 100, "name": "save_load_verified",
-                     "data": {"profile_equal": True, "system_equal": True,
-                              "settings_equal": True}})
-        return [_header(), *body, _summary()]
+        for i, slot in enumerate(("GameData", "SystemData", "settings")):
+            sha, size = stats[slot]
+            use_sha = sha if fields else "0" * 64
+            body.append({"type": "save", "tick": 10 + i, "slot": slot, "action": "save",
+                         "sha256": use_sha, "size": size})
+            body.append({"type": "save", "tick": 30 + i, "slot": slot, "action": "load",
+                         "sha256": use_sha, "size": size})
+        if verified:
+            body.append({
+                "type": "event", "tick": 100, "name": "save_load_verified",
+                "data": {
+                    "format": "GVAS+INI",
+                    "profile_equal": True,
+                    "system_equal": True,
+                    "settings_equal": True,
+                    "save_data_version": 3,
+                    "coins": 50,
+                    "game_level": 1,
+                    "player_level": 1,
+                    "unlocked_drinks": 2,
+                    "acquired_souls": 1,
+                    "has_acquired_rabbit_memo": False,
+                    "culture_name": "en-US",
+                    "sound_volume_master": 100,
+                },
+            })
+        summary_counters = {}
+        if counters:
+            names = {
+                "GameData": "save_profile",
+                "SystemData": "save_system",
+                "settings": "save_settings",
+            }
+            for slot, prefix in names.items():
+                if slot in stats:
+                    summary_counters[f"{prefix}_sha256"] = stats[slot][0]
+                    summary_counters[f"{prefix}_bytes"] = stats[slot][1]
+        return [_header(), *body, _summary(**summary_counters)]
 
-    def test_gvas_files_pass_without_gap(self):
+    def test_recovered_gvas_ini_pass_without_gap(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            slots = self._write(root, b"GVAS")
-            res = chk.check_save_load(self._records(*slots), root, root)
+            run_dir = Path(tmp) / "run"
+            stats = self._write(
+                run_dir,
+                _gamedata_bytes(self.schema),
+                self.system_fixture,
+                _ini_bytes(),
+            )
+            res = chk.check_save_load(self._records(stats), run_dir, REPO_ROOT)
         self.assertTrue(res["pass"], res["errors"])
         self.assertTrue(res["recovered_gvas_format"])
         self.assertIsNone(res["gap"])
+        self.assertTrue(res["files"]["GameData"]["gvas_ok"])
+        self.assertEqual(res["files"]["GameData"]["class_name"], chk.GAME_DATA_CLASS)
+        self.assertEqual(res["files"]["GameData"]["properties"],
+                         ["SaveDataVersion", "UnlockedDrinkIDs", "Coins",
+                          "AcquiredSoulCounts", "SearchState"])
+        self.assertTrue(res["files"]["SystemData"]["gvas_ok"])
+        self.assertTrue(res["system_data_matches_fixture"])
+        self.assertTrue(res["files"]["settings"]["ini_ok"])
         self.assertEqual(res["recovered_fixture_magic"], "GVAS")
-        self.assertEqual(sorted(res["files"]), ["GameData", "SystemData", "settings"])
 
-    def test_clean_room_magic_passes_integrity_but_records_gap(self):
+    def test_gvas_structure_tamper_and_property_order_fail(self):
+        good = _gamedata_bytes(self.schema)
+        bad_order = _gamedata_bytes(self.schema, reverse_order=True)
+        bad_coins = _gamedata_bytes(self.schema, coins=49)
+        bad_version = good[:4] + struct.pack("<i", 4) + good[8:]
+        for label, data, needle in (
+            ("order", bad_order, "property order"),
+            ("coins", bad_coins, "Coins=49 != 50"),
+            ("version", bad_version, "file_version=4"),
+        ):
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                run_dir = Path(tmp) / "run"
+                stats = self._write(run_dir, data, self.system_fixture, _ini_bytes())
+                res = chk.check_save_load(self._records(stats), run_dir, REPO_ROOT)
+                self.assertFalse(res["pass"])
+                self.assertIn(needle, " ".join(res["errors"]))
+                if label == "coins":
+                    # Valid GVAS envelope/properties; only the decoded value is wrong.
+                    self.assertIsNone(res["gap"])
+                else:
+                    self.assertIsNotNone(res["gap"])
+
+    def test_truncated_gvas_parser_fails_cleanly(self):
+        parsed = chk.parse_gvas(_gamedata_bytes(self.schema)[:40])
+        self.assertFalse(parsed["ok"])
+        self.assertTrue(parsed["errors"])
+        res = chk.check_gvas_bytes(b"\x00" * 8, self.schema, chk.GAME_DATA_CLASS)
+        self.assertFalse(res["ok"])
+        self.assertTrue(res["errors"])
+
+    def test_clean_room_dgrs_fails_and_records_gap(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            slots = self._write(root, b"DGRS")
-            res = chk.check_save_load(self._records(*slots), root, root)
-        self.assertTrue(res["pass"], res["errors"])
+            run_dir = Path(tmp) / "run"
+            root = run_dir / "save_state"
+            legacy = root / "save/profile.sav"
+            legacy.parent.mkdir(parents=True)
+            legacy.write_bytes(b"DGRS legacy")
+            stats = self._write(
+                run_dir, b"DGRS" + b"p" * 48, b"DGRS" + b"s" * 48, b"DGRS" + b"i" * 48
+            )
+            res = chk.check_save_load(self._records(stats), run_dir, REPO_ROOT)
+        self.assertFalse(res["pass"])
         self.assertFalse(res["recovered_gvas_format"])
-        self.assertIn("DGRS", res["gap"])
+        self.assertIsNotNone(res["gap"])
         self.assertIn("GVAS", res["gap"])
+        joined = " ".join(res["errors"])
+        self.assertIn("legacy clean-room DGRS file still written", joined)
+
+    def test_system_data_must_match_recovered_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp) / "run"
+            other_system = _system_bytes(self.schema, culture="ja-JP")
+            stats = self._write(
+                run_dir, _gamedata_bytes(self.schema), other_system, _ini_bytes()
+            )
+            res = chk.check_save_load(self._records(stats), run_dir, REPO_ROOT)
+        self.assertFalse(res["pass"])
+        self.assertFalse(res["system_data_matches_fixture"])
+        joined = " ".join(res["errors"])
+        self.assertIn("CultureName='ja-JP' != 'en-US'", joined)
+        self.assertIn("not byte-identical to recovered fixture", joined)
+
+    def test_ini_validation_rules(self):
+        good = _ini_bytes()
+        self.assertTrue(chk.check_settings_ini(good)["ok"])
+        bad_cases = {
+            "lf": ("\n".join(good.decode("utf-8").splitlines()) + "\n").encode("utf-8"),
+            "bom": b"\xef\xbb\xbf" + good,
+            "missing_key": good.replace(b"bMoveKeyPresetInitialized=True\r\n", b""),
+            "volume": good.replace(b"SoundVolumeMaster=100", b"SoundVolumeMaster=99"),
+        }
+        for name, data in bad_cases.items():
+            with self.subTest(name=name):
+                res = chk.check_settings_ini(data)
+                self.assertFalse(res["ok"])
+                self.assertTrue(res["errors"])
 
     def test_digest_mismatch_and_missing_verified_event_fail(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            slots = self._write(root, b"GVAS")
-            recs = self._records(*slots, fields=False)
-            recs = [r for r in recs if r.get("name") != "save_load_verified"]
-            res = chk.check_save_load(recs, root, root)
+            run_dir = Path(tmp) / "run"
+            stats = self._write(
+                run_dir, _gamedata_bytes(self.schema), self.system_fixture, _ini_bytes()
+            )
+            recs = self._records(stats, fields=False, verified=False)
+            res = chk.check_save_load(recs, run_dir, REPO_ROOT)
         self.assertFalse(res["pass"])
         joined = " ".join(res["errors"])
         self.assertIn("save record digest/size != file", joined)
         self.assertIn("missing save_load_verified", joined)
+
+    def test_verified_event_bad_format_and_values_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp) / "run"
+            stats = self._write(
+                run_dir, _gamedata_bytes(self.schema), self.system_fixture, _ini_bytes()
+            )
+            recs = self._records(stats)
+            event = next(r for r in recs if r.get("name") == "save_load_verified")
+            event["data"]["format"] = "DGRS"
+            event["data"]["coins"] = 0
+            res = chk.check_save_load(recs, run_dir, REPO_ROOT)
+        self.assertFalse(res["pass"])
+        joined = " ".join(res["errors"])
+        self.assertIn("format='DGRS' != 'GVAS+INI'", joined)
+        self.assertIn("coins=0 != 50", joined)
+
+
+class ScoringP86Tests(unittest.TestCase):
+    def _records(self, **overrides):
+        summary = dict(
+            session_trace_hash="f142f4eacaa64e57",
+            session_entries=559,
+            result_status_rows=4,
+            result_bound=37,
+        )
+        body = [
+            {"type": "event", "tick": 2590, "name": "victory_coin",
+             "detail": "base=0 coins=0 resolved=true unresolved="},
+            {"type": "event", "tick": 2590, "name": "add_coin",
+             "detail": "amount=0 coin=0->0"},
+            {"type": "score", "tick": 2590, "target": "coins",
+             "reason": "bust_bartender_victory_coin", "delta": 0, "value": 0},
+            {"type": "score", "tick": 2631, "target": "xp.total", "delta": 0, "value": 0},
+            {"type": "score", "tick": 2631, "target": "player.level", "delta": 0, "value": 1},
+            {"type": "event", "tick": 2601, "name": "choice_dialog",
+             "data": {"state": "GameOver"},
+             "detail": "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true"},
+            {"type": "event", "tick": 2630, "name": "choice_dialog",
+             "data": {"left_key": "SYS_05BTN_END_000", "right_key": "SYS_05BTN_TTL_000",
+                      "use_money": False, "retry_text_resolved": True, "hide_retry_button": False},
+             "detail": "WB_GameOver choice dialog bound onto WB_Choise"},
+        ]
+        if "victory_detail" in overrides:
+            body[0]["detail"] = overrides["victory_detail"]
+        if "coin_delta" in overrides:
+            body[2]["delta"] = overrides["coin_delta"]
+            body[2]["value"] = overrides["coin_delta"]
+        if overrides.get("drop_result_dialog"):
+            body = [r for r in body if not (r.get("name") == "choice_dialog" and "left_key" in (r.get("data") or {}))]
+        summary.update({k: v for k, v in overrides.items() if k in summary})
+        return [_header(), *body, _summary(**summary)]
+
+    def test_post_p86_values_pass(self):
+        res = chk.check_scoring_p86(self._records())
+        self.assertTrue(res["pass"], res["errors"])
+        self.assertEqual(res["scoring_state"], "post_p86")
+        self.assertEqual(res["observed"]["result_status_rows"], 4)
+        self.assertEqual(res["observed"]["result_bound"], 37)
+        self.assertEqual(res["observed"]["session_trace_hash"], "f142f4eacaa64e57")
+        self.assertEqual(res["observed"]["victory_coin_details"],
+                         ["base=0 coins=0 resolved=true unresolved="])
+
+    def test_pre_p86_values_reported_honestly(self):
+        recs = self._records(
+            victory_detail="base=100 coins=200 resolved=true unresolved=U08",
+            coin_delta=200,
+            session_trace_hash="18ab32864d7c9869",
+            session_entries=559,
+            result_status_rows=6,
+            result_bound=47,
+        )
+        res = chk.check_scoring_p86(recs)
+        self.assertFalse(res["pass"])
+        self.assertEqual(res["scoring_state"], "pre_p86")
+        joined = " ".join(res["errors"])
+        self.assertIn("victory_coin detail", joined)
+        self.assertIn("session_trace_hash", joined)
+        self.assertIn("result_status_rows", joined)
+        self.assertIn("result_bound", joined)
+
+    def test_post_p86_mismatches_are_flagged(self):
+        recs = self._records(
+            victory_detail="base=0 coins=0 resolved=false unresolved=",
+            coin_delta=50,
+            session_trace_hash="0000000000000000",
+            drop_result_dialog=True,
+        )
+        res = chk.check_scoring_p86(recs)
+        self.assertFalse(res["pass"])
+        self.assertEqual(res["scoring_state"], "post_p86_mismatch")
+        joined = " ".join(res["errors"])
+        self.assertIn("victory_coin detail", joined)
+        self.assertIn("coin score delta/value=50/50", joined)
+        self.assertIn("session_trace_hash='0000000000000000'", joined)
+        self.assertIn("no result-stage choice_dialog event", joined)
+
+
+class DocsConsistencyTests(unittest.TestCase):
+    def _records(self):
+        saves = [
+            {"type": "save", "tick": 10, "slot": "GameData", "action": "save",
+             "sha256": "1" * 64, "size": 5752},
+            {"type": "save", "tick": 11, "slot": "SystemData", "action": "save",
+             "sha256": "2" * 64, "size": 1869},
+            {"type": "save", "tick": 12, "slot": "settings", "action": "save",
+             "sha256": "3" * 64, "size": 464},
+        ]
+        return [_header(), *saves, _summary(result_status_rows=4)]
+
+    def _doc(self, **extra):
+        lines = [
+            "# Parity Playthrough",
+            "Status: host playthrough implemented with recovered GVAS/INI save.",
+            "Total records: 5, body records: 3, final_tick 2674, final_screen load.",
+            "Trace sha256: abcdef0123456789.",
+            "Save artifacts: GameData.sav (5752 bytes, sha 11111111), "
+            "SystemData.sav (1869 bytes, sha 22222222), "
+            "GameUserSettings.ini (464 bytes, sha 33333333) under save_state/.",
+            "ctest regex: records=5 body_records=3 final_screen=load.",
+            "GVAS header and BCS_SaveGame/BCS_SystemSaveGame properties verified.",
+        ]
+        lines.extend(["filler line for size " + "x" * 80] * 25)
+        if extra.get("stale"):
+            lines.append("Current save stage uses DGRS save/profile.sav and "
+                         "config/settings.sav via PersistenceService with trace sha "
+                         "e5c546ee and records=730.")
+        if extra.get("history"):
+            lines.append(
+                "The earlier clean-room DGRS save format (save/profile.sav, "
+                "config/settings.sav) is no longer used; the stage now writes the "
+                "recovered p73 GVAS/INI files. The old trace had records=730 and "
+                "final_tick 2673."
+            )
+        return "\n".join(lines) + "\n"
+
+    def _repo(self, root: Path, doc_text: str | None):
+        if doc_text is not None:
+            p = root / "docs" / "parity_playthrough.md"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(doc_text, encoding="utf-8")
+        return root
+
+    def test_current_doc_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._repo(Path(tmp), self._doc())
+            res = chk.check_docs_consistency(
+                self._records(), repo, "abcdef0123456789" + "0" * 48
+            )
+        self.assertTrue(res["pass"], res["errors"])
+        self.assertEqual(res["missing"], [])
+        self.assertEqual(res["stale_claims"], [])
+
+    def test_stale_pre_gvas_doc_is_flagged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._repo(Path(tmp), self._doc(stale=True))
+            res = chk.check_docs_consistency(
+                self._records(), repo, "abcdef0123456789" + "0" * 48
+            )
+        self.assertFalse(res["pass"])
+        self.assertIn("DGRS", res["stale_claims"])
+        self.assertIn("profile.sav", res["stale_claims"])
+        self.assertIn("pre-GVAS trace sha e5c546ee", res["stale_claims"])
+        self.assertIn("pre-GVAS record count 730", res["stale_claims"])
+
+    def test_historical_negated_legacy_mentions_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._repo(Path(tmp), self._doc(history=True))
+            res = chk.check_docs_consistency(
+                self._records(), repo, "abcdef0123456789" + "0" * 48
+            )
+        self.assertTrue(res["pass"], res["errors"])
+        self.assertEqual(res["stale_claims"], [])
+
+    def test_missing_doc_and_missing_tokens_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._repo(Path(tmp), None)
+            res = chk.check_docs_consistency(self._records(), repo, "f" * 64)
+        self.assertFalse(res["pass"])
+        self.assertIn("missing", res["errors"][0])
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._repo(Path(tmp), "short doc\n")
+            res = chk.check_docs_consistency(self._records(), repo, None)
+        self.assertFalse(res["pass"])
+        self.assertTrue(any("too short" in e for e in res["errors"]))
 
 
 class LinkageTests(unittest.TestCase):

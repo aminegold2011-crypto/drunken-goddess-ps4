@@ -2,167 +2,188 @@
 
 ## Summary
 
-Independent host-integration verification for the p20 split-1/4 core flow. Base
-branch: `agent-9/help-p20` from owner branch `agent-44/p20` @
-`486a7c44314e754d20c3406ea93e0ad42ccf90a0`. The owner's then-uncommitted
-`src/playthrough/**` + `tests/playthrough/**` + AV cue table WIP was snapshotted
-from `agent-44` (exact SHA-256 anchors below), built with MinGW g++ 14.2 /
-CMake / Ninja in `C:\dgps4-a9\build-p20`, and exercised end to end.
+Independent host-integration, save-format, scoring-result and docs-consistency
+verification for p20 on the owner's landed post-p86 branch
+`origin/agent-44/p20` @ `48388701` (`p20: full host playthrough trace, p86
+scoring merge, p73 GVAS/INI save stage, docs + audits`), merged into helper
+branch `agent-9/help-p20` at `b840e0a5`.
 
-Delivered in this helper branch (additive only; no owner WIP committed):
+Final result on the landed tree: **PASS, 13/13 checks, 0 failed, 0 skipped,
+0 gaps** (`dgps4.p20-agent9-host-integration/2`), with two fresh builds/runs
+producing byte-identical output:
 
-- `tools/parity/p20_agent9_host_integration_check.py` — independent host
-  integration + trace reproduction checker (10 checks: determinism, p20
-  profile/10 screens/cues, p14 schema, agent-7 trace-tool validation, boot
-  prefix equivalence to p75 `dg_boot_harness_cli`, audio-cue provenance from
-  the p13 EventScript table + manifests, video provenance, UI layout/widget
-  provenance, save/load integrity, module linkage).
-- `tests/parity/test_p20_agent9_host_integration.py` — 28 pure-stdlib unit
-  tests for every checker (28/28 PASS).
-- `analysis/parity/p20_agent9_host_integration.json` — full checker evidence
-  from two fresh runs on the snapshotted host build.
-- `analysis/parity/p20_agent9_trace_pre_p86.jsonl` — reproduced deterministic
-  730-record `dg-parity-trace-v1` end-to-end trace (98,170 B, no host paths).
-- This report.
+- Trace: **732 records / 730 body records**, **99,102 bytes**, sha256
+  `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`,
+  `final_tick=2674`, `final_screen=load`, all 10 required screens present.
+- The owner-committed `analysis/parity/p20_full_playthrough.trace.jsonl` is
+  byte-identical to the reproduced trace.
+- Save/load is the recovered p73 GVAS/INI format, not clean-room DGRS:
+  `GameData.sav` 5,752 B `7a3a1ba2…`, `SystemData.sav` 1,869 B `d007c2b8…`
+  (byte-identical to recovered fixture `bcs_system_culture.sav`),
+  `GameUserSettings.ini` 464 B `e57b3c0a…`.
+- Post-p86 result/scoring values: `session_trace_hash=f142f4eacaa64e57`
+  (559 entries, 32 ticks), `result_status_rows=4`, `result_bound=37`,
+  `victory_coin base=0 coins=0 resolved=true unresolved=`, `add_coin
+  amount=0 coin=0->0`, coin score delta/value 0 at tick 2590.
+- Fresh build + full ctest: **185/185 PASS** (including
+  `dg_playthrough_tests`, `dg_playthrough_cli`, `dg_boot_harness_tests`,
+  `dg_p20_edge_flows_tests`); Python checker unit tests **40/40 OK**.
 
-Result: **PASS** on all 10 integration checks; two fresh runs are
-byte-identical (`trace.jsonl` sha256
-`e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246`), save files
-are byte-identical, 730 records cover all 10 required screens and all cue
-types. Honest gaps are recorded below; this helper does not claim them fixed.
+This delivery updates the existing helper checker/tests/evidence/report; no
+owner files (`src/playthrough/**`, `docs/parity_playthrough.md`,
+`reports/tasks/p20.md`) were edited by agent-9.
 
-## Verified source / build anchors
+## Findings
 
-Owner WIP snapshot used for the runs (not committed in this helper branch):
-
-| File | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `src/playthrough/playthrough.cpp` | 55,367 | `c9bde597ce87f0cac93f8c22e3ac6b823a0a0307d36e800b11d3954508d15581` |
-| `src/playthrough/playthrough.h` | 4,850 | `f24142fc2221f8977ece7f06c5615c90537d1d05736e7977d2ad70da2c460044` |
-| `src/playthrough/playthrough_main.cpp` | 6,280 | `334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f` |
-| `src/playthrough/CMakeLists.txt` | 1,076 | `c7cf0b0b1bb239455c466a3734937fa68d68c5b31ddc776fad40d0970f0f574f` |
-| `tests/playthrough/test_playthrough.cpp` | 8,506 | `dbec7a85bd81c8bf45e8fb3c1393849fb595f52c7d6f174abb8a072454447d92` |
-| `analysis/parity/p20_av_cue_table.json` | 25,213 | `5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052` |
-| `tools/parity/p20_build_av_cue_table.py` | 8,270 | `c775d00359633040258c51cda2a5ddfc5d7357fa17a9fb7d125967c8dc8b0bb1` |
-| `tools/parity/p20_trace_tool.py` (agent-7, copied for validation only) | 32,056 | `2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708` |
-| `CMakeLists.txt` (+2 lines `add_subdirectory` for `src/playthrough`, `tests/playthrough`) | — | `c0cfad7f8055d65b22fdcee41756074f280cdf4fb96e320fd35a4a0262eb8407` |
-
-Binaries built/run: `build-p20/bin/dg_playthrough.exe`
-sha256 `75691c79406946384db17732103521f1b23b2731f32c7c57667cb098ce956e2b`;
-`build-p20/bin/dg_boot_harness_cli.exe` sha256
-`7bd0e5d448d46d2f14b08f5f27b9865418331834f77db32d965620e8362114d9`;
-`build-p20/bin/dg_playthrough_tests.exe` sha256
-`418e3b946399b982df62a4fec6770cc6b2feab50ddadf38a5ca8dacc0e270f5b`.
+1. **DGRS save gap is closed on the landed tree.** `dg_playthrough` writes
+   `save_state/GameData.sav`, `save_state/SystemData.sav` and
+   `save_state/GameUserSettings.ini`. The checker now parses GVAS independently
+   (stdlib only) and validates it against `analysis/gameplay/save_format_recovered.json`:
+   magic `GVAS`, FileVersion 3, UE4 522 / UE5 1018, engine 5.8.4 @ 58902052
+   `++UE5+Release-5.8`, custom-version format 3 with the exact 83-entry table,
+   typed class names (`/Script/Bacchus.BCS_SaveGame`,
+   `/Script/Bacchus.BCS_SystemSaveGame`), property TypeTree/order subset, None
+   terminator and 4-byte zero trailer, plus decoded values (`SaveDataVersion=3`,
+   `Coins=50`, `UnlockedDrinkIDs=[10,20]`, 1 acquired soul, `SearchState`
+   present, `CultureName=en-US`). The INI is checked for UTF-8/no BOM, CRLF,
+   exact `[/Script/Bacchus.BCS_GameUserSettings]` section and 16 keys/order,
+   `SoundVolumeMaster=100`. Legacy DGRS files are a hard failure; a non-GVAS
+   magic is recorded as a gap.
+   - `GameData.sav`: 5,752 B, `7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7`,
+     properties `[SaveDataVersion, UnlockedDrinkIDs, Coins, AcquiredSoulCounts,
+     OwnedKeyItemIDs, EverAcquiredKeyItemIDs, RecentAcquiredSoulIDs, SearchState]`.
+   - `SystemData.sav`: 1,869 B, `d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071`,
+     properties `[SaveDataVersion, CultureName]`, byte-identical to
+     `src/save/tests/fixtures/bcs_system_culture.sav`.
+   - `GameUserSettings.ini`: 464 B,
+     `e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83`.
+2. **Post-p86 values confirmed; expected pins corrected for merged p20.**
+   `f142f4eacaa64e57` / 559 entries / 4 status rows / 37 result bindings are
+   the correct pins for the p20 base carrying newer p15/p16 changes, not
+   p86-only's `9b591e95711a7b4e` / 547 entries (independently reproduced by
+   helpers a31/a47/a22). Pre-p86 was `18ab32864d7c9869` / 559 entries / 6 rows
+   / `base=100 coins=200` and is recorded as a gap if observed. Choice dialog
+   keys (`SYS_05BTN_END_000` retry / `SYS_05BTN_TTL_000` title,
+   `use_money=false`, `retry_text_resolved=true`) and growth scores
+   (`xp.total` 0->0, `player.level` 1->1) match.
+3. **Docs consistency now passes on landed docs.** `docs/parity_playthrough.md`
+   (23,308 B, sha256 `e4b21d3eea64bbeb0456b0b03099e5356b70cfbc3ad928d0ef948bccafa300ba`)
+   mentions 732/730 records, 99,102 B, trace sha `8b579471…`, all three save
+   sizes/sha prefixes and `GameData`/`SystemData`/`GameUserSettings.ini`,
+   `GVAS`, and `records=732`. The earlier DGRS/PersistenceService wording is
+   now only an explicitly historical/negated limitation note ("earlier … no
+   longer used"); the checker rejects active stale claims while allowing such
+   negated history notes.
+4. **Other integration checks pass unchanged:** boot prefix 108 playthrough
+   records vs 107 p75 `dg_boot_harness_cli` prefix records cut at
+   `title_entered` (tick 2549) with the single known tick-2500
+   `TrickListButton` focus delta; 14 audio records from 5 executed scripts at
+   ticks 2571/2590/2596/2601 matching `p20_av_cue_table.json` (25,213 B sha
+   `5c38fa85…`, generator `--check` OK) and manifest/decoded assets; video
+   `T_PRERENDER_OP_EN` play/end 2,433 ticks; UI mounted/bound paths resolve
+   against 101 layouts + 63 r23 screen paths; p14 `run_parity.py validate`
+   VALID and `p20_trace_tool.py validate` PASS; linkage has 26 `libdg_*.a`
+   including all 7 required recovered libraries, no `libdg_runtime.a`, no
+   `app_scene`.
+5. **Honest scope limits remain (owner-documented, not regressions):** audio
+   records are a recovered p13 table projection at dispatch ticks, not a
+   `dg::audio` mixer/WAV decode; video records are the p75 boot-harness logo
+   timeline, not host video decode; post-title/intro stages are scripted at
+   fixed tick bases with no post-title `input` records; EventScript VM is not
+   linked; growth uses xp 0 / level 1 inputs; no screenshots/console parity.
+   These are recorded as warnings/limitations, not passed off as complete.
 
 ## Changes
 
-- Added `tools/parity/p20_agent9_host_integration_check.py` (42,956 B, sha256
-  `3e7a219ddc03a395c2f5724f5f305984c94f15b066b1e716d592dd84919218cd`).
-  Design: it only reads the repo and executes the two host binaries into a
-  caller-provided work dir; it never edits owner files. UI provenance is
-  checked against 101 indexed extracted layout JSONs plus the 63 literal r23
-  `settings_ui` screen-model paths (exact=7, leaf-name=2, mounted-child=4,
-  r23-screen-model=11). Save format is checked honestly: clean-room `DGRS`
-  files are flagged as a high-severity gap rather than silently passed.
-- Added `tests/parity/test_p20_agent9_host_integration.py` (19,090 B, sha256
-  `a471470335575148e7816125e7db5ed0221cf5d00eda51c76cd91ff5257f574c`,
-  28 tests).
-- Added `analysis/parity/p20_agent9_host_integration.json` (26,387 B, sha256
-  `684c860903d3cc45026a432958894264ecf12c8274f10eb7048a783ee5e932fb`).
-- Added `analysis/parity/p20_agent9_trace_pre_p86.jsonl` (98,170 B, sha256
-  `e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246`).
-- Added `reports/helpers/p20-agent-9.md` (this report).
-- No changes to main, owner files, or other agents' branches.
+- Updated `tools/parity/p20_agent9_host_integration_check.py` (schema
+  `dgps4.p20-agent9-host-integration/2`, 79,753 B, sha256
+  `e9e082597cddb60d0b185a1695dceef1377e552e90691527ce95cd5713e114cb`):
+  independent GVAS envelope/property parser + schema validation, INI
+  validation, exact-file/slot/digest checks, legacy DGRS hard failure;
+  post-p86 scoring/result-row verification (`f142f4ea…`, 559 entries, 4 rows,
+  37 bound, victory/add_coin/score/dialog checks); docs-consistency audit for
+  `docs/parity_playthrough.md`; committed-trace reproduction check; 13 checks
+  total. It only reads the repo and runs the two host binaries into a
+  caller-provided work dir; it never edits owner files.
+- Updated `tests/parity/test_p20_agent9_host_integration.py` (37,072 B, sha256
+  `674724093dbb283c016baa43a7adaeaf3a26e78582808f8fdf0e5b25620c50f2`):
+  40 pure-stdlib tests (was 28), adding synthetic recovered-GVAS/INI fixtures,
+  header/property-order/values tamper negatives, truncated GVAS, fixture
+  byte-match, INI rules, post-p86/pre-p86/mismatch scoring cases, docs stale /
+  negated-history / missing-token cases.
+- Refreshed `analysis/parity/p20_agent9_host_integration.json` with the
+  schema-2 evidence from two fresh runs on a clean tree at `48388701`
+  (source state, binaries sha256, per-check results, gaps=[], warnings).
+- Removed stale `analysis/parity/p20_agent9_trace_pre_p86.jsonl` (pre-GVAS
+  730-record helper copy); the owner-committed 732-record trace is now landed
+  and verified byte-identical to reproduction.
+- Updated this report. No changes to main, owner files, or other agents'
+  branches.
 
 ## Verification
 
-All commands run from `C:\dgps4-a9` with `PYTHONUTF8=1`:
+All commands from `C:\dgps4-a9` with `$env:PYTHONUTF8="1"`:
 
-1. Owner WIP build/ctest (existing `build-p20` configured MinGW 14.2/Ninja):
-   `ctest --test-dir build-p20 -R "playthrough|boot_harness" --output-on-failure`
-   → **6/6 PASS** (`dg_boot_harness_tests`, 3 boot_harness_cli goldens,
-   `dg_playthrough_tests`, `dg_playthrough_cli`).
-2. Integration checker:
-   `python repo\tools\parity\p20_agent9_host_integration_check.py --repo C:\dgps4-a9\repo --playthrough-exe C:\dgps4-a9\build-p20\bin\dg_playthrough.exe --boot-harness-exe C:\dgps4-a9\build-p20\bin\dg_boot_harness_cli.exe --build-dir C:\dgps4-a9\build-p20 --work-dir C:\Users\RDP\AppData\Local\Temp\opencode\a9_check_final_work --out C:\Users\RDP\AppData\Local\Temp\opencode\a9_check_final.json`
-   → `PASS checks=10 failed=[] skipped=[] gaps=['save_format_clean_room_dgrs'] trace_sha256=e5c546ee... records=730`.
-   Two fresh runs: both return `ok=1 records=730 body_records=728 final_tick=2673 final_screen=load`,
-   same sha256; profile (3,577 B sha256 `0f0515a6e4e531c4cd4287c1f5fc5729b5765513a460ed1d7dd50518a7a46b88`)
-   and settings (1,144 B sha256 `f8dd4a451784af77ee562b340cf2f8e9e23df89120ce5d85f3a8411c57449bdb`)
-   save files identical across runs.
-3. Trace content: 730 records = 557 event, 74 state, 39 input, 32 ui, 14 audio,
-   6 save, 4 score, 2 video, 1 header, 1 summary. Screens:
-   `boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video`.
-   Boot prefix: 108 playthrough records (ticks 0..2549) vs 107 p75
-   `dg_boot_harness_cli` prefix records, 107/107 matched in order; only the
-   known tick-2500 `TrickListButton` ui focus delta (CLI default
-   `emit_snapshots=true` hides it).
-4. Audio provenance: 14 audio records at ticks 2571/2590/2596/2601 from
-   executed scripts `CS_EVENT_000_00`, `CS_EVENT_010_00`, `CS_EVENT_020_00`,
-   `CS_Battle_Win`, `CS_Battle_Lose` (5 BGM + 9 one-shot, 11 distinct cues),
-   exact projection of `p20_av_cue_table.json` (25,213 B sha256 `5c38fa85...`);
-   `p20_build_av_cue_table.py --check` regenerates it OK; every cue resolves in
-   `data/audio/audio_cue_manifest.json` and a decoded `in_game_audio` asset in
-   `analysis/audio/extracted_manifest.json`.
-5. Video provenance: `T_PRERENDER_OP_EN` present in the 85-movie
-   `analysis/video/video_inventory.json`; play/end ticks differ by its 2,433-tick
-   duration.
-6. UI provenance: 6 mounted widgets (`WB_Choise`, `WB_DifficultySelect`,
-   `WB_GameOver`, `WB_MainGame`, `WB_MainGame_Board`, `WB_SearchMode`) exist as
-   extracted layouts; 12 bound/label/value/menu paths + title focus paths +
-   11 r23 pause/settings screen-model paths resolve (0 errors).
-7. p14 / trace tool: `python repo\tools\parity\run_parity.py validate --trace repo\analysis\parity\p20_agent9_trace_pre_p86.jsonl`
-   → `VALID ... records=730 ... sha256=e5c546ee... exit=0`;
-   `p20_trace_tool.py validate` → `PASS ... records=730 exit=0`;
-   `p20_trace_tool.py determinism` → `PASS runs=2 identical=true ...`.
-8. Linkage: `dg_playthrough.exe` links 26 `libdg_*.a` including all 8 required
-   recovered libraries (`boot_harness`, `gameplay_session`, `search_runtime`,
-   `scoring_ui`, `persistence`, `ui`, `scoring`, `save`), does not link
-   `libdg_runtime.a`, and contains no `app_scene` clean-room symbols.
-9. Unit tests: `cd repo; python -m unittest discover -s tests/parity -p "test_p20_agent9*.py" -v`
-   → `Ran 28 tests ... OK` (covers profile errors, boot prefix delta, audio
-   table/manifest/decoded-asset failures, video duration checks, layout
-   resolution modes, save/load digests + DGRS gap, linkage failures).
-
-## Findings and honest gaps
-
-- **High — save format is clean-room DGRS, not recovered GVAS.** The
-  playthrough save/load stage writes `DGRS` files via r28 `PersistenceService`;
-  the recovered `src/save` serializers/fixture use UE `GVAS` (`bcs_savegame_default.sav`
-  magic `GVAS`). Digests and load-back equality are real (profile 3,577 B,
-  settings 1,144 B), but the byte layout is not original-save compatible. This
-  is recorded as gap `save_format_clean_room_dgrs` in the evidence JSON.
-- **Trace is pre-p86 scoring.** Owner WIP trace at snapshot time reports
-  `result_status_rows=6`, `victory_coin base=100/coins=200/unresolved=U08`
-  (per agent-35/47 audits). `agent-5/p86` @ `3249452b` expects 4 status rows,
-  base=0/coins=0/resolved=true. Owner must merge p86 and regenerate the trace,
-  docs and golden; re-run the checker afterwards (expect same 10 checks PASS
-  with updated trace hash/counters).
-- **Audio/video cues are metadata records, not playback.** Audio records are an
-  exact projection of the recovered p13 EventScript cue table at dispatch
-  ticks (no `dg::audio` mixer/WAV decode in this host path); video records come
-  from the p75 boot-harness logo timeline (`T_PRERENDER_OP_EN`, no host video
-  decode exercised). Noted as warnings in the evidence JSON.
-- **Owner WIP not yet on origin.** At delivery time `origin/agent-44/p20` was
-  still `486a7c4` (no `src/playthrough/**`, `tests/playthrough/**`,
-  `analysis/parity/p20_av_cue_table.json`, or `docs/parity_playthrough.md`).
-  SSH to `agent-44` timed out during this session (`connect to host agent-44
-  port 22: Connection timed out`), so the snapshot was not refreshed against
-  any later owner edit; `docs/parity_playthrough.md` (reported by agent-35 as
-  18,798 B locally) could not be independently re-read here. `reports/tasks/p20.md`
-  was also absent from origin.
+1. Merged landed owner head into helper branch:
+   `git -C repo fetch origin "refs/heads/agent-*:refs/remotes/origin/agent-*" --prune`;
+   `git -C repo -c user.name=agent-9 -c user.email=agent-9@fleet.local merge --no-edit origin/agent-44/p20`
+   → merge commit `b840e0a5` on top of `48388701`; owner files verified intact
+   (`src/playthrough/playthrough.cpp` 68,571 B sha
+   `7fb33e9cf87969d560dd44c368b3700e183ddece5dc8ae8ffe1123646645ec6c`).
+2. Fresh clean build (MinGW g++ 14.2, CMake, Ninja, `build-p20-4838`):
+   `cmake -S repo -B build-p20-4838 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe`;
+   `cmake --build build-p20-4838 -j 16` → all 602 ninja steps, exit 0.
+   Binaries: `dg_playthrough.exe` 5,712,998 B sha
+   `a9d589bac88f4f108104b20ad24e93e6c9219768e254887fe698d04fa31ddeb8`;
+   `dg_boot_harness_cli.exe` 3,464,499 B sha
+   `07fa58241ae465a7f0b92b7f47fa2cd3055bcfb031fdff41a6ffbd222268a014`;
+   `dg_playthrough_tests.exe` 5,776,425 B sha
+   `1f83848092e328b749d2f94d083ae4dfd8459ed4533957c840b037b11faad493`.
+3. `ctest --test-dir build-p20-4838 --output-on-failure` →
+   **100% tests passed, 0 tests failed out of 185** (includes
+   `dg_playthrough_tests` Passed 0.53 s, `dg_playthrough_cli` Passed 0.26 s,
+   `dg_p20_edge_flows_tests` Passed 1.18 s, all 4 boot harness CLI tests).
+4. Integration checker:
+   `python repo\tools\parity\p20_agent9_host_integration_check.py --repo repo --playthrough-exe build-p20-4838\bin\dg_playthrough.exe --boot-harness-exe build-p20-4838\bin\dg_boot_harness_cli.exe --work-dir C:\Users\RDP\AppData\Local\Temp\opencode\a9_chk_4838 --build-dir build-p20-4838 --out <evidence.json>`
+   → `PASS checks=13 failed=[] skipped=[] gaps=[] trace_sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 records=732`, exit 0.
+   Both runs stdout `ok=1 records=732 body_records=730 final_tick=2674
+   final_screen=load sha256=8b579471…`; determinism confirms identical
+   trace/summary and identical `GameData.sav`, `SystemData.sav`,
+   `GameUserSettings.ini` across runs.
+5. Independent GVAS/INI parse on run1 `save_state/`: both `.sav` files parsed
+   to exact end offsets with recovered header/class/property schema and values;
+   `SystemData.sav` sha equals `bcs_system_culture.sav`; INI section/keys
+   parse clean with CRLF; legacy DGRS files absent.
+6. Scoring/result check: `scoring_p86` PASS state `post_p86` with observed
+   `session_trace_hash=f142f4eacaa64e57`, `session_entries=559`,
+   `result_status_rows=4`, `result_bound=37`, `victory_coin
+   base=0 coins=0 resolved=true unresolved=`, `add_coin amount=0 coin=0->0`,
+   coin score `(delta 0, value 0, tick 2590)`, xp `0/0`, level `0/1`, result
+   choice dialog keys verified.
+7. Docs consistency: `docs_consistency` PASS, 23,308 B, missing=[], stale=[].
+   Committed trace check PASS: committed 99,102 B sha `8b579471…` matches
+   reproduced run1.
+8. Python unit tests: `python -m unittest discover -s repo\tests\parity -p "test_p20_agent9*.py" -v`
+   → `Ran 40 tests ... OK` (also checked against the checker on pre-p86
+   a35c7023 earlier in session, which failed only `scoring_p86` and
+   `docs_consistency` with gaps `pre_p86_scoring_result_rows`,
+   `docs_parity_playthrough_stale`, confirming gap detection).
+9. Evidence refreshed on clean tree: `analysis/parity/p20_agent9_host_integration.json`
+   (source_state dirty=[] at verification; passed to `validate p20 --agent 9 --helper`).
 
 ## Handoff / Next steps
 
-1. Owner a44: commit/push the `src/playthrough/**`, `tests/playthrough/**`,
-   AV cue table/generator, CMake additions, `docs/parity_playthrough.md` and
-   `reports/tasks/p20.md`; then merge p86 @ `3249452b` and regenerate the trace
-   + doc counters (6→4 status rows, victory_coin 0/0/resolved, new trace hash).
-2. Re-run the checker on the post-merge owner branch:
-   `python tools/parity/p20_agent9_host_integration_check.py --repo <owner-tree> --playthrough-exe <build>/bin/dg_playthrough.exe --boot-harness-exe <build>/bin/dg_boot_harness_cli.exe --build-dir <build> --work-dir <tmp> --out <evidence.json>`
-   and `python -m unittest discover -s tests/parity -p "test_p20_agent9*.py" -v`.
-3. Address the DGRS-vs-GVAS save integration gap (wire recovered
-   `save_bcs_savegame_file` / `save_bcs_game_user_settings_file` or explicitly
-   record the p12/p19 blocker in `docs/parity_playthrough.md`).
-4. Sibling slices p88 (UI/screenshots), p89 (original goldens) and p90
-   (no-placeholder cleanup) remain separate; this helper does not claim their
-   scope.
+1. Owner a44 / integrator: merge `agent-9/help-p20` (or cherry-pick
+   `b840e0a5..HEAD`) to bring the enhanced schema-2 checker (13 checks) and
+   40-test suite; the current `48388701` tree already passes all 13 checks and
+   all 185 ctest tests.
+2. Because the enhanced checker now reports 13 checks (adds `scoring_p86`,
+   `docs_consistency`, `committed_trace`), update the owner doc sentence
+   "all 10 checks PASS" in `docs/parity_playthrough.md` line ~252 to 13 checks
+   when integrating this helper branch (agent-9 did not edit owner docs).
+3. Remaining honest p20 gaps are unchanged and owner-documented: EventScript
+   VM not linked, audio cue projection only (no mixer/WAV decode), video logo
+   timeline only, scripted post-title stages with no post-title input records,
+   growth xp 0/level 1 inputs, no screenshots/console parity. Re-run this
+   checker on any later owner head and pitch the expected pins if scoring
+   changes again.

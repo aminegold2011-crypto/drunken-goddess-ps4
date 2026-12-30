@@ -1,9 +1,9 @@
 {
   "binaries": {
-    "boot_harness_cli": "C:\\dgps4-a44\\build-p20\\bin\\dg_boot_harness_cli.exe",
-    "boot_harness_cli_sha256": "a33bd6074437a111582963522b03cd66e2f9d231856fa5fdb1c11a4e75b6e310",
-    "playthrough": "C:\\dgps4-a44\\build-p20\\bin\\dg_playthrough.exe",
-    "playthrough_sha256": "fc1a907463e282d8e6ff9006caf875747d4973ff2d361bd9ec790e6584f7bcc3"
+    "boot_harness_cli": "C:\\dgps4-a9\\build-p20-4838\\bin\\dg_boot_harness_cli.exe",
+    "boot_harness_cli_sha256": "07fa58241ae465a7f0b92b7f47fa2cd3055bcfb031fdff41a6ffbd222268a014",
+    "playthrough": "C:\\dgps4-a9\\build-p20-4838\\bin\\dg_playthrough.exe",
+    "playthrough_sha256": "a9d589bac88f4f108104b20ad24e93e6c9219768e254887fe698d04fa31ddeb8"
   },
   "checks": {
     "audio_provenance": {
@@ -42,7 +42,7 @@
       "table_generator_check": {
         "pass": true,
         "stderr": "",
-        "stdout": "OK C:\\dgps4-a44\\repo\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+        "stdout": "OK C:\\dgps4-a9\\repo\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
       },
       "table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
       "ticks": [
@@ -74,6 +74,13 @@
       "playthrough_prefix_records": 108,
       "prefix_last_tick": 2549
     },
+    "committed_trace": {
+      "committed_bytes": 99102,
+      "committed_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "errors": [],
+      "matches_reproduced": true,
+      "pass": true
+    },
     "determinism": {
       "errors": [],
       "pass": true,
@@ -85,6 +92,17 @@
       },
       "trace_bytes": 99102,
       "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+    },
+    "docs_consistency": {
+      "doc": "docs/parity_playthrough.md",
+      "doc_bytes": 23308,
+      "errors": [],
+      "expected_body_records": 730,
+      "expected_records": 732,
+      "expected_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "missing": [],
+      "pass": true,
+      "stale_claims": []
     },
     "linkage": {
       "errors": [],
@@ -125,7 +143,7 @@
       "pass": true,
       "returncode": 0,
       "stderr": "",
-      "stdout": "VALID trace=C:\\dgps4-a44\\p20_a9_work_final\\run1\\trace.jsonl records=732 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+      "stdout": "VALID trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run1\\trace.jsonl records=732 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
     },
     "p20_profile": {
       "body_records": 730,
@@ -369,41 +387,197 @@
       "returncode": 0,
       "stderr": "",
       "stdout": "",
-      "tool": "C:\\dgps4-a44\\repo\\tools\\parity\\p20_trace_tool.py",
+      "tool": "C:\\dgps4-a9\\repo\\tools\\parity\\p20_trace_tool.py",
       "tool_sha256": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
     "save_load": {
       "errors": [],
       "files": {
         "GameData": {
-          "kind": "gvas",
+          "class_name": "/Script/Bacchus.BCS_SaveGame",
+          "custom_version_count": 83,
+          "engine": "5.8.4@58902052",
+          "file_version": 3,
+          "gvas_errors": [],
+          "gvas_ok": true,
           "magic": "GVAS",
           "magic_hex": "47564153",
           "path": "save_state/GameData.sav",
+          "properties": [
+            "SaveDataVersion",
+            "UnlockedDrinkIDs",
+            "Coins",
+            "AcquiredSoulCounts",
+            "OwnedKeyItemIDs",
+            "EverAcquiredKeyItemIDs",
+            "RecentAcquiredSoulIDs",
+            "SearchState"
+          ],
           "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
-          "size": 5752
+          "size": 5752,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "values": {
+            "AcquiredSoulCounts": {
+              "count": 1,
+              "field0": 0,
+              "raw_bytes": 39
+            },
+            "Coins": 50,
+            "EverAcquiredKeyItemIDs": {
+              "count": 1,
+              "raw_bytes": 19
+            },
+            "OwnedKeyItemIDs": {
+              "count": 1,
+              "raw_bytes": 19
+            },
+            "RecentAcquiredSoulIDs": {
+              "count": 1,
+              "raw_bytes": 31
+            },
+            "SaveDataVersion": 3,
+            "SearchState": {
+              "size": 3311,
+              "tag": 0
+            },
+            "UnlockedDrinkIDs": [
+              10,
+              20
+            ]
+          }
         },
         "SystemData": {
-          "kind": "gvas",
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+          "custom_version_count": 83,
+          "engine": "5.8.4@58902052",
+          "file_version": 3,
+          "gvas_errors": [],
+          "gvas_ok": true,
           "magic": "GVAS",
           "magic_hex": "47564153",
           "path": "save_state/SystemData.sav",
+          "properties": [
+            "SaveDataVersion",
+            "CultureName"
+          ],
           "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
-          "size": 1869
+          "size": 1869,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "values": {
+            "CultureName": "en-US",
+            "SaveDataVersion": 3
+          }
         },
         "settings": {
-          "kind": "ini",
+          "ini_errors": [],
+          "ini_ok": true,
+          "keys": [
+            "TextSpeedType",
+            "SoundVolumeMaster",
+            "SoundVolumeBGM",
+            "SoundVolumeSE",
+            "SoundVolumeVoice",
+            "LookSensitivityMouse",
+            "LookSensitivityGamepad",
+            "bSpecialScreenEffect",
+            "SearchFieldOfView",
+            "SearchMoveSpeedPercent",
+            "bInvertLookYMouse",
+            "bInvertLookYGamepad",
+            "MoveKeyPreset",
+            "BorderlessRenderResolution",
+            "bBacchusDefaultsApplied",
+            "bMoveKeyPresetInitialized"
+          ],
           "magic": "[/Sc",
           "magic_hex": "5b2f5363",
           "path": "save_state/GameUserSettings.ini",
+          "section": "[/Script/Bacchus.BCS_GameUserSettings]",
           "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
-          "size": 464
+          "size": 464,
+          "values": {
+            "BorderlessRenderResolution": "(X=0,Y=0)",
+            "LookSensitivityGamepad": "3",
+            "LookSensitivityMouse": "3",
+            "MoveKeyPreset": "WASD",
+            "SearchFieldOfView": "80",
+            "SearchMoveSpeedPercent": "100",
+            "SoundVolumeBGM": "100",
+            "SoundVolumeMaster": "100",
+            "SoundVolumeSE": "100",
+            "SoundVolumeVoice": "100",
+            "TextSpeedType": "EBCS_TextSpeedType_Normal",
+            "bBacchusDefaultsApplied": "True",
+            "bInvertLookYGamepad": "False",
+            "bInvertLookYMouse": "False",
+            "bMoveKeyPresetInitialized": "True",
+            "bSpecialScreenEffect": "True"
+          }
         }
       },
       "gap": null,
       "pass": true,
       "recovered_fixture_magic": "GVAS",
-      "recovered_gvas_format": true
+      "recovered_gvas_format": true,
+      "system_data_matches_fixture": true,
+      "system_fixture_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "warnings": []
+    },
+    "scoring_p86": {
+      "errors": [],
+      "expected": {
+        "add_coin_detail": "amount=0 coin=0->0",
+        "coin_score_delta": 0,
+        "result_bound": 37,
+        "result_status_rows": 4,
+        "session_entries": 559,
+        "session_trace_hash": "f142f4eacaa64e57",
+        "victory_coin_detail": "base=0 coins=0 resolved=true unresolved="
+      },
+      "observed": {
+        "add_coin_details": [
+          "amount=0 coin=0->0"
+        ],
+        "coin_score": [
+          [
+            0,
+            0,
+            2590
+          ]
+        ],
+        "gameover_choice_detail": "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true",
+        "level_score": [
+          [
+            0,
+            1
+          ]
+        ],
+        "result_bound": 37,
+        "result_choice_dialog": {
+          "hide_retry_button": false,
+          "left_key": "SYS_05BTN_END_000",
+          "retry_text_resolved": true,
+          "right_key": "SYS_05BTN_TTL_000",
+          "use_money": false
+        },
+        "result_status_rows": 4,
+        "session_entries": 559,
+        "session_trace_hash": "f142f4eacaa64e57",
+        "victory_coin_details": [
+          "base=0 coins=0 resolved=true unresolved="
+        ],
+        "xp_score": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "pass": true,
+      "provenance": "origin/agent-44/p20 @48388701 (merges origin/agent-5/p86 @3249452b): r15 default trace 559 entries/hash f142f4eacaa64e57 (p20 base carries newer p15/p16 changes; p86-only base was 547/9b591e95711a7b4e), victory_coin base=0 coins=0 resolved=true, add_coin amount=0 coin=0->0, bind_game_over status_rows==4, result_bound 37; independently reproduced by helpers a31/a47/a22",
+      "scoring_state": "post_p86"
     },
     "ui_provenance": {
       "bound_paths_checked": 12,
@@ -626,14 +800,14 @@
   },
   "gaps": [],
   "pass": true,
-  "repo": "C:\\dgps4-a44\\repo",
+  "repo": "C:\\dgps4-a9\\repo",
   "runs": [
     {
-      "dir": "C:\\dgps4-a44\\p20_a9_work_final\\run1",
+      "dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run1",
       "records": 732,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=C:\\dgps4-a44\\p20_a9_work_final\\run1/trace.jsonl",
+      "stdout": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run1/trace.jsonl",
       "summary": {
         "body_records": 730,
         "counters": {
@@ -690,16 +864,16 @@
         ],
         "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
       },
-      "trace": "C:\\dgps4-a44\\p20_a9_work_final\\run1\\trace.jsonl",
+      "trace": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run1\\trace.jsonl",
       "trace_bytes": 99102,
       "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
     },
     {
-      "dir": "C:\\dgps4-a44\\p20_a9_work_final\\run2",
+      "dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run2",
       "records": 732,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=C:\\dgps4-a44\\p20_a9_work_final\\run2/trace.jsonl",
+      "stdout": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run2/trace.jsonl",
       "summary": {
         "body_records": 730,
         "counters": {
@@ -756,40 +930,30 @@
         ],
         "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
       },
-      "trace": "C:\\dgps4-a44\\p20_a9_work_final\\run2\\trace.jsonl",
+      "trace": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run2\\trace.jsonl",
       "trace_bytes": 99102,
       "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
     }
   ],
-  "schema": "dgps4.p20-agent9-host-integration/1",
+  "schema": "dgps4.p20-agent9-host-integration/2",
   "source_state": {
     "dirty": [
-      " M CMakeLists.txt",
-      " M analysis/parity/p20_agent35_acceptance_audit.json",
-      " M analysis/parity/p20_full_playthrough.trace.jsonl",
-      " M analysis/parity/p20_trace_golden.json",
-      " M docs/parity_playthrough.md",
-      " M src/gameplay/main_game_session.cpp",
-      "MM tests/gameplay/test_main_game_session_scenario.cpp",
-      " M tests/parity/test_p20_agent21_reference_flow.py",
       " M tests/parity/test_p20_agent9_host_integration.py",
-      " M tests/scoring_ui/test_scoring_ui.cpp",
-      " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
-      " M tools/parity/p20_agent47_scoring_flow_audit.py",
-      " M tools/parity/p20_agent9_host_integration_check.py",
-      " M tools/qa/p20_agent35_acceptance_audit.py",
-      "?? reports/tasks/p20.md"
+      " M tools/parity/p20_agent9_host_integration_check.py"
     ],
     "file_sha256": {
       "CMakeLists.txt": "9f400d725a6240edf512f3ce8deb5788ce9c4ab8862700868f70f47c34bf9b14",
       "analysis/parity/p20_av_cue_table.json": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+      "analysis/parity/p20_full_playthrough.trace.jsonl": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "docs/parity_playthrough.md": "e4b21d3eea64bbeb0456b0b03099e5356b70cfbc3ad928d0ef948bccafa300ba",
       "src/playthrough/CMakeLists.txt": "06c4414fd0d3aefa5bb781e8a2d5083f2af7b64af14d2efe5ae2660291820390",
       "src/playthrough/playthrough.cpp": "7fb33e9cf87969d560dd44c368b3700e183ddece5dc8ae8ffe1123646645ec6c",
       "src/playthrough/playthrough.h": "555dd8e92eb0966de1c010868c367ba4644f34f2894cb0368bfe6e7cb9188026",
       "src/playthrough/playthrough_main.cpp": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f",
+      "tests/playthrough/CMakeLists.txt": "30d58b39418398b73e22a2cd674bd124834e7027baf53abbd310cdf86ef6d6b1",
       "tools/parity/p20_trace_tool.py": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
-    "head": "6ff4cc7c4d6d80d63ce9820737f93b915d1036d5"
+    "head": "b840e0a502524b5ee4780704f99c7a7b44910195"
   },
   "tool": "tools/parity/p20_agent9_host_integration_check.py",
   "warnings": [
