@@ -598,6 +598,23 @@ Two supported paths:
   "real original capture present"; p14 delivery deliberately leaves it failing
   (reported as `original: 0`) until p02/p49/p50 capture ingest.
 
+### 7.5 Recovered gameplay vector corpus (p15)
+
+`tools/gameplay/p15_bar_parity.py` encodes the recovered p04 bar-rule vectors
+(442 cases / 64 functions) and p05 state-machine trace vectors (46 vectors /
+42 transitions) as `dg-parity-trace-v1` JSONL under
+`tools/parity/goldens/p15/` with a separate manifest (2 gated entries). Both
+entries use `source: "synthetic"` with explicit provenance
+`synthetic-p04-recovered-vectors` / `synthetic-p05-recovered-vectors` because
+they are recovered reference vectors, not raw runtime captures, and the schema
+has no "recovered" source category; they must never be cited as original
+captures. The `command` producer runs the committed Python recovered models,
+not the C++ runtime, so this is a vector-drift + harness regression gate; the
+C++ p04 parity test is `bar_rules_p04_vector_parity` in `dg_bar_rules_tests`.
+Gate it with `--allow-coverage-gaps` (bar gameplay envelope only). Full
+encoding, tolerance justification, drift check and commands are in
+[`gameplay/bar_parity_p15.md`](gameplay/bar_parity_p15.md).
+
 ---
 
 ## 8. Known gaps / handoff
