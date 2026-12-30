@@ -22,6 +22,7 @@
 #include "core/selftest.h"
 #include "core/state_machine.h"
 #include "core/version.h"
+#include "dg/perf/perf_harness.hpp"
 #include "dg/persistence/boot_adapter.hpp"
 #include "dg/persistence/paths.hpp"
 #include "dg/persistence/service.hpp"
@@ -449,7 +450,8 @@ std::string compare_golden_manifests(const std::string& expected,
   return os.str();
 }
 
-RuntimeRunResult run_runtime_session(const AppOptions& options) {
+RuntimeRunResult run_runtime_session(const AppOptions& options,
+                                     dg::core::Telemetry* telemetry) {
   RuntimeRunResult res;
   res.ticks_requested = options.ticks;
   res.backend = app_backend_name(options.backend);
@@ -720,87 +722,133 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
         << (options.framebuffer_path.empty() ? "off" : "requested")
         << "\n";
 
+  // Optional p81 performance harness: only active when --perf is passed and a
+  // telemetry sink exists. Never writes to the deterministic trace/golden.
+  std::unique_ptr<dg::perf::PerfHarness> perf;
+  if (options.perf_enabled && telemetry != nullptr) {
+    dg::perf::PerfHarnessConfig perf_config;
+    perf_config.workload = "runtime-session";
+    perf_config.target = "host";
+    perf_config.backend = app_backend_name(options.backend);
+    perf_config.width = options.width;
+    perf_config.height = options.height;
+    perf = std::make_unique<dg::perf::PerfHarness>(*telemetry, perf_config);
+    perf->emit_begin();
+  }
+
   std::uint64_t prev_title_actions = 0;
   std::string failure;
   bool failed = false;
   for (std::uint64_t t = 0; t < options.ticks; ++t) {
-    if (res.windowed_active) {
-      if (!window.poll()) {
-        sm.request_quit(true);
-        break;
-      }
-      const AppWindowState& wstate = window.state();
-      if (wstate.width > 0 && wstate.height > 0 &&
-          (static_cast<std::uint32_t>(wstate.width) != scene.width() ||
-           static_cast<std::uint32_t>(wstate.height) != scene.height())) {
-        std::string resize_error;
-        if (!scene.resize(static_cast<std::uint32_t>(wstate.width),
-                          static_cast<std::uint32_t>(wstate.height),
-                          &resize_error)) {
-          failure = "window resize failed: " + resize_error;
-          failed = true;
+    if (perf) {
+      perf->frames().begin_frame();
+    }
+    dg::input::RawInputFrame raw;
+    std::uint64_t pushes = 0;
+    {
+      dg::perf::FrameProfiler::StageScope input_stage(
+          perf ? &perf->frames() : nullptr, dg::perf::FrameStage::Input);
+      if (res.windowed_active) {
+        if (!window.poll()) {
+          sm.request_quit(true);
           break;
         }
+        const AppWindowState& wstate = window.state();
+        if (wstate.width > 0 && wstate.height > 0 &&
+            (static_cast<std::uint32_t>(wstate.width) != scene.width() ||
+             static_cast<std::uint32_t>(wstate.height) != scene.height())) {
+          std::string resize_error;
+          if (!scene.resize(static_cast<std::uint32_t>(wstate.width),
+                            static_cast<std::uint32_t>(wstate.height),
+                            &resize_error)) {
+            failure = "window resize failed: " + resize_error;
+            failed = true;
+            break;
+          }
+        }
+      }
+
+      input_backend.poll(raw);
+      input.update(raw);
+
+      if (input.action_just_pressed(dg::input::LogicalAction::Confirm)) {
+        audio.playUiConfirm();
+        sm.events().push(dg::gameplay::boot::boot_events::kConfirm);
+        ++pushes;
+      }
+      if (input.action_just_pressed(dg::input::LogicalAction::Cancel)) {
+        audio.playUiCancel();
+        sm.events().push(dg::gameplay::boot::boot_events::kCancel);
+        ++pushes;
+      }
+      if (input.action_just_pressed(dg::input::LogicalAction::Up)) {
+        sm.events().push(dg::gameplay::boot::boot_events::kNavigateUp);
+        ++pushes;
+      }
+      if (input.action_just_pressed(dg::input::LogicalAction::Down)) {
+        sm.events().push(dg::gameplay::boot::boot_events::kNavigateDown);
+        ++pushes;
+      }
+      if (input.action_just_pressed(dg::input::LogicalAction::Left)) {
+        sm.events().push(dg::gameplay::boot::boot_events::kNavigateLeft);
+        ++pushes;
+      }
+      if (input.action_just_pressed(dg::input::LogicalAction::Right)) {
+        sm.events().push(dg::gameplay::boot::boot_events::kNavigateRight);
+        ++pushes;
+      }
+      if (input.action_just_pressed(dg::input::LogicalAction::Menu)) {
+        sm.events().push(dg::core::event_type::kMenuPause);
+        ++pushes;
       }
     }
 
-    dg::input::RawInputFrame raw;
-    input_backend.poll(raw);
-    input.update(raw);
-
-    std::uint64_t pushes = 0;
-    if (input.action_just_pressed(dg::input::LogicalAction::Confirm)) {
-      audio.playUiConfirm();
-      sm.events().push(dg::gameplay::boot::boot_events::kConfirm);
-      ++pushes;
+    dg::core::TickReport report;
+    {
+      dg::perf::FrameProfiler::StageScope update_stage(
+          perf ? &perf->frames() : nullptr, dg::perf::FrameStage::Update);
+      report = sm.step(options.fixed_dt);
     }
-    if (input.action_just_pressed(dg::input::LogicalAction::Cancel)) {
-      audio.playUiCancel();
-      sm.events().push(dg::gameplay::boot::boot_events::kCancel);
-      ++pushes;
+    AudioTickResult audio_tick;
+    {
+      dg::perf::FrameProfiler::StageScope audio_stage(
+          perf ? &perf->frames() : nullptr, dg::perf::FrameStage::Audio);
+      audio_tick = audio.renderTick(options.fixed_dt);
     }
-    if (input.action_just_pressed(dg::input::LogicalAction::Up)) {
-      sm.events().push(dg::gameplay::boot::boot_events::kNavigateUp);
-      ++pushes;
-    }
-    if (input.action_just_pressed(dg::input::LogicalAction::Down)) {
-      sm.events().push(dg::gameplay::boot::boot_events::kNavigateDown);
-      ++pushes;
-    }
-    if (input.action_just_pressed(dg::input::LogicalAction::Left)) {
-      sm.events().push(dg::gameplay::boot::boot_events::kNavigateLeft);
-      ++pushes;
-    }
-    if (input.action_just_pressed(dg::input::LogicalAction::Right)) {
-      sm.events().push(dg::gameplay::boot::boot_events::kNavigateRight);
-      ++pushes;
-    }
-    if (input.action_just_pressed(dg::input::LogicalAction::Menu)) {
-      sm.events().push(dg::core::event_type::kMenuPause);
-      ++pushes;
-    }
-
-    const dg::core::TickReport report = sm.step(options.fixed_dt);
-    const AudioTickResult audio_tick = audio.renderTick(options.fixed_dt);
 
     const std::string top = std::string(sm.top_name());
     const CardSpec card = card_for_state(top, boot.context().get());
-    if (!scene.beginFrame(clear_color_for(card.accent))) {
-      failure = "beginFrame failed: " + scene.lastError();
-      failed = true;
-      break;
-    }
-    sm.render(1.0);
-    if (!is_app_state(top)) {
-      scene.drawStateCard(top.empty() ? "stopped" : top, card.title, card.line1,
-                          card.line2, card.accent, card.progress);
-    }
-    if (!scene.endFrame()) {
-      failure = "endFrame failed: " + scene.lastError();
-      failed = true;
-      break;
+    const dg::render::RenderStats render_before =
+        perf ? renderer.stats() : dg::render::RenderStats{};
+    {
+      dg::perf::FrameProfiler::StageScope render_stage(
+          perf ? &perf->frames() : nullptr, dg::perf::FrameStage::RenderRecord);
+      if (!scene.beginFrame(clear_color_for(card.accent))) {
+        failure = "beginFrame failed: " + scene.lastError();
+        failed = true;
+        break;
+      }
+      sm.render(1.0);
+      if (!is_app_state(top)) {
+        scene.drawStateCard(top.empty() ? "stopped" : top, card.title, card.line1,
+                            card.line2, card.accent, card.progress);
+      }
+      if (!scene.endFrame()) {
+        failure = "endFrame failed: " + scene.lastError();
+        failed = true;
+        break;
+      }
     }
     const SceneFrameStats frame_stats = scene.lastFrameStats();
+    if (perf) {
+      const dg::render::RenderStats render_after = renderer.stats();
+      dg::perf::DrawCounters draws;
+      draws.draw_calls = render_after.draw_calls - render_before.draw_calls;
+      draws.triangles = render_after.triangles - render_before.triangles;
+      draws.vertices = render_after.vertices - render_before.vertices;
+      perf->frames().set_current_draws(draws);
+      perf->end_frame();
+    }
     const std::string action_this_tick =
         shared->title_actions > prev_title_actions ? shared->last_title_action
                                                    : "-";
@@ -828,6 +876,12 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
     if (sm.quit_requested()) {
       break;
     }
+  }
+  if (perf && !failed) {
+    perf->memory().set(
+        dg::core::MemoryCategory::RenderTargets,
+        static_cast<std::uint64_t>(options.width) * options.height * 4);
+    perf->emit_summary();
   }
   if (failed) {
     teardown();
@@ -1226,7 +1280,8 @@ int run_runtime_app_impl(const std::vector<std::string>& args,
   telemetry.milestone(dg::core::StartupMilestone::ProcessStart);
   telemetry.milestone(dg::core::StartupMilestone::PlatformReady);
 
-  const RuntimeRunResult result = run_runtime_session(options);
+  const RuntimeRunResult result = run_runtime_session(
+      options, telemetry.enabled() ? telemetry.telemetry() : nullptr);
 
   if (result.boot_title_reached) {
     telemetry.milestone(dg::core::StartupMilestone::TitleReady);

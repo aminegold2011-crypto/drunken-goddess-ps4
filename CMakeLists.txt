@@ -119,6 +119,11 @@ add_subdirectory(src/settings_ui)
 add_subdirectory(src/bootslice)
 # s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
 add_subdirectory(src/ps4_app)
+# p81 performance telemetry harness (frame stages, draw counters, memory/load
+# accounting, host workload driver). Links dg_core/dg_platform only so the PS4
+# build path compiles it unchanged; added before src/runtime so the runtime app
+# shell can link dg_perf for `dg_runtime --perf`.
+add_subdirectory(src/perf)
 # r21/r25 runtime video service + A/V scheduler library (dg_video_runtime) and
 # the r11 unified host runtime app shell (dg_runtime_app / dg_runtime). Added
 # after gameplay/ui/loc_ui/persistence/settings_ui so the app shell can link
@@ -180,6 +185,8 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/ps4_app)
   # r11 unified runtime app shell host tests + CLI e2e.
   add_subdirectory(tests/runtime_app)
+  # p81 performance harness library tests (injectable clock, deterministic).
+  add_subdirectory(tests/perf)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -227,6 +234,7 @@ set(_dg_required_targets
   dg_telemetry_demo
   dg_vertical_slice
   dg_ps4_probe
+  dg_perf
 )
 if(NOT DG_TARGET_PS4)
   list(APPEND _dg_required_targets
@@ -235,6 +243,11 @@ if(NOT DG_TARGET_PS4)
     dg_story_bundle_cli
     dg_runtime_app
     dg_runtime
+    dg_perf_harness
+  )
+else()
+  list(APPEND _dg_required_targets
+    dg_perf_ps4_sample
   )
 endif()
 if(DG_BUILD_TESTS)
@@ -285,6 +298,7 @@ if(DG_BUILD_TESTS)
     dg_boot_slice_tests
     dg_ps4_app_tests
     dg_runtime_app_tests
+    dg_perf_tests
   )
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)
