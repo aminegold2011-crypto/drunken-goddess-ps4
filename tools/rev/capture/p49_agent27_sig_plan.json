@@ -1,0 +1,212 @@
+{
+  "schema": "dgps4.p49_agent27_sig_plan/1",
+  "description": "Agent-27 16x9 signature plan: all 21 owner late_flow frames plus the 12 valid boot_title frames. Effective states come from the visual review ledger (3 boot corrections, 1 late-flow correction). The mislabelled boot 11_opening_quote frame is excluded because it is a transient mid-typewriter cutscene frame, not the claimed quote page.",
+  "source_ref": "origin/agent-37/p49@16c1379",
+  "excluded": [
+    {
+      "bundle": "boot_title",
+      "tag": "11_opening_quote",
+      "reason": "Decoded frame is opening-cutscene mid-typewriter text ('Oh, I'm s'), not an opening quote page; its signature is MAD 1.048 from 12_opening_cutscene. Corrected state in ledger is opening_cutscene_partial; excluded as a transient/near-duplicate target until a real quote screen is verified."
+    }
+  ],
+  "entries": [
+    {
+      "name": "boot_lang_select",
+      "bundle": "boot_title",
+      "tag": "01_lang_select",
+      "expected_effective_state": "lang_select"
+    },
+    {
+      "name": "boot_lang_select_confirm_hover",
+      "bundle": "boot_title",
+      "tag": "02_lang_select_confirm_hover",
+      "expected_effective_state": "lang_select_hover"
+    },
+    {
+      "name": "boot_legal_notice",
+      "bundle": "boot_title",
+      "tag": "03_legal_notice",
+      "expected_effective_state": "legal_notice"
+    },
+    {
+      "name": "boot_splash_alliance",
+      "bundle": "boot_title",
+      "tag": "04_splash_alliance",
+      "expected_effective_state": "splash_alliance"
+    },
+    {
+      "name": "boot_video_card",
+      "bundle": "boot_title",
+      "tag": "04b_boot_video_card",
+      "expected_effective_state": "boot_video_card"
+    },
+    {
+      "name": "boot_title_fresh",
+      "bundle": "boot_title",
+      "tag": "05_title",
+      "expected_effective_state": "title"
+    },
+    {
+      "name": "boot_settings_general",
+      "bundle": "boot_title",
+      "tag": "06_settings_general",
+      "expected_effective_state": "settings_general"
+    },
+    {
+      "name": "boot_settings_sound",
+      "bundle": "boot_title",
+      "tag": "07_settings_sound",
+      "expected_effective_state": "settings_sound"
+    },
+    {
+      "name": "boot_settings_language",
+      "bundle": "boot_title",
+      "tag": "08_settings_language",
+      "expected_effective_state": "settings_language"
+    },
+    {
+      "name": "boot_title_after_settings",
+      "bundle": "boot_title",
+      "tag": "09_title_after_settings",
+      "expected_effective_state": "title"
+    },
+    {
+      "name": "boot_difficulty",
+      "bundle": "boot_title",
+      "tag": "10_difficulty",
+      "expected_effective_state": "difficulty"
+    },
+    {
+      "name": "boot_opening_cutscene",
+      "bundle": "boot_title",
+      "tag": "12_opening_cutscene",
+      "expected_effective_state": "opening_cutscene"
+    },
+    {
+      "name": "late_title_continue_available",
+      "bundle": "late_flow",
+      "tag": "probe_title2",
+      "expected_effective_state": "title_continue_available"
+    },
+    {
+      "name": "late_bar_explore_round2",
+      "bundle": "late_flow",
+      "tag": "probe_continue",
+      "expected_effective_state": "bar_explore_round2"
+    },
+    {
+      "name": "late_talk_dialogue_partial",
+      "bundle": "late_flow",
+      "tag": "search_talk_menu",
+      "expected_effective_state": "talk_dialogue_partial"
+    },
+    {
+      "name": "late_talk_prompt_bottoms_up",
+      "bundle": "late_flow",
+      "tag": "search_talk_options",
+      "expected_effective_state": "talk_prompt_bottoms_up"
+    },
+    {
+      "name": "late_search_choice_menu",
+      "bundle": "late_flow",
+      "tag": "search_talk_c1",
+      "expected_effective_state": "search_choice_menu"
+    },
+    {
+      "name": "late_challenge_intro_table",
+      "bundle": "late_flow",
+      "tag": "search_challenge",
+      "expected_effective_state": "challenge_intro_table"
+    },
+    {
+      "name": "late_bar_round_turn1_challenge_bonus",
+      "bundle": "late_flow",
+      "tag": "challenge_start",
+      "expected_effective_state": "bar_round_turn1_challenge_bonus"
+    },
+    {
+      "name": "late_bar_round_turn2",
+      "bundle": "late_flow",
+      "tag": "c_drank",
+      "expected_effective_state": "bar_round_turn2"
+    },
+    {
+      "name": "late_glass_pick_turn2",
+      "bundle": "late_flow",
+      "tag": "skill_glass_hl",
+      "expected_effective_state": "glass_pick_turn2"
+    },
+    {
+      "name": "late_bar_round_turn3",
+      "bundle": "late_flow",
+      "tag": "c2_sel",
+      "expected_effective_state": "bar_round_turn3"
+    },
+    {
+      "name": "late_drunken_deception_discard_skill_card",
+      "bundle": "late_flow",
+      "tag": "discard_card_sel",
+      "expected_effective_state": "drunken_deception_discard_skill_card"
+    },
+    {
+      "name": "late_rule_change_cutin_water_chaser",
+      "bundle": "late_flow",
+      "tag": "after_rule_accept_b",
+      "expected_effective_state": "rule_change_cutin_water_chaser"
+    },
+    {
+      "name": "late_bar_round_turn4_rule_active",
+      "bundle": "late_flow",
+      "tag": "r2_t4_sel",
+      "expected_effective_state": "bar_round_turn4_rule_active"
+    },
+    {
+      "name": "late_glass_pick_turn4_water_chaser",
+      "bundle": "late_flow",
+      "tag": "r2_t4_grab2",
+      "expected_effective_state": "glass_pick_turn4_water_chaser"
+    },
+    {
+      "name": "late_round_end_dialogue",
+      "bundle": "late_flow",
+      "tag": "end_dlg1",
+      "expected_effective_state": "round_end_dialogue"
+    },
+    {
+      "name": "late_level_result_popup",
+      "bundle": "late_flow",
+      "tag": "end_dlg3",
+      "expected_effective_state": "level_result_popup"
+    },
+    {
+      "name": "late_in_game_pause_menu",
+      "bundle": "late_flow",
+      "tag": "post_d1",
+      "expected_effective_state": "in_game_pause_menu"
+    },
+    {
+      "name": "late_settings_general_pause",
+      "bundle": "late_flow",
+      "tag": "settings_general",
+      "expected_effective_state": "settings_general"
+    },
+    {
+      "name": "late_settings_sound_pause",
+      "bundle": "late_flow",
+      "tag": "settings_language",
+      "expected_effective_state": "settings_sound"
+    },
+    {
+      "name": "late_settings_language_pause",
+      "bundle": "late_flow",
+      "tag": "settings_language_b",
+      "expected_effective_state": "settings_language"
+    },
+    {
+      "name": "late_drunken_deception_deck",
+      "bundle": "late_flow",
+      "tag": "drunken_deception_1",
+      "expected_effective_state": "drunken_deception_deck"
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+{
+  "schema": "dgps4.p49_agent27_audit/1",
+  "reviewer": "agent-27",
+  "tool": "tools/rev/capture/p49_agent27_audit.py",
+  "ledger_file": "tools\\rev\\capture\\p49_agent27_visual_ledger.json",
+  "all_ok": true,
+  "bundles": [
+    {
+      "bundle": "boot_title",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "run_result.records 217 != trace record count 216"
+      ],
+      "checks": {
+        "no_forbidden_raw_files": true,
+        "schema_bundle": true,
+        "exe_sha256": true,
+        "exe_bytes": true,
+        "exe_path_basename": true,
+        "warp_args": true,
+        "windowed_args": true,
+        "trace_seq_contiguous": true,
+        "trace_schema": true,
+        "trace_timestamps_monotonic": true,
+        "trace_t_ms_monotonic": true,
+        "trace_session_exe": true,
+        "trace_process_launch": true,
+        "inputs_sendinput_only": true,
+        "trace_sha256": true,
+        "trace_record_count": true,
+        "trace_screenshot_count": true,
+        "run_result_status": true,
+        "run_result_shots": true,
+        "trace_terminal_process_terminated": true,
+        "shot_count": true,
+        "distinct_pixel_frames": 13,
+        "visual_ledger_reviewed": true
+      },
+      "shots": [
+        {
+          "tag": "01_lang_select",
+          "state": "lang_select",
+          "note": "Language Selection screen (fresh launch, 960x540, no hover)",
+          "trace_seq": 31,
+          "raw_name": "001_01_lang_select.png",
+          "frame_sha256_recomputed": "b1cccd095e34a8e4aad689300419c3250b4bf7f814945406a8760f1af8fc2535",
+          "png_bytes": 49269,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+          "frame_sha256": "b1cccd095e34a8e4aad689300419c3250b4bf7f814945406a8760f1af8fc2535",
+          "pixel_sha256": "875016ea9ad5d607571a62da9ad66e2c10e5bbe686a58bedb2db3d5c64f173c4",
+          "stats": {
+            "mean_luma": 8.185,
+            "std_luma": 32.925,
+            "lit_ratio": 0.06784,
+            "sample_step": 2
+          },
+          "sig_sha256": "ebabb3f429b721d3096edf96e1e486a6cd1f9ed0d2bb67fe85704f122990d681"
+        },
+        {
+          "tag": "02_lang_select_confirm_hover",
+          "state": "lang_select_hover",
+          "note": "Language Selection with Confirm hovered (pink highlight)",
+          "trace_seq": 45,
+          "raw_name": "002_02_lang_select_confirm_hover.png",
+          "frame_sha256_recomputed": "24ec5308614353c14c44fecd0514703836c0956193a3c4b26eb286d423b3edac",
+          "png_bytes": 51572,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+          "frame_sha256": "24ec5308614353c14c44fecd0514703836c0956193a3c4b26eb286d423b3edac",
+          "pixel_sha256": "d25b4ce2d6a4f3bb3f7dc7a4c8dd708ee5e9f7afdbf2ebbeffb51ba5dd21aeaa",
+          "stats": {
+            "mean_luma": 6.768,
+            "std_luma": 29.238,
+            "lit_ratio": 0.06316,
+            "sample_step": 2
+          },
+          "sig_sha256": "752ccc07ab66607d02a3c6f727102c119baccc970658e7c5500c5072adee9269"
+        },
+        {
+          "tag": "03_legal_notice",
+          "state": "legal_notice",
+          "note": "A Request from Hell's Bar legal notice",
+          "trace_seq": 60,
+          "raw_name": "003_03_legal_notice.png",
+          "frame_sha256_recomputed": "20d8cdbeaeb24a9140bae2b4d6a6de9320e74ccc5b7c7378fd5ccd56b9025536",
+          "png_bytes": 31778,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+          "frame_sha256": "20d8cdbeaeb24a9140bae2b4d6a6de9320e74ccc5b7c7378fd5ccd56b9025536",
+          "pixel_sha256": "3269dee90e7b727a859f88d9f6a8902a12e56d2cbea7eba2cf6d25fd09ffb972",
+          "stats": {
+            "mean_luma": 6.48,
+            "std_luma": 35.272,
+            "lit_ratio": 0.0398,
+            "sample_step": 2
+          },
+          "sig_sha256": "94c90693aacf299d6ce8dd40acd2b3278aab3b0c7759fbf034b3449a16d6b6c9"
+        },
+        {
+          "tag": "04_splash_alliance",
+          "state": "splash_alliance",
+          "note": "Alliance Arts boot splash (white logo card) captured at the luma jump",
+          "trace_seq": 75,
+          "raw_name": "004_04_splash_alliance.png",
+          "frame_sha256_recomputed": "5c97c562c7a423c0d70b72fd4fa25465bfb2e8c5bb7dd647b5097ecd5fe21430",
+          "png_bytes": 64242,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+          "frame_sha256": "5c97c562c7a423c0d70b72fd4fa25465bfb2e8c5bb7dd647b5097ecd5fe21430",
+          "pixel_sha256": "14a4a2497b4e77c998e0d07b5beeb73802477814f612facfb68ce52495d39045",
+          "stats": {
+            "mean_luma": 248.974,
+            "std_luma": 25.911,
+            "lit_ratio": 1.0,
+            "sample_step": 2
+          },
+          "sig_sha256": "155ebe3c6fd913507be01d3589fb0949e3a5c9bc2139422f4805fb948af54559"
+        },
+        {
+          "tag": "04b_boot_video_card",
+          "state": "boot_video_card",
+          "note": "Boot video card ('So, you know... shall we say cheers?') with Skip button",
+          "trace_seq": 92,
+          "raw_name": "005_04b_boot_video_card.png",
+          "frame_sha256_recomputed": "986ab33be4baed8e18f6ed3e37944c9417c9190164e3d0b500c43c7b5d0ff81b",
+          "png_bytes": 432754,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+          "frame_sha256": "986ab33be4baed8e18f6ed3e37944c9417c9190164e3d0b500c43c7b5d0ff81b",
+          "pixel_sha256": "f2b514d1167aa1e8975175adafd95168a4fd4655f79f3238ea491cc0705b0bdc",
+          "stats": {
+            "mean_luma": 60.592,
+            "std_luma": 44.24,
+            "lit_ratio": 0.66108,
+            "sample_step": 2
+          },
+          "sig_sha256": "ab9aebbc748a1fd086a93889df0d0cb294c7d9b027e4861e9035c3412b841cf7",
+          "corrected_note": "Boot video card: red/black stylized artwork with large green 'Drink' script lettering, small bracketed overlay text and a Skip button; the quoted subtitle line is not visible in this captured frame.",
+          "visually_corrected": true
+        },
+        {
+          "tag": "05_title",
+          "state": "title",
+          "note": "Title screen (New Game, Continue disabled, Settings, Quit Game)",
+          "trace_seq": 107,
+          "raw_name": "006_05_title.png",
+          "frame_sha256_recomputed": "c67d5f509f13bce421f0aa472d199ed4f21e9e1bf8e204a075467d2be28ca776",
+          "png_bytes": 564499,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+          "frame_sha256": "c67d5f509f13bce421f0aa472d199ed4f21e9e1bf8e204a075467d2be28ca776",
+          "pixel_sha256": "22b27bf3cdb14d33c91a8e5ad1e3b41777d7a563739858ba71981833fe7c6e95",
+          "stats": {
+            "mean_luma": 41.061,
+            "std_luma": 34.6,
+            "lit_ratio": 0.69437,
+            "sample_step": 2
+          },
+          "sig_sha256": "4278139a1ee4feb9aa23b2101c9146c049f43d25618e89b74a1eaf1a319e7306"
+        },
+        {
+          "tag": "06_settings_general",
+          "state": "settings_general",
+          "note": "Settings dialog - General Settings tab",
+          "trace_seq": 122,
+          "raw_name": "007_06_settings_general.png",
+          "frame_sha256_recomputed": "bb7dcb717368d2ff56c356f29db0ed11c68133394a15eb966734848390e88ff5",
+          "png_bytes": 351459,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+          "frame_sha256": "bb7dcb717368d2ff56c356f29db0ed11c68133394a15eb966734848390e88ff5",
+          "pixel_sha256": "e3fd9c302587af05844defd0070a14eed2fedf8ed9e80884e76b5fbd9fecc5b4",
+          "stats": {
+            "mean_luma": 34.515,
+            "std_luma": 45.762,
+            "lit_ratio": 0.42614,
+            "sample_step": 2
+          },
+          "sig_sha256": "c78f03b9dae4d5f2cb341edc6bd7270ccda6021e3273a64991ab22236801eb33"
+        },
+        {
+          "tag": "07_settings_sound",
+          "state": "settings_sound",
+          "note": "Settings dialog - Sound Settings tab",
+          "trace_seq": 137,
+          "raw_name": "008_07_settings_sound.png",
+          "frame_sha256_recomputed": "ef5417ec01549673ac1cbad72c647afb154c0a09aa16d8168654fe54413ee11b",
+          "png_bytes": 364474,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+          "frame_sha256": "ef5417ec01549673ac1cbad72c647afb154c0a09aa16d8168654fe54413ee11b",
+          "pixel_sha256": "cae339cfb320ddfbd94a719f628d453878bbc77e4f58e18d09d1ea70428280f1",
+          "stats": {
+            "mean_luma": 37.84,
+            "std_luma": 39.684,
+            "lit_ratio": 0.55212,
+            "sample_step": 2
+          },
+          "sig_sha256": "fe1f685e4955de08c3e92523b1cc568818b17cfae80a9f5c12abe461454c3622"
+        },
+        {
+          "tag": "08_settings_language",
+          "state": "settings_language",
+          "note": "Settings dialog - Language Settings tab (15 languages, English selected)",
+          "trace_seq": 152,
+          "raw_name": "009_08_settings_language.png",
+          "frame_sha256_recomputed": "ca2ca40154778d711e1bc2de396fa5d8a0f42d9f064b7838df07685a9b1f2d2a",
+          "png_bytes": 407796,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+          "frame_sha256": "ca2ca40154778d711e1bc2de396fa5d8a0f42d9f064b7838df07685a9b1f2d2a",
+          "pixel_sha256": "27eda8ae3cec459e3d2fa94703f510bd0a96c676c1d83aa403dd95d39d17123c",
+          "stats": {
+            "mean_luma": 41.056,
+            "std_luma": 39.548,
+            "lit_ratio": 0.5958,
+            "sample_step": 2
+          },
+          "sig_sha256": "8aa9c6ba14bac4d8a3b691bdcb0f7a8a60327b4866ac9251a0398e49a4e1c114"
+        },
+        {
+          "tag": "09_title_after_settings",
+          "state": "title",
+          "note": "Title screen after Back from Settings",
+          "trace_seq": 167,
+          "raw_name": "010_09_title_after_settings.png",
+          "frame_sha256_recomputed": "e90fb1540a4cc2eace34ce3cbaee3c6f79860618b1d25456346cd406fe1182b2",
+          "png_bytes": 566782,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+          "frame_sha256": "e90fb1540a4cc2eace34ce3cbaee3c6f79860618b1d25456346cd406fe1182b2",
+          "pixel_sha256": "263bef009a2231dd0b47efd997cda60edfdc5b0f457c29cc869215e2ea7b9eb8",
+          "stats": {
+            "mean_luma": 40.91,
+            "std_luma": 34.295,
+            "lit_ratio": 0.69608,
+            "sample_step": 2
+          },
+          "sig_sha256": "fefd1effccbfb48648dc69cbb4c841b40bb47104bc868ed389a2e5be38b0cd43"
+        },
+        {
+          "tag": "10_difficulty",
+          "state": "difficulty",
+          "note": "Difficulty prompt after New Game (Straight selected, Level 1/20)",
+          "trace_seq": 182,
+          "raw_name": "011_10_difficulty.png",
+          "frame_sha256_recomputed": "09bc06bcb4c97c973abf4b4bc14e2a1537d104c4e8eddb9be499baf3f5466a15",
+          "png_bytes": 416749,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+          "frame_sha256": "09bc06bcb4c97c973abf4b4bc14e2a1537d104c4e8eddb9be499baf3f5466a15",
+          "pixel_sha256": "61a971abaaaff2c8072843daf5c34df1290b0b44d6478f76b09191c381af3998",
+          "stats": {
+            "mean_luma": 34.537,
+            "std_luma": 43.182,
+            "lit_ratio": 0.47877,
+            "sample_step": 2
+          },
+          "sig_sha256": "3d745be811bb2192a23d9d484aceb894ae2a9fb15efd0388c8e1521654140eeb"
+        },
+        {
+          "tag": "11_opening_quote",
+          "state": "opening_quote",
+          "note": "Opening quote page ('Abandon all despair, ye who enter here.')",
+          "trace_seq": 198,
+          "raw_name": "012_11_opening_quote.png",
+          "frame_sha256_recomputed": "f90a628d3692e3c8e824846743a291bf8aa9b7f71413ffa02d5f69f8b6c96ba2",
+          "png_bytes": 315313,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+          "frame_sha256": "f90a628d3692e3c8e824846743a291bf8aa9b7f71413ffa02d5f69f8b6c96ba2",
+          "pixel_sha256": "de0e42d3a621d235a6e0d731a9fb7b1c4419c4e5a11d21c2abd7f083a9b7e769",
+          "stats": {
+            "mean_luma": 20.764,
+            "std_luma": 29.272,
+            "lit_ratio": 0.30241,
+            "sample_step": 2
+          },
+          "sig_sha256": "4ba54e8b62559139d887f9b8efb384eda5e013f90bf184c5eb2801d2b56d4492",
+          "corrected_state": "opening_cutscene_partial",
+          "corrected_note": "Opening cutscene mid-typewriter: partial dialogue 'Oh, I'm s' over character CG with Skip button; this is the same event scene as the next shot, not an opening quote page.",
+          "visually_corrected": true
+        },
+        {
+          "tag": "12_opening_cutscene",
+          "state": "opening_cutscene",
+          "note": "Opening cutscene page ('I love you. I love you') with Skip button",
+          "trace_seq": 212,
+          "raw_name": "013_12_opening_cutscene.png",
+          "frame_sha256_recomputed": "1e12d47b8f0840b9f055cd5a0ac39452d6d0dae52f7f45ad455611e4a9122f6d",
+          "png_bytes": 321853,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+          "frame_sha256": "1e12d47b8f0840b9f055cd5a0ac39452d6d0dae52f7f45ad455611e4a9122f6d",
+          "pixel_sha256": "5511815db7554ddf195cb58733d5e3f5f0c2a622d5228bbda39286df48ef61c0",
+          "stats": {
+            "mean_luma": 21.76,
+            "std_luma": 32.395,
+            "lit_ratio": 0.30778,
+            "sample_step": 2
+          },
+          "sig_sha256": "c383b7d2bbeeef8e2722dc8697caad8ac922eaece334e867977af6dfee79dab9",
+          "corrected_note": "Opening cutscene complete dialogue: 'Oh, I'm so happy, Darling! I've been waiting for you for so, so long!' over character CG with continue arrow and Skip button.",
+          "visually_corrected": true
+        }
+      ],
+      "name": "p49_boot_title_960x540",
+      "kind": "plan",
+      "description": "Fresh-launch WARP capture: Language Select -> Confirm -> legal notice -> Alliance Arts splash/boot video card -> Title -> Settings General/Sound/Language -> Title -> New Game -> Difficulty -> opening quote -> opening cutscene (960x540); every transition gated closed-loop on 16x9 luma reference signatures",
+      "host": "runnervm4wwbs",
+      "user": "runneradmin",
+      "fresh_userdata": true,
+      "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+      "env": {
+        "host": "runnervm4wwbs",
+        "user": "runneradmin",
+        "screen": [
+          1024,
+          768
+        ],
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+        "producer": "p49_capture.py"
+      },
+      "shot_count": 13,
+      "distinct_pixel_frames": 13,
+      "total_png_bytes": 3938540,
+      "max_png_bytes": 566782,
+      "trace": {
+        "bytes": 65469,
+        "records": 216,
+        "sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+        "types": {
+          "focus": 24,
+          "input": 11,
+          "poll": 32,
+          "process_launch": 1,
+          "process_terminated": 1,
+          "screenshot": 13,
+          "session_end": 1,
+          "session_start": 1,
+          "step_begin": 51,
+          "step_end": 51,
+          "step_result": 13,
+          "userdata_reset": 1,
+          "wait_done": 14,
+          "window_found": 1,
+          "window_positioned": 1
+        },
+        "screenshots_in_trace": 13,
+        "sessions": 1,
+        "launches": 1,
+        "inputs": 11,
+        "input_modes": [
+          "sendinput"
+        ],
+        "seq_contiguous": true,
+        "timestamps_monotonic": true
+      },
+      "inputs": {
+        "count": 11,
+        "modes": [
+          "sendinput"
+        ],
+        "actions": {
+          "key": 2,
+          "mouse": 9
+        }
+      },
+      "run_result": {
+        "status": "ok",
+        "error": null,
+        "shots": 13,
+        "records": 217,
+        "elapsed_ms": 102415,
+        "finished_utc": "2026-12-30T09:05:37.647Z"
+      },
+      "visual_review": {
+        "reviewed_tags": 13,
+        "corrections_applied": 4,
+        "ledger_sha256": "14ea349d6b110638fa7cd676560059805a8ab63580aee6b8d9500d5e672467fa"
+      },
+      "corrections": [
+        {
+          "bundle": "boot_title",
+          "tag": "04b_boot_video_card",
+          "field": "note",
+          "manifest_value": "Boot video card ('So, you know... shall we say cheers?') with Skip button",
+          "corrected_value": "Boot video card: red/black stylized artwork with large green 'Drink' script lettering, small bracketed overlay text and a Skip button; the quoted subtitle line is not visible in this captured frame.",
+          "observed": "Decoded frame 005_04b_boot_video_card.png shows red/black graphic artwork with large stylized green 'Drink' script, small bracketed overlay strings (e.g. '[(PGST)OP]') and a Skip button at bottom-right; the quoted line 'So, you know... shall we say cheers?' does not appear anywhere in the frame."
+        },
+        {
+          "bundle": "boot_title",
+          "tag": "11_opening_quote",
+          "field": "state",
+          "manifest_value": "opening_quote",
+          "corrected_value": "opening_cutscene_partial",
+          "observed": "Decoded frame 012_11_opening_quote.png shows the event-scene CG frame with partial text \"Oh, I'm s\" and a Skip button. It differs from frame 013 only in the typewriter text area (bounding box x=348..633, y=92..133). Trace seq 192 matched the owner's 11_opening_quote reference at MAD 0.019 only after the difficulty confirm transitioned into this cutscene; the claimed 'Abandon all despair' text is absent."
+        },
+        {
+          "bundle": "boot_title",
+          "tag": "11_opening_quote",
+          "field": "note",
+          "manifest_value": "Opening quote page ('Abandon all despair, ye who enter here.')",
+          "corrected_value": "Opening cutscene mid-typewriter: partial dialogue 'Oh, I'm s' over character CG with Skip button; this is the same event scene as the next shot, not an opening quote page.",
+          "observed": "Decoded frame 012_11_opening_quote.png shows the event-scene CG frame with partial text \"Oh, I'm s\" and a Skip button. It differs from frame 013 only in the typewriter text area (bounding box x=348..633, y=92..133). Trace seq 192 matched the owner's 11_opening_quote reference at MAD 0.019 only after the difficulty confirm transitioned into this cutscene; the claimed 'Abandon all despair' text is absent."
+        },
+        {
+          "bundle": "boot_title",
+          "tag": "12_opening_cutscene",
+          "field": "note",
+          "manifest_value": "Opening cutscene page ('I love you. I love you') with Skip button",
+          "corrected_value": "Opening cutscene complete dialogue: 'Oh, I'm so happy, Darling! I've been waiting for you for so, so long!' over character CG with continue arrow and Skip button.",
+          "observed": "Decoded frame 013_12_opening_cutscene.png shows the full two-line line above with a continue arrow after 'long!' and the Skip button. The note's quoted words 'I love you. I love you' are not visible."
+        }
+      ],
+      "effective_labels": {
+        "01_lang_select": "lang_select",
+        "02_lang_select_confirm_hover": "lang_select_hover",
+        "03_legal_notice": "legal_notice",
+        "04_splash_alliance": "splash_alliance",
+        "04b_boot_video_card": "boot_video_card",
+        "05_title": "title",
+        "06_settings_general": "settings_general",
+        "07_settings_sound": "settings_sound",
+        "08_settings_language": "settings_language",
+        "09_title_after_settings": "title",
+        "10_difficulty": "difficulty",
+        "11_opening_quote": "opening_cutscene_partial",
+        "12_opening_cutscene": "opening_cutscene"
+      }
+    },
+    {
+      "bundle": "late_flow",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "checks": {
+        "no_forbidden_raw_files": true,
+        "schema_bundle": true,
+        "exe_sha256": true,
+        "exe_bytes": true,
+        "exe_path_basename": true,
+        "warp_args": true,
+        "windowed_args": true,
+        "trace_seq_contiguous": true,
+        "trace_schema": true,
+        "trace_timestamps_monotonic": true,
+        "trace_t_ms_monotonic": true,
+        "trace_session_exe": true,
+        "trace_process_launch": true,
+        "inputs_sendinput_only": true,
+        "trace_sha256": true,
+        "trace_record_count": true,
+        "trace_screenshot_count": true,
+        "run_result_status": true,
+        "run_result_shots": true,
+        "trace_terminal_process_terminated": true,
+        "shot_count": true,
+        "distinct_pixel_frames": 21,
+        "visual_ledger_reviewed": true
+      },
+      "shots": [
+        {
+          "tag": "probe_title2",
+          "state": "title_continue_available",
+          "note": "Title screen Ver.1.0.2 with New Game / Continue (red, seeded save present) / Settings / Quit Game / CREDITS; seeded Continue route starts here.",
+          "trace_seq": 33,
+          "raw_name": "003_probe_title2.png",
+          "frame_sha256_recomputed": "3b2e65ed835279975476f79ba58bdf43e5aa773897996e99d98f3ac12aea1870",
+          "png_bytes": 534456,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "029c142171efa7ab978c8145675d977dc2def0753363442fff64cc14b88affdc",
+          "frame_sha256": "3b2e65ed835279975476f79ba58bdf43e5aa773897996e99d98f3ac12aea1870",
+          "pixel_sha256": "55d1792206fcc148292e7b42a328a5fa1b987d632a3ac273d473048b39996f98",
+          "stats": {
+            "mean_luma": 38.971,
+            "std_luma": 34.469,
+            "lit_ratio": 0.64657,
+            "sample_step": 2
+          },
+          "sig_sha256": "b2838faf66beed0000d330cf219c232625788adf6ae72ca39dab3f203d8ae649"
+        },
+        {
+          "tag": "probe_continue",
+          "state": "bar_explore_round2",
+          "note": "Post-Continue in-game exploration: 'Level 1 Round 2' banner, bar scene, ESC button.",
+          "trace_seq": 44,
+          "raw_name": "004_probe_continue.png",
+          "frame_sha256_recomputed": "22b7d81ee1d12d844c3aaef7d70bb4483624f141283f70ff404b514a8b5baf3a",
+          "png_bytes": 769809,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "e51691e1db76f964ef31236cfa01a86dbfff8602501e2b4a463250c38011d07d",
+          "frame_sha256": "22b7d81ee1d12d844c3aaef7d70bb4483624f141283f70ff404b514a8b5baf3a",
+          "pixel_sha256": "5fad2821c1f02f8bead17d8079aa372a22f6476b2388c03acd8f84874781cb1a",
+          "stats": {
+            "mean_luma": 38.526,
+            "std_luma": 49.923,
+            "lit_ratio": 0.43085,
+            "sample_step": 2
+          },
+          "sig_sha256": "892da90cede3af04c94a4c3178083cc248eaf16f96c9c420d54cc82b0f69b2e7"
+        },
+        {
+          "tag": "search_talk_menu",
+          "state": "talk_dialogue_bottom",
+          "note": "Talk dialogue with NPC: 'Bottom' (before the Search choice menu).",
+          "trace_seq": 73,
+          "raw_name": "007_search_talk_menu.png",
+          "frame_sha256_recomputed": "b31bca426ba080c062d7e8f34ef7ccb616f15cea1c54bc425edeba06cc3b8485",
+          "png_bytes": 700470,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "4dc7eb8cb4b3a1f8866096e3c416b6ed3d906f2ac8b24ea02f0c855867b8e4a1",
+          "frame_sha256": "b31bca426ba080c062d7e8f34ef7ccb616f15cea1c54bc425edeba06cc3b8485",
+          "pixel_sha256": "a4a60c0e6beeda616064f24481690ba12a7328bd758c10078d7efb340dbbf200",
+          "stats": {
+            "mean_luma": 72.146,
+            "std_luma": 67.361,
+            "lit_ratio": 0.59205,
+            "sample_step": 2
+          },
+          "sig_sha256": "8e4f469b83c77206f4ea523d11f4f06bcdb682509e9ed9153e4f5d3d5e33e690",
+          "corrected_state": "talk_dialogue_partial",
+          "corrected_note": "Search-mode talk dialogue mid-typewriter: partial prompt 'Bottom' (prefix of the next frame's 'Bottoms up.') over the full-screen NPC portrait; no choices yet.",
+          "visually_corrected": true
+        },
+        {
+          "tag": "search_talk_options",
+          "state": "talk_prompt_bottoms_up",
+          "note": "Talk prompt 'Bottoms up.' with continue arrow before action choices.",
+          "trace_seq": 80,
+          "raw_name": "008_search_talk_options.png",
+          "frame_sha256_recomputed": "17d456196a8fddd3c58114f734b216ca362f39f16c5800f05937fa6f0c13bac2",
+          "png_bytes": 707482,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "98bb78089b080592b28019e575801acaee00fe8c58668eb16d2c09b576127425",
+          "frame_sha256": "17d456196a8fddd3c58114f734b216ca362f39f16c5800f05937fa6f0c13bac2",
+          "pixel_sha256": "b804ded9219eccd7d582add413681351c97435ec7f5da18da18add23b440f1ed",
+          "stats": {
+            "mean_luma": 71.534,
+            "std_luma": 67.105,
+            "lit_ratio": 0.58607,
+            "sample_step": 2
+          },
+          "sig_sha256": "1b400c25a8a8ecc312a4b95eff375d0c8b9a4771c94f75825c4b2b4ec1fae80f"
+        },
+        {
+          "tag": "search_talk_c1",
+          "state": "search_choice_menu",
+          "note": "Search-mode choice menu under 'Bottoms up.': Challenge Femme / Continue Exploring / One Drink, One Chat (hover).",
+          "trace_seq": 88,
+          "raw_name": "009_search_talk_c1.png",
+          "frame_sha256_recomputed": "77fccc8dbb45a618e1237e9d6cd6fec910ffd9baefe3a2e9a9c5ee08cdc4d2e3",
+          "png_bytes": 695697,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "e3d78834e6d783715adcd39d223e6640d07d94c677894f6704b486bce81d28b6",
+          "frame_sha256": "77fccc8dbb45a618e1237e9d6cd6fec910ffd9baefe3a2e9a9c5ee08cdc4d2e3",
+          "pixel_sha256": "fcda9a0ce32a7f0526d6e6230ca64110ba0a1c80554542e537852e82ab089f42",
+          "stats": {
+            "mean_luma": 73.52,
+            "std_luma": 66.261,
+            "lit_ratio": 0.60799,
+            "sample_step": 2
+          },
+          "sig_sha256": "2aa6da5e3aa632f2be47680883c6c43098959522700abcf58dd0b6fac9e5ccae"
+        },
+        {
+          "tag": "search_challenge",
+          "state": "challenge_intro_table",
+          "note": "Bar table after selecting Challenge Femme: FEMALE 0 / YOU 0, 12/15 counters and hint card.",
+          "trace_seq": 99,
+          "raw_name": "010_search_challenge.png",
+          "frame_sha256_recomputed": "c3ff579ed6c3fff5916cc1a3bbde6213e32cbd8dec3b71b4af56ee4a6aee229a",
+          "png_bytes": 641629,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "00c588c72edc34c0917c0594f9ef566fdd0365cd13d14e6dde1bf02ce5638da0",
+          "frame_sha256": "c3ff579ed6c3fff5916cc1a3bbde6213e32cbd8dec3b71b4af56ee4a6aee229a",
+          "pixel_sha256": "7ffe783adb57e14a373f7627b3889bc77316e8c0c1cc2f775ecb45a767606cc9",
+          "stats": {
+            "mean_luma": 33.438,
+            "std_luma": 38.284,
+            "lit_ratio": 0.4238,
+            "sample_step": 2
+          },
+          "sig_sha256": "9d6bbe638c34097ab861f81729924445b313d5c21e575adaa1002b8096e7227f"
+        },
+        {
+          "tag": "challenge_start",
+          "state": "bar_round_turn1_challenge_bonus",
+          "note": "Turn 1 drink round: bottles 5 5 1, Challenge Bonus Base 11 x1.5 (+16), score 150, Change 0, Lock In, Level 1 Round 2.",
+          "trace_seq": 110,
+          "raw_name": "011_challenge_start.png",
+          "frame_sha256_recomputed": "52bf73d1837c7c1af3d4eef3f9c096e269381ead62bb9620782ff01142b05fa8",
+          "png_bytes": 737492,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "02394d76b02ad1d259ae74504defb3a9007214c3f115cfd6095e286595cb46be",
+          "frame_sha256": "52bf73d1837c7c1af3d4eef3f9c096e269381ead62bb9620782ff01142b05fa8",
+          "pixel_sha256": "d28c4233b3624fd5b7946fd86ad4dd6548c1037a2047268fea6c47e2e4b0d8eb",
+          "stats": {
+            "mean_luma": 70.669,
+            "std_luma": 68.082,
+            "lit_ratio": 0.68694,
+            "sample_step": 2
+          },
+          "sig_sha256": "deed8199fa8af25534619b73f7a6059c140b5402e266fe439a1c27e47c8ebfdc"
+        },
+        {
+          "tag": "c_drank",
+          "state": "bar_round_turn2",
+          "note": "Turn 2 drink round: 'So, which one do...', bottles 5 5 1, score 166, FEMALE 1 / YOU 1, 12/15, Challenge Bonus +16.",
+          "trace_seq": 246,
+          "raw_name": "027_c_drank.png",
+          "frame_sha256_recomputed": "9f84f9c76eb269bf057e899f3f1c9fc5085170a83e609982631c2d308b6dd0b5",
+          "png_bytes": 731853,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "c15616228d0218bd3140e2aa9be0e7372b8af54cc8f690e8349f4b24f0e0947d",
+          "frame_sha256": "9f84f9c76eb269bf057e899f3f1c9fc5085170a83e609982631c2d308b6dd0b5",
+          "pixel_sha256": "638206fbbceb31ccd6e3bbee4611f25675c168e1b361e125442f4026c4dd08d5",
+          "stats": {
+            "mean_luma": 69.436,
+            "std_luma": 67.093,
+            "lit_ratio": 0.68532,
+            "sample_step": 2
+          },
+          "sig_sha256": "63ff54209f07aaa6af31fdd75d316cb09d0a590dcabf6723ecf648914bad8bd6"
+        },
+        {
+          "tag": "skill_glass_hl",
+          "state": "glass_pick_turn2",
+          "note": "Turn 2 glass pick: three ? glasses, 'Let's make each other feel good, okay?', Choose button, View Status, FEMALE 2 / YOU 1.",
+          "trace_seq": 292,
+          "raw_name": "033_skill_glass_hl.png",
+          "frame_sha256_recomputed": "1dd832c4bc44ed1aed5cfdc0bfbc36c63eea1ba433a0ce090c5004cac3957186",
+          "png_bytes": 732510,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "6addb3fcca1c8ba7d9dffcf9afd7f35f8fd03989d6d4ba3d753bb69783f87a62",
+          "frame_sha256": "1dd832c4bc44ed1aed5cfdc0bfbc36c63eea1ba433a0ce090c5004cac3957186",
+          "pixel_sha256": "f0f967518cbdb72daf423543abfeeec942b0eaf99fa1f1e551c4f604018514b7",
+          "stats": {
+            "mean_luma": 52.82,
+            "std_luma": 59.697,
+            "lit_ratio": 0.52698,
+            "sample_step": 2
+          },
+          "sig_sha256": "ca4a962da17e4adcc7889cb467f9a4de6b6c72abcac36fcef88d6861342b3e2b"
+        },
+        {
+          "tag": "c2_sel",
+          "state": "bar_round_turn3",
+          "note": "Turn 3 drink round: bottles 1 1 1, score 182, FEMALE 6 / YOU 2, Challenge Bonus Base 3 x2 (+6), Lock In.",
+          "trace_seq": 331,
+          "raw_name": "038_c2_sel.png",
+          "frame_sha256_recomputed": "42e0aede42d922669b126414be60838e5c05b00f5890a032cf13d3d36abf4503",
+          "png_bytes": 692781,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "8851d884b6f7a8698997048fca0296010bc2542089100b6c586d6e238a233683",
+          "frame_sha256": "42e0aede42d922669b126414be60838e5c05b00f5890a032cf13d3d36abf4503",
+          "pixel_sha256": "978a4de39287e3fd5f6a3720895ce6aaddaa6285b9aa6159f844ff928c89402d",
+          "stats": {
+            "mean_luma": 67.096,
+            "std_luma": 67.913,
+            "lit_ratio": 0.65668,
+            "sample_step": 2
+          },
+          "sig_sha256": "37066cf33989a06ed735027e9b835644d1459edd384a30a9cf84ab0e2956dfb8"
+        },
+        {
+          "tag": "discard_card_sel",
+          "state": "drunken_deception_discard_skill_card",
+          "note": "Drunken Deception / Hand Size Limit Exceeded discarding screen: three cards, selected skill card 'Check Lv. 1 - Light a fire to check the contents of a glass. Required Intoxication: 1', Discard (1/1), score 188.",
+          "trace_seq": 430,
+          "raw_name": "050_discard_card_sel.png",
+          "frame_sha256_recomputed": "610bda0f020d1de1ee8120454a70793fa45fd0064d3fbf3da268366528284bc9",
+          "png_bytes": 499317,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "379b68bb8a9e781f20b82ec9d6516f34cb69fd2c8413bf73a21856fbfcaf1e60",
+          "frame_sha256": "610bda0f020d1de1ee8120454a70793fa45fd0064d3fbf3da268366528284bc9",
+          "pixel_sha256": "370c741b8e9bc8a03d42ac2151ac623759627f24106b692d4dcb34aed986eb01",
+          "stats": {
+            "mean_luma": 33.014,
+            "std_luma": 41.799,
+            "lit_ratio": 0.43564,
+            "sample_step": 2
+          },
+          "sig_sha256": "b712e2ce851339a00ccd2da3b3a9fcd910aa16a62c37e59cb9e811fc39d7ef24"
+        },
+        {
+          "tag": "after_rule_accept_b",
+          "state": "rule_change_cutin_water_chaser",
+          "note": "Rule Change cut-in 'This is what you wanted, isn't it?' with Rule Change: Water Chaser ('Water' will be added to the battle options. Its default ABV is -3.).",
+          "trace_seq": 475,
+          "raw_name": "056_after_rule_accept_b.png",
+          "frame_sha256_recomputed": "e915b070e1041114defbed08b4c439995483a000a8c6b363fbc1b62581d74fc5",
+          "png_bytes": 563763,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "37bab772924205aad054911a00b9b53d2955ab45c3fab2f63f335c595b5f53b7",
+          "frame_sha256": "e915b070e1041114defbed08b4c439995483a000a8c6b363fbc1b62581d74fc5",
+          "pixel_sha256": "3a5068bc63c62f1a932008d1901193a5703a611b7e99a369a9207de6011cebcc",
+          "stats": {
+            "mean_luma": 47.441,
+            "std_luma": 52.461,
+            "lit_ratio": 0.55397,
+            "sample_step": 2
+          },
+          "sig_sha256": "154a761b9f731334ee1e013e4fadda5509b16e1a68c64092fc6ee2dcac851d34"
+        },
+        {
+          "tag": "r2_t4_sel",
+          "state": "bar_round_turn4_rule_active",
+          "note": "Turn 4 drink round: 'You like a thrill, don't you?', Water Chaser rule active, bottles 5 1 -3, score 208, Challenge Bonus +3, View Hand showing Hellmouth, Lock In.",
+          "trace_seq": 490,
+          "raw_name": "058_r2_t4_sel.png",
+          "frame_sha256_recomputed": "f84e33ec69c3cbba5050e2dfe8ddda634dc094d01125f1584830e19b41284fec",
+          "png_bytes": 700595,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "a971618d0620faf64abe499d380e54b6a6f5ed1b3d7b8c146c58d1f47fc2ec79",
+          "frame_sha256": "f84e33ec69c3cbba5050e2dfe8ddda634dc094d01125f1584830e19b41284fec",
+          "pixel_sha256": "085c64742fbf0d1019cab763b93f7740105eacd040be60c81ff581bfe8595c46",
+          "stats": {
+            "mean_luma": 71.01,
+            "std_luma": 70.276,
+            "lit_ratio": 0.67104,
+            "sample_step": 2
+          },
+          "sig_sha256": "ca5c82be3ea619b25f0daa919df0d0c4a81886dc492c57863f867e61ba36b71c"
+        },
+        {
+          "tag": "r2_t4_grab2",
+          "state": "glass_pick_turn4_water_chaser",
+          "note": "Turn 4 glass pick with Water Chaser rule and Rule Change dialog, FEMALE 11 / YOU 6 12/12, hand holding chosen glass.",
+          "trace_seq": 567,
+          "raw_name": "068_r2_t4_grab2.png",
+          "frame_sha256_recomputed": "08e6b9ef91747e7acd994e78de96998018963697e1d030eebbc030c2c8f2d921",
+          "png_bytes": 635744,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "ca3bda338b2cbe0894de4cbc3013ae9a21f24de5a59774ad44e6bdf6b064996f",
+          "frame_sha256": "08e6b9ef91747e7acd994e78de96998018963697e1d030eebbc030c2c8f2d921",
+          "pixel_sha256": "d0307d3f8691a344fa249547a45db07cb4f7d69d696807790d5c5ca284b358d0",
+          "stats": {
+            "mean_luma": 60.534,
+            "std_luma": 65.019,
+            "lit_ratio": 0.57191,
+            "sample_step": 2
+          },
+          "sig_sha256": "c59be3e79e394fbb15a476476c16f7c23da0f36561dfd594ff52518fbc546bf4"
+        },
+        {
+          "tag": "end_dlg1",
+          "state": "round_end_dialogue",
+          "note": "Round-end dialogue 'You beat me again, Darling...', FEMALE 13 / YOU 0 12/12, score 243, Rule Change Water Chaser dialog.",
+          "trace_seq": 598,
+          "raw_name": "072_end_dlg1.png",
+          "frame_sha256_recomputed": "a43b6713d3abb1495fea437b637168afd072cdfdfc4e79cbee0246e4fa0af74a",
+          "png_bytes": 769951,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "09fe7a80ae706e96052fbfc6f7a2e813c4798b3a64f8d00a5e36629c8cda344c",
+          "frame_sha256": "a43b6713d3abb1495fea437b637168afd072cdfdfc4e79cbee0246e4fa0af74a",
+          "pixel_sha256": "e212d189684245a185a19c895ddbce9705dd1fb115d8f27d3f37924174c6c721",
+          "stats": {
+            "mean_luma": 56.36,
+            "std_luma": 58.074,
+            "lit_ratio": 0.60434,
+            "sample_step": 2
+          },
+          "sig_sha256": "19e58aafe6d4594cbc26e138ac1ce66876e33b7747c9ffda850b3faba522cec6"
+        },
+        {
+          "tag": "end_dlg3",
+          "state": "level_result_popup",
+          "note": "Level Result popup: LEVEL 1/20, 9/30, Max Intoxication 15, Starting Hand Size 00, Max Hand Size 02, Lives 00, OK; Autosave Complete.",
+          "trace_seq": 614,
+          "raw_name": "074_end_dlg3.png",
+          "frame_sha256_recomputed": "c2e30e17153d9237b3dcd83b148c027a87ce846543ec5fa61a5c8072bc566ddc",
+          "png_bytes": 225089,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "108c20286eda0d8400e2a21aa01d71d9b5de97bad99ccef34bd1892de2cbd29f",
+          "frame_sha256": "c2e30e17153d9237b3dcd83b148c027a87ce846543ec5fa61a5c8072bc566ddc",
+          "pixel_sha256": "da15d95df621c6204a880296e8070c109f3cd67d6fd963bce0fe3ca291dce362",
+          "stats": {
+            "mean_luma": 19.519,
+            "std_luma": 38.915,
+            "lit_ratio": 0.27114,
+            "sample_step": 2
+          },
+          "sig_sha256": "6971cf487fa143685ee300688a03aa3b27f1762ed73cdf768e0f4ff1628ca475"
+        },
+        {
+          "tag": "post_d1",
+          "state": "in_game_pause_menu",
+          "note": "In-game pause MENU: score 243, 'A little break, then.', Level 1 Round 3, Level 1/20, Drunken Deception / Settings / Title Screen / Quit Game / Back.",
+          "trace_seq": 653,
+          "raw_name": "079_post_d1.png",
+          "frame_sha256_recomputed": "809b690e2be4ee8acefb2af46a956fd53f77432438bb737ea97061996352f813",
+          "png_bytes": 411409,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "e7f93ca5bb2f3064d28228cbae8830ca48989d1984a7a91807fac7607553e837",
+          "frame_sha256": "809b690e2be4ee8acefb2af46a956fd53f77432438bb737ea97061996352f813",
+          "pixel_sha256": "7019081ace120dc8e6b119c083c4dab8a17d2bb514260dc449322229b60e3ef4",
+          "stats": {
+            "mean_luma": 40.583,
+            "std_luma": 44.448,
+            "lit_ratio": 0.57088,
+            "sample_step": 2
+          },
+          "sig_sha256": "d232a16689cbb20bf195942062d6c62fe564ee49fa65cdc88b546a8265867deb"
+        },
+        {
+          "tag": "settings_general",
+          "state": "settings_general",
+          "note": "Pause Settings > General Settings tab: Graphics Quality LOW, Display BORDERLESS, Resolution 960x720, Frame Rate 30FPS, Special Effects On, Text Speed Normal, Camera Sensitivity 30, Invert Camera Off, Exploration FOV 80, Movement Speed 100%, Keyboard QWERTY.",
+          "trace_seq": 677,
+          "raw_name": "082_settings_general.png",
+          "frame_sha256_recomputed": "5702366de3885da52f61d4d11e58a384d4013ea912c447fd5cb6f3f06c70abb5",
+          "png_bytes": 355081,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "64ba41c156f56b62dfc0d1ba9f57790a08d9087ca6adbbcfc25372de1777334d",
+          "frame_sha256": "5702366de3885da52f61d4d11e58a384d4013ea912c447fd5cb6f3f06c70abb5",
+          "pixel_sha256": "14d5c967216e51735c731abecc4c15ae965e4fca7fc2f12c4ab8ae21aa062770",
+          "stats": {
+            "mean_luma": 34.157,
+            "std_luma": 45.37,
+            "lit_ratio": 0.42769,
+            "sample_step": 2
+          },
+          "sig_sha256": "6767e29724c1f2541f798852a8c161637a9f4334e7a4230eca634cbf28b27b94"
+        },
+        {
+          "tag": "settings_language",
+          "state": "settings_sound",
+          "note": "Pause Settings > Sound Settings tab: Master Volume 100, Sound Effects 100, Music 100, Voice 100.",
+          "trace_seq": 693,
+          "raw_name": "084_settings_language.png",
+          "frame_sha256_recomputed": "78ce1434fbe197095e0df47e41b2736ace260c3d6d6d34b37a986125002c82c7",
+          "png_bytes": 374949,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "a164cc6a2811db8adfca244496a8ebf2237f85a2cf1fdb76bcd76103d526ba73",
+          "frame_sha256": "78ce1434fbe197095e0df47e41b2736ace260c3d6d6d34b37a986125002c82c7",
+          "pixel_sha256": "668886b4fd05520d96da76494761602ffb01daf75ae8d7057180289455a65afa",
+          "stats": {
+            "mean_luma": 37.793,
+            "std_luma": 39.77,
+            "lit_ratio": 0.556,
+            "sample_step": 2
+          },
+          "sig_sha256": "175a7addac618e20178d96beb949275682c622e5e07e5b64b2185000b89845ef"
+        },
+        {
+          "tag": "settings_language_b",
+          "state": "settings_language",
+          "note": "Pause Settings > Language Settings tab: 15 languages (English selected) + Confirm/Back.",
+          "trace_seq": 700,
+          "raw_name": "085_settings_language_b.png",
+          "frame_sha256_recomputed": "786d1eb399e280586a23edaac8d6713bd06ce339015c95f5f0c0783fca5e3975",
+          "png_bytes": 421941,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "2d360690b5cdf2262370a24e53fbc564fa78a9c6e354a4f2977197e4ec304c07",
+          "frame_sha256": "786d1eb399e280586a23edaac8d6713bd06ce339015c95f5f0c0783fca5e3975",
+          "pixel_sha256": "90449b4579b662c9db867346d8d614901496e037ba69fee05c89f2896410c89d",
+          "stats": {
+            "mean_luma": 40.855,
+            "std_luma": 39.76,
+            "lit_ratio": 0.59616,
+            "sample_step": 2
+          },
+          "sig_sha256": "37949ce24687cfc64bff4f35f53075c6718078cd56d2583cf1cfa8ab3465fc39"
+        },
+        {
+          "tag": "drunken_deception_1",
+          "state": "drunken_deception_deck",
+          "note": "Drunken Deception screen: 3 revealed cards (pink/purple art) + 7 card backs, Back.",
+          "trace_seq": 761,
+          "raw_name": "093_drunken_deception_1.png",
+          "frame_sha256_recomputed": "fbeac048b5fe186908d216e73813ccd3838b157b802b4afc55ed5ca59a2d99f0",
+          "png_bytes": 438393,
+          "width": 960,
+          "height": 540,
+          "png_sha256": "f56d9f9e57b4abf21988833f202d18f3003409e7f81474369eaa7d461000f170",
+          "frame_sha256": "fbeac048b5fe186908d216e73813ccd3838b157b802b4afc55ed5ca59a2d99f0",
+          "pixel_sha256": "aaf36e233a361ccc3cde344d795f88cee73e83f3d2ce07e079873c8d2e200761",
+          "stats": {
+            "mean_luma": 38.0,
+            "std_luma": 27.143,
+            "lit_ratio": 0.60914,
+            "sample_step": 2
+          },
+          "sig_sha256": "22720d3f5e1c99e1e2813e42a15a3065bf4dbeb8f907cf901da8e35cc1d30fa8"
+        }
+      ],
+      "name": "p49_owner_late_flow_960x540",
+      "kind": "interactive",
+      "description": "Owner seeded-save Continue late-flow capture of the original UE 5.8 shipping build under D3D11 WARP 960x540 (a37 interactive ctl run search_a37, 94 raw screenshots, 51 ctl batches; 21 curated screens visually verified: seeded Title with Continue, Continue->Level 1 Round 2 exploration, talk dialogue/search choice menu (Challenge Femme/Continue Exploring/One Drink One Chat), challenge intro, bar rounds turns 1-4 with Challenge Bonus, glass pick, skill card discard (Hand Size Limit Exceeded / Check Lv.1), Rule Change Water Chaser cut-in and active-rule round, round-end dialogue, Level Result popup, in-game pause MENU, Settings General/Sound/Language, Drunken Deception deck). Trace ctl_step records are verbatim; screenshots are raw BitBlt frames; manifest state/note labels were visually verified from the decoded PNGs (raw trace tags are unlabeled calibration names). Seed saves are real in-game saves installed before launch; hashes in provenance.json (saves not committed).",
+      "host": "runnervm4wwbs",
+      "user": "runneradmin",
+      "fresh_userdata": null,
+      "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+      "env": {
+        "host": "runnervm4wwbs",
+        "user": "runneradmin",
+        "screen": [
+          1024,
+          768
+        ],
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+        "producer": null
+      },
+      "shot_count": 21,
+      "distinct_pixel_frames": 21,
+      "total_png_bytes": 12340411,
+      "max_png_bytes": 769951,
+      "trace": {
+        "bytes": 181032,
+        "records": 771,
+        "sha256": "92387401903dbedbfc3a157a86bbe92174c1e4886049969fa8b2fa004df9c067",
+        "types": {
+          "ctl_step": 203,
+          "input": 70,
+          "process_launch": 1,
+          "process_terminated": 1,
+          "screenshot": 94,
+          "session_start": 2,
+          "step_begin": 199,
+          "step_end": 199,
+          "window_found": 1,
+          "window_positioned": 1
+        },
+        "screenshots_in_trace": 94,
+        "sessions": 2,
+        "launches": 1,
+        "inputs": 70,
+        "input_modes": [
+          "sendinput"
+        ],
+        "seq_contiguous": true,
+        "timestamps_monotonic": true
+      },
+      "inputs": {
+        "count": 70,
+        "modes": [
+          "sendinput"
+        ],
+        "actions": {
+          "hold": 3,
+          "key": 5,
+          "mouse": 62
+        }
+      },
+      "run_result": {
+        "status": "interactive-ctl-exit",
+        "error": null,
+        "shots": 94,
+        "records": 771,
+        "elapsed_ms": 3914510,
+        "finished_utc": "2026-12-30T11:37:06.953Z",
+        "derived_from_trace": true
+      },
+      "visual_review": {
+        "reviewed_tags": 21,
+        "corrections_applied": 2,
+        "ledger_sha256": "14ea349d6b110638fa7cd676560059805a8ab63580aee6b8d9500d5e672467fa"
+      },
+      "corrections": [
+        {
+          "bundle": "late_flow",
+          "tag": "search_talk_menu",
+          "field": "state",
+          "manifest_value": "talk_dialogue_bottom",
+          "corrected_value": "talk_dialogue_partial",
+          "observed": "Decoded frame 007_search_talk_menu.png shows only the italic word 'Bottom' at top center over a full-screen character portrait; the immediately following frame 008_search_talk_options.png shows the same portrait with 'Bottoms up.' and a continue arrow. No NPC named 'Bottom' appears; it is partial typewriter text."
+        },
+        {
+          "bundle": "late_flow",
+          "tag": "search_talk_menu",
+          "field": "note",
+          "manifest_value": "Talk dialogue with NPC: 'Bottom' (before the Search choice menu).",
+          "corrected_value": "Search-mode talk dialogue mid-typewriter: partial prompt 'Bottom' (prefix of the next frame's 'Bottoms up.') over the full-screen NPC portrait; no choices yet.",
+          "observed": "Decoded frame 007_search_talk_menu.png shows only the italic word 'Bottom' at top center over a full-screen character portrait; the immediately following frame 008_search_talk_options.png shows the same portrait with 'Bottoms up.' and a continue arrow. No NPC named 'Bottom' appears; it is partial typewriter text."
+        }
+      ],
+      "effective_labels": {
+        "probe_title2": "title_continue_available",
+        "probe_continue": "bar_explore_round2",
+        "search_talk_menu": "talk_dialogue_partial",
+        "search_talk_options": "talk_prompt_bottoms_up",
+        "search_talk_c1": "search_choice_menu",
+        "search_challenge": "challenge_intro_table",
+        "challenge_start": "bar_round_turn1_challenge_bonus",
+        "c_drank": "bar_round_turn2",
+        "skill_glass_hl": "glass_pick_turn2",
+        "c2_sel": "bar_round_turn3",
+        "discard_card_sel": "drunken_deception_discard_skill_card",
+        "after_rule_accept_b": "rule_change_cutin_water_chaser",
+        "r2_t4_sel": "bar_round_turn4_rule_active",
+        "r2_t4_grab2": "glass_pick_turn4_water_chaser",
+        "end_dlg1": "round_end_dialogue",
+        "end_dlg3": "level_result_popup",
+        "post_d1": "in_game_pause_menu",
+        "settings_general": "settings_general",
+        "settings_language": "settings_sound",
+        "settings_language_b": "settings_language",
+        "drunken_deception_1": "drunken_deception_deck"
+      }
+    }
+  ],
+  "ledger_sha256": "14ea349d6b110638fa7cd676560059805a8ab63580aee6b8d9500d5e672467fa"
+}

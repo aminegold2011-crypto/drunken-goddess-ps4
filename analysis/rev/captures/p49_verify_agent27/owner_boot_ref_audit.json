@@ -1,0 +1,317 @@
+{
+  "schema": "dgps4.p49_agent27_ref_audit/1",
+  "sigs_file": "boot_title.json",
+  "sigs_sha256": "c3717884ca0254daa629209ee82c8ffc8bd350e030c4c59738a800c7626eb8a2",
+  "ref_count": 13,
+  "frame_count": 34,
+  "grid": [
+    16,
+    9
+  ],
+  "cutoff_mad": 4.5,
+  "near_duplicate_threshold": 2.0,
+  "bundles": {
+    "boot_title": {
+      "dir": "boot_title",
+      "name": "p49_boot_title_960x540",
+      "ok": true,
+      "errors": [],
+      "shots": 13
+    },
+    "late_flow": {
+      "dir": "late_flow",
+      "name": "p49_owner_late_flow_960x540",
+      "ok": true,
+      "errors": [],
+      "shots": 21
+    }
+  },
+  "provenance_checked": 0,
+  "provenance_mismatches": [],
+  "refs": {
+    "01_lang_select": {
+      "mean_luma": 7.225,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "02_lang_select_confirm_hover",
+        "mad": 1.326
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "002_probe_02",
+        "mad": 0.8
+      }
+    },
+    "02_lang_select_confirm_hover": {
+      "mean_luma": 7.021,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "02_lang_select_confirm_hover",
+        "mad": 0.268
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "002_probe_02",
+        "mad": 1.438
+      }
+    },
+    "03_legal_notice": {
+      "mean_luma": 7.104,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "03_legal_notice",
+        "mad": 1.128
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "002_probe_02",
+        "mad": 5.045
+      }
+    },
+    "04_splash_alliance": {
+      "mean_luma": 248.799,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "04_splash_alliance",
+        "mad": 0.197
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "003_after_lang_confirm",
+        "mad": 0.667
+      }
+    },
+    "04b_boot_video_card": {
+      "mean_luma": 60.548,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "04b_boot_video_card",
+        "mad": 0.049
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "139_title_after_save_b",
+        "mad": 29.917
+      }
+    },
+    "05_title": {
+      "mean_luma": 40.283,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "05_title",
+        "mad": 1.301
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "006_video_05",
+        "mad": 3.388
+      }
+    },
+    "06_settings_general": {
+      "mean_luma": 34.531,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "06_settings_general",
+        "mad": 0.18
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "010_settings_from_title",
+        "mad": 0.289
+      }
+    },
+    "07_settings_sound": {
+      "mean_luma": 37.875,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "07_settings_sound",
+        "mad": 0.038
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "012_settings_language",
+        "mad": 5.763
+      }
+    },
+    "08_settings_language": {
+      "mean_luma": 40.78,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "08_settings_language",
+        "mad": 0.323
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "012_settings_language",
+        "mad": 0.26
+      }
+    },
+    "09_title_after_settings": {
+      "mean_luma": 41.117,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "09_title_after_settings",
+        "mad": 2.423
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "139_title_after_save_b",
+        "mad": 2.951
+      }
+    },
+    "10_difficulty": {
+      "mean_luma": 34.554,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "10_difficulty",
+        "mad": 0.054
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "014_after_newgame_click",
+        "mad": 0.324
+      }
+    },
+    "11_opening_quote": {
+      "mean_luma": 20.711,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "11_opening_quote",
+        "mad": 0.053
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "018_story_a1",
+        "mad": 1.049
+      }
+    },
+    "12_opening_cutscene": {
+      "mean_luma": 21.759,
+      "nearest_frame": {
+        "bundle": "boot_title",
+        "tag": "12_opening_cutscene",
+        "mad": 0.003
+      },
+      "matches_frame_below_cutoff": true,
+      "nearest_p02": {
+        "name": "018_story_a1",
+        "mad": 0.003
+      }
+    }
+  },
+  "unmatched_refs": [],
+  "near_duplicate_pairs": [
+    {
+      "a": "11_opening_quote",
+      "b": "12_opening_cutscene",
+      "mad": 1.048
+    },
+    {
+      "a": "01_lang_select",
+      "b": "02_lang_select_confirm_hover",
+      "mad": 1.336
+    }
+  ],
+  "closest_pairs": [
+    {
+      "a": "11_opening_quote",
+      "b": "12_opening_cutscene",
+      "mad": 1.048
+    },
+    {
+      "a": "01_lang_select",
+      "b": "02_lang_select_confirm_hover",
+      "mad": 1.336
+    },
+    {
+      "a": "05_title",
+      "b": "09_title_after_settings",
+      "mad": 3.733
+    },
+    {
+      "a": "01_lang_select",
+      "b": "03_legal_notice",
+      "mad": 5.834
+    },
+    {
+      "a": "07_settings_sound",
+      "b": "08_settings_language",
+      "mad": 5.9
+    },
+    {
+      "a": "02_lang_select_confirm_hover",
+      "b": "03_legal_notice",
+      "mad": 6.473
+    },
+    {
+      "a": "06_settings_general",
+      "b": "07_settings_sound",
+      "mad": 7.164
+    },
+    {
+      "a": "06_settings_general",
+      "b": "08_settings_language",
+      "mad": 9.753
+    },
+    {
+      "a": "06_settings_general",
+      "b": "10_difficulty",
+      "mad": 12.551
+    },
+    {
+      "a": "07_settings_sound",
+      "b": "10_difficulty",
+      "mad": 13.455
+    },
+    {
+      "a": "08_settings_language",
+      "b": "10_difficulty",
+      "mad": 15.156
+    },
+    {
+      "a": "05_title",
+      "b": "07_settings_sound",
+      "mad": 15.956
+    },
+    {
+      "a": "07_settings_sound",
+      "b": "09_title_after_settings",
+      "mad": 16.44
+    },
+    {
+      "a": "05_title",
+      "b": "10_difficulty",
+      "mad": 17.315
+    },
+    {
+      "a": "09_title_after_settings",
+      "b": "10_difficulty",
+      "mad": 17.832
+    },
+    {
+      "a": "05_title",
+      "b": "06_settings_general",
+      "mad": 17.935
+    },
+    {
+      "a": "05_title",
+      "b": "08_settings_language",
+      "mad": 18.155
+    },
+    {
+      "a": "06_settings_general",
+      "b": "09_title_after_settings",
+      "mad": 18.474
+    },
+    {
+      "a": "08_settings_language",
+      "b": "09_title_after_settings",
+      "mad": 18.981
+    },
+    {
+      "a": "10_difficulty",
+      "b": "12_opening_cutscene",
+      "mad": 19.808
+    }
+  ]
+}

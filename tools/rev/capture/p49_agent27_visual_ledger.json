@@ -1,0 +1,100 @@
+{
+  "schema": "dgps4.p49_agent27_visual_review/1",
+  "reviewer": "agent-27",
+  "reviewed_utc": "2026-12-30",
+  "method": "Decoded every PNG from the compact base64 bundles and inspected all 34 frames at full 960x540 resolution (plus contact sheets). Corrections below are applied only where the manifest state/note contradicts visible pixels or trace-gated behavior; the underlying shot bytes/trace are never changed.",
+  "reviewed": {
+    "boot_title": [
+      "01_lang_select",
+      "02_lang_select_confirm_hover",
+      "03_legal_notice",
+      "04_splash_alliance",
+      "04b_boot_video_card",
+      "05_title",
+      "06_settings_general",
+      "07_settings_sound",
+      "08_settings_language",
+      "09_title_after_settings",
+      "10_difficulty",
+      "11_opening_quote",
+      "12_opening_cutscene"
+    ],
+    "late_flow": [
+      "probe_title2",
+      "probe_continue",
+      "search_talk_menu",
+      "search_talk_options",
+      "search_talk_c1",
+      "search_challenge",
+      "challenge_start",
+      "c_drank",
+      "skill_glass_hl",
+      "c2_sel",
+      "discard_card_sel",
+      "after_rule_accept_b",
+      "r2_t4_sel",
+      "r2_t4_grab2",
+      "end_dlg1",
+      "end_dlg3",
+      "post_d1",
+      "settings_general",
+      "settings_language",
+      "settings_language_b",
+      "drunken_deception_1"
+    ]
+  },
+  "corrections": [
+    {
+      "bundle": "boot_title",
+      "tag": "04b_boot_video_card",
+      "fields": {
+        "note": {
+          "claimed": "Boot video card ('So, you know... shall we say cheers?') with Skip button",
+          "corrected": "Boot video card: red/black stylized artwork with large green 'Drink' script lettering, small bracketed overlay text and a Skip button; the quoted subtitle line is not visible in this captured frame."
+        }
+      },
+      "observed": "Decoded frame 005_04b_boot_video_card.png shows red/black graphic artwork with large stylized green 'Drink' script, small bracketed overlay strings (e.g. '[(PGST)OP]') and a Skip button at bottom-right; the quoted line 'So, you know... shall we say cheers?' does not appear anywhere in the frame."
+    },
+    {
+      "bundle": "boot_title",
+      "tag": "11_opening_quote",
+      "fields": {
+        "state": {
+          "claimed": "opening_quote",
+          "corrected": "opening_cutscene_partial"
+        },
+        "note": {
+          "claimed": "Opening quote page ('Abandon all despair, ye who enter here.')",
+          "corrected": "Opening cutscene mid-typewriter: partial dialogue 'Oh, I'm s' over character CG with Skip button; this is the same event scene as the next shot, not an opening quote page."
+        }
+      },
+      "observed": "Decoded frame 012_11_opening_quote.png shows the event-scene CG frame with partial text \"Oh, I'm s\" and a Skip button. It differs from frame 013 only in the typewriter text area (bounding box x=348..633, y=92..133). Trace seq 192 matched the owner's 11_opening_quote reference at MAD 0.019 only after the difficulty confirm transitioned into this cutscene; the claimed 'Abandon all despair' text is absent."
+    },
+    {
+      "bundle": "boot_title",
+      "tag": "12_opening_cutscene",
+      "fields": {
+        "note": {
+          "claimed": "Opening cutscene page ('I love you. I love you') with Skip button",
+          "corrected": "Opening cutscene complete dialogue: 'Oh, I'm so happy, Darling! I've been waiting for you for so, so long!' over character CG with continue arrow and Skip button."
+        }
+      },
+      "observed": "Decoded frame 013_12_opening_cutscene.png shows the full two-line line above with a continue arrow after 'long!' and the Skip button. The note's quoted words 'I love you. I love you' are not visible."
+    },
+    {
+      "bundle": "late_flow",
+      "tag": "search_talk_menu",
+      "fields": {
+        "state": {
+          "claimed": "talk_dialogue_bottom",
+          "corrected": "talk_dialogue_partial"
+        },
+        "note": {
+          "claimed": "Talk dialogue with NPC: 'Bottom' (before the Search choice menu).",
+          "corrected": "Search-mode talk dialogue mid-typewriter: partial prompt 'Bottom' (prefix of the next frame's 'Bottoms up.') over the full-screen NPC portrait; no choices yet."
+        }
+      },
+      "observed": "Decoded frame 007_search_talk_menu.png shows only the italic word 'Bottom' at top center over a full-screen character portrait; the immediately following frame 008_search_talk_options.png shows the same portrait with 'Bottoms up.' and a continue arrow. No NPC named 'Bottom' appears; it is partial typewriter text."
+    }
+  ]
+}
