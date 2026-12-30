@@ -51,14 +51,172 @@ TARGET_GPU_MODES = {
     "neo": 0x2,   # PS4 Pro NEO, GFX8 (psbc -n)
 }
 
-# Shaders required by the PS4 GNM renderer (src/render/ps4/shaders/).
+# Shaders required by the PS4 GNM renderer shader bank (task p67,
+# src/render/ps4/shaders/, docs/ps4/gnm_shader_bank.md).
 REQUIRED_SHADERS = {
     "clear.frag.sb": GNM_SHADER_PIXEL,
     "dg_2d.vert.sb": GNM_SHADER_VERTEX,
     "dg_2d.frag.sb": GNM_SHADER_PIXEL,
     "tri_static.vert.sb": GNM_SHADER_VERTEX,
     "tri_static.frag.sb": GNM_SHADER_PIXEL,
+    "dg_ui.vert.sb": GNM_SHADER_VERTEX,
+    "dg_ui.frag.sb": GNM_SHADER_PIXEL,
+    "dg_text.vert.sb": GNM_SHADER_VERTEX,
+    "dg_text.frag.sb": GNM_SHADER_PIXEL,
+    "dg_flipbook.vert.sb": GNM_SHADER_VERTEX,
+    "dg_flipbook.frag.sb": GNM_SHADER_PIXEL,
+    "dg_postprocess.vert.sb": GNM_SHADER_VERTEX,
+    "dg_postprocess.frag.sb": GNM_SHADER_PIXEL,
 }
+
+_MESH_MATERIALS = (
+    "lit",
+    "masked",
+    "unlit",
+    "translucent_lit",
+    "translucent_unlit",
+    "additive",
+)
+for _skin in ("static", "skinned"):
+    for _material in _MESH_MATERIALS:
+        _stem = f"dg_mesh_{_skin}_{_material}"
+        REQUIRED_SHADERS[f"{_stem}.vert.sb"] = GNM_SHADER_VERTEX
+        REQUIRED_SHADERS[f"{_stem}.frag.sb"] = GNM_SHADER_PIXEL
+
+# GNM input usage enum values from OpenGNM gnm_shader.h (only the usages the
+# PSBC shader bank emits on PS4 base are named here).
+INPUT_USAGE_NAMES = {
+    0x12: "SUBPTR_FETCHSHADER",
+    0x17: "PTR_VERTEXBUFFERTABLE",
+    0x1C: "PTR_INDIRECTRESOURCETABLE",
+}
+INPUT_USAGE_FETCH = 0x12
+INPUT_USAGE_VERTEXBUFFER = 0x17
+INPUT_USAGE_DESCTABLE = 0x1C
+
+STAGE_HEADER_SIZES = {
+    GNM_SHADER_VERTEX: 0x28,
+    GNM_SHADER_PIXEL: 0x3C,
+}
+
+# Descriptor set 0 layouts produced by PSBC (binding N at byte offset N*64;
+# uniform buffer = 16-byte V#, combined image sampler = 32-byte T# + 16-byte
+# S# = 48 bytes). The .sb file does not embed the layout, so it is recorded
+# here as the validated ABI (matched against PSBC's compile stderr in docs).
+_LAYOUT_UI = {
+    "set_size_bytes": 112,
+    "bindings": [
+        {"binding": 0, "type": "uniform_buffer", "array_size": 1,
+         "offset": 0, "descriptor_bytes": 16},
+        {"binding": 1, "type": "combined_image_sampler", "array_size": 1,
+         "offset": 64, "descriptor_bytes": 48},
+    ],
+}
+_LAYOUT_CLEAR = {
+    "set_size_bytes": 16,
+    "bindings": [
+        {"binding": 0, "type": "uniform_buffer", "array_size": 1,
+         "offset": 0, "descriptor_bytes": 16},
+    ],
+}
+_LAYOUT_SAMPLER_ONLY = {
+    "set_size_bytes": 48,
+    "bindings": [
+        {"binding": 0, "type": "combined_image_sampler", "array_size": 1,
+         "offset": 0, "descriptor_bytes": 48},
+    ],
+}
+_LAYOUT_VS_GLOBALS = {
+    "set_size_bytes": 16,
+    "bindings": [
+        {"binding": 0, "type": "uniform_buffer", "array_size": 1,
+         "offset": 0, "descriptor_bytes": 16},
+    ],
+}
+_LAYOUT_VS_GLOBALS_PALETTE = {
+    "set_size_bytes": 144,
+    "bindings": [
+        {"binding": 0, "type": "uniform_buffer", "array_size": 1,
+         "offset": 0, "descriptor_bytes": 16},
+        {"binding": 2, "type": "uniform_buffer", "array_size": 1,
+         "offset": 128, "descriptor_bytes": 16},
+    ],
+}
+_LAYOUT_MESH_PS = {
+    "set_size_bytes": 240,
+    "bindings": [
+        {"binding": 0, "type": "uniform_buffer", "array_size": 1,
+         "offset": 0, "descriptor_bytes": 16},
+        {"binding": 1, "type": "uniform_buffer", "array_size": 1,
+         "offset": 64, "descriptor_bytes": 16},
+        {"binding": 3, "type": "combined_image_sampler", "array_size": 1,
+         "offset": 192, "descriptor_bytes": 48},
+    ],
+}
+_LAYOUT_POSTPROCESS = {
+    "set_size_bytes": 1408,
+    "bindings": [
+        {"binding": 0, "type": "uniform_buffer", "array_size": 1,
+         "offset": 0, "descriptor_bytes": 16},
+        {"binding": 1, "type": "combined_image_sampler", "array_size": 1,
+         "offset": 64, "descriptor_bytes": 48},
+        {"binding": 2, "type": "combined_image_sampler", "array_size": 1,
+         "offset": 128, "descriptor_bytes": 48},
+        {"binding": 3, "type": "combined_image_sampler", "array_size": 1,
+         "offset": 192, "descriptor_bytes": 48},
+        {"binding": 4, "type": "combined_image_sampler", "array_size": 24,
+         "offset": 256, "descriptor_bytes": 48},
+    ],
+}
+
+DESCRIPTOR_LAYOUTS = {
+    "clear.frag.sb": _LAYOUT_CLEAR,
+    "dg_2d.frag.sb": _LAYOUT_SAMPLER_ONLY,
+    "dg_ui.frag.sb": _LAYOUT_UI,
+    "dg_text.frag.sb": _LAYOUT_UI,
+    "dg_flipbook.frag.sb": _LAYOUT_UI,
+    "dg_flipbook.vert.sb": _LAYOUT_VS_GLOBALS,
+    "dg_postprocess.frag.sb": _LAYOUT_POSTPROCESS,
+}
+for _skin in ("static", "skinned"):
+    _vs_layout = (
+        _LAYOUT_VS_GLOBALS if _skin == "static" else _LAYOUT_VS_GLOBALS_PALETTE
+    )
+    for _material in _MESH_MATERIALS:
+        _stem = f"dg_mesh_{_skin}_{_material}"
+        DESCRIPTOR_LAYOUTS[f"{_stem}.vert.sb"] = _vs_layout
+        DESCRIPTOR_LAYOUTS[f"{_stem}.frag.sb"] = _LAYOUT_MESH_PS
+
+# Vertex shaders that consume fetched vertex attributes (SUBPTR_FETCHSHADER +
+# PTR_VERTEXBUFFERTABLE). tri_static.vert and dg_postprocess.vert are
+# attribute-less fullscreen shaders.
+VS_ATTRIBUTE_SHADERS = {
+    "dg_2d.vert.sb",
+    "dg_ui.vert.sb",
+    "dg_text.vert.sb",
+    "dg_flipbook.vert.sb",
+}
+for _skin in ("static", "skinned"):
+    for _material in _MESH_MATERIALS:
+        VS_ATTRIBUTE_SHADERS.add(f"dg_mesh_{_skin}_{_material}.vert.sb")
+
+
+def expected_slots(name: str, stage_type: int):
+    """Returns [(usagetype, startregister), ...] for a bank shader, or None."""
+    if name not in REQUIRED_SHADERS:
+        return None
+    slots = []
+    layout = DESCRIPTOR_LAYOUTS.get(name)
+    if stage_type == GNM_SHADER_VERTEX:
+        if name in VS_ATTRIBUTE_SHADERS:
+            slots.append((INPUT_USAGE_FETCH, 2))
+            slots.append((INPUT_USAGE_VERTEXBUFFER, 4))
+        if layout is not None:
+            slots.append((INPUT_USAGE_DESCTABLE, 8))
+    elif stage_type == GNM_SHADER_PIXEL:
+        if layout is not None:
+            slots.append((INPUT_USAGE_DESCTABLE, 2))
+    return slots
 
 STAGE_BY_SUFFIX = {
     ".vert.sb": GNM_SHADER_VERTEX,
@@ -161,16 +319,96 @@ def validate_shader(path: Path, expected_type: int, expected_target: int) -> dic
             f"{path.name}: GCN code size {gcn_code_size} does not fit before OrbShdr "
             f"(offset 0x{orbshdr_off:x})"
         )
-    if num_slots > 0:
+    stage_off = PSSL_HEADER_SIZE + GNM_FILE_HEADER_SIZE
+    common_word = read_u32(data, stage_off)
+    common_num_slots = (common_word >> 24) & 0xFF
+    if common_num_slots != num_slots:
+        raise ValidationError(
+            f"{path.name}: GnmShaderCommonData numinputusageslots="
+            f"{common_num_slots} != OrbShdr numinputusageslots={num_slots}"
+        )
+
+    input_usage_slots = []
+    slot_off = None
+    stage_header_size = STAGE_HEADER_SIZES.get(expected_type)
+    if stage_header_size is not None:
+        # The input usage slot table is contiguous after the fixed-size
+        # GnmVsShader / GnmPsShader header; OpenGNM's metadata reader
+        # (sceGnmShaderBinaryGetMetadata) uses this layout, not the OrbShdr
+        # chunk offset. Note: PSBC truncates chunkusagebaseoffsetdwords to
+        # 8 bits (stored modulo 256), which overflows for the skinned mesh VS
+        # (304 -> 48), so the OrbShdr field must not be used to locate slots.
+        if num_slots > 0:
+            slot_off = stage_off + stage_header_size
+        expected_distance_dwords = (
+            (orbshdr_off - slot_off) // 4 if slot_off is not None else 0
+        )
+        if chunk_off != (expected_distance_dwords & 0xFF):
+            raise ValidationError(
+                f"{path.name}: OrbShdr chunkusagebaseoffsetdwords={chunk_off} "
+                f"does not match slot distance {expected_distance_dwords} "
+                f"(mod 256 = {expected_distance_dwords & 0xFF})"
+            )
+    elif num_slots > 0:
         if chunk_off == 0:
             raise ValidationError(
                 f"{path.name}: numinputusageslots={num_slots} but chunk offset is 0"
             )
         slot_off = orbshdr_off - chunk_off * 4
-        if slot_off < PSSL_HEADER_SIZE + GNM_FILE_HEADER_SIZE:
+        if slot_off < stage_off:
             raise ValidationError(
                 f"{path.name}: input usage slots precede shader headers"
             )
+
+    if num_slots > 0:
+        if slot_off is None:
+            slot_off = orbshdr_off - chunk_off * 4
+        if slot_off + num_slots * 4 > orbshdr_off:
+            raise ValidationError(
+                f"{path.name}: input usage slot table overlaps OrbShdr"
+            )
+        for index in range(num_slots):
+            usagetype, apislot, startreg, flags = data[
+                slot_off + index * 4 : slot_off + index * 4 + 4
+            ]
+            input_usage_slots.append(
+                {
+                    "index": index,
+                    "usagetype": f"0x{usagetype:02x}",
+                    "usage": INPUT_USAGE_NAMES.get(
+                        usagetype, f"0x{usagetype:02x}"
+                    ),
+                    "apislot": apislot,
+                    "startregister": startreg,
+                    "flags": f"0x{flags:02x}",
+                    "_usagetype": usagetype,
+                }
+            )
+    elif chunk_off != 0:
+        raise ValidationError(
+            f"{path.name}: numinputusageslots=0 but chunk offset is {chunk_off}"
+        )
+
+    num_input_semantics = 0
+    num_export_semantics = 0
+    if stage_header_size is not None:
+        # numinputsemantics is the last byte pair area of GnmVsShader /
+        # GnmPsShader (VS also has numexportsemantics one byte after).
+        num_input_semantics = data[stage_off + stage_header_size - 4]
+        if expected_type == GNM_SHADER_VERTEX:
+            num_export_semantics = data[stage_off + stage_header_size - 3]
+
+    expected = expected_slots(path.name, expected_type)
+    if expected is not None:
+        actual_pairs = [(s["_usagetype"], s["startregister"]) for s in input_usage_slots]
+        if actual_pairs != expected:
+            raise ValidationError(
+                f"{path.name}: input usage slots "
+                f"{[(hex(t), r) for t, r in actual_pairs]} != expected "
+                f"{[(hex(t), r) for t, r in expected]}"
+            )
+    for slot in input_usage_slots:
+        slot.pop("_usagetype", None)
 
     code_start = orbshdr_off - gcn_code_size
     pad_len = (-gcn_code_size) & 0x7
@@ -187,6 +425,7 @@ def validate_shader(path: Path, expected_type: int, expected_target: int) -> dic
         )
 
     digest = hashlib.sha256(data).hexdigest()
+    layout = DESCRIPTOR_LAYOUTS.get(path.name)
     return {
         "file": path.name,
         "size": size,
@@ -198,6 +437,12 @@ def validate_shader(path: Path, expected_type: int, expected_target: int) -> dic
         "gcn_code_size": gcn_code_size,
         "orbshdr_offset": orbshdr_off,
         "num_input_usage_slots": num_slots,
+        "input_usage_slot_offset": slot_off,
+        "orbshdr_chunk_offset_dwords": chunk_off,
+        "input_usage_slots": input_usage_slots,
+        "num_input_semantics": num_input_semantics,
+        "num_export_semantics": num_export_semantics,
+        "descriptor_set0": layout,
         "shader_hash": f"{hash1:08x}{hash0:08x}",
         "crc32": f"0x{stored_crc:08x}",
     }
@@ -224,7 +469,7 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--allow-missing-required",
         action="store_true",
-        help="Only validate .sb files present (do not require the 5 renderer shaders)",
+        help="Only validate .sb files present (do not require all 37 bank shaders)",
     )
     args = parser.parse_args(argv)
 
@@ -299,6 +544,7 @@ def main(argv=None) -> int:
             )
             + "\n",
             encoding="utf-8",
+            newline="\n",
         )
         print(f"validate_sb: wrote manifest {manifest_path}")
     return 0

@@ -158,8 +158,14 @@ first-light: Renderer::initialize(Ps4Gcm 1920x1080) failed: PS4 GCM backend is n
 `shaders/` holds the canonical Vulkan-dialect GLSL 450 sources:
 
 * Vulkan/RADV set (M3): `triangle.vert`, `triangle.frag`, `ui.vert`, `ui.frag`;
-* GNM set: `clear.frag`, `dg_2d.vert`, `dg_2d.frag`, `tri_static.vert`,
-  `tri_static.frag` (the last two are used by the c06 prototype).
+* GNM core set: `clear.frag`, `dg_2d.vert`, `dg_2d.frag`, `tri_static.vert`,
+  `tri_static.frag` (the last two are used by the c06 prototype);
+* GNM full bank (task p67): `dg_ui.vert/frag`, `dg_text.vert/frag`,
+  `dg_flipbook.vert/frag`, `dg_postprocess.vert/frag` and the 24 `dg_mesh`
+  permutations (static/skinned x lit/masked/unlit/translucent_lit/
+  translucent_unlit/additive x vert/frag) - 37 `.sb` outputs total. ABI,
+  slot map, descriptor tables and the deterministic manifest are documented in
+  [`docs/ps4/gnm_shader_bank.md`](../../../docs/ps4/gnm_shader_bank.md).
 
 ```sh
 # GLSL -> SPIR-V (and .sb if psbc is available):
@@ -173,6 +179,13 @@ python3 src/render/ps4/scripts/compile_shaders.py --print-only --ps4-target base
 
 PSBC defaults to PS5 (GFX10.3), so the script appends `-4` for PS4 base
 (GFX7, default) or `-n` for PS4 Pro (GFX8) to each GNM `.sb` command.
+
+> **p67 update:** the bank is now 37 GNM `.sb` outputs built with a
+> DG_P67-patched `opengnm-psbc` (vertex-prolog/fetch-shader and semantic
+> location fixes). `validate_sb.py` defaults to all 37, `compile_shaders.py`
+> runs 41 GLSL builds, and `dg_2d.vert.sb` changed from 228 B to 236 B
+> (`c75769120cadef3fc0db8eccf87060b4a3f7f88fb3ded300eaff53350ecb7138`). The
+> s08 paragraphs below are historical for the 5-shader subset.
 
 Verified locally (Windows) and in Linux CI (task `s08`):
 
@@ -193,8 +206,9 @@ Verified locally (Windows) and in Linux CI (task `s08`):
   shaders, manifest, ELFs, OELFs, `eboot.bin` and fake PKGs.
 
 Runtime layout expected by the s06 backend (`DG_PS4_SHADER_DIR`, default
-`/app0/assets/shaders`); the CI fake PKGs stage the same five files under
-`assets/shaders/`:
+`/app0/assets/shaders`); the current CI fake PKGs stage all 37 bank `.sb`
+files (task p67) under `assets/shaders/`. The existing s06 backend/UI2D
+drivers load these five core files:
 
 ```
 /app0/assets/shaders/clear.frag.sb
@@ -206,7 +220,10 @@ Runtime layout expected by the s06 backend (`DG_PS4_SHADER_DIR`, default
 
 The c06 prototype (`gnm_backend.cpp`) uses `tri_static.vert.sb` and
 `tri_static.frag.sb`; the s06 backend/UI2D drivers load `clear.frag.sb`,
-`dg_2d.vert.sb` and `dg_2d.frag.sb`.
+`dg_2d.vert.sb` and `dg_2d.frag.sb`. The UI/text/flipbook/postprocess/mesh
+`.sb` files are built, validated and staged for the p22/p23/p60/p61/p79/p80
+runtime consumers; their descriptor/UBO/vertex/fetch contracts are in
+`docs/ps4/gnm_shader_bank.md` and `analysis/rendering/gnm_shader_bank_manifest.json`.
 
 ## PS4 cross-compile and link (verified)
 
@@ -402,7 +419,8 @@ verification failure. Successful output ends with `ui2d: RESULT PASS`.
 | Existing renderer tests (incl. PS4 hook nullptr behavior) | **PASS** — 468 checks, 0 failures; CTest 32/32 |
 | GLSL → SPIR-V for all 9 shaders (glslang 16.7.0) | **PASS** |
 | `opengnm-psbc` build from pinned upstream (Linux CI + Windows host) | **PASS** (s08) — see `docs/ps4/shaders.md` |
-| PSBC `.sb` generation + validation (5 GNM shaders) | **PASS** (s08) — `compile_shaders.py --require-psbc`, `validate_sb.py` manifest |
+| PSBC `.sb` generation + validation (5 GNM shaders, s08 subset) | **PASS** (s08) - superseded by the p67 row below; see `docs/ps4/shaders.md` |
+| Full GNM shader bank (37 `.sb`, patched PSBC, slots + descriptor metadata) | **PASS** (host, p67) - 41 GLSL builds, 37 validated `.sb`, byte-identical across clean compiles; console execution **PENDING** - see `docs/ps4/gnm_shader_bank.md` |
 | OpenGNM Orbis static library (27 C sources) | **PASS** — `libopengnm.a` built (Linux CI 443,116 B) |
 | PS4-target compile of backend, device, VideoOut shim, drivers | **PASS** — CMake + clang 18.1.8 (CI) / clang 20.1.8 (host) + OpenOrbis v0.5.4 |
 | PS4 link to ELF + `create-fself` + fake PKG (`dg_ps4_firstlight`, `dg_ps4_ui2d`) | **PASS** (s08) — 28+28 `pkg_validate` checks; s08 hashes in `reports/tasks/s08.md` |
@@ -412,8 +430,10 @@ verification failure. Successful output ends with `ui2d: RESULT PASS`.
 ### What remains to prove real PS4 frames
 
 Steps 1-2 of the s06 handoff are now done in CI: `opengnm-psbc` is built from
-pinned sources, all 5 `.sb` shaders are emitted and validated, and both ELFs
-are packaged as fake PKGs with `/app0/assets/shaders/*.sb` staged.
+pinned sources (with the p67 vertex-prolog patches), all 37 bank `.sb` shaders
+are emitted and validated, and both s08 ELFs are packaged as fake PKGs with
+`/app0/assets/shaders/*.sb` staged (the smoke targets still load the five core
+files listed above).
 
 1. Install `IV0000-DGOD00002_00-DRUNKENGODDESS00.pkg` (`dg_ps4_firstlight`) or
    `IV0000-DGOD00003_00-DRUNKENGODDESS00.pkg` (`dg_ps4_ui2d`) on a

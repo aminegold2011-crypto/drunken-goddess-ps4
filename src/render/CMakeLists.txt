@@ -15,7 +15,7 @@ set(DG_OPENGNM_LIBRARY "" CACHE FILEPATH "OpenGNM Orbis static library (libopeng
 set(DG_PS4_GNM_LINK_LIBRARIES "SceGnmDriver;SceVideoOut" CACHE STRING
   "PS4 system libraries linked by the OpenGNM/OpenOrbis GNM backend")
 set(DG_PS4_SHADER_DIR "/app0/assets/shaders" CACHE PATH
-  "Default on-console directory containing clear.frag.sb and dg_2d.*.sb")
+  "Default on-console directory containing the GNM .sb shader bank (37 files; see docs/ps4/gnm_shader_bank.md)")
 
 set(DG_RENDER_PS4_GNM_BUILD OFF)
 if((DG_TARGET_PS4 OR CMAKE_SYSTEM_NAME STREQUAL "Orbis") AND DG_RENDER_PS4_GNM)

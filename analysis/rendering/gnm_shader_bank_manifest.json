@@ -1,0 +1,1885 @@
+{
+  "schema": 1,
+  "target": "base",
+  "gnm_target_mode": 1,
+  "shaders": [
+    {
+      "file": "clear.frag.sb",
+      "size": 240,
+      "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "pssl_version": "0.4",
+      "pssl_codesize": 176,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 68,
+      "orbshdr_offset": 184,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 18,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 0,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 16,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "16e03e8c383d5214",
+      "crc32": "0xeb175efc"
+    },
+    {
+      "file": "dg_2d.frag.sb",
+      "size": 340,
+      "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "pssl_version": "0.4",
+      "pssl_codesize": 276,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 164,
+      "orbshdr_offset": 284,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 43,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 2,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 48,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "8bf38db5495caf35",
+      "crc32": "0x1fd77411"
+    },
+    {
+      "file": "dg_2d.vert.sb",
+      "size": 236,
+      "sha256": "c75769120cadef3fc0db8eccf87060b4a3f7f88fb3ded300eaff53350ecb7138",
+      "pssl_version": "0.4",
+      "pssl_codesize": 172,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 64,
+      "orbshdr_offset": 180,
+      "num_input_usage_slots": 2,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 22,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 3,
+      "num_export_semantics": 2,
+      "descriptor_set0": null,
+      "shader_hash": "0653987e8a64f2ac",
+      "crc32": "0x0bb243f1"
+    },
+    {
+      "file": "dg_flipbook.frag.sb",
+      "size": 404,
+      "sha256": "cde9de7b2042ae945b68adfd18c38437acba6ed2969e87d93777ea44b3d8662d",
+      "pssl_version": "0.4",
+      "pssl_codesize": 340,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 228,
+      "orbshdr_offset": 348,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 59,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 2,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 112,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "9484fe468d0fcb6d",
+      "crc32": "0xf1ba994a"
+    },
+    {
+      "file": "dg_flipbook.vert.sb",
+      "size": 276,
+      "sha256": "7fa2ed3741cfcb7298dc9b3b520473fd9e508c989cdf3112d134595daf63e6bd",
+      "pssl_version": "0.4",
+      "pssl_codesize": 212,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 100,
+      "orbshdr_offset": 220,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 32,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 3,
+      "num_export_semantics": 2,
+      "descriptor_set0": {
+        "set_size_bytes": 16,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "0a4b6333dd8a663b",
+      "crc32": "0x0b3f2fe9"
+    },
+    {
+      "file": "dg_mesh_skinned_additive.frag.sb",
+      "size": 784,
+      "sha256": "3b374c5540bd4070ba50bd1a9fa04aed47e079106eb99982c98a6ad6e28c6650",
+      "pssl_version": "0.4",
+      "pssl_codesize": 720,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 604,
+      "orbshdr_offset": 728,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 154,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "338f202c40cc67f5",
+      "crc32": "0x2a4acd22"
+    },
+    {
+      "file": "dg_mesh_skinned_additive.vert.sb",
+      "size": 1364,
+      "sha256": "54fa90b3751abf68571c1cb8841f51e6b624912cd56b4d5f2dfac819c0da53b3",
+      "pssl_version": "0.4",
+      "pssl_codesize": 1300,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 1172,
+      "orbshdr_offset": 1308,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 48,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 6,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 144,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 2,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 128,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "af3207dc55f4e5ef",
+      "crc32": "0xf18610bb"
+    },
+    {
+      "file": "dg_mesh_skinned_lit.frag.sb",
+      "size": 888,
+      "sha256": "328bd618d9aa37db8c76b7a3c9ef5ce482870bcbf7856ba4056e68bc6471036e",
+      "pssl_version": "0.4",
+      "pssl_codesize": 824,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 708,
+      "orbshdr_offset": 832,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 180,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "c8c075750e9df2ec",
+      "crc32": "0x756718e0"
+    },
+    {
+      "file": "dg_mesh_skinned_lit.vert.sb",
+      "size": 1364,
+      "sha256": "54fa90b3751abf68571c1cb8841f51e6b624912cd56b4d5f2dfac819c0da53b3",
+      "pssl_version": "0.4",
+      "pssl_codesize": 1300,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 1172,
+      "orbshdr_offset": 1308,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 48,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 6,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 144,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 2,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 128,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "af3207dc55f4e5ef",
+      "crc32": "0xf18610bb"
+    },
+    {
+      "file": "dg_mesh_skinned_masked.frag.sb",
+      "size": 876,
+      "sha256": "ebdce4ed0033102743f1f74e631b7240d09edef09a0807a36486cc82530bdd4a",
+      "pssl_version": "0.4",
+      "pssl_codesize": 812,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 696,
+      "orbshdr_offset": 820,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 177,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "fac5d494beefed3a",
+      "crc32": "0xeb0d833c"
+    },
+    {
+      "file": "dg_mesh_skinned_masked.vert.sb",
+      "size": 1364,
+      "sha256": "54fa90b3751abf68571c1cb8841f51e6b624912cd56b4d5f2dfac819c0da53b3",
+      "pssl_version": "0.4",
+      "pssl_codesize": 1300,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 1172,
+      "orbshdr_offset": 1308,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 48,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 6,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 144,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 2,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 128,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "af3207dc55f4e5ef",
+      "crc32": "0xf18610bb"
+    },
+    {
+      "file": "dg_mesh_skinned_translucent_lit.frag.sb",
+      "size": 900,
+      "sha256": "b7bca979eb4ca597417b50e5d7bdaac8959eade1dda3bb7d0a6f4a04f21c789b",
+      "pssl_version": "0.4",
+      "pssl_codesize": 836,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 720,
+      "orbshdr_offset": 844,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 183,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "55af5322e753dce8",
+      "crc32": "0x86d767d3"
+    },
+    {
+      "file": "dg_mesh_skinned_translucent_lit.vert.sb",
+      "size": 1364,
+      "sha256": "54fa90b3751abf68571c1cb8841f51e6b624912cd56b4d5f2dfac819c0da53b3",
+      "pssl_version": "0.4",
+      "pssl_codesize": 1300,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 1172,
+      "orbshdr_offset": 1308,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 48,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 6,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 144,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 2,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 128,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "af3207dc55f4e5ef",
+      "crc32": "0xf18610bb"
+    },
+    {
+      "file": "dg_mesh_skinned_translucent_unlit.frag.sb",
+      "size": 780,
+      "sha256": "c0f087743497f2c5ab08215bd858917adf2dc0e256b7f6fc8c27bccb5736b37e",
+      "pssl_version": "0.4",
+      "pssl_codesize": 716,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 600,
+      "orbshdr_offset": 724,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 153,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "d343f5fd42f95a6c",
+      "crc32": "0x1fbd5a5b"
+    },
+    {
+      "file": "dg_mesh_skinned_translucent_unlit.vert.sb",
+      "size": 1364,
+      "sha256": "54fa90b3751abf68571c1cb8841f51e6b624912cd56b4d5f2dfac819c0da53b3",
+      "pssl_version": "0.4",
+      "pssl_codesize": 1300,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 1172,
+      "orbshdr_offset": 1308,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 48,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 6,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 144,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 2,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 128,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "af3207dc55f4e5ef",
+      "crc32": "0xf18610bb"
+    },
+    {
+      "file": "dg_mesh_skinned_unlit.frag.sb",
+      "size": 768,
+      "sha256": "549e9b4d39b02a2a8e3d09fd51eab259a12bd57a0f1e485ed55d5655670c37cf",
+      "pssl_version": "0.4",
+      "pssl_codesize": 704,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 588,
+      "orbshdr_offset": 712,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 150,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "0186f7a27cbe2848",
+      "crc32": "0x0c55161c"
+    },
+    {
+      "file": "dg_mesh_skinned_unlit.vert.sb",
+      "size": 1364,
+      "sha256": "54fa90b3751abf68571c1cb8841f51e6b624912cd56b4d5f2dfac819c0da53b3",
+      "pssl_version": "0.4",
+      "pssl_codesize": 1300,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 1172,
+      "orbshdr_offset": 1308,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 48,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 6,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 144,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 2,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 128,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "af3207dc55f4e5ef",
+      "crc32": "0xf18610bb"
+    },
+    {
+      "file": "dg_mesh_static_additive.frag.sb",
+      "size": 784,
+      "sha256": "3b374c5540bd4070ba50bd1a9fa04aed47e079106eb99982c98a6ad6e28c6650",
+      "pssl_version": "0.4",
+      "pssl_codesize": 720,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 604,
+      "orbshdr_offset": 728,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 154,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "338f202c40cc67f5",
+      "crc32": "0x2a4acd22"
+    },
+    {
+      "file": "dg_mesh_static_additive.vert.sb",
+      "size": 584,
+      "sha256": "29b7880c344f5c5cd7ea0212e25800aaa5eb5f0912d04b7a3fd9946ed3049c1f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 520,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 400,
+      "orbshdr_offset": 528,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 109,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 16,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "1cfc402784537d49",
+      "crc32": "0xc382aa52"
+    },
+    {
+      "file": "dg_mesh_static_lit.frag.sb",
+      "size": 888,
+      "sha256": "328bd618d9aa37db8c76b7a3c9ef5ce482870bcbf7856ba4056e68bc6471036e",
+      "pssl_version": "0.4",
+      "pssl_codesize": 824,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 708,
+      "orbshdr_offset": 832,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 180,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "c8c075750e9df2ec",
+      "crc32": "0x756718e0"
+    },
+    {
+      "file": "dg_mesh_static_lit.vert.sb",
+      "size": 584,
+      "sha256": "29b7880c344f5c5cd7ea0212e25800aaa5eb5f0912d04b7a3fd9946ed3049c1f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 520,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 400,
+      "orbshdr_offset": 528,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 109,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 16,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "1cfc402784537d49",
+      "crc32": "0xc382aa52"
+    },
+    {
+      "file": "dg_mesh_static_masked.frag.sb",
+      "size": 876,
+      "sha256": "ebdce4ed0033102743f1f74e631b7240d09edef09a0807a36486cc82530bdd4a",
+      "pssl_version": "0.4",
+      "pssl_codesize": 812,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 696,
+      "orbshdr_offset": 820,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 177,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "fac5d494beefed3a",
+      "crc32": "0xeb0d833c"
+    },
+    {
+      "file": "dg_mesh_static_masked.vert.sb",
+      "size": 584,
+      "sha256": "29b7880c344f5c5cd7ea0212e25800aaa5eb5f0912d04b7a3fd9946ed3049c1f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 520,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 400,
+      "orbshdr_offset": 528,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 109,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 16,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "1cfc402784537d49",
+      "crc32": "0xc382aa52"
+    },
+    {
+      "file": "dg_mesh_static_translucent_lit.frag.sb",
+      "size": 900,
+      "sha256": "b7bca979eb4ca597417b50e5d7bdaac8959eade1dda3bb7d0a6f4a04f21c789b",
+      "pssl_version": "0.4",
+      "pssl_codesize": 836,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 720,
+      "orbshdr_offset": 844,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 183,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "55af5322e753dce8",
+      "crc32": "0x86d767d3"
+    },
+    {
+      "file": "dg_mesh_static_translucent_lit.vert.sb",
+      "size": 584,
+      "sha256": "29b7880c344f5c5cd7ea0212e25800aaa5eb5f0912d04b7a3fd9946ed3049c1f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 520,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 400,
+      "orbshdr_offset": 528,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 109,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 16,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "1cfc402784537d49",
+      "crc32": "0xc382aa52"
+    },
+    {
+      "file": "dg_mesh_static_translucent_unlit.frag.sb",
+      "size": 780,
+      "sha256": "c0f087743497f2c5ab08215bd858917adf2dc0e256b7f6fc8c27bccb5736b37e",
+      "pssl_version": "0.4",
+      "pssl_codesize": 716,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 600,
+      "orbshdr_offset": 724,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 153,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "d343f5fd42f95a6c",
+      "crc32": "0x1fbd5a5b"
+    },
+    {
+      "file": "dg_mesh_static_translucent_unlit.vert.sb",
+      "size": 584,
+      "sha256": "29b7880c344f5c5cd7ea0212e25800aaa5eb5f0912d04b7a3fd9946ed3049c1f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 520,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 400,
+      "orbshdr_offset": 528,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 109,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 16,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "1cfc402784537d49",
+      "crc32": "0xc382aa52"
+    },
+    {
+      "file": "dg_mesh_static_unlit.frag.sb",
+      "size": 768,
+      "sha256": "549e9b4d39b02a2a8e3d09fd51eab259a12bd57a0f1e485ed55d5655670c37cf",
+      "pssl_version": "0.4",
+      "pssl_codesize": 704,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 588,
+      "orbshdr_offset": 712,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 150,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 240,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "0186f7a27cbe2848",
+      "crc32": "0x0c55161c"
+    },
+    {
+      "file": "dg_mesh_static_unlit.vert.sb",
+      "size": 584,
+      "sha256": "29b7880c344f5c5cd7ea0212e25800aaa5eb5f0912d04b7a3fd9946ed3049c1f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 520,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 400,
+      "orbshdr_offset": 528,
+      "num_input_usage_slots": 3,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 109,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        },
+        {
+          "index": 2,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 8,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 4,
+      "num_export_semantics": 4,
+      "descriptor_set0": {
+        "set_size_bytes": 16,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          }
+        ]
+      },
+      "shader_hash": "1cfc402784537d49",
+      "crc32": "0xc382aa52"
+    },
+    {
+      "file": "dg_postprocess.frag.sb",
+      "size": 680,
+      "sha256": "40e6e55b0df19082a9dd9a315639f213751b70358b99870fc9bb2eaa952770c5",
+      "pssl_version": "0.4",
+      "pssl_codesize": 616,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 508,
+      "orbshdr_offset": 624,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 128,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 0,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 1408,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 48
+          },
+          {
+            "binding": 2,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 128,
+            "descriptor_bytes": 48
+          },
+          {
+            "binding": 3,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 192,
+            "descriptor_bytes": 48
+          },
+          {
+            "binding": 4,
+            "type": "combined_image_sampler",
+            "array_size": 24,
+            "offset": 256,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "4348fc6605010c9e",
+      "crc32": "0x7560a0a3"
+    },
+    {
+      "file": "dg_postprocess.vert.sb",
+      "size": 232,
+      "sha256": "f1d4b1249f142652306b32c1b77baa807e41b7fc80f1ab79cd068e0b80b6b8b4",
+      "pssl_version": "0.4",
+      "pssl_codesize": 168,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 84,
+      "orbshdr_offset": 176,
+      "num_input_usage_slots": 0,
+      "input_usage_slot_offset": null,
+      "orbshdr_chunk_offset_dwords": 0,
+      "input_usage_slots": [],
+      "num_input_semantics": 0,
+      "num_export_semantics": 0,
+      "descriptor_set0": null,
+      "shader_hash": "87094a0ce9faf104",
+      "crc32": "0xf1d96b01"
+    },
+    {
+      "file": "dg_text.frag.sb",
+      "size": 556,
+      "sha256": "ed5db4772a508537133c6c778fde4557d4a117abbdbd9279afc55d32e8ba2fc3",
+      "pssl_version": "0.4",
+      "pssl_codesize": 492,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 380,
+      "orbshdr_offset": 500,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 97,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 2,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 112,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "61854c2f4f1fe48d",
+      "crc32": "0x6666f8db"
+    },
+    {
+      "file": "dg_text.vert.sb",
+      "size": 236,
+      "sha256": "ab97165d64e2070b9bdb638580cd366de3dda5826671279803781691ea085e2f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 172,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 64,
+      "orbshdr_offset": 180,
+      "num_input_usage_slots": 2,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 22,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 3,
+      "num_export_semantics": 2,
+      "descriptor_set0": null,
+      "shader_hash": "5297010be1b8de36",
+      "crc32": "0x5d7855bf"
+    },
+    {
+      "file": "dg_ui.frag.sb",
+      "size": 428,
+      "sha256": "b85318fcd93eb5c39ff91cee20b88d573536329560a1683000d3e1b9b05dcd67",
+      "pssl_version": "0.4",
+      "pssl_codesize": 364,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 252,
+      "orbshdr_offset": 372,
+      "num_input_usage_slots": 1,
+      "input_usage_slot_offset": 112,
+      "orbshdr_chunk_offset_dwords": 65,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x1c",
+          "usage": "PTR_INDIRECTRESOURCETABLE",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 2,
+      "num_export_semantics": 0,
+      "descriptor_set0": {
+        "set_size_bytes": 112,
+        "bindings": [
+          {
+            "binding": 0,
+            "type": "uniform_buffer",
+            "array_size": 1,
+            "offset": 0,
+            "descriptor_bytes": 16
+          },
+          {
+            "binding": 1,
+            "type": "combined_image_sampler",
+            "array_size": 1,
+            "offset": 64,
+            "descriptor_bytes": 48
+          }
+        ]
+      },
+      "shader_hash": "d5b8ef3c3a904fd9",
+      "crc32": "0x7294f47b"
+    },
+    {
+      "file": "dg_ui.vert.sb",
+      "size": 236,
+      "sha256": "ab97165d64e2070b9bdb638580cd366de3dda5826671279803781691ea085e2f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 172,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 64,
+      "orbshdr_offset": 180,
+      "num_input_usage_slots": 2,
+      "input_usage_slot_offset": 92,
+      "orbshdr_chunk_offset_dwords": 22,
+      "input_usage_slots": [
+        {
+          "index": 0,
+          "usagetype": "0x12",
+          "usage": "SUBPTR_FETCHSHADER",
+          "apislot": 0,
+          "startregister": 2,
+          "flags": "0x00"
+        },
+        {
+          "index": 1,
+          "usagetype": "0x17",
+          "usage": "PTR_VERTEXBUFFERTABLE",
+          "apislot": 0,
+          "startregister": 4,
+          "flags": "0x00"
+        }
+      ],
+      "num_input_semantics": 3,
+      "num_export_semantics": 2,
+      "descriptor_set0": null,
+      "shader_hash": "5297010be1b8de36",
+      "crc32": "0x5d7855bf"
+    },
+    {
+      "file": "tri_static.frag.sb",
+      "size": 248,
+      "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "pssl_version": "0.4",
+      "pssl_codesize": 184,
+      "gnm_type": 2,
+      "gnm_target": 1,
+      "gcn_code_size": 76,
+      "orbshdr_offset": 192,
+      "num_input_usage_slots": 0,
+      "input_usage_slot_offset": null,
+      "orbshdr_chunk_offset_dwords": 0,
+      "input_usage_slots": [],
+      "num_input_semantics": 1,
+      "num_export_semantics": 0,
+      "descriptor_set0": null,
+      "shader_hash": "c9073741bde58f9b",
+      "crc32": "0x05ed0bb7"
+    },
+    {
+      "file": "tri_static.vert.sb",
+      "size": 304,
+      "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "pssl_version": "0.4",
+      "pssl_codesize": 240,
+      "gnm_type": 1,
+      "gnm_target": 1,
+      "gcn_code_size": 152,
+      "orbshdr_offset": 248,
+      "num_input_usage_slots": 0,
+      "input_usage_slot_offset": null,
+      "orbshdr_chunk_offset_dwords": 0,
+      "input_usage_slots": [],
+      "num_input_semantics": 0,
+      "num_export_semantics": 1,
+      "descriptor_set0": null,
+      "shader_hash": "5cad813525cc96d8",
+      "crc32": "0x95bb75e0"
+    }
+  ]
+}

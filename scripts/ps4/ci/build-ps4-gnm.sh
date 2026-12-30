@@ -13,7 +13,7 @@
 #      (cmake/toolchains/ps4.cmake) with the real GNM backend, then inspect ELF
 #      headers / DT_NEEDED / undefined imports with readelf.
 #   5. Wrap each ELF with create-fself (eboot.bin) and package each app as an
-#      unsigned fake PKG with the 5 validated .sb shaders staged under
+#      unsigned fake PKG with all 37 validated .sb shaders staged under
 #      assets/shaders -> /app0/assets/shaders on console. The video smoke app
 #      (s10) drives Ps4VideoPresenter + the GNM async flip queue.
 #   6. Write build-info.txt + SHA256SUMS.txt in $PS4_OUT_DIR for upload.
@@ -56,6 +56,49 @@ JOBS="${PS4_JOBS:-$(nproc 2>/dev/null || printf '2')}"
 BUILD_ROOT="${PS4_BUILD_ROOT:-${RUNNER_TEMP:-/tmp}/dgps4-ps4-gnm}"
 SHADER_TARGET="${PS4_SHADER_TARGET:-base}"
 SKIP_PKG="${PS4_GNM_SKIP_PKG:-0}"
+
+# Complete PS4 GNM shader bank emitted by src/render/ps4/scripts/compile_shaders.py
+# (task p67; docs/ps4/gnm_shader_bank.md). Keep in sync with that script and
+# with REQUIRED_SHADERS in scripts/ps4/opengnm/validate_sb.py.
+GNM_SHADER_BINARIES=(
+    clear.frag.sb
+    dg_2d.frag.sb
+    dg_2d.vert.sb
+    dg_flipbook.frag.sb
+    dg_flipbook.vert.sb
+    dg_mesh_skinned_additive.frag.sb
+    dg_mesh_skinned_additive.vert.sb
+    dg_mesh_skinned_lit.frag.sb
+    dg_mesh_skinned_lit.vert.sb
+    dg_mesh_skinned_masked.frag.sb
+    dg_mesh_skinned_masked.vert.sb
+    dg_mesh_skinned_translucent_lit.frag.sb
+    dg_mesh_skinned_translucent_lit.vert.sb
+    dg_mesh_skinned_translucent_unlit.frag.sb
+    dg_mesh_skinned_translucent_unlit.vert.sb
+    dg_mesh_skinned_unlit.frag.sb
+    dg_mesh_skinned_unlit.vert.sb
+    dg_mesh_static_additive.frag.sb
+    dg_mesh_static_additive.vert.sb
+    dg_mesh_static_lit.frag.sb
+    dg_mesh_static_lit.vert.sb
+    dg_mesh_static_masked.frag.sb
+    dg_mesh_static_masked.vert.sb
+    dg_mesh_static_translucent_lit.frag.sb
+    dg_mesh_static_translucent_lit.vert.sb
+    dg_mesh_static_translucent_unlit.frag.sb
+    dg_mesh_static_translucent_unlit.vert.sb
+    dg_mesh_static_unlit.frag.sb
+    dg_mesh_static_unlit.vert.sb
+    dg_postprocess.frag.sb
+    dg_postprocess.vert.sb
+    dg_text.frag.sb
+    dg_text.vert.sb
+    dg_ui.frag.sb
+    dg_ui.vert.sb
+    tri_static.frag.sb
+    tri_static.vert.sb
+)
 
 case "$(uname -s)" in
     MINGW* | MSYS* | CYGWIN*) PLATFORM=windows; CDIR=windows; EXE=.exe ;;
@@ -284,9 +327,12 @@ if ! run_logged "$OUT_DIR/shader-compile.log" \
     die "shader compilation failed (log: $OUT_DIR/shader-compile.log)"
 fi
 
-for sb in clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb; do
+for sb in "${GNM_SHADER_BINARIES[@]}"; do
     [[ -s "$SHADER_SB/$sb" ]] || die "expected shader output missing or empty: $SHADER_SB/$sb"
 done
+shader_out_count="$(find "$SHADER_SB" -maxdepth 1 -type f -name '*.sb' | wc -l | tr -d ' \r\n')"
+[[ "$shader_out_count" == "${#GNM_SHADER_BINARIES[@]}" ]] \
+    || die "expected ${#GNM_SHADER_BINARIES[@]} .sb outputs, found $shader_out_count"
 
 log "validating .sb container headers, GPU target, stage, shader hash and PS4 CRC32"
 if ! run_logged "$OUT_DIR/shader-validate.log" \
@@ -554,7 +600,7 @@ glslang_line="$("$GLSLANG_BIN" --version 2>&1 | sed -n '1p')"
         printf '%s_imports=%s\n' "$name" "$(wc -l < "$OUT_DIR/$name.imports.txt" | tr -d ' \r\n')"
         printf '%s_sce_imports=%s\n' "$name" "$(grep -c '^sce' "$OUT_DIR/$name.imports.txt" || true)"
     done
-    for sb in clear.frag.sb dg_2d.frag.sb dg_2d.vert.sb tri_static.frag.sb tri_static.vert.sb; do
+    for sb in "${GNM_SHADER_BINARIES[@]}"; do
         printf 'shader_%s_bytes=%s\n' "${sb%.sb}" "$(size_of "$OUT_DIR/app0/assets/shaders/$sb")"
     done
     printf 'shader_manifest=shader-manifest.json (%s shaders)\n' \

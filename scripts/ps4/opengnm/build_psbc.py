@@ -10,16 +10,24 @@ the build deterministic and reproducible on Linux CI (clang-18) and on Windows
 1. Fetches the four pinned repositories into ``--work-dir`` (directories named
    ``opengnm-psbc``, ``opengnm``, ``SPIRV-Headers``, ``Vulkan-Headers``) and
    verifies that each checkout is exactly at its pinned commit.
-2. Applies the minimal host portability edits to the ``opengnm-psbc`` checkout
-   only (never to a canonical clean clone):
+2. Applies the minimal host portability and DG shader-bank edits to the
+   ``opengnm-psbc`` checkout only (never to a canonical clean clone):
    * opens the SPIR-V input / ``.sb`` output in binary mode (avoids Windows
      text-mode Ctrl-Z truncation);
+   * patches ``libpsbc/psbc_compile.c`` with three DG_P67 fixes required for
+     real vertex-buffer shaders (task p67, see
+     ``docs/ps4/gnm_shader_bank.md``): emit the vertex prolog / fetch-shader
+     path (``vs.has_prolog = true``), point the prepended ``s_swappc_b64``
+     at the fetch-shader address pair instead of ``s[0:1]``, and index
+     ``vs_inputs`` by GLSL location so sparse attribute sets (unlit mesh
+     skipping normal/tangent) do not zero the remaining inputs;
    * generates the 17 Makefile codegen outputs plus the 11 Mesa meson.build
      outputs that the pinned Makefile omits (same recipe as
      ``scripts/ps4/opengnm/psbc_missing_codegen.sh``);
    * on Windows/MinGW writes ``mingw_compat.h``, excludes the unused
-     ``src/util/cnd_monotonic.c`` object, disables futex (winpthreads fallback)
-     and selects the portable BLAKE3 implementation.
+     ``src/util/cnd_monotonic.c`` object, disables futex (winpthreads fallback),
+     selects the portable BLAKE3 implementation and links with
+     ``-Wl,--no-insert-timestamp`` for a reproducible PE timestamp.
 3. Writes ``config.mak`` for the detected platform and runs ``make`` to build
    ``opengnm-psbc`` (CLI) + ``libpsbc.a``.
 4. Copies the CLI to ``--out-dir`` and writes ``psbc-build-info.txt`` with the
@@ -198,6 +206,129 @@ def patch_binary_io(source_root: Path) -> None:
         log("patched cmd/psbc/main.c to open SPIR-V input and .sb output in binary mode")
     else:
         log("cmd/psbc/main.c binary-mode patch already present")
+
+
+# DG_P67 fixes to libpsbc/psbc_compile.c. Each entry is (marker, upstream
+# snippet, replacement). The snippets are copied verbatim from the pinned
+# upstream commit 28697f007862427ebec54388ec972ce6e3545912 so a pin change
+# fails loudly instead of silently mis-patching.
+PSBC_COMPILE_PATCHES = (
+    (
+        "DG_P67_SWAPPC_TARGET",
+        """        /* s_swappc_b64 s[0:1], s[0:1] */
+        newcode[0] = 0xbe802100;
+""",
+        """        /* DG_P67_SWAPPC_TARGET: s_swappc_b64 s[0:1],
+         * s[prolog_inputs.offset:prolog_inputs.offset+1].  The pinned word
+         * 0xbe802100 jumped to s[0:1] (the return-address pair) instead of
+         * the fetch-shader address pair described by SUBPTR_FETCHSHADER. */
+        const unsigned prolog_sgpr =
+            ctx->rargs->ac.args[ctx->rargs->prolog_inputs.arg_index]
+                .offset;
+        newcode[0] = 0xbe802100u | (prolog_sgpr & 0xffu);
+""",
+    ),
+    (
+        "DG_P67_VS_SEMANTIC_LOCATIONS",
+        """        for (uint32_t i = 0;
+             i < util_bitcount64(ctx->nir->info.inputs_read); i += 1) {
+            const GnmVertexInputSemantic input = {
+                .semantic = i,
+                .vgpr =
+                    ctx->rargs->ac
+                        .args[ctx->rargs->vs_inputs[i].arg_index]
+                        .offset,
+                .sizeinelements =
+                    ctx->rargs->ac
+                        .args[ctx->rargs->vs_inputs[i].arg_index]
+                        .size,
+            };
+            memcpy(buf + offset, &input, sizeof(input));
+            offset += sizeof(input);
+        }
+""",
+        """        /* DG_P67_VS_SEMANTIC_LOCATIONS: inputs_read may have gaps (e.g.
+         * unlit mesh skipping normal/tangent); index vs_inputs by
+         * location, not by sequential input count. */
+        for (uint32_t location = 0, semantic = 0;
+             location < sizeof(ctx->rargs->vs_inputs) /
+                            sizeof(ctx->rargs->vs_inputs[0]);
+             location += 1) {
+            if (!(ctx->nir->info.inputs_read & (UINT64_C(1) << location)))
+                continue;
+            const GnmVertexInputSemantic input = {
+                .semantic = semantic,
+                .vgpr =
+                    ctx->rargs->ac
+                        .args[ctx->rargs->vs_inputs[location].arg_index]
+                        .offset,
+                .sizeinelements =
+                    ctx->rargs->ac
+                        .args[ctx->rargs->vs_inputs[location].arg_index]
+                        .size,
+            };
+            memcpy(buf + offset, &input, sizeof(input));
+            offset += sizeof(input);
+            semantic += 1;
+        }
+""",
+    ),
+    (
+        "DG_P67_VS_PROLOG",
+        """    gfx_state.ps.has_epilog = false;
+
+    radv_nir_shader_info_pass(
+""",
+        """    gfx_state.ps.has_epilog = false;
+    /* DG_P67_VS_PROLOG: PS4 GNM vertex inputs are fetched by a runtime-built
+     * fetch shader (slot SUBPTR_FETCHSHADER + PTR_VERTEXBUFFERTABLE).
+     * Without has_prolog, radv_nir_lower_vs_inputs zeroes every attribute. */
+    if (mesa_stage == MESA_SHADER_VERTEX)
+        gfx_state.vs.has_prolog = true;
+
+    radv_nir_shader_info_pass(
+""",
+    ),
+)
+
+
+def patch_psbc_compile(source_root: Path) -> None:
+    """Apply the DG_P67 vertex-input fixes to libpsbc/psbc_compile.c.
+
+    Idempotent: markers detect prior application; a missing upstream snippet
+    aborts the build so a pin bump cannot silently drop a fix.
+    """
+    compile_c = source_root / "libpsbc" / "psbc_compile.c"
+    text = compile_c.read_text(encoding="utf-8")
+    markers = [marker for marker, _old, _new in PSBC_COMPILE_PATCHES]
+    if all(marker in text for marker in markers):
+        log("libpsbc/psbc_compile.c DG_P67 patches already present")
+        return
+    patched = text
+    changed = []
+    for marker, old, new in PSBC_COMPILE_PATCHES:
+        if marker in patched:
+            continue
+        if patched.count(old) != 1:
+            raise SystemExit(
+                "build_psbc: libpsbc/psbc_compile.c does not match the pinned "
+                f"snapshot for patch {marker} (anchor occurrences="
+                f"{patched.count(old)}); re-check REPO_PINS['opengnm-psbc']"
+            )
+        patched = patched.replace(old, new, 1)
+        changed.append(marker)
+    missing = [marker for marker in markers if marker not in patched]
+    if missing:
+        raise SystemExit(
+            "build_psbc: psbc_compile.c patch markers missing after apply: "
+            + ", ".join(missing)
+        )
+    compile_c.write_text(patched, encoding="utf-8", newline="\n")
+    log(
+        "patched libpsbc/psbc_compile.c (DG_P67: "
+        + ", ".join(changed)
+        + ")"
+    )
 
 
 def patch_mingw_makefile(source_root: Path) -> None:
@@ -449,11 +580,14 @@ def write_config_mak(
     )
     lines.extend(cflags)
     lines.extend(cxxflags)
-    lines.append("LDFLAGS=-lm -lpthread")
     if is_windows:
+        # Omit the PE timestamp so repeated MinGW builds keep the same hash.
+        lines.append("LDFLAGS=-lm -lpthread -Wl,--no-insert-timestamp")
         # The Makefile defaults PSBC to 'opengnm-psbc', but MinGW links to
         # opengnm-psbc.exe; set it in config.mak (included before PSBC ?=).
         lines.append("PSBC=opengnm-psbc.exe")
+    else:
+        lines.append("LDFLAGS=-lm -lpthread")
     config_path = source_root / "config.mak"
     config_path.write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
     log(f"wrote {config_path} (windows={is_windows}, cc={cc}, cxx={cxx})")
@@ -523,6 +657,7 @@ def main() -> int:
             raise SystemExit(f"build_psbc: required pinned input missing: {required}")
 
     patch_binary_io(source_root)
+    patch_psbc_compile(source_root)
     if is_windows:
         write_mingw_compat(source_root)
         patch_mingw_makefile(source_root)
@@ -544,6 +679,8 @@ def main() -> int:
         f"binary: {built.name}",
         f"size: {out_binary.stat().st_size}",
         f"sha256: {digest}",
+        "patches: main.c binary_io; psbc_compile.c DG_P67 "
+        "(vs_prolog_fetch_shader, swappc_target, vs_semantic_locations)",
     ]
     for name, url, pin in REPO_PINS:
         info_lines.append(f"{name}: {url} @ {pin}")

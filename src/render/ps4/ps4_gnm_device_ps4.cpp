@@ -10,12 +10,15 @@
 //   * Render targets: two 1x R8G8B8A8_SRGB tiled color targets allocated via
 //     sceGnmRtCreateColorTarget/sceGnmDirectMemoryAllocate.
 //   * Clear: embedded fullscreen VS + clear.frag.sb + 16-byte vec4 PS const
-//     buffer at PS user data 0 (freegnm misc.c clearcolortarget).
+//     buffer at the PS descriptor-table user-data slot (PSBC emits
+//     PTR_INDIRECTRESOURCETABLE at startreg 2 for the p67 bank).
 //   * 2D draw: dg_2d.vert.sb (positions arrive as canonical NDC from the
 //     backend) + dg_2d.frag.sb (sampler2D * vertex colour), fetch shader built
 //     with sceGnmFetchShaderCalcSize/sceGnmCreateFetchShader from the VS
-//     semantic tables, 3 interleaved vertex-buffer descriptors at VS user data
-//     slot 2, T#/S# descriptor set at PS user data slot 0 (freegnm pass_ui.c).
+//     semantic tables. User-data registers are discovered from each shader's
+//     input-usage slot table (task p67): SUBPTR_FETCHSHADER and
+//     PTR_VERTEXBUFFERTABLE for the VS (startreg 2 and 4), and
+//     PTR_INDIRECTRESOURCETABLE for the PS (startreg 2).
 //   * Present: sceGnmFlushGarlic -> sceGnmSubmitAndFlipCommandBuffers ->
 //     flip event queue wait -> sceGnmSubmitDone.
 //
@@ -99,6 +102,31 @@ struct GnmStage {
   GnmPsShader* ps = nullptr;
   bool loaded = false;
 };
+
+// Returns the user-data start register advertised by a shader's
+// GnmInputUsageSlot table, or -1 when the shader does not declare the usage.
+std::int32_t find_input_usage_startreg(const GnmInputUsageSlot* slots, std::uint32_t count,
+                                       std::uint8_t usagetype) {
+  if (slots == nullptr) {
+    return -1;
+  }
+  for (std::uint32_t i = 0; i < count; ++i) {
+    if (slots[i].usagetype == usagetype) {
+      return static_cast<std::int32_t>(slots[i].startregister);
+    }
+  }
+  return -1;
+}
+
+std::int32_t find_vs_startreg(const GnmVsShader* vs, std::uint8_t usagetype) {
+  return find_input_usage_startreg(sceGnmVsShaderInputUsageSlotTable(vs),
+                                   vs->common.numinputusageslots, usagetype);
+}
+
+std::int32_t find_ps_startreg(const GnmPsShader* ps, std::uint8_t usagetype) {
+  return find_input_usage_startreg(sceGnmPsShaderInputUsageSlotTable(ps),
+                                   ps->common.numinputusageslots, usagetype);
+}
 
 void release_stage(GnmStage* stage) {
   release_direct(&stage->header_mem);
@@ -541,8 +569,10 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     set_no_depth(&cmd_);
 
     // Clear recipe from freegnm-examples clearcolortarget: embedded fullscreen
-    // VS + clear.frag.sb + vec4 clear colour at PS user data slot 0. Colours are
-    // normalized from 0..255 bytes to [0, 1] floats.
+    // VS + clear.frag.sb + vec4 clear colour reached through the PS
+    // descriptor table (16-byte V# at table offset 0, bound at the shader's
+    // PTR_INDIRECTRESOURCETABLE start register). Colours are normalized from
+    // 0..255 bytes to [0, 1] floats.
     sceGnmDrawCmdSetEmbeddedVsShader(&cmd_, GNM_EMBEDDED_VSH_FULLSCREEN, 0);
     sceGnmDrawCmdSetPsShader(&cmd_, &clear_ps_.ps->registers);
 
@@ -559,7 +589,14 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     colorbuf[2] = static_cast<float>(clear_color.b) / 255.0f;
     colorbuf[3] = static_cast<float>(clear_color.a) / 255.0f;
     descset->buf = sceGnmCreateConstBuffer(colorbuf, static_cast<std::uint32_t>(sizeof(float) * 4));
-    sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_PS, 0, descset);
+    const std::int32_t clear_desc_slot =
+        find_ps_startreg(clear_ps_.ps, GNM_SHINPUTUSAGE_PTR_INDIRECTRESOURCETABLE);
+    if (clear_desc_slot < 0) {
+      *error = "ps4 gnm device: clear.frag.sb declares no descriptor table usage slot";
+      return false;
+    }
+    sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_PS,
+                                    static_cast<std::uint32_t>(clear_desc_slot), descset);
 
     setup_viewport_canonical(&cmd_, 0, 0, width_, height_);
     sceGnmDrawCmdSetRenderTarget(&cmd_, 0, &rt_[flip_state_.current_buffer]);
@@ -613,6 +650,19 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     const GnmBlendControl blend = blend_state_to_gnm(batch.state.blend);
     const GnmSampler sampler = sampler_state_to_gnm(batch.state.sampler);
 
+    const std::int32_t vs_fetch_slot =
+        find_vs_startreg(vs_.vs, GNM_SHINPUTUSAGE_SUBPTR_FETCHSHADER);
+    const std::int32_t vs_vb_slot =
+        find_vs_startreg(vs_.vs, GNM_SHINPUTUSAGE_PTR_VERTEXBUFFERTABLE);
+    const std::int32_t ps_desc_slot =
+        find_ps_startreg(ps_.ps, GNM_SHINPUTUSAGE_PTR_INDIRECTRESOURCETABLE);
+    if (vs_fetch_slot < 0 || vs_vb_slot < 0 || ps_desc_slot < 0) {
+      *error =
+          "ps4 gnm device: dg_2d shaders are missing required input usage slots "
+          "(SUBPTR_FETCHSHADER / PTR_VERTEXBUFFERTABLE / PTR_INDIRECTRESOURCETABLE)";
+      return false;
+    }
+
     sceGnmDrawCmdSetPrimitiveSetup(&cmd_, &primsetup);
     sceGnmDrawCmdSetBlendControl(&cmd_, 0, &blend);
     set_no_depth(&cmd_);
@@ -624,7 +674,9 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
                                  sceGnmPsShaderInputSemanticTable(ps_.ps),
                                  ps_.ps->numinputsemantics);
 
-    sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_VS, 0, fetch_mem_.mapped);
+    sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_VS,
+                                    static_cast<std::uint32_t>(vs_fetch_slot),
+                                    fetch_mem_.mapped);
 
     setup_viewport_canonical(&cmd_, 0, 0, width_, height_);
     sceGnmDrawCmdSetRenderTarget(&cmd_, 0, &rt_[flip_state_.current_buffer]);
@@ -632,8 +684,9 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     sceGnmDrawCmdSetPrimitiveType(&cmd_, GNM_PT_TRILIST);
 
     // The VS has no constant buffers, so only the fetch shader and vertex
-    // buffer table pointers occupy VS user data slots 0 and 2. The PS needs a
-    // 0x30-byte {T#, S#} descriptor set at PS user data slot 0.
+    // buffer table pointers occupy its user data slots (startreg 2 and 4 for
+    // PSBC output). The PS takes a 0x30-byte {T#, S#} descriptor set at its
+    // descriptor-table start register (2).
     std::size_t offset = 0;
     while (offset < batch.vertex_count) {
       const std::size_t remaining = batch.vertex_count - offset;
@@ -665,11 +718,13 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
       vertbufs[2] = sceGnmCreateVertexBuffer(reinterpret_cast<std::uint8_t*>(gpu_vertices) + 16,
                                              GNM_FMT_R32G32B32A32_FLOAT, sizeof(Gnm2DVertex),
                                              vertex_count);
-      sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_VS, 2, vertbufs);
+      sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_VS,
+                                      static_cast<std::uint32_t>(vs_vb_slot), vertbufs);
 
       psdesc->tex = *texture;
       psdesc->samp = sampler;
-      sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_PS, 0, psdesc);
+      sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_PS,
+                                      static_cast<std::uint32_t>(ps_desc_slot), psdesc);
 
       sceGnmDrawCmdDrawIndexAuto(&cmd_, vertex_count);
       offset += chunk;

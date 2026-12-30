@@ -1,5 +1,19 @@
 # PS4 GNM shader pipeline (`opengnm-psbc` -> `.sb`) and console runbook
 
+> **Historical snapshot (task `s08`, 5-shader subset).** The current bank is
+> **37 `.sb` shaders** and is documented in
+> [`gnm_shader_bank.md`](gnm_shader_bank.md) (task p67): variant list, PSBC
+> vertex-prolog patches, input-usage slot map, descriptor/UBO/vertex ABI,
+> dynamic startregs and the deterministic manifest
+> (`analysis/rendering/gnm_shader_bank_manifest.json`). `validate_sb.py` now
+> requires all 37 shaders. The `dg_2d.vert.sb` row in section 3 below
+> (228 bytes, `7a93aa8f...`) is **obsolete**: the DG_P67-patched PSBC emits a
+> 236-byte `dg_2d.vert.sb`
+> (`c75769120cadef3fc0db8eccf87060b4a3f7f88fb3ded300eaff53350ecb7138`), and
+> `build_psbc.py` records its patch list in `psbc-build-info.txt`. The s08 CI
+> artifact hashes in section 5 remain historical evidence for that run, not
+> current outputs.
+
 Status (task `s08`): the shader compiler build, `.sb` emission/validation,
 OpenGNM Orbis library build, PS4 test ELF link and fake-PKG packaging are
 reproducible in Linux CI (`.github/workflows/build-ps4.yml`,
@@ -67,6 +81,8 @@ python scripts/ps4/opengnm/validate_sb.py \
 
 The same five `.sb` files are produced byte-for-byte by the Windows host build
 (MinGW `gcc` 14.2.0 `opengnm-psbc` version) and the Linux CI build (clang 18).
+(With the p67 validator, validating only this 5-shader subset requires
+`--allow-missing-required`; the default now requires the full 37-shader bank.)
 
 ## 3. Shader outputs (base target)
 
