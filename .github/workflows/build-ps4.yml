@@ -219,7 +219,7 @@ jobs:
   ps4-runtime:
     name: OpenOrbis drunken_goddess runtime ELF + fake PKG build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Preflight runner info
@@ -276,12 +276,17 @@ jobs:
             echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
             exit 1
           fi
-          sudo apt-get install -y --no-install-recommends clang-18 lld-18 binutils
+          sudo apt-get install -y --no-install-recommends \
+            clang-18 lld-18 binutils python3-yaml python3-mako
           clang-18 --version | sed -n '1p'
           clang++-18 --version | sed -n '1p'
           ld.lld-18 --version | sed -n '1p'
           readelf --version | sed -n '1p'
+          python3 -c 'import yaml, mako; print("PyYAML", yaml.__version__, "Mako", mako.__version__)'
           bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Install pinned glslang 16.7.0 CLI
+        run: bash scripts/ps4/ci/install-glslang-ci.sh
 
       - name: Build drunken_goddess runtime ELF/OELF/eboot and fake PKG
         id: runtime

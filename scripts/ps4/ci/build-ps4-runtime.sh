@@ -3,9 +3,9 @@
 #
 # Pipeline (matches docs/ps4/packaging.md and cmake/toolchains/ps4.cmake):
 #   0. When DG_RENDER_PS4_GNM=ON (default): build opengnm-psbc, compile and
-#      validate the five GNM .sb shaders (clear.frag, dg_2d.vert/frag,
-#      tri_static.vert/frag) and build OpenGNM's Orbis libopengnm.a
-#      (scripts/ps4/ci/gnm_prepare.sh).
+#      validate the seven GNM .sb shaders (clear.frag, dg_2d.vert/frag,
+#      tri_static.vert/frag, dg_scene3d.vert/frag) and build OpenGNM's Orbis
+#      libopengnm.a (scripts/ps4/ci/gnm_prepare.sh).
 #   1. CMake configure/build of target `drunken_goddess` (s12
 #      src/ps4_app/ps4_entry.cpp + dg_ps4_app + dg_core + PS4 runtime services)
 #      with the verified OpenOrbis v0.5.4 headers/libs/link.x and host LLVM

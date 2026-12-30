@@ -5,7 +5,8 @@
 # DG_RENDER_PS4_GNM=ON. It builds and validates the same pinned artifacts as
 # build-ps4-gnm.sh:
 #   1. opengnm-psbc from pinned upstream sources (scripts/ps4/opengnm/build_psbc.py)
-#   2. the five GNM shader binaries via glslang + opengnm-psbc and
+#   2. the seven GNM shader binaries (five renderer shaders + dg_scene3d
+#      vert/frag for the p23 3D bar scene) via glslang + opengnm-psbc and
 #      scripts/ps4/opengnm/validate_sb.py -> shader-manifest.json
 #   3. libopengnm.a from the pinned OpenGNM checkout
 #
@@ -23,7 +24,7 @@
 #   GNM_SHADER_SB_DIR GNM_CMAKE_ARGS[]
 # Also copies shader-manifest.json + app0/assets/shaders/*.sb into OUT_DIR.
 
-GNM_SHADER_SET=(clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb)
+GNM_SHADER_SET=(clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb dg_scene3d.vert.sb dg_scene3d.frag.sb)
 
 prepare_gnm_toolchain() {
     local cand
