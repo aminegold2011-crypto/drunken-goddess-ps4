@@ -206,6 +206,34 @@
     sha256 `6c411665...` now, and future final v2.1 delivery must also be a
     full-file host upload, never split parts. The 77/77 audit above applies
     exactly to that full interim file.
+12. **Interim /app0 runtime staging gaps independently confirmed (fail-closed,
+    111/111):** `audit_interim_staging_gaps_agent58.py --expect-gaps interim`
+    on the extracted interim tree reproduces exactly two documented gap classes
+    and nothing else:
+    - **3 boot-required files absent** from the 318-extra staging (all present on
+      `origin/main`, `origin/agent-23/p91`, `origin/agent-51/p93` with identical
+      bytes/sha256): `analysis/gameplay/blueprint_probe.json` (119,926 B
+      `f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9`),
+      `analysis/gameplay/extracted/event_scripts/title.json` (8,457 B
+      `f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d`),
+      `analysis/video/video_inventory.json` (491,557 B
+      `a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817`).
+      These are the files flagged by a13/a20 (and a48's fail-closed verifier);
+      the final runtime-complete staging must add them (321-extra shape).
+    - **Movie manifest/payload mismatch:** all three copies
+      (`movies/`, `analysis/video/`, `assets/prepared_movies_manifest.json`)
+      are identical action-policy manifests sha256 `1df0c144...` (165,744 B,
+      `summary.output_bytes=376,766,973`, 85 entries), while the 85 staged
+      `movies/movie_XX.mp4` payloads are the bundle-v2 uniform720 clips
+      (118,386,369 B total, all 85 parsed `tkhd` dimensions 1280x720).
+      **19 of 85** entries disagree on bytes+sha256 (indices 0, 2-13, 51,
+      68-70, 83, 84); the other 66 agree. The final build must stage a
+      `--policy uniform720` manifest whose hashes/dimensions match the payloads
+      (`--expect-gaps none` mode audits that: 3 boot files present with pinned
+      hashes, identical manifest copies, 85/85 payload match, all 1280x720).
+    - Every other check passed: 3 manifest copies present+identical; all 85
+      movie files present; dimensions uniform 1280x720 with no non-uniform
+      outlier.
 
 ## Changes
 
@@ -267,6 +295,22 @@ All files are additive on branch `agent-58/help-p93`; no owner packaging files,
 - `analysis/release_gate/p93_agent58_interim_a30_negative_controls.json` (2,505
   bytes; sha256 `295e482347a4661c5b8cee79b6648d7e62f9cbb298e159dad770d398cb1c84ad`)
   - baseline PASS + 5 tampered-input controls all FAIL exit 1.
+- `tools/ps4/release_gate/audit_interim_staging_gaps_agent58.py` - fail-closed
+  /app0 staging-gap audit with two modes: `--expect-gaps interim` (PASS only for
+  the exact documented 3 missing boot files + 19 movie mismatches + uniform720
+  staged payloads + identical manifest copies) and `--expect-gaps none` (final
+  runtime-complete staging: boot files present with exact pin, 85/85 manifest
+  match, all uniform 1280x720, identical copies). Parses MP4 `tkhd` dimensions
+  in pure stdlib; never modifies the extract tree.
+- `tests/ps4/test_audit_interim_staging_gaps_agent58.py` - 12 synthetic unit
+  tests (MP4 parser, interim baseline pass, fewer mismatches fail, boot file
+  appearing breaks interim baseline, differing manifest copies fail, malformed
+  manifest fails; final mode complete pass, missing boot file / wrong boot hash
+  / non-uniform dims / manifest mismatch / missing extract root all fail).
+- `analysis/release_gate/p93_agent58_interim_staging_gaps.json` - interim gap
+  audit result: `INTERIM_STAGING_GAPS_CONFIRMED`, exit 0, 111/111 checks
+  (inputs 1, boot_files 5, manifest_copies 10, movies 95), 3 missing boot files,
+  19/85 mismatch indices, 1280x720 histogram 85.
 
 ## Verification
 
@@ -388,6 +432,21 @@ Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
     `python -m py_compile tools\ps4\release_gate\audit_interim_a30_agent58.py tests\ps4\test_audit_interim_a30_agent58.py` -> rc0;
     `python -m unittest tests.ps4.test_audit_interim_a30_agent58 tests.ps4.test_verify_v21_release_agent58`
     -> `Ran 50 tests in 0.501s` / `OK` (10 new + 40 existing).
+11. **Staging gaps audit (resume slice 2, real extracted interim tree):**
+    ```
+    python tools\ps4\release_gate\audit_interim_staging_gaps_agent58.py \
+      --extract-root C:\dgps4-a58\work_p93\interim_live\extract\uroot \
+      --expect-gaps interim --json-out C:\dgps4-a58\work_p93\interim_live\staging_gaps_agent58.json --verbose
+    ```
+    Observed: `[agent58-gaps] INTERIM_STAGING_GAPS_CONFIRMED mode=interim checks=111/111 failed=0 missing_boot=3 movie_mismatches=19`, exit 0;
+    groups inputs 1/1, boot_files 5/5, manifest_copies 10/10, movies 95/95.
+    MP4 `tkhd` parse over all 85 movies -> histogram `{"1280x720": 85}`; three
+    manifest copies all sha256 `1df0c144...`/165,744 B. The 3 missing boot file
+    hashes were re-verified from `git show origin/main:<path>` -> f65d1295...,
+    f393fbe3..., a706f8b9... (also identical on `origin/agent-23/p91` and
+    `origin/agent-51/p93`).
+    `python -m unittest tests.ps4.test_audit_interim_staging_gaps_agent58 tests.ps4.test_audit_interim_a30_agent58 tests.ps4.test_verify_v21_release_agent58`
+    -> `Ran 62 tests in 1.544s` / `OK` (12 new + 10 + 40).
 
 ## Handoff / Next steps
 
