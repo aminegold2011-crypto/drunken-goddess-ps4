@@ -266,12 +266,7 @@ DG_TEST(r15_install_and_enter_state_entrypoints) {
 }
 
 DG_TEST(r15_play_drink_to_board_cancel_reroll_accept) {
-    SessionDependencies deps;
-    deps.rule_hooks.classify_drink = [](int drink_id) {
-        return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak
-                                                  : bar::DrinkStrength::Strong;
-    };
-    Rig rig(std::move(deps));
+    Rig rig;
     rig.session.install(rig.machine);
     rig.step();
     DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
