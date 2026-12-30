@@ -1453,6 +1453,47 @@ class SyntheticGeneratorTests(unittest.TestCase):
             parity_goldens.canonical_manifest_text(manifest),
         )
 
+    def test_generator_preserves_original_reference_entries(self) -> None:
+        import importlib.util
+
+        spec_path = REPO_ROOT / "tools" / "parity" / "make_synthetic_goldens.py"
+        module_spec = importlib.util.spec_from_file_location(
+            "make_synthetic_goldens_preserve_test", spec_path
+        )
+        module = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(module)
+        before = parity_goldens.load_manifest(MANIFEST_PATH)
+        originals_before = [
+            e for e in before["entries"] if e.get("source") == "original"
+        ]
+        self.assertGreaterEqual(len(originals_before), 3)
+        with tempfile.TemporaryDirectory(prefix="parity-gen-") as tmp:
+            root = Path(tmp)
+            goldens_dir = root / "goldens"
+            shutil.copytree(CORPUS_DIR, goldens_dir)
+            old = (module.REPO_ROOT, module.GOLDENS_DIR, module.MANIFEST_PATH)
+            module.REPO_ROOT = root
+            module.GOLDENS_DIR = goldens_dir
+            module.MANIFEST_PATH = goldens_dir / "manifest.json"
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(module.main(), 0)
+                regenerated = parity_goldens.load_manifest(module.MANIFEST_PATH)
+            finally:
+                module.REPO_ROOT, module.GOLDENS_DIR, module.MANIFEST_PATH = old
+            self.assertEqual(
+                (goldens_dir / "manifest.json").read_text(encoding="utf-8"),
+                MANIFEST_PATH.read_text(encoding="utf-8"),
+            )
+            self.assertEqual(
+                [e for e in regenerated["entries"] if e.get("source") == "original"],
+                originals_before,
+            )
+            self.assertEqual(
+                len([e for e in regenerated["entries"] if e.get("source") == "synthetic"]),
+                6,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

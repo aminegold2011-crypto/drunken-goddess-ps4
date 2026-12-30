@@ -16,12 +16,22 @@ third-party packages).
 - Unit/integration tests: [`tests/parity/test_parity.py`](../tests/parity/test_parity.py)
 
 Status: harness, schema, loader, diff, gate and CI wiring are implemented and
-tested. The committed seed corpus contains **six synthetic unit vectors**
-(`source: "synthetic"`, `provenance: "synthetic-unit-vector"`) — clearly
-labelled harness fixtures, **not** game evidence. No original-game capture has
-been ingested into the manifest yet (p02/p49/p50 captures were still in
-progress when p14 was delivered); the `original` ingestion path is implemented
-and pinned to the shipping executable hash. See
+tested. The committed unified corpus has **nine entries** (manifest SHA-256
+`accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400`,
+446 records): **three real original reference captures** (`source: "original"`,
+`gate: false`, pinned to the shipping executable hash) plus **six synthetic
+unit vectors** (`source: "synthetic"`, `provenance:
+"synthetic-unit-vector"`) - clearly labelled harness fixtures, **not** game
+evidence. See [section 3.1](#31-committed-golden-corpus-original-references--synthetic-seed-vectors).
+The original captures are ingested from p02/p49 raw capture evidence via
+`tools/parity/import_original_capture.py`; a fresh owner execution on agent-34
+is recorded under `analysis/parity/p89_live_capture_a34/` and
+`analysis/parity/p89_live_original_capture_a34.json` (semantic sequence match
+to the committed p49 boot_title capture, PNG frames intentionally not
+committed). Port-vs-original comparison is tracked in
+`analysis/parity/p89_port_vs_original.json`: it is currently
+`ORIGINAL_PARITY_GAP` (0/6 exact/runtime diffs, 0/6 semantic pairs) because the
+host runtime reaches only boot/title/gameplay and emits no screenshots. See
 [Capturing and adding goldens](#capturing-and-adding-goldens).
 
 This harness is separate from the existing deterministic replay library
@@ -300,13 +310,35 @@ example an original capture that is still reference-only until the port
 emitter for its scenario is ready). The manifest is rewritten canonically
 (sorted keys, entries sorted by `id`, 2-space indent, trailing newline).
 
-### 3.1 Committed seed corpus (synthetic unit vectors)
+### 3.1 Committed golden corpus (original references + synthetic seed vectors)
 
-The manifest SHA-256 is
-`5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637`
-(4,318 bytes, 6 entries, 130 records). All entries are `source: "synthetic"`,
+The unified manifest SHA-256 is
+`accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400`
+(9 entries, 446 records total):
+
+**Real original reference captures** (`source: "original"`, `gate: false`,
+`tolerance_profile: "exact"`, no replay spec yet, provenance transcribed from
+the committed raw WARP/SendInput capture evidence; shipping exe SHA-256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`):
+
+| id | path | screens | records | bytes | sha256 |
+|---|---|---|---|---|---|
+| `p02.full_flow` | `originals/p02/p02.full_flow.jsonl` | boot, title, menu, bar_round, search, result, load, settings, pause, cutscene | 178 | 27,434 | `703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5` |
+| `p49.boot_title` | `originals/p49/p49.boot_title.jsonl` | boot, title, menu, settings, cutscene | 32 | 6,920 | `9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23` |
+| `p49.late_flow` | `originals/p49/p49.late_flow.jsonl` | title, menu, bar_round, search, result, settings, pause, cutscene | 106 | 17,896 | `48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745` |
+
+These satisfy `--require-original` and count as `source: "original"` coverage,
+but remain `gate: false` (reference-only) until the port can replay and emit
+matching states/screenshots for each scenario.
+`tools/parity/import_original_capture.py check` re-verifies the raw capture
+evidence and round-trip hashes. A fresh real-original boot_title execution on
+agent-34 is recorded in `analysis/parity/p89_live_original_capture_a34.json`
+(13 shots, 218 trace lines, 110,529 ms; semantic input/step/screenshot sequences
+equal to committed p49; PNG frames not committed).
+
+**Synthetic unit vectors** (`source: "synthetic"`,
 `provenance: "synthetic-unit-vector"`, `tolerance_profile: "exact"`,
-`gate: true`, with a `synthetic-vector` replay spec:
+`gate: true`, with a `synthetic-vector` replay spec):
 
 | id | screens | records |
 |---|---|---|
@@ -333,8 +365,9 @@ python tools/parity/make_synthetic_goldens.py
 ```
 
 The generator rewrites `goldens/replays/synthetic.*.replay.json`,
-`goldens/synthetic/*.jsonl` and `manifest.json`; every byte is a pure function
-of its `build_specs()` fixtures.
+`goldens/synthetic/*.jsonl` and the synthetic entries of `manifest.json`; every
+byte it writes is a pure function of its `build_specs()` fixtures. It preserves
+non-synthetic `source: "original"` entries in the unified manifest.
 
 ---
 
@@ -458,10 +491,14 @@ harness error.
 `entries[]` carry per-entry `status` (`replayed`, `self-checked`, `loaded`,
 `error`), `pass`, `error`, `actual_sha256` and compact `diff` counts/first
 mismatches. `coverage` is the screen→entry-id matrix; `coverage_gaps` lists
-required screens without a gated entry. `--require-original` makes the gate
-fail until at least one real original capture is ingested; default gate does
-not require it (so CI is useful before p02 lands) and reports
-`loaded_by_source` honestly (`{"original": 0, "synthetic": 6}` today).
+required screens without a gated entry. `--require-original` fails unless at least one real original capture is
+ingested; default gate does not require it. The current unified manifest loads
+`{"original": 3, "synthetic": 6}` entries: 6 synthetic entries are replayed and
+diffed, 3 original entries are loaded-only references (`gate=false`), so
+`gate --require-original --host-smoke` PASS proves corpus/schema/host-smoke
+integrity, not original gameplay parity. The truthful port-vs-original delta
+audit is `analysis/parity/p89_port_vs_original.json` (currently
+`ORIGINAL_PARITY_GAP`).
 
 ---
 
@@ -469,9 +506,9 @@ not require it (so CI is useful before p02 lands) and reports
 
 - `tools/ci/validate_repo.py` registers two checks:
   - `parity-harness-tests`: `python -m unittest discover -s tests/parity -p "test_*.py" -v`
-    (54 tests: schema, diff/tolerance, manifest tamper detection, replay
-    producers, runtime trace conversion, CLI exit codes, host smoke when a
-    built binary is present);
+    (schema, diff/tolerance, manifest tamper detection, replay producers,
+    runtime trace conversion, original-capture import, CLI exit codes, host
+    smoke when a built binary is present);
   - `parity-gate`: `python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json`.
 - `.github/workflows/build-host.yml` adds a "Parity harness tests and gate"
   step to both the Linux GCC and Windows MSVC jobs **after** the build:
@@ -498,6 +535,25 @@ records=41 sha256=e9210538688b4df64787c0d92b2ce69df92f77c9038c4243c88ae25aa7f444
 deterministic=True`, screens `boot,title,gameplay`, final screen `gameplay`.
 This verifies the port host adapter plumbing and determinism only; it is not
 parity against an original golden.
+
+Local verification performed for p89 on Windows (agent-34, unified 9-entry
+corpus):
+
+```powershell
+python tools/parity/run_parity.py validate-manifest
+python tools/parity/import_original_capture.py check
+python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json --require-original --host-smoke --report analysis/parity/p89_gate_report.json
+python -m unittest discover -s tests/parity -p "test_*.py"
+```
+
+Result: manifest VALID (9 entries, 3 original + 6 synthetic, 446 records,
+`coverage_gaps=[]`, sha256 `accc66b5...f3f8400`); import check PASS; gate PASS
+with `entries=9 gate_passed=6 gate_failed=0 loaded_only=3`, host-smoke PASS
+(`ticks=24 records=41 sha256=dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d`
+deterministic=True); parity test suite PASS (175 tests, 2 skipped on Windows
+for host-only capture cases at delivery; 180/180 CTest in the same build tree).
+Port-vs-original comparison is 0/6 exact, 0/6 runtime, 0/6 semantic
+(`ORIGINAL_PARITY_GAP`); see `analysis/parity/p89_port_vs_original.json`.
 
 ---
 
@@ -595,8 +651,10 @@ Two supported paths:
   and generator code; `gate` reports `loaded_by_source` so the synthetic seed
   can never be mistaken for original coverage.
 - The gate's `--require-original` switch is the explicit readiness check for
-  "real original capture present"; p14 delivery deliberately leaves it failing
-  (reported as `original: 0`) until p02/p49/p50 capture ingest.
+  "real original capture present"; the unified manifest has 3 original entries
+  (reference-only `gate=false`), so it passes while the gate replay count is
+  still the 6 synthetic vectors. Original gameplay parity is tracked separately
+  in `analysis/parity/p89_port_vs_original.json`.
 
 ### 7.5 Recovered gameplay vector corpus (p15)
 
@@ -619,23 +677,36 @@ encoding, tolerance justification, drift check and commands are in
 
 ## 8. Known gaps / handoff
 
-- **No original captures ingested yet (blocked on p02/p49/p50).** The original
-  ingestion path (`original_exe_sha256` pinning, `p02/` subdir, gate=false
-  default with `gate_reason`, gate=true + replay requirement) is implemented
-  and unit-tested with a synthetic simulation of an original trace, but the
-  manifest currently has `original: 0`. p02 owner (agent-6) was still
-  capturing when p14 was delivered; p49/p50 introspection captures can use the
-  same path. Next command after a capture exists is in §7.2 step 3 with
-  `--require-original` in the gate.
+- **Original captures are ingested but reference-only (`gate: false`).** The
+  unified manifest has 3 `source: "original"` traces (p02.full_flow,
+  p49.boot_title, p49.late_flow; 446 total records with the 6 synthetic
+  vectors). They validate schema/provenance and satisfy `--require-original`,
+  but have no port replay spec yet and are loaded-only in the gate. Port host
+  replays reach only boot/title/gameplay and emit no screenshot records, so
+  port-vs-original diffs are 0/6 exact/runtime and 0/6 semantic
+  (`ORIGINAL_PARITY_GAP`, `analysis/parity/p89_port_vs_original.json`). Required
+  next step: add a port emitter/shim that records recovered state/event/UI/
+  screenshot semantics for menu, settings, bar_round, search, result, load,
+  pause, cutscene, then attach replay specs with `gate: true` and justified
+  tolerances.
 - **p51/p20 emitter contract not yet received.** `command` producer adapter and
   schema are documented and tested; if p51/p20 emit a different record
   vocabulary, extend `tools/parity/schema.py` + `runner.py` as above.
 - **Port runtime state coverage is currently partial.** `dg_runtime` r11
-  enters `boot`, `title`, `gameplay`, `pause`, `settings`; bar/search/result
-  screens are not yet reachable in the host runtime trace, so the synthetic
-  vectors covering them are harness exercises only, and original goldens for
-  those screens must initially be `gate: false` until the corresponding port
-  states/emitters land (p15–p20/p51).
+  enters `boot`, `title`, `gameplay` (and `pause`/`settings` only if reached);
+  in the p89 audit replays driven by original input timing it reaches only
+  boot -> title -> gameplay. Bar/search/result/load/pause/cutscene screens are
+  not yet reachable in the host runtime trace; the synthetic vectors covering
+  them are harness exercises only, and original goldens for those screens must
+  remain `gate: false` until the corresponding port states/emitters land
+  (p15-p20/p51). The runner's replay tick cap (`ticks <= 1,000,000`) also
+  prevents tick-faithful replay of the 3,532,767 ms p02.full_flow capture; the
+  p89 p02 probe is truncated to 300,000 ms.
+- **Original PNG frames are animation-phase dependent and not committed.**
+  Fresh real-original runs match the committed p49 capture semantically
+  (inputs/steps/shot tags/states) but are not pixel-identical (agent-38 audit:
+  diff pixels 0.03%-50.6%, MAD 0.007-3.28 under animation/video timing); keep
+  original goldens reference-only and use tolerant pixel comparison (p52).
 - **Synthetic vectors are not gameplay evidence.** Values, hashes, cues and
   event names prefixed `synthetic.`/`fixture_` are arbitrary fixtures chosen to
   exercise every schema field; they carry no claim about the original game.
