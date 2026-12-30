@@ -1,0 +1,514 @@
+{
+  "label": "Assembly-CSharp-firstpass",
+  "sources_dir": "C:\\taming-verify-a45\\UnityProject\\Assets\\Plugins\\Assembly-CSharp-firstpass",
+  "refs_dirs": [
+    "C:\\taming-verify-a45\\extracted-aux\\GameAssemblies"
+  ],
+  "excluded_refs": [
+    "Assembly-CSharp-firstpass.dll",
+    "Assembly-CSharp.dll"
+  ],
+  "refs": 70,
+  "skipped_refs": [],
+  "defines": "",
+  "lang_version": "Preview",
+  "files": 8,
+  "emit_success": false,
+  "errors_total": 600,
+  "error_files": 8,
+  "by_id": {
+    "CS1501": 344,
+    "CS0030": 100,
+    "CS0246": 84,
+    "CS0117": 17,
+    "CS0019": 12,
+    "CS0122": 12,
+    "CS1061": 8,
+    "CS0144": 6,
+    "CS0023": 5,
+    "CS0103": 4,
+    "CS0426": 4,
+    "CS0123": 1,
+    "CS1510": 1,
+    "CS1525": 1,
+    "CS1547": 1
+  },
+  "by_id_samples": {
+    "CS0019": [
+      {
+        "file": "DG/Tweening/DOTweenModuleSprite.cs",
+        "line": 95,
+        "col": 22,
+        "message": "Operator \u0027-\u0027 cannot be applied to operands of type \u0027object\u0027 and \u0027int\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleSprite.cs",
+        "line": 103,
+        "col": 13,
+        "message": "Operator \u0027*\u0027 cannot be applied to operands of type \u0027GradientColorKey\u0027 and \u0027float\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUI.cs",
+        "line": 268,
+        "col": 22,
+        "message": "Operator \u0027-\u0027 cannot be applied to operands of type \u0027object\u0027 and \u0027int\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUI.cs",
+        "line": 276,
+        "col": 13,
+        "message": "Operator \u0027*\u0027 cannot be applied to operands of type \u0027GradientColorKey\u0027 and \u0027float\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 315,
+        "col": 20,
+        "message": "Operator \u0027*\u0027 cannot be applied to operands of type \u0027object\u0027 and \u0027float\u0027"
+      }
+    ],
+    "CS0023": [
+      {
+        "file": "DG/Tweening/DOTweenCYInstruction.cs",
+        "line": 150,
+        "col": 16,
+        "message": "Operator \u0027~\u0027 cannot be applied to operand of type \u0027Tween\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleSprite.cs",
+        "line": 110,
+        "col": 6,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUI.cs",
+        "line": 283,
+        "col": 6,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 618,
+        "col": 6,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 696,
+        "col": 6,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      }
+    ],
+    "CS0030": [
+      {
+        "file": "DG/Tweening/DOTweenCYInstruction.cs",
+        "line": 149,
+        "col": 24,
+        "message": "Cannot convert type \u0027DG.Tweening.Tween\u0027 to \u0027int\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenCYInstruction.cs",
+        "line": 158,
+        "col": 20,
+        "message": "Cannot convert type \u0027DG.Tweening.Tween\u0027 to \u0027int\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 38,
+        "col": 16,
+        "message": "Cannot convert type \u0027UnityEngine.Vector3\u0027 to \u0027nint\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 39,
+        "col": 16,
+        "message": "Cannot convert type \u0027UnityEngine.Vector3\u0027 to \u0027nint\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 54,
+        "col": 16,
+        "message": "Cannot convert type \u0027UnityEngine.Vector3\u0027 to \u0027nint\u0027"
+      }
+    ],
+    "CS0103": [
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 257,
+        "col": 64,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics2D.cs",
+        "line": 180,
+        "col": 64,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUI.cs",
+        "line": 696,
+        "col": 65,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUI.cs",
+        "line": 711,
+        "col": 66,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      }
+    ],
+    "CS0117": [
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 210,
+        "col": 31,
+        "message": "\u0027Vector3\u0027 does not contain a definition for \u0027upVector\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUI.cs",
+        "line": 846,
+        "col": 18,
+        "message": "\u0027Debugger\u0027 does not contain a definition for \u0027_logPriority\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 43,
+        "col": 35,
+        "message": "\u0027Debugger\u0027 does not contain a definition for \u0027_logPriority\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 127,
+        "col": 35,
+        "message": "\u0027Debugger\u0027 does not contain a definition for \u0027_logPriority\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 213,
+        "col": 35,
+        "message": "\u0027Debugger\u0027 does not contain a definition for \u0027_logPriority\u0027"
+      }
+    ],
+    "CS0122": [
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 317,
+        "col": 42,
+        "message": "\u0027Unsafe\u0027 is inaccessible due to its protection level"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 317,
+        "col": 121,
+        "message": "\u0027Unsafe\u0027 is inaccessible due to its protection level"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 418,
+        "col": 51,
+        "message": "\u0027Unsafe\u0027 is inaccessible due to its protection level"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 418,
+        "col": 123,
+        "message": "\u0027Unsafe\u0027 is inaccessible due to its protection level"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 709,
+        "col": 23,
+        "message": "\u0027DOTweenCYInstruction.WaitForCompletion.t\u0027 is inaccessible due to its protection level"
+      }
+    ],
+    "CS0123": [
+      {
+        "file": "DG/Tweening/DOTweenModuleUtils.cs",
+        "line": 243,
+        "col": 63,
+        "message": "No overload for \u0027SetOrientationOnPath\u0027 matches delegate \u0027Action\u003CPathOptions, object, Quaternion, object\u003E\u0027"
+      }
+    ],
+    "CS0144": [
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 708,
+        "col": 104,
+        "message": "Cannot create an instance of the abstract type or interface \u0027CustomYieldInstruction\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 723,
+        "col": 92,
+        "message": "Cannot create an instance of the abstract type or interface \u0027CustomYieldInstruction\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 738,
+        "col": 86,
+        "message": "Cannot create an instance of the abstract type or interface \u0027CustomYieldInstruction\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 753,
+        "col": 110,
+        "message": "Cannot create an instance of the abstract type or interface \u0027CustomYieldInstruction\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 769,
+        "col": 98,
+        "message": "Cannot create an instance of the abstract type or interface \u0027CustomYieldInstruction\u0027"
+      }
+    ],
+    "CS0246": [
+      {
+        "file": "DG/Tweening/DOTweenModuleAudio.cs",
+        "line": 17,
+        "col": 4,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass0_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleAudio.cs",
+        "line": 47,
+        "col": 4,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass1_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleAudio.cs",
+        "line": 61,
+        "col": 4,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass2_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 97,
+        "col": 4,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass0_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 114,
+        "col": 4,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass1_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      }
+    ],
+    "CS0426": [
+      {
+        "file": "DG/Tweening/DOTweenModuleUtils.cs",
+        "line": 138,
+        "col": 29,
+        "message": "The type name \u0027_003C_003Ec__DisplayClass10_0\u0027 does not exist in the type \u0027DOTweenModulePhysics\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUtils.cs",
+        "line": 159,
+        "col": 29,
+        "message": "The type name \u0027_003C_003Ec__DisplayClass9_0\u0027 does not exist in the type \u0027DOTweenModulePhysics\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUtils.cs",
+        "line": 185,
+        "col": 32,
+        "message": "The type name \u0027_003C_003Ec__DisplayClass7_0\u0027 does not exist in the type \u0027DOTweenModulePhysics2D\u0027"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModuleUtils.cs",
+        "line": 200,
+        "col": 32,
+        "message": "The type name \u0027_003C_003Ec__DisplayClass8_0\u0027 does not exist in the type \u0027DOTweenModulePhysics2D\u0027"
+      }
+    ],
+    "CS1061": [
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 257,
+        "col": 18,
+        "message": "\u0027TweenCallback\u0027 does not contain a definition for \u0027_002Ector\u0027 and no accessible extension method \u0027_002Ector\u0027 accepting a first argument of type \u0027TweenCallback\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 327,
+        "col": 10,
+        "message": "\u0027Path\u0027 does not contain a definition for \u0027_002Ector\u0027 and no accessible extension method \u0027_002Ector\u0027 accepting a first argument of type \u0027Path\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics.cs",
+        "line": 357,
+        "col": 10,
+        "message": "\u0027Path\u0027 does not contain a definition for \u0027_002Ector\u0027 and no accessible extension method \u0027_002Ector\u0027 accepting a first argument of type \u0027Path\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics2D.cs",
+        "line": 180,
+        "col": 18,
+        "message": "\u0027TweenCallback\u0027 does not contain a definition for \u0027_002Ector\u0027 and no accessible extension method \u0027_002Ector\u0027 accepting a first argument of type \u0027TweenCallback\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DG/Tweening/DOTweenModulePhysics2D.cs",
+        "line": 257,
+        "col": 10,
+        "message": "\u0027Path\u0027 does not contain a definition for \u0027_002Ector\u0027 and no accessible extension method \u0027_002Ector\u0027 accepting a first argument of type \u0027Path\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      }
+    ],
+    "CS1501": [
+      {
+        "file": "DG/Tweening/DOTweenCYInstruction.cs",
+        "line": 51,
+        "col": 14,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      },
+      {
+        "file": "DG/Tweening/DOTweenCYInstruction.cs",
+        "line": 97,
+        "col": 14,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      },
+      {
+        "file": "DG/Tweening/DOTweenCYInstruction.cs",
+        "line": 126,
+        "col": 14,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      },
+      {
+        "file": "DG/Tweening/DOTweenCYInstruction.cs",
+        "line": 152,
+        "col": 15,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      },
+      {
+        "file": "DG/Tweening/DOTweenCYInstruction.cs",
+        "line": 157,
+        "col": 15,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      }
+    ],
+    "CS1510": [
+      {
+        "file": "DG/Tweening/DOTweenModuleUnityVersion.cs",
+        "line": 317,
+        "col": 73,
+        "message": "A ref or out value must be an assignable variable"
+      }
+    ],
+    "CS1525": [
+      {
+        "file": "DG/Tweening/DOTweenModuleUI.cs",
+        "line": 247,
+        "col": 59,
+        "message": "Invalid expression term \u0027;\u0027"
+      }
+    ],
+    "CS1547": [
+      {
+        "file": "DG/Tweening/DOTweenModuleUI.cs",
+        "line": 247,
+        "col": 8,
+        "message": "Keyword \u0027void\u0027 cannot be used in this context"
+      }
+    ]
+  },
+  "detail_messages": {},
+  "per_file": {
+    "DG/Tweening/DOTweenCYInstruction.cs": {
+      "by_id": {
+        "CS0023": 1,
+        "CS0030": 2,
+        "CS1501": 5
+      },
+      "errors": 8
+    },
+    "DG/Tweening/DOTweenModuleAudio.cs": {
+      "by_id": {
+        "CS0246": 3,
+        "CS1501": 12
+      },
+      "errors": 15
+    },
+    "DG/Tweening/DOTweenModulePhysics.cs": {
+      "by_id": {
+        "CS0030": 24,
+        "CS0103": 1,
+        "CS0117": 1,
+        "CS0246": 10,
+        "CS1061": 3,
+        "CS1501": 43
+      },
+      "errors": 82
+    },
+    "DG/Tweening/DOTweenModulePhysics2D.cs": {
+      "by_id": {
+        "CS0030": 2,
+        "CS0103": 1,
+        "CS0246": 8,
+        "CS1061": 3,
+        "CS1501": 40
+      },
+      "errors": 54
+    },
+    "DG/Tweening/DOTweenModuleSprite.cs": {
+      "by_id": {
+        "CS0019": 2,
+        "CS0023": 1,
+        "CS0030": 7,
+        "CS0246": 3,
+        "CS1501": 16
+      },
+      "errors": 29
+    },
+    "DG/Tweening/DOTweenModuleUI.cs": {
+      "by_id": {
+        "CS0019": 2,
+        "CS0023": 1,
+        "CS0030": 21,
+        "CS0103": 2,
+        "CS0117": 1,
+        "CS0246": 40,
+        "CS1061": 2,
+        "CS1501": 154,
+        "CS1525": 1,
+        "CS1547": 1
+      },
+      "errors": 225
+    },
+    "DG/Tweening/DOTweenModuleUnityVersion.cs": {
+      "by_id": {
+        "CS0019": 6,
+        "CS0023": 2,
+        "CS0030": 32,
+        "CS0117": 14,
+        "CS0122": 12,
+        "CS0144": 6,
+        "CS0246": 20,
+        "CS1501": 50,
+        "CS1510": 1
+      },
+      "errors": 143
+    },
+    "DG/Tweening/DOTweenModuleUtils.cs": {
+      "by_id": {
+        "CS0019": 2,
+        "CS0030": 12,
+        "CS0117": 1,
+        "CS0123": 1,
+        "CS0426": 4,
+        "CS1501": 24
+      },
+      "errors": 44
+    }
+  },
+  "warnings_total": 59,
+  "warnings_by_id": {
+    "CS8500": 43,
+    "CS0649": 14,
+    "CS0162": 1,
+    "CS0219": 1
+  },
+  "warnings_per_file": {
+    "DG/Tweening/DOTweenCYInstruction.cs": 1,
+    "DG/Tweening/DOTweenModulePhysics.cs": 10,
+    "DG/Tweening/DOTweenModuleSprite.cs": 2,
+    "DG/Tweening/DOTweenModuleUI.cs": 13,
+    "DG/Tweening/DOTweenModuleUnityVersion.cs": 32,
+    "DG/Tweening/DOTweenModuleUtils.cs": 1
+  }
+}

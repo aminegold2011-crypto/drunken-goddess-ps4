@@ -1,0 +1,1161 @@
+{
+  "label": "Assembly-CSharp",
+  "sources_dir": "C:\\taming-verify-a45\\UnityProject\\Assets\\Scripts\\Assembly-CSharp",
+  "refs_dirs": [
+    "C:\\taming-verify-a45\\extracted-aux\\GameAssemblies"
+  ],
+  "excluded_refs": [
+    "Assembly-CSharp.dll"
+  ],
+  "refs": 71,
+  "skipped_refs": [],
+  "defines": "",
+  "lang_version": "Preview",
+  "files": 331,
+  "emit_success": false,
+  "errors_total": 2175,
+  "error_files": 24,
+  "by_id": {
+    "CS1501": 844,
+    "CS0030": 318,
+    "CS1061": 225,
+    "CS0122": 178,
+    "CS0019": 135,
+    "CS0117": 135,
+    "CS1525": 72,
+    "CS1547": 70,
+    "CS0037": 64,
+    "CS0266": 47,
+    "CS0246": 30,
+    "CS0023": 16,
+    "CS0103": 14,
+    "CS0177": 6,
+    "CS0104": 4,
+    "CS0426": 4,
+    "CS0131": 3,
+    "CS0119": 2,
+    "CS0165": 2,
+    "CS0191": 1,
+    "CS1073": 1,
+    "CS1510": 1,
+    "CS1661": 1,
+    "CS1678": 1,
+    "CS8172": 1
+  },
+  "by_id_samples": {
+    "CS0019": [
+      {
+        "file": "AlphaFade.cs",
+        "line": 53,
+        "col": 16,
+        "message": "Operator \u0027-\u0027 cannot be applied to operands of type \u0027object\u0027 and \u0027object\u0027"
+      },
+      {
+        "file": "AlphaFade.cs",
+        "line": 63,
+        "col": 25,
+        "message": "Operator \u0027\u002B\u0027 cannot be applied to operands of type \u0027object\u0027 and \u0027object\u0027"
+      },
+      {
+        "file": "ArinController.cs",
+        "line": 88,
+        "col": 18,
+        "message": "Operator \u0027-\u0027 cannot be applied to operands of type \u0027object\u0027 and \u0027int\u0027"
+      },
+      {
+        "file": "ArinController.cs",
+        "line": 287,
+        "col": 18,
+        "message": "Operator \u0027-\u0027 cannot be applied to operands of type \u0027object\u0027 and \u0027int\u0027"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 264,
+        "col": 34,
+        "message": "Operator \u0027\u002B\u0027 cannot be applied to operands of type \u0027Object\u0027 and \u0027int\u0027"
+      }
+    ],
+    "CS0023": [
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 290,
+        "col": 5,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 447,
+        "col": 7,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      },
+      {
+        "file": "CustomerManager.cs",
+        "line": 93,
+        "col": 4,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      },
+      {
+        "file": "CustomerManager.cs",
+        "line": 384,
+        "col": 5,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      },
+      {
+        "file": "CustomerManager.cs",
+        "line": 449,
+        "col": 4,
+        "message": "Operator \u0027\u002B\u002B\u0027 cannot be applied to operand of type \u0027object\u0027"
+      }
+    ],
+    "CS0030": [
+      {
+        "file": "AlphaFade.cs",
+        "line": 30,
+        "col": 24,
+        "message": "Cannot convert type \u0027object*\u0027 to \u0027UnityEngine.Color\u0027"
+      },
+      {
+        "file": "AlphaFade.cs",
+        "line": 70,
+        "col": 23,
+        "message": "Cannot convert type \u0027object*\u0027 to \u0027UnityEngine.Color\u0027"
+      },
+      {
+        "file": "ChapterTitle.cs",
+        "line": 154,
+        "col": 16,
+        "message": "Cannot convert type \u0027UnityEngine.UI.Text\u0027 to \u0027nint\u0027"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 259,
+        "col": 8,
+        "message": "Cannot convert type \u0027UnityEngine.Object\u0027 to \u0027nint\u0027"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 464,
+        "col": 43,
+        "message": "Cannot convert type \u0027System.IntPtr*\u0027 to \u0027System.Collections.Generic.List\u003Cobject\u003E.Enumerator\u0027"
+      }
+    ],
+    "CS0037": [
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 422,
+        "col": 23,
+        "message": "Cannot convert null to \u0027nint\u0027 because it is a non-nullable value type"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 443,
+        "col": 29,
+        "message": "Cannot convert null to \u0027nint\u0027 because it is a non-nullable value type"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 729,
+        "col": 24,
+        "message": "Cannot convert null to \u0027nint\u0027 because it is a non-nullable value type"
+      },
+      {
+        "file": "DialogueManager.cs",
+        "line": 341,
+        "col": 29,
+        "message": "Cannot convert null to \u0027nint\u0027 because it is a non-nullable value type"
+      },
+      {
+        "file": "DialogueManager.cs",
+        "line": 381,
+        "col": 22,
+        "message": "Cannot convert null to \u0027nint\u0027 because it is a non-nullable value type"
+      }
+    ],
+    "CS0103": [
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 555,
+        "col": 63,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      },
+      {
+        "file": "ConfirmWindowManager.cs",
+        "line": 85,
+        "col": 38,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      },
+      {
+        "file": "ConfirmWindowManager.cs",
+        "line": 92,
+        "col": 38,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      },
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1247,
+        "col": 61,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      },
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1484,
+        "col": 33,
+        "message": "The name \u0027__ldftn\u0027 does not exist in the current context"
+      }
+    ],
+    "CS0104": [
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 145,
+        "col": 4,
+        "message": "\u0027AnimationState\u0027 is an ambiguous reference between \u0027Spine.AnimationState\u0027 and \u0027UnityEngine.AnimationState\u0027"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 495,
+        "col": 8,
+        "message": "\u0027AnimationState\u0027 is an ambiguous reference between \u0027Spine.AnimationState\u0027 and \u0027UnityEngine.AnimationState\u0027"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 601,
+        "col": 5,
+        "message": "\u0027AnimationState\u0027 is an ambiguous reference between \u0027Spine.AnimationState\u0027 and \u0027UnityEngine.AnimationState\u0027"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 1609,
+        "col": 3,
+        "message": "\u0027AnimationState\u0027 is an ambiguous reference between \u0027Spine.AnimationState\u0027 and \u0027UnityEngine.AnimationState\u0027"
+      }
+    ],
+    "CS0117": [
+      {
+        "file": "ChapterTitle.cs",
+        "line": 40,
+        "col": 24,
+        "message": "\u0027UIText\u0027 does not contain a definition for \u0027Has\u0027"
+      },
+      {
+        "file": "ChapterTitle.cs",
+        "line": 53,
+        "col": 18,
+        "message": "\u0027UIText\u0027 does not contain a definition for \u0027Get\u0027"
+      },
+      {
+        "file": "ChapterTitle.cs",
+        "line": 55,
+        "col": 17,
+        "message": "\u0027UIText\u0027 does not contain a definition for \u0027Get\u0027"
+      },
+      {
+        "file": "ChapterTitle.cs",
+        "line": 107,
+        "col": 27,
+        "message": "\u0027UIText\u0027 does not contain a definition for \u0027Get\u0027"
+      },
+      {
+        "file": "ChapterTitle.cs",
+        "line": 135,
+        "col": 25,
+        "message": "\u0027UIText\u0027 does not contain a definition for \u0027Has\u0027"
+      }
+    ],
+    "CS0119": [
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 1065,
+        "col": 54,
+        "message": "\u0027Func\u003CIEnumerator\u003E\u0027 is a type, which is not valid in the given context"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 1137,
+        "col": 55,
+        "message": "\u0027Func\u003CIEnumerator\u003E\u0027 is a type, which is not valid in the given context"
+      }
+    ],
+    "CS0122": [
+      {
+        "file": "ArinBlinkController.cs",
+        "line": 158,
+        "col": 28,
+        "message": "\u0027ArinBlinkController._003CBlinkLoop_003Ed__16._003C_003E1__state\u0027 is inaccessible due to its protection level"
+      },
+      {
+        "file": "ArinBlinkController.cs",
+        "line": 178,
+        "col": 28,
+        "message": "\u0027ArinBlinkController._003CBlinkLoop_003Ed__16._003C_003E1__state\u0027 is inaccessible due to its protection level"
+      },
+      {
+        "file": "ArinBlinkControllerSC.cs",
+        "line": 110,
+        "col": 28,
+        "message": "\u0027ArinBlinkControllerSC._003CBlinkLoop_003Ed__9._003C_003E1__state\u0027 is inaccessible due to its protection level"
+      },
+      {
+        "file": "ArinBlinkControllerSC.cs",
+        "line": 135,
+        "col": 28,
+        "message": "\u0027ArinBlinkControllerSC._003CBlinkLoop_003Ed__9._003C_003E1__state\u0027 is inaccessible due to its protection level"
+      },
+      {
+        "file": "ArinBlinkControllerSC.cs",
+        "line": 155,
+        "col": 28,
+        "message": "\u0027ArinBlinkControllerSC._003CBlinkLoop_003Ed__9._003C_003E1__state\u0027 is inaccessible due to its protection level"
+      }
+    ],
+    "CS0131": [
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 1013,
+        "col": 3,
+        "message": "The left-hand side of an assignment must be a variable, property or indexer"
+      },
+      {
+        "file": "Letterbox16x9.cs",
+        "line": 74,
+        "col": 3,
+        "message": "The left-hand side of an assignment must be a variable, property or indexer"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 1888,
+        "col": 3,
+        "message": "The left-hand side of an assignment must be a variable, property or indexer"
+      }
+    ],
+    "CS0165": [
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1076,
+        "col": 15,
+        "message": "Use of unassigned local variable \u0027arinStandingLook\u0027"
+      },
+      {
+        "file": "Letterbox16x9.cs",
+        "line": 246,
+        "col": 38,
+        "message": "Use of unassigned local variable \u0027obj2\u0027"
+      }
+    ],
+    "CS0177": [
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 441,
+        "col": 5,
+        "message": "The out parameter \u0027bit\u0027 must be assigned to before control leaves the current method"
+      },
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 441,
+        "col": 5,
+        "message": "The out parameter \u0027closing\u0027 must be assigned to before control leaves the current method"
+      },
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 441,
+        "col": 5,
+        "message": "The out parameter \u0027length\u0027 must be assigned to before control leaves the current method"
+      },
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 444,
+        "col": 3,
+        "message": "The out parameter \u0027bit\u0027 must be assigned to before control leaves the current method"
+      },
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 444,
+        "col": 3,
+        "message": "The out parameter \u0027closing\u0027 must be assigned to before control leaves the current method"
+      }
+    ],
+    "CS0191": [
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 324,
+        "col": 3,
+        "message": "A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer)"
+      }
+    ],
+    "CS0246": [
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1697,
+        "col": 3,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass34_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1745,
+        "col": 3,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass35_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerData.cs",
+        "line": 323,
+        "col": 14,
+        "message": "The type or namespace name \u0027ChatState\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerData.cs",
+        "line": 327,
+        "col": 14,
+        "message": "The type or namespace name \u0027XwitterPost\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerData.cs",
+        "line": 584,
+        "col": 8,
+        "message": "The type or namespace name \u0027ChatState\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      }
+    ],
+    "CS0266": [
+      {
+        "file": "ArinController.cs",
+        "line": 89,
+        "col": 33,
+        "message": "Cannot implicitly convert type \u0027object\u0027 to \u0027int\u0027. An explicit conversion exists (are you missing a cast?)"
+      },
+      {
+        "file": "ArinController.cs",
+        "line": 114,
+        "col": 17,
+        "message": "Cannot implicitly convert type \u0027object\u0027 to \u0027int\u0027. An explicit conversion exists (are you missing a cast?)"
+      },
+      {
+        "file": "ArinController.cs",
+        "line": 126,
+        "col": 17,
+        "message": "Cannot implicitly convert type \u0027object\u0027 to \u0027int\u0027. An explicit conversion exists (are you missing a cast?)"
+      },
+      {
+        "file": "ArinController.cs",
+        "line": 138,
+        "col": 17,
+        "message": "Cannot implicitly convert type \u0027object\u0027 to \u0027int\u0027. An explicit conversion exists (are you missing a cast?)"
+      },
+      {
+        "file": "ArinController.cs",
+        "line": 149,
+        "col": 19,
+        "message": "Cannot implicitly convert type \u0027object\u0027 to \u0027int\u0027. An explicit conversion exists (are you missing a cast?)"
+      }
+    ],
+    "CS0426": [
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 724,
+        "col": 19,
+        "message": "The type name \u0027_003C_003Ec__DisplayClass34_0\u0027 does not exist in the type \u0027DialogueTrigger\u0027"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 732,
+        "col": 12,
+        "message": "The type name \u0027Pick\u0027 does not exist in the type \u0027ArinChat\u0027"
+      },
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1451,
+        "col": 13,
+        "message": "The type name \u0027Pick\u0027 does not exist in the type \u0027ChatTable\u0027"
+      },
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1705,
+        "col": 12,
+        "message": "The type name \u0027Pick\u0027 does not exist in the type \u0027ArinChat\u0027"
+      }
+    ],
+    "CS1061": [
+      {
+        "file": "ArinBlinkController.cs",
+        "line": 79,
+        "col": 7,
+        "message": "\u0027NotSupportedException\u0027 does not contain a definition for \u0027_002Ector\u0027 and no accessible extension method \u0027_002Ector\u0027 accepting a first argument of type \u0027NotSupportedException\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "ArinBlinkControllerSC.cs",
+        "line": 78,
+        "col": 7,
+        "message": "\u0027NotSupportedException\u0027 does not contain a definition for \u0027_002Ector\u0027 and no accessible extension method \u0027_002Ector\u0027 accepting a first argument of type \u0027NotSupportedException\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 89,
+        "col": 45,
+        "message": "\u0027Delegate\u0027 does not contain a definition for \u0027invoke_impl\u0027 and no accessible extension method \u0027invoke_impl\u0027 accepting a first argument of type \u0027Delegate\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 90,
+        "col": 40,
+        "message": "\u0027Delegate\u0027 does not contain a definition for \u0027method\u0027 and no accessible extension method \u0027method\u0027 accepting a first argument of type \u0027Delegate\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 91,
+        "col": 45,
+        "message": "\u0027Delegate\u0027 does not contain a definition for \u0027method_code\u0027 and no accessible extension method \u0027method_code\u0027 accepting a first argument of type \u0027Delegate\u0027 could be found (are you missing a using directive or an assembly reference?)"
+      }
+    ],
+    "CS1073": [
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 331,
+        "col": 29,
+        "message": "Unexpected token \u0027ref\u0027"
+      }
+    ],
+    "CS1501": [
+      {
+        "file": "ArinBlinkController.cs",
+        "line": 57,
+        "col": 13,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      },
+      {
+        "file": "ArinBlinkController.cs",
+        "line": 59,
+        "col": 13,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      },
+      {
+        "file": "ArinBlinkController.cs",
+        "line": 61,
+        "col": 13,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      },
+      {
+        "file": "ArinBlinkController.cs",
+        "line": 63,
+        "col": 13,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      },
+      {
+        "file": "ArinBlinkController.cs",
+        "line": 77,
+        "col": 12,
+        "message": "No overload for method \u0027WriteLine\u0027 takes 1 arguments"
+      }
+    ],
+    "CS1510": [
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 331,
+        "col": 21,
+        "message": "A ref or out value must be an assignable variable"
+      }
+    ],
+    "CS1525": [
+      {
+        "file": "AlphaFade.cs",
+        "line": 31,
+        "col": 55,
+        "message": "Invalid expression term \u0027;\u0027"
+      },
+      {
+        "file": "AlphaFade.cs",
+        "line": 71,
+        "col": 54,
+        "message": "Invalid expression term \u0027;\u0027"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 625,
+        "col": 54,
+        "message": "Invalid expression term \u0027;\u0027"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 666,
+        "col": 54,
+        "message": "Invalid expression term \u0027;\u0027"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 892,
+        "col": 55,
+        "message": "Invalid expression term \u0027;\u0027"
+      }
+    ],
+    "CS1547": [
+      {
+        "file": "AlphaFade.cs",
+        "line": 31,
+        "col": 4,
+        "message": "Keyword \u0027void\u0027 cannot be used in this context"
+      },
+      {
+        "file": "AlphaFade.cs",
+        "line": 71,
+        "col": 3,
+        "message": "Keyword \u0027void\u0027 cannot be used in this context"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 625,
+        "col": 4,
+        "message": "Keyword \u0027void\u0027 cannot be used in this context"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 666,
+        "col": 4,
+        "message": "Keyword \u0027void\u0027 cannot be used in this context"
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "line": 892,
+        "col": 4,
+        "message": "Keyword \u0027void\u0027 cannot be used in this context"
+      }
+    ],
+    "CS1661": [
+      {
+        "file": "Letterbox16x9.cs",
+        "line": 355,
+        "col": 101,
+        "message": "Cannot convert lambda expression to type \u0027Predicate\u003Cobject\u003E\u0027 because the parameter types do not match the delegate parameter types"
+      }
+    ],
+    "CS1678": [
+      {
+        "file": "Letterbox16x9.cs",
+        "line": 355,
+        "col": 98,
+        "message": "Parameter 1 is declared as type \u0027UnityEngine.Camera\u0027 but should be \u0027object\u0027"
+      }
+    ],
+    "CS8172": [
+      {
+        "file": "DialogueMarkup.cs",
+        "line": 331,
+        "col": 12,
+        "message": "Cannot initialize a by-reference variable with a value"
+      }
+    ]
+  },
+  "detail_messages": {
+    "CS0246": [
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1697,
+        "col": 3,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass34_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "DialogueTrigger.cs",
+        "line": 1745,
+        "col": 3,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass35_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerData.cs",
+        "line": 323,
+        "col": 14,
+        "message": "The type or namespace name \u0027ChatState\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerData.cs",
+        "line": 327,
+        "col": 14,
+        "message": "The type or namespace name \u0027XwitterPost\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerData.cs",
+        "line": 584,
+        "col": 8,
+        "message": "The type or namespace name \u0027ChatState\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerData.cs",
+        "line": 587,
+        "col": 8,
+        "message": "The type or namespace name \u0027XwitterPost\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerData.cs",
+        "line": 587,
+        "col": 38,
+        "message": "The type or namespace name \u0027XwitterPost\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 287,
+        "col": 14,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 290,
+        "col": 14,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 293,
+        "col": 14,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 296,
+        "col": 14,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 299,
+        "col": 14,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 302,
+        "col": 14,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 305,
+        "col": 14,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 345,
+        "col": 45,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 450,
+        "col": 11,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 550,
+        "col": 8,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 550,
+        "col": 39,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 552,
+        "col": 23,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 553,
+        "col": 8,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 556,
+        "col": 8,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 556,
+        "col": 40,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 558,
+        "col": 8,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 561,
+        "col": 8,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 561,
+        "col": 40,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "PlayerManager.cs",
+        "line": 563,
+        "col": 8,
+        "message": "The type or namespace name \u0027MapPlayerData\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 1046,
+        "col": 8,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass24_3\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 1095,
+        "col": 7,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass24_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 1115,
+        "col": 8,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass24_1\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      },
+      {
+        "file": "VoiceReferenceReel.cs",
+        "line": 1120,
+        "col": 8,
+        "message": "The type or namespace name \u0027_003C_003Ec__DisplayClass24_0\u0027 could not be found (are you missing a using directive or an assembly reference?)"
+      }
+    ]
+  },
+  "per_file": {
+    "AlphaFade.cs": {
+      "by_id": {
+        "CS0019": 2,
+        "CS0030": 2,
+        "CS1525": 2,
+        "CS1547": 2
+      },
+      "errors": 8
+    },
+    "ArinBlinkController.cs": {
+      "by_id": {
+        "CS0122": 2,
+        "CS1061": 1,
+        "CS1501": 15
+      },
+      "errors": 18
+    },
+    "ArinBlinkControllerSC.cs": {
+      "by_id": {
+        "CS0122": 3,
+        "CS1061": 1,
+        "CS1501": 7
+      },
+      "errors": 11
+    },
+    "ArinController.cs": {
+      "by_id": {
+        "CS0019": 2,
+        "CS0266": 9,
+        "CS1501": 9
+      },
+      "errors": 20
+    },
+    "ChapterTitle.cs": {
+      "by_id": {
+        "CS0030": 1,
+        "CS0117": 7,
+        "CS0122": 2,
+        "CS1501": 4
+      },
+      "errors": 14
+    },
+    "CharacterInteractionMenu.cs": {
+      "by_id": {
+        "CS0019": 7,
+        "CS0023": 2,
+        "CS0030": 14,
+        "CS0037": 3,
+        "CS0103": 1,
+        "CS0117": 28,
+        "CS0122": 16,
+        "CS0131": 1,
+        "CS0266": 2,
+        "CS0426": 2,
+        "CS1061": 33,
+        "CS1501": 59,
+        "CS1525": 4,
+        "CS1547": 4
+      },
+      "errors": 176
+    },
+    "ConfirmWindowManager.cs": {
+      "by_id": {
+        "CS0030": 1,
+        "CS0103": 2,
+        "CS0117": 5,
+        "CS0122": 7,
+        "CS1061": 7,
+        "CS1501": 2,
+        "CS1525": 3,
+        "CS1547": 3
+      },
+      "errors": 30
+    },
+    "CustomerManager.cs": {
+      "by_id": {
+        "CS0023": 3,
+        "CS0030": 3,
+        "CS0122": 1,
+        "CS0266": 14,
+        "CS1501": 67,
+        "CS1525": 1,
+        "CS1547": 1
+      },
+      "errors": 90
+    },
+    "DataManager.cs": {
+      "by_id": {
+        "CS0023": 1,
+        "CS0030": 5,
+        "CS0117": 4,
+        "CS0122": 2,
+        "CS0266": 2,
+        "CS1061": 4,
+        "CS1501": 10
+      },
+      "errors": 28
+    },
+    "DateSkipDebug.cs": {
+      "by_id": {
+        "CS0019": 1
+      },
+      "errors": 1
+    },
+    "DialogueManager.cs": {
+      "by_id": {
+        "CS0019": 7,
+        "CS0030": 44,
+        "CS0037": 14,
+        "CS0117": 12,
+        "CS0122": 16,
+        "CS1061": 62,
+        "CS1501": 116,
+        "CS1525": 6,
+        "CS1547": 6
+      },
+      "errors": 283
+    },
+    "DialogueMarkup.cs": {
+      "by_id": {
+        "CS0019": 12,
+        "CS0023": 1,
+        "CS0030": 11,
+        "CS0122": 1,
+        "CS0177": 6,
+        "CS0191": 1,
+        "CS0266": 2,
+        "CS1061": 1,
+        "CS1073": 1,
+        "CS1501": 14,
+        "CS1510": 1,
+        "CS1525": 2,
+        "CS1547": 2,
+        "CS8172": 1
+      },
+      "errors": 56
+    },
+    "DialogueTrigger.cs": {
+      "by_id": {
+        "CS0019": 14,
+        "CS0023": 1,
+        "CS0030": 33,
+        "CS0037": 10,
+        "CS0103": 7,
+        "CS0117": 49,
+        "CS0122": 33,
+        "CS0165": 1,
+        "CS0246": 2,
+        "CS0266": 3,
+        "CS0426": 2,
+        "CS1061": 45,
+        "CS1501": 85,
+        "CS1525": 1,
+        "CS1547": 1
+      },
+      "errors": 287
+    },
+    "DoorOpen.cs": {
+      "by_id": {
+        "CS0122": 1,
+        "CS1061": 2,
+        "CS1501": 1,
+        "CS1525": 1,
+        "CS1547": 1
+      },
+      "errors": 6
+    },
+    "FadeInOut.cs": {
+      "by_id": {
+        "CS0019": 1,
+        "CS0030": 7,
+        "CS0122": 9,
+        "CS1061": 5,
+        "CS1501": 16,
+        "CS1525": 7,
+        "CS1547": 7
+      },
+      "errors": 52
+    },
+    "GameCalendar.cs": {
+      "by_id": {
+        "CS0019": 9,
+        "CS0023": 1,
+        "CS0030": 2,
+        "CS0266": 1,
+        "CS1501": 4
+      },
+      "errors": 17
+    },
+    "Letterbox16x9.cs": {
+      "by_id": {
+        "CS0019": 8,
+        "CS0023": 3,
+        "CS0030": 70,
+        "CS0037": 14,
+        "CS0117": 1,
+        "CS0122": 11,
+        "CS0131": 1,
+        "CS0165": 1,
+        "CS0266": 11,
+        "CS1061": 11,
+        "CS1501": 70,
+        "CS1525": 3,
+        "CS1547": 3,
+        "CS1661": 1,
+        "CS1678": 1
+      },
+      "errors": 209
+    },
+    "LobbyLanguageManager.cs": {
+      "by_id": {
+        "CS0019": 2,
+        "CS0030": 2,
+        "CS0117": 2,
+        "CS1501": 15,
+        "CS1525": 3,
+        "CS1547": 3
+      },
+      "errors": 27
+    },
+    "LobbyMenuButton.cs": {
+      "by_id": {
+        "CS0019": 1,
+        "CS0117": 2,
+        "CS1061": 2
+      },
+      "errors": 5
+    },
+    "LobbyUIManager.cs": {
+      "by_id": {
+        "CS0019": 3,
+        "CS0030": 14,
+        "CS0037": 1,
+        "CS0117": 7,
+        "CS0122": 7,
+        "CS1501": 39,
+        "CS1525": 11,
+        "CS1547": 11
+      },
+      "errors": 93
+    },
+    "MapManager.cs": {
+      "by_id": {
+        "CS0019": 51,
+        "CS0030": 48,
+        "CS0037": 2,
+        "CS0117": 8,
+        "CS0122": 9,
+        "CS1061": 12,
+        "CS1501": 87,
+        "CS1525": 2,
+        "CS1547": 2
+      },
+      "errors": 221
+    },
+    "PlayerData.cs": {
+      "by_id": {
+        "CS0030": 4,
+        "CS0246": 5,
+        "CS1061": 6,
+        "CS1501": 16
+      },
+      "errors": 31
+    },
+    "PlayerManager.cs": {
+      "by_id": {
+        "CS0019": 3,
+        "CS0030": 12,
+        "CS0037": 8,
+        "CS0117": 2,
+        "CS0122": 18,
+        "CS0246": 19,
+        "CS1061": 6,
+        "CS1501": 22,
+        "CS1525": 6,
+        "CS1547": 6
+      },
+      "errors": 102
+    },
+    "VoiceReferenceReel.cs": {
+      "by_id": {
+        "CS0019": 12,
+        "CS0023": 4,
+        "CS0030": 45,
+        "CS0037": 12,
+        "CS0103": 4,
+        "CS0104": 4,
+        "CS0117": 8,
+        "CS0119": 2,
+        "CS0122": 40,
+        "CS0131": 1,
+        "CS0246": 4,
+        "CS0266": 3,
+        "CS1061": 27,
+        "CS1501": 186,
+        "CS1525": 20,
+        "CS1547": 18
+      },
+      "errors": 390
+    }
+  },
+  "warnings_total": 287,
+  "warnings_by_id": {
+    "CS0649": 105,
+    "CS8500": 76,
+    "CS0219": 51,
+    "CS0169": 35,
+    "CS0162": 11,
+    "CS0414": 9
+  },
+  "warnings_per_file": {
+    "AlphaFade.cs": 2,
+    "ArinBlinkController.cs": 11,
+    "ArinBlinkControllerSC.cs": 5,
+    "ArinController.cs": 13,
+    "CharacterInteractionMenu.cs": 37,
+    "ConfirmWindowManager.cs": 3,
+    "CustomerManager.cs": 26,
+    "DataManager.cs": 2,
+    "DateSkipDebug.cs": 6,
+    "DialogueManager.cs": 27,
+    "DialogueMarkup.cs": 4,
+    "DialogueTrigger.cs": 22,
+    "DoorOpen.cs": 1,
+    "FadeInOut.cs": 10,
+    "Letterbox16x9.cs": 31,
+    "LobbyLanguageManager.cs": 30,
+    "LobbyMenuButton.cs": 4,
+    "LobbyUIManager.cs": 8,
+    "MapManager.cs": 6,
+    "PlayerManager.cs": 6,
+    "VoiceReferenceReel.cs": 33
+  }
+}
