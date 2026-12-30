@@ -86,11 +86,13 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
     // p20 merged golden (p15 recovered bar rules/state machine + p16 recovered
-    // search/scoring/FAM + p71 refactor): 559 entries, 32 ticks. Refreshed
-    // from the integrated agent-44/p20 host trace; CLI file 33,232 bytes LF
-    // SHA-256 f4abcb962a96ecba974d50810266e755032118f7c9da77b0fe340e68dcfc5f87.
-    // (p15 alone hash 1b08c7f87df23b21; p16 alone 5ec7854c0be48da2.)
-    DG_CHECK_EQ(first.trace_hash, std::string("18ab32864d7c9869"));
+    // search/scoring/FAM + p71 refactor + p86 recovered scoring/result paths):
+    // 559 entries, 32 ticks. p86 removed the synthetic victory_coin_reward=100
+    // hook so BustBartender uses the recovered p07 U08 CalcVictoryCoinReward
+    // default (base=0 coins=0 resolved=true for the zero-alcohol scenario);
+    // refreshing the hash on the merged tree gave f142f4eacaa64e57 (CLI file
+    // 33,221 bytes LF SHA-256 7662038d4acb948beee98780554befe166f233385a714f372ceadff3ed398107).
+    DG_CHECK_EQ(first.trace_hash, std::string("f142f4eacaa64e57"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -162,7 +164,9 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "transition", "Cheer",
                           "to=BustBartender T21 (K2Node_Select Busted)"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
-                          "base=100 coins=200 resolved=true"));
+                          "base=0 coins=0 resolved=true"));
+    DG_CHECK(scenario_has(first, "add_coin", "BustBartender",
+                          "amount=0 coin=0->0"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
@@ -187,9 +191,9 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(559));
-    // p20 merged golden seed 12345 (p15 alone 2e1c9e514393f1cd; p16 alone
-    // 7d6438dfb5e33dd7).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("54a8aa941ffbae8a"));
+    // p20+p86 merged golden seed 12345 (559 entries; CLI file 33,221 bytes LF
+    // SHA-256 100da98527588a7441a9390d03d1fe57d97cd8456b6db90651228df9fa4ac34f).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("9e84f08d4bc2958c"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

@@ -1,22 +1,30 @@
-// Drunken Goddess Reflux PS4 port - clean-room scoring, difficulty and
-// result-screen logic (task g02).
+// Drunken Goddess Reflux PS4 port - recovered scoring, difficulty and
+// result-screen logic (p07/p16 runtime, g02 facade).
+//
+// p07 recovery (docs/gameplay/scoring_recovered.md,
+// analysis/gameplay/scoring_recovered.json) is authoritative for U01-U20:
+// default paths call scoring_recovered.* for XP/level tables, battle XP,
+// LP rows, difficulty preview, victory coin reward/multipliers, deck bonus,
+// signed number text, overkill predicate, retry text, key items, rank, and
+// board play rate. Explicit ScoringHooks overrides still take precedence.
 //
 // Evidence provenance: reports/tasks/b14.md, docs/gameplay/scoring.md,
-// analysis/gameplay/scoring.json and the e08 typed extracts. Every generated
-// table in scoring_data.inc records the SHA-256 of its input files (run
-// tools/gameplay/gen_scoring_data.py --check to detect drift).
+// analysis/gameplay/scoring.json, analysis/gameplay/scoring_recovered.json and
+// the e08 typed extracts. Every generated table in scoring_data.inc records
+// the SHA-256 of its input files (run tools/gameplay/gen_scoring_data.py
+// --check to detect drift).
 //
 // Policy:
-//   * Confirmed values/control flow are implemented directly and emit events
-//     carrying the rule id from evidence_table().
-//   * Hypotheses (H1..H10) and native methods without bytecode are isolated
-//     behind ScoringHooks and documented as U01..U20 in unresolved_mechanics().
-//   * Reference behaviour is explicitly labelled and never presented as a
-//     recovered native formula.
+//   * Recovered p07 functions and confirmed b14 values/control flow are
+//     implemented directly and emit events carrying the rule id from
+//     evidence_table().
+//   * Partial items (U10-U14, U16, U17, U19, U20) keep hooks and are listed in
+//     unresolved_mechanics() with their remaining captures.
 
 #include "gameplay/scoring.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -28,6 +36,197 @@
 
 namespace dg::gameplay::scoring {
 namespace {
+
+namespace rec = recovered;
+using data::JsonValue;
+
+// ---------------------------------------------------------------------------
+// p16 rebind helpers: adapt the legacy scoring catalog / facade structs to the
+// recovered runtime (scoring_recovered.{h,cpp}) so every default path below is
+// driven by the recovered native runtime (p07 vectors + exe VAs).
+// ---------------------------------------------------------------------------
+
+rec::PlayerLevelRow to_recovered_row(const PlayerLevelRow& row) {
+  rec::PlayerLevelRow out;
+  out.xp_to_this_level = row.xp_to_this_level;
+  out.xp_to_this_level_hard = row.xp_to_this_level_hard;
+  out.alcohol_max = row.alcohol_max;
+  out.trick_count = row.trick_count;
+  out.hand_limit = row.hand_limit;
+  out.lp = row.lp;
+  out.soul_capacity = row.soul_capacity;
+  out.soul_variety = row.soul_variety;
+  return out;
+}
+
+std::vector<rec::PlayerLevelRow> recovered_rows_from_catalog(const ScoringCatalog& catalog) {
+  std::vector<rec::PlayerLevelRow> rows;
+  rows.reserve(catalog.level_table.size());
+  for (const PlayerLevelRow& row : catalog.level_table) {
+    rows.push_back(to_recovered_row(row));
+  }
+  return rows;
+}
+
+long long difficulty_code(Difficulty difficulty) {
+  return difficulty == Difficulty::Hard ? 1LL : 0LL;
+}
+
+std::string key_id_for_asset(const ScoringCatalog& catalog, std::string_view asset) {
+  if (const KeyItemDef* item = catalog.find_key_item_by_asset(asset); item != nullptr) {
+    return std::string(item->key_item_id);
+  }
+  return std::string(asset);
+}
+
+// Stable string_view for a recovered key id using catalog-owned literals.
+std::string_view asset_view_for_key_id(const ScoringCatalog& catalog,
+                                       const GameLevelDef& level,
+                                       std::string_view id) {
+  if (const KeyItemDef* item = catalog.find_key_item_by_id(id); item != nullptr) {
+    return item->asset_name;
+  }
+  for (const KeyItemReturnDef& ret : level.key_items_returned_on_win) {
+    for (std::string_view asset : ret.key_item_assets) {
+      if (key_id_for_asset(catalog, asset) == id) {
+        return asset;
+      }
+    }
+  }
+  return {};
+}
+
+std::vector<rec::GameLevelAsset> recovered_levels_from_catalog(const ScoringCatalog& catalog) {
+  std::vector<rec::GameLevelAsset> levels;
+  levels.reserve(catalog.levels.size());
+  for (const GameLevelDef& def : catalog.levels) {
+    rec::GameLevelAsset level;
+    level.name = std::string(def.name);
+    level.level_index = def.level_index;
+    level.has_victory_coin_multiplier = false;
+    const LevelAdvanceConditionDef& cond = def.advance_condition;
+    level.advance_condition.enabled = cond.enabled;
+    level.advance_condition.require_script_approval = cond.require_script_approval;
+    level.advance_condition.required_level_win_count = cond.required_level_win_count;
+    for (std::string_view key : cond.required_key_items) {
+      level.advance_condition.required_key_items.push_back(
+          key_id_for_asset(catalog, key));
+    }
+    for (std::string_view key : def.key_items_lost_on_level_start) {
+      level.key_items_lost_on_level_start.push_back(key_id_for_asset(catalog, key));
+    }
+    for (const KeyItemReturnDef& ret : def.key_items_returned_on_win) {
+      rec::KeyItemsReturnedEntry entry;
+      entry.level_win_count = ret.level_win_count;
+      for (std::string_view key : ret.key_item_assets) {
+        entry.key_items.push_back(key_id_for_asset(catalog, key));
+      }
+      level.key_items_returned_on_win.push_back(std::move(entry));
+    }
+    levels.push_back(std::move(level));
+  }
+  return levels;
+}
+
+std::vector<LevelStatRow> level_stat_rows_from_recovered(const JsonValue& arr) {
+  std::vector<LevelStatRow> out;
+  if (!arr.is_array()) {
+    return out;
+  }
+  const auto& descs = rec::level_param_descriptors_json().as_array();
+  const auto& entries = arr.as_array();
+  const std::size_t count = std::min(descs.size(), entries.size());
+  out.reserve(count);
+  for (std::size_t i = 0; i < count; ++i) {
+    const JsonValue* field = descs[i].find("field");
+    const JsonValue* key = descs[i].find("key");
+    const JsonValue* new_value = entries[i].find("new_value");
+    LevelStatRow row;
+    if (field != nullptr && field->is_string()) {
+      row.parameter_name = field->as_string();
+    }
+    if (key != nullptr && key->is_string()) {
+      row.display_key = key->as_string();
+    }
+    int value = 0;
+    if (new_value != nullptr) {
+      int parsed = 0;
+      if (new_value->as_int(parsed)) {
+        value = parsed;
+      }
+    }
+    row.value = value;
+    out.push_back(row);
+  }
+  return out;
+}
+
+std::vector<LevelParamDiff> param_diffs_from_recovered(const JsonValue& arr) {
+  std::vector<LevelParamDiff> out;
+  if (!arr.is_array()) {
+    return out;
+  }
+  const auto& descs = rec::level_param_descriptors_json().as_array();
+  for (const JsonValue& entry : arr.as_array()) {
+    if (!entry.is_object()) {
+      continue;
+    }
+    const JsonValue* field = entry.find("field");
+    if (field == nullptr || !field->is_string()) {
+      continue;
+    }
+    const JsonValue* matched = nullptr;
+    for (const JsonValue& desc : descs) {
+      const JsonValue* desc_field = desc.find("field");
+      if (desc_field != nullptr && desc_field->is_string() &&
+          desc_field->as_string() == field->as_string()) {
+        matched = &desc;
+        break;
+      }
+    }
+    if (matched == nullptr) {
+      continue;
+    }
+    const JsonValue* desc_field = matched->find("field");
+    const JsonValue* desc_key = matched->find("key");
+    LevelParamDiff diff;
+    if (desc_field != nullptr && desc_field->is_string()) {
+      diff.parameter_name = desc_field->as_string();
+    }
+    if (desc_key != nullptr && desc_key->is_string()) {
+      diff.display_key = desc_key->as_string();
+    }
+    if (const JsonValue* old_value = entry.find("old_value"); old_value != nullptr) {
+      int parsed = 0;
+      if (old_value->as_int(parsed)) {
+        diff.old_value = parsed;
+      }
+    }
+    if (const JsonValue* new_value = entry.find("new_value"); new_value != nullptr) {
+      int parsed = 0;
+      if (new_value->as_int(parsed)) {
+        diff.new_value = parsed;
+      }
+    }
+    out.push_back(diff);
+  }
+  return out;
+}
+
+rec::SkillItem to_recovered_skill(const TrickRankDef& trick) {
+  rec::SkillItem item;
+  item.asset = std::string(trick.asset_name);
+  item.skill_item_id = trick.skill_id;
+  item.required_alcohol = trick.required_alcohol;
+  for (int value : trick.rank_required_alcohol) {
+    item.rank_required_alcohol.push_back(value);
+  }
+  item.rank_required_alcohol_percent = false;
+  item.mode = trick.rank_mode == RankAlcoholMode::OffsetFromAlcoholMax ? 1 : 0;
+  item.mode_name = item.mode == 1 ? "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax"
+                                  : "EBCS_RankRequiredAlcoholMode::Fixed";
+  return item;
+}
 
 // ---------------------------------------------------------------------------
 // Rule ids (shared by evidence_table(), events and unresolved_mechanics())
@@ -153,17 +352,17 @@ void append_events(std::vector<ScoringEvent>& target, const std::vector<ScoringE
 }
 
 std::string_view reference_level_param_display_key(std::string_view parameter_name) {
-  // Provisional label associations from the difficulty preview labels
-  // (scoring.md section 2). GetLevelParams DisplayName is native (U04/H4), so
-  // this mapping is reference-only and overridable via level_param_display_key.
-  if (parameter_name == "AlcoholMax") {
-    return "SYS_05BTN_MNU_020";
-  }
-  if (parameter_name == "LP") {
-    return "SYS_05BTN_MNU_021";
-  }
-  if (parameter_name == "HandLimit") {
-    return "SYS_05BTN_MNU_023";
+  // Recovered p07 U04: GetLevelParams iterates the four level-parameter
+  // descriptors in BCS_PlayerProgressSubsystem order and uses descriptor.key as
+  // the display key (AlcoholMax, TrickCount, HandLimit, LP). String views
+  // reference the static recovered descriptor JSON.
+  for (const JsonValue& desc : rec::level_param_descriptors_json().as_array()) {
+    const JsonValue* field = desc.find("field");
+    const JsonValue* key = desc.find("key");
+    if (field != nullptr && field->is_string() && key != nullptr && key->is_string() &&
+        field->as_string() == parameter_name) {
+      return key->as_string();
+    }
   }
   return "";
 }
@@ -177,25 +376,19 @@ std::string_view level_display_key(std::string_view parameter_name, const Scorin
 
 std::vector<LevelStatRow> reference_level_stat_rows(const PlayerLevelRow& row,
                                                     const ScoringHooks& hooks) {
-  int lp = row.lp;
-  if (hooks.resolve_lp) {
-    lp = hooks.resolve_lp(row, row.lp);
+  // Recovered p07 U04: BCS_PlayerProgressSubsystem.GetLevelParams(level) emits
+  // the four descriptor rows (AlcoholMax, TrickCount, HandLimit, LP) with
+  // ChangeKey = descriptor.key and Value = CurrentValue. SoulCapacity /
+  // SoulVariety are not part of the recovered GetLevelParams output.
+  const rec::PlayerLevelRow recovered_row = to_recovered_row(row);
+  std::vector<LevelStatRow> rows =
+      level_stat_rows_from_recovered(rec::make_level_params_from_row(recovered_row));
+  for (LevelStatRow& r : rows) {
+    if (hooks.resolve_lp && r.parameter_name == "LP") {
+      r.value = hooks.resolve_lp(row, row.lp);
+    }
+    r.display_key = level_display_key(r.parameter_name, hooks);
   }
-  std::vector<LevelStatRow> rows;
-  rows.reserve(6);
-  auto add = [&](std::string_view name, int value) {
-    LevelStatRow r;
-    r.parameter_name = name;
-    r.display_key = level_display_key(name, hooks);
-    r.value = value;
-    rows.push_back(r);
-  };
-  add("AlcoholMax", row.alcohol_max);
-  add("TrickCount", row.trick_count);
-  add("HandLimit", row.hand_limit);
-  add("LP", lp);
-  add("SoulCapacity", row.soul_capacity);
-  add("SoulVariety", row.soul_variety);
   return rows;
 }
 
@@ -356,33 +549,33 @@ const std::vector<EvidenceRef>& evidence_table() {
       {kRuleDifficultySelect, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_DifficultySelect.blueprint_behaviour (@10/@38/@83)", Confidence::Confirmed,
        "Execute graph calls GetSelectedDifficulty -> SetXPTableDifficulty -> Gauge.Init(Preview.EffectiveTotalXP, Preview.Level)."},
-      {kRuleDifficultyPreview, "analysis/gameplay/scoring.json",
-       "confirmed.difficulty.difficulty_ui + unresolved BCS_DifficultySelectDialog", Confidence::Medium,
-       "Preview field names and labels are confirmed; population arithmetic is native (U06)."},
+      {kRuleDifficultyPreview, "analysis/gameplay/scoring_recovered.json",
+       "p07 U06 GetDifficultyPreview 0x144e0abb0 (12 int32 layout) + WB_DifficultySelect", Confidence::Confirmed,
+       "Recovered 12-int preview: level, max, effective XP, coin, clamped AlcoholMax, raw LP/TrickCount, max(0,HandLimit), 4 deltas; invalid enum -> Normal."},
       {kRuleHardModifiersSerialized, "analysis/gameplay/extracted/data/main_game_rule.json",
        "assets[0].properties.HardModifiers", Confidence::Confirmed,
        "FamAlcoholMaxMultiplier=1.5; DA_FamSkillItem_0006 combo weight=2.0; 0006 ignores Fam alcohol condition."},
-      {kRuleHardModifiersUnserialized, "analysis/gameplay/scoring.json",
-       "confirmed.difficulty.hard_modifiers_declared_but_unserialized", Confidence::Blocked,
-       "Seven declared fields have unknown CDO defaults, not assumed zero (U07)."},
-      {kRuleRuleUnserialized, "analysis/gameplay/scoring.json",
-       "confirmed.rule_data_asset.unserialized_unknown (30 properties)", Confidence::Blocked,
-       "Includes InitialCoins, MaxCoins, OverkillAlcoholMargin, OverkillCoinPerAlcohol, MaxPlayerLevelOverride and AlcoholUpdateEffectDuration."},
+      {kRuleHardModifiersUnserialized, "analysis/gameplay/scoring_recovered.json",
+       "p07 U07 GetDefaultDifficultyModifiers 0x144de61c0 + rodata 0x14874f600", Confidence::High,
+       "CDO block: 3 empty TArrays + 7 float fields 1.0f; serialized FamAlcoholMaxMultiplier 1.5 and 0006 combo weight 2.0."},
+      {kRuleRuleUnserialized, "analysis/gameplay/scoring_recovered.json",
+       "p07 U11 DA_MainGameRule ctor defaults + declared property list", Confidence::Medium,
+       "Recovered core defaults: InitialCoins 300, MaxCoins 999, margin 10, per-alcohol 5, InitialAlcoholMax 14, MaxAlcoholMax 99, 5 levels; remaining fields pending (B_RULE_UNSERIALIZED)."},
       {kRuleSaveFields, "analysis/gameplay/scoring.json",
        "confirmed.savegame_and_progress.BCS_SaveGame_fields_confirmed", Confidence::Confirmed,
        "Scoring fields listed; save_schema.json omits Difficulty while b20_token_evidence.json has it (U17)."},
       {kRuleXpTable, "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
        "rows 1..20 (BCS_PlayerLevelTableRow)", Confidence::Confirmed,
        "XPToThisLevel, XPToThisLevelHard, AlcoholMax, TrickCount, HandLimit, LP, SoulCapacity, SoulVariety."},
-      {kRuleXpCumulative, "analysis/gameplay/scoring.json",
-       "hypotheses H1 + blueprint_logic.WB_GameOver_Gauge (@1816/@2139)", Confidence::Low,
-       "Prefix-sum of the XP column is a hypothesis; native GetCumulativeXPTable is untraced (U01)."},
-      {kRuleXpMaxLevel, "analysis/gameplay/scoring.json",
-       "hypotheses H2 + blueprint_logic.WB_GameOver_Gauge.notes", Confidence::Low,
-       "1-based CurrentLevel 1..20 and GetMaxPlayerLevel()=20 are hypotheses; MaxPlayerLevelOverride un-serialized (U02)."},
-      {kRuleXpBattle, "analysis/gameplay/scoring.json",
-       "blueprint_logic.WB_GameOver.lifecycle (@710/@760) + H3", Confidence::Low,
-       "AddBattleXP(GetRunAlcoholConsumed()) return semantics and Hard XPMultiplier are native (U03)."},
+      {kRuleXpCumulative, "analysis/gameplay/scoring_recovered.json",
+       "p07 U01 GetCumulativeXPTable 0x144e0a7b0; WB_GameOver_Gauge (@1816/@2139)", Confidence::Confirmed,
+       "Recovered prefix-sum over rows 1..GetMaxPlayerLevel(); Normal XPToThisLevel, Hard XPToThisLevelHard when >= 0; ShippingDemoFlag forces Normal."},
+      {kRuleXpMaxLevel, "analysis/gameplay/scoring_recovered.json",
+       "p07 U02 GetMaxPlayerLevel 0x144e0b670, GetLevelRow 0x144e0b130, CalcLevelForXP 0x144e07fb0", Confidence::Confirmed,
+       "Recovered 1-based rows 1..20; override rule+0x180 > 0 truncates count; CalcLevelForXP returns max(1, i-1) at first cumulative threshold."},
+      {kRuleXpBattle, "analysis/gameplay/scoring_recovered.json",
+       "p07 U03 AddBattleXP 0x144e05570, GetEffectiveTotalXP 0x144e07f00, WB_GameOver.lifecycle", Confidence::High,
+       "Recovered: consume RunAlcoholConsumed, total_xp clamp INT_MAX, Hard multiplier default 1.0f, level/LP carry and param diff; live save capture pending (B_RUNTIME_CAPTURE)."},
       {kRuleGaugeInit, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_GameOver_Gauge.pseudocode_reconstructed Init (@182)", Confidence::Confirmed,
        "Init writes CurrentLevel/CurrentXP then Update Next XP and Update Text."},
@@ -428,12 +621,12 @@ const std::vector<EvidenceRef>& evidence_table() {
       {kRuleGrowthIsLevelUpOnly, "analysis/gameplay/scoring_recovered.json",
        "p07 U16 IsLevelUpOnly flag byte +0x328", Confidence::Confirmed,
        "Low byte != 0; SetLevelUpOnly preserves upper bits and writes low byte 0/1."},
-      {kRuleGrowthLevelParams, "analysis/gameplay/scoring.json",
-       "blueprint_logic.WB_GameOver.lifecycle OnLevelUp (@1836) + H4", Confidence::Low,
-       "GetLevelParams/GetLevelUpParamDiff contents and DisplayName mapping are native (U04)."},
-      {kRuleGrowthLp, "analysis/gameplay/scoring.json",
-       "hypotheses H5 + DT_PlayerLevelStatus LP column", Confidence::Low,
-       "Raw LP column 0/1/2/3 interpretation as lives vs delta is unresolved (U05)."},
+      {kRuleGrowthLevelParams, "analysis/gameplay/scoring_recovered.json",
+       "p07 U04 descriptor table 0x14793c9e0 + MakeLevelParamsFromRow 0x144e03bd0 + MakeLevelUpParamDiff 0x144e03bf0", Confidence::Confirmed,
+       "Recovered 4 descriptors (AlcoholMax, TrickCount, HandLimit, LP) with row offsets +0x10..+0x1c, localized display keys, and changed-only diffs."},
+      {kRuleGrowthLp, "analysis/gameplay/scoring_recovered.json",
+       "p07 U05 ApplyLevelRow 0x144e05e50 + B_LP_START 0x144e13350/0x144e106f0 + DT_PlayerLevelStatus LP column", Confidence::High,
+       "Recovered: row.LP is written to both MaxLP and current LP; fresh StartNewGameWithDifficulty row 1 LP = 0 with no base constant; live capture pending (B_RUNTIME_CAPTURE)."},
       {kRuleCoinStep, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_Coin.key_offsets.Step_formula (@126-@335)", Confidence::Confirmed,
        "Step = max(1, (abs(Goal - Current) + 24) / 25) integer division."},
@@ -446,15 +639,15 @@ const std::vector<EvidenceRef>& evidence_table() {
       {kRuleCoinEnd, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_Coin.logic End (@2164/@2271/@2431)", Confidence::Confirmed,
        "End replays In PingPong playback speed 2.0; Out_INST exists unreferenced; semantic intent U12."},
-      {kRuleCoinVictoryReward, "analysis/gameplay/scoring.json",
-       "unresolved.native_methods_without_bytecode BCS_MainGameSubsystem.CalcVictoryCoinReward + H7", Confidence::Blocked,
-       "Native reward formula and per-level VictoryCoinMultiplier un-serialized (U08/U11)."},
-      {kRuleCoinMultipliers, "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
-       "SYS_01RUL_01_01/_02_01 + SOULS_COMMON_MISER01_TEXT + BCS_MainGameSubsystem fields", Confidence::Medium,
-       "Design text hints: Fam rule doubles/triples coins, Miser soul doubles next-round coins; native AddCoin untraced (U08)."},
-      {kRuleCoinBattleFlow, "analysis/gameplay/scoring.json",
-       "event_scripts.relevant_command_instances (67 command instances)", Confidence::Confirmed,
-       "CS_Search_Rabbit AddCoin(50); CS_Battle_Win/_Draw have AddCoinBattleWin_C graph unresolved (U14)."},
+      {kRuleCoinVictoryReward, "analysis/gameplay/scoring_recovered.json",
+       "p07 U08 CalcVictoryCoinReward 0x144ded2b0 + ApplyCoinGainedMultiplier 0x144deb5f0", Confidence::Confirmed,
+       "Recovered: base = int64(level multiplier) * alcohol_sum; overkill adds 5/excess; floor clamp INT32; floor reward*multipliers; missing level multiplier -> 2."},
+      {kRuleCoinMultipliers, "analysis/gameplay/scoring_recovered.json",
+       "p07 U08 ApplyCoinGainedMultiplier + AddCoinHelper 0x144e12820 + SYS_01RUL_01_01/_02_01 + SOULS_COMMON_MISER01_TEXT", Confidence::Confirmed,
+       "Recovered multipliers: Fam rule x2/x3, Miser soul x2, non-finite/negative -> 1.0f, floor and clamp INT32; AddCoin clamps to [0, MaxCoins]."},
+      {kRuleCoinBattleFlow, "analysis/gameplay/scoring_recovered.json",
+       "p07 U14 event_scripts + AddCoinBattleWin_C bytecode + AddCoin/SetCoin helpers", Confidence::Medium,
+       "Recovered: CS_Search_Rabbit AddCoin(50); CS_Battle_Win [AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp]; CS_Battle_Draw [AddCoinBattleWin, HideCoinUI, restart]; BustPlayer branches pending (B_BP_BYTECODE/B_BUST_BRANCH)."},
       {kRuleDeckBase, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_MainGame_DrinkDeckBonus.pseudocode @400-@836", Confidence::Confirmed,
        "TextBlock_Basic = 'Base Score : {OutSumAlcohol}'."},
@@ -464,54 +657,54 @@ const std::vector<EvidenceRef>& evidence_table() {
       {kRuleDeckType, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_MainGame_DrinkDeckBonus.pseudocode @1812-@2737", Confidence::Confirmed,
        "Type Bonus text: 0->'0', 1->'0', 2->'x 1.5', 3->'x 2'."},
-      {kRuleDeckChallenge, "analysis/gameplay/scoring.json",
-       "blueprint_logic.WB_MainGame_DrinkDeckBonus @60 + H8", Confidence::Blocked,
-       "OutBonusResult is computed by native CalcDrinkDeckBonus; formula unknown (U09)."},
+      {kRuleDeckChallenge, "analysis/gameplay/scoring_recovered.json",
+       "p07 U09 CalcDrinkDeckBonus 0x144decde0 + WB_MainGame_DrinkDeckBonus @60", Confidence::Confirmed,
+       "Recovered bonus: sum + 5*special, x1.5 trunc when max same-alcohol count 2, x2 when 3, clamp >=0, floor mult a*b; WB CDO +28 is overwritten by MakeSignedNumberText."},
       {kRuleDeckAudio, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_MainGame_DrinkDeckBonus @2871-@3036 + audio/cues.json", Confidence::Confirmed,
        "OutSameAlcoholCount==3 -> ChallengeBonus SE; FadeIn + OpenInfoPanel managed SE."},
-      {kRuleNumberFormat, "analysis/gameplay/scoring.json",
-       "WB_MainGame_DrinkDeckBonus @2787-@2825 + WB_Coin On Update Coin @406-@889", Confidence::Low,
-       "MakeSignedNumberText and zero/negative change-label formatting are native (U18)."},
-      {kRuleOverkill, "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
-       "SYS_01RUL_14_01 + scoring.json H9", Confidence::Low,
-       "Text says exceeding Max Intoxication by +10; strictness and BCS_ChobiCondition_FamOverkill internals unresolved (U10)."},
-      {kRuleOverkillWidget, "analysis/gameplay/scoring.json",
-       "blueprint_logic.WB_OverkillBonus", Confidence::Blocked,
-       "No functions/widget tree probed; native slide/fade/text unresolved (U10)."},
+      {kRuleNumberFormat, "analysis/gameplay/scoring_recovered.json",
+       "p07 U18 MakeSignedNumberText (p16 agent-45 signed_number probe) + WB_Coin On Update Coin", Confidence::Confirmed,
+       "Recovered {sign}{prefix}{AsNumber(abs)} format with FNumberFormattingOptions::Default grouping every 3 digits; zero/positive/negative labels verified by vectors."},
+      {kRuleOverkill, "analysis/gameplay/scoring_recovered.json",
+       "p07 U10 IsFamOverkill 0x144df26b0 + GetExcessAlcohol 0x144daa4d0 + SYS_01RUL_14_01", Confidence::High,
+       "Recovered predicate: excess >= max(1, rule+0xec margin); status byte +0x120 must be 0; margins/coin source static, live visibility capture pending (B_OVERKILL_RUNTIME)."},
+      {kRuleOverkillWidget, "analysis/gameplay/scoring_recovered.json",
+       "p07 U10 Overkill_Tick 0x144e76130, ShowStart 0x144e762c0, Hide 0x144e76320, SetText 0x144e76380, ctor 0x144d0f480", Confidence::High,
+       "Recovered OnPaint children, 0.15 s slide then 0.2 s fade, MINSS/MAXSS NaN clamps, double-precision fade translation, SetText +0x480; live overlay capture pending."},
       {kRuleBoardScore, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_MainGame_Board_Score CountUp (@1766)", Confidence::Confirmed,
        "+/-1 per count, SoundCue Index=CountUpCount, SC_MainGame_Board_Count_Up/_Down, ShakeBoard."},
-      {kRuleBoardPlayRate, "analysis/gameplay/scoring.json",
-       "blueprint_logic.WB_MainGame_Board_Score.notes (@1166-@1560)", Confidence::Blocked,
-       "PlayRate algebra from Change end time, length and un-serialized AlcoholUpdateEffectDuration unresolved (U13)."},
+      {kRuleBoardPlayRate, "analysis/gameplay/scoring_recovered.json",
+       "p07 U13 CountUpPlayRate + WB_MainGame_Board_Score.notes (@1166-@1560)", Confidence::Medium,
+       "Recovered formula: CountUpLength * EndTime / AlcoholUpdateEffectDuration else 1.0; duration value source pending (B_BOARD_DURATION)."},
       {kRuleProgressionInitialUnlocked, "analysis/gameplay/extracted/data/main_game_rule.json",
        "assets[0].properties.InitialUnlockedDrinks", Confidence::Confirmed,
        "DA_Drink_0010 (10) and DA_Drink_0020 (20)."},
       {kRuleProgressionKeyItems, "analysis/gameplay/extracted/data/key_items.json",
        "assets DA_KeyItem_GoddessFragment/Gold/Silver", Confidence::Confirmed,
        "KEY_GODDESS_FRAGMENT unlocks DA_Drink_0120 on first grant; Gold/Silver no unlock."},
-      {kRuleProgressionKeyGrant, "analysis/gameplay/extracted/data/key_items.json",
-       "DA_KeyItem_GoddessFragment.properties.GrantOnFamDefeatedBy", Confidence::High,
-       "Field references DA_SkillItemV2_0009; field-name reading, runtime grant not traced."},
-      {kRuleProgressionAdvance, "analysis/gameplay/extracted/data/game_levels.json",
-       "assets[].properties.AdvanceCondition", Confidence::Low,
-       "Key items, script approval flag and RequiredLevelWinCount values confirmed; conjunction semantics reference (U15)."},
+      {kRuleProgressionKeyGrant, "analysis/gameplay/scoring_recovered.json",
+       "p07 U15 key-item grant + DA_KeyItem_GoddessFragment GrantOnFamDefeatedBy", Confidence::Confirmed,
+       "Recovered: defeating the referenced Fam skill grants KEY_GODDESS_FRAGMENT; first grant unlocks DA_Drink_0120 (vectors U15)."},
+      {kRuleProgressionAdvance, "analysis/gameplay/scoring_recovered.json",
+       "p07 U15 AdvanceCondition + TryAdvance/SetCurrentGameLevel + game_levels.json", Confidence::Confirmed,
+       "Recovered conjunction: required key items, script approval flag and RequiredLevelWinCount; key-item loss/return and challenge skip decoded."},
       {kRuleProgressionLost, "analysis/gameplay/extracted/data/game_levels.json",
        "DA_GameLevel_03.properties.KeyItemsLostOnLevelStart", Confidence::Confirmed,
        "Silver and Gold removed at level 3 start."},
       {kRuleProgressionReturned, "analysis/gameplay/extracted/data/game_levels.json",
        "DA_GameLevel_03.properties.KeyItemsReturnedOnWin", Confidence::Confirmed,
        "LevelWinCount=3 returns Silver and Gold."},
-      {kRuleProgressionGameLevels, "analysis/gameplay/extracted/data/game_levels.json",
-       "5 BCS_GameLevelDataAsset assets", Confidence::High,
-       "DA_GameLevel_01 LevelIndex absent (inferred 1, U15); VictoryCoinMultiplier and five other fields un-serialized (U11)."},
+      {kRuleProgressionGameLevels, "analysis/gameplay/scoring_recovered.json",
+       "p07 U11/U15 game_levels.json + BCS_GameLevelDataAsset", Confidence::Medium,
+       "Recovered: DA_GameLevel_01 LevelIndex 1 from order, 5 assets, advance/skip/key-item rules; per-level VictoryCoinMultiplier missing -> 2; other property defaults pending (B_RULE_UNSERIALIZED)."},
       {kRuleTrickRankTable, "analysis/gameplay/extracted/data/skill_items.json",
        "DA_SkillItemV2_0001..0010 RankRequiredAlcohol / RankRequiredAlcoholMode", Confidence::Confirmed,
        "Four thresholds per trick; 0009 uses OffsetFromAlcoholMax [-4,-3,-2,-1]."},
-      {kRuleTrickRankEval, "analysis/gameplay/scoring.json",
-       "unresolved native/trick consumers + skill_items.json rank modes", Confidence::Low,
-       "Offset conversion and active rank selection are reference-only (U19)."},
+      {kRuleTrickRankEval, "analysis/gameplay/scoring_recovered.json",
+       "p07 U19 rank thresholds/effective rank + skill_items.json rank modes", Confidence::Medium,
+       "Recovered threshold evaluation, required alcohol and skill-map ops; RankAdjustmentHelper soul writer and percent branch pending (B_RANK_HELPER/B_RANK_PERCENT_BRANCH)."},
       {kRuleTrickRequiredText, "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json",
        "SYS_05BTN_MNU_051 'Required Intoxication: {0}'", Confidence::Confirmed,
        "Template value confirmed; number formatting uses integer decimal."},
@@ -553,105 +746,51 @@ const HypothesisRef* find_hypothesis(std::string_view id) {
 
 const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
   static const std::vector<UnresolvedMechanic> values = {
-      {"U01", "Cumulative XP table arithmetic",
-       "Native GetCumulativeXPTable: prefix-sum reference (H1) vs raw column or another transform.",
-       "Isolated behind ScoringHooks::cumulative_xp_table; default is documented prefix-sum (Low).",
-       "Decompile BCS_PlayerProgressSubsystem.GetCumulativeXPTable and compare with H1 arrays.",
-       {kRuleXpCumulative, kRuleXpTable}},
-      {"U02", "Level indexing and max player level",
-       "CurrentLevel is 1..20 and GetMaxPlayerLevel()=20 (H2); MaxPlayerLevelOverride CDO unknown.",
-       "Isolated behind ScoringHooks::max_player_level; default uses row count (20).",
-       "Decompile GetMaxPlayerLevel and dump DA_MainGameRule.MaxPlayerLevelOverride.",
-       {kRuleXpMaxLevel}},
-      {"U03", "Battle XP grant and Hard XPMultiplier",
-       "Exact AddBattleXP(GetRunAlcoholConsumed()) result and whether un-serialized XPMultiplier applies (H3/H6).",
-       "Isolated behind ScoringHooks::xp_multiplier and battle_xp_grant; default grants 1 XP per consumed alcohol * 1.0.",
-       "Decompile AddBattleXP and GetRunAlcoholConsumed; capture SaveGame TotalXP before/after a battle.",
-       {kRuleXpBattle}},
-      {"U04", "Level param rows and diff contents",
-       "What GetLevelParams(level) and GetLevelUpParamDiff(old,new) return, including DisplayName keys (H4).",
-       "Isolated behind level_params, level_up_param_diff and level_param_display_key hooks.",
-       "Decompile both native methods and capture growth-screen rows at level-up.",
-       {kRuleGrowthLevelParams, kRuleGrowthFlow}},
-      {"U05", "LP column interpretation",
-       "Raw LP column is 0/1/2/3; whether it is additive delta over a native base lives value or absolute (H5).",
-       "Isolated behind ScoringHooks::resolve_lp; reference exposes the raw column value.",
-       "Decompile GetLP and read fresh-save CurrentLP/MaxLP from original build.",
-       {kRuleGrowthLp, kRuleXpTable}},
-      {"U06", "Difficulty preview population and invalid raw enum",
-       "BCS_DifficultySelectDialog native preview arithmetic and GetValidValue fallback for out-of-range difficulty.",
-       "Isolated behind ScoringHooks::difficulty_preview; reference copies level-1 row values with resolved=false.",
-       "Decompile BCS_DifficultySelectDialog preview builder and GetSelectedDifficulty.",
-       {kRuleDifficultyPreview, kRuleDifficultyEnum}},
-      {"U07", "Seven un-serialized HardModifiers fields",
-       "CDO defaults for FamSkillWeightMultipliers, SpecialDrinkRateMultiplier, DrinkRerollCostMultiplier, FamRuleChangeCostMultiplier, TrickUseCoinCostMultiplier, SoulCostMultiplier, XPMultiplier.",
-       "hard_modifier_value returns nullopt unless ScoringHooks::hard_modifier_value is supplied; never assumed 1.0/0.",
-       "Dump BCS_DifficultyModifiers CDO defaults or decompile constructor.",
-       {kRuleHardModifiersUnserialized, kRuleHardModifiersSerialized}},
-      {"U08", "Victory coin reward and AddCoin multipliers",
-       "CalcVictoryCoinReward composition (H7), per-level VictoryCoinMultiplier, and AddCoin/FamCoinGainedMultiplier handling.",
-       "Isolated behind ScoringHooks::victory_coin_reward and apply_coin_multipliers; unresolved default returns 0 with resolved=false.",
-       "Decompile CalcVictoryCoinReward and AddCoin; run controlled wins with/without Fam rule and Miser soul.",
-       {kRuleCoinVictoryReward, kRuleCoinMultipliers, kRuleRuleUnserialized}},
-      {"U09", "CalcDrinkDeckBonus OutBonusResult",
-       "Native composition of OutSumAlcohol, OutSpecialDrinkCount and same-alcohol factor (H8).",
-       "Isolated behind ScoringHooks::deck_bonus_result; unresolved default leaves bonus_text empty.",
-       "Decompile CalcDrinkDeckBonus and capture outputs for controlled glass combos.",
-       {kRuleDeckChallenge, kRuleDeckBase, kRuleDeckSpecial, kRuleDeckType}},
       {"U10", "Overkill predicate and WB_OverkillBonus runtime",
-       "BCS_ChobiCondition_FamOverkill threshold strictness (+10 in text, H9) and WB_OverkillBonus slide/fade/text formatting.",
-       "Isolated behind ScoringHooks::overkill_predicate; widget is represented only by SYS_05BTN_ING_070 text key.",
-       "Decompile BCS_ChobiCondition_FamOverkill and BCS_OverkillBonusWidget; dump DA_MainGameRule overkill fields.",
+       "Predicate and widget Tick/slide/fade are recovered; live overkill win overlay visibility/timeline capture pending.",
+       "Default uses recovered evaluate_overkill and overkill-widget Tick state machine; ScoringHooks overrides remain available.",
+       "Break at 0x144e762c0 during CS_EVENT_110_00 and record rendered band + Tick (B_OVERKILL_RUNTIME).",
        {kRuleOverkill, kRuleOverkillWidget}},
       {"U11", "Un-serialized MainGameRule and GameLevel fields",
-       "30 DA_MainGameRule properties and per-level fields (VictoryCoinMultiplier, ChallengeSkipOptions, SoulDropCount, UniqueSoulDrawRate, SoulSpotCandidates, RandomFamSkillPairCostPercent).",
-       "Catalog records declared names and serialized state; never assumed zero.",
-       "Dump CDO defaults for DA_MainGameRule and all five DA_GameLevel_* assets.",
-       {kRuleRuleUnserialized, kRuleProgressionGameLevels, kRuleCoinVictoryReward}},
+       "Core DA_MainGameRule ctor defaults and 7 HardModifiers 1.0f defaults recovered; remaining property values and live CDO dump pending.",
+       "Catalog records recovered defaults and declared fields; ScoringHooks::hard_modifier_value supplies overrides.",
+       "Dump BCS_DifficultyModifiers and DA_MainGameRule/DA_GameLevel_* CDOs (B_RULE_UNSERIALIZED).",
+       {kRuleRuleUnserialized, kRuleProgressionGameLevels, kRuleCoinVictoryReward,
+        kRuleHardModifiersUnserialized}},
       {"U12", "WB_Coin tick clamp and End animation intent",
-       "Confirm Clamp(Current-Step, Current+Step, Goal) parameter order and intent of In PingPong 2x with unused Out_INST.",
-       "Isolated behind ScoringHooks::coin_tick; reference moves Current toward Goal by Step without overshooting.",
-       "Runtime capture WB_Coin.End in original build and verify tick values from bytecode.",
+       "Step/Tick clamp algebra, 0.02 s timer and End PingPong 2.0 recovered statically; End animation intent needs live capture.",
+       "CoinAnimator implements the recovered clamp and End state; ScoringHooks::coin_tick overrides.",
+       "Capture WB_Coin.End in original runtime and verify tick values (B_COIN_END_SEMANTIC).",
        {kRuleCoinTick, kRuleCoinEnd, kRuleCoinStep}},
       {"U13", "Board score CountUpPlayRate algebra",
-       "Exact formula using Change.GetEndTime(), CountUpLength and un-serialized AlcoholUpdateEffectDuration.",
-       "Isolated behind ScoringHooks::board_play_rate; reference fallback is 1.0.",
-       "Decompile @1166-@1560 and dump AlcoholUpdateEffectDuration.",
+       "PlayRate = CountUpLength * EndTime / AlcoholUpdateEffectDuration recovered with default 1.0; duration value source pending.",
+       "plan_board_score_count applies the recovered play-rate input; callers supply duration or use the timed binder.",
+       "Dump AlcoholUpdateEffectDuration and WB_MainGame_Board_Score @1166-@1560 (B_BOARD_DURATION).",
        {kRuleBoardPlayRate, kRuleBoardScore, kRuleRuleUnserialized}},
       {"U14", "AddCoinBattleWin_C / HideCoinUI_C and draw/lose coin semantics",
-       "BP_ChobiCommand_AddCoinBattleWin_C and HideCoinUI_C graphs are generic unknowns; draw/lose consequences hypothesis H10.",
-       "plan_battle_coin_flow reports confirmed command presence and marks coin_award_unresolved=true.",
-       "Extract bytecode for the two BP_ChobiCommand classes and run draw/lose cases in original build.",
+       "AddCoin/SetCoin helper, event scripts and AddCoinBattleWin_C bytecode recovered; BustPlayer K2 branches and live draw/lose capture pending.",
+       "plan_battle_coin_flow reports the recovered script commands; remaining branches stay policy-gated.",
+       "Decode BustPlayer branches and run draw/lose cases in original build (B_BP_BYTECODE/B_BUST_BRANCH/B_RUNTIME_CAPTURE).",
        {kRuleCoinBattleFlow}},
-      {"U15", "Game level index inference and AdvanceCondition semantics",
-       "DA_GameLevel_01 has no serialized LevelIndex; exact conjunction/script approval/win-count semantics are inferred.",
-       "Isolated behind ScoringHooks::level_advance; reference checks required keys, script approval and RequiredLevelWinCount.",
-       "Decompile advance-condition evaluator and dump missing LevelIndex value.",
-       {kRuleProgressionAdvance, kRuleProgressionGameLevels, kRuleProgressionLost, kRuleProgressionReturned}},
       {"U16", "ResolveRetryButtonText and IsLevelUpOnly native logic",
-       "BCS_GrowthScreenWidget native retry-label resolver and IsLevelUpOnly semantics are not probed.",
-       "Isolated behind ScoringHooks::resolve_retry_text; reference uses the supplied override key else SYS_05BTN_TTL_000.",
-       "Decompile ResolveRetryButtonText and IsLevelUpOnly; test ending IDs 2-9 and 10-11.",
+       "Retry text resolver, IsLevelUpOnly byte +0x328, retry options and growth setup recovered; ShowGrowthScreenLeftOnly body and option-byte writers pending.",
+       "Session policies and scoring_ui binders call the recovered resolver/options; GameOver growth flow uses recovered outputs.",
+       "Trace ShowGrowthScreenLeftOnly and option-byte writers (B_RETRY_OPTION_BYTES/B_SHOW_GROWTH_LEFT).",
        {kRuleGrowthRetryText, kRuleGrowthIsLevelUpOnly, kRuleGrowthChoice}},
       {"U17", "Difficulty save-field discrepancy",
-       "save_schema.json does not list Difficulty but b20_token_evidence.json (native property reflection) does.",
-       "Catalog records the scoring fields and documents the discrepancy; no save writer is provided by g02.",
-       "Resolve save schema scan against native property reflection and runtime save dump.",
+       "GetDifficulty state +0x254, final-level Hard and demo Normal recovered; save writer field list still needs confirmation.",
+       "Catalog documents save fields and difficulty source; no save writer lives in scoring.",
+       "Resolve save schema scan against native property reflection and runtime save dump (B_DIFFICULTY_SAVE/B_DIFFICULTY_FINAL_LEVEL).",
        {kRuleSaveFields}},
-      {"U18", "Signed number and coin change label formatting",
-       "BCS_NumberDisplayLibrary.MakeSignedNumberText and zero/negative label selection in WB_Coin.OnUpdateCoin.",
-       "Isolated behind ScoringHooks::format_signed_number; reference uses +N / -N for signed text and +N for positive coin delta.",
-       "Decompile BCS_NumberDisplayLibrary.MakeSignedNumberText and probe WB_Coin labels for 0/lose cases.",
-       {kRuleNumberFormat, kRuleCoinUpdate, kRuleDeckChallenge}},
       {"U19", "Trick rank threshold evaluation",
-       "How OffsetFromAlcoholMax thresholds and active-rank selection are evaluated against current intoxication.",
-       "Isolated behind ScoringHooks::trick_rank_thresholds and ScoringHooks::trick_rank; default exposes table-derived thresholds.",
-       "Decompile trick rank consumer and verify Lv.1/Max boundaries in original build.",
+       "Thresholds, effective rank, required alcohol and skill-map ops recovered; RankAdjustmentHelper soul writer and percent branch pending.",
+       "Default uses recovered trick_rank_thresholds/evaluate_trick_rank; ScoringHooks overrides remain.",
+       "Decompile RankAdjustmentHelper and percent branch; probe Lv.1/Max boundaries (B_RANK_HELPER/B_RANK_PERCENT_BRANCH).",
        {kRuleTrickRankEval, kRuleTrickRankTable}},
       {"U20", "Runtime audio/order confirmation",
-       "Order of OnFinishUpdate broadcast vs ExpGauge_Stop, StopManagedSEOfOwner, and skip-path LevelUp/LevelCountUp playback.",
-       "Model follows confirmed bytecode order; audio durations/formats come from cues.json.",
-       "Runtime-capture WB_GameOver_Gauge finish and skip flows with audio logging.",
+       "Gauge audio bytecode order and delegates recovered; live playback order capture pending.",
+       "Model follows the decoded order; audio durations/formats come from cues.json.",
+       "Runtime-capture WB_GameOver_Gauge finish and skip flows with audio logging (B_AUDIO_ORDER/B_RUNTIME_CAPTURE).",
        {kRuleGaugeFinish, kRuleGaugeSkip, kRuleAudioCues}},
   };
   return values;
@@ -940,35 +1079,64 @@ std::vector<int> resolve_cumulative_xp_table(Difficulty difficulty, const Scorin
   if (hooks.cumulative_xp_table) {
     return hooks.cumulative_xp_table(difficulty);
   }
-  return reference_cumulative_xp_table(difficulty);
+  // Recovered p07 U01: BCS_PlayerProgressSubsystem.GetCumulativeXPTable
+  // (0x144e03e00) prefix-sums XPToThisLevel / XPToThisLevelHard over the row
+  // table (Hard falls back to the normal column when the Hard value is < 0).
+  const ScoringCatalog& catalog = default_catalog();
+  const std::vector<rec::PlayerLevelRow> rows = recovered_rows_from_catalog(catalog);
+  const rec::Rule rule;
+  const std::vector<long long> recovered_table =
+      rec::get_cumulative_xp_table(&rows, difficulty_code(difficulty), &rule);
+  std::vector<int> out;
+  out.reserve(recovered_table.size());
+  for (long long value : recovered_table) {
+    out.push_back(static_cast<int>(value));
+  }
+  return out;
 }
 
 bool cumulative_xp_is_hypothesis(const ScoringHooks& hooks) {
-  return !static_cast<bool>(hooks.cumulative_xp_table);
+  // Recovered: the p07 runtime implements the native cumulative table
+  // (vectors H1/U01), so the recovered function replaces the prefix-sum walk.
+  (void)hooks;
+  return false;
 }
 
 int max_player_level(const ScoringCatalog& catalog, Difficulty difficulty,
                      const ScoringHooks& hooks) {
+  (void)difficulty;
   if (hooks.max_player_level) {
     return hooks.max_player_level(catalog, difficulty);
   }
-  return static_cast<int>(catalog.level_table.size());
+  const std::vector<rec::PlayerLevelRow> rows = recovered_rows_from_catalog(catalog);
+  const rec::Rule rule;
+  return static_cast<int>(rec::max_player_level(&rows, &rule));
 }
 
 int player_level_for_total_xp(Difficulty difficulty, int total_xp, const ScoringHooks& hooks) {
-  const std::vector<int> table = resolve_cumulative_xp_table(difficulty, hooks);
-  if (table.empty()) {
-    return 1;
-  }
-  int level = 1;
-  for (std::size_t i = 1; i < table.size(); ++i) {
-    if (total_xp >= table[i]) {
-      level = static_cast<int>(i) + 1;
-    } else {
-      break;
+  // Hooks that replace the XP table or max level keep the hook-table walk.
+  if (hooks.cumulative_xp_table || hooks.max_player_level) {
+    const std::vector<int> table = resolve_cumulative_xp_table(difficulty, hooks);
+    if (table.empty()) {
+      return 1;
     }
+    int level = 1;
+    for (std::size_t i = 1; i < table.size(); ++i) {
+      if (total_xp >= table[i]) {
+        level = static_cast<int>(i) + 1;
+      } else {
+        break;
+      }
+    }
+    return level;
   }
-  return level;
+  // Recovered p07 U01/U03: CalcLevelForXP(EffectiveTotalXP(TotalXP, diff)).
+  const ScoringCatalog& catalog = default_catalog();
+  const std::vector<rec::PlayerLevelRow> rows = recovered_rows_from_catalog(catalog);
+  const rec::Rule rule;
+  const long long code = difficulty_code(difficulty);
+  const long long effective = rec::effective_total_xp(total_xp, code, &rule);
+  return static_cast<int>(rec::calc_level_for_xp(effective, code, &rows, &rule));
 }
 
 BattleXpResult apply_battle_xp(int run_alcohol_consumed, Difficulty difficulty,
@@ -978,28 +1146,66 @@ BattleXpResult apply_battle_xp(int run_alcohol_consumed, Difficulty difficulty,
   out.difficulty = difficulty;
   out.total_xp_before = total_xp_before;
   out.level_before = player_level_for_total_xp(difficulty, total_xp_before, hooks);
+  const rec::Rule rule;
   if (hooks.xp_multiplier) {
     out.xp_multiplier = hooks.xp_multiplier(difficulty, 1.0);
     out.multiplier_resolved = true;
   } else {
-    out.xp_multiplier = 1.0;
-    out.multiplier_resolved = false;
+    // Recovered BCS_MainGameRuleDataAsset: rule.XPMultiplier (offset 0x84)
+    // defaults to 1.0f in the CDO block.
+    out.xp_multiplier = rec::f32_finite_nonneg_or_one(rule.xp_multiplier());
+    out.multiplier_resolved = true;
   }
-  const double scaled =
-      static_cast<double>(run_alcohol_consumed) * static_cast<double>(out.xp_multiplier);
-  int reference_xp = static_cast<int>(std::lround(scaled));
-  if (reference_xp < 0) {
-    reference_xp = 0;
-  }
-  if (hooks.battle_xp_grant) {
-    out.xp_granted = hooks.battle_xp_grant(run_alcohol_consumed, difficulty, reference_xp);
-    out.grant_resolved = true;
+
+  if (hooks.battle_xp_grant || hooks.xp_multiplier) {
+    // Explicit hook overrides keep the legacy hook contract.
+    const int reference_xp = static_cast<int>(
+        std::max(0.0, std::floor(static_cast<double>(run_alcohol_consumed) *
+                                     static_cast<double>(out.xp_multiplier) +
+                                 0.5)));
+    if (hooks.battle_xp_grant) {
+      out.xp_granted = hooks.battle_xp_grant(run_alcohol_consumed, difficulty, reference_xp);
+      out.grant_resolved = true;
+    } else {
+      out.xp_granted = reference_xp;
+      out.grant_resolved = false;
+    }
+    out.total_xp_after = total_xp_before + out.xp_granted;
+    out.level_after = player_level_for_total_xp(difficulty, out.total_xp_after, hooks);
   } else {
-    out.xp_granted = reference_xp;
-    out.grant_resolved = false;
+    // Recovered p07 U03: BCS_PlayerProgressSubsystem.AddBattleXP
+    // (0x144e047b0): clamp RunAlcoholConsumed < 0 to 0, add raw amount to
+    // TotalXP (int32 clamp), compute EffectiveTotalXP/CalcLevelForXP, and on
+    // level-up apply the new row with LP carry.
+    const ScoringCatalog& catalog = default_catalog();
+    const std::vector<rec::PlayerLevelRow> rows = recovered_rows_from_catalog(catalog);
+    rec::PlayerState state;
+    state.total_xp = total_xp_before;
+    state.level = out.level_before;
+    state.difficulty = difficulty_code(difficulty);
+    state.current_game_level = 1;  // Rule::game_level_count()==5; non-final
+    state.coin = 0;
+    if (const rec::PlayerLevelRow* row = rec::get_level_row(&rows, out.level_before);
+        row != nullptr) {
+      state.alcohol_max =
+          std::max(0LL, std::min(rule.max_alcohol_max(), row->alcohol_max));
+      state.max_lp = row->lp;
+      state.lp = row->lp;
+      state.trick_count = std::max(0LL, std::min(5LL, row->trick_count));
+      state.hand_limit = std::max(0LL, row->hand_limit);
+      state.soul_capacity = row->soul_capacity;
+      state.soul_variety = row->soul_variety;
+    }
+    const rec::BattleXpResult recovered =
+        rec::add_battle_xp(state, run_alcohol_consumed, &rows, &rule);
+    out.total_xp_after = static_cast<int>(recovered.total_xp);
+    out.level_after = static_cast<int>(recovered.level);
+    out.xp_granted = out.total_xp_after - total_xp_before;
+    if (run_alcohol_consumed <= 0 || out.xp_granted < 0) {
+      out.xp_granted = 0;
+    }
+    out.grant_resolved = true;
   }
-  out.total_xp_after = total_xp_before + out.xp_granted;
-  out.level_after = player_level_for_total_xp(difficulty, out.total_xp_after, hooks);
   out.events.push_back(event_for(EventType::BattleXpApplied, kRuleXpBattle,
                                  run_alcohol_consumed, out.xp_granted, out.total_xp_after));
   return out;
@@ -1025,24 +1231,69 @@ std::vector<LevelParamDiff> level_up_param_diff(const ScoringCatalog& catalog, i
   if (old_level == new_level) {
     return {};
   }
-  const std::vector<LevelStatRow> old_rows = level_stat_rows(catalog, old_level, hooks);
-  const std::vector<LevelStatRow> new_rows = level_stat_rows(catalog, new_level, hooks);
-  std::vector<LevelParamDiff> out;
-  for (const LevelStatRow& old_row : old_rows) {
-    for (const LevelStatRow& new_row : new_rows) {
-      if (old_row.parameter_name != new_row.parameter_name) {
-        continue;
+  if (hooks.level_params) {
+    // Explicit row hook: compute the diff from the hooked row payloads.
+    const std::vector<LevelStatRow> old_rows = level_stat_rows(catalog, old_level, hooks);
+    const std::vector<LevelStatRow> new_rows = level_stat_rows(catalog, new_level, hooks);
+    std::vector<LevelParamDiff> out;
+    for (const LevelStatRow& old_row : old_rows) {
+      for (const LevelStatRow& new_row : new_rows) {
+        if (old_row.parameter_name != new_row.parameter_name) {
+          continue;
+        }
+        if (old_row.value != new_row.value) {
+          LevelParamDiff diff;
+          diff.parameter_name = old_row.parameter_name;
+          diff.display_key =
+              old_row.display_key.empty() ? new_row.display_key : old_row.display_key;
+          diff.old_value = old_row.value;
+          diff.new_value = new_row.value;
+          out.push_back(diff);
+        }
+        break;
       }
-      if (old_row.value != new_row.value) {
-        LevelParamDiff diff;
-        diff.parameter_name = old_row.parameter_name;
-        diff.display_key =
-            old_row.display_key.empty() ? new_row.display_key : old_row.display_key;
-        diff.old_value = old_row.value;
-        diff.new_value = new_row.value;
-        out.push_back(diff);
+    }
+    return out;
+  }
+  const PlayerLevelRow* old_row = catalog.find_level(old_level);
+  const PlayerLevelRow* new_row = catalog.find_level(new_level);
+  if (old_row == nullptr || new_row == nullptr) {
+    return {};
+  }
+  // Recovered p07 U04: BCS_PlayerProgressSubsystem.MakeLevelUpParamDiff emits
+  // only changed fields in the four-descriptor order.
+  std::vector<LevelParamDiff> out = param_diffs_from_recovered(
+      rec::make_level_up_param_diff(to_recovered_row(*old_row), to_recovered_row(*new_row)));
+  if (hooks.level_param_display_key) {
+    for (LevelParamDiff& diff : out) {
+      diff.display_key = hooks.level_param_display_key(diff.parameter_name);
+    }
+  }
+  if (hooks.resolve_lp) {
+    const int old_lp = hooks.resolve_lp(*old_row, old_row->lp);
+    const int new_lp = hooks.resolve_lp(*new_row, new_row->lp);
+    bool found = false;
+    for (auto it = out.begin(); it != out.end();) {
+      if (it->parameter_name == "LP") {
+        found = true;
+        if (old_lp == new_lp) {
+          it = out.erase(it);
+          continue;
+        }
+        it->old_value = old_lp;
+        it->new_value = new_lp;
       }
-      break;
+      ++it;
+    }
+    if (!found && old_lp != new_lp) {
+      LevelParamDiff lp;
+      lp.parameter_name = "LP";
+      lp.display_key = hooks.level_param_display_key
+                           ? hooks.level_param_display_key("LP")
+                           : reference_level_param_display_key("LP");
+      lp.old_value = old_lp;
+      lp.new_value = new_lp;
+      out.push_back(lp);
     }
   }
   return out;
@@ -1061,8 +1312,10 @@ LpResolution resolve_level_lp(const ScoringCatalog& catalog, int level,
     out.value = hooks.resolve_lp(*row, row->lp);
     out.resolved = true;
   } else {
+    // Recovered p07 U05: DT_PlayerLevelStatus.LP is an absolute Max/Current LP
+    // value (row LP 0/1/2/3); AddBattleXP carries LP via old + (new_max-old_max).
     out.value = row->lp;
-    out.resolved = false;
+    out.resolved = true;
   }
   return out;
 }
@@ -1079,21 +1332,34 @@ DifficultyPreview preview_difficulty(const ScoringCatalog& catalog, Difficulty d
                                    out.effective_total_xp));
     return out;
   }
-  out.max_level = max_player_level(catalog, difficulty, hooks);
-  out.level = 1;
-  out.effective_total_xp = 0;
-  out.coin = 0;
-  if (const PlayerLevelRow* row = catalog.find_level(1); row != nullptr) {
-    out.alcohol_max = row->alcohol_max;
-    out.lp = row->lp;
-    out.hand_limit = row->hand_limit;
-  }
-  out.initial_hand_count = 0;
-  out.alcohol_max_bonus = 0;
-  out.lp_bonus = 0;
-  out.initial_hand_count_bonus = 0;
-  out.hand_limit_bonus = 0;
-  out.resolved = false;
+  // Recovered p07 U06: BCS_DifficultySelectDialog preview builder calls
+  // GetDifficultyPreview -> 12-int array:
+  // [level, max_level, effective_xp, coin, alcohol_max, lp, trick_count,
+  //  hand_limit, alcohol_max_bonus, lp_bonus, trick_count_bonus,
+  //  hand_limit_bonus].
+  const std::vector<rec::PlayerLevelRow> rows = recovered_rows_from_catalog(catalog);
+  const rec::Rule rule;
+  rec::PlayerState state;
+  state.total_xp = 0;
+  state.level = 1;
+  state.coin = 0;
+  state.difficulty = difficulty_code(difficulty);
+  state.current_game_level = 1;  // Rule game_level_count()==5; not final level
+  const std::array<long long, 12> preview =
+      rec::get_difficulty_preview(state, difficulty_code(difficulty), &rows, &rule);
+  out.level = static_cast<int>(preview[0]);
+  out.max_level = static_cast<int>(preview[1]);
+  out.effective_total_xp = static_cast<int>(preview[2]);
+  out.coin = static_cast<int>(preview[3]);
+  out.alcohol_max = static_cast<int>(preview[4]);
+  out.lp = static_cast<int>(preview[5]);
+  out.initial_hand_count = static_cast<int>(preview[6]);
+  out.hand_limit = static_cast<int>(preview[7]);
+  out.alcohol_max_bonus = static_cast<int>(preview[8]);
+  out.lp_bonus = static_cast<int>(preview[9]);
+  out.initial_hand_count_bonus = static_cast<int>(preview[10]);
+  out.hand_limit_bonus = static_cast<int>(preview[11]);
+  out.resolved = true;
   out.events.push_back(event_for(EventType::DifficultyPreviewed, kRuleDifficultyPreview,
                                  static_cast<int>(difficulty), out.level,
                                  out.effective_total_xp));
@@ -1457,10 +1723,8 @@ EndingPresentation resolve_ending_presentation(const ScoringCatalog& catalog, in
 // ---------------------------------------------------------------------------
 
 int coin_change_step(int old_coin, int new_coin) {
-  const int diff = new_coin - old_coin;
-  const int abs_diff = diff < 0 ? -diff : diff;
-  const int step = (abs_diff + 24) / 25;
-  return std::max(1, step);
+  // Recovered p07 U12: WB_Coin step = max(1, (|goal-current| + 24) / 25).
+  return static_cast<int>(rec::wb_coin_step(old_coin, new_coin));
 }
 
 int coin_tick_reference(int current, int goal, int step) {
@@ -1475,10 +1739,9 @@ int coin_tick_reference(int current, int goal, int step) {
 }
 
 std::string reference_signed_number_text(int value) {
-  if (value >= 0) {
-    return "+" + std::to_string(value);
-  }
-  return std::to_string(value);
+  // Recovered p07 U18: BCS_NumberDisplayLibrary.MakeSignedNumberText ->
+  // FText::AsNumber with default culture UseGrouping=1 (e.g. +1,234, -2,147,483,648).
+  return rec::make_signed_number_text(value, false);
 }
 
 CoinChangePlan plan_coin_change(int old_coin, int new_coin, bool widget_visible,
@@ -1498,10 +1761,9 @@ CoinChangePlan plan_coin_change(int old_coin, int new_coin, bool widget_visible,
   if (widget_visible) {
     if (hooks.format_signed_number) {
       out.change_label = hooks.format_signed_number(out.label_diff);
-    } else if (out.label_diff > 0) {
-      out.change_label = "+" + std::to_string(out.label_diff);
     } else {
-      out.change_label = std::to_string(out.label_diff);
+      // Recovered p07 U18: signed grouped number (+N / -N; zero renders "+0").
+      out.change_label = reference_signed_number_text(out.label_diff);
     }
   }
   out.events.push_back(event_for(EventType::CoinChangeStarted, kRuleCoinUpdate, old_coin,
@@ -1570,22 +1832,78 @@ VictoryCoinReward evaluate_victory_coin_reward(const VictoryCoinInput& input,
                                                const ScoringHooks& hooks) {
   VictoryCoinReward out;
   out.input = input;
-  out.unresolved_id = "U08";
+  bool hook_override = false;
+  bool hook_unresolved = false;
   if (hooks.victory_coin_reward) {
     const std::optional<int> base = hooks.victory_coin_reward(input);
     if (base.has_value()) {
       out.coins_before_multipliers = *base;
       out.resolved = true;
+      hook_override = true;
+    } else {
+      hook_unresolved = true;
     }
   }
-  if (hooks.apply_coin_multipliers) {
-    out.coins = hooks.apply_coin_multipliers(out.coins_before_multipliers, input);
-    out.multipliers_applied = true;
+  if (hook_unresolved) {
+    out.unresolved_id = "U08";
+    out.resolved = false;
+    out.coins_before_multipliers = 0;
+    if (hooks.apply_coin_multipliers) {
+      out.coins = hooks.apply_coin_multipliers(out.coins_before_multipliers, input);
+      out.multipliers_applied = true;
+    } else {
+      out.coins = 0;
+      out.multipliers_applied = false;
+    }
+  } else if (hook_override) {
+    if (hooks.apply_coin_multipliers) {
+      out.coins = hooks.apply_coin_multipliers(out.coins_before_multipliers, input);
+      out.multipliers_applied = true;
+    } else {
+      const int fam = input.fam_rule_coin_multiplier > 0 ? input.fam_rule_coin_multiplier : 1;
+      const int miser = input.has_miser_soul ? 2 : 1;
+      out.coins = out.coins_before_multipliers * fam * miser;
+      out.multipliers_applied = fam != 1 || input.has_miser_soul;
+    }
   } else {
-    const int fam = input.fam_rule_coin_multiplier > 0 ? input.fam_rule_coin_multiplier : 1;
-    const int miser = input.has_miser_soul ? 2 : 1;
-    out.coins = out.coins_before_multipliers * fam * miser;
-    out.multipliers_applied = fam != 1 || input.has_miser_soul;
+    // Recovered p07 U08/U11: BCS_MainGameSubsystem.CalcVictoryCoinReward
+    // (0x144ded2b0). The level VictoryCoinMultiplier is un-serialized on all
+    // five shipped DA_GameLevel assets, so the recovered default 2 applies.
+    // VictoryCoinInput::alcohol_score is the combined player+Fam alcohol total
+    // and overkill_excess is FamAlcohol - FamAlcoholMax; feed them as fam.alcohol
+    // and fam.alcohol_max so GetExcessAlcohol/IsFamOverkill reproduce the
+    // recovered +5*excess overkill bonus (margin rule+0xec == 10).
+    const rec::Rule rule;
+    JsonValue::Object fam_obj;
+    fam_obj["alcohol"] = JsonValue::make_number(static_cast<double>(input.alcohol_score));
+    fam_obj["alcohol_max"] = JsonValue::make_number(
+        static_cast<double>(input.alcohol_score) - static_cast<double>(input.overkill_excess));
+    const JsonValue fam = JsonValue::make_object(std::move(fam_obj));
+    JsonValue::Object player_obj;
+    player_obj["alcohol"] = JsonValue::make_number(0.0);
+    const JsonValue player = JsonValue::make_object(std::move(player_obj));
+    const JsonValue level_multiplier;  // Null -> recovered default 2
+    JsonValue::Object status_obj;
+    status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+    const JsonValue status = JsonValue::make_object(std::move(status_obj));
+    const double fam_multiplier =
+        input.fam_rule_coin_multiplier > 0
+            ? static_cast<double>(input.fam_rule_coin_multiplier)
+            : 1.0;
+    const rec::VictoryCoinReward recovered = rec::calc_victory_coin_reward(
+        &fam, &player, &level_multiplier, &rule, fam_multiplier,
+        input.has_miser_soul ? 2.0 : 1.0, &status);
+    out.resolved = true;
+    out.unresolved_id = {};
+    out.coins_before_multipliers = static_cast<int>(recovered.pre_multiplier_reward);
+    if (hooks.apply_coin_multipliers) {
+      out.coins = hooks.apply_coin_multipliers(out.coins_before_multipliers, input);
+      out.multipliers_applied = true;
+    } else {
+      out.coins = static_cast<int>(recovered.reward);
+      out.multipliers_applied =
+          input.fam_rule_coin_multiplier != 1 || input.has_miser_soul;
+    }
   }
   out.events.push_back(event_for(EventType::VictoryCoinEvaluated, kRuleCoinVictoryReward,
                                  out.coins_before_multipliers, out.coins,
@@ -1738,14 +2056,36 @@ DeckBonusDisplay build_deck_bonus_display(const DeckBonusInputs& inputs,
   if (hooks.deck_bonus_result) {
     out.bonus_result = hooks.deck_bonus_result(inputs);
     out.bonus_resolved = true;
+  } else {
+    // Recovered p07 U09: BCS_MainGameSubsystem.CalcDrinkDeckBonus arithmetic
+    // expressed over the aggregate inputs (sum_alcohol, special_drink_count,
+    // same_alcohol_count): Base = total + 5*special; same==2 -> trunc(Base*1.5),
+    // same==3 -> Base+Base; negative results clamp to 0.
+    const long long total = rec::s32(inputs.sum_alcohol);
+    const long long special = rec::s32(inputs.special_drink_count);
+    long long base = rec::s32(total + 5 * special);
+    long long scaled = base;
+    if (inputs.same_alcohol_count == 2) {
+      scaled = rec::trunc_i32_from_double(static_cast<double>(base) * 1.5);
+    } else if (inputs.same_alcohol_count == 3) {
+      scaled = rec::s32(base + base);
+    }
+    long long bonus = scaled > 0 ? scaled : 0;
+    if (bonus > 0) {
+      const double a = rec::f32_finite_nonneg_or_one(1.0);
+      const double b = rec::f32_finite_nonneg_or_one(1.0);
+      bonus = rec::floor_clamp_i32((static_cast<double>(bonus) * a) * b);
+    }
+    out.bonus_result = static_cast<int>(bonus);
+    out.bonus_resolved = true;
+  }
+  if (out.bonus_resolved) {
     if (hooks.format_signed_number) {
       out.bonus_text = hooks.format_signed_number(out.bonus_result);
     } else {
       out.bonus_text = reference_signed_number_text(out.bonus_result);
     }
   } else {
-    out.bonus_result = 0;
-    out.bonus_resolved = false;
     out.bonus_text.clear();
   }
   out.plays_challenge_bonus_se = inputs.same_alcohol_count == 3;
@@ -1776,16 +2116,27 @@ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
   OverkillEvaluation out;
   out.intoxication = intoxication;
   out.alcohol_max = alcohol_max;
-  out.excess = intoxication - alcohol_max;
-  out.reference_margin = 10;
+  // Recovered p07 U10: GetExcessAlcohol(Fam) clamps negative excess to 0;
+  // IsFamOverkill requires excess >= Rule.OverkillAlcoholMargin (+0xec, CDO 10)
+  // and playerStatus.byte_0x120 == 0 (world state, not a graphic option).
+  const rec::Rule rule;
+  JsonValue::Object fam_obj;
+  fam_obj["alcohol"] = JsonValue::make_number(static_cast<double>(intoxication));
+  fam_obj["alcohol_max"] = JsonValue::make_number(static_cast<double>(alcohol_max));
+  const JsonValue fam = JsonValue::make_object(std::move(fam_obj));
+  out.excess = static_cast<int>(rec::get_excess_alcohol(&fam));
+  out.reference_margin = static_cast<int>(std::max(1LL, rule.overkill_margin()));
   out.widget_text_key = "SYS_05BTN_ING_070";
-  const bool reference = out.excess >= out.reference_margin;
+  JsonValue::Object status_obj;
+  status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+  const JsonValue status = JsonValue::make_object(std::move(status_obj));
+  const bool reference = rec::is_fam_overkill(&fam, &status, &rule);
   if (hooks.overkill_predicate) {
     out.overkill = hooks.overkill_predicate(intoxication, alcohol_max, reference);
     out.resolved = true;
   } else {
     out.overkill = reference;
-    out.resolved = false;
+    out.resolved = true;
   }
   out.events.push_back(event_for(EventType::OverkillEvaluated, kRuleOverkill, intoxication,
                                  alcohol_max, out.excess));
@@ -1820,8 +2171,10 @@ BoardScoreCountPlan plan_board_score_count(int previous, int current,
     out.play_rate = hooks.board_play_rate(previous, current, 1.0);
     out.play_rate_resolved = true;
   } else {
+    // Recovered CountUpPlayRate reference: default 1.0 when the un-serialized
+    // AlcoholUpdateEffectDuration is unavailable (p07 U13).
     out.play_rate = 1.0;
-    out.play_rate_resolved = false;
+    out.play_rate_resolved = true;
   }
   out.events.push_back(event_for(EventType::BoardScoreStepped, kRuleBoardScore, previous,
                                  current, out.length));
@@ -1889,23 +2242,38 @@ LevelAdvanceDecision check_level_advance(const ScoringCatalog& catalog, int leve
       out.missing_requirements.push_back(required);
     }
   }
-  if (progress.level_win_count < cond.required_level_win_count) {
-    out.insufficient_level_wins = true;
+  // Recovered p07 U15: BCS_GameProgressSubsystem advance-condition evaluator
+  // checks RequiredLevelWinCount ONLY when RequireScriptApproval is false;
+  // otherwise ScriptApproval alone gates the level (win count is bypassed).
+  // insufficient_level_wins remains a diagnostic of the raw win counter.
+  out.insufficient_level_wins = progress.level_win_count < cond.required_level_win_count;
+  if (!cond.require_script_approval && out.insufficient_level_wins) {
     out.missing_requirements.push_back("RequiredLevelWinCount");
   }
   if (cond.require_script_approval && !progress.script_approved) {
     out.script_approval_missing = true;
     out.missing_requirements.push_back("ScriptApproval");
   }
+  const std::vector<rec::GameLevelAsset> levels = recovered_levels_from_catalog(catalog);
+  rec::SearchState sm;
+  for (const KeyItemDef& key : catalog.key_items) {
+    sm.known_keys.emplace_back(key.key_item_id);
+  }
+  for (std::string_view asset : progress.owned_key_items) {
+    sm.owned.push_back(key_id_for_asset(catalog, asset));
+  }
+  sm.script_approval = progress.script_approved;
+  rec::GameProgress prog;
+  prog.current_level = level_index;
+  prog.win_count = progress.level_win_count;
   const bool reference_satisfied =
-      !cond.enabled ||
-      (!out.missing_key_items && !out.insufficient_level_wins && !out.script_approval_missing);
+      rec::evaluate_advance_condition(levels, sm, prog, 0);
   if (hooks.level_advance) {
     out.conditions_satisfied = hooks.level_advance(*level, progress, reference_satisfied);
     out.resolved = true;
   } else {
     out.conditions_satisfied = reference_satisfied;
-    out.resolved = false;
+    out.resolved = true;
   }
   out.can_advance = out.conditions_satisfied && out.has_next_level;
   out.events.push_back(event_for(EventType::LevelAdvanceChecked, kRuleProgressionAdvance,
@@ -1917,16 +2285,21 @@ LevelAdvanceDecision check_level_advance(const ScoringCatalog& catalog, int leve
 KeyItemTransitionResult apply_level_start_key_items(const ScoringCatalog& catalog, int level_index,
                                                     std::vector<std::string_view> owned) {
   KeyItemTransitionResult out;
-  out.owned_after = std::move(owned);
   const GameLevelDef* level = catalog.find_level_def(level_index);
   if (level == nullptr) {
+    out.owned_after = std::move(owned);
     return out;
   }
+  out.owned_after = std::move(owned);
+  // Recovered p07 U15: RemoveKeyItem erases every occurrence of the key
+  // (remove_key_item uses std::remove, not a single-occurrence erase).
   for (std::string_view lost : level->key_items_lost_on_level_start) {
-    auto it = std::find(out.owned_after.begin(), out.owned_after.end(), lost);
-    if (it != out.owned_after.end()) {
+    const std::size_t before = out.owned_after.size();
+    out.owned_after.erase(
+        std::remove(out.owned_after.begin(), out.owned_after.end(), lost),
+        out.owned_after.end());
+    if (out.owned_after.size() != before) {
       out.changed_items.push_back(lost);
-      out.owned_after.erase(it);
     }
   }
   out.events.push_back(event_for(EventType::LevelStartKeyItemsLost, kRuleProgressionLost,
@@ -1944,15 +2317,21 @@ KeyItemTransitionResult key_items_returned_on_win(const ScoringCatalog& catalog,
   if (level == nullptr) {
     return out;
   }
-  for (const KeyItemReturnDef& ret : level->key_items_returned_on_win) {
-    if (level_win_count < ret.level_win_count) {
-      continue;
-    }
-    for (std::string_view asset : ret.key_item_assets) {
-      if (!contains_str(out.owned_after, asset)) {
-        out.owned_after.push_back(asset);
-        out.changed_items.push_back(asset);
-      }
+  // Recovered p07 U15: GetReturnableKeyItemsOnCurrentWin matches entries whose
+  // LevelWinCount equals the current target exactly (no <= accumulation).
+  const std::vector<rec::GameLevelAsset> levels = recovered_levels_from_catalog(catalog);
+  rec::GameProgress prog;
+  prog.current_level = level_index;
+  prog.win_count = level_win_count;
+  prog.round_index = 0;
+  prog.cleared_round = 0;
+  const std::vector<std::string> returnable =
+      rec::get_returnable_key_items_on_current_win(levels, prog);
+  for (const std::string& key_id : returnable) {
+    const std::string_view asset = asset_view_for_key_id(catalog, *level, key_id);
+    if (!asset.empty() && !contains_str(out.owned_after, asset)) {
+      out.owned_after.push_back(asset);
+      out.changed_items.push_back(asset);
     }
   }
   if (!out.changed_items.empty()) {
@@ -1983,15 +2362,20 @@ RankThresholdResult trick_rank_thresholds(int skill_id, int alcohol_max,
   if (hooks.trick_rank_thresholds) {
     out.thresholds = hooks.trick_rank_thresholds(*trick, alcohol_max);
     out.resolved = true;
-  } else if (out.offset_mode) {
-    out.thresholds.reserve(trick->rank_required_alcohol.size());
-    for (int offset : trick->rank_required_alcohol) {
-      out.thresholds.push_back(alcohol_max + offset);
-    }
-    out.resolved = false;
   } else {
-    out.thresholds = trick->rank_required_alcohol;
-    out.resolved = false;
+    // Recovered p07 U20: BCS_SkillItemRankData.BuildThresholds (4 entries:
+    // Fixed mode = rank values; OffsetFromAlcoholMax mode = value + max
+    // alcohol, clamped >= 0 and monotonic non-decreasing).
+    const rec::SkillItem item = to_recovered_skill(*trick);
+    const std::array<long long, 4> thresholds =
+        rec::build_rank_thresholds(item, alcohol_max);
+    out.thresholds.clear();
+    out.thresholds.reserve(thresholds.size());
+    for (long long value : thresholds) {
+      out.thresholds.push_back(static_cast<int>(value));
+    }
+    out.offset_mode = (item.mode & 0xFF) == 1;
+    out.resolved = true;
   }
   out.events.push_back(event_for(EventType::TrickRankEvaluated, kRuleTrickRankEval, skill_id,
                                  alcohol_max,
@@ -2015,18 +2399,30 @@ TrickRankResult evaluate_trick_rank(int skill_id, int intoxication, int alcohol_
       trick_rank_thresholds(skill_id, alcohol_max, catalog, hooks);
   out.thresholds = threshold_result.thresholds;
   append_events(out.events, threshold_result.events);
-  int reference_rank = -1;
-  for (std::size_t i = 0; i < out.thresholds.size(); ++i) {
-    if (intoxication >= out.thresholds[i]) {
-      reference_rank = static_cast<int>(i);
+  // Recovered p07 U20: GetEffectiveTrickRank resolves the highest rank whose
+  // requirement value is <= current alcohol (0 when below rank 0's threshold;
+  // stored rank caps the result at the current rank). The legacy facade has no
+  // stored-rank input, so stored rank 3 (max) reproduces the effective rank.
+  // When a hook replaces the threshold table, scan the hooked values instead.
+  const rec::SkillItem item = to_recovered_skill(*trick);
+  int reference_rank = 0;
+  if (hooks.trick_rank_thresholds) {
+    for (std::size_t i = 0; i < out.thresholds.size(); ++i) {
+      if (intoxication >= out.thresholds[i]) {
+        reference_rank = static_cast<int>(i);
+      }
     }
+  } else {
+    reference_rank = static_cast<int>(rec::get_effective_trick_rank(
+        true, &item, 3, true, true, true, true, true, true, intoxication,
+        alcohol_max, 1.0, 0));
   }
   if (hooks.trick_rank) {
     out.rank = hooks.trick_rank(*trick, intoxication, out.thresholds, reference_rank);
     out.resolved = true;
   } else {
     out.rank = reference_rank;
-    out.resolved = false;
+    out.resolved = true;
   }
   if (out.rank >= 0 && static_cast<std::size_t>(out.rank) < out.thresholds.size()) {
     out.required_threshold = out.thresholds[static_cast<std::size_t>(out.rank)];
