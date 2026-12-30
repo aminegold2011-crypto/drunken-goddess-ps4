@@ -72,7 +72,7 @@ TEST_CASE("unicode_coverage: script samples, fallback counts and JSON report")
     };
 
     std::printf("         [note] stack faces=%zu (%s)\n", loaded.size(),
-                loaded.empty() ? "none: embedded 5x7 bitmap only"
+                loaded.empty() ? "none: empty stack (no fallback font)"
                                : [&]() {
                                      std::string s;
                                      for (std::size_t i = 0; i < loaded.size(); ++i) {
@@ -98,31 +98,33 @@ TEST_CASE("unicode_coverage: script samples, fallback counts and JSON report")
         row.codepoints = static_cast<uint32_t>(utf8_to_codepoints(sample.text).size());
         row.metrics = renderer.measure(stack, sample.text, style);
         row.covers = stack_covers(sample.text);
-        std::printf("         %-20s cps=%3u glyphs=%3u quads=%3u missing=%2u bitmap_fallback=%2u covers=%s\n",
+        std::printf("         %-20s cps=%3u glyphs=%3u quads=%3u missing=%2u covers=%s\n",
                     sample.script, row.codepoints, row.metrics.glyph_count,
                     row.metrics.quad_count, row.metrics.missing_glyph_count,
-                    row.metrics.bitmap_fallback_count, row.covers ? "yes" : "no");
+                    row.covers ? "yes" : "no");
 
         if (std::string(sample.script) == "Latin basic") {
-            CHECK_EQ(row.metrics.missing_glyph_count, 0u);
             CHECK_EQ(row.metrics.glyph_count, row.codepoints);
             if (stack.empty()) {
-                CHECK_GT(row.metrics.bitmap_fallback_count, 0u);
+                CHECK_EQ(row.metrics.missing_glyph_count, row.codepoints);
             } else {
-                CHECK_EQ(row.metrics.bitmap_fallback_count, 0u);
+                CHECK_EQ(row.metrics.missing_glyph_count, 0u);
             }
         }
         if (row.covers) {
             CHECK_EQ(row.metrics.missing_glyph_count, 0u);
-            CHECK_EQ(row.metrics.bitmap_fallback_count, 0u);
+            CHECK_GT(row.metrics.quad_count, 0u);
         } else {
-            CHECK_GT(row.metrics.missing_glyph_count + row.metrics.bitmap_fallback_count, 0u);
+            CHECK_GT(row.metrics.missing_glyph_count, 0u);
+            if (stack.empty()) {
+                CHECK_EQ(row.metrics.quad_count, 0u);
+            }
         }
         rows.push_back(std::move(row));
     }
 
     // If a face in the stack covers the core Japanese glyphs, the Japanese
-    // sample must be fully rendered by TrueType (no missing, no bitmap fallback).
+    // sample must be fully rendered by TrueType (no missing).
     bool stack_has_japanese = false;
     for (std::size_t i = 0; i < stack.size(); ++i) {
         const auto& face = stack.face(static_cast<uint32_t>(i));
@@ -135,7 +137,6 @@ TEST_CASE("unicode_coverage: script samples, fallback counts and JSON report")
         for (const Row& row : rows) {
             if (row.script == "Japanese") {
                 CHECK_EQ(row.metrics.missing_glyph_count, 0u);
-                CHECK_EQ(row.metrics.bitmap_fallback_count, 0u);
                 CHECK_GT(row.metrics.quad_count, 10u);
             }
         }
@@ -157,7 +158,7 @@ TEST_CASE("unicode_coverage: script samples, fallback counts and JSON report")
         std::ofstream out(path, std::ios::binary);
         CHECK(out.good());
         out << "{\n  \"task\": \"d05\",\n";
-        out << "  \"policy\": \"host system/permissive test fonts only; embedded 5x7 bitmap fallback; no original game fonts bundled\",\n";
+        out << "  \"policy\": \"host system/permissive test fonts only; real TrueType/OpenType rendering with no fallback font; no original game fonts bundled\",\n";
         out << "  \"stack_fonts\": [";
         for (std::size_t i = 0; i < loaded.size(); ++i) {
             if (i) {
@@ -172,7 +173,6 @@ TEST_CASE("unicode_coverage: script samples, fallback counts and JSON report")
                 << ", \"glyphs\": " << row.metrics.glyph_count
                 << ", \"quads\": " << row.metrics.quad_count
                 << ", \"missing\": " << row.metrics.missing_glyph_count
-                << ", \"bitmap_fallback\": " << row.metrics.bitmap_fallback_count
                 << ", \"stack_covers_all\": " << (row.covers ? "true" : "false") << "}";
             if (i + 1 < rows.size()) {
                 out << ",";

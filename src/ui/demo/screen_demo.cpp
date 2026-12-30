@@ -4,10 +4,11 @@
 // WidgetCatalog, runs the ScreenRuntime layout + ScreenRenderer on the host
 // SoftwareQuadSink, writes a PPM and prints layout/render statistics.
 //
-// By default the runtime uses an empty FontStack, i.e. TextRenderer's embedded
-// 5x7 bitmap fallback. That keeps the output byte-for-byte deterministic across
-// machines (used by the r06 golden test). Pass --font-system to load system
-// Latin fonts instead.
+// Text is rendered from real TrueType/OpenType fonts: by default the demo
+// loads system fonts discovered on the host (Latin + CJK/symbol fallback), or
+// explicit real font files passed with --font FILE[#FACE_INDEX]. There is no
+// embedded fallback font: if no real font can be loaded the demo fails with an
+// explicit error instead of drawing substitute glyphs.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -51,8 +52,9 @@ void print_usage()
     std::printf(
         "usage: dg_ui_screen_demo [--screen <id|asset>] [--out <file.ppm>]\n"
         "                         [--width <px>] [--height <px>] [--scale fit|stretch]\n"
-        "                         [--repo <dir>] [--lang <locale>] [--font-system]\n"
-        "                         [--print-nodes] [--state name=true|false|number|string]\n");
+        "                         [--repo <dir>] [--lang <locale>] [--font FILE[#INDEX]]...\n"
+        "                         [--font-system] [--print-nodes]\n"
+        "                         [--state name=true|false|number|string]\n");
 }
 
 }  // namespace
@@ -66,8 +68,8 @@ int main(int argc, char** argv)
     int width = 960;
     int height = 540;
     bool stretch = false;
-    bool use_system_fonts = false;
     bool print_nodes = false;
+    std::vector<std::string> font_specs;
     std::vector<std::string> state_sets;
 
     for (int i = 1; i < argc; ++i) {
@@ -93,8 +95,10 @@ int main(int argc, char** argv)
             language = next("--lang");
         } else if (arg == "--scale") {
             stretch = std::strcmp(next("--scale"), "stretch") == 0;
+        } else if (arg == "--font") {
+            font_specs.emplace_back(next("--font"));
         } else if (arg == "--font-system") {
-            use_system_fonts = true;
+            // System font discovery is the default; accepted for compatibility.
         } else if (arg == "--print-nodes") {
             print_nodes = true;
         } else if (arg == "--state") {
@@ -135,7 +139,33 @@ int main(int argc, char** argv)
     }
 
     ScreenRuntime runtime;
-    if (use_system_fonts) {
+    if (!font_specs.empty()) {
+        for (const std::string& spec : font_specs) {
+            std::string font_path = spec;
+            int face_index = 0;
+            const std::size_t hash = font_path.rfind('#');
+            if (hash != std::string::npos && hash + 1 < font_path.size()) {
+                bool digits = true;
+                for (std::size_t i = hash + 1; i < font_path.size(); ++i) {
+                    if (font_path[i] < '0' || font_path[i] > '9') {
+                        digits = false;
+                        break;
+                    }
+                }
+                if (digits) {
+                    face_index = std::atoi(font_path.c_str() + hash + 1);
+                    font_path.resize(hash);
+                }
+            }
+            std::string font_error;
+            if (!runtime.fonts().add_file(font_path, face_index, &font_error)) {
+                std::fprintf(stderr, "failed to load font %s: %s\n", spec.c_str(),
+                             font_error.c_str());
+                return 1;
+            }
+            std::fprintf(stderr, "loaded font: %s (face %d)\n", font_path.c_str(), face_index);
+        }
+    } else {
         const SystemFontSet fonts = discover_system_fonts();
         for (const FontCandidate& c : fonts.latin) {
             std::string font_error;
@@ -144,6 +174,31 @@ int main(int argc, char** argv)
                 break;
             }
         }
+        int cjk_loaded = 0;
+        for (const FontCandidate& c : fonts.cjk) {
+            if (cjk_loaded >= 2) {
+                break;
+            }
+            std::string font_error;
+            if (runtime.fonts().add_file(c.path, c.face_index, &font_error)) {
+                std::fprintf(stderr, "loaded system font: %s\n", c.path.c_str());
+                ++cjk_loaded;
+            }
+        }
+        for (const FontCandidate& c : fonts.symbols) {
+            std::string font_error;
+            if (runtime.fonts().add_file(c.path, c.face_index, &font_error)) {
+                std::fprintf(stderr, "loaded system font: %s\n", c.path.c_str());
+                break;
+            }
+        }
+    }
+    if (runtime.fonts().empty()) {
+        std::fprintf(stderr,
+                     "no real font loaded: install a system TrueType/OpenType font, set "
+                     "DG_UI_FONT_PRIMARY, or pass --font FILE[#FACE_INDEX] (there is no "
+                     "fallback font)\n");
+        return 1;
     }
     InstantiateOptions options;
     options.language = language;

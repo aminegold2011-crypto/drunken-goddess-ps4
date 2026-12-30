@@ -260,11 +260,21 @@ Expected frame on screen (each of the 2 frames identical):
 ### 6.4 `dg_ps4_ui2d` expected behaviour
 
 Defaults: 1920x1080, 2 frames, shader dir `/app0/assets/shaders`; loads the
-same three s06 `.sb` shaders. Expected stdout (exit code 0; `text_quads`
-counts are `20+22` per frame):
+same three s06 `.sb` shaders. Text is drawn from real TrueType/OpenType font
+files supplied with `--font FILE[#FACE_INDEX]` (repeatable, ordered fallback
+stack); with no `--font`, the driver looks for converted faces staged under
+`/app0/assets/fonts/` (`oswald_medium.ttf`, `noto_serif_black.ttf`, plus the
+camel-case spellings) and exits `3` with an explicit message if none are found.
+There is no embedded/fallback bitmap font.
+
+The expected text quad counts are derived at runtime with
+`TextRenderer::measure()` on the loaded stack and must be non-zero with zero
+missing/overflow glyphs. For a Latin face covering both strings the counts are
+`20+22` per frame, giving 45 draw calls / 90 triangles (3 scene quads + 42 glyph
+quads). Expected stdout for that case (exit code 0):
 
 ```text
-ui_2d: backend=ps4-gnm 1920x1080 frames=2
+ui_2d: backend=ps4-gnm 1920x1080 frames=2 fonts=1
 ui_2d: frame 0 presented (frame_index=1 draw_calls=45 triangles=90 total_draws=45 text_quads=20+22 uploads=2 checker_updates=0 rejected=0)
 ui_2d: frame 1 presented (frame_index=2 draw_calls=45 triangles=90 total_draws=90 text_quads=20+22 uploads=0 checker_updates=1 rejected=0)
 ui_2d: RESULT PASS
@@ -287,18 +297,26 @@ palette; both are presented for one frame each):
   `324 px` at `(0.10w, 0.52h)` = `(192, 561.6)` using the same checker texture;
   per-corner vertex tints top-left `(255,255,255)`, top-right `(160,220,255)`,
   bottom-right `(255,200,120)`, bottom-left `(120,255,160)`.
-* **Text lines** through the embedded 5x7 bitmap fallback font (no font files
-  are shipped; 20 and 22 glyph quads, 0 missing glyphs):
+* **Text lines** through `D04RenderSink` + `TextRenderer` using the real font
+  stack loaded from `--font` (or the staged `/app0/assets/fonts/` faces). No
+  glyph quads are produced unless a real face supplies the glyph (a missing
+  codepoint either draws the face's U+FFFD replacement or is rejected by the
+  driver's missing-glyph check):
   * `DRUNKEN GODDESS REFLUX` at `(0.06w, 0.08h)` = `(115.2, 86.4)`, 28 px,
-    colour `0xFFF2C8FF`;
-  * `PS4 GNM UI2D 0123456789 !?` at `(0.06w, 0.08h + 39.2)` = `(115.2, 125.6)`,
+    colour `0xFFF2C8FF`; line 2 is positioned below the measured line-1
+    height (`max(8, measured line1 height)`);
+  * `PS4 GNM UI2D 0123456789 !?` at `(0.06w, line1_y + measured height)`,
     24 px, colour `0xA8E8FFFF`.
-* Per frame the driver checks 45 draw calls / 90 triangles, 0 rejected
-  commands, 0 sink failures, 2 texture creates + 2 pipeline creates (quad
-  pipeline + `D04RenderSink` pipeline), 2 glyph-atlas uploads in frame 0 and 0
-  in later frames, 1 checker upload once `frame >= 1`, and full destroy on
-  shutdown. Exit codes: `0` success; `1` usage; `2` renderer init failure;
-  `3` scene/frame/stat verification failure.
+* Per frame the driver checks that the rendered text metrics match the
+  measured expected quads with 0 missing / 0 overflow glyphs, 0 rejected
+  commands, 0 sink failures, 2 texture creates + 2 pipeline creates (checker
+  texture + glyph-atlas page, quad pipeline + `D04RenderSink` pipeline), 2
+  glyph-atlas uploads in frame 0 (create for line 1, update for line 2's new
+  glyphs) and 0 in later frames, 1 checker upload once `frame >= 1`, and full
+  destroy on shutdown. Draw calls/triangles are `3 + glyph_quads` and twice that
+  respectively (45/90 for the 20+22 Latin case). Exit codes: `0` success;
+  `1` usage; `2` renderer init failure; `3` scene/font/frame/stat verification
+  failure (including no real font found).
 
 ### 6.5 If the hardware run fails
 

@@ -380,6 +380,7 @@ Built only for PS4 targets alongside `dg_ps4_firstlight`. Usage:
 
 ```
 dg_ps4_ui2d [--width W] [--height H] [--frames N] [--shader-dir DIR]
+             [--font FILE[#FACE_INDEX]]...
 ```
 
 Defaults: 1920×1080, 2 frames. Drives `dg::ui::Ui2dScene` through
@@ -387,12 +388,18 @@ Defaults: 1920×1080, 2 frames. Drives `dg::ui::Ui2dScene` through
 text block backdrop, a textured 32×32 RGBA8 checker panel (updated once to a
 second palette on frame >= 1), a per-corner tinted checker quad, and two lines
 of text (`DRUNKEN GODDESS REFLUX` at 28 px and `PS4 GNM UI2D 0123456789 !?` at
-24 px) rendered through `D04RenderSink` + `TextRenderer` with the embedded 5x7
-bitmap fallback font (two glyph-atlas uploads on frame 0, none afterwards).
-Per frame it issues 45 draw calls / 90 triangles and verifies 2 texture and 2
+24 px) rendered through `D04RenderSink` + `TextRenderer` with real
+TrueType/OpenType faces supplied with `--font FILE[#FACE_INDEX]` (repeatable;
+defaults to converted faces staged under `/app0/assets/fonts/`). There is no
+embedded fallback font: no real font -> exit 3 with an explicit message. Line 2
+is placed below the measured line-1 height; expected text quads are measured on
+the loaded stack (20+22 for a Latin face covering both strings, giving 45 draw
+calls / 90 triangles for that case) and the driver rejects frames with missing
+or overflow glyphs. Glyph-atlas uploads are two on frame 0 (create + update for
+line 2's new glyphs), none afterwards. Per frame it verifies 2 texture and 2
 pipeline creates/destroys, 0 rejected commands and 0 sink failures. Exit
-codes: 0 success, 1 usage error, 2 renderer init failure, 3 scene/frame/stat
-verification failure. Successful output ends with `ui_2d: RESULT PASS`.
+codes: 0 success, 1 usage error, 2 renderer init failure, 3 scene/font/frame/
+stat verification failure. Successful output ends with `ui_2d: RESULT PASS`.
 
 ### Verification status
 

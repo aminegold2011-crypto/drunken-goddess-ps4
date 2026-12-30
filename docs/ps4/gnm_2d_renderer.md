@@ -5,7 +5,7 @@ trees (p10/p18) are drawn with the original converted UI textures (BC7/BC3/
 BC1/BGRA8/RGBA8) and the prebaked original font atlas (R8 coverage pages),
 through the `RenderSink` -> `D04RenderSink` -> `dg::render::Renderer` ->
 `Ps4GnmBackend` -> OpenGNM/OpenOrbis path. There are no placeholder blocks, no
-hashed colour blocks and no 5x7 fallback glyphs in this path.
+hashed colour blocks and no embedded bitmap fallback glyphs in this path.
 
 Status summary:
 
@@ -420,9 +420,12 @@ with `create-fself.exe` into `eboot.bin` (2,188,048 B, magic `4f153d1d`).
 Compilation emits only pre-existing warnings in untouched files
 (`-Wunused-private-field` in `ui_layout_engine.cpp` / `ps4_gnm_device_ps4.cpp`).
 
-Note: `dg_ps4_ui2d` is the s08 smoke target that still draws its embedded
-checker/5x7-font scene through `Ui2dScene` and exercises the GNM texture
-create/update/draw/present path; it is **not** the real-UI presenter. The
+Note: `dg_ps4_ui2d` is the s08 smoke target that still draws its checker scene
+plus two text lines rendered from real TrueType/OpenType faces supplied with
+`--font FILE[#FACE_INDEX]` (or staged under `/app0/assets/fonts/`) through
+`Ui2dScene`; it has no embedded fallback font and exits `3` when no real font is
+available. It exercises the GNM texture create/update/draw/present path; it is
+**not** the real-UI presenter. The
 real-UI PS4 target is `dg_ui_real_demo_ps4.elf` (`src/ui/demo/
 real_screen_demo.cpp` compiled with the PS4 toolchain); on a console it needs
 the converted dgpack bundle + font atlas pages + the three GNM shader `.sb`

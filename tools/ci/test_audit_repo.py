@@ -117,6 +117,10 @@ class RepoIntegrationTests(unittest.TestCase):
             self.assertEqual(
                 hashlib.sha256(data).hexdigest(), str(entry["sha256"]), msg=rel
             )
+        for rel, entry in ar.ALLOWED_FIXTURES.items():
+            hist = entry.get("history_sha256")
+            self.assertIsNotNone(hist, msg=rel)
+            self.assertEqual(len(str(hist)), 64, msg=rel)
 
     def test_gitignore_covers_required_samples(self):
         rules = ar.collect_ignore_rules(
