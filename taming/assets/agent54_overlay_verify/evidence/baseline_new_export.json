@@ -1,0 +1,4128 @@
+{
+ "counts": {
+  "assets": 3638,
+  "dummy_shaders": 59,
+  "duplicate_guids": 0,
+  "materials": 54,
+  "metas": 3552,
+  "metas_missing": 67,
+  "metas_missing_cs": 67,
+  "metas_missing_other": 0,
+  "orphan_metas": 0,
+  "ref_files_scanned": 1707,
+  "shader_files": 59,
+  "shadergraph_files": 0,
+  "tmp_dynamic_fonts": 7,
+  "tmp_dynamic_mismatch": 7,
+  "tmp_font_assets": 9,
+  "tracked_files": 7190,
+  "unresolved_guid_refs": 2,
+  "unresolved_unique_guids": 2
+ },
+ "duplicate_guids": [],
+ "export_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02",
+ "label": "new-export-run-52768422933-artifact-18249570915",
+ "massageroom": {
+  "present": true,
+  "scriptless_docs": [
+   {
+    "doc": 1209,
+    "game_object": 157
+   },
+   {
+    "doc": 1333,
+    "game_object": 268
+   },
+   {
+    "doc": 1412,
+    "game_object": 330
+   }
+  ],
+  "sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+  "size": 875343,
+  "unresolved_script_docs": [
+   {
+    "doc": 1108,
+    "game_object": 71,
+    "guid": "dbbf95a7d8276e45c738f588a71798c2"
+   },
+   {
+    "doc": 1388,
+    "game_object": 308,
+    "guid": "b59dea4edaf6998877c99268e575505e"
+   }
+  ]
+ },
+ "materials": {
+  "Assets/Material/HeartObedience_Mat.mat": {
+   "invalid_keywords": [],
+   "name": "HeartObedience_Mat",
+   "rel": "Assets/Material/HeartObedience_Mat.mat",
+   "sha256": "057ad43673bc5d8e20ab17ad195dbaa22b8258d1b32e3a4b969b9d59d76f1cdf",
+   "shader_fileid": 4800000,
+   "shader_guid": "4523aca8debd76a4cb9ab104615bd50a",
+   "shader_type": 3,
+   "size": 1153,
+   "valid_keywords": []
+  },
+  "Assets/Material/Moneygraphy-Rounded Atlas Material.mat": {
+   "invalid_keywords": [],
+   "name": "Moneygraphy-Rounded Atlas Material",
+   "rel": "Assets/Material/Moneygraphy-Rounded Atlas Material.mat",
+   "sha256": "9e9535bfab358466e5e5dbcebd11dc3ca1eb2a2ce07780d73f6001c6a468db00",
+   "shader_fileid": 4800000,
+   "shader_guid": "a06f8dca56e05894fa1e7acdb0c83d59",
+   "shader_type": 3,
+   "size": 3086,
+   "valid_keywords": []
+  },
+  "Assets/Material/MultiplyMaterial.mat": {
+   "invalid_keywords": [],
+   "name": "MultiplyMaterial",
+   "rel": "Assets/Material/MultiplyMaterial.mat",
+   "sha256": "202a4190b4d7f5374670c8ab63e33fad80f182ccbfa72fde21580feb1e1a831a",
+   "shader_fileid": 4800000,
+   "shader_guid": "a2457dd20e8f7394d926c6c35aa25290",
+   "shader_type": 3,
+   "size": 1130,
+   "valid_keywords": []
+  },
+  "Assets/Material/Onani_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "Onani_Material",
+   "rel": "Assets/Material/Onani_Material.mat",
+   "sha256": "9418e1e231ca03b8b36bfc9094e4db0dcfef998afab99bd31473ed9b8ca4adf1",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1322,
+   "valid_keywords": []
+  },
+  "Assets/Material/SkeletonGraphicAdditive.mat": {
+   "invalid_keywords": [],
+   "name": "SkeletonGraphicAdditive",
+   "rel": "Assets/Material/SkeletonGraphicAdditive.mat",
+   "sha256": "8cf524c6f482de82b67de5db7061f71ab6d4d4f9deb757c1ad9933ce548b3e05",
+   "shader_fileid": 4800000,
+   "shader_guid": "8e9730d9b101f274483f160a66607acc",
+   "shader_type": 3,
+   "size": 1854,
+   "valid_keywords": []
+  },
+  "Assets/Material/SkeletonGraphicDefault.mat": {
+   "invalid_keywords": [],
+   "name": "SkeletonGraphicDefault",
+   "rel": "Assets/Material/SkeletonGraphicDefault.mat",
+   "sha256": "9f66c7acf2fec3c1f381375fe766ac251838ebe1dc2e26f06e3ef7c64921581f",
+   "shader_fileid": 4800000,
+   "shader_guid": "67596d51ac0abdf4daa0fbfa538f70f3",
+   "shader_type": 3,
+   "size": 1853,
+   "valid_keywords": []
+  },
+  "Assets/Material/SkeletonGraphicMultiply.mat": {
+   "invalid_keywords": [],
+   "name": "SkeletonGraphicMultiply",
+   "rel": "Assets/Material/SkeletonGraphicMultiply.mat",
+   "sha256": "86ce68cba506cbbaa990de89b06b908bcf50212e3a7b623713f205d394f72b97",
+   "shader_fileid": 4800000,
+   "shader_guid": "9390e618d1722314dae190c7579ba26a",
+   "shader_type": 3,
+   "size": 1854,
+   "valid_keywords": []
+  },
+  "Assets/Material/SkeletonGraphicScreen.mat": {
+   "invalid_keywords": [],
+   "name": "SkeletonGraphicScreen",
+   "rel": "Assets/Material/SkeletonGraphicScreen.mat",
+   "sha256": "ceb2d79bffc9f895e79a04e47edf916dd5db9ea3d9a3f0fcaa249cbf13933c20",
+   "shader_fileid": 4800000,
+   "shader_guid": "77ba2dc958ec9e949b37db53f7c8d17d",
+   "shader_type": 3,
+   "size": 1852,
+   "valid_keywords": []
+  },
+  "Assets/Material/Sleep_Body1_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "Sleep_Body1_Material",
+   "rel": "Assets/Material/Sleep_Body1_Material.mat",
+   "sha256": "daf89e350c256dbaf22a3a5dc08ee90f8445cd932e2402151ba1897fac683c83",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1328,
+   "valid_keywords": []
+  },
+  "Assets/Material/Sleep_Body2-1_Boobs_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "Sleep_Body2-1_Boobs_Material",
+   "rel": "Assets/Material/Sleep_Body2-1_Boobs_Material.mat",
+   "sha256": "8673c390379d9b109479ab1ccb5e09499ba96db61e29adce5c1972aa6f107ad0",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1336,
+   "valid_keywords": []
+  },
+  "Assets/Material/Sleep_Body2-1_Face_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "Sleep_Body2-1_Face_Material",
+   "rel": "Assets/Material/Sleep_Body2-1_Face_Material.mat",
+   "sha256": "cdee5493d20a839251d3173664a7c65fe53037a271641d28f067a3756182c365",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1335,
+   "valid_keywords": []
+  },
+  "Assets/Material/Sprite-Lit-Default.mat": {
+   "invalid_keywords": [
+    "ETC1_EXTERNAL_ALPHA"
+   ],
+   "name": "Sprite-Lit-Default",
+   "rel": "Assets/Material/Sprite-Lit-Default.mat",
+   "sha256": "37b5cf0e27f266c28be057aa4b8ccae529a4fba01a3d5f3f0f1219b4befafb2e",
+   "shader_fileid": 4800000,
+   "shader_guid": "f5e0b2cfa5b5a0e408c0c022381048a1",
+   "shader_type": 3,
+   "size": 1380,
+   "valid_keywords": []
+  },
+  "Assets/Material/TMPro_Sprite.mat": {
+   "invalid_keywords": [],
+   "name": "TMPro/Sprite",
+   "rel": "Assets/Material/TMPro_Sprite.mat",
+   "sha256": "6a58f152b74c975c5d8927ad94820c40699382f419d4c1eeb59489b60f99f558",
+   "shader_fileid": 4800000,
+   "shader_guid": "cc65445cfc449d748820fb8dad9d80d5",
+   "shader_type": 3,
+   "size": 1191,
+   "valid_keywords": []
+  },
+  "Assets/Material/TextMeshPro_Sprite.mat": {
+   "invalid_keywords": [],
+   "name": "TextMeshPro/Sprite",
+   "rel": "Assets/Material/TextMeshPro_Sprite.mat",
+   "sha256": "0d0b8ca7eb8dba07d27af24854f64a715ac644f3632dc134848410a1f9ad02d1",
+   "shader_fileid": 4800000,
+   "shader_guid": "cc65445cfc449d748820fb8dad9d80d5",
+   "shader_type": 3,
+   "size": 1217,
+   "valid_keywords": [
+    "UNITY_UI_CLIP_RECT"
+   ]
+  },
+  "Assets/Material/TextMeshPro_Sprite_0.mat": {
+   "invalid_keywords": [],
+   "name": "TextMeshPro/Sprite",
+   "rel": "Assets/Material/TextMeshPro_Sprite_0.mat",
+   "sha256": "873f2bf163d71e8b222c7fc01d9da33076c0db6e7a1b8af569b23e97a74c74d7",
+   "shader_fileid": 4800000,
+   "shader_guid": "cc65445cfc449d748820fb8dad9d80d5",
+   "shader_type": 3,
+   "size": 1197,
+   "valid_keywords": []
+  },
+  "Assets/Material/arin_1_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "arin_1_Material",
+   "rel": "Assets/Material/arin_1_Material.mat",
+   "sha256": "f13813955cc253b1701fc74895440d43459aff0963942c84055a34990d501eee",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1323,
+   "valid_keywords": []
+  },
+  "Assets/Material/arin_2-1_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "arin_2-1_Material",
+   "rel": "Assets/Material/arin_2-1_Material.mat",
+   "sha256": "5b635a279d49feb8cf663d47e80a1e6a03fbc516643f9949154d617f2da41d00",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1325,
+   "valid_keywords": []
+  },
+  "Assets/Material/arin_2-2_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "arin_2-2_Material",
+   "rel": "Assets/Material/arin_2-2_Material.mat",
+   "sha256": "0a98bbc17cc03d285c0a05ad3190d2d515f339c0752fd807492df39b95269450",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1325,
+   "valid_keywords": []
+  },
+  "Assets/Material/arin_3_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "arin_3_Material",
+   "rel": "Assets/Material/arin_3_Material.mat",
+   "sha256": "019a5b2dd4a9824a78b4a7a424c812d0bd39b71bde574646525e13d9bff82d97",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1323,
+   "valid_keywords": []
+  },
+  "Assets/Material/arin_Hand_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "arin_Hand_Material",
+   "rel": "Assets/Material/arin_Hand_Material.mat",
+   "sha256": "878840fc48ace567cda1c62cc2ffc54a2e8eab4f42e0a6aad3c7f8f686733ce5",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1326,
+   "valid_keywords": []
+  },
+  "Assets/Material/arin_title_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "arin_title_Material",
+   "rel": "Assets/Material/arin_title_Material.mat",
+   "sha256": "04ffa26126a08b41ff204bf2f52b36f263b8c81c7f310cfe3ca252fa952241b5",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1327,
+   "valid_keywords": []
+  },
+  "Assets/Material/cut_4_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "cut_4_Material",
+   "rel": "Assets/Material/cut_4_Material.mat",
+   "sha256": "32b4e9c62803b235d0eed39281b5a5c4b760b1962150bc44d4cc997fd23ac90a",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1322,
+   "valid_keywords": []
+  },
+  "Assets/Material/cut_face2_Material-Multiply.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "cut_face2_Material-Multiply",
+   "rel": "Assets/Material/cut_face2_Material-Multiply.mat",
+   "sha256": "139ca2e0194ce8d8eef38ded2202807908fd5994d2b24bcda64246a639434678",
+   "shader_fileid": 4800000,
+   "shader_guid": "00a7003dc56d9884e883be4ac655182c",
+   "shader_type": 3,
+   "size": 1457,
+   "valid_keywords": []
+  },
+  "Assets/Material/cut_face2_Material-Multiply_0.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "cut_face2_Material-Multiply",
+   "rel": "Assets/Material/cut_face2_Material-Multiply_0.mat",
+   "sha256": "45885dfbe7357558efcf3d7441c89ee536434a61be5066c1e3c6f9db4eb95e5a",
+   "shader_fileid": 4800000,
+   "shader_guid": "00a7003dc56d9884e883be4ac655182c",
+   "shader_type": 3,
+   "size": 1457,
+   "valid_keywords": []
+  },
+  "Assets/Material/cut_face2_Material.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "cut_face2_Material",
+   "rel": "Assets/Material/cut_face2_Material.mat",
+   "sha256": "e5e6e2f2626a0fb1d8e3dc330c15b5fae2078c7897816123fa835d39417cae16",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1326,
+   "valid_keywords": []
+  },
+  "Assets/Material/cut_face2_Material_0.mat": {
+   "invalid_keywords": [
+    "_USE8NEIGHBOURHOOD_ON"
+   ],
+   "name": "cut_face2_Material",
+   "rel": "Assets/Material/cut_face2_Material_0.mat",
+   "sha256": "64188c3806dcee4f853a55eac4e44a787b2c4c2dc65b9c6e927f8e82525266bd",
+   "shader_fileid": 4800000,
+   "shader_guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "shader_type": 3,
+   "size": 1326,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Anton SDF - Drop Shadow.mat": {
+   "invalid_keywords": [],
+   "name": "Anton SDF - Drop Shadow",
+   "rel": "Assets/Resources/fonts & materials/Anton SDF - Drop Shadow.mat",
+   "sha256": "6cabe02005e8d3da0bc437efea8d337fe993de128725eece811096e10c011a6d",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2648,
+   "valid_keywords": [
+    "OUTLINE_ON",
+    "UNDERLAY_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Anton SDF - Outline.mat": {
+   "invalid_keywords": [],
+   "name": "Anton SDF - Outline",
+   "rel": "Assets/Resources/fonts & materials/Anton SDF - Outline.mat",
+   "sha256": "d119931aab5a9b5c06aefbecd5b5cece991947e4314752959b022bce99db575d",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2626,
+   "valid_keywords": [
+    "OUTLINE_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Anton SDF - Sunny Days.mat": {
+   "invalid_keywords": [],
+   "name": "Anton SDF - Sunny Days",
+   "rel": "Assets/Resources/fonts & materials/Anton SDF - Sunny Days.mat",
+   "sha256": "7192501598d9c4234eb36b4a6c2c2e884fb3af823067631ca0eaf16b2b9749b1",
+   "shader_fileid": 4800000,
+   "shader_guid": "a06f8dca56e05894fa1e7acdb0c83d59",
+   "shader_type": 3,
+   "size": 3243,
+   "valid_keywords": [
+    "BEVEL_ON",
+    "UNDERLAY_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Anton SDF Material.mat": {
+   "invalid_keywords": [],
+   "name": "Anton SDF Material",
+   "rel": "Assets/Resources/fonts & materials/Anton SDF Material.mat",
+   "sha256": "44a7125c90d5bd04a09a2fb0521f4cd0b5938785088aa80de97a2a3c1ee53bf7",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2603,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow - 2 Pass.mat": {
+   "invalid_keywords": [],
+   "name": "Bangers SDF - Drop Shadow - 2 Pass",
+   "rel": "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow - 2 Pass.mat",
+   "sha256": "81f69bc4086062417c2520b3b06cf1d398247204114d0aaa4ae20be2f468622b",
+   "shader_fileid": 4800000,
+   "shader_guid": "081b60fdffaa0bd4c8f78c9cf2768f18",
+   "shader_type": 3,
+   "size": 2724,
+   "valid_keywords": [
+    "OUTLINE_ON",
+    "UNDERLAY_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow.mat": {
+   "invalid_keywords": [],
+   "name": "Bangers SDF - Drop Shadow",
+   "rel": "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow.mat",
+   "sha256": "1ad54b6df9a3e56c4ae8163bbb104b09a262a8af27eaa83bc8eb619743c72810",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2715,
+   "valid_keywords": [
+    "OUTLINE_ON",
+    "UNDERLAY_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF - Outline.mat": {
+   "invalid_keywords": [],
+   "name": "Bangers SDF - Outline",
+   "rel": "Assets/Resources/fonts & materials/Bangers SDF - Outline.mat",
+   "sha256": "09b802b6c4aef49c74315e24c5c28ef0e6b2e1660b47e32e854951e572795b94",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2683,
+   "valid_keywords": [
+    "OUTLINE_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF Glow.mat": {
+   "invalid_keywords": [],
+   "name": "Bangers SDF Glow",
+   "rel": "Assets/Resources/fonts & materials/Bangers SDF Glow.mat",
+   "sha256": "3263756e5e0ea0d1fb76e803c7f4056d8018bd46edadd9bdb8856d6d1ddb575a",
+   "shader_fileid": 4800000,
+   "shader_guid": "a06f8dca56e05894fa1e7acdb0c83d59",
+   "shader_type": 3,
+   "size": 3279,
+   "valid_keywords": [
+    "GLOW_ON",
+    "UNDERLAY_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat": {
+   "invalid_keywords": [
+    "GLOW_ON"
+   ],
+   "name": "Bangers SDF Logo - URP",
+   "rel": "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+   "sha256": "5a1a44047a0203307021fd91163f275284a91d46b1028663b36abf89b0c26083",
+   "shader_fileid": 4800000,
+   "shader_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+   "shader_type": 3,
+   "size": 3920,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF Logo.mat": {
+   "invalid_keywords": [],
+   "name": "Bangers SDF Logo",
+   "rel": "Assets/Resources/fonts & materials/Bangers SDF Logo.mat",
+   "sha256": "cd9d51c6430bbb1c7ace2db50e890ad6730327d43f37c02372ca591af7ca03cd",
+   "shader_fileid": 4800000,
+   "shader_guid": "8d6d7657f62dbce4a872292c4eb34965",
+   "shader_type": 3,
+   "size": 3104,
+   "valid_keywords": [
+    "GLOW_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Bangers SDF Material.mat": {
+   "invalid_keywords": [],
+   "name": "Bangers SDF Material",
+   "rel": "Assets/Resources/fonts & materials/Bangers SDF Material.mat",
+   "sha256": "9a44d7d64ec923d07c9d15998f1577f6904ab2c21ba09a08735d7329f4053361",
+   "shader_fileid": 4800000,
+   "shader_guid": "a06f8dca56e05894fa1e7acdb0c83d59",
+   "shader_type": 3,
+   "size": 3047,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Electronic Highway Sign SDF Material.mat": {
+   "invalid_keywords": [],
+   "name": "Electronic Highway Sign SDF Material",
+   "rel": "Assets/Resources/fonts & materials/Electronic Highway Sign SDF Material.mat",
+   "sha256": "cc11e72ff6283764f6082625b3cca2ecec4d6d33c6cb51883dd2082508818ca8",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2640,
+   "valid_keywords": [
+    "OUTLINE_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Drop Shadow.mat": {
+   "invalid_keywords": [],
+   "name": "LiberationSans SDF - Drop Shadow",
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF - Drop Shadow.mat",
+   "sha256": "082b6ca58161aea32bcd7110e9a7796c124643a7a25366b87cc75eb45c9f66eb",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2717,
+   "valid_keywords": [
+    "OUTLINE_ON",
+    "UNDERLAY_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat": {
+   "invalid_keywords": [],
+   "name": "LiberationSans SDF - Metalic Green",
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat",
+   "sha256": "2cb59fe8a35f7f3550f3e42028860a5c5ed0a85f4027a87d9df4a13e8e777820",
+   "shader_fileid": 4800000,
+   "shader_guid": "a06f8dca56e05894fa1e7acdb0c83d59",
+   "shader_type": 3,
+   "size": 3264,
+   "valid_keywords": [
+    "BEVEL_ON",
+    "GLOW_ON",
+    "OUTLINE_ON",
+    "UNDERLAY_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Outline.mat": {
+   "invalid_keywords": [],
+   "name": "LiberationSans SDF - Outline",
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF - Outline.mat",
+   "sha256": "feb2ec3c68148188fbdc936aed18bce0eb187d42b903890ada7c203509170489",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2627,
+   "valid_keywords": [
+    "OUTLINE_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Overlay.mat": {
+   "invalid_keywords": [],
+   "name": "LiberationSans SDF - Overlay",
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF - Overlay.mat",
+   "sha256": "1a1638ab39c25373b250aac50a83cdf0f35b61c84617146ad9f5090a27ff374c",
+   "shader_fileid": 4800000,
+   "shader_guid": "6d7ebef615982a64682b86265287c47d",
+   "shader_type": 3,
+   "size": 1858,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF - Soft Mask.mat": {
+   "invalid_keywords": [],
+   "name": "LiberationSans SDF - Soft Mask",
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF - Soft Mask.mat",
+   "sha256": "87a37e5541a6c9b4797c68d7c7e17c2d90ddd5b08d81fd2c8abc4dd89ce5a591",
+   "shader_fileid": 4800000,
+   "shader_guid": "8f42ccff0eb049e48b1a3d3c56d26d9c",
+   "shader_type": 3,
+   "size": 2924,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF Material.mat": {
+   "invalid_keywords": [],
+   "name": "LiberationSans SDF Material",
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF Material.mat",
+   "sha256": "e163aad1620587c088c51211826be83082422d9f587d1c47c1842e6d7f491cda",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 3131,
+   "valid_keywords": [
+    "OUTLINE_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat": {
+   "invalid_keywords": [],
+   "name": "LiberationSans SDF Material",
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat",
+   "sha256": "0f59b093a62717c3bd7944d61e327f34ce8c23e9313c1d2e25bbe3deb92f7c42",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 1861,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Oswald Bold SDF Material.mat": {
+   "invalid_keywords": [],
+   "name": "Oswald Bold SDF Material",
+   "rel": "Assets/Resources/fonts & materials/Oswald Bold SDF Material.mat",
+   "sha256": "adbb2df72215523fc2e1ef39ac0c570507f3165f480c3c059c1a7e5aee5e36ff",
+   "shader_fileid": 4800000,
+   "shader_guid": "a06f8dca56e05894fa1e7acdb0c83d59",
+   "shader_type": 3,
+   "size": 3039,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF - Drop Shadow.mat": {
+   "invalid_keywords": [],
+   "name": "Roboto-Bold SDF - Drop Shadow",
+   "rel": "Assets/Resources/fonts & materials/Roboto-Bold SDF - Drop Shadow.mat",
+   "sha256": "3d21ae88845a7a2967cfeb7761eee04b18f0acb8f7c011bad2263efc0dc75bcc",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2651,
+   "valid_keywords": [
+    "OUTLINE_ON",
+    "UNDERLAY_ON"
+   ]
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat": {
+   "invalid_keywords": [
+    "_ALPHATEST_ON",
+    "_ENABLE_FOG_ON_TRANSPARENT",
+    "_SURFACE_TYPE_TRANSPARENT"
+   ],
+   "name": "Roboto-Bold SDF - HDRP Unlit",
+   "rel": "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+   "sha256": "19c6f34c3addce944f5545916130e0e32c68ce7a05d052f76162d4a19d64c2bb",
+   "shader_fileid": 4800000,
+   "shader_guid": "c377a3cab4227c34895ddd22676675b1",
+   "shader_type": 3,
+   "size": 4937,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF - Surface.mat": {
+   "invalid_keywords": [
+    "UNDERLAY_ON"
+   ],
+   "name": "Roboto-Bold SDF - Surface",
+   "rel": "Assets/Resources/fonts & materials/Roboto-Bold SDF - Surface.mat",
+   "sha256": "ed101816d8fca0f95d58b7c261e3b2843f41401a9fd560d5a454977582ed84b4",
+   "shader_fileid": 4800000,
+   "shader_guid": "ed68bc2a0d7bcee41a3ae3b94217f59d",
+   "shader_type": 3,
+   "size": 2968,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat": {
+   "invalid_keywords": [
+    "UNDERLAY_ON"
+   ],
+   "name": "Roboto-Bold SDF - URP",
+   "rel": "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+   "sha256": "b192de2bdf2306ab4af6c982e10b838f69641c03daabb4fbde101ab03a792bd0",
+   "shader_fileid": 4800000,
+   "shader_guid": "6fcdda86371d5994b91e1bd378aca5a5",
+   "shader_type": 3,
+   "size": 3953,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Roboto-Bold SDF Material.mat": {
+   "invalid_keywords": [],
+   "name": "Roboto-Bold SDF Material",
+   "rel": "Assets/Resources/fonts & materials/Roboto-Bold SDF Material.mat",
+   "sha256": "579d16362e933c7629acfca8046d0a7be08b5fa6be804594375cc21c6ad85a9b",
+   "shader_fileid": 4800000,
+   "shader_guid": "e546e83bff26e2c40aac0108adb70504",
+   "shader_type": 3,
+   "size": 2607,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Unity Atlas Material.mat": {
+   "invalid_keywords": [
+    "_ALPHATEST_ON",
+    "_DOUBLESIDED_ON",
+    "_ENABLE_FOG_ON_TRANSPARENT",
+    "_SURFACE_TYPE_TRANSPARENT"
+   ],
+   "name": "Unity Atlas Material",
+   "rel": "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+   "sha256": "1674ae28bc7c87d7a8be479a0b9c3fa137afa8de1c15664dba4d5b28bc814f99",
+   "shader_fileid": 4800000,
+   "shader_guid": "c377a3cab4227c34895ddd22676675b1",
+   "shader_type": 3,
+   "size": 4936,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat": {
+   "invalid_keywords": [
+    "_ALPHATEST_ON",
+    "_DISABLE_SSR_TRANSPARENT",
+    "_DOUBLESIDED_ON",
+    "_ENABLE_FOG_ON_TRANSPARENT",
+    "_SURFACE_TYPE_TRANSPARENT"
+   ],
+   "name": "Unity SDF - HDRP LIT - Bloom",
+   "rel": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+   "sha256": "027c967339947dbbaff9736316c281f91fdc851eb8f2ec859859f31076a6b4e8",
+   "shader_fileid": 4800000,
+   "shader_guid": "e6420ccd8abdbd5498350958c47228b1",
+   "shader_type": 3,
+   "size": 5389,
+   "valid_keywords": []
+  },
+  "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat": {
+   "invalid_keywords": [
+    "_ALPHATEST_ON",
+    "_DISABLE_DECALS",
+    "_DISABLE_SSR_TRANSPARENT",
+    "_DOUBLESIDED_ON",
+    "_ENABLE_FOG_ON_TRANSPARENT",
+    "_SURFACE_TYPE_TRANSPARENT"
+   ],
+   "name": "Unity SDF - HDRP LIT - Outline",
+   "rel": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat",
+   "sha256": "1351abf468ba9e13730e8e74d8ba3c968965b414cf3f535fad5d6dd7bb95a414",
+   "shader_fileid": 4800000,
+   "shader_guid": "e6420ccd8abdbd5498350958c47228b1",
+   "shader_type": 3,
+   "size": 4210,
+   "valid_keywords": []
+  }
+ },
+ "metas_missing_cs": [
+  "Assets/Editor/iOSBuild.cs",
+  "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+  "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+  "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+  "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+  "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+  "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+  "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+  "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+  "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+  "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+  "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs",
+  "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs",
+  "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+  "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+  "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+  "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs",
+  "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs",
+  "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+  "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs",
+  "Assets/Scripts/Assembly-CSharp/StatusRow.cs",
+  "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs",
+  "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs",
+  "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs",
+  "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs",
+  "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs",
+  "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs",
+  "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs",
+  "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs",
+  "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs",
+  "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs",
+  "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+  "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+  "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+  "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+  "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs"
+ ],
+ "metas_missing_other": [],
+ "orphan_metas": [],
+ "project": "C:\\taming\\UnityProject",
+ "schema": "agent54-tam05-render-snapshot/1",
+ "shader_find_literals": {
+  "TextMeshPro/Distance Field": [
+   "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs"
+  ],
+  "TextMeshPro/Mobile/Distance Field SSD": [
+   "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs"
+  ]
+ },
+ "shader_ref_files": {
+  "0072b18aaac8bdd46873e57867bb806e": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "00a7003dc56d9884e883be4ac655182c": [
+   "Assets/Material/cut_face2_Material-Multiply.mat",
+   "Assets/Material/cut_face2_Material-Multiply_0.mat"
+  ],
+  "081b60fdffaa0bd4c8f78c9cf2768f18": [
+   "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow - 2 Pass.mat"
+  ],
+  "19d5b3a9ac6c28b4fa1849dff3136f40": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "31353f17653603042a380861a8ad97ff": [
+   "Assets/MonoBehaviour/Renderer2D.asset"
+  ],
+  "35d9377fe222e0243bfc1f40c0703cda": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "41fa05edaa22ae14f9b8f83ce3593db6": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "4523aca8debd76a4cb9ab104615bd50a": [
+   "Assets/Material/HeartObedience_Mat.mat"
+  ],
+  "53f8b9d7a23d14b4884a1a319856ebfa": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "58c95beac67db8444ac7f3cc16fd0acf": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "67596d51ac0abdf4daa0fbfa538f70f3": [
+   "Assets/Material/SkeletonGraphicDefault.mat"
+  ],
+  "6d7ebef615982a64682b86265287c47d": [
+   "Assets/Resources/fonts & materials/LiberationSans SDF - Overlay.mat"
+  ],
+  "6fcdda86371d5994b91e1bd378aca5a5": [
+   "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat"
+  ],
+  "7205bb5c3e7435545ae15c7329dc16d6": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "77ba2dc958ec9e949b37db53f7c8d17d": [
+   "Assets/Material/SkeletonGraphicScreen.mat"
+  ],
+  "83b2505ab3282074fbc02cf171ff8ac1": [
+   "Assets/MonoBehaviour/Renderer2D.asset"
+  ],
+  "880a2884245ea30479fb995d4b7e8ea0": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "8d6d7657f62dbce4a872292c4eb34965": [
+   "Assets/Resources/fonts & materials/Bangers SDF Logo.mat"
+  ],
+  "8e9730d9b101f274483f160a66607acc": [
+   "Assets/Material/SkeletonGraphicAdditive.mat"
+  ],
+  "8f42ccff0eb049e48b1a3d3c56d26d9c": [
+   "Assets/Resources/fonts & materials/LiberationSans SDF - Soft Mask.mat"
+  ],
+  "9390e618d1722314dae190c7579ba26a": [
+   "Assets/Material/SkeletonGraphicMultiply.mat"
+  ],
+  "984762bfc039b2f41af7c8adfaaeb5d8": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "a06f8dca56e05894fa1e7acdb0c83d59": [
+   "Assets/Material/Moneygraphy-Rounded Atlas Material.mat",
+   "Assets/Resources/fonts & materials/Anton SDF - Sunny Days.mat",
+   "Assets/Resources/fonts & materials/Bangers SDF Glow.mat",
+   "Assets/Resources/fonts & materials/Bangers SDF Material.mat",
+   "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat",
+   "Assets/Resources/fonts & materials/Oswald Bold SDF Material.mat"
+  ],
+  "a2457dd20e8f7394d926c6c35aa25290": [
+   "Assets/Material/MultiplyMaterial.mat"
+  ],
+  "c377a3cab4227c34895ddd22676675b1": [
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+   "Assets/Resources/fonts & materials/Unity Atlas Material.mat"
+  ],
+  "cc65445cfc449d748820fb8dad9d80d5": [
+   "Assets/Material/TMPro_Sprite.mat",
+   "Assets/Material/TextMeshPro_Sprite.mat",
+   "Assets/Material/TextMeshPro_Sprite_0.mat"
+  ],
+  "cdf4b0a9c3bbaae4a85d930fd57136d3": [
+   "Assets/Material/Onani_Material.mat",
+   "Assets/Material/Sleep_Body1_Material.mat",
+   "Assets/Material/Sleep_Body2-1_Boobs_Material.mat",
+   "Assets/Material/Sleep_Body2-1_Face_Material.mat",
+   "Assets/Material/arin_1_Material.mat",
+   "Assets/Material/arin_2-1_Material.mat",
+   "Assets/Material/arin_2-2_Material.mat",
+   "Assets/Material/arin_3_Material.mat",
+   "Assets/Material/arin_Hand_Material.mat",
+   "Assets/Material/arin_title_Material.mat",
+   "Assets/Material/cut_4_Material.mat",
+   "Assets/Material/cut_face2_Material.mat",
+   "Assets/Material/cut_face2_Material_0.mat"
+  ],
+  "d983e754782112d479bfa73872595acd": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "da5f47a89aa80e1438665e2debb9d9d0": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "e546e83bff26e2c40aac0108adb70504": [
+   "Assets/Resources/fonts & materials/Anton SDF - Drop Shadow.mat",
+   "Assets/Resources/fonts & materials/Anton SDF - Outline.mat",
+   "Assets/Resources/fonts & materials/Anton SDF Material.mat",
+   "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow.mat",
+   "Assets/Resources/fonts & materials/Bangers SDF - Outline.mat",
+   "Assets/Resources/fonts & materials/Electronic Highway Sign SDF Material.mat",
+   "Assets/Resources/fonts & materials/LiberationSans SDF - Drop Shadow.mat",
+   "Assets/Resources/fonts & materials/LiberationSans SDF - Outline.mat",
+   "Assets/Resources/fonts & materials/LiberationSans SDF Material.mat",
+   "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat",
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF - Drop Shadow.mat",
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF Material.mat"
+  ],
+  "e6420ccd8abdbd5498350958c47228b1": [
+   "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+   "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat"
+  ],
+  "ed68bc2a0d7bcee41a3ae3b94217f59d": [
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF - Surface.mat"
+  ],
+  "f3a1ad83db726464894c962fd2dcbbbd": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "f45e0e6bd63a4914f8dce88d3ea4b9bd": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "f47878a2ecc40ff48b6f217be1496462": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "f5e0b2cfa5b5a0e408c0c022381048a1": [
+   "Assets/Material/Sprite-Lit-Default.mat"
+  ],
+  "faa1a51f705c68749b7afdc400084749": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ],
+  "ffdd3a7fb557fac40be767281a6be2af": [
+   "Assets/MonoBehaviour/PostProcessData.asset"
+  ]
+ },
+ "shadergraphs": {},
+ "shaders": {
+  "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader": {
+   "dummy": true,
+   "guid": "21b2a155744940e4786d94a40292af79",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/CoreSRP/CoreCopy",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader",
+   "sha256": "f9a3d56aa549e594872c175cfc635ffd8b10c7c971fa40d2e79152e6f8e0d4e7",
+   "size": 736
+  },
+  "Assets/Shader/Hidden_Core_FallbackError.shader": {
+   "dummy": true,
+   "guid": "9ecad672c5f1cb34ca4c345d9b73fc22",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Core/FallbackError",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Core_FallbackError.shader",
+   "sha256": "bd011358b05b5d89b83dd47f94d8f7837ecfc12ed83b3a82d8fae534c568e441",
+   "size": 738
+  },
+  "Assets/Shader/Hidden_Light2D.shader": {
+   "dummy": true,
+   "guid": "f75d40c35612e1b4ab5a81d304326aa0",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Light2D",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_SrcBlend",
+     "Float"
+    ],
+    [
+     "_DstBlend",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_Light2D.shader",
+   "sha256": "1f39d14aa496d92b60537ed33d9f65f33dd794752334b2c75bdf24656d9bba46",
+   "size": 829
+  },
+  "Assets/Shader/Hidden_Shader Graph_FallbackError.shader": {
+   "dummy": true,
+   "guid": "f014e78bdd0db434db885850e15ad80b",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Shader Graph/FallbackError",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Shader Graph_FallbackError.shader",
+   "sha256": "119324c23f5762c54b793cc419526544be4b56e594ad2548ffc24f369d9e14ec",
+   "size": 746
+  },
+  "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader": {
+   "dummy": true,
+   "guid": "16823f006d8770f45b2b9b29cb7ce741",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Shadow2DShadowGeometry",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_ShadowColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader",
+   "sha256": "580f77205e8d372dd971aeb6c8337fd1accc45dc1d9cf65a1a6c7997ba6dc7c2",
+   "size": 812
+  },
+  "Assets/Shader/Hidden_Shadow2DShadowSprite.shader": {
+   "dummy": true,
+   "guid": "1ab3c9d4c0a5dd9459892c6643875676",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Shadow2DShadowSprite",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_ShadowColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_Shadow2DShadowSprite.shader",
+   "sha256": "905ac76c2012baf03af00a64b0fd1696eac39070caf63b052647a26015ab2536",
+   "size": 1202
+  },
+  "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader": {
+   "dummy": true,
+   "guid": "597245e26ba95684ab329f31e6ed2e82",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Shadow2DUnshadowGeometry",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_ShadowColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader",
+   "sha256": "5d67592947e5178e9eaf91a9602a58558518584d7d0d633d14dd1dceec0cb275",
+   "size": 814
+  },
+  "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader": {
+   "dummy": true,
+   "guid": "3e41ced827b50d543b9157525617af57",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Shadow2DUnshadowSprite",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_ShadowColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader",
+   "sha256": "4ed7e4dc6f78cbd97293cd5e5e6aa879e3241edf9e9b2bf7488c36b5254507a0",
+   "size": 1204
+  },
+  "Assets/Shader/Hidden_ShadowProjected2D.shader": {
+   "dummy": true,
+   "guid": "602898ac553979546b0032c6ad92fd4c",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/ShadowProjected2D",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_ShadowColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_ShadowProjected2D.shader",
+   "sha256": "d7d42c84937b737cd62e7f9aac44bd41a4c1348f36abad0b7bfb45f0e344ca2d",
+   "size": 807
+  },
+  "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader": {
+   "dummy": true,
+   "guid": "c96f5a82c5a96a348bc9610af6d748ee",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_WavingTint",
+     "Vector"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_WaveAndDistance",
+     "Vector"
+    ],
+    [
+     "_Cutoff",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader",
+   "sha256": "27a78eb670fbe91836a1d3ddf49ffca521f1994727703d364b2e5eed25492d6c",
+   "size": 1278
+  },
+  "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader": {
+   "dummy": true,
+   "guid": "76e9ecf8d8ffa344ba613d31c29f305f",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader",
+   "sha256": "725d06fc5b60ef83c75d0bbfe564c495ea6176e38905c51e0b34ffdbf3362ca7",
+   "size": 1101
+  },
+  "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader": {
+   "dummy": true,
+   "guid": "deb92209b3280fa428f781c53d02d078",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_WavingTint",
+     "Vector"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_WaveAndDistance",
+     "Vector"
+    ],
+    [
+     "_Cutoff",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader",
+   "sha256": "d08d7ebe951c8685ee3e76bda476e48ef44819cdc0a5391c1c221936d9ed7829",
+   "size": 1269
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader": {
+   "dummy": true,
+   "guid": "ffdd3a7fb557fac40be767281a6be2af",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/Bloom",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader",
+   "sha256": "53763d79575cb6ef4ff3727982d52e73bd7c56399e4e90b4d9ae731d6b92f61e",
+   "size": 751
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader": {
+   "dummy": true,
+   "guid": "f3a1ad83db726464894c962fd2dcbbbd",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/BokehDepthOfField",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+   "sha256": "c749444f5a0161329a8ab5cd982f73a258a38db4a7fa0e305228d0ff7d567db9",
+   "size": 763
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader": {
+   "dummy": true,
+   "guid": "f45e0e6bd63a4914f8dce88d3ea4b9bd",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/CameraMotionBlur",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+   "sha256": "ccc406272dd8c50243ec138729e98eed961cf34ffefa10b9c46a081b82e1d9ab",
+   "size": 762
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader": {
+   "dummy": true,
+   "guid": "b688e263f0e5bf046883e6d066c4e7af",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/CopyDepth",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader",
+   "sha256": "c9aac8cb83ac0740811749a4b599ac4d9a64f8436cbf71f9269d9eeb678dda24",
+   "size": 755
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader": {
+   "dummy": true,
+   "guid": "31353f17653603042a380861a8ad97ff",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/Debug/DebugReplacement",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+   "sha256": "8ee6fd33ec0a1e69a2a29379d62b65734c4b91e24ec685333a26d2f903cb4a5e",
+   "size": 768
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader": {
+   "dummy": true,
+   "guid": "19d5b3a9ac6c28b4fa1849dff3136f40",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+   "sha256": "97802eec3a7df9365f25b8197dc7268a5a85b9d7b08e5034a8ccf4344c5e536d",
+   "size": 778
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader": {
+   "dummy": true,
+   "guid": "b053bd14fd1d93544997aa6b350ac3eb",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/FallbackError",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader",
+   "sha256": "76cd46ebe34c65703bef3ae731c7faf3aa33b3b9342732566731fd4e3c730f3f",
+   "size": 797
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader": {
+   "dummy": true,
+   "guid": "35d9377fe222e0243bfc1f40c0703cda",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/FinalPost",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+   "sha256": "c386f502abe069c13d39c68a492707f31562ac6f18f3a199330d2fcbd48de56a",
+   "size": 755
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader": {
+   "dummy": true,
+   "guid": "da5f47a89aa80e1438665e2debb9d9d0",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/GaussianDepthOfField",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+   "sha256": "f516c1e0da00258bfd7bf182336db9ef044817e5bd47095cc19a639f29fce2bb",
+   "size": 766
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader": {
+   "dummy": true,
+   "guid": "0072b18aaac8bdd46873e57867bb806e",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/LensFlareDataDriven",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+   "sha256": "93392da81301f9527d73931cb51e1f0490f3ca5aa1f552916a6b37f007c3b9a3",
+   "size": 765
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader": {
+   "dummy": true,
+   "guid": "58c95beac67db8444ac7f3cc16fd0acf",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/LensFlareScreenSpace",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+   "sha256": "4d7793e7e5302d85edea635da05a4736d7cd7053545d60f378a4c2405c3be61e",
+   "size": 766
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader": {
+   "dummy": true,
+   "guid": "f47878a2ecc40ff48b6f217be1496462",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/LutBuilderHdr",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+   "sha256": "4d39809171fbff98884dbc4f3c723758a3a0faff986d3b1389329fe6c19159b6",
+   "size": 759
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader": {
+   "dummy": true,
+   "guid": "984762bfc039b2f41af7c8adfaaeb5d8",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/LutBuilderLdr",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+   "sha256": "986c9b32faee317e5bf59e3adaf03e09b043c9cd43589342f409c0223b78e974",
+   "size": 759
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader": {
+   "dummy": true,
+   "guid": "41fa05edaa22ae14f9b8f83ce3593db6",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/PaniniProjection",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+   "sha256": "632943a8714dd8fefed57e1e4a7ef40f4fad8ae00667fb7ce5a5a933587bd472",
+   "size": 762
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader": {
+   "dummy": true,
+   "guid": "5a7f5b282850f694a8b22eb9219c3234",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/Sampling",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader",
+   "sha256": "4e03ebf8d2d349026a30f2ef6b8d064a270f24aa2cf872127331b0b2d67631b4",
+   "size": 754
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader": {
+   "dummy": true,
+   "guid": "7205bb5c3e7435545ae15c7329dc16d6",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/Scaling Setup",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+   "sha256": "403d14b7512f278a4720b7307e723bcb67e3848751d77944d92941954586c293",
+   "size": 759
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader": {
+   "dummy": true,
+   "guid": "faa1a51f705c68749b7afdc400084749",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/Stop NaN",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+   "sha256": "6983f1ee17b549323610d0d412d091cfa9d3570d470899261d82d197dea2de54",
+   "size": 754
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader": {
+   "dummy": true,
+   "guid": "d983e754782112d479bfa73872595acd",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_StencilRef",
+     "Float"
+    ],
+    [
+     "_StencilMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+   "sha256": "f910ec98c422468684b8118f0edae3f23cdbe76feac71f969f8557a0114bb768",
+   "size": 901
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader": {
+   "dummy": true,
+   "guid": "880a2884245ea30479fb995d4b7e8ea0",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/TemporalAA",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+   "sha256": "1a3f80c404d5dc0f13842f3a89dab22d824d3d53ea1cf13ecac3205eabaf83c5",
+   "size": 756
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader": {
+   "dummy": true,
+   "guid": "53f8b9d7a23d14b4884a1a319856ebfa",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/UberPost",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+   "sha256": "69e4ce6c88264d2ccad76cda6f0686d9f2e6a95a6c076d5ac1d90d90a996e0c9",
+   "size": 754
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader": {
+   "dummy": true,
+   "guid": "ccff8ba72853579488a10a0320ea7726",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/XR/XRMirrorView",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader",
+   "sha256": "0d5a4933aa54eeb59008cf77fbeaff73c5665b69f0f722a4e4eddf8ecba0b569",
+   "size": 761
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader": {
+   "dummy": true,
+   "guid": "36945b0f662c8b748b177c8438b2c331",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/XR/XRMotionVector",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader",
+   "sha256": "1e6c2d7b9182eefd7748ae6a0e7ac7825a378ff32e95971bcbbbfd4bb2f89402",
+   "size": 763
+  },
+  "Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader": {
+   "dummy": true,
+   "guid": "33c851509b99a4a40add77811d9e17e4",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal Render Pipeline/XR/XROcclusionMesh",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader",
+   "sha256": "6948246a5f8718858fb7d5f41ef0516d766f62a3c0e7cfca00f0313312cf751d",
+   "size": 764
+  },
+  "Assets/Shader/Hidden_Universal_BlitHDROverlay.shader": {
+   "dummy": true,
+   "guid": "7e5f584a76941e4439e3da6203fc3ea9",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal/BlitHDROverlay",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal_BlitHDROverlay.shader",
+   "sha256": "eaeb4c5389057d819f0c58629db33fd0ca5baf8d9f431fd1480f89c33f183737",
+   "size": 744
+  },
+  "Assets/Shader/Hidden_Universal_CoreBlit.shader": {
+   "dummy": true,
+   "guid": "fd2836b738dae9c41a9b1c69e39e9952",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal/CoreBlit",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal_CoreBlit.shader",
+   "sha256": "6f3165b151180bc899f6ae57a61318f6a2bd8a98d1be2d105a5ae2a9f49e35a3",
+   "size": 738
+  },
+  "Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader": {
+   "dummy": true,
+   "guid": "a7ca6d1254fea924db7e5d88dc3e5f14",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal/CoreBlitColorAndDepth",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader",
+   "sha256": "b921fd0c8ff6032989597d8322f2fa55cbeac32eb66ae2b4a79c07ae71841f88",
+   "size": 751
+  },
+  "Assets/Shader/Hidden_Universal_HDRDebugView.shader": {
+   "dummy": true,
+   "guid": "83b2505ab3282074fbc02cf171ff8ac1",
+   "includes": [],
+   "kind": "shader",
+   "name": "Hidden/Universal/HDRDebugView",
+   "pragma_keywords": [],
+   "properties": [],
+   "rel": "Assets/Shader/Hidden_Universal_HDRDebugView.shader",
+   "sha256": "c0eea7f1641fcb66f3b3da53988272f2e039b3757e2e474aa21f445c07f8a70a",
+   "size": 742
+  },
+  "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader": {
+   "dummy": true,
+   "guid": "00a7003dc56d9884e883be4ac655182c",
+   "includes": [],
+   "kind": "shader",
+   "name": "Spine/Blend Modes/Skeleton PMA Multiply",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_StraightAlphaInput",
+     "Float"
+    ],
+    [
+     "_Cutoff",
+     "Range"
+    ],
+    [
+     "_StencilRef",
+     "Float"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_UseScreenSpaceOutlineWidth",
+     "Float"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_Fill",
+     "Float"
+    ],
+    [
+     "_OutlineReferenceTexWidth",
+     "Float"
+    ],
+    [
+     "_ThresholdEnd",
+     "Range"
+    ],
+    [
+     "_OutlineSmoothness",
+     "Range"
+    ],
+    [
+     "_Use8Neighbourhood",
+     "Float"
+    ],
+    [
+     "_OutlineOpaqueAlpha",
+     "Range"
+    ],
+    [
+     "_OutlineMipLevel",
+     "Range"
+    ]
+   ],
+   "rel": "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+   "sha256": "e9d69a4ff35d80baabc15927f331476b8a869d615cdede8dad08634b371f7ad3",
+   "size": 2400
+  },
+  "Assets/Shader/Spine_Skeleton.shader": {
+   "dummy": true,
+   "guid": "cdf4b0a9c3bbaae4a85d930fd57136d3",
+   "includes": [],
+   "kind": "shader",
+   "name": "Spine/Skeleton",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_Cutoff",
+     "Range"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_StraightAlphaInput",
+     "Float"
+    ],
+    [
+     "_StencilRef",
+     "Float"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_UseScreenSpaceOutlineWidth",
+     "Float"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_Fill",
+     "Float"
+    ],
+    [
+     "_OutlineReferenceTexWidth",
+     "Float"
+    ],
+    [
+     "_ThresholdEnd",
+     "Range"
+    ],
+    [
+     "_OutlineSmoothness",
+     "Range"
+    ],
+    [
+     "_Use8Neighbourhood",
+     "Float"
+    ],
+    [
+     "_OutlineOpaqueAlpha",
+     "Range"
+    ],
+    [
+     "_OutlineMipLevel",
+     "Range"
+    ]
+   ],
+   "rel": "Assets/Shader/Spine_Skeleton.shader",
+   "sha256": "f40d5852f9545ff7ae026fc83c87e4bec2f5905d10b9c709bc948a000809cd02",
+   "size": 2309
+  },
+  "Assets/Shader/Spine_SkeletonGraphic Additive.shader": {
+   "dummy": true,
+   "guid": "8e9730d9b101f274483f160a66607acc",
+   "includes": [],
+   "kind": "shader",
+   "name": "Spine/SkeletonGraphic Additive",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_StraightAlphaInput",
+     "Float"
+    ],
+    [
+     "_CanvasGroupCompatible",
+     "Float"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ],
+    [
+     "_UseUIAlphaClip",
+     "Float"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_UseScreenSpaceOutlineWidth",
+     "Float"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_Fill",
+     "Float"
+    ],
+    [
+     "_OutlineReferenceTexWidth",
+     "Float"
+    ],
+    [
+     "_ThresholdEnd",
+     "Range"
+    ],
+    [
+     "_OutlineSmoothness",
+     "Range"
+    ],
+    [
+     "_Use8Neighbourhood",
+     "Float"
+    ],
+    [
+     "_OutlineOpaqueAlpha",
+     "Range"
+    ],
+    [
+     "_OutlineMipLevel",
+     "Range"
+    ]
+   ],
+   "rel": "Assets/Shader/Spine_SkeletonGraphic Additive.shader",
+   "sha256": "6e2e1db20a2296f8556bb9a7ee13b69320225d9e2973b9ef5743147753f803d5",
+   "size": 2814
+  },
+  "Assets/Shader/Spine_SkeletonGraphic Multiply.shader": {
+   "dummy": true,
+   "guid": "9390e618d1722314dae190c7579ba26a",
+   "includes": [],
+   "kind": "shader",
+   "name": "Spine/SkeletonGraphic Multiply",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_StraightAlphaInput",
+     "Float"
+    ],
+    [
+     "_CanvasGroupCompatible",
+     "Float"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ],
+    [
+     "_UseUIAlphaClip",
+     "Float"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_UseScreenSpaceOutlineWidth",
+     "Float"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_Fill",
+     "Float"
+    ],
+    [
+     "_OutlineReferenceTexWidth",
+     "Float"
+    ],
+    [
+     "_ThresholdEnd",
+     "Range"
+    ],
+    [
+     "_OutlineSmoothness",
+     "Range"
+    ],
+    [
+     "_Use8Neighbourhood",
+     "Float"
+    ],
+    [
+     "_OutlineOpaqueAlpha",
+     "Range"
+    ],
+    [
+     "_OutlineMipLevel",
+     "Range"
+    ]
+   ],
+   "rel": "Assets/Shader/Spine_SkeletonGraphic Multiply.shader",
+   "sha256": "875e4aefbbf949aefdbb73087724d156a820a143a7718c927b9175165f7320ec",
+   "size": 2814
+  },
+  "Assets/Shader/Spine_SkeletonGraphic Screen.shader": {
+   "dummy": true,
+   "guid": "77ba2dc958ec9e949b37db53f7c8d17d",
+   "includes": [],
+   "kind": "shader",
+   "name": "Spine/SkeletonGraphic Screen",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_StraightAlphaInput",
+     "Float"
+    ],
+    [
+     "_CanvasGroupCompatible",
+     "Float"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ],
+    [
+     "_UseUIAlphaClip",
+     "Float"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_UseScreenSpaceOutlineWidth",
+     "Float"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_Fill",
+     "Float"
+    ],
+    [
+     "_OutlineReferenceTexWidth",
+     "Float"
+    ],
+    [
+     "_ThresholdEnd",
+     "Range"
+    ],
+    [
+     "_OutlineSmoothness",
+     "Range"
+    ],
+    [
+     "_Use8Neighbourhood",
+     "Float"
+    ],
+    [
+     "_OutlineOpaqueAlpha",
+     "Range"
+    ],
+    [
+     "_OutlineMipLevel",
+     "Range"
+    ]
+   ],
+   "rel": "Assets/Shader/Spine_SkeletonGraphic Screen.shader",
+   "sha256": "27e734d9bc52ff8bdc8a46317b764bf234f8e56e10d71cee8efae0e2e6781e3a",
+   "size": 2812
+  },
+  "Assets/Shader/Spine_SkeletonGraphic.shader": {
+   "dummy": true,
+   "guid": "67596d51ac0abdf4daa0fbfa538f70f3",
+   "includes": [],
+   "kind": "shader",
+   "name": "Spine/SkeletonGraphic",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_StraightAlphaInput",
+     "Float"
+    ],
+    [
+     "_CanvasGroupCompatible",
+     "Float"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ],
+    [
+     "_UseUIAlphaClip",
+     "Float"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_UseScreenSpaceOutlineWidth",
+     "Float"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_Fill",
+     "Float"
+    ],
+    [
+     "_OutlineReferenceTexWidth",
+     "Float"
+    ],
+    [
+     "_ThresholdEnd",
+     "Range"
+    ],
+    [
+     "_OutlineSmoothness",
+     "Range"
+    ],
+    [
+     "_Use8Neighbourhood",
+     "Float"
+    ],
+    [
+     "_OutlineOpaqueAlpha",
+     "Range"
+    ],
+    [
+     "_OutlineMipLevel",
+     "Range"
+    ]
+   ],
+   "rel": "Assets/Shader/Spine_SkeletonGraphic.shader",
+   "sha256": "9c23d44004fde696829985a93ae66b3529053b3ae9cc8ff0735752935cd05ab6",
+   "size": 2805
+  },
+  "Assets/Shader/TextMeshPro_Distance Field (Surface).shader": {
+   "dummy": true,
+   "guid": "8d6d7657f62dbce4a872292c4eb34965",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/Distance Field (Surface)",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceTex",
+     "2D"
+    ],
+    [
+     "_FaceUVSpeedX",
+     "Range"
+    ],
+    [
+     "_FaceUVSpeedY",
+     "Range"
+    ],
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_FaceDilate",
+     "Range"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_OutlineTex",
+     "2D"
+    ],
+    [
+     "_OutlineUVSpeedX",
+     "Range"
+    ],
+    [
+     "_OutlineUVSpeedY",
+     "Range"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_OutlineSoftness",
+     "Range"
+    ],
+    [
+     "_Bevel",
+     "Range"
+    ],
+    [
+     "_BevelOffset",
+     "Range"
+    ],
+    [
+     "_BevelWidth",
+     "Range"
+    ],
+    [
+     "_BevelClamp",
+     "Range"
+    ],
+    [
+     "_BevelRoundness",
+     "Range"
+    ],
+    [
+     "_BumpMap",
+     "2D"
+    ],
+    [
+     "_BumpOutline",
+     "Range"
+    ],
+    [
+     "_BumpFace",
+     "Range"
+    ],
+    [
+     "_ReflectFaceColor",
+     "Vector"
+    ],
+    [
+     "_ReflectOutlineColor",
+     "Vector"
+    ],
+    [
+     "_Cube",
+     "Cube"
+    ],
+    [
+     "_EnvMatrixRotation",
+     "Vector"
+    ],
+    [
+     "_SpecColor",
+     "Vector"
+    ],
+    [
+     "_FaceShininess",
+     "Range"
+    ],
+    [
+     "_OutlineShininess",
+     "Range"
+    ],
+    [
+     "_GlowColor",
+     "Vector"
+    ],
+    [
+     "_GlowOffset",
+     "Range"
+    ],
+    [
+     "_GlowInner",
+     "Range"
+    ],
+    [
+     "_GlowOuter",
+     "Range"
+    ],
+    [
+     "_GlowPower",
+     "Range"
+    ],
+    [
+     "_WeightNormal",
+     "Float"
+    ],
+    [
+     "_WeightBold",
+     "Float"
+    ],
+    [
+     "_ShaderFlags",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ],
+    [
+     "_ScaleRatioB",
+     "Float"
+    ],
+    [
+     "_ScaleRatioC",
+     "Float"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_TextureWidth",
+     "Float"
+    ],
+    [
+     "_TextureHeight",
+     "Float"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleX",
+     "Float"
+    ],
+    [
+     "_ScaleY",
+     "Float"
+    ],
+    [
+     "_PerspectiveFilter",
+     "Range"
+    ],
+    [
+     "_Sharpness",
+     "Range"
+    ],
+    [
+     "_VertexOffsetX",
+     "Float"
+    ],
+    [
+     "_VertexOffsetY",
+     "Float"
+    ],
+    [
+     "_CullMode",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_Distance Field (Surface).shader",
+   "sha256": "0c23476e9f9bf881119d054c05fab3d2ae2d2b75bdbddc5add16a224a4de8c4b",
+   "size": 3423
+  },
+  "Assets/Shader/TextMeshPro_Distance Field.shader": {
+   "dummy": true,
+   "guid": "a06f8dca56e05894fa1e7acdb0c83d59",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/Distance Field",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceTex",
+     "2D"
+    ],
+    [
+     "_FaceUVSpeedX",
+     "Range"
+    ],
+    [
+     "_FaceUVSpeedY",
+     "Range"
+    ],
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_FaceDilate",
+     "Range"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_OutlineTex",
+     "2D"
+    ],
+    [
+     "_OutlineUVSpeedX",
+     "Range"
+    ],
+    [
+     "_OutlineUVSpeedY",
+     "Range"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_OutlineSoftness",
+     "Range"
+    ],
+    [
+     "_Bevel",
+     "Range"
+    ],
+    [
+     "_BevelOffset",
+     "Range"
+    ],
+    [
+     "_BevelWidth",
+     "Range"
+    ],
+    [
+     "_BevelClamp",
+     "Range"
+    ],
+    [
+     "_BevelRoundness",
+     "Range"
+    ],
+    [
+     "_LightAngle",
+     "Range"
+    ],
+    [
+     "_SpecularColor",
+     "Vector"
+    ],
+    [
+     "_SpecularPower",
+     "Range"
+    ],
+    [
+     "_Reflectivity",
+     "Range"
+    ],
+    [
+     "_Diffuse",
+     "Range"
+    ],
+    [
+     "_Ambient",
+     "Range"
+    ],
+    [
+     "_BumpMap",
+     "2D"
+    ],
+    [
+     "_BumpOutline",
+     "Range"
+    ],
+    [
+     "_BumpFace",
+     "Range"
+    ],
+    [
+     "_ReflectFaceColor",
+     "Vector"
+    ],
+    [
+     "_ReflectOutlineColor",
+     "Vector"
+    ],
+    [
+     "_Cube",
+     "Cube"
+    ],
+    [
+     "_EnvMatrixRotation",
+     "Vector"
+    ],
+    [
+     "_UnderlayColor",
+     "Vector"
+    ],
+    [
+     "_UnderlayOffsetX",
+     "Range"
+    ],
+    [
+     "_UnderlayOffsetY",
+     "Range"
+    ],
+    [
+     "_UnderlayDilate",
+     "Range"
+    ],
+    [
+     "_UnderlaySoftness",
+     "Range"
+    ],
+    [
+     "_GlowColor",
+     "Vector"
+    ],
+    [
+     "_GlowOffset",
+     "Range"
+    ],
+    [
+     "_GlowInner",
+     "Range"
+    ],
+    [
+     "_GlowOuter",
+     "Range"
+    ],
+    [
+     "_GlowPower",
+     "Range"
+    ],
+    [
+     "_WeightNormal",
+     "Float"
+    ],
+    [
+     "_WeightBold",
+     "Float"
+    ],
+    [
+     "_ShaderFlags",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ],
+    [
+     "_ScaleRatioB",
+     "Float"
+    ],
+    [
+     "_ScaleRatioC",
+     "Float"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_TextureWidth",
+     "Float"
+    ],
+    [
+     "_TextureHeight",
+     "Float"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleX",
+     "Float"
+    ],
+    [
+     "_ScaleY",
+     "Float"
+    ],
+    [
+     "_PerspectiveFilter",
+     "Range"
+    ],
+    [
+     "_Sharpness",
+     "Range"
+    ],
+    [
+     "_VertexOffsetX",
+     "Float"
+    ],
+    [
+     "_VertexOffsetY",
+     "Float"
+    ],
+    [
+     "_MaskCoord",
+     "Vector"
+    ],
+    [
+     "_ClipRect",
+     "Vector"
+    ],
+    [
+     "_MaskSoftnessX",
+     "Float"
+    ],
+    [
+     "_MaskSoftnessY",
+     "Float"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_CullMode",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_Distance Field.shader",
+   "sha256": "27d1a0d6e7e727e2ec00c74b6cfbea15e7e998ea11c56c7590d7edd5aa8d68c3",
+   "size": 4375
+  },
+  "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader": {
+   "dummy": true,
+   "guid": "ed68bc2a0d7bcee41a3ae3b94217f59d",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/Mobile/Distance Field (Surface)",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceTex",
+     "2D"
+    ],
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_FaceDilate",
+     "Range"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_OutlineTex",
+     "2D"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_OutlineSoftness",
+     "Range"
+    ],
+    [
+     "_GlowColor",
+     "Vector"
+    ],
+    [
+     "_GlowOffset",
+     "Range"
+    ],
+    [
+     "_GlowInner",
+     "Range"
+    ],
+    [
+     "_GlowOuter",
+     "Range"
+    ],
+    [
+     "_GlowPower",
+     "Range"
+    ],
+    [
+     "_WeightNormal",
+     "Float"
+    ],
+    [
+     "_WeightBold",
+     "Float"
+    ],
+    [
+     "_ShaderFlags",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ],
+    [
+     "_ScaleRatioB",
+     "Float"
+    ],
+    [
+     "_ScaleRatioC",
+     "Float"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_TextureWidth",
+     "Float"
+    ],
+    [
+     "_TextureHeight",
+     "Float"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleX",
+     "Float"
+    ],
+    [
+     "_ScaleY",
+     "Float"
+    ],
+    [
+     "_PerspectiveFilter",
+     "Range"
+    ],
+    [
+     "_Sharpness",
+     "Range"
+    ],
+    [
+     "_VertexOffsetX",
+     "Float"
+    ],
+    [
+     "_VertexOffsetY",
+     "Float"
+    ],
+    [
+     "_CullMode",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader",
+   "sha256": "cafb4d1fa200b94fee5fe8dc7e83b07e3f9d40757307ef4f54418da5a5ed3e09",
+   "size": 2427
+  },
+  "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader": {
+   "dummy": true,
+   "guid": "081b60fdffaa0bd4c8f78c9cf2768f18",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/Mobile/Distance Field - 2 Pass",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_FaceDilate",
+     "Range"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_OutlineSoftness",
+     "Range"
+    ],
+    [
+     "_UnderlayColor",
+     "Vector"
+    ],
+    [
+     "_UnderlayOffsetX",
+     "Range"
+    ],
+    [
+     "_UnderlayOffsetY",
+     "Range"
+    ],
+    [
+     "_UnderlayDilate",
+     "Range"
+    ],
+    [
+     "_UnderlaySoftness",
+     "Range"
+    ],
+    [
+     "_WeightNormal",
+     "Float"
+    ],
+    [
+     "_WeightBold",
+     "Float"
+    ],
+    [
+     "_ShaderFlags",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ],
+    [
+     "_ScaleRatioB",
+     "Float"
+    ],
+    [
+     "_ScaleRatioC",
+     "Float"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_TextureWidth",
+     "Float"
+    ],
+    [
+     "_TextureHeight",
+     "Float"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleX",
+     "Float"
+    ],
+    [
+     "_ScaleY",
+     "Float"
+    ],
+    [
+     "_PerspectiveFilter",
+     "Range"
+    ],
+    [
+     "_Sharpness",
+     "Range"
+    ],
+    [
+     "_VertexOffsetX",
+     "Float"
+    ],
+    [
+     "_VertexOffsetY",
+     "Float"
+    ],
+    [
+     "_ClipRect",
+     "Vector"
+    ],
+    [
+     "_MaskSoftnessX",
+     "Float"
+    ],
+    [
+     "_MaskSoftnessY",
+     "Float"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_CullMode",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader",
+   "sha256": "a5b55e2df3d68666a89e52070409ac06a590c6b83572ec67769cc24a6221fffb",
+   "size": 2830
+  },
+  "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader": {
+   "dummy": true,
+   "guid": "8f42ccff0eb049e48b1a3d3c56d26d9c",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/Mobile/Distance Field - Masking",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_FaceDilate",
+     "Range"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_OutlineSoftness",
+     "Range"
+    ],
+    [
+     "_UnderlayColor",
+     "Vector"
+    ],
+    [
+     "_UnderlayOffsetX",
+     "Range"
+    ],
+    [
+     "_UnderlayOffsetY",
+     "Range"
+    ],
+    [
+     "_UnderlayDilate",
+     "Range"
+    ],
+    [
+     "_UnderlaySoftness",
+     "Range"
+    ],
+    [
+     "_WeightNormal",
+     "Float"
+    ],
+    [
+     "_WeightBold",
+     "Float"
+    ],
+    [
+     "_ShaderFlags",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ],
+    [
+     "_ScaleRatioB",
+     "Float"
+    ],
+    [
+     "_ScaleRatioC",
+     "Float"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_TextureWidth",
+     "Float"
+    ],
+    [
+     "_TextureHeight",
+     "Float"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleX",
+     "Float"
+    ],
+    [
+     "_ScaleY",
+     "Float"
+    ],
+    [
+     "_PerspectiveFilter",
+     "Range"
+    ],
+    [
+     "_Sharpness",
+     "Range"
+    ],
+    [
+     "_VertexOffsetX",
+     "Float"
+    ],
+    [
+     "_VertexOffsetY",
+     "Float"
+    ],
+    [
+     "_ClipRect",
+     "Vector"
+    ],
+    [
+     "_MaskSoftnessX",
+     "Float"
+    ],
+    [
+     "_MaskSoftnessY",
+     "Float"
+    ],
+    [
+     "_MaskTex",
+     "2D"
+    ],
+    [
+     "_MaskInverse",
+     "Float"
+    ],
+    [
+     "_MaskEdgeColor",
+     "Vector"
+    ],
+    [
+     "_MaskEdgeSoftness",
+     "Range"
+    ],
+    [
+     "_MaskWipeControl",
+     "Range"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_CullMode",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader",
+   "sha256": "0b286b37b414067825ef2778c959d18bd4699f751ff151b7b417e461cf65dc85",
+   "size": 3080
+  },
+  "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader": {
+   "dummy": true,
+   "guid": "6d7ebef615982a64682b86265287c47d",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/Mobile/Distance Field Overlay",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_FaceDilate",
+     "Range"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_OutlineSoftness",
+     "Range"
+    ],
+    [
+     "_UnderlayColor",
+     "Vector"
+    ],
+    [
+     "_UnderlayOffsetX",
+     "Range"
+    ],
+    [
+     "_UnderlayOffsetY",
+     "Range"
+    ],
+    [
+     "_UnderlayDilate",
+     "Range"
+    ],
+    [
+     "_UnderlaySoftness",
+     "Range"
+    ],
+    [
+     "_WeightNormal",
+     "Float"
+    ],
+    [
+     "_WeightBold",
+     "Float"
+    ],
+    [
+     "_ShaderFlags",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ],
+    [
+     "_ScaleRatioB",
+     "Float"
+    ],
+    [
+     "_ScaleRatioC",
+     "Float"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_TextureWidth",
+     "Float"
+    ],
+    [
+     "_TextureHeight",
+     "Float"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleX",
+     "Float"
+    ],
+    [
+     "_ScaleY",
+     "Float"
+    ],
+    [
+     "_PerspectiveFilter",
+     "Range"
+    ],
+    [
+     "_Sharpness",
+     "Range"
+    ],
+    [
+     "_VertexOffsetX",
+     "Float"
+    ],
+    [
+     "_VertexOffsetY",
+     "Float"
+    ],
+    [
+     "_ClipRect",
+     "Vector"
+    ],
+    [
+     "_MaskSoftnessX",
+     "Float"
+    ],
+    [
+     "_MaskSoftnessY",
+     "Float"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_CullMode",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader",
+   "sha256": "605dc76b16a7dca3bdc592bcab159fc1056d9fa841cb1bb64841c102028c0565",
+   "size": 2829
+  },
+  "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": {
+   "dummy": true,
+   "guid": "e546e83bff26e2c40aac0108adb70504",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/Mobile/Distance Field",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_FaceDilate",
+     "Range"
+    ],
+    [
+     "_OutlineColor",
+     "Vector"
+    ],
+    [
+     "_OutlineWidth",
+     "Range"
+    ],
+    [
+     "_OutlineSoftness",
+     "Range"
+    ],
+    [
+     "_UnderlayColor",
+     "Vector"
+    ],
+    [
+     "_UnderlayOffsetX",
+     "Range"
+    ],
+    [
+     "_UnderlayOffsetY",
+     "Range"
+    ],
+    [
+     "_UnderlayDilate",
+     "Range"
+    ],
+    [
+     "_UnderlaySoftness",
+     "Range"
+    ],
+    [
+     "_WeightNormal",
+     "Float"
+    ],
+    [
+     "_WeightBold",
+     "Float"
+    ],
+    [
+     "_ShaderFlags",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ],
+    [
+     "_ScaleRatioB",
+     "Float"
+    ],
+    [
+     "_ScaleRatioC",
+     "Float"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_TextureWidth",
+     "Float"
+    ],
+    [
+     "_TextureHeight",
+     "Float"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleX",
+     "Float"
+    ],
+    [
+     "_ScaleY",
+     "Float"
+    ],
+    [
+     "_PerspectiveFilter",
+     "Range"
+    ],
+    [
+     "_Sharpness",
+     "Range"
+    ],
+    [
+     "_VertexOffsetX",
+     "Float"
+    ],
+    [
+     "_VertexOffsetY",
+     "Float"
+    ],
+    [
+     "_ClipRect",
+     "Vector"
+    ],
+    [
+     "_MaskSoftnessX",
+     "Float"
+    ],
+    [
+     "_MaskSoftnessY",
+     "Float"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_CullMode",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+   "sha256": "72281b9caa3374d77bb3b77286ccb4810d9127efb2ad3a74b0b2030a82990538",
+   "size": 2821
+  },
+  "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader": {
+   "dummy": true,
+   "guid": "e6420ccd8abdbd5498350958c47228b1",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_IsoPerimeter",
+     "Vector"
+    ],
+    [
+     "_OutlineColor1",
+     "Vector"
+    ],
+    [
+     "_OutlineColor2",
+     "Vector"
+    ],
+    [
+     "_OutlineColor3",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset1",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset2",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset3",
+     "Vector"
+    ],
+    [
+     "_OutlineMode",
+     "Float"
+    ],
+    [
+     "_Softness",
+     "Vector"
+    ],
+    [
+     "_FaceTex",
+     "2D"
+    ],
+    [
+     "_FaceUVSpeed",
+     "Vector"
+    ],
+    [
+     "_FaceText_ST",
+     "Vector"
+    ],
+    [
+     "_OutlineTex",
+     "2D"
+    ],
+    [
+     "_OutlineTex_ST",
+     "Vector"
+    ],
+    [
+     "_OutlineUVSpeed",
+     "Vector"
+    ],
+    [
+     "_UnderlayColor",
+     "Vector"
+    ],
+    [
+     "_UnderlayOffset",
+     "Vector"
+    ],
+    [
+     "_UnderlayDilate",
+     "Float"
+    ],
+    [
+     "_UnderlaySoftness",
+     "Float"
+    ],
+    [
+     "_BevelType",
+     "Float"
+    ],
+    [
+     "_BevelAmount",
+     "Range"
+    ],
+    [
+     "_BevelOffset",
+     "Range"
+    ],
+    [
+     "_BevelWidth",
+     "Range"
+    ],
+    [
+     "_BevelRoundness",
+     "Range"
+    ],
+    [
+     "_BevelClamp",
+     "Range"
+    ],
+    [
+     "_SpecularColor",
+     "Vector"
+    ],
+    [
+     "_LightAngle",
+     "Range"
+    ],
+    [
+     "_SpecularPower",
+     "Range"
+    ],
+    [
+     "_Reflectivity",
+     "Range"
+    ],
+    [
+     "_Diffuse",
+     "Range"
+    ],
+    [
+     "_Ambient",
+     "Range"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+   "sha256": "83639a32575814448591c7bce5557988e9d3e1b2cb75dff6065a22ed2a767178",
+   "size": 3076
+  },
+  "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader": {
+   "dummy": true,
+   "guid": "c377a3cab4227c34895ddd22676675b1",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_IsoPerimeter",
+     "Vector"
+    ],
+    [
+     "_OutlineColor1",
+     "Vector"
+    ],
+    [
+     "_OutlineColor2",
+     "Vector"
+    ],
+    [
+     "_OutlineColor3",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset1",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset2",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset3",
+     "Vector"
+    ],
+    [
+     "_OutlineMode",
+     "Float"
+    ],
+    [
+     "_Softness",
+     "Vector"
+    ],
+    [
+     "_FaceTex",
+     "2D"
+    ],
+    [
+     "_FaceUVSpeed",
+     "Vector"
+    ],
+    [
+     "_FaceTex_ST",
+     "Vector"
+    ],
+    [
+     "_OutlineTex",
+     "2D"
+    ],
+    [
+     "_OutlineTex_ST",
+     "Vector"
+    ],
+    [
+     "_OutlineUVSpeed",
+     "Vector"
+    ],
+    [
+     "_UnderlayColor",
+     "Vector"
+    ],
+    [
+     "_UnderlayOffset",
+     "Vector"
+    ],
+    [
+     "_UnderlayDilate",
+     "Float"
+    ],
+    [
+     "_UnderlaySoftness",
+     "Float"
+    ],
+    [
+     "_BevelType",
+     "Float"
+    ],
+    [
+     "_BevelAmount",
+     "Range"
+    ],
+    [
+     "_BevelOffset",
+     "Range"
+    ],
+    [
+     "_BevelWidth",
+     "Range"
+    ],
+    [
+     "_BevelRoundness",
+     "Range"
+    ],
+    [
+     "_BevelClamp",
+     "Range"
+    ],
+    [
+     "_SpecularColor",
+     "Vector"
+    ],
+    [
+     "_LightAngle",
+     "Range"
+    ],
+    [
+     "_SpecularPower",
+     "Range"
+    ],
+    [
+     "_Reflectivity",
+     "Range"
+    ],
+    [
+     "_Diffuse",
+     "Range"
+    ],
+    [
+     "_Ambient",
+     "Range"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+   "sha256": "09e591ed98923c63f6da018248d2b2ba4c35317b1f8b1190245b70389817474d",
+   "size": 3077
+  },
+  "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader": {
+   "dummy": true,
+   "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_FaceColor",
+     "Vector"
+    ],
+    [
+     "_IsoPerimeter",
+     "Vector"
+    ],
+    [
+     "_OutlineColor1",
+     "Vector"
+    ],
+    [
+     "_OutlineColor2",
+     "Vector"
+    ],
+    [
+     "_OutlineColor3",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset1",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset2",
+     "Vector"
+    ],
+    [
+     "_OutlineOffset3",
+     "Vector"
+    ],
+    [
+     "_OutlineMode",
+     "Float"
+    ],
+    [
+     "_Softness",
+     "Vector"
+    ],
+    [
+     "_FaceTex",
+     "2D"
+    ],
+    [
+     "_FaceUVSpeed",
+     "Vector"
+    ],
+    [
+     "_FaceTex_ST",
+     "Vector"
+    ],
+    [
+     "_OutlineTex",
+     "2D"
+    ],
+    [
+     "_OutlineTex_ST",
+     "Vector"
+    ],
+    [
+     "_OutlineUVSpeed",
+     "Vector"
+    ],
+    [
+     "_UnderlayColor",
+     "Vector"
+    ],
+    [
+     "_UnderlayOffset",
+     "Vector"
+    ],
+    [
+     "_UnderlayDilate",
+     "Float"
+    ],
+    [
+     "_UnderlaySoftness",
+     "Float"
+    ],
+    [
+     "_BevelType",
+     "Float"
+    ],
+    [
+     "_BevelAmount",
+     "Range"
+    ],
+    [
+     "_BevelOffset",
+     "Range"
+    ],
+    [
+     "_BevelWidth",
+     "Range"
+    ],
+    [
+     "_BevelRoundness",
+     "Range"
+    ],
+    [
+     "_BevelClamp",
+     "Range"
+    ],
+    [
+     "_SpecularColor",
+     "Vector"
+    ],
+    [
+     "_LightAngle",
+     "Range"
+    ],
+    [
+     "_SpecularPower",
+     "Range"
+    ],
+    [
+     "_Reflectivity",
+     "Range"
+    ],
+    [
+     "_Diffuse",
+     "Range"
+    ],
+    [
+     "_Ambient",
+     "Range"
+    ],
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_GradientScale",
+     "Float"
+    ],
+    [
+     "_ScaleRatioA",
+     "Float"
+    ],
+    [
+     "_QueueOffset",
+     "Float"
+    ],
+    [
+     "_QueueControl",
+     "Float"
+    ],
+    [
+     "unity_Lightmaps",
+     "2DArray"
+    ],
+    [
+     "unity_LightmapsInd",
+     "2DArray"
+    ],
+    [
+     "unity_ShadowMasks",
+     "2DArray"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+   "sha256": "303079f7727397f65a6dd9e4b4135244bd26b427686b4d678f2bcaec7fe43ef2",
+   "size": 3473
+  },
+  "Assets/Shader/TextMeshPro_Sprite.shader": {
+   "dummy": true,
+   "guid": "cc65445cfc449d748820fb8dad9d80d5",
+   "includes": [],
+   "kind": "shader",
+   "name": "TextMeshPro/Sprite",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_CullMode",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ],
+    [
+     "_ClipRect",
+     "Vector"
+    ],
+    [
+     "_UseUIAlphaClip",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/TextMeshPro_Sprite.shader",
+   "sha256": "e1740b1100b2c0d831c002f0eb9e2ac032ca8a7b854e83fa5f3d3e72686cd4a1",
+   "size": 1590
+  },
+  "Assets/Shader/UI_HeartSaturation.shader": {
+   "dummy": true,
+   "guid": "4523aca8debd76a4cb9ab104615bd50a",
+   "includes": [],
+   "kind": "shader",
+   "name": "UI/HeartSaturation",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_Saturation",
+     "Range"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/UI_HeartSaturation.shader",
+   "sha256": "9c9bd4712bccd47079ce18f16af6865b62351e86021ffa73d342dcdaf8dc9d9e",
+   "size": 1476
+  },
+  "Assets/Shader/UI_Multiply.shader": {
+   "dummy": true,
+   "guid": "a2457dd20e8f7394d926c6c35aa25290",
+   "includes": [],
+   "kind": "shader",
+   "name": "UI/Multiply",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_StencilComp",
+     "Float"
+    ],
+    [
+     "_Stencil",
+     "Float"
+    ],
+    [
+     "_StencilOp",
+     "Float"
+    ],
+    [
+     "_StencilWriteMask",
+     "Float"
+    ],
+    [
+     "_StencilReadMask",
+     "Float"
+    ],
+    [
+     "_ColorMask",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/UI_Multiply.shader",
+   "sha256": "f8bdbc96c69fee46ebc5bd81bc6651af4704cc6dcad1468ba7f3e3bb2a155833",
+   "size": 1423
+  },
+  "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader": {
+   "dummy": true,
+   "guid": "f5e0b2cfa5b5a0e408c0c022381048a1",
+   "includes": [],
+   "kind": "shader",
+   "name": "Universal Render Pipeline/2D/Sprite-Lit-Default",
+   "pragma_keywords": [],
+   "properties": [
+    [
+     "_MainTex",
+     "2D"
+    ],
+    [
+     "_MaskTex",
+     "2D"
+    ],
+    [
+     "_NormalMap",
+     "2D"
+    ],
+    [
+     "_ZWrite",
+     "Float"
+    ],
+    [
+     "_Color",
+     "Vector"
+    ],
+    [
+     "_RendererColor",
+     "Vector"
+    ],
+    [
+     "_AlphaTex",
+     "2D"
+    ],
+    [
+     "_EnableExternalAlpha",
+     "Float"
+    ]
+   ],
+   "rel": "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader",
+   "sha256": "6925ae643aa69b78d9bbd3a8496b31e4f8e887fd7ae8fb5b76c2aa9d450589c2",
+   "size": 1517
+  }
+ },
+ "tmp_fonts": [
+  {
+   "creation_guid": "7e803dbde73d2544aadadd6ce1f277d5",
+   "creation_mismatch": true,
+   "mismatch": true,
+   "mode": 1,
+   "ref_guid": "4e4c033b06947f141b57c8e43945fe4f",
+   "rel": "Assets/MonoBehaviour/Moneygraphy-Rounded SDF.asset",
+   "sha256": "2b9d8fbabd8315011eff8505ba9d296597045e64cc43d738031936c8eedfcd66",
+   "stored_guid": "7e803dbde73d2544aadadd6ce1f277d5"
+  },
+  {
+   "creation_guid": "997a43b767814dd0a7642ec9b78cba41",
+   "creation_mismatch": true,
+   "mismatch": true,
+   "mode": 1,
+   "ref_guid": "e6470f987f922f3418ab8b49f59f701e",
+   "rel": "Assets/Resources/fonts & materials/Anton SDF.asset",
+   "sha256": "27d74cb02f407f872c65fb2c4f7595d78d9a5649ea37a4f2debe12aa075cae6a",
+   "stored_guid": "997a43b767814dd0a7642ec9b78cba41"
+  },
+  {
+   "creation_guid": "5dd49b3eacc540408c98eee0de38e0f1",
+   "creation_mismatch": true,
+   "mismatch": true,
+   "mode": 1,
+   "ref_guid": "fc57f2c848cc4e745b70a41ecb6e06fd",
+   "rel": "Assets/Resources/fonts & materials/Bangers SDF.asset",
+   "sha256": "da7a7ede7932dc494687e8c332dc2dc0c2a5fd24652d7b0688fc260d1e9c3e0d",
+   "stored_guid": "5dd49b3eacc540408c98eee0de38e0f1"
+  },
+  {
+   "creation_guid": "8a2b9e2a607dd2143b58c44bc32410b4",
+   "creation_mismatch": true,
+   "mismatch": true,
+   "mode": 1,
+   "ref_guid": "7542805b05376fd4195092fda854aa09",
+   "rel": "Assets/Resources/fonts & materials/Electronic Highway Sign SDF.asset",
+   "sha256": "089b843d2cfd543f6316e5b166371c8c30c09f3ebef1a25b16a2d14061168174",
+   "stored_guid": "8a2b9e2a607dd2143b58c44bc32410b4"
+  },
+  {
+   "creation_guid": "e3265ab4bf004d28a9537516768c1c75",
+   "creation_mismatch": true,
+   "mismatch": true,
+   "mode": 1,
+   "ref_guid": "cf4dd0ce87552a248b3a4a7569f81c49",
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+   "sha256": "3f0cf979e8c93c0a72dd760c11f3fffd044317ea5f40a001416d91cb966ef456",
+   "stored_guid": "e3265ab4bf004d28a9537516768c1c75"
+  },
+  {
+   "creation_guid": "e3265ab4bf004d28a9537516768c1c75",
+   "creation_mismatch": false,
+   "mismatch": false,
+   "mode": 0,
+   "ref_guid": null,
+   "rel": "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+   "sha256": "cb1d5d29fca67fe0cdfc025237ff98a70465011626f726419d71455065097a69",
+   "stored_guid": "e3265ab4bf004d28a9537516768c1c75"
+  },
+  {
+   "creation_guid": "c9f6d0e7bc8541498c9a4799ba184ede",
+   "creation_mismatch": true,
+   "mismatch": true,
+   "mode": 1,
+   "ref_guid": "953bd2c0516fd03438561b90e7f6c343",
+   "rel": "Assets/Resources/fonts & materials/Oswald Bold SDF.asset",
+   "sha256": "1e30d0cc50f5214f07e023e22b9bb3482e7a4ea58a3901add6289f8eb1a66e2d",
+   "stored_guid": "c9f6d0e7bc8541498c9a4799ba184ede"
+  },
+  {
+   "creation_guid": "4beb055f07aaff244873dec698d0363e",
+   "creation_mismatch": true,
+   "mismatch": true,
+   "mode": 1,
+   "ref_guid": "5b8b8cf9f3c04f44f98a67c8cb88ca83",
+   "rel": "Assets/Resources/fonts & materials/Roboto-Bold SDF.asset",
+   "sha256": "97022676908757b5158a871f272869eded8079b3dd3ca9abe9f57383a7c9bb3a",
+   "stored_guid": "4beb055f07aaff244873dec698d0363e"
+  },
+  {
+   "creation_guid": "f4eec857a4fdf2f43be0e9f3d1a984e7",
+   "creation_mismatch": false,
+   "mismatch": false,
+   "mode": 0,
+   "ref_guid": null,
+   "rel": "Assets/Resources/fonts & materials/Unity SDF.asset",
+   "sha256": "7c94841e9f01ba77f5e9b418d68124650e479643732149ac069f68c2f36af485",
+   "stored_guid": "f4eec857a4fdf2f43be0e9f3d1a984e7"
+  }
+ ],
+ "unresolved_refs": [
+  {
+   "file": "Assets/Scenes/MassageRoom.unity",
+   "guid": "b59dea4edaf6998877c99268e575505e",
+   "occurrences": 1
+  },
+  {
+   "file": "Assets/Scenes/MassageRoom.unity",
+   "guid": "dbbf95a7d8276e45c738f588a71798c2",
+   "occurrences": 1
+  }
+ ]
+}

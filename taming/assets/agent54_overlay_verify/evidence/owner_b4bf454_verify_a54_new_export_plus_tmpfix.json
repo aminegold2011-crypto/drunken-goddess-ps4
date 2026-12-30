@@ -1,0 +1,1378 @@
+{
+ "checks": [
+  {
+   "detail": {
+    "declared_name_mismatch": [],
+    "dummy": [],
+    "guid_mismatch": [],
+    "invalid_shadergraph_json": [],
+    "matches": {
+     "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader": "shader:Assets/Shader/Hidden_CoreSRP_CoreCopy.shader",
+     "Assets/Shader/Hidden_Core_FallbackError.shader": "shader:Assets/Shader/Hidden_Core_FallbackError.shader",
+     "Assets/Shader/Hidden_Light2D.shader": "shader:Assets/Shader/Hidden_Light2D.shader",
+     "Assets/Shader/Hidden_Shader Graph_FallbackError.shader": "shader:Assets/Shader/Hidden_Shader Graph_FallbackError.shader",
+     "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader": "shader:Assets/Shader/Hidden_Shadow2DShadowGeometry.shader",
+     "Assets/Shader/Hidden_Shadow2DShadowSprite.shader": "shader:Assets/Shader/Hidden_Shadow2DShadowSprite.shader",
+     "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader": "shader:Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader",
+     "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader": "shader:Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader",
+     "Assets/Shader/Hidden_ShadowProjected2D.shader": "shader:Assets/Shader/Hidden_ShadowProjected2D.shader",
+     "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader": "shader:Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader",
+     "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader": "shader:Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader",
+     "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader": "shader:Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader": "shader:Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader",
+     "Assets/Shader/Hidden_Universal_BlitHDROverlay.shader": "shader:Assets/Shader/Hidden_Universal_BlitHDROverlay.shader",
+     "Assets/Shader/Hidden_Universal_CoreBlit.shader": "shader:Assets/Shader/Hidden_Universal_CoreBlit.shader",
+     "Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader": "shader:Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader",
+     "Assets/Shader/Hidden_Universal_HDRDebugView.shader": "shader:Assets/Shader/Hidden_Universal_HDRDebugView.shader",
+     "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader": "shader:Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+     "Assets/Shader/Spine_Skeleton.shader": "shader:Assets/Shader/Spine_Skeleton.shader",
+     "Assets/Shader/Spine_SkeletonGraphic Additive.shader": "shader:Assets/Shader/Spine_SkeletonGraphic Additive.shader",
+     "Assets/Shader/Spine_SkeletonGraphic Multiply.shader": "shader:Assets/Shader/Spine_SkeletonGraphic Multiply.shader",
+     "Assets/Shader/Spine_SkeletonGraphic Screen.shader": "shader:Assets/Shader/Spine_SkeletonGraphic Screen.shader",
+     "Assets/Shader/Spine_SkeletonGraphic.shader": "shader:Assets/Shader/Spine_SkeletonGraphic.shader",
+     "Assets/Shader/TextMeshPro_Distance Field (Surface).shader": "shader:Assets/Shader/TextMeshPro_Distance Field (Surface).shader",
+     "Assets/Shader/TextMeshPro_Distance Field.shader": "shader:Assets/Shader/TextMeshPro_Distance Field.shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader": "shader:Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader": "shader:Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader": "shader:Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader": "shader:Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": "shader:Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader": "shadergraph:Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader": "shadergraph:Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader": "shadergraph:Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+     "Assets/Shader/TextMeshPro_Sprite.shader": "shader:Assets/Shader/TextMeshPro_Sprite.shader",
+     "Assets/Shader/UI_HeartSaturation.shader": "shader:Assets/Shader/UI_HeartSaturation.shader",
+     "Assets/Shader/UI_Multiply.shader": "shader:Assets/Shader/UI_Multiply.shader",
+     "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader": "shader:Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader"
+    },
+    "missing": [],
+    "properties_added_count": 0,
+    "properties_missing": [],
+    "properties_type_lossy_stub_equivalent": {
+     "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader": {
+      "_ShadowColorMask": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Hidden_Shadow2DShadowSprite.shader": {
+      "_Color": [
+       "Vector",
+       "Color"
+      ],
+      "_ShadowColorMask": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader": {
+      "_ShadowColorMask": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader": {
+      "_Color": [
+       "Vector",
+       "Color"
+      ],
+      "_ShadowColorMask": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader": {
+      "_Cutoff": [
+       "Float",
+       "float"
+      ],
+      "_WavingTint": [
+       "Vector",
+       "Color"
+      ]
+     },
+     "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader": {
+      "_Cutoff": [
+       "Float",
+       "float"
+      ],
+      "_WavingTint": [
+       "Vector",
+       "Color"
+      ]
+     },
+     "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader": {
+      "_StencilMask": [
+       "Float",
+       "Int"
+      ],
+      "_StencilRef": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader": {
+      "_Color": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineReferenceTexWidth": [
+       "Float",
+       "Int"
+      ],
+      "_StraightAlphaInput": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Spine_Skeleton.shader": {
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineReferenceTexWidth": [
+       "Float",
+       "Int"
+      ],
+      "_StraightAlphaInput": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Spine_SkeletonGraphic Additive.shader": {
+      "_CanvasGroupCompatible": [
+       "Float",
+       "Int"
+      ],
+      "_Color": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineReferenceTexWidth": [
+       "Float",
+       "Int"
+      ],
+      "_StraightAlphaInput": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Spine_SkeletonGraphic Multiply.shader": {
+      "_CanvasGroupCompatible": [
+       "Float",
+       "Int"
+      ],
+      "_Color": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineReferenceTexWidth": [
+       "Float",
+       "Int"
+      ],
+      "_StraightAlphaInput": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Spine_SkeletonGraphic Screen.shader": {
+      "_CanvasGroupCompatible": [
+       "Float",
+       "Int"
+      ],
+      "_Color": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineReferenceTexWidth": [
+       "Float",
+       "Int"
+      ],
+      "_StraightAlphaInput": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/Spine_SkeletonGraphic.shader": {
+      "_CanvasGroupCompatible": [
+       "Float",
+       "Int"
+      ],
+      "_Color": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_OutlineReferenceTexWidth": [
+       "Float",
+       "Int"
+      ],
+      "_StraightAlphaInput": [
+       "Float",
+       "Int"
+      ]
+     },
+     "Assets/Shader/TextMeshPro_Distance Field (Surface).shader": {
+      "_EnvMatrixRotation": [
+       "Vector",
+       "vector"
+      ],
+      "_FaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GlowColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GradientScale": [
+       "Float",
+       "float"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ReflectFaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ReflectOutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ScaleRatioA": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioB": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioC": [
+       "Float",
+       "float"
+      ],
+      "_ScaleX": [
+       "Float",
+       "float"
+      ],
+      "_ScaleY": [
+       "Float",
+       "float"
+      ],
+      "_ShaderFlags": [
+       "Float",
+       "float"
+      ],
+      "_SpecColor": [
+       "Vector",
+       "Color"
+      ],
+      "_TextureHeight": [
+       "Float",
+       "float"
+      ],
+      "_TextureWidth": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetX": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetY": [
+       "Float",
+       "float"
+      ],
+      "_WeightBold": [
+       "Float",
+       "float"
+      ],
+      "_WeightNormal": [
+       "Float",
+       "float"
+      ]
+     },
+     "Assets/Shader/TextMeshPro_Distance Field.shader": {
+      "_ClipRect": [
+       "Vector",
+       "vector"
+      ],
+      "_EnvMatrixRotation": [
+       "Vector",
+       "vector"
+      ],
+      "_FaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GlowColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GradientScale": [
+       "Float",
+       "float"
+      ],
+      "_MaskCoord": [
+       "Vector",
+       "vector"
+      ],
+      "_MaskSoftnessX": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessY": [
+       "Float",
+       "float"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ReflectFaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ReflectOutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ScaleRatioA": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioB": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioC": [
+       "Float",
+       "float"
+      ],
+      "_ScaleX": [
+       "Float",
+       "float"
+      ],
+      "_ScaleY": [
+       "Float",
+       "float"
+      ],
+      "_ShaderFlags": [
+       "Float",
+       "float"
+      ],
+      "_SpecularColor": [
+       "Vector",
+       "Color"
+      ],
+      "_TextureHeight": [
+       "Float",
+       "float"
+      ],
+      "_TextureWidth": [
+       "Float",
+       "float"
+      ],
+      "_UnderlayColor": [
+       "Vector",
+       "Color"
+      ],
+      "_VertexOffsetX": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetY": [
+       "Float",
+       "float"
+      ],
+      "_WeightBold": [
+       "Float",
+       "float"
+      ],
+      "_WeightNormal": [
+       "Float",
+       "float"
+      ]
+     },
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader": {
+      "_FaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GlowColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GradientScale": [
+       "Float",
+       "float"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ScaleRatioA": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioB": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioC": [
+       "Float",
+       "float"
+      ],
+      "_ScaleX": [
+       "Float",
+       "float"
+      ],
+      "_ScaleY": [
+       "Float",
+       "float"
+      ],
+      "_ShaderFlags": [
+       "Float",
+       "float"
+      ],
+      "_TextureHeight": [
+       "Float",
+       "float"
+      ],
+      "_TextureWidth": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetX": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetY": [
+       "Float",
+       "float"
+      ],
+      "_WeightBold": [
+       "Float",
+       "float"
+      ],
+      "_WeightNormal": [
+       "Float",
+       "float"
+      ]
+     },
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader": {
+      "_ClipRect": [
+       "Vector",
+       "vector"
+      ],
+      "_FaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GradientScale": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessX": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessY": [
+       "Float",
+       "float"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ScaleRatioA": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioB": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioC": [
+       "Float",
+       "float"
+      ],
+      "_ScaleX": [
+       "Float",
+       "float"
+      ],
+      "_ScaleY": [
+       "Float",
+       "float"
+      ],
+      "_ShaderFlags": [
+       "Float",
+       "float"
+      ],
+      "_TextureHeight": [
+       "Float",
+       "float"
+      ],
+      "_TextureWidth": [
+       "Float",
+       "float"
+      ],
+      "_UnderlayColor": [
+       "Vector",
+       "Color"
+      ],
+      "_VertexOffsetX": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetY": [
+       "Float",
+       "float"
+      ],
+      "_WeightBold": [
+       "Float",
+       "float"
+      ],
+      "_WeightNormal": [
+       "Float",
+       "float"
+      ]
+     },
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader": {
+      "_ClipRect": [
+       "Vector",
+       "vector"
+      ],
+      "_FaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GradientScale": [
+       "Float",
+       "float"
+      ],
+      "_MaskEdgeColor": [
+       "Vector",
+       "Color"
+      ],
+      "_MaskInverse": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessX": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessY": [
+       "Float",
+       "float"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ScaleRatioA": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioB": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioC": [
+       "Float",
+       "float"
+      ],
+      "_ScaleX": [
+       "Float",
+       "float"
+      ],
+      "_ScaleY": [
+       "Float",
+       "float"
+      ],
+      "_ShaderFlags": [
+       "Float",
+       "float"
+      ],
+      "_TextureHeight": [
+       "Float",
+       "float"
+      ],
+      "_TextureWidth": [
+       "Float",
+       "float"
+      ],
+      "_UnderlayColor": [
+       "Vector",
+       "Color"
+      ],
+      "_VertexOffsetX": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetY": [
+       "Float",
+       "float"
+      ],
+      "_WeightBold": [
+       "Float",
+       "float"
+      ],
+      "_WeightNormal": [
+       "Float",
+       "float"
+      ]
+     },
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader": {
+      "_ClipRect": [
+       "Vector",
+       "vector"
+      ],
+      "_FaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GradientScale": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessX": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessY": [
+       "Float",
+       "float"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ScaleRatioA": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioB": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioC": [
+       "Float",
+       "float"
+      ],
+      "_ScaleX": [
+       "Float",
+       "float"
+      ],
+      "_ScaleY": [
+       "Float",
+       "float"
+      ],
+      "_ShaderFlags": [
+       "Float",
+       "float"
+      ],
+      "_TextureHeight": [
+       "Float",
+       "float"
+      ],
+      "_TextureWidth": [
+       "Float",
+       "float"
+      ],
+      "_UnderlayColor": [
+       "Vector",
+       "Color"
+      ],
+      "_VertexOffsetX": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetY": [
+       "Float",
+       "float"
+      ],
+      "_WeightBold": [
+       "Float",
+       "float"
+      ],
+      "_WeightNormal": [
+       "Float",
+       "float"
+      ]
+     },
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": {
+      "_ClipRect": [
+       "Vector",
+       "vector"
+      ],
+      "_FaceColor": [
+       "Vector",
+       "Color"
+      ],
+      "_GradientScale": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessX": [
+       "Float",
+       "float"
+      ],
+      "_MaskSoftnessY": [
+       "Float",
+       "float"
+      ],
+      "_OutlineColor": [
+       "Vector",
+       "Color"
+      ],
+      "_ScaleRatioA": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioB": [
+       "Float",
+       "float"
+      ],
+      "_ScaleRatioC": [
+       "Float",
+       "float"
+      ],
+      "_ScaleX": [
+       "Float",
+       "float"
+      ],
+      "_ScaleY": [
+       "Float",
+       "float"
+      ],
+      "_ShaderFlags": [
+       "Float",
+       "float"
+      ],
+      "_TextureHeight": [
+       "Float",
+       "float"
+      ],
+      "_TextureWidth": [
+       "Float",
+       "float"
+      ],
+      "_UnderlayColor": [
+       "Vector",
+       "Color"
+      ],
+      "_VertexOffsetX": [
+       "Float",
+       "float"
+      ],
+      "_VertexOffsetY": [
+       "Float",
+       "float"
+      ],
+      "_WeightBold": [
+       "Float",
+       "float"
+      ],
+      "_WeightNormal": [
+       "Float",
+       "float"
+      ]
+     },
+     "Assets/Shader/TextMeshPro_Sprite.shader": {
+      "_ClipRect": [
+       "Vector",
+       "vector"
+      ],
+      "_Color": [
+       "Vector",
+       "Color"
+      ]
+     },
+     "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader": {
+      "_Color": [
+       "Vector",
+       "Color"
+      ],
+      "_RendererColor": [
+       "Vector",
+       "Color"
+      ]
+     }
+    },
+    "properties_type_mismatch": [],
+    "shadergraph_objects": {
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph": 379,
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph": 368,
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph": 373
+    },
+    "shadergraph_parse_errors": {},
+    "shadergraphs": [
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
+    ]
+   },
+   "id": "shaders_replaced",
+   "message": "59 baseline stubs matched; missing=0 dummy=0 name_mismatch=0 guid_mismatch=0 graph_bad=0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "added_sample": {},
+    "lossy_type_equivalent_files": 22,
+    "missing": [],
+    "type_mismatch": []
+   },
+   "id": "properties_superset",
+   "message": "stub Properties missing=0 type-mismatch=0; 0 extra upstream properties total",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "leftover": []
+   },
+   "id": "no_leftover_stub_beside_graph",
+   "message": "old stub .shader files remaining beside .shadergraph: 0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "shader_files": 56,
+    "shadergraph_files": 3
+   },
+   "id": "logical_shader_count",
+   "message": "patched shader assets=59 (expected 59), dummy bodies=0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "fileid_bad": [],
+    "shader_guid_changed": [],
+    "unresolved": []
+   },
+   "id": "materials_resolve",
+   "message": "materials=54 unresolved=0 fileid_bad=0 shader_guid_changed=0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "bad": [],
+    "ok": [
+     "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+     "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+     "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+     "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat"
+    ]
+   },
+   "id": "srp_materials_shadergraph",
+   "message": "SRP mats on ShaderGraph with main-shader fileID: 6/6",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "after_invalid": [
+     "OUTLINE_ON"
+    ],
+    "after_sha256": "7e910e3093133ebaa0840dae658111b9f872b8906292013b0c20db7f8aef808a",
+    "after_valid": [
+     "BEVEL_ON",
+     "GLOW_ON",
+     "UNDERLAY_ON"
+    ],
+    "before_invalid": [],
+    "before_sha256": "2cb59fe8a35f7f3550f3e42028860a5c5ed0a85f4027a87d9df4a13e8e777820",
+    "before_valid": [
+     "BEVEL_ON",
+     "GLOW_ON",
+     "OUTLINE_ON",
+     "UNDERLAY_ON"
+    ]
+   },
+   "id": "metalic_keyword",
+   "message": "OUTLINE_ON moved valid->invalid on LiberationSans SDF - Metalic Green.mat",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "allowed": [
+     {
+      "fields": [
+       "shader_fileid",
+       "sha256"
+      ],
+      "rel": "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat"
+     },
+     {
+      "fields": [
+       "valid_keywords",
+       "invalid_keywords",
+       "sha256"
+      ],
+      "rel": "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat"
+     },
+     {
+      "fields": [
+       "shader_fileid",
+       "sha256"
+      ],
+      "rel": "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat"
+     },
+     {
+      "fields": [
+       "shader_fileid",
+       "sha256"
+      ],
+      "rel": "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat"
+     },
+     {
+      "fields": [
+       "shader_fileid",
+       "sha256"
+      ],
+      "rel": "Assets/Resources/fonts & materials/Unity Atlas Material.mat"
+     },
+     {
+      "fields": [
+       "shader_fileid",
+       "sha256"
+      ],
+      "rel": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat"
+     },
+     {
+      "fields": [
+       "shader_fileid",
+       "sha256"
+      ],
+      "rel": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat"
+     }
+    ],
+    "unexpected": []
+   },
+   "id": "material_changes_limited",
+   "message": "allowed material changes=7, unexpected material changes=0",
+   "status": "PASS"
+  },
+  {
+   "detail": {},
+   "id": "guid_refs_resolved",
+   "message": "0 unresolved non-builtin GUID references",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "duplicates": []
+   },
+   "id": "duplicate_guids",
+   "message": "duplicate meta GUID count=0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "leaks": []
+   },
+   "id": "old_guid_leak",
+   "message": "old-export changed-GUID leaks in patched project: 0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "added": [
+     "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc",
+     "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc.meta",
+     "Assets/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+     "Assets/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc.meta",
+     "Assets/CGIncludes/Spine-Common.cginc",
+     "Assets/CGIncludes/Spine-Common.cginc.meta",
+     "Assets/Shader/CGIncludes/Spine-Common.cginc",
+     "Assets/Shader/CGIncludes/Spine-Common.cginc.meta",
+     "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+     "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc.meta",
+     "Assets/Shader/SDFFunctions.hlsl",
+     "Assets/Shader/SDFFunctions.hlsl.meta",
+     "Assets/Shader/SubpixelMorphologicalAntialiasingBridge.hlsl",
+     "Assets/Shader/SubpixelMorphologicalAntialiasingBridge.hlsl.meta",
+     "Assets/Shader/TMPro.cginc",
+     "Assets/Shader/TMPro.cginc.meta",
+     "Assets/Shader/TMPro_Mobile.cginc",
+     "Assets/Shader/TMPro_Mobile.cginc.meta",
+     "Assets/Shader/TMPro_Properties.cginc",
+     "Assets/Shader/TMPro_Properties.cginc.meta",
+     "Assets/Shader/TMPro_Surface.cginc",
+     "Assets/Shader/TMPro_Surface.cginc.meta",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph.meta",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph.meta",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph.meta"
+    ],
+    "added_count": 28,
+    "modified": [
+     "Assets/MonoBehaviour/Moneygraphy-Rounded SDF.asset",
+     "Assets/Resources/fonts & materials/Anton SDF.asset",
+     "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+     "Assets/Resources/fonts & materials/Bangers SDF.asset",
+     "Assets/Resources/fonts & materials/Electronic Highway Sign SDF.asset",
+     "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+     "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat",
+     "Assets/Resources/fonts & materials/Oswald Bold SDF.asset",
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+     "Assets/Resources/fonts & materials/Roboto-Bold SDF.asset",
+     "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+     "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+     "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat",
+     "Assets/Scenes/MassageRoom.unity",
+     "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader",
+     "Assets/Shader/Hidden_Core_FallbackError.shader",
+     "Assets/Shader/Hidden_Light2D.shader",
+     "Assets/Shader/Hidden_Shader Graph_FallbackError.shader",
+     "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader",
+     "Assets/Shader/Hidden_Shadow2DShadowSprite.shader",
+     "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader",
+     "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader",
+     "Assets/Shader/Hidden_ShadowProjected2D.shader",
+     "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader",
+     "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader",
+     "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader",
+     "Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader",
+     "Assets/Shader/Hidden_Universal_BlitHDROverlay.shader",
+     "Assets/Shader/Hidden_Universal_CoreBlit.shader",
+     "Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader",
+     "Assets/Shader/Hidden_Universal_HDRDebugView.shader",
+     "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+     "Assets/Shader/Spine_Skeleton.shader",
+     "Assets/Shader/Spine_SkeletonGraphic Additive.shader",
+     "Assets/Shader/Spine_SkeletonGraphic Multiply.shader",
+     "Assets/Shader/Spine_SkeletonGraphic Screen.shader",
+     "Assets/Shader/Spine_SkeletonGraphic.shader",
+     "Assets/Shader/TextMeshPro_Distance Field (Surface).shader",
+     "Assets/Shader/TextMeshPro_Distance Field.shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader",
+     "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+     "Assets/Shader/TextMeshPro_Sprite.shader",
+     "Assets/Shader/UI_HeartSaturation.shader",
+     "Assets/Shader/UI_Multiply.shader",
+     "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader"
+    ],
+    "modified_count": 71,
+    "removed": [
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+     "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta"
+    ],
+    "removed_count": 6,
+    "unexpected_added": [],
+    "unexpected_modified": [],
+    "unexpected_removed": []
+   },
+   "id": "unexpected_changes",
+   "message": "file diff: modified=71 added=28 removed=6 unexpected=0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "baseline_sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+    "baseline_unresolved_docs": [
+     1108,
+     1388
+    ],
+    "expected_sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+    "expected_sha_match": true,
+    "patched_scriptless_docs": [
+     1209,
+     1333,
+     1412
+    ],
+    "patched_sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+    "patched_unresolved_docs": []
+   },
+   "id": "massageroom_pruned",
+   "message": "MassageRoom debug MB docs 1108/1388 pruned; scriptless docs preserved=[1209, 1333, 1412]",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dynamic_count": 7,
+    "mismatch": []
+   },
+   "id": "tmp_font_guids_fixed",
+   "message": "7/7 dynamic TMP font source GUIDs match resolved refs",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "builtin_directives": 27,
+    "builtin_names": {
+     "UnityCG.cginc": 18,
+     "UnityUI.cginc": 9
+    },
+    "relative_total": 22,
+    "unresolved": []
+   },
+   "id": "includes_local",
+   "message": "relative #include directives=22 unresolved=0; Unity-builtin includes=27 (UnityCG.cginc x18, UnityUI.cginc x9)",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "missing_from_manifest": [
+     "com.unity.render-pipelines.core",
+     "com.unity.render-pipelines.universal"
+    ],
+    "package_include_counts": {
+     "com.unity.render-pipelines.core": 72,
+     "com.unity.render-pipelines.universal": 90
+    },
+    "present_in_manifest": []
+   },
+   "id": "includes_packages",
+   "message": "Packages/ includes: 162 directives across 2 packages; missing from manifest: com.unity.render-pipelines.core, com.unity.render-pipelines.universal",
+   "status": "WARN"
+  },
+  {
+   "detail": {
+    "duplicates": {}
+   },
+   "id": "shader_name_unique",
+   "message": "duplicate declared Shader names: 0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "became_graph": [
+     "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+     "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+     "TextMeshPro/SRP/TMP_SDF-URP Lit"
+    ],
+    "extra": [],
+    "missing": []
+   },
+   "id": "shader_names_preserved",
+   "message": "missing declared names=0 extra=0 (graphs converted=3)",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "literal_files": {
+     "TextMeshPro/Distance Field": [
+      "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs"
+     ],
+     "TextMeshPro/Mobile/Distance Field SSD": [
+      "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs"
+     ]
+    },
+    "pre_existing_unknown": [
+     "TextMeshPro/Mobile/Distance Field SSD"
+    ],
+    "regressions": []
+   },
+   "id": "shader_find",
+   "message": "Shader.Find literals=2 regressions=0 pre-existing-unknown=['TextMeshPro/Mobile/Distance Field SSD']",
+   "status": "WARN"
+  }
+ ],
+ "exit_code": 0,
+ "file_diff": {
+  "added": [
+   "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc",
+   "Assets/CGIncludes/Spine-BlendModes-NormalPass.cginc.meta",
+   "Assets/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc",
+   "Assets/CGIncludes/Spine-BlendModes-ShadowCasterPass.cginc.meta",
+   "Assets/CGIncludes/Spine-Common.cginc",
+   "Assets/CGIncludes/Spine-Common.cginc.meta",
+   "Assets/Shader/CGIncludes/Spine-Common.cginc",
+   "Assets/Shader/CGIncludes/Spine-Common.cginc.meta",
+   "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+   "Assets/Shader/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc.meta",
+   "Assets/Shader/SDFFunctions.hlsl",
+   "Assets/Shader/SDFFunctions.hlsl.meta",
+   "Assets/Shader/SubpixelMorphologicalAntialiasingBridge.hlsl",
+   "Assets/Shader/SubpixelMorphologicalAntialiasingBridge.hlsl.meta",
+   "Assets/Shader/TMPro.cginc",
+   "Assets/Shader/TMPro.cginc.meta",
+   "Assets/Shader/TMPro_Mobile.cginc",
+   "Assets/Shader/TMPro_Mobile.cginc.meta",
+   "Assets/Shader/TMPro_Properties.cginc",
+   "Assets/Shader/TMPro_Properties.cginc.meta",
+   "Assets/Shader/TMPro_Surface.cginc",
+   "Assets/Shader/TMPro_Surface.cginc.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph.meta"
+  ],
+  "modified": [
+   "Assets/MonoBehaviour/Moneygraphy-Rounded SDF.asset",
+   "Assets/Resources/fonts & materials/Anton SDF.asset",
+   "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+   "Assets/Resources/fonts & materials/Bangers SDF.asset",
+   "Assets/Resources/fonts & materials/Electronic Highway Sign SDF.asset",
+   "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+   "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat",
+   "Assets/Resources/fonts & materials/Oswald Bold SDF.asset",
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF.asset",
+   "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+   "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+   "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat",
+   "Assets/Scenes/MassageRoom.unity",
+   "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader",
+   "Assets/Shader/Hidden_Core_FallbackError.shader",
+   "Assets/Shader/Hidden_Light2D.shader",
+   "Assets/Shader/Hidden_Shader Graph_FallbackError.shader",
+   "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader",
+   "Assets/Shader/Hidden_Shadow2DShadowSprite.shader",
+   "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader",
+   "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader",
+   "Assets/Shader/Hidden_ShadowProjected2D.shader",
+   "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader",
+   "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader",
+   "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader",
+   "Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader",
+   "Assets/Shader/Hidden_Universal_BlitHDROverlay.shader",
+   "Assets/Shader/Hidden_Universal_CoreBlit.shader",
+   "Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader",
+   "Assets/Shader/Hidden_Universal_HDRDebugView.shader",
+   "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+   "Assets/Shader/Spine_Skeleton.shader",
+   "Assets/Shader/Spine_SkeletonGraphic Additive.shader",
+   "Assets/Shader/Spine_SkeletonGraphic Multiply.shader",
+   "Assets/Shader/Spine_SkeletonGraphic Screen.shader",
+   "Assets/Shader/Spine_SkeletonGraphic.shader",
+   "Assets/Shader/TextMeshPro_Distance Field (Surface).shader",
+   "Assets/Shader/TextMeshPro_Distance Field.shader",
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader",
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader",
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader",
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader",
+   "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+   "Assets/Shader/TextMeshPro_Sprite.shader",
+   "Assets/Shader/UI_HeartSaturation.shader",
+   "Assets/Shader/UI_Multiply.shader",
+   "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader"
+  ],
+  "removed": [
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta"
+  ]
+ },
+ "options": {
+  "allow_manifest": false,
+  "expected_massageroom_sha256": "0d956730d134913681036815a8bfd35d811c142d13f16fa1ecec790cdbd3736e",
+  "require_packages": false,
+  "require_prune": true,
+  "require_tmp_fix": true
+ },
+ "project": "C:\\taming\\agent54_owner_new",
+ "schema": "agent54-tam05-overlay-verification/1",
+ "summary": {
+  "FAIL": 0,
+  "PASS": 17,
+  "WARN": 2
+ }
+}
