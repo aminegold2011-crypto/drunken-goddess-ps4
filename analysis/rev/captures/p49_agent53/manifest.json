@@ -1,0 +1,3641 @@
+{
+ "schema": "p49_agent53.bundle/1",
+ "generated_utc": "2026-12-30T12:17:30Z",
+ "task": "p49",
+ "agent": 53,
+ "role": "helper",
+ "golden_refs": {
+  "source": "origin/agent-6/p02 analysis/rev/captures/shots/*.png (32 golden 960x540 frames)",
+  "count": 32,
+  "signature": "32x18 block-mean luma, MAD/255",
+  "names": [
+   "001_probe_01.png",
+   "002_probe_02.png",
+   "003_after_lang_confirm.png",
+   "004_after_splash_wait.png",
+   "005_after_splash_wait2.png",
+   "006_video_05.png",
+   "010_settings_from_title.png",
+   "012_settings_language.png",
+   "014_after_newgame_click.png",
+   "018_story_a1.png",
+   "021_after_skip_story.png",
+   "030_walk_03.png",
+   "043_event_drink_a.png",
+   "057_bar_idle_1.png",
+   "058_bar_viewhand.png",
+   "082_drink_viewstatus.png",
+   "086_drink_choose_mid.png",
+   "094_turn2_viewhand.png",
+   "107_puke_wait1.png",
+   "118_after_fade.png",
+   "121_after_level_ok2.png",
+   "127_ingame_pause4.png",
+   "129_ingame_settings2.png",
+   "137_to_title_dlg_b.png",
+   "139_title_after_save_b.png",
+   "141_continue_load2.png",
+   "142_continue_load3.png",
+   "144_deception_click_b.png",
+   "149_explore_w3.png",
+   "152_search_talk_d1.png",
+   "157_search_talk_c4.png",
+   "162_search_bar_choose5.png"
+  ]
+ },
+ "selection": {
+  "file": "tools/rev/capture/p49_agent53_curation.json",
+  "sha256": "347fb03d46c7957f14fb6a008416cedcf5c9bd4d74759c69f64148a0c0bc4b83",
+  "entries": 34
+ },
+ "run": {
+  "agent": 53,
+  "task": "p49",
+  "role": "helper",
+  "env": {
+   "captured_utc": "2026-12-30T10:36:36.244Z",
+   "host": "runnervm4wwbs",
+   "windows": "Windows-2022Server-10.0.20348-SP0",
+   "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+   "user": "runneradmin",
+   "session_id": "2",
+   "screen": [
+    1024,
+    768
+   ],
+   "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "exe_bytes": 151393064,
+   "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+   "input_mode": "auto",
+   "trace_schema": "dgps4.capture_trace/1",
+   "max_shot_bytes": 1048576
+  },
+  "source_trace": {
+   "raw_bytes": 369235,
+   "raw_sha256": "cf583b6d8b3eb5fc2b43bc00c84262f8a5fe0adc70ca890158433a6ac40fa1d5",
+   "lf_bytes": 367748,
+   "lf_sha256": "0d7257e557dd36b8156ecd41661fff86e086e8822d04623a8b1977a4d1cedaba",
+   "records": 1487,
+   "record_types": {
+    "session_start": 2,
+    "process_launch": 1,
+    "window_found": 1,
+    "window_positioned": 1,
+    "ctl_step": 375,
+    "step_begin": 366,
+    "screenshot": 215,
+    "step_end": 366,
+    "input": 158,
+    "step_result": 1,
+    "process_terminated": 1
+   },
+   "first_ts_utc": "2026-12-30T10:36:36.481Z",
+   "last_ts_utc": "2026-12-30T12:07:16.080Z"
+  },
+  "plan_log": {
+   "raw_bytes": 108834,
+   "raw_sha256": "c5e1e8c2fcabbd8fb3893ceeb79d281295d655a22f2ffd49dbdd9c6dfef9705d",
+   "lf_bytes": 108490,
+   "lf_sha256": "679b3f608782536ba29763f7436cdeb867eac3e5f6b507d9541fe522eaba7e2f",
+   "records": 344
+  },
+  "plans": {
+   "count": 46,
+   "steps_total": 263
+  },
+  "shots_total": 215,
+  "shots_total_bytes": 111526082,
+  "shots_max_bytes": 876883,
+  "curated_count": 34
+ },
+ "curated": [
+  {
+   "index": 1,
+   "name": "01_language_select",
+   "file": "shots/01_language_select.png.b64",
+   "sha256_file": "shots/01_language_select.png.sha256",
+   "sha256": "0ac70f8dd77dc5aa7847bb9c8487d01af81608afe060fa22152e7cd060910d86",
+   "bytes": 55001,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 8.11,
+   "nonblack_ratio": 0.074,
+   "source_shot": "003_01_lang_select.png",
+   "category": "first_run",
+   "state": "First-run Language Select (English/Chinese/Japanese/Korean/... grid); golden 002_probe_02 MAD 0.0066",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "002_probe_02.png",
+     "mad": 0.00661
+    },
+    {
+     "ref": "001_probe_01.png",
+     "mad": 0.03181
+    },
+    {
+     "ref": "141_continue_load2.png",
+     "mad": 0.03904
+    },
+    {
+     "ref": "021_after_skip_story.png",
+     "mad": 0.04471
+    }
+   ],
+   "golden_best": {
+    "ref": "002_probe_02.png",
+    "mad": 0.00661
+   }
+  },
+  {
+   "index": 2,
+   "name": "02_boot_splash",
+   "file": "shots/02_boot_splash.png.b64",
+   "sha256_file": "shots/02_boot_splash.png.sha256",
+   "sha256": "cb8764e0b6463e62f9a00fc3b5880bea31971b42316b58da5c5da0c055bcdbde",
+   "bytes": 61822,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 248.843,
+   "nonblack_ratio": 1.0,
+   "source_shot": "005_02_boot_splash.png",
+   "category": "boot",
+   "state": "White boot/legal splash frame after language confirm; golden 003_after_lang_confirm MAD 0.0032",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "003_after_lang_confirm.png",
+     "mad": 0.00317
+    },
+    {
+     "ref": "162_search_bar_choose5.png",
+     "mad": 0.69055
+    },
+    {
+     "ref": "152_search_talk_d1.png",
+     "mad": 0.69169
+    },
+    {
+     "ref": "058_bar_viewhand.png",
+     "mad": 0.71066
+    }
+   ],
+   "golden_best": {
+    "ref": "003_after_lang_confirm.png",
+    "mad": 0.00317
+   }
+  },
+  {
+   "index": 3,
+   "name": "03_title",
+   "file": "shots/03_title.png.b64",
+   "sha256_file": "shots/03_title.png.sha256",
+   "sha256": "25254fb3c20b042bd02df9488b686f10bb5873b1040096ee1d6ba213c347f43d",
+   "bytes": 561441,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 40.765,
+   "nonblack_ratio": 0.9217,
+   "source_shot": "024_05_title.png",
+   "category": "title",
+   "state": "Title screen: New Game / Continue (disabled, no save) / Settings / Quit Game; golden 006_video_05 MAD 0.0139",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "006_video_05.png",
+     "mad": 0.01391
+    },
+    {
+     "ref": "139_title_after_save_b.png",
+     "mad": 0.01419
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.06757
+    },
+    {
+     "ref": "010_settings_from_title.png",
+     "mad": 0.07539
+    }
+   ],
+   "golden_best": {
+    "ref": "006_video_05.png",
+    "mad": 0.01391
+   }
+  },
+  {
+   "index": 4,
+   "name": "04_settings_general",
+   "file": "shots/04_settings_general.png.b64",
+   "sha256_file": "shots/04_settings_general.png.sha256",
+   "sha256": "4f8f28de5184cda791b0f302ae4fc695461645ab9f1853c5e941e1d2d5628108",
+   "bytes": 353658,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 35.192,
+   "nonblack_ratio": 0.6327,
+   "source_shot": "026_06_settings_general.png",
+   "category": "menu",
+   "state": "Title > Settings > General Settings (Graphics Quality LOW, Display BORDERLESS, Resolution 960x720, Frame Rate 30FPS, camera/exploration/movement/keyboard/text speed); golden 010_settings_from_title MAD 0.0021",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "010_settings_from_title.png",
+     "mad": 0.00203
+    },
+    {
+     "ref": "129_ingame_settings2.png",
+     "mad": 0.00679
+    },
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.03925
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.05977
+    }
+   ],
+   "golden_best": {
+    "ref": "010_settings_from_title.png",
+    "mad": 0.00203
+   }
+  },
+  {
+   "index": 5,
+   "name": "05_settings_sound",
+   "file": "shots/05_settings_sound.png.b64",
+   "sha256_file": "shots/05_settings_sound.png.sha256",
+   "sha256": "fd73315c8216fc10e1411de82ae9f0b59014002e25a645ba0a03f6abbb7697d6",
+   "bytes": 363664,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 37.887,
+   "nonblack_ratio": 0.7554,
+   "source_shot": "027_07_settings_sound.png",
+   "category": "menu",
+   "state": "Title > Settings > Sound Settings (Master Volume 100, Sound Effects 100, Music 100, Voice 100 sliders; no exact p02 golden, visual confirmed, nearest 012 MAD 0.0251)",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.02505
+    },
+    {
+     "ref": "010_settings_from_title.png",
+     "mad": 0.02955
+    },
+    {
+     "ref": "129_ingame_settings2.png",
+     "mad": 0.03272
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.05103
+    }
+   ],
+   "golden_best": {
+    "ref": "012_settings_language.png",
+    "mad": 0.02505
+   }
+  },
+  {
+   "index": 6,
+   "name": "06_settings_language",
+   "file": "shots/06_settings_language.png.b64",
+   "sha256_file": "shots/06_settings_language.png.sha256",
+   "sha256": "c1ea17ff1f255860c9bfbe9e7ca7f803ef4960d47af8de853530d55f54501b82",
+   "bytes": 407626,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 41.417,
+   "nonblack_ratio": 0.8335,
+   "source_shot": "029_08_settings_language.png",
+   "category": "menu",
+   "state": "Title > Settings > Language Settings (English selected, 11 language buttons); golden 012_settings_language MAD 0.0009",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.00088
+    },
+    {
+     "ref": "010_settings_from_title.png",
+     "mad": 0.03783
+    },
+    {
+     "ref": "129_ingame_settings2.png",
+     "mad": 0.04088
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.0489
+    }
+   ],
+   "golden_best": {
+    "ref": "012_settings_language.png",
+    "mad": 0.00088
+   }
+  },
+  {
+   "index": 7,
+   "name": "07_difficulty",
+   "file": "shots/07_difficulty.png.b64",
+   "sha256_file": "shots/07_difficulty.png.sha256",
+   "sha256": "f2180fb8860f4faac44f87ddf54929e37ea159ab7a269f9e206723cbcccf8083",
+   "bytes": 415581,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 34.875,
+   "nonblack_ratio": 0.6785,
+   "source_shot": "034_10_difficulty.png",
+   "category": "new_game",
+   "state": "New Game difficulty select dialog; golden 014_after_newgame_click MAD 0.0003",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "014_after_newgame_click.png",
+     "mad": 0.00027
+    },
+    {
+     "ref": "010_settings_from_title.png",
+     "mad": 0.06198
+    },
+    {
+     "ref": "129_ingame_settings2.png",
+     "mad": 0.06307
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.06603
+    }
+   ],
+   "golden_best": {
+    "ref": "014_after_newgame_click.png",
+    "mad": 0.00027
+   }
+  },
+  {
+   "index": 8,
+   "name": "08_story_quote",
+   "file": "shots/08_story_quote.png.b64",
+   "sha256_file": "shots/08_story_quote.png.sha256",
+   "sha256": "9bd2ea5c684911d65cc55e2f30d9d52364c15ef0acfcd1c10ee41bde1d1f954f",
+   "bytes": 321824,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 21.932,
+   "nonblack_ratio": 0.494,
+   "source_shot": "037_11_opening_quote.png",
+   "category": "cutscene",
+   "state": "Opening story quote CG page (cutscene); golden 018_story_a1 MAD 0.0000",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "018_story_a1.png",
+     "mad": 0.0
+    },
+    {
+     "ref": "121_after_level_ok2.png",
+     "mad": 0.0379
+    },
+    {
+     "ref": "021_after_skip_story.png",
+     "mad": 0.07655
+    },
+    {
+     "ref": "137_to_title_dlg_b.png",
+     "mad": 0.07869
+    }
+   ],
+   "golden_best": {
+    "ref": "018_story_a1.png",
+    "mad": 0.0
+   }
+  },
+  {
+   "index": 9,
+   "name": "09_skip_confirm",
+   "file": "shots/09_skip_confirm.png.b64",
+   "sha256_file": "shots/09_skip_confirm.png.sha256",
+   "sha256": "3e1d1d6364264d1efe9f2292f23a5ae8add1e115da86e970b7a57d8993f07ec8",
+   "bytes": 102853,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 8.859,
+   "nonblack_ratio": 0.1229,
+   "source_shot": "042_15_skip_confirm_dialog.png",
+   "category": "cutscene",
+   "state": "Skip the event scenes? YES/NO confirm dialog; golden 021_after_skip_story MAD 0.0006",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "021_after_skip_story.png",
+     "mad": 0.0006
+    },
+    {
+     "ref": "137_to_title_dlg_b.png",
+     "mad": 0.01521
+    },
+    {
+     "ref": "118_after_fade.png",
+     "mad": 0.03452
+    },
+    {
+     "ref": "001_probe_01.png",
+     "mad": 0.03474
+    }
+   ],
+   "golden_best": {
+    "ref": "021_after_skip_story.png",
+    "mad": 0.0006
+   }
+  },
+  {
+   "index": 10,
+   "name": "10_fam_intro_cg",
+   "file": "shots/10_fam_intro_cg.png.b64",
+   "sha256_file": "shots/10_fam_intro_cg.png.sha256",
+   "sha256": "f89480f60596642c7eabd1c4fe3be852ffcc9772981f1018dd7370cd63fa32df",
+   "bytes": 876883,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 68.436,
+   "nonblack_ratio": 0.8296,
+   "source_shot": "052_23_fam_intro_cg.png",
+   "category": "fam",
+   "state": "Fam intro CG / dialogue ('I'm Femme'); fresh-launch walk W from bar intro; nearest golden 030_walk_03 MAD 0.0259",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "030_walk_03.png",
+     "mad": 0.02597
+    },
+    {
+     "ref": "152_search_talk_d1.png",
+     "mad": 0.12358
+    },
+    {
+     "ref": "094_turn2_viewhand.png",
+     "mad": 0.13653
+    },
+    {
+     "ref": "107_puke_wait1.png",
+     "mad": 0.14309
+    }
+   ],
+   "golden_best": {
+    "ref": "030_walk_03.png",
+    "mad": 0.02597
+   }
+  },
+  {
+   "index": 11,
+   "name": "11_fam_dialogue_choose",
+   "file": "shots/11_fam_dialogue_choose.png.b64",
+   "sha256_file": "shots/11_fam_dialogue_choose.png.sha256",
+   "sha256": "be0db7edd083627127b5f2418a350fb327eb4239cb38daf47b3508f8c7a21731",
+   "bytes": 734031,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 47.883,
+   "nonblack_ratio": 0.7552,
+   "source_shot": "055_26_fam_dialog_p4.png",
+   "category": "fam",
+   "state": "Fam bar dialogue ('Hehe. This is a bar, and I'm the demon of drink. So, you know... shall we say cheers?') with Choose prompt and pink glass",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "082_drink_viewstatus.png",
+     "mad": 0.04896
+    },
+    {
+     "ref": "157_search_talk_c4.png",
+     "mad": 0.07123
+    },
+    {
+     "ref": "086_drink_choose_mid.png",
+     "mad": 0.075
+    },
+    {
+     "ref": "094_turn2_viewhand.png",
+     "mad": 0.08368
+    }
+   ],
+   "golden_best": {
+    "ref": "082_drink_viewstatus.png",
+    "mad": 0.04896
+   }
+  },
+  {
+   "index": 12,
+   "name": "12_event_frame_skip",
+   "file": "shots/12_event_frame_skip.png.b64",
+   "sha256_file": "shots/12_event_frame_skip.png.sha256",
+   "sha256": "67a2c52522364c9b070679ce8d394713346385ac875a8fd079d5d958c27e1a90",
+   "bytes": 524258,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 53.494,
+   "nonblack_ratio": 0.6952,
+   "source_shot": "067_38_bar_idle_probe.png",
+   "category": "cutscene",
+   "state": "Event cutscene frame in decorative border ('Hah? Wait, wait.') with Skip button; golden 043_event_drink_a MAD 0.0022",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "043_event_drink_a.png",
+     "mad": 0.00217
+    },
+    {
+     "ref": "127_ingame_pause4.png",
+     "mad": 0.12716
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.13646
+    },
+    {
+     "ref": "005_after_splash_wait2.png",
+     "mad": 0.14122
+    }
+   ],
+   "golden_best": {
+    "ref": "043_event_drink_a.png",
+    "mad": 0.00217
+   }
+  },
+  {
+   "index": 13,
+   "name": "13_event_choice",
+   "file": "shots/13_event_choice.png.b64",
+   "sha256_file": "shots/13_event_choice.png.sha256",
+   "sha256": "871167ac021d5fc4f9b8f911907a25b09cc0570794561659cd4beb29de9dd5fc",
+   "bytes": 297862,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 49.241,
+   "nonblack_ratio": 0.5975,
+   "source_shot": "084_44_after_refuse.png",
+   "category": "cutscene",
+   "state": "Event frame choice ('Let's die, okay? Die for me. Come on, let's just die. Then you'll be with me forever, see?') with I refuse / Okay buttons and hand cursor",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "018_story_a1.png",
+     "mad": 0.11781
+    },
+    {
+     "ref": "121_after_level_ok2.png",
+     "mad": 0.1442
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.14662
+    },
+    {
+     "ref": "057_bar_idle_1.png",
+     "mad": 0.15691
+    }
+   ],
+   "golden_best": {
+    "ref": "018_story_a1.png",
+    "mad": 0.11781
+   }
+  },
+  {
+   "index": 14,
+   "name": "14_bar_tutorial",
+   "file": "shots/14_bar_tutorial.png.b64",
+   "sha256_file": "shots/14_bar_tutorial.png.sha256",
+   "sha256": "46b78bfce3f91964c1b202e87060c06e79ce9a97bd2bc2191f8cc94310a58f58",
+   "bytes": 295518,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 20.548,
+   "nonblack_ratio": 0.4393,
+   "source_shot": "112_52_bar_round_now.png",
+   "category": "bar",
+   "state": "Bar round tutorial dialog over dimmed board: 'Russian Roulette: Drink to Survive - Choose your fate! Turn 2 glasses. Bet the demon drank enough to puke up a soul and win. If you puke, you lose. Stake your soul with a toast!' OK button",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "118_after_fade.png",
+     "mad": 0.04222
+    },
+    {
+     "ref": "137_to_title_dlg_b.png",
+     "mad": 0.05432
+    },
+    {
+     "ref": "005_after_splash_wait2.png",
+     "mad": 0.06039
+    },
+    {
+     "ref": "021_after_skip_story.png",
+     "mad": 0.06381
+    }
+   ],
+   "golden_best": {
+    "ref": "118_after_fade.png",
+    "mad": 0.04222
+   }
+  },
+  {
+   "index": 15,
+   "name": "15_bar_turn1_idle",
+   "file": "shots/15_bar_turn1_idle.png.b64",
+   "sha256_file": "shots/15_bar_turn1_idle.png.sha256",
+   "sha256": "8c91629e72c273f85a1fe60d853c571c07b3c6a6b93b1d93d27a448e7f63143e",
+   "bytes": 688883,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 66.239,
+   "nonblack_ratio": 0.8067,
+   "source_shot": "113_53_bar_idle_after_tut.png",
+   "category": "bar",
+   "state": "Bar round 1 TURN 1 idle: bottles 5 1 1, FEMME 0/6 vs YOU 0/15, coins 100, Change 0, Challenge Bonus panel (Base Score 7, Type Bonus x1.5, House Special 0, +10), Change / View Hand / Lock In buttons; golden 058/057 MAD 0.0123/0.0159",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "058_bar_viewhand.png",
+     "mad": 0.01242
+    },
+    {
+     "ref": "057_bar_idle_1.png",
+     "mad": 0.01602
+    },
+    {
+     "ref": "094_turn2_viewhand.png",
+     "mad": 0.12419
+    },
+    {
+     "ref": "157_search_talk_c4.png",
+     "mad": 0.14439
+    }
+   ],
+   "golden_best": {
+    "ref": "058_bar_viewhand.png",
+    "mad": 0.01242
+   }
+  },
+  {
+   "index": 16,
+   "name": "16_bar_view_status",
+   "file": "shots/16_bar_view_status.png.b64",
+   "sha256_file": "shots/16_bar_view_status.png.sha256",
+   "sha256": "da2d24386726f820eb3eb04508d7082cbfc17c0b5536ea9379f34b605753e09e",
+   "bytes": 778510,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 50.326,
+   "nonblack_ratio": 0.7242,
+   "source_shot": "125_65_viewstatus_try2.png",
+   "category": "bar",
+   "state": "Expanded View Status screen during drink choice (bottles 5 1 1, three pink glasses with ? icons, FEMME 0/6, YOU 0/15, Back button); content matches p02 golden 082_drink_viewstatus (block-MAD 0.0507 vs 094 due to pose/background difference)",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "094_turn2_viewhand.png",
+     "mad": 0.05071
+    },
+    {
+     "ref": "107_puke_wait1.png",
+     "mad": 0.07411
+    },
+    {
+     "ref": "082_drink_viewstatus.png",
+     "mad": 0.08511
+    },
+    {
+     "ref": "157_search_talk_c4.png",
+     "mad": 0.10343
+    }
+   ],
+   "golden_best": {
+    "ref": "094_turn2_viewhand.png",
+    "mad": 0.05071
+   }
+  },
+  {
+   "index": 17,
+   "name": "17_bar_drink_choose",
+   "file": "shots/17_bar_drink_choose.png.b64",
+   "sha256_file": "shots/17_bar_drink_choose.png.sha256",
+   "sha256": "92269a55fcafe68ab195bbf0d3bb29a2cedce2cd723b1706bc6edbda001507d2",
+   "bytes": 744063,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 55.418,
+   "nonblack_ratio": 0.755,
+   "source_shot": "126_66_drink_back.png",
+   "category": "bar",
+   "state": "Drink choice close-up 'Hee hee, the first drink of the round.' with 3 pink glasses, FEMME 0/6, YOU 0/15, View Status, Choose; golden 086_drink_choose_mid MAD 0.0056",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "086_drink_choose_mid.png",
+     "mad": 0.00558
+    },
+    {
+     "ref": "082_drink_viewstatus.png",
+     "mad": 0.07815
+    },
+    {
+     "ref": "107_puke_wait1.png",
+     "mad": 0.10493
+    },
+    {
+     "ref": "094_turn2_viewhand.png",
+     "mad": 0.11118
+    }
+   ],
+   "golden_best": {
+    "ref": "086_drink_choose_mid.png",
+    "mad": 0.00558
+   }
+  },
+  {
+   "index": 18,
+   "name": "18_bar_turn2_board",
+   "file": "shots/18_bar_turn2_board.png.b64",
+   "sha256_file": "shots/18_bar_turn2_board.png.sha256",
+   "sha256": "70ba24d88637db775c0f5b403c1c1b425c1494d0c373fe1af0a3b1721a608aea",
+   "bytes": 710547,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 67.933,
+   "nonblack_ratio": 0.8312,
+   "source_shot": "133_73_after_drink_wait2.png",
+   "category": "bar",
+   "state": "Bar TURN 2 board after first drink chosen: FEMME 1/6, YOU 1/15, Change 0, Base Score 7, +10, View Hand / Lock In; golden 057_bar_idle_1 MAD 0.0090",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "057_bar_idle_1.png",
+     "mad": 0.00903
+    },
+    {
+     "ref": "058_bar_viewhand.png",
+     "mad": 0.01122
+    },
+    {
+     "ref": "094_turn2_viewhand.png",
+     "mad": 0.12301
+    },
+    {
+     "ref": "157_search_talk_c4.png",
+     "mad": 0.14398
+    }
+   ],
+   "golden_best": {
+    "ref": "057_bar_idle_1.png",
+    "mad": 0.00903
+   }
+  },
+  {
+   "index": 19,
+   "name": "19_bar_turn2_viewhand",
+   "file": "shots/19_bar_turn2_viewhand.png.b64",
+   "sha256_file": "shots/19_bar_turn2_viewhand.png.sha256",
+   "sha256": "e739e9e5e9978d3dce3b8b8702c2184560edc1abc997ea0da172db551a4ebe5a",
+   "bytes": 849429,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 54.368,
+   "nonblack_ratio": 0.7687,
+   "source_shot": "134_74_turn2_viewhand.png",
+   "category": "bar",
+   "state": "TURN 2 View Hand overlay: Drunken Deception card visible at bottom center over the board (FEMME 1/6, YOU 1/15); golden 094_turn2_viewhand MAD 0.0166",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "094_turn2_viewhand.png",
+     "mad": 0.01659
+    },
+    {
+     "ref": "107_puke_wait1.png",
+     "mad": 0.08038
+    },
+    {
+     "ref": "082_drink_viewstatus.png",
+     "mad": 0.08813
+    },
+    {
+     "ref": "157_search_talk_c4.png",
+     "mad": 0.10559
+    }
+   ],
+   "golden_best": {
+    "ref": "094_turn2_viewhand.png",
+    "mad": 0.01659
+   }
+  },
+  {
+   "index": 20,
+   "name": "20_turn2_puke",
+   "file": "shots/20_turn2_puke.png.b64",
+   "sha256_file": "shots/20_turn2_puke.png.sha256",
+   "sha256": "e5e36d65770cf9c6b772422204027c073fd2cc4b1fd589f35f193007b7d6fd64",
+   "bytes": 759624,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 61.994,
+   "nonblack_ratio": 0.7397,
+   "source_shot": "145_85_turn2_after_wait2.png",
+   "category": "bar",
+   "state": "After second drink: puke cutscene frame ('That...' pink creature, FEMME 1/6, YOU 1/15)",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "107_puke_wait1.png",
+     "mad": 0.06112
+    },
+    {
+     "ref": "094_turn2_viewhand.png",
+     "mad": 0.07884
+    },
+    {
+     "ref": "082_drink_viewstatus.png",
+     "mad": 0.09411
+    },
+    {
+     "ref": "086_drink_choose_mid.png",
+     "mad": 0.10598
+    }
+   ],
+   "golden_best": {
+    "ref": "107_puke_wait1.png",
+    "mad": 0.06112
+   }
+  },
+  {
+   "index": 21,
+   "name": "21_level_tutorial",
+   "file": "shots/21_level_tutorial.png.b64",
+   "sha256_file": "shots/21_level_tutorial.png.sha256",
+   "sha256": "cc000a9cad9c616931fc56daf6fcecd44615272bad64d148a3617b103e7bc57c",
+   "bytes": 174063,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 12.273,
+   "nonblack_ratio": 0.1958,
+   "source_shot": "163_90_postround_tutorial.png",
+   "category": "result",
+   "state": "Post-round LEVEL tutorial popup at LEVEL 1/20 ('The Intoxication you build up from drinking is your experience! ... Your liver evolves!!') with OK; golden 118_after_fade MAD 0.0000",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "118_after_fade.png",
+     "mad": 0.0
+    },
+    {
+     "ref": "137_to_title_dlg_b.png",
+     "mad": 0.03406
+    },
+    {
+     "ref": "021_after_skip_story.png",
+     "mad": 0.03485
+    },
+    {
+     "ref": "001_probe_01.png",
+     "mad": 0.04813
+    }
+   ],
+   "golden_best": {
+    "ref": "118_after_fade.png",
+    "mad": 0.0
+   }
+  },
+  {
+   "index": 22,
+   "name": "22_level_result",
+   "file": "shots/22_level_result.png.b64",
+   "sha256_file": "shots/22_level_result.png.sha256",
+   "sha256": "5e4f3f9b71ff5b51ca72764b085f21cfd9579dcae4164ce9fe2494680621d826",
+   "bytes": 225543,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 16.997,
+   "nonblack_ratio": 0.3807,
+   "source_shot": "165_92_level_screen.png",
+   "category": "result",
+   "state": "LEVEL result/stats screen at LEVEL 1/20 (Max Intoxication 15, Starting Hand Size 00, Max Hand Size 02, Lives 00, OK); golden 121_after_level_ok2 MAD 0.0001",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "121_after_level_ok2.png",
+     "mad": 0.0001
+    },
+    {
+     "ref": "018_story_a1.png",
+     "mad": 0.03781
+    },
+    {
+     "ref": "001_probe_01.png",
+     "mad": 0.06666
+    },
+    {
+     "ref": "118_after_fade.png",
+     "mad": 0.06937
+    }
+   ],
+   "golden_best": {
+    "ref": "121_after_level_ok2.png",
+    "mad": 0.0001
+   }
+  },
+  {
+   "index": 23,
+   "name": "23_pause_menu",
+   "file": "shots/23_pause_menu.png.b64",
+   "sha256_file": "shots/23_pause_menu.png.sha256",
+   "sha256": "893c9aae92c7c51f631624719181a6f68a1bb0613be7a68e21a5e0566fe89b92",
+   "bytes": 422258,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 40.796,
+   "nonblack_ratio": 0.8196,
+   "source_shot": "169_96_ingame_pause_settled.png",
+   "category": "pause",
+   "state": "In-game pause MENU (Lost in 1, Level 1 Round 2, LEVEL 1/20, Max Intoxication 15, Lives 0, Starting Hand Size 0, Max Hand Size 2, Souls; Drunken Deception / Settings / Title Screen / Quit Game / Back); golden 127_ingame_pause4 MAD 0.0014",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "127_ingame_pause4.png",
+     "mad": 0.00132
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.05693
+    },
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.07655
+    },
+    {
+     "ref": "014_after_newgame_click.png",
+     "mad": 0.07821
+    }
+   ],
+   "golden_best": {
+    "ref": "127_ingame_pause4.png",
+    "mad": 0.00132
+   }
+  },
+  {
+   "index": 24,
+   "name": "24_ingame_settings_general",
+   "file": "shots/24_ingame_settings_general.png.b64",
+   "sha256_file": "shots/24_ingame_settings_general.png.sha256",
+   "sha256": "7763ce069f306058b815982251adef82fc0ee96edf11138e6f5f070abd2add81",
+   "bytes": 362944,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 34.856,
+   "nonblack_ratio": 0.6414,
+   "source_shot": "171_98_ingame_settings2.png",
+   "category": "pause",
+   "state": "In-game pause > Settings > General Settings (overlaid on pause); golden 129_ingame_settings2 MAD 0.0003",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "129_ingame_settings2.png",
+     "mad": 0.00022
+    },
+    {
+     "ref": "010_settings_from_title.png",
+     "mad": 0.00703
+    },
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.04057
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.05966
+    }
+   ],
+   "golden_best": {
+    "ref": "129_ingame_settings2.png",
+    "mad": 0.00022
+   }
+  },
+  {
+   "index": 25,
+   "name": "25_ingame_settings_language",
+   "file": "shots/25_ingame_settings_language.png.b64",
+   "sha256_file": "shots/25_ingame_settings_language.png.sha256",
+   "sha256": "e428849c64c5280921b5608ca8144ecc8b22105c4d088d9d814784cb5b2739e1",
+   "bytes": 431740,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 41.318,
+   "nonblack_ratio": 0.8328,
+   "source_shot": "174_101_ingame_settings_lang2.png",
+   "category": "pause",
+   "state": "In-game pause > Settings > Language Settings (English selected); golden 012_settings_language MAD 0.0056. Note: the in-game Sound tab click at (480,155) did not register in shot 172, so in-game Sound tab was not captured (title Sound tab is 05_settings_sound)",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.00567
+    },
+    {
+     "ref": "129_ingame_settings2.png",
+     "mad": 0.03717
+    },
+    {
+     "ref": "010_settings_from_title.png",
+     "mad": 0.04135
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.04704
+    }
+   ],
+   "golden_best": {
+    "ref": "012_settings_language.png",
+    "mad": 0.00567
+   }
+  },
+  {
+   "index": 26,
+   "name": "26_to_title_confirm",
+   "file": "shots/26_to_title_confirm.png.b64",
+   "sha256_file": "shots/26_to_title_confirm.png.sha256",
+   "sha256": "28b83ba4c827c8f6b220624f8c4269ca8d5976ebf92765371aa68275a8fd896b",
+   "bytes": 174874,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 12.318,
+   "nonblack_ratio": 0.1717,
+   "source_shot": "182_109_to_title_dlg_b.png",
+   "category": "pause",
+   "state": "Return to the title screen? 'The current round will not be saved.' YES/NO dialog over pause; golden 137_to_title_dlg_b MAD 0.0003",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "137_to_title_dlg_b.png",
+     "mad": 0.00036
+    },
+    {
+     "ref": "021_after_skip_story.png",
+     "mad": 0.01515
+    },
+    {
+     "ref": "118_after_fade.png",
+     "mad": 0.03401
+    },
+    {
+     "ref": "001_probe_01.png",
+     "mad": 0.04831
+    }
+   ],
+   "golden_best": {
+    "ref": "137_to_title_dlg_b.png",
+    "mad": 0.00036
+   }
+  },
+  {
+   "index": 27,
+   "name": "27_title_after_autosave",
+   "file": "shots/27_title_after_autosave.png.b64",
+   "sha256_file": "shots/27_title_after_autosave.png.sha256",
+   "sha256": "d81bd2fdd37cc678f204691af7e8260a756c9789a9a87c698bc6b9c6466bef6e",
+   "bytes": 576342,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 40.602,
+   "nonblack_ratio": 0.9134,
+   "source_shot": "184_111_title_after_save_b.png",
+   "category": "title",
+   "state": "Title screen after returning from round 2: Continue enabled, New Game, Settings, Quit Game; golden 139_title_after_save_b MAD 0.0106",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "139_title_after_save_b.png",
+     "mad": 0.01066
+    },
+    {
+     "ref": "006_video_05.png",
+     "mad": 0.01487
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.06961
+    },
+    {
+     "ref": "010_settings_from_title.png",
+     "mad": 0.07543
+    }
+   ],
+   "golden_best": {
+    "ref": "139_title_after_save_b.png",
+    "mad": 0.01066
+   }
+  },
+  {
+   "index": 28,
+   "name": "28_continue_explore",
+   "file": "shots/28_continue_explore.png.b64",
+   "sha256_file": "shots/28_continue_explore.png.sha256",
+   "sha256": "39856053b3e11fbabade3aedf77951f7e6d09f4ebedd929df043746ac5e459d0",
+   "bytes": 701439,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 39.337,
+   "nonblack_ratio": 0.7674,
+   "source_shot": "186_113_continue_load2.png",
+   "category": "continue",
+   "state": "Continue load result: post-round hall exploration (Level 1 Round 2, Fam standing by staircase); golden 142_continue_load3 MAD 0.0001",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "142_continue_load3.png",
+     "mad": 6e-05
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.09461
+    },
+    {
+     "ref": "005_after_splash_wait2.png",
+     "mad": 0.0974
+    },
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.10691
+    }
+   ],
+   "golden_best": {
+    "ref": "142_continue_load3.png",
+    "mad": 6e-05
+   }
+  },
+  {
+   "index": 29,
+   "name": "29_deception_cards",
+   "file": "shots/29_deception_cards.png.b64",
+   "sha256_file": "shots/29_deception_cards.png.sha256",
+   "sha256": "e90a1e4fab0b306020464ac72da56a346289e9915527052058230e88a2374570",
+   "bytes": 492104,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 37.074,
+   "nonblack_ratio": 0.8684,
+   "source_shot": "190_117_deception_click_b.png",
+   "category": "deck",
+   "state": "Drunken Deception card collection screen from pause (3 revealed cards + locked cards grid, Back); golden 144_deception_click_b MAD 0.0000",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 1e-05
+    },
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.04879
+    },
+    {
+     "ref": "127_ingame_pause4.png",
+     "mad": 0.05653
+    },
+    {
+     "ref": "129_ingame_settings2.png",
+     "mad": 0.0596
+    }
+   ],
+   "golden_best": {
+    "ref": "144_deception_click_b.png",
+    "mad": 1e-05
+   }
+  },
+  {
+   "index": 30,
+   "name": "30_explore",
+   "file": "shots/30_explore.png.b64",
+   "sha256_file": "shots/30_explore.png.sha256",
+   "sha256": "7f7d71bb72c3d95435a6ec18844f43b4566fa7906fb927c4c6641cb6b0d2e74c",
+   "bytes": 753510,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 44.515,
+   "nonblack_ratio": 0.7738,
+   "source_shot": "195_122_explore_w2.png",
+   "category": "explore",
+   "state": "Post-round exploration with E Talk prompt near Fam; golden 149_explore_w3 MAD 0.0033",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "149_explore_w3.png",
+     "mad": 0.00324
+    },
+    {
+     "ref": "142_continue_load3.png",
+     "mad": 0.10777
+    },
+    {
+     "ref": "157_search_talk_c4.png",
+     "mad": 0.1089
+    },
+    {
+     "ref": "005_after_splash_wait2.png",
+     "mad": 0.11457
+    }
+   ],
+   "golden_best": {
+    "ref": "149_explore_w3.png",
+    "mad": 0.00324
+   }
+  },
+  {
+   "index": 31,
+   "name": "31_talk_dialogue",
+   "file": "shots/31_talk_dialogue.png.b64",
+   "sha256_file": "shots/31_talk_dialogue.png.sha256",
+   "sha256": "12ecf218318c3937e2c429d2d9d25f4ab60a706033e1e61bf3ee12e7f0a2b462",
+   "bytes": 707233,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 72.04,
+   "nonblack_ratio": 0.8251,
+   "source_shot": "199_126_search_talk_d2.png",
+   "category": "search",
+   "state": "E Talk at the hall spot: dialogue scene 'Bottoms up.' (Fam close-up); golden 152_search_talk_d1 MAD 0.0020",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "152_search_talk_d1.png",
+     "mad": 0.00193
+    },
+    {
+     "ref": "030_walk_03.png",
+     "mad": 0.13173
+    },
+    {
+     "ref": "142_continue_load3.png",
+     "mad": 0.19543
+    },
+    {
+     "ref": "157_search_talk_c4.png",
+     "mad": 0.19663
+    }
+   ],
+   "golden_best": {
+    "ref": "152_search_talk_d1.png",
+    "mad": 0.00193
+   }
+  },
+  {
+   "index": 32,
+   "name": "32_talk_choices",
+   "file": "shots/32_talk_choices.png.b64",
+   "sha256_file": "shots/32_talk_choices.png.sha256",
+   "sha256": "a94983a97690ea14ce1c2ca437249a1b06964f4c5f10312c3997ef1719639c5f",
+   "bytes": 693735,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 74.712,
+   "nonblack_ratio": 0.8288,
+   "source_shot": "201_128_search_talk_c2.png",
+   "category": "search",
+   "state": "Talk menu choices over 'Bottoms up.': Challenge Femme / Continue Exploring / One Drink, One Chat",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "152_search_talk_d1.png",
+     "mad": 0.01837
+    },
+    {
+     "ref": "030_walk_03.png",
+     "mad": 0.132
+    },
+    {
+     "ref": "149_explore_w3.png",
+     "mad": 0.19292
+    },
+    {
+     "ref": "142_continue_load3.png",
+     "mad": 0.1954
+    }
+   ],
+   "golden_best": {
+    "ref": "152_search_talk_d1.png",
+    "mad": 0.01837
+   }
+  },
+  {
+   "index": 33,
+   "name": "33_talk_drink_choose",
+   "file": "shots/33_talk_drink_choose.png.b64",
+   "sha256_file": "shots/33_talk_drink_choose.png.sha256",
+   "sha256": "4b692876e8eeebdf9d8068c45e4fa270439abd69393076ecef1212573e52b0f7",
+   "bytes": 700724,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 47.42,
+   "nonblack_ratio": 0.8151,
+   "source_shot": "203_130_search_talk_c4.png",
+   "category": "search",
+   "state": "Talk 'One Drink, One Chat' bar scene (Fam behind 3 pink glasses with red ? icon, Choose); golden 157_search_talk_c4 MAD 0.0034. The merchant 'Choose' bar UI (golden 162_search_bar_choose5) was not reached",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "157_search_talk_c4.png",
+     "mad": 0.00339
+    },
+    {
+     "ref": "082_drink_viewstatus.png",
+     "mad": 0.07179
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.10425
+    },
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.11036
+    }
+   ],
+   "golden_best": {
+    "ref": "157_search_talk_c4.png",
+    "mad": 0.00339
+   }
+  },
+  {
+   "index": 34,
+   "name": "34_return_to_explore",
+   "file": "shots/34_return_to_explore.png.b64",
+   "sha256_file": "shots/34_return_to_explore.png.sha256",
+   "sha256": "e5b96dec4d40e10ec007b3831c927feece270414bfc0de953d97301e5126892c",
+   "bytes": 766366,
+   "width": 960,
+   "height": 540,
+   "mean_luma": 36.223,
+   "nonblack_ratio": 0.6988,
+   "source_shot": "215_searchres_07.png",
+   "category": "search",
+   "state": "After repeated Choose clicks returned to hall exploration without reaching golden 162_search_bar_choose5; final live shot before ctl exit (nearest golden 142_continue_load3 MAD 0.0144)",
+   "note": "",
+   "golden_top": [
+    {
+     "ref": "142_continue_load3.png",
+     "mad": 0.01438
+    },
+    {
+     "ref": "005_after_splash_wait2.png",
+     "mad": 0.0894
+    },
+    {
+     "ref": "144_deception_click_b.png",
+     "mad": 0.09156
+    },
+    {
+     "ref": "012_settings_language.png",
+     "mad": 0.10482
+    }
+   ],
+   "golden_best": {
+    "ref": "142_continue_load3.png",
+    "mad": 0.01438
+   }
+  }
+ ],
+ "all_shots": [
+  {
+   "shot": "001_boot_probe.png",
+   "bytes": 56080,
+   "sha256": "6bd0e8476dbb453b6b04be5ba7ea2f59357951031a6f924c52cff472258d1808",
+   "mean_luma": 7.249,
+   "nonblack_ratio": 0.0682,
+   "best_ref": "002_probe_02.png",
+   "best_mad": 0.00353
+  },
+  {
+   "shot": "002_langsel_00.png",
+   "bytes": 55336,
+   "sha256": "cdf084a19a1017418b10dc621dd10fe555a51347df73cdb070a16822d83ebfed",
+   "mean_luma": 7.059,
+   "nonblack_ratio": 0.0669,
+   "best_ref": "002_probe_02.png",
+   "best_mad": 0.00453
+  },
+  {
+   "shot": "003_01_lang_select.png",
+   "bytes": 55001,
+   "sha256": "0ac70f8dd77dc5aa7847bb9c8487d01af81608afe060fa22152e7cd060910d86",
+   "mean_luma": 8.11,
+   "nonblack_ratio": 0.074,
+   "best_ref": "002_probe_02.png",
+   "best_mad": 0.00661
+  },
+  {
+   "shot": "004_splash_00.png",
+   "bytes": 61827,
+   "sha256": "90d82d3b96706a6dfb7d3fd1d84642689012c50766f6d349585ee2083faaf624",
+   "mean_luma": 248.843,
+   "nonblack_ratio": 1.0,
+   "best_ref": "003_after_lang_confirm.png",
+   "best_mad": 0.00317
+  },
+  {
+   "shot": "005_02_boot_splash.png",
+   "bytes": 61822,
+   "sha256": "cb8764e0b6463e62f9a00fc3b5880bea31971b42316b58da5c5da0c055bcdbde",
+   "mean_luma": 248.843,
+   "nonblack_ratio": 1.0,
+   "best_ref": "003_after_lang_confirm.png",
+   "best_mad": 0.00317
+  },
+  {
+   "shot": "006_logo1_00.png",
+   "bytes": 61843,
+   "sha256": "95932dcda964a9fe87ce455cd84cc509ea601b11c3ba8ec505e08cd94c34737c",
+   "mean_luma": 248.843,
+   "nonblack_ratio": 1.0,
+   "best_ref": "003_after_lang_confirm.png",
+   "best_mad": 0.00317
+  },
+  {
+   "shot": "007_logo1_01.png",
+   "bytes": 671377,
+   "sha256": "93bd9b0100272f244c109b21da48a0ff338e25e75dd55aa6e73d61f53be72128",
+   "mean_luma": 70.977,
+   "nonblack_ratio": 0.6386,
+   "best_ref": "030_walk_03.png",
+   "best_mad": 0.164
+  },
+  {
+   "shot": "008_logo1_02.png",
+   "bytes": 671377,
+   "sha256": "93bd9b0100272f244c109b21da48a0ff338e25e75dd55aa6e73d61f53be72128",
+   "mean_luma": 70.977,
+   "nonblack_ratio": 0.6386,
+   "best_ref": "030_walk_03.png",
+   "best_mad": 0.164
+  },
+  {
+   "shot": "009_logo1_03.png",
+   "bytes": 671377,
+   "sha256": "93bd9b0100272f244c109b21da48a0ff338e25e75dd55aa6e73d61f53be72128",
+   "mean_luma": 70.977,
+   "nonblack_ratio": 0.6386,
+   "best_ref": "030_walk_03.png",
+   "best_mad": 0.164
+  },
+  {
+   "shot": "010_logo1_04.png",
+   "bytes": 333809,
+   "sha256": "ddee90d8405050f261222d03a75c0a703d3242c7f9d301a64fb5f7f816e6f150",
+   "mean_luma": 39.511,
+   "nonblack_ratio": 0.4316,
+   "best_ref": "005_after_splash_wait2.png",
+   "best_mad": 0.12918
+  },
+  {
+   "shot": "011_logo1_05.png",
+   "bytes": 382381,
+   "sha256": "45743d2e007e7f1f91a02f6a52ebba02876a46eecb5b540bb236e1a6c367baaa",
+   "mean_luma": 42.293,
+   "nonblack_ratio": 0.4332,
+   "best_ref": "005_after_splash_wait2.png",
+   "best_mad": 0.13552
+  },
+  {
+   "shot": "012_logo1_06.png",
+   "bytes": 382381,
+   "sha256": "45743d2e007e7f1f91a02f6a52ebba02876a46eecb5b540bb236e1a6c367baaa",
+   "mean_luma": 42.293,
+   "nonblack_ratio": 0.4332,
+   "best_ref": "005_after_splash_wait2.png",
+   "best_mad": 0.13552
+  },
+  {
+   "shot": "013_logo1_07.png",
+   "bytes": 771844,
+   "sha256": "b0a4181f3aa1f65bf6cff1b66ba5953d0a593f4f58e32c82b3a3dd96f05e068c",
+   "mean_luma": 31.204,
+   "nonblack_ratio": 0.6926,
+   "best_ref": "005_after_splash_wait2.png",
+   "best_mad": 0.06308
+  },
+  {
+   "shot": "014_logo1_08.png",
+   "bytes": 771844,
+   "sha256": "b0a4181f3aa1f65bf6cff1b66ba5953d0a593f4f58e32c82b3a3dd96f05e068c",
+   "mean_luma": 31.204,
+   "nonblack_ratio": 0.6926,
+   "best_ref": "005_after_splash_wait2.png",
+   "best_mad": 0.06308
+  },
+  {
+   "shot": "015_logo1_09.png",
+   "bytes": 342681,
+   "sha256": "564e479ce78f744f89716314743a477a3c1510cb383d49adf1152148df5e75e4",
+   "mean_luma": 54.258,
+   "nonblack_ratio": 0.7835,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.10602
+  },
+  {
+   "shot": "016_logo1_10.png",
+   "bytes": 641871,
+   "sha256": "b872fc000c4f65bbdbe4943e8220c5d92ccc6ddcc1ccd5d7135a9f408bbaa7b2",
+   "mean_luma": 58.862,
+   "nonblack_ratio": 0.8865,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.1078
+  },
+  {
+   "shot": "017_logo1_11.png",
+   "bytes": 641871,
+   "sha256": "b872fc000c4f65bbdbe4943e8220c5d92ccc6ddcc1ccd5d7135a9f408bbaa7b2",
+   "mean_luma": 58.862,
+   "nonblack_ratio": 0.8865,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.1078
+  },
+  {
+   "shot": "018_logo1_12.png",
+   "bytes": 641871,
+   "sha256": "b872fc000c4f65bbdbe4943e8220c5d92ccc6ddcc1ccd5d7135a9f408bbaa7b2",
+   "mean_luma": 58.862,
+   "nonblack_ratio": 0.8865,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.1078
+  },
+  {
+   "shot": "019_logo1_13.png",
+   "bytes": 535137,
+   "sha256": "1c4e81ac6aa01179ef38c72eeebc4c45403eee604f01572a5e2b62587f2be664",
+   "mean_luma": 39.819,
+   "nonblack_ratio": 0.9212,
+   "best_ref": "006_video_05.png",
+   "best_mad": 0.01165
+  },
+  {
+   "shot": "020_03_boot_logo1.png",
+   "bytes": 566837,
+   "sha256": "1f7d67633381d57e8fea6d3aebce39d7542cd9c8810d1c9cf87b5547c13044bc",
+   "mean_luma": 41.562,
+   "nonblack_ratio": 0.9223,
+   "best_ref": "139_title_after_save_b.png",
+   "best_mad": 0.01049
+  },
+  {
+   "shot": "021_logo2_00.png",
+   "bytes": 568665,
+   "sha256": "da2b2dbc9f07f80dc3852a0484d96eb47dc7a25a9f8d88b06479d0d2962789ed",
+   "mean_luma": 40.519,
+   "nonblack_ratio": 0.9212,
+   "best_ref": "006_video_05.png",
+   "best_mad": 0.00921
+  },
+  {
+   "shot": "022_04_boot_logo2.png",
+   "bytes": 592660,
+   "sha256": "7761a484db5479eeb3c93af52f10ec35d05333162b442a6e653d4b7fe0ade3f9",
+   "mean_luma": 41.664,
+   "nonblack_ratio": 0.9212,
+   "best_ref": "006_video_05.png",
+   "best_mad": 0.01481
+  },
+  {
+   "shot": "023_title_00.png",
+   "bytes": 560889,
+   "sha256": "d29f8e7947ab83f684f475095d91bb4362d54dd7aa8f5822881632b83d140eb9",
+   "mean_luma": 39.874,
+   "nonblack_ratio": 0.921,
+   "best_ref": "006_video_05.png",
+   "best_mad": 0.01035
+  },
+  {
+   "shot": "024_05_title.png",
+   "bytes": 561441,
+   "sha256": "25254fb3c20b042bd02df9488b686f10bb5873b1040096ee1d6ba213c347f43d",
+   "mean_luma": 40.765,
+   "nonblack_ratio": 0.9217,
+   "best_ref": "006_video_05.png",
+   "best_mad": 0.01391
+  },
+  {
+   "shot": "025_setgen_00.png",
+   "bytes": 351972,
+   "sha256": "f5bf3280d5bbdf4c6588433960e4ab6006d9fc37e851b8c3f151edaa0fd23e22",
+   "mean_luma": 35.315,
+   "nonblack_ratio": 0.6433,
+   "best_ref": "010_settings_from_title.png",
+   "best_mad": 0.00065
+  },
+  {
+   "shot": "026_06_settings_general.png",
+   "bytes": 353658,
+   "sha256": "4f8f28de5184cda791b0f302ae4fc695461645ab9f1853c5e941e1d2d5628108",
+   "mean_luma": 35.192,
+   "nonblack_ratio": 0.6327,
+   "best_ref": "010_settings_from_title.png",
+   "best_mad": 0.00203
+  },
+  {
+   "shot": "027_07_settings_sound.png",
+   "bytes": 363664,
+   "sha256": "fd73315c8216fc10e1411de82ae9f0b59014002e25a645ba0a03f6abbb7697d6",
+   "mean_luma": 37.887,
+   "nonblack_ratio": 0.7554,
+   "best_ref": "012_settings_language.png",
+   "best_mad": 0.02505
+  },
+  {
+   "shot": "028_setlang_00.png",
+   "bytes": 407307,
+   "sha256": "52d9254acf5a72baa2e5b86ee6ebcb341a669dec4e887151b654565413461360",
+   "mean_luma": 41.279,
+   "nonblack_ratio": 0.8265,
+   "best_ref": "012_settings_language.png",
+   "best_mad": 0.00029
+  },
+  {
+   "shot": "029_08_settings_language.png",
+   "bytes": 407626,
+   "sha256": "c1ea17ff1f255860c9bfbe9e7ca7f803ef4960d47af8de853530d55f54501b82",
+   "mean_luma": 41.417,
+   "nonblack_ratio": 0.8335,
+   "best_ref": "012_settings_language.png",
+   "best_mad": 0.00088
+  },
+  {
+   "shot": "030_backtitle_00.png",
+   "bytes": 412041,
+   "sha256": "54ab0c22196370eae59d64359ecec62df49cf46976aa8c18e86ce9fdd5a0b064",
+   "mean_luma": 40.785,
+   "nonblack_ratio": 0.823,
+   "best_ref": "012_settings_language.png",
+   "best_mad": 0.00264
+  },
+  {
+   "shot": "031_backtitle_01.png",
+   "bytes": 573597,
+   "sha256": "2c2ad8bd1f842497f2a65f59325b4302ef89c9493c0f92b002e616017179f669",
+   "mean_luma": 41.065,
+   "nonblack_ratio": 0.9224,
+   "best_ref": "139_title_after_save_b.png",
+   "best_mad": 0.00778
+  },
+  {
+   "shot": "032_09_title_after_settings.png",
+   "bytes": 557140,
+   "sha256": "76f86a45548c9fd161b669a6e5a13e26beda32f84b07a75324ff1c8d8c4a5dfa",
+   "mean_luma": 38.675,
+   "nonblack_ratio": 0.9208,
+   "best_ref": "006_video_05.png",
+   "best_mad": 0.01456
+  },
+  {
+   "shot": "033_newgame_00.png",
+   "bytes": 416703,
+   "sha256": "ded517c14e6d3fdcdecbfcddb13baed5b5a6333bbcb69cd07b574de40be89bec",
+   "mean_luma": 34.91,
+   "nonblack_ratio": 0.6795,
+   "best_ref": "014_after_newgame_click.png",
+   "best_mad": 0.00123
+  },
+  {
+   "shot": "034_10_difficulty.png",
+   "bytes": 415581,
+   "sha256": "f2180fb8860f4faac44f87ddf54929e37ea159ab7a269f9e206723cbcccf8083",
+   "mean_luma": 34.875,
+   "nonblack_ratio": 0.6785,
+   "best_ref": "014_after_newgame_click.png",
+   "best_mad": 0.00027
+  },
+  {
+   "shot": "035_quote_00.png",
+   "bytes": 116522,
+   "sha256": "9d507ecd580781d406d9178ce503805a00d84da7af2a5ca1ae03c37cda21c295",
+   "mean_luma": 8.162,
+   "nonblack_ratio": 0.1565,
+   "best_ref": "021_after_skip_story.png",
+   "best_mad": 0.02656
+  },
+  {
+   "shot": "036_quote_01.png",
+   "bytes": 321818,
+   "sha256": "49b40f872fbd90b5057a799a34070d96574eb8a3010920bd23b76d11b8cfc4a1",
+   "mean_luma": 21.931,
+   "nonblack_ratio": 0.494,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 1e-05
+  },
+  {
+   "shot": "037_11_opening_quote.png",
+   "bytes": 321824,
+   "sha256": "9bd2ea5c684911d65cc55e2f30d9d52364c15ef0acfcd1c10ee41bde1d1f954f",
+   "mean_luma": 21.932,
+   "nonblack_ratio": 0.494,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.0
+  },
+  {
+   "shot": "038_12_story_cg_page2.png",
+   "bytes": 314349,
+   "sha256": "c1d30d6f53d3ac8819d42be4fda3b8e256b2f541641f1b3b4c20afc7bec694a0",
+   "mean_luma": 20.844,
+   "nonblack_ratio": 0.491,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.00469
+  },
+  {
+   "shot": "039_13_story_cg_page3.png",
+   "bytes": 322495,
+   "sha256": "d46e043d5f9681886fbf9625065ced7ed3308fce8f41c5e3040f522516bd6c1c",
+   "mean_luma": 22.432,
+   "nonblack_ratio": 0.4949,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.00277
+  },
+  {
+   "shot": "040_14_story_black_skip.png",
+   "bytes": 201871,
+   "sha256": "4315ea78773b1383af8c8390bd9bde3b1fed2585f0fdfd1e06cf3dd72a996dab",
+   "mean_luma": 13.01,
+   "nonblack_ratio": 0.3459,
+   "best_ref": "121_after_level_ok2.png",
+   "best_mad": 0.01692
+  },
+  {
+   "shot": "041_skipdlg_00.png",
+   "bytes": 102813,
+   "sha256": "0647f79751965a093e4b0186bca480479e624c4191e660aa5fd71e722add5418",
+   "mean_luma": 8.859,
+   "nonblack_ratio": 0.1229,
+   "best_ref": "021_after_skip_story.png",
+   "best_mad": 0.0006
+  },
+  {
+   "shot": "042_15_skip_confirm_dialog.png",
+   "bytes": 102853,
+   "sha256": "3e1d1d6364264d1efe9f2292f23a5ae8add1e115da86e970b7a57d8993f07ec8",
+   "mean_luma": 8.859,
+   "nonblack_ratio": 0.1229,
+   "best_ref": "021_after_skip_story.png",
+   "best_mad": 0.0006
+  },
+  {
+   "shot": "043_16_event_skipped.png",
+   "bytes": 243519,
+   "sha256": "20fe9f2ea6705cdafca7f1af5b56092c3e7a7400ad3a9deea137ba54940eb952",
+   "mean_luma": 17.04,
+   "nonblack_ratio": 0.468,
+   "best_ref": "121_after_level_ok2.png",
+   "best_mad": 0.02307
+  },
+  {
+   "shot": "044_17_post_skip_fade.png",
+   "bytes": 376818,
+   "sha256": "31ca115fb0a5e04a155186c0afb405a5d13e2474bf84d8f11e70981f9e30ba9f",
+   "mean_luma": 10.706,
+   "nonblack_ratio": 0.2334,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.04199
+  },
+  {
+   "shot": "045_18_bar_intro_page1.png",
+   "bytes": 379212,
+   "sha256": "61665fc0b477bf3fb547b4fcddd9677417a7ed56b712f52df83a5f0988fb14cd",
+   "mean_luma": 10.868,
+   "nonblack_ratio": 0.2345,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.04262
+  },
+  {
+   "shot": "046_19_bar_intro_page2.png",
+   "bytes": 381769,
+   "sha256": "a1b7671da789a2011eec0e55412adbf3b7985225c839b3c6be4d79dbab5a7964",
+   "mean_luma": 11.092,
+   "nonblack_ratio": 0.2401,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.0435
+  },
+  {
+   "shot": "047_20_bar_intro_page3.png",
+   "bytes": 381240,
+   "sha256": "3ff80424453412697127a8b2f04954c9547d6e452a8bf48b2f34137491324349",
+   "mean_luma": 11.265,
+   "nonblack_ratio": 0.2411,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.04418
+  },
+  {
+   "shot": "048_21_bar_walk1.png",
+   "bytes": 352894,
+   "sha256": "0400b8dc321fdde1c9a575155a272ec2198af37db2b1ee364482ee06f8b75408",
+   "mean_luma": 11.774,
+   "nonblack_ratio": 0.2392,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.04617
+  },
+  {
+   "shot": "049_22_bar_walk2.png",
+   "bytes": 534792,
+   "sha256": "d8e10216e8db3cd981b7d7813ab35f455399802d39bb364f6ed3a3aef91b90bc",
+   "mean_luma": 20.234,
+   "nonblack_ratio": 0.4223,
+   "best_ref": "002_probe_02.png",
+   "best_mad": 0.07807
+  },
+  {
+   "shot": "050_famcg_00.png",
+   "bytes": 1586,
+   "sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+   "mean_luma": 0.0,
+   "nonblack_ratio": 0.0,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.0
+  },
+  {
+   "shot": "051_famcg_01.png",
+   "bytes": 846816,
+   "sha256": "64c3e8328b0bd59d09f3e9052642b294dbb0ea10d5be76359f99f96ca156a90a",
+   "mean_luma": 62.794,
+   "nonblack_ratio": 0.7709,
+   "best_ref": "030_walk_03.png",
+   "best_mad": 0.00865
+  },
+  {
+   "shot": "052_23_fam_intro_cg.png",
+   "bytes": 876883,
+   "sha256": "f89480f60596642c7eabd1c4fe3be852ffcc9772981f1018dd7370cd63fa32df",
+   "mean_luma": 68.436,
+   "nonblack_ratio": 0.8296,
+   "best_ref": "030_walk_03.png",
+   "best_mad": 0.02597
+  },
+  {
+   "shot": "053_24_fam_dialog_p2.png",
+   "bytes": 838031,
+   "sha256": "22fc9ee085400e6804b43d8608615e4cccff1d53afabe34a2ac2d1ea01c00164",
+   "mean_luma": 62.185,
+   "nonblack_ratio": 0.766,
+   "best_ref": "030_walk_03.png",
+   "best_mad": 0.00581
+  },
+  {
+   "shot": "054_25_fam_dialog_p3.png",
+   "bytes": 876441,
+   "sha256": "a981a6cf34172e7fdb0d2cc7364d812a9305659d1284f0aba31da508c840bc7f",
+   "mean_luma": 68.587,
+   "nonblack_ratio": 0.8211,
+   "best_ref": "030_walk_03.png",
+   "best_mad": 0.02459
+  },
+  {
+   "shot": "055_26_fam_dialog_p4.png",
+   "bytes": 734031,
+   "sha256": "be0db7edd083627127b5f2418a350fb327eb4239cb38daf47b3508f8c7a21731",
+   "mean_luma": 47.883,
+   "nonblack_ratio": 0.7552,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.04896
+  },
+  {
+   "shot": "056_27_fam_dialog_p5.png",
+   "bytes": 734966,
+   "sha256": "4f1d08439fdf7cfe96562c327f642e23b49b708ed75d3fb61284784eb5b3dc67",
+   "mean_luma": 47.562,
+   "nonblack_ratio": 0.7596,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.04464
+  },
+  {
+   "shot": "057_28_fam_after_p5.png",
+   "bytes": 752082,
+   "sha256": "6f54ef942835acbd6cac6e43737b899cd9a15973b375e82ffc3800ab5d198b70",
+   "mean_luma": 48.928,
+   "nonblack_ratio": 0.786,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.04209
+  },
+  {
+   "shot": "058_29_after_choose_click.png",
+   "bytes": 746847,
+   "sha256": "73577c2f4cef4aea7b43513171d3a16d7b2b487c5f70dd7dbc693be58efa0f68",
+   "mean_luma": 48.728,
+   "nonblack_ratio": 0.7849,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.04202
+  },
+  {
+   "shot": "059_30_after_choose_click2.png",
+   "bytes": 721510,
+   "sha256": "4d53617d1059270937e4ef59d33405304c7bab50f51efb24fc342128f5ba7b02",
+   "mean_luma": 46.217,
+   "nonblack_ratio": 0.7453,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.0478
+  },
+  {
+   "shot": "060_31_after_glass_click.png",
+   "bytes": 707989,
+   "sha256": "c81580809c5b8136c6ab7ab0d976387475faa04af6e076b4b308fd8c40888708",
+   "mean_luma": 44.718,
+   "nonblack_ratio": 0.7302,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.05141
+  },
+  {
+   "shot": "061_32_after_glass_then_choose.png",
+   "bytes": 704149,
+   "sha256": "9defcec03a0e1a93cca66a54ec0c84acfc8d96fdf2cd916278c72e9315c73183",
+   "mean_luma": 44.621,
+   "nonblack_ratio": 0.7307,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.05217
+  },
+  {
+   "shot": "062_33_choose_center.png",
+   "bytes": 735740,
+   "sha256": "3bf7a5245946eae9545d2d6e9c3cb02158ebda551fd6049eaf8e0c07a087c478",
+   "mean_luma": 47.728,
+   "nonblack_ratio": 0.7594,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.04526
+  },
+  {
+   "shot": "063_34_enter_after_choose.png",
+   "bytes": 754049,
+   "sha256": "74ea76374ca1244e7eb9af17acb785b719ee1aa50114714eff45515c390e5b0f",
+   "mean_luma": 49.297,
+   "nonblack_ratio": 0.7974,
+   "best_ref": "082_drink_viewstatus.png",
+   "best_mad": 0.04122
+  },
+  {
+   "shot": "064_35_glass_dblclick.png",
+   "bytes": 697385,
+   "sha256": "c98cc42263533b73984e4ed25ce2bed23e6828b6fa1514bd2b190482e1bf4772",
+   "mean_luma": 58.492,
+   "nonblack_ratio": 0.7342,
+   "best_ref": "094_turn2_viewhand.png",
+   "best_mad": 0.10105
+  },
+  {
+   "shot": "065_36_enter_on_glass.png",
+   "bytes": 728206,
+   "sha256": "01acb87e7f74e54bc407324c3f6f5d696129fd1ada74b84933ede1f27cd8a774",
+   "mean_luma": 62.989,
+   "nonblack_ratio": 0.7902,
+   "best_ref": "094_turn2_viewhand.png",
+   "best_mad": 0.09669
+  },
+  {
+   "shot": "066_37_after_toast_click.png",
+   "bytes": 337254,
+   "sha256": "02e037766fa4e15d6462cc93b1fb33964eb6dd91c7a5a4e050098a1e10fb13ad",
+   "mean_luma": 24.697,
+   "nonblack_ratio": 0.5485,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.04199
+  },
+  {
+   "shot": "067_38_bar_idle_probe.png",
+   "bytes": 524258,
+   "sha256": "67a2c52522364c9b070679ce8d394713346385ac875a8fd079d5d958c27e1a90",
+   "mean_luma": 53.494,
+   "nonblack_ratio": 0.6952,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00217
+  },
+  {
+   "shot": "068_39_dlg_c1.png",
+   "bytes": 522210,
+   "sha256": "afdb827669c0a4089377015f3f1e6f7cbff1540eeff727bb7b211fc08b272b39",
+   "mean_luma": 53.183,
+   "nonblack_ratio": 0.6936,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00339
+  },
+  {
+   "shot": "069_40_dlg_c2.png",
+   "bytes": 525092,
+   "sha256": "ff8fbfc6f4585409ffd243ea2a3192b7c979ec5342ce45694c6285ee97aacad1",
+   "mean_luma": 53.716,
+   "nonblack_ratio": 0.6963,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00253
+  },
+  {
+   "shot": "070_41_dlg_c3.png",
+   "bytes": 522584,
+   "sha256": "ff30c9feef0cf2ed50be94d8d1a9ebcc88a3e0919cc3a2af0410990e2411c2a5",
+   "mean_luma": 53.221,
+   "nonblack_ratio": 0.6938,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00354
+  },
+  {
+   "shot": "071_42_dlg_c4.png",
+   "bytes": 530194,
+   "sha256": "65c7ac3027a1b85235d94ca7e1333847ef30ea49e858be807f633597b0523c55",
+   "mean_luma": 55.357,
+   "nonblack_ratio": 0.7049,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00558
+  },
+  {
+   "shot": "072_baridle_00.png",
+   "bytes": 522988,
+   "sha256": "c083faceff09d7b90bf1cf640ea7eed6aa17a68546d57f9a31d239ae10e4b2d2",
+   "mean_luma": 53.265,
+   "nonblack_ratio": 0.694,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00331
+  },
+  {
+   "shot": "073_baridle_01.png",
+   "bytes": 527805,
+   "sha256": "9cbc651d5b712497dc5c5819331469f4cddc928f0b45d76acb6177655bc5f89c",
+   "mean_luma": 54.357,
+   "nonblack_ratio": 0.6996,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00241
+  },
+  {
+   "shot": "074_baridle_02.png",
+   "bytes": 522933,
+   "sha256": "17c8c28c578ad1760ef765bf0d7e818aa535287dd962b9e20ac4d39625b5794f",
+   "mean_luma": 53.259,
+   "nonblack_ratio": 0.694,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00321
+  },
+  {
+   "shot": "075_baridle_03.png",
+   "bytes": 527735,
+   "sha256": "19e8d1e4b7c33756a397a19deaae4fbfc7c11b9c96fb3794f27234d930cd1a11",
+   "mean_luma": 54.353,
+   "nonblack_ratio": 0.6996,
+   "best_ref": "043_event_drink_a.png",
+   "best_mad": 0.00194
+  },
+  {
+   "shot": "076_baridle_04.png",
+   "bytes": 201871,
+   "sha256": "4315ea78773b1383af8c8390bd9bde3b1fed2585f0fdfd1e06cf3dd72a996dab",
+   "mean_luma": 13.01,
+   "nonblack_ratio": 0.3459,
+   "best_ref": "121_after_level_ok2.png",
+   "best_mad": 0.01692
+  },
+  {
+   "shot": "077_baridle_05.png",
+   "bytes": 307171,
+   "sha256": "5ef67be78250b09be9671b9f1e8aeb351cc526020e2516b5b2be0131918659cf",
+   "mean_luma": 29.343,
+   "nonblack_ratio": 0.5253,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.03975
+  },
+  {
+   "shot": "078_baridle_06.png",
+   "bytes": 299121,
+   "sha256": "6d9cc5d2e9f7eb318cb951ee8a5595fe0a46a5303260b49a86ffadb0ad975762",
+   "mean_luma": 34.148,
+   "nonblack_ratio": 0.533,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.05879
+  },
+  {
+   "shot": "079_baridle_07.png",
+   "bytes": 295740,
+   "sha256": "3b62b57144406533f959b780b12ef9ee5318d325fd0a7255fb647093d76aa635",
+   "mean_luma": 49.265,
+   "nonblack_ratio": 0.5971,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11789
+  },
+  {
+   "shot": "080_baridle_08.png",
+   "bytes": 295768,
+   "sha256": "97a580a2f90c86c5fd2ba88f4b2ddab1936e5f2354226697f935fef057aaf52e",
+   "mean_luma": 49.316,
+   "nonblack_ratio": 0.5984,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.1181
+  },
+  {
+   "shot": "081_baridle_09.png",
+   "bytes": 296922,
+   "sha256": "e8bdaceada1ff0ab7c1fca387100e30412a414b824959fff4b4bbd8251a5a3a1",
+   "mean_luma": 49.443,
+   "nonblack_ratio": 0.5985,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11859
+  },
+  {
+   "shot": "082_baridle_10.png",
+   "bytes": 295769,
+   "sha256": "20ebe32e88a7077eb4bbc5edd948a4a9e6a5a32f194861c9516eccdc8683aeaf",
+   "mean_luma": 49.316,
+   "nonblack_ratio": 0.5984,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.1181
+  },
+  {
+   "shot": "083_baridle_11.png",
+   "bytes": 297862,
+   "sha256": "871167ac021d5fc4f9b8f911907a25b09cc0570794561659cd4beb29de9dd5fc",
+   "mean_luma": 49.241,
+   "nonblack_ratio": 0.5975,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11781
+  },
+  {
+   "shot": "084_44_after_refuse.png",
+   "bytes": 297862,
+   "sha256": "871167ac021d5fc4f9b8f911907a25b09cc0570794561659cd4beb29de9dd5fc",
+   "mean_luma": 49.241,
+   "nonblack_ratio": 0.5975,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11781
+  },
+  {
+   "shot": "085_baridle2_00.png",
+   "bytes": 296922,
+   "sha256": "e8bdaceada1ff0ab7c1fca387100e30412a414b824959fff4b4bbd8251a5a3a1",
+   "mean_luma": 49.443,
+   "nonblack_ratio": 0.5985,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11859
+  },
+  {
+   "shot": "086_baridle2_01.png",
+   "bytes": 295769,
+   "sha256": "20ebe32e88a7077eb4bbc5edd948a4a9e6a5a32f194861c9516eccdc8683aeaf",
+   "mean_luma": 49.316,
+   "nonblack_ratio": 0.5984,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.1181
+  },
+  {
+   "shot": "087_baridle2_02.png",
+   "bytes": 296922,
+   "sha256": "e8bdaceada1ff0ab7c1fca387100e30412a414b824959fff4b4bbd8251a5a3a1",
+   "mean_luma": 49.443,
+   "nonblack_ratio": 0.5985,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11859
+  },
+  {
+   "shot": "088_baridle2_03.png",
+   "bytes": 295769,
+   "sha256": "20ebe32e88a7077eb4bbc5edd948a4a9e6a5a32f194861c9516eccdc8683aeaf",
+   "mean_luma": 49.316,
+   "nonblack_ratio": 0.5984,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.1181
+  },
+  {
+   "shot": "089_baridle2_04.png",
+   "bytes": 297862,
+   "sha256": "871167ac021d5fc4f9b8f911907a25b09cc0570794561659cd4beb29de9dd5fc",
+   "mean_luma": 49.241,
+   "nonblack_ratio": 0.5975,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11781
+  },
+  {
+   "shot": "090_baridle2_05.png",
+   "bytes": 295740,
+   "sha256": "3b62b57144406533f959b780b12ef9ee5318d325fd0a7255fb647093d76aa635",
+   "mean_luma": 49.265,
+   "nonblack_ratio": 0.5971,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11789
+  },
+  {
+   "shot": "091_baridle2_06.png",
+   "bytes": 297861,
+   "sha256": "17fa366bb7c42dfa46f334046341d6567bdaeca2a5d362b3fbf10c448af752f6",
+   "mean_luma": 49.241,
+   "nonblack_ratio": 0.5975,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11781
+  },
+  {
+   "shot": "092_baridle2_07.png",
+   "bytes": 296922,
+   "sha256": "e8bdaceada1ff0ab7c1fca387100e30412a414b824959fff4b4bbd8251a5a3a1",
+   "mean_luma": 49.443,
+   "nonblack_ratio": 0.5985,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11859
+  },
+  {
+   "shot": "093_baridle2_08.png",
+   "bytes": 295769,
+   "sha256": "20ebe32e88a7077eb4bbc5edd948a4a9e6a5a32f194861c9516eccdc8683aeaf",
+   "mean_luma": 49.316,
+   "nonblack_ratio": 0.5984,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.1181
+  },
+  {
+   "shot": "094_baridle2_09.png",
+   "bytes": 296922,
+   "sha256": "e8bdaceada1ff0ab7c1fca387100e30412a414b824959fff4b4bbd8251a5a3a1",
+   "mean_luma": 49.443,
+   "nonblack_ratio": 0.5985,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11859
+  },
+  {
+   "shot": "095_45_after_refuse.png",
+   "bytes": 296922,
+   "sha256": "e8bdaceada1ff0ab7c1fca387100e30412a414b824959fff4b4bbd8251a5a3a1",
+   "mean_luma": 49.443,
+   "nonblack_ratio": 0.5985,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11859
+  },
+  {
+   "shot": "096_baridle3_00.png",
+   "bytes": 295740,
+   "sha256": "3b62b57144406533f959b780b12ef9ee5318d325fd0a7255fb647093d76aa635",
+   "mean_luma": 49.265,
+   "nonblack_ratio": 0.5971,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11789
+  },
+  {
+   "shot": "097_baridle3_01.png",
+   "bytes": 295769,
+   "sha256": "20ebe32e88a7077eb4bbc5edd948a4a9e6a5a32f194861c9516eccdc8683aeaf",
+   "mean_luma": 49.316,
+   "nonblack_ratio": 0.5984,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.1181
+  },
+  {
+   "shot": "098_baridle3_02.png",
+   "bytes": 296922,
+   "sha256": "e8bdaceada1ff0ab7c1fca387100e30412a414b824959fff4b4bbd8251a5a3a1",
+   "mean_luma": 49.443,
+   "nonblack_ratio": 0.5985,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11859
+  },
+  {
+   "shot": "099_baridle3_03.png",
+   "bytes": 295768,
+   "sha256": "97a580a2f90c86c5fd2ba88f4b2ddab1936e5f2354226697f935fef057aaf52e",
+   "mean_luma": 49.316,
+   "nonblack_ratio": 0.5984,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.1181
+  },
+  {
+   "shot": "100_baridle3_04.png",
+   "bytes": 297862,
+   "sha256": "871167ac021d5fc4f9b8f911907a25b09cc0570794561659cd4beb29de9dd5fc",
+   "mean_luma": 49.241,
+   "nonblack_ratio": 0.5975,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11781
+  },
+  {
+   "shot": "101_baridle3_05.png",
+   "bytes": 295740,
+   "sha256": "3b62b57144406533f959b780b12ef9ee5318d325fd0a7255fb647093d76aa635",
+   "mean_luma": 49.265,
+   "nonblack_ratio": 0.5971,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11789
+  },
+  {
+   "shot": "102_baridle3_06.png",
+   "bytes": 297862,
+   "sha256": "871167ac021d5fc4f9b8f911907a25b09cc0570794561659cd4beb29de9dd5fc",
+   "mean_luma": 49.241,
+   "nonblack_ratio": 0.5975,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11781
+  },
+  {
+   "shot": "103_baridle3_07.png",
+   "bytes": 295740,
+   "sha256": "3b62b57144406533f959b780b12ef9ee5318d325fd0a7255fb647093d76aa635",
+   "mean_luma": 49.265,
+   "nonblack_ratio": 0.5971,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11789
+  },
+  {
+   "shot": "104_baridle3_08.png",
+   "bytes": 295769,
+   "sha256": "20ebe32e88a7077eb4bbc5edd948a4a9e6a5a32f194861c9516eccdc8683aeaf",
+   "mean_luma": 49.316,
+   "nonblack_ratio": 0.5984,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.1181
+  },
+  {
+   "shot": "105_baridle3_09.png",
+   "bytes": 296922,
+   "sha256": "e8bdaceada1ff0ab7c1fca387100e30412a414b824959fff4b4bbd8251a5a3a1",
+   "mean_luma": 49.443,
+   "nonblack_ratio": 0.5985,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.11859
+  },
+  {
+   "shot": "106_46_after_okay_click.png",
+   "bytes": 306847,
+   "sha256": "9d27f7311796d2fcc92f43b6cf6ced2967bf9f37e74b5af1422ac2017cbc90eb",
+   "mean_luma": 40.373,
+   "nonblack_ratio": 0.5611,
+   "best_ref": "018_story_a1.png",
+   "best_mad": 0.083
+  },
+  {
+   "shot": "107_47_after_okay2.png",
+   "bytes": 747970,
+   "sha256": "cf58bde2922b3e55d0586eae209bd77a9848872d390baf8a083044484a35669c",
+   "mean_luma": 53.706,
+   "nonblack_ratio": 0.9312,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.09991
+  },
+  {
+   "shot": "108_48_after_c1.png",
+   "bytes": 754062,
+   "sha256": "b7bce555cb96c627460020413cc8f4c19b65cd6bdaa29c6e1328fb2998be00b0",
+   "mean_luma": 54.909,
+   "nonblack_ratio": 0.9305,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.10017
+  },
+  {
+   "shot": "109_49_skip_click.png",
+   "bytes": 171345,
+   "sha256": "0d32355d90568c5b0e9902c4977e3cc0d227c7dc73834bc8017c783034fb0fcf",
+   "mean_luma": 10.355,
+   "nonblack_ratio": 0.1229,
+   "best_ref": "021_after_skip_story.png",
+   "best_mad": 0.00564
+  },
+  {
+   "shot": "110_50_after_skip_yes.png",
+   "bytes": 598566,
+   "sha256": "a207df948f48d29f27682c02f709130b0261a6e264bb0cf01a70cc5bccf5414e",
+   "mean_luma": 31.903,
+   "nonblack_ratio": 0.8261,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.06076
+  },
+  {
+   "shot": "111_51_post_skip_wait.png",
+   "bytes": 629512,
+   "sha256": "3b9ed841b83fed8345e8a475fd0fc29d2b3cd20b7f785a3b40f7c582dafd739f",
+   "mean_luma": 32.102,
+   "nonblack_ratio": 0.593,
+   "best_ref": "005_after_splash_wait2.png",
+   "best_mad": 0.06985
+  },
+  {
+   "shot": "112_52_bar_round_now.png",
+   "bytes": 295518,
+   "sha256": "46b78bfce3f91964c1b202e87060c06e79ce9a97bd2bc2191f8cc94310a58f58",
+   "mean_luma": 20.548,
+   "nonblack_ratio": 0.4393,
+   "best_ref": "118_after_fade.png",
+   "best_mad": 0.04222
+  },
+  {
+   "shot": "113_53_bar_idle_after_tut.png",
+   "bytes": 688883,
+   "sha256": "8c91629e72c273f85a1fe60d853c571c07b3c6a6b93b1d93d27a448e7f63143e",
+   "mean_luma": 66.239,
+   "nonblack_ratio": 0.8067,
+   "best_ref": "058_bar_viewhand.png",
+   "best_mad": 0.01242
+  },
+  {
+   "shot": "114_54_bar_viewhand.png",
+   "bytes": 710334,
+   "sha256": "c6b60358b4144c1b27b936533384722d67366215414a49d1dd1e9634e4e66a4f",
+   "mean_luma": 68.072,
+   "nonblack_ratio": 0.8437,
+   "best_ref": "057_bar_idle_1.png",
+   "best_mad": 0.00815
+  },
+  {
+   "shot": "115_55_viewhand_settled.png",
+   "bytes": 683694,
+   "sha256": "ac4434767f342e7f4eae38d9b002f0c6c9232be1e7f2523b82d580e2c22e8153",
+   "mean_luma": 65.339,
+   "nonblack_ratio": 0.7989,
+   "best_ref": "058_bar_viewhand.png",
+   "best_mad": 0.0148
+  },
+  {
+   "shot": "116_56_deck_click.png",
+   "bytes": 711656,
+   "sha256": "a7f1a025a03b9335b2b6485755f417c04bf00d1cc5685fae4bd3770269d4f60e",
+   "mean_luma": 67.799,
+   "nonblack_ratio": 0.8423,
+   "best_ref": "057_bar_idle_1.png",
+   "best_mad": 0.00771
+  },
+  {
+   "shot": "117_57_change_click.png",
+   "bytes": 700406,
+   "sha256": "307c3318b9377bb8ec6b386cfcae501fdde9947a1bce8d9780824b5d0a3eb6c7",
+   "mean_luma": 68.744,
+   "nonblack_ratio": 0.8072,
+   "best_ref": "058_bar_viewhand.png",
+   "best_mad": 0.01557
+  },
+  {
+   "shot": "118_58_enter1.png",
+   "bytes": 689858,
+   "sha256": "979a85b8db147ef1773809260791e2046d54039043f34be34d93bdb9124cdef6",
+   "mean_luma": 67.218,
+   "nonblack_ratio": 0.8612,
+   "best_ref": "057_bar_idle_1.png",
+   "best_mad": 0.03218
+  },
+  {
+   "shot": "119_59_clickpanel.png",
+   "bytes": 727471,
+   "sha256": "be0ab36dac6bdc9f89c561473a6ef67baf687f3136ad4ab9867e75ce1db64a19",
+   "mean_luma": 60.713,
+   "nonblack_ratio": 0.8179,
+   "best_ref": "058_bar_viewhand.png",
+   "best_mad": 0.03785
+  },
+  {
+   "shot": "120_60_enter2.png",
+   "bytes": 654437,
+   "sha256": "6602dae362125932d2ea75d9ff5e25c00001134fc1fad3642f5c8e6c4597e5b1",
+   "mean_luma": 63.272,
+   "nonblack_ratio": 0.7956,
+   "best_ref": "058_bar_viewhand.png",
+   "best_mad": 0.0405
+  },
+  {
+   "shot": "121_61_lockin1.png",
+   "bytes": 704278,
+   "sha256": "50834567717a2a5f334d0c56641745299c9f81cd185f0660a27a12f21529838f",
+   "mean_luma": 67.036,
+   "nonblack_ratio": 0.7738,
+   "best_ref": "058_bar_viewhand.png",
+   "best_mad": 0.06893
+  },
+  {
+   "shot": "122_62_lockin1_wait.png",
+   "bytes": 719729,
+   "sha256": "464783d0367fb732b1c090430ae5097527b775b3f916244bee9e72a29438a77d",
+   "mean_luma": 51.6,
+   "nonblack_ratio": 0.7113,
+   "best_ref": "086_drink_choose_mid.png",
+   "best_mad": 0.01643
+  },
+  {
+   "shot": "123_63_drink_viewstatus.png",
+   "bytes": 713512,
+   "sha256": "f7cb9f796a24ac71a85cd3a2c5010252e8cd373084d506637eba6a49820d29ce",
+   "mean_luma": 52.903,
+   "nonblack_ratio": 0.7154,
+   "best_ref": "086_drink_choose_mid.png",
+   "best_mad": 0.01708
+  },
+  {
+   "shot": "124_64_drink_click_mid.png",
+   "bytes": 716633,
+   "sha256": "4b517f86860c24435105f17ef8f80fc042629e39eb88ff20ca362bcc97f16f27",
+   "mean_luma": 51.036,
+   "nonblack_ratio": 0.7032,
+   "best_ref": "086_drink_choose_mid.png",
+   "best_mad": 0.01588
+  },
+  {
+   "shot": "125_65_viewstatus_try2.png",
+   "bytes": 778510,
+   "sha256": "da2d24386726f820eb3eb04508d7082cbfc17c0b5536ea9379f34b605753e09e",
+   "mean_luma": 50.326,
+   "nonblack_ratio": 0.7242,
+   "best_ref": "094_turn2_viewhand.png",
+   "best_mad": 0.05071
+  },
+  {
+   "shot": "126_66_drink_back.png",
+   "bytes": 744063,
+   "sha256": "92269a55fcafe68ab195bbf0d3bb29a2cedce2cd723b1706bc6edbda001507d2",
+   "mean_luma": 55.418,
+   "nonblack_ratio": 0.755,
+   "best_ref": "086_drink_choose_mid.png",
+   "best_mad": 0.00558
+  },
+  {
+   "shot": "127_67_drink_glass_mid.png",
+   "bytes": 700135,
+   "sha256": "c6d6a3ffbe4b4136fd4b5d0f8f0209aa08011c43717ba22e647646749ffa8223",
+   "mean_luma": 61.059,
+   "nonblack_ratio": 0.7316,
+   "best_ref": "086_drink_choose_mid.png",
+   "best_mad": 0.06066
+  },
+  {
+   "shot": "128_68_drink_chosen.png",
+   "bytes": 740734,
+   "sha256": "6dc78f48da058cc9df7caa6cb3c040bddacb6efaf664038338d8bcac1702578b",
+   "mean_luma": 67.373,
+   "nonblack_ratio": 0.7398,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.09748
+  },
+  {
+   "shot": "129_69_drink_chosen_b.png",
+   "bytes": 737536,
+   "sha256": "cbae380a12a247b6d6cae5d498a3e1285fa5df5a93386136ba57b68932b39cd5",
+   "mean_luma": 66.665,
+   "nonblack_ratio": 0.7253,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.09828
+  },
+  {
+   "shot": "130_70_toast_click1.png",
+   "bytes": 709661,
+   "sha256": "b6993a04012c61c971bab02f60327b5969d29e9becede3e572471e5f9f9309b6",
+   "mean_luma": 67.977,
+   "nonblack_ratio": 0.8326,
+   "best_ref": "057_bar_idle_1.png",
+   "best_mad": 0.00845
+  },
+  {
+   "shot": "131_71_after_drink_confirm.png",
+   "bytes": 684703,
+   "sha256": "7d01cead24e10db8855ddaa91ce56414c35db6e88a93dd968670e6e3fc403849",
+   "mean_luma": 65.435,
+   "nonblack_ratio": 0.7977,
+   "best_ref": "057_bar_idle_1.png",
+   "best_mad": 0.01462
+  },
+  {
+   "shot": "132_72_after_drink_wait.png",
+   "bytes": 724250,
+   "sha256": "64ab3741a6648d82c183a464cbac8907a9762bbf84443733066f2bd04d1f74e4",
+   "mean_luma": 71.098,
+   "nonblack_ratio": 0.8331,
+   "best_ref": "058_bar_viewhand.png",
+   "best_mad": 0.0169
+  },
+  {
+   "shot": "133_73_after_drink_wait2.png",
+   "bytes": 710547,
+   "sha256": "70ba24d88637db775c0f5b403c1c1b425c1494d0c373fe1af0a3b1721a608aea",
+   "mean_luma": 67.933,
+   "nonblack_ratio": 0.8312,
+   "best_ref": "057_bar_idle_1.png",
+   "best_mad": 0.00903
+  },
+  {
+   "shot": "134_74_turn2_viewhand.png",
+   "bytes": 849429,
+   "sha256": "e739e9e5e9978d3dce3b8b8702c2184560edc1abc997ea0da172db551a4ebe5a",
+   "mean_luma": 54.368,
+   "nonblack_ratio": 0.7687,
+   "best_ref": "094_turn2_viewhand.png",
+   "best_mad": 0.01659
+  },
+  {
+   "shot": "135_75_turn2_viewhand_b.png",
+   "bytes": 843047,
+   "sha256": "e91f96b303dede0881a8da916704cc2f8fa1087f03cc0dbdb6976fcb0ed90e0d",
+   "mean_luma": 55.361,
+   "nonblack_ratio": 0.9404,
+   "best_ref": "094_turn2_viewhand.png",
+   "best_mad": 0.07174
+  },
+  {
+   "shot": "136_76_after_viewhand_back.png",
+   "bytes": 763366,
+   "sha256": "17f034936f4ea606dbbae1d88f0afbbe16f3d09f9fe996d18fb02151855b7c8a",
+   "mean_luma": 63.573,
+   "nonblack_ratio": 0.9396,
+   "best_ref": "058_bar_viewhand.png",
+   "best_mad": 0.08006
+  },
+  {
+   "shot": "137_77_turn2_lockin1.png",
+   "bytes": 734350,
+   "sha256": "4b2e81e968a3232537a800b551631f5e352ff2ad0ea5a9eecc4b28934c053d43",
+   "mean_luma": 56.962,
+   "nonblack_ratio": 0.7797,
+   "best_ref": "094_turn2_viewhand.png",
+   "best_mad": 0.07525
+  },
+  {
+   "shot": "138_78_turn2_lockin1_wait.png",
+   "bytes": 769673,
+   "sha256": "88919125614b1d8e3836b970b9d7ca04ebc5d468eee716745dac95deb7f45dc5",
+   "mean_luma": 57.462,
+   "nonblack_ratio": 0.7935,
+   "best_ref": "094_turn2_viewhand.png",
+   "best_mad": 0.06796
+  },
+  {
+   "shot": "139_79_turn2_lockin2.png",
+   "bytes": 697133,
+   "sha256": "849dd67dfad393966deba349bf56994d6cb9b9a139bb9872f2b93e55b39429a5",
+   "mean_luma": 53.739,
+   "nonblack_ratio": 0.9169,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.09765
+  },
+  {
+   "shot": "140_80_turn2_lockin2_wait.png",
+   "bytes": 725746,
+   "sha256": "401d3f83f10e344524dea6762ede40643f1bfccdd606519b101f4ca2739f5fcf",
+   "mean_luma": 52.255,
+   "nonblack_ratio": 0.7116,
+   "best_ref": "086_drink_choose_mid.png",
+   "best_mad": 0.01429
+  },
+  {
+   "shot": "141_81_turn2_glass_select.png",
+   "bytes": 718684,
+   "sha256": "df7fad705ba3d9d52ce0bf3d5a8654d1d0cedc85eba4e90b4b1fb360799effd7",
+   "mean_luma": 51.025,
+   "nonblack_ratio": 0.6979,
+   "best_ref": "086_drink_choose_mid.png",
+   "best_mad": 0.01813
+  },
+  {
+   "shot": "142_82_turn2_glass_sel.png",
+   "bytes": 772316,
+   "sha256": "dd08ffa452595d308be7eeb0931960bf3c0f74b854e2bed1bf676ac4579cac3a",
+   "mean_luma": 70.946,
+   "nonblack_ratio": 0.7875,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.10484
+  },
+  {
+   "shot": "143_83_turn2_choose.png",
+   "bytes": 735094,
+   "sha256": "46b2dd5932aa98ca273c59a85b926ab0dcd58f7553210519065108e51342992f",
+   "mean_luma": 68.901,
+   "nonblack_ratio": 0.7305,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.10186
+  },
+  {
+   "shot": "144_84_turn2_after_wait1.png",
+   "bytes": 738282,
+   "sha256": "435c81d2843afe7f4b075229fdcf6a7425efdd67d6c7f4f62c6e0a85564e8087",
+   "mean_luma": 69.44,
+   "nonblack_ratio": 0.7365,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.10222
+  },
+  {
+   "shot": "145_85_turn2_after_wait2.png",
+   "bytes": 759624,
+   "sha256": "e5e36d65770cf9c6b772422204027c073fd2cc4b1fd589f35f193007b7d6fd64",
+   "mean_luma": 61.994,
+   "nonblack_ratio": 0.7397,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.06112
+  },
+  {
+   "shot": "146_86_wait_4s.png",
+   "bytes": 794865,
+   "sha256": "06ae6ab558dc7131a6c62ea0add88ae40b2a69316c2509a9aeddfefbc98872f6",
+   "mean_luma": 54.094,
+   "nonblack_ratio": 0.7194,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.01054
+  },
+  {
+   "shot": "147_87_wait_8s.png",
+   "bytes": 815961,
+   "sha256": "832d544adacd8fe6a92f87ce04695b56a65ca3e0c0ebd14247764d1b5fe7567f",
+   "mean_luma": 56.75,
+   "nonblack_ratio": 0.7644,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.01467
+  },
+  {
+   "shot": "148_88_click1.png",
+   "bytes": 800436,
+   "sha256": "1c58179eb7ca0c38ea4acdbccfe99162aeb3cef970d158cf561a0d4987ffd26f",
+   "mean_luma": 54.214,
+   "nonblack_ratio": 0.7278,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.02228
+  },
+  {
+   "shot": "149_89_wait_after_click1.png",
+   "bytes": 776680,
+   "sha256": "1fa6ef62a15cbfd5bf574fccc0ad328125dd3185f95270993a5954dba63a1c1d",
+   "mean_luma": 51.06,
+   "nonblack_ratio": 0.692,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.02297
+  },
+  {
+   "shot": "150_pukedlg_00.png",
+   "bytes": 813639,
+   "sha256": "17c121288fe249fe76968a15b62849243edf6dbf590466f21d68f876f4994d1e",
+   "mean_luma": 60.041,
+   "nonblack_ratio": 0.7711,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.0531
+  },
+  {
+   "shot": "151_pukedlg_01.png",
+   "bytes": 3535,
+   "sha256": "8dc7f6ec37f887e2b9c5deef74f71f5d798b87b3130e8924672371ad68d25e43",
+   "mean_luma": 0.466,
+   "nonblack_ratio": 0.0024,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.00183
+  },
+  {
+   "shot": "152_pukedlg_02.png",
+   "bytes": 792227,
+   "sha256": "9977cf1f3c196a5f8513aeb4089937addc4fdf8cc5d47ace8a83eef8225ccbcb",
+   "mean_luma": 54.201,
+   "nonblack_ratio": 0.7159,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.04628
+  },
+  {
+   "shot": "153_pukedlg_03.png",
+   "bytes": 826875,
+   "sha256": "263f7a590adcd4a1712b333bef31fd27dda8cf8720f453d8e3aaf927ce790801",
+   "mean_luma": 58.151,
+   "nonblack_ratio": 0.775,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.05406
+  },
+  {
+   "shot": "154_pukedlg_04.png",
+   "bytes": 809924,
+   "sha256": "fa724760764ab038aebc455ca6e36eaea79205f2d1355a5d6bb40a9b112952a8",
+   "mean_luma": 57.064,
+   "nonblack_ratio": 0.7629,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.05132
+  },
+  {
+   "shot": "155_pukedlg_05.png",
+   "bytes": 774029,
+   "sha256": "78cfc017dbe64f6c4f50c81e93f0e13adac5eed1ac9cf1f4dba38a3104cc79e7",
+   "mean_luma": 52.984,
+   "nonblack_ratio": 0.696,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.04622
+  },
+  {
+   "shot": "156_pukedlg_06.png",
+   "bytes": 772480,
+   "sha256": "29436838cb7f933748bb1281555f3faa37dd91334eb6a3a528c6c64a9d16c1bb",
+   "mean_luma": 52.017,
+   "nonblack_ratio": 0.6945,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.04693
+  },
+  {
+   "shot": "157_pukedlg_07.png",
+   "bytes": 801261,
+   "sha256": "09f181e76db37bf6dffe8ff950b03eb3c6c473a465b82efc3a487e10175529b0",
+   "mean_luma": 56.011,
+   "nonblack_ratio": 0.7326,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.04782
+  },
+  {
+   "shot": "158_pukedlg_08.png",
+   "bytes": 804568,
+   "sha256": "c5ecb10b5f92700dccd8b5e9b389f8b65b995b3ebf662c9942bb6988160930cf",
+   "mean_luma": 55.429,
+   "nonblack_ratio": 0.7334,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.04917
+  },
+  {
+   "shot": "159_pukedlg_09.png",
+   "bytes": 819652,
+   "sha256": "3a04ce9e4be402415d1a1d59c88f67710dc37c70b7ed7c1f134865b73caefa4b",
+   "mean_luma": 58.195,
+   "nonblack_ratio": 0.7761,
+   "best_ref": "107_puke_wait1.png",
+   "best_mad": 0.05456
+  },
+  {
+   "shot": "160_pukedlg_10.png",
+   "bytes": 557797,
+   "sha256": "de9e1b4282a841a49efd23eddcc26c6e9603087dcabffbee665973b677a61122",
+   "mean_luma": 25.538,
+   "nonblack_ratio": 0.5087,
+   "best_ref": "005_after_splash_wait2.png",
+   "best_mad": 0.06196
+  },
+  {
+   "shot": "161_pukedlg_11.png",
+   "bytes": 224965,
+   "sha256": "5725da00e375aeb3fea6d05f1dd5378ee0421746ab74ce72235e96908db1cf30",
+   "mean_luma": 14.074,
+   "nonblack_ratio": 0.364,
+   "best_ref": "118_after_fade.png",
+   "best_mad": 0.03132
+  },
+  {
+   "shot": "162_pukedlg_12.png",
+   "bytes": 174063,
+   "sha256": "cc000a9cad9c616931fc56daf6fcecd44615272bad64d148a3617b103e7bc57c",
+   "mean_luma": 12.273,
+   "nonblack_ratio": 0.1958,
+   "best_ref": "118_after_fade.png",
+   "best_mad": 0.0
+  },
+  {
+   "shot": "163_90_postround_tutorial.png",
+   "bytes": 174063,
+   "sha256": "cc000a9cad9c616931fc56daf6fcecd44615272bad64d148a3617b103e7bc57c",
+   "mean_luma": 12.273,
+   "nonblack_ratio": 0.1958,
+   "best_ref": "118_after_fade.png",
+   "best_mad": 0.0
+  },
+  {
+   "shot": "164_91_after_level_ok.png",
+   "bytes": 225543,
+   "sha256": "5e4f3f9b71ff5b51ca72764b085f21cfd9579dcae4164ce9fe2494680621d826",
+   "mean_luma": 16.997,
+   "nonblack_ratio": 0.3807,
+   "best_ref": "121_after_level_ok2.png",
+   "best_mad": 0.0001
+  },
+  {
+   "shot": "165_92_level_screen.png",
+   "bytes": 225543,
+   "sha256": "5e4f3f9b71ff5b51ca72764b085f21cfd9579dcae4164ce9fe2494680621d826",
+   "mean_luma": 16.997,
+   "nonblack_ratio": 0.3807,
+   "best_ref": "121_after_level_ok2.png",
+   "best_mad": 0.0001
+  },
+  {
+   "shot": "166_93_after_level_screen.png",
+   "bytes": 1586,
+   "sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+   "mean_luma": 0.0,
+   "nonblack_ratio": 0.0,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.0
+  },
+  {
+   "shot": "167_94_after_level_settled.png",
+   "bytes": 774357,
+   "sha256": "d702593282387682ed96c8f3fd27f75468978870cf5ebaa5c0e3e5c407242742",
+   "mean_luma": 38.689,
+   "nonblack_ratio": 0.7495,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.03479
+  },
+  {
+   "shot": "168_95_ingame_pause1.png",
+   "bytes": 773189,
+   "sha256": "4440c0240bd5e27bcaa8f0c35f65d7b67f1f47940b8404c89675f93aacf546af",
+   "mean_luma": 38.844,
+   "nonblack_ratio": 0.75,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.03493
+  },
+  {
+   "shot": "169_96_ingame_pause_settled.png",
+   "bytes": 422258,
+   "sha256": "893c9aae92c7c51f631624719181a6f68a1bb0613be7a68e21a5e0566fe89b92",
+   "mean_luma": 40.796,
+   "nonblack_ratio": 0.8196,
+   "best_ref": "127_ingame_pause4.png",
+   "best_mad": 0.00132
+  },
+  {
+   "shot": "170_97_ingame_settings1.png",
+   "bytes": 362722,
+   "sha256": "04407f97f136f3fdf31b3331b4109c26eb227bde43b42bf0c6ae0ffac5d4c047",
+   "mean_luma": 34.862,
+   "nonblack_ratio": 0.6414,
+   "best_ref": "129_ingame_settings2.png",
+   "best_mad": 0.00147
+  },
+  {
+   "shot": "171_98_ingame_settings2.png",
+   "bytes": 362944,
+   "sha256": "7763ce069f306058b815982251adef82fc0ee96edf11138e6f5f070abd2add81",
+   "mean_luma": 34.856,
+   "nonblack_ratio": 0.6414,
+   "best_ref": "129_ingame_settings2.png",
+   "best_mad": 0.00022
+  },
+  {
+   "shot": "172_99_ingame_settings_sound.png",
+   "bytes": 362952,
+   "sha256": "c2de67a2b6d9b59985ffb4a78fc8ef60b4dcf02472e0213a6bd246a4d85e5485",
+   "mean_luma": 34.856,
+   "nonblack_ratio": 0.6414,
+   "best_ref": "129_ingame_settings2.png",
+   "best_mad": 0.00022
+  },
+  {
+   "shot": "173_100_ingame_settings_lang.png",
+   "bytes": 385036,
+   "sha256": "158034ed33ea09ff1513c615b6a5bd21b3528fe22de808fea0a1bbf1b50558d5",
+   "mean_luma": 38.01,
+   "nonblack_ratio": 0.7654,
+   "best_ref": "012_settings_language.png",
+   "best_mad": 0.02798
+  },
+  {
+   "shot": "174_101_ingame_settings_lang2.png",
+   "bytes": 431740,
+   "sha256": "e428849c64c5280921b5608ca8144ecc8b22105c4d088d9d814784cb5b2739e1",
+   "mean_luma": 41.318,
+   "nonblack_ratio": 0.8328,
+   "best_ref": "012_settings_language.png",
+   "best_mad": 0.00567
+  },
+  {
+   "shot": "175_102_back_to_pause.png",
+   "bytes": 431738,
+   "sha256": "74351eac13ce716d0909055f0ceda0eccf35b4689dde7538c1b79dabe48cd80f",
+   "mean_luma": 41.318,
+   "nonblack_ratio": 0.8327,
+   "best_ref": "012_settings_language.png",
+   "best_mad": 0.00567
+  },
+  {
+   "shot": "176_103_back_try2.png",
+   "bytes": 422034,
+   "sha256": "b126c81aff23e4202f7740460d1c06770e5e4ee3abd0af1fb532eb6266924e25",
+   "mean_luma": 40.823,
+   "nonblack_ratio": 0.8196,
+   "best_ref": "127_ingame_pause4.png",
+   "best_mad": 0.00587
+  },
+  {
+   "shot": "177_104_back_try3.png",
+   "bytes": 811439,
+   "sha256": "0a81beeaa47fc3350f91f26efa4b2c1b3d82213093f0976dda65629549491b11",
+   "mean_luma": 39.834,
+   "nonblack_ratio": 0.7239,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.08309
+  },
+  {
+   "shot": "178_105_round2_wait.png",
+   "bytes": 809903,
+   "sha256": "524960523ea8fc9539042df9ec0207db9d879cc8d71b14dba041b4a84256d3b8",
+   "mean_luma": 39.462,
+   "nonblack_ratio": 0.725,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.08181
+  },
+  {
+   "shot": "179_106_pause_round2.png",
+   "bytes": 813511,
+   "sha256": "18b509e46147d806be500a48d113471bedac436f934fccf1d56513b8418ea66c",
+   "mean_luma": 39.707,
+   "nonblack_ratio": 0.7245,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.08288
+  },
+  {
+   "shot": "180_107_pause_round2_settled.png",
+   "bytes": 422458,
+   "sha256": "8e81fbc898ff15585def6a1baca245553fd9db97803f75076c10198528782911",
+   "mean_luma": 40.776,
+   "nonblack_ratio": 0.82,
+   "best_ref": "127_ingame_pause4.png",
+   "best_mad": 0.0043
+  },
+  {
+   "shot": "181_108_to_title_dlg.png",
+   "bytes": 301885,
+   "sha256": "88e41e63d923228928a325f5f9e2d8ae00f86c990e1ca11c9e01e96b02355884",
+   "mean_luma": 19.959,
+   "nonblack_ratio": 0.5221,
+   "best_ref": "137_to_title_dlg_b.png",
+   "best_mad": 0.04337
+  },
+  {
+   "shot": "182_109_to_title_dlg_b.png",
+   "bytes": 174874,
+   "sha256": "28b83ba4c827c8f6b220624f8c4269ca8d5976ebf92765371aa68275a8fd896b",
+   "mean_luma": 12.318,
+   "nonblack_ratio": 0.1717,
+   "best_ref": "137_to_title_dlg_b.png",
+   "best_mad": 0.00036
+  },
+  {
+   "shot": "183_110_title_after_save.png",
+   "bytes": 532425,
+   "sha256": "6b1addff7449b28014f2f4555c040df0b6b1d1028ff144dddb3e5a12972d67cc",
+   "mean_luma": 39.502,
+   "nonblack_ratio": 0.9134,
+   "best_ref": "006_video_05.png",
+   "best_mad": 0.01272
+  },
+  {
+   "shot": "184_111_title_after_save_b.png",
+   "bytes": 576342,
+   "sha256": "d81bd2fdd37cc678f204691af7e8260a756c9789a9a87c698bc6b9c6466bef6e",
+   "mean_luma": 40.602,
+   "nonblack_ratio": 0.9134,
+   "best_ref": "139_title_after_save_b.png",
+   "best_mad": 0.01066
+  },
+  {
+   "shot": "185_112_continue_load1.png",
+   "bytes": 4686,
+   "sha256": "2f3676db08373481b79c4ef4b9b4cc7500f96170758ef2ad173cc512276e55d7",
+   "mean_luma": 0.706,
+   "nonblack_ratio": 0.0036,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.00277
+  },
+  {
+   "shot": "186_113_continue_load2.png",
+   "bytes": 701439,
+   "sha256": "39856053b3e11fbabade3aedf77951f7e6d09f4ebedd929df043746ac5e459d0",
+   "mean_luma": 39.337,
+   "nonblack_ratio": 0.7674,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 6e-05
+  },
+  {
+   "shot": "187_114_continue_load3.png",
+   "bytes": 711203,
+   "sha256": "cf0ad2cf2cb70b47ee1ea69662dbdff46ab59e77a39ce51bce2f4fdca4c91ea4",
+   "mean_luma": 38.907,
+   "nonblack_ratio": 0.7625,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.00194
+  },
+  {
+   "shot": "188_115_pause_after_continue.png",
+   "bytes": 337260,
+   "sha256": "17f0fb0b37623509920d8f5f1ed6e7653b52d9391ebefadde3ac1eb05e308d2e",
+   "mean_luma": 20.109,
+   "nonblack_ratio": 0.6021,
+   "best_ref": "005_after_splash_wait2.png",
+   "best_mad": 0.05449
+  },
+  {
+   "shot": "189_116_deception_click.png",
+   "bytes": 487324,
+   "sha256": "fbb0627173fec301b7eb9a29ac689c99588aa2d6a6633e2c8aa01a65ab44b5fb",
+   "mean_luma": 36.948,
+   "nonblack_ratio": 0.8667,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 0.00103
+  },
+  {
+   "shot": "190_117_deception_click_b.png",
+   "bytes": 492104,
+   "sha256": "e90a1e4fab0b306020464ac72da56a346289e9915527052058230e88a2374570",
+   "mean_luma": 37.074,
+   "nonblack_ratio": 0.8684,
+   "best_ref": "144_deception_click_b.png",
+   "best_mad": 1e-05
+  },
+  {
+   "shot": "191_118_after_deception_back.png",
+   "bytes": 419477,
+   "sha256": "f3ebb19fa89642f29ff8f2ad7960ab6e9832d69b1ed57669773ee68806e903bd",
+   "mean_luma": 40.926,
+   "nonblack_ratio": 0.8146,
+   "best_ref": "127_ingame_pause4.png",
+   "best_mad": 0.00543
+  },
+  {
+   "shot": "192_119_explore_w1.png",
+   "bytes": 419088,
+   "sha256": "157711bcb3378e1b908a89a05ba09f7f4361b5d2e31973d2df0252b12036204b",
+   "mean_luma": 40.563,
+   "nonblack_ratio": 0.8146,
+   "best_ref": "127_ingame_pause4.png",
+   "best_mad": 0.00688
+  },
+  {
+   "shot": "193_120_resume_from_pause.png",
+   "bytes": 417632,
+   "sha256": "fb308584ff957541bf23fca885f583d4303033925dcf54669618ceedf60884a5",
+   "mean_luma": 40.304,
+   "nonblack_ratio": 0.8143,
+   "best_ref": "127_ingame_pause4.png",
+   "best_mad": 0.00786
+  },
+  {
+   "shot": "194_121_explore_w1.png",
+   "bytes": 759078,
+   "sha256": "d579170ed88d031b2fb7e6eb4bb4daf8316919eba8b4a68261e54f2948d1ed60",
+   "mean_luma": 35.717,
+   "nonblack_ratio": 0.6986,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.01525
+  },
+  {
+   "shot": "195_122_explore_w2.png",
+   "bytes": 753510,
+   "sha256": "7f7d71bb72c3d95435a6ec18844f43b4566fa7906fb927c4c6641cb6b0d2e74c",
+   "mean_luma": 44.515,
+   "nonblack_ratio": 0.7738,
+   "best_ref": "149_explore_w3.png",
+   "best_mad": 0.00324
+  },
+  {
+   "shot": "196_123_explore_w3.png",
+   "bytes": 754526,
+   "sha256": "a34061536f575c40d36bcf04741a095caab34c7ce77430b56a17dd2948b8c72f",
+   "mean_luma": 44.514,
+   "nonblack_ratio": 0.7737,
+   "best_ref": "149_explore_w3.png",
+   "best_mad": 0.00327
+  },
+  {
+   "shot": "197_124_search_talk_menu.png",
+   "bytes": 9584,
+   "sha256": "b817f33de5f8ea2305d0ab2ec3abee4ad44453df926a4adcbd996395ba9bbade",
+   "mean_luma": 0.692,
+   "nonblack_ratio": 0.015,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.00272
+  },
+  {
+   "shot": "198_125_search_talk_menu_b.png",
+   "bytes": 708528,
+   "sha256": "ecc262ea461f2a34f1a2d368b4426e70d42fc8952094e385f41d8980c63624de",
+   "mean_luma": 72.761,
+   "nonblack_ratio": 0.8264,
+   "best_ref": "152_search_talk_d1.png",
+   "best_mad": 0.00587
+  },
+  {
+   "shot": "199_126_search_talk_d2.png",
+   "bytes": 707233,
+   "sha256": "12ecf218318c3937e2c429d2d9d25f4ab60a706033e1e61bf3ee12e7f0a2b462",
+   "mean_luma": 72.04,
+   "nonblack_ratio": 0.8251,
+   "best_ref": "152_search_talk_d1.png",
+   "best_mad": 0.00193
+  },
+  {
+   "shot": "200_127_search_talk_c1.png",
+   "bytes": 728366,
+   "sha256": "6c3aa8f63443dcc489bac735b5140278f4c329187d4a3d12f173ccaf9d5ae059",
+   "mean_luma": 72.328,
+   "nonblack_ratio": 0.8264,
+   "best_ref": "152_search_talk_d1.png",
+   "best_mad": 0.0051
+  },
+  {
+   "shot": "201_128_search_talk_c2.png",
+   "bytes": 693735,
+   "sha256": "a94983a97690ea14ce1c2ca437249a1b06964f4c5f10312c3997ef1719639c5f",
+   "mean_luma": 74.712,
+   "nonblack_ratio": 0.8288,
+   "best_ref": "152_search_talk_d1.png",
+   "best_mad": 0.01837
+  },
+  {
+   "shot": "202_129_search_talk_c3.png",
+   "bytes": 6124,
+   "sha256": "057ce69bda68081b83d0cbbc32d71c048e5a393a67d3d1b52354404909414a06",
+   "mean_luma": 2.096,
+   "nonblack_ratio": 0.0092,
+   "best_ref": "141_continue_load2.png",
+   "best_mad": 0.00098
+  },
+  {
+   "shot": "203_130_search_talk_c4.png",
+   "bytes": 700724,
+   "sha256": "4b692876e8eeebdf9d8068c45e4fa270439abd69393076ecef1212573e52b0f7",
+   "mean_luma": 47.42,
+   "nonblack_ratio": 0.8151,
+   "best_ref": "157_search_talk_c4.png",
+   "best_mad": 0.00339
+  },
+  {
+   "shot": "204_131_search_bar_choose1.png",
+   "bytes": 3317,
+   "sha256": "5884bb54b0046ae57aaa00442ff123aa214815ead915d8c72290306d79d33a29",
+   "mean_luma": 0.301,
+   "nonblack_ratio": 0.0016,
+   "best_ref": "001_probe_01.png",
+   "best_mad": 0.00118
+  },
+  {
+   "shot": "205_132_search_bar_choose2.png",
+   "bytes": 737640,
+   "sha256": "c762f9d35dc3b30f19dfd09323105416bc7493d8c21200c27097ae86491d69a6",
+   "mean_luma": 72.423,
+   "nonblack_ratio": 0.8273,
+   "best_ref": "152_search_talk_d1.png",
+   "best_mad": 0.00178
+  },
+  {
+   "shot": "206_133_search_bar_choose3.png",
+   "bytes": 721861,
+   "sha256": "5a0a83ca655ab57f92cf5c8aeb56684aec52b549ae3be720fc393b1536cadf1b",
+   "mean_luma": 72.054,
+   "nonblack_ratio": 0.8254,
+   "best_ref": "152_search_talk_d1.png",
+   "best_mad": 0.006
+  },
+  {
+   "shot": "207_134_search_bar_choose4.png",
+   "bytes": 738033,
+   "sha256": "5c351a1a285a286a8f1cd02be5d5dd258a28a48195d1bd86783f971d5fe00af2",
+   "mean_luma": 71.93,
+   "nonblack_ratio": 0.8252,
+   "best_ref": "152_search_talk_d1.png",
+   "best_mad": 0.00232
+  },
+  {
+   "shot": "208_searchres_00.png",
+   "bytes": 726330,
+   "sha256": "1a8e7da323c4c5870ec54217b7189858297fcb9a8bffbbe6fe9afcfa5ae58344",
+   "mean_luma": 73.432,
+   "nonblack_ratio": 0.8302,
+   "best_ref": "152_search_talk_d1.png",
+   "best_mad": 0.00849
+  },
+  {
+   "shot": "209_searchres_01.png",
+   "bytes": 765268,
+   "sha256": "94cbc034f03155fa22da4b1963c055a7872e0d86c198b3e5e25883cff0c015a5",
+   "mean_luma": 36.22,
+   "nonblack_ratio": 0.6988,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.0144
+  },
+  {
+   "shot": "210_searchres_02.png",
+   "bytes": 764213,
+   "sha256": "723ede30d76a8962ac7a5cc8dd74078141b21eb23b5b77f4a729259f11fdae46",
+   "mean_luma": 35.636,
+   "nonblack_ratio": 0.6997,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.01681
+  },
+  {
+   "shot": "211_searchres_03.png",
+   "bytes": 764592,
+   "sha256": "0386e8e8be880218ef4a7119982595ba008f4b822e613b67e273f55cfa5d40e2",
+   "mean_luma": 35.775,
+   "nonblack_ratio": 0.6996,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.01622
+  },
+  {
+   "shot": "212_searchres_04.png",
+   "bytes": 764611,
+   "sha256": "fc8c461b669aaf1d1975b0c3654c28644b64ecaaf919eaa67ec9aa7c1299a0d0",
+   "mean_luma": 36.014,
+   "nonblack_ratio": 0.6991,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.01514
+  },
+  {
+   "shot": "213_searchres_05.png",
+   "bytes": 763548,
+   "sha256": "90bcc0ba480f9df14439cf5fb3fb598e89b047cc4ef9baab07f23b7d3bcd1646",
+   "mean_luma": 35.621,
+   "nonblack_ratio": 0.6994,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.01684
+  },
+  {
+   "shot": "214_searchres_06.png",
+   "bytes": 763965,
+   "sha256": "39bf412904ae993855beb5b31eb6b32ade4bb4d455be60ccbf0aea4f77134323",
+   "mean_luma": 35.759,
+   "nonblack_ratio": 0.6995,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.01627
+  },
+  {
+   "shot": "215_searchres_07.png",
+   "bytes": 766366,
+   "sha256": "e5b96dec4d40e10ec007b3831c927feece270414bfc0de953d97301e5126892c",
+   "mean_luma": 36.223,
+   "nonblack_ratio": 0.6988,
+   "best_ref": "142_continue_load3.png",
+   "best_mad": 0.01438
+  }
+ ],
+ "files": {
+  "env.json": {
+   "bytes": 1299,
+   "sha256": "7f629d0a2339b51d76644c058a52691dcbfb111305d5f5a47fe4851069b35551"
+  },
+  "plan_log.jsonl": {
+   "bytes": 108490,
+   "sha256": "679b3f608782536ba29763f7436cdeb867eac3e5f6b507d9541fe522eaba7e2f"
+  },
+  "plans.json": {
+   "bytes": 24712,
+   "sha256": "e39b48050ab48786bc0741ac79242c032d42636e8730afe068d33ab6e2047895"
+  },
+  "run_config.json": {
+   "bytes": 553,
+   "sha256": "b005b9903dcbfc61d08cb60eefc12b731f45d40919fceaa13c2cfe3573233604"
+  },
+  "shots.sha256": {
+   "bytes": 20520,
+   "sha256": "a6f93f15eef401a0b5e2f8a51615889defd26b4081dac60d86110161741856c5"
+  },
+  "shots/01_language_select.png.b64": {
+   "bytes": 74301,
+   "sha256": "f62939aec823b8889d2e3901ecc960e9ebcd6658de6d18b57970760e8c5849aa"
+  },
+  "shots/01_language_select.png.sha256": {
+   "bytes": 89,
+   "sha256": "a589f0e040c0b77d8c91ca63241a215fe530347aeb001b8f73fa98b0b6083e37"
+  },
+  "shots/02_boot_splash.png.b64": {
+   "bytes": 83517,
+   "sha256": "297e4b4bdd19e9da052c84ca6b0578cea7bf7fcd02225c4592cd047bfd87a61c"
+  },
+  "shots/02_boot_splash.png.sha256": {
+   "bytes": 85,
+   "sha256": "6b20fbeea959dd0c222bc6add773e65d5279772f774b30c0b67a14f8a54169ee"
+  },
+  "shots/03_title.png.b64": {
+   "bytes": 758438,
+   "sha256": "0b98ce68aa382cac7b20a3491c878051c84f107f5687cce85f099101602207a9"
+  },
+  "shots/03_title.png.sha256": {
+   "bytes": 79,
+   "sha256": "a865e09e35b5f31c0d5283225e68f044ffca2c66a8f40cbfe4378dc38338ee65"
+  },
+  "shots/04_settings_general.png.b64": {
+   "bytes": 477749,
+   "sha256": "2a26cdb03900d01962ac62892290d3051ae0c96a535e4bb6392dd433a7db532e"
+  },
+  "shots/04_settings_general.png.sha256": {
+   "bytes": 90,
+   "sha256": "6d65a6e036227c1b136d2ab4df64934aea88d20dc5bb1d29e14466f31aab0d31"
+  },
+  "shots/05_settings_sound.png.b64": {
+   "bytes": 491269,
+   "sha256": "7e5570f2f0bea0c87c3401ac367e89026a0c79be825d618d3ca773222e3d8996"
+  },
+  "shots/05_settings_sound.png.sha256": {
+   "bytes": 88,
+   "sha256": "09ad2bb08cd6d57bc91861fcde8a30eed5645ba6db8ce5120391697a3b522954"
+  },
+  "shots/06_settings_language.png.b64": {
+   "bytes": 550656,
+   "sha256": "10b4aa75176dd2cfcb71b1e5fdae8aa94f96673f301e77bae7babbd17c321486"
+  },
+  "shots/06_settings_language.png.sha256": {
+   "bytes": 91,
+   "sha256": "ec503df2bd966e31d32d11ff3455b65fe6b7af442ad4c5d5a05210004391c902"
+  },
+  "shots/07_difficulty.png.b64": {
+   "bytes": 561399,
+   "sha256": "37231838c0596bbe968d2577cd4d47c1bdfa482d757f885b621438db199a6a9e"
+  },
+  "shots/07_difficulty.png.sha256": {
+   "bytes": 84,
+   "sha256": "f6eca30af9b3246a11bf4d22d88d2e1e46db91f978d622c441158d2f39f3ca8a"
+  },
+  "shots/08_story_quote.png.b64": {
+   "bytes": 434747,
+   "sha256": "1d236519d8538e379544a2fa71de726948ba4761fb5f397c8f266222cc8d9d46"
+  },
+  "shots/08_story_quote.png.sha256": {
+   "bytes": 85,
+   "sha256": "59f924aaae8ca17892a2a6960e2b7e330ddd271fd237df23eb2e41d2fc4635c8"
+  },
+  "shots/09_skip_confirm.png.b64": {
+   "bytes": 138945,
+   "sha256": "2745b5ac9c6405dfa546b7dd326f0932ba76965c7f4297b3cd66a8749ea08139"
+  },
+  "shots/09_skip_confirm.png.sha256": {
+   "bytes": 86,
+   "sha256": "df63eef7a53ccfa50b0dc8cca828d7759ada479a7a574eb8b3ad76dce53cb012"
+  },
+  "shots/10_fam_intro_cg.png.b64": {
+   "bytes": 1184564,
+   "sha256": "8f1b07e7ce063ab06eea50e1420a603d30cea2f43e4ff069e7ec7b6649cb6f0b"
+  },
+  "shots/10_fam_intro_cg.png.sha256": {
+   "bytes": 86,
+   "sha256": "1c20eb3a2ca710dbf707de4ff72761506f26044db2c7f358ae75c5bde604cc78"
+  },
+  "shots/11_fam_dialogue_choose.png.b64": {
+   "bytes": 991586,
+   "sha256": "a512534e76156acb291e65fd5fddb8b2f6d0dca45816d0d1032dcfb8089e814e"
+  },
+  "shots/11_fam_dialogue_choose.png.sha256": {
+   "bytes": 93,
+   "sha256": "6f9dfdad733d34cfff7922b50cca8ac5e0ddbedb4140ce6a745c595ce5e85c27"
+  },
+  "shots/12_event_frame_skip.png.b64": {
+   "bytes": 708210,
+   "sha256": "1d2992f49dca9c907de043c9551a38cfa6bef1fc827fc345edc610ae13b3b7b1"
+  },
+  "shots/12_event_frame_skip.png.sha256": {
+   "bytes": 90,
+   "sha256": "497e45107af424d46f59fc570ae1ff35304a52db76bcc06e5d19fa457899ccd0"
+  },
+  "shots/13_event_choice.png.b64": {
+   "bytes": 402378,
+   "sha256": "dba25d89fc809f9607e8df9307a91524af69d5c3656d113ca91322fa649bed13"
+  },
+  "shots/13_event_choice.png.sha256": {
+   "bytes": 86,
+   "sha256": "edf45ce093c6fa67635a671ed6ad8e50e1edeced9326b5fd37d50dc35062e0a9"
+  },
+  "shots/14_bar_tutorial.png.b64": {
+   "bytes": 399209,
+   "sha256": "18a20130e87a3e99b0651720cc5ebfaf8c0c4839f4b935ac4e0f1cc9a82d9ab1"
+  },
+  "shots/14_bar_tutorial.png.sha256": {
+   "bytes": 86,
+   "sha256": "aaf3eda084779038165ca064214cd14e7582a4b27063f68fb1af27fcd8b0d2e9"
+  },
+  "shots/15_bar_turn1_idle.png.b64": {
+   "bytes": 930598,
+   "sha256": "3301bebebc600d6fe8cb98316b9bd6b428e1b980776f407d021fff47cb21a74c"
+  },
+  "shots/15_bar_turn1_idle.png.sha256": {
+   "bytes": 88,
+   "sha256": "0e19ebe4b18ad47fe011c97ad784a2dc20399e55be217702d9a27b76114ad89d"
+  },
+  "shots/16_bar_view_status.png.b64": {
+   "bytes": 1051675,
+   "sha256": "8eff35b2d9bc7e8a9d48867d515b0a0663a448024ec576163842dc43a63dc376"
+  },
+  "shots/16_bar_view_status.png.sha256": {
+   "bytes": 89,
+   "sha256": "697d93c4d291e2b78914e2c9a568ae7e73804a133fff75c272ff298b4d19ee1b"
+  },
+  "shots/17_bar_drink_choose.png.b64": {
+   "bytes": 1005138,
+   "sha256": "07648c30c558574bdf6e7fb222f7dadb6c21799d1e46b4b370b316e5911a95c9"
+  },
+  "shots/17_bar_drink_choose.png.sha256": {
+   "bytes": 90,
+   "sha256": "ca2b20de96ef0c71162b61ba7dca0a0fb40ed045b2cfc9d127cfb7ac936650ad"
+  },
+  "shots/18_bar_turn2_board.png.b64": {
+   "bytes": 959862,
+   "sha256": "e3c3191c4d287511137272055650c3be7af2f0dc68658d586edc27739769ec2b"
+  },
+  "shots/18_bar_turn2_board.png.sha256": {
+   "bytes": 89,
+   "sha256": "947c80188420b977d45b977fca22b1c63a23a32ba6584666f9a9f8eb8869c4ac"
+  },
+  "shots/19_bar_turn2_viewhand.png.b64": {
+   "bytes": 1147475,
+   "sha256": "9f7399bc75509f5ab7b70f93917d8b96a8705eded8685b92e96acde3bfbb7b96"
+  },
+  "shots/19_bar_turn2_viewhand.png.sha256": {
+   "bytes": 92,
+   "sha256": "9cb4e4d1c25902f742ab90d61f9c3559f01e5d030c37dcaf08c71185819c0f51"
+  },
+  "shots/20_turn2_puke.png.b64": {
+   "bytes": 1026159,
+   "sha256": "53b37f6268e0772a41468ed45ffa2dcdd959b9778ba6676787599dd789595553"
+  },
+  "shots/20_turn2_puke.png.sha256": {
+   "bytes": 84,
+   "sha256": "4a85cddf13460a69bb96b888ea4b9a800be09eb0989e3652a4d20542a7536d99"
+  },
+  "shots/21_level_tutorial.png.b64": {
+   "bytes": 235138,
+   "sha256": "ecb87442fb1972bab7537028249902385f8dc5da44ba317e7bd15c6c0da7d310"
+  },
+  "shots/21_level_tutorial.png.sha256": {
+   "bytes": 88,
+   "sha256": "22648adf4666f6b31cee71b3ef4e047394333f34fb98e2f8aad2582bd5fa96b9"
+  },
+  "shots/22_level_result.png.b64": {
+   "bytes": 304681,
+   "sha256": "715fad500e47be430315f99bb9cf7412000d089e9f8bdbd8afc078fdc692a6d5"
+  },
+  "shots/22_level_result.png.sha256": {
+   "bytes": 86,
+   "sha256": "1b79d376a5ad1fba0ba6000c6a5548eff29950c341e40c2d78a5221156f4fbd3"
+  },
+  "shots/23_pause_menu.png.b64": {
+   "bytes": 570421,
+   "sha256": "dd38454c175f730cc68f01451338cb8859f3d4d5c415c1809255a11810e62923"
+  },
+  "shots/23_pause_menu.png.sha256": {
+   "bytes": 84,
+   "sha256": "24a27aca69f8b53cf756584d3d7d0bce6273c7edf1808967f6901b390590d072"
+  },
+  "shots/24_ingame_settings_general.png.b64": {
+   "bytes": 490296,
+   "sha256": "082e937390fed1330df014ad1af7e49bdda89ca4979996f80b481d8d8f37f62b"
+  },
+  "shots/24_ingame_settings_general.png.sha256": {
+   "bytes": 97,
+   "sha256": "cb07d1f01b06fdffd9b40c98cba19218b7e7fcbd4f1fdca6daf7680f19fa2af5"
+  },
+  "shots/25_ingame_settings_language.png.b64": {
+   "bytes": 583231,
+   "sha256": "337d1db6d75ad1d9e0c21ab26fb752efe68fb1468282332b5e66abad6df27568"
+  },
+  "shots/25_ingame_settings_language.png.sha256": {
+   "bytes": 98,
+   "sha256": "df2f520fe0b229cf8b5e7a669a482a3af3be8803655dfdb44bc0cfb959bef2e2"
+  },
+  "shots/26_to_title_confirm.png.b64": {
+   "bytes": 236236,
+   "sha256": "081bb89c022fc17147d77aebe8504927a314d0d890cbea42927b2c05126ce752"
+  },
+  "shots/26_to_title_confirm.png.sha256": {
+   "bytes": 90,
+   "sha256": "c6b08ce3ea71c7873b904eeadc9670914ac59eb4a1f3cc31cfa958c1dfb6081c"
+  },
+  "shots/27_title_after_autosave.png.b64": {
+   "bytes": 778568,
+   "sha256": "e0c30b3a4316ab6e2a386158a024d319e945fe3183eb1b4e1790e2658edde4a4"
+  },
+  "shots/27_title_after_autosave.png.sha256": {
+   "bytes": 94,
+   "sha256": "67423cbf13ca40c69b538fe38d42d8037a09fd433be98e21ae2b1f630d0385b4"
+  },
+  "shots/28_continue_explore.png.b64": {
+   "bytes": 947558,
+   "sha256": "d8d212cbc6614ccd506d4afe32dca70e10b6e1566f1c73a4079a018a046fde39"
+  },
+  "shots/28_continue_explore.png.sha256": {
+   "bytes": 90,
+   "sha256": "498313ab1b9b65a61b5ea240df50f0b3e2a478463777c783aa45f3780bec9aad"
+  },
+  "shots/29_deception_cards.png.b64": {
+   "bytes": 664774,
+   "sha256": "58863998be4748706fccd28d292246bafca5d4551bc5fdbb6d9cd0261ada782a"
+  },
+  "shots/29_deception_cards.png.sha256": {
+   "bytes": 89,
+   "sha256": "fd772e52e4ba015632af1d3fce4dba7183d448ab291978de81577e5d1b12288b"
+  },
+  "shots/30_explore.png.b64": {
+   "bytes": 1017900,
+   "sha256": "fc7a4ca59f8224f7fb52231e6e0a656d1a9d92090b3c8d4daf7815300bb5ac3c"
+  },
+  "shots/30_explore.png.sha256": {
+   "bytes": 81,
+   "sha256": "1614f22a7aae02cbfdd1b45e707cfb1d047ec21949806b6df21b8d315e0e6560"
+  },
+  "shots/31_talk_dialogue.png.b64": {
+   "bytes": 955388,
+   "sha256": "f35154935d79b02347dfe9a8d18fd07c5e1e2567b99881a5cb9626517616f0ff"
+  },
+  "shots/31_talk_dialogue.png.sha256": {
+   "bytes": 87,
+   "sha256": "ed8d07df00f438bde8d5204dfaf8ab67ba5999bbc25f73745fb26d0557d84e12"
+  },
+  "shots/32_talk_choices.png.b64": {
+   "bytes": 937151,
+   "sha256": "352145589dfae566e6d7880379557528d144f20508e693524b64546219ff7fd2"
+  },
+  "shots/32_talk_choices.png.sha256": {
+   "bytes": 86,
+   "sha256": "e497f9cbce2cfe53770dfffb1c71b6057a19b6fa7bb1ce0ba1a35c7f6bfb3bd0"
+  },
+  "shots/33_talk_drink_choose.png.b64": {
+   "bytes": 946594,
+   "sha256": "5b0ca0e0259174d233ce76d2fd490c8dd70e41a64465cb2e8d5b36d0a7011605"
+  },
+  "shots/33_talk_drink_choose.png.sha256": {
+   "bytes": 91,
+   "sha256": "d8a4fbfd6c98ada9a3539dc7ff8dee49b599d8114caf517c900a6d0913491747"
+  },
+  "shots/34_return_to_explore.png.b64": {
+   "bytes": 1035270,
+   "sha256": "916503d8007842dca9f6ae6f88ed01415dc8553f7aec695b00d6c6bb43628fe0"
+  },
+  "shots/34_return_to_explore.png.sha256": {
+   "bytes": 91,
+   "sha256": "50cee9b931ae7183804fbea6127d52006b5e6c1442f0d28da893f966a33cdffd"
+  },
+  "trace.jsonl": {
+   "bytes": 367748,
+   "sha256": "0d7257e557dd36b8156ecd41661fff86e086e8822d04623a8b1977a4d1cedaba"
+  }
+ }
+}

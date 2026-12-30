@@ -1,0 +1,1675 @@
+{
+ "schema": "p49_agent53.plans/1",
+ "count": 46,
+ "steps_total": 263,
+ "plans": [
+  {
+   "order": 1,
+   "file": "plan1.json",
+   "steps": [
+    {
+     "op": "waitref",
+     "ref": [
+      "002_probe_02.png"
+     ],
+     "thresh": 0.02,
+     "interval": 1.2,
+     "max": 6,
+     "tag": "langsel",
+     "shot_tag": "01_lang_select"
+    },
+    {
+     "op": "key",
+     "key": "ENTER",
+     "hold_ms": 90,
+     "wait_ms": 1800
+    },
+    {
+     "op": "key",
+     "key": "ENTER",
+     "hold_ms": 90,
+     "wait_ms": 1500
+    },
+    {
+     "op": "waitref",
+     "ref": [
+      "003_after_lang_confirm.png"
+     ],
+     "thresh": 0.03,
+     "interval": 1.0,
+     "max": 10,
+     "tag": "splash",
+     "shot_tag": "02_boot_splash"
+    },
+    {
+     "op": "waitref",
+     "ref": [
+      "004_after_splash_wait.png",
+      "006_video_05.png"
+     ],
+     "thresh": 0.035,
+     "interval": 1.8,
+     "max": 50,
+     "tag": "logo1",
+     "shot_tag": "03_boot_logo1"
+    },
+    {
+     "op": "waitref",
+     "ref": [
+      "005_after_splash_wait2.png",
+      "006_video_05.png"
+     ],
+     "thresh": 0.035,
+     "interval": 1.8,
+     "max": 30,
+     "tag": "logo2",
+     "shot_tag": "04_boot_logo2"
+    },
+    {
+     "op": "waitref",
+     "ref": [
+      "006_video_05.png"
+     ],
+     "thresh": 0.03,
+     "interval": 2.0,
+     "max": 40,
+     "tag": "title",
+     "shot_tag": "05_title"
+    },
+    {
+     "op": "click_until",
+     "x": 479,
+     "y": 387,
+     "ref": [
+      "010_settings_from_title.png"
+     ],
+     "thresh": 0.02,
+     "interval": 1.4,
+     "max": 8,
+     "wait_ms": 1200,
+     "tag": "setgen",
+     "shot_tag": "06_settings_general"
+    },
+    {
+     "op": "click",
+     "x": 479,
+     "y": 157,
+     "wait_ms": 1600
+    },
+    {
+     "op": "shot",
+     "tag": "07_settings_sound",
+     "note": "Title settings Sound tab (after clicking Sound tab at 479,157)"
+    },
+    {
+     "op": "click_until",
+     "x": 744,
+     "y": 157,
+     "ref": [
+      "012_settings_language.png"
+     ],
+     "thresh": 0.02,
+     "interval": 1.4,
+     "max": 6,
+     "wait_ms": 1200,
+     "tag": "setlang",
+     "shot_tag": "08_settings_language"
+    },
+    {
+     "op": "click_until",
+     "x": 811,
+     "y": 449,
+     "ref": [
+      "006_video_05.png",
+      "139_title_after_save_b.png"
+     ],
+     "thresh": 0.03,
+     "interval": 1.5,
+     "max": 8,
+     "wait_ms": 1200,
+     "tag": "backtitle",
+     "shot_tag": "09_title_after_settings"
+    },
+    {
+     "op": "click_until",
+     "x": 479,
+     "y": 322,
+     "ref": [
+      "014_after_newgame_click.png"
+     ],
+     "thresh": 0.025,
+     "interval": 1.8,
+     "max": 8,
+     "wait_ms": 1200,
+     "tag": "newgame",
+     "shot_tag": "10_difficulty"
+    },
+    {
+     "op": "click",
+     "x": 461,
+     "y": 425,
+     "wait_ms": 3000
+    },
+    {
+     "op": "click",
+     "x": 461,
+     "y": 425,
+     "wait_ms": 2500
+    },
+    {
+     "op": "click_until",
+     "x": 480,
+     "y": 300,
+     "ref": [
+      "018_story_a1.png"
+     ],
+     "thresh": 0.02,
+     "interval": 2.0,
+     "max": 24,
+     "wait_ms": 1500,
+     "tag": "quote",
+     "shot_tag": "11_opening_quote"
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "file": "plan2.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "12_story_cg_page2"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "13_story_cg_page3"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "14_story_black_skip"
+    },
+    {
+     "op": "click_until",
+     "x": 815,
+     "y": 441,
+     "ref": [
+      "021_after_skip_story.png"
+     ],
+     "thresh": 0.015,
+     "interval": 1.8,
+     "max": 6,
+     "wait_ms": 1500,
+     "tag": "skipdlg",
+     "shot_tag": "15_skip_confirm_dialog"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 2800
+    },
+    {
+     "op": "shot",
+     "tag": "16_event_skipped"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 3200
+    },
+    {
+     "op": "shot",
+     "tag": "17_post_skip_fade"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 2800
+    },
+    {
+     "op": "shot",
+     "tag": "18_bar_intro_page1"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 2800
+    },
+    {
+     "op": "shot",
+     "tag": "19_bar_intro_page2"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 2800
+    },
+    {
+     "op": "shot",
+     "tag": "20_bar_intro_page3"
+    },
+    {
+     "op": "hold",
+     "key": "W",
+     "ms": 1300,
+     "sleep_ms": 600
+    },
+    {
+     "op": "shot",
+     "tag": "21_bar_walk1"
+    },
+    {
+     "op": "hold",
+     "key": "W",
+     "ms": 1300,
+     "sleep_ms": 600
+    },
+    {
+     "op": "shot",
+     "tag": "22_bar_walk2"
+    },
+    {
+     "op": "hold_until",
+     "key": "W",
+     "ms": 800,
+     "sleep_ms": 300,
+     "ref": [
+      "030_walk_03.png"
+     ],
+     "thresh": 0.035,
+     "interval": 1.2,
+     "max": 8,
+     "tag": "famcg",
+     "shot_tag": "23_fam_intro_cg"
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "file": "plan3a.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1700
+    },
+    {
+     "op": "shot",
+     "tag": "24_fam_dialog_p2"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1700
+    },
+    {
+     "op": "shot",
+     "tag": "25_fam_dialog_p3"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1700
+    },
+    {
+     "op": "shot",
+     "tag": "26_fam_dialog_p4"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1700
+    },
+    {
+     "op": "shot",
+     "tag": "27_fam_dialog_p5"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "28_fam_after_p5"
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "file": "plan3b.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 485,
+     "wait_ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "29_after_choose_click"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 485,
+     "wait_ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "30_after_choose_click2"
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "file": "plan3c.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 360,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "31_after_glass_click"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 485,
+     "wait_ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "32_after_glass_then_choose"
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "file": "plan3d.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 476,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "33_choose_center"
+    },
+    {
+     "op": "key",
+     "key": "ENTER",
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "34_enter_after_choose"
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "file": "plan3e.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 360,
+     "wait_ms": 1500
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 360,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "35_glass_dblclick"
+    },
+    {
+     "op": "key",
+     "key": "ENTER",
+     "wait_ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "36_enter_on_glass"
+    }
+   ]
+  },
+  {
+   "order": 8,
+   "file": "plan4a.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 479,
+     "y": 363,
+     "wait_ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "37_after_toast_click"
+    },
+    {
+     "op": "sleep",
+     "ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "38_bar_idle_probe"
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "file": "plan4b.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "39_dlg_c1"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "40_dlg_c2"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "41_dlg_c3"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "42_dlg_c4"
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "file": "plan4c.json",
+   "steps": [
+    {
+     "op": "click_until",
+     "x": 480,
+     "y": 480,
+     "ref": [
+      "057_bar_idle_1.png"
+     ],
+     "thresh": 0.03,
+     "interval": 2.0,
+     "max": 12,
+     "wait_ms": 1400,
+     "tag": "baridle",
+     "shot_tag": "43_bar_round_idle"
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "file": "plan4d.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 110,
+     "y": 447,
+     "wait_ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "44_after_refuse"
+    },
+    {
+     "op": "click_until",
+     "x": 480,
+     "y": 480,
+     "ref": [
+      "057_bar_idle_1.png"
+     ],
+     "thresh": 0.03,
+     "interval": 2.0,
+     "max": 10,
+     "wait_ms": 1400,
+     "tag": "baridle2",
+     "shot_tag": "45_bar_round_idle"
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "file": "plan4e.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 112,
+     "y": 416,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "45_after_refuse"
+    },
+    {
+     "op": "click_until",
+     "x": 480,
+     "y": 480,
+     "ref": [
+      "057_bar_idle_1.png"
+     ],
+     "thresh": 0.03,
+     "interval": 2.0,
+     "max": 10,
+     "wait_ms": 1500,
+     "tag": "baridle3",
+     "shot_tag": "46_bar_round_idle"
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "file": "plan4f.json",
+   "steps": [
+    {
+     "op": "hwnd"
+    },
+    {
+     "op": "click",
+     "x": 870,
+     "y": 438,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "46_after_okay_click"
+    }
+   ]
+  },
+  {
+   "order": 14,
+   "file": "plan4g.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 870,
+     "y": 438,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "47_after_okay2"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 480,
+     "wait_ms": 1600
+    },
+    {
+     "op": "shot",
+     "tag": "48_after_c1"
+    }
+   ]
+  },
+  {
+   "order": 15,
+   "file": "plan4h.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 815,
+     "y": 441,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "49_skip_click"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "50_after_skip_yes"
+    },
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "51_post_skip_wait"
+    }
+   ]
+  },
+  {
+   "order": 16,
+   "file": "plan4i.json",
+   "steps": [
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "52_bar_round_now"
+    }
+   ]
+  },
+  {
+   "order": 17,
+   "file": "plan5a.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 358,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "53_bar_idle_after_tut"
+    },
+    {
+     "op": "click",
+     "x": 855,
+     "y": 265,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "54_bar_viewhand"
+    }
+   ]
+  },
+  {
+   "order": 18,
+   "file": "plan5b.json",
+   "steps": [
+    {
+     "op": "sleep",
+     "ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "55_viewhand_settled"
+    },
+    {
+     "op": "click",
+     "x": 680,
+     "y": 323,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "56_deck_click"
+    },
+    {
+     "op": "click",
+     "x": 110,
+     "y": 432,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "57_change_click"
+    }
+   ]
+  },
+  {
+   "order": 19,
+   "file": "plan5c.json",
+   "steps": [
+    {
+     "op": "key",
+     "key": "ENTER",
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "58_enter1"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 430,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "59_clickpanel"
+    },
+    {
+     "op": "key",
+     "key": "ENTER",
+     "wait_ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "60_enter2"
+    }
+   ]
+  },
+  {
+   "order": 20,
+   "file": "plan5d.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 870,
+     "y": 442,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "61_lockin1"
+    },
+    {
+     "op": "sleep",
+     "ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "62_lockin1_wait"
+    }
+   ]
+  },
+  {
+   "order": 21,
+   "file": "plan5e.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 872,
+     "y": 307,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "63_drink_viewstatus"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 365,
+     "wait_ms": 1600
+    },
+    {
+     "op": "shot",
+     "tag": "64_drink_click_mid"
+    }
+   ]
+  },
+  {
+   "order": 22,
+   "file": "plan5f.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 880,
+     "y": 310,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "65_viewstatus_try2"
+    }
+   ]
+  },
+  {
+   "order": 23,
+   "file": "plan5g.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 806,
+     "y": 494,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "66_drink_back"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 360,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "67_drink_glass_mid"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 285,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "68_drink_chosen"
+    },
+    {
+     "op": "sleep",
+     "ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "69_drink_chosen_b"
+    }
+   ]
+  },
+  {
+   "order": 24,
+   "file": "plan5h.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 360,
+     "wait_ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "70_toast_click1"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 479,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "71_after_drink_confirm"
+    },
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "72_after_drink_wait"
+    },
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "73_after_drink_wait2"
+    }
+   ]
+  },
+  {
+   "order": 25,
+   "file": "plan5i.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 860,
+     "y": 265,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "74_turn2_viewhand"
+    },
+    {
+     "op": "sleep",
+     "ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "75_turn2_viewhand_b"
+    }
+   ]
+  },
+  {
+   "order": 26,
+   "file": "plan5j.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 812,
+     "y": 449,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "76_after_viewhand_back"
+    },
+    {
+     "op": "click",
+     "x": 860,
+     "y": 430,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "77_turn2_lockin1"
+    },
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "78_turn2_lockin1_wait"
+    }
+   ]
+  },
+  {
+   "order": 27,
+   "file": "plan5k.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 860,
+     "y": 430,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "79_turn2_lockin2"
+    },
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "80_turn2_lockin2_wait"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 245,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "81_turn2_glass_select"
+    }
+   ]
+  },
+  {
+   "order": 28,
+   "file": "plan5l.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 480,
+     "y": 355,
+     "wait_ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "82_turn2_glass_sel"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 479,
+     "wait_ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "83_turn2_choose"
+    },
+    {
+     "op": "sleep",
+     "ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "84_turn2_after_wait1"
+    },
+    {
+     "op": "sleep",
+     "ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "85_turn2_after_wait2"
+    }
+   ]
+  },
+  {
+   "order": 29,
+   "file": "plan5m.json",
+   "steps": [
+    {
+     "op": "sleep",
+     "ms": 4000
+    },
+    {
+     "op": "shot",
+     "tag": "86_wait_4s"
+    },
+    {
+     "op": "sleep",
+     "ms": 4000
+    },
+    {
+     "op": "shot",
+     "tag": "87_wait_8s"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 430,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "88_click1"
+    },
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "89_wait_after_click1"
+    }
+   ]
+  },
+  {
+   "order": 30,
+   "file": "plan5n.json",
+   "steps": [
+    {
+     "op": "click_until",
+     "x": 480,
+     "y": 430,
+     "ref": [
+      "118_after_fade.png"
+     ],
+     "thresh": 0.03,
+     "interval": 1.8,
+     "max": 14,
+     "wait_ms": 1700,
+     "tag": "pukedlg",
+     "shot_tag": "90_postround_tutorial"
+    }
+   ]
+  },
+  {
+   "order": 31,
+   "file": "plan6a.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 479,
+     "y": 361,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "91_after_level_ok"
+    },
+    {
+     "op": "sleep",
+     "ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "92_level_screen"
+    }
+   ]
+  },
+  {
+   "order": 32,
+   "file": "plan6b.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 479,
+     "y": 367,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "93_after_level_screen"
+    },
+    {
+     "op": "sleep",
+     "ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "94_after_level_settled"
+    },
+    {
+     "op": "key",
+     "key": "ESC",
+     "hold_ms": 90,
+     "wait_ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "95_ingame_pause1"
+    },
+    {
+     "op": "sleep",
+     "ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "96_ingame_pause_settled"
+    }
+   ]
+  },
+  {
+   "order": 33,
+   "file": "plan6c.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 640,
+     "y": 263,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "97_ingame_settings1"
+    },
+    {
+     "op": "sleep",
+     "ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "98_ingame_settings2"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 155,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "99_ingame_settings_sound"
+    },
+    {
+     "op": "click",
+     "x": 750,
+     "y": 155,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "100_ingame_settings_lang"
+    }
+   ]
+  },
+  {
+   "order": 34,
+   "file": "plan6d.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 750,
+     "y": 155,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "101_ingame_settings_lang2"
+    },
+    {
+     "op": "click",
+     "x": 810,
+     "y": 450,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "102_back_to_pause"
+    }
+   ]
+  },
+  {
+   "order": 35,
+   "file": "plan6e.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 812,
+     "y": 448,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "103_back_try2"
+    },
+    {
+     "op": "click",
+     "x": 830,
+     "y": 442,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "104_back_try3"
+    }
+   ]
+  },
+  {
+   "order": 36,
+   "file": "plan6f.json",
+   "steps": [
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "105_round2_wait"
+    },
+    {
+     "op": "key",
+     "key": "ESC",
+     "hold_ms": 90,
+     "wait_ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "106_pause_round2"
+    },
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "107_pause_round2_settled"
+    }
+   ]
+  },
+  {
+   "order": 37,
+   "file": "plan6g.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 640,
+     "y": 322,
+     "wait_ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "108_to_title_dlg"
+    },
+    {
+     "op": "sleep",
+     "ms": 1800
+    },
+    {
+     "op": "shot",
+     "tag": "109_to_title_dlg_b"
+    }
+   ]
+  },
+  {
+   "order": 38,
+   "file": "plan6h.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 479,
+     "y": 300,
+     "wait_ms": 4000
+    },
+    {
+     "op": "shot",
+     "tag": "110_title_after_save"
+    },
+    {
+     "op": "sleep",
+     "ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "111_title_after_save_b"
+    }
+   ]
+  },
+  {
+   "order": 39,
+   "file": "plan7a.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 479,
+     "y": 356,
+     "wait_ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "112_continue_load1"
+    },
+    {
+     "op": "sleep",
+     "ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "113_continue_load2"
+    },
+    {
+     "op": "sleep",
+     "ms": 4000
+    },
+    {
+     "op": "shot",
+     "tag": "114_continue_load3"
+    }
+   ]
+  },
+  {
+   "order": 40,
+   "file": "plan7b.json",
+   "steps": [
+    {
+     "op": "key",
+     "key": "ESC",
+     "hold_ms": 90,
+     "wait_ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "115_pause_after_continue"
+    },
+    {
+     "op": "click",
+     "x": 640,
+     "y": 205,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "116_deception_click"
+    },
+    {
+     "op": "sleep",
+     "ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "117_deception_click_b"
+    }
+   ]
+  },
+  {
+   "order": 41,
+   "file": "plan7c.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 810,
+     "y": 450,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "118_after_deception_back"
+    },
+    {
+     "op": "hold",
+     "key": "W",
+     "ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "119_explore_w1"
+    }
+   ]
+  },
+  {
+   "order": 42,
+   "file": "plan7d.json",
+   "steps": [
+    {
+     "op": "key",
+     "key": "ESC",
+     "hold_ms": 90,
+     "wait_ms": 3000
+    },
+    {
+     "op": "shot",
+     "tag": "120_resume_from_pause"
+    },
+    {
+     "op": "hold",
+     "key": "W",
+     "ms": 1500
+    },
+    {
+     "op": "shot",
+     "tag": "121_explore_w1"
+    },
+    {
+     "op": "hold",
+     "key": "W",
+     "ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "122_explore_w2"
+    },
+    {
+     "op": "hold",
+     "key": "W",
+     "ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "123_explore_w3"
+    }
+   ]
+  },
+  {
+   "order": 43,
+   "file": "plan7e.json",
+   "steps": [
+    {
+     "op": "key",
+     "key": "E",
+     "hold_ms": 90,
+     "wait_ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "124_search_talk_menu"
+    },
+    {
+     "op": "sleep",
+     "ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "125_search_talk_menu_b"
+    }
+   ]
+  },
+  {
+   "order": 44,
+   "file": "plan7f.json",
+   "steps": [
+    {
+     "op": "sleep",
+     "ms": 4000
+    },
+    {
+     "op": "shot",
+     "tag": "126_search_talk_d2"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 1600
+    },
+    {
+     "op": "shot",
+     "tag": "127_search_talk_c1"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 1600
+    },
+    {
+     "op": "shot",
+     "tag": "128_search_talk_c2"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 1600
+    },
+    {
+     "op": "shot",
+     "tag": "129_search_talk_c3"
+    },
+    {
+     "op": "click",
+     "x": 480,
+     "y": 300,
+     "wait_ms": 1600
+    },
+    {
+     "op": "shot",
+     "tag": "130_search_talk_c4"
+    }
+   ]
+  },
+  {
+   "order": 45,
+   "file": "plan7g.json",
+   "steps": [
+    {
+     "op": "click",
+     "x": 479,
+     "y": 476,
+     "wait_ms": 2200
+    },
+    {
+     "op": "shot",
+     "tag": "131_search_bar_choose1"
+    },
+    {
+     "op": "click",
+     "x": 479,
+     "y": 380,
+     "wait_ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "132_search_bar_choose2"
+    },
+    {
+     "op": "click",
+     "x": 479,
+     "y": 476,
+     "wait_ms": 2500
+    },
+    {
+     "op": "shot",
+     "tag": "133_search_bar_choose3"
+    },
+    {
+     "op": "sleep",
+     "ms": 2000
+    },
+    {
+     "op": "shot",
+     "tag": "134_search_bar_choose4"
+    }
+   ]
+  },
+  {
+   "order": 46,
+   "file": "plan7h.json",
+   "steps": [
+    {
+     "op": "click_until",
+     "x": 479,
+     "y": 476,
+     "ref": [
+      "162_search_bar_choose5.png"
+     ],
+     "thresh": 0.03,
+     "interval": 2.0,
+     "max": 8,
+     "wait_ms": 2500,
+     "tag": "searchres",
+     "shot_tag": "135_search_bar_result"
+    }
+   ]
+  }
+ ]
+}
