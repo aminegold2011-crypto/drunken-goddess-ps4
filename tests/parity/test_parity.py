@@ -84,8 +84,23 @@ def call_cli(args: list) -> tuple:
 
 
 def copy_corpus(dst: Path) -> Path:
+    """Copy the synthetic gate corpus into ``dst``.
+
+    The committed manifest also indexes reference-only original captures
+    (``source=original``, ``gate=false``).  Gate-mechanics unit tests operate
+    on the replayable synthetic subset so they do not depend on the presence
+    or absence of the original reference corpus.
+    """
     shutil.copytree(CORPUS_DIR, dst)
-    return dst / "manifest.json"
+    manifest_path = dst / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["entries"] = [
+        e for e in manifest["entries"] if e.get("source") == "synthetic"
+    ]
+    manifest_path.write_bytes(
+        parity_goldens.canonical_manifest_text(manifest).encode("utf-8")
+    )
+    return manifest_path
 
 
 def trace_text(records: list) -> str:
@@ -105,12 +120,13 @@ class SchemaTests(unittest.TestCase):
     def test_base_records_validate(self) -> None:
         self.assertEqual(parity_schema.validate_trace(base_records()), [])
 
-    def test_synthetic_goldens_are_canonical_jsonl(self) -> None:
+    def test_goldens_are_canonical_jsonl(self) -> None:
         manifest = parity_goldens.load_manifest(MANIFEST_PATH)
         self.assertEqual(manifest["schema"], "dg-parity-golden-index")
         self.assertEqual(manifest["version"], 1)
-        self.assertEqual(len(manifest["entries"]), 6)
+        sources: dict = {}
         for entry in manifest["entries"]:
+            sources[entry["source"]] = sources.get(entry["source"], 0) + 1
             path = CORPUS_DIR / entry["path"]
             text = path.read_text(encoding="utf-8")
             self.assertTrue(text.endswith("\n"))
@@ -118,13 +134,21 @@ class SchemaTests(unittest.TestCase):
             records = parity_schema.parse_trace_text(text, origin=str(path))
             self.assertEqual(len(records), entry["records"])
             self.assertEqual(records[0]["type"], "header")
-            self.assertEqual(records[0]["source"], "synthetic")
-            self.assertTrue(records[0]["provenance"].startswith("synthetic"))
+            self.assertEqual(records[0]["source"], entry["source"])
+            if entry["source"] == "synthetic":
+                self.assertTrue(records[0]["provenance"].startswith("synthetic"))
+            elif entry["source"] == "original":
+                self.assertEqual(
+                    records[0]["original_exe_sha256"],
+                    parity_schema.SHIPPING_EXE_SHA256,
+                )
             self.assertEqual(records[-1]["type"], "summary")
             for line, record in zip(text.splitlines(), records):
                 # Canonical encoding: sorted keys, compact, round-trips exactly.
                 self.assertEqual(line, parity_schema.dumps_record(record))
                 self.assertEqual(list(record.keys()), sorted(record.keys()))
+        self.assertEqual(sources.get("synthetic"), 6)
+        self.assertGreaterEqual(sources.get("original", 0), 3)
 
     def test_parse_rejects_crlf_missing_newline_blank_line(self) -> None:
         good = trace_text(base_records())
@@ -597,23 +621,46 @@ class GoldenTests(unittest.TestCase):
         manifest = parity_goldens.load_manifest(MANIFEST_PATH)
         entries = manifest["entries"]
         self.assertEqual([e["id"] for e in entries], sorted(e["id"] for e in entries))
-        self.assertTrue(all(e["gate"] for e in entries))
-        self.assertTrue(all(e["source"] == "synthetic" for e in entries))
-        self.assertTrue(all(e["tolerance_profile"] == "exact" for e in entries))
+        self.assertEqual(
+            len({e["scenario"] for e in entries}), len(entries),
+            "scenario ids must be unique across synthetic and original entries",
+        )
         self.assertEqual(parity_goldens.coverage_gaps(manifest), [])
+        synthetic = [e for e in entries if e["source"] == "synthetic"]
+        original = [e for e in entries if e["source"] == "original"]
+        self.assertEqual(len(synthetic), 6)
+        self.assertGreaterEqual(len(original), 3)
+        self.assertEqual(len(synthetic) + len(original), len(entries))
+        # Synthetic fixture corpus: replayable, gated, exact profile.
+        self.assertTrue(all(e["gate"] for e in synthetic))
+        self.assertTrue(all(e["tolerance_profile"] == "exact" for e in synthetic))
+        self.assertEqual(sum(e["records"] for e in synthetic), 130)
         matrix = parity_goldens.coverage(entries)
         for screen in parity_schema.REQUIRED_COVERAGE_SCREENS:
             self.assertTrue(matrix[screen]["gate"], f"no gated coverage for {screen}")
-        self.assertEqual(sum(e["records"] for e in entries), 130)
-        self.assertEqual(len({e["scenario"] for e in entries}), len(entries))
         # Every synthetic entry declares a replay spec that exists and is valid.
-        for entry in entries:
+        for entry in synthetic:
             self.assertIn("replay", entry)
             spec_path = CORPUS_DIR / entry["replay"]
             spec = parity_runner.load_replay_spec(spec_path)
             self.assertEqual(spec["id"], entry["id"])
             self.assertEqual(spec["producer"], "synthetic-vector")
             self.assertEqual(spec["scenario"], entry["scenario"])
+        # Original capture corpus: reference-only until port emitters exist,
+        # pinned to the shipping executable, never synthetic provenance.
+        for entry in original:
+            self.assertFalse(entry["gate"], entry["id"])
+            self.assertTrue(entry.get("gate_reason"), entry["id"])
+            self.assertNotIn("replay", entry, entry["id"])
+            self.assertTrue(entry["provenance"].startswith("original-"))
+            self.assertNotIn("synthetic", entry["provenance"])
+            self.assertFalse(entry["description"].upper().startswith("SYNTHETIC"))
+            records = parity_schema.parse_trace_file(CORPUS_DIR / entry["path"])
+            self.assertEqual(records[0]["source"], "original")
+            self.assertEqual(
+                records[0]["original_exe_sha256"],
+                parity_schema.SHIPPING_EXE_SHA256,
+            )
 
     def test_manifest_sha_bytes_records_match_files(self) -> None:
         manifest = parity_goldens.load_manifest(MANIFEST_PATH)
@@ -862,6 +909,11 @@ class RunnerTests(unittest.TestCase):
     def test_synthetic_replays_reproduce_committed_goldens(self) -> None:
         manifest = parity_goldens.load_manifest(MANIFEST_PATH)
         for entry in manifest["entries"]:
+            if "replay" not in entry:
+                # Reference-only original capture entries have no port replay
+                # spec yet (gate=false); see tests/parity/test_import_original_capture.py.
+                self.assertEqual(entry["source"], "original")
+                continue
             with self.subTest(entry=entry["id"]):
                 replay_path = CORPUS_DIR / entry["replay"]
                 records, meta = parity_runner.execute_replay(replay_path, repo_root=REPO_ROOT)
@@ -1148,9 +1200,9 @@ class CliTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         payload = json.loads(out)
         self.assertTrue(payload["pass"])
-        self.assertEqual(payload["entries"], 6)
+        self.assertEqual(payload["entries"], 9)
         self.assertEqual(payload["coverage_gaps"], [])
-        self.assertEqual(payload["sources"], {"synthetic": 6})
+        self.assertEqual(payload["sources"], {"original": 3, "synthetic": 6})
 
     def test_diff_cli_exit_codes_and_overrides(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -1232,25 +1284,42 @@ class CliTests(unittest.TestCase):
             self.assertEqual(report_a.read_bytes(), report_b.read_bytes())
             report = load_json(report_a)
             self.assertTrue(report["pass"])
-            self.assertEqual(report["entries_total"], 6)
+            self.assertEqual(report["entries_total"], 9)
             self.assertEqual(report["gate_entries_passed"], 6)
             self.assertEqual(report["gate_entries_failed"], 0)
             self.assertEqual(report["coverage_gaps"], [])
-            self.assertEqual(report["loaded_by_source"], {"original": 0, "synthetic": 6})
+            self.assertEqual(report["loaded_by_source"], {"original": 3, "synthetic": 6})
             self.assertIsNone(report["host_smoke"])
             self.assertIn("PARITY GATE PASS", out_a)
             self.assertNotIn(str(REPO_ROOT), report_a.read_text(encoding="utf-8"))
 
-            # require-original must fail honestly while only synthetic goldens exist.
-            rc, _, _ = call_cli([
+            # The committed corpus carries real original captures, so the
+            # require-original gate passes on it.
+            rc, out, _ = call_cli([
                 "gate", "--manifest", MANIFEST_PATH, "--require-original",
                 "--report", report_a,
             ])
-            self.assertEqual(rc, 1)
+            self.assertEqual(rc, 0)
             report = load_json(report_a)
-            self.assertFalse(report["pass"])
+            self.assertTrue(report["pass"])
             self.assertTrue(report["require_original"])
+            self.assertEqual(report["loaded_by_source"], {"original": 3, "synthetic": 6})
+            self.assertEqual(report["loaded_only"], 3)
             self.assertEqual(report["coverage_ok"], True)
+
+            # require-original must still fail honestly on a synthetic-only corpus.
+            with tempfile.TemporaryDirectory() as tmp:
+                synthetic_manifest = copy_corpus(Path(tmp) / "goldens")
+                rc, _, _ = call_cli([
+                    "gate", "--manifest", synthetic_manifest, "--require-original",
+                    "--report", report_a,
+                ])
+                self.assertEqual(rc, 1)
+                report = load_json(report_a)
+                self.assertFalse(report["pass"])
+                self.assertTrue(report["require_original"])
+                self.assertEqual(report["loaded_by_source"], {"original": 0, "synthetic": 6})
+                self.assertEqual(report["coverage_ok"], True)
 
     def test_gate_fails_on_tampered_replay(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
