@@ -65,6 +65,7 @@ set(DG_UI_SOURCES
     runtime/ui_screen_runtime.cpp
     runtime/ui_screen_renderer.cpp
     flow/ui_animation.cpp
+    flow/ui_navigation.cpp
     screens/x07_bundle.cpp
     screens/ui_bindings.cpp
     screens/screen_manager.cpp

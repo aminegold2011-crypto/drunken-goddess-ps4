@@ -80,6 +80,9 @@ void ScreenRuntime::reset_transient_state()
     clicks_.clear();
     actions_.clear();
     update_depth_ = 0;
+    navigation_rules_ = NavigationRules{};
+    has_navigation_rules_ = false;
+    last_navigation_ = NavigationTrace{};
 }
 
 void ScreenRuntime::recompute_view()
@@ -728,13 +731,75 @@ bool ScreenRuntime::clear_focus()
     return had;
 }
 
+bool ScreenRuntime::load_navigation_rules(const std::string& path, std::string* error)
+{
+    NavigationRules rules;
+    if (!rules.load_file(path, error)) {
+        return false;
+    }
+    set_navigation_rules(std::move(rules));
+    return true;
+}
+
+void ScreenRuntime::set_navigation_rules(NavigationRules rules)
+{
+    navigation_rules_ = std::move(rules);
+    has_navigation_rules_ = !navigation_rules_.empty();
+}
+
+void ScreenRuntime::clear_navigation_rules()
+{
+    navigation_rules_ = NavigationRules{};
+    has_navigation_rules_ = false;
+}
+
 bool ScreenRuntime::move_focus(NavDirection dir)
 {
+    last_navigation_ = NavigationTrace{};
+    last_navigation_.direction = dir;
+    last_navigation_.from_node = focused_;
     if (!ready()) {
         return false;
     }
     if (focused_ < 0 || !can_focus(focused_)) {
-        return focus_first();
+        const bool ok = focus_first();
+        if (ok) {
+            last_navigation_.outcome = NavigationOutcome::MovedFirst;
+            last_navigation_.to_node = focused_;
+        }
+        return ok;
+    }
+    if (has_navigation_rules_) {
+        const auto can_focus_query = [this](int idx) { return this->can_focus(idx); };
+        const auto rect_query = [this](int idx) { return this->node_rect(idx); };
+        NavigationResolution resolution = resolve_navigation(
+            model_, focused_, dir, navigation_rules_, can_focus_query, rect_query);
+        last_navigation_ = resolution.trace;
+        switch (resolution.kind) {
+        case NavigationResolution::Kind::Move:
+            if (resolution.target_node >= 0 && resolution.target_node != focused_) {
+                focused_ = resolution.target_node;
+                last_navigation_.to_node = focused_;
+                last_navigation_.outcome =
+                    last_navigation_.rule == UINavigationRule::Wrap
+                        ? NavigationOutcome::MovedWrap
+                        : NavigationOutcome::MovedExplicit;
+                return true;
+            }
+            last_navigation_.outcome = NavigationOutcome::Stopped;
+            return false;
+        case NavigationResolution::Kind::Stop:
+            last_navigation_.outcome = NavigationOutcome::Stopped;
+            return false;
+        case NavigationResolution::Kind::CustomBlocked:
+            last_navigation_.outcome = NavigationOutcome::CustomBlocked;
+            return false;
+        case NavigationResolution::Kind::TargetUnavailable:
+            last_navigation_.outcome = NavigationOutcome::TargetUnavailable;
+            return false;
+        case NavigationResolution::Kind::Unhandled:
+            break;
+        }
     }
     const WidgetNode& current = model_.nodes[static_cast<std::size_t>(focused_)];
     const std::string* override_path = nullptr;
@@ -748,9 +813,14 @@ bool ScreenRuntime::move_focus(NavDirection dir)
         const int target = model_.find_node(*override_path);
         if (target >= 0 && can_focus(target)) {
             if (target == focused_) {
+                last_navigation_.outcome = NavigationOutcome::Stopped;
                 return false;
             }
             focused_ = target;
+            last_navigation_.outcome = NavigationOutcome::MovedModelOverride;
+            last_navigation_.rule_source = "model";
+            last_navigation_.target = *override_path;
+            last_navigation_.to_node = focused_;
             return true;
         }
     }
@@ -810,9 +880,13 @@ bool ScreenRuntime::move_focus(NavDirection dir)
         }
     }
     if (best < 0) {
+        last_navigation_.outcome = NavigationOutcome::None;
         return false;
     }
     focused_ = best;
+    last_navigation_.outcome = NavigationOutcome::MovedGeometric;
+    last_navigation_.rule_source = "geometric";
+    last_navigation_.to_node = focused_;
     return true;
 }
 
