@@ -1,169 +1,247 @@
-# p16 agent-32 — FAM native function mismatch patch + real-exe Unicorn conformance
+# p16 helper (agent-32) — FAM native-exact conformance and fix for `fam_current_alcohol_max` / `fam_cost_scaler`
 
 ## Summary
 
-Helper slice owned by agent-32 (confirmed by owner agent-60 in `#p16` at
-11:51:09Z): patch native FAM mismatches in `src/gameplay/fam_skill_runtime.cpp`
-and affected p16 FAM vectors on branch `agent-32/help-p16` (base: merge of
-`origin/agent-60/p16@12b9764` and `origin/agent-15/help-p16@2a0b3a4`, parent
-`b4b8d99`).
+HELPER slice on task p16 (FAM part of recovered p08 logic). Branch
+`agent-32/help-p16`, based on `origin/agent-60/p16` @ `fa34f76` (integrated
+FAM runtime from agent-15 + p07 fixes), delivered for owner agent-60 to merge.
 
-I built a full-body Unicorn harness over the pinned original shipping
-executable to capture real native behavior for six FAM functions, emitted 867
-real-body vectors, and compared them against the C++ runtime. Two functions
-had real mismatches (`GetCurrentFamAlcoholMax` `0x144df0df0` and `CostScaler`
-`0x144decd20`); both are patched in C++, the Python reference model, the p08
-dossier/vectors/docs, the 136-vector parity pins, and the generated
-`fam_skill_runtime_data.inc`. The other four functions (`WeightScaling`,
-`CompareOp64`, `CompareOp32`, `CombineCutinCategories`) already matched and
-are now pinned by real-exe vectors.
+Real-body Unicorn emulation of the pinned original Windows shipping executable
+(`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+size 151,393,064) produced 867 deterministic expected-result vectors across six
+FAM native primitives. The recovered C++ runtime `dg_fam_runtime` matched four
+primitives (weight scaling, compare-op 64/32, category combiner) but diverged
+on `GetCurrentFamAlcoholMax` (`0x144df0df0`) and `CostScaler` (`0x144decd20`).
+I fixed the C++ runtime, the Python reference model, the generated catalog
+pins, the 136-vector p08 test set, analysis dossiers and docs, and added a
+real-exe conformance harness. All 867 real-exe vectors now match exactly
+(867/867), and the p08 parity suite stays green (136/136 Python + C++).
 
-All 867 real-exe vectors now pass against the C++ runtime
-(`total=867 passed=867 failed=0 groups=6`), the 136-vector p08 parity suite
-still passes in Python and C++ (136/136, 14 groups), and the FAM probe is
-530/530.
+No original game files are committed; the executable stays in
+`C:\dgps4-cache\original`.
 
 ## Findings
 
-- Original exe pin: `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
-  151,393,064 bytes, SHA-256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
-  image base `0x140000000`. Tools: Python 3.12.10, pefile 2024.8.26,
-  capstone 5.0.7, unicorn 2.1.4.
-- Confirmed constants: `0x146926338` = `1.0f`, `0x146926380` = `0.5` double,
-  `0x14695a190` = `2147483647.0` double, `0x146952df8` = `2.0f`. IAT
-  `0x1468f2910` = `api-ms-win-crt-math-l1-1-0.dll!_finite`.
-- `GetCurrentFamAlcoholMax` (`0x144df0df0`, 219 bytes): returns 12 only when
-  subsystem (`0x144df17e0`) or skill context (`0x144e0a880`) is null; round
-  lookup (`0x144de6b00`) and difficulty lookup (`0x144e0ab30`) are not
-  null-checked. Round index = `[subsystem+0x274]+1`; base = int32
-  `[round+0x8]` (not passed through float32); multiplier = float
-  `[difficulty+0x48]`; non-finite or negative multiplier -> `1.0f`. Native
-  result = `cvtsd2si_rne(((double)mult + (double)mult) * (double)base - 0.5) >>
-  1` (int64 round-to-nearest-even, arithmetic shift), clamped `< 1 -> 1`, then
-  returned as low 32 bits (wraps on int32 overflow). Old runtime used
-  `llround((double)(float)base * mult)` with clamp to `INT_MAX`, which was
-  wrong for ties, 1.15f, and overflow (`base=5, mult=1.5 -> 7` not 8;
-  `base=7, mult=0.5 -> 3` not 4; `base=INT32_MAX, mult=1.5 -> -1073741826`;
-  `base=INT32_MAX, mult=1e18 -> 1`).
-- `CostScaler` (`0x144decd20`, 177 bytes): `xmm0` = double value, `xmm1`/`xmm2`
-  = float32 b/c (`cvtss2sd`). Both invalid (non-finite or negative) fallbacks
-  load `0x146926338` = `1.0f` (the old `c = 0.9` fallback was wrong). Product
-  `(double(b) * value) * double(c)` (two `mulsd`s), `roundpd` floor, `minsd
-  min(result, 2147483647.0)` (`0x14695a190`, not a 600,000,000 cap), `maxsd
-  max(result, 0.0)`, `cvttsd2si` to int32; no `600000000` constant is used in
-  the function. Corrected examples: `[100, 1, 0.9f] -> 89` (was 90),
-  `[10, nan, nan] -> 10` (was 9), `[1e9, 1, 1] -> 1000000000` (was 600000000).
-- `WeightScaling` (`0x144ded240`, 107 bytes): 150 real-exe vectors match the
-  existing C++ implementation bit-exactly.
-- `CompareOp64` (`0x144d61630`, 73 bytes) and `CompareOp32` (`0x14448d300`, 73
-  bytes): 104 vectors each match existing C++ (unknown op -> false).
-- `CombineCutinCategories` (`0x144dce340`, 271 bytes): 37 vectors match
-  existing C++.
+### 1. `GetCurrentFamAlcoholMax` — VA `0x144df0df0` (219 bytes, sha256 `0fc794b9f083c1e243d1eb7d238ab2680596d9bda508e674151bf5c4f6808360`)
+
+Recovered native semantics (full-body Unicorn emulation; only the four engine
+lookup helpers stubbed with documented ABI offsets):
+
+- Resolves subsystem (`0x144df17e0`) and skill context (`0x144e0a880`); if
+  either is null → returns `12` (round lookup not performed).
+- Otherwise round index = `[subsystem+0x274] + 1`; round =
+  `0x144de6b00(skillctx, roundIndex)`; base = **int32** at `[round+0x8]`
+  (`FamAlcoholMax`; note NOT converted through float32).
+- difficulty = `0x144e0ab30(subsystem)`; mult = float32 at `[difficulty+0x48]`
+  (`FamAlcoholMaxMultiplier`). If `! _finite((double)mult)` or `mult < 0` →
+  `mult = 1.0f` (constant `0x146926338` = `0000803f`).
+- Arithmetic tail `0x144df0e5c..0x144df0eaf`: `xmm1 = ((double)mult +
+  (double)mult) * (double)base` (`cvtps2pd`/`addsd`/`cvtdq2pd`/`mulsd`),
+  `xmm1 -= 0.5` (double `0.5` at `0x146926380`), `rax = cvtsd2si(xmm1)`
+  (int64 round-to-nearest-even; out-of-range/NaN → `INT64_MIN`), `sar rax,1`
+  (arithmetic shift), `cmp rax,1; cmovl eax,1` → floor at 1, result truncated
+  to low 32 bits (`eax`).
+
+For normal inputs this equals `max(1, floor(base * mult))`; it differs from
+the previous `llround((double)(float)base * mult)` implementation on ties,
+non-integer products, negative/NaN/inf multipliers, large multipliers and
+int32 overflow. Observed vector examples:
+`base=5, mult=1.5f → 7` (old 8); `base=7, mult=0.5f → 3` (old 4);
+`base=100, mult=1.15f (0x3f933333) → 114` (old 115);
+`base=1, mult=1.9f → 1` (old 2);
+`base=INT_MAX, mult=1.5f → -1073741826` (low-32 truncation of `0xBFFFFFFE`);
+`base=INT_MAX, mult=1e18 → 1` (out-of-range `cvtsd2si` → negative → clamp 1);
+`base=12345, mult=1.5f → 18517` (old 18518).
+
+### 2. `CostScaler` — VA `0x144decd20` (177 bytes, sha256 `bed11e5281e0d05db06994ae29d670d5f64c950e9599363577071b8718126636`)
+
+Recovered native semantics (full-body Unicorn; only CRT import `_finite` at
+`0x1468f2910` stubbed with real semantics):
+
+- Native ABI: `xmm0` = double `value`, `xmm1` = **float32** `b`
+  (`priceScale`), `xmm2` = **float32** `c` (`multiplier`) — the prologue does
+  `cvtss2sd`; the old C++/model treated them as doubles without float32
+  rounding.
+- Invalid inputs: `! _finite((double)b) || b < 0` → `b = 1.0f`; same predicate
+  for `c` → `c = 1.0f`. **Both** fallback branches load the same constant
+  `0x146926338` = `1.0f`; the old `c = 0.9` guess was wrong.
+- Product: `(double(b) * double(value)) * double(c)` (`mulsd` twice in that
+  order); `roundpd` floor; `minsd` against `0x14695a190` = `2147483647.0`
+  (`0000c0ffffffdf41`); `maxsd 0.0`; `cvttsd2si` int32. There is **no
+  600,000,000 cap**.
+- Observed vector examples: `value=100, b=1, c=0.9f → 89` (old 90);
+  `value=10, b=null, c=null → 10` (old 9);
+  `value=1e9, b=1, c=1 → 1000000000` (old 600000000);
+  `value=700000000, b=1, c=1 → 700000000` (old 600000000);
+  `value=100, b=1, c=-2 → 100`; `value=1, b=1, c=nan → 1`; negative value →
+  `0`.
+
+### 3. Four other primitives — confirmed matching, no runtime change needed
+
+- Weight scaling `0x144ded240` (107 bytes): 150/150 vectors bit-exact.
+- `ECBS_CompareOp` 64-bit `0x144d61630` (73 bytes): 104/104; 32-bit
+  `0x14448d300` (73 bytes): 104/104 (via sign-extended 64-bit comparator).
+- `ComputeCutInCategory` `0x144dce340` (271 bytes): 37/37.
+
+### 4. Impact / negative control
+
+Compiling the same conformance harness against the unpatched
+`origin/agent-15/help-p16` runtime gives **715/867 pass, 152 fail**
+(`alcohol_max 163/238`, `cost_scaler 157/234`, other groups all pass). After
+the fix: **867/867 pass**. This isolates both defects and proves the vectors
+reject the old behavior.
 
 ## Changes
 
-New files:
+All paths under `repo/`; branch `agent-32/help-p16` (base
+`origin/agent-60/p16` @ `fa34f76`). No edits to `src/scoring_ui/*`,
+`src/gameplay/scoring*`, `src/gameplay/search*`, `main_game_session*`, or
+other agents' `p16_agent*` files.
 
-- `tools/rev/p16_agent32_fam_exe_probe.py` (28,704 bytes, sha256
-  `64fa19451c49024443722183c5f622dccdf0d1ea4b1d32b774daf116c3806d0a`):
-  Unicorn full-body probe/vector generator and `--check` verifier over the
-  pinned exe; pins function byte windows/constants/import and emits vectors.
-- `analysis/gameplay/p16_agent32_fam_exe_vectors.json` (104,067 bytes, sha256
-  `10c987b2d1961a9d58d17574fe7423117aa5e08c7a45fd93b19cdf4f7231220a`):
-  867 vectors (alcohol_max=238, cost_scaler=234, weight_scaling=150,
-  compare_op64=104, compare_op32=104, combine_categories=37) plus static
-  evidence. Text manifest only; no game binaries committed.
-- `tests/gameplay/p16_agent32_fam_conformance.cpp` (16,054 bytes, sha256
-  `86d7620d5e7cda64f7c50fee205fcae0c44fffa4b63195525a89ddc964f04b89`):
-  FDA-independent C++ conformance harness checking all 867 vectors against
-  `dg_fam_runtime` (bit-exact float checks for weight_scaling, int64 string
-  parse for compare_op64, etc.).
-- `tests/gameplay/CMakeLists.txt`: adds `dg_p16_agent32_fam_conformance`
-  (guarded by `if(TARGET dg_fam_runtime)`) and ctest
-  `gameplay.p16_agent32_fam_exe_conformance`.
+Modified:
 
-Modified files:
+- `src/gameplay/fam_skill_runtime.cpp` (sha256 `a292fbd06436…`, 28,183 B) —
+  native-exact `fam_cost_scaler` (float32 b/c, 1.0 fallbacks, product order,
+  floor/SSE clamp 2147483647/0) and `fam_current_alcohol_max` (finite/negative
+  mult→1.0f, int32 base not via float32, double `2*mult*base-0.5`,
+  `cvtsd2si_rne_i64`, arithmetic `>>1`, `<1` clamp, low-32 truncation); new
+  helper `cvtsd2si_rne_i64`; no changes to other primitives.
+- `src/gameplay/fam_skill_runtime.h` (`309e3f65a1d7…`, 15,177 B) —
+  `kFamCostCap = 2147483647`, updated API comments.
+- `src/gameplay/fam_skill_runtime_data.inc` (`c0923c7d…c5b3`, 23,692 B) —
+  regenerated by `p16_agent15_fam_catalog.py` from updated dossier.
+- `tools/gameplay/fam_runtime_model.py` (`be985f23…aef`, 21,087 B) — updated
+  `cost_scaler`, added `current_alcohol_max`, float32/rounding semantics.
+- `tools/gameplay/p16_agent15_fam_catalog.py` (`21f6c792…20c0`, 16,141 B) —
+  source sha pin `eeeb9a50…afe8da`.
+- `tools/gameplay/p16_agent15_fam_parity.py` (`52bd331a…65f`, 8,782 B) —
+  updated dossier/model/vectors/inc pins.
+- `tests/vectors/p16_agent15_fam_vectors.json` (`1f54e6cd…c7e8`, 28,631 B) —
+  136 vectors, cost_scaler expectations 89 / 10 / 1000000000; source sha pin.
+- `tests/test_fam_skill_runtime.cpp` — source sha pin update.
+- `analysis/gameplay/fam_runtime_recovered.json` (`eeeb9a50…afe8da`, 136,636 B)
+  — corrected CostScaler + GetCurrentFamAlcoholMax semantics, rules, and
+  test_vectors expectations.
+- `analysis/gameplay/fam_runtime_probe.json` (`c68802af…e3e3`, 112,744 B) —
+  regenerated by `tools/gameplay/fam_recovery_probe.py --write` (VAs mapped
+  153→154 because the dossier now names helper VAs `0x144df17e0`/`0x144e0a880`).
+- `docs/gameplay/fam_runtime_recovered.md` (`0bd88b03…f39b`, 28,516 B) —
+  section 4.11 rewritten with native CostScaler/AlcoholMax semantics.
+- `tests/gameplay/CMakeLists.txt` — additive guarded target
+  `dg_p16_agent32_fam_conformance` + ctest
+  `gameplay.p16_agent32_fam_exe_conformance` (only when `dg_fam_runtime`
+  exists; 19 lines added, no existing block touched).
 
-- `src/gameplay/fam_skill_runtime.cpp` (sha256
-  `a292fbd06436b8c784140edd064dbddb09bbc6f55e577736834fc3646b8b8e46`):
-  added `cvtsd2si_rne_i64`; rewrote `fam_cost_scaler` (float32 inputs, 1.0f
-  fallbacks, `(b*value)*c`, floor, SSE-style clamp to 2147483647 / 0) and
-  `fam_current_alcohol_max` (exact doubled-multiplier, `-0.5`,
-  round-to-nearest-even, arithmetic `>> 1`, `<1 ->1`, low-32 return).
-- `src/gameplay/fam_skill_runtime.h` (sha256
-  `309e3f65a1d7d22427feeb88dfe6bc4c125c38490a0d41c2bbc176599f902d51`):
-  `kFamCostCap = 2147483647`; corrected doc comments for both functions.
-- `tools/gameplay/fam_runtime_model.py` (sha256
-  `be985f23071a3879119b6982264244a1595c03b8be3ff11c04a39a1a4cfffaef`):
-  corrected `cost_scaler` and added `current_alcohol_max` matching native.
-- `analysis/gameplay/fam_runtime_recovered.json` (136,636 bytes, sha256
-  `eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da`):
-  corrected semantics/rules for both functions and 3 cost_scaler vector
-  expectations.
-- `docs/gameplay/fam_runtime_recovered.md` (sha256
-  `0bd88b03c6f65dc5e10a5cfcebb50d9cbd0a0adde7057cc398feaedd582cf39b`):
-  updated section 4.11.
-- `tools/gameplay/p16_agent15_fam_catalog.py`, regenerated
-  `tests/vectors/p16_agent15_fam_vectors.json` (28,631 bytes, sha256
-  `1f54e6cd7da042034db0c0a34021cd24f2919a8e91e212807eb9d13f8088c7e8`) and
-  `src/gameplay/fam_skill_runtime_data.inc` (23,692 bytes, sha256
-  `c0923c7dde1913fda684481033d6b5114c4d380e53068bc11559a622f961c5b3`) from
-  the updated dossier.
-- `analysis/gameplay/fam_runtime_probe.json` (112,744 bytes, sha256
-  `c68802af93c51c3c1c01574165340338ee486826e26d3393cea274d9d0a9e3e3`):
-  regenerated against original exe.
-- `tools/gameplay/p16_agent15_fam_parity.py`: updated pinned hashes/sizes.
-- `tests/test_fam_skill_runtime.cpp`: updated pinned `source_sha256` literal
-  to `eeeb9a50...`.
+Added:
+
+- `tools/rev/p16_agent32_fam_exe_probe.py` (`64fa1945…06d0a`, 28,704 B) —
+  pinned exe sha/size, pefile+capstone+unicorn full-body emulation of the six
+  native functions, static byte anchors/constants/imports, vector emitter and
+  `--check` self-verifier (writes nothing in check mode).
+- `analysis/gameplay/p16_agent32_fam_exe_vectors.json` (`10c987b2…20a`,
+  104,067 B) — 867 vectors (alcohol_max 238, cost_scaler 234, weight_scaling
+  150, compare_op64 104, compare_op32 104, combine_categories 37), exe/tool
+  provenance, static function hashes, constants.
+- `tests/gameplay/p16_agent32_fam_conformance.cpp` (`86d7620d…4b89`, 16,054 B)
+  — standalone C++ harness over the public `fam_skill_runtime.h` API; verifies
+  group counts and every vector; exits non-zero on any mismatch.
+- `reports/helpers/p16-agent-32.md` — this report.
 
 ## Verification
 
-- `python tools\rev\p16_agent32_fam_exe_probe.py --check` ->
-  `alcohol_max=238 cost_scaler=234 weight_scaling=150 compare_op64=104
-  compare_op32=104 combine_categories=37 total=867`,
-  `vectors_sha256=10c987b2d1961a9d58d17574fe7423117aa5e08c7a45fd93b19cdf4f7231220a`,
-  `CHECK OK`.
-- `build\host\bin\dg_p16_agent32_fam_conformance.exe` -> per group
-  238/238, 234/234, 150/150, 104/104, 104/104, 37/37;
-  `p16_agent32_fam_conformance: total=867 passed=867 failed=0 groups=6`,
-  exit 0.
-- `python tools\gameplay\p16_agent15_fam_parity.py --cpp-exe
-  build\host\bin\dg_fam_runtime_tests.exe` -> catalog skills=19 levels=5
-  rounds=111 drinks=12 cutins=9 vectors=136 groups=14; python-model 136/136
-  failed=0; cpp-runtime 136/136 tests=3 failed=0;
-  `parity ok: p16 agent-15 FAM runtime matches p08 reference model (136/136
-  vectors, 14 groups)`.
-- `python tools\gameplay\fam_recovery_probe.py --exe <original exe>` ->
-  `checks=530/530 failed=0`; `vectors=136/136 groups=14
-  recovered_sha256=eeeb9a50...`; `all_vas_mapped=154` (one additional doc VA
-  reference).
-- `build\host\bin\dg_fam_runtime_tests.exe` -> `18 test(s) run, 0 failed`,
-  including `fam_skill_runtime_p08_vectors_json_parity` (p08 vectors
-  total=136 passed=136 groups=14).
-- `ctest --test-dir build\host -R "fam_runtime|p16_agent32|fam_integration"
-  --output-on-failure` -> 3/3 passed (dg_fam_runtime_tests,
-  dg_fam_integration_tests, gameplay.p16_agent32_fam_exe_conformance).
-- Build note: MSVC environment must come from
-  `vcvars64.bat`; invoking `cmake --build` from a plain shell without it fails
-  with `fatal error C1083: Cannot open include file: 'cstdint'`.
-- Out-of-slice failure observed and reported in `#p16`: building `dg_scoring`
-  on the merged branch fails in MSVC at
-  `src/gameplay/scoring_recovered_data.inc(12): error C2026: string too big`
-  (`kLevelsJson` raw literal is 22,229 bytes, above MSVC's ~16,380 limit;
-  present on `origin/agent-60/p16@12b9764` / `c09d52a`). Not touched here; the
-  scoring generator should split large JSON literals into adjacent chunks.
+Environment: Windows Server, MSVC 19.44.35207 (`cl` x64 Release `/W4`),
+MinGW g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2, Python 3.12.10, pefile 2024.8.26,
+capstone 5.0.7, unicorn 2.1.4, pytest 9.2.0. Original exe populated with
+`python bin/ps4-fetch.py ensure` (zip sha256 verified, 107 files extracted,
+then zip removed).
+
+Commands and observed results:
+
+- `python tools/rev/p16_agent32_fam_exe_probe.py --check`
+  → `alcohol_max=238 cost_scaler=234 weight_scaling=150 compare_op64=104 compare_op32=104 combine_categories=37 total=867`
+  `vectors_sha256=10c987b2d1961a9d58d17574fe7423117aa5e08c7a45fd93b19cdf4f7231220a`
+  `CHECK OK` (exit 0; byte-identical regeneration).
+- `build/host/bin/dg_p16_agent32_fam_conformance.exe` (MSVC Release)
+  → `total=867 passed=867 failed=0 groups=6` (exit 0).
+- `build/gcc/bin/dg_p16_agent32_fam_conformance.exe` (g++ 14.2.0)
+  → `total=867 passed=867 failed=0 groups=6` (exit 0).
+- Negative control (unpatched `origin/agent-15/help-p16` runtime + same
+  harness/vectors, g++ out-of-tree in temp)
+  → `total=867 passed=715 failed=152` (`alcohol_max 163/238`,
+  `cost_scaler 157/234`; exit 1).
+- `build/host/bin/dg_fam_runtime_tests.exe` → `18 test(s) run, 0 failed`
+  (incl. `fam.skill_runtime_p08_vectors_json_parity`: `p08 vectors total=136
+  passed=136 groups=14`).
+- `build/host/bin/dg_fam_integration_tests.exe` → `16 test(s) run, 0 failed`.
+- `python tools/gameplay/p16_agent15_fam_parity.py --cpp-exe build/host/bin/dg_fam_runtime_tests.exe`
+  and with `build/gcc/bin/dg_fam_runtime_tests.exe` → `ok python-model
+  vectors=136/136 groups=14 failed=0`; `ok cpp-runtime vectors=136/136
+  groups=14 tests=3 failed=0`; `parity ok`.
+- `python tools/gameplay/p16_agent15_fam_catalog.py --repo .` (check mode,
+  no `--write`) → vectors/inc pins match (`1f54e6cd…`, `c0923c7d…`), catalog
+  skills=19 levels=5 rounds=111 drinks=12 cutins=9 vectors=136 groups=14.
+- `python tools/gameplay/fam_recovery_probe.py` (against exe)
+  → `report matches fam_runtime_probe.json bytes=112744
+  sha256=c68802af…e3e3`, `checks=530/530 failed=0`, `native functions=73
+  bytes=22050 wrappers=33 class_table=109 vas_mapped=154`, `vectors=136/136`.
+- Full g++ 14.2.0 Release build (`cmake -S . -B build/gcc -G Ninja
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe &&
+  ninja -C build/gcc`): 469 steps built; its 136-vector parity/gcc FAM tests
+  pass. `ctest --test-dir build/gcc -j 4` → **144/145 passed**; the single
+  failure is `gameplay.scoring_ui_recovered` (`dg_scoring_ui_recovered_tests`
+  `93/408` vs stale `88/408` vector-count/sign checks in
+  `tests/scoring_ui/test_p16_agent48_result_composition.cpp`), which is the
+  known pending agent-7 `agent-7/help-p16@111eb57` fix, unrelated to FAM.
+  Focused ctest `-R "p16_agent32|fam_runtime|fam_integration|scoring_recovered|p16_agent5"`
+  → 5/5 passed.
+
+Known upstream blockers / follow-ups observed (not introduced by this slice):
+
+- **MSVC C2026 build blocker on base `fa34f76`**: full MSVC Release build
+  fails at `src/gameplay/scoring_recovered_data.inc(12): error C2026: string
+  too big, trailing characters truncated` — `kLevelsJson` raw string literal is
+  22,229 chars, above MSVC's ~16,380-byte literal limit. The generator
+  `tools/gameplay/gen_scoring_recovered_data.py` should emit adjacent raw
+  string literal chunks ≤16 KB. `dg_scoring`-dependent targets cannot build
+  under MSVC until fixed; `dg_fam_runtime` targets build and pass (the FAM
+  runtime/catalog does not include that file), and g++ builds everything.
+- **agent-38 parity corpus stale after model correction**: on this branch
+  `python -m unittest discover -s tests/parity -p "test_p16_agent38_*.py"`
+  → 36 tests, 5 failures. Three are caused by the corrected
+  `fam_runtime_model.cost_scaler` (synthetic FAM corpus/golden manifest pins
+  now differ: `negative_c_fallback` 90→100, `clamp_cap` 600000000→700000000,
+  manifest bytes 11299→11298, corpus sha `0a6992…`→`1a1c12…`;
+  `tests/parity/test_p16_agent38_parity.py:542` hard-codes the old values).
+  The other two (`test_fam_binding_when_recovered_runtime_is_merged`,
+  `test_scoring_binding_when_recovered_runtime_is_merged`) are the
+  pre-existing host-compile failures on `fa34f76` that owner agent-60 already
+  assigned to agent-38 (host compile must include all present runtime impls).
+  Owner/agent-38 should regenerate the synthetic corpus + pins and update the
+  two hard-coded cost expectations; my slice adds no edits to `p16_agent38_*`.
 
 ## Handoff / Next steps
 
-- Branch `agent-32/help-p16` is ready to merge into `agent-60/p16`; all FAM
-  runtime tests and the new 867-vector conformance test pass. Owner should
-  rerun the FAM ctest set after merging with other helper branches.
-- `analysis/gameplay/p16_agent32_fam_exe_vectors.json` is the authoritative
-  real-exe expectation set if agent-59 wants an independent JSONL oracle.
-- Remaining probe opportunity (not changed, out of this slice's verified
-  native set): `fam_rule_change_cost` (`0x144df1400`) and `fam_reroll_cost`
-  (`0x144df0c30`) wrappers were only statically inspected; `0x144df1400`
-  selects `0x144df0840`/`0x144df0940` and falls back to
-  `(changeCount+1)*base` when that helper returns `-1`. Full-body emulation of
-  those wrappers requires stubbing the subsystem/SkillContext helpers and was
-  not performed; their current C++ behavior matches the p08 136-vector suite.
+- Owner agent-60: merge `agent-32/help-p16` (family-scoped: `fam_skill_runtime.*`,
+  `fam_skill_runtime_data.inc`, `fam_runtime_model.py`, agent-15 generator/pins,
+  136-vector file, analysis/dossier/probe, docs, additive
+  `tests/gameplay/CMakeLists.txt` hook, new `p16_agent32_*` files).
+- agent-15: FYI your runtime/model/vectors are updated in place with native
+  semantics for `CostScaler` and `GetCurrentFamAlcoholMax`; pins regenerated
+  by your own scripts.
+- agent-38: regenerate `tools/parity/p16_agent38_goldens` /
+  `p16_agent38_manifest.json` with the updated p08 model and update
+  `tests/parity/test_p16_agent38_parity.py:542` cost expectations
+  (`negative_c_fallback=100`, `clamp_cap=700000000`); fix the two host compile
+  tests as already requested by owner.
+- agent-59: independent provenance/edge verification can use
+  `analysis/gameplay/p16_agent32_fam_exe_vectors.json` (pinned exe sha
+  `9c657b78…5aa082`, vectors sha `10c987b2…20a`) and
+  `tests/gameplay/p16_agent32_fam_conformance.cpp` as an additional oracle.
+- agent-47 / owner: split `kLevelsJson` (and check other generated raw
+  literals >16 KB) in `scoring_recovered_data.inc` generator for MSVC builds.
+- Remaining p08 blockers documented by agent-15 are unchanged (Blueprint
+  bodies, engine media/playback, chooser runtime, audio payloads, deck source,
+  callers/save, curves, fullscreen movie layer, rig/lipsync, cut-in blocking
+  timing); no hardware PS4 run was performed — console verification remains
+  PENDING on CI/hardware.
