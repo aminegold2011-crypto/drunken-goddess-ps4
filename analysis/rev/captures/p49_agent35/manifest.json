@@ -1,0 +1,1516 @@
+{
+ "schema": "dgps4.p49_agent35_bundle/1",
+ "task": "p49",
+ "helper": "agent-35",
+ "created_utc": "2026-12-30T13:06:09.428Z",
+ "description": "Agent-35 p49 helper slice: seeded post-round -> search branch dense capture on the original shipping exe under D3D11 WARP; text-only compact evidence bundle.",
+ "shot_encoding": {
+  "file_pattern": "shots/<trace_seq>_<stage>.png.b64",
+  "encoding": "standard base64 (RFC 4648) of the exact PNG bytes, 76-column lines, LF terminated",
+  "sidecar": "shots/<trace_seq>_<stage>.png.sha256 is sha256sum-compatible for the decoded PNG",
+  "decode": "python -c \"import base64,sys,pathlib; pathlib.Path(sys.argv[1]).write_bytes(base64.b64decode(''.join(open(sys.argv[2]).read().split())))\" out.png shots/<name>.png.b64",
+  "reason": "fleet delivery policy forbids committing raw .png frames; base64 preserves exact bytes"
+ },
+ "session": {
+  "host": "runnervm4wwbs",
+  "user": "runneradmin",
+  "windows": "Windows-2022Server-10.0.20348-SP0",
+  "session_id": "2",
+  "screen": [
+   1024,
+   768
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_bytes": 151393064,
+  "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+  "input_mode": "auto"
+ },
+ "driver": {
+  "script": "tools/rev/capture/p49_agent35_search.py",
+  "prepare_script": "tools/rev/capture/p49_agent35_prepare.py",
+  "bundle_script": "tools/rev/capture/p49_agent35_bundle.py"
+ },
+ "golden_manifest": {
+  "source": "golden_manifest.json",
+  "sha256": "83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f",
+  "raw_shot_count": 162,
+  "curated_shot_count": 32
+ },
+ "trace": {
+  "file": "trace.jsonl",
+  "sha256": "dc4fe26e4e6066b89729ece3c97e70ff62efc378ca6d2e0b7ae7734803e03b06",
+  "bytes": 137385,
+  "records": 529,
+  "type_counts": {
+   "session_start": 2,
+   "process_launch": 1,
+   "window_found": 1,
+   "window_positioned": 1,
+   "ctl_step": 137,
+   "step_begin": 134,
+   "screenshot": 67,
+   "step_end": 134,
+   "input": 48,
+   "marker": 4
+  }
+ },
+ "curated_count": 17,
+ "curated_matched": 12,
+ "curated": [
+  {
+   "stage": "seed_title_continue",
+   "segment": "boot_title",
+   "state": "title_main_menu_continue_lit",
+   "note": "title screen after seeded SystemData.sav: Continue enabled (139_title_after_save_b)",
+   "golden_ref": "139_title_after_save_b.png",
+   "threshold": 0.15,
+   "declared_score": 0.0994,
+   "match": true,
+   "nearest_ref": "139_title_after_save_b.png",
+   "nearest_score": 0.0994,
+   "top5": [
+    [
+     "139_title_after_save_b.png",
+     0.0994
+    ],
+    [
+     "006_video_05.png",
+     0.1035
+    ],
+    [
+     "144_deception_click_b.png",
+     0.4676
+    ],
+    [
+     "127_ingame_pause4.png",
+     0.4903
+    ],
+    [
+     "012_settings_language.png",
+     0.5049
+    ]
+   ],
+   "trace_seq": 14,
+   "trace_record_seq": 100,
+   "raw_file": "shots/014_title_wait_14.png",
+   "file": "shots/014_seed_title_continue.png.b64",
+   "decoded_name": "014_seed_title_continue.png",
+   "sidecar": "shots/014_seed_title_continue.png.sha256",
+   "b64_sha256": "1f17c68e980ee6df02a391ba927e23f4615c61a6ce2e00f637bb2d8bb5ea3795",
+   "bytes": 576927,
+   "sha256": "7d5adac7785265a0ae3bb6aca2d33ef8de7363f9ca858130dcc8431c687e379e",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7601,
+   "driver_d162": null,
+   "driver_score": 0.0994,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "postround_explore",
+   "segment": "save_load",
+   "state": "postround_explore",
+   "note": "Continue from post-round autosave -> post-round exploration (Level 1 Round 2)",
+   "golden_ref": "142_continue_load3.png",
+   "threshold": 0.15,
+   "declared_score": 0.0251,
+   "match": true,
+   "nearest_ref": "142_continue_load3.png",
+   "nearest_score": 0.0251,
+   "top5": [
+    [
+     "142_continue_load3.png",
+     0.0251
+    ],
+    [
+     "005_after_splash_wait2.png",
+     0.4983
+    ],
+    [
+     "149_explore_w3.png",
+     0.5531
+    ],
+    [
+     "157_search_talk_c4.png",
+     0.5654
+    ],
+    [
+     "006_video_05.png",
+     0.618
+    ]
+   ],
+   "trace_seq": 22,
+   "trace_record_seq": 144,
+   "raw_file": "shots/022_postround_explore_06.png",
+   "file": "shots/022_postround_explore.png.b64",
+   "decoded_name": "022_postround_explore.png",
+   "sidecar": "shots/022_postround_explore.png.sha256",
+   "b64_sha256": "344cfd15224a30c22573267eff494c7435d29287257782fa54f7694dfd3b0525",
+   "bytes": 787682,
+   "sha256": "f8f4a3ff023aad8a5aa9460a12bee527197b758b2c7f4c07b8c5cbc6e72733a8",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7165,
+   "driver_d162": null,
+   "driver_score": 0.0251,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "post_round_pause",
+   "segment": "pause_settings",
+   "state": "post_round_pause",
+   "note": "post-round pause menu (Level 1 Round 2 state)",
+   "golden_ref": "127_ingame_pause4.png",
+   "threshold": 0.12,
+   "declared_score": 0.005,
+   "match": true,
+   "nearest_ref": "127_ingame_pause4.png",
+   "nearest_score": 0.005,
+   "top5": [
+    [
+     "127_ingame_pause4.png",
+     0.005
+    ],
+    [
+     "012_settings_language.png",
+     0.2818
+    ],
+    [
+     "144_deception_click_b.png",
+     0.3053
+    ],
+    [
+     "129_ingame_settings2.png",
+     0.38
+    ],
+    [
+     "010_settings_from_title.png",
+     0.3944
+    ]
+   ],
+   "trace_seq": 26,
+   "trace_record_seq": 174,
+   "raw_file": "shots/026_post_pause_01.png",
+   "file": "shots/026_post_round_pause.png.b64",
+   "decoded_name": "026_post_round_pause.png",
+   "sidecar": "shots/026_post_round_pause.png.sha256",
+   "b64_sha256": "68d60ea9b1b30c0095096e16f774f39b42e276efca6ddc5b890fbd66fd990146",
+   "bytes": 419084,
+   "sha256": "6c1ea45426c92dab4373357b3decd83d7f6fdb0a8a14b34c907f891cf5f8bad0",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.8059,
+   "driver_d162": null,
+   "driver_score": 0.005,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "deception_cards",
+   "segment": "pause_settings",
+   "state": "deception_cards",
+   "note": "Drunken Deception card grid opened from pause menu",
+   "golden_ref": "144_deception_click_b.png",
+   "threshold": 0.06,
+   "declared_score": 0.0,
+   "match": true,
+   "nearest_ref": "144_deception_click_b.png",
+   "nearest_score": 0.0,
+   "top5": [
+    [
+     "144_deception_click_b.png",
+     0.0
+    ],
+    [
+     "127_ingame_pause4.png",
+     0.301
+    ],
+    [
+     "012_settings_language.png",
+     0.3221
+    ],
+    [
+     "129_ingame_settings2.png",
+     0.408
+    ],
+    [
+     "010_settings_from_title.png",
+     0.425
+    ]
+   ],
+   "trace_seq": 28,
+   "trace_record_seq": 190,
+   "raw_file": "shots/028_deception_cards_01.png",
+   "file": "shots/028_deception_cards.png.b64",
+   "decoded_name": "028_deception_cards.png",
+   "sidecar": "shots/028_deception_cards.png.sha256",
+   "b64_sha256": "240093901a83baae502a50731822f47b04edd45940673f9901c9153ee6f37433",
+   "bytes": 492089,
+   "sha256": "5deb534889adf2980ac2c4ca1e7cb5f5ceaa4b423304d3b48331de3c0d306e91",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7666,
+   "driver_d162": null,
+   "driver_score": 0.0,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "to_title_confirm",
+   "segment": "title",
+   "state": "to_title_confirm",
+   "note": "Title Screen confirm dialog: 'Return to the title screen?'",
+   "golden_ref": "137_to_title_dlg_b.png",
+   "threshold": 0.06,
+   "declared_score": 0.0009,
+   "match": true,
+   "nearest_ref": "137_to_title_dlg_b.png",
+   "nearest_score": 0.0009,
+   "top5": [
+    [
+     "137_to_title_dlg_b.png",
+     0.0009
+    ],
+    [
+     "021_after_skip_story.png",
+     0.0749
+    ],
+    [
+     "118_after_fade.png",
+     0.1533
+    ],
+    [
+     "001_probe_01.png",
+     0.1681
+    ],
+    [
+     "141_continue_load2.png",
+     0.179
+    ]
+   ],
+   "trace_seq": 31,
+   "trace_record_seq": 218,
+   "raw_file": "shots/031_to_title_02.png",
+   "file": "shots/031_to_title_confirm.png.b64",
+   "decoded_name": "031_to_title_confirm.png",
+   "sidecar": "shots/031_to_title_confirm.png.sha256",
+   "b64_sha256": "3cf67aefb4348bcb9ef83ff5e4c2c715379d570466c454d79a2ffcb0b2ad277a",
+   "bytes": 174319,
+   "sha256": "8988995875983ba54f3501e3016a289b9a219d6a55e19bb0ecde27eb1fb084a6",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.8385,
+   "driver_d162": null,
+   "driver_score": 0.0009,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "title_after_autosave",
+   "segment": "title",
+   "state": "title_after_autosave",
+   "note": "title screen after YES on return-to-title confirm (Continue lit, post-round autosave)",
+   "golden_ref": "139_title_after_save_b.png",
+   "threshold": 0.15,
+   "declared_score": 0.0444,
+   "match": true,
+   "nearest_ref": "139_title_after_save_b.png",
+   "nearest_score": 0.0444,
+   "top5": [
+    [
+     "139_title_after_save_b.png",
+     0.0444
+    ],
+    [
+     "006_video_05.png",
+     0.0548
+    ],
+    [
+     "144_deception_click_b.png",
+     0.4499
+    ],
+    [
+     "127_ingame_pause4.png",
+     0.4832
+    ],
+    [
+     "012_settings_language.png",
+     0.4904
+    ]
+   ],
+   "trace_seq": 34,
+   "trace_record_seq": 241,
+   "raw_file": "shots/034_title_after_autosave_01.png",
+   "file": "shots/034_title_after_autosave.png.b64",
+   "decoded_name": "034_title_after_autosave.png",
+   "sidecar": "shots/034_title_after_autosave.png.sha256",
+   "b64_sha256": "c96dfbfcd3f92279ab60d3a72d9f7d40167e92852f9a4473461faa17f56d5f8b",
+   "bytes": 558255,
+   "sha256": "764f650b0abad4b6048076f897ec1acb3e579ce1e621691b52c05812fbffe9d8",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7754,
+   "driver_d162": null,
+   "driver_score": 0.0444,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "continue_explore",
+   "segment": "search",
+   "state": "continue_explore",
+   "note": "Continue from post-round autosave -> exploration",
+   "golden_ref": "142_continue_load3.png",
+   "threshold": 0.15,
+   "declared_score": 0.0398,
+   "match": true,
+   "nearest_ref": "142_continue_load3.png",
+   "nearest_score": 0.0398,
+   "top5": [
+    [
+     "142_continue_load3.png",
+     0.0398
+    ],
+    [
+     "005_after_splash_wait2.png",
+     0.5076
+    ],
+    [
+     "149_explore_w3.png",
+     0.5611
+    ],
+    [
+     "157_search_talk_c4.png",
+     0.5779
+    ],
+    [
+     "006_video_05.png",
+     0.6199
+    ]
+   ],
+   "trace_seq": 36,
+   "trace_record_seq": 257,
+   "raw_file": "shots/036_continue_explore_02.png",
+   "file": "shots/036_continue_explore.png.b64",
+   "decoded_name": "036_continue_explore.png",
+   "sidecar": "shots/036_continue_explore.png.sha256",
+   "b64_sha256": "330204603dca11a7ff979ff0175e51f4443e5be0beed3807aa1e2fe82b32ef04",
+   "bytes": 693929,
+   "sha256": "5e87fd536590ad224ecfc56c5c239ba886b193fe1f70e4917df3226814d1ffb5",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7185,
+   "driver_d162": null,
+   "driver_score": 0.0398,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "explore_deception_cards",
+   "segment": "search",
+   "state": "explore_deception_cards",
+   "note": "Drunken Deception card grid opened from exploration pause menu",
+   "golden_ref": "144_deception_click_b.png",
+   "threshold": 0.06,
+   "declared_score": 0.0,
+   "match": true,
+   "nearest_ref": "144_deception_click_b.png",
+   "nearest_score": 0.0,
+   "top5": [
+    [
+     "144_deception_click_b.png",
+     0.0
+    ],
+    [
+     "127_ingame_pause4.png",
+     0.301
+    ],
+    [
+     "012_settings_language.png",
+     0.322
+    ],
+    [
+     "129_ingame_settings2.png",
+     0.4081
+    ],
+    [
+     "010_settings_from_title.png",
+     0.425
+    ]
+   ],
+   "trace_seq": 40,
+   "trace_record_seq": 292,
+   "raw_file": "shots/040_explore_deception_01.png",
+   "file": "shots/040_explore_deception_cards.png.b64",
+   "decoded_name": "040_explore_deception_cards.png",
+   "sidecar": "shots/040_explore_deception_cards.png.sha256",
+   "b64_sha256": "d8297a1a7be32256805d996d09998deb1c2a798a19f8a90a18a110ea82b4a9ed",
+   "bytes": 492182,
+   "sha256": "97a328f7eceec8ac4dcad7f8262c0e8e6fe5fdf4f1f68d785ff43f514e6cf8ca",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7668,
+   "driver_d162": null,
+   "driver_score": 0.0,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "explore_walk_w3",
+   "segment": "search",
+   "state": "explore_walk",
+   "note": "exploration walk (W holds) at search spot",
+   "golden_ref": "149_explore_w3.png",
+   "threshold": 0.15,
+   "declared_score": 0.0036,
+   "match": true,
+   "nearest_ref": "149_explore_w3.png",
+   "nearest_score": 0.0036,
+   "top5": [
+    [
+     "149_explore_w3.png",
+     0.0036
+    ],
+    [
+     "005_after_splash_wait2.png",
+     0.5228
+    ],
+    [
+     "142_continue_load3.png",
+     0.5587
+    ],
+    [
+     "157_search_talk_c4.png",
+     0.5756
+    ],
+    [
+     "006_video_05.png",
+     0.6462
+    ]
+   ],
+   "trace_seq": 45,
+   "trace_record_seq": 330,
+   "raw_file": "shots/045_explore_w3.png",
+   "file": "shots/045_explore_walk_w3.png.b64",
+   "decoded_name": "045_explore_walk_w3.png",
+   "sidecar": "shots/045_explore_walk_w3.png.sha256",
+   "b64_sha256": "9d88abf30ee1672b2e8ff4c563dba5556cbbe06b42fda5ea81ebeb669bc2a715",
+   "bytes": 755624,
+   "sha256": "01ea53b51c98d69d4f5c8bcdc4076fd85d94f777ff9d7a321d97799bca186a33",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7594,
+   "driver_d162": null,
+   "driver_score": 0.0036,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "search_talk",
+   "segment": "search",
+   "state": "search_talk",
+   "note": "search branch: E at exploration spot -> black fade -> talk dialogue (152_search_talk_d1)",
+   "golden_ref": "152_search_talk_d1.png",
+   "threshold": 0.15,
+   "declared_score": 0.0779,
+   "match": true,
+   "nearest_ref": "152_search_talk_d1.png",
+   "nearest_score": 0.0779,
+   "top5": [
+    [
+     "152_search_talk_d1.png",
+     0.0779
+    ],
+    [
+     "005_after_splash_wait2.png",
+     0.6428
+    ],
+    [
+     "142_continue_load3.png",
+     0.677
+    ],
+    [
+     "149_explore_w3.png",
+     0.6919
+    ],
+    [
+     "157_search_talk_c4.png",
+     0.7111
+    ]
+   ],
+   "trace_seq": 49,
+   "trace_record_seq": 356,
+   "raw_file": "shots/049_search_talk_01.png",
+   "file": "shots/049_search_talk.png.b64",
+   "decoded_name": "049_search_talk.png",
+   "sidecar": "shots/049_search_talk.png.sha256",
+   "b64_sha256": "c98c1ba7e5fc677317d953e5e8b241ae47bcf9e179956dce4cb67e74924c93e5",
+   "bytes": 708507,
+   "sha256": "22e4ce31fe8219071c2118e56769ab16d1b976a1c760a2e2e5a6c3984d44a030",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.8825,
+   "driver_d162": null,
+   "driver_score": 0.0779,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "search_talk_c4",
+   "segment": "search",
+   "state": "search_talk_c4",
+   "note": "search talk dialogue advance (157_search_talk_c4)",
+   "golden_ref": "157_search_talk_c4.png",
+   "threshold": 0.1,
+   "declared_score": 0.0072,
+   "match": true,
+   "nearest_ref": "157_search_talk_c4.png",
+   "nearest_score": 0.0072,
+   "top5": [
+    [
+     "157_search_talk_c4.png",
+     0.0072
+    ],
+    [
+     "082_drink_viewstatus.png",
+     0.5624
+    ],
+    [
+     "142_continue_load3.png",
+     0.5751
+    ],
+    [
+     "149_explore_w3.png",
+     0.5771
+    ],
+    [
+     "006_video_05.png",
+     0.6299
+    ]
+   ],
+   "trace_seq": 53,
+   "trace_record_seq": 404,
+   "raw_file": "shots/053_search_talk_c4.png",
+   "file": "shots/053_search_talk_c4.png.b64",
+   "decoded_name": "053_search_talk_c4.png",
+   "sidecar": "shots/053_search_talk_c4.png.sha256",
+   "b64_sha256": "20fd0e0eeee207f70ed6454ced987f0aab67a01babf34e4f2c4b8bbf62b85def",
+   "bytes": 697919,
+   "sha256": "78ebc9f75ade0233a8e2da6aee8511fe3319c8e620f9df86dee11b4bf13f91b3",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7474,
+   "driver_d162": null,
+   "driver_score": 0.0072,
+   "driver_match": true,
+   "probes": null
+  },
+  {
+   "stage": "search_bar_choose1",
+   "segment": "search",
+   "state": "search_bar_choose1",
+   "note": "search-bar sequence frame 'sb_click1_p1' (explicit distance to 162_search_bar_choose5.png = 0.7473)",
+   "golden_ref": "162_search_bar_choose5.png",
+   "threshold": 0.15,
+   "declared_score": 0.7473,
+   "match": false,
+   "nearest_ref": "157_search_talk_c4.png",
+   "nearest_score": 0.0173,
+   "top5": [
+    [
+     "157_search_talk_c4.png",
+     0.0173
+    ],
+    [
+     "082_drink_viewstatus.png",
+     0.5626
+    ],
+    [
+     "142_continue_load3.png",
+     0.5752
+    ],
+    [
+     "149_explore_w3.png",
+     0.5778
+    ],
+    [
+     "006_video_05.png",
+     0.6307
+    ]
+   ],
+   "trace_seq": 55,
+   "trace_record_seq": 424,
+   "raw_file": "shots/055_sb_click1_p1.png",
+   "file": "shots/055_search_bar_choose1.png.b64",
+   "decoded_name": "055_search_bar_choose1.png",
+   "sidecar": "shots/055_search_bar_choose1.png.sha256",
+   "b64_sha256": "bca4d10a5a2870afa186ee91b3f318e9d20ce6ade7042c94366503f385497e9d",
+   "bytes": 698914,
+   "sha256": "7dabff17e631b6a762b5613a5d038311b369b1b502249f858e5b67368b9eabb1",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7473,
+   "driver_d162": 0.7473,
+   "driver_score": 0.7473,
+   "driver_match": false,
+   "probes": null
+  },
+  {
+   "stage": "search_bar_choose2",
+   "segment": "search",
+   "state": "search_bar_choose2",
+   "note": "search-bar sequence frame 'sb_click2_p1' (explicit distance to 162_search_bar_choose5.png = 0.8113)",
+   "golden_ref": "162_search_bar_choose5.png",
+   "threshold": 0.15,
+   "declared_score": 0.8113,
+   "match": false,
+   "nearest_ref": "157_search_talk_c4.png",
+   "nearest_score": 0.5627,
+   "top5": [
+    [
+     "157_search_talk_c4.png",
+     0.5627
+    ],
+    [
+     "149_explore_w3.png",
+     0.6004
+    ],
+    [
+     "005_after_splash_wait2.png",
+     0.644
+    ],
+    [
+     "107_puke_wait1.png",
+     0.6623
+    ],
+    [
+     "142_continue_load3.png",
+     0.6627
+    ]
+   ],
+   "trace_seq": 56,
+   "trace_record_seq": 436,
+   "raw_file": "shots/056_sb_click2_p1.png",
+   "file": "shots/056_search_bar_choose2.png.b64",
+   "decoded_name": "056_search_bar_choose2.png",
+   "sidecar": "shots/056_search_bar_choose2.png.sha256",
+   "b64_sha256": "07f687aacefa5a523a4c18831438e1c211c8a139b78816f20d9e86cc79b8db8e",
+   "bytes": 707186,
+   "sha256": "5548cc132017af5a45189636196c3ce1ac23e90426b16f383127965044f3f136",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.8113,
+   "driver_d162": 0.8113,
+   "driver_score": 0.8113,
+   "driver_match": false,
+   "probes": null
+  },
+  {
+   "stage": "search_bar_choose3",
+   "segment": "search",
+   "state": "search_bar_choose3",
+   "note": "search-bar sequence frame 'sb_click3_p2' (explicit distance to 162_search_bar_choose5.png = 0.7805)",
+   "golden_ref": "162_search_bar_choose5.png",
+   "threshold": 0.15,
+   "declared_score": 0.7805,
+   "match": false,
+   "nearest_ref": "157_search_talk_c4.png",
+   "nearest_score": 0.5735,
+   "top5": [
+    [
+     "157_search_talk_c4.png",
+     0.5735
+    ],
+    [
+     "149_explore_w3.png",
+     0.6029
+    ],
+    [
+     "142_continue_load3.png",
+     0.6567
+    ],
+    [
+     "005_after_splash_wait2.png",
+     0.6678
+    ],
+    [
+     "107_puke_wait1.png",
+     0.6869
+    ]
+   ],
+   "trace_seq": 58,
+   "trace_record_seq": 452,
+   "raw_file": "shots/058_sb_click3_p2.png",
+   "file": "shots/058_search_bar_choose3.png.b64",
+   "decoded_name": "058_search_bar_choose3.png",
+   "sidecar": "shots/058_search_bar_choose3.png.sha256",
+   "b64_sha256": "a7e30633a2da3dc175b88cbfe2c235132b4c611c4981bda3c04a5e849ec24255",
+   "bytes": 701368,
+   "sha256": "741bbeb3474bb48a2ee6b177c75c7723acfa477678ae882c6d24b0745fbbb8fe",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7805,
+   "driver_d162": 0.7805,
+   "driver_score": 0.7805,
+   "driver_match": false,
+   "probes": null
+  },
+  {
+   "stage": "search_bar_choose4",
+   "segment": "search",
+   "state": "search_bar_choose4",
+   "note": "search-bar sequence frame 'sb_click4_p2' (explicit distance to 162_search_bar_choose5.png = 0.8839)",
+   "golden_ref": "162_search_bar_choose5.png",
+   "threshold": 0.15,
+   "declared_score": 0.8839,
+   "match": false,
+   "nearest_ref": "152_search_talk_d1.png",
+   "nearest_score": 0.0774,
+   "top5": [
+    [
+     "152_search_talk_d1.png",
+     0.0774
+    ],
+    [
+     "005_after_splash_wait2.png",
+     0.6443
+    ],
+    [
+     "142_continue_load3.png",
+     0.6794
+    ],
+    [
+     "149_explore_w3.png",
+     0.6935
+    ],
+    [
+     "157_search_talk_c4.png",
+     0.7119
+    ]
+   ],
+   "trace_seq": 60,
+   "trace_record_seq": 468,
+   "raw_file": "shots/060_sb_click4_p2.png",
+   "file": "shots/060_search_bar_choose4.png.b64",
+   "decoded_name": "060_search_bar_choose4.png",
+   "sidecar": "shots/060_search_bar_choose4.png.sha256",
+   "b64_sha256": "dd30838d55e606792e0c6edb263c2f1b1f50caa2838f23996c36a46edfbc1b5a",
+   "bytes": 731793,
+   "sha256": "71cf9190584ba171f35572115a088298761356524302a7cabf238cf40c2f2346",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.8839,
+   "driver_d162": 0.8839,
+   "driver_score": 0.8839,
+   "driver_match": false,
+   "probes": null
+  },
+  {
+   "stage": "search_bar_result_missed",
+   "segment": "search",
+   "state": "search_bar_result_missed",
+   "note": "no frame within threshold of 162_search_bar_choose5; best live frame kept",
+   "golden_ref": "162_search_bar_choose5.png",
+   "threshold": 0.15,
+   "declared_score": 0.7466,
+   "match": false,
+   "nearest_ref": "157_search_talk_c4.png",
+   "nearest_score": 0.0192,
+   "top5": [
+    [
+     "157_search_talk_c4.png",
+     0.0192
+    ],
+    [
+     "082_drink_viewstatus.png",
+     0.5635
+    ],
+    [
+     "142_continue_load3.png",
+     0.5754
+    ],
+    [
+     "149_explore_w3.png",
+     0.5784
+    ],
+    [
+     "006_video_05.png",
+     0.6312
+    ]
+   ],
+   "trace_seq": 54,
+   "trace_record_seq": 412,
+   "raw_file": "shots/054_sb_00_before_click.png",
+   "file": "shots/054_search_bar_result_missed.png.b64",
+   "decoded_name": "054_search_bar_result_missed.png",
+   "sidecar": "shots/054_search_bar_result_missed.png.sha256",
+   "b64_sha256": "09d5c1dde9841610faef06ce7e4b3f3e468718a07a1a34c4818b8db3de9da291",
+   "bytes": 699874,
+   "sha256": "d47f02b8631584ccb5d64f16227e25c4b89df17dc6bdc98e9b3d2db35dd0c832",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7466,
+   "driver_d162": null,
+   "driver_score": 0.7466,
+   "driver_match": false,
+   "probes": [
+    {
+     "tag": "sb_00_before_click",
+     "seq": 54,
+     "file": "shots/054_sb_00_before_click.png",
+     "bytes": 699874,
+     "sha256": "d47f02b8631584ccb5d64f16227e25c4b89df17dc6bdc98e9b3d2db35dd0c832",
+     "nearest": "157_search_talk_c4.png",
+     "score": 0.0192,
+     "d162": 0.7466,
+     "top5": [
+      [
+       "157_search_talk_c4.png",
+       0.0192
+      ],
+      [
+       "082_drink_viewstatus.png",
+       0.5635
+      ],
+      [
+       "142_continue_load3.png",
+       0.5754
+      ],
+      [
+       "149_explore_w3.png",
+       0.5784
+      ],
+      [
+       "006_video_05.png",
+       0.6312
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click1_p1",
+     "seq": 55,
+     "file": "shots/055_sb_click1_p1.png",
+     "bytes": 698914,
+     "sha256": "7dabff17e631b6a762b5613a5d038311b369b1b502249f858e5b67368b9eabb1",
+     "nearest": "157_search_talk_c4.png",
+     "score": 0.0173,
+     "d162": 0.7473,
+     "top5": [
+      [
+       "157_search_talk_c4.png",
+       0.0173
+      ],
+      [
+       "082_drink_viewstatus.png",
+       0.5626
+      ],
+      [
+       "142_continue_load3.png",
+       0.5752
+      ],
+      [
+       "149_explore_w3.png",
+       0.5778
+      ],
+      [
+       "006_video_05.png",
+       0.6307
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click2_p1",
+     "seq": 56,
+     "file": "shots/056_sb_click2_p1.png",
+     "bytes": 707186,
+     "sha256": "5548cc132017af5a45189636196c3ce1ac23e90426b16f383127965044f3f136",
+     "nearest": "157_search_talk_c4.png",
+     "score": 0.5627,
+     "d162": 0.8113,
+     "top5": [
+      [
+       "157_search_talk_c4.png",
+       0.5627
+      ],
+      [
+       "149_explore_w3.png",
+       0.6004
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.644
+      ],
+      [
+       "107_puke_wait1.png",
+       0.6623
+      ],
+      [
+       "142_continue_load3.png",
+       0.6627
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click3_p1",
+     "seq": 57,
+     "file": "shots/057_sb_click3_p1.png",
+     "bytes": 732722,
+     "sha256": "f65e7a949a379d3582e05d4aa8540cb96152b4d3aac241378c43992249acffb8",
+     "nearest": "157_search_talk_c4.png",
+     "score": 0.5514,
+     "d162": 0.7769,
+     "top5": [
+      [
+       "157_search_talk_c4.png",
+       0.5514
+      ],
+      [
+       "149_explore_w3.png",
+       0.5649
+      ],
+      [
+       "142_continue_load3.png",
+       0.6267
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.6599
+      ],
+      [
+       "107_puke_wait1.png",
+       0.6756
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click3_p2",
+     "seq": 58,
+     "file": "shots/058_sb_click3_p2.png",
+     "bytes": 701368,
+     "sha256": "741bbeb3474bb48a2ee6b177c75c7723acfa477678ae882c6d24b0745fbbb8fe",
+     "nearest": "157_search_talk_c4.png",
+     "score": 0.5735,
+     "d162": 0.7805,
+     "top5": [
+      [
+       "157_search_talk_c4.png",
+       0.5735
+      ],
+      [
+       "149_explore_w3.png",
+       0.6029
+      ],
+      [
+       "142_continue_load3.png",
+       0.6567
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.6678
+      ],
+      [
+       "107_puke_wait1.png",
+       0.6869
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click4_p1",
+     "seq": 59,
+     "file": "shots/059_sb_click4_p1.png",
+     "bytes": 707473,
+     "sha256": "32af509e90a40e686d13e27b80bbdf8a7dfe30a45ecf1ec1b318dca5a69f97fd",
+     "nearest": "152_search_talk_d1.png",
+     "score": 0.0799,
+     "d162": 0.8831,
+     "top5": [
+      [
+       "152_search_talk_d1.png",
+       0.0799
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.6443
+      ],
+      [
+       "142_continue_load3.png",
+       0.6782
+      ],
+      [
+       "149_explore_w3.png",
+       0.6933
+      ],
+      [
+       "157_search_talk_c4.png",
+       0.7117
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click4_p2",
+     "seq": 60,
+     "file": "shots/060_sb_click4_p2.png",
+     "bytes": 731793,
+     "sha256": "71cf9190584ba171f35572115a088298761356524302a7cabf238cf40c2f2346",
+     "nearest": "152_search_talk_d1.png",
+     "score": 0.0774,
+     "d162": 0.8839,
+     "top5": [
+      [
+       "152_search_talk_d1.png",
+       0.0774
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.6443
+      ],
+      [
+       "142_continue_load3.png",
+       0.6794
+      ],
+      [
+       "149_explore_w3.png",
+       0.6935
+      ],
+      [
+       "157_search_talk_c4.png",
+       0.7119
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click5_p1",
+     "seq": 61,
+     "file": "shots/061_sb_click5_p1.png",
+     "bytes": 728174,
+     "sha256": "6014a937d4f2facd2c25d15a2b53cd71101e7a0a19b2ba5fdcea148c03f97a35",
+     "nearest": "152_search_talk_d1.png",
+     "score": 0.0752,
+     "d162": 0.883,
+     "top5": [
+      [
+       "152_search_talk_d1.png",
+       0.0752
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.6398
+      ],
+      [
+       "142_continue_load3.png",
+       0.6755
+      ],
+      [
+       "149_explore_w3.png",
+       0.6889
+      ],
+      [
+       "157_search_talk_c4.png",
+       0.7115
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click5_p2",
+     "seq": 62,
+     "file": "shots/062_sb_click5_p2.png",
+     "bytes": 730263,
+     "sha256": "fd452cff0bfc708abc6ace25c2962d4ebf7155b860c2d6b9afd6c0396bf6e38a",
+     "nearest": "152_search_talk_d1.png",
+     "score": 0.0741,
+     "d162": 0.8833,
+     "top5": [
+      [
+       "152_search_talk_d1.png",
+       0.0741
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.6443
+      ],
+      [
+       "142_continue_load3.png",
+       0.6789
+      ],
+      [
+       "149_explore_w3.png",
+       0.6936
+      ],
+      [
+       "157_search_talk_c4.png",
+       0.7134
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click6_p1",
+     "seq": 63,
+     "file": "shots/063_sb_click6_p1.png",
+     "bytes": 731783,
+     "sha256": "75c9b9fc20e235d10f4693fd8e1f8ccb03f0fd1dd85da004aa0c30e3bbaff3bf",
+     "nearest": "152_search_talk_d1.png",
+     "score": 0.0819,
+     "d162": 0.8844,
+     "top5": [
+      [
+       "152_search_talk_d1.png",
+       0.0819
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.6502
+      ],
+      [
+       "142_continue_load3.png",
+       0.6844
+      ],
+      [
+       "149_explore_w3.png",
+       0.698
+      ],
+      [
+       "157_search_talk_c4.png",
+       0.7155
+      ]
+     ]
+    },
+    {
+     "tag": "sb_click6_p2",
+     "seq": 64,
+     "file": "shots/064_sb_click6_p2.png",
+     "bytes": 738912,
+     "sha256": "7e72e2f18ae2c500e244b84c6adc02d965a0587a1b140201efb0cade1bbd5701",
+     "nearest": "152_search_talk_d1.png",
+     "score": 0.0136,
+     "d162": 0.8837,
+     "top5": [
+      [
+       "152_search_talk_d1.png",
+       0.0136
+      ],
+      [
+       "005_after_splash_wait2.png",
+       0.6493
+      ],
+      [
+       "142_continue_load3.png",
+       0.6828
+      ],
+      [
+       "149_explore_w3.png",
+       0.697
+      ],
+      [
+       "157_search_talk_c4.png",
+       0.7151
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "final_explore",
+   "segment": "search",
+   "state": "final_explore",
+   "note": "exploration resumed after search bar choose sequence (golden 162 not matched)",
+   "golden_ref": "142_continue_load3.png",
+   "threshold": 0.15,
+   "declared_score": 0.0643,
+   "match": true,
+   "nearest_ref": "142_continue_load3.png",
+   "nearest_score": 0.0643,
+   "top5": [
+    [
+     "142_continue_load3.png",
+     0.0643
+    ],
+    [
+     "005_after_splash_wait2.png",
+     0.4881
+    ],
+    [
+     "149_explore_w3.png",
+     0.5242
+    ],
+    [
+     "157_search_talk_c4.png",
+     0.5524
+    ],
+    [
+     "144_deception_click_b.png",
+     0.6342
+    ]
+   ],
+   "trace_seq": 66,
+   "trace_record_seq": 524,
+   "raw_file": "shots/066_final_explore_push2.png",
+   "file": "shots/066_final_explore.png.b64",
+   "decoded_name": "066_final_explore.png",
+   "sidecar": "shots/066_final_explore.png.sha256",
+   "b64_sha256": "1e28af149af3aa2708716e73c33abcadadd1009a212b385ba89298cb3309af77",
+   "bytes": 764885,
+   "sha256": "dcdf290e11cfc3b2494cf8c91899e814be5ce3e3a6032c70123b4440458ab046",
+   "width": 960,
+   "height": 540,
+   "png_chunk_count": 3,
+   "d162": 0.7082,
+   "driver_d162": null,
+   "driver_score": 0.0643,
+   "driver_match": true,
+   "probes": null
+  }
+ ],
+ "skipped_stages": [],
+ "all_stages": {
+  "seed_title_continue": {
+   "stage": "seed_title_continue",
+   "segment": "boot_title",
+   "state": "title_main_menu_continue_lit",
+   "golden_ref": "139_title_after_save_b.png",
+   "match": true,
+   "score": 0.0994,
+   "trace_seq": 14,
+   "file": "shots/014_title_wait_14.png",
+   "tag": "title_wait_14",
+   "nearest": "139_title_after_save_b.png",
+   "nearest_score": 0.0994
+  },
+  "postround_explore": {
+   "stage": "postround_explore",
+   "segment": "save_load",
+   "state": "postround_explore",
+   "golden_ref": "142_continue_load3.png",
+   "match": true,
+   "score": 0.0251,
+   "trace_seq": 22,
+   "file": "shots/022_postround_explore_06.png",
+   "tag": "postround_explore_06",
+   "nearest": "142_continue_load3.png",
+   "nearest_score": 0.0251
+  },
+  "post_round_pause": {
+   "stage": "post_round_pause",
+   "segment": "pause_settings",
+   "state": "post_round_pause",
+   "golden_ref": "127_ingame_pause4.png",
+   "match": true,
+   "score": 0.005,
+   "trace_seq": 26,
+   "file": "shots/026_post_pause_01.png",
+   "tag": "post_pause_01",
+   "nearest": "127_ingame_pause4.png",
+   "nearest_score": 0.005
+  },
+  "deception_cards": {
+   "stage": "deception_cards",
+   "segment": "pause_settings",
+   "state": "deception_cards",
+   "golden_ref": "144_deception_click_b.png",
+   "match": true,
+   "score": 0.0,
+   "trace_seq": 28,
+   "file": "shots/028_deception_cards_01.png",
+   "tag": "deception_cards_01",
+   "nearest": "144_deception_click_b.png",
+   "nearest_score": 0.0
+  },
+  "to_title_confirm": {
+   "stage": "to_title_confirm",
+   "segment": "title",
+   "state": "to_title_confirm",
+   "golden_ref": "137_to_title_dlg_b.png",
+   "match": true,
+   "score": 0.0009,
+   "trace_seq": 31,
+   "file": "shots/031_to_title_02.png",
+   "tag": "to_title_02",
+   "nearest": "137_to_title_dlg_b.png",
+   "nearest_score": 0.0009
+  },
+  "title_after_autosave": {
+   "stage": "title_after_autosave",
+   "segment": "title",
+   "state": "title_after_autosave",
+   "golden_ref": "139_title_after_save_b.png",
+   "match": true,
+   "score": 0.0444,
+   "trace_seq": 34,
+   "file": "shots/034_title_after_autosave_01.png",
+   "tag": "title_after_autosave_01",
+   "nearest": "139_title_after_save_b.png",
+   "nearest_score": 0.0444
+  },
+  "continue_explore": {
+   "stage": "continue_explore",
+   "segment": "search",
+   "state": "continue_explore",
+   "golden_ref": "142_continue_load3.png",
+   "match": true,
+   "score": 0.0398,
+   "trace_seq": 36,
+   "file": "shots/036_continue_explore_02.png",
+   "tag": "continue_explore_02",
+   "nearest": "142_continue_load3.png",
+   "nearest_score": 0.0398
+  },
+  "explore_deception_cards": {
+   "stage": "explore_deception_cards",
+   "segment": "search",
+   "state": "explore_deception_cards",
+   "golden_ref": "144_deception_click_b.png",
+   "match": true,
+   "score": 0.0,
+   "trace_seq": 40,
+   "file": "shots/040_explore_deception_01.png",
+   "tag": "explore_deception_01",
+   "nearest": "144_deception_click_b.png",
+   "nearest_score": 0.0
+  },
+  "explore_walk_w3": {
+   "stage": "explore_walk_w3",
+   "segment": "search",
+   "state": "explore_walk",
+   "golden_ref": "149_explore_w3.png",
+   "match": true,
+   "score": 0.0036,
+   "trace_seq": 45,
+   "file": "shots/045_explore_w3.png",
+   "tag": "explore_w3",
+   "nearest": "149_explore_w3.png",
+   "nearest_score": 0.0036
+  },
+  "search_talk": {
+   "stage": "search_talk",
+   "segment": "search",
+   "state": "search_talk",
+   "golden_ref": "152_search_talk_d1.png",
+   "match": true,
+   "score": 0.0779,
+   "trace_seq": 49,
+   "file": "shots/049_search_talk_01.png",
+   "tag": "search_talk_01",
+   "nearest": "152_search_talk_d1.png",
+   "nearest_score": 0.0779
+  },
+  "search_talk_c4": {
+   "stage": "search_talk_c4",
+   "segment": "search",
+   "state": "search_talk_c4",
+   "golden_ref": "157_search_talk_c4.png",
+   "match": true,
+   "score": 0.0072,
+   "trace_seq": 53,
+   "file": "shots/053_search_talk_c4.png",
+   "tag": "search_talk_c4",
+   "nearest": "157_search_talk_c4.png",
+   "nearest_score": 0.0072
+  },
+  "search_bar_choose1": {
+   "stage": "search_bar_choose1",
+   "segment": "search",
+   "state": "search_bar_choose1",
+   "golden_ref": "162_search_bar_choose5.png",
+   "match": false,
+   "score": 0.7473,
+   "trace_seq": 55,
+   "file": "shots/055_sb_click1_p1.png",
+   "tag": "sb_click1_p1",
+   "nearest": "162_search_bar_choose5.png",
+   "nearest_score": 0.7473,
+   "d162": 0.7473
+  },
+  "search_bar_choose2": {
+   "stage": "search_bar_choose2",
+   "segment": "search",
+   "state": "search_bar_choose2",
+   "golden_ref": "162_search_bar_choose5.png",
+   "match": false,
+   "score": 0.8113,
+   "trace_seq": 56,
+   "file": "shots/056_sb_click2_p1.png",
+   "tag": "sb_click2_p1",
+   "nearest": "162_search_bar_choose5.png",
+   "nearest_score": 0.8113,
+   "d162": 0.8113
+  },
+  "search_bar_choose3": {
+   "stage": "search_bar_choose3",
+   "segment": "search",
+   "state": "search_bar_choose3",
+   "golden_ref": "162_search_bar_choose5.png",
+   "match": false,
+   "score": 0.7805,
+   "trace_seq": 58,
+   "file": "shots/058_sb_click3_p2.png",
+   "tag": "sb_click3_p2",
+   "nearest": "162_search_bar_choose5.png",
+   "nearest_score": 0.7805,
+   "d162": 0.7805
+  },
+  "search_bar_choose4": {
+   "stage": "search_bar_choose4",
+   "segment": "search",
+   "state": "search_bar_choose4",
+   "golden_ref": "162_search_bar_choose5.png",
+   "match": false,
+   "score": 0.8839,
+   "trace_seq": 60,
+   "file": "shots/060_sb_click4_p2.png",
+   "tag": "sb_click4_p2",
+   "nearest": "162_search_bar_choose5.png",
+   "nearest_score": 0.8839,
+   "d162": 0.8839
+  },
+  "search_bar_result_missed": {
+   "stage": "search_bar_result_missed",
+   "segment": "search",
+   "state": "search_bar_result_missed",
+   "golden_ref": null,
+   "match": false,
+   "score": 0.7466,
+   "trace_seq": 54,
+   "file": "shots/054_sb_00_before_click.png",
+   "tag": "sb_00_before_click",
+   "nearest": "162_search_bar_choose5.png",
+   "nearest_score": 0.7466
+  },
+  "final_explore": {
+   "stage": "final_explore",
+   "segment": "search",
+   "state": "final_explore",
+   "golden_ref": "142_continue_load3.png",
+   "match": true,
+   "score": 0.0643,
+   "trace_seq": 66,
+   "file": "shots/066_final_explore_push2.png",
+   "tag": "final_explore_push2",
+   "nearest": "142_continue_load3.png",
+   "nearest_score": 0.0643
+  }
+ },
+ "driver_events": {
+  "status": null,
+  "updated_utc": "2026-12-30T12:28:40.482Z",
+  "event_count": 81
+ }
+}
