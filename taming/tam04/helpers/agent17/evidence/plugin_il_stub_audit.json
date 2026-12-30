@@ -1,0 +1,365 @@
+[
+  {
+    "file": "DOTween.dll",
+    "total": 1151,
+    "retOnly": 23,
+    "ldnullRet": 0,
+    "ldc0Ret": 0,
+    "ctorChain": 93,
+    "other": 1035,
+    "maxOther": 7566,
+    "otherSamples": [
+      "DG.Tweening.Color2::.ctor [31] 02FE0901007B0B00000A7D0C00000402FE0902007B0B00000A7D0D000004",
+      "DG.Tweening.Color2::op_Addition [31] FE0C0100FE0C00007D0C000004FE0C0100FE0C00007D0D000004FE0C0100",
+      "DG.Tweening.Color2::op_Subtraction [31] FE0C0100FE0C00007D0C000004FE0C0100FE0C00007D0D000004FE0C0100",
+      "DG.Tweening.Color2::op_Multiply [31] FE0C0100FE0C00007D0C000004FE0C0100FE0C00007D0D000004FE0C0100"
+    ]
+  },
+  {
+    "file": "System.Runtime.CompilerServices.Unsafe.dll",
+    "total": 0,
+    "retOnly": 0,
+    "ldnullRet": 0,
+    "ldc0Ret": 0,
+    "ctorChain": 0,
+    "other": 0,
+    "maxOther": 0,
+    "otherSamples": []
+  },
+  {
+    "file": "Unity.2D.Animation.Runtime.dll",
+    "total": 444,
+    "retOnly": 205,
+    "ldnullRet": 53,
+    "ldc0Ret": 87,
+    "ctorChain": 43,
+    "other": 56,
+    "maxOther": 23,
+    "otherSamples": [
+      "UnityEngine.U2D.Animation.BaseDeformationSystem::PrepareDataForDeformation [15] 03FE150200000104FE15020000012A",
+      "UnityEngine.U2D.Animation.BaseDeformationSystem::GotVerticesToDeform [9] 03FE154F000001162A",
+      "UnityEngine.U2D.Animation.BaseDeformationSystem::SchedulePrepareJob [10] 1200FE1502000001062A",
+      "UnityEngine.U2D.Animation.BaseDeformationSystem::ScheduleBoneJobBatched [10] 1200FE1502000001062A"
+    ]
+  },
+  {
+    "file": "Unity.2D.Common.Runtime.dll",
+    "total": 146,
+    "retOnly": 51,
+    "ldnullRet": 5,
+    "ldc0Ret": 57,
+    "ctorChain": 3,
+    "other": 30,
+    "maxOther": 44,
+    "otherSamples": [
+      "UnityEngine.U2D.Common.UTess.Array\u00601::.ctor [37] 021200FE150B00001B067D0800000A02167D0900000A02167D0A00000A02",
+      "UnityEngine.U2D.Common.UTess.Array\u00601::get_Item [10] 1200FE150D00001B062A",
+      "UnityEngine.U2D.Common.UTess.Array\u00601::get_UnsafePtr [3] 16E02A",
+      "UnityEngine.U2D.Common.UTess.Array\u00601::get_UnsafeReadOnlyPtr [3] 16E02A"
+    ]
+  },
+  {
+    "file": "Unity.2D.SpriteShape.Runtime.dll",
+    "total": 482,
+    "retOnly": 196,
+    "ldnullRet": 55,
+    "ldc0Ret": 120,
+    "ctorChain": 28,
+    "other": 83,
+    "maxOther": 65,
+    "otherSamples": [
+      ".SpriteShapeGeometryCache::Upload [10] 1200FE1507000001062A",
+      "Unity.SpriteShape.External.LibTessDotNet.Geom::EdgeEval [6] 22000000002A",
+      "Unity.SpriteShape.External.LibTessDotNet.Geom::EdgeSign [6] 22000000002A",
+      "Unity.SpriteShape.External.LibTessDotNet.Geom::TransEval [6] 22000000002A"
+    ]
+  },
+  {
+    "file": "Unity.Burst.Unsafe.dll",
+    "total": 38,
+    "retOnly": 14,
+    "ldnullRet": 0,
+    "ldc0Ret": 4,
+    "ctorChain": 2,
+    "other": 18,
+    "maxOther": 10,
+    "otherSamples": [
+      "Unity.Burst.Unsafe::Read [10] 1200FE150100001B062A",
+      "Unity.Burst.Unsafe::ReadUnaligned [10] 1200FE150100001B062A",
+      "Unity.Burst.Unsafe::ReadUnaligned [10] 1200FE150100001B062A",
+      "Unity.Burst.Unsafe::AsPointer [3] 16E02A"
+    ]
+  },
+  {
+    "file": "Unity.Burst.dll",
+    "total": 3649,
+    "retOnly": 162,
+    "ldnullRet": 48,
+    "ldc0Ret": 402,
+    "ctorChain": 24,
+    "other": 3013,
+    "maxOther": 1027,
+    "otherSamples": [
+      "Unity.Burst.BurstCompileAttribute::get_FloatMode [7] 027B110000042A",
+      "Unity.Burst.BurstCompileAttribute::set_FloatMode [8] 02037D110000042A",
+      "Unity.Burst.BurstCompileAttribute::get_FloatPrecision [7] 027B120000042A",
+      "Unity.Burst.BurstCompileAttribute::set_FloatPrecision [8] 02037D120000042A"
+    ]
+  },
+  {
+    "file": "Unity.Collections.LowLevel.ILSupport.dll",
+    "total": 5,
+    "retOnly": 1,
+    "ldnullRet": 0,
+    "ldc0Ret": 0,
+    "ctorChain": 1,
+    "other": 3,
+    "maxOther": 10,
+    "otherSamples": [
+      ".UnitySourceGeneratedAssemblyMonoScriptTypes_v1::Get [10] 1200FE1506000002062A",
+      "Unity.Collections.LowLevel.Unsafe.ILSupport::AddressOf [3] 16E02A",
+      "Unity.Collections.LowLevel.Unsafe.ILSupport::AsRef [3] 16E02A"
+    ]
+  },
+  {
+    "file": "Unity.Collections.dll",
+    "total": 3483,
+    "retOnly": 1019,
+    "ldnullRet": 151,
+    "ldc0Ret": 1099,
+    "ctorChain": 39,
+    "other": 1175,
+    "maxOther": 83,
+    "otherSamples": [
+      "Unity.Jobs.JobParallelIndexListExtensions::ScheduleAppend [10] 1200FE1502000001062A",
+      "Unity.Jobs.JobParallelIndexListExtensions::ScheduleFilter [10] 1200FE1502000001062A",
+      "Unity.Jobs.IJobFilterExtensions::GetReflectionData [3] 16D32A",
+      "Unity.Jobs.IJobFilterExtensions::ScheduleAppend [10] 1200FE1502000001062A"
+    ]
+  },
+  {
+    "file": "Unity.InputSystem.ForUI.dll",
+    "total": 47,
+    "retOnly": 28,
+    "ldnullRet": 2,
+    "ldc0Ret": 9,
+    "ctorChain": 2,
+    "other": 6,
+    "maxOther": 10,
+    "otherSamples": [
+      "UnityEngine.InputSystem.Plugins.InputForUI.InputSystemProvider::get_m_EventModifiers [10] 1200FE1501000001062A",
+      "UnityEngine.InputSystem.Plugins.InputForUI.InputSystemProvider::get_m_CurrentTime [10] 1200FE1502000001062A",
+      "UnityEngine.InputSystem.Plugins.InputForUI.InputSystemProvider::ReadCurrentNavigationMoveVector [10] 1200FE150100001B062A",
+      "UnityEngine.InputSystem.Plugins.InputForUI.InputSystemProvider::ScreenBottomLeftToPanelPosition [10] 1200FE1507000001062A"
+    ]
+  },
+  {
+    "file": "Unity.InputSystem.dll",
+    "total": 5822,
+    "retOnly": 1559,
+    "ldnullRet": 1256,
+    "ldc0Ret": 884,
+    "ctorChain": 270,
+    "other": 1853,
+    "maxOther": 183,
+    "otherSamples": [
+      "Unity.XR.OpenVR.OpenVRHMD::get_deviceVelocity [7] 027B010000042A",
+      "Unity.XR.OpenVR.OpenVRHMD::set_deviceVelocity [8] 02037D010000042A",
+      "Unity.XR.OpenVR.OpenVRHMD::get_deviceAngularVelocity [7] 027B020000042A",
+      "Unity.XR.OpenVR.OpenVRHMD::set_deviceAngularVelocity [8] 02037D020000042A"
+    ]
+  },
+  {
+    "file": "Unity.InternalAPIEngineBridge.001.dll",
+    "total": 16,
+    "retOnly": 7,
+    "ldnullRet": 0,
+    "ldc0Ret": 4,
+    "ctorChain": 0,
+    "other": 5,
+    "maxOther": 10,
+    "otherSamples": [
+      "UnityEngine.U2D.Common.InternalEngineBridge::GUIUnclip [10] 1200FE1505000001062A",
+      "UnityEngine.U2D.Common.InternalEngineBridge::GetGUIClipTopMostRect [10] 1200FE1506000001062A",
+      "UnityEngine.U2D.Common.InternalEngineBridge::GetGUIClipTopRect [10] 1200FE1506000001062A",
+      "UnityEngine.U2D.Common.InternalEngineBridge::GetGUIClipVisibleRect [10] 1200FE1506000001062A"
+    ]
+  },
+  {
+    "file": "Unity.Mathematics.dll",
+    "total": 9426,
+    "retOnly": 495,
+    "ldnullRet": 123,
+    "ldc0Ret": 438,
+    "ctorChain": 21,
+    "other": 8349,
+    "maxOther": 61,
+    "otherSamples": [
+      "Unity.Mathematics.noise::cellular [10] 1200FE1520000002062A",
+      "Unity.Mathematics.noise::cellular2x2 [10] 1200FE1520000002062A",
+      "Unity.Mathematics.noise::cellular2x2x2 [10] 1200FE1520000002062A",
+      "Unity.Mathematics.noise::cellular [10] 1200FE1520000002062A"
+    ]
+  },
+  {
+    "file": "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+    "total": 1,
+    "retOnly": 1,
+    "ldnullRet": 0,
+    "ldc0Ret": 0,
+    "ctorChain": 0,
+    "other": 0,
+    "maxOther": 0,
+    "otherSamples": []
+  },
+  {
+    "file": "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+    "total": 2,
+    "retOnly": 1,
+    "ldnullRet": 1,
+    "ldc0Ret": 0,
+    "ctorChain": 0,
+    "other": 0,
+    "maxOther": 0,
+    "otherSamples": []
+  },
+  {
+    "file": "Unity.RenderPipelines.Core.Runtime.dll",
+    "total": 4561,
+    "retOnly": 2118,
+    "ldnullRet": 450,
+    "ldc0Ret": 692,
+    "ctorChain": 395,
+    "other": 906,
+    "maxOther": 232,
+    "otherSamples": [
+      ".RenderGraphCompilationCache::GetCompilationCache [9] 05FE154900001B162A",
+      ".RenderGraphCompilationCache::GetCompilationCache [5] 051451162A",
+      ".RenderGraphCompilationCache::GetCompilationCache [5] 051451162A",
+      "UnityEngine.LightAnchor::get_yaw [6] 22000000002A"
+    ]
+  },
+  {
+    "file": "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+    "total": 896,
+    "retOnly": 418,
+    "ldnullRet": 70,
+    "ldc0Ret": 179,
+    "ctorChain": 34,
+    "other": 195,
+    "maxOther": 157,
+    "otherSamples": [
+      "UnityEngine.Rendering.AABB::get_min [10] 1200FE1501000001062A",
+      "UnityEngine.Rendering.AABB::get_max [10] 1200FE1501000001062A",
+      "UnityEngine.Rendering.AABB::RotateExtents [10] 1200FE1501000001062A",
+      "UnityEngine.Rendering.AABB::Transform [10] 1200FE1504000002062A"
+    ]
+  },
+  {
+    "file": "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+    "total": 994,
+    "retOnly": 402,
+    "ldnullRet": 99,
+    "ldc0Ret": 228,
+    "ctorChain": 68,
+    "other": 197,
+    "maxOther": 63,
+    "otherSamples": [
+      ".ShadowShapeProvider2DUtility::GetTrimEdgeFromBounds [6] 22000000002A",
+      ".VertexDictionary::GetIndexRemap [10] 1200FE150D00001B062A",
+      "UnityEngine.Rendering.Universal.DoublePoint::.ctor [31] 022300000000000000007D02000004022300000000000000007D03000004",
+      "UnityEngine.Rendering.Universal.DoublePoint::.ctor [31] 022300000000000000007D02000004022300000000000000007D03000004"
+    ]
+  },
+  {
+    "file": "Unity.RenderPipelines.Universal.Runtime.dll",
+    "total": 3175,
+    "retOnly": 1258,
+    "ldnullRet": 264,
+    "ldc0Ret": 615,
+    "ctorChain": 347,
+    "other": 691,
+    "maxOther": 86,
+    "otherSamples": [
+      "UnityEngine.Rendering.RenderGraphGraphicsAutomatedTests::get_enabled [6] 7E010000042A",
+      "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset::UnityEngine.Rendering.IGPUResidentRenderPipeline.get_gpuResidentDrawerSettings [10] 1200FE1505000001062A",
+      "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset::get_rendererDataList [10] 1200FE151200001B062A",
+      "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset::get_renderers [10] 1200FE151300001B062A"
+    ]
+  },
+  {
+    "file": "Unity.TextMeshPro.dll",
+    "total": 1805,
+    "retOnly": 877,
+    "ldnullRet": 258,
+    "ldc0Ret": 325,
+    "ctorChain": 103,
+    "other": 242,
+    "maxOther": 131,
+    "otherSamples": [
+      "TMPro.GlyphAnchorPoint::get_xCoordinate [6] 22000000002A",
+      "TMPro.GlyphAnchorPoint::get_yCoordinate [6] 22000000002A",
+      "TMPro.MarkPositionAdjustment::get_xPositionAdjustment [6] 22000000002A",
+      "TMPro.MarkPositionAdjustment::get_yPositionAdjustment [6] 22000000002A"
+    ]
+  },
+  {
+    "file": "UnityEngine.UI.dll",
+    "total": 1814,
+    "retOnly": 898,
+    "ldnullRet": 247,
+    "ldc0Ret": 280,
+    "ctorChain": 101,
+    "other": 288,
+    "maxOther": 25,
+    "otherSamples": [
+      "UnityEngine.UI.ColorBlock::get_normalColor [10] 1200FE1503000001062A",
+      "UnityEngine.UI.ColorBlock::get_highlightedColor [10] 1200FE1503000001062A",
+      "UnityEngine.UI.ColorBlock::get_pressedColor [10] 1200FE1503000001062A",
+      "UnityEngine.UI.ColorBlock::get_selectedColor [10] 1200FE1503000001062A"
+    ]
+  },
+  {
+    "file": "__Generated.dll",
+    "total": 2,
+    "retOnly": 1,
+    "ldnullRet": 1,
+    "ldc0Ret": 0,
+    "ctorChain": 0,
+    "other": 0,
+    "maxOther": 0,
+    "otherSamples": []
+  },
+  {
+    "file": "spine-csharp.dll",
+    "total": 1304,
+    "retOnly": 1,
+    "ldnullRet": 0,
+    "ldc0Ret": 0,
+    "ctorChain": 10,
+    "other": 1293,
+    "maxOther": 41117,
+    "otherSamples": [
+      "SharpJson.Lexer::get_hasError [22] 027B050000042000000000FE01FE0E0000FE0C00002A",
+      "SharpJson.Lexer::get_lineNumber [7] 027B010000042A",
+      "SharpJson.Lexer::set_lineNumber [11] 02FE0901007D010000042A",
+      "SharpJson.Lexer::get_parseNumbersAsFloat [7] 027B020000042A"
+    ]
+  },
+  {
+    "file": "spine-unity.dll",
+    "total": 874,
+    "retOnly": 6,
+    "ldnullRet": 0,
+    "ldc0Ret": 0,
+    "ctorChain": 30,
+    "other": 838,
+    "maxOther": 14667,
+    "otherSamples": [
+      "Spine.BoneMatrix::CalculateSetupWorld [198] FE0C05002000000000FE01FE0E0100FE0C01003A530000003800000000FE",
+      "Spine.BoneMatrix::GetInheritedInternal [2486] FE0D7300FE0E00003888080000FE0900007B1600000A2000000000FE01FE",
+      "Spine.BoneMatrix::.ctor [289] 3800000000FE0901007B1A00000A6B220000B4426B58FE0E0000FE090100",
+      "Spine.BoneMatrix::.ctor [289] 3800000000FE0901007B2700000A6B220000B4426B58FE0E0000FE090100"
+    ]
+  }
+]
