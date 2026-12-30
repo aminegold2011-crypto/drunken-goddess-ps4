@@ -1,0 +1,83 @@
+{
+  "agent": 12,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-12/help-tam02",
+  "status": "partial-1",
+  "baseline": {
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "reference_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "tree": "C:/taming/newpass7 (388 .cs files copied from owner checkpoint-3 state)",
+    "roslyn": "files=388 refs=168 exit=1 errors=17031 files_with_errors=282",
+    "with_overrides": "files=388 refs=168 exit=1 errors=17021 files_with_errors=277",
+    "per_file_delta": "only the 5 overridden files changed (-2 errors each); 0 new diagnostics"
+  },
+  "overrides_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "files": [
+    {
+      "path": "ChatController.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "baseline_sha256": "7b3daec8f72abf44620d6e93e28820bad9cd18e22499126b88abdc3fe343cb3d",
+      "override_sha256": "3a925a997a9187000292a0f9a850fbca2aa5669a94e715e117fcb768217566ae",
+      "evidence": "Assembly-CSharp.il ChatController RVA 0xbb648..0xbb94c: OnEnable/OnDisable bind AddToChatOutput; AddToChatOutput (RVA 0xbb6e0, code size 608) clears ChatInputField.text, builds '[<#FFFF80>HH:MM:SS</color>] ' + newText from DateTime.Now, appends with newline to ChatDisplayOutput when non-empty, calls ActivateInputField(), sets ChatScrollbar.value = 0.",
+      "hypotheses": [
+        "The two 'Unmanaged memory load' placeholders in AddToChatOutput are empty-string literals (the clear-input and ChatDisplayOutput.text != \"\" checks); implemented as string.Empty. Runtime behavior is identical for the empty-string value.",
+        "The reference Unity.TextMeshPro.dll declares TMP_InputField.m_OnSubmit non-public (IL direct ldfld in game metadata), so the source uses the public onSubmit property which returns the same UnityEvent backing field."
+      ]
+    },
+    {
+      "path": "LockerMiniGame/LockerFlow.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "baseline_sha256": "1c36d11ba6aae93851572f8ce619f195633805262c8dcc61d66afea24188d672",
+      "override_sha256": "f265a96c94f282d7c539d98a24967e9d7dba5e6aba95400e1965098e2a1215f4",
+      "evidence": "Assembly-CSharp.il LockerFlow.IsAloneDay(int calendarDay) RVA 0x... labels IL_0000..IL_007e: signed-remainder-by-4 pattern (and 0x80000003, subtract sign bit, add (x-1)|-4 then +1) followed by comparison with 1 -> return calendarDay % 4 == 1.",
+      "hypotheses": []
+    },
+    {
+      "path": "Reception/UI/LocalizedImage.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "baseline_sha256": "c8cbf878f1ad389c29756c8d7f2be07e33d85f36d99b294a82c2387e5b6a00cf",
+      "override_sha256": "5edfa929e6ade5f7460e1a0f410c8b3a737684161d78cb39d158a36d20b512ea",
+      "evidence": "Assembly-CSharp.il Reception.UI.LocalizedImage.Refresh RVA 0xd8f98 code size 305: null-checks image, LangManager.Instance, spritesByLanguage; reads LangManager field offset 0x2C (CurrentLanguage) twice; checks 0 <= lang < spritesByLanguage.Length; if sprite != null assigns image.sprite. LocalizedImage.cs:0 baseline markers untouched in other methods (already valid).",
+      "hypotheses": [
+        "Offset +0x2C of LangManager was mapped to public property CurrentLanguage (confirmed by LangManager field layout and usage in LocalizedImage; all other fields offsets account for languages/defaultLanguage/CurrentData/OnLanguageChanged)."
+      ]
+    },
+    {
+      "path": "Reception/UI/LocalizedText.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "baseline_sha256": "1862d043d278c0bfd4421a6d5a4aaa8ab41563d1cae974b55ee2a2713c3e2b42",
+      "override_sha256": "d0d81075fb429a6144e4fb3e6a3db6e92d161234f6e8c4bc1886a13152407eac",
+      "evidence": "Assembly-CSharp.il Reception.UI.LocalizedText.Refresh RVA 0xd9284 code size 306: null-checks text and LangManager.Instance; if key non-empty calls LangManager.T(key) and assigns text.text; loads LangManager field offset 0x30 (CurrentData) and LanguageData field offset 0x20 (fontAsset); if non-null assigns text.font.",
+      "hypotheses": [
+        "Offsets +0x30 (LangManager.CurrentData) and +0x20 (LanguageData.fontAsset) reconstructed from field layout: LangManager fields languages/defaultLanguage/CurrentLanguage/CurrentData/OnLanguageChanged fit 0x20..0x38 and LanguageData fields language/fontAsset/entries/cache fit 0x18..0x30."
+      ]
+    },
+    {
+      "path": "StatusText.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "baseline_sha256": "cdd7239fe5d288807abf02cbff8fa6735e9a4517b56c9960fdbc058193ef446d",
+      "override_sha256": "fc9535351025bf350ae154326c0cb8b663af334e6bc1c570ffca49023a2d6f26",
+      "evidence": "Assembly-CSharp.il StatusText methods: T returns new string[5] with slots {jp,en,kr,tw,cn}; S returns dictionary hit or key repeated in 5 slots; Load parses Resources/Localization/StatusTexts CSV rows 1..Count-1, requires >=6 columns, strips empty cells to null and replaces literal \\\\n with newline; Get/Pick clamp and fall back to slot 2 then throw IndexOutOfRangeException; Times returns S(\"status.times\").",
+      "hypotheses": [
+        "StatusText.T slot 4 (cn) is loaded in IL through an unrecovered local (ldloc 11, NoteDecompilerIssue) matching the 5th optional parameter cn; reconstructed as cn.",
+        "Times string key 'status.times' and Load error text are taken from the baseline Cpp2IL source and IL string operands."
+      ]
+    }
+  ],
+  "unresolved_remaining_claimed_files": [
+    "Hstatus1Manager.cs",
+    "Reception/Controllers/TouchMenuBuilder.cs",
+    "LockerMiniGame/ComicCutPopup.cs",
+    "Reception/UI/StatusHeartsUI.cs",
+    "Reception/Controllers/TouchRefuseCoverRules.cs"
+  ]
+}
