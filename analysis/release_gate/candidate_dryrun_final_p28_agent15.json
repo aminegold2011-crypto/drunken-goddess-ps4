@@ -1,0 +1,121 @@
+{
+  "schema": "dgps4.p85.agent15-candidate-dryrun.v1",
+  "generated_utc": "2026-12-30T16:01:21Z",
+  "base": {
+    "ref": "origin/agent-2/p85",
+    "sha": "f32138b4f01e1ce838db38ff289ba395c95d1103"
+  },
+  "branches": [
+    {
+      "ref": "origin/agent-13/p28",
+      "name": "p28",
+      "sha": "20ad5406c69a530dd7d48cb55086854796d623eb",
+      "shortstat_vs_base": {
+        "files_changed": 541,
+        "insertions": 1112429,
+        "deletions": 1280,
+        "raw": "541 files changed, 1112429 insertions(+), 1280 deletions(-)"
+      },
+      "onto_base": {
+        "clean": false,
+        "conflicts": [
+          "docs/ps4/device_run_checklist.md",
+          "docs/ps4/device_testing.md",
+          "docs/ps4/packaging.md",
+          "docs/ps4/runtime_entry.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/ci/build-ps4-gnm.sh",
+          "scripts/ps4/package_full.py",
+          "src/core/cli.cpp",
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_runtime_ports.cpp",
+          "src/render/ps4/ps4_video_smoke_main.cpp",
+          "src/runtime/runtime_app.cpp",
+          "tests/render/CMakeLists.txt",
+          "tools/ci/host_test_inventory.py"
+        ],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": ""
+    },
+    {
+      "ref": "origin/agent-4/p21",
+      "name": "p21",
+      "sha": "b86008d68224a806292880d153fd77a9ef7798f4",
+      "shortstat_vs_base": {
+        "files_changed": 15,
+        "insertions": 994,
+        "deletions": 58,
+        "raw": "15 files changed, 994 insertions(+), 58 deletions(-)"
+      },
+      "onto_base": {
+        "clean": false,
+        "conflicts": [
+          "docs/ps4/packaging.md",
+          "docs/ps4/runtime_entry.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/package_full.py"
+        ],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": ""
+    }
+  ],
+  "sequential": {
+    "order": [
+      "p28",
+      "p21"
+    ],
+    "steps": [
+      {
+        "branch": "p28",
+        "sha": "20ad5406c69a530dd7d48cb55086854796d623eb",
+        "clean": false,
+        "conflicts": [
+          "docs/ps4/device_run_checklist.md",
+          "docs/ps4/device_testing.md",
+          "docs/ps4/packaging.md",
+          "docs/ps4/runtime_entry.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/ci/build-ps4-gnm.sh",
+          "scripts/ps4/package_full.py",
+          "src/core/cli.cpp",
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_runtime_ports.cpp",
+          "src/render/ps4/ps4_video_smoke_main.cpp",
+          "src/runtime/runtime_app.cpp",
+          "tests/render/CMakeLists.txt",
+          "tools/ci/host_test_inventory.py"
+        ],
+        "fatal": false,
+        "message": "",
+        "status": "CONFLICT"
+      },
+      {
+        "branch": "p21",
+        "sha": "b86008d68224a806292880d153fd77a9ef7798f4",
+        "status": "NOT_ATTEMPTED_AFTER_CONFLICT",
+        "conflicts": []
+      }
+    ],
+    "final_commit": "f32138b4f01e1ce838db38ff289ba395c95d1103",
+    "all_clean": false
+  },
+  "pairwise": [],
+  "summary": {
+    "branch_count": 2,
+    "branches_clean_onto_base": [],
+    "branches_conflicting_onto_base": [
+      "p28",
+      "p21"
+    ],
+    "chain_conflict_branches": [
+      "p28"
+    ],
+    "pairwise_conflicts": [],
+    "all_clean_onto_base": false,
+    "chain_all_clean": false
+  }
+}

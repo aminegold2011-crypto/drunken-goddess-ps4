@@ -1,0 +1,290 @@
+{
+  "schema": "dgps4.p85.agent15-independent-verify.v1",
+  "task": "p85",
+  "agent": 15,
+  "role": "helper",
+  "generated_utc": "2026-12-30T16:00:00Z",
+  "scope": "Independent verification of the p85 owner final candidate (agent-2/p85 @ f32138b4) and merge-conflict dry-run matrix for wave-5 owner branches; additive only, no owner files modified.",
+  "owner_candidate": {
+    "ref": "origin/agent-2/p85",
+    "head": "f32138b4f01e1ce838db38ff289ba395c95d1103",
+    "parent_evidence_commit": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+    "report": "reports/tasks/p85.md",
+    "reported_verdict": "BLOCKED exit 2, 15 blockers, 14 components 8 PASS / 5 BLOCKED / 1 FAIL, 12/12 console gates PENDING"
+  },
+  "hashes": {
+    "tools/ps4/release_gate/release_gate.py": {
+      "bytes": 63255,
+      "sha256": "ed806a66007abdd20c0c13560d137b9e1782371e8110bc5c3e500d6370d4adcc"
+    },
+    "analysis/release_gate/final/components.json": {
+      "bytes": 26192,
+      "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+    },
+    "analysis/release_gate/final/evidence_manifest.json": {
+      "bytes": 5933,
+      "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+    },
+    "analysis/release_gate/final_verdict.json": {
+      "bytes": 25856,
+      "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+    },
+    "docs/ps4/release_signoff.md": {
+      "bytes": 16466,
+      "sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b"
+    }
+  },
+  "evidence_bundle_audit": {
+    "dir": "analysis/release_gate/final",
+    "actual_file_count": 37,
+    "manifest_schema": "dgps4.p85.evidence-manifest.v1",
+    "manifest_file_count": 36,
+    "manifest_entries_verified": 36,
+    "manifest_entries_bad": 0,
+    "unlisted_files": [
+      "evidence_manifest.json"
+    ],
+    "unlisted_note": "evidence_manifest.json is the control manifest and excludes itself; all other 36 files (components.json + 35 evidence files) match bytes+sha256.",
+    "components_schema": "dgps4.p85.release-gate-components.v1",
+    "components_declared": 13,
+    "components_status_counts": {
+      "PASS": 7,
+      "BLOCKED": 5,
+      "FAIL": 1
+    },
+    "committed_verdict": {
+      "status": "BLOCKED",
+      "exit_code": 2,
+      "blockers": 15,
+      "components": 14,
+      "component_status_counts": {
+        "PASS": 8,
+        "BLOCKED": 5,
+        "FAIL": 1
+      },
+      "console_gates": {
+        "status": "PENDING",
+        "pass": 0,
+        "pending": 12,
+        "fail": 0,
+        "record_complete": false
+      },
+      "tree": {
+        "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+        "branch": "agent-2/p85",
+        "dirty": false
+      }
+    }
+  },
+  "independent_checks": [
+    {
+      "name": "release_gate_selftest",
+      "command": "python tools/ps4/release_gate/release_gate.py --selftest",
+      "exit_code": 0,
+      "result": "SELFTEST 27/27 checks passed"
+    },
+    {
+      "name": "agent41_independent_suite",
+      "command": "python tools/ps4/release_gate/test_release_gate_independent_agent41.py",
+      "exit_code": 0,
+      "result": "SUMMARY selftest=3/3 contract=51/51 hardening_gaps=0/11"
+    },
+    {
+      "name": "agent35_verifier_tests",
+      "command": "python tools/ps4/release_gate/test_verify_release_gate_agent35.py",
+      "exit_code": 0,
+      "result": "Ran 15 tests OK (skipped=1 stale positive fixture)"
+    },
+    {
+      "name": "release_gate_real_tree_recheck",
+      "command": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --tree-label \"agent-15 independent recheck\" --json-out <tmp> --quiet",
+      "exit_code": 2,
+      "result": "BLOCKED exit 2, 15 blockers; tree head f32138b4, dirty=false; component statuses, blocker list and console gates identical to committed final_verdict.json",
+      "same_component_statuses": true,
+      "same_blockers": true,
+      "same_console_gates": true
+    },
+    {
+      "name": "device_selftest",
+      "command": "python scripts/ps4/device/selftest.py",
+      "exit_code": 0,
+      "result": "SELFTEST 116/116 checks passed"
+    },
+    {
+      "name": "release_truth_gate",
+      "command": "python tools/ci/release_truth_gate.py --root . --with-device-selftest --tree-label agent-15-recheck",
+      "exit_code": 3,
+      "result": "12 canonical gates documented PENDING, 0 verified PASS, 0 FAIL; truthful PENDING exit 3"
+    },
+    {
+      "name": "wave5_no_placeholders_strict",
+      "command": "python tools/ci/check_wave5_no_placeholders.py --root . --strict",
+      "exit_code": 1,
+      "result": "FAIL blockers=44 warnings=41 findings=85 rules_triggered=10/10 files_scanned=213 strict=True"
+    },
+    {
+      "name": "verify_p29",
+      "command": "python tools/ps4/release_gate/verify_p29.py --repo . --ref refs/remotes/origin/agent-18/p29 --out <tmp>",
+      "exit_code": 0,
+      "result": "OVERALL PASS_WITH_PENDING summary={PASS:5, FAIL:0, PENDING:1, SKIP:0, BLOCKED:0}; emitter contract 12/12 PASS; 1 shared-owner docs-stale PENDING (STALE-16)"
+    },
+    {
+      "name": "verify_p31",
+      "command": "python tools/ps4/release_gate/verify_p31.py --repo . --ref refs/remotes/origin/agent-7/p31 --out <tmp>",
+      "exit_code": 0,
+      "result": "VERIFIED_TRUTHFUL gates_found=12/12 gate_counts={PENDING:12} errors=0 warnings=1"
+    },
+    {
+      "name": "verify_p30_reference",
+      "command": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out <tmp>",
+      "exit_code": 0,
+      "result": "PASS mode=reference checks=37/37 failed=0 errors=0 warnings=0"
+    },
+    {
+      "name": "device_evaluator_gate_agent26",
+      "command": "python tools/ps4/release_gate/device_evaluator_gate_agent26.py --repo-root . --out <tmp>",
+      "exit_code": 2,
+      "result": "SUMMARY checks=37/39 selftest=116/116 hardening_gaps_open=0:- hardware=PENDING_NO_CONSOLE_EVIDENCE gates_pass=0 gates_pending=12; 2 FAILs are stale baseline assertions (hardware_evidence_inventory_zero_real_runs, packaged_entry_missing_console_gate_markers) invalidated by integrated p29 markers/p31 attempt artifacts"
+    },
+    {
+      "name": "signoff_table_truth",
+      "command": "python parse docs/ps4/release_signoff.md",
+      "exit_code": 0,
+      "result": "12 canonical gate rows all PENDING (0 PASS/0 FAIL); sign-off record has 12 fields with 11 <...> placeholders (Startup profile pre-filled full-startup) -> record_complete=false"
+    },
+    {
+      "name": "owner_candidate_clean_host_build_ctest",
+      "command": "cmake -S C:\\dgps4-a15\\owner -B C:\\dgps4-a15\\owner_build -G Ninja -DDG_CXX_STANDARD=20 -DCMAKE_BUILD_TYPE=Release && cmake --build C:\\dgps4-a15\\owner_build --parallel && ctest --test-dir C:\\dgps4-a15\\owner_build --output-on-failure -j 4",
+      "tree": "origin/agent-2/p85 @ f32138b4f01e1ce838db38ff289ba395c95d1103 (dirty_files=0)",
+      "exit_code": 0,
+      "result": "configure OK (3.3 s), 467 build steps, build exit 0, CTest 144/144 passed, 0 failed (16.43 s, -j 4)"
+    },
+    {
+      "name": "p28_owner_branch_audit",
+      "command": "git rev-parse/cat-file/grep origin/agent-13/p28",
+      "exit_code": 0,
+      "result": "tip 20ad5406c69a530dd7d48cb55086854796d623eb; reports/tasks/p28.md absent; docs/ps4/runtime_entry_v2.md absent; src/ps4_app/runtime_engine.{h,cpp} absent; no RuntimeEngine reference in src/ps4_app"
+    }
+  ],
+  "integration_dryrun": {
+    "tool": "tools/ps4/release_gate/agent15_candidate_dryrun.py",
+    "tests": "tests/ps4/test_agent15_candidate_dryrun.py (7/7 OK)",
+    "evidence_files": [
+      "analysis/release_gate/candidate_dryrun_main_agent15.json",
+      "analysis/release_gate/candidate_dryrun_final_agent15.json",
+      "analysis/release_gate/candidate_dryrun_final_p28_agent15.json"
+    ],
+    "main_base": {
+      "sha": "4d32e9703c3182ae4f9304cbfef9c13782014385",
+      "all_owner_branches_clean_individually": true,
+      "branches": {
+        "p30": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+        "p34": "238474f626198309699bc87030d925ca5efc8199",
+        "p36": "3a01b23e63414e4b3dbb3812c631b395b60b9647",
+        "p29": "719e5cba4372972d73d987e848b837a8956d6f7c",
+        "p31": "58e74e593261ee232b434716f025b18799656b57",
+        "p28": "20ad5406c69a530dd7d48cb55086854796d623eb",
+        "p21": "b86008d68224a806292880d153fd77a9ef7798f4"
+      },
+      "sequential_chain": [
+        "p30 MERGED_CLEAN",
+        "p34 MERGED_CLEAN",
+        "p36 MERGED_CLEAN",
+        "p29 MERGED_CLEAN",
+        "p31 MERGED_CLEAN",
+        "p28 CONFLICT (chain stops)"
+      ],
+      "pairwise_conflicts": {
+        "p30+p28": [
+          "docs/ps4/packaging.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/package_full.py"
+        ],
+        "p30+p21": [
+          "docs/ps4/packaging.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/package_full.py"
+        ],
+        "p34+p28": [
+          "src/runtime/runtime_app.cpp",
+          "tests/render/CMakeLists.txt"
+        ],
+        "p29+p28": [
+          "docs/ps4/device_run_checklist.md",
+          "docs/ps4/device_testing.md",
+          "docs/ps4/runtime_entry.md",
+          "scripts/ps4/ci/build-ps4-gnm.sh",
+          "src/core/cli.cpp",
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_runtime_ports.cpp",
+          "src/render/ps4/ps4_video_smoke_main.cpp",
+          "tools/ci/host_test_inventory.py"
+        ],
+        "p29+p21": [
+          "docs/ps4/runtime_entry.md"
+        ],
+        "p28+p21": [
+          "scripts/ps4/ci/build-ps4-gnm.sh"
+        ]
+      }
+    },
+    "final_candidate_base": {
+      "sha": "f32138b4f01e1ce838db38ff289ba395c95d1103",
+      "p28_merge": "CONFLICT in 14 files",
+      "p28_conflict_files": [
+        "docs/ps4/device_run_checklist.md",
+        "docs/ps4/device_testing.md",
+        "docs/ps4/packaging.md",
+        "docs/ps4/runtime_entry.md",
+        "scripts/ps4/ci/build-ps4-full-package.sh",
+        "scripts/ps4/ci/build-ps4-gnm.sh",
+        "scripts/ps4/package_full.py",
+        "src/core/cli.cpp",
+        "src/ps4_app/CMakeLists.txt",
+        "src/ps4_app/ps4_runtime_ports.cpp",
+        "src/render/ps4/ps4_video_smoke_main.cpp",
+        "src/runtime/runtime_app.cpp",
+        "tests/render/CMakeLists.txt",
+        "tools/ci/host_test_inventory.py"
+      ],
+      "p21_merge": "CONFLICT in 4 files",
+      "p21_conflict_files": [
+        "docs/ps4/packaging.md",
+        "docs/ps4/runtime_entry.md",
+        "scripts/ps4/ci/build-ps4-full-package.sh",
+        "scripts/ps4/package_full.py"
+      ],
+      "note": "p28 carries p21's packaging deltas on 3 files byte-identical to agent-4/p21; p30 p66/p84 packaging supersedes them. Merging p29 again into f32138b conflicts only in docs/ps4/release_signoff.md (owner integrated p29 sources + reconciled docs manually)."
+    },
+    "independent_host_build_pre_final_owner_head": {
+      "tree": "origin/agent-2/p85@21941ba + p30@75e5882 + p34@238474f + p36@3a01b23 + p29@719e5cba (scratch worktree, docs conflicts resolved taking p29 release_signoff/runtime_constraints; p30 side kept for p21-superseded packaging files)",
+      "generator": "Ninja",
+      "compiler": "g++ 14.2.0 (MinGW-w64 x86_64-posix-seh-rev2)",
+      "cmake": "3.31.6",
+      "ninja": "1.13.2",
+      "cxx_standard": 20,
+      "config": "Release",
+      "build_steps": 467,
+      "build_exit_code": 0,
+      "ctest": "144/144 passed, 0 failed (20.15 s, -j 4)"
+    }
+  },
+  "advisories": [
+    "analysis/release_gate/final/branch_heads.json records agent-2/p85 at 21941ba (captured before final owner push); final head is f32138b4. Cosmetic provenance drift only.",
+    "analysis/release_gate/final/truth_gate.json records tree head 21941ba and dirty=true (captured during owner integration); independent re-run on clean f32138b4 gives the same truthful exit 3 / 12 PENDING / truth_errors 0.",
+    "docs/ps4/release_signoff.md prerequisite table still contains stale wave-5 status rows (p29/p30/p31/p85 described as claimed/no pushed branch) from the p33 snapshot; agent-54 is delivering a docs reconciliation patch. Does not affect the 12 canonical PENDING gate rows or the BLOCKED verdict.",
+    "Sign-off record has 12 fields but 11 placeholder tokens (Startup profile is pre-filled 'full-startup'), so '12 placeholder fields' in helper evidence should read 11 placeholders + 1 prefilled; record remains incomplete as required.",
+    "p28 cannot be merged into the final candidate without resolving 14 conflicted files (including src/ps4_app/ps4_runtime_ports.cpp, src/core/cli.cpp, src/runtime/runtime_app.cpp, tests/render/CMakeLists.txt); this is the concrete integration work needed for the p28 runtime / v2.1 repack."
+  ],
+  "verdict": {
+    "owner_candidate_truthfulness": "CONFIRMED_TRUTHFUL_BLOCKED",
+    "status": "BLOCKED",
+    "exit_code": 2,
+    "release_ready": false,
+    "blockers": 15,
+    "console_gates_pending": 12,
+    "console_gates_pass": 0,
+    "independent_recheck_matches_committed_verdict": true,
+    "summary": "Independent re-execution confirms the p85 final candidate is truthfully BLOCKED (exit 2, 15 blockers, 12/12 console gates PENDING, 0 PASS). All 36 manifest-listed evidence files verify; selftests/hardened gate/verifiers match the owner report. Remaining blockers are real: published PKG v2.0 embeds p21 ELF 796913c1 requiring v2.1 repack with p29+p28 runtime; p28 is WIP and conflicts with 14 files in the final candidate; 0 original goldens parity; strict no-placeholder FAIL 85 findings; 12 hardware gates PENDING with no console evidence."
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "schema": "dgps4.p85.agent15-candidate-dryrun.v1",
+  "generated_utc": "2026-12-30T16:00:57Z",
+  "base": {
+    "ref": "origin/agent-2/p85",
+    "sha": "f32138b4f01e1ce838db38ff289ba395c95d1103"
+  },
+  "branches": [
+    {
+      "ref": "origin/agent-4/p30",
+      "name": "p30",
+      "sha": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+      "shortstat_vs_base": {
+        "files_changed": 21,
+        "insertions": 11693,
+        "deletions": 51,
+        "raw": "21 files changed, 11693 insertions(+), 51 deletions(-)"
+      },
+      "onto_base": {
+        "clean": true,
+        "conflicts": [],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": "619d424463a920e2d185d73924fe5c7322dd9eee"
+    },
+    {
+      "ref": "origin/agent-5/p34",
+      "name": "p34",
+      "sha": "238474f626198309699bc87030d925ca5efc8199",
+      "shortstat_vs_base": {
+        "files_changed": 78,
+        "insertions": 58003,
+        "deletions": 146,
+        "raw": "78 files changed, 58003 insertions(+), 146 deletions(-)"
+      },
+      "onto_base": {
+        "clean": true,
+        "conflicts": [],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": "4886344c1ebb9c121316edf8cbfc03c122284618"
+    },
+    {
+      "ref": "origin/agent-54/p36",
+      "name": "p36",
+      "sha": "3a01b23e63414e4b3dbb3812c631b395b60b9647",
+      "shortstat_vs_base": {
+        "files_changed": 6,
+        "insertions": 1233,
+        "deletions": 29,
+        "raw": "6 files changed, 1233 insertions(+), 29 deletions(-)"
+      },
+      "onto_base": {
+        "clean": true,
+        "conflicts": [],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": "e58f2581d539532b34178b5cae341c5e18c19aa1"
+    },
+    {
+      "ref": "origin/agent-18/p29",
+      "name": "p29",
+      "sha": "719e5cba4372972d73d987e848b837a8956d6f7c",
+      "shortstat_vs_base": {
+        "files_changed": 30,
+        "insertions": 2534,
+        "deletions": 258,
+        "raw": "30 files changed, 2534 insertions(+), 258 deletions(-)"
+      },
+      "onto_base": {
+        "clean": false,
+        "conflicts": [
+          "docs/ps4/release_signoff.md"
+        ],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": ""
+    },
+    {
+      "ref": "origin/agent-7/p31",
+      "name": "p31",
+      "sha": "58e74e593261ee232b434716f025b18799656b57",
+      "shortstat_vs_base": {
+        "files_changed": 10,
+        "insertions": 1156,
+        "deletions": 0,
+        "raw": "10 files changed, 1156 insertions(+)"
+      },
+      "onto_base": {
+        "clean": true,
+        "conflicts": [],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": "9941d7ce46a54515e52ad0c6fd44914ef279469b"
+    },
+    {
+      "ref": "origin/agent-13/p28",
+      "name": "p28",
+      "sha": "20ad5406c69a530dd7d48cb55086854796d623eb",
+      "shortstat_vs_base": {
+        "files_changed": 541,
+        "insertions": 1112429,
+        "deletions": 1280,
+        "raw": "541 files changed, 1112429 insertions(+), 1280 deletions(-)"
+      },
+      "onto_base": {
+        "clean": false,
+        "conflicts": [
+          "docs/ps4/device_run_checklist.md",
+          "docs/ps4/device_testing.md",
+          "docs/ps4/packaging.md",
+          "docs/ps4/runtime_entry.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/ci/build-ps4-gnm.sh",
+          "scripts/ps4/package_full.py",
+          "src/core/cli.cpp",
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_runtime_ports.cpp",
+          "src/render/ps4/ps4_video_smoke_main.cpp",
+          "src/runtime/runtime_app.cpp",
+          "tests/render/CMakeLists.txt",
+          "tools/ci/host_test_inventory.py"
+        ],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": ""
+    },
+    {
+      "ref": "origin/agent-4/p21",
+      "name": "p21",
+      "sha": "b86008d68224a806292880d153fd77a9ef7798f4",
+      "shortstat_vs_base": {
+        "files_changed": 15,
+        "insertions": 994,
+        "deletions": 58,
+        "raw": "15 files changed, 994 insertions(+), 58 deletions(-)"
+      },
+      "onto_base": {
+        "clean": false,
+        "conflicts": [
+          "docs/ps4/packaging.md",
+          "docs/ps4/runtime_entry.md",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "scripts/ps4/package_full.py"
+        ],
+        "fatal": false,
+        "message": ""
+      },
+      "synthetic_merge_commit": ""
+    }
+  ],
+  "sequential": {
+    "order": [
+      "p30",
+      "p34",
+      "p36",
+      "p29",
+      "p31",
+      "p28",
+      "p21"
+    ],
+    "steps": [
+      {
+        "branch": "p30",
+        "sha": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+        "clean": true,
+        "conflicts": [],
+        "fatal": false,
+        "message": "",
+        "status": "MERGED_CLEAN",
+        "result_commit": "30d6c5f786d45a34f785a47563b00f77bf20914e"
+      },
+      {
+        "branch": "p34",
+        "sha": "238474f626198309699bc87030d925ca5efc8199",
+        "clean": true,
+        "conflicts": [],
+        "fatal": false,
+        "message": "",
+        "status": "MERGED_CLEAN",
+        "result_commit": "e723199e492cb26cc3525132523eb2eb92058836"
+      },
+      {
+        "branch": "p36",
+        "sha": "3a01b23e63414e4b3dbb3812c631b395b60b9647",
+        "clean": true,
+        "conflicts": [],
+        "fatal": false,
+        "message": "",
+        "status": "MERGED_CLEAN",
+        "result_commit": "18dea9353aebc6cd49a569543f5c7bf351b3aed3"
+      },
+      {
+        "branch": "p29",
+        "sha": "719e5cba4372972d73d987e848b837a8956d6f7c",
+        "clean": false,
+        "conflicts": [
+          "docs/ps4/release_signoff.md"
+        ],
+        "fatal": false,
+        "message": "",
+        "status": "CONFLICT"
+      },
+      {
+        "branch": "p31",
+        "sha": "58e74e593261ee232b434716f025b18799656b57",
+        "status": "NOT_ATTEMPTED_AFTER_CONFLICT",
+        "conflicts": []
+      },
+      {
+        "branch": "p28",
+        "sha": "20ad5406c69a530dd7d48cb55086854796d623eb",
+        "status": "NOT_ATTEMPTED_AFTER_CONFLICT",
+        "conflicts": []
+      },
+      {
+        "branch": "p21",
+        "sha": "b86008d68224a806292880d153fd77a9ef7798f4",
+        "status": "NOT_ATTEMPTED_AFTER_CONFLICT",
+        "conflicts": []
+      }
+    ],
+    "final_commit": "18dea9353aebc6cd49a569543f5c7bf351b3aed3",
+    "all_clean": false
+  },
+  "pairwise": [
+    {
+      "first": "p30",
+      "second": "p34",
+      "clean": true,
+      "conflicts": [],
+      "fatal": false
+    },
+    {
+      "first": "p30",
+      "second": "p36",
+      "clean": true,
+      "conflicts": [],
+      "fatal": false
+    },
+    {
+      "first": "p30",
+      "second": "p31",
+      "clean": true,
+      "conflicts": [],
+      "fatal": false
+    },
+    {
+      "first": "p34",
+      "second": "p36",
+      "clean": true,
+      "conflicts": [],
+      "fatal": false
+    },
+    {
+      "first": "p34",
+      "second": "p31",
+      "clean": true,
+      "conflicts": [],
+      "fatal": false
+    },
+    {
+      "first": "p36",
+      "second": "p31",
+      "clean": true,
+      "conflicts": [],
+      "fatal": false
+    }
+  ],
+  "summary": {
+    "branch_count": 7,
+    "branches_clean_onto_base": [
+      "p30",
+      "p34",
+      "p36",
+      "p31"
+    ],
+    "branches_conflicting_onto_base": [
+      "p29",
+      "p28",
+      "p21"
+    ],
+    "chain_conflict_branches": [
+      "p29"
+    ],
+    "pairwise_conflicts": [],
+    "all_clean_onto_base": false,
+    "chain_all_clean": false
+  }
+}
