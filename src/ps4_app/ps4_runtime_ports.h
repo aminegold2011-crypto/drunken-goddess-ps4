@@ -21,13 +21,14 @@
 namespace dg::ps4app {
 
 // Renderer backend preference for the PS4 ports.
-//   Auto     - real PS4 GNM (OpenGNM/OpenOrbis) when this build has
-//              DG_RENDER_PS4_GNM=ON (DG_PS4_GNM), otherwise the legacy
-//              software_renderer selection.
-//   Gnm      - force BackendKind::Ps4Gcm (initialization fails clearly when the
-//              build was configured with DG_RENDER_PS4_GNM=OFF).
-//   Software - force BackendKind::Software (CPU rasterizer).
-//   Null     - force BackendKind::Null (headless command tracker).
+// The shipping PS4 runtime requires the real GNM renderer
+// (OpenGNM/OpenOrbis, DG_RENDER_PS4_GNM=ON -> DG_PS4_GNM):
+//   Auto     - real PS4 GNM; fails clearly when the build was configured with
+//              DG_RENDER_PS4_GNM=OFF (no Software/Null fallback).
+//   Gnm      - same as Auto; fails clearly when GNM is not compiled in.
+//   Software - rejected by prepareTitle(): no CPU rasterizer fallback.
+//   Null     - rejected by prepareTitle(): headless command tracker is not a
+//              renderer for the game.
 enum class Ps4RendererPreference : std::uint8_t {
   Auto = 0,
   Gnm = 1,
@@ -41,11 +42,11 @@ struct Ps4RuntimeConfig {
   bool enable_audio = true;
   bool enable_input = true;
   bool enable_video = true;
-  // Renderer selection; Auto prefers the real PS4 GNM backend when compiled.
+  // Renderer selection; Auto/Gnm require the real PS4 GNM backend. Software
+  // and Null are rejected (kept only for source compatibility).
   Ps4RendererPreference renderer = Ps4RendererPreference::Auto;
-  // Legacy fallback used when Auto runs in a DG_RENDER_PS4_GNM=OFF build (or
-  // when renderer is not explicitly Gnm/Software/Null): true selects
-  // Software, false selects Null.
+  // Legacy s12 field retained for source compatibility; ignored because the
+  // PS4 runtime never falls back to the Software or Null backends.
   bool software_renderer = true;
   std::uint32_t render_width = 1280;
   std::uint32_t render_height = 720;
@@ -125,6 +126,10 @@ class Ps4RuntimePorts final : public RuntimePorts {
   // True when the unified GNM video/overlay presenter owns frame presentation
   // (compiled with DG_RENDER_PS4_GNM=ON and the renderer initialized).
   bool usesPresenter() const noexcept;
+  // First fatal runtime error observed after startup (e.g. frame submission
+  // failure). Empty when none; once set, exitRequested() returns true so the
+  // pump stops and the entry point can report a non-zero exit code.
+  const std::string& fatalError() const noexcept;
 
  private:
   struct Impl;

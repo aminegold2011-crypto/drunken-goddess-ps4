@@ -68,7 +68,9 @@ struct Ps4RuntimePorts::Impl {
   bool audio_running = false;
   bool input_created = false;
   bool video_created = false;
-  bool render_error_logged = false;
+  // First fatal runtime error observed after startup (e.g. a failed frame
+  // submit). Once set, exitRequested() returns true so the pump stops.
+  std::string fatal_error;
 
   std::uint64_t frames_stepped = 0;
   std::uint64_t frame_begin_nanos = 0;
@@ -127,19 +129,19 @@ bool Ps4RuntimePorts::initializePlatform(std::string* error) {
   const dg::platform::AppPaths paths = dg::platform::resolveAppPaths(app_paths);
   std::string dir_error;
   if (!dg::platform::ensureAppDirectories(paths, &dir_error)) {
-    dg::core::log_warn("platform",
-                       "could not create application directories: " + dir_error);
-  } else {
-    dg::core::log_info("platform",
-                       "app paths save=" + paths.saveDir + " cache=" +
-                           paths.cacheDir + " log=" + paths.logDir);
+    const std::string message =
+        "could not create application directories: " + dir_error;
+    dg::core::log_error("platform", message);
+    if (error != nullptr) *error = message;
+    return false;
   }
+  dg::core::log_info("platform",
+                     "app paths save=" + paths.saveDir + " cache=" +
+                         paths.cacheDir + " log=" + paths.logDir);
   return true;
 }
 
 bool Ps4RuntimePorts::preparePackage(std::string* error) {
-  (void)error;
-
   if (impl_->config.enable_persistence) {
     dg::persistence::PersistencePathOptions path_options;
     path_options.app_name = kAppName;
@@ -154,26 +156,31 @@ bool Ps4RuntimePorts::preparePackage(std::string* error) {
     const dg::save::Result<void> dirs =
         impl_->persistence->ensure_directories();
     if (!dirs.ok()) {
-      dg::core::log_warn("persistence",
-                         "ensure_directories failed: " +
-                             dirs.error().message);
+      const std::string message =
+          "persistence ensure_directories failed: " +
+          dirs.error().message;
+      dg::core::log_error("persistence", message);
+      if (error != nullptr) *error = message;
+      return false;
     }
     const dg::persistence::BootstrapResult boot =
         impl_->persistence->bootstrap();
     if (!boot.ok) {
-      dg::core::log_warn("persistence",
-                         "bootstrap failed: " + boot.detail);
-    } else {
-      dg::core::log_info(
-          "persistence",
-          "save root=" + impl_->persistence->paths().root +
-              " legacy=" +
-              (impl_->persistence->paths().legacy_root.empty()
-                   ? std::string("<none>")
-                   : impl_->persistence->paths().legacy_root) +
-              " settings_created=" +
-              (boot.settings_created ? "1" : "0"));
+      const std::string message =
+          "persistence bootstrap failed: " + boot.detail;
+      dg::core::log_error("persistence", message);
+      if (error != nullptr) *error = message;
+      return false;
     }
+    dg::core::log_info(
+        "persistence",
+        "save root=" + impl_->persistence->paths().root +
+            " legacy=" +
+            (impl_->persistence->paths().legacy_root.empty()
+                 ? std::string("<none>")
+                 : impl_->persistence->paths().legacy_root) +
+            " settings_created=" +
+            (boot.settings_created ? "1" : "0"));
   }
 
   if (impl_->config.enable_assets) {
@@ -185,52 +192,48 @@ bool Ps4RuntimePorts::preparePackage(std::string* error) {
     const dg::assets::Status status =
         dg::assets::AssetRegistry::mount(mount_options, *impl_->assets);
     if (!status.ok()) {
-      dg::core::log_warn(
-          "assets",
-          "asset manifest mount failed (continuing without mounted assets): " +
-              status.message);
-    } else {
-      impl_->assets_mounted = true;
-      dg::core::log_info(
-          "assets",
-          "mounted root=" + impl_->assets->root() + " entries=" +
-              std::to_string(impl_->assets->entries().size()) + " packs=" +
-              std::to_string(impl_->assets->packs().size()));
+      const std::string message =
+          "asset manifest mount failed: " + status.message;
+      dg::core::log_error("assets", message);
+      if (error != nullptr) *error = message;
+      return false;
     }
+    impl_->assets_mounted = true;
+    dg::core::log_info(
+        "assets",
+        "mounted root=" + impl_->assets->root() + " entries=" +
+            std::to_string(impl_->assets->entries().size()) + " packs=" +
+            std::to_string(impl_->assets->packs().size()));
   }
   return true;
 }
 
 bool Ps4RuntimePorts::prepareTitle(std::string* error) {
-  // Renderer selection (p28):
-  //   Auto     -> real PS4 GNM (Ps4Gcm) when compiled with DG_PS4_GNM=1;
-  //               otherwise the legacy software_renderer selection.
-  //   Gnm      -> Ps4Gcm (fails with a clear error when GNM is not compiled).
-  //   Software -> CPU rasterizer.
-  //   Null     -> headless command tracker.
-  // No silent fallback from GNM to a black-frame backend: a GNM initialization
-  // failure is reported through *error.
-  dg::render::BackendKind backend = dg::render::BackendKind::Software;
-  switch (impl_->config.renderer) {
-    case Ps4RendererPreference::Auto:
-      if (kGnmCompiledIn) {
-        backend = dg::render::BackendKind::Ps4Gcm;
-      } else {
-        backend = impl_->config.software_renderer
-                      ? dg::render::BackendKind::Software
-                      : dg::render::BackendKind::Null;
-      }
-      break;
-    case Ps4RendererPreference::Gnm:
-      backend = dg::render::BackendKind::Ps4Gcm;
-      break;
-    case Ps4RendererPreference::Software:
-      backend = dg::render::BackendKind::Software;
-      break;
-    case Ps4RendererPreference::Null:
-      backend = dg::render::BackendKind::Null;
-      break;
+  // Renderer selection (p91 fail-fast): the PS4 runtime requires the real GNM
+  // renderer. Auto/Gnm map to Ps4Gcm only when this build has DG_PS4_GNM=1;
+  // there is no silent GNM -> Software/Null fallback, and explicit Software or
+  // Null preferences (including legacy software_renderer=false) are rejected.
+  if (impl_->config.renderer == Ps4RendererPreference::Software ||
+      impl_->config.renderer == Ps4RendererPreference::Null) {
+    const std::string message =
+        std::string("PS4 runtime requires the real GNM renderer; ") +
+        (impl_->config.renderer == Ps4RendererPreference::Software
+             ? "Software"
+             : "Null") +
+        " backend is not allowed";
+    dg::core::log_error("render", message);
+    if (error != nullptr) *error = message;
+    return false;
   }
+  if (!kGnmCompiledIn) {
+    const std::string message =
+        "PS4 GNM renderer required but this build was configured with "
+        "DG_RENDER_PS4_GNM=OFF (no Software/Null fallback)";
+    dg::core::log_error("render", message);
+    if (error != nullptr) *error = message;
+    return false;
+  }
+  const dg::render::BackendKind backend = dg::render::BackendKind::Ps4Gcm;
 
   dg::render::RendererConfig renderer_config;
   renderer_config.backend = backend;
@@ -278,23 +281,26 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
     if (!impl_->audio->openWithMixer(
             dg::audio::AudioSpec{kAudioSampleRate, kAudioChannels},
             impl_->mixer.get(), &audio_error)) {
-      dg::core::log_warn("audio",
-                         "PS4 audio runtime open failed (continuing without "
-                         "audio): " +
-                             audio_error);
+      const std::string message =
+          "PS4 audio runtime open failed: " + audio_error;
+      dg::core::log_error("audio", message);
+      if (error != nullptr) *error = message;
       impl_->audio.reset();
-    } else if (!impl_->audio->start()) {
+      return false;
+    }
+    if (!impl_->audio->start()) {
       impl_->audio->close();
       impl_->audio.reset();
-      dg::core::log_warn("audio",
-                         "PS4 audio runtime start failed (continuing without "
-                         "audio)");
-    } else {
-      impl_->audio_running = true;
-      dg::core::log_info("audio",
-                         "PS4 audio runtime started (48000 Hz stereo, "
-                         "mixer=48000/64 voices)");
+      const std::string message =
+          "PS4 audio runtime start failed";
+      dg::core::log_error("audio", message);
+      if (error != nullptr) *error = message;
+      return false;
     }
+    impl_->audio_running = true;
+    dg::core::log_info("audio",
+                       "PS4 audio runtime started (48000 Hz stereo, "
+                       "mixer=48000/64 voices)");
   }
 
   if (impl_->config.enable_input) {
@@ -330,18 +336,22 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
       }
     } else {
       impl_->input = dg::input::make_ps4_runtime_input();
-      if (impl_->input) {
-        impl_->input_created = true;
-        const bool ready = impl_->input->start();
-        dg::core::log_info(
-            "input",
-            ready ? "PS4 runtime input ready"
-                  : "PS4 runtime input started; waiting for user/pad");
-      } else {
-        dg::core::log_warn("input",
-                           "make_ps4_runtime_input returned null (continuing "
-                           "without input)");
+      if (!impl_->input) {
+        const std::string message =
+            "make_ps4_runtime_input returned null (input required)";
+        dg::core::log_error("input", message);
+        if (error != nullptr) *error = message;
+        return false;
       }
+      impl_->input_created = true;
+      if (!impl_->input->start()) {
+        const std::string message =
+            "PS4 runtime input failed to start (user/pad not ready)";
+        dg::core::log_error("input", message);
+        if (error != nullptr) *error = message;
+        return false;
+      }
+      dg::core::log_info("input", "PS4 runtime input ready");
     }
   }
 
@@ -404,10 +414,14 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
                              manifest_error);
     }
     if (!manifest_loaded) {
-      dg::core::log_info(
-          "video",
-          "no prepared movie manifest found under /app0; video service idle "
-          "(pack /app0/movies/prepared_movies_manifest.json to enable movies)");
+      std::string message =
+          "movie manifest required but none loaded (video enabled); searched:";
+      for (const std::string& candidate : candidates) {
+        message += " " + candidate;
+      }
+      dg::core::log_error("video", message);
+      if (error != nullptr) *error = message;
+      return false;
     }
   }
   return true;
@@ -495,12 +509,11 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
       }
       frame_ok = ok;
     }
-    if (!frame_ok && !impl_->render_error_logged) {
-      impl_->render_error_logged = true;
-      dg::core::log_warn(
-          "render",
-          "frame submit failed (further errors suppressed): " +
-              render_error);
+    if (!frame_ok && impl_->fatal_error.empty()) {
+      impl_->fatal_error =
+          render_error.empty() ? "frame submit failed" : render_error;
+      dg::core::log_error("render",
+                          "frame submit failed: " + impl_->fatal_error);
     }
   } else if (impl_->video) {
     (void)impl_->video->update(deltaSeconds);
@@ -523,6 +536,7 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
 }
 
 bool Ps4RuntimePorts::exitRequested() const {
+  if (!impl_->fatal_error.empty()) return true;
   if (impl_->replay_input != nullptr) {
     // End of replay (or a recorded-input consistency error) ends the run.
     if (impl_->replay_input->finished()) return true;
@@ -614,6 +628,10 @@ bool Ps4RuntimePorts::gnmBackendActive() const noexcept {
 
 bool Ps4RuntimePorts::usesPresenter() const noexcept {
   return impl_->uses_presenter;
+}
+
+const std::string& Ps4RuntimePorts::fatalError() const noexcept {
+  return impl_->fatal_error;
 }
 
 }  // namespace dg::ps4app
