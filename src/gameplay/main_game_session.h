@@ -1,0 +1,735 @@
+// Drunken Goddess Reflux PS4 port - clean-room main-game session controller.
+//
+// Implements the b05-reconstructed main-game state machine (analysis/gameplay/
+// state_machine.json + docs/gameplay/state_machine.md): 22 BCS_MainGameStateAbility
+// states installed on the d08 StateMachine, plus the LV_Sandbox_MainGame map
+// entry flow (G06-G08) and the hypothesized StartGamePhase -> Start link (G09).
+//
+// Design boundaries (task r15):
+//   * This module does NOT re-implement the r14 story/script VM.  Scripts named
+//     by b05 (CS_Battle_*, CS_EVENT_*, CS_Search_Continue, ...) are dispatched
+//     through the ScriptRunner service so r14's ScriptVm adapter can run them.
+//   * This module does NOT own the r11 title/boot flow.  WB_Title actions are
+//     summarized by begin_new_game_from_title() / begin_continue_from_title()
+//     and the map-entry parser parse_map_entry_options().
+//   * Every unresolved b05 branch (open questions Q1-Q8, mixed-confidence
+//     transitions) is isolated behind SessionPolicies or a service interface,
+//     never hard-wired as if confirmed.  TransitionSpec::hook names the policy.
+//   * Pure rules come from the g01 bar/drink module (bar_rules.h) and the g02
+//     scoring module (scoring.h); no formulas are re-derived here.
+//
+// Subsystem mirrors (BCS_MainGameSubsystem fields, analysis I5) live in
+// SessionContext so UI/r14 adapters can observe them without touching state
+// internals.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <memory>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "core/event.h"
+#include "core/state_machine.h"
+#include "gameplay/bar_rules.h"
+#include "gameplay/scoring.h"
+
+namespace dg::gameplay::session {
+
+// ---------------------------------------------------------------------------
+// Event ids (gameplay range 1000+, d08 event.h; core menu events reused)
+// ---------------------------------------------------------------------------
+
+namespace session_events {
+
+// Gameplay tags broadcast by the reconstructed abilities (b05 evidence).
+inline constexpr dg::core::EventType kShuffleStart = 1000;      // ShuffleDrinksOnBoard K[76] @2893
+inline constexpr dg::core::EventType kShuffleEnd = 1001;        // ShuffleDrinksOnBoard K[5] @130
+inline constexpr dg::core::EventType kSkillMovieEnd = 1002;     // SelectTrickCard K[224] @5709
+inline constexpr dg::core::EventType kGlassSelected = 1003;     // SelectGlassPlayer K[61] @2256
+inline constexpr dg::core::EventType kGlassSelectedFam = 1004;  // SelectGlassBartender K[28] @711
+inline constexpr dg::core::EventType kGlassReturnToDeck = 1005; // Cheer K[25] @881
+inline constexpr dg::core::EventType kTurnEnd = 1006;           // SelectedGlassBoth/BustPlayer/BustBartender
+inline constexpr dg::core::EventType kDrank = 1007;             // Cheer K[27] @979
+inline constexpr dg::core::EventType kCoinFlipFinish = 1008;    // CoinFlip K[69] @2182
+inline constexpr dg::core::EventType kCoolOffFinish = 1009;     // SuggestChangeRules K[178] / ReduceAlcohol K[17]
+inline constexpr dg::core::EventType kSkillItemHovered = 1010;  // ChoiseSkillItem K[27] / BustBartender K[228]
+inline constexpr dg::core::EventType kSkillItemUnHovered = 1011; // BustBartender K[100] @2840
+inline constexpr dg::core::EventType kSkillItemSelected = 1012; // ChoiseSkillItem K[132] / BustBartender K[283]
+
+// BP_PlayerController_MainGame forwarded input messages (b05 map_entry step 2).
+inline constexpr dg::core::EventType kInputNext = 1013;
+inline constexpr dg::core::EventType kInputDown = 1014;
+inline constexpr dg::core::EventType kInputUp = 1015;
+inline constexpr dg::core::EventType kInputRight = 1016;
+inline constexpr dg::core::EventType kInputLeft = 1017;
+inline constexpr dg::core::EventType kInputInteract = 1018;
+
+// Session-level choices (WB_GameOver choice dialog buttons G10/G11).
+inline constexpr dg::core::EventType kGameOverRetry = 1019;
+inline constexpr dg::core::EventType kGameOverTitle = 1020;
+
+// Bottle reroll action (PlayDrinkToBoard RerollCost=10; CustomDeck RerollCost=10).
+inline constexpr dg::core::EventType kReroll = 1021;
+
+// Core menu events reused so d07/r01 keep one mapping (d08 event.h).
+inline constexpr dg::core::EventType kConfirm = dg::core::event_type::kMenuConfirm;
+inline constexpr dg::core::EventType kCancel = dg::core::event_type::kMenuCancel;
+inline constexpr dg::core::EventType kPause = dg::core::event_type::kMenuPause;
+inline constexpr dg::core::EventType kQuit = dg::core::event_type::kAppQuit;
+
+} // namespace session_events
+
+// Human-readable event tag (used in traces/tests).
+std::string_view event_type_name(dg::core::EventType type);
+
+// ---------------------------------------------------------------------------
+// State / phase enums and evidence tables
+// ---------------------------------------------------------------------------
+
+enum class StateIndex : std::uint8_t {
+    Start = 0,
+    PlayDrinkToBoard,
+    ShuffleDrinksOnBoard,
+    SelectTrickCard,
+    SelectGlassPlayer,
+    SelectGlassBartender,
+    SelectedGlassBoth,
+    DrawCard,
+    SuggestChangeRules,
+    ChoiseSkillItem,
+    ReduceAlcohol,
+    CustomDeck,
+    FirstCheers, // b05 id "1stCheers" (GA_MainGameState_1stCheers)
+    CoinFlip,
+    Cheer,
+    BustPlayer,
+    BustBartender,
+    BustBoth,
+    GameOver,
+    Ending,
+    Ending_01,
+    Ending_02,
+    Count,
+};
+
+inline constexpr std::size_t kStateCount = static_cast<std::size_t>(StateIndex::Count);
+inline constexpr std::string_view kMapEntryStateName = "MapEntry";
+inline constexpr int kNoEndingId = -99;
+
+const char* state_id(StateIndex index); // b05 JSON id ("1stCheers" for FirstCheers)
+StateIndex state_index_from_id(std::string_view id);
+const char* state_name(StateIndex index); // C++ enumerator name ("FirstCheers")
+
+enum class GamePhase : std::uint8_t {
+    MainGameEntry = 0,
+    MainGameTurn,
+    MainGameReward,
+    MainGameFirstRound,
+    MainGameResult,
+    GameOver,
+    Ending,
+};
+const char* game_phase_name(GamePhase phase);
+
+// EBCS_StatusCheckPhase values declared by the CDO dump (HandCheck=3 is
+// declared but never assigned by the 22 state CDOs).
+enum class StatusCheckPhase : std::uint8_t { None = 0, CardSelect = 1, GlassSelect = 2, HandCheck = 3 };
+const char* status_check_phase_name(StatusCheckPhase phase);
+
+enum class TransitionConfidence : std::uint8_t {
+    Confirmed = 0,
+    ConfirmedCallHypothesizedCondition = 1,
+    Hypothesized = 2,
+};
+const char* transition_confidence_name(TransitionConfidence value);
+
+struct StateSpec {
+    StateIndex index = StateIndex::Count;
+    std::string_view id;
+    std::string_view asset;
+    std::string_view class_path;
+    std::string_view state_name_ja; // b05 state name_ja (CDO StateName; Ending Name for ending states)
+    std::string_view next_state_class; // CDO NextStateAbilityClass ("" absent)
+    StateIndex next_state = StateIndex::Count;
+    int b05_index = 0; // 1..22 in analysis/gameplay/state_machine.json
+    GamePhase phase = GamePhase::MainGameEntry;
+    StatusCheckPhase status_check_phase = StatusCheckPhase::None;
+    bool blocks_game_menu = false;      // CDO bBlocksGameMenu
+    bool ends_fam_skill_on_begin = false; // CDO bEndsFamSkillOnBegin
+    bool terminal = false;              // no successor activation in b05
+    std::string_view achievement_stat;  // CDO AchievementStatOnActivate ("FAM_LOSE"/"FAM_WIN")
+    int reroll_cost = 0;                // CDO RerollCost (PlayDrinkToBoard, CustomDeck = 10)
+    std::vector<std::string_view> owned_tags; // CDO ActivationOwnedTags
+    int ending_id = kNoEndingId;        // -99 non-ending, -1 Ending template, 1/2 concrete endings
+    std::string_view evidence;          // b05 bytecode/CDO citation
+};
+
+const std::array<StateSpec, kStateCount>& state_specs();
+const StateSpec& state_spec(StateIndex index);
+
+struct TransitionSpec {
+    std::string_view id; // T01..T29, G01..G13 (b05)
+    std::string_view from;
+    std::string_view to;
+    StateIndex from_state = StateIndex::Count; // Count when not one of the 22 states
+    StateIndex to_state = StateIndex::Count;   // Count when not one of the 22 states
+    TransitionConfidence confidence = TransitionConfidence::Hypothesized;
+    std::string_view trigger;
+    std::string_view condition;
+    std::string_view evidence;
+    // Owning mechanism/policy: the b05 mechanism for confirmed transitions,
+    // the SessionPolicies member for hypothesized branches, or the owner module
+    // ("r11 title flow", "boot flow", "not wired").
+    std::string_view hook;
+};
+
+const std::array<TransitionSpec, 42>& transition_specs();
+const TransitionSpec* find_transition(std::string_view id);
+
+// ---------------------------------------------------------------------------
+// Event payloads
+// ---------------------------------------------------------------------------
+
+// Optional payload for Glass.Selected / Glass.Selected.Fam and 1stCheers picks.
+// Bare events without payload fall back to the deterministic defaults in
+// SessionContext (slot 0/1, drink 10).
+struct GlassSelection {
+    int slot = 0;
+    int drink_id = 10;
+};
+
+// ---------------------------------------------------------------------------
+// Map entry (LV_Sandbox_MainGame G06-G08)
+// ---------------------------------------------------------------------------
+
+enum class MapEntryMode : std::uint8_t { NewGame = 0, Continue = 1, Direct = 2 };
+const char* map_entry_mode_name(MapEntryMode mode);
+
+struct MapEntryPlan {
+    std::string from_option; // parsed 'From' value ("" when absent)
+    MapEntryMode mode = MapEntryMode::Direct;
+    std::string script; // CS_EVENT_000_00 / CS_Search_Continue / ""
+    bool script_async = false;
+};
+MapEntryPlan parse_map_entry_options(std::string_view options_string);
+
+// ---------------------------------------------------------------------------
+// Service interfaces (mocked for host tests; adapter seams for r11/r14/r01)
+// ---------------------------------------------------------------------------
+
+using ScriptDone = std::function<void()>;
+
+// Executes story scripts. r14's ScriptVm adapter implements this; the memory
+// adapter records calls and completes immediately (or on pump() when deferred).
+class ScriptRunner {
+public:
+    virtual ~ScriptRunner() = default;
+    virtual void run_script(std::string_view script_id, bool async, ScriptDone done) = 0;
+    // Completes deferred async scripts, if any (host loop calls via MainGameSession::pump).
+    virtual void pump() {}
+};
+
+class MemoryScriptRunner final : public ScriptRunner {
+public:
+    struct Call {
+        std::string script;
+        bool async = false;
+    };
+
+    explicit MemoryScriptRunner(bool complete_async_immediately = true)
+        : complete_immediately_(complete_async_immediately) {}
+
+    void run_script(std::string_view script_id, bool async, ScriptDone done) override;
+    void pump() override;
+
+    const std::vector<Call>& calls() const { return calls_; }
+    std::size_t pending_count() const { return pending_.size(); }
+    bool has_call(std::string_view script_id) const;
+
+private:
+    struct Pending {
+        std::string script;
+        ScriptDone done;
+    };
+    bool complete_immediately_ = true;
+    std::vector<Call> calls_;
+    std::vector<Pending> pending_;
+    std::vector<std::string> completed_;
+};
+
+// BCS_PlayerProgressSubsystem + BCS_SaveGame mirrors used by b05 states.
+class ProgressService {
+public:
+    virtual ~ProgressService() = default;
+    virtual int get_lp() const = 0;
+    virtual void add_coin(int amount) = 0;
+    virtual int coin() const = 0;
+    virtual void mark_fam_won() = 0;
+    virtual bool fam_won() const = 0;
+    virtual int get_run_alcohol_consumed() const = 0;
+    virtual int add_battle_xp(int amount) = 0; // returns new total XP
+    virtual int total_xp() const = 0;
+    virtual int player_level() const = 0;
+    virtual void achieve_ending(int ending_id) = 0;
+    virtual const std::vector<int>& achieved_endings() const = 0;
+    virtual void reset_progress_for_new_game() = 0;
+    virtual void async_save_data() = 0;
+    virtual bool b_start_new_game() const = 0;
+    virtual void set_b_start_new_game(bool value) = 0;
+    virtual bool does_save_data_exist() const = 0;
+    virtual void start_new_game_with_difficulty(scoring::Difficulty difficulty) = 0;
+    virtual void prepare_normal_continue_from_title() = 0;
+    virtual scoring::Difficulty difficulty() const = 0;
+    virtual bool b_level_advanced_on_this_start() const = 0;
+    virtual void set_b_level_advanced_on_this_start(bool value) = 0;
+};
+
+struct ProgressSnapshot {
+    int coin = 0;
+    int lp = 3;
+    int initial_lp = 3;
+    int total_xp = 0;
+    int player_level = 1;
+    int run_alcohol_consumed = 0;
+    bool fam_won = false;
+    bool start_new_game = false;
+    bool save_exists = false;
+    bool level_advanced_on_this_start = false;
+    scoring::Difficulty difficulty = scoring::Difficulty::Normal;
+    std::vector<int> achieved_endings;
+};
+
+class MemoryProgressService final : public ProgressService {
+public:
+    MemoryProgressService() = default;
+    explicit MemoryProgressService(ProgressSnapshot snapshot) : snapshot_(std::move(snapshot)) {}
+
+    int get_lp() const override { return snapshot_.lp; }
+    void add_coin(int amount) override { snapshot_.coin += amount; }
+    int coin() const override { return snapshot_.coin; }
+    void mark_fam_won() override { snapshot_.fam_won = true; }
+    bool fam_won() const override { return snapshot_.fam_won; }
+    int get_run_alcohol_consumed() const override { return snapshot_.run_alcohol_consumed; }
+    int add_battle_xp(int amount) override;
+    int total_xp() const override { return snapshot_.total_xp; }
+    int player_level() const override { return snapshot_.player_level; }
+    void achieve_ending(int ending_id) override;
+    const std::vector<int>& achieved_endings() const override { return snapshot_.achieved_endings; }
+    void reset_progress_for_new_game() override;
+    void async_save_data() override { ++save_count_; }
+    bool b_start_new_game() const override { return snapshot_.start_new_game; }
+    void set_b_start_new_game(bool value) override { snapshot_.start_new_game = value; }
+    bool does_save_data_exist() const override { return snapshot_.save_exists; }
+    void start_new_game_with_difficulty(scoring::Difficulty difficulty) override;
+    void prepare_normal_continue_from_title() override;
+    scoring::Difficulty difficulty() const override { return snapshot_.difficulty; }
+    bool b_level_advanced_on_this_start() const override { return snapshot_.level_advanced_on_this_start; }
+    void set_b_level_advanced_on_this_start(bool value) override {
+        snapshot_.level_advanced_on_this_start = value;
+    }
+
+    // Host/test configuration helpers (not part of the service interface).
+    void set_lp(int lp) { snapshot_.lp = lp; }
+    void set_coin(int coin) { snapshot_.coin = coin; }
+    void set_run_alcohol_consumed(int value) { snapshot_.run_alcohol_consumed = value; }
+    void set_difficulty(scoring::Difficulty difficulty) { snapshot_.difficulty = difficulty; }
+    void set_save_exists(bool exists) { snapshot_.save_exists = exists; }
+    void set_total_xp_and_level(int total_xp, int player_level) {
+        snapshot_.total_xp = total_xp;
+        snapshot_.player_level = player_level;
+    }
+    const ProgressSnapshot& snapshot() const { return snapshot_; }
+    int save_count() const { return save_count_; }
+    int reset_count() const { return reset_count_; }
+    int new_game_count() const { return new_game_count_; }
+    int continue_count() const { return continue_count_; }
+
+private:
+    ProgressSnapshot snapshot_;
+    int save_count_ = 0;
+    int reset_count_ = 0;
+    int new_game_count_ = 0;
+    int continue_count_ = 0;
+};
+
+// UI / audio / camera / widget presentation sink (mock or host rendering).
+class PresentationService {
+public:
+    virtual ~PresentationService() = default;
+    virtual void show_widget(std::string_view widget) = 0;
+    virtual void hide_widget(std::string_view widget) = 0;
+    virtual void set_text(std::string_view target, std::string_view value) = 0;
+    virtual void play_audio(std::string_view cue) = 0;
+    virtual void play_sequence(std::string_view sequence) = 0;
+    virtual void set_camera_mode(std::string_view mode) = 0;
+    virtual void start_camera_fade(double seconds) = 0;
+    virtual void show_choice_dialog(const scoring::ChoiceDialogModel& dialog) = 0;
+    virtual void update_coin_display(int old_coin, int new_coin) = 0;
+    virtual void set_draw_cards(int count) = 0;
+};
+
+class MemoryPresentationService final : public PresentationService {
+public:
+    struct Event {
+        std::string kind;
+        std::string detail;
+    };
+
+    void show_widget(std::string_view widget) override;
+    void hide_widget(std::string_view widget) override;
+    void set_text(std::string_view target, std::string_view value) override;
+    void play_audio(std::string_view cue) override;
+    void play_sequence(std::string_view sequence) override;
+    void set_camera_mode(std::string_view mode) override;
+    void start_camera_fade(double seconds) override;
+    void show_choice_dialog(const scoring::ChoiceDialogModel& dialog) override;
+    void update_coin_display(int old_coin, int new_coin) override;
+    void set_draw_cards(int count) override;
+
+    const std::vector<Event>& events() const { return events_; }
+    int count(std::string_view kind) const;
+    bool has(std::string_view kind, std::string_view detail_substring) const;
+
+private:
+    void push(std::string kind, std::string detail);
+    std::vector<Event> events_;
+};
+
+// BCS_SearchModeSubsystem:Start(bool,bool). Observed calls: Start(true,false)
+// before StartGamePhase (player controller K[101]) and from BustPlayer K[145],
+// Start(false,false) at player controller K[166].
+class SearchModeService {
+public:
+    virtual ~SearchModeService() = default;
+    virtual void start(bool arg_a, bool arg_b) = 0;
+};
+
+class MemorySearchModeService final : public SearchModeService {
+public:
+    struct Call {
+        bool arg_a = false;
+        bool arg_b = false;
+    };
+    void start(bool arg_a, bool arg_b) override { calls_.push_back(Call{arg_a, arg_b}); }
+    const std::vector<Call>& calls() const { return calls_; }
+
+private:
+    std::vector<Call> calls_;
+};
+
+// OpenLevelBySoftObjectPtr(map, absolute, options) navigation sink.
+class MapNavigationService {
+public:
+    virtual ~MapNavigationService() = default;
+    virtual void open_level_by_soft_object_ptr(std::string_view map_path, bool absolute,
+                                               std::string_view options) = 0;
+};
+
+class MemoryMapNavigationService final : public MapNavigationService {
+public:
+    struct Request {
+        std::string map_path;
+        bool absolute = true;
+        std::string options;
+    };
+    void open_level_by_soft_object_ptr(std::string_view map_path, bool absolute,
+                                       std::string_view options) override;
+    const std::vector<Request>& requests() const { return requests_; }
+
+private:
+    std::vector<Request> requests_;
+};
+
+// WB_GameMenu opening sink; the session decides whether the menu is blocked.
+class GameMenuService {
+public:
+    virtual ~GameMenuService() = default;
+    virtual void open_game_menu() = 0;
+};
+
+class MemoryGameMenuService final : public GameMenuService {
+public:
+    void open_game_menu() override { ++opens_; }
+    int open_count() const { return opens_; }
+
+private:
+    int opens_ = 0;
+};
+
+// ---------------------------------------------------------------------------
+// Policies for hypothesized branches / unresolved hooks
+// ---------------------------------------------------------------------------
+
+enum class BustPlayerDecision : std::uint8_t {
+    GameOver = 0,       // T23: LP exhausted -> GameOver
+    SearchMode = 1,     // T24: SearchModeSubsystem:Start + end ability
+    ChoiceSkillItem = 2 // T25: Turn.End -> ChoiseSkillItem (default when LP remains)
+};
+const char* bust_player_decision_name(BustPlayerDecision decision);
+
+struct SessionContext;
+
+struct SessionPolicies {
+    // T10: SelectedGlassBoth optionally activates Cheer (K[103]). Condition is
+    // hypothesized; default launches Cheer once per SelectedGlassBoth entry.
+    std::function<bool(const SessionContext&)> should_launch_cheer;
+    // T06: SelectGlassPlayer re-enters itself (reverse / second pick) instead
+    // of T05 SelectGlassBartender. Default false.
+    std::function<bool(const SessionContext&)> player_glass_reselect;
+    // T07/T08: SelectGlassBartender -> SelectedGlassBoth when both selected;
+    // false selects the hypothesized dynamic fallback SelectGlassPlayer (T08).
+    std::function<bool(const SessionContext&)> both_glass_selected;
+    // T19: CoinFlip finish -> SelectGlassBartender (T19) when true, otherwise
+    // the confirmed T18 SelectGlassPlayer. Default false (T18).
+    std::function<bool(const SessionContext&)> coin_flip_bartender_first;
+    // T23/T24/T25: BustPlayer LP branch. Default: lp<=0 -> GameOver, else
+    // ChoiceSkillItem unless ctx.bust_player_search_mode is set -> SearchMode.
+    std::function<BustPlayerDecision(const SessionContext&)> bust_player_decision;
+    // T12 fast path vs T13 main path in SuggestChangeRules. The native
+    // predicate is not decoded in b05 (T12 condition); default always takes
+    // the main path (T13) because the confirmed T12 bytecode resets the gauge.
+    std::function<bool(const SessionContext&)> suggest_rules_fast_path;
+    // T13: accept/reject the randomly selected Fam rule suggestion (Pay cost /
+    // IsFamRuleGaugeFull predicate is unresolved). Default accepts.
+    std::function<bool(const SessionContext&, int suggested_rule_id)> accept_fam_rule_suggestion;
+    // G10: GetRetryOpenLevelOptions() string (native body unresolved). Default "".
+    std::function<std::string(const SessionContext&)> retry_open_level_options;
+    // G09: StartGamePhase -> GA_MainGameState_Start. Default queues a replace
+    // with the Start state via request_start_state().
+    std::function<void(SessionContext&, dg::core::StateMachine&)> start_game_phase;
+    // U16: ResolveRetryButtonText override key for WB_GameOver choice dialog.
+    std::function<std::string(const SessionContext&)> retry_text_override_key;
+    // Optional observer invoked after each gameplay state enter.
+    std::function<void(SessionContext&, StateIndex)> on_state_entered;
+};
+
+SessionPolicies default_session_policies();
+
+// ---------------------------------------------------------------------------
+// Session context (subsystem mirrors + runtime state + trace)
+// ---------------------------------------------------------------------------
+
+struct SessionTraceEntry {
+    std::uint64_t tick = 0;
+    std::uint64_t sequence = 0;
+    std::string action;
+    std::string state;
+    std::string detail;
+};
+
+struct SessionContext {
+    // Services.
+    std::shared_ptr<ScriptRunner> scripts;
+    std::shared_ptr<ProgressService> progress;
+    std::shared_ptr<PresentationService> presentation;
+    std::shared_ptr<SearchModeService> search_mode;
+    std::shared_ptr<MapNavigationService> navigation;
+    std::shared_ptr<GameMenuService> game_menu;
+
+    SessionPolicies policies;
+    bar::RuleHooks rule_hooks;
+    scoring::ScoringHooks scoring_hooks;
+    const bar::RulesCatalog* bar_catalog_override = nullptr;
+    const scoring::ScoringCatalog* scoring_catalog_override = nullptr;
+
+    // Deterministic host RNG (SplitMix64, not claimed to match the game RNG).
+    std::uint64_t rng_seed = 20261229;
+    bar::DeterministicRng rng;
+
+    // --- BCS_MainGameSubsystem mirror fields (analysis I5) ---
+    std::string main_game_director = "BP_MainGameDirector";
+    std::string player = "BP_MainGamePlayer";
+    std::string bartender = "BP_MainGameBartender";
+    GamePhase current_phase = GamePhase::MainGameEntry;
+    std::string glass_placement_handler = "BCS_GlassPlacementHandler";
+    int board_glass_count = 0;
+    std::vector<bar::BuiltGlass> board_glasses;
+    std::string main_game_rule = "DA_MainGameRule";
+    int current_turn = 0;
+    bool b_is_finished_1st_cheer = false;
+    bool b_is_reverse_glass_select = false;
+    bool b_is_event_scene = false;
+    int fam_rule_gauge = 0;
+    int fam_rule_gauge_max = 3; // reference threshold used by bar::advance_fam_rule_gauge
+    int current_fam_skill = 0;
+    int pending_next_fam_skill = 0;
+    int active_fam_rule_id = 0;
+    bool fam_rule_gauge_trigger_due = false;
+    bool forced_next_turn = false;
+    int game_level_index = 1;
+    std::vector<int> unlocked_drinks;
+
+    // --- Session runtime mirrors ---
+    std::uint64_t current_tick = 0; // last tick observed (for service callbacks)
+    StateIndex active_state = StateIndex::Count; // Count while MapEntry/none
+    bool map_active = false;
+    bool map_entered = false;
+    std::string map_options;
+    MapEntryMode entry_mode = MapEntryMode::Direct;
+    bool awaiting_start_game_phase = false;
+    bool start_game_phase_started = false;
+    bool level_exited = false;
+    bool menu_blocked = false;
+    int running_scripts = 0;
+    std::string last_script;
+    std::string last_script_completed;
+    std::string last_achievement_stat;
+    int round_index = 0;
+    int reroll_cost = 0;
+    int reroll_count = 0;
+    int total_tp = 0;
+    int hovered_skill_item = 0;
+    int selected_skill_item = 0;
+    int selected_trick_skill_id = 0;
+    int default_skill_item = 1;
+
+    // Selection state.
+    int player_glass_slot = -1;
+    int player_drink_id = 10;
+    int fam_glass_slot = -1;
+    int fam_drink_id = 10;
+    int both_glass_slot = -1;
+    int first_cheers_index = -1;
+    int draw_card_count = 1;
+    bool fam_glass_selected = false;
+    bool cheer_launched = false;
+    bool waiting_for_turn_end = false;
+    bool cheer_safe = false;
+    int cheer_count = 0;
+
+    // Drinker status.
+    int player_intoxication = 0;
+    int player_alcohol_max = 14;
+    int fam_intoxication = 0;
+    int fam_alcohol_max = 14;
+
+    // Results.
+    bool last_player_busted = false;
+    bool last_fam_busted = false;
+    std::string last_bust_outcome = "None";
+    std::string last_bust_transition;
+    int last_ending_id = kNoEndingId;
+    std::string ending_message;
+    int last_coin_delta = 0;
+    int last_xp_granted = 0;
+    bool challenge_choice_only = false;
+    bool has_miser_soul = false;
+    int overkill_excess = 0;
+    int battle_alcohol_score = 0;
+
+    // Host flags used by default policies / scenarios.
+    bool bust_player_search_mode = false; // route T24 instead of T25 when LP > 0
+
+    // Trace.
+    std::uint64_t trace_sequence = 0;
+    std::vector<SessionTraceEntry> trace;
+
+    SessionContext();
+    void record(std::string_view action, std::string_view state, std::uint64_t tick,
+                std::string detail = {});
+    void record_active(std::string_view action, std::uint64_t tick, std::string detail = {});
+    void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {});
+
+    const bar::RulesCatalog& rules_catalog() const;
+    const scoring::ScoringCatalog& scoring_catalog() const;
+};
+
+// ---------------------------------------------------------------------------
+// State factories and integration entry points
+// ---------------------------------------------------------------------------
+
+std::unique_ptr<dg::core::State> make_state(StateIndex index,
+                                            std::shared_ptr<SessionContext> context);
+std::unique_ptr<dg::core::State> make_map_entry_state(std::shared_ptr<SessionContext> context,
+                                                      std::string options_string);
+
+// G09: applies policy.start_game_phase (or the default Start replace) once map
+// entry scripts are idle. MainGameSession::pump() calls this after deferred
+// async completion; MapEntryState calls it at the end of on_enter.
+void maybe_start_game_phase(SessionContext& context, dg::core::StateMachine& machine,
+                            const std::shared_ptr<SessionContext>& self);
+
+// Title handoff helpers for r11 (WB_Title G02/G03/G12 stay in boot/title flow).
+std::string begin_new_game_from_title(SessionContext& context, scoring::Difficulty difficulty);
+std::string begin_continue_from_title(SessionContext& context);
+
+// ---------------------------------------------------------------------------
+// Session wrapper
+// ---------------------------------------------------------------------------
+
+struct SessionDependencies {
+    std::shared_ptr<ScriptRunner> scripts;
+    std::shared_ptr<ProgressService> progress;
+    std::shared_ptr<PresentationService> presentation;
+    std::shared_ptr<SearchModeService> search_mode;
+    std::shared_ptr<MapNavigationService> navigation;
+    std::shared_ptr<GameMenuService> game_menu;
+    SessionPolicies policies; // empty std::function => default policy applies
+    bar::RuleHooks rule_hooks;
+    scoring::ScoringHooks scoring_hooks;
+    std::uint64_t rng_seed = 20261229;
+    bool complete_async_scripts_immediately = true;
+    const bar::RulesCatalog* bar_catalog = nullptr;
+    const scoring::ScoringCatalog* scoring_catalog = nullptr;
+};
+
+class MainGameSession {
+public:
+    explicit MainGameSession(SessionDependencies dependencies = {});
+    ~MainGameSession();
+
+    MainGameSession(const MainGameSession&) = delete;
+    MainGameSession& operator=(const MainGameSession&) = delete;
+
+    // Primary entry: queues MapEntry for an LV_Sandbox_MainGame launch
+    // (options_string examples: "From=NewGame?", "From=Continue?", "").
+    void enter_from_map(dg::core::StateMachine& machine, std::string_view options_string = {});
+
+    // Direct G09 entry: queues GA_MainGameState_Start without MapEntry.
+    void install(dg::core::StateMachine& machine);
+
+    // Q2 hook: pushes 1 -> Ending_01, 2 -> Ending_02, anything else -> Ending.
+    void enter_ending(dg::core::StateMachine& machine, int ending_id);
+
+    // Variant/debug hook: pushes a single gameplay state (CustomDeck,
+    // ReduceAlcohol, CoinFlip, ...). Does not touch the map-entry flow.
+    void enter_state(dg::core::StateMachine& machine, StateIndex index);
+
+    // Completes deferred async scripts and then applies maybe_start_game_phase.
+    void pump(dg::core::StateMachine& machine);
+
+    const std::shared_ptr<SessionContext>& context() const { return context_; }
+    std::string trace_hash() const { return hash_trace(context_->trace); }
+
+    static std::string format_trace(const std::vector<SessionTraceEntry>& trace);
+    static std::string hash_trace(const std::vector<SessionTraceEntry>& trace);
+
+private:
+    std::shared_ptr<SessionContext> context_;
+    bool installed_ = false;
+};
+
+// ---------------------------------------------------------------------------
+// Deterministic full-round headless scenario (trace tool + tests)
+// ---------------------------------------------------------------------------
+
+struct ScenarioResult {
+    std::string name;
+    std::vector<SessionTraceEntry> trace;
+    std::string trace_text;
+    std::string trace_hash;
+    std::uint64_t ticks = 0;
+    std::vector<std::string> visited_states; // unique, first-visit order
+};
+
+// Drives MapEntry("From=NewGame?") -> full round loop covering the confirmed
+// setup chain, Cheer, Turn.End forward, DrawCard, SuggestChangeRules fast and
+// main paths, BustBartender -> ChoiseSkillItem, BustPlayer (>0 LP) ->
+// ChoiseSkillItem and BustPlayer (LP 0) -> GameOver -> Retry navigation.
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed = 20261229);
+
+} // namespace dg::gameplay::session
