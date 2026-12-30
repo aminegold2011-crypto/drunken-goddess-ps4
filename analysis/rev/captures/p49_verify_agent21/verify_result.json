@@ -1,0 +1,54 @@
+{
+ "schema": "dgps4.agent21.p49_verify_result/1",
+ "bundle": "C:\\dgps4-a21\\repo\\analysis\\rev\\captures\\p49_verify_agent21",
+ "checks": [
+  {
+   "check": "schema",
+   "ok": true,
+   "detail": "schema=dgps4.agent21.p49_verify/1"
+  },
+  {
+   "check": "trace_sha256",
+   "ok": true,
+   "detail": "trace sha=56f0613992663a3dfff343a0a2a88808ef99f9ee3d593cec15fb63914170f63f"
+  },
+  {
+   "check": "trace_record_count",
+   "ok": true,
+   "detail": "records=959"
+  },
+  {
+   "check": "trace_seq_contiguous",
+   "ok": true,
+   "detail": "records=959"
+  },
+  {
+   "check": "exe_sha256_shipping",
+   "ok": true,
+   "detail": "['9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082']"
+  },
+  {
+   "check": "b64_shots_verified",
+   "ok": true,
+   "detail": "verified=10/10"
+  },
+  {
+   "check": "brief_categories_covered",
+   "ok": false,
+   "detail": "covered=5/8 scope=slice"
+  },
+  {
+   "check": "manifest_self_consistent",
+   "ok": true,
+   "detail": "stages=33"
+  }
+ ],
+ "problems": [],
+ "warnings": [
+  "brief category not covered by this run: search_branch",
+  "brief category not covered by this run: result_screen",
+  "brief category not covered by this run: pause_settings"
+ ],
+ "ok": true,
+ "coverage_complete": false
+}

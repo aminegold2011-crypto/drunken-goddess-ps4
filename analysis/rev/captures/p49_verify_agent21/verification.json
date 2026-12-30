@@ -1,0 +1,75 @@
+{
+ "schema": "dgps4.agent21.p49_verify_result/1",
+ "bundle": "C:\\dgps4-a21\\repo\\analysis\\rev\\captures\\p49_verify_agent21",
+ "checks": [
+  {
+   "check": "trace_seq_contiguous",
+   "ok": true,
+   "detail": "records=959"
+  },
+  {
+   "check": "fresh_process_launch",
+   "ok": true,
+   "detail": "process_launch=1"
+  },
+  {
+   "check": "exe_sha256_is_shipping_exe",
+   "ok": true,
+   "detail": "trace exe_sha256=['9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082']"
+  },
+  {
+   "check": "env_exe_sha256",
+   "ok": true,
+   "detail": "env exe_sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  {
+   "check": "inputs_ge_20",
+   "ok": true,
+   "detail": "inputs=120"
+  },
+  {
+   "check": "all_shots_le_1MiB",
+   "ok": true,
+   "detail": "max_bytes=837310 total_bytes=17708003"
+  },
+  {
+   "check": "all_shots_960x540",
+   "ok": true,
+   "detail": "dims=[(960, 540)]"
+  },
+  {
+   "check": "distinct_states_ge_6",
+   "ok": true,
+   "detail": "distinct_states=30"
+  },
+  {
+   "check": "distinct_frames_ge_6",
+   "ok": true,
+   "detail": "distinct_frame_sha256=33/33"
+  },
+  {
+   "check": "matched_stage_count",
+   "ok": true,
+   "detail": "matched=10 min=8"
+  },
+  {
+   "check": "boot_video_frames_captured",
+   "ok": true,
+   "detail": "frames=4"
+  },
+  {
+   "check": "brief_categories_covered",
+   "ok": false,
+   "detail": "covered=5/8 scope=slice"
+  }
+ ],
+ "problems": [],
+ "warnings": [
+  "brief category not covered by this run: search_branch",
+  "brief category not covered by this run: result_screen",
+  "brief category not covered by this run: pause_settings"
+ ],
+ "ok": true,
+ "coverage_complete": false,
+ "manifest_sha256": "24dc21d61b02010d76cbb1abc48e4e1badd121547e0f89b6c2207092e1e3c3cf"
+}
