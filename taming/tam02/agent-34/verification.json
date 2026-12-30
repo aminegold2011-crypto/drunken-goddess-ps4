@@ -1,0 +1,60 @@
+{
+  "agent": "agent-34",
+  "task": "tam02",
+  "generated_utc": "2026-12-30T15:31:46Z",
+  "baseline_run": 52768422933,
+  "work_tree_compile_command": "python C:\\\\taming\\\\agent34\\\\tools\\\\compile_acs.py --src C:\\\\taming\\\\agent34\\\\work\\\\tree --out C:\\\\taming\\\\agent34\\\\work\\\\out\\\\compile.json --log C:\\\\taming\\\\agent34\\\\work\\\\out\\\\compile.log",
+  "work_tree_compile_result": {
+    "files": 388,
+    "refs": 168,
+    "exit": 1,
+    "errors": 16973,
+    "files_with_errors": 278
+  },
+  "baseline_tree_compile_result": {
+    "errors": 17031,
+    "files_with_errors": 282
+  },
+  "delta": {
+    "errors": -58,
+    "files_with_errors": -4
+  },
+  "delivered_files": [
+    {
+      "path": "Reception/Data/OutfitHelper.cs",
+      "override_sha256": "b31ffa05c1c214b25adf452e3f31bd96ee664b052af126f6ad3c0e98922a0816",
+      "work_tree_sha256": "b31ffa05c1c214b25adf452e3f31bd96ee664b052af126f6ad3c0e98922a0816",
+      "repo_matches_work_tree": true,
+      "diagnostics_in_work_tree_compile": [],
+      "errors_after": 0,
+      "warnings_after": 0
+    },
+    {
+      "path": "Reception/Utils/SingleSlot.cs",
+      "override_sha256": "54e9b23365a51859ace0cef619716e515a79c7fe18b5a3c8c733c2f63ead1b0b",
+      "work_tree_sha256": "54e9b23365a51859ace0cef619716e515a79c7fe18b5a3c8c733c2f63ead1b0b",
+      "repo_matches_work_tree": true,
+      "diagnostics_in_work_tree_compile": [],
+      "errors_after": 0,
+      "warnings_after": 0
+    },
+    {
+      "path": "Reception/UI/ChoiceButton.cs",
+      "override_sha256": "75187e7c1cb6806d9dce59694f809506080983b7c413c0f20d61b1f7ece5c49a",
+      "work_tree_sha256": "75187e7c1cb6806d9dce59694f809506080983b7c413c0f20d61b1f7ece5c49a",
+      "repo_matches_work_tree": true,
+      "diagnostics_in_work_tree_compile": [],
+      "errors_after": 0,
+      "warnings_after": 0
+    },
+    {
+      "path": "Reception/Utils/ReceptionBgmManager.cs",
+      "override_sha256": "11322734e9964efce9e6f06a4a442bea9fd36b9a15fc1f36dcfc990d8ddfb4c0",
+      "work_tree_sha256": "11322734e9964efce9e6f06a4a442bea9fd36b9a15fc1f36dcfc990d8ddfb4c0",
+      "repo_matches_work_tree": true,
+      "diagnostics_in_work_tree_compile": [],
+      "errors_after": 0,
+      "warnings_after": 0
+    }
+  ]
+}
