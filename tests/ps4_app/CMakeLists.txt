@@ -112,3 +112,28 @@ endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_entry_real_flow_tests COMMAND dg_ps4_entry_real_flow_tests)
 endif()
+
+# p91/p92 entry flow router + entry telemetry binding host test: maps fresh
+# logical action edges onto the real RuntimeEngine transitions through all
+# nine canonical states and writes the real STATE/STATE_SUMMARY log through
+# AppTelemetry (optional argv[1] selects the log path for audit evidence).
+add_executable(dg_ps4_runtime_entry_flow_tests test_runtime_entry_flow.cpp)
+target_link_libraries(dg_ps4_runtime_entry_flow_tests PRIVATE
+  dg_ps4_app
+  dg_core
+  dg_input
+  dg_warnings
+)
+target_compile_features(dg_ps4_runtime_entry_flow_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_runtime_entry_flow_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_ps4_runtime_entry_flow_tests PRIVATE
+  DG_RUNTIME_ENTRY_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_ps4_runtime_entry_flow_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_runtime_entry_flow_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_runtime_entry_flow_tests COMMAND dg_ps4_runtime_entry_flow_tests)
+endif()

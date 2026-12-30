@@ -1,29 +1,32 @@
-// PS4 application entry point for Drunken Goddess Reflux (tasks s12/p29/p91).
+// PS4 application entry point for Drunken Goddess Reflux (p91/p92).
 //
-// Replaces src/main.cpp on DG_TARGET_PS4 builds. Host builds keep the
-// original src/main.cpp executable and never compile this file.
-//
-// Wave-5 p91: the entry constructs the real p28 RuntimeEngine over the
-// recovered boot/UI/gameplay/story/persistence/asset/audio/input/video
-// modules and drives the recovered full flow in order:
-//   boot -> title -> menu -> bar -> search -> result -> pause -> settings ->
-//   save_load
-// The engine is advanced every frame from Ps4RuntimePorts::stepFrame() through
-// the frame_step hook; each presented frame draws the active recovered UI
-// screen through D04RenderSink inside the GNM overlay_callback seam; state
-// transitions are recorded by RuntimeStateTelemetry bound to AppTelemetry so
-// the telemetry log carries the real STATE / STATE_SUMMARY records. The old
-// s12 RuntimeFacade shell (black frames, null overlay, silent failures) is
-// gone: startup and asset errors stop the run with a non-zero exit code.
-#include "ps4_app/runtime_facade.h"
+// Replaces src/main.cpp on DG_TARGET_PS4 builds. The entry point starts the
+// concrete PS4 ports through the RuntimeFacade, then attaches and drives the
+// real RuntimeEngine (p28): recovered boot slice, UI flow + real-asset
+// overlay, EventScript/story runtime, gameplay/search runtime, persistence,
+// assets, audio, input and video. Every presented GNM frame:
+//   1. polls fresh logical input (DualShock 4 or --replay ReplayRuntimeInput)
+//      and maps Confirm/Cancel/Menu/TabRight edges onto the recovered flow
+//      transitions (runtime_entry_flow);
+//   2. advances the engine once (engine.tick);
+//   3. draws the active recovered UI screen through D04RenderSink and
+//      RuntimeEngine::renderOverlay inside the presenter's overlay callback.
+// The run stays on the real input-driven flow (no scripted auto-advance) and
+// exits only on a player quit edge (Cancel/Menu), replay end or a fatal frame
+// error. State transitions are recorded by RuntimeStateTelemetry bound to
+// AppTelemetry so the telemetry log carries the real STATE / STATE_SUMMARY
+// records. The p29 device markers, console-commands check, simulate-fatal
+// fixture and executable memory telemetry hooks are preserved on this p95
+// integration base.
+#include "ps4_app/runtime_engine.h"
 
 #if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 #error "ps4_entry.cpp is compiled only for DG_TARGET_PS4 builds"
 #endif
 
+#include <cmath>
 #include <cstdint>
 #include <fstream>
-#include <functional>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -37,20 +40,25 @@
 #include "core/selftest.h"
 #include "core/telemetry.h"
 #include "core/version.h"
+#include "input/input_manager.hpp"
 #include "platform/fatal.h"
 #include "platform/paths.h"
+#include "platform/timer.h"
 #include "ps4_app/device_markers.h"
 #include "ps4_app/ps4_runtime_ports.h"
-#include "ps4_app/runtime_engine.h"
+#include "ps4_app/runtime_entry_flow.h"
+#include "ps4_app/runtime_facade.h"
 #include "ps4_app/runtime_state_telemetry.h"
 #include "render/renderer.h"
 #include "ui/d04_render_sink.h"
 
 namespace {
 
-constexpr const char* kDefaultRepoRoot = "/app0";
-constexpr const char* kDefaultAssetRoot = "/app0/assets";
+constexpr const char* kApp0Root = "/app0";
+constexpr const char* kApp0AssetRoot = "/app0/assets";
 constexpr const char* kDefaultLanguage = "en";
+constexpr double kDefaultFrameSeconds = 1.0 / 60.0;
+constexpr double kMaxFrameSeconds = 0.25;
 
 std::vector<std::string> collect_arguments(int argc, char** argv) {
   std::vector<std::string> args;
@@ -86,7 +94,7 @@ struct LaunchOptions {
   std::string replay_path;
   std::string save_root;
   std::string asset_root;
-  std::string repo_root = kDefaultRepoRoot;
+  std::string repo_root = kApp0Root;
   std::string movies_manifest_path;
   std::string language = kDefaultLanguage;
   std::vector<std::string> remaining_args;
@@ -133,7 +141,7 @@ LaunchOptions parse_launch_options(const std::vector<std::string>& args) {
       out.remaining_args.push_back(arg);
       continue;
     }
-    if (arg.rfind("--", 0) == 0 && arg.size() > 2) {
+    if (!after_separator && arg.rfind("--", 0) == 0 && arg.size() > 2) {
       const std::size_t equals = arg.find('=');
       const std::string name =
           arg.substr(2, equals == std::string::npos ? std::string::npos
@@ -181,96 +189,108 @@ std::string resolve_movies_manifest(const LaunchOptions& launch,
   return {};
 }
 
-// Drives the recovered RuntimeEngine flow one real transition per presented
-// frame after engine.start() reached the title screen. Every screen is drawn
-// at least once before the next transition, then the run completes after the
-// final save_load screen has been presented.
-class RecoveredFlowDriver {
- public:
-  explicit RecoveredFlowDriver(dg::ps4app::RuntimeEngine& engine)
-      : engine_(engine) {}
-
-  void advance() {
-    if (complete_ || failed_) {
-      return;
-    }
-    if (step_ >= kTransitionCount) {
-      complete_ = true;
-      return;
-    }
-    std::string error;
-    bool ok = false;
-    switch (step_) {
-      case 0:
-        ok = engine_.beginNewGame(&error);
-        break;
-      case 1:
-        ok = engine_.launchGameplay(&error);
-        break;
-      case 2:
-        ok = engine_.openSearch(&error);
-        break;
-      case 3:
-        ok = engine_.completeSearch(true, &error);
-        break;
-      case 4:
-        ok = engine_.pauseGame(&error);
-        break;
-      case 5:
-        ok = engine_.openSettings(&error);
-        break;
-      case 6:
-        ok = engine_.openSaveLoad(&error);
-        break;
-      default:
-        ok = true;
-        break;
-    }
-    if (!ok) {
-      fail(error.empty() ? "recovered flow transition failed" : error);
-      return;
-    }
-    ++step_;
-    dg::core::log_debug(
-        "ps4_app",
-        "flow transition step=" + std::to_string(step_) +
-            " state=" +
-            dg::ps4app::runtimeFlowStateName(engine_.currentState()));
-  }
-
-  void fail(const std::string& message) {
-    if (failed_) {
-      return;
-    }
-    failed_ = true;
-    error_ = message;
-    dg::core::log_error("ps4_app", "runtime flow failed: " + error_);
-  }
-
-  bool complete() const noexcept { return complete_; }
-  bool failed() const noexcept { return failed_; }
-  const std::string& error() const noexcept { return error_; }
-
- private:
-  static constexpr int kTransitionCount = 7;
-
-  dg::ps4app::RuntimeEngine& engine_;
-  int step_ = 0;
-  bool complete_ = false;
-  bool failed_ = false;
-  std::string error_;
-};
-
-// Persistent D04RenderSink adapter for the active GNM renderer. The renderer
-// lives inside Ps4RuntimePorts; the sink is released before the ports shut the
-// renderer down.
-struct OverlayRendererState {
+// Bridges the PS4 ports presenter callback, the real RuntimeEngine and the
+// GNM D04RenderSink over a single frame lifecycle:
+//   ports overlay callback -> input transitions -> engine.tick(dt)
+//     -> engine overlay callback -> renderOverlay(D04RenderSink).
+struct RuntimeEntryBridge {
+  dg::ps4app::RuntimeEngine* engine = nullptr;
+  dg::render::Renderer* renderer = nullptr;
+  dg::render::Renderer* sink_renderer = nullptr;
   std::unique_ptr<dg::ui::D04RenderSink> sink;
-  const dg::render::Renderer* renderer = nullptr;
+  const dg::input::FrameState* input_state = nullptr;
+  std::uint64_t last_tick_nanos = 0;
+  bool exit_requested = false;
+  std::string overlay_error;
+  std::string last_error;
 
-  void reset() {
+  void resetOverlay() {
     sink.reset();
+    sink_renderer = nullptr;
     renderer = nullptr;
+  }
+
+  // Invoked by RuntimeEngine::tick through RuntimeEngineConfig::overlay_callback
+  // while the GNM frame is open (between beginFrame and endFrame).
+  void drawEngineOverlay() {
+    if (engine == nullptr) {
+      overlay_error = "runtime engine unavailable for overlay";
+      return;
+    }
+    if (renderer == nullptr) {
+      overlay_error = "renderer unavailable for overlay";
+      return;
+    }
+    if (!sink || sink_renderer != renderer) {
+      sink.reset();
+      sink = std::make_unique<dg::ui::D04RenderSink>(*renderer);
+      sink_renderer = renderer;
+    }
+    if (!sink->ready()) {
+      overlay_error = "D04RenderSink not ready: " + sink->last_error();
+      return;
+    }
+    std::string render_error;
+    if (!engine->renderOverlay(*sink, &render_error)) {
+      overlay_error =
+          render_error.empty() ? "UI overlay render failed" : render_error;
+    }
+  }
+
+  // Invoked by Ps4RuntimePorts inside every presented GNM frame.
+  bool handlePortsOverlay(dg::render::Renderer& active_renderer,
+                          std::string* error) {
+    if (engine == nullptr || !engine->running()) {
+      last_error = "runtime engine is not running";
+      if (error != nullptr) {
+        *error = last_error;
+      }
+      return false;
+    }
+    if (input_state != nullptr) {
+      std::string flow_error;
+      if (!dg::ps4app::dispatchEntryFlowInput(*engine, *input_state,
+                                              &exit_requested, &flow_error)) {
+        last_error =
+            flow_error.empty() ? "runtime entry flow failed" : flow_error;
+        if (error != nullptr) {
+          *error = last_error;
+        }
+        return false;
+      }
+    }
+
+    renderer = &active_renderer;
+    const std::uint64_t now = dg::platform::monotonicNanos();
+    double dt = kDefaultFrameSeconds;
+    if (last_tick_nanos != 0 && now >= last_tick_nanos) {
+      dt = static_cast<double>(now - last_tick_nanos) / 1000000000.0;
+      if (!std::isfinite(dt) || dt < 0.0) {
+        dt = 0.0;
+      } else if (dt > kMaxFrameSeconds) {
+        dt = kMaxFrameSeconds;
+      }
+    }
+    last_tick_nanos = now;
+
+    overlay_error.clear();
+    if (!engine->tick(dt)) {
+      last_error = engine->status().last_error.empty()
+                       ? "runtime engine tick failed"
+                       : engine->status().last_error;
+      if (error != nullptr) {
+        *error = last_error;
+      }
+      return false;
+    }
+    if (!overlay_error.empty()) {
+      last_error = overlay_error;
+      if (error != nullptr) {
+        *error = last_error;
+      }
+      return false;
+    }
+    return true;
   }
 };
 
@@ -387,11 +407,33 @@ int main(int argc, char** argv) {
   runtime_config.save_root_override = launch.save_root;
   runtime_config.asset_root = launch.asset_root;
   const std::string engine_asset_root =
-      runtime_config.asset_root.empty() ? std::string(kDefaultAssetRoot)
+      runtime_config.asset_root.empty() ? std::string(kApp0AssetRoot)
                                         : runtime_config.asset_root;
   const std::string movies_manifest =
       resolve_movies_manifest(launch, engine_asset_root);
   runtime_config.movies_manifest_path = movies_manifest;
+
+  std::uint64_t telemetry_frames = 0;
+  RuntimeEntryBridge bridge;
+  runtime_config.frame_observer = [&telemetry, &telemetry_frames](
+                                      std::uint64_t, std::uint64_t nanos) {
+    telemetry.record_frame(nanos);
+    ++telemetry_frames;
+    if (telemetry.enabled() && telemetry_frames % 300 == 0) {
+      telemetry.log_frame_stats();
+      telemetry.log_memory_snapshot();
+    }
+  };
+  runtime_config.exit_requested = [&bridge]() { return bridge.exit_requested; };
+  runtime_config.overlay_callback =
+      [&bridge](dg::render::Renderer& active_renderer,
+                const dg::render::ps4::Ps4VideoPresentContext&,
+                std::string* error) {
+        return bridge.handlePortsOverlay(active_renderer, error);
+      };
+
+  dg::ps4app::Ps4RuntimePorts ports(std::move(runtime_config));
+  bridge.input_state = &ports.inputState();
 
   dg::ps4app::RuntimeEngineConfig engine_config;
   engine_config.repo_root = launch.repo_root;
@@ -400,168 +442,116 @@ int main(int argc, char** argv) {
   engine_config.movies_manifest_path = movies_manifest;
   engine_config.language = launch.language;
   engine_config.system_language = launch.language;
-  engine_config.viewport_width = runtime_config.render_width;
-  engine_config.viewport_height = runtime_config.render_height;
+  engine_config.viewport_width = ports.config().render_width;
+  engine_config.viewport_height = ports.config().render_height;
   engine_config.write_boot_outputs = false;
   engine_config.replay_boot_flow = false;
   // Packaged PS4 runs require every recovered asset bundle, font atlas and
   // data input: a missing input stops startup with an explicit error instead
   // of running a reduced flow.
   engine_config.allow_missing_assets = false;
-  engine_config.enable_persistence = runtime_config.enable_persistence;
-  engine_config.enable_assets = runtime_config.enable_assets;
-  engine_config.enable_audio = runtime_config.enable_audio;
-  engine_config.enable_input = runtime_config.enable_input;
-  engine_config.enable_video = runtime_config.enable_video;
+  engine_config.enable_persistence = ports.config().enable_persistence;
+  engine_config.enable_assets = ports.config().enable_assets;
+  engine_config.enable_audio = ports.config().enable_audio;
+  engine_config.enable_input = ports.config().enable_input;
+  engine_config.enable_video = ports.config().enable_video;
   engine_config.enable_boot_slice = true;
   engine_config.enable_ui = true;
   engine_config.enable_story = true;
   engine_config.enable_gameplay = true;
   engine_config.enable_overlay_render = true;
-  // The engine itself never owns a host software sink on PS4: the real UI
-  // render happens inside the ports' overlay_callback below using the active
-  // GNM renderer and D04RenderSink. This explicit observer keeps the engine's
-  // internal software overlay path inactive.
-  engine_config.overlay_callback = [](double, dg::ps4app::RuntimeFlowState) {};
+  engine_config.telemetry = telemetry.telemetry();
+  engine_config.overlay_callback = [&bridge](double,
+                                             dg::ps4app::RuntimeFlowState) {
+    bridge.drawEngineOverlay();
+  };
 
   dg::ps4app::RuntimeEngine engine(std::move(engine_config));
+  bridge.engine = &engine;
   engine.attachTelemetry(telemetry.telemetry());
-  RecoveredFlowDriver flow(engine);
-  OverlayRendererState overlay_state;
 
-  std::uint64_t telemetry_frames = 0;
-  runtime_config.frame_step = [&engine, &flow](std::uint64_t, double delta) {
-    if (!engine.tick(delta)) {
-      flow.fail("runtime engine tick failed");
-    }
-  };
-  runtime_config.overlay_callback =
-      [&engine, &overlay_state](
-          dg::render::Renderer& renderer,
-          const dg::render::ps4::Ps4VideoPresentContext&, std::string* error)
-      -> bool {
-    if (!overlay_state.sink || overlay_state.renderer != &renderer) {
-      overlay_state.sink = std::make_unique<dg::ui::D04RenderSink>(renderer);
-      overlay_state.renderer = &renderer;
-      if (!overlay_state.sink->ready()) {
-        if (error != nullptr) {
-          *error = "D04RenderSink pipeline initialization failed: " +
-                   overlay_state.sink->last_error();
-        }
-        return false;
-      }
-    }
-    return engine.renderOverlay(*overlay_state.sink, error);
-  };
-  runtime_config.exit_requested = [&flow]() {
-    return flow.complete() || flow.failed();
-  };
-  runtime_config.frame_observer = [&telemetry, &telemetry_frames, &flow](
-                                      std::uint64_t, std::uint64_t nanos) {
-    telemetry.record_frame(nanos);
-    ++telemetry_frames;
-    if (telemetry.enabled() && telemetry_frames % 300 == 0) {
-      telemetry.log_frame_stats();
-      telemetry.log_memory_snapshot();
-    }
-    // Advance the recovered flow after this frame is presented so every
-    // entered screen (title -> menu -> bar -> search -> result -> pause ->
-    // settings -> save_load) is drawn at least once.
-    flow.advance();
-  };
-
-  dg::ps4app::Ps4RuntimePorts ports(std::move(runtime_config));
   dg::ps4app::RuntimeFacade facade;
   facade.setMilestoneSink([&telemetry](dg::core::StartupMilestone milestone) {
     telemetry.milestone(milestone);
   });
 
+  bool runtime_ok = true;
   std::string runtime_error;
   if (!facade.start(ports, &runtime_error)) {
+    runtime_ok = false;
     dg::core::log_error("ps4_app", "startup failed: " + runtime_error);
-    overlay_state.reset();
-    telemetry.flush();
-    telemetry.shutdown();
-    return 1;
-  }
-  // Gate 8 memory evidence: at least one MEMORY_TOTAL (+ non-zero MEMORY
-  // category lines) snapshot per run, after the six startup milestones.
-  telemetry.log_memory_snapshot();
-
-  bool engine_ready = false;
-  auto shutdown_engine_and_facade = [&]() {
-    if (engine_ready) {
-      engine.finishStateTelemetry();
-      engine.shutdown();
-    }
-    overlay_state.reset();
-    facade.shutdown(ports);
-  };
-
-  std::string engine_error;
-  // Bind/initialize the recovered runtime modules. Fail-fast: a missing
-  // bundle/font/data input leaves engine.initialized() false and stops here.
-  if (!engine.initialize(&engine_error)) {
+  } else if (!engine.initialize(&runtime_error)) {
+    runtime_ok = false;
     dg::core::log_error("ps4_app",
-                        "runtime engine initialize failed: " + engine_error);
-    shutdown_engine_and_facade();
-    dg::core::log_info("app", "runtime shutdown complete");
-    telemetry.flush();
-    telemetry.shutdown();
-    return 1;
-  }
-  engine_ready = true;
-  if (!engine.start(&engine_error)) {
+                        "runtime engine initialize failed: " + runtime_error);
+  } else if (!engine.start(&runtime_error)) {
+    runtime_ok = false;
     dg::core::log_error("ps4_app",
-                        "runtime engine start failed: " + engine_error);
-    shutdown_engine_and_facade();
-    dg::core::log_info("app", "runtime shutdown complete");
-    telemetry.flush();
-    telemetry.shutdown();
-    return 1;
-  }
-
-  const std::uint64_t frames_run = facade.pump(ports, options.max_frames);
-
-  bool run_failed = false;
-  if (flow.failed()) {
-    dg::core::log_error("ps4_app", "recovered flow failed: " + flow.error());
-    run_failed = true;
-  }
-  if (!ports.fatalError().empty()) {
-    dg::core::log_error("render", "frame presentation failed: " +
-                                      ports.fatalError());
-    run_failed = true;
-  } else if (!ports.lastFrameOk()) {
-    dg::core::log_error(
-        "render", "last frame failed: " +
-                      (ports.lastError().empty() ? std::string("unknown error")
-                                                 : ports.lastError()));
-    run_failed = true;
-  }
-  if (flow.complete()) {
+                        "runtime engine start failed: " + runtime_error);
+  } else {
+    // Gate 8 memory evidence (p29): at least one MEMORY_TOTAL (+ non-zero
+    // MEMORY category lines) snapshot per run, after the six startup
+    // milestones and the engine reaching the title screen.
+    telemetry.log_memory_snapshot();
     dg::core::log_info(
-        "ps4_app",
-        "recovered flow complete: frames=" + std::to_string(frames_run) +
-            " states=" +
-            std::to_string(engine.stateTelemetry().coverage()) + "/" +
-            std::to_string(dg::ps4app::kRuntimeFlowStateCount) +
-            " current=" +
-            dg::ps4app::runtimeFlowStateName(engine.currentState()));
-  } else if (!run_failed) {
-    dg::core::log_warn(
-        "ps4_app",
-        "frame loop stopped before flow completion: frames=" +
-            std::to_string(frames_run) + " states=" +
-            std::to_string(engine.stateTelemetry().coverage()) + "/" +
-            std::to_string(dg::ps4app::kRuntimeFlowStateCount) + " current=" +
-            dg::ps4app::runtimeFlowStateName(engine.currentState()));
+        "app", "runtime engine ready: ui_screens=" +
+                   std::to_string(engine.status().ui_screen_count) +
+                   " story_scripts=" +
+                   std::to_string(engine.status().story_script_count) +
+                   " audio_cues=" +
+                   std::to_string(engine.status().audio_cue_count) +
+                   " movies=" +
+                   std::to_string(engine.status().video_movie_count));
+    const std::uint64_t frames = facade.pump(ports);
+    engine.finishStateTelemetry();
+    if (!ports.fatalError().empty()) {
+      runtime_ok = false;
+      runtime_error = "frame failure: " + ports.fatalError();
+    } else if (!ports.lastFrameOk()) {
+      runtime_ok = false;
+      runtime_error = ports.lastError().empty()
+                          ? "last frame failed"
+                          : "last frame failed: " + ports.lastError();
+    } else if (!ports.inputError().empty()) {
+      runtime_ok = false;
+      runtime_error = "replay input error: " + ports.inputError();
+    } else if (!bridge.last_error.empty()) {
+      runtime_ok = false;
+      runtime_error = "runtime bridge error: " + bridge.last_error;
+    } else if (!engine.status().last_error.empty()) {
+      runtime_ok = false;
+      runtime_error = "runtime engine error: " + engine.status().last_error;
+    }
+    if (!runtime_ok) {
+      dg::core::log_error("ps4_app", runtime_error);
+    } else {
+      dg::core::log_info(
+          "app",
+          "runtime frame loop complete: frames=" + std::to_string(frames) +
+              " engine_frames=" +
+              std::to_string(engine.status().frames) + " states=" +
+              std::to_string(engine.stateTelemetry().coverage()) + "/" +
+              std::to_string(dg::ps4app::kRuntimeFlowStateCount) +
+              " current=" +
+              dg::ps4app::runtimeFlowStateName(engine.currentState()));
+    }
   }
 
-  shutdown_engine_and_facade();
+  // Finish state telemetry while AppTelemetry is still bound, release the
+  // D04RenderSink before the ports tear down the renderer, then shut down the
+  // engine/ports and detach the telemetry pointer before telemetry.shutdown().
+  if (engine.initialized()) {
+    engine.finishStateTelemetry();
+  }
+  bridge.resetOverlay();
+  engine.shutdown();
+  engine.attachTelemetry(nullptr);
+  facade.shutdown(ports);
 
-  dg::core::log_info("app", "runtime shutdown complete");
+  if (runtime_ok) {
+    dg::core::log_info("app", "runtime shutdown complete");
+  }
   telemetry.flush();
   telemetry.shutdown();
-  return run_failed ? 1 : 0;
+  return runtime_ok ? 0 : 1;
 }
