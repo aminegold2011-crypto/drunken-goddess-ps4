@@ -1,0 +1,62 @@
+diff --git a/.github/workflows/taming-decompile.yml b/.github/workflows/taming-decompile.yml
+index c61014f..8f5ef0f 100644
+--- a/.github/workflows/taming-decompile.yml
++++ b/.github/workflows/taming-decompile.yml
+@@ -207,35 +207,21 @@ jobs:
+             --profile full-project \
+             --recursive-unpack off 2>&1 | tee export.log
+           grep -E 'Decompil|Key function addresses found|Skipping |Recover' export.log | tail -40 || true
+-          # Guard against stub exports: Cpp2IL 1.0.1 dummy methods emit 'throw null;'
+-          # and failed whole-project decompilation writes 'Dummy class' placeholders.
+-          python3 - <<'PY_CHECK'
+-          from pathlib import Path
+-          root = Path('output/taming/ExportedProject/Assets/Scripts')
+-          cs = list(root.rglob('*.cs'))
+-          if len(cs) < 300:
+-              raise SystemExit(f'expected >=300 scripts, found {len(cs)}')
+-          texts = {p: p.read_text(encoding='utf-8', errors='replace') for p in cs}
+-          dummy = [p for p, t in texts.items() if 'Dummy class' in t]
+-          empty = [p for p, t in texts.items() if not t.strip()]
+-          throw_null = [p for p, t in texts.items() if 'throw null;' in t]
+-          il_warn = [p for p, t in texts.items() if '//IL_' in t]
+-          method_missing = [p for p, t in texts.items() if 'Method not found @' in t]
+-          real = len(cs) - len(dummy) - len(empty)
+-          print(f'IL recovery script check: total={len(cs)} real={real} dummy={len(dummy)} empty={len(empty)} throw_null={len(throw_null)} il_warn={len(il_warn)} method_missing={len(method_missing)}')
+-          print('dummy sample:', [p.name for p in dummy[:12]])
+-          print('empty:', [str(p.relative_to(root)) for p in empty[:12]])
+-          for name in ['InteractionOptionButton.cs', 'PoseChangeTalk.cs', 'Hstatus1Manager.cs']:
+-              for p, t in texts.items():
+-                  if p.name == name:
+-                      print(f'--- {name} ({len(t)} bytes, dummy={"Dummy class" in t}) ---')
+-                      print('\n'.join(t.splitlines()[:35]))
+-          if real < 150 or len(dummy) > 40:
+-              raise SystemExit(f'IL recovery incomplete: real={real} dummy={len(dummy)} empty={len(empty)}')
+-          sample = next((t for p, t in texts.items() if p.name == 'Letterbox16x9.cs'), '')
+-          if 'TargetAspect = (float)' in sample:
+-              raise SystemExit('IL recovery still mis-resolves static fields (Cpp2IL 1.0.9 bug)')
+-          PY_CHECK
++          # Guard + quality gate for Cpp2IL 1.0.11 recovery. Replaces the invalid
++          # 1.0.9-era grep for "methods successfully decompiled" (that line only
++          # lives in Cpp2IL's DoOutput(), which AssetRipper never calls) and checks
++          # scripts, recovered DLL diagnostic literals, and export.log telemetry.
++          mkdir -p dist
++          python3 "$GITHUB_WORKSPACE/scripts/taming/verify_cpp2il_recovery.py" \
++            --export-root output/taming \
++            --export-log export.log \
++            --min-total-scripts 300 --min-real-scripts 150 --max-dummy 40 \
++            --require-script InteractionOptionButton.cs \
++            --require-script PoseChangeTalk.cs \
++            --require-script Hstatus1Manager.cs \
++            --require-script Hstatus2Manager.cs \
++            --require-script DemoShowcase.cs \
++            --json-out dist/cpp2il-recovery-report.json
+ 
+       - name: Summarize export
+         if: always()
+@@ -306,5 +292,6 @@ jobs:
+             dist/summary.txt
+             dist/export-manifest.json
+             dist/arcli-build.log
++            dist/cpp2il-recovery-report.json
+           if-no-files-found: warn
+           retention-days: 14
