@@ -1,0 +1,1126 @@
+{
+  "task": "p45",
+  "agent": 12,
+  "kind": "original_exe_code_anchor_verification",
+  "exe_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_bytes": 151393064,
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "pe": {
+    "image_base": "0x140000000",
+    "image_size": "0x93de000",
+    "section_count": 8,
+    "sections": [
+      {
+        "name": ".text",
+        "va": "0x140001000",
+        "rva": "0x1000",
+        "virtual_size": 110033836,
+        "raw_size": 110033920,
+        "raw_ptr": 1536
+      },
+      {
+        "name": ".rdata",
+        "va": "0x1468f1000",
+        "rva": "0x68f1000",
+        "virtual_size": 30649836,
+        "raw_size": 30649856,
+        "raw_ptr": 110035456
+      },
+      {
+        "name": ".data",
+        "va": "0x14862c000",
+        "rva": "0x862c000",
+        "virtual_size": 5535976,
+        "raw_size": 1881600,
+        "raw_ptr": 140685312
+      },
+      {
+        "name": ".pdata",
+        "va": "0x148b74000",
+        "rva": "0x8b74000",
+        "virtual_size": 5503500,
+        "raw_size": 5504000,
+        "raw_ptr": 142566912
+      },
+      {
+        "name": ".msvcjmc",
+        "va": "0x1490b4000",
+        "rva": "0x90b4000",
+        "virtual_size": 8,
+        "raw_size": 512,
+        "raw_ptr": 148070912
+      },
+      {
+        "name": "_RDATA",
+        "va": "0x1490b5000",
+        "rva": "0x90b5000",
+        "virtual_size": 381968,
+        "raw_size": 382464,
+        "raw_ptr": 148071424
+      },
+      {
+        "name": ".rsrc",
+        "va": "0x149113000",
+        "rva": "0x9113000",
+        "virtual_size": 575212,
+        "raw_size": 575488,
+        "raw_ptr": 148453888
+      },
+      {
+        "name": ".reloc",
+        "va": "0x1491a0000",
+        "rva": "0x91a0000",
+        "virtual_size": 2347544,
+        "raw_size": 2348032,
+        "raw_ptr": 149029376
+      }
+    ]
+  },
+  "code_anchors": {
+    "checks": [
+      {
+        "id": "gvas_magic_cmp",
+        "va": "0x142890283",
+        "expected": "cmp dword ptr [rsp + 0x50], 0x53415647 ; je ...",
+        "matched": true,
+        "immediate_ascii": "GVAS",
+        "instructions": [
+          {
+            "addr": "0x142890283",
+            "bytes": "817c245047564153",
+            "mnemonic": "cmp",
+            "op_str": "dword ptr [rsp + 0x50], 0x53415647"
+          },
+          {
+            "addr": "0x14289028b",
+            "bytes": "7411",
+            "mnemonic": "je",
+            "op_str": "0x14289029e"
+          },
+          {
+            "addr": "0x14289028d",
+            "bytes": "48895d50",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x50], rbx"
+          }
+        ]
+      },
+      {
+        "id": "gvas_file_version_cmp",
+        "va": "0x1428902f1",
+        "expected": "cmp dword ptr [rsp + 0x54], 3 ; jl ...",
+        "matched": true,
+        "instructions": [
+          {
+            "addr": "0x1428902f1",
+            "bytes": "837c245403",
+            "mnemonic": "cmp",
+            "op_str": "dword ptr [rsp + 0x54], 3"
+          },
+          {
+            "addr": "0x1428902f6",
+            "bytes": "7c10",
+            "mnemonic": "jl",
+            "op_str": "0x142890308"
+          },
+          {
+            "addr": "0x1428902f8",
+            "bytes": "488d542458",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rsp + 0x58]"
+          }
+        ]
+      },
+      {
+        "id": "load_settings_version_gate_5",
+        "function_va": "0x142895750",
+        "function_prologue": [
+          {
+            "addr": "0x142895750",
+            "bytes": "4055",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "addr": "0x142895752",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "addr": "0x142895753",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "addr": "0x142895754",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          }
+        ],
+        "cmp": {
+          "addr": "0x142895841",
+          "bytes": "837c245405",
+          "mnemonic": "cmp",
+          "op_str": "dword ptr [rsp + 0x54], 5"
+        },
+        "branch": {
+          "addr": "0x142895846",
+          "bytes": "0f85f8010000",
+          "mnemonic": "jne",
+          "op_str": "0x142895a44"
+        },
+        "branch_target": "0x142895a44",
+        "branch_target_instructions": [
+          {
+            "addr": "0x142895a44",
+            "bytes": "e837228300",
+            "mnemonic": "call",
+            "op_str": "0x1430c7c80"
+          },
+          {
+            "addr": "0x142895a49",
+            "bytes": "84c0",
+            "mnemonic": "test",
+            "op_str": "al, al"
+          },
+          {
+            "addr": "0x142895a4b",
+            "bytes": "7450",
+            "mnemonic": "je",
+            "op_str": "0x142895a9d"
+          },
+          {
+            "addr": "0x142895a4d",
+            "bytes": "8b0d9dd82d06",
+            "mnemonic": "mov",
+            "op_str": "ecx, dword ptr [rip + 0x62dd89d]"
+          }
+        ],
+        "matched": true,
+        "function_insn_count": 260,
+        "function_end_va": "0x142895bae"
+      }
+    ],
+    "all_matched": true
+  },
+  "vtables_and_functions": {
+    "functions": {
+      "ugus_validate_settings_vfunc_base_2d8": {
+        "va": "0x1428a1f90",
+        "section": ".text",
+        "insn_count_until_ret": 202,
+        "prologue": [
+          {
+            "addr": "0x1428a1f90",
+            "bytes": "4053",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "addr": "0x1428a1f92",
+            "bytes": "4883ec30",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x30"
+          },
+          {
+            "addr": "0x1428a1f96",
+            "bytes": "488b01",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rcx]"
+          },
+          {
+            "addr": "0x1428a1f99",
+            "bytes": "488bd9",
+            "mnemonic": "mov",
+            "op_str": "rbx, rcx"
+          },
+          {
+            "addr": "0x1428a1f9c",
+            "bytes": "4889742448",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x48], rsi"
+          },
+          {
+            "addr": "0x1428a1fa1",
+            "bytes": "ff9048030000",
+            "mnemonic": "call",
+            "op_str": "qword ptr [rax + 0x348]"
+          }
+        ],
+        "end_va": "0x1428a2310"
+      },
+      "ugus_load_settings_vfunc_base_2e0": {
+        "va": "0x142890ae0",
+        "section": ".text",
+        "insn_count_until_ret": 186,
+        "prologue": [
+          {
+            "addr": "0x142890ae0",
+            "bytes": "48895c2410",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x10], rbx"
+          },
+          {
+            "addr": "0x142890ae5",
+            "bytes": "4889742418",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x18], rsi"
+          },
+          {
+            "addr": "0x142890aea",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "addr": "0x142890aeb",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "addr": "0x142890aec",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "addr": "0x142890aee",
+            "bytes": "488d6c24f0",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp - 0x10]"
+          }
+        ],
+        "end_va": "0x142890def"
+      },
+      "ugus_save_settings_vfunc_base_2e8": {
+        "va": "0x14289afd0",
+        "section": ".text",
+        "insn_count_until_ret": 134,
+        "prologue": [
+          {
+            "addr": "0x14289afd0",
+            "bytes": "48895c2410",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x10], rbx"
+          },
+          {
+            "addr": "0x14289afd5",
+            "bytes": "4889742418",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x18], rsi"
+          },
+          {
+            "addr": "0x14289afda",
+            "bytes": "48897c2420",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x20], rdi"
+          },
+          {
+            "addr": "0x14289afdf",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "addr": "0x14289afe0",
+            "bytes": "488d6c24a9",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp - 0x57]"
+          },
+          {
+            "addr": "0x14289afe5",
+            "bytes": "4881ecb0000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xb0"
+          }
+        ],
+        "end_va": "0x14289b207"
+      },
+      "ugus_set_to_defaults_vfunc_base_318": {
+        "va": "0x14289c640",
+        "section": ".text",
+        "insn_count_until_ret": 120,
+        "prologue": [
+          {
+            "addr": "0x14289c640",
+            "bytes": "48895c2408",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 8], rbx"
+          },
+          {
+            "addr": "0x14289c645",
+            "bytes": "48896c2410",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x10], rbp"
+          },
+          {
+            "addr": "0x14289c64a",
+            "bytes": "4889742418",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x18], rsi"
+          },
+          {
+            "addr": "0x14289c64f",
+            "bytes": "48897c2420",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x20], rdi"
+          },
+          {
+            "addr": "0x14289c654",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "addr": "0x14289c656",
+            "bytes": "4883ec30",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x30"
+          }
+        ],
+        "end_va": "0x14289c8b8"
+      },
+      "bcs_game_user_settings_vfunc_2d8": {
+        "va": "0x144db8e50",
+        "section": ".text",
+        "insn_count_until_ret": 274,
+        "prologue": [
+          {
+            "addr": "0x144db8e50",
+            "bytes": "4055",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "addr": "0x144db8e52",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "addr": "0x144db8e53",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "addr": "0x144db8e55",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "addr": "0x144db8e57",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "addr": "0x144db8e59",
+            "bytes": "488d6c24c9",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp - 0x37]"
+          }
+        ],
+        "end_va": "0x144db92cd"
+      },
+      "bcs_game_user_settings_save_settings_vfunc_2e8": {
+        "va": "0x144d19b70",
+        "section": ".text",
+        "insn_count_until_ret": 39,
+        "prologue": [
+          {
+            "addr": "0x144d19b70",
+            "bytes": "4053",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "addr": "0x144d19b72",
+            "bytes": "4883ec20",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x20"
+          },
+          {
+            "addr": "0x144d19b76",
+            "bytes": "488bd9",
+            "mnemonic": "mov",
+            "op_str": "rbx, rcx"
+          },
+          {
+            "addr": "0x144d19b79",
+            "bytes": "e85214b8fd",
+            "mnemonic": "call",
+            "op_str": "0x14289afd0"
+          },
+          {
+            "addr": "0x144d19b7e",
+            "bytes": "488d8ba8010000",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbx + 0x1a8]"
+          },
+          {
+            "addr": "0x144d19b85",
+            "bytes": "4883c420",
+            "mnemonic": "add",
+            "op_str": "rsp, 0x20"
+          }
+        ],
+        "end_va": "0x144d19c03",
+        "calls_base_save_settings": [
+          {
+            "addr": "0x144d19b79",
+            "bytes": "e85214b8fd",
+            "mnemonic": "call",
+            "op_str": "0x14289afd0"
+          }
+        ],
+        "tail_jumps": [
+          {
+            "addr": "0x144d19b8a",
+            "bytes": "e9214a47fc",
+            "mnemonic": "jmp",
+            "op_str": "0x14118e5b0"
+          }
+        ]
+      },
+      "bcs_get_save_dir_func_0x1461b1090": {
+        "va": "0x1461b1090",
+        "section": ".text",
+        "insn_count_until_ret": 93,
+        "prologue": [
+          {
+            "addr": "0x1461b1090",
+            "bytes": "48895c2408",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 8], rbx"
+          },
+          {
+            "addr": "0x1461b1095",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "addr": "0x1461b1096",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "addr": "0x1461b1097",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "addr": "0x1461b1098",
+            "bytes": "488d6c24b9",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp - 0x47]"
+          },
+          {
+            "addr": "0x1461b109d",
+            "bytes": "4881ece0000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xe0"
+          }
+        ],
+        "end_va": "0x1461b1214"
+      },
+      "bcs_enumerate_saves_func_0x1461b0cf0": {
+        "va": "0x1461b0cf0",
+        "section": ".text",
+        "insn_count_until_ret": 227,
+        "prologue": [
+          {
+            "addr": "0x1461b0cf0",
+            "bytes": "4055",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "addr": "0x1461b0cf2",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "addr": "0x1461b0cf4",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "addr": "0x1461b0cf6",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "addr": "0x1461b0cf8",
+            "bytes": "488d6c24f8",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp - 8]"
+          },
+          {
+            "addr": "0x1461b0cfd",
+            "bytes": "4881ec08010000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x108"
+          }
+        ],
+        "end_va": "0x1461b1089"
+      }
+    },
+    "vtables": {
+      "ugus_base": {
+        "base_va": "0x146f10d60",
+        "section": ".rdata",
+        "slots": {
+          "+0x2d8": {
+            "slot_va": "0x146f11038",
+            "expected": "0x1428a1f90",
+            "actual": "0x1428a1f90",
+            "matched": true,
+            "qword_occurrences": [
+              "0x146f11038"
+            ],
+            "target_prologue": [
+              {
+                "addr": "0x1428a1f90",
+                "bytes": "4053",
+                "mnemonic": "push",
+                "op_str": "rbx"
+              },
+              {
+                "addr": "0x1428a1f92",
+                "bytes": "4883ec30",
+                "mnemonic": "sub",
+                "op_str": "rsp, 0x30"
+              },
+              {
+                "addr": "0x1428a1f96",
+                "bytes": "488b01",
+                "mnemonic": "mov",
+                "op_str": "rax, qword ptr [rcx]"
+              }
+            ]
+          },
+          "+0x2e0": {
+            "slot_va": "0x146f11040",
+            "expected": "0x142890ae0",
+            "actual": "0x142890ae0",
+            "matched": true,
+            "qword_occurrences": [
+              "0x146f11040",
+              "0x147906570"
+            ],
+            "target_prologue": [
+              {
+                "addr": "0x142890ae0",
+                "bytes": "48895c2410",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x10], rbx"
+              },
+              {
+                "addr": "0x142890ae5",
+                "bytes": "4889742418",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x18], rsi"
+              },
+              {
+                "addr": "0x142890aea",
+                "bytes": "55",
+                "mnemonic": "push",
+                "op_str": "rbp"
+              }
+            ]
+          },
+          "+0x2e8": {
+            "slot_va": "0x146f11048",
+            "expected": "0x14289afd0",
+            "actual": "0x14289afd0",
+            "matched": true,
+            "qword_occurrences": [
+              "0x146f11048"
+            ],
+            "target_prologue": [
+              {
+                "addr": "0x14289afd0",
+                "bytes": "48895c2410",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x10], rbx"
+              },
+              {
+                "addr": "0x14289afd5",
+                "bytes": "4889742418",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x18], rsi"
+              },
+              {
+                "addr": "0x14289afda",
+                "bytes": "48897c2420",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x20], rdi"
+              }
+            ]
+          },
+          "+0x318": {
+            "slot_va": "0x146f11078",
+            "expected": "0x14289c640",
+            "actual": "0x14289c640",
+            "matched": true,
+            "qword_occurrences": [
+              "0x146f11078",
+              "0x1479065a8"
+            ],
+            "target_prologue": [
+              {
+                "addr": "0x14289c640",
+                "bytes": "48895c2408",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 8], rbx"
+              },
+              {
+                "addr": "0x14289c645",
+                "bytes": "48896c2410",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x10], rbp"
+              },
+              {
+                "addr": "0x14289c64a",
+                "bytes": "4889742418",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x18], rsi"
+              }
+            ]
+          }
+        },
+        "all_matched": true
+      },
+      "bcs_game_user_settings": {
+        "base_va": "0x147906290",
+        "section": ".rdata",
+        "slots": {
+          "+0x2d8": {
+            "slot_va": "0x147906568",
+            "expected": "0x144db8e50",
+            "actual": "0x144db8e50",
+            "matched": true,
+            "qword_occurrences": [
+              "0x147906568"
+            ],
+            "target_prologue": [
+              {
+                "addr": "0x144db8e50",
+                "bytes": "4055",
+                "mnemonic": "push",
+                "op_str": "rbp"
+              },
+              {
+                "addr": "0x144db8e52",
+                "bytes": "53",
+                "mnemonic": "push",
+                "op_str": "rbx"
+              },
+              {
+                "addr": "0x144db8e53",
+                "bytes": "4154",
+                "mnemonic": "push",
+                "op_str": "r12"
+              }
+            ]
+          },
+          "+0x2e0": {
+            "slot_va": "0x147906570",
+            "expected": "0x142890ae0",
+            "actual": "0x142890ae0",
+            "matched": true,
+            "qword_occurrences": [
+              "0x146f11040",
+              "0x147906570"
+            ],
+            "target_prologue": [
+              {
+                "addr": "0x142890ae0",
+                "bytes": "48895c2410",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x10], rbx"
+              },
+              {
+                "addr": "0x142890ae5",
+                "bytes": "4889742418",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x18], rsi"
+              },
+              {
+                "addr": "0x142890aea",
+                "bytes": "55",
+                "mnemonic": "push",
+                "op_str": "rbp"
+              }
+            ]
+          },
+          "+0x2e8": {
+            "slot_va": "0x147906578",
+            "expected": "0x144d19b70",
+            "actual": "0x144d19b70",
+            "matched": true,
+            "qword_occurrences": [
+              "0x147906578"
+            ],
+            "target_prologue": [
+              {
+                "addr": "0x144d19b70",
+                "bytes": "4053",
+                "mnemonic": "push",
+                "op_str": "rbx"
+              },
+              {
+                "addr": "0x144d19b72",
+                "bytes": "4883ec20",
+                "mnemonic": "sub",
+                "op_str": "rsp, 0x20"
+              },
+              {
+                "addr": "0x144d19b76",
+                "bytes": "488bd9",
+                "mnemonic": "mov",
+                "op_str": "rbx, rcx"
+              }
+            ]
+          },
+          "+0x318": {
+            "slot_va": "0x1479065a8",
+            "expected": "0x14289c640",
+            "actual": "0x14289c640",
+            "matched": true,
+            "qword_occurrences": [
+              "0x146f11078",
+              "0x1479065a8"
+            ],
+            "target_prologue": [
+              {
+                "addr": "0x14289c640",
+                "bytes": "48895c2408",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 8], rbx"
+              },
+              {
+                "addr": "0x14289c645",
+                "bytes": "48896c2410",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x10], rbp"
+              },
+              {
+                "addr": "0x14289c64a",
+                "bytes": "4889742418",
+                "mnemonic": "mov",
+                "op_str": "qword ptr [rsp + 0x18], rsi"
+              }
+            ]
+          }
+        },
+        "all_matched": true
+      }
+    },
+    "bcs_override_calls_base_save": true,
+    "all_matched": true
+  },
+  "strings": {
+    "strings": {
+      "LOCALAPPDATA": {
+        "ascii_count": 0,
+        "utf16_count": 1,
+        "ascii_vas": [],
+        "utf16_vas": [
+          "0x1474c7a78"
+        ],
+        "present": true
+      },
+      "LocalLow": {
+        "ascii_count": 0,
+        "utf16_count": 1,
+        "ascii_vas": [],
+        "utf16_vas": [
+          "0x1474c7ad0"
+        ],
+        "present": true
+      },
+      "AllianceArts": {
+        "ascii_count": 0,
+        "utf16_count": 1,
+        "ascii_vas": [],
+        "utf16_vas": [
+          "0x14793b368"
+        ],
+        "present": true
+      },
+      "PUKEY_GODDESS_SHOT_TRICK": {
+        "ascii_count": 2,
+        "utf16_count": 4,
+        "ascii_vas": [
+          "0x148173f8c",
+          "0x148623fc4"
+        ],
+        "utf16_vas": [
+          "0x147936a30",
+          "0x14874f120",
+          "0x14919f148",
+          "0x14919f1a4"
+        ],
+        "present": true
+      },
+      "DrunkenGoddessReflux": {
+        "ascii_count": 0,
+        "utf16_count": 1,
+        "ascii_vas": [],
+        "utf16_vas": [
+          "0x147e4d1e0"
+        ],
+        "present": true
+      },
+      "GameUserSettings": {
+        "ascii_count": 7,
+        "utf16_count": 6,
+        "ascii_vas": [
+          "0x146956150",
+          "0x146ca5798",
+          "0x146ca5828",
+          "0x146eec07f",
+          "0x146ef34a2",
+          "0x146ef4d02",
+          "0x146ef8533"
+        ],
+        "utf16_vas": [
+          "0x146963618",
+          "0x146eec090",
+          "0x146ef3dba",
+          "0x146ef3ee0",
+          "0x1478d45da",
+          "0x1479067e8"
+        ],
+        "present": true
+      },
+      ".ini": {
+        "ascii_count": 4,
+        "utf16_count": 76,
+        "ascii_vas": [
+          "0x146955e74",
+          "0x1469e851a",
+          "0x146c32aec",
+          "0x147511bcb"
+        ],
+        "utf16_vas": [
+          "0x14692b0d2",
+          "0x14692b0e0",
+          "0x14693203a",
+          "0x14693be74",
+          "0x146953138",
+          "0x146953348",
+          "0x14695339c",
+          "0x14695342e",
+          "0x14695349c",
+          "0x146953510",
+          "0x1469535a8",
+          "0x146953636"
+        ],
+        "present": true
+      },
+      "UINavigation": {
+        "ascii_count": 30,
+        "utf16_count": 10,
+        "ascii_vas": [
+          "0x1469edd41",
+          "0x1469edd61",
+          "0x1469edd81",
+          "0x1469edd99",
+          "0x1469eddb1",
+          "0x1469eddd1",
+          "0x1469eddf9",
+          "0x1469edfd1",
+          "0x1469eeee1",
+          "0x1469eeef9",
+          "0x1469eef11",
+          "0x1469eef29"
+        ],
+        "utf16_vas": [
+          "0x1469edfea",
+          "0x1469eefb2",
+          "0x1469ef0aa",
+          "0x146a24ad2",
+          "0x146a24c42",
+          "0x146a24da2",
+          "0x146a24f02",
+          "0x147825b78",
+          "0x147836f18",
+          "0x14783d3e2"
+        ],
+        "present": true
+      }
+    },
+    "all_present": true
+  },
+  "save_path_rip_refs": {
+    "path_functions": {
+      "0x1461b1090": {
+        "matches": {
+          "LOCALAPPDATA": {
+            "expected_target": "0x1474c7a78",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b10b9"
+            ],
+            "text_at_target": "LOCALAPPDATA"
+          },
+          "DrunkenGoddessReflux": {
+            "expected_target": "0x147e4d1e0",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b10cc"
+            ],
+            "text_at_target": "DrunkenGoddessReflux"
+          },
+          "LocalLow": {
+            "expected_target": "0x1474c7ad0",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b1112"
+            ],
+            "text_at_target": "LocalLow"
+          },
+          "AllianceArts": {
+            "expected_target": "0x14793b368",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b112a"
+            ],
+            "text_at_target": "AllianceArts"
+          },
+          "PUKEY_GODDESS_SHOT_TRICK": {
+            "expected_target": "0x147936a30",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b113c"
+            ],
+            "text_at_target": "PUKEY_GODDESS_SHOT_TRICK"
+          },
+          "%s.sav": {
+            "expected_target": "0x147e4d210",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b1156"
+            ],
+            "text_at_target": "%s.sav"
+          }
+        },
+        "all_refs": [
+          {
+            "insn_addr": "0x1461b10b9",
+            "target": "0x1474c7a78",
+            "target_text": "LOCALAPPDATA"
+          },
+          {
+            "insn_addr": "0x1461b10cc",
+            "target": "0x147e4d1e0",
+            "target_text": "DrunkenGoddessReflux"
+          },
+          {
+            "insn_addr": "0x1461b10d3",
+            "target": "0x146922a20",
+            "target_text": ""
+          },
+          {
+            "insn_addr": "0x1461b10fc",
+            "target": "0x146939da8",
+            "target_text": ".."
+          },
+          {
+            "insn_addr": "0x1461b1112",
+            "target": "0x1474c7ad0",
+            "target_text": "LocalLow"
+          },
+          {
+            "insn_addr": "0x1461b112a",
+            "target": "0x14793b368",
+            "target_text": "AllianceArts"
+          },
+          {
+            "insn_addr": "0x1461b113c",
+            "target": "0x147936a30",
+            "target_text": "PUKEY_GODDESS_SHOT_TRICK"
+          },
+          {
+            "insn_addr": "0x1461b1156",
+            "target": "0x147e4d210",
+            "target_text": "%s.sav"
+          }
+        ],
+        "all_matched": true
+      },
+      "0x1461b0cf0": {
+        "matches": {
+          "LocalLow": {
+            "expected_target": "0x1474c7ad0",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b0da0"
+            ],
+            "text_at_target": "LocalLow"
+          },
+          "AllianceArts": {
+            "expected_target": "0x14793b368",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b0dab"
+            ],
+            "text_at_target": "AllianceArts"
+          },
+          "*.sav": {
+            "expected_target": "0x14705fad0",
+            "found": true,
+            "insn_addrs": [
+              "0x1461b0e74"
+            ],
+            "text_at_target": "*.sav"
+          }
+        },
+        "all_refs": [
+          {
+            "insn_addr": "0x1461b0d25",
+            "target": "0x146922a20",
+            "target_text": ""
+          },
+          {
+            "insn_addr": "0x1461b0d95",
+            "target": "0x146939da8",
+            "target_text": ".."
+          },
+          {
+            "insn_addr": "0x1461b0da0",
+            "target": "0x1474c7ad0",
+            "target_text": "LocalLow"
+          },
+          {
+            "insn_addr": "0x1461b0dab",
+            "target": "0x14793b368",
+            "target_text": "AllianceArts"
+          },
+          {
+            "insn_addr": "0x1461b0e74",
+            "target": "0x14705fad0",
+            "target_text": "*.sav"
+          }
+        ],
+        "all_matched": true
+      }
+    },
+    "all_matched": true
+  },
+  "all_anchors_verified": true
+}
