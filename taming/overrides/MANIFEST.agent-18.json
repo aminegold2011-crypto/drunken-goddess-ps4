@@ -1,0 +1,102 @@
+{
+  "agent": 18,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-18/help-tam02",
+  "status": "final",
+  "baseline": {
+    "export_run": "52768422933 (taming-scripts 18248389564, taming-unity-export 18249570915)",
+    "recovered_dll": "Assembly-CSharp.dll (Cpp2IL-recovered managed IL export used for ilspycmd type dumps)",
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "working_baseline": "C:\\taming\\integ3 (owner agent-59 pass5 integrated tree: raw newpass7 + 228 overrides + 110 wip_partial, 388 .cs files)",
+    "compile_harness": "C:\\taming\\h\\compile_real.py (Roslyn csc 10.0.405.0, -langversion:9.0, Unity 6000.0.85f1 refs2 240 refs + System.Runtime.CompilerServices.Unsafe.dll)",
+    "file_count": 388,
+    "ref_count": 240,
+    "errors": 13936,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226,
+    "note": "Confirmed by rerunning compile_real.py on the tree verbatim: rc=1, 13,936 errors / 139 files with errors / 249 zero-error / 226 zero-error-zero-marker. Raw newpass7 alone on the same harness is 17,031 errors / 282 files."
+  },
+  "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "overrides": [
+    {
+      "file": "ConfirmWindowManager.cs",
+      "baseline_errors": 8,
+      "baseline_markers": 6,
+      "baseline_marker_breakdown": {
+        "NoteDecompilerIssue": 5,
+        "IL_comment": 1,
+        "Method_not_found": 0
+      },
+      "baseline_error_codes": {
+        "CS1061": 5,
+        "CS0030": 1,
+        "CS0149": 1,
+        "CS0103": 1
+      },
+      "after_errors": 0,
+      "after_markers": 0,
+      "confidence": "high for method bodies, branch polarity, UI button wiring, fade transitions, key strings and lambda behaviour; medium for the exact value passed to Debug.Log in ShowGoHomeConfirm (debug-only output, boxed source operand lost in recovered IL); behaviourally equivalent choice documented for one unreferenced close-window lambda",
+      "methods": [
+        "SetButtons",
+        "ConfirmText",
+        "ShowGoHomeConfirm",
+        "ShowMaintainConfirm",
+        "GoHome",
+        "CloseShopForToday",
+        "ShowGoTitleConfirm",
+        "GoToTitle",
+        "_003CShowGoHomeConfirm_003Eb__11_0",
+        "_003CShowGoHomeConfirm_003Eb__11_1"
+      ],
+      "summary": "Repaired the reverted marker-laden ConfirmWindowManager.cs from the recovered Assembly-CSharp.dll IL (ilspycmd 11.3.0.10298). SetButtons uses the public Button.onClick event instead of the decompiler's inaccessible Button.m_OnClick field. ConfirmText strips the dead Cpp2IL null-check artifact and keeps UIText.Get(key) + '\\n<size=22><color=#9b4409>' + UIText.Get(key + '.note') + '</color></size>'. ShowGoHomeConfirm removes the il2cpp_value_box placeholder, computes key = 'ui.confirm.go_home' when shopState != 0 else 'ui.confirm.close_shop' (IL: loc11 = !(shopState==0)), shows the window, sets confirmText, wires O to the GoHome-like lambda (b__11_2: hide window, schedule Arin visit 10 days if not already scheduled by massage, clear nextVisitScheduledByMassage, FadeOutAndLoadScene('Scenes/DateSkip')) and X to b__11_0 (shopState = 1 + hide window) when shopState == 0, otherwise to the hide-window lambda b__11_1. ShowMaintainConfirm shows 'ui.confirm.maintain', wires O to a lambda that hides the window and calls mapManager.EnterNightMode() (the recovered IL b__12_0 constructs Action(mapManager, MapManager::<EnterNightMode>b__81_0) and FadeThrough on the lost receiver; native code had inlined MapManager.EnterNightMode, and raw newpass7 showed the inlined night-mode body), and X to hide-window. GoHome, CloseShopForToday, ShowGoTitleConfirm ('ui.confirm.go_title', O = FadeOutAndLoadScene('Scenes/StartMenu'), X = hide window) and GoToTitle match their recovered IL bodies; dead [1829A67E0]/[1829A67E6] unmanaged-load artifacts and the ((FadeInOut)0) cast are removed.",
+      "il_evidence": [
+        "ConfirmWindowManager.il (ilspycmd -il -t ConfirmWindowManager C:\\taming\\dll\\Assembly-CSharp.dll): SetButtons RVA 0x12cc8, ConfirmText RVA 0x12dc4, ShowGoHomeConfirm RVA 0x12e54, ShowMaintainConfirm RVA 0x12fac, GoHome RVA 0x1302c, CloseShopForToday RVA 0x130d4, ShowGoTitleConfirm RVA 0x13124, GoToTitle RVA 0x131a8, b__11_0 RVA 0x1320c, b__11_1 RVA 0x1325c, b__11_2 RVA 0x1327c, b__11_3 RVA 0x13324, b__12_0 RVA 0x13344, b__12_1 RVA 0x133a8, b__15_0 RVA 0x133c8, b__15_1 RVA 0x13418.",
+        "SetButtons IL calls Button.get_onClick (property) then RemoveListener/AddListener; raw export used the stripped field m_OnClick (CS1061 x4).",
+        "ShowGoHomeConfirm IL_002f-005d: key starts 'ui.confirm.go_home'; loc11 = !(_shopState == 0); if (loc11) skip; else key = 'ui.confirm.close_shop' -> close_shop is used only when _shopState == 0.",
+        "ShowGoHomeConfirm IL_008f-009b creates UnityAction from b__11_2 (GoHome body, RVA 0x1327c). IL_009f-00b7: loc12 = (_shopState == 0); brtrue -> IL_00e9 which creates UnityAction from b__11_0 (RVA 0x1320c, body: DataManager.instance.nowPlayer.shopState = 1; confirmWindow.SetActive(false)). The other branch (IL_00c1-00e4) creates a UnityAction from an uninitialized native int loc16 (ldftn lost); the two unreferenced lambdas b__11_1 (RVA 0x1325c) and b__11_3 (RVA 0x13324) both have the identical body confirmWindow.SetActive(false), so the branch behaviour is unambiguous regardless of which one was the original target (this slice uses b__11_1 for that branch).",
+        "ShowMaintainConfirm b__12_0 IL: confirmWindow.SetActive(false); ldfld mapManager; newobj Action(mapManager, ldftn MapManager::<EnterNightMode>b__81_0); FadeThrough(receiver lost as [v74 @ rbx_v3 (System.Object)+200]). MapManager.EnterNightMode IL (RVA 0x1dfe0) is exactly fadeInOut.FadeThrough(<EnterNightMode>b__81_0); MapManager.cs already carries that body in the integrated tree. Calling mapManager.EnterNightMode() reproduces the recovered native sequence.",
+        "b__12_1, b__15_1, b__11_1, b__11_3 bodies are all confirmWindow.SetActive(false). b__15_0 body: fadeInOut.FadeOutAndLoadScene('Scenes/StartMenu').",
+        "GoHome/CloseShopForToday/GoToTitle IL bodies match the raw text verbatim; GoToTitle has only the dead [1829A67E6] ldnull/ceq/brtrue artifact before fadeInOut.FadeOutAndLoadScene('Scenes/StartMenu')."
+      ],
+      "hypotheses": [
+        "ShowGoHomeConfirm IL_0026-002a calls Debug.Log(object) with loc9 fed by an unresolved il2cpp_value_box marker; the boxed source operand was lost by Cpp2IL. Reconstructed as Debug.Log(nowPlayer._shopState) (the next recoverable PlayerData read in the same method), marked HYPOTHESIS in a code comment. Debug-only output; no gameplay or UI side effect.",
+        "ShowMaintainConfirm's O callback was written in the original C# as a lambda calling mapManager.EnterNightMode() after hiding confirmWindow; the recovered DLL IL shows the delegate to MapManager's <EnterNightMode>b__81_0 and the lost FadeInOut receiver because IL2CPP had inlined EnterNightMode. Raw newpass7's inline copy of the night-mode body matches MapManager.b__81_0 byte-for-byte and confirms the callback target."
+      ],
+      "removed_artifacts": [
+        "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [1829A67E0]\") + dead (nint)0 == 0 guard in ConfirmText",
+        "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\") + object message = default in ShowGoHomeConfirm",
+        "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v74 @ rbx_v3 (System.Object)+200]\") + ((FadeInOut)0).FadeThrough(onBlack) in ShowMaintainConfirm",
+        "Two Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [1829A67E6]\") + dead guards in ShowGoTitleConfirm lambda and GoToTitle",
+        "1 //IL_ warning comment and corrupted delegate-construction IL placeholders (__ldftn / _002Ector)"
+      ],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+      "baseline_sha256": "4ea4f8acd6919ac0206ae20cad28b5cfa6f3c01218a9bb2eb9b43d9caab704b2",
+      "raw_export_sha256": "4ea4f8acd6919ac0206ae20cad28b5cfa6f3c01218a9bb2eb9b43d9caab704b2",
+      "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+      "bytes": 4872,
+      "markers": 0
+    }
+  ],
+  "totals": {
+    "resolved_overrides": 1,
+    "baseline_errors_removed": 8,
+    "baseline_markers_removed": 6,
+    "baseline_errors": 13936,
+    "baseline_files_with_errors": 139,
+    "after_errors": 13928,
+    "after_files_with_errors": 138,
+    "after_files_zero_error": 250,
+    "after_files_zero_error_zero_markers": 227,
+    "other_file_deltas": 0,
+    "regressions": 0
+  },
+  "unresolved": [],
+  "notes": [
+    "ConfirmWindowManager.cs was one of the four marker-laden overrides reverted to raw in owner pass5 (ArinIdleTalk, ConfirmWindowManager, OrderMenuBuilder, DanaVoiceManager; see reports/taming/tam02.md). The stale agent-21 override (taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs on agent-21/help-tam02) still contains NoteDecompilerIssue markers and was explicitly excluded from merge; this slice is a clean replacement for that reverted file.",
+    "Compile evidence: taming/tam02/agent-18/compile_evidence.json. Only ConfirmWindowManager.cs changed among the 388 files; per-file error map identical for all other 387 files; marker counter drops 6 -> 0; full-tree Roslyn errors 13,936 -> 13,928, files with errors 139 -> 138, zero-error 249 -> 250, zero-error-zero-marker 226 -> 227.",
+    "Override is LF-only; manifest sha256 is sha256 of the exact committed bytes (git blob). Unity 6000.0.85f1 editor import/runtime execution is PENDING (not available on this host); Roslyn csc compile against Unity 6000.0.85f1 reference assemblies is the verification performed."
+  ]
+}

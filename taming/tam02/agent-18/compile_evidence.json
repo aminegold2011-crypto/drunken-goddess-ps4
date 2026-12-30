@@ -1,0 +1,111 @@
+{
+  "agent": 18,
+  "task": "tam02",
+  "helper": true,
+  "branch": "agent-18/help-tam02",
+  "baseline_tree": "C:\\taming\\integ3",
+  "baseline_description": "Owner agent-59 pass5 integrated tree: 388 .cs assembled from raw newpass7 export + owner overrides + wip_partial (matches owner report baseline: 13,936 errors / 139 files with errors / 249 zero-error / 226 zero-error-zero-marker; raw newpass7 baseline on this harness is 17,031 / 282).",
+  "compiler": "dotnet SDK 10.0.405 Roslyn csc.dll via compile_real.py (langversion 9.0, Unity 6000.0.85f1 refs2 240 refs + System.Runtime.CompilerServices.Unsafe.dll)",
+  "command_baseline": "python C:\\taming\\h\\compile_real.py --src C:\\taming\\integ3 --log C:\\taming\\base.log --json C:\\taming\\base.json",
+  "command_patched": "python C:\\taming\\h\\compile_real.py --src C:\\taming\\work --log C:\\taming\\work2.log --json C:\\taming\\work2.json",
+  "patched_tree": "C:\\taming\\work (copy of integ3 with only ConfirmWindowManager.cs replaced by the override)",
+  "override": {
+    "path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+    "target_path": "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+    "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+    "bytes": 4872,
+    "baseline_sha256": "4ea4f8acd6919ac0206ae20cad28b5cfa6f3c01218a9bb2eb9b43d9caab704b2",
+    "raw_sha256": "4ea4f8acd6919ac0206ae20cad28b5cfa6f3c01218a9bb2eb9b43d9caab704b2",
+    "raw_bytes": 5324,
+    "lf_only": true,
+    "markers_after": {
+      "count_NoteDecompilerIssue": 0,
+      "count_IL_comment": 0,
+      "count_Method_not_found": 0
+    }
+  },
+  "baseline_compile": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 240,
+    "errors": 13936,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+  },
+  "patched_compile": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 240,
+    "errors": 13928,
+    "files_with_errors": 138,
+    "files_zero_error": 250,
+    "files_zero_error_zero_markers": 227
+  },
+  "delta": {
+    "errors": -8,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1
+  },
+  "confirm_window_manager_before": {
+    "errors": 8,
+    "markers": 6,
+    "marker_breakdown": {
+      "NoteDecompilerIssue": 5,
+      "IL_comment": 1,
+      "Method_not_found": 0
+    },
+    "diagnostics": [
+      "C:\\taming\\integ3\\ConfirmWindowManager.cs(40,11): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)",
+      "C:\\taming\\integ3\\ConfirmWindowManager.cs(45,12): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)",
+      "C:\\taming\\integ3\\ConfirmWindowManager.cs(50,11): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)",
+      "C:\\taming\\integ3\\ConfirmWindowManager.cs(52,11): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)",
+      "C:\\taming\\integ3\\ConfirmWindowManager.cs(100,47): error CS0149: Method name expected",
+      "C:\\taming\\integ3\\ConfirmWindowManager.cs(106,38): error CS0103: The name '__ldftn' does not exist in the current context",
+      "C:\\taming\\integ3\\ConfirmWindowManager.cs(106,16): error CS1061: 'UnityAction' does not contain a definition for '_002Ector' and no accessible extension method '_002Ector' accepting a first argument of type 'UnityAction' could be found (are you missing a using directive or an assembly reference?)",
+      "C:\\taming\\integ3\\ConfirmWindowManager.cs(143,5): error CS0030: Cannot convert type 'int' to 'FadeInOut'"
+    ]
+  },
+  "confirm_window_manager_after": {
+    "errors": 0,
+    "markers": 0,
+    "diagnostics": []
+  },
+  "files_with_error_count_changes": {
+    "ConfirmWindowManager.cs": {
+      "before": 8,
+      "after": 0
+    }
+  },
+  "files_with_marker_count_changes": {
+    "ConfirmWindowManager.cs": {
+      "before": 6,
+      "after": 0
+    }
+  },
+  "per_code_changes": {
+    "CS0030": {
+      "before": 8244,
+      "after": 8243
+    },
+    "CS0103": {
+      "before": 13,
+      "after": 12
+    },
+    "CS0149": {
+      "before": 3,
+      "after": 2
+    },
+    "CS1061": {
+      "before": 1571,
+      "after": 1566
+    }
+  },
+  "regressions": [],
+  "notes": [
+    "Only ConfirmWindowManager.cs changed among 388 sources: per-file error map differs only for that file (8 -> 0) and marker counter (6 -> 0: 5 NoteDecompilerIssue calls + 1 //IL_ warning comment in the raw/integrated file).",
+    "All other 387 files have identical per-file error counts and marker counts; aggregate errors drop by exactly 8 (-CS1061 x5, -CS0030 x1, -CS0149 x1, -CS0103 x1) and files_with_errors drops by exactly 1.",
+    "Override file is LF-only (0 CRLF); sha256 equals the git blob sha256."
+  ]
+}

@@ -111,29 +111,11 @@ public class ConfirmWindowManager : MonoBehaviour
 		UnityAction onO = delegate
 		{
 			confirmWindow.SetActive(false);
-			Action onBlack = delegate
-			{
-				DataManager instance = DataManager.instance;
-				instance.nowPlayer.shopState = 2;
-				mapManager.SetLobbyForClosed();
-				mapManager.RefreshAfterMassageButtons();
-				Vector2 position = default(Vector2);
-				int bGMByPosition = mapManager.GetBGMByPosition(position);
-				if (bGMByPosition >= 0 && !mapManager.IsPlayingBGM(bGMByPosition))
-				{
-					mapManager.soundManager.PlayBGM(bGMByPosition);
-				}
-				if (ArinLobbyFlow.Instance != null)
-				{
-					ArinLobbyFlow.Instance.RefreshPlacement();
-				}
-				TimeSlotCard.Show();
-			};
-			// Cpp2IL lost the receiver field load ([v74 @ rbx_v3+200]) and emitted
-			// ((FadeInOut)0).FadeThrough(onBlack); recovered field is fadeInOut.
-			// The callback body is byte-for-byte the same as MapManager.EnterNightMode's
-			// onBlack lambda (MapManager.cs), whose IL target this delegate names.
-			fadeInOut.FadeThrough(onBlack);
+			// Recovered IL b__12_0 constructs Action(mapManager, MapManager::<EnterNightMode>b__81_0)
+			// (the native build inlined MapManager.EnterNightMode into this lambda; raw newpass7
+			// showed the inlined onBlack body and a lost FadeInOut receiver). Calling the public
+			// method is the exact source-level equivalent and uses MapManager's own fadeInOut.
+			mapManager.EnterNightMode();
 		};
 		UnityAction onX = delegate
 		{
