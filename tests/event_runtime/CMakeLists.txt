@@ -38,6 +38,7 @@ add_executable(dg_event_runtime_tests
   test_event_host_harness.cpp
   test_recovered_core_handlers.cpp
   test_recovered_bcs_handlers.cpp
+  test_recovered_cbs_control.cpp
   test_p17_agent29_vectors.cpp
   test_recovered_vm_agent29.cpp
   test_p17_agent24_bp.cpp
@@ -76,6 +77,8 @@ if(TARGET dg_eventscript_harness)
            COMMAND dg_eventscript_harness
                    --out "${CMAKE_CURRENT_BINARY_DIR}/eventscript_trace.jsonl")
 endif()
+add_test(NAME event_runtime.recovered_cbs_control
+         COMMAND dg_event_runtime_tests "--filter=event_cbs_recovered")
 add_test(NAME dg_event_runtime_tests.all COMMAND dg_event_runtime_tests)
 
 # p17 (agent-36) recovered BCS_ChobiCommand_* state-handler vectors + catalog.
