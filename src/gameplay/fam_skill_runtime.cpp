@@ -544,9 +544,10 @@ FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input) {
   std::int64_t delta = 0;
   int new_max = 0;
   if (input.cache_epoch == input.current_epoch && count >= input.cached_max) {
+    // Native 0x144df0c67..0x144df0c87 jge path skips both cache stores; the
+    // +0x670 cached max stays at cached_max (erratum D1, p87 agent-11).
     delta = count - input.cached_max;
-    new_max = static_cast<int>(
-        std::max<std::int64_t>(input.cached_max, count));
+    new_max = input.cached_max;
   } else {
     delta = 0;
     new_max = static_cast<int>(count);

@@ -35,7 +35,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 RAW_REL = "analysis/gameplay/extracted/data/game_levels.json"
 RAW_SHA256 = "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
 DOSSIER_REL = "analysis/gameplay/fam_runtime_recovered.json"
-DOSSIER_SHA256 = "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"
+DOSSIER_SHA256 = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
 INC_REL = "src/gameplay/p16_agent12_fam_levels_data.inc"
 
 WEIGHT_SCALING = {

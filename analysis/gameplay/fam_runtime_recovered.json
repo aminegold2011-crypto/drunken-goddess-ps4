@@ -482,7 +482,7 @@
   {
    "va": "0x144df0c30",
    "name": "GetRerollCost",
-   "semantics": "base=0x144df0f90(this) (0x144df0f90: level=0x144e0a880(Ctx), roundIdx=Ctx[+0x274]+1, base=0x144de6ab0(level,roundIdx) or 10, clamp>=0). count=max(edx,0). Epoch cache +0x66c/+0x670: if epoch matches and count>=cachedMax: delta=count-cachedMax, cachedMax=count; else delta=0,cachedMax=count,epoch=currentEpoch(+0x37c). free=max(0, 0x144e2da80(0x144df1a10(this))). effective=max(delta-free,0). Return scaler(effective*base, priceScale(+0x39c), diffMods.DrinkRerollCostMultiplier(+0x34)).",
+   "semantics": "base=0x144df0f90(this) (0x144df0f90: level=0x144e0a880(Ctx), roundIdx=Ctx[+0x274]+1, base=0x144de6ab0(level,roundIdx) or 10, clamp>=0). count=max(edx,0). Epoch cache +0x66c/+0x670: if epoch matches and count>=cachedMax: delta=count-cachedMax, no cache store (+0x66c/+0x670 unchanged; jge at 0x144df0c77 skips stores at 0x144df0c79/0x144df0c81); else delta=0,cachedMax=count,epoch=currentEpoch(+0x37c). free=max(0, 0x144e2da80(0x144df1a10(this))). effective=max(delta-free,0). Return scaler(effective*base, priceScale(+0x39c), diffMods.DrinkRerollCostMultiplier(+0x34)).",
    "args": "this, edx=changeCount",
    "returns": "int32 cost",
    "confidence": "confirmed_by_disassembly"
@@ -578,7 +578,7 @@
   {
    "va": "0x144e0b900",
    "name": "ResolveCurrentFamTableLevel",
-   "semantics": "If 0x144480680(Ctx) true return 0x144e0add0. If no manager or [manager+0x120]<=1 or [Ctx+0x19c]!=[manager+0x120] or [Ctx+0x274]+1==[Ctx+0x1dc] return 0x144e0add0. level=0x144e0aec0(Ctx); if level: round=0x144de6b00(level,[Ctx+0x274]+1); if round.FamTableLevel(+4)>=2 && >[Ctx+0x1d8] return 4. Else 0x144e0add0.",
+   "semantics": "If 0x144480680(Ctx) true return 0x144e0add0. If no manager or [manager+0x120]<=1 or [Ctx+0x19c]!=[manager+0x120] or [Ctx+0x274]+1==[Ctx+0x1dc] return 0x144e0add0. level=0x144e0aec0(Ctx); if level: round=0x144de6b00(level,[Ctx+0x274]+1); if round.InternalLevel(+0)>=2 && >[Ctx+0x1d8] return 4 (mov ecx,[rax] at 0x144e0b96f reads +0x0). Else 0x144e0add0.",
    "args": "Ctx",
    "returns": "int32 table level",
    "confidence": "confirmed_by_disassembly"
@@ -4443,7 +4443,7 @@
     "reroll_mult": 1.0,
     "expected_cost": 0,
     "expected_epoch": 1,
-    "expected_max": 0
+ "expected_max": 0
    },
    {
     "base_cost": 10,
@@ -4456,7 +4456,7 @@
     "reroll_mult": 1.0,
     "expected_cost": 10,
     "expected_epoch": 1,
-    "expected_max": 1
+ "expected_max": 0
    },
    {
     "base_cost": 10,
@@ -4469,7 +4469,7 @@
     "reroll_mult": 1.0,
     "expected_cost": 0,
     "expected_epoch": 1,
-    "expected_max": 2
+ "expected_max": 1
    },
    {
     "base_cost": 20,
@@ -4482,7 +4482,7 @@
     "reroll_mult": 1.5,
     "expected_cost": 15,
     "expected_epoch": 5,
-    "expected_max": 3
+ "expected_max": 2
    },
    {
     "base_cost": 20,
@@ -4495,7 +4495,7 @@
     "reroll_mult": 1.0,
     "expected_cost": 0,
     "expected_epoch": 5,
-    "expected_max": 1
+ "expected_max": 1
    },
    {
     "base_cost": 20,
@@ -4508,7 +4508,7 @@
     "reroll_mult": 1.0,
     "expected_cost": 0,
     "expected_epoch": 5,
-    "expected_max": 2
+ "expected_max": 2
    }
   ],
   "selector": [

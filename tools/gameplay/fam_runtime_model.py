@@ -426,8 +426,10 @@ def reroll_cost(
     base = max(int(base_cost), 0)
     count = max(int(change_count), 0)
     if cache_epoch == current_epoch and count >= cached_max:
+        # Native 0x144df0c67..0x144df0c87 jge path skips both cache stores:
+        # +0x670 (cached max) stays at cached_max (erratum D1, p87 agent-11).
         delta = count - cached_max
-        new_max = max(cached_max, count)
+        new_max = cached_max
     else:
         delta = 0
         new_max = count

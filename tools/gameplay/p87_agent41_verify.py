@@ -55,7 +55,7 @@ CATALOG_INC_REL = "src/gameplay/fam_skill_runtime_data.inc"
 
 # Pins recorded by a11's p87 conformance slice and the existing generator.
 PINNED_RAW_SHA = "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
-PINNED_DOSSIER_SHA = "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"
+PINNED_DOSSIER_SHA = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
 
 WEIGHT_SCALING = {
     "EBCS_FamSkillWeightScaling::None": 0,
