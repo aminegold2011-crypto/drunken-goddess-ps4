@@ -63,6 +63,7 @@ results:
 | Independent verifier (structural) | `verify_p95_bundle_agent27.py --root C:\dgps4-work\p95-a27-cand --expect-head 44401792... --fresh-verdict ... --observed-exit 2` -> **PASS 56/56** checks; manifest/components/verdict/signoff all internally consistent and structurally BLOCKED (not RELEASE_READY). |
 | Independent verifier (`--require-fresh-evidence`) | Same command plus `--require-fresh-evidence` and report checks (`--report reports/helpers/p95-agent-27.md --require-report-findings`) -> **FAIL 60/61**, sole failure `evidence_fresh_vs_current_tree`: verdict tree head `df88f5dd...` is an ancestor of candidate HEAD `44401792...`, but **926 files changed** after the verdict head (107 allowed evidence/report paths, **819 disallowed non-evidence paths** including `.gitattributes`, CMake, workflows, gameplay evidence/data, source/tests). The p85 evidence bundle was reused byte-identically and must not be presented as candidate-refreshed evidence. Saved as `analysis/release_gate/p95_candidate44401792_verify_agent27.json` (report checks passed at run time; report edits after that run only update prose/hash notes, and the freshness failure is independent of report content). |
 | Verifier negative controls | 45/45 unit tests OK; `--selftest` 19/19 cases OK. New freshness tests prove evidence/report-only commits after verdict head pass, while source changes, tracked dirty edits, and a divergent (non-ancestor) verdict head fail closed. |
+| Real positive control (p85 baseline) | Clean worktree `origin/agent-2/p85` @ `f32138b4` with fresh verdict + p85 report + `--require-fresh-evidence --expect-head f32138b4...` -> **61/61 PASS**; verdict head `df88f5dd` ancestor, allowed changes exactly `analysis/release_gate/final_verdict.json` + `reports/tasks/p85.md`, disallowed `[]`. Saved as `analysis/release_gate/p95_baseline_freshness_verify_agent27.json`. |
 
 Evidence note: the fresh verdict compares semantically equal to the committed p85
 verdict (ignoring dynamic tree label/head fields; fresh verdict JSON sha256
@@ -124,6 +125,11 @@ Branch `agent-27/help-p95` (based on `origin/main` `3adb269a`; additive files):
   verification result tied to `f32138b4`.
 - `analysis/release_gate/p95_baseline_fresh_verdict_agent27.json` - fresh gate
   rerun verdict on the clean baseline worktree.
+- `analysis/release_gate/p95_baseline_freshness_verify_agent27.json` - real
+  positive control for `--require-fresh-evidence` on clean p85 `f32138b4`:
+  61/61 checks PASS; verdict head `df88f5dd` is an ancestor with only
+  `analysis/release_gate/final_verdict.json` + `reports/tasks/p85.md` changed
+  after it (allowed), zero disallowed changes.
 - `analysis/release_gate/p95_candidate44401792_verify_agent27.json` - independent
   candidate-base verification (60/61 with report checks: all structural/report
   checks pass, freshness fails with 819 non-evidence changes after verdict head).
@@ -143,6 +149,10 @@ modified or committed.
   verifier structural mode 56/56 PASS, `--require-fresh-evidence` + report mode
   60/61 with `evidence_fresh_vs_current_tree` failing on 819 disallowed paths
   between `df88f5dd...` and `44401792...` (JSON evidence files above).
+- Real positive control on clean p85 `f32138b4` with `--require-fresh-evidence
+  --expect-head f32138b4...` + fresh verdict + p85 report: **61/61 PASS**;
+  freshness allows the two post-verdict evidence/report paths and rejects no
+  valid p85 baseline evidence.
 - `python tools\ps4\release_gate\verify_p95_bundle_agent27.py --selftest` →
   `SELFTEST 19/19 cases passed` (exit 0).
 - `python tools\ps4\release_gate\verify_p95_bundle_agent27.py --root
