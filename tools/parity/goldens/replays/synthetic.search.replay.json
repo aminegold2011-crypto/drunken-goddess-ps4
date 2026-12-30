@@ -1,0 +1,215 @@
+{
+  "description": "SYNTHETIC fixture (not game evidence): search mode tab/query/result fixture.",
+  "evidence": "harness self-test vector; values are chosen fixtures, not captured from the original game or the port",
+  "id": "synthetic.search",
+  "producer": "synthetic-vector",
+  "provenance": "synthetic-unit-vector",
+  "scenario": "search",
+  "schema": "dg-parity-replay-v1",
+  "screens": [
+    "boot",
+    "title",
+    "menu",
+    "search"
+  ],
+  "summary": {
+    "counters": {
+      "items_found": 1,
+      "query_chars": 7,
+      "ticks": 120
+    },
+    "final_screen": "menu",
+    "result": "ok",
+    "tick": 119,
+    "type": "summary"
+  },
+  "tick_rate": 60,
+  "ticks": 120,
+  "vector": [
+    {
+      "phase": "enter",
+      "raw": "boot_checks",
+      "screen": "boot",
+      "stack_depth": 1,
+      "tick": 0,
+      "type": "state"
+    },
+    {
+      "phase": "exit",
+      "raw": "boot_checks",
+      "screen": "boot",
+      "tick": 8,
+      "type": "state"
+    },
+    {
+      "from": "boot",
+      "phase": "enter",
+      "raw": "title",
+      "screen": "title",
+      "stack_depth": 1,
+      "tick": 8,
+      "type": "state"
+    },
+    {
+      "phase": "exit",
+      "raw": "title",
+      "screen": "title",
+      "tick": 16,
+      "type": "state"
+    },
+    {
+      "from": "title",
+      "phase": "enter",
+      "raw": "main_menu",
+      "screen": "menu",
+      "stack_depth": 2,
+      "tick": 16,
+      "type": "state"
+    },
+    {
+      "action": "OpenSearch",
+      "action_set": "MenuControls",
+      "device": "action",
+      "state": "press",
+      "tick": 24,
+      "type": "input"
+    },
+    {
+      "phase": "exit",
+      "raw": "main_menu",
+      "screen": "menu",
+      "tick": 25,
+      "type": "state"
+    },
+    {
+      "from": "menu",
+      "phase": "enter",
+      "raw": "search",
+      "screen": "search",
+      "stack_depth": 2,
+      "tick": 25,
+      "type": "state"
+    },
+    {
+      "data": {
+        "tab": "fixture_tab"
+      },
+      "name": "search.opened",
+      "tick": 26,
+      "type": "event"
+    },
+    {
+      "screen": "search",
+      "tick": 28,
+      "type": "ui",
+      "visible": true,
+      "widget": "SearchRoot"
+    },
+    {
+      "focus": true,
+      "screen": "search",
+      "tick": 30,
+      "type": "ui",
+      "value": 0,
+      "widget": "SearchTabs"
+    },
+    {
+      "action": "TabRight",
+      "action_set": "SearchControls",
+      "device": "action",
+      "state": "press",
+      "tick": 34,
+      "type": "input"
+    },
+    {
+      "focus": true,
+      "screen": "search",
+      "tick": 36,
+      "type": "ui",
+      "value": 1,
+      "widget": "SearchTabs"
+    },
+    {
+      "device": "keyboard",
+      "key": "Right",
+      "state": "hold",
+      "tick": 40,
+      "type": "input"
+    },
+    {
+      "action": "MoveRight",
+      "action_set": "SearchControls",
+      "device": "action",
+      "state": "hold",
+      "tick": 41,
+      "type": "input"
+    },
+    {
+      "data": {
+        "cursor": 1,
+        "query": "fixture"
+      },
+      "name": "search.query_changed",
+      "tick": 44,
+      "type": "event"
+    },
+    {
+      "bits": 32,
+      "draw": 1,
+      "stream": "search",
+      "tick": 50,
+      "type": "rng",
+      "value": 3735928559
+    },
+    {
+      "data": {
+        "item": "synthetic_item_01",
+        "slot": 0
+      },
+      "name": "search.item_found",
+      "tick": 52,
+      "type": "event"
+    },
+    {
+      "focus": true,
+      "screen": "search",
+      "tick": 53,
+      "type": "ui",
+      "value": "synthetic_item_01",
+      "visible": true,
+      "widget": "ResultGrid"
+    },
+    {
+      "screen": "search",
+      "text": "synthetic fixture detail",
+      "tick": 60,
+      "type": "ui",
+      "visible": true,
+      "widget": "ItemDetail"
+    },
+    {
+      "phase": "exit",
+      "raw": "search",
+      "screen": "search",
+      "tick": 90,
+      "type": "state"
+    },
+    {
+      "from": "search",
+      "phase": "enter",
+      "raw": "main_menu",
+      "screen": "menu",
+      "stack_depth": 2,
+      "tick": 90,
+      "type": "state"
+    },
+    {
+      "data": {
+        "items_found": 1
+      },
+      "name": "search.closed",
+      "tick": 91,
+      "type": "event"
+    }
+  ]
+}
