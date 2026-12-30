@@ -42,6 +42,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -459,6 +460,108 @@ def verify_run_dir(run_dir: Path):
 # core verification
 # ---------------------------------------------------------------------------
 
+def _git(root: Path, *args: str):
+    """Run git in root; return (rc, stdout, stderr). Never raises."""
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), *args],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=60,
+        )
+        return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        return 127, "", f"{type(exc).__name__}: {exc}"
+
+
+def evidence_allowed_after_verdict(rel: str) -> bool:
+    """Paths that may legitimately be committed after evidence generation.
+
+    The verdict tree head is the clean code tree the gate ran on.  Only the
+    evidence bundle / verdict / sign-off / task reports may be committed after
+    that point; any source, build, test, workflow or data change means the
+    committed evidence predates real candidate code and is stale.
+    """
+    if not safe_rel(rel):
+        return False
+    return (
+        rel.startswith("analysis/release_gate/")
+        or rel.startswith("reports/")
+        or rel == "docs/ps4/release_signoff.md"
+    )
+
+
+def check_evidence_freshness(root: Path, verdict_tree_head, expect_head=None):
+    """Prove the committed evidence was generated from (or immediately before
+    evidence/report-only commits on) the current candidate tree."""
+    res = {
+        "checked": True,
+        "ok": False,
+        "errors": [],
+        "verdict_tree_head": verdict_tree_head,
+        "current_head": None,
+        "expected_head": expect_head,
+        "is_ancestor": None,
+        "changed_after_verdict": [],
+        "disallowed_changes": [],
+        "allowed_changes": [],
+        "worktree_dirty": None,
+    }
+    errors = res["errors"]
+    if not isinstance(verdict_tree_head, str) or HEX40_RE.match(verdict_tree_head.lower()) is None:
+        errors.append(f"verdict tree.head invalid: {verdict_tree_head!r}")
+        return res
+    if expect_head is not None and (
+        not isinstance(expect_head, str) or HEX40_RE.match(expect_head.lower()) is None
+    ):
+        errors.append(f"expect_head invalid: {expect_head!r}")
+        return res
+    vhead = verdict_tree_head.lower()
+    rc, out, err = _git(root, "rev-parse", "HEAD")
+    if rc != 0:
+        errors.append(f"cannot derive candidate HEAD: {err or out}")
+        return res
+    current_head = out.lower()
+    res["current_head"] = current_head
+    rc, out, err = _git(root, "cat-file", "-e", vhead + "^{commit}")
+    if rc != 0:
+        errors.append(f"verdict tree.head {vhead} not a commit in candidate repo")
+        return res
+    rc, out, err = _git(root, "merge-base", "--is-ancestor", vhead, current_head)
+    if rc != 0:
+        res["is_ancestor"] = False
+        errors.append(f"verdict tree.head {vhead} is not an ancestor of HEAD {current_head}")
+        return res
+    res["is_ancestor"] = True
+    rc, out, err = _git(root, "diff", "--name-only", f"{vhead}..{current_head}")
+    if rc != 0:
+        errors.append(f"cannot diff verdict head..HEAD: {err or out}")
+        return res
+    changed = [line.strip() for line in out.splitlines() if line.strip()]
+    res["changed_after_verdict"] = changed
+    res["allowed_changes"] = [p for p in changed if evidence_allowed_after_verdict(p)]
+    res["disallowed_changes"] = [p for p in changed if not evidence_allowed_after_verdict(p)]
+    if res["disallowed_changes"]:
+        errors.append(
+            "evidence predates non-evidence changes after verdict tree head: "
+            + ", ".join(res["disallowed_changes"][:10])
+        )
+    rc, status_out, err = _git(root, "status", "--porcelain", "--untracked-files=no")
+    if rc != 0:
+        errors.append(f"cannot check worktree cleanliness: {err or status_out}")
+    else:
+        dirty_lines = [line for line in status_out.splitlines() if line.strip()]
+        res["worktree_dirty"] = bool(dirty_lines)
+        if dirty_lines:
+            errors.append(f"candidate worktree has tracked modifications: {dirty_lines[:5]}")
+    if expect_head is not None and current_head != expect_head.lower():
+        # The expected head is the *candidate* tip; evidence generated on an
+        # ancestor is allowed only when the remaining commits are evidence/report
+        # only (already checked above), but the tip itself must match.
+        errors.append(f"candidate HEAD {current_head} != expected head {expect_head.lower()}")
+    res["ok"] = not errors
+    return res
+
+
 def verify_root(
     root: Path,
     *,
@@ -472,6 +575,7 @@ def verify_root(
     report_path: Path | None = None,
     min_report_bytes: int = 400,
     require_report_findings: bool = False,
+    require_fresh_evidence: bool = False,
 ):
     root = Path(root)
     verdict_path = Path(verdict_path) if verdict_path else root / "analysis" / "release_gate" / "final_verdict.json"
@@ -542,6 +646,17 @@ def verify_root(
     )
     summary["verdict_tree_head"] = head
     summary["verdict_tree_branch"] = tree.get("branch")
+
+    if require_fresh_evidence:
+        fresh_ev = check_evidence_freshness(root, head, expect_head=expect_head)
+        summary["evidence_freshness"] = fresh_ev
+        checks.add(
+            "evidence_fresh_vs_current_tree",
+            fresh_ev["ok"],
+            "; ".join(fresh_ev["errors"]) if fresh_ev["errors"]
+            else f"verdict_head={fresh_ev['verdict_tree_head']} head={fresh_ev['current_head']} "
+                 f"allowed_after={len(fresh_ev['allowed_changes'])}",
+        )
 
     # evidence_integrity binding of signoff
     inputs = verdict_obj.get("inputs") if isinstance(verdict_obj.get("inputs"), dict) else {}
@@ -1667,7 +1782,11 @@ def main(argv=None) -> int:
     parser.add_argument("--run-dir", default=None,
                         help="device evidence run directory to verify (fallback: path in verdict)")
     parser.add_argument("--expect-head", default=None,
-                        help="expected 40-hex candidate commit for the fresh verdict clean-tree check")
+                        help="expected 40-hex candidate commit (fresh verdict clean-tree check; "
+                             "with --require-fresh-evidence also the candidate HEAD tip)")
+    parser.add_argument("--require-fresh-evidence", action="store_true",
+                        help="fail if the committed verdict tree.head is not an ancestor of the "
+                             "candidate HEAD or if non-evidence/report files changed after it")
     parser.add_argument("--observed-exit", type=int, default=None,
                         help="exit code observed from the committed verdict's gate run")
     parser.add_argument("--report", default=None, help="optional task/helper report file to check")
@@ -1695,6 +1814,7 @@ def main(argv=None) -> int:
         report_path=Path(args.report) if args.report else None,
         min_report_bytes=args.min_report_bytes,
         require_report_findings=args.require_report_findings,
+        require_fresh_evidence=args.require_fresh_evidence,
     )
     if args.json_out:
         write_json(Path(args.json_out), result)

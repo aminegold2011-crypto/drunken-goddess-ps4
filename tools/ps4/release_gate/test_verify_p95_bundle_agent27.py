@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -22,6 +23,26 @@ def dump(path: Path, obj) -> None:
 
 def fail_ids(result):
     return {f["id"] for f in result["failures"]}
+
+
+def git(root: Path, *args: str) -> str:
+    proc = subprocess.run(
+        ["git", "-C", str(root), *args],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
+    )
+    if proc.returncode != 0:
+        raise AssertionError(f"git {' '.join(args)} failed: {proc.stderr or proc.stdout}")
+    return proc.stdout.strip()
+
+
+def git_init(root: Path) -> str:
+    git(root, "init", "-q")
+    git(root, "config", "user.email", "p95-test@example.invalid")
+    git(root, "config", "user.name", "p95 agent27 tests")
+    git(root, "config", "core.autocrlf", "false")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "fixture baseline")
+    return git(root, "rev-parse", "HEAD")
 
 
 class VerifyP95BundleAgent27Tests(unittest.TestCase):
@@ -457,6 +478,76 @@ class VerifyP95BundleAgent27Tests(unittest.TestCase):
         ids = fail_ids(res)
         self.assertIn("report_min_bytes", ids)
         self.assertIn("report_headings", ids)
+
+    # ---- evidence freshness vs candidate tree head (negative controls) -----
+    def _commit_verdict_anchored_at(self, fx, baseline_head):
+        vdoc = load(fx["verdict_path"])
+        vdoc["tree"]["head"] = baseline_head
+        dump(fx["verdict_path"], vdoc)
+        rp = fx["root"] / "reports" / "tasks" / "p95.md"
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text("## Summary\n## Changes\n## Verification\n" + ("x" * 500), encoding="utf-8")
+        git(fx["root"], "add", "-A")
+        git(fx["root"], "commit", "-q", "-m", "evidence and report only")
+        return git(fx["root"], "rev-parse", "HEAD")
+
+    def test_evidence_fresh_when_only_evidence_report_committed_after_verdict_head(self):
+        fx = self.fixture("ev_fresh", "blocked")
+        baseline = git_init(fx["root"])
+        tip = self._commit_verdict_anchored_at(fx, baseline)
+        res = v.verify_root(fx["root"], require_fresh_evidence=True, expect_head=tip)
+        self.assertTrue(res["overall_pass"], res["failures"])
+        fr = res["summary"]["evidence_freshness"]
+        self.assertTrue(fr["ok"])
+        self.assertTrue(fr["is_ancestor"])
+        self.assertIn("analysis/release_gate/final_verdict.json", fr["allowed_changes"])
+        self.assertIn("reports/tasks/p95.md", fr["allowed_changes"])
+        self.assertEqual(fr["disallowed_changes"], [])
+
+    def test_evidence_stale_when_source_changes_after_verdict_head_fails(self):
+        fx = self.fixture("ev_stale", "blocked")
+        baseline = git_init(fx["root"])
+        self._commit_verdict_anchored_at(fx, baseline)
+        src = fx["root"] / "src" / "main.cpp"
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text("int main() { return 0; }\n", encoding="utf-8")
+        git(fx["root"], "add", "-A")
+        git(fx["root"], "commit", "-q", "-m", "real candidate code after old evidence")
+        res = v.verify_root(fx["root"], require_fresh_evidence=True)
+        self.assertFalse(res["overall_pass"])
+        self.assertIn("evidence_fresh_vs_current_tree", fail_ids(res))
+        fr = res["summary"]["evidence_freshness"]
+        self.assertIn("src/main.cpp", fr["disallowed_changes"])
+
+    def test_evidence_freshness_fails_on_dirty_worktree(self):
+        fx = self.fixture("ev_dirty", "blocked")
+        baseline = git_init(fx["root"])
+        self._commit_verdict_anchored_at(fx, baseline)
+        src = fx["root"] / "src" / "main.cpp"
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text("int main() { return 1; }\n", encoding="utf-8")
+        git(fx["root"], "add", "-A")
+        res = v.verify_root(fx["root"], require_fresh_evidence=True)
+        self.assertFalse(res["overall_pass"])
+        self.assertIn("evidence_fresh_vs_current_tree", fail_ids(res))
+        self.assertTrue(res["summary"]["evidence_freshness"]["worktree_dirty"])
+
+    def test_evidence_freshness_fails_for_non_ancestor_verdict_head(self):
+        fx = self.fixture("ev_divergent", "blocked")
+        baseline = git_init(fx["root"])
+        git(fx["root"], "checkout", "-q", "--orphan", "other")
+        other_file = fx["root"] / "src" / "other.cpp"
+        other_file.parent.mkdir(parents=True, exist_ok=True)
+        other_file.write_text("int other() { return 2; }\n", encoding="utf-8")
+        git(fx["root"], "add", "-A")
+        git(fx["root"], "commit", "-q", "-m", "divergent branch commit")
+        divergent = git(fx["root"], "rev-parse", "HEAD")
+        git(fx["root"], "checkout", "-q", baseline)
+        self._commit_verdict_anchored_at(fx, divergent)
+        res = v.verify_root(fx["root"], require_fresh_evidence=True)
+        self.assertFalse(res["overall_pass"])
+        self.assertIn("evidence_fresh_vs_current_tree", fail_ids(res))
+        self.assertFalse(res["summary"]["evidence_freshness"]["is_ancestor"])
 
     # ---- selftest + CLI ----------------------------------------------------
     def test_selftest_passes(self):
