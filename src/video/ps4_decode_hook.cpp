@@ -3,6 +3,7 @@
 #include <utility>
 
 #include "ps4_ffmpeg_hook.h"
+#include "ps4_openh264_hook.h"
 
 namespace dg::video {
 namespace {
@@ -128,6 +129,13 @@ Ps4VideoBackendAvailability queryPs4VideoBackendAvailability() {
             "(DG_VIDEO_ENABLE_FFMPEG=ON)"
           : "DG_VIDEO_ENABLE_FFMPEG=OFF: FFmpeg software decode hook not "
             "compiled in this build";
+  availability.softwareOpenH264 = ps4OpenH264HookCompiled();
+  availability.softwareOpenH264Detail =
+      availability.softwareOpenH264
+          ? "OpenH264 v2.6.0 software decode hook + in-tree MP4 demuxer "
+            "compiled in (DG_VIDEO_ENABLE_OPENH264=ON)"
+          : "DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not "
+            "compiled in this build";
   availability.hardwareVideodec2 = false;
   availability.hardwareDetail =
       "hardware sceVideodec2 unavailable/unproven: OpenOrbis Videodec2.h "
@@ -142,15 +150,22 @@ Ps4VideoBackendAvailability queryPs4VideoBackendAvailability() {
 }
 
 std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook() {
-#if defined(__ORBIS__) || defined(__PS4__) || defined(DG_TARGET_PS4)
+#if defined(DG_VIDEO_ENABLE_OPENH264) && DG_VIDEO_ENABLE_OPENH264
+  // A real software decoder is compiled in: the default factory uses the
+  // selection policy on every platform so playback never lands on the stub.
+  auto hook = createPs4VideoDecodeHook(Ps4DecodeBackend::Auto, true);
+  if (hook) {
+    return hook;
+  }
+#elif defined(__ORBIS__) || defined(__PS4__) || defined(DG_TARGET_PS4)
   auto hook = createPs4VideoDecodeHook(Ps4DecodeBackend::Auto, true);
   if (hook) {
     return hook;
   }
 #endif
-  // Host build default stays the deterministic diagnostic stub expected by
-  // existing tests and CI; explicit selection is available through the
-  // overload above and queryPs4VideoBackendAvailability().
+  // Host build without a compiled software decoder keeps the deterministic
+  // diagnostic stub expected by existing tests and CI; explicit selection is
+  // available through the overload above and queryPs4VideoBackendAvailability().
   return std::make_unique<Ps4DecodeHookStub>();
 }
 
@@ -167,6 +182,16 @@ std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook(
     }
     return std::make_unique<Ps4UnavailableDecodeHook>(
         "software-ffmpeg was selected but createPs4FfmpegDecodeHook() "
+        "returned null: " +
+        selection.reason);
+  }
+  if (selection.backend == Ps4DecodeBackend::SoftwareOpenH264) {
+    auto hook = createPs4OpenH264DecodeHook();
+    if (hook) {
+      return hook;
+    }
+    return std::make_unique<Ps4UnavailableDecodeHook>(
+        "software-openh264 was selected but createPs4OpenH264DecodeHook() "
         "returned null: " +
         selection.reason);
   }

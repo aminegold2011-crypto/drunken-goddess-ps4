@@ -24,6 +24,12 @@ set(DG_FFMPEG_LIBRARY_DIR "" CACHE PATH
     "FFmpeg library directory")
 set(DG_FFMPEG_EXTRA_LINK_LIBRARIES "" CACHE STRING
     "Extra linker libraries/flags required by static FFmpeg dependencies")
+option(DG_VIDEO_ENABLE_OPENH264
+       "Compile the self-contained OpenH264 software video decode hook" OFF)
+set(DG_OPENH264_INCLUDE_DIR "" CACHE PATH
+    "OpenH264 include directory (contains codec_api.h)")
+set(DG_OPENH264_LIBRARY "" CACHE STRING
+    "OpenH264 static library path(s) (semicolon-separated list allowed)")
 
 if(NOT TARGET dg_video)
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/video

@@ -102,4 +102,17 @@ if(DG_RENDER_PS4_GNM_BUILD)
   if(DEFINED PS4_EXTRA_LINK_LIBRARIES AND PS4_EXTRA_LINK_LIBRARIES)
     target_link_libraries(dg_ps4_video_smoke PRIVATE ${PS4_EXTRA_LINK_LIBRARIES})
   endif()
+else()
+  # Host twin of the PS4 video smoke driver (p25): same source, Software
+  # renderer backend (--backend software) and the compiled software decode
+  # hook when DG_VIDEO_ENABLE_OPENH264=ON. Used by host validation/CTest; the
+  # PS4 target above keeps the real GCM backend and the same executable name
+  # as the console artifact.
+  add_executable(dg_ps4_video_smoke_host ps4/ps4_video_smoke_main.cpp)
+  target_link_libraries(dg_ps4_video_smoke_host PRIVATE dg_render)
+  if(MSVC)
+    target_compile_options(dg_ps4_video_smoke_host PRIVATE /W4 /permissive-)
+  else()
+    target_compile_options(dg_ps4_video_smoke_host PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
 endif()
