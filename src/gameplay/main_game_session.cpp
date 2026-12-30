@@ -7,6 +7,8 @@
 // against the evidence table.
 #include "gameplay/main_game_session.h"
 
+#include "gameplay/p16_agent12_fam_session.h"
+
 #include <algorithm>
 #include <iomanip>
 #include <optional>
@@ -14,6 +16,8 @@
 #include <utility>
 
 namespace dg::gameplay::session {
+
+namespace fam_session = p16_agent12;
 
 // ---------------------------------------------------------------------------
 // Names / evidence tables
@@ -732,6 +736,24 @@ bar::RuleContext make_rule_context(const SessionContext& ctx) {
     return rc;
 }
 
+// p16 agent-12: build the recovered-selector input from the session mirror.
+// Session RNG is host SplitMix64 (bar::DeterministicRng), not native CRT rand();
+// two draws are mapped to 15-bit selector rolls for the combo gate and the
+// weighted pick. This bridge is isolated here and documented as a host policy
+// (native seedless rand() cannot be replayed).
+fam_session::FamSessionSelectionInput make_fam_selection_input(SessionContext& ctx) {
+    fam_session::FamSessionSelectionInput input;
+    input.game_level_index = ctx.game_level_index;
+    input.difficulty_hard =
+        ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;
+    input.fam_intoxication = ctx.fam_intoxication;
+    input.fam_alcohol_max = ctx.fam_alcohol_max;
+    input.unlocked_drink_ids = ctx.unlocked_drinks;
+    input.rand15_combo = static_cast<int>(ctx.rng.next_u64() & 0x7FFFu);
+    input.rand15_single = static_cast<int>(ctx.rng.next_u64() & 0x7FFFu);
+    return input;
+}
+
 void setup_drink_deck(SessionContext& ctx, StateMachine& sm, std::string_view state) {
     const bar::RulesCatalog& catalog = ctx.rules_catalog();
     bar::DeckBuildResult res = bar::build_turn_glasses(catalog, make_rule_context(ctx),
@@ -1236,10 +1258,10 @@ public:
             ctx.presentation->play_sequence("Fam_Idle");
         }
         ctx.record("play_sequence", name(), sm.tick_index(), "Fam_Idle (PlayFamAnimaiton)");
-        const bar::RulesCatalog& catalog = ctx.rules_catalog();
-        const bar::RuleContext rc = make_rule_context(ctx);
-        const bar::FamRuleSelection selection =
-            bar::select_fam_rule(catalog, rc, ctx.rng, ctx.rule_hooks);
+        // p16 agent-12: recovered selector 0x144df6270 over cooked per-level
+        // decks; replaces bar::select_fam_rule on the default session path.
+        const fam_session::FamSessionSelectionResult selection =
+            fam_session::select_fam_session_skill(make_fam_selection_input(ctx));
         if (selection.ok) {
             ctx.pending_next_fam_skill = selection.rule_id;
             ctx.record("select_random_fam_skill", name(), sm.tick_index(),
@@ -1262,9 +1284,11 @@ public:
                              ctx.policies.accept_fam_rule_suggestion(ctx, selection.rule_id));
         if (accept) {
             const int rule_id = selection.rule_id;
-            const bar::FamActivationResult activation =
-                bar::apply_fam_rule_activation(catalog, rule_id, ctx.fam_intoxication,
-                                               ctx.rule_hooks);
+            // p16 agent-12: recovered ApplyFamSkill activation (rule 0006
+            // halving; other effect bodies remain gap 1).
+            const fam_session::FamSessionActivationResult activation =
+                fam_session::apply_fam_session_rule_activation(
+                    rule_id, ctx.fam_intoxication, ctx.rule_hooks.divide_round);
             ctx.fam_intoxication = activation.fam_intoxication_after;
             ctx.active_fam_rule_id = rule_id;
             ctx.current_fam_skill = rule_id;
@@ -1700,8 +1724,10 @@ public:
         input.player_level = ctx.progress->player_level();
         input.overkill_excess = ctx.overkill_excess;
         input.difficulty = ctx.progress->difficulty();
+        // p16 agent-12: recovered item effect magnitude (MultiplyCostCoin)
+        // replaces bar::describe_fam_rule on the default session path.
         input.fam_rule_coin_multiplier =
-            bar::describe_fam_rule(ctx.rules_catalog(), ctx.active_fam_rule_id).coin_multiplier;
+            fam_session::fam_session_rule_coin_multiplier(ctx.active_fam_rule_id);
         input.has_miser_soul = ctx.has_miser_soul;
         const scoring::VictoryCoinReward reward =
             scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks);

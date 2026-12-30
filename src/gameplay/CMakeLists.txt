@@ -104,9 +104,13 @@ endif()
 
 # r15 main-game session controller (b05 states on the d08 StateMachine; links
 # dg_core_state + dg_bar_rules from src/CMakeLists.txt and dg_scoring above).
-if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring)
+# p16 agent-12 adds the isolated recovered-Fam session adapter
+# (p16_agent12_fam_session.cpp) over dg_fam_runtime's recovered skill runtime.
+if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring
+   AND TARGET dg_fam_runtime)
   add_library(dg_gameplay_session STATIC
     main_game_session.cpp
+    p16_agent12_fam_session.cpp
   )
   add_library(dg::gameplay::session ALIAS dg_gameplay_session)
   target_include_directories(dg_gameplay_session PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -117,6 +121,7 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring)
       dg_core_state
       dg_bar_rules
       dg_scoring
+      dg_fam_runtime
     PRIVATE
       dg_warnings
   )

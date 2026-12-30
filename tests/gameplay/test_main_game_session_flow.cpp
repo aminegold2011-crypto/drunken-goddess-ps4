@@ -9,6 +9,7 @@
 
 #include "gameplay/bar_rules.h"
 #include "gameplay/main_game_session.h"
+#include "gameplay/p16_agent12_fam_session.h"
 #include "gameplay_test_runner.h"
 #include "session_test_helpers.h"
 #include "test_harness.h"
@@ -626,8 +627,12 @@ DG_TEST(r15_suggest_change_rules_paths) {
         DG_CHECK_EQ(ctx.fam_rule_gauge, 0);
         DG_CHECK(!ctx.fam_rule_gauge_trigger_due);
         DG_CHECK(!ctx.forced_next_turn);
-        const bar::FamActivationResult activation = bar::apply_fam_rule_activation(
-            bar::default_catalog(), rule, 10, ctx.rule_hooks);
+        // p16 agent-12: default session path activates via the recovered-Fam
+        // adapter, not bar::apply_fam_rule_activation.
+        const p16_agent12::FamSessionActivationResult activation =
+            p16_agent12::apply_fam_session_rule_activation(rule, 10,
+                                                           ctx.rule_hooks.divide_round);
+        DG_CHECK(activation.valid);
         DG_CHECK_EQ(ctx.fam_intoxication, activation.fam_intoxication_after);
         DG_CHECK(trace_has(ctx, "play_sequence", "SuggestChangeRules",
                            "Fam_Idle (PlayFamAnimaiton)"));

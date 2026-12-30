@@ -137,6 +137,18 @@ if(TARGET dg_gameplay_session)
     dg_warnings)
 endif()
 
+# p16 agent-12 recovered-Fam session adapter tests (new files only).
+if(TARGET dg_gameplay_session AND TARGET dg_fam_runtime)
+  add_executable(dg_p16_agent12_fam_session_test
+    p16_agent12_fam_session_test.cpp)
+  target_include_directories(dg_p16_agent12_fam_session_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_p16_agent12_fam_session_test PRIVATE
+    dg_gameplay_session
+    dg_fam_runtime
+    dg_warnings)
+endif()
+
 # p16 agent-51 independent search/collection conformance harness (new files
 # only). The target auto-enables once the recovered native_* search API exists
 # in gameplay/search_collection.h; it is a safe no-op on branches without it.
@@ -236,5 +248,9 @@ if(NOT DG_TARGET_PS4)
   endif()
   if(TARGET dg_gameplay_session_tests)
     add_test(NAME gameplay.session_controller COMMAND dg_gameplay_session_tests)
+  endif()
+  if(TARGET dg_p16_agent12_fam_session_test)
+    add_test(NAME gameplay.p16_agent12_fam_session
+      COMMAND dg_p16_agent12_fam_session_test)
   endif()
 endif()
