@@ -1,0 +1,1235 @@
+{
+  "schema": "dg.loc-coverage/1",
+  "generator": {
+    "path": "tools/text/loc_coverage.py",
+    "version": "1.0"
+  },
+  "table": {
+    "keys": 39,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "es-419",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "pl",
+      "pt-BR",
+      "ru",
+      "th",
+      "tr",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "values": 585,
+    "controls_skipped": [
+      "U+000A"
+    ],
+    "format": "dg-loc-compact",
+    "source": {
+      "name": "localization_extract_subset.compact.json",
+      "sha256": "1addcccc4a48d3c2ca56780a6d245e97d5826d5359e373ca46fba43e35159d7d"
+    }
+  },
+  "font_manifest": {
+    "faces": 17,
+    "roles": [
+      "heading",
+      "main"
+    ],
+    "languages": 15
+  },
+  "results": {
+    "de": {
+      "mapped": true,
+      "culture_id": "de",
+      "table_code": "de",
+      "stack_key": "default",
+      "required_codepoints": 87,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 87,
+          "covered_codepoints": 87,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 72
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 87,
+          "covered_codepoints": 87,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 72
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "en": {
+      "mapped": true,
+      "culture_id": "en",
+      "table_code": "en",
+      "stack_key": "en",
+      "required_codepoints": 87,
+      "roles": {
+        "heading": {
+          "stack_key": "en",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 87,
+          "covered_codepoints": 87,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 72
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "en",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 87,
+          "covered_codepoints": 87,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 72
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "es": {
+      "mapped": true,
+      "culture_id": "es-ES",
+      "table_code": "es",
+      "stack_key": "default",
+      "required_codepoints": 91,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 91,
+          "covered_codepoints": 91,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 76
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 91,
+          "covered_codepoints": 91,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 76
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "es-419": {
+      "mapped": true,
+      "culture_id": "es-419",
+      "table_code": "es-419",
+      "stack_key": "default",
+      "required_codepoints": 89,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 89,
+          "covered_codepoints": 89,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 74
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 89,
+          "covered_codepoints": 89,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 74
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "fr": {
+      "mapped": true,
+      "culture_id": "fr",
+      "table_code": "fr",
+      "stack_key": "default",
+      "required_codepoints": 91,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 91,
+          "covered_codepoints": 91,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 76
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 91,
+          "covered_codepoints": 91,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 76
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "it": {
+      "mapped": true,
+      "culture_id": "it",
+      "table_code": "it",
+      "stack_key": "default",
+      "required_codepoints": 89,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 89,
+          "covered_codepoints": 89,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 74
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 89,
+          "covered_codepoints": 89,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 74
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "ja": {
+      "mapped": true,
+      "culture_id": "ja",
+      "table_code": "ja",
+      "stack_key": "ja",
+      "required_codepoints": 187,
+      "roles": {
+        "heading": {
+          "stack_key": "ja",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_jp_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 187,
+          "covered_codepoints": 187,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 57
+            },
+            {
+              "face": "noto_serif_jp_black",
+              "codepoints": 123
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "ja",
+          "stack_faces": [
+            "oswald_medium",
+            "shippori_antique_b1_regular",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 187,
+          "covered_codepoints": 187,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 57
+            },
+            {
+              "face": "shippori_antique_b1_regular",
+              "codepoints": 123
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 4
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "ko": {
+      "mapped": true,
+      "culture_id": "ko",
+      "table_code": "ko",
+      "stack_key": "default",
+      "required_codepoints": 189,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 189,
+          "covered_codepoints": 189,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 59
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 126
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 189,
+          "covered_codepoints": 189,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 59
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 127
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "pl": {
+      "mapped": true,
+      "culture_id": "pl",
+      "table_code": "pl",
+      "stack_key": "default",
+      "required_codepoints": 93,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 93,
+          "covered_codepoints": 93,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 78
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 93,
+          "covered_codepoints": 93,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 78
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "pt-BR": {
+      "mapped": true,
+      "culture_id": "pt-BR",
+      "table_code": "pt-br",
+      "stack_key": "default",
+      "required_codepoints": 90,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 90,
+          "covered_codepoints": 90,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 75
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 90,
+          "covered_codepoints": 90,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 75
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "ru": {
+      "mapped": true,
+      "culture_id": "ru",
+      "table_code": "ru",
+      "stack_key": "default",
+      "required_codepoints": 109,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 109,
+          "covered_codepoints": 109,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 94
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 109,
+          "covered_codepoints": 109,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 94
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "th": {
+      "mapped": true,
+      "culture_id": "th",
+      "table_code": "th",
+      "stack_key": "default",
+      "required_codepoints": 116,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 116,
+          "covered_codepoints": 116,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 58
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 46
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 116,
+          "covered_codepoints": 116,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 58
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 46
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "tr": {
+      "mapped": true,
+      "culture_id": "tr",
+      "table_code": "tr",
+      "stack_key": "default",
+      "required_codepoints": 91,
+      "roles": {
+        "heading": {
+          "stack_key": "default",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 91,
+          "covered_codepoints": 91,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 76
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 11
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "default",
+          "stack_faces": [
+            "oswald_medium",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 91,
+          "covered_codepoints": 91,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 76
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 12
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "zh-Hans": {
+      "mapped": true,
+      "culture_id": "zh-Hans",
+      "table_code": "zh-hans",
+      "stack_key": "zh-Hans",
+      "required_codepoints": 195,
+      "roles": {
+        "heading": {
+          "stack_key": "zh-Hans",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_sc_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_jp_black",
+            "noto_serif_tc_black"
+          ],
+          "required_codepoints": 195,
+          "covered_codepoints": 195,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 52
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 137
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "zh-Hans",
+          "stack_faces": [
+            "oswald_medium",
+            "mi_sans_demibold",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_tc_demibold"
+          ],
+          "required_codepoints": 195,
+          "covered_codepoints": 195,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 52
+            },
+            {
+              "face": "mi_sans_demibold",
+              "codepoints": 137
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 3
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    },
+    "zh-Hant": {
+      "mapped": true,
+      "culture_id": "zh-Hant",
+      "table_code": "zh-hant",
+      "stack_key": "zh-Hant",
+      "required_codepoints": 191,
+      "roles": {
+        "heading": {
+          "stack_key": "zh-Hant",
+          "stack_faces": [
+            "noto_serif_black",
+            "noto_serif_tc_black",
+            "noto_serif_kr_black",
+            "noto_serif_thai_black",
+            "noto_serif_sc_black",
+            "noto_serif_jp_black"
+          ],
+          "required_codepoints": 191,
+          "covered_codepoints": 191,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "noto_serif_black",
+              "codepoints": 52
+            },
+            {
+              "face": "noto_serif_tc_black",
+              "codepoints": 132
+            },
+            {
+              "face": "noto_serif_kr_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_thai_black",
+              "codepoints": 3
+            },
+            {
+              "face": "noto_serif_sc_black",
+              "codepoints": 1
+            }
+          ],
+          "ok": true
+        },
+        "main": {
+          "stack_key": "zh-Hant",
+          "stack_faces": [
+            "oswald_medium",
+            "mi_sans_tc_demibold",
+            "min_sans_semibold",
+            "mi_sans_thai_demibold",
+            "noto_sans_symbols",
+            "noto_emoji",
+            "noto_serif_tibetan",
+            "noto_serif_sc_black",
+            "shippori_antique_b1_regular",
+            "mi_sans_demibold"
+          ],
+          "required_codepoints": 191,
+          "covered_codepoints": 191,
+          "missing_codepoints": 0,
+          "missing": [],
+          "faces_used": [
+            {
+              "face": "oswald_medium",
+              "codepoints": 52
+            },
+            {
+              "face": "mi_sans_tc_demibold",
+              "codepoints": 131
+            },
+            {
+              "face": "min_sans_semibold",
+              "codepoints": 5
+            },
+            {
+              "face": "mi_sans_thai_demibold",
+              "codepoints": 3
+            }
+          ],
+          "ok": true
+        }
+      }
+    }
+  },
+  "totals": {
+    "languages": 15,
+    "roles": 2,
+    "checks": 30,
+    "codepoints_checked": 3590,
+    "missing_codepoints": 0,
+    "unmapped_languages": [],
+    "ok": true
+  },
+  "cmap_source": {
+    "kind": "cmap-manifest",
+    "name": "font_cmap_ranges.json",
+    "sha256": "696b0a15ea2269ff86bc3b3f09d2df09b9ebf01415e4d296f0690d9b8bb030e5"
+  }
+}
