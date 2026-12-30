@@ -191,3 +191,29 @@ endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_runtime_engine_host_tests COMMAND dg_ps4_runtime_engine_host_tests)
 endif()
+
+# p28 helper (agent-43): story_event real-flow integration test.  Drives the
+# real decoded story_bundle.json (9 recovered EventScripts, 344 events, 533
+# commands) through ScriptVm + RuntimeAdapter + EventRouter + RuntimeState
+# services on top of the owner RuntimeEngine slice and asserts the runtime
+# state mutations and event-driven RuntimeStateTelemetry STATE records.
+if(NOT DG_TARGET_PS4 AND TARGET dg_event_runtime AND TARGET dg_story)
+  add_executable(dg_ps4_runtime_story_flow_tests test_runtime_story_flow.cpp)
+  target_link_libraries(dg_ps4_runtime_story_flow_tests PRIVATE
+    dg_ps4_app
+    dg_event_runtime
+    dg_story
+    dg_warnings
+  )
+  target_compile_features(dg_ps4_runtime_story_flow_tests PRIVATE cxx_std_17)
+  set_target_properties(dg_ps4_runtime_story_flow_tests PROPERTIES CXX_EXTENSIONS OFF)
+  target_compile_definitions(dg_ps4_runtime_story_flow_tests PRIVATE
+    DG_RUNTIME_APP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+  )
+  if(MSVC)
+    target_compile_options(dg_ps4_runtime_story_flow_tests PRIVATE /W4 /utf-8)
+  else()
+    target_compile_options(dg_ps4_runtime_story_flow_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  endif()
+  add_test(NAME dg_ps4_runtime_story_flow_tests COMMAND dg_ps4_runtime_story_flow_tests)
+endif()
