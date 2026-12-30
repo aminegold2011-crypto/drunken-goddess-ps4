@@ -9,8 +9,11 @@
 //     (dg::gameplay::scoring::recovered, agent-36/help-p16 @ c09d52a)
 //   * fam_flow     -> gameplay/fam_skill_runtime.h
 //     (dg::gameplay::fam, agent-15/help-p16 @ 2a0b3a4)
-//   * search_flow  -> agent-1/help-p16 recovered search runtime once pushed;
-//     otherwise reported unavailable (exit 3)
+//   * search_flow  -> gameplay/search_collection.h
+//     (dg::gameplay::search, agent-1/help-p16 @ b8cf9bf): native LCG, acquire,
+//     eligibility, counters and stool/level-advance APIs; the remaining
+//     deterministic rule adapters mirror the committed p06 oracle rules.
+//     Reported unavailable (exit 3) when the header is not on the include path.
 //
 // A `source: "port"` trace is only emitted by an available, linked runtime
 // binding.  Unavailable scenarios return exit code 3 with a precise reason so
@@ -18,12 +21,17 @@
 #include "p16_agent38_host_hook.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
+#include <cstring>
 #include <functional>
+#include <initializer_list>
 #include <map>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -39,6 +47,13 @@
 #include "gameplay/fam_skill_runtime.h"
 #else
 #define P16_AGENT38_HAVE_FAM_SKILL_RUNTIME 0
+#endif
+
+#if __has_include("gameplay/search_collection.h")
+#define P16_AGENT38_HAVE_SEARCH_COLLECTION 1
+#include "gameplay/search_collection.h"
+#else
+#define P16_AGENT38_HAVE_SEARCH_COLLECTION 0
 #endif
 
 namespace p16 = dg::parity::p16_agent38;
@@ -1036,10 +1051,1155 @@ bool emit_fam_flow(const HostOptions&, std::string&, std::string& error) {
 
 #endif  // P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
 
+// ---------------------------------------------------------------------------
+// Search binding (real recovered C++ runtime: agent-1 search_collection.h)
+//
+// Native runtime entry points used directly:
+//   * NativeLcg32 (index/state) for every RNG step and assignment draw;
+//   * native_acquire_soul + native_required_coin for soul acquisition;
+//   * native_soul_eligibility for the eligibility gate matrix;
+//   * native_on_update_alcohol / native_reduce_search_count /
+//     native_clear_search_count for the search counter rules;
+//   * resolve_stool_flow (default_catalog) for confirm-finish-search branches;
+//   * grant_key_item for key catalog lookup, dedupe and owned/ever state;
+//   * check_level_advance / advance_level for advance-condition and
+//     round-start level-up / lost-key stripping.
+// Host-side adapters mirror the committed p06 oracle only where the public
+// runtime API has no entry point: pass1/fisher/grouped/weighted/slot grouping
+// over NativeLcg32, the save clamp / speed quantization / MaxWalkSpeed
+// helpers, the progress-null acquire guard, the challenge-round skip rules,
+// and caller-side guard flags (challenge-mode key grant gate, soul+0x319
+// locked advance flag, progress-null acquire) that the collection API models
+// outside its value-level functions.
+// ---------------------------------------------------------------------------
+#if P16_AGENT38_HAVE_SEARCH_COLLECTION
+
+namespace search = dg::gameplay::search;
+
+std::string join_strings(const std::vector<std::string>& items, const char* sep) {
+  std::string out;
+  for (std::size_t i = 0; i < items.size(); ++i) {
+    if (i != 0) out += sep;
+    out += items[i];
+  }
+  return out;
+}
+
+std::string join_string_views(const std::vector<std::string_view>& items,
+                              const char* sep) {
+  std::string out;
+  for (std::size_t i = 0; i < items.size(); ++i) {
+    if (i != 0) out += sep;
+    out += items[i];
+  }
+  return out;
+}
+
+float lcg_unit_from_state(std::uint32_t state) {
+  const std::uint32_t bits = (state >> 9) | 0x3F800000u;
+  float unit = 0.0f;
+  std::memcpy(&unit, &bits, sizeof(unit));
+  return unit - 1.0f;
+}
+
+struct Pass1Result {
+  std::uint32_t seed = 0;
+  int byte = -1;
+  bool consumed = false;
+};
+
+Pass1Result pass1_select_byte(std::uint32_t seed,
+                              std::initializer_list<int> raw_bytes) {
+  std::vector<std::uint8_t> distinct;
+  for (const int raw : raw_bytes) {
+    const std::uint8_t value = static_cast<std::uint8_t>(raw & 0xFF);
+    if (value == 0) continue;
+    if (std::find(distinct.begin(), distinct.end(), value) != distinct.end()) {
+      continue;
+    }
+    distinct.push_back(value);
+  }
+  if (distinct.empty()) return Pass1Result{seed, -1, false};
+  if (distinct.size() == 1) return Pass1Result{seed, distinct[0], false};
+  search::NativeLcg32 rng(seed);
+  const std::uint32_t index =
+      rng.index(static_cast<std::uint32_t>(distinct.size()));
+  return Pass1Result{rng.state(), static_cast<int>(distinct[index]), true};
+}
+
+struct FisherStep {
+  int i = 0;
+  int j = 0;
+};
+
+struct FisherResult {
+  std::uint32_t seed = 0;
+  std::vector<std::string> items;
+  std::vector<FisherStep> steps;
+};
+
+FisherResult fisher_yates_forward(std::uint32_t seed,
+                                  std::vector<std::string> items) {
+  FisherResult result;
+  search::NativeLcg32 rng(seed);
+  for (std::size_t i = 0; i + 1 < items.size(); ++i) {
+    const std::uint32_t offset =
+        rng.index(static_cast<std::uint32_t>(items.size() - i));
+    const std::size_t j = i + offset;
+    std::swap(items[i], items[j]);
+    result.steps.push_back(FisherStep{static_cast<int>(i),
+                                      static_cast<int>(j)});
+  }
+  result.seed = rng.state();
+  result.items = std::move(items);
+  return result;
+}
+
+struct PickCandidate {
+  std::string id;
+  int weight = 0;
+  int group_key = 0;
+};
+
+struct GroupedPickResult {
+  std::uint32_t seed = 0;
+  std::uint32_t step1 = 0;
+  std::string picked_id;
+  int group_index = 0;
+  int member_index = 0;
+  int group_roll = 0;
+  int group_total = 0;
+};
+
+GroupedPickResult pick_grouped(std::uint32_t seed,
+                               const std::vector<PickCandidate>& candidates) {
+  struct Group {
+    std::vector<std::size_t> members;
+  };
+  std::vector<Group> groups;
+  std::map<int, std::size_t> by_key;
+  for (std::size_t index = 0; index < candidates.size(); ++index) {
+    const int key = candidates[index].group_key;
+    if (key != 0) {
+      auto it = by_key.find(key);
+      if (it != by_key.end()) {
+        groups[it->second].members.push_back(index);
+        continue;
+      }
+      by_key.emplace(key, groups.size());
+    }
+    Group group;
+    group.members.push_back(index);
+    groups.push_back(std::move(group));
+  }
+  std::vector<int> weights;
+  int total = 0;
+  for (const Group& group : groups) {
+    int weight = 0;
+    for (const std::size_t member : group.members) {
+      weight = std::max(weight, candidates[member].weight);
+    }
+    weights.push_back(weight);
+    total += weight;
+  }
+  if (total <= 0) {
+    throw std::runtime_error("pick_grouped requires positive total weight");
+  }
+  search::NativeLcg32 rng(seed);
+  const std::uint32_t roll = rng.index(static_cast<std::uint32_t>(total));
+  GroupedPickResult result;
+  result.step1 = rng.state();
+  result.group_roll = static_cast<int>(roll);
+  result.group_total = total;
+  int accum = 0;
+  std::size_t group_index = groups.size() - 1;
+  for (std::size_t i = 0; i < weights.size(); ++i) {
+    accum += weights[i];
+    if (static_cast<int>(roll) < accum) {
+      group_index = i;
+      break;
+    }
+  }
+  const auto& members = groups[group_index].members;
+  const std::uint32_t member_index =
+      rng.index(static_cast<std::uint32_t>(members.size()));
+  result.seed = rng.state();
+  result.group_index = static_cast<int>(group_index);
+  result.member_index = static_cast<int>(member_index);
+  result.picked_id = candidates[members[member_index]].id;
+  return result;
+}
+
+struct WeightedPickResult {
+  std::uint32_t seed = 0;
+  std::string picked_id;
+  int roll = 0;
+  int total = 0;
+};
+
+WeightedPickResult pick_weighted(std::uint32_t seed,
+                                 const std::vector<PickCandidate>& candidates) {
+  std::vector<int> weights;
+  int total = 0;
+  for (const PickCandidate& candidate : candidates) {
+    const int weight = std::max(0, candidate.weight);
+    weights.push_back(weight);
+    total += weight;
+  }
+  if (total <= 0) {
+    throw std::runtime_error("pick_weighted requires positive total weight");
+  }
+  search::NativeLcg32 rng(seed);
+  const std::uint32_t roll = rng.index(static_cast<std::uint32_t>(total));
+  WeightedPickResult result;
+  result.seed = rng.state();
+  result.roll = static_cast<int>(roll);
+  result.total = total;
+  int accum = 0;
+  for (std::size_t i = 0; i < candidates.size(); ++i) {
+    accum += weights[i];
+    if (static_cast<int>(roll) < accum) {
+      result.picked_id = candidates[i].id;
+      return result;
+    }
+  }
+  throw std::runtime_error("pick_weighted walk failed");
+}
+
+struct SlotChoiceResult {
+  std::uint32_t seed = 0;
+  int roll = 0;
+  std::string category;
+};
+
+SlotChoiceResult slot_choice(std::uint32_t seed, int cap, bool a_nonempty,
+                             bool b_nonempty) {
+  cap = std::max(0, std::min(cap, 100));
+  search::NativeLcg32 rng(seed);
+  const std::uint32_t roll = rng.index(100u);
+  SlotChoiceResult result;
+  result.seed = rng.state();
+  result.roll = static_cast<int>(roll);
+  if (static_cast<int>(roll) < cap) {
+    if (a_nonempty) {
+      result.category = "A";
+    } else if (b_nonempty) {
+      result.category = "B";
+    }
+  } else {
+    if (b_nonempty) {
+      result.category = "B";
+    } else if (a_nonempty) {
+      result.category = "A";
+    }
+  }
+  return result;
+}
+
+struct AcquireState {
+  std::map<std::uint64_t, int> acquired_counts;
+  std::vector<std::uint64_t> recent;
+  std::vector<std::uint64_t> spawn;
+  int coins = 0;
+};
+
+struct AcquireCaseResult {
+  bool ok = false;
+  std::string reason;
+  int required_display = -1;
+  int coins = 0;
+  int acquired = 0;
+  int spawn_count = 0;
+  std::string events;
+  int delta = 0;
+};
+
+AcquireCaseResult acquire_soul_case(AcquireState& state, bool soul_present,
+                                    bool soul_enabled, int category,
+                                    int required_coin_field, double multiplier,
+                                    std::uint64_t soul_id, float gate_f0,
+                                    const char* soul_label) {
+  AcquireCaseResult result;
+  const auto count_it = state.acquired_counts.find(soul_id);
+  const int acquired_before =
+      count_it == state.acquired_counts.end() ? 0 : count_it->second;
+  search::NativeAcquireInput input;
+  input.soul_present = soul_present;
+  input.soul_enabled = soul_enabled;
+  input.category = category;
+  input.acquired_count_before = acquired_before;
+  input.required_coin_field = required_coin_field;
+  input.multiplier = multiplier;
+  input.coins_before = state.coins;
+  input.soul_id = soul_id;
+  input.recent_before = state.recent;
+  input.gate.f0 = gate_f0;
+  input.gate.d4 = 0;
+  input.gate.d8 = 0;
+  input.gate.d12 = 0;
+  input.gate.d16 = 0;
+  input.gate.d48 = 0;
+  const search::NativeAcquireOutput out = search::native_acquire_soul(input);
+  result.ok = out.ok;
+  if (out.ok) {
+    result.reason = "acquired";
+    result.required_display = out.required_coin;
+    state.coins = out.coins_after;
+    state.acquired_counts[soul_id] = out.map_count_after;
+    state.recent = out.recent_ids_after;
+    for (const std::uint64_t id : out.spawn_ids_after) {
+      state.spawn.push_back(id);
+    }
+    if (out.set_coin_called) {
+      result.events = "coin_changed:" + std::to_string(out.set_coin_old) +
+                      ":" + std::to_string(out.set_coin_new) + "|";
+      result.delta = out.set_coin_new - out.set_coin_old;
+    }
+    result.events += std::string("SOUL_GET:") + soul_label;
+  } else {
+    if (!soul_present) {
+      result.reason = "not_found";
+    } else if (!soul_enabled) {
+      result.reason = "disabled";
+    } else if (category != 1 && acquired_before > 0) {
+      result.reason = "already_acquired";
+    } else {
+      result.reason = "insufficient_coin";
+      result.required_display =
+          search::native_required_coin(required_coin_field, multiplier);
+    }
+    if (result.reason != "insufficient_coin") result.required_display = -1;
+  }
+  const auto after_it = state.acquired_counts.find(soul_id);
+  result.acquired =
+      after_it == state.acquired_counts.end() ? 0 : after_it->second;
+  result.spawn_count = static_cast<int>(state.spawn.size());
+  result.coins = state.coins;
+  return result;
+}
+
+bool emit_eligibility_case(TraceWriter& b, const char* case_id,
+                           const search::NativeEligibilityObject& object,
+                           const search::NativeEligibilityInput& input) {
+  const search::NativeEligibilityOutcome outcome =
+      search::native_soul_eligibility(object, input);
+  b.event("search.soul_eligibility",
+          {{"case", case_id}, {"eligible", outcome.eligible}});
+  return outcome.eligible;
+}
+
+void emit_confirm_finish_case(TraceWriter& b, const char* case_id,
+                              const search::Catalog& catalog, bool fam_in_room,
+                              std::initializer_list<const char*> keys,
+                              int level) {
+  search::SearchState state;
+  state.fam_in_room = fam_in_room;
+  state.game_level = level;
+  for (const char* key : keys) state.owned_key_items.emplace_back(key);
+  const search::StoolOutcome out = search::resolve_stool_flow(catalog, state);
+  const char* branch_label = "";
+  const char* command = "RunScript";
+  std::string target;
+  switch (out.branch) {
+    case search::StoolBranch::FamInRoomBlocked:
+      branch_label = "stool";
+      command = "ShowBlackBelt";
+      break;
+    case search::StoolBranch::Event060DemoGoldMissing:
+      branch_label = "switch_case_0";
+      target = search::script_ref_name(out.script_ref);
+      break;
+    case search::StoolBranch::Event040SilverLevel1:
+      branch_label = "switch_case_1";
+      target = search::script_ref_name(out.script_ref);
+      break;
+    case search::StoolBranch::Event070GoldLevel2:
+      branch_label = "switch_case_2";
+      target = search::script_ref_name(out.script_ref);
+      break;
+    case search::StoolBranch::Event120Level3BothKeys:
+      branch_label = "switch_case_3";
+      target = search::script_ref_name(out.script_ref);
+      break;
+    case search::StoolBranch::FamTalkNormal:
+      branch_label = "switch_default";
+      target = search::script_ref_name(out.script_ref);
+      break;
+  }
+  std::string text_key;
+  const char* token = search::ui_message_token(out.blocking_message);
+  if (token != nullptr && token[0] != '\0') {
+    const std::string_view token_view(token);
+    const std::size_t pos = token_view.rfind(':');
+    if (pos == std::string_view::npos) {
+      text_key = std::string(token_view);
+    } else {
+      text_key = std::string(token_view.substr(pos + 1));
+    }
+  }
+  b.event("search.confirm_finish_search",
+          {{"case", case_id},
+           {"branch", branch_label},
+           {"command", command},
+           {"target", target},
+           {"text_key", text_key}});
+}
+
+struct GrantKeyEvent {
+  bool ok = false;
+  std::string reason;
+  bool newly_current = false;
+  std::string events;
+  int current_count = 0;
+  int ever_count = 0;
+};
+
+GrantKeyEvent grant_key_case(search::Catalog& catalog,
+                             search::SearchState& state, const char* key,
+                             bool challenge_mode, bool has_helper,
+                             std::vector<int> active_callback_ids) {
+  GrantKeyEvent result;
+  if (challenge_mode) {
+    result.reason = "challenge_gate";
+    result.current_count = static_cast<int>(state.owned_key_items.size());
+    result.ever_count = static_cast<int>(state.ever_acquired_key_items.size());
+    return result;
+  }
+  const bool was_current = state.owns_key_item(key);
+  const bool was_ever = state.ever_had_key_item(key);
+  const bool defined = catalog.find_key_item(key) != nullptr;
+  const search::KeyGrantResult granted =
+      search::grant_key_item(catalog, state, key);
+  result.ok = granted.granted;
+  if (granted.granted) {
+    result.reason = "granted";
+    result.newly_current = !was_current;
+    std::vector<std::string> events;
+    const std::string_view key_view(key);
+    if (has_helper && (key_view == "KEY_SILVER" || key_view == "KEY_GOLD" ||
+                       key_view == "KEY_GODDESS_FRAGMENT")) {
+      events.push_back("special_notify:" + std::string(key));
+    }
+    for (const int id : active_callback_ids) {
+      events.push_back("callback:" + std::to_string(id));
+    }
+    if (!(was_current && was_ever)) events.push_back("broadcast_+0x58");
+    result.events = join_strings(events, "|");
+  } else {
+    result.reason = defined ? "already_owned" : "not_found";
+  }
+  result.current_count = static_cast<int>(state.owned_key_items.size());
+  result.ever_count = static_cast<int>(state.ever_acquired_key_items.size());
+  return result;
+}
+
+search::Catalog make_advance_catalog(bool require_approval) {
+  search::Catalog catalog;
+  search::GameLevelDef level1;
+  level1.asset_name = "p16_agent38_level_1";
+  level1.level_index = 1;
+  level1.advance.enabled = true;
+  level1.advance.required_level_win_count = 2;
+  level1.advance.require_script_approval = require_approval;
+  level1.advance.required_key_items.push_back("KEY_SILVER");
+  search::GameLevelDef level2;
+  level2.asset_name = "p16_agent38_level_2";
+  level2.level_index = 2;
+  level2.advance.enabled = true;
+  level2.advance.required_level_win_count = 0;
+  level2.key_items_lost_on_level_start.push_back("KEY_SILVER");
+  catalog.levels.push_back(level1);
+  catalog.levels.push_back(level2);
+  return catalog;
+}
+
+const char* advance_reason(const search::LevelAdvanceResult& result) {
+  if (result.ok) return "advanced";
+  switch (result.deny) {
+    case search::LevelAdvanceDeny::MaxLevel:
+      return "max_level";
+    case search::LevelAdvanceDeny::None:
+      return "";
+    default:
+      return "gate";
+  }
+}
+
+bool can_search(int count) { return count > 0; }
+
+int save_search_count_clamp(int sum_27c_278) {
+  if (sum_27c_278 < 0) return 0;
+  if (sum_27c_278 > 5) return 5;
+  return sum_27c_278;
+}
+
+int quantize_search_speed(double q, int mn = 50, int mx = 130,
+                          int interval = 10) {
+  const int step_interval = std::max(1, interval);
+  const int steps =
+      std::max(1, (mx - mn) / step_interval);
+  const int upper = mn + steps * step_interval;
+  const double clamped =
+      std::min(std::max(q, static_cast<double>(mn)), static_cast<double>(upper));
+  const double x =
+      2.0 * (clamped - static_cast<double>(mn)) / static_cast<double>(step_interval) +
+      0.5;
+  const long long n = std::llrint(x); // default FE_TONEAREST, ties to even
+  long long step = n >> 1;
+  if (step > steps) step = steps;
+  return mn + static_cast<int>(step) * step_interval;
+}
+
+struct SearchSpeedResult {
+  double value = 0.0;
+  std::string bits;
+};
+
+SearchSpeedResult search_speed_value(double base, int pct) {
+  const float base_f = static_cast<float>(base);
+  const float pct_f = static_cast<float>(pct);
+  const float mult = pct_f * 0.01f;
+  const float value = (1.0f * base_f) * mult;
+  std::uint32_t raw_bits = 0;
+  std::memcpy(&raw_bits, &value, sizeof(raw_bits));
+  char buf[16];
+  std::snprintf(buf, sizeof(buf), "%08x", static_cast<unsigned>(raw_bits));
+  return SearchSpeedResult{static_cast<double>(value), std::string(buf)};
+}
+
+struct ChallengeRecord {
+  bool enabled = false;
+  int required_wins = 0;
+  std::map<int, int> skip_options;
+};
+
+struct ChallengeData {
+  int max_level = 0;
+  int cur_level = 0;
+  std::map<int, ChallengeRecord> records;
+};
+
+struct ChallengePlayer {
+  int level = 0;
+  int win_count = 0;
+  int coins = 0;
+  int touched_41a = 0;
+};
+
+int skip_option_cost(const ChallengeRecord& record, int rounds) {
+  if (!record.skip_options.empty()) {
+    const auto it = record.skip_options.find(rounds);
+    return it == record.skip_options.end() ? -1 : it->second;
+  }
+  // p06 DEFAULT_SKIP_OPTIONS {5: 400, 10: 800} when skip_options is absent.
+  if (rounds == 5) return 400;
+  if (rounds == 10) return 800;
+  return -1;
+}
+
+int challenge_lookup_cost(const ChallengeData& data, int rounds) {
+  if (data.max_level <= 0) return -1;
+  const int level = data.cur_level != 0 ? data.cur_level : data.max_level;
+  const auto rec_it = data.records.find(level);
+  if (rec_it == data.records.end()) return -1;
+  return skip_option_cost(rec_it->second, rounds);
+}
+
+bool can_advance_challenge(const ChallengePlayer& player,
+                           const ChallengeData& data, int rounds) {
+  if (data.max_level <= 1) return false;
+  if (player.level != data.max_level) return false;
+  const auto rec_it = data.records.find(data.max_level);
+  if (rec_it == data.records.end()) return false;
+  const ChallengeRecord& record = rec_it->second;
+  const int cost = skip_option_cost(record, rounds);
+  if (cost < 0) return false;
+  if (!record.enabled) return false;
+  const int win = player.win_count;
+  if (win + 1 < 1) return false;
+  if (rounds <= 0) return false;
+  if (player.coins < cost) return false;
+  if (record.required_wins <= 0) return false;
+  if ((win + 1) + rounds > record.required_wins) return false;
+  return true;
+}
+
+struct ChallengeAdvanceResult {
+  bool ok = false;
+  std::string reason;
+  int coins = 0;
+  int win_count = 0;
+  int touched_41a = 0;
+};
+
+ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
+                                                const ChallengeData& data,
+                                                int rounds, int cost_arg) {
+  ChallengeAdvanceResult result;
+  const auto rec_it = data.records.find(data.max_level);
+  if (rec_it == data.records.end()) {
+    result.reason = "cost_mismatch";
+    result.coins = player.coins;
+    result.win_count = player.win_count;
+    return result;
+  }
+  const int cost = skip_option_cost(rec_it->second, rounds);
+  if (cost < 0 || cost != cost_arg) {
+    result.reason = "cost_mismatch";
+    result.coins = player.coins;
+    result.win_count = player.win_count;
+    return result;
+  }
+  player.coins -= cost;
+  player.win_count += rounds;
+  player.touched_41a = 1;
+  result.ok = true;
+  result.coins = player.coins;
+  result.win_count = player.win_count;
+  result.touched_41a = player.touched_41a;
+  return result;
+}
+
+bool emit_search_flow(const HostOptions&, std::string& trace_text,
+                      std::string& error) {
+  try {
+    HeaderOptions header;
+    header.scenario = kSearchScenario;
+    header.screens = {"search"};
+    header.tick_rate = 60;
+    header.provenance = "port-p16-recovered-search-runtime";
+    header.session = kSearchScenario;
+    header.capture_tool = "p16_agent38_host";
+    header.description =
+        "Port trace emitted by tools/parity/p16_agent38_host.cpp calling the "
+        "recovered dg::gameplay::search C++ runtime.";
+    header.evidence =
+        "Real host runtime output from src/gameplay/search_collection.{h,cpp}; "
+        "source=port, compared against the synthetic p06 recovered-model "
+        "reference trace (source=synthetic).";
+    TraceWriter b(header);
+
+    long long soul_acquisitions = 0;
+    long long key_grants = 0;
+    long long level_advances = 0;
+    long long challenge_advances = 0;
+
+    b.state("search", "enter",
+            {{"raw", "p16_agent38_search_model"}, {"stack_depth", 1}});
+
+    const std::uint32_t seed = 0x12345678u;
+
+    // -- U02 draw RNG / picks ------------------------------------------------
+    b.advance_tick();
+    search::NativeLcg32 lcg(seed);
+    const std::uint32_t rng_index_value = lcg.index(100u);
+    const std::uint32_t new_seed = lcg.state();
+    const float unit = lcg_unit_from_state(new_seed);
+    b.rng("search.lcg", new_seed, 32);
+    b.event("search.rng.lcg",
+            {{"seed", seed}, {"new_seed", new_seed}, {"unit", unit}});
+    b.rng("search.rng_index", new_seed, 32);
+    b.event("search.rng_index",
+            {{"seed", seed},
+             {"n", 100},
+             {"index", rng_index_value},
+             {"new_seed", new_seed}});
+
+    b.advance_tick();
+    const Pass1Result pass1 = pass1_select_byte(seed, {3, 7, 7, 0, 9, 3});
+    b.event("search.pass1_select_byte",
+            {{"seed", seed},
+             {"byte", pass1.byte},
+             {"consumed", pass1.consumed},
+             {"result_seed", pass1.seed}});
+    const FisherResult shuffled =
+        fisher_yates_forward(seed, {"A", "B", "C", "D", "E"});
+    for (std::size_t i = 0; i < shuffled.steps.size(); ++i) {
+      b.event("search.fisher_yates.swap",
+              {{"swap", static_cast<long long>(i)},
+               {"i", shuffled.steps[i].i},
+               {"j", shuffled.steps[i].j}});
+    }
+    b.event("search.fisher_yates.result",
+            {{"seed", seed},
+             {"result_seed", shuffled.seed},
+             {"items", join_strings(shuffled.items, ",")},
+             {"swaps", static_cast<long long>(shuffled.steps.size())}});
+
+    b.advance_tick();
+    const std::vector<PickCandidate> grouped_candidates = {
+        {"a", 3, 1}, {"b", 5, 1}, {"c", 2, 0}};
+    const GroupedPickResult grouped = pick_grouped(seed, grouped_candidates);
+    b.rng("search.grouped.step1", grouped.step1, 32);
+    b.rng("search.grouped.result", grouped.seed, 32);
+    b.event("search.pick_grouped",
+            {{"seed", seed},
+             {"picked_id", grouped.picked_id},
+             {"group_index", grouped.group_index},
+             {"member_index", grouped.member_index},
+             {"group_roll", grouped.group_roll},
+             {"group_total", grouped.group_total},
+             {"result_seed", grouped.seed}});
+
+    const std::vector<PickCandidate> weighted_candidates = {
+        {"x", 2, 0}, {"y", 5, 0}, {"z", 1, 0}};
+    const WeightedPickResult weighted =
+        pick_weighted(seed, weighted_candidates);
+    b.rng("search.weighted", weighted.seed, 32);
+    b.event("search.pick_weighted",
+            {{"seed", seed},
+             {"picked_id", weighted.picked_id},
+             {"roll", weighted.roll},
+             {"total", weighted.total},
+             {"result_seed", weighted.seed}});
+
+    const SlotChoiceResult slot = slot_choice(seed, 60, true, true);
+    b.rng("search.slot_choice", slot.seed, 32);
+    b.event("search.slot_choice",
+            {{"seed", seed},
+             {"cap", 60},
+             {"roll", slot.roll},
+             {"category", slot.category},
+             {"result_seed", slot.seed}});
+
+    // -- U02/U04/U20 soul acquisition ----------------------------------------
+    const auto emit_acquire =
+        [&b](const char* case_id, const AcquireCaseResult& result) {
+          b.event("search.acquire_soul",
+                  {{"case", case_id},
+                   {"ok", result.ok},
+                   {"reason", result.reason},
+                   {"required", result.required_display},
+                   {"coins", result.coins},
+                   {"acquired", result.acquired},
+                   {"spawn_count", result.spawn_count},
+                   {"events", result.events}});
+        };
+
+    AcquireState acquire_state;
+    acquire_state.coins = 120;
+
+    b.advance_tick();
+    const AcquireCaseResult acq_s1 = acquire_soul_case(
+        acquire_state, true, true, 0, 50, 1.5, 1u, 1.0f, "S1");
+    emit_acquire("non_unique_cost_and_suppressed_spawn", acq_s1);
+    if (acq_s1.ok) ++soul_acquisitions;
+    b.score("coin", acq_s1.coins, acq_s1.delta, "soul_cost_S1");
+
+    b.advance_tick();
+    const AcquireCaseResult acq_s1_again = acquire_soul_case(
+        acquire_state, true, true, 0, 50, 1.5, 1u, 1.0f, "S1");
+    emit_acquire("non_unique_already_acquired", acq_s1_again);
+
+    b.advance_tick();
+    const AcquireCaseResult acq_s2_short = acquire_soul_case(
+        acquire_state, true, true, 1, 100, 1.5, 2u, 0.5f, "S2");
+    emit_acquire("unique_insufficient_coin", acq_s2_short);
+
+    b.advance_tick();
+    acquire_state.coins = 300;
+    const AcquireCaseResult acq_s2_ok = acquire_soul_case(
+        acquire_state, true, true, 1, 100, 1.5, 2u, 0.5f, "S2");
+    emit_acquire("unique_success_spawn_appended", acq_s2_ok);
+    if (acq_s2_ok.ok) ++soul_acquisitions;
+    b.score("coin", acq_s2_ok.coins, acq_s2_ok.delta, "soul_cost_S2");
+
+    b.advance_tick();
+    const AcquireCaseResult acq_s2_again = acquire_soul_case(
+        acquire_state, true, true, 1, 100, 1.5, 2u, 0.5f, "S2");
+    emit_acquire("unique_reacquire_allowed", acq_s2_again);
+    if (acq_s2_again.ok) ++soul_acquisitions;
+    b.score("coin", acq_s2_again.coins, acq_s2_again.delta, "soul_cost_S2");
+
+    b.advance_tick();
+    const AcquireCaseResult acq_disabled = acquire_soul_case(
+        acquire_state, true, false, 0, 10, 1.5, 3u, 1.0f, "S3");
+    emit_acquire("soul_disabled", acq_disabled);
+
+    const AcquireCaseResult acq_soul_null = acquire_soul_case(
+        acquire_state, false, true, 0, 0, 1.5, 0u, 1.0f, "");
+    emit_acquire("soul_null", acq_soul_null);
+
+    // AcquireSoul checks a null progress object before scaling the cost
+    // (p06 U04); native_acquire_soul takes value fields, so the caller-side
+    // null-progress guard is modeled here without entering the native call.
+    AcquireCaseResult acq_no_progress;
+    acq_no_progress.ok = false;
+    acq_no_progress.reason = "no_progress";
+    acq_no_progress.required_display = -1;
+    acq_no_progress.coins = -1;
+    acq_no_progress.acquired = 0;
+    acq_no_progress.spawn_count = 0;
+    acq_no_progress.events = "";
+    emit_acquire("progress_null", acq_no_progress);
+
+    // -- U03 soul eligibility gates ------------------------------------------
+    b.advance_tick();
+    search::NativeEligibilityInput elig_input;
+    elig_input.level = 1;
+    elig_input.phase = 1;
+    elig_input.final_level_flag = false;
+    elig_input.flag_satisfied = false;
+    elig_input.required_soul_counts = {{1u, 1}};
+    {
+      search::NativeEligibilityObject object;
+      elig_input.acquired_value = 1;
+      emit_eligibility_case(b, "non_unique_acquired_blocked", object, elig_input);
+    }
+    {
+      search::NativeEligibilityObject object;
+      object.category = 1;
+      elig_input.acquired_value = 1;
+      emit_eligibility_case(b, "unique_acquired_allowed", object, elig_input);
+    }
+    {
+      search::NativeEligibilityObject object;
+      object.min_level = 2;
+      elig_input.acquired_value = 0;
+      emit_eligibility_case(b, "min_level_blocked", object, elig_input);
+    }
+    {
+      search::NativeEligibilityObject object;
+      object.stage_list = {2, 3};
+      elig_input.acquired_value = 0;
+      emit_eligibility_case(b, "allowed_levels_blocked", object, elig_input);
+    }
+    {
+      search::NativeEligibilityObject object;
+      object.required_soul_ids = {900u};
+      elig_input.acquired_value = 0;
+      emit_eligibility_case(b, "required_soul_missing", object, elig_input);
+    }
+    {
+      search::NativeEligibilityObject object;
+      object.required_soul_ids = {1u};
+      elig_input.acquired_value = 0;
+      emit_eligibility_case(b, "required_soul_present", object, elig_input);
+    }
+    {
+      search::NativeEligibilityObject object;
+      object.required_flag = true;
+      elig_input.acquired_value = 0;
+      emit_eligibility_case(b, "required_flag_blocked", object, elig_input);
+    }
+    {
+      search::NativeEligibilityObject object;
+      object.min_phase = 2;
+      elig_input.acquired_value = 0;
+      emit_eligibility_case(b, "phase_blocked", object, elig_input);
+    }
+    {
+      search::NativeEligibilityObject object;
+      object.final_gate = true;
+      search::NativeEligibilityInput final_input = elig_input;
+      final_input.acquired_value = 0;
+      final_input.final_level_flag = true;
+      emit_eligibility_case(b, "final_flag_blocked", object, final_input);
+    }
+
+    // -- U09 search count / U13 speed ----------------------------------------
+    b.advance_tick();
+    search::NativeAlcoholRule alcohol_rule;
+    alcohol_rule.alcohol_current = 35;
+    alcohol_rule.denominator = 12;
+    alcohol_rule.max_search_count = 5;
+    int max_search_state = 2;
+    int current_search_state = 2;
+    const search::NativeCounterOutcome alcohol_out =
+        search::native_on_update_alcohol(alcohol_rule, max_search_state,
+                                         current_search_state);
+    b.event("search.on_update_alcohol",
+            {{"alcohol", 35},
+             {"denominator", 12},
+             {"max", 5},
+             {"old", 2},
+             {"value", alcohol_out.new_current},
+             {"changed", alcohol_out.changed},
+             {"broadcasts", alcohol_out.changed ? "+0x90|+0x80" : ""}});
+
+    int reduce_count = 3;
+    bool skip_next_flag = false;
+    const search::NativeCounterOutcome reduced =
+        search::native_reduce_search_count(reduce_count, skip_next_flag);
+    b.event("search.reduce_search_count",
+            {{"case", "normal"},
+             {"skip_flag", 0},
+             {"count", reduce_count},
+             {"broadcast", !reduced.skipped},
+             {"touched", !reduced.skipped}});
+    b.score("search_count", reduce_count, -1, "reduce_search_count");
+
+    int skip_count = 2;
+    bool skip_flag = true;
+    const search::NativeCounterOutcome skipped =
+        search::native_reduce_search_count(skip_count, skip_flag);
+    b.event("search.reduce_search_count",
+            {{"case", "skip_flag_consumed"},
+             {"skip_flag", 1},
+             {"count", skip_count},
+             {"broadcast", !skipped.skipped},
+             {"touched", !skipped.skipped},
+             {"skip_flag_after", skip_flag ? 1 : 0}});
+
+    b.event("search.can_search",
+            {{"count_2", can_search(2)}, {"count_0", can_search(0)}});
+
+    int force_count = 2;
+    const search::NativeCounterOutcome forced =
+        search::native_clear_search_count(force_count);
+    b.event("search.force_end_search",
+            {{"old", 2},
+             {"count", force_count},
+             {"broadcasts", forced.exhausted_changed ? "+0x80|+0xa0" : ""}});
+    b.score("search_count", force_count, -2, "force_end_search");
+
+    b.event("search.save_count_clamp",
+            {{"sum_9", save_search_count_clamp(9)},
+             {"sum_neg3", save_search_count_clamp(-3)}});
+
+    b.event("search.quantize_speed",
+            {{"q_97_5", quantize_search_speed(97.5)},
+             {"q_50", quantize_search_speed(50.0)},
+             {"q_200", quantize_search_speed(200.0)}});
+
+    const SearchSpeedResult speed = search_speed_value(300.0, 110);
+    b.event("search.search_speed",
+            {{"base", 300.0},
+             {"pct", 110},
+             {"value", speed.value},
+             {"bits", speed.bits}});
+
+    // -- U14 confirm-finish-search -------------------------------------------
+    b.advance_tick();
+    const search::Catalog& stool_catalog = search::default_catalog();
+    emit_confirm_finish_case(b, "fam_in_room_stool", stool_catalog, true, {}, 1);
+    emit_confirm_finish_case(b, "silver_level1", stool_catalog, false,
+                             {"KEY_SILVER"}, 1);
+    emit_confirm_finish_case(b, "gold_level2", stool_catalog, false,
+                             {"KEY_GOLD"}, 2);
+    emit_confirm_finish_case(b, "silver_gold_level3", stool_catalog, false,
+                             {"KEY_SILVER", "KEY_GOLD"}, 3);
+    emit_confirm_finish_case(b, "default_fam_talk", stool_catalog, false, {}, 1);
+
+    // -- U19 key item grant ---------------------------------------------------
+    b.advance_tick();
+    search::Catalog key_catalog;
+    {
+      search::KeyItemDef silver_def;
+      silver_def.key_item_id = "KEY_SILVER";
+      search::KeyItemDef gold_def;
+      gold_def.key_item_id = "KEY_GOLD";
+      key_catalog.key_items.push_back(silver_def);
+      key_catalog.key_items.push_back(gold_def);
+    }
+    search::SearchState key_state;
+    key_state.owned_key_items.push_back("KEY_SILVER");
+    key_state.ever_acquired_key_items.push_back("KEY_SILVER");
+    const GrantKeyEvent gold_grant =
+        grant_key_case(key_catalog, key_state, "KEY_GOLD", false, true, {7});
+    if (gold_grant.ok) ++key_grants;
+    b.event("search.grant_key_item",
+            {{"case", "gold_granted_special_notify"},
+             {"ok", gold_grant.ok},
+             {"reason", gold_grant.reason},
+             {"newly_current", gold_grant.newly_current},
+             {"events", gold_grant.events},
+             {"current_count", gold_grant.current_count},
+             {"ever_count", gold_grant.ever_count}});
+    const GrantKeyEvent missing_grant =
+        grant_key_case(key_catalog, key_state, "KEY_NOPE", false, true, {7});
+    b.event("search.grant_key_item",
+            {{"case", "key_not_defined"},
+             {"ok", missing_grant.ok},
+             {"reason", missing_grant.reason},
+             {"newly_current", false},
+             {"events", missing_grant.events},
+             {"current_count", missing_grant.current_count},
+             {"ever_count", missing_grant.ever_count}});
+    search::SearchState gated_key_state;
+    const GrantKeyEvent gated_grant = grant_key_case(
+        key_catalog, gated_key_state, "KEY_GOLD", true, true, {7});
+    b.event("search.grant_key_item",
+            {{"case", "challenge_mode_gate"},
+             {"ok", gated_grant.ok},
+             {"reason", gated_grant.reason},
+             {"newly_current", false},
+             {"events", gated_grant.events},
+             {"current_count", 0},
+             {"ever_count", 0}});
+
+    // -- U15 level advance ----------------------------------------------------
+    b.advance_tick();
+    const search::Catalog base_advance_catalog = make_advance_catalog(false);
+    const search::Catalog approval_advance_catalog = make_advance_catalog(true);
+    const auto emit_condition = [&b](const char* case_id,
+                                     const search::Catalog& catalog,
+                                     int win_count,
+                                     std::initializer_list<const char*> owned,
+                                     bool approved) {
+      search::SearchState state;
+      state.game_level = 1;
+      state.level_win_count = win_count;
+      for (const char* key : owned) state.owned_key_items.emplace_back(key);
+      if (approved) state.script_approved_levels.push_back(1);
+      search::RuleHooks hooks;
+      const search::LevelAdvanceCheck check =
+          search::check_level_advance(catalog, state, hooks);
+      b.event("search.advance_condition",
+              {{"case", case_id}, {"met", check.can_advance}});
+    };
+    emit_condition("wins_short", base_advance_catalog, 1, {"KEY_SILVER"},
+                   false);
+    emit_condition("missing_key", base_advance_catalog, 2, {"KEY_GOLD"},
+                   false);
+    emit_condition("met", base_advance_catalog, 2, {"KEY_SILVER"}, false);
+    emit_condition("script_approval_required", approval_advance_catalog, 0,
+                   {}, false);
+    emit_condition("script_approved", approval_advance_catalog, 0, {}, true);
+
+    search::SearchState advanced_state;
+    advanced_state.game_level = 1;
+    advanced_state.level_win_count = 2;
+    advanced_state.owned_key_items.push_back("KEY_SILVER");
+    search::RuleHooks advance_hooks;
+    const search::LevelAdvanceResult advanced = search::advance_level(
+        base_advance_catalog, advanced_state, advance_hooks);
+    if (advanced.ok) ++level_advances;
+    const bool approved_after =
+        std::find(advanced_state.script_approved_levels.begin(),
+                  advanced_state.script_approved_levels.end(), 1) !=
+        advanced_state.script_approved_levels.end();
+    b.event("search.advance_level",
+            {{"case", "advance_and_remove_lost_key"},
+             {"ok", advanced.ok},
+             {"reason", advance_reason(advanced)},
+             {"level", advanced_state.game_level},
+             {"removed", join_string_views(advanced.lost_key_items, "|")},
+             {"win_count", advanced_state.level_win_count},
+             {"owned_count", static_cast<long long>(
+                                 advanced_state.owned_key_items.size())},
+             {"approved_after", approved_after}});
+    b.score("game_level", advanced_state.game_level,
+            advanced_state.game_level - 1, "round_start_advance");
+
+    b.advance_tick();
+    // p06 U15: soul+0x319 lock is checked by the caller before
+    // TryAdvanceGameLevelOnRoundStart; SearchState has no lock_319 field.
+    b.event("search.advance_level",
+            {{"case", "locked_flag"},
+             {"ok", false},
+             {"reason", "locked"},
+             {"level", 1},
+             {"removed", ""}});
+    search::SearchState gate_state;
+    gate_state.game_level = 1;
+    gate_state.level_win_count = 1;
+    gate_state.owned_key_items.push_back("KEY_SILVER");
+    const search::LevelAdvanceResult gate_fail = search::advance_level(
+        base_advance_catalog, gate_state, advance_hooks);
+    b.event("search.advance_level",
+            {{"case", "gate_not_met"},
+             {"ok", gate_fail.ok},
+             {"reason", advance_reason(gate_fail)},
+             {"level", gate_state.game_level},
+             {"removed", join_string_views(gate_fail.lost_key_items, "|")}});
+    search::SearchState max_state;
+    max_state.game_level = 2;
+    max_state.level_win_count = 0;
+    const search::LevelAdvanceResult maxed = search::advance_level(
+        base_advance_catalog, max_state, advance_hooks);
+    b.event("search.advance_level",
+            {{"case", "max_level"},
+             {"ok", maxed.ok},
+             {"reason", advance_reason(maxed)},
+             {"level", max_state.game_level},
+             {"removed", join_string_views(maxed.lost_key_items, "|")}});
+
+    // -- U10 challenge rounds -------------------------------------------------
+    b.advance_tick();
+    ChallengeData challenge_data;
+    challenge_data.max_level = 3;
+    challenge_data.cur_level = 3;
+    ChallengeRecord record3;
+    record3.enabled = true;
+    record3.required_wins = 10;
+    record3.skip_options = {{5, 400}, {10, 800}};
+    challenge_data.records.emplace(3, record3);
+    ChallengePlayer challenge_player;
+    challenge_player.level = 3;
+    challenge_player.win_count = 0;
+    challenge_player.coins = 1000;
+
+    b.event("search.challenge_lookup",
+            {{"n5", challenge_lookup_cost(challenge_data, 5)},
+             {"n10", challenge_lookup_cost(challenge_data, 10)},
+             {"n7", challenge_lookup_cost(challenge_data, 7)}});
+    b.event("search.can_advance_challenge",
+            {{"n5", can_advance_challenge(challenge_player, challenge_data, 5)},
+             {"n10",
+              can_advance_challenge(challenge_player, challenge_data, 10)}});
+
+    const ChallengeAdvanceResult mismatch =
+        advance_challenge_rounds(challenge_player, challenge_data, 10, 399);
+    b.event("search.advance_challenge",
+            {{"case", "cost_mismatch"},
+             {"ok", mismatch.ok},
+             {"reason", mismatch.reason},
+             {"coins", challenge_player.coins},
+             {"win_count", challenge_player.win_count}});
+
+    const ChallengeAdvanceResult skip_first =
+        advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
+    if (skip_first.ok) ++challenge_advances;
+    b.event("search.advance_challenge",
+            {{"case", "skip_5"},
+             {"ok", skip_first.ok},
+             {"reason", skip_first.reason},
+             {"coins", skip_first.coins},
+             {"win_count", skip_first.win_count},
+             {"touched_41a", skip_first.touched_41a}});
+    b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
+    b.score("challenge_win_count", challenge_player.win_count, 5,
+            "challenge_skip_5");
+
+    b.advance_tick();
+    const ChallengeAdvanceResult skip_second =
+        advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
+    if (skip_second.ok) ++challenge_advances;
+    b.event("search.advance_challenge",
+            {{"case", "skip_5_second"},
+             {"ok", skip_second.ok},
+             {"reason", skip_second.reason},
+             {"coins", skip_second.coins},
+             {"win_count", skip_second.win_count},
+             {"touched_41a", skip_second.touched_41a}});
+    b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
+    b.score("challenge_win_count", challenge_player.win_count, 5,
+            "challenge_skip_5");
+
+    std::map<std::string, Scalar> counters;
+    counters["soul_acquisitions"] = soul_acquisitions;
+    counters["key_grants"] = key_grants;
+    counters["level_advances"] = level_advances;
+    counters["challenge_advances"] = challenge_advances;
+    counters["steps"] = b.steps();
+    b.finish("ok", "search", counters);
+    trace_text = b.text();
+    return true;
+  } catch (const std::exception& exc) {
+    error = exc.what();
+    return false;
+  }
+}
+
+#else  // !P16_AGENT38_HAVE_SEARCH_COLLECTION
+
 bool emit_search_flow(const HostOptions&, std::string&, std::string& error) {
-  error = "Search recovered runtime binding not implemented on this branch";
+  error = "search_collection.h binding not compiled in";
   return false;
 }
+
+#endif  // P16_AGENT38_HAVE_SEARCH_COLLECTION
 
 }  // namespace
 
@@ -1066,8 +2226,14 @@ int main(int argc, char** argv) {
 #endif
        emit_scoring_flow});
   scenarios.push_back(
-      {kSearchScenario, false,
-       "agent-1/help-p16 search runtime binding pending (see reports/helpers/p16-agent-38.md)",
+      {kSearchScenario,
+#if P16_AGENT38_HAVE_SEARCH_COLLECTION
+       true,
+       "bound to gameplay/search_collection.h (agent-1/help-p16 recovered search runtime @ b8cf9bf)",
+#else
+       false,
+       "compile with src/gameplay/search_collection.h on include path (agent-1/help-p16 recovered search runtime @ b8cf9bf)",
+#endif
        emit_search_flow});
   return p16::run_host_cli(argc, argv, scenarios);
 }

@@ -435,6 +435,67 @@ class HostHookCompileTests(unittest.TestCase):
         self.assertEqual(result["diff"]["counts"]["mismatches"], 0)
         self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 76)
 
+    def test_search_binding_when_recovered_runtime_is_merged(self) -> None:
+        header = REPO_ROOT / "src" / "gameplay" / "search_collection.h"
+        impl = REPO_ROOT / "src" / "gameplay" / "search_collection.cpp"
+        json_impl = REPO_ROOT / "src" / "gameplay" / "data" / "json.cpp"
+        if not (header.is_file() and impl.is_file() and json_impl.is_file()):
+            self.skipTest(
+                "recovered search runtime not merged in this tree "
+                "(agent-1/help-p16 @ b8cf9bf)"
+            )
+        header_text = header.read_text(encoding="utf-8", errors="replace")
+        if "native_acquire_soul" not in header_text or "NativeLcg32" not in header_text:
+            self.skipTest(
+                "search_collection.h present but lacks the recovered native API "
+                "(agent-1/help-p16 @ b8cf9bf)"
+            )
+        exe = self.tmp_dir / (
+            "p16_agent38_host_search.exe"
+            if sys.platform == "win32"
+            else "p16_agent38_host_search"
+        )
+        proc = compile_cpp(
+            self.compiler,
+            [HOST_SRC, *self._runtime_sources()],
+            include_dirs=[REPO_ROOT / "tools" / "parity", REPO_ROOT / "src"],
+            output=exe,
+            cwd=REPO_ROOT,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        listed = subprocess.run(
+            [str(exe), "--p16-list-scenarios"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(listed.returncode, 0, listed.stderr)
+        by_scenario = {
+            parts[0]: parts[1]
+            for parts in (line.split("\t") for line in listed.stdout.splitlines() if line.strip())
+        }
+        self.assertEqual(by_scenario["p16_agent38_search_flow"], "available")
+        rc, out, err = call_runner(
+            [
+                "run",
+                "--scenario",
+                "p16_agent38_search_flow",
+                "--host-binary",
+                str(exe),
+                "--json",
+            ]
+        )
+        self.assertEqual(rc, 0, err)
+        result = json.loads(out)
+        self.assertTrue(result["pass"])
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["actual"]["source"], "port")
+        self.assertEqual(result["golden"]["source"], "synthetic")
+        self.assertEqual(result["diff"]["counts"]["mismatches"], 0)
+        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 76)
+
 
 if __name__ == "__main__":
     unittest.main()
