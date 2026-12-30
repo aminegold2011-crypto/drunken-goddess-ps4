@@ -1,0 +1,53 @@
+{
+  "tool": "tools/ps4/p93/agent38/audit_staging_report.py",
+  "package_report": "C:\\dgps4-a38\\p93-work\\be81fbd2\\package-report.json",
+  "package_report_sha256": "dd88ad39e4ca48783e849e1e79ff54482b58972a7e0f7c692c909fca20f12c5f",
+  "package_report_generated_utc": "2026-12-30T19:02:18Z",
+  "manifest": "C:\\dgps4-a38\\p93-work\\prepared_movies_manifest_1df0c144.json",
+  "manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+  "staged_files": 420,
+  "extras": 318,
+  "pkg_bytes": 2783641600,
+  "pkg_sha256": "625189d9f1deed1180e04c18b4ae684c0de5368728853e67f56df96e5ad1e12b",
+  "passed": false,
+  "checks_passed": 5,
+  "checks_total": 7,
+  "checks": [
+    {
+      "id": "report_full_ok",
+      "passed": true,
+      "detail": "mode=full status=ok pkg_bytes=2783641600 pkg_sha256=625189d9f1deed11... generated_utc=2026-12-30T19:02:18Z"
+    },
+    {
+      "id": "staging_counts",
+      "passed": true,
+      "detail": "staged_files=420 assets=96 extras=318 extra_bytes=190390187"
+    },
+    {
+      "id": "gnm_shaders_7_staged",
+      "passed": true,
+      "detail": "staged_shader_entries=['assets/shaders/clear.frag.sb', 'assets/shaders/dg_2d.frag.sb', 'assets/shaders/dg_2d.vert.sb', 'assets/shaders/dg_scene3d.frag.sb', 'assets/shaders/dg_scene3d.vert.sb', 'assets/shaders/tri_static.frag.sb', 'assets/shaders/tri_static.vert.sb'] bad=[]"
+    },
+    {
+      "id": "hard_required_boot_inputs_present",
+      "passed": false,
+      "detail": "missing_or_mismatch={'analysis/gameplay/blueprint_probe.json': 'missing', 'analysis/gameplay/extracted/event_scripts/title.json': 'missing', 'analysis/video/video_inventory.json': 'missing'}"
+    },
+    {
+      "id": "prepared_movies_manifest_staged_consistent",
+      "passed": true,
+      "detail": "present=3/3 shas=['1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab']"
+    },
+    {
+      "id": "prepared_movies_manifest_matches_payloads",
+      "passed": false,
+      "detail": "manifest_sha256=1df0c14414401366... policy=action videos=85 staged_payloads=85 missing=0 sha_mismatch=19 bytes_mismatch=19 non_1280x720_in_manifest=19 examples=['movies/movie_00.mp4:staged=2d677fa41f/129552 manifest=6a3a400293/1265876', 'movies/movie_02.mp4:staged=6e5286eee1/452830 manifest=748f7bb746/6482153', 'movies/movie_03.mp4:staged=ea25d42812/424254 manifest=a5c596a9af/3223201', 'movies/movie_04.mp4:staged=1dd796b1bc/12888287 manifest=1340b9d7fb/21125210', 'movies/movie_05.mp4:staged=cecd59f28f/702678 manifest=c53ab00dba/4305618']"
+    },
+    {
+      "id": "embedded_elf_is_input_driven_p92_candidate",
+      "passed": true,
+      "detail": "elf_bytes=8424520 elf_sha256=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8 render_ps4_gnm=ON allowed=['277b75e1', 'be81fbd2']"
+    }
+  ],
+  "observations": []
+}
