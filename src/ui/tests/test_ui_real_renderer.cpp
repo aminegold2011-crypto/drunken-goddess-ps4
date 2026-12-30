@@ -912,10 +912,14 @@ TEST_CASE("real_screen_renderer: real title and settings frames render without p
         CHECK_EQ(sst.glyph_quads_skipped, 0u);
         CHECK_EQ(sst.texture_quads, 20u);
         CHECK_EQ(sst.solid_quads, 8u);
-        // 280 glyph quads: localized English tab/heading labels after promoted
+        // 288 glyph quads: localized English tab/heading labels after promoted
         // FText parameters (LabelText/HeadingText) expand into embedded widgets,
-        // minus the skipped UMG default "Text Block" on BackGuideGlyph.
-        CHECK_EQ(sst.glyph_quads, 280u);
+        // minus the skipped UMG default "Text Block" on BackGuideGlyph. The
+        // WB_UINavButton_Text header/footer buttons now apply their recovered
+        // PreConstruct class-default size (380x66 instead of the designer
+        // 488.4855x200); the reflowed layout intersects the 960x540 viewport
+        // with 8 more glyph quads (280 -> 288; transformed_quads 0 -> 8).
+        CHECK_EQ(sst.glyph_quads, 288u);
         CHECK_EQ(sst.text_blocks, 44u);
         CHECK_EQ(sst.default_texts_skipped, 1u);
         CHECK_EQ(sst.texture_paths_used.size(), 8u);
