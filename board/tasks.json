@@ -2,7 +2,7 @@
   "schema": 1,
   "generated": "2026-12-30",
   "wave": "wave1+wave2+wave3+wave4+wave5 (real reverse-engineered port, 60-agent self-organized squads) +taming-recompile-workstream",
-  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p85, see docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md, docs/ps4/fleet_roles.md) is the REAL faithful reverse-engineered port: decompile/recover exact logic from the original UE5.8 shipping exe, use the original assets for real, port 1:1 into the PS4 runtime with real UI/3D/GNM/audio/video/input/save, wire the PS4 entry, rebuild the fake PKG, audit parity/no-placeholder and validate on hardware. 60 RDP agents self-organize into 12 squads, choose roles/tasks, talk via fleet-talk/SSH and have full control of their RDP tools/apps. Tail (p85) = final release gate. Separate workstream tam01-tam06 = Taming Massage Parlor iOS Unity recompile tasks for overflow fleet agents.",
+  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p85, see docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md, docs/ps4/fleet_roles.md) is the REAL faithful reverse-engineered port: decompile/recover exact logic from the original UE5.8 shipping exe, use the original assets for real, port 1:1 into the PS4 runtime with real UI/3D/GNM/audio/video/input/save, wire the PS4 entry, rebuild the fake PKG, audit parity/no-placeholder and validate on hardware. 60 RDP agents self-organize into 12 squads, choose roles/tasks, talk via fleet-talk/SSH and have full control of their RDP tools/apps. Tail (p85) = final release gate. Separate workstream tam01-tam06 = Taming Massage Parlor iOS Unity recompile tasks for overflow fleet agents. 2026-12-30 update: remaining whole tasks p16/p20/p28 were split into 13 parallel slices: p16/p86/p87 (search, scoring/result, Fam/skill+level data), p20/p88/p89/p90 (host flow, UI/screenshots parity, original-golden parity, strict no-placeholder), p28/p91/p92/p93/p94/p95 (RuntimeEngine core, ps4_entry wiring+doc, GNM ELF+strict audit, PKG v2.1 repack, docs/claims+evidence audit, final gate rerun).",
   "tasks": [
     {
       "id": "a01",
@@ -2025,14 +2025,14 @@
     },
     {
       "id": "p16",
-      "title": "Replace clean-room search/scoring/Fam modules with exact recovered logic",
+      "title": "Search recovered logic conformance & closure (p16 split 1/3)",
       "area": "gameplay",
       "priority": 2,
       "deps": [],
       "mode": "build",
       "report": "reports/tasks/p16.md",
-      "brief": "WAVE 5. Implement recovered search, scoring/result and Fam logic (p06/p07/p08) in runtime modules and UI adapters, removing clean-room guesses/placeholders for resolved items; update result screen adapter to real composition; deterministic tests + parity via p14. Deliver code + reports.",
-      "acceptance": "Recovered behavior implemented for search/scoring/Fam incl. edge cases/ties/rounding; resolved placeholders removed; unit + parity tests pass; remaining blockers explicit and listed."
+      "brief": "WAVE 5 SPLIT SLICE (2026-12-30): former p16 full scope was split into 13 slices; this task covers ONLY recovered SEARCH logic. Build on owner branch agent-60/p16 @b6fd9a2 (keep existing commits), integrate remaining helper branches and finish exact recovered search rules/runtime from p06 evidence (exe dumps/probes, 88 fingerprints, docs/gameplay/search_rules_recovered.md + search_runtime.md), remove search placeholders/guesses, add deterministic tests + parity vectors. Siblings: p86 scoring/result, p87 Fam/skill/level data — do not duplicate their scope; coordinate in #p16/#p86/#p87.",
+      "acceptance": "Recovered search behavior exact for resolved rules incl. edge cases; search placeholders removed; unit/parity tests pass with exact commands/results; remaining search blockers explicit; report reports/tasks/p16.md; no fake pass."
     },
     {
       "id": "p17",
@@ -2077,14 +2077,14 @@
     },
     {
       "id": "p20",
-      "title": "Full host playthrough parity without placeholders",
+      "title": "Host full-playthrough core flow & deterministic trace (p20 split 1/4)",
       "area": "core",
       "priority": 2,
       "deps": [],
       "mode": "build",
       "report": "reports/tasks/p20.md",
-      "brief": "WAVE 5. Assemble the full host playthrough: boot -> title -> menu -> bar round(s) -> search -> result -> pause/settings -> save/load, driven by recovered EventScript/gameplay/UI/save/input/audio/video cue logic. Run p14 parity vs original goldens and screenshot comparisons via p18; produce a deterministic end-to-end trace. Fix integration issues; report any remaining gap honestly (must be zero for playable paths or explicit blocker). Deliver docs/parity_playthrough.md + golden outputs + report.",
-      "acceptance": "End-to-end host playthrough runs deterministically to completion with recovered logic, real UI assets, real cues, save/load; parity + screenshot gates run via CI; zero placeholders in ported paths; any open gap explicitly listed with evidence."
+      "brief": "WAVE 5 SPLIT SLICE (2026-12-30): former p20 full scope was split into 13 slices; this task covers ONLY the core host playthrough flow/trace. Build on owner branch agent-44/p20 @486a7c4; drive boot→title→menu→bar round(s)→search→result→pause/settings→save/load using recovered EventScript/gameplay/UI/save/input/AV cue logic; fix integration issues; produce deterministic end-to-end trace + docs/parity_playthrough.md and handoff; report any gap honestly. Siblings p88 UI/screenshot parity, p89 original-golden parity, p90 no-placeholder cleanup — coordinate in #p20/#p88/#p89/#p90.",
+      "acceptance": "End-to-end host playthrough runs deterministically with recovered logic and real cues/save-load; trace + docs committed; no unresolved playable-path gap (or explicit blocker with evidence); report reports/tasks/p20.md with commands/results."
     },
     {
       "id": "p21",
@@ -2171,14 +2171,14 @@
     },
     {
       "id": "p28",
-      "title": "Wire the real runtime into the PS4 entry (replace service shell)",
+      "title": "RuntimeEngine core & host real-flow integration (p28 split 1/6)",
       "area": "ps4",
       "priority": 2,
       "deps": [],
       "mode": "build",
       "report": "reports/tasks/p28.md",
-      "brief": "WAVE 5. Replace the Ps4RuntimePorts service shell/black-frame loop with the real runtime flow: boot -> title -> menu -> bar -> search -> result -> pause/settings -> save/load driving recovered gameplay, EventScript VM, real UI/GNM 2D/3D, video, audio, input and persistence. Update src/ps4_app/ps4_entry.cpp + runtime ports; remove placeholder/fallback paths; emit real state telemetry. Build the PS4 ELF; verify on host + PS4 build path tests. Deliver code + docs/ps4/runtime_entry_v2.md + report.",
-      "acceptance": "ps4_entry drives the real full game flow (no black-frame shell); all subsystems wired; PS4 ELF builds with GNM ON; host + build tests pass; remaining unresolved/hardware-PENDING items explicit in report."
+      "brief": "WAVE 5 SPLIT SLICE (2026-12-30): former p28 full scope was split into 13 slices; this task covers ONLY RuntimeEngine core + host real-flow integration. Implement runtime_engine.* and recovered runtime orchestration for boot/gameplay/ui/story_event symbols (agent-16 strict audit currently source 2/10). Build on owner branch agent-13/p28 @20ad5406 and integrate helper branches agent-9/help-p28 @de2a7564 (host real-flow test, 163/163 CTest) and agent-6/help-p28 harness; host build+CTest must pass. Siblings: p91 ps4_entry wiring + runtime_entry_v2.md, p92 PS4 ELF GNM build + strict audit, p93 PKG v2.1 repack, p94 docs/claims reconciliation, p95 final gate rerun. Do not edit ps4_entry wiring owned by p91; coordinate interfaces in #p28.",
+      "acceptance": "runtime_engine.* exists and drives recovered runtime flow; agent-9 host real-flow tests integrated and passing on host (exact build+ctest log); strict audit real-flow symbols covered; remaining runtime gaps explicit; report reports/tasks/p28.md; no fake pass."
     },
     {
       "id": "p29",
@@ -2872,6 +2872,116 @@
       "report": "reports/taming/tam06.md",
       "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE (separate Unity project workstream assigned by the project owner; NOT Drunken Goddess). Game: The Taming Massage Parlor - Arin Demo, company Warumiyo, version 1.0.0, Unity 6000.0.85f1 (changeset ee7790f1426a), IL2CPP x64, bundle com.warumiyo.tamingmassageparlor. Read docs/taming/RDP_RECOMPILE.md in this repo FIRST for artifact download, workspace setup, tool locations and delivery rules. Public CI repo (reference/scripts, do not create repos): https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (.github/workflows/taming-ios.yml, taming-decompile.yml, scripts/taming/). Artifacts: taming-unity-export id 18239028385 (run 52746669712), taming-scripts id 18239772951. Work locally on your RDP under C:\\taming; share artifact/project with peers via Tailscale SSH when useful. Do NOT commit raw game assets, DLLs, .exe, media or binaries; deliver all text fixes/patch files/scripts/docs under taming/<slice>/ in your normal DG repo branch plus the required board report. SLICE tam06: Own CI/validation for the Taming iOS recompile. Review public .github/workflows/taming-ios.yml, scripts/taming/iOSBuild.cs, prepare_project.py and apply_assetripper_overrides.py; produce concrete patch files/fixes so compile mode (Unity import + iOS build validation) and build mode (IL2CPP iOS build, xcodebuild unsigned archive, Info.plist metadata/landscape, Taming-unsigned.ipa verification) succeed with the tam01-tam05 fixes. If feasible install Unity 6000.0.85f1 Windows locally solely to test C# compile; do not create new repos or download multi-GB releases without need. Deliver patches under taming/ci/, exact validation checklist/commands, and report; coordinator/phone dispatches the macOS workflow and applies patches.",
       "acceptance": "CI patch set + validation checklist with exact commands/paths delivered under taming/ci/; compile blockers and next actions explicit; no unverified claims."
+    },
+    {
+      "id": "p86",
+      "title": "Scoring, result & session-controller conformance (p16 split 2/3)",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p86.md",
+      "brief": "WAVE 5 SPLIT SLICE from former p16: recovered SCORING/RESULT/session-controller logic. Use recovered exe evidence and helper branches from agent-60/p16 (p16_agent47 scoring probes, docs/gameplay/scoring_recovered.md, session_controller.md, p16_agent51/57 audits); integrate exact scoring/result logic incl. ties/rounding and session transitions into runtime/scoring_ui adapters; remove placeholders/guesses; add deterministic vectors + parity tests. Do not modify search (p16) or Fam (p87) scope; coordinate in #p86/#p16.",
+      "acceptance": "Exact recovered scoring/result/session behavior implemented incl. ties/rounding/edge cases; result screen adapter real; placeholders removed; tests+parity pass with real commands/results; remaining blockers explicit; report reports/tasks/p86.md."
+    },
+    {
+      "id": "p87",
+      "title": "Fam/skill runtime & level-data conformance (p16 split 3/3)",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p87.md",
+      "brief": "WAVE 5 SPLIT SLICE from former p16: recovered FAM/skill runtime + level data (docs/gameplay/fam_runtime_recovered.md, tests/test_fam_skill_runtime.cpp, p16 agent-32/39/45 probes and agent-37/45 FAM findings). Integrate recovered Fam/skill rules and level data into runtime/UI adapters, remove placeholders/guesses, add deterministic tests + parity vectors. Do not duplicate search (p16) or scoring/result (p86); coordinate in #p87/#p16.",
+      "acceptance": "Recovered Fam/skill and level-data behavior implemented with edge cases; placeholders removed; unit/parity tests pass with real commands/results; unresolved gaps explicit; report reports/tasks/p87.md."
+    },
+    {
+      "id": "p88",
+      "title": "Host UI & real original screenshot parity (p20 split 2/4)",
+      "area": "core",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p88.md",
+      "brief": "WAVE 5 SPLIT SLICE from former p20: real UI/screenshot parity vs ORIGINAL game (not synthetic). Use p18/p22 evidence and real original captures (C:\\dgps4-cache\\original / DG_ORIGINAL_CACHE or capture rig) to compare original-vs-port frames for boot/title/menu/bar/search/result/pause/settings/save; verify sprites/fonts/layouts/live assets; fix real UI diffs/placeholders in host UI path. Siblings p20 core flow, p89 golden parity, p90 no-placeholder cleanup; coordinate in #p88.",
+      "acceptance": "Real original-vs-port screenshot pairs produced with hashes/commands; documented pixel/layout diff results; real UI fixes committed; 0 synthetic-only claims; remaining UI diff blockers explicit; report reports/tasks/p88.md."
+    },
+    {
+      "id": "p89",
+      "title": "Original-golden parity harness (p14) integration & proof (p20 split 3/4)",
+      "area": "core",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p89.md",
+      "brief": "WAVE 5 SPLIT SLICE from former p20: close p85 parity_original blocker. Integrate p14 golden-parity tooling into the candidate tree, run it against the original game cache (DG_ORIGINAL_CACHE / C:\\dgps4-cache\\original) with real original executions, replace synthetic-only fixtures (currently original:0 synthetic:6), record original golden counts/traces + reproducible commands; compare port golden traces vs originals and document real pass/fail deltas. Siblings p20 flow, p88 screenshots, p90 placeholders; coordinate in #p89.",
+      "acceptance": "p14 merged/in candidate tree; real original goldens generated and checked (nonzero original count) with exact commands/paths/hashes; parity pass/fail reported truthfully; remaining parity gaps explicit; report reports/tasks/p89.md."
+    },
+    {
+      "id": "p90",
+      "title": "Strict wave-5 no-placeholder cleanup (p20 split 4/4)",
+      "area": "core",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p90.md",
+      "brief": "WAVE 5 SPLIT SLICE from former p20: close p85 no_placeholder FAIL. Resolve all 44 blockers + 41 warnings = 85 findings reported by python tools\\ci\\check_wave5_no_placeholders.py --root . --strict (10/10 rules, 213 files) across host/port paths; replace genuine placeholder/fallback/stub behavior with real recovered implementations/evidence; rerun strict scan to exit 0 on a clean candidate tree and keep p77 ratchet GREEN. Do not suppress rules or document around real placeholders; report exact before/after outputs. Siblings p20/p88/p89; coordinate in #p90.",
+      "acceptance": "check_wave5_no_placeholders --strict exits 0 on clean tree (0 blockers/0 findings); all removed placeholders mapped to real implementations or explicit non-placeholder evidence; before/after outputs committed; report reports/tasks/p90.md."
+    },
+    {
+      "id": "p91",
+      "title": "PS4 entry real-flow wiring & runtime_entry_v2.md (p28 split 2/6)",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p91.md",
+      "brief": "WAVE 5 SPLIT SLICE from former p28: replace Ps4RuntimePorts service shell/black-frame loop in src/ps4_app/ps4_entry.cpp + runtime ports with the real runtime flow (boot→title→menu→bar→search→result→pause/settings→save/load) using RuntimeEngine/modules from p28; remove placeholder/fallback paths; emit real state telemetry; write docs/ps4/runtime_entry_v2.md covering entry flow, wiring, removed shell, build/test commands. Coordinate interface with p28 and p92; do not rewrite runtime_engine core; report reports/tasks/p91.md.",
+      "acceptance": "ps4_entry.cpp wires real RuntimeEngine and full flow (no black-frame shell/fallback); telemetry real; docs/ps4/runtime_entry_v2.md committed; host/build checks pass with evidence; report reports/tasks/p91.md."
+    },
+    {
+      "id": "p92",
+      "title": "GNM-ON PS4 ELF build, build-path tests & strict entry audit (p28 split 3/6)",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p92.md",
+      "brief": "WAVE 5 SPLIT SLICE from former p28: build the final PS4 ELF with GNM ON and final runtime entry wiring (after p28/p91 interfaces), run PS4 build-path/host tests, and close agent-16 strict entry audit (source symbols incl. boot/gameplay/ui/story_event real flow); record ELF sha256/size, build commands, toolchain versions, test logs, audit output. Coordinate p28/p91/p93; report reports/tasks/p92.md. Do not fake hardware pass.",
+      "acceptance": "Final GNM-ON PS4 ELF builds with exact commands + hash; host + build-path tests pass; agent-16 strict entry audit passes with output committed; unresolved hardware items explicit; report reports/tasks/p92.md."
+    },
+    {
+      "id": "p93",
+      "title": "PKG v2.1 repack with final runtime & release verifier (p28 split 4/6)",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p93.md",
+      "brief": "WAVE 5 SPLIT SLICE from p85 blockers release_artifacts/p30_release: prepare and execute the final PKG v2.1 repack embedding the final p29+p28 GNM runtime ELF from p92 (replacing v2.0 which embeds old p21 ELF 796913c1...), run full-mode packaging with PS4_ELF and PS4_SHADER_DIR, publish new tag/artifacts, re-run tools/ps4/release_gate/verify_p30_release.py (artifact mode) + live re-download verifier and record hashes/commands. Coordinate p92/p94/p95; report reports/tasks/p93.md. Do not reuse v2.0 PKG hash or claim pass early.",
+      "acceptance": "New PKG v2.1 built with final ELF (hash verified); published artifacts + verifier outputs committed; v2.0 superseded; exact commands/hashes in report; remaining blockers explicit; report reports/tasks/p93.md."
+    },
+    {
+      "id": "p94",
+      "title": "Docs/claims reconciliation & release evidence audit (p28 split 5/6)",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p94.md",
+      "brief": "WAVE 5 SPLIT SLICE from p85 blocker docs_claims: reconcile stale wave-4/wave-5 docs claims on main/branches (agent-11 reconciliation: 15 subsystems/66 items/8 top blockers; agent-8 audit: 19 stale claims/8 high), refresh docs/RELEASE_GAPS.md + signoff/register docs to truthful status (0/12 console gates PASS = PENDING), fix board/tasks.json tam harness schema findings + forbidden-reference doc hits if in scope, independently audit p85 15 blockers evidence files and record exact closure status. Coordinate p90/p95; report reports/tasks/p94.md.",
+      "acceptance": "Docs claims match evidence/current status, stale claims removed/annotated; reconciliation tests pass; p85 blocker audit table updated with exact evidence/hashes; report reports/tasks/p94.md; no fake pass claims."
+    },
+    {
+      "id": "p95",
+      "title": "Final release-gate rerun & truthful signoff refresh (p28 split 6/6)",
+      "area": "ps4",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p95.md",
+      "brief": "WAVE 5 SPLIT SLICE from p85 final gate: own re-running the final gate after slice deliverables land (p16/p86/p87, p20/p88/p89/p90, p28/p91/p92/p93/p94): assemble a clean merged candidate tree, run exact final commands (release_gate.py --evidence-dir analysis/release_gate/final --json-out final_verdict.json, release_truth_gate.py, verify_p30_release, check_wave5_no_placeholders --strict, ctest), verify all 15 prior blockers closed or explicitly remaining; only exit 0 RELEASE_READY is valid signoff, else report BLOCKED truthfully with evidence. Produce updated final verdict/report addendum + handoff. Coordinate all owners; report gaps rather than silently editing others code; reports/tasks/p95.md.",
+      "acceptance": "Final gate rerun evidence bundle with exact commands/hashes; blocker closure table verified against real outputs; truthful verdict (RELEASE_READY only if exit 0, otherwise BLOCKED); docs/signoff status matches; report reports/tasks/p95.md."
     }
   ]
 }
