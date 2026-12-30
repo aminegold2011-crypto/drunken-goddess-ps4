@@ -1,0 +1,374 @@
+{
+  "schema": "tam02-slice-manifest-v1",
+  "task": "tam02",
+  "agent": 15,
+  "role": "helper",
+  "helper_branch": "agent-15/help-tam02",
+  "base_main_commit": "1297c60f10b3fec65565cb0f0a762b38254ef6d9",
+  "status": "final",
+  "slice_scope": {
+    "claimed_at_1623Z": [
+      "WRMY/Lobby/MapHitArea.cs",
+      "WRMY/Lobby/MapClickGuard.cs",
+      "Reception/Utils/GuestDebugUI.cs"
+    ],
+    "delivered": [
+      "WRMY/Lobby/MapHitArea.cs",
+      "WRMY/Lobby/MapClickGuard.cs"
+    ],
+    "dropped_to_avoid_duplication": [
+      {
+        "path": "Reception/Utils/GuestDebugUI.cs",
+        "reason": "Agent-39 delivered Reception/Utils/GuestDebugUI.cs on origin/agent-39/help-tam02 @d44b4d19 (pushed 16:32:27Z, announced 16:34:01Z). Dropped from this slice at 16:36Z before committing; the raw GuestDebugUI.cs remains untouched on my branch."
+      }
+    ],
+    "note": "Late helper slice delivered after owner agent-59's final commit 39551715bed737a42d06e4d385fa250ab33c1438 (16:20:39Z, final delivery 16:21:20Z). Neither delivered path exists in owner final taming/overrides/ or taming/tam02/wip_partial/, nor in any other pushed origin/*tam02* override path checked at 16:35Z. Offered for any follow-up integration pass or harness pickup.",
+    "unresolved_in_my_slice": []
+  },
+  "baseline": {
+    "description": "Raw newpass7 388-file Assembly-CSharp C# tree from IL-recovery GitHub Actions run 52768422933 (taming-scripts artifact 18248389564). Recovered dummy Assembly-CSharp.dll extracted from taming-unity-export artifact 18249570915.",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-scripts": 18248389564,
+      "taming-unity-export": 18249570915
+    },
+    "recovered_assembly": {
+      "path": "C:\\taming\\ilib\\Assembly-CSharp.dll",
+      "bytes": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "raw_newpass7": {
+      "sources": 388,
+      "refs": 168,
+      "errors": 17031,
+      "warnings": 11455,
+      "files_with_any_diagnostic": 305,
+      "sum_per_file_diagnostics": 28486
+    },
+    "raw_plus_this_slice": {
+      "sources": 388,
+      "refs": 168,
+      "errors": 17008,
+      "warnings": 11431,
+      "files_with_any_diagnostic": 303,
+      "sum_per_file_diagnostics": 28439
+    },
+    "owner_final_integrated_baseline": {
+      "tree": "newpass7 (388 .cs) overlaid with origin/agent-59/tam02 taming/overrides (228 .cs) then taming/tam02/wip_partial (110 .cs); disjoint sets; 388 total .cs",
+      "owner_commit": "39551715bed737a42d06e4d385fa250ab33c1438",
+      "sources": 388,
+      "refs": 168,
+      "errors": 13926,
+      "warnings": 9293,
+      "files_with_any_diagnostic": 158,
+      "sum_per_file_diagnostics": 23219
+    },
+    "owner_final_plus_this_slice": {
+      "sources": 388,
+      "refs": 168,
+      "errors": 13903,
+      "warnings": 9269,
+      "files_with_any_diagnostic": 156,
+      "sum_per_file_diagnostics": 23172
+    }
+  },
+  "harness": {
+    "compiler": "Roslyn csc.dll 4.12.0-3.25609.5 (fc52718e) from .NET SDK 9.0.124 at C:\\Program Files\\dotnet\\sdk\\9.0.124\\Roslyn\\bincore\\csc.dll",
+    "compile_script": "C:\\taming\\tools\\compile_acs.py",
+    "compile_command_template": "python C:\\taming\\tools\\compile_acs.py --src <tree> --out <json> --log <log> --refs C:\\taming\\refs2 --unsafe C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll --csc \"C:\\Program Files\\dotnet\\sdk\\9.0.124\\Roslyn\\bincore\\csc.dll\"",
+    "refs_count": 168,
+    "unsafe_dll": {
+      "path": "C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll",
+      "bytes": 19256,
+      "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+    },
+    "il_dump_tool": "ilspycmd 11.3.0.10298 (ICSharpCode.Decompiler 11.3.0.10298) via C:\\Users\\RDP\\.dotnet\\tools\\ilspycmd.cmd -il <dll> -t <FullTypeName>",
+    "diagnostic_counting_note": "In compile_acs.py, per_file_errors/per_file_codes count both error and warning diagnostics, and files_with_errors counts files with any diagnostic. Global errors/warnings are separated. Target pre-override diagnostics below are split into true errors vs warnings explicitly."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapHitArea.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapHitArea.cs",
+      "action": "replace",
+      "status": "repaired_verified_il_reconstruction",
+      "errors_before": 10,
+      "warnings_before": 10,
+      "diagnostics_before": 20,
+      "error_codes_before": {
+        "CS0019": 7,
+        "CS0023": 2,
+        "CS0030": 1
+      },
+      "warning_codes_before": {
+        "CS0436": 10
+      },
+      "errors_after": 0,
+      "warnings_after": 0,
+      "diagnostics_after": 0,
+      "markers_before": {
+        "note_decompiler_issue_calls": 10,
+        "il_comments": 21,
+        "marker_lines": 31
+      },
+      "markers_after": 0,
+      "lines_before": 118,
+      "lines_after": 39,
+      "bytes_before": 4703,
+      "bytes_after": 956,
+      "sha256_baseline": "c6d578bfb2b0cb571b13a22ed98225465b1ee0884bd959db4eaa3a7ac5e79828",
+      "sha256_override": "86252669d2313b79261be7e2bd9ac170731d52b4a0307e43b3c5d271a213e0a7",
+      "line_endings": "LF",
+      "confidence": "high",
+      "methods_reconstructed": [
+        "OnPopulateMesh",
+        "IsRaycastLocationValid"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapClickGuard.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapClickGuard.cs",
+      "action": "replace",
+      "status": "repaired_verified_il_reconstruction_with_documented_hypotheses",
+      "errors_before": 13,
+      "warnings_before": 14,
+      "diagnostics_before": 27,
+      "error_codes_before": {
+        "CS0030": 10,
+        "CS0029": 2,
+        "CS0266": 1
+      },
+      "warning_codes_before": {
+        "CS0436": 13,
+        "CS8500": 1
+      },
+      "errors_after": 0,
+      "warnings_after": 0,
+      "diagnostics_after": 0,
+      "markers_before": {
+        "note_decompiler_issue_calls": 13,
+        "il_comments": 14,
+        "method_not_found_strings": 8,
+        "unmanaged_memory_strings": 4,
+        "marker_lines": 27
+      },
+      "markers_after": 0,
+      "lines_before": 237,
+      "lines_after": 90,
+      "bytes_before": 7588,
+      "bytes_after": 2137,
+      "sha256_baseline": "c0667f7ec70a91f8313d5cb8e24e94658cfe94875a4dd2d1183a7daa6381f3ab",
+      "sha256_override": "717d62316284689306c8d0532da48cf62df7a2e5b0fc597c04593e9c50c64da3",
+      "line_endings": "LF",
+      "confidence": "high for IsHeld/Hold/Update/OnDestroy and all control flow; medium-high for full-stretch RectTransform Vector2 values, Color.clear, and the unresolved indirect call in Update (raycastTarget=false)",
+      "methods_reconstructed": [
+        "get_IsHeld",
+        "Hold",
+        "Update",
+        "Get",
+        "OnDestroy"
+      ]
+    }
+  ],
+  "il_evidence": {
+    "assembly_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "dump_paths": {
+      "MapHitArea": "C:\\taming\\il_MapHitArea.il",
+      "MapClickGuard": "C:\\taming\\il_MapClickGuard.il"
+    },
+    "types": {
+      "WRMY.Lobby.MapHitArea": {
+        "extends": "UnityEngine.UI.Graphic",
+        "implements": [
+          "UnityEngine.ICanvasRaycastFilter"
+        ],
+        "attributes": [
+          "RequireComponent(typeof(CanvasRenderer))"
+        ],
+        "fields": [
+          "public UnityEngine.Vector2[] points"
+        ],
+        "methods": {
+          "OnPopulateMesh(VertexHelper)": {
+            "rva": "0x16181c",
+            "code_size": 10,
+            "recovered": "vh.Clear();"
+          },
+          "IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)": {
+            "rva": "0x161834",
+            "code_size": 800,
+            "recovered": "If points == null or points.Length < 3 return true. Call RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, screenPoint, eventCamera, out localPoint); if it returns false return false. Else run an even-odd crossing test with j = points.Length - 1 and i from 0..points.Length-1: if ((points[j].y > localPoint.y) != (points[i].y > localPoint.y) && localPoint.x < (points[j].x - points[i].x) * (localPoint.y - points[i].y) / (points[j].y - points[i].y) + points[i].x) toggle inside. Return inside."
+          },
+          ".ctor": {
+            "rva": "0x161b60",
+            "code_size": 17,
+            "recovered": "base..ctor() (compiler-generated default constructor; no explicit constructor in source)"
+          }
+        }
+      },
+      "WRMY.Lobby.MapClickGuard": {
+        "extends": "UnityEngine.MonoBehaviour",
+        "fields": [
+          "private static MapClickGuard s_instance",
+          "private MapHitArea _catcher",
+          "private float _until"
+        ],
+        "methods": {
+          "Hold(float seconds)": {
+            "rva": "0x160f68",
+            "code_size": 186,
+            "recovered": "MapClickGuard guard = Get(); if (guard != null) { float until = guard._until; float candidate = Time.unscaledTime + seconds; if (guard._until < candidate) until = candidate; guard._until = until; guard._catcher.raycastTarget = true; }"
+          },
+          "get_IsHeld()": {
+            "rva": "0x161030",
+            "code_size": 201,
+            "recovered": "if (s_instance == null) return false; return s_instance._until > Time.unscaledTime (IL computes !(_until < unscaledTime) && _until - unscaledTime != 0f)."
+          },
+          "Update()": {
+            "rva": "0x161108",
+            "code_size": 145,
+            "recovered": "If _catcher.raycastTarget && !(Time.unscaledTime < _until), call the unresolved indirect member on _catcher at IL_005e..IL_008b; reconstructed as _catcher.raycastTarget = false."
+          },
+          "Get()": {
+            "rva": "0x1611a8",
+            "code_size": 1541,
+            "recovered": "If s_instance != null return s_instance. FindAnyObjectByType<MapManager>(); if null or mapRectTransform null return null; parent = mapRectTransform.parent; if null return null. new GameObject(\"MapClickGuard\", typeof(RectTransform), typeof(CanvasRenderer), typeof(MapHitArea)). Cast transform to RectTransform, SetParent(parent, false), SetSiblingIndex(mapRectTransform.GetSiblingIndex() + 1). Set anchorMin/anchorMax/offsetMax/offsetMin (see hypotheses). AddComponent<MapClickGuard>() -> s_instance; GetComponent<MapHitArea>() -> _catcher; _catcher.color = Color.clear; _catcher.raycastTarget = false; return s_instance."
+          },
+          "OnDestroy()": {
+            "rva": "0x1617bc",
+            "code_size": 62,
+            "recovered": "if (s_instance == this) s_instance = null;"
+          },
+          ".ctor": {
+            "rva": "0x161808",
+            "code_size": 7,
+            "recovered": "base..ctor() (compiler-generated default constructor; no explicit constructor in source)"
+          }
+        }
+      }
+    }
+  },
+  "hypotheses": [
+    {
+      "location": "WRMY/Lobby/MapHitArea.cs IsRaycastLocationValid (unmanaged Vector2[] field loads)",
+      "reconstruction": "Even-odd point-in-polygon crossing test using points[j].y/points[i].y y-straddle and x intersection (points[j].x - points[i].x) * (localPoint.y - points[i].y) / (points[j].y - points[i].y) + points[i].x, toggling inside when localPoint.x < intersection.",
+      "confidence": "high",
+      "justification": "The recovered IL preserves the null check, length < 3 -> true, ScreenPointToLocalPointInRectangle call and false branch, loop indices j = length-1 and i = 0..length-1, the boolean XOR of the two y comparisons, the subtraction/multiply/divide/add sequence at offsets +0x14/+0x18 (the x/y fields of Vector2 elements), and the compare-before-toggle branch. Only the concrete field loads were printed as unmanaged-memory markers; operand ordering follows the IL stack sequence exactly. The single compare at IL_0226..IL_023b toggles when the computed intersection is greater than localPoint.x, i.e. localPoint.x < intersection."
+    },
+    {
+      "location": "WRMY/Lobby/MapClickGuard.cs Get (RectTransform anchorMin/anchorMax/offsetMax/offsetMin)",
+      "reconstruction": "anchorMin = Vector2.zero; anchorMax = Vector2.one; offsetMax = Vector2.zero; offsetMin = Vector2.zero;",
+      "confidence": "medium-high",
+      "justification": "Cpp2IL mis-resolved the Vector2 zero expressions to UnityEngine.Rendering.MousePositionDebug.GetMouseClickPosition(default float) at IL_0385..IL_03a0 and IL_03c1..IL_03e9, and left anchorMax's Vector2 (local 61) uninitialized behind 'Method not found @1803EDEC0'. The same GetMouseClickPosition(default float) artifact is used in OptionButtons.cs as the null fallback for a Vector2 (semantically zero), and owner override Letterbox16x9.cs translates GetMouseClickPosition(0.5f) to new Vector2(0.5f, 0.5f), supporting its role as a mangled Vector2 construction/property call. BuyFullVersionMenu.cs, CreditsMenu.cs, SRouteMassage.cs and OpeningStageScript.cs contain the identical full-stretch overlay creation sequence; zero min/offsets and unit max anchors are the standard full-parent stretch setup and match the guard's purpose as an invisible full-map raycast catcher. Exact 'Method not found @1803EDEC0' target cannot be read from the dummy IL, so Vector2.one is inferred from context."
+    },
+    {
+      "location": "WRMY/Lobby/MapClickGuard.cs Get (_catcher.color)",
+      "reconstruction": "_catcher.color = Color.clear;",
+      "confidence": "medium-high (exact transparent literal medium; behavioral equivalence high)",
+      "justification": "IL_04a1..IL_04a5 calls Graphic.set_color with ldloca 71; raw decompilation shows object obj7 = default and (Color)(&obj7), meaning the Color value-type expression was lost. Color.clear (0,0,0,0) is invisible and does not change raycast filtering; any fully transparent color is behaviorally equivalent, but exact RGB channels cannot be recovered from the dummy IL."
+    },
+    {
+      "location": "WRMY/Lobby/MapClickGuard.cs Update (indirect jump at IL_005e..IL_008b)",
+      "reconstruction": "_catcher.raycastTarget = false;",
+      "confidence": "high",
+      "justification": "Update first checks _catcher.raycastTarget and whether Time.unscaledTime < _until (returns when still held), then loads _catcher into local 4 and reaches NoteDecompilerIssue unmanaged loads/Indirect jump. The only state changed by Hold is _until and _catcher.raycastTarget = true, so the timeout branch must disable _catcher.raycastTarget; no other MapHitArea/Graphic property is referenced anywhere else in the class."
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\newpass7 --out C:\\taming\\baseline.json --log C:\\taming\\baseline.log --refs C:\\taming\\refs2 --unsafe C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll --csc \"C:\\Program Files\\dotnet\\sdk\\9.0.124\\Roslyn\\bincore\\csc.dll\"",
+      "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work15\\final_src --out C:\\taming\\work15\\final.json --log C:\\taming\\work15\\final.log --refs C:\\taming\\refs2 --unsafe C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll --csc \"C:\\Program Files\\dotnet\\sdk\\9.0.124\\Roslyn\\bincore\\csc.dll\"",
+      "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work15\\integ_src --out C:\\taming\\work15\\integ_base.json --log C:\\taming\\work15\\integ_base.log --refs C:\\taming\\refs2 --unsafe C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll --csc \"C:\\Program Files\\dotnet\\sdk\\9.0.124\\Roslyn\\bincore\\csc.dll\" (before copying the two overrides into integ_src)",
+      "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work15\\integ_src --out C:\\taming\\work15\\integ_after.json --log C:\\taming\\work15\\integ_after.log --refs C:\\taming\\refs2 --unsafe C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll --csc \"C:\\Program Files\\dotnet\\sdk\\9.0.124\\Roslyn\\bincore\\csc.dll\" (after copying the two overrides into integ_src)",
+      "C:\\Users\\RDP\\.dotnet\\tools\\ilspycmd.cmd -il C:\\taming\\ilib\\Assembly-CSharp.dll -t WRMY.Lobby.MapHitArea > C:\\taming\\il_MapHitArea.il",
+      "C:\\Users\\RDP\\.dotnet\\tools\\ilspycmd.cmd -il C:\\taming\\ilib\\Assembly-CSharp.dll -t WRMY.Lobby.MapClickGuard > C:\\taming\\il_MapClickGuard.il"
+    ],
+    "raw_tree_delivery": {
+      "tree": "C:\\taming\\work15\\final_src = copy of newpass7 with ONLY MapHitArea.cs and MapClickGuard.cs replaced (GuestDebugUI.cs verified byte-identical to raw)",
+      "baseline": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 168,
+        "errors": 17031,
+        "warnings": 11455,
+        "files_with_any_diagnostic": 305,
+        "sum_per_file_diagnostics": 28486
+      },
+      "after": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 168,
+        "errors": 17008,
+        "warnings": 11431,
+        "files_with_any_diagnostic": 303,
+        "sum_per_file_diagnostics": 28439
+      },
+      "delta": {
+        "errors": -23,
+        "warnings": -24,
+        "sum_per_file_diagnostics": -47,
+        "files_with_any_diagnostic": -2
+      },
+      "per_file_diff": [
+        {
+          "path": "WRMY/Lobby/MapHitArea.cs",
+          "diagnostics_before": 20,
+          "errors_before": 10,
+          "warnings_before": 10,
+          "diagnostics_after": 0
+        },
+        {
+          "path": "WRMY/Lobby/MapClickGuard.cs",
+          "diagnostics_before": 27,
+          "errors_before": 13,
+          "warnings_before": 14,
+          "diagnostics_after": 0
+        }
+      ],
+      "other_changed_files": 0,
+      "regressions": 0
+    },
+    "owner_integrated_delivery": {
+      "tree": "C:\\taming\\work15\\integ_src = newpass7 + origin/agent-59/tam02 overrides (228) + wip_partial (110) = 388 .cs; then the two delivered overrides copied over",
+      "baseline": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 168,
+        "errors": 13926,
+        "warnings": 9293,
+        "files_with_any_diagnostic": 158,
+        "sum_per_file_diagnostics": 23219
+      },
+      "after": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 168,
+        "errors": 13903,
+        "warnings": 9269,
+        "files_with_any_diagnostic": 156,
+        "sum_per_file_diagnostics": 23172
+      },
+      "delta": {
+        "errors": -23,
+        "warnings": -24,
+        "sum_per_file_diagnostics": -47,
+        "files_with_any_diagnostic": -2
+      },
+      "per_file_diff": [
+        {
+          "path": "WRMY/Lobby/MapHitArea.cs",
+          "diagnostics_before": 20,
+          "diagnostics_after": 0
+        },
+        {
+          "path": "WRMY/Lobby/MapClickGuard.cs",
+          "diagnostics_before": 27,
+          "diagnostics_after": 0
+        }
+      ],
+      "other_changed_files": 0,
+      "regressions": 0
+    },
+    "marker_scan": "Select-String -Pattern 'NoteDecompilerIssue|//IL_|Method not found|Unmanaged memory|Dummy class|Invalid instruction|Unknown call target|il2cpp_value_box|not found @' over both delivered overrides => 0 matches. Raw baselines: MapHitArea 31 marker lines; MapClickGuard 27 marker lines.",
+    "api_surface": "WRMY.Lobby.MapHitArea : UnityEngine.UI.Graphic, ICanvasRaycastFilter with [RequireComponent(typeof(CanvasRenderer))] and public Vector2[] points; WRMY.Lobby.MapClickGuard : UnityEngine.MonoBehaviour with private static MapClickGuard s_instance, private MapHitArea _catcher, private float _until, public static bool IsHeld, public static void Hold(float), private void Update(), private static MapClickGuard Get(), private void OnDestroy(). All names, access levels, namespaces and base types match the recovered metadata."
+  }
+}

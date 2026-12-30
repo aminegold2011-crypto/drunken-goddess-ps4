@@ -1,0 +1,124 @@
+{
+  "task": "tam02",
+  "agent": 15,
+  "role": "helper",
+  "branch": "agent-15/help-tam02",
+  "timestamp_utc": "2026-12-30T16:41:00Z",
+  "recovered_dll": {
+    "path": "C:\\taming\\ilib\\Assembly-CSharp.dll",
+    "bytes": 3724800,
+    "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+  },
+  "harness": {
+    "script": "C:\\taming\\tools\\compile_acs.py",
+    "roslyn": "csc.dll 4.12.0-3.25609.5 (fc52718e), .NET SDK 9.0.124",
+    "sources": 388,
+    "refs": 168,
+    "refs_dir": "C:\\taming\\refs2",
+    "unsafe_dll": "C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll",
+    "unsafe_sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf",
+    "command_template": "python C:\\taming\\tools\\compile_acs.py --src <tree> --out <json> --log <log> --refs C:\\taming\\refs2 --unsafe C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll --csc \"C:\\Program Files\\dotnet\\sdk\\9.0.124\\Roslyn\\bincore\\csc.dll\""
+  },
+  "runs": {
+    "raw_newpass7_baseline": {
+      "tree": "C:\\taming\\newpass7",
+      "json": "C:\\taming\\baseline.json",
+      "log": "C:\\taming\\baseline.log",
+      "rc": 1,
+      "sources": 388,
+      "refs": 168,
+      "errors": 17031,
+      "warnings": 11455,
+      "files_with_any_diagnostic": 305,
+      "sum_per_file_diagnostics": 28486
+    },
+    "raw_plus_two_overrides": {
+      "tree": "C:\\taming\\work15\\final_src",
+      "json": "C:\\taming\\work15\\final.json",
+      "log": "C:\\taming\\work15\\final.log",
+      "rc": 1,
+      "sources": 388,
+      "refs": 168,
+      "errors": 17008,
+      "warnings": 11431,
+      "files_with_any_diagnostic": 303,
+      "sum_per_file_diagnostics": 28439,
+      "changed_files": [
+        {
+          "path": "WRMY/Lobby/MapHitArea.cs",
+          "diagnostics_before": 20,
+          "errors_before": 10,
+          "warnings_before": 10,
+          "diagnostics_after": 0
+        },
+        {
+          "path": "WRMY/Lobby/MapClickGuard.cs",
+          "diagnostics_before": 27,
+          "errors_before": 13,
+          "warnings_before": 14,
+          "diagnostics_after": 0
+        }
+      ],
+      "other_changed_files": [],
+      "regressions": []
+    },
+    "owner_final_integrated_baseline": {
+      "tree": "C:\\taming\\work15\\integ_src (newpass7 + owner 228 overrides + 110 wip_partial before adding my two files)",
+      "json": "C:\\taming\\work15\\integ_base.json",
+      "log": "C:\\taming\\work15\\integ_base.log",
+      "rc": 1,
+      "sources": 388,
+      "refs": 168,
+      "errors": 13926,
+      "warnings": 9293,
+      "files_with_any_diagnostic": 158,
+      "sum_per_file_diagnostics": 23219
+    },
+    "owner_final_integrated_plus_two_overrides": {
+      "tree": "C:\\taming\\work15\\integ_src (same tree, then MapHitArea.cs and MapClickGuard.cs replaced with delivered overrides)",
+      "json": "C:\\taming\\work15\\integ_after.json",
+      "log": "C:\\taming\\work15\\integ_after.log",
+      "rc": 1,
+      "sources": 388,
+      "refs": 168,
+      "errors": 13903,
+      "warnings": 9269,
+      "files_with_any_diagnostic": 156,
+      "sum_per_file_diagnostics": 23172,
+      "changed_files": [
+        {
+          "path": "WRMY/Lobby/MapHitArea.cs",
+          "diagnostics_before": 20,
+          "diagnostics_after": 0
+        },
+        {
+          "path": "WRMY/Lobby/MapClickGuard.cs",
+          "diagnostics_before": 27,
+          "diagnostics_after": 0
+        }
+      ],
+      "other_changed_files": [],
+      "regressions": []
+    }
+  },
+  "overrides": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapHitArea.cs",
+      "bytes": 956,
+      "lines": 39,
+      "sha256": "86252669d2313b79261be7e2bd9ac170731d52b4a0307e43b3c5d271a213e0a7",
+      "diagnostics": 0,
+      "markers": 0
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapClickGuard.cs",
+      "bytes": 2137,
+      "lines": 90,
+      "sha256": "717d62316284689306c8d0532da48cf62df7a2e5b0fc597c04593e9c50c64da3",
+      "diagnostics": 0,
+      "markers": 0
+    }
+  ],
+  "marker_regex": "NoteDecompilerIssue|//IL_|Method not found|Unmanaged memory|Dummy class|Invalid instruction|Unknown call target|il2cpp_value_box|not found @",
+  "marker_count_delivered": 0
+}
