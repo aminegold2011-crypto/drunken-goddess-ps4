@@ -1,0 +1,39 @@
+{
+ "task": "tam02",
+ "agent": "agent-49",
+ "harness": "C:\\taming\\tools\\compile_real.py (Roslyn 10.0.405, 388 sources, 239 refs)",
+ "tree": "C:\\taming\\test49",
+ "before": {
+  "errors": 16424,
+  "files_with_errors": 265,
+  "files_zero_error": 123,
+  "files_zero_error_zero_markers": 95
+ },
+ "after": {
+  "errors": 16367,
+  "files_with_errors": 263,
+  "files_zero_error": 125,
+  "files_zero_error_zero_markers": 97
+ },
+ "delta": {
+  "errors": -57,
+  "files_with_errors": -2
+ },
+ "files": [
+  {
+   "file": "CommandButton.cs",
+   "errors_after": 0,
+   "markers_after": 0,
+   "errors_before": 33,
+   "markers_before": 90
+  },
+  {
+   "file": "SystemLog.cs",
+   "errors_after": 0,
+   "markers_after": 0,
+   "errors_before": 24,
+   "markers_before": 35
+  }
+ ],
+ "other_file_changes": "none (same tree with only CommandButton.cs and SystemLog.cs replaced)"
+}
