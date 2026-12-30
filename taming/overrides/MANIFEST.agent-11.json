@@ -1,0 +1,46 @@
+{
+  "task": "tam02",
+  "agent": "agent-11",
+  "role": "helper",
+  "slice": "Reception/Utils/ReceptionSfxManager.cs (11 diagnostics -> 0)",
+  "branch": "agent-11/help-tam02",
+  "baseline": {
+    "description": "new IL-recovery export run 52768422933 artifact 18248389564; overlaid on owner branch agent-59/tam02 @ 720b2fe (newpass7 + 123 committed overrides)",
+    "game_assemblies": {
+      "Assembly-CSharp.dll": {
+        "bytes": 3724800,
+        "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "action": "replace",
+      "bytes": 10671,
+      "sha256": "2c75e173c30bbc612196e22f3617f3abb3d6df302671225c86291261c22f7d76",
+      "source_basis": "Repaired Cpp2IL 1.0.11 / ILSpy export using recovered Assembly-CSharp.dll IL (ilspycmd 11.3.0.10298 -il) for ReceptionSfxManager and nested PlayAfterRoutine coroutine. Fixed artifact loop counters ((UnityEngine.Object)(obj+1)), pointer/object casts, bool/object '&' in ConsumeStrainSuccess/PlayOrderMurmurWithReaction/PlayClothesOnOff, and AudioSource.set_clip calls flagged as decompiler issue in SyncLoop. PlayMyDick body (IL lost: Invalid instruction note) inferred as PlayOne(myDickSfx) from sibling one-shot pattern; medium confidence.",
+      "confidence": "high; PlayMyDick medium (documented)",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+        "bytes": 14523,
+        "sha256": "32105f09da5381a1bde47faa0e2053a365019792e2a7ec49d66235db7f154209",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 12,
+          "method_not_found": 4,
+          "note_decompiler_issue": 5,
+          "invalid_instruction": 1
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "invalid_instruction": 0
+      },
+      "compile": "0 errors / 0 warnings in full 388-script Roslyn compile of integrated tree"
+    }
+  ]
+}
