@@ -1,15 +1,29 @@
-// PS4 application entry point for Drunken Goddess Reflux (task s12).
+// PS4 application entry point for Drunken Goddess Reflux (tasks s12/p29/p91).
 //
 // Replaces src/main.cpp on DG_TARGET_PS4 builds. Host builds keep the
-// original src/main.cpp executable and never compile this file (the host-test
-// lifecycle logic lives in ps4_app/runtime_facade.cpp).
+// original src/main.cpp executable and never compile this file.
+//
+// Wave-5 p91: the entry constructs the real p28 RuntimeEngine over the
+// recovered boot/UI/gameplay/story/persistence/asset/audio/input/video
+// modules and drives the recovered full flow in order:
+//   boot -> title -> menu -> bar -> search -> result -> pause -> settings ->
+//   save_load
+// The engine is advanced every frame from Ps4RuntimePorts::stepFrame() through
+// the frame_step hook; each presented frame draws the active recovered UI
+// screen through D04RenderSink inside the GNM overlay_callback seam; state
+// transitions are recorded by RuntimeStateTelemetry bound to AppTelemetry so
+// the telemetry log carries the real STATE / STATE_SUMMARY records. The old
+// s12 RuntimeFacade shell (black frames, null overlay, silent failures) is
+// gone: startup and asset errors stop the run with a non-zero exit code.
 #include "ps4_app/runtime_facade.h"
 
 #if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 #error "ps4_entry.cpp is compiled only for DG_TARGET_PS4 builds"
 #endif
 
+#include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -27,8 +41,16 @@
 #include "platform/paths.h"
 #include "ps4_app/device_markers.h"
 #include "ps4_app/ps4_runtime_ports.h"
+#include "ps4_app/runtime_engine.h"
+#include "ps4_app/runtime_state_telemetry.h"
+#include "render/renderer.h"
+#include "ui/d04_render_sink.h"
 
 namespace {
+
+constexpr const char* kDefaultRepoRoot = "/app0";
+constexpr const char* kDefaultAssetRoot = "/app0/assets";
+constexpr const char* kDefaultLanguage = "en";
 
 std::vector<std::string> collect_arguments(int argc, char** argv) {
   std::vector<std::string> args;
@@ -57,13 +79,215 @@ int run_self_test_mode() {
   return result.ok() ? 0 : 1;
 }
 
+// Runtime launch options owned by the PS4 entry (parsed before the shared core
+// CLI so --replay/--save-root/--asset-root/--repo-root/--movies-manifest/
+// --language work both before and after the core `--` separator).
+struct LaunchOptions {
+  std::string replay_path;
+  std::string save_root;
+  std::string asset_root;
+  std::string repo_root = kDefaultRepoRoot;
+  std::string movies_manifest_path;
+  std::string language = kDefaultLanguage;
+  std::vector<std::string> remaining_args;
+  std::string error;
+};
+
+bool runtime_option_name(std::string_view name) {
+  return name == "replay" || name == "save-root" || name == "asset-root" ||
+         name == "repo-root" || name == "movies-manifest" ||
+         name == "language";
+}
+
+bool assign_runtime_option(LaunchOptions& out, std::string_view name,
+                           const std::string& value) {
+  if (value.empty()) {
+    out.error = "missing value for --" + std::string(name);
+    return false;
+  }
+  if (name == "replay") {
+    out.replay_path = value;
+  } else if (name == "save-root") {
+    out.save_root = value;
+  } else if (name == "asset-root") {
+    out.asset_root = value;
+  } else if (name == "repo-root") {
+    out.repo_root = value;
+  } else if (name == "movies-manifest") {
+    out.movies_manifest_path = value;
+  } else if (name == "language") {
+    out.language = value;
+  } else {
+    return false;
+  }
+  return true;
+}
+
+LaunchOptions parse_launch_options(const std::vector<std::string>& args) {
+  LaunchOptions out;
+  bool after_separator = false;
+  for (std::size_t i = 0; i < args.size(); ++i) {
+    const std::string& arg = args[i];
+    if (!after_separator && arg == "--") {
+      after_separator = true;
+      out.remaining_args.push_back(arg);
+      continue;
+    }
+    if (arg.rfind("--", 0) == 0 && arg.size() > 2) {
+      const std::size_t equals = arg.find('=');
+      const std::string name =
+          arg.substr(2, equals == std::string::npos ? std::string::npos
+                                                     : equals - 2);
+      if (runtime_option_name(name)) {
+        std::string value;
+        if (equals != std::string::npos) {
+          value = arg.substr(equals + 1);
+        } else if (i + 1 < args.size()) {
+          value = args[++i];
+        }
+        if (!assign_runtime_option(out, name, value)) {
+          return out;
+        }
+        continue;
+      }
+    }
+    out.remaining_args.push_back(arg);
+  }
+  return out;
+}
+
+bool regular_file_exists(const std::string& path) {
+  return !path.empty() && dg::platform::fileExists(path);
+}
+
+// Resolves the prepared movie manifest shipped by the packaging pipeline
+// (assets/prepared_movies_manifest.json) while keeping an explicit override.
+std::string resolve_movies_manifest(const LaunchOptions& launch,
+                                    const std::string& asset_root) {
+  if (!launch.movies_manifest_path.empty()) {
+    return launch.movies_manifest_path;
+  }
+  const std::string candidates[] = {
+      "/app0/movies/prepared_movies_manifest.json",
+      asset_root + "/prepared_movies_manifest.json",
+      "/app0/prepared_movies_manifest.json",
+      launch.repo_root + "/analysis/video/prepared_movies_manifest.json",
+  };
+  for (const std::string& candidate : candidates) {
+    if (regular_file_exists(candidate)) {
+      return candidate;
+    }
+  }
+  return {};
+}
+
+// Drives the recovered RuntimeEngine flow one real transition per presented
+// frame after engine.start() reached the title screen. Every screen is drawn
+// at least once before the next transition, then the run completes after the
+// final save_load screen has been presented.
+class RecoveredFlowDriver {
+ public:
+  explicit RecoveredFlowDriver(dg::ps4app::RuntimeEngine& engine)
+      : engine_(engine) {}
+
+  void advance() {
+    if (complete_ || failed_) {
+      return;
+    }
+    if (step_ >= kTransitionCount) {
+      complete_ = true;
+      return;
+    }
+    std::string error;
+    bool ok = false;
+    switch (step_) {
+      case 0:
+        ok = engine_.beginNewGame(&error);
+        break;
+      case 1:
+        ok = engine_.launchGameplay(&error);
+        break;
+      case 2:
+        ok = engine_.openSearch(&error);
+        break;
+      case 3:
+        ok = engine_.completeSearch(true, &error);
+        break;
+      case 4:
+        ok = engine_.pauseGame(&error);
+        break;
+      case 5:
+        ok = engine_.openSettings(&error);
+        break;
+      case 6:
+        ok = engine_.openSaveLoad(&error);
+        break;
+      default:
+        ok = true;
+        break;
+    }
+    if (!ok) {
+      fail(error.empty() ? "recovered flow transition failed" : error);
+      return;
+    }
+    ++step_;
+    dg::core::log_debug(
+        "ps4_app",
+        "flow transition step=" + std::to_string(step_) +
+            " state=" +
+            dg::ps4app::runtimeFlowStateName(engine_.currentState()));
+  }
+
+  void fail(const std::string& message) {
+    if (failed_) {
+      return;
+    }
+    failed_ = true;
+    error_ = message;
+    dg::core::log_error("ps4_app", "runtime flow failed: " + error_);
+  }
+
+  bool complete() const noexcept { return complete_; }
+  bool failed() const noexcept { return failed_; }
+  const std::string& error() const noexcept { return error_; }
+
+ private:
+  static constexpr int kTransitionCount = 7;
+
+  dg::ps4app::RuntimeEngine& engine_;
+  int step_ = 0;
+  bool complete_ = false;
+  bool failed_ = false;
+  std::string error_;
+};
+
+// Persistent D04RenderSink adapter for the active GNM renderer. The renderer
+// lives inside Ps4RuntimePorts; the sink is released before the ports shut the
+// renderer down.
+struct OverlayRendererState {
+  std::unique_ptr<dg::ui::D04RenderSink> sink;
+  const dg::render::Renderer* renderer = nullptr;
+
+  void reset() {
+    sink.reset();
+    renderer = nullptr;
+  }
+};
+
 }  // namespace
 
 int main(int argc, char** argv) {
   const char* program =
       (argc > 0 && argv[0] != nullptr) ? argv[0] : "drunken_goddess";
+  const LaunchOptions launch =
+      parse_launch_options(collect_arguments(argc, argv));
+  if (!launch.error.empty()) {
+    std::cerr << "error: " << launch.error << "\n\n"
+              << dg::core::usage_text(program);
+    return 2;
+  }
   const dg::core::CliParseResult parsed =
-      dg::core::parse_cli(collect_arguments(argc, argv));
+      dg::core::parse_cli(launch.remaining_args);
   if (!parsed.ok) {
     std::cerr << "error: " << parsed.error << "\n\n"
               << dg::core::usage_text(program);
@@ -158,9 +382,81 @@ int main(int argc, char** argv) {
                                executable_bytes);
   }
 
-  std::uint64_t telemetry_frames = 0;
   dg::ps4app::Ps4RuntimeConfig runtime_config;
-  runtime_config.frame_observer = [&telemetry, &telemetry_frames](
+  runtime_config.replay_path = launch.replay_path;
+  runtime_config.save_root_override = launch.save_root;
+  runtime_config.asset_root = launch.asset_root;
+  const std::string engine_asset_root =
+      runtime_config.asset_root.empty() ? std::string(kDefaultAssetRoot)
+                                        : runtime_config.asset_root;
+  const std::string movies_manifest =
+      resolve_movies_manifest(launch, engine_asset_root);
+  runtime_config.movies_manifest_path = movies_manifest;
+
+  dg::ps4app::RuntimeEngineConfig engine_config;
+  engine_config.repo_root = launch.repo_root;
+  engine_config.asset_root = engine_asset_root;
+  engine_config.save_root = launch.save_root;
+  engine_config.movies_manifest_path = movies_manifest;
+  engine_config.language = launch.language;
+  engine_config.system_language = launch.language;
+  engine_config.viewport_width = runtime_config.render_width;
+  engine_config.viewport_height = runtime_config.render_height;
+  engine_config.write_boot_outputs = false;
+  engine_config.replay_boot_flow = false;
+  // Packaged PS4 runs require every recovered asset bundle, font atlas and
+  // data input: a missing input stops startup with an explicit error instead
+  // of running a reduced flow.
+  engine_config.allow_missing_assets = false;
+  engine_config.enable_persistence = runtime_config.enable_persistence;
+  engine_config.enable_assets = runtime_config.enable_assets;
+  engine_config.enable_audio = runtime_config.enable_audio;
+  engine_config.enable_input = runtime_config.enable_input;
+  engine_config.enable_video = runtime_config.enable_video;
+  engine_config.enable_boot_slice = true;
+  engine_config.enable_ui = true;
+  engine_config.enable_story = true;
+  engine_config.enable_gameplay = true;
+  engine_config.enable_overlay_render = true;
+  // The engine itself never owns a host software sink on PS4: the real UI
+  // render happens inside the ports' overlay_callback below using the active
+  // GNM renderer and D04RenderSink. This explicit observer keeps the engine's
+  // internal software overlay path inactive.
+  engine_config.overlay_callback = [](double, dg::ps4app::RuntimeFlowState) {};
+
+  dg::ps4app::RuntimeEngine engine(std::move(engine_config));
+  engine.attachTelemetry(telemetry.telemetry());
+  RecoveredFlowDriver flow(engine);
+  OverlayRendererState overlay_state;
+
+  std::uint64_t telemetry_frames = 0;
+  runtime_config.frame_step = [&engine, &flow](std::uint64_t, double delta) {
+    if (!engine.tick(delta)) {
+      flow.fail("runtime engine tick failed");
+    }
+  };
+  runtime_config.overlay_callback =
+      [&engine, &overlay_state](
+          dg::render::Renderer& renderer,
+          const dg::render::ps4::Ps4VideoPresentContext&, std::string* error)
+      -> bool {
+    if (!overlay_state.sink || overlay_state.renderer != &renderer) {
+      overlay_state.sink = std::make_unique<dg::ui::D04RenderSink>(renderer);
+      overlay_state.renderer = &renderer;
+      if (!overlay_state.sink->ready()) {
+        if (error != nullptr) {
+          *error = "D04RenderSink pipeline initialization failed: " +
+                   overlay_state.sink->last_error();
+        }
+        return false;
+      }
+    }
+    return engine.renderOverlay(*overlay_state.sink, error);
+  };
+  runtime_config.exit_requested = [&flow]() {
+    return flow.complete() || flow.failed();
+  };
+  runtime_config.frame_observer = [&telemetry, &telemetry_frames, &flow](
                                       std::uint64_t, std::uint64_t nanos) {
     telemetry.record_frame(nanos);
     ++telemetry_frames;
@@ -168,6 +464,10 @@ int main(int argc, char** argv) {
       telemetry.log_frame_stats();
       telemetry.log_memory_snapshot();
     }
+    // Advance the recovered flow after this frame is presented so every
+    // entered screen (title -> menu -> bar -> search -> result -> pause ->
+    // settings -> save_load) is drawn at least once.
+    flow.advance();
   };
 
   dg::ps4app::Ps4RuntimePorts ports(std::move(runtime_config));
@@ -179,6 +479,7 @@ int main(int argc, char** argv) {
   std::string runtime_error;
   if (!facade.start(ports, &runtime_error)) {
     dg::core::log_error("ps4_app", "startup failed: " + runtime_error);
+    overlay_state.reset();
     telemetry.flush();
     telemetry.shutdown();
     return 1;
@@ -186,11 +487,81 @@ int main(int argc, char** argv) {
   // Gate 8 memory evidence: at least one MEMORY_TOTAL (+ non-zero MEMORY
   // category lines) snapshot per run, after the six startup milestones.
   telemetry.log_memory_snapshot();
-  facade.pump(ports, options.max_frames);
-  facade.shutdown(ports);
+
+  bool engine_ready = false;
+  auto shutdown_engine_and_facade = [&]() {
+    if (engine_ready) {
+      engine.finishStateTelemetry();
+      engine.shutdown();
+    }
+    overlay_state.reset();
+    facade.shutdown(ports);
+  };
+
+  std::string engine_error;
+  // Bind/initialize the recovered runtime modules. Fail-fast: a missing
+  // bundle/font/data input leaves engine.initialized() false and stops here.
+  if (!engine.initialize(&engine_error)) {
+    dg::core::log_error("ps4_app",
+                        "runtime engine initialize failed: " + engine_error);
+    shutdown_engine_and_facade();
+    dg::core::log_info("app", "runtime shutdown complete");
+    telemetry.flush();
+    telemetry.shutdown();
+    return 1;
+  }
+  engine_ready = true;
+  if (!engine.start(&engine_error)) {
+    dg::core::log_error("ps4_app",
+                        "runtime engine start failed: " + engine_error);
+    shutdown_engine_and_facade();
+    dg::core::log_info("app", "runtime shutdown complete");
+    telemetry.flush();
+    telemetry.shutdown();
+    return 1;
+  }
+
+  const std::uint64_t frames_run = facade.pump(ports, options.max_frames);
+
+  bool run_failed = false;
+  if (flow.failed()) {
+    dg::core::log_error("ps4_app", "recovered flow failed: " + flow.error());
+    run_failed = true;
+  }
+  if (!ports.fatalError().empty()) {
+    dg::core::log_error("render", "frame presentation failed: " +
+                                      ports.fatalError());
+    run_failed = true;
+  } else if (!ports.lastFrameOk()) {
+    dg::core::log_error(
+        "render", "last frame failed: " +
+                      (ports.lastError().empty() ? std::string("unknown error")
+                                                 : ports.lastError()));
+    run_failed = true;
+  }
+  if (flow.complete()) {
+    dg::core::log_info(
+        "ps4_app",
+        "recovered flow complete: frames=" + std::to_string(frames_run) +
+            " states=" +
+            std::to_string(engine.stateTelemetry().coverage()) + "/" +
+            std::to_string(dg::ps4app::kRuntimeFlowStateCount) +
+            " current=" +
+            dg::ps4app::runtimeFlowStateName(engine.currentState()));
+  } else if (!run_failed) {
+    dg::core::log_warn(
+        "ps4_app",
+        "frame loop stopped before flow completion: frames=" +
+            std::to_string(frames_run) + " states=" +
+            std::to_string(engine.stateTelemetry().coverage()) + "/" +
+            std::to_string(dg::ps4app::kRuntimeFlowStateCount) + " current=" +
+            dg::ps4app::runtimeFlowStateName(engine.currentState()));
+  }
+
+  shutdown_engine_and_facade();
 
   dg::core::log_info("app", "runtime shutdown complete");
   telemetry.flush();
   telemetry.shutdown();
-  return 0;
+  return run_failed ? 1 : 0;
 }

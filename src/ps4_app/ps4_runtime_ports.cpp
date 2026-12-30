@@ -532,6 +532,10 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
   ++impl_->frames_stepped;
   const std::uint64_t step_start = dg::platform::monotonicNanos();
 
+  if (impl_->config.frame_step) {
+    impl_->config.frame_step(impl_->frames_stepped, deltaSeconds);
+  }
+
   if (impl_->input) {
     const bool fresh = impl_->input->poll();
     ++impl_->input_polls;
